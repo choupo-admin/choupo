@@ -178,7 +178,7 @@
     },
     "check_campaign_closure": {
       "exit": 0,
-      "claim": "check_campaign_closure: OK -- 892 expected file(s) hold no closure above tolerance; 115 time-integrated case(s) run, every one's own mass/element/solute closure within 0.001 and every claimed energy closure within 0.01 (no declared-cause exemption exists); a run that creates mass exits non-zero (arm iv, ctrl16 with an emptying schedule).  3 case(s) carry a declared opt-out marker and produce no answer: batch12_adsorber_refused_P, ignition01_h2o2_eulersi, ignition01_h2o2_rk4.",
+      "claim": "check_campaign_closure: OK -- 893 expected file(s) hold no closure above tolerance; 115 time-integrated case(s) run, every one's own mass/element/solute closure within 0.001 and every claimed energy closure within 0.01 (no declared-cause exemption exists); a run that creates mass exits non-zero (arm iv, ctrl16 with an emptying schedule).  3 case(s) carry a declared opt-out marker and produce no answer: batch12_adsorber_refused_P, ignition01_h2o2_eulersi, ignition01_h2o2_rk4.",
       "seconds": 335.0
     },
     "check_campaign_ledger_pinned": {
@@ -188,7 +188,7 @@
     },
     "check_capability_index": {
       "exit": 0,
-      "claim": "check_capability_index: OK: 386 typed name(s) resolved against their registries, 398 path(s) present (299 witness case(s)), 460 untyped name(s) found in the tree; every concept names a typed name and a witness, the index region and docs/ai/catalogue.md are fresh (names only -- the prose about them is not checked); every brief and pack within its declared word budget; the ONE student prompt names only published URLs and existing packs, stay within 250 words and are carried verbatim by /llm/prompts.md, the landing and the Help module",
+      "claim": "check_capability_index: OK: 387 typed name(s) resolved against their registries, 400 path(s) present (300 witness case(s)), 460 untyped name(s) found in the tree; every concept names a typed name and a witness, the index region and docs/ai/catalogue.md are fresh (names only -- the prose about them is not checked); every brief and pack within its declared word budget; the ONE student prompt names only published URLs and existing packs, stay within 250 words and are carried verbatim by /llm/prompts.md, the landing and the Help module",
       "seconds": 4.6
     },
     "check_carried_kinds": {
@@ -203,12 +203,12 @@
     },
     "check_case_tiers": {
       "exit": 0,
-      "claim": "check_case_tiers: OK -- 830 witness(es), 95 tutorial(s), 17 showcase(s), recounted from the tree rather than trusted.  Every showcase is a multi-unit or sectored flowsheet; every tutorial carries a README; absence of a `tier` key means WITNESS, so a slice's witness is born classified by its author doing nothing.  NOT CHECKED: whether any case sits in the RIGHT tier (a reading judgement about audience, which no gate can make), and coverage -- nothing here demands the learning surface grow, because deliberate smallness is the point.",
+      "claim": "check_case_tiers: OK -- 831 witness(es), 95 tutorial(s), 17 showcase(s), recounted from the tree rather than trusted.  Every showcase is a multi-unit or sectored flowsheet; every tutorial carries a README; absence of a `tier` key means WITNESS, so a slice's witness is born classified by its author doing nothing.  NOT CHECKED: whether any case sits in the RIGHT tier (a reading judgement about audience, which no gate can make), and coverage -- nothing here demands the learning surface grow, because deliberate smallness is the point.",
       "seconds": 0.2
     },
     "check_caveat_surface": {
       "exit": 0,
-      "claim": "check_caveat_surface: OK -- 2 named extrapolation(s) listed (flash01_benzene_toluene); all 2 block item(s) present in the result JSON; clean run states 'none raised' explicitly; outer-driver run gibbs04_wgs_temperature_sweep prints the block and names its pass (the LAST pass only); outer-driver run compressor02_designspec_pout prints the block and names its pass (the REPRESENTATIVE pass); a swept run's last-pass block lists all 7 once-per-process records its direct twin lists (cavett01_recycle_train); the dynamic driver's last-pass block keeps the once-per-process synthetic-record fact (ctrl20_bode_cstr); no advisory behind an announceOnce latch in 1302 source files (source scan, probe passed); all 5 binaries CALL the summary (source check of each main and the driver it delegates to, not an observed run).  The gate checks the SURFACE (named, silent when empty, agreeing with the JSON, present in every binary), never whether an advisory is JUSTIFIED -- that is curation, and check_cp_range_announced and check_review_status own those judgements.  DOMAIN: choupoSolve's own output on five corpus cases (cavett01 both directly and under a scratch 2-point sweep), choupoCtrl's on one, a source scan of the five binaries' main.cpp (and the driver two of them delegate to), and a source scan of src/ for an advisory behind an announceOnce latch.  LIMITS: arm (d) is a source check and cannot see an enclosing `if` -- which is how the outerDict silence survived it -- and arm (e) requires the block to RUN under an outer driver and to name its pass, never that the pass it names is the right one to report (that is a stated decision, recorded in main.cpp and in docs/design/three-silences-at-exit-zero.md); arm (h) sees `announceOnce` latches only, not a `static bool` or a once_flag; arm (g) cannot see a MISSING per-pass clear in the dynamic driver, because on ctrl20 the union and the last pass hold the same entry (docs/design/a-fact-raised-once-per-process.md).",
+      "claim": "check_caveat_surface: OK -- 2 named extrapolation(s) listed (flash01_benzene_toluene); all 2 block item(s) present in the result JSON; clean run states 'none raised' explicitly; outer-driver run gibbs04_wgs_temperature_sweep prints the block and names its pass (the LAST pass only); outer-driver run compressor02_designspec_pout prints the block and names its pass (the REPRESENTATIVE pass); a swept run's last-pass block lists all 7 once-per-process records its direct twin lists (cavett01_recycle_train); the dynamic driver's last-pass block keeps the once-per-process synthetic-record fact (ctrl20_bode_cstr); no advisory behind an announceOnce latch in 1304 source files (source scan, probe passed); all 5 binaries CALL the summary (source check of each main and the driver it delegates to, not an observed run).  The gate checks the SURFACE (named, silent when empty, agreeing with the JSON, present in every binary), never whether an advisory is JUSTIFIED -- that is curation, and check_cp_range_announced and check_review_status own those judgements.  DOMAIN: choupoSolve's own output on five corpus cases (cavett01 both directly and under a scratch 2-point sweep), choupoCtrl's on one, a source scan of the five binaries' main.cpp (and the driver two of them delegate to), and a source scan of src/ for an advisory behind an announceOnce latch.  LIMITS: arm (d) is a source check and cannot see an enclosing `if` -- which is how the outerDict silence survived it -- and arm (e) requires the block to RUN under an outer driver and to name its pass, never that the pass it names is the right one to report (that is a stated decision, recorded in main.cpp and in docs/design/three-silences-at-exit-zero.md); arm (h) sees `announceOnce` latches only, not a `static bool` or a once_flag; arm (g) cannot see a MISSING per-pass clear in the dynamic driver, because on ctrl20 the union and the last pass hold the same entry (docs/design/a-fact-raised-once-per-process.md).",
       "seconds": 11.6
     },
     "check_charge_balance": {
@@ -323,7 +323,7 @@
     },
     "check_cosmo_scrub": {
       "exit": 0,
-      "claim": "cosmo-scrub: OK -- 360 external references (no values shipped), 483 open-licence profiles; 0 restricted values in the public tree; every variant-\"2002\" set names VT-2005 or a SYNTHETIC surrogate, every LVPP-HFTZVP-2018 set carries the engine's protocol, and no VT2005 set is installed (11175 records enumerated; an absent or collapsed scan root REFUSES).  NOT checked: a `source` string that lies about where its numbers came from, and whether a profile was really built under the protocol it declares (check_cosmo_lvpp_selection holds the shipped ones by result).",
+      "claim": "cosmo-scrub: OK -- 360 external references (no values shipped), 483 open-licence profiles; 0 restricted values in the public tree; every variant-\"2002\" set names VT-2005 or a SYNTHETIC surrogate, every LVPP-HFTZVP-2018 set carries the engine's protocol, and no VT2005 set is installed (11177 records enumerated; an absent or collapsed scan root REFUSES).  NOT checked: a `source` string that lies about where its numbers came from, and whether a profile was really built under the protocol it declares (check_cosmo_lvpp_selection holds the shipped ones by result).",
       "seconds": 0.8
     },
     "check_cost_provenance": {
@@ -383,7 +383,7 @@
     },
     "check_decision_index": {
       "exit": 0,
-      "claim": "check_decision_index: OK -- all 334 design record(s) appear in the index, and its stated counts (233 state a rejected alternative, 102 do not) are recounted from the table rather than trusted.  Whether an `alt` mark is TRUE is a reading judgement and is deliberately not claimed.",
+      "claim": "check_decision_index: OK -- all 335 design record(s) appear in the index, and its stated counts (234 state a rejected alternative, 102 do not) are recounted from the table rather than trusted.  Whether an `alt` mark is TRUE is a reading judgement and is deliberately not claimed.",
       "seconds": 0.1
     },
     "check_default_reports": {
@@ -433,7 +433,7 @@
     },
     "check_doc_references": {
       "exit": 0,
-      "claim": "check_doc_references: OK -- 1375 path mention(s) and 379 case name(s) across 52 AI-facing docs all resolve; 14 deliberate absences are listed with their reason and none of them has quietly come true (build outputs git ignores excepted); 2 mention(s) of a RUN OUTPUT are accepted as such -- git ignores the path and the case that writes it exists -- whether or not it has run here.  NOT checked: that the prose calls it a run output, or that the case really writes that file; 13 former name(s) of a RENAMED case in the dated record (DEV.md) resolve through tutorials/ALIASES to a case that exists",
+      "claim": "check_doc_references: OK -- 1379 path mention(s) and 379 case name(s) across 52 AI-facing docs all resolve; 14 deliberate absences are listed with their reason and none of them has quietly come true (build outputs git ignores excepted); 2 mention(s) of a RUN OUTPUT are accepted as such -- git ignores the path and the case that writes it exists -- whether or not it has run here.  NOT checked: that the prose calls it a run output, or that the case really writes that file; 13 former name(s) of a RENAMED case in the dated record (DEV.md) resolve through tutorials/ALIASES to a case that exists",
       "seconds": 5.9
     },
     "check_doctrine": {
@@ -468,7 +468,7 @@
     },
     "check_duplicate_keys": {
       "exit": 0,
-      "claim": "check_duplicate_keys: OK -- each of 15585 TRACKED dict file(s) declares each key once (standards, tutorials, design drafts); NOT judged: data/local/ and untracked files",
+      "claim": "check_duplicate_keys: OK -- each of 15591 TRACKED dict file(s) declares each key once (standards, tutorials, design drafts); NOT judged: data/local/ and untracked files",
       "seconds": 5.5
     },
     "check_duty_inversion": {
@@ -728,7 +728,7 @@
     },
     "check_floor_scale_ratchet": {
       "exit": 0,
-      "claim": "check_floor_scale_ratchet: OK -- 1302 files of src/ hold 32 division(s) by a quantity floored with a literal <= 1e-12 (std::max, two-argument either order or braced list, the literal bare or cast) in 21 file(s), each within its pin; none new; 8 must-catch and 9 must-not fixtures right.  NOT CLASSIFIED: whether a pinned site is harmless or a floor acting as a scale.  NOT CHECKED: a floor held by a named variable and divided by later, a floor above 1e-12 or spelled as a named constant, std::fmax, anything outside src/.",
+      "claim": "check_floor_scale_ratchet: OK -- 1304 files of src/ hold 32 division(s) by a quantity floored with a literal <= 1e-12 (std::max, two-argument either order or braced list, the literal bare or cast) in 21 file(s), each within its pin; none new; 8 must-catch and 9 must-not fixtures right.  NOT CLASSIFIED: whether a pinned site is harmless or a floor acting as a scale.  NOT CHECKED: a floor held by a named variable and divided by later, a floor above 1e-12 or spelled as a named constant, std::fmax, anything outside src/.",
       "seconds": 0.9
     },
     "check_forward_order": {
@@ -808,7 +808,7 @@
     },
     "check_golden_bands": {
       "exit": 0,
-      "claim": "check_golden_bands: OK -- all 216682 golden row(s) have a class (condition 4133, count 8470, direct 156124, noise_roundoff 852, objective 43095, parameter 776, residual_boundary 105, residual_charge 238, residual_closure 589, residual_energy_closure 39, residual_hx 30, residual_identity 90, residual_identity_books 54, residual_ledger 39, residual_mass_abs 116, residual_newton 35, residual_pore 215, residual_saturation 625, zero_balance 38, zero_dH 30, zero_duty 978, zero_pressure_drop 11); the 2175 closure-residual row(s) carry the absolute form on disk (23 boundary row(s) on FORM alone, no cached output carried the term); the cross-platform transformation gives a count 2.0, a condition number 2.0, an objective 1e-2 and a parameter 5e-2 and leaves direct, exact and anchor rows alone; the comparator failed a wrong value and passed a right one in the relative, abs: and exact forms, strict and cross, and a count and an objective off by a factor failed strict, passed cross and failed cross at ten times (19 runs).  NOT CHECKED: that a band is physically right, that direct rows are tight, anchor and exact rows.",
+      "claim": "check_golden_bands: OK -- all 216714 golden row(s) have a class (condition 4133, count 8470, direct 156156, noise_roundoff 852, objective 43095, parameter 776, residual_boundary 105, residual_charge 238, residual_closure 589, residual_energy_closure 39, residual_hx 30, residual_identity 90, residual_identity_books 54, residual_ledger 39, residual_mass_abs 116, residual_newton 35, residual_pore 215, residual_saturation 625, zero_balance 38, zero_dH 30, zero_duty 978, zero_pressure_drop 11); the 2175 closure-residual row(s) carry the absolute form on disk (23 boundary row(s) on FORM alone, no cached output carried the term); the cross-platform transformation gives a count 2.0, a condition number 2.0, an objective 1e-2 and a parameter 5e-2 and leaves direct, exact and anchor rows alone; the comparator failed a wrong value and passed a right one in the relative, abs: and exact forms, strict and cross, and a count and an objective off by a factor failed strict, passed cross and failed cross at ten times (19 runs).  NOT CHECKED: that a band is physically right, that direct rows are tight, anchor and exact rows.",
       "seconds": 318.9
     },
     "check_golden_comparator": {
@@ -983,7 +983,7 @@
     },
     "check_lesson_absence_claims": {
       "exit": 0,
-      "claim": "check_lesson_absence_claims: OK 39 absence claim(s) held by 55 probe(s) of the tree, 0 KNOWN FALSE listed for the lesson's fixer, 417 unclassified sentence(s) in 121 file(s) each at its pin (ratchet: may only fall).  NOT checked: a sentence in other words, whether a grep probe proves a capability absent, or a page's own 'this page does not model' (counted, not judged).",
+      "claim": "check_lesson_absence_claims: OK 39 absence claim(s) held by 58 probe(s) of the tree, 0 KNOWN FALSE listed for the lesson's fixer, 417 unclassified sentence(s) in 121 file(s) each at its pin (ratchet: may only fall).  NOT checked: a sentence in other words, whether a grep probe proves a capability absent, or a page's own 'this page does not model' (counted, not judged).",
       "seconds": 5.4
     },
     "check_lesson_knob_domains": {
@@ -1358,7 +1358,7 @@
     },
     "check_props_order": {
       "exit": 0,
-      "claim": "check_props_order: OK -- 67 registered op types each carry a file-traffic row; 66 guarded writes in their sources match a write slot; the GUI's published copy (gui/schemas/propsFileTraffic.json) is the engine's table and no op schema keeps its own writes; 67 op schemas' x-choupo data match the table; 267 corpus propsDicts in declared order (266 pass; 1 declaring a process-run input refuse, on a copy without run outputs, naming the Flowsheet run); a read of a later write, by path, default path, membrane name and by construction, refuses with the remedy and the right order passes; ctrl17's absent trajectory refuses before operation [0] naming the Flowsheet run, and four writtenBy misdeclarations refuse.  NOT checked: that the table lists every key an op reads (no single home for reads), computed paths, registry reads other than membranes, the package",
+      "claim": "check_props_order: OK -- 67 registered op types each carry a file-traffic row; 66 guarded writes in their sources match a write slot; the GUI's published copy (gui/schemas/propsFileTraffic.json) is the engine's table and no op schema keeps its own writes; 67 op schemas' x-choupo data match the table; 268 corpus propsDicts in declared order (267 pass; 1 declaring a process-run input refuse, on a copy without run outputs, naming the Flowsheet run); a read of a later write, by path, default path, membrane name and by construction, refuses with the remedy and the right order passes; ctrl17's absent trajectory refuses before operation [0] naming the Flowsheet run, and four writtenBy misdeclarations refuse.  NOT checked: that the table lists every key an op reads (no single home for reads), computed paths, registry reads other than membranes, the package",
       "seconds": 3.4
     },
     "check_provenance_home": {
@@ -1563,7 +1563,7 @@
     },
     "check_schema_coverage": {
       "exit": 0,
-      "claim": "check_schema_coverage: OK -- every one of the 138 registered operations carries a schema (131 exercised by the corpus over 2908 case use(s)); no schema rejects a key a running case uses, none marks required a key a running case omits, and 8 registry-derived alias group(s) agree property-for-property",
+      "claim": "check_schema_coverage: OK -- every one of the 138 registered operations carries a schema (131 exercised by the corpus over 2912 case use(s)); no schema rejects a key a running case uses, none marks required a key a running case omits, and 8 registry-derived alias group(s) agree property-for-property",
       "seconds": 55.0
     },
     "check_sdem": {
@@ -1573,7 +1573,7 @@
     },
     "check_seal_drift": {
       "exit": 0,
-      "claim": "check_seal_drift: OK -- 1793 sealed manifest(s) and 8680 embedded record(s) inspected; every sealed case still reproduces its own records under its declared sealSchema (9 cosmetic difference(s), which the parsed-content claim tolerates by design); the 0 copies debt_registry.SEALED_COPIES_ADOPTED lists are still adopted.  NOT CHECKED: whether any sealed value is RIGHT.  And divergence from the LIVE catalogue (2388 record(s), 938 case(s) worth a curator's eye) is HISTORY, not a verdict -- this gate reports it, never fails on it, and never re-seals to make the number smaller.",
+      "claim": "check_seal_drift: OK -- 1794 sealed manifest(s) and 8680 embedded record(s) inspected; every sealed case still reproduces its own records under its declared sealSchema (9 cosmetic difference(s), which the parsed-content claim tolerates by design); the 0 copies debt_registry.SEALED_COPIES_ADOPTED lists are still adopted.  NOT CHECKED: whether any sealed value is RIGHT.  And divergence from the LIVE catalogue (2396 record(s), 942 case(s) worth a curator's eye) is HISTORY, not a verdict -- this gate reports it, never fails on it, and never re-seals to make the number smaller.",
       "seconds": 38.5
     },
     "check_seal_growth": {
@@ -1593,7 +1593,7 @@
     },
     "check_sealed_corpus": {
       "exit": 0,
-      "claim": "check_sealed_corpus: OK -- every top-level case under tutorials/ carries its .cho marker (so none is invisible to this search) and is either SEALED with a constant/propertyManifest (135), PINNED to the catalogue by its manifest (796, C413) or a live-overlay demo exempt by design (8), 0 unsealed; and the 4477 records those manifests name are each on disk under the case's constant/ AND not ignored by git, so a case runs from what git holds (C378 pilot review, PA-01).  NOT CHECKED: that a named record's content matches the hash its manifest claims (the runtime's seal check and check_seal_drift hold that), that a case reads no record its manifest does not name (a sealed case reading the installation catalogue, review PC-10), or that any sealed value is right.",
+      "claim": "check_sealed_corpus: OK -- every top-level case under tutorials/ carries its .cho marker (so none is invisible to this search) and is either SEALED with a constant/propertyManifest (135), PINNED to the catalogue by its manifest (797, C413) or a live-overlay demo exempt by design (8), 0 unsealed; and the 4477 records those manifests name are each on disk under the case's constant/ AND not ignored by git, so a case runs from what git holds (C378 pilot review, PA-01).  NOT CHECKED: that a named record's content matches the hash its manifest claims (the runtime's seal check and check_seal_drift hold that), that a case reads no record its manifest does not name (a sealed case reading the installation catalogue, review PC-10), or that any sealed value is right.",
       "seconds": 0.6
     },
     "check_sector_hierarchy": {
@@ -1663,8 +1663,8 @@
     },
     "check_source_licence": {
       "exit": 0,
-      "claim": "check_source_licence: OK -- restricted-notice arm: all 5 file(s) naming a listed reuse-restricted origin (1 listed) also carry its reservation in words.  5498 TRACKED record(s) scanned (untracked and data/local files are NOT judged; an absent or collapsed scan root REFUSES); no encumbered source stands as the authority for a value, except 0 pinned violations awaiting curation (a primary datum, not a guess).  A primary cited via an aggregator is compliant and is not counted.  NonCommercial compilations: no new record names Burcat/ReSpecTh as a value's origin; 0 existing ones do and are pinned.  No-grant mechanism (C164): no line of the 13339 catalogue records and case-local constant/ files names GRI-Mech as a value's origin (none pinned; a cross-check marker before the name is allowed).  ATcT arm (C335, ruling 2026-11-23): 10 file(s) name ATcT, every one cites a journal paper with its table (0 pinned for a version/site-only citation of 5499 scanned); a database version or website is no source.  Engineering Toolbox and REFPROP (C65) are among the names refused, and they alone are also sought in the 5673 case-local records under tutorials/**/constant/: 0 name one as a value's origin, all sealed NH3 mirrors awaiting re-import, pinned (every other name is judged in data/standards/ only).  Accepted third-party databanks, by CONTRACT here and cross-checked against the importer's LICENSE constant: ChemSep (Artistic-2.0, 389 record(s)); NASA/TP-2002-211556 (publicDomain, 904 record(s)) -- and that acceptance has a SCOPE: 2 excluded interaction-parameter table classes (ChemSep .ipd, the thermo package's copy) are named as a value's origin by no record.  No source file reproduces a no-grant standard's table (1 class: the API STD 526 orifice-letter areas, matched by their VALUES over 24998 source files, not by the name).  Every source ruled on here has a thirdParty/ card and every card on disk is named by a gate (8 card(s)).  Vendored third-party code, by CONTRACT: NanoFiltran -- 3 file(s) each carrying its own licence notice, the LAPACK text the fetched one, NOTICE naming every holder.  Facts from a copyrighted paper, by CONTRACT: Geraldes & Alves 2008 (NanoFiltran paper) -- 9 file(s) each citing it and saying what it carries, and none of the 214 PDF/image file(s) under bin, tutorials, docs, data, gui/public, gui/src, thirdParty is the paper or a figure of it.",
-      "seconds": 24.3
+      "claim": "check_source_licence: OK -- restricted-notice arm: all 5 file(s) naming a listed reuse-restricted origin (1 listed) also carry its reservation in words.  5500 TRACKED record(s) scanned (untracked and data/local files are NOT judged; an absent or collapsed scan root REFUSES); no encumbered source stands as the authority for a value, except 0 pinned violations awaiting curation (a primary datum, not a guess).  A primary cited via an aggregator is compliant and is not counted.  NonCommercial compilations: no new record names Burcat/ReSpecTh as a value's origin; 0 existing ones do and are pinned.  No-grant mechanism (C164): no line of the 13343 catalogue records and case-local constant/ files names GRI-Mech as a value's origin (none pinned; a cross-check marker before the name is allowed).  ATcT arm (C335, ruling 2026-11-23): 10 file(s) name ATcT, every one cites a journal paper with its table (0 pinned for a version/site-only citation of 5501 scanned); a database version or website is no source.  Engineering Toolbox and REFPROP (C65) are among the names refused, and they alone are also sought in the 5673 case-local records under tutorials/**/constant/: 0 name one as a value's origin, all sealed NH3 mirrors awaiting re-import, pinned (every other name is judged in data/standards/ only).  Accepted third-party databanks, by CONTRACT here and cross-checked against the importer's LICENSE constant: ChemSep (Artistic-2.0, 389 record(s)); NASA/TP-2002-211556 (publicDomain, 904 record(s)) -- and that acceptance has a SCOPE: 2 excluded interaction-parameter table classes (ChemSep .ipd, the thermo package's copy) are named as a value's origin by no record.  No source file reproduces a no-grant standard's table (1 class: the API STD 526 orifice-letter areas, matched by their VALUES over 25009 source files, not by the name).  Every source ruled on here has a thirdParty/ card and every card on disk is named by a gate (8 card(s)).  Vendored third-party code, by CONTRACT: NanoFiltran -- 3 file(s) each carrying its own licence notice, the LAPACK text the fetched one, NOTICE naming every holder.  Facts from a copyrighted paper, by CONTRACT: Geraldes & Alves 2008 (NanoFiltran paper) -- 9 file(s) each citing it and saying what it carries, and none of the 214 PDF/image file(s) under bin, tutorials, docs, data, gui/public, gui/src, thirdParty is the paper or a figure of it.",
+      "seconds": 18.3
     },
     "check_species_c373": {
       "exit": 0,
@@ -2023,7 +2023,7 @@
     },
     "check_activity_model_derivatives": {
       "exit": 0,
-      "claim": "check_activity_model_derivatives: OK -- UNIQUAC, Wilson, UNIFAC, UNIFAC-Dortmund analytic mole-number-form d ln gamma/dn and d ln gamma/dT equal 4th-order central FD at 200 random states per system, Gibbs-Duhem + Euler to 1e-10 (uniquac binary: dx 2.0e-09, dT 8.7e-13, Gibbs-Duhem 3.2e-15; uniquac ternary: dx 3.0e-09, dT 8.5e-13, Gibbs-Duhem 5.0e-15; uniquac five-catalogue: dx 7.7e-08, dT 1.4e-12, Gibbs-Duhem 9.2e-15; uniquac five-random: dx 5.3e-07, dT 1.6e-12, Gibbs-Duhem 7.8e-15; wilson binary: dx 9.4e-09, dT 5.2e-13, Gibbs-Duhem 4.1e-16; wilson ternary: dx 9.1e-09, dT 6.0e-13, Gibbs-Duhem 3.9e-16; wilson five-catalogue: dx 1.9e-08, dT 5.4e-13, Gibbs-Duhem 5.3e-16; wilson five-random: dx 3.2e-08, dT 5.5e-13, Gibbs-Duhem 4.4e-16; unifac binary: dx 5.8e-10, dT 9.3e-13, Gibbs-Duhem 6.4e-15; unifac ternary: dx 1.1e-08, dT 9.4e-13, Gibbs-Duhem 4.6e-15; unifac five: dx 2.2e-08, dT 1.2e-12, Gibbs-Duhem 5.8e-15; unifac groupless: dx 7.3e-07, dT 1.0e-12, Gibbs-Duhem 3.1e-15; unifacDortmund binary: dx 4.3e-10, dT 9.6e-13, Gibbs-Duhem 1.4e-15; unifacDortmund ternary: dx 9.1e-09, dT 2.0e-12, Gibbs-Duhem 1.3e-15; unifacDortmund five: dx 2.0e-08, dT 1.7e-12, Gibbs-Duhem 1.3e-15)",
+      "claim": "check_activity_model_derivatives: OK -- UNIQUAC, Wilson, UNIFAC, UNIFAC-Dortmund analytic mole-number-form d ln gamma/dn and d ln gamma/dT equal 4th-order central FD at 200 random states per system, Gibbs-Duhem + Euler to 1e-10 (uniquac binary: dx 2.0e-09, dT 8.7e-13, Gibbs-Duhem 3.2e-15; uniquac ternary: dx 3.0e-09, dT 8.5e-13, Gibbs-Duhem 5.0e-15; uniquac five-catalogue: dx 3.5e-08, dT 1.2e-12, Gibbs-Duhem 8.4e-15; uniquac five-random: dx 5.3e-07, dT 1.6e-12, Gibbs-Duhem 7.8e-15; wilson binary: dx 9.4e-09, dT 5.2e-13, Gibbs-Duhem 4.1e-16; wilson ternary: dx 9.1e-09, dT 6.0e-13, Gibbs-Duhem 3.9e-16; wilson five-catalogue: dx 1.9e-08, dT 5.4e-13, Gibbs-Duhem 5.3e-16; wilson five-random: dx 3.2e-08, dT 5.5e-13, Gibbs-Duhem 4.4e-16; unifac binary: dx 5.8e-10, dT 9.3e-13, Gibbs-Duhem 6.4e-15; unifac ternary: dx 1.1e-08, dT 9.4e-13, Gibbs-Duhem 4.6e-15; unifac five: dx 2.2e-08, dT 1.2e-12, Gibbs-Duhem 5.8e-15; unifac groupless: dx 7.3e-07, dT 1.0e-12, Gibbs-Duhem 3.1e-15; unifacDortmund binary: dx 4.3e-10, dT 9.6e-13, Gibbs-Duhem 1.4e-15; unifacDortmund ternary: dx 9.1e-09, dT 2.0e-12, Gibbs-Duhem 1.3e-15; unifacDortmund five: dx 2.0e-08, dT 1.7e-12, Gibbs-Duhem 1.3e-15)",
       "seconds": 1.7
     },
     "check_column_analytic_jacobian": {
@@ -2113,7 +2113,7 @@
     },
     "check_reach": {
       "exit": 0,
-      "claim": "check_reach: OK -- 7 pin(s) held on synthetic diffs; I1 held over 2217 case(s)",
+      "claim": "check_reach: OK -- 7 pin(s) held on synthetic diffs; I1 held over 2218 case(s)",
       "seconds": 172.1
     },
     "check_ai_manual_sizes": {

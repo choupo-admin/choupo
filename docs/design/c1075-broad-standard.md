@@ -14,7 +14,8 @@ the Gibbs-Duhem relation, nor judges a prediction in the units of a design (kelv
 ## The engineering question (the hook)
 
 A decanter must split ethyl acetate from water at 25 degC and the still above it boils the two layers at 1 atm.  The catalogue has no
-pair for these two liquids.  The engine refuses to run.  Three ways out exist: pretend the liquids are ideal, take a prediction, or go
+pair for these two liquids.  The engine refuses to run [true when designed; since the predicted tier (2026-12-26, below) it runs on
+the catalogue's predicted pair by default and stops only when the case forbids predictions].  Three ways out exist: pretend the liquids are ideal, take a prediction, or go
 to the laboratory.  How wrong is each, counted in what the design needs: the boiling temperature and the mass per cent of each layer?
 
 ## Bad news first (what in the brief is wrong or cannot be done)
@@ -338,3 +339,28 @@ Built the same day as designed; tool `networks-in-thermodynamics`, recorder `bin
 12. **The shares "89 % against 74 %" of systems whose gap is found are not printed**, to stay clear of the rule on shares.
 13. **Who rewrote the network's answer as six UNIQUAC numbers is not said**: the page says "was rewritten", because the brief does
     not say who did it.
+
+## What the predicted tier changed (2026-12-26)
+
+The branch of the predicted tier (`docs/design/predicted-tier.md`) serves a UNIQUAC pair that no record holds from
+`data/standards/parameters/UNIQUAC-predicted.dat` (original UNIFAC converted to the UNIQUAC form), so the case without a pair no longer
+stops by default, and the recorder's refusal arm failed.  The chapter keeps its argument and its finding (the typed pair misses the water
+layer by +45 % at 298.15 K) and now shows the four faces of the case, each a recorded run:
+
+1. **No pair, predictions forbidden** (`predictedPairs refuse;`): exit 1, the same words and four ways out (`stopped`).
+2. **No pair, as written by default**: served by the table (`predicted`).  The recorder holds what the run prints about it, verbatim:
+   that it is a prediction, the method and its source, and the ruler's level (`not verified`: the table has no figure in the ruler's
+   units).  Its layers and boiling, beside the evaluated values: ester in the water layer 6.39 mass % at 298.15 K against 7.4 (-14 %),
+   25 % on average and 45 % at worst over 273-343 K (typed pair 51 / 74 %); water in the ester layer 19 / 44 % (typed pair 10 / 23 %);
+   two layers boil at 343.91 K (+0.36 and +0.51 K), boiling pressure at 343.55 K 100.01 kPa.  Better than the typed pair on the water
+   layer, as both group methods of section 8 are; worse on the ester layer; inside the tolerance on neither.
+3. **The pair typed in the case**: unchanged.
+4. **The ideal pair authorized**: unchanged; the authorization wins over the table.
+
+Section 9 says the three true things of today: the engine takes a prediction by itself only where no record exists, from its own table,
+announced on every run, and a case can forbid it; the table's pairs come from a group-contribution method, not from the network of
+section 8; the typed pair is still typed in the case.  The quiz question on the ladder now has the default as its answer.  The line of
+the recorder plan above ("the inline pair becomes `ethylAcetate-water { }` found by name") does not apply: the table does not hold the
+network's pair (the HANNA table is held back), so the typed pair stays in the case.  The absence claim of the gate
+`check_lesson_absence_claims` moved from "and it refuses to run" to the sentence of section 9, with probes for the table, the switch and
+the announcement.  Bad news 6 and quiz item (7) above describe the engine before this change.
