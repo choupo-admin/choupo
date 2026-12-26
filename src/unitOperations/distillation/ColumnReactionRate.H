@@ -42,7 +42,7 @@ namespace columnReaction
 
 //  Net rate at liquid composition `x`, temperature `T` [K], pressure `P` [Pa] and
 //  activity coefficients `gamma`.  A case-written law returns kmol/(kg s) (numerically
-//  mol/(g s)); the built-in forward/reverse law (with its adsorption form) the same unit.
+//  mol/(g s)), or kmol/(m3 s) when its basis is a volume (a packed bed); the built-in forward/reverse law (with its adsorption form) the same unit.
 //  Throws, as the law does, on a non-finite value of a case-written expression.
 scalar rate(const columnInternal::ColumnReaction& rx, const ThermoPackage& thermo,
             const sVector& x, scalar T, scalar P, const sVector& gamma);

@@ -43,7 +43,7 @@
     "reaction": {
       "type": "object",
       "title": "Reaction source in the liquid (C715 R1b)",
-      "description": "One reaction record: `locus bulk | catalyst | film;` (ONE word; a list is refused), `stoichiometry ( { component <name>; nu <n>; } ... );` and ONE law, `kinetics { model expression; ... }` (a rate) or `equilibrium { Ka | Ka298 + dHrxn | lnKa }` (K_a), never both. The source nu r (times m_cat dz/Z for the catalyst locus, times the bulk volume for the bulk locus) enters the liquid row of every cell; there is no extent unknown and no heat-of-reaction term (the energy rows price on the elements datum).",
+      "description": "One reaction record: `locus liquid | bulk | catalyst;` (ONE word; a list is refused: `liquid` is a first-order law of one dissolved reactant in the film and in the bulk, `bulk` the same liquid with an inert film, `catalyst` a solid), `stoichiometry ( { component <name>; nu <n>; } ... );` and ONE law, `kinetics { model expression; ... }` (a rate) or `equilibrium { Ka | Ka298 + dHrxn | lnKa }` (K_a), never both. The source nu r (times m_cat dz/Z for the catalyst locus, times the bulk volume for the bulk and liquid loci, with the film's own consumption beside it for `liquid`) enters the liquid row of every cell; there is no extent unknown and no heat-of-reaction term (the energy rows price on the elements datum).",
       "properties": {
         "locus": { "type": "string", "enum": ["bulk", "catalyst", "film"], "description": "Where the reaction acts; exactly one." },
         "stoichiometry": { "type": "array", "description": "Entries { component; nu } with nu < 0 for reactants." },

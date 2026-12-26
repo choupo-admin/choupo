@@ -1111,7 +1111,7 @@ Packed gas absorber solved in space by the two-film packed-section kernel (box s
 | `solutes` |   | array[string] | — | With `interface speciatedBulk`: the declared volatile(s) that cross the films, by component name (one in this slice). Ignored by `molecul… |
 | `kinetics` |   | object | — | The rate constant of the film reaction CO2aq + OH- -> HCO3-: `model PohoreckiMoniuk1988; A; B (K); b { <ion> <m3/kmol>; }` with log10 k =… |
 | `catalyst` |   | object | — | The solid held in the packing, dry mass spread evenly over the cells (m_cat dz/Z per cell). Needed by, and only read with, `reaction { lo… |
-| `reaction` |   | object | — | One reaction record: `locus bulk \| catalyst \| film;` (ONE word; a list is refused), `stoichiometry ( { component <name>; nu <n>; } ... … |
+| `reaction` |   | object | — | One reaction record: `locus liquid \| bulk \| catalyst;` (ONE word; a list is refused: `liquid` is a first-order law of one dissolved rea… |
 | `filmCells` |   | number | — | Number of cells of the graded film grid of the electrolyte film (default 40). |
 | `filmGrading` |   | number | — | Exponential grading beta of the film grid, s = delta (e^(beta xi) - 1)/(e^beta - 1), refined towards the gas-liquid interface (default 4). |
 | `energy` |   | string | — | `isothermal` (default): the bed is held at the mean of the inlet temperatures and the heat removed is reported. `adiabatic`: the bed solv… |

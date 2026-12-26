@@ -15,6 +15,7 @@
 #include "unitOperations/distillation/PackingOnda.H"
 #include "unitOperations/distillation/PackingRBF.H"
 #include "unitOperations/distillation/PackingRecord.H"
+#include "unitOperations/distillation/TransferUnits.H"
 
 #include <cmath>
 #include <array>
@@ -149,19 +150,17 @@ int PackingCorrelation::run(const DictPtr& dict, const ThermoPackage& thermo, in
 
     //  ---- R9 on its own: given H_G and H_L, no bed --------------------------------
     //  H_OG = H_G + lambda H_L; HETP = H_OG ln(lambda)/(lambda - 1) (limit H_OG at 1);
-    //  the liquid-film share lambda H_L / H_OG  (Rocha, Bravo & Fair 1996 Eqs 16-17).
+    //  the liquid-film share lambda H_L / H_OG  (Rocha, Bravo & Fair 1996 Eqs 16-17):
+    //  distillation/TransferUnits.H, the one home.
     auto tu = [&](const std::string& pre, scalar HG, scalar HL, scalar lam, bool publish)
     {
-        const scalar HOG = HG + lam * HL;
-        const scalar HETP = (std::fabs(lam - 1.0) < 1.0e-9) ? HOG
-                          : HOG * std::log(lam) / (lam - 1.0);
-        const scalar share = lam * HL / HOG;
+        const transferUnits::Heights h = transferUnits::heights(HG, HL, lam);
         if (publish)
         {
-            put(pre + "lambda", lam); put(pre + "HOG", HOG);
-            put(pre + "HETP", HETP);  put(pre + "liquidShare", share);
+            put(pre + "lambda", lam);  put(pre + "HOG", h.HOG);
+            put(pre + "HETP", h.HETP); put(pre + "liquidShare", h.liquidShare);
         }
-        return std::array<scalar, 3>{ HOG, HETP, share };
+        return std::array<scalar, 3>{ h.HOG, h.HETP, h.liquidShare };
     };
     auto sweepOf = [&](scalar HG, scalar HL)
     {
@@ -370,7 +369,7 @@ int PackingCorrelation::run(const DictPtr& dict, const ThermoPackage& thermo, in
         q["HG"] = st.UGs / (r.kG * r.ae); q["HL"] = st.ULs / (r.kL * r.ae);
         q["holdup"] = pb.gpdc ? kNaN : r.hL;
         q["dPdz"] = dry ? (pb.gpdc ? kNaN : r.dPdry) : dP; q["floodFraction"] = flood;
-        scalar HOG = q["HG"] + (std::isfinite(lam) ? lam : 0.0) * q["HL"];
+        scalar HOG = transferUnits::heights(q["HG"], q["HL"], std::isfinite(lam) ? lam : 0.0).HOG;
         q["HOG"] = HOG;
 
         put(pre + "L", p.L); put(pre + "uG", st.UGs); put(pre + "F", st.UGs * std::sqrt(st.rhoG));

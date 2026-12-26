@@ -17,9 +17,8 @@
   docs/design/c733-c755-column-design-chapters.md sections 4 and 10).
 
   THIS FILE HOLDS SLICES A1, A2a, A2b and A3: steps 1-12, the quiz (stagesToHardwareQuiz.ts) and the problems (StagesToHardwareTool.tsx).  Steps 11 and 12 (the
-  catalogue height of a stage, the controlling film) carry NAMED SLOTS for what
-  engine request R9 asks (absorption factor, equivalent height, liquid-film
-  share: not in src); the two heuristic tables of the design note are in
+  catalogue height of a stage, the controlling film) read the absorption factor,
+  the equivalent height and the liquid film's share from the goldens; the two heuristic tables of the design note are in
   stagesToHardwareHeuristics.ts, from the pages read in
   docs/reviews/2026-12-21-c755-s0-sources.md; the tool is `live` since
   2026-12-21.
@@ -275,11 +274,11 @@ export const STAGES_STEPS: readonly LessonStep[] = [
       + "The two are equal only when the two lines have the same slope. The table shows two beds of the same "
       + "packing, carbon dioxide and ammonia in water at two liquid loads. It gives the height of a transfer "
       + "unit, the number of transfer units and the liquid-to-gas ratio. Their product is the bed height. "
-      + "The absorption factor and the equivalent height of a stage are not computed, so their rows are left "
-      + "empty. The caustic absorber of Step 9 shows the other limit: with reaction in the film, ideal "
+      + "The {@absorption-factor|absorption factor} of both beds is above one: a stage is then taller than a "
+      + "transfer unit, and the more so for ammonia, whose two lines are further from parallel. The caustic absorber of Step 9 shows the other limit: with reaction in the film, ideal "
       + "stages cannot describe the bed.",
-    note: "The absorption factor and the height equivalent to a stage are not computed yet, so no number is "
-      + "shown for them.",
+    note: "The two lines are not straight in these beds. The stages are counted slice by slice along the bed, "
+      + "and the absorption factor in the table is a mean.",
     leadsTo: {
       tool: "transfer-unit",
       toolLabel: "Transfer units",
@@ -296,10 +295,10 @@ export const STAGES_STEPS: readonly LessonStep[] = [
       + "film and needs much turbulence on the gas side. A sparingly soluble gas is controlled by the liquid "
       + "film and needs liquid surface and holdup. The table compares the two beds of the previous step. The "
       + "same packing gives different heights of a transfer unit for the two solutes, a sign of the "
-      + "controlling film. The share of the liquid film is not computed. It cannot be found from the two "
+      + "controlling film. The last two rows give the share of the liquid film itself: most of the "
+      + "resistance for carbon dioxide, a small part of it for ammonia. It cannot be found from the two "
       + "heights, because the height of a transfer unit also changes with the flows.",
-    note: "The share of the resistance in the liquid film is not computed. The ratio of the two heights is "
-      + "shown with the liquid-to-gas ratios, and it is not that share.",
+    note: "The ratio of the two heights is not the share of the liquid film. Each share is that of one bed.",
     leadsTo: {
       tool: "one-flux-many-units",
       toolLabel: "Mass-transfer coefficients",
@@ -341,12 +340,6 @@ export const STAGES_LIMITS: readonly { id: string; title: string; body: string }
     body: "The copies run in Steps 2 and 5 drop the tray hydraulics as well as the efficiency, so only the "
       + "efficiency differs from the original column. Their duties and purities do not include the pressure "
       + "drop.",
-  },
-  {
-    id: "waiting",
-    title: "What is not computed yet",
-    body: "Steps 11 and 12 leave empty rows for the absorption factor, the equivalent height and the share of "
-      + "the liquid film. Choupo does not compute them yet.",
   },
   {
     id: "table-sources",

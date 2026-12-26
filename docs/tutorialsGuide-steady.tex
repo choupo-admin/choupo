@@ -411,7 +411,7 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \goldrow{kpi}{scrubber}{L\_in}{0.6}
 \goldrow{kpi}{scrubber}{L\_over\_V}{60}
 \goldrow{kpi}{scrubber}{N\_OG\_CO2}{8.4845391898}
-\goldmore{40}
+\goldmore{43}
 \end{tutgolden}
 
 \clearpage
@@ -428,7 +428,7 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \tutwhat{Packed absorber, NH3 from air into water: two films, ADIABATIC, Billet-Schultes packing (C715 S3b)}
 \tutreadme{A 0.6 m diameter, 4 m bed of 50 mm metal Pall rings. 40 kmol/h of gas (5 mol \% NH3, 2.25 mol \% water vapour, balance N2) enters the bottom at 298.15 K and 1.3 bar; 120 kmol/h of water enters the top at 298.15 K (L/V = 3). energy adiabatic; makes the bed solve its own energy: three temperatures per cell (gas, liquid, interface), the solvent crossing the gas film, and the film heat conductances from the heat/mass analogy on the packing record. packedAbsorber01 is the isothermal twin of this case (CO2); this one shows the bed's temperature profile and the heat of absorption that the isothermal unit only prices as a duty.}
 \tutreadme{1. The liquid has no interior bulge here. With 120 kmol/h of water the liquid is a large heat sink: its temperature rises monotonically towards the gas inlet and its maximum is the outlet. The GAS temperature does pass through a maximum inside the bed (303.38 K at 3.4 m) and cools again against the cold liquid; the position is printed with the profile. 2. The heat of absorption is a result. It is not a source term anywhere: it is W (Hbar\textasciicircum{}V - Hbar\textasciicircum{}L) at the interface on the package's own liquid surface. The per-mole value it returns, 33700 J/mol, equals the staged absorber's dHdiss298\_NH3 on the same package: one reference, one count. 3. The closure. The four end streams close the first law to 1.9e-16 relative.}
-\tutreadme{$\ast$ Packing constants: data/standards/assets record PallRing-metal-50 (Billet and Schultes 1999, Table 2a). In-sample: no measured packed-absorber anchor. $\ast$ Henry constant and heat of solution of NH3 in water: the catalogue's pair and its caloric rung. $\ast$ Gas diffusivity: Fuller with the NH3 diffusion volume 20.7, Poling, Prausnitz and O'Connell, The Properties of Gases and Liquids, 5th ed., Table 11-1 (p. 11.11), read on the page image; carried by the case's overlay constant/components/NH3.dat because the frozen catalogue record has none. (An earlier draft used 14.9 from memory: wrong; the recovery moved from 99.982 \% to 99.970 \%, N\_OG 11.32 $\to$ 10.64.) $\ast$ Liquid diffusivity of NH3 in water: the engine's Wilke-Chang route is REFUSED for NH3 (a Henry solute has no pure-liquid density at its normal boiling point in this package), so the case declares a measured datum: Treybal, Mass-Transfer Operations, 3rd ed., Table 2.4, NH3 in water, 15 C, 1.0 kmol/m3: 1.77e-9 m2/s (read on the page image). It is a finite- concentration value used for the dilute limit (the liquid here stays below 0.8 kmol/m3). An earlier draft had 1.64e-9 at 285 K "from Treybal": that number is not in the table. $\ast$ Film heat coefficients: the heat/mass analogy, not a measured quantity. This case is NOT a validation.}
+\tutreadme{$\ast$ Packing constants: data/standards/assets record PallRing-metal-50 (Billet and Schultes 1999, Table 2a). In-sample: no measured packed-absorber anchor. $\ast$ Henry constant and heat of solution of NH3 in water: the catalogue's pair and its caloric rung. $\ast$ Gas diffusivity: Fuller with the NH3 diffusion volume 20.7, Poling, Prausnitz and O'Connell, The Properties of Gases and Liquids, 5th ed., Table 11-1 (p. 11.11), read on the page image; carried by the case's overlay constant/components/NH3.dat because the frozen catalogue record has none. (An earlier draft used 14.9 from memory: wrong; the recovery moved from 99.982 \% to 99.970 \%.) $\ast$ Liquid diffusivity of NH3 in water: the engine's Wilke-Chang route is REFUSED for NH3 (a Henry solute has no pure-liquid density at its normal boiling point in this package), so the case declares a measured datum: Treybal, Mass-Transfer Operations, 3rd ed., Table 2.4, NH3 in water, 15 C, 1.0 kmol/m3: 1.77e-9 m2/s (read on the page image). It is a finite- concentration value used for the dilute limit (the liquid here stays below 0.8 kmol/m3). An earlier draft had 1.64e-9 at 285 K "from Treybal": that number is not in the table. $\ast$ Film heat coefficients: the heat/mass analogy, not a measured quantity. This case is NOT a validation.}
 \tutreadme{$\ast$ Refused with energy adiabatic;: limit dilute;, a non-ideal activity model, no film heat-conductivity models in the package, no carrier gas. $\ast$ No reaction, no enhancement factor; no measured temperature profile to compare with. $\ast$ The liquid's properties are the solvent's; the solvent and carrier do not otherwise transfer.}
 \tutreadme{Refusal cases beside it: packedAbsorber90-93 (the isothermal refusals).}
 \begin{tutgolden}
@@ -442,11 +442,11 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \goldrow{stream}{liquidOut}{T}{305.401797517}
 \goldrow{kpi}{scrubber}{F\_gasOut}{0.0105639636077}
 \goldrow{kpi}{scrubber}{F\_liquidOut}{0.0338804808368}
-\goldrow{kpi}{scrubber}{H\_OG\_NH3\_m}{0.37595211956}
+\goldrow{kpi}{scrubber}{H\_OG\_NH3\_m}{0.377423140179}
 \goldrow{kpi}{scrubber}{L\_in}{0.0333333333333}
 \goldrow{kpi}{scrubber}{L\_over\_V}{3}
-\goldrow{kpi}{scrubber}{N\_OG\_NH3}{10.6396527427}
-\goldmore{50}
+\goldrow{kpi}{scrubber}{N\_OG\_NH3}{10.5981843034}
+\goldmore{53}
 \end{tutgolden}
 
 \clearpage
@@ -569,7 +569,7 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \tutreadme{A small scrubber (0.3 m diameter, 3 m of 25 mm metal Pall rings, Billet-Schultes, 40 cells) takes CO2 out of 10 kmol/h of N2 with 1 mol \% CO2 at 1 atm, with 0.5 kg/s of 0.5 mol/kg aqueous NaOH (1 \% carbonate impurity), ISOTHERMAL at 298.15 K, with interface reactiveFilm; solutes ( CO2 );. Each cell's bulk liquid is speciated at full equilibrium on Pitzer (HMW), pH solved; the liquid film between the gas and that bulk is the electrolyte film with CO2aq + OH- $\to$ HCO3- kinetic (k\_f of Pohorecki and Moniuk 1988, eq 33-34, declared in the case), and both phases take W = A\_k J0 (apparent flows; Theory Guide sec:reactiveFilmColumn).}
 \tutreadme{The E = 1 column is the same bed on interface speciatedBulk; (physical film on the free CO2aq), a hand run in scratch on the corrected liquid-film coefficient of that interface (kmol/(m2 s), fixed 2026-12-15); it is not a shipped case.}
 \tutreadme{Per cell: E 11.52 to 12.20, Ha 11.59 to 12.24 (pseudo-first order, E close to Ha), Da\_b at least 1.19e4, bulk pH 13.48 to 13.53. Element closure of every cell: bulk speciation 6.0e-15 (C, Na), H 1.9e-12; apparent flows of the cell 1.7e-16; max 1.5e-10. Cost: 360 film solves (2 cold), bed solves on M/2 and M 3.4 s wall.}
-\tutreadme{$\ast$ The hydroxide reacts with CO2 inside the film and multiplies the liquid-side transfer about twelvefold; the liquid film still controls, so the recovery is far below the gas-film limit. $\ast$ Not a validation. Not yet held to Tontiwachwuthikul, Meisen and Lim (1992) or to Pohorecki and Moniuk (1988) Table 5: slice E2 does that, with the kinetics record. The b of HCO3- is not in Pohorecki's Table 6 and is stated 0 in the case (an assumption). Billet-Schultes constants are in-sample. $\ast$ Isothermal: no heat of absorption or reaction.}
+\tutreadme{$\ast$ The hydroxide reacts with CO2 inside the film and multiplies the liquid-side transfer about twelvefold; the liquid film still controls (95.3 \% of the resistance to transfer, liquidResistanceShare\_CO2), so the recovery is far below the gas-film limit. $\ast$ Inside the film. reports/unitOperations/scrubber/filmProfile.csv gives the concentrations across the film at the top, the middle and the bottom of the bed. In the middle cell the film is 7.7 micrometers thick; the dissolved CO2 falls from 0.218 to 0.007 mol/m3 in its first 29 \%, and carbonate carries the carbon the rest of the way. At least 99.997 \% of the CO2 reacts before it reaches the bulk. $\ast$ No absorption factor and no equivalent HETP: m G/L is 1e-9 here, so one equilibrium stage would take all the CO2. The bed is short because the CO2 crosses slowly, not because the liquid is near equilibrium with the gas. $\ast$ Not a validation. Not yet held to Tontiwachwuthikul, Meisen and Lim (1992) or to Pohorecki and Moniuk (1988) Table 5: slice E2 does that, with the kinetics record. The b of HCO3- is not in Pohorecki's Table 6 and is stated 0 in the case (an assumption). Billet-Schultes constants are in-sample. $\ast$ Isothermal: no heat of absorption or reaction.}
 \tutreadme{Refusal beside it: packedAbsorber95\_refusal\_reactive\_film\_slow\_regime (Ha < 3 and Da\_b < 10).}
 \begin{tutgolden}
 \goldrow{stream}{gasIn}{F}{0.00277777777778}
@@ -586,7 +586,7 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \goldrow{kpi}{scrubber}{F\_gasOut}{0.00276533253995}
 \goldrow{kpi}{scrubber}{F\_liquidOut}{0.0280205007934}
 \goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{5.08683282151}
-\goldmore{55}
+\goldmore{58}
 \end{tutgolden}
 
 \clearpage
@@ -981,11 +981,56 @@ THE CATALYST MASS (150 kg) IS ILLUSTRATIVE: no real column's loading. The bed's 
 \goldrow{stream}{liquidOut}{T}{321.726664402}
 \goldrow{kpi}{hydrolyser}{F\_gasOut}{0.0113323497042}
 \goldrow{kpi}{hydrolyser}{F\_liquidOut}{0.0332509836291}
-\goldrow{kpi}{hydrolyser}{H\_OG\_aceticAcid\_m}{0.543029713143}
-\goldrow{kpi}{hydrolyser}{H\_OG\_methanol\_m}{0.441967985513}
-\goldrow{kpi}{hydrolyser}{H\_OG\_methylAcetate\_m}{2.44355708856}
+\goldrow{kpi}{hydrolyser}{H\_OG\_aceticAcid\_m}{0.543318310499}
+\goldrow{kpi}{hydrolyser}{H\_OG\_methanol\_m}{0.443583247135}
+\goldrow{kpi}{hydrolyser}{H\_OG\_methylAcetate\_m}{2.0611279124}
 \goldrow{kpi}{hydrolyser}{L\_in}{0.0333333333333}
-\goldmore{78}
+\goldmore{83}
+\end{tutgolden}
+
+\clearpage
+\tutentry{packedAbsorber08\_liquid\_reaction}{tutorials/steady/absorption/packedAbsorber08\_liquid\_reaction}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (absorber) at (0.0,-0.0) {\textbf{absorber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(absorber.west)+(-1.05,-0.17)$) -- ($(absorber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(absorber.west)+(-1.05,0.17)$) -- ($(absorber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(absorber.east)+(0,-0.17)$) -- ($(absorber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(absorber.east)+(0,0.17)$) -- ($(absorber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Packed bed whose liquid reacts: methyl acetate from N2 absorbed into water and hydrolysed by an ILLUSTRATIVE first-order law, in the liquid film and in the bulk (Ha 1), adiabatic (C677 S1)}
+\begin{tutnarrative}
+a packed bed whose LIQUID reacts (C677 S1): the bed, the gas and the water of packedAbsorber07\_catalytic, without the resin. The methyl acetate that dissolves is hydrolysed by a first-order law in the liquid itself,
+
+methylAcetate + water $\to$ methanol + aceticAcid, r = kx x\_MeOAc,
+
+and the same law acts in the liquid film and in the bulk.
+
+THE CONSTANT IS ILLUSTRATIVE. 600 kmol/(m3 s) is 10.9 1/s on the ester's concentration: no measurement gives it, and the ester in plain water reacts many orders of magnitude slower. It is chosen so that Ha = sqrt(k' D)/k\_L is about one, where neither the film nor the bulk can be left out. Theory Guide sec:packedAbsorberLiquidReaction.
+
+\end{tutnarrative}
+\tutreadme{The bed, the gas and the water of packedAbsorber07\_catalytic without the resin: 1 kmol/h methyl acetate, 36 kmol/h N2 and 3.5 kmol/h water at 323.15 K, 1.3 bar, against 120 kmol/h of clean water in 4 m of 50 mm Pall rings, 0.6 m wide, adiabatic. The dissolved ester reacts in the liquid, methylAcetate + water $\to$ methanol + aceticAcid, r = kx x with kx = 600 kmol/(m3 s). Real methyl acetate in plain water is slower by many orders of magnitude; kx is chosen so that the film and the bulk both count.}
+\tutreadme{- k' = kx/c\_L = 600/54.8 = 10.9 1/s, so Ha = sqrt(k' D)/k\_L is 0.99 to 1.00: all 40 cells are in the intermediate regime. - Methyl acetate recovered from the gas: 82.5 \%. Without the reaction the same bed recovers 15.2 \%. - It reacts 36.9 \% in the film (8.426e-5 kmol/s) and 63.1 \% in the bulk (1.4384e-4). Together 2.2809e-4 kmol/s, which is what was absorbed (2.2903e-4) less what leaves dissolved (9.4e-7). - By hand: a film whose bulk is empty keeps 1 - 1/cosh(Ha) = 35 \% of what enters it. The run is a little above, because the bulk is not quite empty and what it holds feeds the film's reaction too. - The film is at most 3.9 \% of the liquid, yet it does 37 \% of the work: the ester is most concentrated there. - The liquid peaks at 327.7 K inside the bed, 4.5 K above both inlets, on the heat of solution and of reaction.}
+\tutreadme{One law, declared once with locus liquid;, is resolved as two places joined by a flux. The film is solved in closed form (a = Ha coth Ha, b = Ha/sinh Ha); the bulk is the holdup less the film. The columns N0\_, Ndelta\_, filmConsumed\_ and bulkConsumed\_methylAcetate of profile.csv give both in every cell (Theory Guide sec:packedAbsorberLiquidReaction).}
+\tutreadme{The run says that the liquid would lose its ester up to 9.5 times over while it crosses one cell (theta). The cell means are right, and so is the bed (halving the cells moves the outlet by 1.5e-3 of what is transferred), but the x of the liquid between two cells alternates about its slow profile: read the means, or declare more segments.}
+\tutreadme{Not a validation: the constant is invented, so no number here says anything about methyl acetate.}
+\begin{tutgolden}
+\goldrow{stream}{gasIn}{F}{0.01125}
+\goldrow{stream}{gasIn}{T}{323.15}
+\goldrow{stream}{gasOut}{F}{0.0112267973494}
+\goldrow{stream}{gasOut}{T}{325.099179208}
+\goldrow{stream}{liquidIn}{F}{0.0333333333333}
+\goldrow{stream}{liquidIn}{T}{323.15}
+\goldrow{stream}{liquidOut}{F}{0.0333565359839}
+\goldrow{stream}{liquidOut}{T}{322.812870911}
+\goldrow{kpi}{absorber}{F\_gasOut}{0.0112267973494}
+\goldrow{kpi}{absorber}{F\_liquidOut}{0.0333565359839}
+\goldrow{kpi}{absorber}{H\_OG\_methanol\_m}{0.411074931819}
+\goldrow{kpi}{absorber}{H\_OG\_methylAcetate\_m}{2.24510001927}
+\goldrow{kpi}{absorber}{Ha\_max}{0.998082120236}
+\goldrow{kpi}{absorber}{Ha\_min}{0.992387064202}
+\goldmore{92}
 \end{tutgolden}
 
 \clearpage
@@ -1111,7 +1156,7 @@ THE CATALYST MASS (150 kg) IS ILLUSTRATIVE: no real column's loading. The bed's 
 
 \end{tutnarrative}
 \tutreadme{The catalytic bed of packedAbsorber07\_catalytic with locus ( bulk catalyst ); instead of locus catalyst;.}
-\tutreadme{The run exits 2 and prints "a reaction record has ONE locus (bulk, catalyst or film); a reaction acting in two places is two records, each with its own law, never an excess-over-bulk form." No number is produced.}
+\tutreadme{The run exits 2 and prints "a reaction record has ONE locus: liquid (a homogeneous law, resolved as film and bulk), bulk (the same with an inert film) or catalyst (a solid); a reaction acting in the liquid and on a solid is two records, each with its own law, never an excess-over-bulk form." No number is produced.}
 \tutreadme{A reaction acts where its law says (the bulk liquid, a solid in the bed, or the film). One record, one place, one law: a reaction that acts in two places is written as two records. A list of loci would hide a second bookkeeping inside one row (Theory Guide sec:packedAbsorberReaction).}
 
 \clearpage

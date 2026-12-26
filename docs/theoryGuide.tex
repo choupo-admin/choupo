@@ -42847,7 +42847,7 @@ to 12.24 and $E$ from 11.52 to 12.20, the quotient 0.994 to 0.997.  The recoveri
 are 0.936 (water at 30~bar, \code{packedAbsorber03}), 0.448 (caustic in 3~m) and
 0.677 (ammonia in a stage absorber).  On one packing, carbon dioxide in water has
 $H_\mathrm{OG}=0.9429$~m with $N_\mathrm{OG}=8.485$ (8.000~m) and ammonia in
-water $0.3760$~m with 10.64 (4.000~m): a ratio of the two heights of 2.508,
+water $0.3774$~m with 10.60 (4.000~m): a ratio of the two heights of 2.498,
 which is not read as a film share.  All are rows of the table named above.
 
 \paragraph{Validity and source.}  The splitter is a witness of the chain, not a
@@ -42857,8 +42857,10 @@ assumptions of the case.  The hydraulics rate sieve trays with one pass; the
 beds of the device comparison are at total reflux and are not the splitter's
 separation; the choice of device by service and of absorber by solvent is not
 tabulated, because no page of a handbook was read for it
-(request S0 of the design note); the absorption factor, the equivalent height
-and the film share wait for engine request R9.
+(request S0 of the design note).  The absorption factor, the equivalent height
+of a stage and the liquid film's share of the resistance are those of
+Sec.~\ref{sec:packedAbsorberStages}: 1.162, 1.016~m and 0.884 for carbon dioxide,
+3.755, 0.681~m and 0.175 for ammonia.
 
 \subsection{Why a nested Newton (compressor / turbine)}
 
@@ -52978,6 +52980,53 @@ in-sample for their own data.  \emph{No measured packed-absorber anchor is in ye
 case \code{packedAbsorber01\_CO2\_N2\_water\_isothermal} pins what the engine prints, not what a rig
 measured.  Gate \code{check\_packed\_section}.
 
+\paragraph{How many theoretical stages the bed is, and which film resists.}\label{sec:packedAbsorberStages}
+A bed solved in space has no stages, but three numbers place it beside a staged column, and the unit gives them per
+transferring solute: the absorption factor \code{absorptionFactor\_<s>}, the height equivalent to a theoretical stage
+\code{HETP\_equivalent\_<s>\_m} and the liquid film's share of the resistance to transfer,
+\code{liquidResistanceShare\_<s>}.  They are arithmetic on the converged bed; no row of the solver reads them.  Per
+cell $k$, with $\bar G_k$, $\bar L_k$ the means of the total flows at the two faces,
+\begin{align}
+\lambda_k &= \frac{m_k\bar G_k}{\bar L_k}, \qquad
+\Delta N_k = \frac{y_{k+1}-y_k}{\bar y_k-m_k\bar x_k}, \qquad
+f_k = \frac{\lambda_k H_{L,k}}{H_{G,k}+\lambda_k H_{L,k}}, \label{eq:packedAbsorberStagesCell}\\
+\Delta N^{\mathrm{th}}_k &= \Delta N_k\,\frac{\lambda_k-1}{\ln\lambda_k}, \label{eq:packedAbsorberStagesCount}
+\end{align}
+where $H_{G,k} = \bar G_k\,\Delta z\,(y^I_k-\bar y_k)/W_k$ is the height of the gas film as it acted, drift or high flux
+included, and $H_{L,k} = \bar L_k/(a_e A_T k_x)$ that of the liquid film, enhancement included.  For the bed,
+\begin{equation}
+A = \frac{\sum\Delta N_k}{\sum\Delta N_k\,\lambda_k}, \qquad
+\mathrm{HETP} = \frac{Z}{\sum\Delta N^{\mathrm{th}}_k}, \qquad
+f_L = \frac{\sum\Delta N_k f_k}{\sum\Delta N_k}. \label{eq:packedAbsorberStagesBed}
+\end{equation}
+$H_{OG}$, HETP and $f_L$ at one $\lambda$ are Eqs.~\eqref{eq:packop-hog}--\eqref{eq:packop-share}, computed by one function
+(\file{src/unitOperations/distillation/TransferUnits.H}) for this unit, the \code{rateBased} segment, the packing laws
+and \code{packingCorrelation}.  \emph{Why the count is a sum over cells.}  With $\lambda$ constant,
+Eq.~\eqref{eq:packedAbsorberStagesCount} is the closed form and the bed is Kremser's cascade: $\lambda = 0.5$ and
+$H_{OG} = 0.5$~m in a bed of 1~m give $N^{\mathrm{th}} = 2\times0.5/\ln2 = 1.4427$ stages, HETP $= 0.6931$~m and, by both routes, a recovered
+fraction of 0.7746.  With $\lambda$ varying there is no single $\lambda$ to put in the closed form, and the sum asks for none;
+$A$ is then a mean, printed with the values at the two ends.  It is not a stage-to-stage construction: stepping equilibrium
+stages between the operating and equilibrium lines of the same profile counts 8.04 against 7.88 on
+\code{packedAbsorber01} ($\lambda$ from 0.826 to 0.908) and 6.02 against 5.87 on \code{packedAbsorber02} (0.242 to 0.344), 2 to
+3\,\% more.
+
+\emph{Which mole fractions.}  $y$ and $\bar G$ are on the gas's own total, so they are those of the profile and of the stream
+table.  In an adiabatic bed that total includes the solvent evaporated inside it, at every face.  The transfer
+units are the same sum: $N_{OG} = \sum\Delta N_k$ and $H_{OG} = Z/N_{OG}$, so that a reader with the profile recounts them.  It matters
+where the gas exchanges solvent with the liquid.  On \code{packedAbsorber02} the gas carries up to 1.1\,\% more moles low in the bed
+(3.45~m down) than it brought in, and a $y$ taken without them would count 10.640 units where there are 10.598; on
+\code{packedAbsorber07} it would count 1.637 for the methyl acetate where there are 1.941.
+
+\emph{What is not given, and why.}  With a speciated liquid (\code{interface speciatedBulk;} or \code{reactiveFilm;}) $m$ is the secant
+$p^*/(Px)$ of a liquid that turns the solute into other species, not the slope of an equilibrium line, and neither $A$
+nor the HETP is given: on \code{packedAbsorber05} $\lambda$ is $1.2\times10^{-9}$ to $1.4\times10^{-9}$, one equilibrium stage
+would take all the CO$_2$, and the bed that takes 44.8\,\% of it has an $H_{OG}$ and no HETP.  With a reaction source
+in the bed the HETP is not given (a cascade has no term for it), and neither is when the driving force changes sign along the
+bed.  The run says which.  The share $f_L$ is given in all of them: 88.4\,\% for CO$_2$ in water, 17.5\,\% for ammonia in
+water, and 95.3\,\% for CO$_2$ in caustic soda, where the reaction made the liquid film twelve times faster and it is still
+the resistance.  It is a share of \emph{resistance}; the \code{filmShare} of Sec.~\ref{sec:packedAbsorberReaction} is a share of
+the liquid's volume.  Columns \code{lambda\_<s>} and \code{liquidResistanceShare\_<s>} of the profile carry the cells' values.
+
 \subsubsection{The packed absorber with its energy solved (\code{energy adiabatic;})}\label{sec:packedAbsorberEnergy}
 By default the bed is isothermal and the heat that would hold it so is reported as a duty.
 \code{energy adiabatic;} instead solves the bed's energy in space.  Per cell $k$ three temperatures are
@@ -53129,6 +53178,43 @@ $10^{-12}$; the unit refuses by name above either.  Isothermal; one volatile; no
 11.59--12.24 (pseudo-first order: $E\approx Ha$); $Da_b\ge1.19\times10^{4}$; bulk pH 13.48--13.53; closures: speciation
 $6.0\times10^{-15}$, H $1.9\times10^{-12}$, apparent flows $1.7\times10^{-16}$; 360 film solves; 4.2~s the run.
 Refusal case \code{packedAbsorber95\_refusal\_reactive\_film\_slow\_regime} (1e-4 mol/kg NaOH: $Ha=0.155$, $Da_b=2.11$).
+
+\paragraph{The concentrations inside the film.}\label{sec:reactiveFilmProfile}
+The report \code{profiles} writes, beside \file{profile.csv}, the film itself: \file{filmProfile.csv}, for the cells at the
+top, the middle and the bottom of the bed (column \code{z\_m}), one row per film node.  Columns: the depth $s$ and $s/\delta$, the
+concentration $c_i$ of every species, the local rate $r$ of the kinetic step, the pH, the ionic strength, the dimensionless potential
+$\varphi=F\psi/RT$, and $p^*$, the CO$_2$ pressure in equilibrium with the liquid at that depth.  It is the film solve that gave the
+cell its $J_0$, not a second one.  Its first row, $s=0$, is the interface: $p^*(0)=y^I P$; its last, $s=\delta$, is the
+bulk: $p^*$, pH and $I$ are those of the same cell in \file{profile.csv}.  In the middle cell of \code{packedAbsorber05}
+($\delta = 7.68$~\textmu m, $Ha = 11.9$):
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$s/\delta$ & CO$_2$(aq) & CO$_3^{2-}$ & OH$^-$ & $r$ & $p^*_{\mathrm{CO_2}}$\\
+ & mol/m$^3$ & mol/m$^3$ & mol/m$^3$ & mol/(m$^3$\,s) & Pa\\
+\midrule
+0 & 0.2185 & 20.23 & 451.7 & 1007 & 725\\
+0.043 & 0.1305 & 20.19 & 451.8 & 602 & 433\\
+0.119 & 0.0529 & 19.96 & 452.0 & 244 & 176\\
+0.288 & 0.0071 & 19.22 & 452.9 & 32.7 & 23.5\\
+0.664 & $8.3\times10^{-5}$ & 17.38 & 455.0 & 0.384 & 0.27\\
+1 & $1.1\times10^{-10}$ & 15.71 & 457.0 & 0 & $3.7\times10^{-7}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The dissolved CO$_2$ falls by a factor $e$ about every $\delta/Ha$, and 97\,\% of it is gone at $s/\delta=0.29$; the carbon crosses the
+rest of the film as carbonate.  At least 99.997\,\% of the CO$_2$ that enters reacts before the bulk (\code{filmReactedShare\_min}, the
+integral of $r$ over $J_0$).  Two readings of the table give the flux back.  Fick's law on the uncharged CO$_2$(aq), where the flux through a
+face is $J_0$ less what has reacted above it,
+\begin{equation}
+-D\,\frac{c_{p+1}-c_p}{s_{p+1}-s_p} = J_0-\sum_{q\le p} V_q\,r_q, \label{eq:reactiveFilmFick}
+\end{equation}
+with $V_q$ the slab of node $q$, holds at every face of every cell to $2\times10^{-12}$ of $J_0$
+(\code{filmProfile\_fluxGap\_max}; the unit refuses above $10^{-6}$).  And the carbon of \emph{all} the species,
+$-\sum_i D_i(\mathrm{d}c_i/\mathrm{d}s+z_ic_i\,\mathrm{d}\varphi/\mathrm{d}s)$ over CO$_2$(aq), HCO$_3^-$ and CO$_3^{2-}$, is $J_0$ at every depth, to
+$3\times10^{-5}$ with plain differences: a steady film stores no carbon.  The diffusivities are printed in the run.  Gate
+\code{check\_packed\_section}, arm~11.
+
 \emph{Held to a measured column (slice E2, comparison rows, not anchors).}  Tontiwachwuthikul, Meisen and Lim
 (Chem.\ Eng.\ Sci.\ 47 (1992) 381, Table~1) absorbed CO$_2$ from N$_2$ into NaOH in a 0.1~m column of 12.7~mm ceramic
 Berl saddles, twelve runs (T1--T12), with the liquid temperature and NaOH profiles measured along the bed.  Each run is a
@@ -53321,8 +53407,10 @@ There is no extent unknown: $\xi_k$ is a function of the cell's own state.  The 
 film, $V_{L,b,k}=h_L A_T\,\mathrm{d}z-a_e A_T\,\mathrm{d}z\,\delta_L$ with $\delta_L=D/k_L$; it is refused where it is not positive.
 The film share $a_e\,\mathrm{d}z\,\delta_L/(h_L\,\mathrm{d}z)$ is printed in every case; a catalyst law does not read it.
 
-\emph{One locus, one law.}  A reaction record has ONE \code{locus} (\code{bulk}, \code{catalyst} or \code{film});
-a list is refused, because a reaction acting in two places is two records.  It carries a rate (\code{kinetics}) or a
+\emph{One site, one law.}  A reaction record has ONE \code{locus}, the place its law acts: \code{liquid}, a
+homogeneous law, resolved as the liquid film and the bulk liquid joined by the fluxes at the film's two faces
+(Sec.~\ref{sec:packedAbsorberLiquidReaction}); \code{bulk}, the same liquid with the film taken as inert, exact as
+$\mathrm{Ha}\to0$; or \code{catalyst}, a solid.  A list is refused, because a reaction acting in the liquid and on a solid is two records.  It carries a rate (\code{kinetics}) or a
 $K_a$ (\code{equilibrium}), never both (cases \code{packedAbsorber96\_refusal\_two\_loci} and
 \code{packedAbsorber97\_refusal\_ka\_and\_rate}).
 
@@ -53365,6 +53453,93 @@ $+9\,\%$ (methanol).  The engine carries each declared $D$ to $T$ by Stokes--Ein
 \emph{Validity and limits.}  Plug flow in both phases, ideal liquid for the rate, dilute liquid, catalyst inside the
 packing without changing its hydraulics. 
 \emph{Not a validation}: the loading is invented and the law's own scatter is 14.6\,\%.
+
+\subsubsection{A reaction in the liquid, film and bulk (\code{locus liquid;})}\label{sec:packedAbsorberLiquidReaction}
+
+A gas that dissolves and reacts starts to disappear in the liquid film, before it reaches the bulk.  How much of it
+does so is set by the Hatta number $\mathrm{Ha}=\sqrt{k'D_A}/k_L$.  Below 0.3 the film is nearly inert and the
+reaction belongs to the bulk; above 3 almost nothing reaches the bulk; between them both count.
+\code{reaction \{ locus liquid; \}} takes one homogeneous law and applies it to both.
+
+\emph{The first-order constant.}  $k'=|\nu_A|\,r/c_A$ is read from the case's law at $x_A=10^{-6}$, with the rest of
+the cell's liquid and its temperature as they are, $c_A=c_Lx_A$ and $c_L=\rho_L/M_L$.  It is not read at the cell's
+own $x_A$, where an exhausted bulk makes it $0/0$.
+
+\emph{The cell.}  With $a_k=\mathrm{Ha}\coth\mathrm{Ha}$ and $b_k=\mathrm{Ha}/\sinh\mathrm{Ha}$
+(Sec.~\ref{sec:linear-reactive-film}), $A_k=a_eA_T\,\mathrm dz$, the box means $\bar x$ and $\bar y$, $m$ the
+equilibrium ratio at the interface temperature and $W$ positive from liquid to gas,
+\[
+  W_k = A_kK_y'\Bigl(\frac{b_k}{a_k}\,m\,\bar x_k-\bar y_k\Bigr),\qquad
+  \frac1{K_y'}=\frac1{k_y'}+\frac{m}{a_kk_x},\qquad
+  x_{I,k}=\frac{b_kk_x\bar x_k+k_y'\bar y_k}{a_kk_x+m\,k_y'} ,
+\]
+\[
+  X_k=\Bigl(1-\frac{b_k}{a_k}\Bigr)(-W_k)+A_kk_x\,\frac{a_k^2-b_k^2}{a_k}\,\bar x_k=A_k(N_0-N_\delta)
+     =A_kk_x(a_k-b_k)(x_{I,k}+\bar x_k),
+\]
+\[
+  L_{k}-L_{k-1}+W_{k}-\nu\Bigl(\frac{X_k}{|\nu_A|}+r(\bar x_k,\bar T_{L,k})\,V_{L,b,k}\Bigr)=0 .
+\]
+$k_y'$ carries the gas film's drift.  $X_k$ is what the film consumes: the flux $N_0=-W_k/A_k$ that enters it at the
+interface less the flux $N_\delta$ that leaves it into the bulk.  $N_\delta$ is negative where the bulk feeds the film.
+Everything is linear in the cell's own $W$ and $\bar x$, so no unknown is added, and $a=b=1$ gives back the physical cell bit for bit.  The bulk volume
+is the holdup less the film \emph{of the reactant}, $\delta=D_A/k_{L,A}$, so film and bulk add up to the holdup and
+no liquid is counted twice.  Every other solute crosses an inert film.  \code{liquidResistanceShare} of the reactant is
+the one of the film as it acted, $a_kk_x$.
+
+\emph{Where the products and the heat go.}  The products of the film's reaction, and its heat, are released into the
+bulk liquid of the cell, not at the interface.  For a volatile product ($m>1$) at $\mathrm{Ha}>3$ that understates what
+it strips; the run says so.
+
+\emph{A cell that would lose its reactant more than once.}  The box mean is half of what enters a cell and half of
+what leaves.  With
+\[
+  \theta_k=\frac{k'V_{L,b,k}\,c_L+A_kk_x(a_k^2-b_k^2)/a_k}{L_k},\qquad a_k^2-b_k^2=\mathrm{Ha}^2 ,
+\]
+the liquid leaving a cell deviates from its slow profile by $(2-\theta)/(2+\theta)$ times the deviation of the
+liquid entering it.  Above $\theta=2$ that factor is negative: the liquid flow at the faces alternates about the
+profile, while the cell means, which the rates and the fluxes read, do not.  A liquid that enters clean stays
+positive, so the bed is solved and the cells are announced.  A liquid that \emph{brings} the reactant would leave the
+first cell negative: where $\theta_1$ plus what the gas strips, $(b/a)^2A_1K_y'm/L_1$, exceeds 1.8 the unit
+refuses and prints the \code{segments} it needs.  Such a bed is solved by bringing the reaction in by steps, from none
+to its own value, when the direct Newton fails.
+
+\emph{Scope, each refused by name.}  One dissolved reactant beside the solvent: a co-reactant in solution needs a
+tracked species that does not transfer, which the bed does not carry.  A law first order in that reactant and
+independent of the products (checked on the law itself, at $x_A=0$, $10^{-6}$ and $2\times10^{-6}$, and with each
+product and all of them at 0.01): the closed form is exact for no other.  \code{energy adiabatic;} and the default gas
+film.  Under \code{locus bulk;} the run prints Ha for a law of this kind and announces, above 0.3, that the film is
+not inert.
+
+\emph{Evidence.}  Eight beds with a closed solution (two linear equations in $x$ and $y$; $Z=1$~m, $g=20$, $l=60$,
+$k_y=2$, $k_x=3$~mol/(m$^2$\,s), $m=1.5$, $a_e=40$~m$^{-1}$, $y_Z=0.003$, $x_0=2\times10^{-4}$, film 5\,\% of the
+liquid), each on four meshes; the box scheme converges to them at order 2.00 and its extrapolation agrees to $10^{-8}$
+(\code{check\_packed\_section}, arm 12):
+\begin{center}
+\begin{tabular}{llrrr}
+\hline
+Ha & reacts in & recovered & film / absorbed & bulk / absorbed\\
+\hline
+0   & nowhere       & 0.697140 & 0        & 0\\
+0.3 & film and bulk & 0.799916 & 0.083043 & 0.776222\\
+0.3 & bulk only     & 0.789434 & 0        & 0.834687\\
+2   & film and bulk & 0.932169 & 0.745962 & 0.463740\\
+2   & bulk only     & 0.861628 & 0        & 1.217142\\
+2   & film only     & 0.919635 & 1.095329 & 0\\
+10  & film and bulk, $x_0=0$ & 0.973652 & 0.999910 & 0.000090\\
+10  & film only     & 0.973651 & 1.205398 & 0\\
+\hline
+\end{tabular}
+\end{center}
+The shares add up to more than one where the liquid brings reactant with it.
+
+\emph{Case} \code{packedAbsorber08\_liquid\_reaction}: the bed of \code{packedAbsorber07\_catalytic} without the
+resin, with a rate constant that is \emph{illustrative} ($k'=10.9$~s$^{-1}$, chosen for $\mathrm{Ha}=1$; methyl acetate
+in plain water is slower by many orders of magnitude).  It recovers 82.5\,\% of the ester (15.2\,\% without the
+reaction); 36.9\,\% of what reacts does so in the film, which is at most 3.9\,\% of the liquid, and film plus bulk is
+what was absorbed less what leaves dissolved, to round-off.  A film whose bulk is empty keeps
+$1-1/\cosh\mathrm{Ha}=35\,\%$ of what enters it.  With \code{locus bulk;} the same bed would recover 75.4\,\%.
+\emph{Not a validation}: it shows the method, on an invented constant.
 
 
 \subsubsection{The packing as a record (\code{record}, \code{installed}, \code{borrowed})}\label{sec:packing-record}

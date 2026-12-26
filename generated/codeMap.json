@@ -300,6 +300,9 @@
   "BedHydraulics": [
    "src/unitOperations/reactor/PFR.H"
   ],
+  "BedStages": [
+   "src/unitOperations/distillation/TransferUnits.H"
+  ],
   "BedWallHeatTransfer": [
    "src/unitOperations/reactor/wallHeatTransfer/BedWallHeatTransfer.H"
   ],
@@ -1446,6 +1449,9 @@
   ],
   "Heater": [
    "src/unitOperations/heatTransfer/Heater.H"
+  ],
+  "Heights": [
+   "src/unitOperations/distillation/TransferUnits.H"
   ],
   "HeldOutStatistic": [
    "src/propertyOps/EvidencePartition.H"
@@ -10589,7 +10595,8 @@
    "src/unitOperations/distillation/PackingGPDC.H",
    "src/unitOperations/distillation/PackingOnda.H",
    "src/unitOperations/distillation/PackingRBF.H",
-   "src/unitOperations/distillation/PackingRecord.H"
+   "src/unitOperations/distillation/PackingRecord.H",
+   "src/unitOperations/distillation/TransferUnits.H"
   ],
   "src/propertyOps/PetroleumCuts.cpp": [
    "src/core/CacheGuard.H",
@@ -19591,13 +19598,15 @@
   "src/unitOperations/distillation/PackingBS.cpp": [
    "src/core/Types.H",
    "src/unitOperations/distillation/PackingBS.H",
-   "src/unitOperations/distillation/PackingRBF.H"
+   "src/unitOperations/distillation/PackingRBF.H",
+   "src/unitOperations/distillation/TransferUnits.H"
   ],
   "src/unitOperations/distillation/PackingDelft.cpp": [
    "src/core/Constants.H",
    "src/core/Types.H",
    "src/unitOperations/distillation/PackingDelft.H",
-   "src/unitOperations/distillation/PackingRBF.H"
+   "src/unitOperations/distillation/PackingRBF.H",
+   "src/unitOperations/distillation/TransferUnits.H"
   ],
   "src/unitOperations/distillation/PackingGPDC.cpp": [
    "src/core/Types.H",
@@ -19611,7 +19620,8 @@
   "src/unitOperations/distillation/PackingRBF.cpp": [
    "src/core/Constants.H",
    "src/core/Types.H",
-   "src/unitOperations/distillation/PackingRBF.H"
+   "src/unitOperations/distillation/PackingRBF.H",
+   "src/unitOperations/distillation/TransferUnits.H"
   ],
   "src/unitOperations/distillation/PackingRecord.cpp": [
    "src/core/CacheGuard.H",
@@ -19698,6 +19708,7 @@
    "src/unitOperations/distillation/PackingRBF.H",
    "src/unitOperations/distillation/PackingRecord.H",
    "src/unitOperations/distillation/RateBasedSegment.H",
+   "src/unitOperations/distillation/TransferUnits.H",
    "src/unitOperations/distillation/TrayHydraulics.H"
   ],
   "src/unitOperations/distillation/ShortcutColumn.cpp": [
@@ -24028,6 +24039,7 @@
    "src/unitOperations/distillation/PackingRBF.H",
    "src/unitOperations/distillation/PackingRecord.H",
    "src/unitOperations/distillation/RateBasedSegment.H",
+   "src/unitOperations/distillation/TransferUnits.H",
    "src/unitOperations/distillation/TrayEfficiency.H",
    "src/unitOperations/distillation/TrayHydraulics.H",
    "src/unitOperations/flash/IncipientPhase.H",
@@ -24044,6 +24056,7 @@
    "src/unitOperations/separation/packed/FilmSpeciation.H",
    "src/unitOperations/separation/packed/HighFluxFilm.H",
    "src/unitOperations/separation/packed/InterfaceModel.H",
+   "src/unitOperations/separation/packed/LinearReactiveFilm.H",
    "src/unitOperations/separation/packed/PackedAbsorber.H",
    "src/unitOperations/separation/packed/PackedSection.H",
    "src/unitOperations/separation/packed/ReactiveFilmInterface.H"
@@ -43274,6 +43287,14 @@
    "src/unitOperations/UnitOperation.cpp",
    "src/unitOperations/distillation/ShortcutColumn.cpp"
   ],
+  "src/unitOperations/distillation/TransferUnits.H": [
+   "src/propertyOps/PackingCorrelation.cpp",
+   "src/unitOperations/distillation/PackingBS.cpp",
+   "src/unitOperations/distillation/PackingDelft.cpp",
+   "src/unitOperations/distillation/PackingRBF.cpp",
+   "src/unitOperations/distillation/RateBasedSegment.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp"
+  ],
   "src/unitOperations/distillation/TrayEfficiency.H": [
    "src/unitOperations/analytic/ColumnAnalytic.cpp",
    "src/unitOperations/distillation/ColumnCommon.cpp",
@@ -44416,7 +44437,8 @@
   "src/unitOperations/separation/packed/LinearReactiveFilm.H": [
    "src/propertyOps/ReactiveFilmBench.cpp",
    "src/unitOperations/separation/packed/ElectrolyteFilm.cpp",
-   "src/unitOperations/separation/packed/LinearReactiveFilm.cpp"
+   "src/unitOperations/separation/packed/LinearReactiveFilm.cpp",
+   "src/unitOperations/separation/packed/PackedAbsorber.cpp"
   ],
   "src/unitOperations/separation/packed/PackedAbsorber.H": [
    "src/unitOperations/UnitOperation.cpp",

@@ -42,7 +42,7 @@ import { BedSlicesFigure, DiameterFigure } from "./StagesToHardwareFigures.js";
 import { STAGES_QUIZ } from "./stagesToHardwareQuiz.js";
 import {
   CASE_NAMES, LOOP_WITNESS, SPLITTER_WITNESS, caseText, deviceRows, diameterMargin, efficiencySpread, fastReaction, golden,
-  loopFacts, packedPair, R9_SLOTS, purityChange, splitterCopy, splitterRun, type CopyKind, type LoopFacts, type SplitterRun,
+  loopFacts, packedPair, purityChange, splitterCopy, splitterRun, type CopyKind, type LoopFacts, type SplitterRun,
 } from "./stagesToHardwareFacts.js";
 import { ABSORBER_ROWS, COLUMN_TYPE_ROWS, type HeuristicRow } from "./stagesToHardwareHeuristics.js";
 
@@ -330,15 +330,6 @@ function AbsorberCard(): JSX.Element {
   );
 }
 
-function SlotRows(ids: readonly string[]): JSX.Element[] {
-  return R9_SLOTS.filter((x) => ids.includes(x.id)).map((x) => (
-    <Table.Tr key={x.id} data-number-of="slot" data-slot={x.id}>
-      <Table.Td>{x.label}</Table.Td><Table.Td style={{ textAlign: "right" }}>not computed yet</Table.Td>
-      <Table.Td></Table.Td><Table.Td>—</Table.Td>
-    </Table.Tr>
-  ));
-}
-
 function CatalogueCard(): JSX.Element {
   const rows = packedPair();
   return (
@@ -356,7 +347,8 @@ function CatalogueCard(): JSX.Element {
           {rows.map((r) => <Row key={r.solute + "l"} what={`${r.label}: liquid-to-gas molar ratio`} value={g4(r.lOverV)} unit="" by="golden" />)}
           <Row what="caustic absorber: enhancement factor, smallest" value={g4(golden("reactive", "E_min"))} unit="" by="golden" />
           <Row what="caustic absorber: enhancement factor, largest" value={g4(golden("reactive", "E_max"))} unit="" by="golden" />
-          {SlotRows(["lambda", "hetp"])}
+          {rows.map((r) => <Row key={r.solute + "a"} what={`${r.label}: absorption factor (liquid flow over slope times gas flow)`} value={g4(r.absorptionFactor)} unit="" by="golden" />)}
+          {rows.map((r) => <Row key={r.solute + "e"} what={`${r.label}: height equivalent to a theoretical stage`} value={g4(r.hetp)} unit="m" by="golden" />)}
         </Table.Tbody></Table>
       </Box>
     </Box>
@@ -375,7 +367,7 @@ function FilmCard(): JSX.Element {
           {rows.map((r) => <Row key={r.solute} what={`${r.label}: height of a transfer unit`} value={g4(r.hog)} unit="m" by="golden" />)}
           <Row what="ratio of the two heights" value={g4(rows.length === 2 ? rows[0]!.hog / rows[1]!.hog : null)} unit="" by="page" />
           {rows.map((r) => <Row key={r.solute + "r"} what={`${r.label}: recovery`} value={g4(r.recovery)} unit="" by="golden" />)}
-          {SlotRows(["liquid-share"])}
+          {rows.map((r) => <Row key={r.solute + "s"} what={`${r.label}: share of the resistance in the liquid film`} value={g4(r.liquidShare)} unit="" by="golden" />)}
         </Table.Tbody></Table>
       </Box>
     </Box>
@@ -441,7 +433,7 @@ function Problems(): JSX.Element {
       solution: <>{rows.map((r, i) => <span key={r.id}>{i > 0 ? "; " : ""}{r.label}: {g4(r.dPperStage_mbar)} mbar per stage over {g4(r.stages)} stages</span>)} ({rows.map((r) => r.of).join("; ")}).  The largest is {rows.reduce((a, b) => (b.dPperStage_mbar > a.dPperStage_mbar ? b : a)).label} and the smallest {rows.reduce((a, b) => (b.dPperStage_mbar < a.dPperStage_mbar ? b : a)).label}.  The three runs are at total reflux with different mixtures at different pressures, so the order is that of the three runs.</> },
     { id: "p3",
       statement: "For the carbon dioxide and ammonia beds of the same packing, multiply the height of a transfer unit by the number of transfer units and compare with the bed height; then say what the ratio of the two heights does and does not show.",
-      solution: <>Carbon dioxide: {g4(co2.hog)} m times {g4(co2.nog)} gives {g4(co2.hog * co2.nog)} m against a bed of {g4(co2.height)} m; ammonia: {g4(nh3.hog)} m times {g4(nh3.nog)} gives {g4(nh3.hog * nh3.nog)} m against {g4(nh3.height)} m (from the bed heights). The ratio of the two heights is {g4(co2.hog / nh3.hog)}. It is the footprint of the controlling film, and it is not the liquid share of the resistance, which is not computed here: the liquid-to-gas ratios are {g4(co2.lOverV)} and {g4(nh3.lOverV)}, and the height of a transfer unit moves with the flows as well.</> },
+      solution: <>Carbon dioxide: {g4(co2.hog)} m times {g4(co2.nog)} gives {g4(co2.hog * co2.nog)} m against a bed of {g4(co2.height)} m; ammonia: {g4(nh3.hog)} m times {g4(nh3.nog)} gives {g4(nh3.hog * nh3.nog)} m against {g4(nh3.height)} m (from the bed heights). The ratio of the two heights is {g4(co2.hog / nh3.hog)}. It is not the liquid film's share of the resistance, which is {g4(co2.liquidShare)} for carbon dioxide and {g4(nh3.liquidShare)} for ammonia: the liquid-to-gas ratios are {g4(co2.lOverV)} and {g4(nh3.lOverV)}, and the height of a transfer unit moves with the flows as well.</> },
     { id: "p4",
       statement: "In the caustic absorber the smallest and largest Hatta number and the enhancement factor are computed at the same two places. Form the ratios and decide which regime the bed is in.",
       solution: <>The Hatta number runs from {g4(fr.haMin)} to {g4(fr.haMax)} and the enhancement factor from {g4(fr.eMin)} to {g4(fr.eMax)}; the quotients are {g4(fr.ratioMin)} and {g4(fr.ratioMax)}.  Near one, the enhancement is the film-limited value: the reaction is finished in the film and the device must buy interfacial area.</> },

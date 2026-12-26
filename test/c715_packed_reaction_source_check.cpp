@@ -28,14 +28,24 @@ Checks (each prints its number; exit 1 on any failure):
   4  elements per cell and at the boundary to round-off;
   5  the equilibrium limit: max_k |ln(Q_k/Ka)| -> 0 as k grows.
 
-Build against libchoupo and run FROM THE REPOSITORY ROOT:
-    g++ -std=c++17 -O1 -Wall -Wextra -Wpedantic -I src -I . test/c715_packed_reaction_source_check.cpp \
-        -L build/linux64Gcc -lchoupo -Wl,-rpath,build/linux64Gcc -o /tmp/prs
+C677 S1, the linear reactive film of one solute (rows S1:<name>, read by
+bin/curate/check_packed_section.py arm 12, which holds them to the closed solution):
+  6  the bed of test A with a first-order reaction in the film, the bulk or both, on four
+     meshes; in every cell the two face fluxes are those of the film solved on its own;
+  7  the row whose liquid inlet is consumed 24 times over in one cell: no answer, and it says so;
+  8  a = b = 1 is the section without the film arrays, bit for bit.
+
+Build and run (no library is needed; the gate does this):
+    P=src/unitOperations/separation/packed
+    g++ -std=c++17 -O1 -Wall -Wextra -Wpedantic -I src test/c715_packed_reaction_source_check.cpp \
+        $P/PackedSection.cpp $P/LinearReactiveFilm.cpp -o /tmp/prs
     /tmp/prs
 */
 
+#include "unitOperations/separation/packed/LinearReactiveFilm.H"
 #include "unitOperations/separation/packed/PackedSection.H"
 
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <cstring>
@@ -120,6 +130,102 @@ double extentOf(const packed::SectionResult& r, int M)
 
 bool same(const std::vector<double>& a, const std::vector<double>& b)
 { return a.size() == b.size() && (a.empty() || std::memcmp(a.data(), b.data(), a.size()*sizeof(double)) == 0); }
+
+//  ---- C677 S1: the linear reactive film of one solute, on the bed of the external note's test A
+//  (Z 1 m, g 20, l 60, ky 2, kx 3 mol/(m2 s), m 1.5, a_e 40 1/m), film share of the liquid 0.05.
+//  The thermal block at one temperature: both phases of one heat capacity, no latent heat, a dry
+//  gas and K_w = 0, so nothing but A moves.  Both inlets are the note's times 1e-6: the running
+//  totals the block carries then differ from the note's frozen ones by 3e-9, and the recovery and
+//  the two consumptions over what is absorbed do not depend on the scale.
+struct FilmRow { std::string name; double Ha; bool film, bulk; double x0; int M0; };
+packed::SectionInput filmInput(const FilmRow& r, int M)
+{
+    const double Z = 1.0, g = 20.0, l = 60.0, ky = 2.0, kx = 3.0, m = 1.5, ae = 40.0, phi = 0.05, sc = 1.0e-6;
+    packed::SectionInput in;
+    in.nCells = M; in.nSpecies = 1; in.thermal = true; in.dilute = false; in.tol = 1.0e-13; in.maxIter = 60;
+    const double yZ = 0.003*sc, x0 = r.x0*sc;
+    in.gasInlet = {g*yZ}; in.gasInert = g*(1.0 - yZ); in.gasSolventInlet = 0.0;
+    in.liquidInlet = {l*x0}; in.liquidSolventInlet = l*(1.0 - x0); in.liquidInert = 0.0;
+    in.gasInletT = in.liquidInletT = Tref;
+    const double A = ae*Z/M;
+    in.area.assign(M, A); in.ky.assign(M, ky); in.kx.assign(M, kx); in.m.assign(M, m);
+    in.areaSolvent.assign(M, A); in.kySolvent.assign(M, ky);
+    in.gamV.assign(M, 1.0); in.gamL.assign(M, 1.0);
+    in.hGas = in.hLiq = [](double T, const std::vector<double>&) { return cpL*(T - Tref); };
+    in.hBarGas = [](int, double T) { return cpL*(T - Tref); };
+    in.kValue = [m](int i, double, const std::vector<double>&) { return i == 0 ? m : 0.0; };
+    if (r.film)
+    {
+        const packed::FilmCoefficients c = packed::filmCoefficients(r.Ha);
+        in.filmSolute = 0;
+        in.filmA.assign(M, c.a); in.filmB.assign(M, c.b);
+        in.filmNu = {-1.0, 1.0};                      // A -> solvent: the moles are kept
+    }
+    if (r.bulk)
+    {
+        const double kb = r.Ha*r.Ha*kx*ae*(1.0/phi - 1.0)*Z/M;   // k' c_L times the cell's bulk volume
+        in.source = [kb](int, double, const std::vector<double>& xb, std::vector<double>& S)
+        { S[0] = -kb*xb[0]; S[1] = kb*xb[0]; };
+    }
+    return in;
+}
+void filmRows()
+{
+    const std::vector<FilmRow> rows = {
+        {"A", 0.0, true, false, 2.0e-4, 20}, {"S1-a", 0.3, true, true, 2.0e-4, 20}, {"S1-a0", 0.3, false, true, 2.0e-4, 20},
+        {"S1-c", 2.0, true, false, 2.0e-4, 20}, {"S1-b", 2.0, true, true, 2.0e-4, 80}, {"S1-b0", 2.0, false, true, 2.0e-4, 80},
+        {"S1-d'", 10.0, true, true, 0.0, 20}, {"S1-e", 10.0, true, false, 2.0e-4, 20}};
+    double worst = 0.0;
+    for (const auto& r : rows)
+        for (int M = r.M0; M <= 8*r.M0; M *= 2)
+        {
+            const packed::SectionInput in = filmInput(r, M);
+            const auto q = packed::solveSection(in);
+            double film = 0.0, bulk = 0.0, xMin = 1.0e300;
+            for (int k = 0; k < M; ++k)
+            {
+                if (!q.filmExtent.empty()) film += q.filmExtent[k];
+                if (!q.source.empty()) bulk -= q.source[2*k];
+                xMin = std::min(xMin, q.L[k]);
+                if (!r.film) continue;
+                //  the cell's two face fluxes against the film solved on its own (LinearReactiveFilm)
+                packed::LinearFilmInput fi;
+                fi.D_A = 1.0; fi.kL = in.kx[k]; fi.kG = in.ky[k]; fi.kprime = r.Ha*r.Ha*in.kx[k]*in.kx[k];
+                fi.mc = 1.5; fi.CGb = q.yBar[k]; fi.Cb = q.xBar[k];
+                const auto f = packed::linearReactiveFilm(fi);
+                const double N0 = -q.W[k]/in.area[k], Nd = N0 - q.filmExtent[k]/in.area[k];
+                worst = std::max({worst, std::fabs(N0/f.J0 - 1.0), std::fabs((Nd - f.Jdelta)/f.J0),
+                                  std::fabs((q.filmExtent[k]/in.area[k] - f.consumed)/f.J0)});
+            }
+            const double absorbed = in.gasInlet[0] - q.G[0];
+            std::printf("S1:%s M=%d converged=%d newton=%d recovery=%.15e filmShare=%.15e bulkShare=%.15e xOut=%.9e"
+                        " closure=%.2e Lmin=%.2e\n", r.name.c_str(), M, int(q.converged), q.iterations,
+                        absorbed/in.gasInlet[0], film/absorbed, bulk/absorbed, q.L[M - 1]/60.0*1.0e6,
+                        (absorbed + in.liquidInlet[0] - q.L[M - 1] - film - bulk)/absorbed, xMin);
+        }
+    std::printf("S1cell worst=%.3e\n", worst);
+    check(worst < 1.0e-7, "6  N_0, N_delta and N_0 - N_delta = k_L (a - b)(C_I + C_b) of every cell are those of the film alone");
+    //  a rich liquid inlet consumed many times over in the first cell: the box means drive the leaving
+    //  flow below zero and the Newton, which keeps flows positive, cannot reach the root (the unit refuses first)
+    {
+        const FilmRow r = {"S1-d", 10.0, true, true, 2.0e-4, 160};
+        const auto q = packed::solveSection(filmInput(r, 160));
+        const auto c = packed::filmCoefficients(10.0);
+        const double theta = (100.0*3.0*40.0*19.0 + 40.0*3.0*100.0/c.a)/160.0/60.0;
+        std::printf("S1stiff theta=%.4f converged=%d %s\n", theta, int(q.converged), q.message.c_str());
+        check(!q.converged && theta > 1.8, "7  S1-d (theta 23.9 at M 160): the kernel says it has no answer");
+    }
+    //  a = b = 1 is the inert film, bit for bit, with a source beside it
+    {
+        packed::SectionInput a = input(Setup()), b = a;
+        b.filmSolute = 0; b.filmA.assign(b.nCells, 1.0); b.filmB.assign(b.nCells, 1.0); b.filmNu = {-1.0, 1.0, -1.0};
+        const auto p = packed::solveSection(a), q = packed::solveSection(b);
+        const bool bit = p.converged && q.converged && same(p.G, q.G) && same(p.L, q.L) && same(p.W, q.W) && same(p.GW, q.GW)
+            && same(p.LW, q.LW) && same(p.TG, q.TG) && same(p.TL, q.TL) && same(p.TI, q.TI) && same(p.xI, q.xI) && same(p.source, q.source);
+        std::printf("S1bit same=%d\n", int(bit));
+        check(bit, "8  Ha = 0 (a = b = 1): bit-identical to the section without the film arrays");
+    }
+}
 }
 
 int main()
@@ -261,6 +367,7 @@ int main()
         }
         check(falls && last < 1.0e-2, "5  ln(Q/Ka) -> 0 per cell as the rate constant grows");
     }
+    filmRows();
     std::printf("%s: %d failure(s)\n", failures ? "FAIL" : "PASS", failures);
     return failures ? 1 : 0;
 }

@@ -93,6 +93,23 @@ Description
     No unknown is added and no energy term: the rows price on the elements
     datum (h of formation), which already holds the heat of reaction.  An
     empty `source` is the physical section, byte for byte.
+
+    THE LINEAR REACTIVE FILM OF ONE SOLUTE (C677 S1), thermal block only.  For the
+    solute A = `filmSolute` the liquid film is not inert: A is consumed inside it
+    by r = k' c_A, solved in closed form (LinearReactiveFilm.H) with
+    a = Ha coth Ha, b = Ha/sinh Ha per cell (`filmA`, `filmB`).  Its rows become
+
+        W - A_k Ky' ((b/a) m xbar - ybar)        = 0,   1/Ky' = 1/(ky drift) + m/(a kx)
+        L_k,q - L_k-1,q + W_k,q - S_k,q - nu_q X_k = 0,   nu = `filmNu`, nu_A = -1
+        X_k = (1 - b/a)(-W) + A_k kx ((a^2 - b^2)/a) xbar  =  A_k (N_0 - N_delta)
+
+    X_k is what the film consumes: the flux N_0 = -W/A_k that enters it at the
+    interface less the flux N_delta that leaves it into the bulk (negative when the
+    bulk feeds the film).  X_k is linear in the cell's own W and xbar: no unknown
+    and no derivative code is added.  `source` then holds the bulk's share alone.
+    The products are released into the bulk liquid and their heat with them (the
+    elements datum again).  Empty arrays are the inert film, byte for byte, and so
+    is a = b = 1 (Ha = 0).
 \*---------------------------------------------------------------------------*/
 
 #ifndef Choupo_PackedSection_H
@@ -152,6 +169,11 @@ struct SectionInput
     // box-mean liquid temperature and composition xbar [solutes, solvent, inert].
     std::function<void(int k, double TL, const std::vector<double>& xbar,
                        std::vector<double>& S)> source;
+
+    // ---- the linear reactive film of ONE solute (C677 S1); thermal block only -----
+    int filmSolute = -1;               // the solute s it acts on; -1 = none
+    std::vector<double> filmA, filmB;  // [k] a = Ha coth Ha, b = Ha/sinh Ha
+    std::vector<double> filmNu;        // [q] q = 0..n_s: moles of q made per mole of A consumed
 };
 
 struct SectionResult
@@ -173,6 +195,8 @@ struct SectionResult
     std::vector<double> xIfull;        // [k*(n_s+2) + i] the interface liquid of Hbar^L
     std::vector<double> hBarLiq;       // [k*(n_s+2) + i] Hbar_i^L there
     std::vector<double> source;        // [k*(n_s+1) + q] S of the answer, kmol/s (empty: none)
+    std::vector<double> filmExtent;    // [k] X: kmol/s of the film solute consumed in the film (empty: none)
+    bool continued = false;            // the reaction was brought in by steps (the direct solve failed)
     std::vector<double> newtonHistory; // scaled residual inf-norm before each step
     std::vector<double> phiMass;       // [k] N_t / ky_solvent (high flux only)
     std::vector<double> phiHeat;       // [k] sum W Cp / Gam_V (Ackermann; high flux only)

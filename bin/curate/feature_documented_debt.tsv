@@ -19,6 +19,5 @@ ODEIntegrator	EulerSI	guide+catalogue
 PhaseChangeHTC	NusseltFilm	guide
 PhaseChangeHTC	ZuberCHF	guide+catalogue
 Report	energyStreams	catalogue
-Report	profiles	catalogue
 Signal	prbs	catalogue
 SizeDistribution	tabular	guide+catalogue

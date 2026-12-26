@@ -27,6 +27,7 @@ License
 \*---------------------------------------------------------------------------*/
 
 #include "PackingDelft.H"
+#include "TransferUnits.H"
 
 #include "core/Constants.H"
 
@@ -127,9 +128,9 @@ PackingRBF::Result PackingDelft::evaluate(const Geometry& g, const PackingRBF::S
     r.kL = 2.0 * std::sqrt(s.DL * uLe / (constant::pi * 0.9 * dhG));
     r.HG = s.UGs / (r.kG * r.ae);
     r.HL = s.ULs / (r.kL * r.ae);
-    r.HOG = r.HG + s.lambda * r.HL;
-    r.HETP = (std::abs(s.lambda - 1.0) < 1.0e-9) ? r.HOG
-           : r.HOG * std::log(s.lambda) / (s.lambda - 1.0);
+    const transferUnits::Heights tu = transferUnits::heights(r.HG, r.HL, s.lambda);
+    r.HOG = tu.HOG;
+    r.HETP = tu.HETP;
     r.Ft = dhG;                        // carried for the report
     return r;
 }

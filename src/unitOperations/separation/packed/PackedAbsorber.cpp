@@ -34,9 +34,11 @@ Class
 #include "InterfaceModel.H"
 #include "ReactiveFilmInterface.H"
 #include "HighFluxFilm.H"
+#include "LinearReactiveFilm.H"
 #include "thermo/ElementComposition.H"
 #include "unitOperations/separation/KremserAcceptance.H"
 #include "unitOperations/distillation/PackingRecord.H"
+#include "unitOperations/distillation/TransferUnits.H"
 #include "unitOperations/distillation/PackingBS.H"
 #include "unitOperations/distillation/PackingGPDC.H"
 #include "unitOperations/distillation/PackingDelft.H"
@@ -72,6 +74,9 @@ namespace {
 
 constexpr scalar kLiquidDiluteLimit = 0.10;   // Geankoplis 5ed p. 997
 constexpr scalar kGasTransferLimit  = 0.50;   // the Ackermann regime (design 2.6)
+constexpr scalar kRefFraction       = 1.0e-6; // mole fraction of the reactant at which k' is read (C677 S1)
+constexpr scalar kThetaInlet        = 1.8;    // below 2, where the box mean drives a cell's leaving liquid negative
+constexpr scalar kHaInert           = 0.3;    // above it the film is not inert: 1 - 1/cosh(0.3) = 4 % of what enters
 
 struct Bed
 {
@@ -90,6 +95,9 @@ struct Bed
     // the reaction (R1b): S[k*(ns+1) + q] produced in cell k (q = solutes, solvent), kmol/s;
     // the extent per cell, the bulk liquid volume and its film share (locus bulk)
     std::vector<scalar> S, xi, vBulk, filmShare;
+    // the homogeneous liquid (C677 S1), per cell: k' 1/s, Ha, a, b, the times theta the cell's liquid
+    // would lose its reactant while it crosses the cell; the moles the film consumes, kmol/s
+    std::vector<scalar> kPrime, Ha, filmA, filmB, theta, filmExtent;
     int passes = 0;
     bool capHit = false;                 // the outer iteration ran to its cap without meeting its test
     scalar outerResidual = 0.0;          // last pass: max|W - W_prev| / sum|W|
@@ -184,8 +192,9 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
         throw std::runtime_error(who + "the package resolves reactive equilibrium, which the"
             " molecular interface does not read; declare `interface speciatedBulk;` or"
             " `interface reactiveFilm;`, or a `reaction { locus ..; }` record in the unit.");
-    //  THE REACTION IN THE BED (C715 R1b, design 7b): one record, one locus, its source in the
-    //  liquid row of every cell (bulk: per bulk liquid volume; catalyst: per catalyst mass).
+    //  THE REACTION IN THE BED (C715 R1b, design 7b): one record, one site, its source in the
+    //  liquid row of every cell (bulk: per bulk liquid volume; catalyst: per catalyst mass; liquid:
+    //  the bulk's source and the closed-form film of the same law, C677 S1).
     const bool hasRx = !spec && oper->found("reaction");
     columnInternal::ColumnReaction rx;
     if (hasRx) rx = columnInternal::readPackedReaction(oper, thermo, who.substr(0, who.size() - 2));
@@ -359,7 +368,29 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
             throw std::runtime_error(who + "`locus film;` acts inside the liquid film, which the"
                 " molecular interface does not resolve (its source in the bulk row is 0); the"
                 " electrolyte reactive film is `interface reactiveFilm;`, with its chemistry from the"
-                " package.  A film-locus record here would change nothing and is refused.");
+                " package.  A film-locus record here would change nothing and is refused.  A homogeneous"
+                " reaction of a dissolved gas is `locus liquid;`: its film in closed form, and its bulk.");
+        if (rx.locus == columnInternal::ReactionLocus::liquid)
+        {
+            //  THE SCOPE OF `locus liquid;` (C677 S1): one dissolved reactant beside the solvent
+            if (highFluxFilm)
+                throw std::runtime_error(who + "`locus liquid;` joins its film to the default gas film (`gasFilm"
+                    " drift;`); `gasFilm highFlux;` solves the interface by other rows, which do not carry the"
+                    " reacting film yet.");
+            std::string reactants;
+            int nReact = 0;
+            for (std::size_t i = 0; i < n; ++i)
+                if (rx.nu[i] < 0.0 && i != iSolv)
+                { ++nReact; reactants += (reactants.empty() ? "" : ", ") + thermo.comp(i).name(); }
+            if (nReact > 1)
+                throw std::runtime_error(who + "`locus liquid;` carries ONE dissolved reactant beside the solvent;"
+                    " this record consumes " + reactants + ".  A co-reactant dissolved in the liquid needs a"
+                    " tracked species that does not transfer, with its own supply across the film, which the bed"
+                    " does not carry yet.");
+            if (nReact == 0)
+                throw std::runtime_error(who + "`locus liquid;` consumes a dissolved solute that crosses the film;"
+                    " this record consumes none (only the solvent, or nothing).");
+        }
         for (std::size_t i = 0; i < n; ++i)
         {
             if (rx.nu[i] == 0.0) continue;
@@ -389,6 +420,69 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
     }
 
     const scalar T0 = 0.5 * (T_gas + T_liq);
+
+    //  THE FIRST-ORDER CONSTANT OF THE DISSOLVED REACTANT (C677 S1).  k' = |nu_A| r / c_A, read at the
+    //  small mole fraction kRefFraction of A with the rest of the liquid as it is: at the cell's own x_A
+    //  the quotient is 0/0 wherever the bulk is exhausted, which is every fast case.  `locus liquid;`
+    //  REFUSES a law that is not first order in A alone (the closed-form film is exact for no other);
+    //  `locus bulk;` needs k' only to say whether its inert film is one, and says why when it has none.
+    const bool rxLiquid = hasRx && rx.locus == columnInternal::ReactionLocus::liquid;
+    const bool rxVolume = hasRx && (rxLiquid || rx.locus == columnInternal::ReactionLocus::bulk);
+    int sA = -1;                                     // the reactant's place among the solutes
+    std::string noHa;                                // why `locus bulk;` gives no Ha (empty: it does)
+    const sVector unitGamma(n, 1.0);
+    auto rateAt = [&](const sVector& x, scalar T) { return columnReaction::rate(rx, thermo, x, T, P_gas, unitGamma); };
+    auto rateAtRef = [&](sVector x, scalar T) { x[sol[sA]] = kRefFraction; return rateAt(x, T); };
+    if (rxVolume)
+    {
+        int nReact = 0;
+        for (int s = 0; s < ns; ++s) if (rx.nu[sol[s]] < 0.0) { sA = s; ++nReact; }
+        std::ostringstream why;
+        if (nReact != 1) why << "it has " << nReact << " dissolved reactants";
+        else
+        {
+            const std::string A = thermo.comp(sol[sA]).name();
+            sVector x(n, 0.0); x[iSolv] = 1.0 - kRefFraction;
+            const scalar r1 = rateAtRef(x, T_liq);
+            sVector x2 = x; x2[sol[sA]] = 2.0 * kRefFraction;
+            const scalar r2 = rateAt(x2, T_liq), r0 = rateAt(x, T_liq);
+            //  the products at 0.01 each, one at a time and together (a reverse leg may need them all)
+            scalar worstP = 0.0; std::string whichP;
+            sVector xAll = x;
+            auto probe = [&](const sVector& xp, const std::string& name)
+            {
+                const scalar d = std::fabs(rateAtRef(xp, T_liq) / r1 - 1.0);
+                if (d > worstP) { worstP = d; whichP = name; }
+            };
+            if (!(r1 >= 0.0) || !std::isfinite(r1))
+                why << "its rate at x_" << A << " = " << kRefFraction << " in the solvent is " << r1 << ", not a consumption";
+            else if (r1 > 0.0)
+            {
+                for (std::size_t i = 0; i < n; ++i)
+                {
+                    if (!(rx.nu[i] > 0.0) || i == iSolv) continue;
+                    sVector xp = x; xp[i] = xAll[i] = 0.01;
+                    probe(xp, thermo.comp(i).name());
+                }
+                probe(xAll, "the products together");
+                if (std::fabs(r0) > 1.0e-12 * r1)
+                    why << "its rate does not vanish without " << A << " (r = " << std::scientific << std::setprecision(3) << r0
+                        << " against " << r1 << " kmol/(m3 s) at x_" << A << " = 1e-6)";
+                else if (std::fabs(r2 / r1 - 2.0) > 1.0e-9)
+                    why << "it has order " << std::setprecision(4) << std::log2(r2 / r1) << " in " << A
+                        << " (r doubles x_" << A << " into " << r2 / r1 << " times the rate)";
+                else if (worstP > 1.0e-9)
+                    why << "its rate changes by " << std::setprecision(3) << 100.0 * worstP << " % with " << whichP
+                        << " at a mole fraction of 0.01 (a reversible or inhibited law), and a product is not uniform across the film";
+            }
+        }
+        noHa = why.str();
+        if (rxLiquid && !noHa.empty())
+            throw std::runtime_error(who + "`locus liquid;` solves the film in closed form, which is exact for a rate"
+                " first order in the dissolved reactant and in nothing else that varies across the film; this law is"
+                " not: " + noHa + ".  A film solved numerically for a general law is not in the unit.");
+        if (!noHa.empty()) sA = -1;
+    }
 
     std::vector<scalar> MW(n);
     for (std::size_t i = 0; i < n; ++i) MW[i] = thermo.comp(i).MW();
@@ -501,6 +595,8 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
         std::vector<scalar> lastW;
         std::vector<scalar> TGm(M, T_gas), TLm(M, T_liq);   // cell-mean temperatures (adiabatic)
         if (hasRx) { bed.vBulk.assign(M, 0.0); bed.filmShare.assign(M, 0.0); }
+        if (sA >= 0)
+            for (auto* v : {&bed.kPrime, &bed.Ha, &bed.filmA, &bed.filmB, &bed.theta}) v->assign(M, 0.0);
         const int maxPass = 40;
         cellState.assign(M, packed::SpeciatedFilmState());
         if (reactive) { rcell.assign(M, packed::ReactiveCell()); rArea.assign(N, 0.0); }
@@ -538,6 +634,7 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                         hfF[q] = f;
                     }
                 }
+            scalar Ltop = 0.0;
             for (int k = 0; k < M; ++k)
             {
                 const scalar Pm = 0.5 * (bed.P[k] + bed.P[k + 1]);
@@ -550,7 +647,7 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                     gbar[sol[s]] = 0.5 * (gin + bed.G[k * ns + s]);
                     lbar[sol[s]] = 0.5 * (lin + bed.L[k * ns + s]);
                 }
-                scalar Gt = 0.0, Lt = 0.0;
+                scalar Gt = 0.0, Lt = 0.0;                   // (the first cell's Lt is kept: Ltop)
                 for (std::size_t i = 0; i < n; ++i) { Gt += gbar[i]; Lt += lbar[i]; }
                 sVector yv(n), xl(n);
                 for (std::size_t i = 0; i < n; ++i) { yv[i] = gbar[i] / Gt; xl[i] = lbar[i] / Lt; }
@@ -580,6 +677,7 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                 scalar ae0 = 0, hL0 = 0, dP0 = 0, ff0 = 0;
                 scalar kG0 = 0, kL0 = 0, DG0 = 0, DL0 = 0;   // the key solute's films (heat analogy)
                 scalar deltaL = 0.0;                         // the liquid film thickness D/k_L, the widest solute's
+                scalar deltaA = 0.0, kLA = 0.0;              // the dissolved reactant's own film (C677 S1)
                 for (int s = 0; s < ns; ++s)
                 {
                     const std::size_t i = sol[s];
@@ -674,6 +772,7 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                             " hydraulics.");
                     const std::size_t idx = static_cast<std::size_t>(k) * ns + s;
                     deltaL = std::max(deltaL, st.DL / r.kL);
+                    if (s == sA) { deltaA = st.DL / r.kL; kLA = r.kL; }
                     bed.ae[idx] = r.ae; bed.kG[idx] = r.kG; bed.kL[idx] = r.kL;
                     bed.ky[idx] = cG * r.kG; bed.kx[idx] = cL * r.kL; bed.m[idx] = K[i];
                     if (reactive)
@@ -767,11 +866,13 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                 }
                 if (hasRx)
                 {
-                    //  THE BULK LIQUID (design 7b.3): the holdup less the film, h_L A_T dz - a_e A_T dz D/k_L
+                    //  THE BULK LIQUID (design 7b.3): the holdup less the film, h_L A_T dz - a_e A_T dz D/k_L.
+                    //  Under `locus liquid;` D/k_L is the reactant's own, so film and bulk are the liquid it reacts in.
+                    if (rxLiquid) deltaL = deltaA;
                     const scalar vCell = hL0 * A_T * dz, vFilm = ae0 * A_T * dz * deltaL;
                     bed.vBulk[k] = vCell - vFilm;
                     bed.filmShare[k] = (vCell > 0.0) ? vFilm / vCell : 1.0;
-                    if (rx.locus == columnInternal::ReactionLocus::bulk && !(bed.vBulk[k] > 0.0))
+                    if (rxVolume && !(bed.vBulk[k] > 0.0))
                     {
                         std::ostringstream o;
                         o << who << "the bulk liquid of cell " << k + 1 << " of " << M << " is not positive: holdup "
@@ -779,10 +880,45 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                           << bed.filmShare[k] << ").  The film holds the whole liquid: a bulk reaction has no bulk.";
                         throw std::runtime_error(o.str());
                     }
+                    if (sA >= 0)
+                    {
+                        const std::size_t qA = static_cast<std::size_t>(k) * ns + sA;
+                        const scalar kp = -rx.nu[sol[sA]] * rateAtRef(xl, Tlk) / (cL * kRefFraction);
+                        bed.kPrime[k] = kp;
+                        bed.Ha[k] = std::sqrt(kp * deltaA / kLA);          // sqrt(k' D)/k_L, D = delta k_L
+                        const packed::FilmCoefficients fc = packed::filmCoefficients(rxLiquid ? bed.Ha[k] : 0.0);
+                        bed.filmA[k] = fc.a; bed.filmB[k] = fc.b;
+                        //  the times the liquid crossing the cell would lose the reactant it carries
+                        if (k == 0) Ltop = Lt;
+                        bed.theta[k] = (kp * cL * bed.vBulk[k]
+                                        + in.area[qA] * bed.kx[qA] * (fc.a * fc.a - fc.b * fc.b) / fc.a) / Lt;
+                    }
                 }
                 newdP[k] = dP0;
                 bed.flood[k] = ff0; bed.hold[k] = hL0;
                 maxFlood = std::max(maxFlood, ff0);
+            }
+            //  A RICH LIQUID INLET LOST WITHIN ONE CELL.  The box mean is half the entering and half the
+            //  leaving liquid, so a loss above 2 xbar L asks for a negative leaving flow, which no step of the
+            //  Newton takes; a liquid that enters without the reactant has none to lose and stays positive.
+            //  The loss is the reaction's theta and what the gas strips, A Ky' m (b/a)^2/L (LinearReactiveFilm).
+            scalar lost0 = 0.0;
+            if (sA >= 0 && lIn[sA] > 0.0)
+            {
+                const scalar ba = bed.filmB[0] / bed.filmA[0], mA = bed.m[sA];
+                const scalar Kye = 1.0 / (1.0 / bed.ky[sA] + mA / (bed.filmA[0] * bed.kx[sA]));
+                lost0 = bed.theta[0] + in.area[sA] * Kye * mA * ba * ba / Ltop;
+            }
+            if (lost0 > kThetaInlet)
+            {
+                const int need = 2 * static_cast<int>(std::ceil(1.02 * M * lost0 / kThetaInlet));
+                std::ostringstream o;
+                o << who << "the " << thermo.comp(sol[sA]).name() << " that enters with the liquid would be lost "
+                  << std::fixed << std::setprecision(2) << lost0 << " times over in the first cell of " << M
+                  << " (reaction theta " << bed.theta[0] << ", the rest stripped; k' " << std::scientific << std::setprecision(3) << bed.kPrime[0] << " 1/s): the cell's mean, half of what enters"
+                     " and half of what leaves, holds below " << std::fixed << std::setprecision(1) << kThetaInlet
+                  << ".  Declare `segments " << need << ";` (the bed is solved on half of them too), or feed a liquid free of it.";
+                throw std::runtime_error(o.str());
             }
             // gas-side drift factor, frozen per pass, from the last pass's interface
             if (highFluxFilm)
@@ -845,11 +981,17 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                     {
                         const sVector xp = pkgOf(xb, liqShape);
                         const scalar r = columnReaction::rate(rx, thermo, xp, T, P_gas, ones);
-                        const scalar xi = r * ((rx.locus == columnInternal::ReactionLocus::bulk)
-                                               ? bed.vBulk[k] : rx.bedCatalystMass / M);
+                        const scalar xi = r * (rxVolume ? bed.vBulk[k] : rx.bedCatalystMass / M);
                         for (int q = 0; q < ns; ++q) Sk[q] = rx.nu[sol[q]] * xi;
                         Sk[ns] = rx.nu[iSolv] * xi;
                     };
+                    if (rxLiquid)
+                    {
+                        in.filmSolute = sA; in.filmA = bed.filmA; in.filmB = bed.filmB;
+                        in.filmNu.assign(ns + 1, 0.0);
+                        for (int q = 0; q < ns; ++q) in.filmNu[q] = -rx.nu[sol[q]] / rx.nu[sol[sA]];
+                        in.filmNu[ns] = -rx.nu[iSolv] / rx.nu[sol[sA]];
+                    }
                 }
             }
             if (highFluxFilm && !adiabatic) bed.filmFactor = hfF;
@@ -876,6 +1018,7 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                 bed.hBarL = sr.hBarLiq;
                 bed.phiMass = sr.phiMass; bed.phiHeat = sr.phiHeat;
                 bed.S = sr.source;
+                bed.filmExtent = sr.filmExtent;
                 bed.soluteHeat.assign(static_cast<std::size_t>(M) * ns, 0.0);
                 for (int k = 0; k < M; ++k)
                     for (int s = 0; s < ns; ++s)
@@ -960,6 +1103,7 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
     std::size_t iRef = 0;
     scalar xiTot = 0.0;
     std::vector<scalar> xiCell;
+    scalar filmTot = 0.0, bulkTot = 0.0;             // of the dissolved reactant, kmol/s (locus liquid)
     if (hasRx)
     {
         for (std::size_t i = 0; i < n; ++i) if (std::fabs(rx.nu[i]) > std::fabs(rx.nu[iRef])) iRef = i;
@@ -969,6 +1113,12 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
         for (int k = 0; k < M; ++k)
         {
             xiCell[k] = bed.S.empty() ? 0.0 : bed.S[static_cast<std::size_t>(k) * (ns + 1) + qRef] / rx.nu[iRef];
+            if (rxLiquid)
+            {
+                bulkTot -= rx.nu[sol[sA]] * xiCell[k];
+                filmTot += bed.filmExtent[k];
+                xiCell[k] += bed.filmExtent[k] / -rx.nu[sol[sA]];
+            }
             xiTot += xiCell[k];
         }
     }
@@ -1014,6 +1164,39 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
     lo.phasePinned = true;
     produced_.push_back(go); produced_.push_back(lo);
 
+    // ---- STAGES AND THE LIQUID FILM'S SHARE (C755 R9) -----------------------
+    //  Per cell and solute, on the state the kernel closed: lambda = m G/L on the box-mean totals;
+    //  the film heights H_G = G dz (yI - ybar)/W (the gas film as it acted, drift or high flux
+    //  included) and H_L = L dz/(A kx); dN = (y_below - y_above)/(ybar - m xbar).  The mole
+    //  fractions are on the gas's OWN total, the solvent it evaporated included, so they are the
+    //  profile's and the stream table's.  TransferUnits.H holds the arithmetic.
+    std::vector<transferUnits::BedStages> stages(ns);
+    std::vector<int> gasFilmAgainst(ns, 0);     // cells where W crosses the gas film against yI - ybar
+    std::vector<scalar> lamCell(static_cast<std::size_t>(M) * ns, 0.0), shareCell(lamCell);
+    {
+        std::vector<scalar> Gf(M + 1, V_in), Lf(M + 1, L_in);     // face totals (frozen under `limit dilute`)
+        if (!dilute)
+            for (int k = 0; k < M; ++k) { Gf[k] = total(gasFlows(k)); Lf[k + 1] = total(liqFlows(k)); }
+        for (int k = 0; k < M; ++k)
+            for (int s = 0; s < ns; ++s)
+            {
+                const std::size_t q = static_cast<std::size_t>(k) * ns + s;
+                const scalar Gk = 0.5 * (Gf[k] + Gf[k + 1]), Lk = 0.5 * (Lf[k] + Lf[k + 1]);
+                const scalar yBelow = ((k + 1 < M) ? bed.G[q + ns] : gIn[s]) / Gf[k + 1];
+                const scalar yAbove = bed.G[q] / Gf[k];
+                const scalar drive = bed.yBar[q] - bed.m[q] * bed.xBar[q];
+                const scalar lam = bed.m[q] * Gk / Lk;
+                lamCell[q] = lam;
+                if (!(std::fabs(drive) > 0.0) || !(std::fabs(bed.W[q]) > 0.0)) continue;
+                const scalar HG = Gk * dz * (bed.yI[q] - bed.yBar[q]) / bed.W[q];
+                const scalar HL = Lk / (bed.ae[q] * A_T * bed.kx[q]
+                                        * ((rxLiquid && s == sA) ? bed.filmA[k] : 1.0));   // the reacting film's a kx
+                if (HG < 0.0) { ++gasFilmAgainst[s]; continue; }
+                stages[s].add(HG, HL, lam, (yBelow - yAbove) / drive);
+                shareCell[q] = transferUnits::heights(HG, HL, lam).liquidShare;
+            }
+    }
+
     // ---- profile (faces: gas leaving cell k up, liquid leaving cell k down) -
     UnitProfile prof;
     prof.xAxis = "z_m";
@@ -1047,6 +1230,11 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
             prof.columns["ae_" + nm] = ae;
             prof.columns["ky_" + nm] = ky;    prof.columns["kx_" + nm] = kx;
             prof.columns["m_" + nm] = m;
+            std::vector<scalar> lam(M), share(M);
+            for (int k = 0; k < M; ++k)
+            { lam[k] = lamCell[static_cast<std::size_t>(k) * ns + s]; share[k] = shareCell[static_cast<std::size_t>(k) * ns + s]; }
+            prof.columns["lambda_" + nm] = lam;
+            prof.columns["liquidResistanceShare_" + nm] = share;
         }
     }
     if (adiabatic)
@@ -1064,11 +1252,40 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
             prof.columns["reactionExtent_kmol_s"] = xiCell;
             prof.columns["bulkLiquid_m3"] = bed.vBulk;
             prof.columns["filmShare"] = bed.filmShare;
+            if (sA >= 0)
+            {
+                prof.columns["kPrime_1_s"] = bed.kPrime;
+                prof.columns["Ha"] = bed.Ha;
+                prof.columns["theta"] = bed.theta;
+            }
+            if (rxLiquid)
+            {
+                //  THE REACTING FILM (C677 S1): a, b, the flux into it at the interface, the flux out of it
+                //  into the bulk (negative: the bulk feeds the film), and where the reactant went
+                const std::string nm = thermo.comp(sol[sA]).name();
+                std::vector<scalar> n0(M), nd(M), xb(M);
+                for (int k = 0; k < M; ++k)
+                {
+                    const std::size_t q = static_cast<std::size_t>(k) * ns + sA;
+                    const scalar A = bed.ae[q] * A_T * dz;
+                    n0[k] = -bed.W[q] / A;
+                    nd[k] = n0[k] - bed.filmExtent[k] / A;
+                    xb[k] = -rx.nu[sol[sA]] * xiCell[k] - bed.filmExtent[k];
+                }
+                prof.columns["filmEnhancement_" + nm] = bed.filmA;
+                prof.columns["filmB_" + nm] = bed.filmB;
+                prof.columns["N0_" + nm + "_kmol_m2_s"] = n0;
+                prof.columns["Ndelta_" + nm + "_kmol_m2_s"] = nd;
+                prof.columns["filmConsumed_" + nm + "_kmol_s"] = bed.filmExtent;
+                prof.columns["bulkConsumed_" + nm + "_kmol_s"] = xb;
+            }
         }   // solutes only; the solvent's latent heat is in W_solvent
     }
     //  THE REACTIVE FILM, per cell (C715 E1b): the film's numbers, the bookkeeping W = -A J0 and
     //  the APPARENT element closure of every cell's flows (design 7.3.6).
     scalar rConsistency = 0.0, rCellClosure = 0.0;
+    std::vector<int> filmCells;                              // the cells whose film is published
+    scalar filmFluxGap = 0.0, filmReactedMin = 0.0;
     std::string rCellClosureElement;
     if (reactive)
     {
@@ -1130,6 +1347,68 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
         prof.columns["closureSpeciation_cell"] = cS;
         prof.columns["closureSpeciationH_cell"] = cHs;
         prof.columns["closureApparent_cell"] = cA;
+
+        //  THE FILM ITSELF (C677 S0b): the film solve that gave cell k its J0, node by node, for the
+        //  cell at the top, the middle and the bottom of the bed, as the side table filmProfile.csv.
+        //  Its first row (s = 0) is the interface and its last (s = delta) the bulk, so p*_s(0) = yI P
+        //  and p*_s(delta), pH, I are the numbers of that cell's row in profile.csv.
+        const std::string held = rfi->dissolvedSpecies();
+        UnitSideTable ft;
+        ft.name = "filmProfile";
+        ft.xAxis = "s_over_delta";
+        filmCells = { 0, M / 2, M - 1 };
+        for (int k : filmCells)
+        {
+            const auto& c = rcell[k];
+            const auto& f = c.film;
+            for (std::size_t p = 0; p < f.nodes.size(); ++p)
+            {
+                const auto& nd = f.nodes[p];
+                ft.columns["s_over_delta"].push_back(f.s[p] / f.delta);
+                ft.columns["s_m"].push_back(f.s[p]);
+                ft.columns["z_m"].push_back(zc[k]);
+                ft.columns["pH"].push_back(nd.pH);
+                ft.columns["I_mol_kg"].push_back(nd.I);
+                ft.columns["potential_F_RT"].push_back(f.x[p].back());
+                ft.columns["rate_" + held + "_mol_m3_s"].push_back(f.rate[p][0]);
+                scalar aHeld = 0.0;
+                for (const auto& sp : f.species)
+                {
+                    scalar mi = 0.0;
+                    for (const auto& r : nd.rows)
+                        if (r.name == sp) { mi = r.molality; if (sp == held) aHeld = r.activity; }
+                    ft.columns["c_" + sp + "_mol_m3"].push_back(mi * c.kgwPerM3);
+                }
+                ft.columns["pStar_" + nm + "_Pa"].push_back(c.pStarPerActivity * aHeld);
+            }
+        }
+        prof.sideTables.push_back(std::move(ft));
+
+        //  Every cell's film, checked on what the table shows: Fick's law on the profile of the
+        //  dissolved (uncharged) gas, -D dc/ds between two nodes, against J0 less what the rate
+        //  column consumed above that face.  And the part of J0 that reacts before the bulk.
+        std::vector<scalar> reacted(M, 0.0);
+        filmReactedMin = 1.0e300;
+        for (int k = 0; k < M; ++k)
+        {
+            const auto& c = rcell[k];
+            const auto& f = c.film;
+            const scalar D = c.D.at(held);
+            std::vector<scalar> ch(f.nodes.size(), 0.0);
+            for (std::size_t p = 0; p < f.nodes.size(); ++p)
+                for (const auto& r : f.nodes[p].rows) if (r.name == held) ch[p] = r.molality * c.kgwPerM3;
+            scalar left = f.J0;
+            for (std::size_t p = 0; p + 1 < f.nodes.size(); ++p)
+            {
+                const scalar V = 0.5 * (f.s[p + 1] - (p > 0 ? f.s[p - 1] : f.s[0]));   // the node's own slab
+                left -= V * f.rate[p][0];
+                const scalar fick = D * (ch[p] - ch[p + 1]) / (f.s[p + 1] - f.s[p]);
+                if (f.J0 != 0.0) filmFluxGap = std::max(filmFluxGap, std::fabs(fick - left) / std::fabs(f.J0));
+            }
+            if (f.J0 != 0.0) reacted[k] = f.consumed[0] / f.J0;
+            filmReactedMin = std::min(filmReactedMin, reacted[k]);
+        }
+        prof.columns["filmReactedShare_" + nm] = reacted;
     }
     if (spec && !reactive)
     {
@@ -1194,6 +1473,45 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
         for (int k = 0; k < M; ++k) { vb += bed.vBulk[k]; fsMax = std::max(fsMax, bed.filmShare[k]); }
         kpis_["bulkLiquid_m3"] = vb;
         kpis_["filmShare_max"] = fsMax;
+        if (sA >= 0)
+        {
+            //  the regime by cell count: slow (Ha < 0.3), intermediate, fast (Ha > 3)
+            scalar haMin = 1.0e300, haMax = 0.0, thMax = 0.0;
+            int slow = 0, fast = 0, over = 0;
+            for (int k = 0; k < M; ++k)
+            {
+                haMin = std::min(haMin, bed.Ha[k]); haMax = std::max(haMax, bed.Ha[k]); thMax = std::max(thMax, bed.theta[k]);
+                slow += (bed.Ha[k] < 0.3); fast += (bed.Ha[k] > 3.0); over += (bed.theta[k] > 2.0);
+            }
+            kpis_["Ha_min"] = haMin; kpis_["Ha_max"] = haMax; kpis_["theta_max"] = thMax;
+            kpis_["cells_Ha_below_0p3"] = slow; kpis_["cells_Ha_0p3_to_3"] = M - slow - fast; kpis_["cells_Ha_above_3"] = fast;
+            kpis_["cells_theta_above_2"] = over;
+        }
+        if (rxLiquid)
+        {
+            const std::string nm = thermo.comp(sol[sA]).name();
+            scalar vf = 0.0, held = 0.0, absorbed = 0.0;
+            int feeds = 0;
+            for (int k = 0; k < M; ++k)
+            {
+                const std::size_t q = static_cast<std::size_t>(k) * ns + sA;
+                held += bed.hold[k] * A_T * dz; vf += bed.filmShare[k] * bed.hold[k] * A_T * dz;
+                absorbed -= bed.W[q];
+                feeds += (bed.filmExtent[k] > -bed.W[q]);      // N_delta < 0
+            }
+            kpis_["filmLiquid_m3"] = vf;
+            kpis_["liquidVolume_filmPlusBulk_rel"] = std::fabs(vf + vb - held) / held;
+            kpis_["filmConsumed_" + nm + "_kmol_s"] = filmTot;
+            kpis_["bulkConsumed_" + nm + "_kmol_s"] = bulkTot;
+            kpis_["filmConsumedShare_" + nm] = (filmTot + bulkTot > 0.0) ? filmTot / (filmTot + bulkTot) : 0.0;
+            kpis_["cells_bulkFeedsFilm"] = feeds;
+            const scalar brought = absorbed + lIn[sA] - bed.L[static_cast<std::size_t>(M - 1) * ns + sA];
+            kpis_["reactantClosure_" + nm] = std::fabs(brought - filmTot - bulkTot)
+                                           / std::max(std::fabs(absorbed) + lIn[sA], 1.0e-300);
+            if (kpis_["reactantClosure_" + nm] > 1.0e-9)
+                throw std::runtime_error(who + "what the film and the bulk consume of " + nm + " is not what the bed took: relative gap "
+                    + std::to_string(kpis_["reactantClosure_" + nm]) + " (tolerance 1e-9).");
+        }
         std::vector<std::map<std::string, scalar>> atoms(n);
         for (std::size_t i = 0; i < n; ++i)
         {
@@ -1255,6 +1573,12 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
         kpis_["elementClosure_apparent_cellMax"] = rCellClosure;
         kpis_["W_vs_AJ0_max"] = rConsistency;
         kpis_["secantFloorCells"] = rClamped;
+        kpis_["filmReactedShare_min"] = filmReactedMin;
+        kpis_["filmProfile_fluxGap_max"] = filmFluxGap;
+        constexpr scalar kFilmFluxTol = 1.0e-6;              // of J0; the film's Newton leaves about 1e-10
+        if (filmFluxGap > kFilmFluxTol)
+            throw std::runtime_error(who + "the film's own profile does not carry its flux: max |-D dc/ds - (J0 - reacted above)|"
+                " / J0 = " + std::to_string(filmFluxGap) + " (tolerance 1e-6).");
         constexpr scalar kElementTol = 1.0e-8;
         if (cS > kElementTol || cH > kElementTol || rCellClosure > 1.0e-12)
             throw std::runtime_error(who + "the element closure of a cell fails: speciation " + cSel + " "
@@ -1305,6 +1629,8 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
         kpis_["speciations_perCellPerPass"] = 1.0;
         kpis_["wall_seconds_bedSolves"] = wallSeconds;
     }
+    std::vector<std::string> stageLines;     // one per solute, for the report
+    bool anyStages = false;
     for (int s = 0; s < ns; ++s)
     {
         const std::string nm = thermo.comp(sol[s]).name();
@@ -1315,23 +1641,74 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
         if (gIn[s] > 0.0) kpis_["recovery_" + nm] = (gIn[s] - bed.G[s]) / gIn[s];
         kpis_["y_out_" + nm] = y_out[sol[s]];
         kpis_["x_out_" + nm] = x_out[sol[s]];
-        // overall gas-phase transfer units N_OG = sum dy / (y - y*), H_OG = Z / N_OG
+        // overall gas-phase transfer units N_OG = sum dy / (y - y*), H_OG = Z / N_OG; y on the
+        // gas's own total at each face (gasFlows), the solvent evaporated in the bed included
         scalar nog = 0.0;
         for (int k = 0; k < M; ++k)
         {
             const std::size_t q = static_cast<std::size_t>(k) * ns + s;
-            const scalar gin = (k + 1 < M) ? bed.G[q + ns] : gIn[s];
-            scalar Gtin = gasInert, Gtout = gasInert;
-            for (int t = 0; t < ns; ++t)
-            {
-                Gtin += (k + 1 < M) ? bed.G[(k + 1) * ns + t] : gIn[t];
-                Gtout += bed.G[k * ns + t];
-            }
-            const scalar dy = gin / Gtin - bed.G[q] / Gtout;
+            const scalar yBelow = ((k + 1 < M) ? bed.G[q + ns] : gIn[s]) / ((k + 1 < M) ? total(gasFlows(k + 1)) : V_in);
+            const scalar dy = yBelow - bed.G[q] / total(gasFlows(k));
             const scalar drive = bed.yBar[q] - bed.m[q] * bed.xBar[q];
             if (std::fabs(drive) > 0.0) nog += dy / drive;
         }
         if (nog > 0.0) { kpis_["N_OG_" + nm] = nog; kpis_["H_OG_" + nm + "_m"] = Hbed / nog; }
+
+        //  A, the equivalent HETP and the liquid film's share; what is not given says why
+        const transferUnits::BedStages& bs_ = stages[s];
+        scalar lmin = 1.0e300, lmax = 0.0;
+        for (int k = 0; k < M; ++k)
+        {
+            const scalar l = lamCell[static_cast<std::size_t>(k) * ns + s];
+            lmin = std::min(lmin, l); lmax = std::max(lmax, l);
+        }
+        std::ostringstream why;
+        bool giveA = true, giveStages = true;
+        if (spec)
+        {
+            giveA = giveStages = false;
+            why << std::scientific << std::setprecision(1) << "lambda = m G/L is " << lmin << " to " << lmax
+                << ", but m = p*/(P x) is the secant of a liquid that\n              turns " << nm << " into other species (x counts them all), not the slope"
+                   " of an equilibrium line, which the count of stages needs";
+            if (lmax < 1.0e-3) why << ";\n              one equilibrium stage would take all of it (A above 1000): the bed has an H_OG and no HETP";
+        }
+        else if (gasFilmAgainst[s] > 0)
+        {
+            giveA = giveStages = false;
+            why << "in " << gasFilmAgainst[s] << " of " << M << " cells the total flux carries " << nm
+                << " through the gas film against its own gradient: that film has no resistance to give a share of";
+        }
+        else if (!bs_.counts())
+        {
+            giveA = giveStages = false;
+            why << (bs_.any() ? "the driving force y - m x changes sign along the bed: part of it absorbs and part strips"
+                              : "nothing transfers");
+        }
+        else if (hasRx)
+        {
+            giveStages = false;
+            why << "a reaction in the bed makes or consumes solutes between its ends, which a cascade of equilibrium stages has no term for";
+        }
+        if (giveA) kpis_["absorptionFactor_" + nm] = bs_.absorptionFactor();
+        if (giveStages) kpis_["HETP_equivalent_" + nm + "_m"] = bs_.HETP(Hbed);
+        if (bs_.any() && gasFilmAgainst[s] == 0) kpis_["liquidResistanceShare_" + nm] = bs_.liquidShare();
+        {
+            std::ostringstream o;
+            o << "            " << std::fixed << std::setprecision(3);
+            if (giveA)
+                o << "absorption factor A = L/(m G) " << bs_.absorptionFactor() << " (lambda = 1/A: "
+                  << lamCell[s] << " top, " << lamCell[static_cast<std::size_t>(M - 1) * ns + s] << " bottom)";
+            if (giveStages)
+                o << ", " << bs_.stages() << " theoretical stages, HETP equivalent " << bs_.HETP(Hbed) << " m";
+            if (!giveA) o << "no absorption factor and no HETP equivalent: " << why.str();
+            else if (!giveStages) o << "\n            no HETP equivalent: " << why.str();
+            if (kpis_.count("liquidResistanceShare_" + nm))
+                o << "\n            liquid film " << std::setprecision(1) << 100.0 * bs_.liquidShare()
+                  << " % of the resistance to transfer (gas film the rest)";
+            o << "\n";
+            stageLines.push_back(o.str());
+            anyStages = anyStages || giveStages;
+        }
     }
     if (!dilute && !adiabatic)
     {
@@ -1446,6 +1823,57 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
         }
     }
 
+    //  WHERE THE REACTANT WENT (C677 S1), and under `locus bulk;` whether its inert film is one
+    auto liquidReactionReport = [&]()
+    {
+        std::ostream& o = std::cout;
+        if (sA < 0)
+        {
+            o << "  No Hatta number: " << noHa << ".  The film is taken as inert; nothing here says that it is.\n";
+            return;
+        }
+        const std::string A = thermo.comp(sol[sA]).name();
+        o << "  Ha = sqrt(k' D)/k_L " << std::fixed << std::setprecision(3) << kpis_["Ha_min"] << " to " << kpis_["Ha_max"]
+          << " (k' = |nu| r/c_" << A << " " << std::scientific << std::setprecision(3) << bed.kPrime.front() << " 1/s top, "
+          << bed.kPrime.back() << " bottom).  Cells by regime: " << std::fixed << std::setprecision(0) << kpis_["cells_Ha_below_0p3"]
+          << " slow (Ha < 0.3), " << kpis_["cells_Ha_0p3_to_3"] << " intermediate, " << kpis_["cells_Ha_above_3"] << " fast (Ha > 3).\n";
+        if (!rxLiquid)
+        {
+            if (kpis_["Ha_max"] > kHaInert)
+                o << "  THE FILM IS NOT INERT (Ha up to " << std::setprecision(3) << kpis_["Ha_max"] << ", above " << std::setprecision(1) << kHaInert
+                  << "): `locus bulk;` leaves out what reacts inside it; `locus liquid;` resolves it.\n";
+            return;
+        }
+        const scalar absorbed = kpis_["absorbed_" + A + "_kmol_s"], out = bed.L[static_cast<std::size_t>(M - 1) * ns + sA];
+        o << std::scientific << std::setprecision(5)
+          << "  " << A << " consumed: in the FILM " << filmTot << " kmol/s (" << std::fixed << std::setprecision(1)
+          << 100.0 * kpis_["filmConsumedShare_" + A] << " %), in the BULK " << std::scientific << std::setprecision(5) << bulkTot << " (" << std::fixed
+          << std::setprecision(1) << 100.0 * (1.0 - kpis_["filmConsumedShare_" + A]) << " %); together " << std::scientific << std::setprecision(5)
+          << filmTot + bulkTot << ".\n"
+          << "  Absorbed " << absorbed << " + in with the liquid " << lIn[sA] << " - out with it " << out << " = " << absorbed + lIn[sA] - out
+          << " kmol/s: the same, to " << std::setprecision(1) << kpis_["reactantClosure_" + A] << ".\n"
+          << "  The film: one law, solved in closed form.  Flux in at the interface N_0 = Ky' (ybar - (b/a) m xbar), 1/Ky' = 1/(ky drift) + m/(a kx),\n"
+             "  a = Ha coth Ha, b = Ha/sinh Ha; flux out into the bulk N_delta = (b/a) N_0 - kx (Ha^2/a) xbar.  N_delta < 0 (the bulk feeds the film) in "
+          << std::fixed << std::setprecision(0) << kpis_["cells_bulkFeedsFilm"] << " of " << M << " cells.\n"
+          << "  Film liquid " << std::scientific << std::setprecision(4) << kpis_["filmLiquid_m3"] << " m3 (D/k_L of " << A << ") + bulk " << kpis_["bulkLiquid_m3"]
+          << " = the holdup, to " << std::setprecision(1) << kpis_["liquidVolume_filmPlusBulk_rel"] << ".\n"
+          << "  The products, and the heat of what reacts in the film, are released into the bulk liquid, not at the interface.\n";
+        for (int s = 0; s < ns; ++s)
+        {
+            if (!(rx.nu[sol[s]] > 0.0) || !(bed.m[s] > 1.0)) continue;
+            o << "  " << thermo.comp(sol[s]).name() << " is volatile (m " << std::fixed << std::setprecision(2) << bed.m[s]
+              << " at the top) and is released in the bulk; what it strips is a lower bound at Ha > 3, where it is made next to the gas.\n";
+        }
+        if (kpis_["theta_max"] > 2.0)
+        {
+            int kLast = 0, kFirst = M;
+            for (int k = 0; k < M; ++k) if (bed.theta[k] > 2.0) { kLast = k; kFirst = std::min(kFirst, k); }
+            o << "  NOTE: in cells " << kFirst + 1 << " to " << kLast + 1 << " the liquid would lose its " << A << " more than twice over (theta up to "
+              << std::fixed << std::setprecision(1) << kpis_["theta_max"] << "): the liquid\n  leaving a cell alternates around its slowly varying value; the cell means,"
+                 " which the fluxes and the rates read, do not.\n";
+        }
+    };
+
     // ---- Report ------------------------------------------------------------
     if (verbosity >= 2)
     {
@@ -1500,8 +1928,12 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
             if (kpis_.count("N_OG_" + nm))
                 std::cout << ", N_OG " << std::setprecision(3) << kpis_["N_OG_" + nm]
                           << ", H_OG " << kpis_["H_OG_" + nm + "_m"] << " m";
-            std::cout << ", closure " << std::scientific << std::setprecision(1) << kpis_["closure_" + nm] << "\n";
+            std::cout << ", closure " << std::scientific << std::setprecision(1) << kpis_["closure_" + nm] << "\n"
+                      << stageLines[s];
         }
+        if (anyStages)
+            std::cout << "  Stages: counted cell by cell, N_th = sum dN (lambda - 1)/ln(lambda), lambda = m G/L of the cell, HETP = Z/N_th; A and the\n"
+                         "  liquid film's share are means weighted by dN = dy/(y - m x), y on the gas's own total.\n";
         if (adiabatic)
         {
             std::cout << std::fixed << std::setprecision(2)
@@ -1568,6 +2000,18 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                               return t; }()
                       << kin.checkReport();
             }
+            {
+                const auto& c0 = rcell[filmCells[1]];
+                std::cout << "  Film profile: filmProfile.csv, beside profile.csv (report `profiles`), gives the " << c0.film.nodes.size()
+                          << " film nodes of cells " << filmCells[0] + 1 << ", " << filmCells[1] + 1 << " and " << filmCells[2] + 1
+                          << " (top, middle, bottom);\n  s = 0 the interface, s = delta the bulk.  Middle cell: delta " << std::scientific
+                          << std::setprecision(4) << c0.film.delta << " m; D [m2/s]:";
+                for (const auto& [sp, D] : c0.D) std::cout << " " << sp << " " << D;
+                std::cout << ".\n  At least " << std::fixed << std::setprecision(3) << 100.0 * kpis_["filmReactedShare_min"] << " % of the "
+                          << nm << " crossing the interface reacts inside the film.  -D dc/ds of the published " << rfi->dissolvedSpecies()
+                          << " profile carries J0 less\n  what reacted above it to " << std::scientific << std::setprecision(1)
+                          << kpis_["filmProfile_fluxGap_max"] << " of J0 (every face, every cell).\n";
+            }
             std::cout
                       << "  Enhancement E per cell " << std::fixed << std::setprecision(3) << kpis_["E_min"] << " to " << kpis_["E_max"]
                       << "; Ha " << kpis_["Ha_min"] << " to " << kpis_["Ha_max"] << "; Da_b = k' h_L/(k_L a_e) at least "
@@ -1600,24 +2044,29 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
         }
         if (hasRx)
         {
-            std::cout << "  REACTION (locus " << (rx.locus == columnInternal::ReactionLocus::bulk ? "bulk" : "catalyst")
-                      << "): L_k - L_k-1 + W_k - nu xi_k = 0,  xi_k = r(xbar_k, Tbar_L,k) "
-                      << (rx.locus == columnInternal::ReactionLocus::bulk ? "V_L,b,k" : "m_cat dz/Z") << ".\n"
+            const char* locusWord = rxLiquid ? "liquid" : (rxVolume ? "bulk" : "catalyst");
+            std::cout << "  REACTION (locus " << locusWord
+                      << (rxLiquid ? "): L_k - L_k-1 + W_k - nu (xi_film,k + xi_bulk,k) = 0,  xi_bulk,k = r(xbar_k, Tbar_L,k) "
+                                   : "): L_k - L_k-1 + W_k - nu xi_k = 0,  xi_k = r(xbar_k, Tbar_L,k) ")
+                      << (rxVolume ? "V_L,b,k" : "m_cat dz/Z") << ".\n"
                       << "  Extent " << std::scientific << std::setprecision(5) << xiTot << " kmol/s over the bed";
             if (rx.locus == columnInternal::ReactionLocus::catalyst)
                 std::cout << "; catalyst " << std::fixed << std::setprecision(3) << rx.bedCatalystMass << " kg (" << M
                           << " cells, sum to " << std::scientific << std::setprecision(1) << kpis_["catalystMass_cellSum_rel"] << ")";
+            if (rxVolume) std::cout << ".\n  Law: " << oper->subDict("reaction")->subDict("kinetics")->lookupWordOrDefault("source", "no source given");
             std::cout << ".\n  Bulk liquid " << std::scientific << std::setprecision(4) << kpis_["bulkLiquid_m3"]
                       << " m3 (holdup less the film a_e dz D/k_L); film share at most " << std::fixed << std::setprecision(4)
-                      << kpis_["filmShare_max"] << (rx.locus == columnInternal::ReactionLocus::bulk ? "" : " (printed; the catalyst law does not read it)") << ".\n"
+                      << kpis_["filmShare_max"] << (rxVolume ? "" : " (printed; the catalyst law does not read it)") << ".\n"
                       << "  Energy on the elements datum (formation enthalpies): the heat of reaction is IN the liquid's h, no -dH_r r term.\n"
                       << "  Element closure: per cell " << std::scientific << std::setprecision(1) << kpis_["elementClosure_cellMax"]
                       << ", boundary " << kpis_["elementClosure_boundary"] << ".\n";
+            if (rxVolume) liquidReactionReport();
         }
         std::cout << "  Assumptions: plug flow both phases, " << (adiabatic ? "carrier does not transfer (the solvent evaporates and condenses, gas film only),"
                                                                           : "solvent and carrier do not transfer,")
                   << " ideal-gas vapour, " << (reactive ? "reaction in the liquid film only (bulk at equilibrium),"
-                                                : (hasRx ? (rx.locus == columnInternal::ReactionLocus::bulk ? "reaction in the bulk liquid (holdup less film),"
+                                                : (hasRx ? (rxLiquid ? "reaction in the liquid, film and bulk (one law, first order in the solute),"
+                                                                    : rxVolume ? "reaction in the bulk liquid (holdup less film),"
                                                                                                          : "reaction on the catalyst (mass spread evenly over the cells),")
                                                          : "no reaction,")) << "\n               liquid density, viscosity, surface tension and molar mass are the solvent's (dilute),\n               liquid solute < 0.10 mole"
                   << " fraction, " << (highFluxFilm ? (adiabatic ? "HIGH-FLUX gas film (N_i = y_I N_t + ky Xi (y_I - y), Xi = Phi/(e^Phi - 1), carrier stagnant)"

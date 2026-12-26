@@ -161,6 +161,11 @@ struct ReactiveCell
     bool warm = false, valid = false;
     bool extrapolated = false;        // T outside the kinetics record's window
     scalar Damine = 0.0;              // m2/s, termolecularAmine: the amine's D (MEA, MEAH+, MEACOO-)
+    //  what turns a film node's molalities into the numbers the unit publishes (C677 S0b):
+    //  c = m kgwPerM3, p* = pStarPerActivity a(dissolved gas), the film's D per species
+    scalar kgwPerM3 = 0.0;            // kg water per m3 of liquid, one value across the film
+    scalar pStarPerActivity = 0.0;    // Pa
+    std::map<std::string, scalar> D;  // m2/s
 };
 
 class ReactiveFilmInterface
@@ -201,6 +206,8 @@ public:
     long speciations() const { return speciations_; }
     const ElectrolyteFilmSettings& settings() const { return settings_; }
     const FilmKinetics& kinetics() const { return kin_; }
+    //  The dissolved species of the gas solute (CO2aq).
+    const std::string& dissolvedSpecies() const { return dissolved_; }
     //  The species the film holds kinetic, in step order (report).
     std::vector<std::string> heldSpecies() const;
 
