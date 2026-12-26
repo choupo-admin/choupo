@@ -14,6 +14,9 @@ temperature profile and the heat of absorption that the isothermal unit only pri
 |---|---|
 | NH3 recovery | 99.970 % (y 0.0500 -> 1.55e-5) |
 | N_OG / H_OG | 10.64 / 0.376 m |
+| absorption factor A = L/(m G) | 3.755 (mean; 4.14 at the top, 2.91 at the bottom, where the liquid is hot) |
+| theoretical stages / equivalent HETP | 5.87 / 0.681 m |
+| liquid film, part of the resistance | 17.5 % |
 | liquid leaves at | 305.40 K, equal to the liquid maximum (at z = 4.0 m, the gas inlet end) |
 | gas temperature maximum | 303.38 K at z = 3.4 m from the top; the gas leaves at 298.19 K |
 | heat of absorption, solutes | 18.717 kW |

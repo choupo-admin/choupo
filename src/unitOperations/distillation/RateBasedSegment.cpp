@@ -44,6 +44,7 @@ Description
 #include "DistillationColumn.H"
 #include "thermo/PropertyDomainError.H"
 #include "RateBasedSegment.H"
+#include "TransferUnits.H"
 #include "PackingRBF.H"
 #include "PackingDelft.H"
 #include "PackingBS.H"
@@ -450,7 +451,7 @@ int DistillationColumn::solveRateBased(const DictPtr& dict,
             r.ae = ro.aw; r.kL = ro.kL; r.kG = ro.kG;
             r.HG = st.UGs / (r.kG * r.ae);
             r.HL = st.ULs / (r.kL * r.ae);
-            r.HOG = r.HG + st.lambda * r.HL;
+            r.HOG = transferUnits::heights(r.HG, r.HL, st.lambda).HOG;
         }
         if (r.flooded)
         {
@@ -486,7 +487,7 @@ int DistillationColumn::solveRateBased(const DictPtr& dict,
         c.betaV = cG * r.kG * r.ae * A_T * dz / Vref;
         c.betaL = cL * r.kL * r.ae * A_T * dz / Vref;
         c.dP = r.dP;
-        c.HG = r.HG; c.HL = r.HL; c.HOG = r.HG + st.lambda * r.HL;
+        c.HG = r.HG; c.HL = r.HL; c.HOG = transferUnits::heights(r.HG, r.HL, st.lambda).HOG;
         c.F = st.UGs * std::sqrt(rhoG);
         c.uL = st.ULs * 3600.0;
         c.aeOverAp = r.ae / pg.ap;
@@ -890,8 +891,8 @@ int DistillationColumn::solveRateBased(const DictPtr& dict,
         //  H_G = dz v/beta_V, H_L = dz l/beta_L, H_OG = H_G + (m v/l) H_L: the
         //  liquid film's share of the overall resistance is (m v/l) H_L / H_OG.
         const scalar HGk = dz * s.vm / c.betaV, HLk = dz * s.lm / c.betaL;
-        const scalar HOGk = HGk + c.m * s.vm / s.lm * HLk;
-        const scalar share = c.m * s.vm / s.lm * HLk / HOGk;
+        const transferUnits::Heights tu = transferUnits::heights(HGk, HLk, c.m * s.vm / s.lm);
+        const scalar HOGk = tu.HOG, share = tu.liquidShare;
         shareMin = std::min(shareMin, share); shareMax = std::max(shareMax, share); shareSum += share;
         rMax = std::max(rMax, dz / HOGk);
         const scalar wl = at(k, lay.w() + lk), wh = at(k, lay.w() + hk);

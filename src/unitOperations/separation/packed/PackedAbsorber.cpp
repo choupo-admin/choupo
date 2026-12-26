@@ -37,6 +37,7 @@ Class
 #include "thermo/ElementComposition.H"
 #include "unitOperations/separation/KremserAcceptance.H"
 #include "unitOperations/distillation/PackingRecord.H"
+#include "unitOperations/distillation/TransferUnits.H"
 #include "unitOperations/distillation/PackingBS.H"
 #include "unitOperations/distillation/PackingGPDC.H"
 #include "unitOperations/distillation/PackingDelft.H"
@@ -1014,6 +1015,38 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
     lo.phasePinned = true;
     produced_.push_back(go); produced_.push_back(lo);
 
+    // ---- STAGES AND THE LIQUID FILM'S SHARE (C755 R9) -----------------------
+    //  Per cell and solute, on the state the kernel closed: lambda = m G/L on the box-mean totals;
+    //  the film heights H_G = G dz (yI - ybar)/W (the gas film as it acted, drift or high flux
+    //  included) and H_L = L dz/(A kx); dN = (y_below - y_above)/(ybar - m xbar).  The mole
+    //  fractions are on the gas's OWN total, the solvent it evaporated included, so they are the
+    //  profile's and the stream table's.  TransferUnits.H holds the arithmetic.
+    std::vector<transferUnits::BedStages> stages(ns);
+    std::vector<int> gasFilmAgainst(ns, 0);     // cells where W crosses the gas film against yI - ybar
+    std::vector<scalar> lamCell(static_cast<std::size_t>(M) * ns, 0.0), shareCell(lamCell);
+    {
+        std::vector<scalar> Gf(M + 1, V_in), Lf(M + 1, L_in);     // face totals (frozen under `limit dilute`)
+        if (!dilute)
+            for (int k = 0; k < M; ++k) { Gf[k] = total(gasFlows(k)); Lf[k + 1] = total(liqFlows(k)); }
+        for (int k = 0; k < M; ++k)
+            for (int s = 0; s < ns; ++s)
+            {
+                const std::size_t q = static_cast<std::size_t>(k) * ns + s;
+                const scalar Gk = 0.5 * (Gf[k] + Gf[k + 1]), Lk = 0.5 * (Lf[k] + Lf[k + 1]);
+                const scalar yBelow = ((k + 1 < M) ? bed.G[q + ns] : gIn[s]) / Gf[k + 1];
+                const scalar yAbove = bed.G[q] / Gf[k];
+                const scalar drive = bed.yBar[q] - bed.m[q] * bed.xBar[q];
+                const scalar lam = bed.m[q] * Gk / Lk;
+                lamCell[q] = lam;
+                if (!(std::fabs(drive) > 0.0) || !(std::fabs(bed.W[q]) > 0.0)) continue;
+                const scalar HG = Gk * dz * (bed.yI[q] - bed.yBar[q]) / bed.W[q];
+                const scalar HL = Lk / (bed.ae[q] * A_T * bed.kx[q]);
+                if (HG < 0.0) { ++gasFilmAgainst[s]; continue; }
+                stages[s].add(HG, HL, lam, (yBelow - yAbove) / drive);
+                shareCell[q] = transferUnits::heights(HG, HL, lam).liquidShare;
+            }
+    }
+
     // ---- profile (faces: gas leaving cell k up, liquid leaving cell k down) -
     UnitProfile prof;
     prof.xAxis = "z_m";
@@ -1047,6 +1080,11 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
             prof.columns["ae_" + nm] = ae;
             prof.columns["ky_" + nm] = ky;    prof.columns["kx_" + nm] = kx;
             prof.columns["m_" + nm] = m;
+            std::vector<scalar> lam(M), share(M);
+            for (int k = 0; k < M; ++k)
+            { lam[k] = lamCell[static_cast<std::size_t>(k) * ns + s]; share[k] = shareCell[static_cast<std::size_t>(k) * ns + s]; }
+            prof.columns["lambda_" + nm] = lam;
+            prof.columns["liquidResistanceShare_" + nm] = share;
         }
     }
     if (adiabatic)
@@ -1305,6 +1343,8 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
         kpis_["speciations_perCellPerPass"] = 1.0;
         kpis_["wall_seconds_bedSolves"] = wallSeconds;
     }
+    std::vector<std::string> stageLines;     // one per solute, for the report
+    bool anyStages = false;
     for (int s = 0; s < ns; ++s)
     {
         const std::string nm = thermo.comp(sol[s]).name();
@@ -1332,6 +1372,62 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
             if (std::fabs(drive) > 0.0) nog += dy / drive;
         }
         if (nog > 0.0) { kpis_["N_OG_" + nm] = nog; kpis_["H_OG_" + nm + "_m"] = Hbed / nog; }
+
+        //  A, the equivalent HETP and the liquid film's share; what is not given says why
+        const transferUnits::BedStages& bs_ = stages[s];
+        scalar lmin = 1.0e300, lmax = 0.0;
+        for (int k = 0; k < M; ++k)
+        {
+            const scalar l = lamCell[static_cast<std::size_t>(k) * ns + s];
+            lmin = std::min(lmin, l); lmax = std::max(lmax, l);
+        }
+        std::ostringstream why;
+        bool giveA = true, giveStages = true;
+        if (spec)
+        {
+            giveA = giveStages = false;
+            why << std::scientific << std::setprecision(1) << "lambda = m G/L is " << lmin << " to " << lmax
+                << ", but m = p*/(P x) is the secant of a liquid that\n              turns " << nm << " into other species (x counts them all), not the slope"
+                   " of an equilibrium line, which the count of stages needs";
+            if (lmax < 1.0e-3) why << ";\n              one equilibrium stage would take all of it (A above 1000): the bed has an H_OG and no HETP";
+        }
+        else if (gasFilmAgainst[s] > 0)
+        {
+            giveA = giveStages = false;
+            why << "in " << gasFilmAgainst[s] << " of " << M << " cells the total flux carries " << nm
+                << " through the gas film against its own gradient: that film has no resistance to give a share of";
+        }
+        else if (!bs_.counts())
+        {
+            giveA = giveStages = false;
+            why << (bs_.any() ? "the driving force y - m x changes sign along the bed: part of it absorbs and part strips"
+                              : "nothing transfers");
+        }
+        else if (hasRx)
+        {
+            giveStages = false;
+            why << "a reaction in the bed makes or consumes solutes between its ends, which a cascade of equilibrium stages has no term for";
+        }
+        if (giveA) kpis_["absorptionFactor_" + nm] = bs_.absorptionFactor();
+        if (giveStages) kpis_["HETP_equivalent_" + nm + "_m"] = bs_.HETP(Hbed);
+        if (bs_.any() && gasFilmAgainst[s] == 0) kpis_["liquidResistanceShare_" + nm] = bs_.liquidShare();
+        {
+            std::ostringstream o;
+            o << "            " << std::fixed << std::setprecision(3);
+            if (giveA)
+                o << "absorption factor A = L/(m G) " << bs_.absorptionFactor() << " (lambda = 1/A: "
+                  << lamCell[s] << " top, " << lamCell[static_cast<std::size_t>(M - 1) * ns + s] << " bottom)";
+            if (giveStages)
+                o << ", " << bs_.stages() << " theoretical stages, HETP equivalent " << bs_.HETP(Hbed) << " m";
+            if (!giveA) o << "no absorption factor and no HETP equivalent: " << why.str();
+            else if (!giveStages) o << "\n            no HETP equivalent: " << why.str();
+            if (kpis_.count("liquidResistanceShare_" + nm))
+                o << "\n            liquid film " << std::setprecision(1) << 100.0 * bs_.liquidShare()
+                  << " % of the resistance to transfer (gas film the rest)";
+            o << "\n";
+            stageLines.push_back(o.str());
+            anyStages = anyStages || giveStages;
+        }
     }
     if (!dilute && !adiabatic)
     {
@@ -1500,8 +1596,13 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
             if (kpis_.count("N_OG_" + nm))
                 std::cout << ", N_OG " << std::setprecision(3) << kpis_["N_OG_" + nm]
                           << ", H_OG " << kpis_["H_OG_" + nm + "_m"] << " m";
-            std::cout << ", closure " << std::scientific << std::setprecision(1) << kpis_["closure_" + nm] << "\n";
+            std::cout << ", closure " << std::scientific << std::setprecision(1) << kpis_["closure_" + nm] << "\n"
+                      << stageLines[s];
         }
+        if (anyStages)
+            std::cout << "  Stages: counted cell by cell, N_th = sum dN (lambda - 1)/ln(lambda), lambda = m G/L of the cell, HETP = Z/N_th; A and the\n"
+                         "  liquid film's share are means weighted by dN = dy/(y - m x)"
+                      << (adiabatic ? ", y on the gas's own total (N_OG above leaves the solvent\n  evaporated in the bed out of the total of dy)" : "") << ".\n";
         if (adiabatic)
         {
             std::cout << std::fixed << std::setprecision(2)

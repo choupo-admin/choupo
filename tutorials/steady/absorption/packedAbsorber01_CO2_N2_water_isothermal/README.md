@@ -12,6 +12,9 @@ hydraulics and mass transfer of the packing record.
 | CO2 in the gas, in -> out | 0.1000 -> 6.283e-3 mole fraction |
 | CO2 recovery | 94.31 % |
 | N_OG / H_OG | 8.485 / 0.943 m |
+| absorption factor A = L/(m G) | 1.162 (mean; 1.21 at the top, 1.10 at the bottom) |
+| theoretical stages / equivalent HETP | 7.88 / 1.016 m |
+| liquid film, part of the resistance | 88.4 % |
 | gas pressure drop | 58.1 Pa |
 | flood fraction, maximum | 0.475 |
 | cells above the loading point | 0 of 40 |

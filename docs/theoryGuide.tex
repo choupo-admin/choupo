@@ -52463,6 +52463,52 @@ in-sample for their own data.  \emph{No measured packed-absorber anchor is in ye
 case \code{packedAbsorber01\_CO2\_N2\_water\_isothermal} pins what the engine prints, not what a rig
 measured.  Gate \code{check\_packed\_section}.
 
+\paragraph{How many theoretical stages the bed is, and which film resists.}\label{sec:packedAbsorberStages}
+A bed solved in space has no stages, but three numbers place it beside a staged column, and the unit gives them per
+transferring solute: the absorption factor \code{absorptionFactor\_<s>}, the height equivalent to a theoretical stage
+\code{HETP\_equivalent\_<s>\_m} and the liquid film's share of the resistance to transfer,
+\code{liquidResistanceShare\_<s>}.  They are arithmetic on the converged bed; no row of the solver reads them.  Per
+cell $k$, with $\bar G_k$, $\bar L_k$ the means of the total flows at the two faces,
+\begin{align}
+\lambda_k &= \frac{m_k\bar G_k}{\bar L_k}, \qquad
+\Delta N_k = \frac{y_{k+1}-y_k}{\bar y_k-m_k\bar x_k}, \qquad
+f_k = \frac{\lambda_k H_{L,k}}{H_{G,k}+\lambda_k H_{L,k}}, \label{eq:packedAbsorberStagesCell}\\
+\Delta N^{\mathrm{th}}_k &= \Delta N_k\,\frac{\lambda_k-1}{\ln\lambda_k}, \label{eq:packedAbsorberStagesCount}
+\end{align}
+where $H_{G,k} = \bar G_k\,\Delta z\,(y^I_k-\bar y_k)/W_k$ is the height of the gas film as it acted, drift or high flux
+included, and $H_{L,k} = \bar L_k/(a_e A_T k_x)$ that of the liquid film, enhancement included.  For the bed,
+\begin{equation}
+A = \frac{\sum\Delta N_k}{\sum\Delta N_k\,\lambda_k}, \qquad
+\mathrm{HETP} = \frac{Z}{\sum\Delta N^{\mathrm{th}}_k}, \qquad
+f_L = \frac{\sum\Delta N_k f_k}{\sum\Delta N_k}. \label{eq:packedAbsorberStagesBed}
+\end{equation}
+$H_{OG}$, HETP and $f_L$ at one $\lambda$ are Eqs.~\eqref{eq:packop-hog}--\eqref{eq:packop-share}, computed by one function
+(\file{src/unitOperations/distillation/TransferUnits.H}) for this unit, the \code{rateBased} segment, the packing laws
+and \code{packingCorrelation}.  \emph{Why the count is a sum over cells.}  With $\lambda$ constant,
+Eq.~\eqref{eq:packedAbsorberStagesCount} is the closed form and the bed is Kremser's cascade: $\lambda = 0.5$ and
+$H_{OG} = 0.5$~m in a bed of 1~m give $N^{\mathrm{th}} = 2\times0.5/\ln2 = 1.4427$ stages, HETP $= 0.6931$~m and, by both routes, a recovered
+fraction of 0.7746.  With $\lambda$ varying there is no single $\lambda$ to put in the closed form, and the sum asks for none;
+$A$ is then a mean, printed with the values at the two ends.  It is not a stage-to-stage construction: stepping equilibrium
+stages between the operating and equilibrium lines of the same profile counts 8.04 against 7.88 on
+\code{packedAbsorber01} ($\lambda$ from 0.826 to 0.908) and 6.02 against 5.87 on \code{packedAbsorber02} (0.242 to 0.344), 2 to
+3\,\% more.
+
+\emph{Which mole fractions.}  $y$ and $\bar G$ are on the gas's own total, so they are those of the profile and of the stream
+table.  In an adiabatic bed that total includes the solvent evaporated inside it.  The unit's $N_{OG}$ is not quite on the same
+footing there: its $y_{k+1}-y_k$ is taken on the solutes, the carrier and the solvent that entered with the gas.  On
+\code{packedAbsorber02} it reads 10.640 where $\sum\Delta N_k$ is 10.598, 0.4\,\%, because the gas carries up to 1.1\,\% more
+moles low in the bed (3.45~m down) than that total counts; in an isothermal bed the two are the same number.
+
+\emph{What is not given, and why.}  With a speciated liquid (\code{interface speciatedBulk;} or \code{reactiveFilm;}) $m$ is the secant
+$p^*/(Px)$ of a liquid that turns the solute into other species, not the slope of an equilibrium line, and neither $A$
+nor the HETP is given: on \code{packedAbsorber05} $\lambda$ is $1.2\times10^{-9}$ to $1.4\times10^{-9}$, one equilibrium stage
+would take all the CO$_2$, and the bed that takes 44.8\,\% of it has an $H_{OG}$ and no HETP.  With a reaction source
+in the bed the HETP is not given (a cascade has no term for it), and neither is when the driving force changes sign along the
+bed.  The run says which.  The share $f_L$ is given in all of them: 88.4\,\% for CO$_2$ in water, 17.5\,\% for ammonia in
+water, and 95.3\,\% for CO$_2$ in caustic soda, where the reaction made the liquid film twelve times faster and it is still
+the resistance.  It is a share of \emph{resistance}; the \code{filmShare} of Sec.~\ref{sec:packedAbsorberReaction} is a share of
+the liquid's volume.  Columns \code{lambda\_<s>} and \code{liquidResistanceShare\_<s>} of the profile carry the cells' values.
+
 \subsubsection{The packed absorber with its energy solved (\code{energy adiabatic;})}\label{sec:packedAbsorberEnergy}
 By default the bed is isothermal and the heat that would hold it so is reported as a duty.
 \code{energy adiabatic;} instead solves the bed's energy in space.  Per cell $k$ three temperatures are

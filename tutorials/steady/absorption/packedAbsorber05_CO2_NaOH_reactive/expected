@@ -70,3 +70,4 @@ kpi     scrubber               outerLastChange  2.70189413593e-11 1e-4
 kpi     scrubber               outerPassCapHit  0                1e-4
 kpi     scrubber               gasOut_mistFraction 0                1e-4
 kpi     scrubber               gasOut_mistHeat_kW 0                1e-4
+kpi     scrubber               liquidResistanceShare_CO2 0.952502771498   1e-4

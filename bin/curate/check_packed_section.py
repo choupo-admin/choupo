@@ -58,8 +58,27 @@ test/packed_section.cpp (built with g++ on PackedSection.cpp alone, no engine, n
       Ackermann's q_s against Treybal's Illustration 3.7 (875 W/m2, 3 printed digits).  Names a
       Xi with the sign of Phi flipped (Treybal's toward-the-interface convention): arm D fails.
 
-NOT CHECKED: the kernel's use inside a unit (S2b, S3b), the film coefficients, any measurement.
+  (10) THE BED'S STAGES (C755 R9).  On test A the count of TransferUnits.H BedStages, fed with the
+      kernel's own state, is A 2, N_th 2 x 0.5/ln 2, HETP ln 2 m, liquid share 0.5, and Kremser's
+      cascade of that many stages leaves the solute the bed leaves (1e-5: the box scheme at M 80).
+      On packedAbsorber01 and 02 the published HETP_equivalent times the number of stages RECOUNTED
+      HERE from the case's own profile.csv and inlets is the bed's height (1e-5), the profile's
+      lambda, the absorption factor and the liquid film's share are the recomputed ones, and a
+      second count that uses none of that arithmetic -- equilibrium stages stepped off between the
+      profile's operating line and its equilibrium line, the way of a McCabe-Thiele drawing --
+      agrees within 5 % (it read 2.1 and 2.6 % more: lambda varies along both beds).  On
+      packedAbsorber05 the absorption factor and the HETP are ABSENT (its lambda is 1e-9) and the
+      share is the one of the film as it acted, enhancement included.  THE DEFECT IT NAMES: an
+      equivalent HETP that does not give the bed's height back from its stage count (the height of a
+      transfer unit published under the stage's name: 8.48 units for 7.88 stages on case 01), and a
+      liquid share computed with the physical k_L where the bed used the enhanced one.
 
+NOT CHECKED: the film coefficients, any measurement.
+
+SABOTAGES (arm 10, 2026-12-26, PackedAbsorber.cpp, each restored after): the bed height over the number of
+transfer units published as the HETP: FAILS on both beds, 0.943 m x 7.878 stages = 7.43 m of an 8 m bed and
+0.377 m x 5.871 = 2.22 m of 4 m; the liquid film's height built with the physical k_x (the enhancement
+left out): FAILS on packedAbsorber05, share 0.9958 against 0.9525.
 SABOTAGES (arm 8, 2026-12-15, InterfaceModel.cpp: the 1e-3 removed, restored): N_OG 12.925 vs 10.746, 20.3 % apart, FAILS.
 SABOTAGES (run by hand 2026-12-15 on PackedSection.cpp, restored after): the gas box average taken on
 the lower face only: arm (1) fails at all four M, y0 off by 7e-5 .. 9e-6, order 0.97-0.99; the sign
@@ -69,6 +88,8 @@ bulk row (the double count of design 2.4): arm (6) fails, energy out - in 9.8e-5
 sensible books off; Hbar^L priced as Hbar^V (the heat of absorption lost): arm (6) fails, the
 sensible books 6e-11 kW against 14.08 kW released.
 """
+import csv
+import json
 import math
 import re
 import shutil
@@ -257,6 +278,114 @@ def high_flux_arm(failures, notes):
     notes.append("high-flux film: Xi limits, bootstrap, log-mean factor and Treybal 3.7 held")
 
 
+def _case_output(name):
+    """(KPIs of the bed, its profile rows, inlet states, stdout) of one shipped absorber case, run in a
+    private copy.  Raises gatekit.GateRefusal when the case does not run."""
+    with gatekit.probe_copy(ABS / name) as case:
+        rc, out = gatekit.run(gatekit.binary("choupoSolve"), case, inside=True)
+        prof = case / "reports/unitOperations/scrubber/profile.csv"
+        if rc != 0 or not prof.exists():
+            raise gatekit.GateRefusal(f"{name} did not run (exit {rc}): {out[-300:]}")
+        with open(prof) as fh:
+            rows = [{k: float(v) for k, v in r.items()} for r in csv.DictReader(fh)]
+    line = next(ln for ln in out.splitlines() if ln.lstrip().startswith('"scrubber": {') and '"height_m"' in ln)
+    kpis = json.loads("{" + line.strip().rstrip(",") + "}")["scrubber"]
+    feeds = {}
+    for s in ("gasIn", "liquidIn"):
+        line = next(ln for ln in out.splitlines() if ln.lstrip().startswith(f'"{s}": {{') and '"composition"' in ln)
+        feeds[s] = json.loads("{" + line.strip().rstrip(",") + "}")[s]
+    return kpis, rows, feeds, out
+
+
+def _bed_books(kpis, rows, feeds, sol):
+    """The bed's transfer units, stages, lambda and liquid share from the published profile alone."""
+    M, Z = len(rows), kpis["height_m"]
+    dz, AT = Z / M, math.pi * kpis["diameter_m"] ** 2 / 4.0
+    G = [r["gasFlow_kmol_s"] for r in rows] + [feeds["gasIn"]["F"]]
+    L = [feeds["liquidIn"]["F"]] + [r["liquidFlow_kmol_s"] for r in rows]
+    y = [r["y_" + sol] for r in rows] + [feeds["gasIn"]["composition"].get(sol, 0.0)]
+    x = [feeds["liquidIn"]["composition"].get(sol, 0.0)] + [r["x_" + sol] for r in rows]
+    b = {"N": 0.0, "Nth": 0.0, "lam": 0.0, "share": 0.0, "lamOff": 0.0, "Z": Z}
+    for k, r in enumerate(rows):
+        m, Gk, Lk = r["m_" + sol], 0.5 * (G[k] + G[k + 1]), 0.5 * (L[k] + L[k + 1])
+        ybar, xbar = 0.5 * (y[k] + y[k + 1]), 0.5 * (x[k] + x[k + 1])
+        lam = m * Gk / Lk
+        dN = (y[k + 1] - y[k]) / (ybar - m * xbar)
+        gas = Gk * (r["yI_" + sol] - ybar) / r[f"W_{sol}_kmol_s"] * dz
+        liq = lam * Lk / (r["ae_" + sol] * AT * r["kx_" + sol])
+        b["N"] += dN
+        b["Nth"] += dN * (lam - 1.0) / math.log(lam)
+        b["lam"] += dN * lam
+        b["share"] += dN * liq / (gas + liq)
+        b["lamOff"] = max(b["lamOff"], abs(r["lambda_" + sol] / lam - 1.0))
+    b["lam"] /= b["N"]
+    b["share"] /= b["N"]
+    # stages stepped off from the bottom: the gas leaving a stage is in equilibrium with the liquid
+    # leaving it, and the next stage starts where the operating line carries that gas
+    zf, zc = [k * dz for k in range(M + 1)], [(k + 0.5) * dz for k in range(M)]
+    mm, ln_y = [r["m_" + sol] for r in rows], [math.log(v) for v in y]
+
+    def at(xs, ys, v):
+        i = min(max(sum(1 for t in xs if t <= v) - 1, 0), len(xs) - 2)
+        return ys[i] + (ys[i + 1] - ys[i]) * (v - xs[i]) / (xs[i + 1] - xs[i])
+    z, steps = Z, 0.0
+    while steps < 200:
+        y_leaving = at(zc, mm, z) * at(zf, x, z)
+        if y_leaving <= y[0]:
+            y_here = math.exp(at(zf, ln_y, z))
+            steps += math.log(y_here / y[0]) / math.log(y_here / y_leaving)
+            break
+        z = at(ln_y, zf, math.log(y_leaving))
+        steps += 1.0
+    b["stepped"] = steps
+    return b
+
+
+def stages_arm(R, failures, notes):
+    """Arm (10): the absorption factor, the equivalent HETP and the liquid film's share."""
+    a = R["A_stages"][0]
+    for key, want in (("A", 2.0), ("Nth", 1.0 / math.log(2.0)), ("HETP", math.log(2.0)), ("share", 0.5), ("N", 2.0)):
+        if abs(a[key] - want) > 1e-12:
+            failures.append(f"(10) test A: {key} {a[key]!r}, expected {want!r}")
+    if a["counts"] != 1 or abs(a["bed_left"] - a["kremser_left"]) > 1e-5:
+        failures.append(f"(10) test A: the bed leaves {a['bed_left']:.8f} of the solute, Kremser's cascade of "
+                        f"its {a['Nth']:.6f} stages {a['kremser_left']:.8f}")
+    said = []
+    for case, sol in (("packedAbsorber01_CO2_N2_water_isothermal", "CO2"),
+                      ("packedAbsorber02_NH3_air_water_adiabatic", "NH3")):
+        kpis, rows, feeds, _ = _case_output(case)
+        b = _bed_books(kpis, rows, feeds, sol)
+        hetp, A, share = (kpis.get(k) for k in (f"HETP_equivalent_{sol}_m", "absorptionFactor_" + sol,
+                                                "liquidResistanceShare_" + sol))
+        if None in (hetp, A, share):
+            failures.append(f"(10) {case}: A {A}, HETP {hetp}, liquid share {share}: one is not published")
+            continue
+        if abs(hetp * b["Nth"] / b["Z"] - 1.0) > 1e-5:
+            failures.append(f"(10) {case}: HETP_equivalent {hetp:.6f} m x {b['Nth']:.5f} stages recounted from the "
+                            f"profile = {hetp * b['Nth']:.5f} m, the bed is {b['Z']:g} m")
+        if b["lamOff"] > 1e-6 or abs(A * b["lam"] - 1.0) > 1e-6 or abs(share / b["share"] - 1.0) > 1e-5:
+            failures.append(f"(10) {case}: profile lambda off by {b['lamOff']:.1e}; A {A:.7g} against "
+                            f"{1.0 / b['lam']:.7g}; liquid share {share:.7g} against {b['share']:.7g}")
+        off = b["stepped"] / (b["Z"] / hetp) - 1.0
+        if abs(off) > 0.05:
+            failures.append(f"(10) {case}: {b['Z'] / hetp:.3f} stages by HETP_equivalent, {b['stepped']:.3f} stepped "
+                            f"off between the operating and equilibrium lines ({100 * off:+.1f} %, tol 5 %)")
+        said.append(f"{sol} {b['Z'] / hetp:.3f} (stepped {b['stepped']:.3f})")
+    kpis, rows, feeds, out = _case_output("packedAbsorber05_CO2_NaOH_reactive")
+    b = _bed_books(kpis, rows, feeds, "CO2")
+    given = [k for k in kpis if k.startswith(("absorptionFactor_", "HETP_equivalent_"))]
+    share = kpis.get("liquidResistanceShare_CO2", 0.0)
+    if given or "no absorption factor and no HETP equivalent: lambda" not in out:
+        failures.append(f"(10) packedAbsorber05 publishes {given} at lambda {b['lam']:.1e}, or does not say why it "
+                        "gives none: m is the secant of a reacting liquid, not the slope of an equilibrium line")
+    if abs(share / b["share"] - 1.0) > 1e-5:
+        failures.append(f"(10) packedAbsorber05: liquid share {share:.7g}, recomputed with the k_x the bed used "
+                        f"{b['share']:.7g} (the physical k_L in its place lands here)")
+    notes.append("bed heights = HETP x stages recounted from the profile, " + ", ".join(said)
+                 + f"; reactive bed gives its liquid share {share:.4f} and no HETP")
+    return kpis, rows, out
+
+
 def parse(out):
     rows = {}
     for ln in out.splitlines():
@@ -396,10 +525,14 @@ def main():
     thermal_package_check(failures, notes)
     interface_identity_arm(failures, notes)
     high_flux_arm(failures, notes)
+    try:
+        stages_arm(R, failures, notes)
+    except gatekit.GateRefusal as ex:
+        failures.append(f"(10) {ex}")
     return gatekit.verdict(
         NAME, failures,
         "the packed-section kernel equals the note's test A table (" + "; ".join(notes)
-        + "); it does NOT check the kernel inside a unit, the film coefficients, or any measurement")
+        + "); it does NOT check the film coefficients or any measurement")
 
 
 if __name__ == "__main__":

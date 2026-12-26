@@ -30,6 +30,7 @@ Class
 \*---------------------------------------------------------------------------*/
 
 #include "PackingBS.H"
+#include "TransferUnits.H"
 
 #include <algorithm>
 #include <cmath>
@@ -209,10 +210,9 @@ PackingBS::Result PackingBS::evaluate(const Geometry& g, const PackingRBF::State
     r.kG = bVaPh / r.ae;
     r.HG = uV / bVaPh;
     r.HL = uL / (r.kL * r.ae);
-    r.HOG = r.HG + s.lambda * r.HL;
-    const scalar lam = s.lambda;
-    r.HETP = (std::abs(lam - 1.0) < 1.0e-9) ? r.HOG
-           : r.HOG * std::log(lam) / (lam - 1.0);
+    const transferUnits::Heights tu = transferUnits::heights(r.HG, r.HL, s.lambda);
+    r.HOG = tu.HOG;
+    r.HETP = tu.HETP;
 
     //  ---- Pressure drop, (23)-(30) ----------------------------------------
     const scalar dP_ = 6.0 * (1.0 - eps) / a;                              // (27)
