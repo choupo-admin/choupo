@@ -13,8 +13,9 @@
   10 litres of water carrying 0.02 kmol/m3 of each salt.  In the mole
   fractions the engine works in, 10 L of water is 0.5551 kmol and each
   salt is 2.0e-4 kmol, so the salts are 3.6e-4 of the inventory each --
-  a dilute brine, which is the regime the van't Hoff osmotic model and
-  the constant solution density are honest in.
+  a dilute brine, which is the regime the van't Hoff osmotic model is
+  honest in.  V is what these moles occupy at the density the package
+  gives them; the unit computes it and does not read it.
 \*---------------------------------------------------------------------------*/
 
 recordType  internalState;
@@ -26,7 +27,7 @@ holdup
 {
     T            298.15 K;
     P            10 bar;
-    V            0.010;                // m^3 (10 litres)
+    V            0.0100256659;         // m^3, what these moles occupy (not read)
     totalMoles   0.5555;               // kmol
     molarComposition
     {

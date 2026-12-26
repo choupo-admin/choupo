@@ -1153,7 +1153,6 @@ LESSON_PROSE_CITATIONS_UNMANAGED = {
     "gui/tests/completeZero.test.ts": 1,
     "gui/tests/correlationSimplicityLesson.test.ts": 1,
     "gui/tests/frontEndLoading.test.ts": 1,
-    "gui/tests/physicsBatchMembraneClaims.test.ts": 2,
     "gui/tests/plantLayoutLesson.test.ts": 2,
 }
 

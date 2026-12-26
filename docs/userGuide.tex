@@ -4592,8 +4592,12 @@ membrane record, film coefficient and osmotic model the steady
 channel node.  \code{mode concentration;} lets the vessel shrink;
 \code{mode constantVolume;} makes solvent up at the permeate rate so the
 solutes wash out (the make-up enters the campaign ledger under its own
-kind word, \code{externalIntake}).  The initial holdup is the
-\code{holdup \{\}} block of \file{0/internalStates/<unit>}; an inline
+kind word, \code{externalIntake}).  ``Constant volume'' is equal volumes in
+and out.  The retentate, the permeate and the make-up are each priced at
+their own density, all at \code{P\_feed}, and the run prints the three.  The
+initial holdup is the
+\code{holdup \{\}} block of \file{0/internalStates/<unit>} (its moles are
+read, its \code{V} is not); an inline
 \code{initial \{\}} is refused, and so is
 a missing \code{k\_film} --- the unit invents no correlation for a stirred
 geometry it was not told.  What it publishes is the lesson: the observed
@@ -4601,7 +4605,7 @@ rejection at every instant, and in constant-volume mode
 \code{washoutActual} beside \code{washoutIdeal}, the ideal evaluated from
 this run's own initial rejection so the gap with the hand derivation
 $c/c_0 = e^{-(1-R)N}$ cannot have been arranged
-(\file{diafilter01\_nf\_desalting}: 0.5015 against 0.4970 after 5.44
+(\file{diafilter01\_nf\_desalting}: 0.5019 against 0.4966 after 5.44
 diavolumes).  An optional \code{fouling \{ law cake; k …; reason "…"; \}}
 block adds a Hermia blocking resistance to the permeance; the
 \code{reason} is mandatory because a blocking law is a claim about a

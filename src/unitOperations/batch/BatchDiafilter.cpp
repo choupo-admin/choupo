@@ -36,6 +36,7 @@ Description
 #include "BatchDiafilter.H"
 #include "core/PropertySourceLog.H"
 #include "thermo/LiquidPropertyDoor.H"
+#include "thermo/PropertyDomainError.H"
 #include "unitOperations/membrane/MembraneTypedProperties.H"
 
 #include "core/Advisory.H"
@@ -141,11 +142,8 @@ void BatchDiafilter::initialise(const DictPtr&       unitDict,
             " (say 1e-3 m/s) is the un-polarised limit and says so out loud.");
     kFilm_ = op->lookupScalar("k_film", Dims::massTransferCoeff);
 
-    //  rho: the solution density the whole conversion closes on
-    //  (BulkConversion.H) comes from the package through the one door, at
-    //  the initial holdup's state (C402): a `rho`, a `rho_diafiltrate` or a
-    //  default of 1000 kg/m3 in this block is gone, and the block is refused
-    //  if it carries one.  It is set below, once the initial holdup is read.
+    //  The three densities of this unit come from the package (densityOf):
+    //  a `rho` or a `rho_diafiltrate` typed in this block is refused.
     unitTypedProperties::refuse(op, "batchDiafilter '" + name() + "': ", "membrane module",
                                 membrane::typedPropertyWords(), membrane::diafilterOperationKeys());
 
@@ -260,34 +258,41 @@ void BatchDiafilter::initialise(const DictPtr&       unitDict,
             "batchDiafilter '" + name() + "': the initial holdup is empty."
             "  A vessel's initial state lives in `0/internalStates/<unit>`.");
 
-    //  THE DENSITY, from the package (C402), at the initial holdup's own composition and the feed side's T and
-    //  P.  One value serves the whole batch, as the conversion has always closed on one (the dilute-aqueous
-    //  convention of BulkConversion.H), and the make-up solvent of a constant-volume run takes the SAME value:
-    //  the unit closes the permeate on `rho_` too, so a make-up of another density would make the "constant"
-    //  volume drift with every instant (the washout law exp(-(1-R)N) then fails at constant R -- measured when
-    //  the pure solvent's own density was tried, 3.7 % on NaCl).
+    //  rho_d, the make-up solvent alone.  A constant of the run (T and P_feed
+    //  are), and the first guess of the permeate's density.  Its use is
+    //  recorded only where make-up really enters.
     {
-        const liquidProperty::Consumer who{ type(), name() };
-        sVector xs(N, 0.0);
-        const scalar nT = state_.totalMoles();
-        for (std::size_t i = 0; i < N; ++i) xs[i] = state_.n[i] / nT;
-        liquidProperty::Request ask;
-        ask.thermo = &thermo; ask.T = state_.T; ask.P = P_feed_; ask.who = &who;
-        ask.x = xs;
-        rho_    = liquidProperty::density(ask).value;
-        rhoDia_ = rho_;
+        sVector solvent(N, 0.0);
+        solvent[iWater_] = 1.0;
+        rhoDia_ = densityOf(solvent, "make-up solvent", constantVolume_);
     }
 
     n0_  = state_.n;
     V0_  = volumeOf(state_.n);
+    measurePartialVolumes();
     Sperm_.assign(soluteIdx_.size(), 0.0);
     state_.V = V0_;
     nLastDischarge_ = state_.n;
 
+    //  The holdup file may state a volume.  The unit does not read it: the
+    //  volume of the moles written beside it is a result.  Two values for one
+    //  quantity are said out loud.
+    if (init->found("V") && verbosity_ >= 1)
+    {
+        const scalar Vfile = init->lookupScalar("V", Dims::volume);
+        if (std::abs(Vfile / V0_ - 1.0) > 1.0e-6)
+            std::cout << "  [holdup] batchDiafilter '" << name() << "': the holdup"
+                         " file states V " << std::setprecision(9) << Vfile
+                      << " m3, which is NOT read; the moles it lists occupy "
+                      << V0_ << " m3 at the density of their own composition\n"
+                      << std::setprecision(6);
+    }
+
     //  The initial observed rejection per solute -- the number the classical
     //  washout law would be evaluated at, taken from THIS run rather than
     //  declared, so the comparison it feeds cannot be arranged.
-    const Fluxes f0 = evaluate(state_.n);
+    const Fluxes f0 = acceptedFluxes();
+    rho0_ = f0.rho_r;
     R0_s_.assign(soluteIdx_.size(), 0.0);
     for (std::size_t s = 0; s < soluteIdx_.size(); ++s)
         R0_s_[s] = (f0.c_b[s] > 0.0) ? 1.0 - f0.c_p[s] / f0.c_b[s] : 1.0;
@@ -300,7 +305,8 @@ void BatchDiafilter::initialise(const DictPtr&       unitDict,
                   << "   osmotic " << osmotic_->type() << "\n"
                   << "  mode       " << mode
                   << (constantVolume_
-                          ? "  (solvent made up at the permeate rate)\n"
+                          ? "  (make-up solvent enters at the permeate's"
+                            " volumetric rate, Q_d = Q_p)\n"
                           : "  (no diafiltrate; the vessel shrinks)\n")
                   << "  area       " << area_ << " m2"
                   << "   TMP " << (P_feed_ - P_perm_) / 1.0e5 << " bar"
@@ -323,8 +329,23 @@ void BatchDiafilter::initialise(const DictPtr&       unitDict,
                           + "\n             declared because: " + foulingReason_
                           + "\n")
                   << "  V0         " << std::scientific << std::setprecision(4)
-                  << V0_ << " m3" << std::defaultfloat
-                  << "   J_w(0) " << f0.J_w * 3.6e6 << " LMH\n";
+                  << V0_ << " m3" << std::defaultfloat << std::setprecision(4)
+                  << "   J_w(0) " << f0.J_w * 3.6e6 << " LMH\n"
+                  << "  density    each liquid at its OWN composition, all"
+                     " counted at the holdup's pressure (P_feed "
+                  << P_feed_ / 1.0e5 << " bar):\n"
+                  << std::fixed << std::setprecision(2)
+                  << "             retentate " << f0.rho_r
+                  << "   permeate " << f0.rho_p
+                  << (constantVolume_ ? "   make-up solvent " : "   pure solvent ")
+                  << rhoDia_ << " kg/m3   (permeate closed in " << f0.rhoPasses
+                  << (f0.rhoPasses == 1 ? " pass)\n" : " passes)\n")
+                  << (additive_
+                        ? "             the volumes ADD here, V = sum n_i v_i (tested"
+                          " at every accepted state)\n"
+                        : "             the volumes do NOT add here: the package is"
+                          " asked at every stage of the integrator\n")
+                  << std::defaultfloat << std::setprecision(6);
         for (std::size_t s = 0; s < soluteIdx_.size(); ++s)
             std::cout << "  R(0) " << std::left << std::setw(12)
                       << compNames_[soluteIdx_[s]] << std::right
@@ -337,11 +358,144 @@ void BatchDiafilter::initialise(const DictPtr&       unitDict,
 // ---------------------------------------------------------------------------
 //  the local problem: one bulk state -> the fluxes leaving it
 // ---------------------------------------------------------------------------
-scalar BatchDiafilter::volumeOf(const sVector& n) const
+scalar BatchDiafilter::massOf(const sVector& n) const
 {
     scalar mass = 0.0;
     for (std::size_t i = 0; i < n.size(); ++i) mass += n[i] * MW_[i];
-    return mass / rho_;
+    return mass;
+}
+
+scalar BatchDiafilter::volumeOf(const sVector& n) const
+{
+    return massOf(n) / densityOf(n, "retentate", false);
+}
+
+scalar BatchDiafilter::densityOf(const sVector& n, const std::string& liquid,
+                                 bool record) const
+{
+    const liquidProperty::Consumer who{ type(), name() };
+    scalar total = 0.0;
+    for (auto v : n) total += v;
+
+    liquidProperty::Request ask;
+    ask.thermo = thermo_;
+    ask.T      = state_.T;
+    ask.P      = P_feed_;
+    ask.who    = &who;
+    ask.record = record;
+    ask.x.assign(n.size(), 0.0);
+    for (std::size_t i = 0; i < n.size(); ++i) ask.x[i] = n[i] / total;
+
+    //  A refusal of the package's keeps its own words and its type; what it
+    //  cannot know is which liquid was asked for, and when.
+    const auto where = [&]
+    {
+        std::ostringstream o;
+        o << "batchDiafilter '" << name() << "': the density of the " << liquid
+          << " was refused";
+        if (V0_ > 0.0)
+            o << ", with the vessel down to 1/" << std::setprecision(4)
+              << massOf(n0_) / massOf(state_.n) << " of its charge by mass at"
+                 " the last accepted instant, t = " << tAccepted_ << " s";
+        o << ".  ";
+        return o.str();
+    };
+    try { return liquidProperty::density(ask).value; }
+    catch (const PropertyDomainTrial& e)
+    { throw PropertyDomainTrial(e.kind, where() + e.what(), e.remedy); }
+    catch (const PropertyDomainError& e)
+    { throw PropertyDomainError(e.kind, where() + e.what(), e.remedy); }
+}
+
+//  The solvent in one cubic meter of permeate, from the package's density at
+//  the permeate's own composition.  c_p,s is known; the composition is not
+//  until the solvent is.  So: fill the cubic meter with solvent, ask what
+//  volume the mixture takes, and top it up (or take away) by what is missing.
+//  With additive volumes the first correction is exact and the next pass
+//  confirms it.
+scalar BatchDiafilter::permeateSolvent(const std::vector<scalar>& c_p, bool record,
+                                       int& passes) const
+{
+    constexpr scalar tolerance = 1.0e-14;       // m3 per m3
+    constexpr int    maxPasses = 30;
+
+    sVector c(state_.n.size(), 0.0);            // kmol per m3 of permeate
+    for (std::size_t s = 0; s < soluteIdx_.size(); ++s) c[soluteIdx_[s]] = c_p[s];
+    c[iWater_] = rhoDia_ / MW_[iWater_];
+
+    scalar missing = 0.0;
+    for (passes = 1; passes <= maxPasses; ++passes)
+    {
+        missing = 1.0 - massOf(c) / densityOf(c, "permeate", false);   // m3
+        if (std::abs(missing) <= tolerance)
+        {
+            if (record) densityOf(c, "permeate", true);
+            return c[iWater_];
+        }
+        c[iWater_] += missing * rhoDia_ / MW_[iWater_];
+        if (!(c[iWater_] > 0.0)) break;         // the solutes alone overfill it
+    }
+    std::ostringstream o;
+    o << "batchDiafilter '" << name() << "': the density of the permeate did not"
+         " close in " << maxPasses << " passes (a cubic meter is still "
+      << missing << " m3 short).  A permeate that concentrated is not the dilute"
+         " liquid this unit's balance assumes.";
+    throw std::runtime_error(o.str());
+}
+
+//  THE PARTIAL MOLAR VOLUMES, and whether they are constants here.  A density
+//  of the package may solve an equation of state, and the integrator asks for
+//  the volume tens of times per written instant.  When the package's volumes
+//  are ADDITIVE,
+//
+//      V(n) = sum_i n_i v_i       with v_i constant at this T and P,
+//
+//  that sum IS the package's answer, so the trial stages of the integrator use
+//  it.  The v_i come from the package's own densities: the pure solvent's,
+//  and for each solute the volume the charge loses when that solute is taken
+//  out.  Additivity is then TESTED, never assumed: on the charge, on the
+//  charge with half its solutes, and on every accepted state of the run
+//  (setOdeState).  A package that fails it is asked at every stage instead.
+void BatchDiafilter::measurePartialVolumes()
+{
+    v_.assign(n0_.size(), 0.0);
+    v_[iWater_] = MW_[iWater_] / rhoDia_;
+    for (const std::size_t i : soluteIdx_)
+    {
+        if (!(n0_[i] > 0.0)) continue;
+        sVector without = n0_;
+        without[i] = 0.0;
+        v_[i] = (V0_ - volumeOf(without)) / n0_[i];
+    }
+    sVector half = n0_;
+    for (const std::size_t i : soluteIdx_) half[i] *= 0.5;
+    additive_ = volumesAdd(n0_, V0_) && volumesAdd(half, volumeOf(half));
+}
+
+bool BatchDiafilter::volumesAdd(const sVector& n, scalar V) const
+{
+    return std::abs(additiveVolume(n) / V - 1.0) <= 1.0e-12;
+}
+
+scalar BatchDiafilter::additiveVolume(const sVector& n) const
+{
+    scalar V = 0.0;
+    for (std::size_t i = 0; i < n.size(); ++i) V += n[i] * v_[i];
+    return V;
+}
+
+scalar BatchDiafilter::amountOut(std::size_t i, scalar out) const
+{
+    if (out >= 0.0) return out;
+    const scalar scale = std::max(std::abs(nLastDischarge_[i]), std::abs(state_.n[i]));
+    if (out >= -1.0e-12 * scale) return 0.0;               // round-off
+    std::ostringstream o;
+    o << "batchDiafilter '" << name() << "': " << -out << " kmol of "
+      << compNames_[i] << " appeared in the vessel between two instants, after t = "
+      << tAccepted_ << " s.  It did not come through the membrane.  This unit does"
+         " not support a charge from the recipe: put the whole charge in its"
+         " initial holdup.";
+    throw std::runtime_error(o.str());
 }
 
 //  1/A_eff = 1/A_w + r_f(v),  v = permeated volume per unit area.
@@ -366,7 +520,8 @@ scalar BatchDiafilter::effectivePermeance(scalar Vperm) const
     }
 }
 
-BatchDiafilter::Fluxes BatchDiafilter::evaluate(const sVector& n) const
+BatchDiafilter::Fluxes BatchDiafilter::evaluate(const sVector& n, scalar Vperm,
+                                                bool accepted) const
 {
     const std::size_t N  = n.size();
     const std::size_t Ns = soluteIdx_.size();
@@ -379,14 +534,18 @@ BatchDiafilter::Fluxes BatchDiafilter::evaluate(const sVector& n) const
     if (total > 0.0)
         for (std::size_t i = 0; i < N; ++i) z[i] = std::max(n[i], 0.0) / total;
 
-    const auto bulk = membrane::toBulk(total, z, MW_, rho_, N);
+    //  V = M/rho_r(n),  c_b,s = n_s/V
+    const bool addVolumes = additive_ && !accepted;
+    f.rho_r = addVolumes ? massOf(z) / additiveVolume(z)
+                         : densityOf(z, "retentate", accepted);
+    const auto bulk = membrane::toBulk(total, z, MW_, f.rho_r, N);
     f.V = bulk.Q;
 
     f.c_b.assign(Ns, 0.0);
     for (std::size_t s = 0; s < Ns; ++s) f.c_b[s] = bulk.c[soluteIdx_[s]];
 
     membrane::TransportContext ctx{ *thermo_, soluteIdx_, B_s_,
-                                    effectivePermeance(Vperm_), *polarisation_,
+                                    effectivePermeance(Vperm), *polarisation_,
                                     MassTransferContext{},
                                     P_feed_, P_perm_, state_.T, f.c_b,
                                     *osmotic_, membrane_, nullptr };
@@ -396,8 +555,37 @@ BatchDiafilter::Fluxes BatchDiafilter::evaluate(const sVector& n) const
     f.Q_p = sol.J_w * area_;
     f.c_p = sol.c_p;
     f.J_s = sol.J_s;
-    f.Q_d = constantVolume_ ? f.Q_p : 0.0;
+    f.Q_d = diafiltrateRatio() * f.Q_p;
+
+    //  One cubic meter of permeate:  c_p,w v_w + sum_s c_p,s v_s = 1, and
+    //  rho_p = sum_i c_p,i MW_i.  With no permeate there is no composition
+    //  (c_p = J_s/J_w) and nothing leaves.
+    if (f.Q_p > 0.0)
+    {
+        scalar soluteVolume = 0.0, soluteMass = 0.0;       // m3/m3, kg/m3
+        for (std::size_t s = 0; s < Ns; ++s)
+        {
+            soluteVolume += f.c_p[s] * v_[soluteIdx_[s]];
+            soluteMass   += f.c_p[s] * MW_[soluteIdx_[s]];
+        }
+        const scalar c_pw = addVolumes ? (1.0 - soluteVolume) / v_[iWater_]
+                                       : permeateSolvent(f.c_p, accepted, f.rhoPasses);
+        f.rho_p = c_pw * MW_[iWater_] + soluteMass;
+    }
     return f;
+}
+
+//  The columns, the time directory and the final report all print the same
+//  accepted state: it is evaluated once.
+const BatchDiafilter::Fluxes& BatchDiafilter::acceptedFluxes() const
+{
+    if (nEvaluated_ != state_.n || VpermEvaluated_ != Vperm_)
+    {
+        evaluated_      = evaluate(state_.n, Vperm_, true);
+        nEvaluated_     = state_.n;
+        VpermEvaluated_ = Vperm_;
+    }
+    return evaluated_;
 }
 
 // ---------------------------------------------------------------------------
@@ -424,10 +612,22 @@ std::size_t BatchDiafilter::odeNPositive() const
 void BatchDiafilter::setOdeState(const sVector& y)
 {
     const std::size_t N = state_.n.size();
-    for (std::size_t i = 0; i < N; ++i) state_.n[i] = y[i];
+    //  The package judges the new amounts before they become the state: a
+    //  refusal then describes the last accepted instant.
+    const sVector n(y.begin(), y.begin() + static_cast<long>(N));
+    const scalar  V = volumeOf(n);
+    state_.n = n;
+    state_.V = V;
     Vperm_   = y[N];
     for (std::size_t s = 0; s < Sperm_.size(); ++s) Sperm_[s] = y[N + 1 + s];
-    state_.V = volumeOf(state_.n);
+    if (additive_ && !volumesAdd(state_.n, state_.V))
+    {
+        additive_ = false;
+        if (verbosity_ >= 1)
+            std::cout << "  [density] batchDiafilter '" << name() << "': the liquid"
+                         " volumes stopped adding up; the package's density is now"
+                         " asked at every stage of the integrator\n";
+    }
 }
 
 sVector BatchDiafilter::odeDerivative(const sVector& y) const
@@ -436,13 +636,14 @@ sVector BatchDiafilter::odeDerivative(const sVector& y) const
     const std::size_t Ns = soluteIdx_.size();
 
     sVector n(y.begin(), y.begin() + static_cast<long>(N));
-    const Fluxes f = evaluate(n);
+    //  V_perm is a state like the amounts: the fouling resistance of a stage is
+    //  the stage's own, not that of the last accepted instant.
+    const Fluxes f = evaluate(n, y[N], false);
 
     sVector d(N + 1 + Ns, 0.0);
 
-    //  Solutes: what the membrane passes leaves; what the diafiltrate
-    //  carries arrives.  A pure-solvent diafiltrate carries nothing, which
-    //  is the only case this slice supports -- see the refusal below.
+    //  Solutes:  dn_s/dt = -J_s A.  The make-up is pure solvent and brings
+    //  none.
     scalar soluteMassOut = 0.0;                    // kg/s
     for (std::size_t s = 0; s < Ns; ++s)
     {
@@ -451,14 +652,10 @@ sVector BatchDiafilter::odeDerivative(const sVector& y) const
         soluteMassOut   += out * MW_[soluteIdx_[s]];
     }
 
-    //  Solvent: the permeate's mass closed on the SAME solution density the
-    //  concentrations were built from (BulkConversion.H).  Taking it from a
-    //  pure-water concentration instead adds the solute mass on top of a
-    //  full water mass and leaks ~1 % across the vessel.
-    const scalar permMass  = f.Q_p * rho_;                       // kg/s
-    const scalar waterOut  = (permMass - soluteMassOut) / MW_[iWater_];
-    const scalar waterIn   = f.Q_d * rhoDia_ / MW_[iWater_];
-    d[iWater_] = -waterOut + waterIn;
+    //  Solvent:  dn_w/dt = w_in - w_out, each liquid at its own density.
+    const scalar w_out = (f.Q_p * f.rho_p - soluteMassOut) / MW_[iWater_];   // kmol/s
+    const scalar w_in  = f.Q_d * rhoDia_ / MW_[iWater_];                     // kmol/s
+    d[iWater_] = w_in - w_out;
 
     //  The permeated VOLUME.  The diavolume count is derived from it, so
     //  the trajectory and the ledgers cannot disagree about how much has
@@ -480,12 +677,28 @@ sVector BatchDiafilter::odeDerivative(const sVector& y) const
 // ---------------------------------------------------------------------------
 void BatchDiafilter::step(scalar /*t*/, scalar dt)
 {
-    const sVector y = odeState();
-    const sVector d = odeDerivative(y);
-    sVector next(y.size());
+    //  Classical RK4 on the packed vector, as every other batch vessel.
+    const auto axpy = [](const sVector& a, scalar f, const sVector& b)
+    {
+        sVector r(a.size());
+        for (std::size_t i = 0; i < a.size(); ++i) r[i] = a[i] + f * b[i];
+        return r;
+    };
+    sVector y = odeState();
+    const sVector k1 = odeDerivative(y);
+    const sVector k2 = odeDerivative(axpy(y, 0.5 * dt, k1));
+    const sVector k3 = odeDerivative(axpy(y, 0.5 * dt, k2));
+    const sVector k4 = odeDerivative(axpy(y,       dt, k3));
     for (std::size_t i = 0; i < y.size(); ++i)
-        next[i] = std::max(y[i] + d[i] * dt, 0.0);
-    setOdeState(next);
+        y[i] += dt / 6.0 * (k1[i] + 2.0 * k2[i] + 2.0 * k3[i] + k4[i]);
+
+    for (std::size_t i = 0; i < state_.n.size(); ++i)
+        if (y[i] < 0.0)
+            throw std::runtime_error(
+                "batchDiafilter '" + name() + "': the fixed step overshot -- the"
+                " amount of " + compNames_[i] + " went negative.  Reduce deltaT,"
+                " or declare `timeStepping adaptive;`.");
+    setOdeState(y);
 }
 
 // ---------------------------------------------------------------------------
@@ -500,30 +713,24 @@ BatchState BatchDiafilter::takeContinuousDischarge(scalar tNow)
     out.P  = P_perm_;           // Pa, as every other BatchState (C390)
     out.vf = 0.0;
 
-    //  SOLUTES: EXACT.  A solute has no inlet in this unit, so whatever
-    //  left the inventory since the last collection went through the
-    //  membrane.  No flux is re-integrated and no quadrature order enters.
-    scalar soluteMassOut = 0.0;
+    //  Every amount is a DIFFERENCE of accepted states, never a flux
+    //  integrated a second time, so the campaign's balance closes as an
+    //  identity.  A solute has no inlet: what left the vessel went through
+    //  the membrane.  The solvent has one, the make-up of the same interval:
+    //
+    //      W_out = W_in - (n_w - n_w,previous)
+    const scalar dV   = Vperm_ - VpermLastOut_;
+    const scalar W_in = makeUpMoles(dV);
     for (std::size_t s = 0; s < soluteIdx_.size(); ++s)
     {
         const std::size_t i = soluteIdx_[s];
-        const scalar prev = (i < nLastDischarge_.size()) ? nLastDischarge_[i]
-                                                         : state_.n[i];
-        out.n[i] = std::max(prev - state_.n[i], 0.0);
-        soluteMassOut += out.n[i] * MW_[i];
+        out.n[i] = amountOut(i, nLastDischarge_[i] - state_.n[i]);
     }
-
-    //  SOLVENT: the permeate's mass closed on the SAME solution density the
-    //  concentrations were built from, over the VOLUME the integrator
-    //  accepted.  With the solute amounts exact and the volume integrated
-    //  alongside the inventory, the record reproduces the state's own water
-    //  change identically -- see BatchDiafilter.H.
-    const scalar dV = std::max(Vperm_ - VpermLastOut_, 0.0);
-    out.n[iWater_] = std::max((dV * rho_ - soluteMassOut) / MW_[iWater_], 0.0);
+    out.n[iWater_] = amountOut(iWater_, W_in - (state_.n[iWater_] - nLastDischarge_[iWater_]));
 
     VpermLastOut_   = Vperm_;
     nLastDischarge_ = state_.n;
-    out.V = volumeOf(out.n);
+    out.V = dV;
     return out;
 }
 
@@ -537,18 +744,16 @@ BatchDiafilter::takeDatumAmendments()
     //  amendment declares its own kind word (`externalIntake` -- a flow,
     //  not a re-declared feed) and asks for the ACCUMULATING record shape
     //  (one ledger record per vessel, extended in place, not one per
-    //  step).  The physics is unchanged from the retired
-    //  takeContinuousIntake: pure solvent at the diafiltrate's own
-    //  density, at the rate the permeate leaves -- which is what
-    //  `constantVolume` MEANS and is the same Q_d the derivative
-    //  integrates.  Declaring it is not bookkeeping: without it the
+    //  step).  Pure solvent at its own density rho_d, at the permeate's
+    //  volumetric rate: the same Q_d the derivative integrates, over the
+    //  same permeated volume.  Declaring it is not bookkeeping: without it the
     //  campaign balance sees the vessel hold its inventory while
     //  thousands of kilograms leave, and reports a leak it is right to
     //  report (diafilter01's first run: closure 0.998, 4996 kg
     //  unaccounted -- the balance was right and the unit was wrong).
     const scalar dV = Vperm_ - VpermLastIn_;
     VpermLastIn_ = Vperm_;
-    if (dV <= 0.0 || !constantVolume_) return {};
+    if (dV <= 0.0 || diafiltrateRatio() <= 0.0) return {};
 
     DatumAmendment am;
     am.into       = true;
@@ -559,8 +764,8 @@ BatchDiafilter::takeDatumAmendments()
     am.pkg.T  = state_.T;
     am.pkg.P  = state_.P;
     am.pkg.vf = 0.0;
-    am.pkg.n[iWater_] = dV * rhoDia_ / MW_[iWater_];
-    am.pkg.V = volumeOf(am.pkg.n);
+    am.pkg.n[iWater_] = makeUpMoles(dV);
+    am.pkg.V = diafiltrateRatio() * dV;
     return { am };
 }
 
@@ -570,13 +775,17 @@ BatchDiafilter::takeDatumAmendments()
 std::vector<std::pair<std::string, scalar>>
 BatchDiafilter::trajectoryExtras() const
 {
-    const Fluxes f = evaluate(state_.n);
+    const Fluxes& f = acceptedFluxes();
     std::vector<std::pair<std::string, scalar>> x;
     x.emplace_back("V_m3",        f.V);
+    x.emplace_back("rho_kgm3",    f.rho_r);
     x.emplace_back("J_w_LMH",     f.J_w * 3.6e6);   // m/s -> L/(m2.h)
     x.emplace_back("Q_p_m3s",     f.Q_p);
     x.emplace_back("diavolumes",  diavolumes());
+    x.emplace_back("diafiltrateRatio", diafiltrateRatio());
     x.emplace_back("V_perm_m3",   Vperm_);
+    //  What a balance under the permeate tank reads.
+    x.emplace_back("m_perm_kg",   massPermeated());
     if (foulingLaw_ != FoulingLaw::None)
         x.emplace_back("A_eff_over_A_w",
                        effectivePermeance(Vperm_) / membrane_->A_w());
@@ -596,13 +805,20 @@ BatchDiafilter::trajectoryExtras() const
 
 std::map<std::string, scalar> BatchDiafilter::kpis() const
 {
-    const Fluxes f = evaluate(state_.n);
+    const Fluxes& f = acceptedFluxes();
     std::map<std::string, scalar> k;
     k["V_final_m3"]          = f.V;
     k["V_initial_m3"]        = V0_;
     k["concentrationFactor"] = (f.V > 0.0) ? V0_ / f.V : 0.0;
     k["diavolumes"]          = diavolumes();
     k["V_permeated_m3"]      = Vperm_;
+    k["rho_initial_kgm3"]    = rho0_;
+    k["rho_final_kgm3"]      = f.rho_r;
+    k["m_permeated_kg"]      = massPermeated();
+    k["m_diafiltrate_kg"]    = makeUpMoles(Vperm_) * MW_[iWater_];
+    //  Equal volumes in and out hold the level only while the liquids mix
+    //  with additive volumes; this is how far they did not.
+    if (constantVolume_) k["V_drift_rel"] = f.V / V0_ - 1.0;
     if (foulingLaw_ != FoulingLaw::None)
         k["A_eff_over_A_w_final"] =
             effectivePermeance(Vperm_) / membrane_->A_w();

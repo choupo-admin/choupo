@@ -42,29 +42,47 @@ Description
     asks `TransportModel::localFluxes` the same question the module asks, once
     per instant instead of once per channel node.
 
-    THE MODEL.  The vessel is WELL MIXED, so there is one bulk composition and
-    the local flux law is evaluated at it.  With V the retentate volume, A the
-    membrane area and Q_d the diafiltrate addition rate:
+    THE MODEL (Theory Guide, sec:batch-diafiltration, same symbols and order).
+    The vessel is WELL MIXED, so there is one bulk composition and the local
+    flux law is evaluated at it.  Three liquids are counted, and each has its
+    OWN density, asked of the package at its own composition:
 
-        V        = sum_i n_i MW_i / rho                (BulkConversion.H)
+        rho_r    the retentate, at the CURRENT holdup composition
+        rho_p    the permeate, at the permeate's own composition
+        rho_d    the make-up (diafiltrate), the pure solvent
+
+    With A the membrane area and alpha the make-up ratio of the mode:
+
+        V        = sum_i n_i MW_i / rho_r(n)            (BulkConversion.H)
         c_i      = n_i / V
         J_w,J_s  = transport->localFluxes(c, TMP, T, k_film)
-        Q_p      = J_w * A
-        dn_i/dt  = -J_s,i * A  +  Q_d * c_d,i          (solutes)
-        dn_w/dt  = -(Q_p rho - sum_i J_s,i A MW_i)/MW_w  +  Q_d rho_d/MW_w
+        Q_p      = J_w A
+        Q_d      = alpha Q_p
+        dn_s/dt  = -J_s A                               (solutes)
+        w_out    = (Q_p rho_p - sum_s J_s A MW_s)/MW_w  (solvent leaving)
+        w_in     = Q_d rho_d/MW_w                       (solvent entering)
+        dn_w/dt  = w_in - w_out
 
-    The solvent line is NOT `-c_p,w Q_p`.  It is the permeate's mass closed on
-    the same solution density the concentrations were built from, exactly as
-    `BulkConversion.H` derives -- so the permeate's reconstructed mass equals
-    Q_p*rho and the vessel conserves mass to machine precision.  Taking the
-    permeate water from a pure-water concentration instead is the ~1 % mass
-    leak that header records.
+    w_out is the permeate's MASS less the solutes in it, never a pure-water
+    concentration times Q_p: that would add the solute on top of a full mass
+    of water.
 
-    TWO MODES, and the difference is one line:
+    ONE PRESSURE.  The three liquids are counted at the holdup's pressure on
+    the feed side, P_feed.  The permeate really leaves at P_permeate; for
+    water that is a density difference of about 2e-4 per 5 bar, and one
+    pressure keeps the student's own balance dV/dt = Q_d - Q_p exact when the
+    volumes are additive.
 
-      `concentration`    Q_d = 0.  The vessel shrinks; solutes concentrate.
-      `constantVolume`   Q_d = Q_p.  Volume is held by making solvent up as
-                         fast as it leaves; solutes wash out.
+    TWO MODES, and the difference is one number:
+
+      `concentration`    alpha = 0.  The vessel shrinks; solutes concentrate.
+      `constantVolume`   alpha = 1.  Solvent enters at the permeate's
+                         volumetric rate; solutes wash out.
+
+    `constantVolume` means EQUAL VOLUMES in and out, each liquid at its own
+    density.  The level is then constant when the liquids mix with additive
+    volumes, and drifts by the volume of mixing otherwise; the run publishes
+    that drift as `V_drift_rel`.
 
     WHAT IT PUBLISHES, and why THAT.  The classical result a student derives
     by hand for constant-volume diafiltration is the exponential washout
@@ -164,7 +182,9 @@ public:
                     const ThermoPackage& thermo,
                     const DictPtr&       reactionsDict) override;
 
-    void step(scalar t, scalar dt) override;
+    void step(scalar t, scalar dt) override;      // classical RK4
+    //  The last accepted instant, for a refusal that must say when.
+    void noteTimeAdvanced(scalar t) override { tAccepted_ = t; }
 
     //  A clean autonomous ODE on [n..., Vpermeated, S_solute...]: the
     //  adaptive driver owns the integration, as it does for the batch
@@ -210,13 +230,50 @@ private:
         scalar              Q_p   = 0.0;   // m^3/s
         scalar              Q_d   = 0.0;   // m^3/s
         scalar              V     = 0.0;   // m^3
+        scalar              rho_r = 0.0;   // kg/m^3, the retentate
+        scalar              rho_p = 0.0;   // kg/m^3, the permeate
+        int                 rhoPasses = 0; // passes that filled 1 m^3 of it
         std::vector<scalar> c_b;           // kmol/m^3, per SOLUTE
         std::vector<scalar> c_p;           // kmol/m^3, per SOLUTE
         std::vector<scalar> J_s;           // kmol/(m^2.s), per SOLUTE
     };
 
-    Fluxes evaluate(const sVector& n) const;
-    scalar volumeOf(const sVector& n) const;
+    //  `accepted`: a state of the run, not a trial stage of the integrator.
+    //  The densities are then always the package's own, and their use is
+    //  written to the run's source table.
+    Fluxes evaluate(const sVector& n, scalar Vperm, bool accepted) const;
+    const Fluxes& acceptedFluxes() const;         // of state_, kept while it stands
+    mutable Fluxes  evaluated_;
+    mutable sVector nEvaluated_;
+    mutable scalar  VpermEvaluated_ = 0.0;
+
+    //  THE ONE PLACE this unit asks the package for a density: the liquid of
+    //  composition `n` (any amounts) at the holdup's T and at P_feed.
+    scalar densityOf(const sVector& n, const std::string& liquid, bool record) const;
+    //  kmol of solvent in one m3 of permeate, at the permeate's own density.
+    scalar permeateSolvent(const std::vector<scalar>& c_p, bool record, int& passes) const;
+
+    //  v_i, m3/kmol, and whether V = sum n_i v_i is the package's answer.
+    void   measurePartialVolumes();
+    bool   volumesAdd(const sVector& n, scalar V) const;
+    scalar additiveVolume(const sVector& n) const;
+    sVector v_;
+    bool    additive_ = false;
+
+    scalar massOf(const sVector& n) const;        // kg
+    scalar volumeOf(const sVector& n) const;      // m^3, at rho_r(n)
+
+    //  alpha = Q_d/Q_p, the make-up ratio the mode declares.
+    scalar diafiltrateRatio() const { return constantVolume_ ? 1.0 : 0.0; }
+    //  The make-up solvent [kmol] that entered while dVperm [m3] permeated.
+    scalar makeUpMoles(scalar dVperm) const
+    { return diafiltrateRatio() * dVperm * rhoDia_ / MW_[iWater_]; }
+    //  The permeate collected since t = 0 [kg]:  M_0 + make-up - M(n).
+    scalar massPermeated() const
+    { return massOf(n0_) + makeUpMoles(Vperm_) * MW_[iWater_] - massOf(state_.n); }
+    //  An amount that left between two collections: refused by name when it
+    //  is negative by more than round-off.
+    scalar amountOut(std::size_t i, scalar out) const;
 
     const ThermoPackage* thermo_ = nullptr;
     BatchState           state_;
@@ -249,11 +306,12 @@ private:
     scalar     foulingK_   = 0.0;
     std::string foulingReason_;
     scalar     effectivePermeance(scalar Vperm) const;
-    scalar rho_       = 0.0;   // kg/m^3
-    scalar rhoDia_    = 0.0;   // kg/m^3, the diafiltrate
+    scalar rhoDia_    = 0.0;   // kg/m^3, rho_d: the pure solvent at T, P_feed
     bool   constantVolume_ = false;
 
     scalar V0_        = 0.0;   // m^3, the reference volume for diavolumes
+    scalar rho0_      = 0.0;   // kg/m^3, the retentate at the charge
+    scalar tAccepted_ = 0.0;   // s, the last accepted instant
     sVector n0_;               // the initial charge, for the washout KPIs
     std::vector<scalar> R0_s_; // initial observed rejection per solute
     //  THE PERMEATED VOLUME IS THE STATE; the diavolume count is DERIVED
