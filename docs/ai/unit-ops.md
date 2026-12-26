@@ -844,8 +844,8 @@ priced on the solid rung by the energy report and counted by the mass and
 element balances).  Limits, refused or unbuilt: one solid present at a time
 (two supersaturated at once REFUSES by name); `directMin` REFUSES (it
 publishes no element potentials, so the test has nothing to read); the
-`gibbsMap` props op does not carry the phase (`equilibriumReactor` does, since
-C14 slice 2 -- see its section).  Witness `tutorials/steady/gibbs/gibbs11_carbon_deposition`
+`gibbsMap` props op carries it cell by cell (CSV column `s_<name>`), and so does
+`equilibriumReactor` (C14 slice 2 -- see its section).  Witness `tutorials/steady/gibbs/gibbs11_carbon_deposition`
 (S/C 0.8 cokes, S/C 3 does not); gate `check_gibbs_solid_phase`.
 
 **THE SOLVE, LOGGED: `newtonLog <file>;` (2026-09-27, C15).**  Optional, in
@@ -1000,6 +1000,7 @@ key and is named the rounding surplus on the sheet.  Case:
 **A pressure drop at or above the inlet pressure of its side is REFUSED**, and
 one above a tenth of it is announced for a vapour side: both correlations take
 the inlet density all along (C1067).
+
 `model geometry;` rates a declared tube bundle (U and area COMPUTED from the
 tubes, Gnielinski/Kern films and the wall) and `model design;` sizes one for a
 target outlet temperature; both read `operation.geometry {}` and both accept,

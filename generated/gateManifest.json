@@ -763,8 +763,8 @@
     },
     "check_gibbs_condensables": {
       "exit": 0,
-      "claim": "check_gibbs_condensables: OK -- with water and methanol both condensable, elementPotential refuses a gas-only answer that leaves both supersaturated (280 K) and a one-liquid answer that leaves methanol supersaturated (300 K), reactiveFlash refuses the same 300 K miss, each naming y P, Psat and `model directMin;`; directMin returns a water + methanol liquid; gibbs07's one-liquid path is unchanged (gibbsMap counts such cells rather than refusing; adiabatic trial temperatures are not refused); and a gas below its dew point with NO species supersaturated on its own (benzene + toluene, 350 K, 0.6 bar) is refused by elementPotential naming the MIXED liquid, and carried by reactiveFlash and directMin to the Rachford-Rice split (1e-4).  NOT checked: the mixed onset AFTER one pure liquid has condensed (the test covers the species not condensed only).",
-      "seconds": 3.8
+      "claim": "check_gibbs_condensables: OK -- with water and methanol both condensable, elementPotential refuses a gas-only answer that leaves both supersaturated (280 K) and a one-liquid answer that leaves methanol supersaturated (300 K), each naming y P, Psat and `model directMin;`; reactiveFlash and directMin return the same water + methanol liquid; no gibbsMap cell is written converged with a vapour that must condense (cumene) or with sugar deposited above 600 K, and a cell without an answer leaves the rest of the map standing (graphite); gibbs07's one-liquid path is unchanged (adiabatic trial temperatures are not refused); and a gas below its dew point with NO species supersaturated on its own (benzene + toluene, 350 K, 0.6 bar) is refused by elementPotential naming the MIXED liquid, and carried by reactiveFlash and directMin to the Rachford-Rice split (1e-4).  NOT checked: the mixed onset AFTER one pure liquid has condensed (the test covers the species not condensed only).",
+      "seconds": 6.1
     },
     "check_gibbs_duhem": {
       "exit": 0,
@@ -2285,6 +2285,11 @@
       "exit": 0,
       "claim": "check_turbine_wet_inlet: OK -- 3 turbine stage(s) fed with wet steam in 2 of 2 turbine case(s) read: the published streams imply the declared isentropic efficiency on the saturation plateau within 1e-05 (worst 6.4e-07, 3 stage(s)), the unit's own entropy made equals the second-law ledger's, and each inlet is at or above the `minInletQuality` its unit declares; the sabotaged witness (inlet entropy on the vapour root) is reproved.  NOT judged on the plateau: 0 wet inlet(s) with a dry outlet; unread (stream names): 0; 19 turbine case(s) not run here.",
       "seconds": 0.2
+    },
+    "check_exit_zero_answers": {
+      "exit": 0,
+      "claim": "check_exit_zero_answers: OK -- a fractional stage count, a pressure drop above the inlet pressure and `mode adiabatic;` on an isothermal reactor are refused by name; a scan with its feed beside the gap returns the two liquids of a feed inside it; a batch reactor above its bubble point says so and one below does not; a mixer heated past its bubble point leaves in the flash's phase state with a duty the stream table closes; Monod growth with decay has its steady state (three balances by hand); three temperatures searched by Nelder-Mead give no less than one.  NOT checked: that a simplex passing the one-variable check is at the optimum.",
+      "seconds": 3.1
     }
   }
 }
