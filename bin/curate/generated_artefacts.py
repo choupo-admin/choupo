@@ -447,6 +447,12 @@ ENTRIES = [
        note="C777: the perfect-gas formula of the chapter laval-nozzle beside the ejector unit on the same streams and efficiencies, and what one "
             "normal shock in the mixed stream is worth; it also writes two marked blocks of the README of ejector01 (that file is not listed as an "
             "output: the rest of it is written by hand); needs the built engine"),
+    _e("vacuumSystemTable", ["gui/src/ui/methods/vacuumSystemTable.json"],
+       [PY, "bin/curate/c777_vacuum_rows.py"],
+       [PY, "bin/curate/c777_vacuum_rows.py", "--check"], "build",
+       note="C777: the vacuum set of vacuum01, its vent condenser at six temperatures, stages and condensers, the pressure between stages, 20 mbar, another "
+            "leak with the steam frozen, a compressor on the same load and the energy cost of each, read by the chapter vacuum-system; the check re-runs one row "
+            "of each family; needs the built engine"),
     _e("gasEmissionsTable", ["gui/src/ui/methods/gasEmissionsTable.json"],
        [PY, "bin/curate/c206_gas_rows.py"],
        [PY, "bin/curate/c206_gas_rows.py", "--check"], "build",
