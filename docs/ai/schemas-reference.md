@@ -1320,7 +1320,7 @@ Rotary pressure exchanger of seawater RO (DEV.md 4c C192): inputs ( highPressure
 
 ## `propertyPoint`  (propertyPoint operation)
 
-Single-point property evaluation: at a given (T, P, composition) the thermo package reports every property the chosen models can compute (Psat, gamma_i, K_i, Cp_ig, H, S, Z, v, ...). Results print to the run log.
+Single-point property evaluation: at a given (T, P, composition) the thermo package reports every property the chosen models can compute (Psat, gamma_i, K_i, Cp_ig, H, S, Z, v, ...). Results print to the run log. A transport property belongs to one phase: `viscosity` and `thermal_conductivity` are the vapour's and are refused, or left out of the default set, where the package places the state in the liquid; the `_liquid` keys are refused in the vapour unless `state` declares `liquidAt saturation;`.
 
 | Field | Required | Type | Unit | Description |
 |---|:-:|---|---|---|

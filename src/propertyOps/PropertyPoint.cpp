@@ -66,6 +66,7 @@ int PropertyPoint::run(const DictPtr& dict,
     const ThermoPackage& thermo = override ? *override : globalThermo;
 
     auto stateDict = dict->subDict("state");
+    const propertyOps::LiquidAt liquidAt = propertyOps::readLiquidAt(stateDict);
     auto compDict  = stateDict->subDict("composition");
 
     const scalar T    = stateDict->lookupScalar("T", Dims::temperature);
@@ -208,10 +209,10 @@ int PropertyPoint::run(const DictPtr& dict,
     };
     attempt("viscosity", "vapour viscosity",
             "declare `transport { vapour { viscosity { model Chung; } } }` in the property dictionary",
-            [&] { return thermo.viscosityGas(T, P_Pa, z); });
+            [&] { return propertyOps::evaluateProperty("viscosity", thermo, T, P_Pa, z); });
     attempt("thermal_conductivity", "vapour thermal conductivity",
             "declare `transport { vapour { thermalConductivity { model Eucken; } viscosity { model Chung; } } }`",
-            [&] { return thermo.thermalConductivityGas(T, P_Pa, z); });
+            [&] { return propertyOps::evaluateProperty("thermal_conductivity", thermo, T, P_Pa, z); });
     attempt("surface_tension", "surface tension",
             "declare `transport { interface { surfaceTension { } } }` (the records' laws) or name a model",
             [&] { return thermo.surfaceTension(T, z); });
@@ -247,7 +248,7 @@ int PropertyPoint::run(const DictPtr& dict,
             if (diag_.count(key)) continue;      // already emitted above
             try
             {
-                diag_[key] = propertyOps::evaluateProperty(key, thermo, T, P_Pa, z);
+                diag_[key] = propertyOps::evaluateProperty(key, thermo, T, P_Pa, z, liquidAt);
             }
             catch (const std::exception& e)
             {

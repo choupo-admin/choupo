@@ -59,7 +59,17 @@
     "state": {
       "type": "object",
       "title": "Held state",
-      "description": "The (T, P, composition) values held fixed (all but the swept variable)."
+      "description": "The (T, P, composition) values held fixed (all but the swept variable).",
+      "properties": {
+        "liquidAt": {
+          "type": "string",
+          "enum": [
+            "saturation"
+          ],
+          "title": "Where the liquid keys are read",
+          "description": "Absent: the transport keys of a liquid are read at (T, P) and refused where the package places that state in the vapour (the vapour keys are refused in the liquid, always). `saturation`: they are read on the saturated liquid at T, whatever P is."
+        }
+      }
     },
     "properties": {
       "type": "array",

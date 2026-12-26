@@ -27,6 +27,7 @@ License
 \*---------------------------------------------------------------------------*/
 
 #include "PropertyEvaluator.H"
+#include "propertyOps/PhasePlacement.H"
 #include "thermo/PropertyDomainError.H"
 #include "thermo/ThermoPackage.H"
 #include "thermo/activityCoefficient/ActivityModel.H"
@@ -121,12 +122,32 @@ bool inGap(const Hetero& h, scalar x1)
     return h.exists && x1 > h.xa + 1.0e-6 && x1 < h.xb - 1.0e-6;
 }
 
-} // namespace
+//  WHOSE KEY IS IT.  A transport key that is read at the state's own
+//  composition belongs to one phase.  Not in the list: the keys that name
+//  their own system and never read the composition (`D_gas`, the pair of the
+//  first two components; `D_L_inf_<solute>_in_<solvent>`; every
+//  `<key>_<component>` of a pure component).
+enum class Owner { none, vapour, liquid };
 
-scalar evaluateProperty(const std::string& propKey,
-                        const ThermoPackage& thermo,
-                        scalar T, scalar P_Pa,
-                        const sVector& xLiquid)
+Owner ownerOf(const std::string& k)
+{
+    auto starts = [&](const char* p) { return k.rfind(p, 0) == 0; };
+    if (k == "viscosity" || k == "viscosity_gas" || k == "mu"
+        || k == "thermal_conductivity" || k == "thermalConductivity"
+        || k == "k_gas" || k == "k" || starts("D_G_effective_"))
+        return Owner::vapour;
+    if (k == "viscosity_liquid" || k == "mu_L"
+        || k == "thermal_conductivity_liquid" || k == "k_liquid" || k == "k_L"
+        || k == "rho_liquid_kernel" || k == "diffusivity_liquid_effective"
+        || starts("D_L_effective") || starts("D_L_MS_") || starts("D_L_Fick_"))
+        return Owner::liquid;
+    return Owner::none;
+}
+
+scalar valueOf(const std::string& propKey,
+               const ThermoPackage& thermo,
+               scalar T, scalar P_Pa,
+               const sVector& xLiquid)
 {
     // Per-component properties of the form <prefix>_<componentName>.
     auto matchPerComp = [&](const std::string& prefix,
@@ -511,6 +532,36 @@ scalar evaluateProperty(const std::string& propKey,
     throw std::runtime_error(
         "PropertyEvaluator: unknown property '" + propKey
       + "'.  See PropertyEvaluator.H for the catalogue.");
+}
+
+} // namespace
+
+//  The value, then whether the state may be asked for it (C742): a package
+//  with no model for the key says so in its own words first.
+scalar evaluateProperty(const std::string& propKey,
+                        const ThermoPackage& thermo,
+                        scalar T, scalar P_Pa,
+                        const sVector& xLiquid,
+                        LiquidAt liquidAt)
+{
+    const scalar v = valueOf(propKey, thermo, T, P_Pa, xLiquid);
+    const Owner who = ownerOf(propKey);
+    if (who == Owner::vapour)
+        requireVapour(propKey, thermo, T, P_Pa, xLiquid);
+    else if (who == Owner::liquid && liquidAt == LiquidAt::state)
+        requireLiquid(propKey, thermo, T, P_Pa, xLiquid);
+    return v;
+}
+
+LiquidAt readLiquidAt(const DictPtr& state)
+{
+    if (!state->found("liquidAt")) return LiquidAt::state;
+    const std::string w = state->lookupWord("liquidAt");
+    if (w == "saturation") return LiquidAt::saturation;
+    throw std::runtime_error("state: `liquidAt " + w + ";` is not a word this block"
+        " knows.  Write `liquidAt saturation;` to read the liquid keys on the"
+        " saturated liquid at T whatever the pressure, or leave it out: the"
+        " liquid keys are then refused where (T, P) is a vapour.");
 }
 
 std::string propertyUnit(const std::string& k)

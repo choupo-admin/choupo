@@ -69,6 +69,7 @@ state* o
 state.T* n [K] >0
 state.P* n [Pa] >0
 state.composition* o
+state.liquidAt s {saturation}
 properties a<s>
 ```
 
@@ -83,6 +84,7 @@ vary.to n
 vary.n i >=2
 vary.points a<n>
 state o
+state.liquidAt s {saturation}
 properties* a<s>
 output* o
 output.file* s
@@ -103,6 +105,7 @@ varyY.from* n
 varyY.to* n
 varyY.n* i >=2
 state o
+state.liquidAt s {saturation}
 properties* a<s>
 output* o
 output.file* s

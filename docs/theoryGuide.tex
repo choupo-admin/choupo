@@ -25770,6 +25770,36 @@ drop.  A unit that needs a viscosity no declared model provides
 refuses loudly with the remedy --- no silent default.
 \end{tutoriallink}
 
+\subsection{A transport key belongs to one phase}\label{sec:transport-key-phase}
+
+A low-pressure gas model reads $T$ and the composition, not $P$, so nothing in
+it can notice that the state is a liquid.  The property bench therefore asks
+where the package places the state before it answers a transport key.
+For one component $i$ it compares the pressure with the saturation pressure of
+\S\ref{sec:pure-saturation}:
+\begin{equation}
+   P > P_i^{\mathrm{sat}}(T) \;\Rightarrow\; \text{liquid},
+   \qquad
+   P < P_i^{\mathrm{sat}}(T) \;\Rightarrow\; \text{vapour},
+   \label{eq:transport-key-phase}
+\end{equation}
+both phases existing on the line (within $10^{-6}$ of the pressure) and one
+fluid phase at or above $T_c$.  A mixture is placed by its isothermal flash; it
+is a liquid when the vapour fraction is zero, a vapour when it is one.  A vapour
+key (\code{viscosity}, \code{thermal\_conductivity}, \code{D\_G\_effective\_<i>})
+at a state placed in the liquid is refused by name, and so is a liquid key at a
+state placed in the vapour.  A state the package cannot place (no
+vapour-pressure curve, a flash that refuses) refuses nothing.
+
+Example: ethylene glycol at 298.15~K and 1~bar is a liquid
+($\mu = 1.70\times10^{-2}$~Pa\,s).  Chung's formula for its vapour gives
+$6.74\times10^{-6}$~Pa\,s there, 2500 times less.
+
+The liquid laws read $T$ alone, so a curve of liquid viscosity over temperature
+at one low pressure is the \emph{saturated} liquid's above the boiling point.  A
+case that wants it says so: \code{state \{ P 1 bar; liquidAt saturation; ... \}}.
+Gate: \code{check\_transport\_keys}.
+
 % ---------------------------------------------------------------------
 \section{Thermal conductivity}\label{ch:thermal-cond}
 

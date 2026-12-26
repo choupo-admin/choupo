@@ -50,6 +50,11 @@ Description
       Liquid matrices:      Gamma_<i>_<j>   D_L_Fick_<i>_<j>   (props quantities only;
                             the LAST component of the package takes the change)
 
+    A transport key belongs to ONE phase: a vapour key at a state the package
+    places in the liquid is refused by name, and the reverse (C742,
+    PhasePlacement.H); `state { liquidAt saturation; }` reads the liquid keys
+    on the saturated liquid at T whatever the pressure.
+
     Throws with a clear, student-readable message if the keyword is
     not in the catalogue, or if the state is missing a piece of data
     that the keyword needs (e.g. Psat for a non-volatile component).
@@ -57,6 +62,7 @@ Description
 
 #pragma once
 
+#include "core/Dictionary.H"
 #include "core/Types.H"
 #include "thermo/transport/WilkeReduction.H"          // C329 B2a (D_G_effective_<c>)
 #include "thermo/transport/LiquidDiffusionMatrix.H"    // C329 B2a (Gamma, Fick matrix)
@@ -68,11 +74,22 @@ class ThermoPackage;
 
 namespace propertyOps {
 
+//  WHERE A LIQUID KEY IS READ (C742).  `state`: at (T, P), and refused when
+//  the package places that state in the vapour.  `saturation`: on the
+//  saturated liquid at T whatever P is, because the case declares
+//  `state { liquidAt saturation; }` -- the liquid laws read T alone, and a
+//  curve over temperature at one low pressure is that liquid's.
+enum class LiquidAt { state, saturation };
+
+//  The declaration, from an operation's `state {}` block.
+LiquidAt readLiquidAt(const DictPtr& state);
+
 scalar evaluateProperty(const std::string& propKey,
                         const ThermoPackage& thermo,
                         scalar T_K,
                         scalar P_Pa,
-                        const sVector& xLiquid);
+                        const sVector& xLiquid,
+                        LiquidAt liquidAt = LiquidAt::state);
 
 //  THE UNIT OF A CATALOGUE KEYWORD, beside the catalogue that computes it
 //  (DEV.md 4c C168): the SI unit evaluateProperty returns the keyword in,

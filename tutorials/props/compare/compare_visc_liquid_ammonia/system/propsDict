@@ -23,8 +23,10 @@
   pins it until then; the golden pins only the scan's point counts, so the
   re-import moves no golden row.  Note this case scans a SINGLE method (Andrade) -- it is a
   single-correlation curve, not a multi-method comparison.  Ammonia is liquid
-  only under pressure in this T window; viscosity_liquid is a pure-T
-  correlation, so the state P is immaterial to the value.
+  only under pressure in this T window, and at 1 bar it is a vapour above
+  240 K: `liquidAt saturation;` says the key is read on the SATURATED liquid
+  at each T (the correlation reads T alone).  Without it the scan is refused
+  above the boiling point.
 \*---------------------------------------------------------------------------*/
 
 operations
@@ -33,7 +35,7 @@ operations
         name        mu_andrade;
         type        propertyScan1D;
         vary        { variable T;  from 235 K;  to 300 K;  n 27; }
-        state       { P 1 bar;  composition { NH3 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { NH3 1.0; } }
         thermo      { transport { liquid { viscosity { model Andrade; } } } }
         properties  ( viscosity_liquid );
         output      { file mu_andrade.csv; }

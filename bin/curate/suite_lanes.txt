@@ -232,6 +232,7 @@ PRE  | ISO    | bin/curate/check_ammonia_rate.py                   | ISO (privat
 PRE  | PAR    | bin/curate/check_pfr_ergun.py                      | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool
 PRE  | PAR    | bin/curate/check_cooled_pfr.py                     | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool
 PRE  | ISO      | bin/curate/check_transport_correlations.py         | C167 slice 4 (2026-11-19: run alone and pooled, identical output, no leak); was SERIAL: exit 1 in the traced sweep: its writes are not known in full
+PRE  | PAR      | bin/curate/check_transport_keys.py                 | C742: runs the engine on cases it builds in a temporary directory; writes nothing in the tree
 PRE  | PAR    | bin/curate/check_srk_h2n2_aad.py                   | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool
 PRE  | PAR    | bin/curate/check_chemsep_transport.py              | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool
 PRE  | PAR    | bin/curate/check_unifac_key.py                     | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool

@@ -1474,6 +1474,15 @@ C402; a props operation's inline fragment still reads, as an unnamed variant).  
   state at (T, P), refused where the formulation places the state in the
   liquid; ask `viscosity_liquid` / `thermal_conductivity_liquid` there.
   Until the review they returned the saturated LIQUID's values.
+- The same rule holds for EVERY package (C742, `src/propertyOps/PhasePlacement.H`):
+  a vapour transport key (`viscosity`, `thermal_conductivity`,
+  `D_G_effective_<c>`) at a state the package places in the liquid is refused,
+  and a liquid key (`viscosity_liquid`, `thermal_conductivity_liquid`,
+  `D_L_effective`, ...) at a state it places in the vapour.  One component is
+  placed by its saturation pressure, a mixture by its flash; a state the package
+  cannot place refuses nothing.  A liquid curve over T at one low pressure needs
+  `state { P 1 bar; liquidAt saturation; ... }`.  `propertyPoint` leaves
+  `viscosity` and `thermal_conductivity` out of a liquid point and says so.
 - `Z` = `Z_vapour` is the vapour-label root of the EoS; `Z_liquid` is the
   liquid-label root of the same EoS at the same (T, P, x) (P v_L / RT).  A
   phase with no real root of its kind is priced on the EoS's pseudo-root and

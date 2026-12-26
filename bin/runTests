@@ -6630,6 +6630,21 @@ PYEOF
     fi
     rm -f /tmp/transportc.$$
 
+    # transport-keys gate (2026-12-26, BACKLOG C742).  `viscosity` is the
+    # vapour's: asked of liquid ethylene glycol it answered 6.74e-6 Pa s at
+    # exit 0, and propertyPoint added the number unasked to every liquid point
+    # (48 golden rows pinned it).  Runs one small package in a temporary
+    # directory; writes nothing in the tree.
+    if gate_exec "$ROOT/bin/curate/check_transport_keys.py" > /tmp/transportk.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "transport-keys-gate" "$(gate_claim check_transport_keys /tmp/transportk.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_transport_keys.py)\n" "transport-keys-gate"
+        cat /tmp/transportk.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/transportk.$$
+
     # srk-h2n2-aad gate (2026-09-09).  Vitor asked whether the thermodynamic
     # models the green ammonia plant runs on are backed by measurement at its
     # pressures.  tutorials/props/molecular/srk01_h2n2_density evaluates the
