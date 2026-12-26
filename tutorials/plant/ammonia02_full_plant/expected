@@ -1211,3 +1211,7 @@ kpi     waterCooler            UA_segments      887536.206508    1e-4
 kpi     waterCooler            dT_min_segments  14.5307361013    1e-4
 kpi     waterCooler            profile_residual 6.22374799796e-12 1e-4
 kpi     waterCooler            profile_segmentwise 1                1e-4
+kpi     economics              annualProductMass 464847268.059    1e-4
+kpi     economics              directVariableCostPerKg 0.351818278303   1e-4
+kpi     economics              productionCostPerKg 0.467622908719   1e-4
+kpi     economics              variableCostPerKg 0.432736482313   1e-4

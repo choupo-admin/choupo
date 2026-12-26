@@ -425,3 +425,6 @@ boundary global                 noBoundary       false            exact
 source  dryer                  liquidDensity    idealMixing[referenceEquation.IAPWS95+flatVliq] exact
 source  dryer                  liquidViscosity  stated.swindellsSucroseWaterViscosity exact
 source  dryer                  surfaceTension   StoredCorrelation/Butler exact
+kpi     economics              annualProductMass 320246.155091    1e-4
+kpi     economics              directVariableCostPerKg 3.69288519877    1e-4
+kpi     economics              variableCostPerKg 4.54224879449    1e-4

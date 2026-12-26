@@ -355,3 +355,7 @@ kpi     books                  totalLiabilities_y7 0                1e-4
 kpi     books                  totalLiabilities_y8 0                1e-4
 kpi     books                  totalLiabilities_y9 0                1e-4
 kpi     books                  worstRelativeError 2.13289226978e-16 abs:1e-09
+kpi     economics              annualProductMass 16371956.62      1e-4
+kpi     economics              directVariableCostPerKg 0.0641441600622  1e-4
+kpi     economics              productionCostPerKg 0.553263786269   1e-4
+kpi     economics              variableCostPerKg 0.0788973168765  1e-4

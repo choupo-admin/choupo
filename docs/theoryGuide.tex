@@ -55893,6 +55893,25 @@ uncertainty upstream of it}.  The correlations behind the FCI are
 study-grade, so the NPV is a study-grade number wearing however many digits
 the arithmetic produced.
 
+\paragraph{The cost per kilogram, and the part of it that moves with production.}\label{par:cost-per-kg}
+With $m=\sum_p \dot m_p\,H$ the annual mass of every \emph{priced} product
+($H$ the hours on stream), the run prints and publishes three costs of one
+kilogram beside $m$ (\code{annualProductMass}):
+\begin{align}
+c_{\mathrm{full}} &= \mathrm{COM_d}/m &&\text{\code{productionCostPerKg}},\nonumber\\
+c_{\mathrm{var}}  &= 1.23\,(C_{RM}+C_{UT}+C_{WT})/m &&\text{\code{variableCostPerKg}},\label{eq:cost-per-kg}\\
+c_{\mathrm{bills}} &= (C_{RM}+C_{UT}+C_{WT})/m &&\text{\code{directVariableCostPerKg}}.\nonumber
+\end{align}
+$c_{\mathrm{var}}$ is the group of $\mathrm{COM_d}$ that a ramp-up scales, with
+the factor 1.23 that the estimate puts on the bills for the overheads that
+follow them; $c_{\mathrm{bills}}$ is what the suppliers invoice.  None contains
+depreciation, tax or a return.  A price between $c_{\mathrm{var}}$ and
+$c_{\mathrm{full}}$ keeps a built plant running and does not pay for its fixed
+costs.  With two products $m$ is their sum: the cost is that of a mean
+kilogram, not of either product.  No product with mass, no line.  By hand on
+\code{economics01\_esterification\_dcf}: bills of
+$11.353078$~EUR/kg $\times 1.23 = 13.964286$~EUR/kg, as printed.
+
 \paragraph{The break-evens: three questions, three answers.}\label{par:break-even}
 \code{breakEven \{\}} publishes two answers that say different things, and
 \code{breakEven \{ price ( \ldots ); \}} adds a third.  (1)~The

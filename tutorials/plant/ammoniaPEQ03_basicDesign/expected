@@ -1343,3 +1343,6 @@ kpi     economics              breakEven_operating_sales 206068015.538    1e-4
 kpi     economics              breakEven_operating_variable 187898509.985    1e-4
 kpi     economics              breakEven_price_H2Feed 1.86311183185    1e-4
 kpi     economics              breakEven_price_ProductNH3 0.560844425215   1e-4
+kpi     economics              annualProductMass 388807576.488    1e-4
+kpi     economics              directVariableCostPerKg 0.392901335997   1e-4
+kpi     economics              variableCostPerKg 0.483268643276   1e-4

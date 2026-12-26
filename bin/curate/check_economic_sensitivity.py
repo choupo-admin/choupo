@@ -758,6 +758,30 @@ def arm_land_source():
         fail("(l) withSensitivityValue does not move `in.landPrice` for `land.price`")
 
 
+# ------------------------------------------------------- C1000: per kg, prices --
+def arm_cost_per_kg(out, d, price):
+    """(m) THE COST PER KG (C1000 E1).  The mass sold is the revenue over the
+    one price; the three costs are COM_d, 1.23 x the bills and the bills over
+    it.  The defect: `productionCostPerKg` was published only by a run whose
+    working capital was built up, and nothing said which part of it moves with
+    production, so a page divided the bills by hand and forgot the 1.23.
+
+    By-hand sabotage (restored, rebuilt): the 1.23 dropped from
+    `variableCostPerKg` -> red here on economics01."""
+    k = kpis_economics(out)
+    rows, _, cur = read_cashflow(d)
+    m = max(x[f"revenue_{cur}"] for x in rows) / price
+    bills = k["C_RM"] + k["C_UT"] + k.get("C_WT", 0.0)
+    want = {"annualProductMass": m, "productionCostPerKg": k["COM_d"] / m,
+            "variableCostPerKg": 1.23 * bills / m, "directVariableCostPerKg": bills / m}
+    for key, w in want.items():
+        got = k.get(key)
+        if got is None:
+            fail(f"(m) {d.name}: no kpi economics.{key}")
+        elif abs(got - w) > 1e-6 * abs(w):
+            fail(f"(m) {d.name}: economics.{key} is {got}, by hand {w:.8g}")
+
+
 def main():
     argv = sys.argv[1:]
     keep = reuse = None
@@ -814,6 +838,7 @@ def main():
                  " sensitivity.csv was written")
         if "sens_" in (ECON01 / "expected").read_text():
             fail("(f) economics01's golden carries sens_ rows for a block it does not declare")
+        arm_cost_per_kg(out, d, 1.10)      # (m) vapProd at 1.10 EUR/kg
 
         arm_source()
         arm_land(get)
@@ -843,7 +868,9 @@ def main():
           " publishes and writes nothing of it; and every discounting and"
           " after-tax expression lives inside appraise(), which both ends of"
           " every bar call; " + "; ".join(LAND_CLAIM) + "; and the land's"
-          " arithmetic lives inside appraise() alone.  NOT COVERED: whether an end is sensible (author's"
+          " arithmetic lives inside appraise() alone; the cost of one kilogram"
+          " (full, variable, bills) is COM_d and its variable group over the mass"
+          " sold.  NOT COVERED: whether an end is sensible (author's"
           " assumption), correlated inputs, a perturbed ramp-up or multi-year"
           " construction, IRR/payback recomputation, and byte-identity against"
           " the previous build (measured once, not gated).")

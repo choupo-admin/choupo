@@ -628,3 +628,6 @@ source  inventory_'NH3Storage/tank2' liquidDensity    referenceEquation.Gao2023 
 source  inventory_'Separator'  liquidDensity    referenceEquation.Gao2023 exact
 source  inventory_'StorageFlash' liquidDensity    referenceEquation.Gao2023 exact
 source  storage_'NH3Storage'   liquidDensity    referenceEquation.Gao2023 exact
+kpi     economics              annualProductMass 389175011.785    1e-4
+kpi     economics              directVariableCostPerKg 0.410519225767   1e-4
+kpi     economics              variableCostPerKg 0.504938647694   1e-4

@@ -674,3 +674,6 @@ kpi     economics              breakEven_price_H2Feed 1.61697794298    1e-4
 kpi     economics              breakEven_price_ProductNH3 0.616231520996   1e-4
 kpi     economics              sens_price_ProductNH3_IRR_high 0.445372962952   1e-4
 kpi     economics              sens_price_ProductNH3_payback_high 2.66981851483    1e-4
+kpi     economics              annualProductMass 388847823.387    1e-4
+kpi     economics              directVariableCostPerKg 0.46199770818    1e-4
+kpi     economics              variableCostPerKg 0.568257181061   1e-4

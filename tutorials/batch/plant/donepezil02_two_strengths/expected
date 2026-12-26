@@ -1536,3 +1536,6 @@ kpi     books                  totalLiabilities_ym1 0                1e-4
 kpi     books                  worstRelativeError 3.08977292075e-16 abs:1e-09
 boundary global                 noBoundary       false            exact
 boundary global                 residual_denom_kW 145.477169779    1e-4
+kpi     economics              annualProductMass 34828            1e-4
+kpi     economics              directVariableCostPerKg 21.3456344506    1e-4
+kpi     economics              variableCostPerKg 26.2551303742    1e-4

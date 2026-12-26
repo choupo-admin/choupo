@@ -115,6 +115,15 @@ struct PricedStream
     std::string provenance;
 };
 
+//  THE ANNUAL PRODUCT MASS (kg/yr): every PRICED product, on the hours the plant
+//  runs.  The one divisor of every cost per kg this pass prints (C1000 E1).
+scalar annualProductMass(const std::vector<PricedStream>& products, scalar H)
+{
+    scalar m = 0.0;
+    for (const auto& p : products) m += p.massFlow * 3600.0 * H;
+    return m;
+}
+
 //  WHERE A PRICE CAME FROM (C389, PR-07).  The origin of one entry of
 //  constant/economics, read from its `provenance { origin "..."; kind ...; }`
 //  block (a `kind` is one of published | quote | assumption: what KIND of
@@ -315,8 +324,7 @@ WorkingCapitalBuildUp buildWorkingCapital(const DictPtr& model,
     };
 
     //  ---- the unit cost of each component held -------------------------
-    scalar productMass = 0.0;                                  // kg/yr
-    for (const auto& p : products) productMass += p.massFlow * 3600.0 * H;
+    const scalar productMass = annualProductMass(products, H);   // kg/yr
     if (!(productMass > 0.0))
         throw std::runtime_error("economics: the `workingCapital { ... }` model"
             " values what the plant holds at its cost of manufacture per kg of"
@@ -3886,6 +3894,22 @@ int EconomicsPass::run(SimulationResult& result)
               << 1.23 * (C_RM + C_UT + C_WT) << " EUR/yr\n";
     std::cout << "    COM_d (total)                = " << std::setw(14) << COM_d
               << " EUR/yr   [depreciation NOT included]\n";
+    //  PER KG OF PRODUCT (C1000 E1): the full cost, the part that moves with
+    //  production (1.23 x the bills, the factor COM_d applies to them) and the
+    //  bills themselves.  A price above the second and below the first keeps a
+    //  built plant running and does not pay for a new one.
+    const scalar productMass = annualProductMass(products, H);     // kg/yr
+    if (productMass > 0.0)
+        std::cout << "    annual product mass          = " << std::setw(14) << productMass
+                  << " kg/yr   (every priced product)\n" << std::setprecision(6)
+                  << "      COM_d per kg               = " << std::setw(14) << COM_d / productMass
+                  << " EUR/kg\n"
+                  << "      variable cost per kg       = " << std::setw(14)
+                  << 1.23 * (C_RM + C_UT + C_WT) / productMass
+                  << " EUR/kg  (the 1.23 x line)\n"
+                  << "      bills per kg               = " << std::setw(14)
+                  << (C_RM + C_UT + C_WT) / productMass
+                  << " EUR/kg  (C_RM + C_UT + C_WT as invoiced)\n" << std::setprecision(0);
 
     std::cout << "\n  -- Revenue ---------------------------------------------------\n";
     for (const auto& p : products)
@@ -4693,6 +4717,16 @@ int EconomicsPass::run(SimulationResult& result)
         econ["operatorsPerShift_correlation"] = N_OL_per_shift;
         econ["C_OL_correlation"]              = C_OL_correlation;
     }
+    //  THE COST PER KG AND ITS VARIABLE PART (C1000 E1); absent when no priced
+    //  product carries mass.  `productionCostPerKg` is the value the built-up
+    //  working capital prices its stocks at.
+    if (productMass > 0.0)
+    {
+        econ["annualProductMass"]        = productMass;
+        econ["productionCostPerKg"]      = COM_d / productMass;
+        econ["variableCostPerKg"]        = 1.23 * (C_RM + C_UT + C_WT) / productMass;
+        econ["directVariableCostPerKg"]  = (C_RM + C_UT + C_WT) / productMass;
+    }
     econ["grossMargin_RM"]    = grossMargin_RM;
     econ["grossMargin_RM_UT"] = grossMargin_RM_UT;
     econ["NPV"]          = NPV;
@@ -4734,7 +4768,6 @@ int EconomicsPass::run(SimulationResult& result)
         econ["WC_gross"]            = wcb.gross;
         econ["WC_net"]              = wcb.net;
         econ["WC_fractionRule"]     = wcb.fractionRule;
-        econ["productionCostPerKg"] = wcb.productionCostPerKg;
     }
     //  THE SENSITIVITY, two ends per declared input (C68) -- published only
     //  when declared, so every other case publishes exactly what it did.

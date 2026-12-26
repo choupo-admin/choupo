@@ -1507,6 +1507,15 @@ other at COM_d per kg of product -- never at the sales price.  Published as
 object, and `reports/economics/workingCapital.csv`, with 0.15 x FCI printed
 beside it for comparison.  Worked case: `tutorials/plant/ammoniaPEQ_baseCase`.
 
+**THE COST PER KG OF PRODUCT (C1000 E1).**  Every economics run whose priced
+products carry mass prints, under COM_d, and publishes in `kpis.economics`:
+`annualProductMass` (kg/yr, every priced product, on the hours on stream),
+`productionCostPerKg` = COM_d / that mass, `variableCostPerKg` = 1.23 x (C_RM +
+C_UT + C_WT) / that mass (the group a ramp-up scales) and
+`directVariableCostPerKg` = the same bills without the 1.23.  No key asks for
+them.  With two products the kilogram is a mean one.  Theory Guide
+`par:cost-per-kg`.
+
 **THE START-UP YEARS: CONSTRUCTION, RAMP-UP, START-UP COST (2026-10-11).**  Four
 opt-in keys in the same `economics {}` block; a case declaring none of them (and
 `constructionPeriod 1;` or no such key) keeps the one-year timeline, FCI and WC
