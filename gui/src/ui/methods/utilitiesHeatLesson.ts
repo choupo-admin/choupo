@@ -318,7 +318,7 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
       body: "That chapter finds, for a whole set of streams, the least hot and cold utility any recovery network can reach and where the pinch lies: the trade-off of this section without the single-exchanger restriction." },
     body: "A hot stream that must be cooled and a colder process stream that must be heated exchange "
       + "heat before either meets a utility; each kilowatt exchanged saves one of hot utility and one "
-      + "of cold.  The exchanger needs the area \\(A = Q/(U\\,\\Delta T_\\mathrm{lm})\\).  With "
+      + "of cold.  The exchanger needs the area \\(A = Q/(U\\,\\Delta T_\\mathrm{lm})\\) for the duty \\(Q\\).  With "
       + "\\(\\Delta T_\\mathrm{min}\\) the smallest temperature difference accepted between the two "
       + "streams, a counter-current exchanger recovers at most "
       + "\\(\\mathrm{CP}_\\mathrm{min}\\,(T_\\mathrm{h,in} - T_\\mathrm{c,in} - \\Delta T_\\mathrm{min})\\), "
@@ -333,13 +333,11 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
       + "or air.  For such low-grade heat the alternatives are the heat pump, computed above, and the "
       + "{@absorption-refrigeration|absorption chiller} and the organic Rankine cycle, which this chapter names and does not "
       + "compute.  \\(U\\) and the streams are the case's inputs: the example is a rating, not a design.",
-    formula: String.raw`Q = U A\,\Delta T_\mathrm{lm}, \quad \Delta T_\mathrm{lm} = \frac{\Delta T_1 - \Delta T_2}{\ln(\Delta T_1/\Delta T_2)}, \quad Q_\mathrm{rec} = \mathrm{CP}_\mathrm{min}\,(T_\mathrm{h,in} - T_\mathrm{c,in} - \Delta T_\mathrm{min})`,
+    formula: String.raw`Q_\mathrm{rec} = \mathrm{CP}_\mathrm{min}\,(T_\mathrm{h,in} - T_\mathrm{c,in} - \Delta T_\mathrm{min})`,
     where: [
       { sym: "U", means: "The {@overall-heat-transfer-coefficient|overall heat-transfer coefficient}.  An input; real values depend on the fluids and the exchanger.", unit: "kW/(m2 K)" },
       { sym: "A", means: "The heat-transfer area the duty needs.", unit: "m2" },
-      { sym: "\\Delta T_\\mathrm{lm}", means: "The log-mean temperature difference of the counter-current exchanger.", unit: "K" },
-      { sym: "\\Delta T_1", means: "The temperature difference between the streams at one end of the exchanger.", unit: "K" },
-      { sym: "\\Delta T_2", means: "The temperature difference between the streams at the other end.", unit: "K" },
+      { sym: "\\Delta T_\\mathrm{lm}", means: "The log-mean temperature difference of the counter-current exchanger: a mean of the temperature differences between the streams at its two ends, written out in the chapter on exchanger rating.", unit: "K" },
       { sym: "Q_\\mathrm{rec}", means: "The heat recovered between the two streams when the closer end reaches the minimum difference.", unit: "kW" },
       { sym: "\\mathrm{CP}_\\mathrm{min}", means: "The smaller of the two streams' heat-capacity flows (mass flow times specific heat).", unit: "kW/K" },
       { sym: "T_\\mathrm{h,in}", means: "The inlet temperature of the hot stream.", unit: "K" },

@@ -1254,3 +1254,101 @@ if __name__ == "__main__":
             for r in sorted(rows, key=lambda r: (-r["score"], r["concept"], r["tool"])):
                 f.write("\t".join(str(x) for x in [r["concept"], r["home"], r["tool"], r["module"], r["kind"], r["n"], r["title"], "".join(sorted(r["ev"])), r["score"], int(r["strong"]), r["words"], json.dumps(r["ev"], ensure_ascii=False)]) + "\n")
 ```
+
+## 10. The 44 `restated` rows judged one by one (2026-12-26)
+
+Before this slice the ledger held 44 rows of kind `restated`, most with the
+generic reason of the slice that listed them.  Each section was read beside its
+home and given one of two ends.  FOLDED: no worked example, problem, question,
+derivation or control of the section substitutes into the equation, so the
+display and the glossary rows that served only it were deleted, the body names
+the result in one line with the `{@concept}` mark, and the row left the ledger.
+KEPT, final: the reader needs the equation under the eyes to follow a
+computation of the section; the text is untouched and the reason column of the
+row now names that computation.  Result: 9 folded, 35 kept.
+
+The ledger has no kind for "judged final" and none was added: a kept row is
+`restated` with a specific reason that ends in "judged final 2026-12-26", and
+this table is the list of the judged rows.  A `restated` row without that
+ending is a row listed after this date and not yet judged.
+
+The glossary of a section is drawn only under a display equation
+(`lessonStep.tsx`), so a fold that removes the whole display removes its
+glossary too; a symbol a later section still uses is glossed there (the
+standard reaction heat capacity moved to the section on the equilibrium
+constant).  The fold of `four-ways-mixture / unifac-on-the-pair` also paid the
+`other-equation` row of `cosmo-sac` on the same display, and the notation
+allowance of the methane chapter's gas constant in cal/(mol K) went with its
+glossary row.
+
+| chapter | section | concept | end | reason |
+|---|---|---|---|---|
+| fitted-model-limits | thermodynamic-consistency-of-measured-data | activity-coefficient | kept | the engine's point test described in the section evaluates the left-hand side of this binary Gibbs-Duhem equation at each interior point by central differences, and the closing claim (a model curve satisfies it identically) is about it |
+| four-ways-mixture | nrtl-record-of-the-pair | nrtl | folded | the body already writes tau_ij = a_ij + b_ij/T and names alpha, all the section uses; the display and its twenty glossary rows served no computation |
+| four-ways-mixture | unifac-on-the-pair | unifac | folded | the display was ln gamma = combinatorial + residual, which the body says in words; no example substitutes |
+| database-to-parameters | nrtl-form-of-the-regression | nrtl | kept | Example 1 of the section substitutes the regressed b into tau = b/T and G = exp(-alpha tau), the two terms of this binary form (a held at 0, alpha at 0.30) |
+| methane-assembly | rate-constant-of-an-elementary-reaction | arrhenius-law | folded | the display repeated the inline k = A T^b exp(-E_a/RT) of the body, which stays as the one line with the mark; every example of the chapter is an engine run |
+| correlation-simplicity | laminar-flow-a-group-drops-out-the-other-enters-as-a-power | friction-factor | kept | the section's derivation (momentum balance, parabola, mean velocity) ends at f = 64/Re, and the body reads the absent roughness and the exponent -1 off it |
+| transfer-unit | film-coefficients-and-the-overall-coefficient | overall-mass-transfer-coefficient | kept | row 1 of the derivation multiplies 1/K_y = 1/k_y + m/k_x by G/a to obtain the heights H_OG = H_G + lambda H_L |
+| wegstein | fixed-point-form-of-a-recycle | tear-stream | kept | x = G(x) and r(x) = G(x) - x define the G and r on which the later steps of the chapter are written (the Wegstein update on G(x_k), the Jacobian dG/dx - I, the stopping test) |
+| standard-state | standard-reaction-enthalpy-at-298-15-k-and-at-the-process-temperature | kirchhoff-relation | folded | the section compares two arrangements of one balance and substitutes into neither; the relation is named in words with its mark, and the section on the equilibrium constant still prints its differential form |
+| four-ways-mixture | wilson-record-of-the-case | wilson-equation | folded | no example or control of the chapter substitutes into the model; the section is about the record (two energies per pair, provenance assumed); one line names the coefficient the constants form |
+| unifac-theory | combinatorial-part | uniquac | kept | Example 2 (combinatorial part at the composition set) substitutes r, q and x into this Staverman-Guggenheim formula term by term |
+| cosmo-sac-theory | combinatorial-part | uniquac | kept | Example 5 (combinatorial part at the composition set) computes l, phi/x, theta/phi and ln gamma^C with this formula from the cavity's r and q |
+| open-molecular-tools | activity-coefficients-from-the-sigma-profile-cosmo-sac | uniquac | kept | the question l-size substitutes r = 2.5, q = 2.0 and z = 10 into l = (z/2)(r - q) - (r - 1) of this derivation row (its hint opens this step) |
+| methane-assembly | pressure-dependent-recombination-of-methyl-radicals | fall-off | folded | no example evaluates the blend; the section reads the delay with and without the route; the body names the blend between the two limits and the broadening factor |
+| sour-water | k-values-of-a-reactive-stage | partial-pressure | kept | the display sets the two branches of the engine's effective K side by side, y/x in two phases and p_eq/(P x) below the bubble point, which the body says agree on the bubble line |
+| economics-errors | three-rules-for-the-working-capital | working-capital | kept | Example 10 computes the three working capitals of one plant with W_F = beta F, W_S = alpha S and the itemized sum, and the derivation discounts the one adopted |
+| sle-pair | two-nrtl-parameters-from-the-activity-coefficients | nrtl | kept | the least-squares objective of the display is written on ln gamma_1 of this binary form with tau = b/T, the function the section fits |
+| four-ways-mixture | unifac-on-the-pair | uniquac | folded | the same display as the row above; the Staverman-Guggenheim form is named with its mark |
+| claus-gibbs | gibbs-energy-minimization-with-element-balances | partial-molar-property | kept | the display is the minimization problem itself: G = sum n_i mu_i is its objective, stated with the element constraints and the mu_i the engine uses |
+| route-screening | composition-at-the-minimum-of-gibbs-energy | partial-molar-property | kept | row 1 of the derivation states the constrained minimum of G = sum n_i mu_i, from which row 2 obtains the multiplier condition the engine's lambda_k satisfy |
+| transfer-unit | hetp-and-its-relation-to-the-height-of-a-transfer-unit | hetp | kept | the section derives the relation (Kremser's stage count over Colburn's N_OG, three rows ending at HETP = H_OG ln lambda/(lambda - 1)), which the home quotes without a derivation |
+| drying | moisture-content | moisture-content | kept | the example of the section (moisture content of the charge on both bases) substitutes the charge's X into w = X/(1 + X), the pair of this display |
+| drying | moisture-content | dry-basis | kept | the same display and the same example: w_0 = X_0/(1 + X_0) is computed from the dry-basis X the engine reports |
+| utilities-heat-quality | heat-recovery-before-the-cold-utility | log-mean-difference | folded | Example 9 reads the engine's rating table and forms no log mean by hand; the body's inline A = Q/(U dT_lm) is the one line, and the display keeps the section's own Q_rec |
+| heat-between-two-streams | integrated-forms-log-mean-difference-and-effectiveness | log-mean-difference | kept | the rate card of section 7 and problem 4 form the log-mean of the two terminal differences and F = Q/(U A dT_lm) with this relation |
+| sour-water | k-values-of-a-reactive-stage | k-value | kept | Example 3 forms K_i = y_i/x_i on each stage from the apparent mole fractions of the profile; the same display as the partial-pressure row |
+| levenspiel | reactor-volume-as-an-area | plug-flow-reactor | kept | the figure's area under 1/(-r_A) and the trapezoid sum the page forms over the engine's published points are this integral, V = F_A0 integral dX/(-r_A) |
+| four-ways-mixture | thermodynamic-consistency-of-the-measured-data | herington-area-test | kept | the body states the engine's three departures (interior points only, the denominator, T_max and T_min) on D and J as written here, and Example 1 reads the engine's D and J against \|D - J\| < 10 |
+| sentence-to-decision | weighted-least-squares | fit-residual | kept | the display's chain chi2_engine = sum (r_k/U_k)^2 = chi2/k_c^2 can be followed only with r_k written beside chi2, which is written on T_meas - T_calc |
+| cosmo-sac-theory | activity-coefficient-at-infinite-dilution-and-in-the-pure-liquid | infinite-dilution-activity-coefficient | folded | the limit definition repeated the first sentence of the body (the model's value at x_i = 0, marked); the display keeps the section's own statement gamma_i = 1 at x_i = 1 |
+| thermo-experiments | a-mixture-boils-over-a-range-of-temperature | flash-line | kept | the experiment's card obtains the liquid composition x from this balance (the lever rule) at each vapor fraction |
+| ponchon-savarit | difference-point-of-the-stripping-section | column-energy-balance | kept | row 1 of the derivation writes the three balances of the column, and row 2 turns this one into F h_F = D Delta_D + B Delta_B |
+| heat-between-two-streams | integrated-forms-log-mean-difference-and-effectiveness | number-of-transfer-units | kept | problem 4 computes NTU = U A/C_min and checks 1 - exp(-NTU) against the effectiveness, the C_r = 0 row of this derivation |
+| compressor-choice | duty-inlet-volume-flow-pressure-ratio-and-head | isentropic-temperature-exponent | kept | row 1 of the derivation forms the path exponent m = a/eta_p of the head from it, and the examples compute H and W with that m |
+| equilibrium-moisture | free-moisture | characteristic-drying-curve | kept | the body integrates the tray balance m_s dX/dt = -R A with this rate law (f = Phi) to the section's own X(t), whose time constant is the tau printed here |
+| dryer-diagnosis | time-limited-operation | spray-residence-time | kept | t_res = H/v_p heads the section's chain (v_p = v_g + v_t, v_t by Stokes's law); Example 3 doubles H, and the remedies (taller chamber, lower gas velocity, finer spray) are read on the three |
+| adsorption-isotherms | concentration-and-loading | batch-solute-balance | kept | row 1 of the derivation is the flask balance, solved in row 2 for the loading q of each laboratory point the regression takes |
+| one-flux-many-units | flux-laws-of-the-engine-s-unit-operations | linear-driving-force | kept | the fixed-bed row of the section's list of the engine's flux laws: the three-resistance sum beside it is written on k_LDF of this law |
+| tank-response | the-same-experiment-in-frequency | first-order-frequency-response | kept | Example 3 sets the engine's amplitude ratio and phase at omega tau = 1 beside the continuous law, the values of \|G\| and phi of this display |
+| solvent-screen | distance-and-relative-energy-difference | hansen-distance | kept | Example 1 recomputes the best solvent's distance from the engine's triple by substituting into this relation, and compares it with the engine's printed distance |
+| solvent-screen | distance-and-relative-energy-difference | relative-energy-difference | kept | the same display: RED = R_a/R_0 turns the distance recomputed in Example 1 into the variable every table of the screen ranks by and the page counts below 1 |
+| solvent-screen | blends-of-two-and-three-solvents | hansen-blend-average | kept | Example 3 averages the parents' triples by volume fraction with this relation and takes the distance of the average |
+| kremser | operating-line-of-the-absorber | mole-ratio | kept | row 1 of the derivation is the textbook line in mole ratios, set against the engine's line in fractions and total flows (L_over_V 150/90 against 150/100); Y = y/(1 - y) and X = x/(1 - x) convert one into the other |
+| isopiestic-method | from-two-molalities-to-an-osmotic-coefficient | osmotic-coefficient | kept | the body writes ln a_w = -nu m M_w phi for the two dishes and equates them: M_w cancels and the ratio formula of the display follows |
+
+Least certain, in both directions.  Folded: the two sections of
+`methane-assembly` (section 8.4 had kept the fall-off display because the
+chapter reads the record of reaction A1; the page computes nothing with it, and
+the units of the low-pressure limit and of the third-body concentration are
+now read in the home), and the three model sections of `four-ways-mixture`,
+whose Wilson row section 8.1 had listed as `restated` (section 2 keeps an
+equation in an entry chapter only when the chapter computes with it; this one
+orders the models by the information each needs, every example is an engine
+run, and four of its nine sections already carried no display).  Kept: `sentence-to-decision`
+(the residual could be one glossary line), `kremser` (the glossary already
+defines the two ratios in words) and `dryer-diagnosis` (the body states the
+residence time in words).
+
+Seen in the gate while judging, not changed here.  (1) A piece that follows
+`\\[4pt]` in an aligned display keeps the `[4pt]` prefix, so the equation
+after it is not compared (the rate equation of the rating home is invisible to
+D2) and a row label such as `n=1:` behind that prefix can match as an
+"equation".  (2) Two concepts homed on one section give twin rows for one
+display, which stand or fall together (distance and relative energy
+difference; moisture content and dry basis; partial pressure and K-value).
+(3) `osmotic-coefficient` is homed on the comparison section of
+`electrolyte-models`, not on a section that defines it.  (4) D2 reads the
+display and the derivation rows only: an equation restated inline in a body is
+not seen.

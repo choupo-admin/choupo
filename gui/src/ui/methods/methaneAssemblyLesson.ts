@@ -107,8 +107,9 @@ export const METHANE_STEPS: readonly LessonStep[] = [
       + "temperature exponent \\(b\\) and the activation energy \\(E_a\\) in cal/mol, with the "
       + "journal page.  A case asks for records by set name (reactionSets in constant/reactions, "
       + "read at src/thermo/reaction/KineticsLibrary.cpp:461-462) and lists the reactions it "
-      + "integrates.  The engine evaluates \\(k = A\\,T^{b}\\exp(-E_a/RT)\\); a record with "
-      + "\\(b = 0\\) takes the branch that omits the power, so that plain {@arrhenius-law|Arrhenius} reactions are "
+      + "integrates.  The engine evaluates the modified {@arrhenius-law|Arrhenius law}, "
+      + "\\(k = A\\,T^{b}\\exp(-E_a/RT)\\) with \\(T\\) the temperature of the gas and \\(R\\) the gas constant; "
+      + "a record with \\(b = 0\\) takes the branch that omits the power, so that plain Arrhenius reactions are "
       + "unchanged (Reaction::modifiedArrheniusRate).  On load the engine converts the printed "
       + "units to SI, kmol, m3 and s: \\(A\\) is multiplied by \\((10^{-3})^{m-1}\\) for a "
       + "reaction of molecularity \\(m\\) and \\(E_a\\) by 4.184 into J/mol (BatchReactor.cpp, "
@@ -121,16 +122,6 @@ export const METHANE_STEPS: readonly LessonStep[] = [
       + "carbon species: methane in a mixture of methane, oxygen and nitrogen reacts with a "
       + "radical only, and the mixture holds none, so the temperature stays at its initial value "
       + "and the engine prints no ignition delay, because the temperature did not rise by 200 K.",
-    formula: String.raw`k = A\,T^{b}\,\exp\!\Big(\!-\frac{E_a}{R\,T}\Big)`,
-    where: [
-      { sym: "k", means: "the rate constant of an elementary reaction (the forward rate is k times the concentrations of the reactants)", unit: "cm3, mol, s" },
-      { sym: "A", means: "the pre-exponential factor of the record, as printed", unit: "cm3, mol, s" },
-      { sym: "T", means: "the temperature of the gas (as in the first section)", unit: "K" },
-      { sym: "b", means: "the temperature exponent of the record, as printed" },
-      { sym: "E_a", means: "the activation energy of the record, as printed", unit: "cal/mol" },
-      { sym: "R", means: "the gas constant", unit: "cal/(mol K)" },
-      { sym: "\\exp", means: "the exponential function" },
-    ],
     note: "Each record's A, b and Ea are the printed ones.  The textbook form of an "
       + "elementary rate constant is the same law; the engine adds the unit conversion on load and "
       + "the detailed-balance reverse leg.",
@@ -208,8 +199,8 @@ export const METHANE_STEPS: readonly LessonStep[] = [
     body: "At the pressure of the shock tube two methyl radicals meet often.  They recombine into "
       + "ethane in a reaction that needs a third body to carry away the energy, so its rate "
       + "constant depends on pressure between a low-pressure limit \\(k_0[\\mathrm{M}]\\) and a "
-      + "high-pressure limit \\(k_\\infty\\).  The engine evaluates the blend of {@fall-off|Lindemann}, "
-      + "\\(k = k_\\infty P_r/(1+P_r)\\), times a broadening factor \\(F\\): Troe's, from the "
+      + "high-pressure limit \\(k_\\infty\\).  The engine evaluates the blend of {@fall-off|Lindemann} "
+      + "between the two limits, times a broadening factor \\(F\\): Troe's, from the "
       + "three numbers \\(\\alpha\\), \\(T^{***}\\), \\(T^{*}\\) of the record, "
       + "and \\(F = 1\\) when the record gives none "
       + "(Reaction::falloffRate).  The third-body concentration is the efficiency-weighted sum "
@@ -222,15 +213,6 @@ export const METHANE_STEPS: readonly LessonStep[] = [
       + "radicals from the branching, the ignition delay grows by about an {@order-of-magnitude|order of magnitude} "
       + "and lies near the measurement.  The assembled set is the hydrogen and oxygen core with "
       + "the carbon chain of the preceding sections and this route.",
-    formula: String.raw`k = k_\infty\,\frac{P_r}{1+P_r}\,F, \qquad P_r = \frac{k_0\,[\mathrm{M}]}{k_\infty}`,
-    where: [
-      { sym: "k", means: "the effective rate constant of the recombination at the temperature and pressure of the vessel", unit: "cm3, mol, s" },
-      { sym: "k_\\infty", means: "the high-pressure limit of the rate constant", unit: "cm3, mol, s" },
-      { sym: "k_0", means: "the low-pressure limit, to be multiplied by the third-body concentration", unit: "cm6, mol, s" },
-      { sym: "[\\mathrm{M}]", means: "the efficiency-weighted third-body concentration, in mol/cm3, the mechanism file's unit", unit: "mol/cm3" },
-      { sym: "P_r", means: "the reduced pressure" },
-      { sym: "F", means: "Troe's broadening factor, 1 for the Lindemann blend" },
-    ],
     note: "The reaction is A1 of Miller and Bowman, 2 CH3 (+M) = C2H6 (+M); the record carries the low-pressure "
       + "limit, the three Troe numbers and the third-body efficiencies of H2, CO, CO2 and water.",
   },

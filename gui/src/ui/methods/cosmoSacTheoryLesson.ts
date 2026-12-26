@@ -200,7 +200,7 @@ export const COSMO_STEPS: readonly LessonStep[] = [
       + "combinatorial part vanishes as well because \\(\\phi_i/x_i\\) and \\(\\theta_i/\\phi_i\\) are 1 and "
       + "\\(l_i - \\sum_j x_j l_j = 0\\).  The engine returns \\(\\gamma_i = 1\\) at \\(x_i = 1\\) to the "
       + "precision of the fixed-point solution.",
-    formula: String.raw`\gamma_i^{\infty} = \lim_{x_i \to 0}\gamma_i \qquad \gamma_i\big|_{x_i=1} = 1`,
+    formula: String.raw`\gamma_i\big|_{x_i=1} = 1`,
     where: [
       { sym: "\\gamma_i^{\\infty}", means: "activity coefficient of i at infinite dilution in the other component", unit: "-" },
     ],
