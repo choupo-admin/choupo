@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2239,
+  "cases": 2240,
   "witnesses": 16,
   "validationOp": 13,
   "anchored": 55
@@ -34115,6 +34115,21 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/optimisation/optim22_pooling_limits_in_flows": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "mixer",
+    "splitter"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/optimisation/pareto01_purity_energy": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -38634,6 +38649,7 @@
     "tutorials/steady/optimisation/optim19_pooling_two_optima_start2",
     "tutorials/steady/optimisation/optim20_water_network_reuse",
     "tutorials/steady/optimisation/optim21_water_network_regeneration",
+    "tutorials/steady/optimisation/optim22_pooling_limits_in_flows",
     "tutorials/steady/optimisation/pareto01_purity_energy",
     "tutorials/steady/optimisation/sensitivity01_column_reflux",
     "tutorials/steady/optimisation/sensitivity02_feasibility_map",
@@ -39606,6 +39622,7 @@
     "tutorials/steady/optimisation/optim19_pooling_two_optima_start2",
     "tutorials/steady/optimisation/optim20_water_network_reuse",
     "tutorials/steady/optimisation/optim21_water_network_regeneration",
+    "tutorials/steady/optimisation/optim22_pooling_limits_in_flows",
     "tutorials/steady/power/libr04_single_effect_chiller",
     "tutorials/steady/reactors/ammonia03_quench_converter",
     "tutorials/steady/reactors/ammoniaReactor01_fixedConversion",
@@ -39895,6 +39912,7 @@
     "tutorials/steady/optimisation/optim19_pooling_two_optima_start2",
     "tutorials/steady/optimisation/optim20_water_network_reuse",
     "tutorials/steady/optimisation/optim21_water_network_regeneration",
+    "tutorials/steady/optimisation/optim22_pooling_limits_in_flows",
     "tutorials/steady/reactors/ammonia03_quench_converter",
     "tutorials/steady/reactors/ammoniaReactor01_fixedConversion",
     "tutorials/steady/reactors/ammoniaReactor02_equilibrium",
@@ -42840,6 +42858,7 @@
     "tutorials/steady/optimisation/optim19_pooling_two_optima_start2",
     "tutorials/steady/optimisation/optim20_water_network_reuse",
     "tutorials/steady/optimisation/optim21_water_network_regeneration",
+    "tutorials/steady/optimisation/optim22_pooling_limits_in_flows",
     "tutorials/steady/optimisation/pareto01_purity_energy",
     "tutorials/steady/optimisation/sensitivity01_column_reflux",
     "tutorials/steady/optimisation/sensitivity02_feasibility_map",

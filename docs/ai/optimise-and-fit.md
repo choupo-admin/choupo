@@ -71,8 +71,12 @@ The order, one stop after each (the user reads and decides):
 
 A NON-CONVEX problem (a pooling blend: the quality of a pool times the flow
 it sends on is a bilinear term) has several KKT points; `method sqp;` certifies
-whichever one a start reaches and nothing about the others.  Keep a named
-carrier stream on a blender whose product can be empty, run from more than one
+whichever one a start reaches and nothing about the others.  Write a quality
+limit as a balance (`terms ( { kpi X.m_c; weight 1 h/kg; } { kpi X.F; weight
+-limit*MW h/kmol; } ); atMost 0;`), so that a product may be empty, and a split as
+one unknown (`complement`): `optim22_pooling_limits_in_flows`.  Beware of the answer
+"make nothing": it is stationary where every product gets the same blend.  With a
+limit on a mole fraction instead, keep a named carrier stream on the blender.  Run from more than one
 start (`optim18_pooling_two_optima`, `optim19_pooling_two_optima_start2`:
 266.69 and 40.04 money per hour, both CONVERGED), report each start's status,
 and take "the best of N" over CONVERGED runs only: a stopped run prints a

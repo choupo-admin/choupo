@@ -17377,6 +17377,91 @@ Each kmol treated loses 90 ppm of phenol, and B needs 90 / 150 = 0.6 kmol less f
 \end{tutgolden}
 
 \clearpage
+\tutentry{optim22\_pooling\_limits\_in\_flows}{tutorials/steady/optimisation/optim22\_pooling\_limits\_in\_flows}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (pool) at (0.0,-0.0) {\textbf{pool}\\[-1pt]{\tiny mixer}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (splitP) at (2.9,-0.0) {\textbf{splitP}\\[-1pt]{\tiny splitter}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (splitC) at (0.0,-1.7) {\textbf{splitC}\\[-1pt]{\tiny splitter}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (blendX) at (5.8,-0.0) {\textbf{blendX}\\[-1pt]{\tiny mixer}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (blendY) at (5.8,-1.7) {\textbf{blendY}\\[-1pt]{\tiny mixer}};
+  \draw[->] ($(pool.west)+(-1.05,-0.17)$) -- ($(pool.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {A};
+  \draw[->] ($(pool.west)+(-1.05,0.17)$) -- ($(pool.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {B};
+  \draw[->] (pool) -- (splitP) node[midway, above, font=\tiny] {P};
+  \draw[->] ($(splitC.west)+(-1.05,0.00)$) -- ($(splitC.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {C};
+  \draw[->] (splitP) -- (blendX) node[midway, above, font=\tiny] {pX};
+  \draw[->] (splitC) -- (blendX) node[midway, above, font=\tiny] {cX};
+  \draw[->] (splitP) -- (blendY) node[midway, above, font=\tiny] {pY};
+  \draw[->] (splitC) -- (blendY) node[midway, above, font=\tiny] {cY};
+  \draw[->] ($(blendX.east)+(0,0.00)$) -- ($(blendX.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {X};
+  \draw[->] ($(blendY.east)+(0,0.00)$) -- ($(blendY.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {Y};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Pooling problem with its quality limits written as balances: no carrier stream, and a product may be zero}
+\begin{tutnarrative}
+The problem of optim18\_pooling\_two\_optima (three feeds, one pool, a bypass, two products with a limit on toluene) without its two carrier streams.
+
+
+\textbf{What is new against `optim18`}
+
+A limit on a mole fraction needs a product: an empty stream has no composition, so optim18 keeps a trickle of benzene on each blender. Here the same limit is a balance,
+
+(toluene in X, kg/h) - 0.03 x 92.141 x (flow of X, kmol/h) <= 0
+
+written with terms ( ... ); atMost 0; in system/outerDict. It says the same for every product that exists, and an empty product satisfies it. A blender with nothing coming in gives an empty product. The two shares of each splitter are one unknown (complement).
+
+
+\textbf{By hand}
+
+
+{\footnotesize\noindent\begin{tabular}{@{}llll@{}}
+ & the blend at its limit & profit per kmol & at full demand \\
+\hline
+Y & 2/3 of B, 1/3 of C (1.5 \%) & 14 - 37/3 = 5/3 & 160 x 5/3 = 266.67 \\
+X & 1/3 of A, 2/3 of C (3 \%) & 8 - 23/3 = 1/3 & 120 x 1/3 = 40 \\
+\end{tabular}}
+
+The case takes 106.67 kmol/h of B and 53.33 of C, all for Y: 160.00 kmol/h, the first row.
+
+
+\textbf{Three answers, each with its optimality conditions satisfied}
+
+
+{\footnotesize\noindent\begin{tabular}{@{}lll@{}}
+start: A, B, C (kmol/h), sPX, sCX & the answer & profit \\
+\hline
+10, 90, 90, 0.1, 0.1 & the blend for Y & 266.67 \\
+40, 0, 80, 1, 1 & the blend for X & 40 \\
+50, 50, 50, 0.5, 0.5 & make nothing & 0 \\
+\end{tabular}}
+
+With every share at one half both products get the same blend, which must meet the limit of Y. The cheapest costs 12.33 per kmol and sells for 11 on average, so the best flow is zero, and at zero flow the shares do not matter. Some starts stop without an answer (A 100, B 100, C 0, shares 0.5).
+
+
+\textbf{What to do}
+
+1. Run the three starts of the table. 2. Replace kpi Y.F; atMost 160 kmol/h; by equals 100 kmol/h. Read the line d(objective)/d(Y.F ...), divide it by 3600 and compare it with 5/3. 3. Put kpi X.F; equals 20 kmol/h in place of the limit on X. Predict the sign of its price before you run.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{A}{F}{0}
+\goldrow{stream}{A}{T}{300}
+\goldrow{stream}{B}{F}{0.0296296296296}
+\goldrow{stream}{B}{T}{300}
+\goldrow{stream}{C}{F}{0.0148148148148}
+\goldrow{stream}{C}{T}{300}
+\goldrow{stream}{P}{F}{0.0296296296296}
+\goldrow{stream}{P}{T}{300}
+\goldrow{stream}{X}{F}{3.09044545133e-20}
+\goldrow{stream}{X}{T}{300}
+\goldrow{stream}{Y}{F}{0.0444444444445}
+\goldrow{stream}{Y}{T}{300}
+\goldrow{stream}{cX}{F}{4.07909155011e-20}
+\goldrow{stream}{cX}{T}{300}
+\goldmore{21}
+\end{tutgolden}
+
+\clearpage
 \tutentry{pareto01\_purity\_energy}{tutorials/steady/optimisation/pareto01\_purity\_energy}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

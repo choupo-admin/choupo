@@ -22611,6 +22611,24 @@ equivalence the page asserts, not one the engine proves.  Source: McCormick
 \cite{McCormick1976} for the inequalities; Haverly \cite{Haverly1978} for the
 problem class.
 
+\paragraph{The limit written in flows, and a third stationary point.}  The case
+\code{optim22\_pooling\_limits\_in\_flows} is the same problem with
+$n_X-\ell_X F_X\le 0$ in place of $x_X\le\ell_X$ ($n_X$ the flow of the limited
+component, Section~\ref{sec:outer-constraint-terms}) and no carrier: the two
+forms agree for $F_X>0$, and only the first is defined at $F_X=0$.  By hand the
+two blends earn $800/3$ and $40$, and the relaxation without a carrier is bounded
+by $800/3$, so the first is the best.  Starts with every share at one half
+converge at zero flow.  There both products receive one blend, which must meet
+the tighter limit; its cheapest cost, $37/3$ per kmol, is above the mean price, 11, and
+the derivative with respect to a share vanishes with the flow.  The KKT
+conditions hold and the profit is zero.
+
+\paragraph{The price of an order.}  With $F_Y=100$~kmol/h as an equality the run
+prints $\mathrm{d}(\text{objective})/\mathrm{d}(\text{rhs})=6000$ per kmol/s,
+$5/3$ per kmol, and the problems solved again at 99 and 101~kmol/h differ by twice that.
+With $F_X=20$~kmol/h it prints $-1$ per kmol: the pool serves $Y$, so $X$ is
+bought at 9 and sold at 8.
+
 \subsection{Water-using operations with a fixed contaminant load: the least fresh water}\label{sec:water-network}
 
 The EduTool \emph{How little fresh water} (C1012; tool id

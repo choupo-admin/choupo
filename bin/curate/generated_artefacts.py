@@ -186,6 +186,12 @@ ENTRIES = [
        note="C1012 S3: native SQP runs of scratch copies of optim18/optim19 (the pooling problem from two starts, "
             "the carrier stream at three sizes, two starts that end in the QP's refusal; a stopped run keeps no "
             "objective); needs the built engine (CHOUPO_BIN or CHOUPO_SOLVE in a worktree)"),
+    _e("poolingFlowRuns", ["gui/src/case/poolingFlowRuns.json"],
+       [PY, "bin/curate/c1012_pooling_flow_runs.py"],
+       [PY, "bin/curate/c1012_pooling_flow_runs.py", "--check"], "build",
+       note="C1012 E2/E2b/E7: native SQP runs of scratch copies of optim22_pooling_limits_in_flows (nine starts; an order that must "
+            "be delivered, its printed price beside two problems solved again) and the hand arithmetic on the declared prices and "
+            "qualities, read by the chapters global-optimisation and optimizers; needs the built engine (CHOUPO_BIN or CHOUPO_SOLVE)"),
     _e("poolingRelaxation", ["gui/src/case/poolingRelaxation.json"],
        [PY, "bin/curate/c1012_pooling_relaxation.py"],
        [PY, "bin/curate/c1012_pooling_relaxation.py", "--check"], "build",

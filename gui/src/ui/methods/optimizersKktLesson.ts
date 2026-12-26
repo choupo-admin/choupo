@@ -194,8 +194,8 @@ export const OPT_KKT_LIMITS: readonly LessonLimit[] = [
     body: `Every row of the group is a native run of a copy of ${T.case}, or a plain run of the same copy at a fixed module count.  The reading of the plateau (a maximum over elements) is the page's, from those plain runs; the engine prints no sentence about it.` },
   { id: "kkt-slot", title: "The parts of the stationarity sum are not printed",
     body: "The section on stationarity as a vector sum shows the balance and the residual's norm.  The objective gradient, each active row's gradient and the multiplier of an active bound are not printed by the engine, so their sum is not shown." },
-  { id: "kkt-equality", title: "An equality's multiplier is per unit of the response",
-    body: "An equality row enters the solver divided by its tolerance (OptimizationDriver.cpp:1597) and the multiplier is divided by that tolerance again before it is printed (OptimizationDriver.cpp:1971), so the printed value is per unit of the response, in the units of the inequalities' shadow prices.  This is a reading of the source; the shipped case of the group carries inequality rows only, so no run of the group shows it." },
+  { id: "kkt-equality", title: "The price of an equality comes from another case",
+    body: "The case of this group carries limits only.  The equality is shown on a small blending problem, where the price of an order is constant and can be checked by hand.  Like every multiplier it is local: it holds until another limit is reached." },
 ];
 
 // ---- the quiz: five questions, keys computed from the table ----------------------------------------------------------

@@ -1,0 +1,39 @@
+# platform cpu=Intel(R) Xeon(R) Processor @ 2.10GHz; arch=x86_64; libc=glibc 2.39; cxx=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; simd=sse4_1,avx,avx2,fma,avx512f
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+stream  A                      F                0                  1e-4
+stream  A                      T                300                1e-4
+stream  B                      F                0.0296296296296    1e-4
+stream  B                      T                300                1e-4
+stream  C                      F                0.0148148148148    1e-4
+stream  C                      T                300                1e-4
+stream  P                      F                0.0296296296296    1e-4
+stream  P                      T                300                1e-4
+stream  X                      F                3.09044545133e-20  abs:1e-9
+stream  X                      T                300                1e-4
+stream  Y                      F                0.0444444444445    1e-4
+stream  Y                      T                300                1e-4
+stream  cX                     F                4.07909155011e-20  abs:1e-9
+stream  cX                     T                300                1e-4
+stream  cY                     F                0.0148148148148    1e-4
+stream  cY                     T                300                1e-4
+stream  pX                     F                -9.88646098782e-21 abs:1e-9
+stream  pX                     T                300                1e-4
+stream  pY                     F                0.0296296296296    1e-4
+stream  pY                     T                300                1e-4
+kpi     blendX                 F_out            3.09044545133e-20  1e-4
+kpi     blendX                 P_out            101325             1e-4
+kpi     blendX                 T_out            300                1e-4
+kpi     blendX                 n_in             2                  1e-4
+kpi     blendX                 vf               0                  1e-4
+kpi     blendY                 F_out            0.0444444444445    1e-4
+kpi     blendY                 P_out            101325             1e-4
+kpi     blendY                 T_out            300                1e-4
+kpi     blendY                 n_in             2                  1e-4
+kpi     blendY                 vf               0                  1e-4
+kpi     pool                   F_out            0.0296296296296    1e-4
+kpi     pool                   P_out            101325             1e-4
+kpi     pool                   T_out            300                1e-4
+kpi     pool                   n_in             2                  1e-4
+kpi     pool                   vf               0                  1e-4

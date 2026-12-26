@@ -300,7 +300,14 @@ def build():
                     "product": f6(q * u), "upper": f6(up), "lower": f6(dn), "width": f6(up - dn)})
         w /= 2
 
+    # the same relaxation without the carriers (k = 0), on the whole range and on its two halves: the bound of
+    # optim22_pooling_limits_in_flows, the same prices, limits and feeds with no carrier stream
+    I0, mid = dict(I, k=Fr(0)), (qL0 + qU0) / 2
+    none = {name: f6(solve_node(I0, lo, hi)["bound"]) for name, lo, hi in
+            (("root", qL0, qU0), ("left", qL0, mid), ("right", mid, qU0))}
+
     return {
+        "noCarrier": none,
         "_comment": "Written by bin/curate/c1012_pooling_relaxation.py (C1012 S4): ARITHMETIC OF THE RELAXATION, NOT AN ENGINE RUN. "
                     "Exact simplex (rational numbers) on the numbers the pooling case declares; branch and bound on the pool "
                     "quality; recomputed by a second route (vertex enumeration) in gui/tests/globalOptimisation.test.ts. --check does it again.",

@@ -34,6 +34,7 @@ path = [
   "gui/src/ui/methods/lessonReferences.json",
   "gui/src/case/methaneAssemblyChain.json",
   "gui/src/case/poolingRuns.json",
+  "gui/src/case/poolingFlowRuns.json",
   "gui/src/case/poolingRelaxation.json",
   "gui/src/case/henNetworkTable.json",
   "gui/src/case/waterTarget.json",
