@@ -61,14 +61,27 @@ export function stubNodeId(unit: string, port: string): string {
   return `${STUB_PREFIX}${unit}:${port}`;
 }
 
+/** An energy port's stub is `duty:<unit>:eout:<name>` or `...:ein:<name>`: two
+ *  words after the unit.  Every other port is one. */
+const ENERGY_PORT = /:(?:eout|ein):[^:]*$/;
+
 /** The owning unit's NODE id (`unit:<name>`) of a stub id, or undefined for
  *  any node that is not a docked stub.  The port is the text after the LAST
- *  colon, so a unit name that carries a colon still resolves. */
+ *  colon (or an energy port's two words), so a unit name that carries a colon
+ *  still resolves. */
 export function stubOwnerOf(id: string): string | undefined {
   if (!id.startsWith(STUB_PREFIX)) return undefined;
-  const k = id.lastIndexOf(":");
+  const e = ENERGY_PORT.exec(id);
+  const k = e ? e.index : id.lastIndexOf(":");
   if (k <= STUB_PREFIX.length) return undefined;
   return `unit:${id.slice(STUB_PREFIX.length, k)}`;
+}
+
+/** The port part of a stub id ("Q", "power", "eout:shaft"), or undefined. */
+export function stubPortOf(id: string): string | undefined {
+  const owner = stubOwnerOf(id);
+  return owner === undefined ? undefined
+    : id.slice(STUB_PREFIX.length + owner.length - "unit:".length + 1);
 }
 
 export function isStubId(id: string): boolean {

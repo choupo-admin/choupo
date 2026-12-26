@@ -105,7 +105,7 @@ function orthoPath(route: { x: number; y: number }[], sx: number, sy: number, tx
 export function WaypointEdge(props: EdgeProps) {
   const {
     id, sourceX, sourceY, sourcePosition,
-    targetX, targetY, targetPosition, style, markerEnd,
+    targetX, targetY, targetPosition, style, markerEnd, markerStart,
   } = props;
   const data = (props.data ?? {}) as WaypointData;
   const { screenToFlowPosition } = useReactFlow();
@@ -158,7 +158,7 @@ export function WaypointEdge(props: EdgeProps) {
 
   return (
     <>
-      <BaseEdge id={id} path={path} style={style} markerEnd={markerEnd} />
+      <BaseEdge id={id} path={path} style={style} markerEnd={markerEnd} markerStart={markerStart} />
       {/* Model-boundary audit chip, docked just below the bend handle so the
           two never overlap.  Signals via a badge only -- the stroke keeps
           its semantic phase colour. */}

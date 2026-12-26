@@ -70,6 +70,8 @@ export interface SvgEdge {
   dash?: string;
   opacity?: number;
   arrow: boolean;
+  /** the head is at the wire's START: energy leaving the unit (C716) */
+  arrowStart?: boolean;
   /** The PFD stream number drawn as a badge on the wire (the PFD sheet,
    *  case/pfdSheet.ts); absent = no badge, as the coloured export has none. */
   label?: string;
@@ -176,7 +178,7 @@ export function buildFlowsheetSvg(inp: FlowsheetSvgInput): string {
   // Arrowheads: one marker per colour actually used.
   const markers = new Map<string, string>();
   for (const e of inp.edges) {
-    if (!e.arrow || markers.has(e.stroke)) continue;
+    if (!(e.arrow || e.arrowStart) || markers.has(e.stroke)) continue;
     markers.set(e.stroke, `ah${markers.size}`);
   }
   const defs = [...markers.entries()].map(([c, id]) =>
@@ -198,6 +200,7 @@ export function buildFlowsheetSvg(inp: FlowsheetSvgInput): string {
       e.dash ? `stroke-dasharray="${xmlEscape(e.dash)}"` : "",
       e.opacity !== undefined && e.opacity < 1 ? `opacity="${fmtN(e.opacity)}"` : "",
       e.arrow ? `marker-end="url(#${markers.get(e.stroke)})"` : "",
+      e.arrowStart ? `marker-start="url(#${markers.get(e.stroke)})"` : "",
     ].filter(Boolean).join(" ");
     body.push(`<path ${attrs}/>`);
   }

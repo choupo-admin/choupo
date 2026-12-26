@@ -155,3 +155,16 @@ export function dutyStubFromRun(
              : row.tier === "heating" ? "heating" : preRunTier;
   return { row, idle: false, tier };
 }
+
+/** Does this duty wire carry energy OUT of the unit?  Its source is always the
+ *  stub (toGraph.ts), so only its arrow says which way the energy goes: a
+ *  cooling duty and a generator's power leave, a heating duty and a motor's
+ *  power enter.  The run's sign wins over the declaration's (C716). */
+export function energyLeaves(
+  e: { data?: unknown }, runTier?: "heating" | "cooling" | "unknown",
+): boolean {
+  const d = e.data as { kind?: string; tier?: string; generates?: boolean } | undefined;
+  if (d?.kind !== "duty") return false;
+  if (d.tier === "power") return d.generates === true;
+  return (runTier ?? d.tier) === "cooling";
+}
