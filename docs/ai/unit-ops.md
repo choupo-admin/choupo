@@ -3524,8 +3524,11 @@ energy report prices the same streams.  That duty is a boundary energy item
 is announced UNAVAILABLE and no `Q_kW` is published.  Use it when (a) a furnace/heater downstream fixes T
 anyway (e.g. a reactor feed whose furnace is lumped into the reactor's
 `operation.T`), or (b) the author wants the mixed temperature as a
-specification.  A declared-T mixer labels its outlet with the flow-weighted
-DOMINANT phase and does not resolve it.  Mixing (F, composition, P) is
+specification.  Where every inlet is of ONE phase the outlet is published in
+its own equilibrium at the declared T (two cold liquids at a T above their
+bubble point leave part or all vapour, with that duty; announced, C1067);
+with inlets of UNLIKE phases it carries the flow-weighted DOMINANT phase and
+is not resolved.  Mixing (F, composition, P) is
 exact either way; only the T datum is the question, and here the author
 owns it.
 ```

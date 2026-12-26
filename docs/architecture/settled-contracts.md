@@ -755,7 +755,7 @@ belong there at all: both sides price on `H_stream_formation`.  The family is:
 **THE STATE A UNIT COMPUTES WITH IS NOT THE STATE ITS STREAMS CARRY** — and the
 second home may be a dict key, a fixed correction applied to the stream and not
 to the duty, or an internal re-flash that ignores the carried label
-(`HeatExchanger.cpp:743` passes `pinned = false` always) — **or there may be NO
+(`HeatExchanger.cpp:778` passes `pinned = false` always) — **or there may be NO
 home at all, and a DEFAULT supplies the answer** (the evaporator paragraph
 below; that shape is the hardest of the four to see, because a contradiction
 gives you two numbers to compare and an absence gives you none).
@@ -881,7 +881,9 @@ through `priceState` + `priceSolids`, T_out the temperature at which the
 outlet, resolved at its own equilibrium, carries that enthalpy -- cavett01's
 plant residual -549 319 -> +0.002 kW; `adiabaticFlash`'s inlet priced the
 same way; its DECLARED-T form had closed 2026-10-17 by DEV.md 4c C74,
-`Q_kW = H(out) - SUM H(in)` through `priceState`), (and `evaporator`,
+`Q_kW = H(out) - SUM H(in)` through `priceState`; since C1067 (2026-12-26) a
+declared-T outlet whose inlets are all of ONE phase is published at its own
+equilibrium, and only inlets of UNLIKE phases keep the dominant label), (and `evaporator`,
 taken off the list 2026-10-05;
 and `valve`, which this list had MISSED -- found by C64's letdown witness,
 38.66 kW, and closed 2026-10-11 by DEV.md 4c C65 item d, which is why an
