@@ -239,7 +239,7 @@ report  { file optimization_history.csv; }
   <response>; weight <w>; } ... );` is summed in the order written, one term
   of weight 1 is bit-equal to `kind kpi`.  A response with dimensions (a stream
   flow, T, P) needs a weight of the inverse dimensions in bracket form
-  (`weight [0 0 1 0 -1] 50;`, or the named `weight 1 h/kmol;` / `s/kmol`), else refused; an empty list, a repeated
+  (`weight [0 0 1 0 -1] 50;`, or the named `h/kmol`, `s/kmol`, `h/kg`, `s/kg`), else refused; an empty list, a repeated
   response and an unknown response are refused by name.  Theory Guide
   `sec:outer-weighted-sum`.
 * Bounds are hard box constraints; an evaluation that fails to converge gets
@@ -247,9 +247,17 @@ report  { file optimization_history.csv; }
   hidden.  Inner-pass chatter is silenced; the optimum is replayed once at
   full verbosity at the end.
 * Beyond the box, a `constraints ( { kpi <path>; atMost|atLeast|equals <rhs>;
-  tol <x>; } ... );` block is SHIPPED — `method sqp;` only (Nelder-Mead stays
-  unconstrained: give it a penalty term in the objective, or switch to sqp
-  or mads).
+  tol <x>; } ... );` block is SHIPPED for `sqp`, `interiorPoint`, `mads` and
+  `bayesian` (Nelder-Mead stays unconstrained: give it a penalty term in the
+  objective, or switch method).
+* A constraint on a weighted SUM of responses (C1012 E5): `{ terms ( { kpi
+  <response>; weight <w> [unit]; } ... ); atMost <rhs>; }`, the grammar of the
+  weighted-sum objective, in place of `kpi` (exactly one of the two).  Use it
+  for a budget over several streams, or to write a ratio's limit without its
+  division, e.g. a mole fraction cap w on Y as `{ kpi Y.m_toluene; weight 1
+  h/kg; } { kpi Y.F; weight -<w*MW> h/kmol; }` `atMost 0;`, which still has a
+  value when Y is empty.  A sweep's feasibility map reads it too;
+  `columnRelaxation` refuses it.  Theory Guide `sec:outer-constraint-terms`.
 
 ### Optimisation and the recycle tear (C561)
 

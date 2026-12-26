@@ -192,6 +192,7 @@ int main(int argc, char** argv)
         auto& u = r.kpis["u"];
         u["x"] = x; u["i"] = i;
         u["f"] = (x - 0.8) * (x - 0.8) + (i - 2) * (i - 2);
+        r.streams["S"].F = x;     // a response that carries dimensions
         ++calls;
         if (mode == "drift" && argc > 4 && calls == std::stoi(argv[4]))
         { u["x"] = 0.95; u["f"] = 999.0; }

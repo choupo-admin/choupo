@@ -120,6 +120,8 @@ const TABLE: Record<string, UnitSpec> = {
   // inverse molar flow → s/kmol (C587 S-B4a: a weightedSum term's weight) -- mirrors src/core/Units.cpp
   "s/kmol": { factor: 1.0, affine: false },
   "h/kmol": { factor: 3600.0, affine: false },
+  "s/kg": { factor: 1.0, affine: false },
+  "h/kg": { factor: 3600.0, affine: false },
 
   // length → m
   m: { factor: 1.0, affine: false },

@@ -715,7 +715,14 @@ int OptimizationDriver::runColumnRelaxation()
     else
         throw std::runtime_error(M + "objective kind must be kpi, stream or weightedSum (a cost"
             " needs the post chain, refused here).");
-    for (const auto& c : constraints_) conResp.push_back(resolve(c.path));
+    for (const auto& c : constraints_)
+    {
+        if (!c.terms.empty())
+            throw std::runtime_error(M + "a constraint with `terms` is not built for this"
+                " method (its rows are single responses of the column's analytic view);"
+                " use `method sqp;` or `method interiorPoint;`.");
+        conResp.push_back(resolve(c.path));
+    }
     tightRow.assign(constraints_.size(), false);
     for (std::size_t k = 0; k < constraints_.size(); ++k)
         tightRow[k] = conResp[k].kind == Resp::Frac && conResp[k].row == 0

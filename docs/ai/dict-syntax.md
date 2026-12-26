@@ -1093,6 +1093,7 @@ constraints
     { kpi vessel.maxSI_calcite_wall;  atMost  0.0;            }
     { kpi column.recovery;            atLeast 0.99;           }
     { kpi column.purity;              equals  0.75;  tol 1e-4; }
+    { terms ( { kpi X.F; weight 1 h/kmol; } { kpi Y.F; weight 1 h/kmol; } ); atMost 200; }   // a weighted sum: `terms` in place of `kpi`
 );
 
 options

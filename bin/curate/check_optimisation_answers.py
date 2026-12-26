@@ -40,6 +40,10 @@ built library) asks the same questions; f = (x - 0.8)^2 + (i - 2)^2.
       The first three statements and optima were written from MEMORY of the
       literature, not read in the papers; this gate's enumeration holds them.  A budget of 5 subproblems exits 1 and says so; the options
       are refused under `mads`.
+  (j) C1012 E5: a constraint on a weighted SUM of responses (`terms`), 2 x - i
+      <= -1.4 at i = 2, gives x = 0.3 under sqp, interiorPoint, mads and
+      bayesian; one term of weight 1 is the plain `kpi` constraint; `kpi` beside
+      `terms`, and a flow with a bare weight, are refused by name;
 NOT CHECKED: a real flowsheet (tutorial optim17_integer_search_column), the pooled runs, columnRelaxation, global
 optimality.
 """
@@ -155,6 +159,23 @@ def main():
         a = ask("run", outer(X, "sqp", "constraints ( { kpi u.x; equals 0.3; tol 0; } );"), 1)
         need("must be positive" in a.get("refused", ""), "(g) tol 0", a)
 
+        # (j) a constraint on a weighted sum of responses
+        two = "constraints ( { terms ( { kpi u.x; weight 2; } { kpi u.i; weight -1; } ); atMost -1.4; } );"
+        for m, tol in (("sqp", 2e-3), ("interiorPoint", 2e-3), ("mads", 2e-3), ("bayesian", 5e-2)):
+            a = ask("run", outer(X, m, two), 2)
+            need(a.get("rc") == "0" and near(nums(a, "x"), [0.3], tol) and nums(a, "x")[0] <= 0.3 + 1e-6,
+                 "(j) 2 x - i <= -1.4 at i = 2, " + m, a)
+        one = ask("run", outer(X, "sqp", "constraints ( { terms ( { kpi u.x; weight 1; } ); atMost 0.3; } );"), 1)
+        plain = ask("run", outer(X, "sqp", le), 1)
+        need("x" in one and one["x"] == plain.get("x") and one["f"] == plain.get("f"),
+             "(j) one term of weight 1 is the plain response", one)
+        a = ask("run", outer(X, "sqp", "constraints ( { kpi u.x; terms ( { kpi u.x; weight 1; } ); atMost 0.3; } );"), 1)
+        need("EXACTLY one of" in a.get("refused", ""), "(j) kpi beside terms", a)
+        for m in ("sqp", "mads"):
+            a = ask("run", outer(X, m, "constraints ( { terms ( { kpi S.F; weight 1; } ); atMost 0.3; } );"), 1)
+            need("dimensional" in a.get("refused", "") + a["out"] and a.get("rc") != "0",
+                 "(j) a flow with a bare weight, " + m, a)
+
         PUB = {"kocis": (2.0, [0.5, 1]), "floudas": (1.076543, [0.941937, -2.1, 1]),
                "yuan": (3.557463, [0.2, 1.280624, 1.954483, 1, 0, 0, 1]),
                "vessel": (6059.714335, [42.0984456, 176.6365958, 13, 7])}
@@ -185,7 +206,8 @@ def main():
     print(f"{NAME}: OK -- the drivers solve the problem declared (bound kept with `method` omitted and"
           " through the integer enumeration, zero free variables, all-failed runs refused, a replay at"
           " another state refused, equality multipliers independent of `tol`, MADS tries every axial"
-          " neighbour: 6250 runs; four published mixed-integer optima reached).  NOT CHECKED: a real flowsheet, pooled runs, global optimality.")
+          " neighbour: 6250 runs; four published mixed-integer optima reached; a constraint on a weighted sum"
+          " of responses).  NOT CHECKED: a real flowsheet, pooled runs, global optimality.")
     return 0
 
 

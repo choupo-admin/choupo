@@ -184,17 +184,8 @@ public:
     enum class Kind  { Kpi, Stream, Cost, CostTotal, WeightedSum };
 
     //  One term of `objective { kind weightedSum; terms (...); }` (C587 S-B4o):
-    //  a response (the dotted key every driver reads, ResponseExtractor.H) and
-    //  its weight.  `weightDims` is what the dictionary declared on the weight
-    //  (`weight [0 0 1 0 -1] 1;` = s/mol); a term whose response has dimensions needs a
-    //  weight of the inverse dimensions.
-    struct ObjTerm
-    {
-        std::string path;
-        scalar      weight = 1.0;
-        bool        weightHasDims = false;
-        Dimensions  weightDims = Dims::dimensionless;
-    };
+    //  the grammar and the sum a constraint's `terms` shares (WeightedResponse.H).
+    using ObjTerm = ResponseTerm;
 
 private:
     inline static const std::string type_ = "optimization";

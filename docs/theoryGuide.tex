@@ -582,11 +582,35 @@ single term of weight $1$ is bit-equal to the plain \code{kind kpi} objective, a
 \code{sense maximise} flips the sum exactly as it flips a single response.  An empty
 \code{terms} list, a repeated response, and a response the run does not publish are refused
 by name.  A response that carries dimensions (a stream flow, $T$, $P$) needs a weight that
-declares the inverse dimensions (bracket form, \code{[0 0 1 0 -1]} for $1/\text{molar flow}$, or the named units \code{h/kmol}, \code{s/kmol}): a bare
+declares the inverse dimensions (bracket form, \code{[0 0 1 0 -1]} for $1/\text{molar flow}$, or the named units \code{h/kmol}, \code{s/kmol}, \code{h/kg}, \code{s/kg}): a bare
 number would add unlike quantities and is refused.  Unit KPIs carry no dimension metadata, so
 their weights are the case's own responsibility.  Validity: the sum is only as meaningful as
 the weights are; the driver does not scale terms.  Source: the construct is the standard
 scalarisation of a multi-term cost.
+
+\paragraph{A limit on a weighted sum.}\label{sec:outer-constraint-terms}
+A row of \code{constraints} accepts the same \code{terms} in place of \code{kpi}
+(\file{WeightedResponse.H}, one grammar and one sum for both), so a limit may fall on several
+responses at once:
+\begin{lstlisting}
+constraints
+(
+    { terms ( { kpi Y.m_toluene; weight 1 h/kg; }
+              { kpi Y.F;         weight -1.382115 h/kmol; } ); atMost 0; }
+);
+\end{lstlisting}
+\begin{equation}
+\sum_{i=1}^{n} w_i\, r_i(\mathbf{x}) \;\{\le,\ge,=\}\; b .
+\end{equation}
+The example is the cap $x_{tol}\le 0.015$ of a blend written without its division: with
+$M_{tol}=92.141$~kg/kmol, $\dot m_{tol}-0.015\,M_{tol}\,F\le 0$ is the same limit for $F>0$,
+it is linear in the flows and it still has a value when the stream is empty, where a mole
+fraction has none.  A budget over several streams is the same row.  Each row names exactly one
+of \code{kpi} and \code{terms}; the rules on dimensions, repeated and unknown responses are those
+of the objective; $b$ and \code{tol} are in the units of the sum.  One term of weight $1$ gives
+the run of the plain \code{kpi} row.  Read by \code{sqp}, \code{interiorPoint}, \code{mads},
+\code{bayesian}, the integer enumeration and a sweep's feasibility map;
+\code{columnRelaxation} refuses it by name.
 
 \subsection{The evaluation pool --- forked evaluations of a black box}\label{sec:outer-evaluation-pool}
 

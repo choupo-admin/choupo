@@ -128,6 +128,8 @@ const std::map<std::string, UnitSpec>& table()
         //  molar-flow term in a `weightedSum` objective, `weight 1 h/kmol;`)
         { "s/kmol",  UnitSpec{ 1.0,         Dimensions{ 0, 0, 1, 0, -1 } } },
         { "h/kmol",  UnitSpec{ 3600.0,      Dimensions{ 0, 0, 1, 0, -1 } } },
+        { "s/kg",    UnitSpec{ 1.0,         Dimensions{ -1, 0, 1, 0, 0 } } },   // C1012 E5: a mass flow's weight
+        { "h/kg",    UnitSpec{ 3600.0,      Dimensions{ -1, 0, 1, 0, 0 } } },
 
         // ----- area → m² ------------------------------------------------
         { "m2",      UnitSpec{ 1.0,         Dims::area } },
