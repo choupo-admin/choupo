@@ -214,8 +214,8 @@ Worked example (benzene/toluene, FUG shortcut `btA` then rigorous `btB`, with th
  absorber ports (gas, solvent)->(cleanGas, richLiquid), key stages: src/unitOperations/separation/Absorber.cpp:70-100,282-289
  absorber solute rule (role solute + Henry pair): Absorber.cpp:111-114
  stripper ports (liquid, gas)->(strippedLiquid, richGas): Stripper.cpp:70-100,271-276
- extractor inputs/outputs, stages, solvent, temperature: Extractor.cpp:466,525-549,726-731; header Extractor.H
- extractor needs >=2 liquid phases: Extractor.cpp:537-540
+ extractor inputs/outputs, stages, solvent, temperature: Extractor.cpp:465,524-548,725-730; header Extractor.H
+ extractor needs >=2 liquid phases: Extractor.cpp:536-539
  flash phaseSet VL|LL|VLLE|auto, alphaRich/betaRich, model words: src/unitOperations/flash/IsothermalFlash.cpp:1959-1964,2043-2046,2141-2172
  decanter grammar example: tutorials/steady/flash/vlle01_waterButanol (read for grammar only)
 -->

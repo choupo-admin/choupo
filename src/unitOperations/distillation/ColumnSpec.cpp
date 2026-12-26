@@ -123,7 +123,7 @@ ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int 
         return zz;
     };
 
-    const std::size_t N  = static_cast<std::size_t>(operDict->lookupScalar("nStages"));
+    const std::size_t N  = static_cast<std::size_t>(operDict->lookupCount("nStages"));
     //  THE COLUMN'S TWO DEGREES OF FREEDOM (C231).  Either (refluxRatio,
     //  distillateRate) -- the form every column here has always taken -- or
     //  (bottomsRate, boilupRatio), the form a reactive column is usually
@@ -418,7 +418,7 @@ ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int 
             const std::string sName = fe->lookupWord("stream");
             const Split split = readFeedSplit(fe, "feed '" + sName + "'");
             const std::size_t st = split.empty()
-                ? static_cast<std::size_t>(fe->lookupScalar("stage")) : split.front().first + 1;
+                ? static_cast<std::size_t>(fe->lookupCount("stage")) : split.front().first + 1;
             if (st < 1 || st > N)
                 throw std::runtime_error("DistillationColumn: a feed `stage` is out of range.");
             if (st == 1)
@@ -455,7 +455,7 @@ ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int 
     else             // ---- legacy single feed{} block + feedStage ----------------
     {
         Tf = feedDict->lookupScalar("T", Dims::temperature);
-        NF = static_cast<std::size_t>(operDict->lookupScalar("feedStage"));
+        NF = static_cast<std::size_t>(operDict->lookupCount("feedStage"));
         if (NF < 1 || NF > N)
             throw std::runtime_error("DistillationColumn(simultaneous): feedStage "
                 "must be 2..nStages");
@@ -482,7 +482,7 @@ ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int 
             {
                 const Split split = readFeedSplit(fe, "an inline `feeds` entry");
                 const std::size_t st = split.empty()
-                    ? static_cast<std::size_t>(fe->lookupScalar("stage")) : split.front().first + 1;
+                    ? static_cast<std::size_t>(fe->lookupCount("stage")) : split.front().first + 1;
                 if (st < 1 || st > N)
                     throw std::runtime_error("DistillationColumn: a feed `stage` is out of range.");
                 if (st == 1)
@@ -506,7 +506,7 @@ ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int 
     if (operDict->found("sideDraws"))
         for (const auto& dr : operDict->lookupDictList("sideDraws"))
         {
-            const std::size_t st = static_cast<std::size_t>(dr->lookupScalar("stage"));
+            const std::size_t st = static_cast<std::size_t>(dr->lookupCount("stage"));
             if (st < 1 || st > N)
                 throw std::runtime_error("DistillationColumn: a sideDraw `stage` is out of range.");
             if (st == 1)

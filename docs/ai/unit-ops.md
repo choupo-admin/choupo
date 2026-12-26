@@ -5422,7 +5422,7 @@ type       optimization;
 variables
 (
     { path units[0].operation.refluxRatio;  initial 2.5;  min 1.5;  max 5.0; }
-    { path units[0].operation.feedStage;    initial 6;    min 3;    max 10; }
+    { path units[0].operation.feedStage;    integer true;  min 3;  max 10; }
 );
 objective  { kind kpi; path units[0].V_strip;  sense minimize; }
 report     { file opt_history.csv; }

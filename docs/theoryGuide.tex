@@ -24500,8 +24500,10 @@ assumption of paragraph~\ref{sec:column-relaxation-neighbourhood}, not a
 result; nothing in the run speaks for the counts above 27.
 
 A stage count written with a fraction in a case
-(\code{nStages 12.5}) is read by its whole part by the engine of this tree,
-in silence; the EduTool \code{minlp} shows the recorded run.
+(\code{nStages 12.5}) names no column of the list, and the engine refuses it
+by name (\code{Dictionary::lookupCount}, the reader of every count: stages,
+feed stages, tubes, passes, cell pairs); the EduTool \code{minlp} shows the
+recorded run.
 
 % ---------------------------------------------------------------------
 \section{The relaxed column design problem}\label{sec:column-relaxation}

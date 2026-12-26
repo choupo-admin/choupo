@@ -4139,7 +4139,7 @@ method  nelderMead;                        // or sqp (smooth, constrained) or ma
 variables
 (
     { path units[0].operation.refluxRatio;  min 3.0;  max 5.0;  initial 4.0; }
-    { path units[0].operation.feedStage;    min 6;    max 12;   initial 8;   }
+    { path units[0].operation.feedStage;    integer true;  min 6;  max 12; }  // a count
 );
 
 objective

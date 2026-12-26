@@ -274,8 +274,8 @@ int HeatExchanger::solve(const DictPtr& dict,
         const bool   isDesign = (model == "design");
         const bool   isBell   = (model == "BellDelaware");
         int          nTubes  = isDesign ? 0
-                             : static_cast<int>(g->lookupScalar("nTubes"));
-        const int    passes  = static_cast<int>(g->lookupScalarOrDefault("passes", 1.0));
+                             : g->lookupCount("nTubes");
+        const int    passes  = g->lookupCountOrDefault("passes", 1);
         tubePasses = passes;
         scalar       shellID = isDesign ? 0.0
                              : g->lookupScalar("shellID", Dims::length);
@@ -728,7 +728,7 @@ int HeatExchanger::solve(const DictPtr& dict,
     {
         A = oper->lookupScalar("area", Dims::area);
         U = oper->lookupScalar("U", Dims::heatTransfer_h);
-        tubePasses = static_cast<int>(oper->lookupScalarOrDefault("passes", 1.0));
+        tubePasses = oper->lookupCountOrDefault("passes", 1);
     }
     if (A <= 0.0) throw std::runtime_error("HeatExchanger: `area` must be > 0");
     if (U <= 0.0) throw std::runtime_error("HeatExchanger: `U` must be > 0");

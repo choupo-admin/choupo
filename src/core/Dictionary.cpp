@@ -1154,14 +1154,18 @@ int Dictionary::lookupCount(const std::string& key) const
     const scalar v = lookupScalar(key);
     if (hasDimensions(key) && dimensionsOf(key) != Dims::dimensionless)
         throw std::runtime_error("`" + key + "` is a count and carries a unit; remove the unit");
-    if (!std::isfinite(v) || v != std::floor(v) || v < 1.0 || v > 1.0e6)
+    //  A sweep or an integer search may arrive at 11 as 10.999999999999998:
+    //  the nearest whole number is the count, never the truncation.
+    const scalar whole = std::round(v);
+    if (!std::isfinite(v) || std::abs(v - whole) > 1.0e-9 * std::max<scalar>(1.0, std::abs(whole))
+     || whole < 1.0 || whole > 1.0e6)
     {
         std::ostringstream os;
         os << "`" << key << " " << v << "`: a count is a positive integer (got " << v << ")";
         if (v == 0.0) os << ": remove the line";
         throw std::runtime_error(os.str());
     }
-    return static_cast<int>(v);
+    return static_cast<int>(whole);
 }
 
 int Dictionary::lookupCountOrDefault(const std::string& key, int def) const

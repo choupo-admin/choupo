@@ -977,7 +977,7 @@ int OptimizationDriver::runColumnRelaxation()
     const bool wasTight = tight;
     const scalar fRelaxed = eF.ok ? ((objSense_ == Sense::Maximise) ? -eF.f : eF.f) : std::nan("");
     const sVector xRelaxed = xF;
-    const auto Nsup = static_cast<long>(op->lookupScalar("nStages"));
+    const auto Nsup = static_cast<long>(op->lookupCount("nStages"));
     const scalar nActStar = (reflux && eF.ok) ? eF.nAct : static_cast<scalar>(Nsup);
 
     //  Start A: the relaxed profile, its wet stages (from the topmost stage of the rounded
@@ -1030,7 +1030,7 @@ int OptimizationDriver::runColumnRelaxation()
     else if (op->found("feedStage"))
     {
         FeedPos fp; fp.name = "feedStage";
-        fp.bStar = Nsup - static_cast<long>(op->lookupScalar("feedStage")) + 1;
+        fp.bStar = Nsup - static_cast<long>(op->lookupCount("feedStage")) + 1;
         fp.moves = false;   // one declared stage: the case made no decision of it, so it stays
         feedPos.push_back(fp);
     }

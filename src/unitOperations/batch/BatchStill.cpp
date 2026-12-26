@@ -96,7 +96,8 @@ void BatchStill::initialise(const DictPtr&       unitDict,
             throw std::runtime_error("BatchStill '" + name_ + "': "
                 + registryRefusal::message("batch still refluxPolicy", policy_,
                       {"constantReflux", "constantComposition"}, "Accepted"));
-        nStages_ = static_cast<int>(opDict->lookupScalarOrDefault("nStages", 0.0));
+        nStages_ = (opDict->found("nStages") && opDict->lookupScalar("nStages") != 0.0)
+                 ? opDict->lookupCount("nStages") : 0;
         if (nStages_ < 0)
             throw std::runtime_error("BatchStill '" + name_ + "': nStages must"
                 " be >= 0 (ideal stages ABOVE the pot; total condenser excluded)");

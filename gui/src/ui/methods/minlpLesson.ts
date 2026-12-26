@@ -141,7 +141,7 @@ export const MINLP_STEPS: readonly LessonStep[] = [
       + "Integer decisions come in three kinds.  A count: reactors, effects of an evaporator, stages of a column.  A position: the stage where the feed enters.  A yes or no: a unit is built or it is not.\n\n"
       + "Why can a column not have 12.5 stages, if a reflux ratio can be 2.5?  Because each value of the count is a different set of equations.  A column of N stages is N copies of the equations of one {@equilibrium-stage|equilibrium stage}.  "
       + `For two components one stage brings ${SB.lo.perStage} unknowns and ${SB.lo.perStage} equations, so ${Math.trunc(HT.written)} stages are a system of ${SB.lo.unknowns} equations and ${Math.trunc(HT.written) + 1} stages one of ${SB.hi.unknowns}.  Between ${SB.lo.unknowns} and ${SB.hi.unknowns} there is nothing to solve.\n\n`
-      + `What happens if a case asks for it anyway?  A copy of optim06 was written with ${HT.written} stages and run.  Choupo read the whole part of the number, simulated ${HT.nStages} stages and ended normally, and no line of its output mentions the fraction.  A stage count is to be written as a whole number.`,
+      + `What happens if a case asks for it anyway?  A copy of optim06 was written with ${HT.written} stages and run.  Choupo refused it before solving anything, with this sentence: ${HT.refusal}.`,
     formula: String.raw`\min_{x,\,y}\; f(x, y)\quad \text{subject to}\quad g(x, y) \le 0,\qquad x \text{ continuous},\quad y \text{ whole numbers}`,
     where: [
       { sym: "x", means: "the continuous decisions (a reflux ratio, a flow)" },
@@ -481,7 +481,7 @@ export const MINLP_LIMITS: readonly LessonLimit[] = [
     body: "An exhaustive search visits every combination of the integers and keeps a local optimum of the continuous variables at each; the neighborhood search, MADS and the neighborhood of the relaxation visit a part of the integer space.  "
       + "A run of the engine states a feasible design, closed and replayed, and which of the two searches it made.  It never states that a better design is excluded in the part that it did not visit." },
   { id: "minlp-truncation", title: "A stage count written with a fraction",
-    body: `Choupo reads only the whole part of a stage count: nStages ${HT.written} runs as ${HT.nStages} stages, in silence (the recorded run of the section on the kinds of decision). A stage count is to be written as a whole number.` },
+    body: `Choupo refuses a stage count with a fraction: nStages ${HT.written} stops the run before anything is solved (the recorded run of the section on the kinds of decision). A stage count is to be written as a whole number.` },
   { id: "minlp-unknown", title: "A combination with no state",
     body: "A combination of integers whose every simulation failed has an unknown value, and an unknown value is not a bad one.  The integer search counts such combinations beside its claim, "
       + `and the claim covers only the others.  In the exhaustive run of optim17 ${IS.all.unknown} of the ${IS.combinations} combinations gave no state.  Of these, ${IS.feedOutside} put the feed on the last stage or below it, where a column cannot be built; the other ${IS.all.unknown - IS.feedOutside} are columns whose value is not known.` },
