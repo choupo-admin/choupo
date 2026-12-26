@@ -2235,6 +2235,8 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
                    << ": log K(25 C) " << sc.logK
                    << (sc.form == "formationProperties"
                            ? ", from the formation G, H and Cp(T) of its solids.dat; "
+                           : sc.form == "phreeqcAnalytic"
+                           ? ", the printed six-term log10 K(T) of its solids.dat; "
                            : ", eq 32 through toner32ToAnalytic; ");
                 const SetSolid* ss = activity_->setSolids()->solid(sc.solid);
                 if (ss && (ss->alpha != 0.0 || ss->beta != 0.0))
