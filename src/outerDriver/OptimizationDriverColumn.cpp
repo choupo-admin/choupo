@@ -970,7 +970,7 @@ int OptimizationDriver::runColumnRelaxation()
     //  s*, s*+1 around its dominant stage (a one-stage feed, `feedStage` included, is fixed) in
     //  BOTTOM numbering (b = nStages - s + 1, the reboiler b = 1), so a feed keeps its height
     //  above the reboiler when the stage count moves.  A TUPLE loop internal to this method
-    //  (the one-integer limit of runIntegerEnumeration, OptimizationDriver.cpp:2073-2081,
+    //  (the one-integer limit of runIntegerEnumeration, OptimizationDriver.cpp:2068-2076,
     //  stays: lifting it for every method is queued separately).  Each neighbour is an
     //  ordinary column (no shares: `refluxReturn` removed, each feed on one `stage`) with
     //  (R, D) re-optimised by the same IP from the relaxed (R, D), from TWO starts:
