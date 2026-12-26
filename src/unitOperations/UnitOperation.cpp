@@ -89,6 +89,7 @@ License
 #include "separation/Extractor.H"
 #include "electrochem/ElectrodialysisStack.H"
 #include "valve/Valve.H"
+#include "ejector/Ejector.H"
 #include "storage/StorageTank.H"
 
 #include <map>
@@ -213,6 +214,7 @@ void UnitOperation::registerBuiltins()
     reg("reagentDoser",       []{ return std::make_unique<ReagentDoser>();       });
     reg("splitter",           []{ return std::make_unique<Splitter>();           });
     reg("valve",              []{ return std::make_unique<Valve>();              });
+    reg("ejector",            []{ return std::make_unique<Ejector>();            });
     //  A BUFFER: it holds material and changes nothing about it.  Added
     //  2026-09-08 so a plant can report the inventory its economics rest on.
     reg("storageTank",        []{ return std::make_unique<StorageTank>();        });
