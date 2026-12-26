@@ -54,6 +54,7 @@ Placement placePure(const ThermoPackage& thermo, std::size_t i, scalar T, scalar
     if (s.value)
     {
         const scalar ps = *s.value;
+        r.saturationP = ps;
         r.place = P > ps * (1.0 + onTheLine) ? PhasePlace::liquid
                 : P < ps * (1.0 - onTheLine) ? PhasePlace::vapour
                                              : PhasePlace::both;

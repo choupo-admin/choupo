@@ -66,7 +66,7 @@ int PropertyPoint::run(const DictPtr& dict,
     const ThermoPackage& thermo = override ? *override : globalThermo;
 
     auto stateDict = dict->subDict("state");
-    const propertyOps::LiquidAt liquidAt = propertyOps::readLiquidAt(stateDict);
+    const propertyOps::Asked asked = propertyOps::readAsked(dict);
     auto compDict  = stateDict->subDict("composition");
 
     const scalar T    = stateDict->lookupScalar("T", Dims::temperature);
@@ -248,7 +248,7 @@ int PropertyPoint::run(const DictPtr& dict,
             if (diag_.count(key)) continue;      // already emitted above
             try
             {
-                diag_[key] = propertyOps::evaluateProperty(key, thermo, T, P_Pa, z, liquidAt);
+                diag_[key] = propertyOps::evaluateProperty(key, thermo, T, P_Pa, z, asked);
             }
             catch (const std::exception& e)
             {

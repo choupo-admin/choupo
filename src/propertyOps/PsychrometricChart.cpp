@@ -32,7 +32,7 @@ License
 #include "core/Advisory.H"
 #include "thermo/Component.H"
 #include "thermo/ThermoPackage.H"
-
+#include "core/TransportGroups.H"
 #include <algorithm>
 #include <cmath>
 #include <fstream>
@@ -323,9 +323,9 @@ int PsychrometricChart::run(const DictPtr& dict, const ThermoPackage& thermo, in
                 const double Dab = thermo.diffusivityGas(Tas_K, P, iV, iC);   // m^2/s
                 const double kg  = thermo.thermalConductivityGas(Tas_K, yC);  // W/(m K)
                 const double rho = P * (Mc / 1000.0) / (R * Tas_K);           // kg/m^3
-                const double alpha = kg / (rho * cpc);                        // m^2/s
+                const double alpha = dimensionless::thermalDiffusivity(kg, rho, cpc);   // m^2/s
                 if (Dab <= 0.0 || alpha <= 0.0) { ++skipTransport; continue; }
-                Le = alpha / Dab;
+                Le = dimensionless::lewis(alpha, Dab);
             }
             catch (const std::exception&) { rethrowHardRefusal(); ++skipThrew; continue; }
             const double cs = cpc + Yas * cpv;

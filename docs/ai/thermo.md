@@ -1483,6 +1483,18 @@ C402; a props operation's inline fragment still reads, as an unnamed variant).  
   cannot place refuses nothing.  A liquid curve over T at one low pressure needs
   `state { P 1 bar; liquidAt saturation; ... }`.  `propertyPoint` leaves
   `viscosity` and `thermal_conductivity` out of a liquid point and says so.
+- Transport groups are keys of `propertyPoint` and the scans
+  (`src/propertyOps/TransportKeys.H`): liquid `kinematic_viscosity_liquid`
+  (`nu_L`), `thermal_diffusivity_liquid` (`alpha_L`), `Pr_liquid`,
+  `Sc_liquid_<solute>_in_<solvent>`, `Le_liquid_<solute>_in_<solvent>`,
+  `cp_mass_liquid`; vapour `kinematic_viscosity` (`nu`), `thermal_diffusivity`
+  (`alpha`), `Pr`, `Sc_gas_<c>`, `Le_gas_<c>`, `cp_mass_vapour`, `rho_vapour`.
+  With `scales { velocity 0.05 m/s; length 25 mm; }` in the operation also `Re`,
+  `Pe_heat`, `Pe_mass_gas_<c>` and `Re_liquid`, `Pe_heat_liquid`,
+  `Pe_mass_liquid_<solute>_in_<solvent>`.  Never divide them by hand: `Cp_ig`
+  and `Cp_liquid_<c>` are MOLAR.  Liquid inputs come from the units' property
+  door, cp of a `pureFluids {}` component from its formulation; a refused input
+  refuses the group and names both.  The run prints each input and its source.
 - `Z` = `Z_vapour` is the vapour-label root of the EoS; `Z_liquid` is the
   liquid-label root of the same EoS at the same (T, P, x) (P v_L / RT).  A
   phase with no real root of its kind is priced on the EoS's pseudo-root and

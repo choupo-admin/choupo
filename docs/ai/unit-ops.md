@@ -5091,7 +5091,12 @@ value by the declared rule), `D_L_effective_<c>`, `D_L_MS_<i>_<j>`, `Gamma_<i>_<
 `D_L_Fick_<i>_<j>`, `D_G_effective_<c>` (three or more components: Theory Guide
 "The multicomponent liquid diffusivity").  A transport key belongs to one phase:
 a vapour key at a liquid state is refused, and the reverse; for a liquid's curve
-over T past its boiling point write `liquidAt saturation;` in `state {}`.  `Psat_<comp>`, `gamma_<comp>`,
+over T past its boiling point write `liquidAt saturation;` in `state {}`.
+Transport groups (`Pr`, `Pr_liquid`, `nu`, `nu_L`, `alpha`, `alpha_L`,
+`Sc_gas_<c>`, `Sc_liquid_<solute>_in_<solvent>`, the same for `Le`,
+`cp_mass_liquid`, `cp_mass_vapour`, `rho_vapour`; `Re`, `Pe_heat`,
+`Pe_mass_...` with `scales { velocity; length; }`): list in `thermo.md`.
+`Psat_<comp>`, `gamma_<comp>`,
 `y_eq_<comp>`, `Cp_liquid_<comp>`, `Hvap_<comp>` are PER-COMPONENT (one value per named
 compound); the rest are mixture scalars at `state.composition`.
 

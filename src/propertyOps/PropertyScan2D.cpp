@@ -147,7 +147,7 @@ int PropertyScan2D::run(const DictPtr& dict,
 
     // -- state -------------------------------------------------------------
     auto stateDict = dict->subDict("state");
-    const propertyOps::LiquidAt liquidAt = propertyOps::readLiquidAt(stateDict);
+    const propertyOps::Asked asked = propertyOps::readAsked(dict);
     auto compDict  = stateDict->subDict("composition");
 
     const std::size_t n = thermo.n();
@@ -250,7 +250,7 @@ int PropertyScan2D::run(const DictPtr& dict,
             {
                 try
                 {
-                    const scalar v = propertyOps::evaluateProperty(p, thermo, T, P_Pa, x, liquidAt);
+                    const scalar v = propertyOps::evaluateProperty(p, thermo, T, P_Pa, x, asked);
                     csv << "," << std::scientific << std::setprecision(8) << v;
                 }
                 catch (const std::exception&)

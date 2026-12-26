@@ -80,6 +80,7 @@ struct Placement
 {
     PhasePlace  place = PhasePlace::unplaced;
     std::string why;       // the comparison that placed it, for the refusal
+    scalar      saturationP = 0.0;   // [Pa] one component below Tc: its line at T; else 0
 };
 
 Placement placeState(const ThermoPackage& thermo, scalar T, scalar P_Pa,

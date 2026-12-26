@@ -1326,6 +1326,7 @@ Single-point property evaluation: at a given (T, P, composition) the thermo pack
 |---|:-:|---|---|---|
 | `state` | ✓ | object | — | The (T, P, composition) at which properties are evaluated. |
 | `properties` |   | array[string] | — | What to compute at the declared state. Fixed names (Z, Z_vapour, Z_liquid, molarVolume, v_molar, T_bubble, P_bubble, viscosity, surface_t… |
+| `scales` |   | object | — | The velocity and the length the Reynolds and Peclet keys compare the fluid with (a pipe: the mean velocity and the inside diameter). Refu… |
 
 ## `propertyScan1D`  (propertyScan1D operation)
 
@@ -1337,6 +1338,7 @@ One-dimensional property sweep: varies one state variable (T, P or a mole fracti
 | `state` |   | object | — | The (T, P, composition) values held fixed (all but the swept variable). |
 | `properties` | ✓ | array[string] | — | Properties to compute at each point and write to the CSV (e.g. Psat_<comp>, T_bubble, gamma_<comp>, Cp_ig, Z, v_molar, H_real, S_real, rh… |
 | `output` | ✓ | object | — |  |
+| `scales` |   | object | — | The velocity and the length the Reynolds and Peclet keys compare the fluid with (a pipe: the mean velocity and the inside diameter). Refu… |
 
 ## `propertyScan2D`  (propertyScan2D operation)
 
@@ -1347,7 +1349,8 @@ Two-dimensional property sweep: varies two state variables on a regular grid and
 | `varyX` | ✓ | object | — |  |
 | `varyY` | ✓ | object | — |  |
 | `state` |   | object | — | State values held fixed across the grid, typically the composition. |
-| `properties` | ✓ | array[string] | — |  |
+| `properties` | ✓ | array[string] | — | Transport groups, each from the inputs the run prints with their sources: kinematic_viscosity_liquid (nu_L), thermal_diffusivity_liquid (… |
+| `scales` |   | object | — | The velocity and the length the Reynolds and Peclet keys compare the fluid with (a pipe: the mean velocity and the inside diameter). Refu… |
 | `output` | ✓ | object | — |  |
 
 ## `propertyScanBinary`  (propertyScanBinary operation)

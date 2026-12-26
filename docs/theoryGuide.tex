@@ -25800,6 +25800,58 @@ at one low pressure is the \emph{saturated} liquid's above the boiling point.  A
 case that wants it says so: \code{state \{ P 1 bar; liquidAt saturation; ... \}}.
 Gate: \code{check\_transport\_keys}.
 
+\subsection{Transport groups of a fluid}\label{sec:transport-groups}
+
+Momentum, heat and a dissolved component spread through a fluid with three
+diffusivities of the same unit, m$^2$/s:
+\begin{equation}
+   \nu = \frac{\mu}{\rho}, \qquad
+   \alpha = \frac{k}{\rho\,c_p}, \qquad
+   D,
+   \label{eq:transport-diffusivities}
+\end{equation}
+with $c_p$ per \emph{mass}.  Their ratios are properties of the fluid alone:
+\begin{equation}
+   \mathrm{Pr} = \frac{\nu}{\alpha} = \frac{c_p\,\mu}{k}, \qquad
+   \mathrm{Sc} = \frac{\nu}{D} = \frac{\mu}{\rho D}, \qquad
+   \mathrm{Le} = \frac{\alpha}{D} = \frac{\mathrm{Sc}}{\mathrm{Pr}} .
+   \label{eq:transport-groups}
+\end{equation}
+A flow of velocity $u$ over a length $L$ adds
+\begin{equation}
+   \mathrm{Re} = \frac{\rho\,u\,L}{\mu}, \qquad
+   \mathrm{Pe}_{\mathrm{heat}} = \frac{u\,L}{\alpha}, \qquad
+   \mathrm{Pe}_{\mathrm{mass}} = \frac{u\,L}{D},
+   \label{eq:transport-groups-flow}
+\end{equation}
+and a case that asks for them declares both scales:
+\code{scales \{ velocity 0.05 m/s; length 25 mm; \}}.
+
+\textbf{Inputs.}  A liquid's density, viscosity, conductivity and diffusivity
+come from the same door the units read; a vapour's from the package's density
+and its vapour transport models.  A liquid $D$ is the solute's at infinite
+dilution in the named solvent; a gas $D$ is the effective value of the named
+component in the mixture.  The heat capacity of a \code{pureFluids} component is
+its formulation's.  Any other liquid takes the mole-fraction mean of the
+records' liquid heat capacities, without an excess term, and any other vapour
+\begin{equation}
+   c_p = \frac{1}{\bar M}\left[\sum_i y_i\,C_{p,i}^{ig}(T)
+       + \left(\frac{\partial H^{R}}{\partial T}\right)_{P,y}\right],
+   \label{eq:transport-cp-vapour}
+\end{equation}
+the derivative by a central difference of $10^{-4}\,T$ and exactly zero for an
+ideal gas.  An input that is refused refuses the group, by the name of both.
+The run prints every input with its source.
+
+\textbf{Example.}  Water at 298.15~K and 1~bar:
+$\mu = 8.899\times10^{-4}$~Pa\,s, $\rho = 997.05$~kg/m$^3$,
+$k = 0.6054$~W/(m\,K), $c_p = 4181.6$~J/(kg\,K), so
+$\nu = 8.93\times10^{-7}$ and $\alpha = 1.45\times10^{-7}$~m$^2$/s and
+$\mathrm{Pr} = 6.15$.  Ethylene glycol has 159 and air 0.690 at the same state.
+With the molar heat capacity in place of the mass one water would show 0.11.
+In a tube of 25~mm at 0.05~m/s the water has $\mathrm{Re} = 1400$.
+Gate: \code{check\_transport\_keys}, which divides the published inputs again.
+
 % ---------------------------------------------------------------------
 \section{Thermal conductivity}\label{ch:thermal-cond}
 

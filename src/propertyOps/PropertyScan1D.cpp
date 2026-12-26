@@ -167,7 +167,7 @@ int PropertyScan1D::run(const DictPtr& dict,
 
     // -- state block -------------------------------------------------------
     auto stateDict = dict->subDict("state");
-    const propertyOps::LiquidAt liquidAt = propertyOps::readLiquidAt(stateDict);
+    const propertyOps::Asked asked = propertyOps::readAsked(dict);
     auto compDict  = stateDict->subDict("composition");
 
     const std::size_t n = thermo.n();
@@ -292,7 +292,7 @@ int PropertyScan1D::run(const DictPtr& dict,
             // of aborting the whole scan and killing every other curve.
             try
             {
-                const scalar v = propertyOps::evaluateProperty(p, thermo, T, P_Pa, x, liquidAt);
+                const scalar v = propertyOps::evaluateProperty(p, thermo, T, P_Pa, x, asked);
                 csv << "," << std::scientific << std::setprecision(8) << v;
                 scanRow.push_back(v);
             }

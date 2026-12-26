@@ -2288,7 +2288,7 @@
     },
     "check_transport_keys": {
       "exit": 0,
-      "claim": "check_transport_keys: OK -- a vapour key asked of a liquid and a liquid key asked of a vapour are refused by name (pure and mixed), `liquidAt saturation` reads the saturated liquid, and propertyPoint adds no vapour property to a liquid point",
+      "claim": "check_transport_keys: OK -- a vapour key asked of a liquid and a liquid key asked of a vapour are refused by name (pure and mixed), `liquidAt saturation` reads the saturated liquid, and propertyPoint adds no vapour property to a liquid point; every transport group is the quotient of the inputs the run publishes, water's cp on IF97 is the formulation's, and a refused input refuses the group by name",
       "seconds": 2.4
     }
   }

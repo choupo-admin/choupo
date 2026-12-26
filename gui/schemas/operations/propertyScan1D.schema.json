@@ -2,7 +2,11 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://choupo.org/schemas/operations/propertyScan1D.schema.json",
   "title": "propertyScan1D operation",
-  "x-choupo": {"discipline": "Thermodynamics", "activity": "scan", "package": true},
+  "x-choupo": {
+    "discipline": "Thermodynamics",
+    "activity": "scan",
+    "package": true
+  },
   "description": "One-dimensional property sweep: varies one state variable (T, P or a mole fraction) over n evenly-spaced points and evaluates the requested properties at each. Writes one CSV row per point, and publishes the same numbers as a table named `scan` (columns: the swept variable, `x_<comp>` for a composition, then each property whose unit the catalogue knows) that a `views` series names: `op <name>; table scan; x <column>; y <column>;`.",
   "type": "object",
   "properties": {
@@ -74,7 +78,7 @@
     "properties": {
       "type": "array",
       "title": "Properties to evaluate",
-      "description": "Properties to compute at each point and write to the CSV (e.g. Psat_<comp>, T_bubble, gamma_<comp>, Cp_ig, Z, v_molar, H_real, S_real, rho_liquid_<comp>).  P_bubble [Pa] and y_eqT_<comp> are the FIXED-T mirror of T_bubble and y_eq_<comp>: the bubble pressure of the liquid at the state T and the incipient vapour at it (BubblePoint::pressure; the state P only starts the bracket), so x[<comp>] swept at fixed T gives a P-x-y diagram (Theory Guide sec:bubble-pressure).  rho_liquid_kernel is the liquid density of the state's composition through the property kernel's methods -- the one the pump and the CSTR use (Theory Guide sec:liquid-density-methods): its entry, so a set no method prices is refused here as the units refuse it.",
+      "description": "Properties to compute at each point and write to the CSV (e.g. Psat_<comp>, T_bubble, gamma_<comp>, Cp_ig, Z, v_molar, H_real, S_real, rho_liquid_<comp>).  P_bubble [Pa] and y_eqT_<comp> are the FIXED-T mirror of T_bubble and y_eq_<comp>: the bubble pressure of the liquid at the state T and the incipient vapour at it (BubblePoint::pressure; the state P only starts the bracket), so x[<comp>] swept at fixed T gives a P-x-y diagram (Theory Guide sec:bubble-pressure).  rho_liquid_kernel is the liquid density of the state's composition through the property kernel's methods -- the one the pump and the CSTR use (Theory Guide sec:liquid-density-methods): its entry, so a set no method prices is refused here as the units refuse it. Transport groups, each from the inputs the run prints with their sources: kinematic_viscosity_liquid (nu_L), thermal_diffusivity_liquid (alpha_L), Pr_liquid, Sc_liquid_<solute>_in_<solvent>, Le_liquid_<solute>_in_<solvent>, cp_mass_liquid for the liquid; kinematic_viscosity (nu), thermal_diffusivity (alpha), Pr, Sc_gas_<comp>, Le_gas_<comp>, cp_mass_vapour, rho_vapour for the vapour; with `scales {}` also Re_liquid, Pe_heat_liquid, Pe_mass_liquid_<solute>_in_<solvent>, Re, Pe_heat, Pe_mass_gas_<comp> (Theory Guide sec:transport-groups).",
       "items": {
         "type": "string"
       },
@@ -91,6 +95,29 @@
       },
       "required": [
         "file"
+      ]
+    },
+    "scales": {
+      "type": "object",
+      "title": "Scales of the flow",
+      "description": "The velocity and the length the Reynolds and Peclet keys compare the fluid with (a pipe: the mean velocity and the inside diameter). Refused when no key in `properties` reads it.",
+      "properties": {
+        "velocity": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "title": "Velocity",
+          "unit": "m/s"
+        },
+        "length": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "title": "Length",
+          "unit": "m"
+        }
+      },
+      "required": [
+        "velocity",
+        "length"
       ]
     }
   },

@@ -45,10 +45,11 @@
     },
     "properties": {
       "type": "array",
-      "title": "Properties to evaluate",
+      "title": "Properties to evaluate", "description": "Transport groups, each from the inputs the run prints with their sources: kinematic_viscosity_liquid (nu_L), thermal_diffusivity_liquid (alpha_L), Pr_liquid, Sc_liquid_<solute>_in_<solvent>, Le_liquid_<solute>_in_<solvent>, cp_mass_liquid for the liquid; kinematic_viscosity (nu), thermal_diffusivity (alpha), Pr, Sc_gas_<comp>, Le_gas_<comp>, cp_mass_vapour, rho_vapour for the vapour; with `scales {}` also Re_liquid, Pe_heat_liquid, Pe_mass_liquid_<solute>_in_<solvent>, Re, Pe_heat, Pe_mass_gas_<comp> (Theory Guide sec:transport-groups).",
       "items": { "type": "string" },
       "minItems": 1
     },
+    "scales": {"type": "object", "title": "Scales of the flow", "description": "The velocity and the length the Reynolds and Peclet keys compare the fluid with (a pipe: the mean velocity and the inside diameter). Refused when no key in `properties` reads it.", "properties": {"velocity": {"type": "number", "exclusiveMinimum": 0, "title": "Velocity", "unit": "m/s"}, "length": {"type": "number", "exclusiveMinimum": 0, "title": "Length", "unit": "m"}}, "required": ["velocity", "length"]},
     "output": {
       "type": "object",
       "title": "Output file",
