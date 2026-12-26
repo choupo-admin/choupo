@@ -14,7 +14,7 @@ provenance
 {
     source        "M. A. Clynne and R. W. Potter II, NaCl solubility in NBT-6 and WIPP-A, 0-100 C, U.S. Geological Survey Open-File Report 84-217 (1984)";
     location      "Table 1 (compositions) and Table 2 (experimental solubilities), pp. 5-6 of the PDF";
-    url           "https://pubs.usgs.gov/of/1984/0217/report.pdf";
+    url           "pubs.usgs.gov/of/1984/0217/report.pdf";
     reviewStatus  transcribed;
     citation      "Clynne, M.A.; Potter, R.W., II (1984). NaCl solubility in NBT-6 and WIPP-A, 0-100 degrees C. U.S. Geological Survey Open-File Report 84-217, 8 p.";
     sha256        "54e495bdaafa241c484916a303086192cf3c86380afd28e13dc833068242738f";   // of the copy the rows were read from
