@@ -20,8 +20,8 @@ import { buildDial, buildTag, buildThermometer, buildTintBody, declutterTags, ma
 import { rampRgb } from "../sceneKit.js";
 import { SceneLayout, type SceneLayoutProps } from "../SceneLayout.js";
 import {
-  HP_DRAW as D, HP_PIPES, HP_SCALES, arrowLabel, arrowWidth, HP_BANNER, scaleFor, beadCount, beadSpeed, condenserSlices, evaporatorSlices, gaugeAngle, instruments,
-  isentropicMark, mistCount, pathPoint, phaseOf, tintOf, type CardRow, type HpSceneState, type Organ,
+  HP_DIALS, HP_DRAW as D, HP_PIPES, HP_SCALES, arrowLabel, arrowWidth, HP_BANNER, scaleFor, beadCount, beadSpeed, condenserSlices, evaporatorSlices, gaugeAngle, instruments,
+  isentropicMark, mistCount, pathPoint, phaseOf, tintOf, type CardRow, type HpDials, type HpSceneState, type Organ,
 } from "./heatPumpScene.js";
 
 const SILENT = (): Record<string, never> => ({});
@@ -31,7 +31,7 @@ export const HP_LIGHT = { position: [-1.0, 1.6, 1.8] as [number, number, number]
 
 interface Layer { set(s: HpSceneState, t: number): void; dispose(): void }
 
-function makeLayer(kit: Kit): Layer {
+function makeLayer(kit: Kit, dials: HpDials): Layer {
   const { THREE: T3, materials: M } = kit;
   const tracked: T.Object3D[] = [];
   const wrapped: Kit = { ...kit, see: (o, order) => { tracked.push(o); return kit.see(o, order); } };
@@ -110,8 +110,8 @@ function makeLayer(kit: Kit): Layer {
   const thermo = { lo: HP_SCALES.T.lo, hi: HP_SCALES.T.hi, step: 50, major: 100, len: D.thermoLen };
   const thermoAt: [number, number][] = [[-0.5, 0.7], [-0.5, 0.22], [0.5, 0.22], [0.5, 0.7]];
   const th = thermoAt.map(([x, y], i) => buildThermometer(wrapped, P, { x, bulbY: y, foot: false, id: `thermometer-${i + 1}`, ...thermo }));
-  const dialLow = buildDial(wrapped, P, { x: 0.05, y: 0.46, r: D.dialR, max: HP_SCALES.pLow, unit: "bar", caption: "low side", minor: 1, major: 2, angleOf: (v) => gaugeAngle(v, HP_SCALES.pLow), id: "dial-low", stemFromY: D.evap.y + D.evap.r });
-  const dialHigh = buildDial(wrapped, P, { x: 0.25, y: 0.93, r: D.dialR, max: HP_SCALES.pHigh, unit: "bar", caption: "high side", minor: 5, major: 10, angleOf: (v) => gaugeAngle(v, HP_SCALES.pHigh), id: "dial-high", stemFromY: D.cond.y + D.cond.r });
+  const dialLow = buildDial(wrapped, P, { x: 0.05, y: 0.46, r: D.dialR, ...dials.low, unit: dials.unit, caption: "low side", angleOf: (v) => gaugeAngle(v, dials.low.max), id: "dial-low", stemFromY: D.evap.y + D.evap.r });
+  const dialHigh = buildDial(wrapped, P, { x: 0.25, y: 0.93, r: D.dialR, ...dials.high, unit: dials.unit, caption: "high side", angleOf: (v) => gaugeAngle(v, dials.high.max), id: "dial-high", stemFromY: D.cond.y + D.cond.r });
   const markGeo = P.keep(new T3.BoxGeometry(0.06, 0.004, 0.004));
   const mark = P.mesh(markGeo, P.keep(new T3.MeshBasicMaterial({ color: 0x0b7285, toneMapped: false })), 0.5, 0.7, -0.03, false); P.addOpaque(mark);
 
@@ -121,7 +121,7 @@ function makeLayer(kit: Kit): Layer {
   const isenLab = tag(0.68, 0.8);
   const dialLab = [tag(0.05, 0.36), tag(0.25, 0.83)];
   const arrowQe = tag(-0.05, 0.07), arrowQc = tag(-0.06, 0.93), arrowW = tag(0.86, 0.34);
-  const twoLines = (text: string): string => text.replace(/ (?=[\d.]+ (kW|K|bar)$)/, "\n");
+  const twoLines = (text: string): string => text.replace(/ (?=[\d.]+ (kW|K|bar|kPa)$)/, "\n");
 
   //  energy arrows: a shaft and a head of unit size, scaled to the width of ONE scale
   const arrow = (rot: number, x: number, y: number, color: number) => {
@@ -158,7 +158,7 @@ function makeLayer(kit: Kit): Layer {
       for (let i = 0; i < nm; i++) { const m = mistSeed[i]!, [x, y] = pathPoint(p2, (m.u + t * 0.15 * m.v) % 1); mist.set(i, x + m.dy, y, m.dz, 0.0035, 0.0035, 0.0035); }
       mist.setCount(nm); mist.flush();
       rotor.rotation.x = t * 3.0;  //  ILLUSTRATIVE speed
-      const ins = instruments(s);
+      const ins = instruments(s, dials);
       ins.slice(0, 4).forEach((i, n) => { th[n]!(i.fraction); stateLab[n]!.set(`${n + 1}: ${phaseOf(s[`vf${n + 1}`]!)}\n${i.label}`); });
       dialLow(ins[4]!.value); dialHigh(ins[5]!.value);
       dialLab[0]!.set(`low side\n${ins[4]!.label}`); dialLab[1]!.set(`high side\n${ins[5]!.label}`);
@@ -176,8 +176,8 @@ function makeLayer(kit: Kit): Layer {
   };
 }
 
-export function buildHeatPump(kit: Kit): KitScene<HpSceneState> {
-  const layer = makeLayer(kit);
+export function buildHeatPump(kit: Kit, dials: HpDials = HP_DIALS.ammonia): KitScene<HpSceneState> {
+  const layer = makeLayer(kit, dials);
   return { update(s, _dt, t) { layer.set(s, t); }, dispose() { layer.dispose(); } };
 }
 
@@ -190,6 +190,10 @@ export interface HeatPump3DProps {
   grips?: SceneLayoutProps<HpSceneState>["grips"];
   fallback: ReactNode;
   cardExtra?: ReactNode;
+  /** the dials of the fluid (default: ammonia's, in bar) and the sentence over the picture */
+  dials?: HpDials;
+  banner?: string;
+  hint?: string;
   height?: number;
   mode?: ViewMode;
   tier?: TierName;
@@ -199,12 +203,13 @@ export interface HeatPump3DProps {
 const ORGAN_IDS: Record<string, Organ> = { evaporator: "evaporator", condenser: "condenser", compressor: "compressor", valve: "valve" };
 
 export default function HeatPump3D(p: HeatPump3DProps) {
-  const build = useMemo(() => buildHeatPump, []);
+  const dials = p.dials ?? HP_DIALS.ammonia;
+  const build = useMemo(() => (kit: Kit) => buildHeatPump(kit, dials), [dials]);
   const onPick = (id: string) => { const o = ORGAN_IDS[id]; if (o && p.onPick) p.onPick(o); };
   return (
     <SceneLayout id="hp" build={build} state={p.state} room={HP_ROOM} camera={HP_CAMERA} light={HP_LIGHT} soundMap={SILENT}
       title={p.title} rows={p.card} below
-      hint={p.grips ? "drag the orange parts to change the cycle; click a device to see its card" : "click a device to see its card"} banner={HP_BANNER} scales={[scaleFor(p.state)]} onPick={onPick} grips={p.grips} fallback={p.fallback}
+      hint={p.hint ? p.hint : p.grips ? "drag the orange parts to change the cycle; click a device to see its card" : "click a device to see its card"} banner={p.banner ?? HP_BANNER} scales={[scaleFor(p.state)]} onPick={onPick} grips={p.grips} fallback={p.fallback}
       height={p.height ?? 500} mode={p.mode} tier={p.tier} frozenTime={p.frozenTime}
       cardExtra={p.cardExtra} />
   );

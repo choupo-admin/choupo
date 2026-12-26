@@ -168,16 +168,22 @@ const CompressionTool = lazy(() =>
   import("./methods/CompressionTool.js").then((m) => ({ default: m.CompressionTool })));
 const DryerSelectionTool = lazy(() =>
   import("./methods/DryerSelectionTool.js").then((m) => ({ default: m.DryerSelectionTool })));
+const PlantHistorianTool = lazy(() =>
+  import("./methods/PlantHistorianTool.js").then((m) => ({ default: m.PlantHistorianTool })));
 const PlantTestTool = lazy(() =>
   import("./methods/PlantTestTool.js").then((m) => ({ default: m.PlantTestTool })));
 const LoopInstrumentsTool = lazy(() =>
   import("./methods/LoopInstrumentsTool.js").then((m) => ({ default: m.LoopInstrumentsTool })));
+const BiorefineryReactionsTool = lazy(() =>
+  import("./methods/BiorefineryReactionsTool.js").then((m) => ({ default: m.BiorefineryReactionsTool })));
 const ReactiveAbsorptionTool = lazy(() =>
   import("./methods/ReactiveAbsorptionTool.js").then((m) => ({ default: m.ReactiveAbsorptionTool })));
 const DiffusionFilmsTool = lazy(() =>
   import("./methods/DiffusionFilmsTool.js").then((m) => ({ default: m.DiffusionFilmsTool })));
 const VelocityProfileTool = lazy(() =>
   import("./methods/VelocityProfileTool.js").then((m) => ({ default: m.VelocityProfileTool })));
+const ExtractorHardwareTool = lazy(() =>
+  import("./methods/ExtractorHardwareTool.js").then((m) => ({ default: m.ExtractorHardwareTool })));
 const CondensingThroughAirTool = lazy(() =>
   import("./methods/CondensingThroughAirTool.js").then((m) => ({ default: m.CondensingThroughAirTool })));
 const FilmCoefficientTool = lazy(() =>
@@ -516,6 +522,9 @@ const RecycleAndPurgeTool = lazy(() =>
 const TankResponseTool = lazy(() =>
   import("./methods/TankResponseTool.js")
     .then((m) => ({ default: m.TankResponseTool })));
+const ChemicalNetworkTool = lazy(() =>
+  import("./methods/ChemicalNetworkTool.js")
+    .then((m) => ({ default: m.ChemicalNetworkTool })));
 const ChemicalCompetitionTool = lazy(() =>
   import("./methods/ChemicalCompetitionTool.js")
     .then((m) => ({ default: m.ChemicalCompetitionTool })));
@@ -540,6 +549,15 @@ const OperatingWindowTool = lazy(() =>
 const ColumnConvergenceTool = lazy(() =>
   import("./methods/ColumnConvergenceTool.js")
     .then((m) => ({ default: m.ColumnConvergenceTool })));
+const GasEmissionsTool = lazy(() =>
+  import("./methods/GasEmissionsTool.js")
+    .then((m) => ({ default: m.GasEmissionsTool })));
+const EffluentTreatmentTool = lazy(() =>
+  import("./methods/EffluentTreatmentTool.js")
+    .then((m) => ({ default: m.EffluentTreatmentTool })));
+const NetworksInThermodynamicsTool = lazy(() =>
+  import("./methods/NetworksInThermodynamicsTool.js")
+    .then((m) => ({ default: m.NetworksInThermodynamicsTool })));
 const AbsorptionChillerTool = lazy(() =>
   import("./methods/AbsorptionChillerTool.js")
     .then((m) => ({ default: m.AbsorptionChillerTool })));
@@ -844,6 +862,7 @@ export function MethodsWorkspace() {
               : tool === "compression" ? <CompressionTool />
               : tool === "dryer-selection" ? <DryerSelectionTool />
               : tool === "fault-diagnosis" ? <FaultDiagnosisTool />
+              : tool === "plant-historian" ? <PlantHistorianTool />
               : tool === "quality-control" ? <QualityControlTool />
               : tool === "layers-of-protection" ? <LayersOfProtectionTool />
               : tool === "plant-test" ? <PlantTestTool />
@@ -870,6 +889,7 @@ export function MethodsWorkspace() {
               : tool === "drying" ? <DryingCurveTool />
               : tool === "breakthrough" ? <BreakthroughTool />
               : tool === "hunter-nash" ? <TieTriangleTool />
+              : tool === "extractor-hardware" ? <ExtractorHardwareTool />
               : tool === "column-control" ? <ColumnControlTool />
               : tool === "thiele" ? <ThielePelletTool />
               : tool === "fug" ? <FugShortcutTool />
@@ -977,6 +997,7 @@ export function MethodsWorkspace() {
               : tool === "heat-exchanger-network" ? <HeatExchangerNetworkTool />
               : tool === "stages-to-hardware" ? <StagesToHardwareTool />
               : tool === "chemical-competition" ? <ChemicalCompetitionTool />
+              : tool === "chemical-network" ? <ChemicalNetworkTool />
               : tool === "choosing-a-model" ? <ChoosingAModelTool />
               : tool === "orders-of-magnitude" ? <OrdersOfMagnitudeTool />
               : tool === "gibbs-chemical-potential" ? <GibbsChemicalPotentialTool />
@@ -986,6 +1007,7 @@ export function MethodsWorkspace() {
               : tool === "column-exergy-heat-pump" ? <NotVillainTool />
               : tool === "reboiler-condenser-choice" ? <ReboilerCondenserChoiceTool />
               : tool === "packing-correlations" ? <PackingCorrelationsTool />
+              : tool === "biorefinery-reactions" ? <BiorefineryReactionsTool />
               : tool === "reactive-absorption" ? <ReactiveAbsorptionTool />
               : tool === "unit-operation-principle" ? <UnitOperationPrincipleTool />
               : tool === "reaction-equilibrium" ? <ReactionEquilibriumTool />
@@ -1009,7 +1031,10 @@ export function MethodsWorkspace() {
               : tool === "heat-pump-cycle" ? <HeatPumpCycleTool />
               : tool === "cold-from-heat" ? <ColdFromHeatTool />
               : tool === "operating-window" ? <OperatingWindowTool />
+              : tool === "effluent-treatment" ? <EffluentTreatmentTool />
+              : tool === "gas-emissions" ? <GasEmissionsTool />
               : tool === "absorption-chiller" ? <AbsorptionChillerTool />
+              : tool === "networks-in-thermodynamics" ? <NetworksInThermodynamicsTool />
               : tool === "steam-distillation" ? <SteamDistillationTool />
               : tool === "dimensionless-groups" ? <DimensionlessGroupsTool />
               : tool === "thermo-experiments" ? <ThermoExperimentsTool />

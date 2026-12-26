@@ -130,7 +130,7 @@ describe("tree-of-chemistry: the honesty rules on the rendered page", () => {
     expect(text).toContain("ccBy4");
     expect(text).toContain("bibliographicRecord");
     for (const q of TREE_QUIZ) expect(html).toContain(`data-quiz-question="${q.id}"`);
-    expect(TREE_QUIZ.length).toBeLessThanOrEqual(7);
+    expect(TREE_QUIZ.length).toBe(9);
     for (const l of TREE_LIMITS) expect(text).toContain(l.title);
     for (const r of G.roots) expect(html).toContain(`data-root-row="${r.name}"`);
   });
@@ -309,13 +309,13 @@ describe("the lesson says what the records say", () => {
     expect(routesTo(G, "H2").some((r) => r.era === "transition")).toBe(true);
   });
 
-  it("step 9: every yield band is assumed; only the IEA's figures are literature", () => {
+  it("step 10: every yield band is assumed; only the IEA's figures are literature", () => {
     const c = census(G);
     expect(c.bands.yieldSlateAssumed).toBe(c.bands.yields + c.bands.slates);
     expect(c.bands.energyAssumed + c.bands.literature).toBe(c.bands.energies);
     for (const r of G.routes) if (r.yield) expect(r.yield.origin).toBe("assumed");
     expect(c.bands.literature).toBe(4);
-    expect(stepText(9)).toContain("IEA");
+    expect(stepText(10)).toContain("IEA");
   });
 });
 
@@ -366,8 +366,8 @@ describe("the worked examples", () => {
   const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(TreeOfChemistryTool)));
   const text = textOf(html);
   it("are headed 'Example n.' in order", () => {
-    for (let n = 1; n <= 8; n++) expect(html).toContain(`data-example="${n}"`);
-    const at = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => text.indexOf(`Example ${n}.`));
+    for (let n = 1; n <= 9; n++) expect(html).toContain(`data-example="${n}"`);
+    const at = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => text.indexOf(`Example ${n}.`));
     for (const a of at) expect(a).toBeGreaterThan(-1);
     expect([...at].sort((a, b) => a - b)).toEqual(at);
   });
