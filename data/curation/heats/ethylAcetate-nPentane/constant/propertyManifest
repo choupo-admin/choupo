@@ -1,0 +1,65 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-25";
+    importerVersion    "3";
+    records
+    {
+        "components/ethylAcetate.dat"
+        {
+            type          imported;
+            sha256        "51fbfa4455869a5ebd965390369a4a616a69aff47a6dfe016d3e7c12230e57e5";
+            computationalSha256 "c2e97d6f300530ee026d076fe2bec9a1db1999396fc1924c3b73aa7613aac488";
+            origin        "data/standards/components/ethylAcetate.dat";
+            originSha256  "6ffe0044ffb9fafb49a64e057f163576c0792b537a2cc40306dabac255e627c7";
+            release       Choupo-2608;
+        }
+        "components/nPentane.dat"
+        {
+            type          imported;
+            sha256        "ba7df72d66164ca76be05e02b20d0d16db987b422cbbc3242620a81ae2d947ad";
+            computationalSha256 "e4416f8465ee439e271ee80740cfa1f5411b17220dcd64920882851e63eb345b";
+            origin        "data/standards/components/nPentane.dat";
+            originSha256  "476831bd5792820adfa67a9ee28db92d2e3c388e8bdee1b9ab5527ff61545579";
+            release       Choupo-2608;
+        }
+        "parameters/NRTL/ethylAcetate-nPentane.dat"
+        {
+            type          imported;
+            sha256        "73d325a7e5201e41c3de0970036727fbad2afbb11c3d5ecff9d5a58a792ab12d";
+            computationalSha256 "b7ee40c7a86a7612c47736e8ebf72c423356043c7d1df7b63701542ebebbb9f2";
+            origin        "data/standards/parameters/NRTL/ethylAcetate-nPentane.dat";
+            originSha256  "91cf78a0f474856be830a74b041cd5766b98f49b270f8442a1f9a5135c8f43f6";
+            release       Choupo-2608;
+        }
+        "parameters/UNIQUAC/ethylAcetate-nPentane.dat"
+        {
+            type          imported;
+            sha256        "1c3df378cc8b89bbeca6b7f408a9ba2e3f01e7cdf84b663c5549785b412d3d0e";
+            computationalSha256 "479c1eba82f24a171b4000ba2a065ff6b609dbac281652d776c6b24b371fc84f";
+            origin        "data/standards/parameters/UNIQUAC/ethylAcetate-nPentane.dat";
+            originSha256  "a9d17e8b804570993164cd9441f552d576e440f0e2244d92fbd0a558ca69d534";
+            release       Choupo-2608;
+        }
+    }
+}

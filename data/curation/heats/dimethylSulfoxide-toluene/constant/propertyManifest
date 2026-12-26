@@ -1,0 +1,52 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-25";
+    importerVersion    "3";
+    records
+    {
+        "components/dimethylSulfoxide.dat"
+        {
+            type          imported;
+            sha256        "5032d2eff84242c9092486d10ab5743afebdf17e7d1768d2beae560aa16bae3e";
+            computationalSha256 "5ea27edececabb46a2f7233890f97e47ad87e65ada5c0a895f887f7c074b1804";
+            origin        "data/standards/components/dimethylSulfoxide.dat";
+            originSha256  "6eb67914ffc07bc7009cf731667b368fade697ac51fc42c32f643a4c3c2b175a";
+            release       Choupo-2608;
+        }
+        "components/toluene.dat"
+        {
+            type          imported;
+            sha256        "c53a47d0c65e11e85efeec3167e08783cca5b2a7eb3ca8bfcd1706c4ff0f195e";
+            computationalSha256 "d71e946de1e565df11842f58b2d8b22dbfc4f48d912b081003d9ff821dbf854a";
+            origin        "data/standards/components/toluene.dat";
+            originSha256  "ed29094fa08126e1fba847c5108ca6e6d50a660f4959d45ad17fdf1459c49980";
+            release       Choupo-2608;
+        }
+        "parameters/NRTL/dimethylSulfoxide-toluene.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+    }
+}

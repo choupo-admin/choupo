@@ -5,6 +5,9 @@
 
     bin/choupo-curate pair A B [--pmax 110] [--plan] [--no-commit]
     bin/choupo-curate pair A B --promote
+    bin/choupo-curate pair A B --with-heats [...]    boiling points and heats of mixing
+    bin/choupo-curate pairs --with-heats --list|--declare|--run [--only A-B ...]
+                                 (bin/curate/pairs_heats.py)
     bin/choupo-curate fetch <case>
     bin/choupo-curate revert <pair-file-stem>
     bin/choupo-curate <compound> [--case DIR] [--rule byDoiOrder] [--nFit N]
@@ -77,6 +80,7 @@ extracts is the aid for that human act); fit any model but two-parameter NRTL
 looking at a residual.
 """
 import argparse
+import functools
 import hashlib
 import json
 import math
@@ -192,14 +196,18 @@ def surnames(authors):
     return out
 
 
+@functools.lru_cache(maxsize=None)
+def archive_json(name):
+    """An index of the archive cache, read once per process (index.json is 69 MB)."""
+    f = cache_root() / name
+    if not f.exists():
+        refuse(f"no {f} -- run `bin/choupo-thermoml index` and `vle-index` first")
+    return json.loads(f.read_text())
+
+
 def blocks_for(keys, pmax):
-    vi = cache_root() / "vleIndex.json"
-    ix = cache_root() / "index.json"
-    for f in (vi, ix):
-        if not f.exists():
-            refuse(f"no {f} -- run `bin/choupo-thermoml index` and `vle-index` first")
-    rows = json.loads(vi.read_text())["blocks"]
-    authors = {e["doi"]: e.get("authors", []) for e in json.loads(ix.read_text())["entries"]}
+    rows = archive_json("vleIndex.json")["blocks"]
+    authors = {e["doi"]: e.get("authors", []) for e in archive_json("index.json")["entries"]}
     out = []
     for r in rows:
         ks = {c.get("inchiKey") for c in r["compounds"]}
@@ -1146,8 +1154,11 @@ def run_pipeline(case, stem, pl, commit):
     return rf, split, reason
 
 
-def seal(case):
-    p = subprocess.run([sys.executable, "-I", str(IMPORT), str(case)],
+def seal(case, adopt=()):
+    """`adopt`: records of the case's own that the catalogue also holds, kept as
+    the case's (choupo-import --adopt-local)."""
+    p = subprocess.run([sys.executable, "-I", str(IMPORT), str(case)]
+                       + [w for r in adopt for w in ("--adopt-local", r)],
                        capture_output=True, text=True, env=env(), timeout=1800)
     if p.returncode != 0:
         refuse(f"bin/choupo-import {label(case)} exited {p.returncode}: "
@@ -2840,6 +2851,10 @@ if __name__ == "__main__":
             del sys.argv[k:k + 2]
             if rule != "c282":
                 refuse(f"--rule {rule}: the rules are c283 (the default) and c282")
+        elif "--with-heats" in sys.argv:     # bubble temperatures AND heats of mixing
+            sys.argv.remove("--with-heats")
+            import pairs_heats
+            sys.exit(pairs_heats.main(sys.argv[1:]))
         else:
             import pairs_c283
             sys.exit(pairs_c283.main(sys.argv[1:]))

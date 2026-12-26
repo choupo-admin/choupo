@@ -1,0 +1,367 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CURATION DOSSIER -- a scientific work record, NOT runtime property data.
+
+  NOTHING IN THIS FILE IS VISIBLE TO THE SOLVER.  Record resolution looks only
+  in <case>/constant/, data/standards/ and data/local/, so a file here is out
+  of its reach BY CONSTRUCTION -- not by convention.
+
+  Nothing here has been promoted.  Curation state belongs to the evidence
+  process; runtime trust belongs to the numerical record actually admitted
+  to data/standards/, and only an explicit human promotion moves one there
+  (bin/curate/promote-from-dossier).
+
+  MATURITY IS PER PROPERTY, not per component: the properties below may hold
+  different verdicts, and any whole-component summary is DERIVED from them
+  rather than stored beside them.
+
+  Regenerated on every run.  Hand edits are lost.
+\*-----------------------------------------------------------------------------*/
+
+component      ethylFormate;
+reviewStatus   unreviewed;
+
+properties
+(
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.ethylFormate-nOctane.a_ij  0.06;   // +/- 0.30 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylFormate-nOctane.a_ji  -1.89;   // +/- 0.22 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylFormate-nOctane.b_ij  394;   // +/- 97 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylFormate-nOctane.b_ji  708;   // +/- 75 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "f332c02f9778a168";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylFormate-nOctane-bubble-j.fluid.2015.05.031.dat";
+            doi       "10.1016/j.fluid.2015.05.031";
+            sha256    "158321c69e485f4cb23d9f6346a82af145358b10b4c855edf8e5631ce607974f";
+            provenance measured;
+            archiveFile "j.fluid.2015.05.031.xml";
+            system    "ethylFormate + nOctane";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylFormate-nOctane-HE-j.fluid.2015.05.031-b45.dat";
+            doi       "10.1016/j.fluid.2015.05.031";
+            sha256    "158321c69e485f4cb23d9f6346a82af145358b10b4c855edf8e5631ce607974f";
+            provenance measured;
+            archiveFile "j.fluid.2015.05.031.xml";
+            system    "ethylFormate + nOctane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.01; max 0.99; n 53; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.ethylFormate-nOctane.a_ij  0.06;   // +/- 0.30 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylFormate-nOctane.a_ji  -1.89;   // +/- 0.22 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylFormate-nOctane.b_ij  394;   // +/- 97 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylFormate-nOctane.b_ji  708;   // +/- 75 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "f332c02f9778a168";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylFormate-nOctane-bubble-j.fluid.2015.05.031.dat";
+            doi       "10.1016/j.fluid.2015.05.031";
+            sha256    "158321c69e485f4cb23d9f6346a82af145358b10b4c855edf8e5631ce607974f";
+            provenance measured;
+            archiveFile "j.fluid.2015.05.031.xml";
+            system    "ethylFormate + nOctane";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylFormate-nOctane-HE-j.fluid.2015.05.031-b45.dat";
+            doi       "10.1016/j.fluid.2015.05.031";
+            sha256    "158321c69e485f4cb23d9f6346a82af145358b10b4c855edf8e5631ce607974f";
+            provenance measured;
+            archiveFile "j.fluid.2015.05.031.xml";
+            system    "ethylFormate + nOctane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.01; max 0.99; n 53; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.ethylFormate-nOctane.a_ij  0.77;   // +/- 0.42 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylFormate-nOctane.a_ji  -2.19;   // +/- 0.32 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylFormate-nOctane.b_ij  240;   // +/- 140 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylFormate-nOctane.b_ji  720;   // +/- 110 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "f332c02f9778a168";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylFormate-nOctane-bubble-j.fluid.2015.05.031.dat";
+            doi       "10.1016/j.fluid.2015.05.031";
+            sha256    "158321c69e485f4cb23d9f6346a82af145358b10b4c855edf8e5631ce607974f";
+            provenance measured;
+            archiveFile "j.fluid.2015.05.031.xml";
+            system    "ethylFormate + nOctane";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylFormate-nOctane-HE-j.fluid.2015.05.031-b45.dat";
+            doi       "10.1016/j.fluid.2015.05.031";
+            sha256    "158321c69e485f4cb23d9f6346a82af145358b10b4c855edf8e5631ce607974f";
+            provenance measured;
+            archiveFile "j.fluid.2015.05.031.xml";
+            system    "ethylFormate + nOctane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.01; max 0.99; n 53; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.ethylFormate-nOctane.a_ij  0.77;   // +/- 0.42 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylFormate-nOctane.a_ji  -2.19;   // +/- 0.32 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylFormate-nOctane.b_ij  240;   // +/- 140 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylFormate-nOctane.b_ji  720;   // +/- 110 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "f332c02f9778a168";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylFormate-nOctane-bubble-j.fluid.2015.05.031.dat";
+            doi       "10.1016/j.fluid.2015.05.031";
+            sha256    "158321c69e485f4cb23d9f6346a82af145358b10b4c855edf8e5631ce607974f";
+            provenance measured;
+            archiveFile "j.fluid.2015.05.031.xml";
+            system    "ethylFormate + nOctane";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylFormate-nOctane-HE-j.fluid.2015.05.031-b45.dat";
+            doi       "10.1016/j.fluid.2015.05.031";
+            sha256    "158321c69e485f4cb23d9f6346a82af145358b10b4c855edf8e5631ce607974f";
+            provenance measured;
+            archiveFile "j.fluid.2015.05.031.xml";
+            system    "ethylFormate + nOctane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.01; max 0.99; n 53; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.ethylFormate-nOctane.a_ij  -0.85;   // +/- 0.23 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylFormate-nOctane.a_ji  -2.01;   // +/- 0.17 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylFormate-nOctane.b_ij  651;   // +/- 75 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylFormate-nOctane.b_ji  829;   // +/- 58 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "f332c02f9778a168";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylFormate-nOctane-bubble-j.fluid.2015.05.031.dat";
+            doi       "10.1016/j.fluid.2015.05.031";
+            sha256    "158321c69e485f4cb23d9f6346a82af145358b10b4c855edf8e5631ce607974f";
+            provenance measured;
+            archiveFile "j.fluid.2015.05.031.xml";
+            system    "ethylFormate + nOctane";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylFormate-nOctane-HE-j.fluid.2015.05.031-b45.dat";
+            doi       "10.1016/j.fluid.2015.05.031";
+            sha256    "158321c69e485f4cb23d9f6346a82af145358b10b4c855edf8e5631ce607974f";
+            provenance measured;
+            archiveFile "j.fluid.2015.05.031.xml";
+            system    "ethylFormate + nOctane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.01; max 0.99; n 53; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.ethylFormate-nOctane.a_ij  -0.85;   // +/- 0.23 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylFormate-nOctane.a_ji  -2.01;   // +/- 0.17 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylFormate-nOctane.b_ij  651;   // +/- 75 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylFormate-nOctane.b_ji  829;   // +/- 58 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "f332c02f9778a168";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylFormate-nOctane-bubble-j.fluid.2015.05.031.dat";
+            doi       "10.1016/j.fluid.2015.05.031";
+            sha256    "158321c69e485f4cb23d9f6346a82af145358b10b4c855edf8e5631ce607974f";
+            provenance measured;
+            archiveFile "j.fluid.2015.05.031.xml";
+            system    "ethylFormate + nOctane";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylFormate-nOctane-HE-j.fluid.2015.05.031-b45.dat";
+            doi       "10.1016/j.fluid.2015.05.031";
+            sha256    "158321c69e485f4cb23d9f6346a82af145358b10b4c855edf8e5631ce607974f";
+            provenance measured;
+            archiveFile "j.fluid.2015.05.031.xml";
+            system    "ethylFormate + nOctane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.01; max 0.99; n 53; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+);

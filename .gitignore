@@ -158,6 +158,8 @@ data/curation/**/design/
 data/curation/**/*.csv
 !data/curation/**/constant/experimental/*.csv
 !data/curation/**/constant/reference/*.csv
+# the table of a whole run of pairs with heats, beside its cases
+!data/curation/heats/heats-table.csv
 data/curation/**/balanceTrajectory.meta
 data/curation/**/constant/parameters/*/*.fit-*.dat
 data/curation/**/constant/components/*.estimate-*.dat

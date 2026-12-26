@@ -186,8 +186,8 @@ describe("data-sources: the worked record is quoted, not paraphrased", () => {
     const recorded = Number(/maxAAD\s+([\d.]+)/.exec(maxLine.text)![1]);
     expect(roundUp2(bandPct(BAND_U_K, BAND_TMEAN_K))).toBeCloseTo(recorded, 9);
     //  The two inputs are the record's own words at line 120.
-    expect(rec[119]!).toContain("U95 = 0.3 K");
-    expect(rec[119]!).toContain("(341.73 K)");
+    expect(rec[120]!).toContain("U95 = 0.3 K");
+    expect(rec[120]!).toContain("(341.73 K)");
     const aad = Number(/aad_pct\s+([\d.]+)/.exec(
       RECORD_LINES.find((r) => r.text.startsWith("aad_pct"))!.text)![1]);
     expect(aad).toBeLessThan(recorded);

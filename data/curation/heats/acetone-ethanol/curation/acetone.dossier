@@ -1,0 +1,499 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CURATION DOSSIER -- a scientific work record, NOT runtime property data.
+
+  NOTHING IN THIS FILE IS VISIBLE TO THE SOLVER.  Record resolution looks only
+  in <case>/constant/, data/standards/ and data/local/, so a file here is out
+  of its reach BY CONSTRUCTION -- not by convention.
+
+  Nothing here has been promoted.  Curation state belongs to the evidence
+  process; runtime trust belongs to the numerical record actually admitted
+  to data/standards/, and only an explicit human promotion moves one there
+  (bin/curate/promote-from-dossier).
+
+  MATURITY IS PER PROPERTY, not per component: the properties below may hold
+  different verdicts, and any whole-component summary is DERIVED from them
+  rather than stored beside them.
+
+  Regenerated on every run.  Hand edits are lost.
+\*-----------------------------------------------------------------------------*/
+
+component      acetone;
+reviewStatus   unreviewed;
+
+properties
+(
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.acetone-ethanol.a_ij  -1.70;   // +/- 0.11 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.acetone-ethanol.a_ji  0.52;   // +/- 0.12 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.acetone-ethanol.b_ij  659;   // +/- 30 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.acetone-ethanol.b_ji  -43;   // +/- 34 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "d98742bd32bd1959";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/acetone-ethanol-bubble-j.fluid.2005.01.007.dat";
+            doi       "10.1016/j.fluid.2005.01.007";
+            sha256    "f1acfe9dcd9476d848a167c0a3fe983e5b719138dd99807652ad914b3f29eb62";
+            provenance measured;
+            archiveFile "j.fluid.2005.01.007.xml";
+            system    "acetone + ethanol";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/acetone-ethanol-bubble-je400544h.dat";
+            doi       "10.1021/je400544h";
+            sha256    "42881147f0310fdf427abc4f90cad0a45409e0b47fd81f2622589104bc17d830";
+            provenance measured;
+            archiveFile "je400544h.xml";
+            system    "acetone + ethanol";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/acetone-ethanol-HE-je020149l-b6.dat";
+            doi       "10.1021/je020149l";
+            sha256    "6ddb81c8f98f67b57200dab4570c45b67e1aee9dbaccf2c0ac26212e6e90d0e4";
+            provenance measured;
+            archiveFile "je020149l.xml";
+            system    "acetone + ethanol";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/acetone-ethanol-bubble-acs.jced.6b00180.dat";
+            doi       "10.1021/acs.jced.6b00180";
+            sha256    "76f62d117ba87f126609a29ee9872d00c2599636f2ea556a42c69fe35fe046d4";
+            provenance measured;
+            archiveFile "acs.jced.6b00180.xml";
+            system    "acetone + ethanol";
+            pressure  "101300.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.044; max 0.951; n 49; }
+            validation  { min 0.0714; max 0.8977; n 9; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.28721;
+        acceptanceMaxAADPct 0.317;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.9732 K) plus 0.1 K, over their mean T (338.56 K)";
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.acetone-ethanol.a_ij  -1.70;   // +/- 0.11 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.acetone-ethanol.a_ji  0.52;   // +/- 0.12 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.acetone-ethanol.b_ij  659;   // +/- 30 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.acetone-ethanol.b_ji  -43;   // +/- 34 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "d98742bd32bd1959";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/acetone-ethanol-bubble-j.fluid.2005.01.007.dat";
+            doi       "10.1016/j.fluid.2005.01.007";
+            sha256    "f1acfe9dcd9476d848a167c0a3fe983e5b719138dd99807652ad914b3f29eb62";
+            provenance measured;
+            archiveFile "j.fluid.2005.01.007.xml";
+            system    "acetone + ethanol";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/acetone-ethanol-bubble-je400544h.dat";
+            doi       "10.1021/je400544h";
+            sha256    "42881147f0310fdf427abc4f90cad0a45409e0b47fd81f2622589104bc17d830";
+            provenance measured;
+            archiveFile "je400544h.xml";
+            system    "acetone + ethanol";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/acetone-ethanol-HE-je020149l-b6.dat";
+            doi       "10.1021/je020149l";
+            sha256    "6ddb81c8f98f67b57200dab4570c45b67e1aee9dbaccf2c0ac26212e6e90d0e4";
+            provenance measured;
+            archiveFile "je020149l.xml";
+            system    "acetone + ethanol";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/acetone-ethanol-bubble-acs.jced.6b00180.dat";
+            doi       "10.1021/acs.jced.6b00180";
+            sha256    "76f62d117ba87f126609a29ee9872d00c2599636f2ea556a42c69fe35fe046d4";
+            provenance measured;
+            archiveFile "acs.jced.6b00180.xml";
+            system    "acetone + ethanol";
+            pressure  "101300.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.044; max 0.951; n 49; }
+            validation  { min 0.0714; max 0.8977; n 9; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.28721;
+        acceptanceMaxAADPct 0.317;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.9732 K) plus 0.1 K, over their mean T (338.56 K)";
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.acetone-ethanol.a_ij  -2.20;   // +/- 0.17 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.acetone-ethanol.a_ji  1.10;   // +/- 0.19 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.acetone-ethanol.b_ij  815;   // +/- 46 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.acetone-ethanol.b_ji  -227;   // +/- 52 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "d98742bd32bd1959";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/acetone-ethanol-bubble-j.fluid.2005.01.007.dat";
+            doi       "10.1016/j.fluid.2005.01.007";
+            sha256    "f1acfe9dcd9476d848a167c0a3fe983e5b719138dd99807652ad914b3f29eb62";
+            provenance measured;
+            archiveFile "j.fluid.2005.01.007.xml";
+            system    "acetone + ethanol";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/acetone-ethanol-bubble-je400544h.dat";
+            doi       "10.1021/je400544h";
+            sha256    "42881147f0310fdf427abc4f90cad0a45409e0b47fd81f2622589104bc17d830";
+            provenance measured;
+            archiveFile "je400544h.xml";
+            system    "acetone + ethanol";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/acetone-ethanol-HE-je020149l-b6.dat";
+            doi       "10.1021/je020149l";
+            sha256    "6ddb81c8f98f67b57200dab4570c45b67e1aee9dbaccf2c0ac26212e6e90d0e4";
+            provenance measured;
+            archiveFile "je020149l.xml";
+            system    "acetone + ethanol";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/acetone-ethanol-bubble-acs.jced.6b00180.dat";
+            doi       "10.1021/acs.jced.6b00180";
+            sha256    "76f62d117ba87f126609a29ee9872d00c2599636f2ea556a42c69fe35fe046d4";
+            provenance measured;
+            archiveFile "acs.jced.6b00180.xml";
+            system    "acetone + ethanol";
+            pressure  "101300.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.044; max 0.951; n 49; }
+            validation  { min 0.0714; max 0.8977; n 9; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.28704;
+        acceptanceMaxAADPct 0.317;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.9732 K) plus 0.1 K, over their mean T (338.56 K)";
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.acetone-ethanol.a_ij  -2.20;   // +/- 0.17 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.acetone-ethanol.a_ji  1.10;   // +/- 0.19 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.acetone-ethanol.b_ij  815;   // +/- 46 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.acetone-ethanol.b_ji  -227;   // +/- 52 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "d98742bd32bd1959";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/acetone-ethanol-bubble-j.fluid.2005.01.007.dat";
+            doi       "10.1016/j.fluid.2005.01.007";
+            sha256    "f1acfe9dcd9476d848a167c0a3fe983e5b719138dd99807652ad914b3f29eb62";
+            provenance measured;
+            archiveFile "j.fluid.2005.01.007.xml";
+            system    "acetone + ethanol";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/acetone-ethanol-bubble-je400544h.dat";
+            doi       "10.1021/je400544h";
+            sha256    "42881147f0310fdf427abc4f90cad0a45409e0b47fd81f2622589104bc17d830";
+            provenance measured;
+            archiveFile "je400544h.xml";
+            system    "acetone + ethanol";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/acetone-ethanol-HE-je020149l-b6.dat";
+            doi       "10.1021/je020149l";
+            sha256    "6ddb81c8f98f67b57200dab4570c45b67e1aee9dbaccf2c0ac26212e6e90d0e4";
+            provenance measured;
+            archiveFile "je020149l.xml";
+            system    "acetone + ethanol";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/acetone-ethanol-bubble-acs.jced.6b00180.dat";
+            doi       "10.1021/acs.jced.6b00180";
+            sha256    "76f62d117ba87f126609a29ee9872d00c2599636f2ea556a42c69fe35fe046d4";
+            provenance measured;
+            archiveFile "acs.jced.6b00180.xml";
+            system    "acetone + ethanol";
+            pressure  "101300.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.044; max 0.951; n 49; }
+            validation  { min 0.0714; max 0.8977; n 9; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.28704;
+        acceptanceMaxAADPct 0.317;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.9732 K) plus 0.1 K, over their mean T (338.56 K)";
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.acetone-ethanol.a_ij  -1.387;   // +/- 0.063 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.acetone-ethanol.a_ji  0.081;   // +/- 0.073 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.acetone-ethanol.b_ij  564;   // +/- 18 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.acetone-ethanol.b_ji  102;   // +/- 20 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "d98742bd32bd1959";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/acetone-ethanol-bubble-j.fluid.2005.01.007.dat";
+            doi       "10.1016/j.fluid.2005.01.007";
+            sha256    "f1acfe9dcd9476d848a167c0a3fe983e5b719138dd99807652ad914b3f29eb62";
+            provenance measured;
+            archiveFile "j.fluid.2005.01.007.xml";
+            system    "acetone + ethanol";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/acetone-ethanol-bubble-je400544h.dat";
+            doi       "10.1021/je400544h";
+            sha256    "42881147f0310fdf427abc4f90cad0a45409e0b47fd81f2622589104bc17d830";
+            provenance measured;
+            archiveFile "je400544h.xml";
+            system    "acetone + ethanol";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/acetone-ethanol-HE-je020149l-b6.dat";
+            doi       "10.1021/je020149l";
+            sha256    "6ddb81c8f98f67b57200dab4570c45b67e1aee9dbaccf2c0ac26212e6e90d0e4";
+            provenance measured;
+            archiveFile "je020149l.xml";
+            system    "acetone + ethanol";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/acetone-ethanol-bubble-acs.jced.6b00180.dat";
+            doi       "10.1021/acs.jced.6b00180";
+            sha256    "76f62d117ba87f126609a29ee9872d00c2599636f2ea556a42c69fe35fe046d4";
+            provenance measured;
+            archiveFile "acs.jced.6b00180.xml";
+            system    "acetone + ethanol";
+            pressure  "101300.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.044; max 0.951; n 49; }
+            validation  { min 0.0714; max 0.8977; n 9; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.28766;
+        acceptanceMaxAADPct 0.317;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.9732 K) plus 0.1 K, over their mean T (338.56 K)";
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.acetone-ethanol.a_ij  -1.387;   // +/- 0.063 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.acetone-ethanol.a_ji  0.081;   // +/- 0.073 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.acetone-ethanol.b_ij  564;   // +/- 18 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.acetone-ethanol.b_ji  102;   // +/- 20 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "d98742bd32bd1959";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/acetone-ethanol-bubble-j.fluid.2005.01.007.dat";
+            doi       "10.1016/j.fluid.2005.01.007";
+            sha256    "f1acfe9dcd9476d848a167c0a3fe983e5b719138dd99807652ad914b3f29eb62";
+            provenance measured;
+            archiveFile "j.fluid.2005.01.007.xml";
+            system    "acetone + ethanol";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/acetone-ethanol-bubble-je400544h.dat";
+            doi       "10.1021/je400544h";
+            sha256    "42881147f0310fdf427abc4f90cad0a45409e0b47fd81f2622589104bc17d830";
+            provenance measured;
+            archiveFile "je400544h.xml";
+            system    "acetone + ethanol";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/acetone-ethanol-HE-je020149l-b6.dat";
+            doi       "10.1021/je020149l";
+            sha256    "6ddb81c8f98f67b57200dab4570c45b67e1aee9dbaccf2c0ac26212e6e90d0e4";
+            provenance measured;
+            archiveFile "je020149l.xml";
+            system    "acetone + ethanol";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/acetone-ethanol-bubble-acs.jced.6b00180.dat";
+            doi       "10.1021/acs.jced.6b00180";
+            sha256    "76f62d117ba87f126609a29ee9872d00c2599636f2ea556a42c69fe35fe046d4";
+            provenance measured;
+            archiveFile "acs.jced.6b00180.xml";
+            system    "acetone + ethanol";
+            pressure  "101300.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.044; max 0.951; n 49; }
+            validation  { min 0.0714; max 0.8977; n 9; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.28766;
+        acceptanceMaxAADPct 0.317;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.9732 K) plus 0.1 K, over their mean T (338.56 K)";
+    }
+}
+
+);

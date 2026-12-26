@@ -1,0 +1,262 @@
+// [imported] origin "data/standards/components/methylTertButylEther.dat" (Choupo-2608 release) -- owned + sha256-verified by constant/propertyManifest
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methylTertButylEther  (CAS 1634-04-4)
+  PROPOSAL TIER -- UNVERIFIED. Imported from ChemSep v8.3
+  pure-component data under Artistic License 2.0.
+  Critical constants and Psat (Antoine, eqno 10) are source data.
+  The vapour pressure is the database's own, not an estimate.
+\*---------------------------------------------------------------------------*/
+
+name        methylTertButylEther;
+CAS         1634-04-4;
+formula     C5H12O;      // counted from the ChemSep v8.3 structure formula "CH3OC(CH3)3" (derived 2026-09-03; reproduces MW to 0.002 %)
+reviewStatus interim;
+MW          88.14818;      // kg/kmol [origin=ChemSep v8.3]
+Tc          497.1;      // K [origin=ChemSep v8.3]
+Pc          34.3;      // bar; source Pa / 1e5 [origin=ChemSep v8.3]
+omega       0.266059;      // [-] [origin=ChemSep v8.3]
+Tb          328.35;      // K [origin=ChemSep v8.3]
+
+standardThermochemistry
+{
+    dHf_298   -283500;        // J/mol   [ChemSep v8.3, ideal gas]
+    s_298     357.8;        // J/(mol.K)  third-law absolute
+
+    //  TRANSITION datum, not a second formation datum: liquid at 1 bar to the
+    //  IDEAL gas at 1 bar, 298.15 K. 30.04 kJ/mol: Majer & Svoboda, "Enthalpies
+    //  of Vaporization of Organic Compounds" (Blackwell, Oxford 1985), as
+    //  tabulated by the NIST Chemistry WebBook (read 2026-12-19; the book
+    //  itself was not opened):
+    //  https://webbook.nist.gov/cgi/cbook.cgi?ID=C1634044&Units=SI&Mask=4&Type=HVAP
+    //  To the ideal gas and not to the real vapour: the CRC Handbook, 82nd ed.,
+    //  "Enthalpy of Vaporization", prints 29.82 at 25 C for the real vapour,
+    //  and the difference, 0.22, has the sign and size of the correction Psat
+    //  (T dB/dT - B) at 298.15 K, 0.24 kJ/mol, with B from Tsonopoulos (Poling
+    //  et al., 5th ed., Eq. 4-5.4) on this record's Tc, Pc and omega and a
+    //  dipole of 1.4 D.
+    //  Calorimetry on that page, real vapour: 29.81 (Majer et al. 1980), 30.39
+    //  +/- 0.09 (Fenwick et al. 1975), i.e. 30.05 and 30.6 to the ideal gas;
+    //  the first is taken by the compilation. UNCERTAINTY 0.6 kJ/mol, that
+    //  spread.
+    vaporisation
+    {
+        dH_298   30040;        // J/mol
+        checks                 // SI, absolute tolerances; read by the record gates
+        {
+            liquidHf298 { value -313600; tolerance 1300; }      // J/mol, Fenwick et al. 1975 (NIST)
+            liquidS298  { value 265.3;   tolerance 2.0; }       // J/(mol K), Andon & Martin 1975 (NIST); 0.6 kJ/mol over T
+        }
+    }
+}
+
+vaporPressure
+{
+    model         Antoine;
+    // log10(Psat [bar]) = A - B / (T[K] + C)
+    // converted EXACTLY from ChemSep eqno 10, Psat[Pa] = exp(a - b/(T+c))
+    coefficients  (3.871333382  1034.446026  -60.58);
+    Trange        (299.35  444.59);
+}
+
+Vliq        0.00012013;      // m3/mol at 25 C  [ChemSep eqno 105]
+HvapTb      28317.7;      // J/mol at Tb  [ChemSep eqno 106]
+
+idealGasHeatCapacity
+{
+    model         chemsepCp16;
+    // Cp [J/(mol.K)] = A + exp(B/T + C + D T + E T^2)
+    // ChemSep states J/(kmol.K); A and the exp are scaled to per-mole here.
+    coefficients  (89.729  -682.14  6.004244721  2.1441e-05  -2.0192e-08);
+    Trange        (200  1500);
+}
+
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    // Cp [J/(mol.K)] = A + exp(B/T + C + D T + E T^2)
+    coefficients  (135.55  -54.229  1.748044721  0.010329  -7.8206e-06);
+    Trange        (164.55  328.35);
+}
+
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -7.136;
+        B     821.59;
+        C     -0.64419;
+        D     4.8322e-07;
+        E     2;
+        Tmin  180;
+        Tmax  449.93;
+    }
+}
+
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0.073008;
+        B     306.73;
+        C     -6.3111;
+        D     0.019235;
+        E     -3.7933e-05;
+        Tmin  164.55;
+        Tmax  460.87;
+    }
+}
+
+// UNIQUAC van der Waals volume r and surface area q: the sum of the
+// record's own UNIFAC groups (3 CH3 + 1 C + 1 CH3O), R_k/Q_k of Hansen et al. 1991
+// (DEV.md 4c C294; bin/curate/uniquac_rq_from_groups.py).
+uniquac
+{
+    r   4.0678;
+    q   3.6320;
+}
+
+groups
+{
+    unifac ( { group CH3; count 3; } { group C; count 1; } { group CH3O; count 1; } );
+    unifacDortmund ( { group CH3; count 3; } { group C; count 1; } { group CH3O; count 1; } );   // C408 (c): S dimethyl ether, neopentane, Table III p. 182-183
+}
+solubilityParameter 15070;   // Pa^0.5  [ANCHOR, ChemSep v8.3 -- checked against, never used]
+
+source
+{
+    database      "ChemSep pure-component data v8.3";
+    authors       "Harry Kooijman; Ross Taylor";
+    license       "Artistic-2.0";
+    sourceFile    "chemsep1.xml";
+    sourceSha256  "78b3e0c6408ff35f3b75fb71a1fdd70bb8e967d8996b49452a4a9fa2dd567c76";
+    sourceRecord  "Methyl tert-butyl ether";
+    importedBy    "chemsep_to_choupo";
+    review        { state pending; reviewer unassigned; }
+}
+
+surfaceTension
+{
+    A     0.05531456605;
+    B     0;
+    Tc    497.1;
+    n     1.205054066;
+    Tmin  243.077;
+    Tmax  393.129;
+}
+
+provenance
+{
+    uniquac
+    {
+        origin        definition;
+        method        "sum of UNIFAC group R_k/Q_k: r = sum nu_k R_k = 4.0678, q = sum nu_k Q_k = 3.6320 over the record's unifac groups (3 CH3 + 1 C + 1 CH3O)";
+        citation      "R_k and Q_k of Hansen, Rasmussen, Fredenslund, Schiller & Gmehling, Ind. Eng. Chem. Res. 30 (1991) 2352, as tabulated in data/standards/parameters/UNIFAC/groups.dat; the group sum of Fredenslund, Jones & Prausnitz, AIChE J. 21 (1975) 1086";
+    }
+    MW
+    {
+        origin        literature;
+        method        "ChemSep database import";
+        methodVersion "chemsep-pcd-8.3";
+        uncertainty   "not quantified by source";
+        notes         "ChemSep v8.3 record; Artistic-2.0";
+    }
+    Tc
+    {
+        origin        literature;
+        method        "ChemSep database import";
+        methodVersion "chemsep-pcd-8.3";
+        uncertainty   "not quantified by source";
+        notes         "ChemSep v8.3 record; Artistic-2.0";
+    }
+    Pc
+    {
+        origin        literature;
+        method        "ChemSep database import";
+        methodVersion "chemsep-pcd-8.3";
+        uncertainty   "not quantified by source";
+        notes         "ChemSep v8.3 record; Artistic-2.0";
+    }
+    omega
+    {
+        origin        literature;
+        method        "ChemSep database import";
+        methodVersion "chemsep-pcd-8.3";
+        uncertainty   "not quantified by source";
+        notes         "ChemSep v8.3 record; Artistic-2.0";
+    }
+    Tb
+    {
+        origin        literature;
+        method        "ChemSep database import";
+        methodVersion "chemsep-pcd-8.3";
+        uncertainty   "not quantified by source";
+        notes         "ChemSep v8.3 record; Artistic-2.0";
+    }
+    vaporPressure
+    {
+        origin        literature;
+        method        "ChemSep database import (Antoine, eqno 10)";
+        methodVersion "chemsep-pcd-8.3";
+        uncertainty   "not quantified by source";
+        notes         "ChemSep v8.3 record; Artistic-2.0";
+    }
+    surfaceTension
+    {
+        origin        fitted;
+        method        "least squares on ln sigma of sigma/(N/m) = A tau^n, tau = 1 - T/Tc (A, n; B = 0; Tc the record's own), then the largest relative error minimised; every laboratory the archive holds for the pure liquid at <= 200 kPa; points beyond 15 % after the first stage discarded by name";
+        fittedBy      "bin/curate/transport_fit.py";
+        reviewStatus  autoPromoted;
+        review        { by none; }   // DEV.md 4c C300 rule 4: nobody has reviewed it
+        fitGrade      clean;   // DEV.md 4c C336 class B limits 10 / 20 / 30 % on the max relative error
+        fitGradeBasis inSample;   // DEV.md 4c C300 rule 1
+        fitGradeMaxRelativeError_pct 4.845954;
+        Trange        (243.077 393.129);   // K, the kept points -- outside it the engine announces an extrapolation
+        reviewReason  "regressed by a machine from archive-transcribed measurements; not yet read back against the articles";
+        reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree (DEV.md 4c C328)";
+        evidence
+        (
+                { doi "10.1016/j.fluid.2008.08.012"; articleSha256 "deea2a0e67fa87fbb9e27e9cc529289a0398dee31453b1ad9671acfcd9c71f83"; pointsKept 1; pointsDropped 0; provenance measured; }
+                { doi "10.1016/j.fluid.2015.03.040"; articleSha256 "aafcac987d98a7c0e274e7a80af0ecf7df9acf02c029667b9c2bf741004271ea"; pointsKept 1; pointsDropped 0; provenance measured; }
+                { doi "10.1021/je034279l"; articleSha256 "7e8255443b9dcc10d135656d77bb98acc195dfe518da3e6d4d548c5e1e76b017"; pointsKept 1; pointsDropped 0; provenance measured; }
+                { doi "10.1021/je060097q"; articleSha256 "b3b8227e8fc1328d132df61e23b88b9019eff4ded614043381dcfc11505a5866"; pointsKept 31; pointsDropped 0; provenance measured; }
+                { doi "10.1021/je9004068"; articleSha256 "2679f488324c47984b70dc24ecaaef3ea40bb747be653830068e57e378669144"; pointsKept 1; pointsDropped 0; provenance measured; }
+        );
+        acceptance
+        {
+            verdict     accepted;
+            studies     5;
+            pointsKept  35;
+            pointsDropped 0;
+            dropped     "none";
+            aad_pct     3.547694;
+            max_pct     4.845954;
+        }
+    }
+}
+
+cosmo
+{
+    LVPP-HFTZVP-2018
+    {
+        model       COSMOSAC;
+        variant     "LVPP-HFTZVP-2018";
+        protocol    "LVPP-18.07 GAMESS HF/TZVP; r_av 1.4 A; f_decay 3.57; d in A; sigma = q/a";
+        source      "LVPP sigma-profile database release 18.07 (github.com/lvpp/sigma, asset HF_TZVP.zip, sha256 bd17aaeebb430641...), file METHYL_TERT-BUTYL_ETHER.gout; MIT License, Copyright (c) 2017 LVPP; cite Ferrarini, Flores, Muniz & Soares, AIChE J. 64 (2018) 3443, doi:10.1002/aic.16194, and doi:10.5281/zenodo.3613786; identity: InChIKey BZLVMXJERCGZMT-UHFFFAOYSA-N (full match); formula C5H12O; resolved by thirdParty/thermoml/identity.json (PubChem and CACTUS agree)";
+        derivation  "segment areas, charges and the cavity volume are LVPP's (GAMESS HF/TZVP COSMO output); `area` is the sum of LVPP's segment areas as binned (GAMESS's printed cavity area agrees within its 2-decimal rounding); the 51-point profile is COMPUTED BY CHOUPO from LVPP's surface segments by bin/curate/lvpp_sigma_profile.py under the protocol above (Bell et al. 2020 Eq. 4 averaging, sigma = q/a, area split linearly between grid nodes)";
+        licence     MIT;
+        installed   true;
+        area        138.301109;   // sum of the profile below; GAMESS prints 138.30
+        volume      134.48;
+        sigmaProfile  (
+               0.000000     0.000000     0.000000     0.000000     0.000000     0.000000
+               0.000000     0.000000     0.000000     0.000000     0.000000     0.000000
+               0.000000     0.000000     0.000000     0.000000     0.000000     0.000000
+               0.000000     0.800099     9.281420    16.271524    22.419054    18.168514
+              13.291324    12.406413    17.815438    11.324540     3.168606     1.417443
+               0.755767     0.244655     0.583530     1.146397     0.734298     0.642927
+               0.469906     1.053167     0.440978     0.486117     1.942257     1.145178
+               1.030191     0.822036     0.439330     0.000000     0.000000     0.000000
+               0.000000     0.000000     0.000000
+        );
+    }
+}

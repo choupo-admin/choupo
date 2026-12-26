@@ -1,0 +1,481 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CURATION DOSSIER -- a scientific work record, NOT runtime property data.
+
+  NOTHING IN THIS FILE IS VISIBLE TO THE SOLVER.  Record resolution looks only
+  in <case>/constant/, data/standards/ and data/local/, so a file here is out
+  of its reach BY CONSTRUCTION -- not by convention.
+
+  Nothing here has been promoted.  Curation state belongs to the evidence
+  process; runtime trust belongs to the numerical record actually admitted
+  to data/standards/, and only an explicit human promotion moves one there
+  (bin/curate/promote-from-dossier).
+
+  MATURITY IS PER PROPERTY, not per component: the properties below may hold
+  different verdicts, and any whole-component summary is DERIVED from them
+  rather than stored beside them.
+
+  Regenerated on every run.  Hand edits are lost.
+\*-----------------------------------------------------------------------------*/
+
+component      nPropylAcetate;
+reviewStatus   unreviewed;
+
+properties
+(
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-nPentane.a_ij  -1.95;   // +/- 0.20 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-nPentane.a_ji  1.44;   // +/- 0.32 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-nPentane.b_ij  492;   // +/- 61 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-nPentane.b_ji  -80;   // +/- 94 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "a80c6f5c96997701";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nPropylAcetate-nPentane-bubble-je3011979.dat";
+            doi       "10.1021/je3011979";
+            sha256    "eff0ced76a511184daff418f2b586c5c3bca99e7e4230e70665bdfaa60fc20f3";
+            provenance measured;
+            archiveFile "je3011979.xml";
+            system    "nPropylAcetate + nPentane";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nPropylAcetate-nPentane-HE-je3011979-b22.dat";
+            doi       "10.1021/je3011979";
+            sha256    "eff0ced76a511184daff418f2b586c5c3bca99e7e4230e70665bdfaa60fc20f3";
+            provenance measured;
+            archiveFile "je3011979.xml";
+            system    "nPropylAcetate + nPentane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0146; max 0.9951; n 38; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-nPentane.a_ij  -1.95;   // +/- 0.20 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-nPentane.a_ji  1.44;   // +/- 0.32 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-nPentane.b_ij  492;   // +/- 61 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-nPentane.b_ji  -80;   // +/- 94 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "a80c6f5c96997701";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nPropylAcetate-nPentane-bubble-je3011979.dat";
+            doi       "10.1021/je3011979";
+            sha256    "eff0ced76a511184daff418f2b586c5c3bca99e7e4230e70665bdfaa60fc20f3";
+            provenance measured;
+            archiveFile "je3011979.xml";
+            system    "nPropylAcetate + nPentane";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nPropylAcetate-nPentane-HE-je3011979-b22.dat";
+            doi       "10.1021/je3011979";
+            sha256    "eff0ced76a511184daff418f2b586c5c3bca99e7e4230e70665bdfaa60fc20f3";
+            provenance measured;
+            archiveFile "je3011979.xml";
+            system    "nPropylAcetate + nPentane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0146; max 0.9951; n 38; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-nPentane.a_ij  -2.43;   // +/- 0.27 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-nPentane.a_ji  2.11;   // +/- 0.42 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-nPentane.b_ij  548;   // +/- 85 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-nPentane.b_ji  -180;   // +/- 130 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "a80c6f5c96997701";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nPropylAcetate-nPentane-bubble-je3011979.dat";
+            doi       "10.1021/je3011979";
+            sha256    "eff0ced76a511184daff418f2b586c5c3bca99e7e4230e70665bdfaa60fc20f3";
+            provenance measured;
+            archiveFile "je3011979.xml";
+            system    "nPropylAcetate + nPentane";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nPropylAcetate-nPentane-HE-je3011979-b22.dat";
+            doi       "10.1021/je3011979";
+            sha256    "eff0ced76a511184daff418f2b586c5c3bca99e7e4230e70665bdfaa60fc20f3";
+            provenance measured;
+            archiveFile "je3011979.xml";
+            system    "nPropylAcetate + nPentane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0146; max 0.9951; n 38; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-nPentane.a_ij  -2.43;   // +/- 0.27 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-nPentane.a_ji  2.11;   // +/- 0.42 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-nPentane.b_ij  548;   // +/- 85 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-nPentane.b_ji  -180;   // +/- 130 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "a80c6f5c96997701";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nPropylAcetate-nPentane-bubble-je3011979.dat";
+            doi       "10.1021/je3011979";
+            sha256    "eff0ced76a511184daff418f2b586c5c3bca99e7e4230e70665bdfaa60fc20f3";
+            provenance measured;
+            archiveFile "je3011979.xml";
+            system    "nPropylAcetate + nPentane";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nPropylAcetate-nPentane-HE-je3011979-b22.dat";
+            doi       "10.1021/je3011979";
+            sha256    "eff0ced76a511184daff418f2b586c5c3bca99e7e4230e70665bdfaa60fc20f3";
+            provenance measured;
+            archiveFile "je3011979.xml";
+            system    "nPropylAcetate + nPentane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0146; max 0.9951; n 38; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-nPentane.a_ij  -1.58;   // +/- 0.14 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-nPentane.a_ji  0.80;   // +/- 0.24 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-nPentane.b_ij  450;   // +/- 42 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-nPentane.b_ji  34;   // +/- 68 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "a80c6f5c96997701";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nPropylAcetate-nPentane-bubble-je3011979.dat";
+            doi       "10.1021/je3011979";
+            sha256    "eff0ced76a511184daff418f2b586c5c3bca99e7e4230e70665bdfaa60fc20f3";
+            provenance measured;
+            archiveFile "je3011979.xml";
+            system    "nPropylAcetate + nPentane";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nPropylAcetate-nPentane-HE-je3011979-b22.dat";
+            doi       "10.1021/je3011979";
+            sha256    "eff0ced76a511184daff418f2b586c5c3bca99e7e4230e70665bdfaa60fc20f3";
+            provenance measured;
+            archiveFile "je3011979.xml";
+            system    "nPropylAcetate + nPentane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0146; max 0.9951; n 38; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-nPentane.a_ij  -1.58;   // +/- 0.14 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-nPentane.a_ji  0.80;   // +/- 0.24 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-nPentane.b_ij  450;   // +/- 42 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-nPentane.b_ji  34;   // +/- 68 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "a80c6f5c96997701";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nPropylAcetate-nPentane-bubble-je3011979.dat";
+            doi       "10.1021/je3011979";
+            sha256    "eff0ced76a511184daff418f2b586c5c3bca99e7e4230e70665bdfaa60fc20f3";
+            provenance measured;
+            archiveFile "je3011979.xml";
+            system    "nPropylAcetate + nPentane";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nPropylAcetate-nPentane-HE-je3011979-b22.dat";
+            doi       "10.1021/je3011979";
+            sha256    "eff0ced76a511184daff418f2b586c5c3bca99e7e4230e70665bdfaa60fc20f3";
+            provenance measured;
+            archiveFile "je3011979.xml";
+            system    "nPropylAcetate + nPentane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0146; max 0.9951; n 38; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_uniquac;   // type fitParameters
+    model          "UNIQUAC binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-nPentane.a_ij  221;   // +/- 37 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-nPentane.a_ji  -138;   // +/- 49 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-nPentane.b_ij  -0.96;   // +/- 0.11 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-nPentane.b_ji  0.94;   // +/- 0.16 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "a80c6f5c96997701";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nPropylAcetate-nPentane-bubble-je3011979.dat";
+            doi       "10.1021/je3011979";
+            sha256    "eff0ced76a511184daff418f2b586c5c3bca99e7e4230e70665bdfaa60fc20f3";
+            provenance measured;
+            archiveFile "je3011979.xml";
+            system    "nPropylAcetate + nPentane";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nPropylAcetate-nPentane-HE-je3011979-b22.dat";
+            doi       "10.1021/je3011979";
+            sha256    "eff0ced76a511184daff418f2b586c5c3bca99e7e4230e70665bdfaa60fc20f3";
+            provenance measured;
+            archiveFile "je3011979.xml";
+            system    "nPropylAcetate + nPentane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0146; max 0.9951; n 38; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_uniquac_start2;   // type fitParameters
+    model          "UNIQUAC binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-nPentane.a_ij  221;   // +/- 37 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-nPentane.a_ji  -138;   // +/- 49 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-nPentane.b_ij  -0.96;   // +/- 0.11 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-nPentane.b_ji  0.94;   // +/- 0.16 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "a80c6f5c96997701";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nPropylAcetate-nPentane-bubble-je3011979.dat";
+            doi       "10.1021/je3011979";
+            sha256    "eff0ced76a511184daff418f2b586c5c3bca99e7e4230e70665bdfaa60fc20f3";
+            provenance measured;
+            archiveFile "je3011979.xml";
+            system    "nPropylAcetate + nPentane";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nPropylAcetate-nPentane-HE-je3011979-b22.dat";
+            doi       "10.1021/je3011979";
+            sha256    "eff0ced76a511184daff418f2b586c5c3bca99e7e4230e70665bdfaa60fc20f3";
+            provenance measured;
+            archiveFile "je3011979.xml";
+            system    "nPropylAcetate + nPentane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0146; max 0.9951; n 38; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+);

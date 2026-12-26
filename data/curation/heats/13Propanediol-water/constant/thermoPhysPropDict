@@ -1,0 +1,42 @@
+/*---------------------------------------------------------------------------*\
+  water + 13Propanediol: gamma-phi at low pressure.  Vapour ideal gas, no Poynting term;
+  vapour pressures the catalogue's own records.  The inline pair is the fit's
+  starting point (each operation states its own), never a result.
+\*---------------------------------------------------------------------------*/
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components       ( water  13Propanediol );
+
+equilibrium
+{
+    formulation gammaPhi;
+
+    liquid
+    {
+        activityModel
+        {
+            model NRTL;
+            binaryParameters   // the FIT'S starting point -- see the header
+            {
+                water-13Propanediol
+                {
+                    i water;
+                    j 13Propanediol;
+                    a_ij 0;
+                    b_ij 0;
+                    a_ji 0;
+                    b_ji 0;
+                    alpha 0.30;
+                }
+            }
+        }
+        standardState pureLiquid;
+    }
+
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}

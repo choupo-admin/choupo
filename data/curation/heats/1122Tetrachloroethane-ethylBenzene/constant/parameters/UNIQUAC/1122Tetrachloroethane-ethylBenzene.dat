@@ -1,0 +1,138 @@
+/*---------------------------------------------------------------------------*\
+  UNIQUAC binary interaction parameters --- ethylBenzene(i) + 1122Tetrachloroethane(j)
+
+  FITTED BY CHOUPO (bin/choupo-curate pair ethylBenzene 1122Tetrachloroethane --with-heats) to measured
+  bubble temperatures AND heats of mixing in one least-squares problem.  The
+  articles under `evidence` are the source of the measurements; the NIST/TRC
+  ThermoML Archive located them.  No measured point is in this record or this tree.
+  The parameters are Choupo's own work.
+
+  EQUATION: tau_ij = exp(-(a_ij + b_ij T + c_ij T^2) / T) [a in K],
+  Abrams & Prausnitz (src/thermo/activityCoefficient/UNIQUAC.cpp); r and
+  q each component's own record; a_ij, a_ji, b_ij, b_ji fitted, c = 0.
+  FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
+  vapour-pressure records.
+
+  CATALOGUE RECORD -> THIS FIT, same points: mean |dT| 0.097 -> 0.127 K
+  (95th percentile 0.135 -> 0.167, max 0.135 -> 0.173) over 8 bubble
+  points of 1 article(s); mean |dH| 159 -> 6 J/mol (max 238 -> 13) over
+  11 heats of 1 article(s); temperatures of nine that split the liquid 0
+  -> 0.
+
+  NOT ACCEPTED (twoStartsDiffer): the catalogue record stands.
+
+  REPRODUCE: `bin/choupo-curate fetch data/curation/heats/1122Tetrachloroethane-ethylBenzene`, then run the case; it
+  writes 1122Tetrachloroethane-ethylBenzene.UNIQUAC.proposal.dat.
+\*---------------------------------------------------------------------------*/
+
+recordType binaryInteractionParameters;
+schemaVersion 1;
+
+pair { i ethylBenzene; j 1122Tetrachloroethane; }
+
+components  ( ethylBenzene  1122Tetrachloroethane );
+model       UNIQUAC;
+
+parameters
+{
+    i           ethylBenzene;
+    j           1122Tetrachloroethane;
+    a_ij        544.13096630;
+    b_ij        -0.92935339;
+    c_ij        0.00000000;
+    a_ji        -326.13443386;
+    b_ji        0.40438141;
+    c_ji        0.00000000;
+}
+
+provenance
+{
+    origin        fitted;
+    method        "fitParameters(T_bubble+HE), Levenberg-Marquardt";
+    methodVersion "choupoProps Choupo-dev";
+    fittedInCase  "data/curation/heats/1122Tetrachloroethane-ethylBenzene";
+    reviewStatus  interim;
+    reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
+    reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
+    fitDate       "2026-12-25";
+
+    evidence
+    (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylBenzene-1122Tetrachloroethane-bubble-j.jct.2005.12.009.dat";
+            doi       "10.1016/j.jct.2005.12.009";
+            sha256    "a98a2ed0d0a1d32edfbf57f888957a2e25b672502200eb2d43ea3e01fb0a596f";
+            provenance measured;
+            archiveFile "j.jct.2005.12.009.xml";
+            system    "ethylBenzene + 1122Tetrachloroethane";
+            pressure  "94700.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylBenzene-1122Tetrachloroethane-HE-j.fluid.2006.10.013-b13.dat";
+            doi       "10.1016/j.fluid.2006.10.013";
+            sha256    "34dfdd3c7dd6633ff148f2c0498336c87e0e41b37c950d70678edb18d417f096";
+            provenance measured;
+            archiveFile "j.fluid.2006.10.013.xml";
+            system    "ethylBenzene + 1122Tetrachloroethane";
+        }
+    );
+    fingerprint "cad0fef8c2dde337";   // of the declaration, frozen before the fit
+
+    //  IN-SAMPLE: the model reproducing the very points it was
+    //  fitted to.  It is NOT a validation; see the block below.
+    weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
+    chi2          0.50013929;
+    rms_K         0.13376611;
+    nDataPoints   19;
+    identifiable  false;
+    maxAbsCorr    0.99933250;
+
+    validity
+    {
+        temperature { min 298.15 K; max 416.45 K; }
+        pressure    { min 94700 Pa; max 94700 Pa; }
+        note        "the span of the FIT evidence; outside it the pair is an extrapolation";
+    }
+}
+
+validation
+{
+    verdict     validationRefused;
+
+    heldOut     none;   // every declared dataset carried `role fit`
+
+    acceptance  none;   // no band was declared before the fit, so no
+                        // pass/fail may be read out of the residual above
+}
+
+curation
+{
+    rule                           "bubble temperatures and heats of mixing in one fit (binary-pairs-from-open-measurements.md, section 14)";
+    activityModel                  UNIQUAC;
+    residual                       "T_bubble+HE";
+    objective                      leastSquares;
+    alphaFree                      false;
+    sigmaHE                        50.3 J/mol;
+    outliersDropped                0;
+    bubbleArticles                 1;
+    bubbleArticlesHeldOut          0;
+    bubblePoints                   8;
+    meanAbsError                   0.1269 K;
+    meanAbsErrorBefore             0.0969 K;
+    p95AbsError                    0.1675 K;
+    p95AbsErrorBefore              0.1352 K;
+    maxAbsError                    0.1730 K;
+    maxAbsErrorBefore              0.1352 K;
+    heatArticles                   1;
+    heatArticlesHeldOut            0;
+    heatPoints                     11;
+    heatMeanAbsError               5.8 J/mol;
+    heatMeanAbsErrorBefore         159.3 J/mol;
+    heatMaxAbsError                12.6 J/mol;
+    oneLiquid                      true;
+    acceptance                     againstCatalogueRecord;
+    failed                         ( twoStartsDiffer );
+    verdict                        notAccepted;
+}

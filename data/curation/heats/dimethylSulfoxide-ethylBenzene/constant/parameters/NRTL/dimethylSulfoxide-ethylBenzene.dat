@@ -1,0 +1,172 @@
+/*---------------------------------------------------------------------------*\
+  NRTL binary interaction parameters --- ethylBenzene(i) + dimethylSulfoxide(j)
+
+  FITTED BY CHOUPO (bin/choupo-curate pair ethylBenzene dimethylSulfoxide --with-heats) to measured
+  bubble temperatures AND heats of mixing in one least-squares problem.  The
+  articles under `evidence` are the source of the measurements; the NIST/TRC
+  ThermoML Archive located them.  No measured point is in this record or this tree.
+  The parameters are Choupo's own work.
+
+  EQUATION: tau_ij = a_ij + b_ij / T [b in K], G_ij = exp(-alpha tau_ij),
+  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp);
+  a_ij, a_ji, b_ij, b_ji fitted, alpha 0.47 fixed (one of 0.20, 0.30,
+  0.47). FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
+  vapour-pressure records.
+
+  CATALOGUE RECORD -> THIS FIT, same points: mean |dT| 1.185 -> 0.956 K
+  (95th percentile 2.721 -> 2.527, max 3.254 -> 3.566) over 21 bubble
+  points of 3 article(s); mean |dH| 886 -> 29 J/mol (max 1190 -> 58) over
+  12 heats of 1 article(s); held-out bubble articles (1) 1.025 -> 1.270 K
+  (95th percentile 1.909 -> 3.240, max 1.909 -> 3.566); the 12 discarded
+  points 9.13 -> 8.68 K (max 15.38 -> 13.63); temperatures of nine that
+  split the liquid 0 -> 0.
+
+  NOT ACCEPTED (heldOutBubble): the catalogue record stands.
+
+  REPRODUCE: `bin/choupo-curate fetch data/curation/heats/dimethylSulfoxide-ethylBenzene`, then run the case; it
+  writes dimethylSulfoxide-ethylBenzene.proposal.dat.
+\*---------------------------------------------------------------------------*/
+
+recordType binaryInteractionParameters;
+schemaVersion 1;
+
+pair { i ethylBenzene; j dimethylSulfoxide; }
+
+components  ( ethylBenzene  dimethylSulfoxide );
+model       NRTL;
+
+parameters
+{
+    i           ethylBenzene;
+    j           dimethylSulfoxide;
+    a_ij        0.76402758;
+    b_ij        249.92248801;
+    a_ji        -1.17018710;
+    b_ji        521.39188636;
+    alpha       0.47000000;
+}
+
+provenance
+{
+    origin        fitted;
+    method        "fitParameters(T_bubble+HE), Levenberg-Marquardt";
+    methodVersion "choupoProps Choupo-dev";
+    fittedInCase  "data/curation/heats/dimethylSulfoxide-ethylBenzene";
+    reviewStatus  interim;
+    reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
+    reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
+    fitDate       "2026-12-25";
+
+    evidence
+    (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylBenzene-dimethylSulfoxide-bubble-acs.jced.8b00225.dat";
+            doi       "10.1021/acs.jced.8b00225";
+            sha256    "2eaeb0074950be62406d0e6f3dfa86bb7f05ee724a156e3032eb815dcb419324";
+            provenance measured;
+            archiveFile "acs.jced.8b00225.xml";
+            system    "ethylBenzene + dimethylSulfoxide";
+            pressure  "100000.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylBenzene-dimethylSulfoxide-bubble-je4006739.dat";
+            doi       "10.1021/je4006739";
+            sha256    "362d563ba0bb10b6cb2fb866f6b620e17a022b64f6845306d8a3e118f3354a96";
+            provenance measured;
+            archiveFile "je4006739.xml";
+            system    "ethylBenzene + dimethylSulfoxide";
+            pressure  "100000.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylBenzene-dimethylSulfoxide-HE-j.fluid.2007.10.017-b13.dat";
+            doi       "10.1016/j.fluid.2007.10.017";
+            sha256    "60949b33ced356c20577c981149113be8ec67330818fb8530edbc65b6a58d0be";
+            provenance measured;
+            archiveFile "j.fluid.2007.10.017.xml";
+            system    "ethylBenzene + dimethylSulfoxide";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/ethylBenzene-dimethylSulfoxide-bubble-j.fluid.2007.08.001.dat";
+            doi       "10.1016/j.fluid.2007.08.001";
+            sha256    "c2a7c61167feece786b88d9a85f449ea166f2e80bd2c632328682a1cd7325fc2";
+            provenance measured;
+            archiveFile "j.fluid.2007.08.001.xml";
+            system    "ethylBenzene + dimethylSulfoxide";
+            pressure  "95300.000000 Pa";
+        }
+    );
+    fingerprint "0a1db9bb1a55a699";   // of the declaration, frozen before the fit
+
+    //  IN-SAMPLE: the model reproducing the very points it was
+    //  fitted to.  It is NOT a validation; see the block below.
+    weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
+    chi2          17.67326746;
+    rms_K         1.18213172;
+    nDataPoints   28;
+    identifiable  true;
+    maxAbsCorr    0.90210774;
+
+    validity
+    {
+        temperature { min 298.15 K; max 461.80 K; }
+        pressure    { min 100000 Pa; max 100000 Pa; }
+        note        "the span of the FIT evidence; outside it the pair is an extrapolation";
+    }
+}
+
+validation
+{
+    verdict     notValidated;
+
+    heldOut
+    {
+        points      5;
+        aad_pct     0.294673;
+        aad_K       1.270203;
+        domain_x1   ( 0.101000 0.923800 );
+    }
+
+    acceptance
+    {
+        maxAAD      0.267400;   // per cent
+        origin      "the catalogue record's own mean error on the held-out articles (1.0251 K) plus 0.1 K, over their mean T (420.77 K)";
+    }
+}
+
+curation
+{
+    rule                           "bubble temperatures and heats of mixing in one fit (binary-pairs-from-open-measurements.md, section 14)";
+    activityModel                  NRTL;
+    residual                       "T_bubble+HE";
+    objective                      leastSquares;
+    alphaFree                      false;
+    sigmaHE                        39.2 J/mol;
+    outliersDropped                12;
+    bubbleArticles                 3;
+    bubbleArticlesHeldOut          1;
+    bubblePoints                   21;
+    meanAbsError                   0.9560 K;
+    meanAbsErrorBefore             1.1852 K;
+    p95AbsError                    2.5272 K;
+    p95AbsErrorBefore              2.7210 K;
+    maxAbsError                    3.5661 K;
+    maxAbsErrorBefore              3.2541 K;
+    heldOutMeanAbsError            1.2702 K;
+    heldOutMeanAbsErrorBefore      1.0251 K;
+    heatArticles                   1;
+    heatArticlesHeldOut            0;
+    heatPoints                     12;
+    heatMeanAbsError               29.4 J/mol;
+    heatMeanAbsErrorBefore         886.4 J/mol;
+    heatMaxAbsError                58.0 J/mol;
+    discardedMeanAbsError          8.6789 K;
+    discardedMeanAbsErrorBefore    9.1333 K;
+    oneLiquid                      true;
+    acceptance                     againstCatalogueRecord;
+    failed                         ( heldOutBubble );
+    verdict                        notAccepted;
+}

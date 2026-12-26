@@ -1,0 +1,493 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CURATION DOSSIER -- a scientific work record, NOT runtime property data.
+
+  NOTHING IN THIS FILE IS VISIBLE TO THE SOLVER.  Record resolution looks only
+  in <case>/constant/, data/standards/ and data/local/, so a file here is out
+  of its reach BY CONSTRUCTION -- not by convention.
+
+  Nothing here has been promoted.  Curation state belongs to the evidence
+  process; runtime trust belongs to the numerical record actually admitted
+  to data/standards/, and only an explicit human promotion moves one there
+  (bin/curate/promote-from-dossier).
+
+  MATURITY IS PER PROPERTY, not per component: the properties below may hold
+  different verdicts, and any whole-component summary is DERIVED from them
+  rather than stored beside them.
+
+  Regenerated on every run.  Hand edits are lost.
+\*-----------------------------------------------------------------------------*/
+
+component      2Butanol;
+reviewStatus   unreviewed;
+
+properties
+(
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        notValidated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.2Butanol-dimethylCarbonate.a_ij  -1.82;   // +/- 0.11 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Butanol-dimethylCarbonate.a_ji  -1.79;   // +/- 0.11 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Butanol-dimethylCarbonate.b_ij  802;   // +/- 37 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Butanol-dimethylCarbonate.b_ji  780;   // +/- 36 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "950c168a5f135f02";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/2Butanol-dimethylCarbonate-bubble-j.jct.2011.08.006.dat";
+            doi       "10.1016/j.jct.2011.08.006";
+            sha256    "682a55d05fe8902bbf42f1d947981fa35b0d90029fa727758bcfb6519f239cc6";
+            provenance measured;
+            archiveFile "j.jct.2011.08.006.xml";
+            system    "2Butanol + dimethylCarbonate";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/2Butanol-dimethylCarbonate-bubble-j.jct.2004.09.009.dat";
+            doi       "10.1016/j.jct.2004.09.009";
+            sha256    "0be6ddde75d592d26de70cdbf06411e5d0bd2c5d9c882258a0fe98754cb80be3";
+            provenance measured;
+            archiveFile "j.jct.2004.09.009.xml";
+            system    "2Butanol + dimethylCarbonate";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/2Butanol-dimethylCarbonate-HE-j.jct.2005.07.011-b1.dat";
+            doi       "10.1016/j.jct.2005.07.011";
+            sha256    "4c78cbbac207b48e38736977b62bdbec6aaeeb37c3116965c3a6899e86761ecc";
+            provenance measured;
+            archiveFile "j.jct.2005.07.011.xml";
+            system    "2Butanol + dimethylCarbonate";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/2Butanol-dimethylCarbonate-bubble-je030131q.dat";
+            doi       "10.1021/je030131q";
+            sha256    "b41bca23136ec66aba1b6984f5c0f44a5fca02ba9d89bed1e374a726fb032c08";
+            provenance measured;
+            archiveFile "je030131q.xml";
+            system    "2Butanol + dimethylCarbonate";
+            pressure  "95800.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0452; max 0.968; n 192; }
+            validation  { min 0.153; max 0.909; n 9; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.23619;
+        acceptanceMaxAADPct 0.1585;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.4736 K) plus 0.1 K, over their mean T (361.79 K)";
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        notValidated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.2Butanol-dimethylCarbonate.a_ij  -1.82;   // +/- 0.11 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Butanol-dimethylCarbonate.a_ji  -1.79;   // +/- 0.11 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Butanol-dimethylCarbonate.b_ij  802;   // +/- 37 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Butanol-dimethylCarbonate.b_ji  780;   // +/- 36 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "950c168a5f135f02";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/2Butanol-dimethylCarbonate-bubble-j.jct.2011.08.006.dat";
+            doi       "10.1016/j.jct.2011.08.006";
+            sha256    "682a55d05fe8902bbf42f1d947981fa35b0d90029fa727758bcfb6519f239cc6";
+            provenance measured;
+            archiveFile "j.jct.2011.08.006.xml";
+            system    "2Butanol + dimethylCarbonate";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/2Butanol-dimethylCarbonate-bubble-j.jct.2004.09.009.dat";
+            doi       "10.1016/j.jct.2004.09.009";
+            sha256    "0be6ddde75d592d26de70cdbf06411e5d0bd2c5d9c882258a0fe98754cb80be3";
+            provenance measured;
+            archiveFile "j.jct.2004.09.009.xml";
+            system    "2Butanol + dimethylCarbonate";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/2Butanol-dimethylCarbonate-HE-j.jct.2005.07.011-b1.dat";
+            doi       "10.1016/j.jct.2005.07.011";
+            sha256    "4c78cbbac207b48e38736977b62bdbec6aaeeb37c3116965c3a6899e86761ecc";
+            provenance measured;
+            archiveFile "j.jct.2005.07.011.xml";
+            system    "2Butanol + dimethylCarbonate";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/2Butanol-dimethylCarbonate-bubble-je030131q.dat";
+            doi       "10.1021/je030131q";
+            sha256    "b41bca23136ec66aba1b6984f5c0f44a5fca02ba9d89bed1e374a726fb032c08";
+            provenance measured;
+            archiveFile "je030131q.xml";
+            system    "2Butanol + dimethylCarbonate";
+            pressure  "95800.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0452; max 0.968; n 192; }
+            validation  { min 0.153; max 0.909; n 9; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.23619;
+        acceptanceMaxAADPct 0.1585;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.4736 K) plus 0.1 K, over their mean T (361.79 K)";
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        notValidated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.2Butanol-dimethylCarbonate.a_ij  -1.69;   // +/- 0.16 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Butanol-dimethylCarbonate.a_ji  -1.57;   // +/- 0.16 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Butanol-dimethylCarbonate.b_ij  750;   // +/- 51 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Butanol-dimethylCarbonate.b_ji  699;   // +/- 51 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "950c168a5f135f02";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/2Butanol-dimethylCarbonate-bubble-j.jct.2011.08.006.dat";
+            doi       "10.1016/j.jct.2011.08.006";
+            sha256    "682a55d05fe8902bbf42f1d947981fa35b0d90029fa727758bcfb6519f239cc6";
+            provenance measured;
+            archiveFile "j.jct.2011.08.006.xml";
+            system    "2Butanol + dimethylCarbonate";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/2Butanol-dimethylCarbonate-bubble-j.jct.2004.09.009.dat";
+            doi       "10.1016/j.jct.2004.09.009";
+            sha256    "0be6ddde75d592d26de70cdbf06411e5d0bd2c5d9c882258a0fe98754cb80be3";
+            provenance measured;
+            archiveFile "j.jct.2004.09.009.xml";
+            system    "2Butanol + dimethylCarbonate";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/2Butanol-dimethylCarbonate-HE-j.jct.2005.07.011-b1.dat";
+            doi       "10.1016/j.jct.2005.07.011";
+            sha256    "4c78cbbac207b48e38736977b62bdbec6aaeeb37c3116965c3a6899e86761ecc";
+            provenance measured;
+            archiveFile "j.jct.2005.07.011.xml";
+            system    "2Butanol + dimethylCarbonate";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/2Butanol-dimethylCarbonate-bubble-je030131q.dat";
+            doi       "10.1021/je030131q";
+            sha256    "b41bca23136ec66aba1b6984f5c0f44a5fca02ba9d89bed1e374a726fb032c08";
+            provenance measured;
+            archiveFile "je030131q.xml";
+            system    "2Butanol + dimethylCarbonate";
+            pressure  "95800.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0452; max 0.968; n 192; }
+            validation  { min 0.153; max 0.909; n 9; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.22886;
+        acceptanceMaxAADPct 0.1585;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.4736 K) plus 0.1 K, over their mean T (361.79 K)";
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        notValidated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.2Butanol-dimethylCarbonate.a_ij  -1.69;   // +/- 0.16 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Butanol-dimethylCarbonate.a_ji  -1.57;   // +/- 0.16 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Butanol-dimethylCarbonate.b_ij  750;   // +/- 51 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Butanol-dimethylCarbonate.b_ji  699;   // +/- 51 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "950c168a5f135f02";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/2Butanol-dimethylCarbonate-bubble-j.jct.2011.08.006.dat";
+            doi       "10.1016/j.jct.2011.08.006";
+            sha256    "682a55d05fe8902bbf42f1d947981fa35b0d90029fa727758bcfb6519f239cc6";
+            provenance measured;
+            archiveFile "j.jct.2011.08.006.xml";
+            system    "2Butanol + dimethylCarbonate";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/2Butanol-dimethylCarbonate-bubble-j.jct.2004.09.009.dat";
+            doi       "10.1016/j.jct.2004.09.009";
+            sha256    "0be6ddde75d592d26de70cdbf06411e5d0bd2c5d9c882258a0fe98754cb80be3";
+            provenance measured;
+            archiveFile "j.jct.2004.09.009.xml";
+            system    "2Butanol + dimethylCarbonate";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/2Butanol-dimethylCarbonate-HE-j.jct.2005.07.011-b1.dat";
+            doi       "10.1016/j.jct.2005.07.011";
+            sha256    "4c78cbbac207b48e38736977b62bdbec6aaeeb37c3116965c3a6899e86761ecc";
+            provenance measured;
+            archiveFile "j.jct.2005.07.011.xml";
+            system    "2Butanol + dimethylCarbonate";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/2Butanol-dimethylCarbonate-bubble-je030131q.dat";
+            doi       "10.1021/je030131q";
+            sha256    "b41bca23136ec66aba1b6984f5c0f44a5fca02ba9d89bed1e374a726fb032c08";
+            provenance measured;
+            archiveFile "je030131q.xml";
+            system    "2Butanol + dimethylCarbonate";
+            pressure  "95800.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0452; max 0.968; n 192; }
+            validation  { min 0.153; max 0.909; n 9; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.22886;
+        acceptanceMaxAADPct 0.1585;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.4736 K) plus 0.1 K, over their mean T (361.79 K)";
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        notValidated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.2Butanol-dimethylCarbonate.a_ij  -2.22;   // +/- 0.11 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Butanol-dimethylCarbonate.a_ji  -2.29;   // +/- 0.10 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Butanol-dimethylCarbonate.b_ij  954;   // +/- 34 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Butanol-dimethylCarbonate.b_ji  957;   // +/- 34 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "950c168a5f135f02";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/2Butanol-dimethylCarbonate-bubble-j.jct.2011.08.006.dat";
+            doi       "10.1016/j.jct.2011.08.006";
+            sha256    "682a55d05fe8902bbf42f1d947981fa35b0d90029fa727758bcfb6519f239cc6";
+            provenance measured;
+            archiveFile "j.jct.2011.08.006.xml";
+            system    "2Butanol + dimethylCarbonate";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/2Butanol-dimethylCarbonate-bubble-j.jct.2004.09.009.dat";
+            doi       "10.1016/j.jct.2004.09.009";
+            sha256    "0be6ddde75d592d26de70cdbf06411e5d0bd2c5d9c882258a0fe98754cb80be3";
+            provenance measured;
+            archiveFile "j.jct.2004.09.009.xml";
+            system    "2Butanol + dimethylCarbonate";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/2Butanol-dimethylCarbonate-HE-j.jct.2005.07.011-b1.dat";
+            doi       "10.1016/j.jct.2005.07.011";
+            sha256    "4c78cbbac207b48e38736977b62bdbec6aaeeb37c3116965c3a6899e86761ecc";
+            provenance measured;
+            archiveFile "j.jct.2005.07.011.xml";
+            system    "2Butanol + dimethylCarbonate";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/2Butanol-dimethylCarbonate-bubble-je030131q.dat";
+            doi       "10.1021/je030131q";
+            sha256    "b41bca23136ec66aba1b6984f5c0f44a5fca02ba9d89bed1e374a726fb032c08";
+            provenance measured;
+            archiveFile "je030131q.xml";
+            system    "2Butanol + dimethylCarbonate";
+            pressure  "95800.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0452; max 0.968; n 192; }
+            validation  { min 0.153; max 0.909; n 9; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.25647;
+        acceptanceMaxAADPct 0.1585;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.4736 K) plus 0.1 K, over their mean T (361.79 K)";
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        notValidated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.2Butanol-dimethylCarbonate.a_ij  -2.22;   // +/- 0.11 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Butanol-dimethylCarbonate.a_ji  -2.29;   // +/- 0.10 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Butanol-dimethylCarbonate.b_ij  954;   // +/- 34 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Butanol-dimethylCarbonate.b_ji  957;   // +/- 34 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "950c168a5f135f02";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/2Butanol-dimethylCarbonate-bubble-j.jct.2011.08.006.dat";
+            doi       "10.1016/j.jct.2011.08.006";
+            sha256    "682a55d05fe8902bbf42f1d947981fa35b0d90029fa727758bcfb6519f239cc6";
+            provenance measured;
+            archiveFile "j.jct.2011.08.006.xml";
+            system    "2Butanol + dimethylCarbonate";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/2Butanol-dimethylCarbonate-bubble-j.jct.2004.09.009.dat";
+            doi       "10.1016/j.jct.2004.09.009";
+            sha256    "0be6ddde75d592d26de70cdbf06411e5d0bd2c5d9c882258a0fe98754cb80be3";
+            provenance measured;
+            archiveFile "j.jct.2004.09.009.xml";
+            system    "2Butanol + dimethylCarbonate";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/2Butanol-dimethylCarbonate-HE-j.jct.2005.07.011-b1.dat";
+            doi       "10.1016/j.jct.2005.07.011";
+            sha256    "4c78cbbac207b48e38736977b62bdbec6aaeeb37c3116965c3a6899e86761ecc";
+            provenance measured;
+            archiveFile "j.jct.2005.07.011.xml";
+            system    "2Butanol + dimethylCarbonate";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/2Butanol-dimethylCarbonate-bubble-je030131q.dat";
+            doi       "10.1021/je030131q";
+            sha256    "b41bca23136ec66aba1b6984f5c0f44a5fca02ba9d89bed1e374a726fb032c08";
+            provenance measured;
+            archiveFile "je030131q.xml";
+            system    "2Butanol + dimethylCarbonate";
+            pressure  "95800.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0452; max 0.968; n 192; }
+            validation  { min 0.153; max 0.909; n 9; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.25647;
+        acceptanceMaxAADPct 0.1585;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.4736 K) plus 0.1 K, over their mean T (361.79 K)";
+    }
+}
+
+);

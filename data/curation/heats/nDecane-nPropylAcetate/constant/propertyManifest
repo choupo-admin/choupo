@@ -1,0 +1,65 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-25";
+    importerVersion    "3";
+    records
+    {
+        "components/nDecane.dat"
+        {
+            type          imported;
+            sha256        "689a3b48bfedf2378a15b8b8c1754325e01fd88e7c0cf8b1a8ab2c39604ff1d3";
+            computationalSha256 "21caacc3fa27adb2e06f03f6b12f7547d0cd7030dc5fa68957423681258fe0a9";
+            origin        "data/standards/components/nDecane.dat";
+            originSha256  "b6534222236804c48c22bbb4a2f99c56bae4ed97b84e3194fddb267d28930d25";
+            release       Choupo-2608;
+        }
+        "components/nPropylAcetate.dat"
+        {
+            type          imported;
+            sha256        "abd2a98c96c391b4e0a031f17a53ae9ae30ed692c3be62955a236446eedfb1ad";
+            computationalSha256 "87590bc193716b13f2b09fff2e22717afe30b88c2a98892ce5290c81fb01fc1b";
+            origin        "data/standards/components/nPropylAcetate.dat";
+            originSha256  "7b3c5f8a12223c0c82f1337b139070a80f68ad23e824e8b7748cfb11788cb3ca";
+            release       Choupo-2608;
+        }
+        "parameters/NRTL/nDecane-nPropylAcetate.dat"
+        {
+            type          imported;
+            sha256        "fe1835a5237a8f2a5b20e548b9995b97b37e731282bb644635165bbcd0a3c14f";
+            computationalSha256 "4b629b7b257e0624b9139e960d39b73b81eb17f499c1b0fdace35c9c80c23b89";
+            origin        "data/standards/parameters/NRTL/nDecane-nPropylAcetate.dat";
+            originSha256  "c61c8df58fe17d108e1d0d324229ea80bb95330dab7c5624d89b110558fe7f26";
+            release       Choupo-2608;
+        }
+        "parameters/UNIQUAC/nDecane-nPropylAcetate.dat"
+        {
+            type          imported;
+            sha256        "5f51f00aec38164ffc8cf34a12d0450d90666c2e7e37f25359e8be90085a0b81";
+            computationalSha256 "83a1d0813510bd381ccb4c0b0f94754479e2df18bc52ec074ade1517de0fa5b5";
+            origin        "data/standards/parameters/UNIQUAC/nDecane-nPropylAcetate.dat";
+            originSha256  "31fdec72590c9eced66bf042b0093b92e69acaecb69cfabd87709b6d18fc3ece";
+            release       Choupo-2608;
+        }
+    }
+}

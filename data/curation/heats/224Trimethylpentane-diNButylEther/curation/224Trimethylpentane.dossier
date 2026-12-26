@@ -1,0 +1,553 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CURATION DOSSIER -- a scientific work record, NOT runtime property data.
+
+  NOTHING IN THIS FILE IS VISIBLE TO THE SOLVER.  Record resolution looks only
+  in <case>/constant/, data/standards/ and data/local/, so a file here is out
+  of its reach BY CONSTRUCTION -- not by convention.
+
+  Nothing here has been promoted.  Curation state belongs to the evidence
+  process; runtime trust belongs to the numerical record actually admitted
+  to data/standards/, and only an explicit human promotion moves one there
+  (bin/curate/promote-from-dossier).
+
+  MATURITY IS PER PROPERTY, not per component: the properties below may hold
+  different verdicts, and any whole-component summary is DERIVED from them
+  rather than stored beside them.
+
+  Regenerated on every run.  Hand edits are lost.
+\*-----------------------------------------------------------------------------*/
+
+component      224Trimethylpentane;
+reviewStatus   unreviewed;
+
+properties
+(
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-diNButylEther.a_ij  1.34;   // +/- 0.18 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-diNButylEther.a_ji  -1.009;   // +/- 0.097 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-diNButylEther.b_ij  -47;   // +/- 66 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-diNButylEther.b_ji  73;   // +/- 37 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "a87d342e156adf11";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/224Trimethylpentane-diNButylEther-bubble-j.fluid.2018.07.027.dat";
+            doi       "10.1016/j.fluid.2018.07.027";
+            sha256    "4e5c048a08e1a3cf91bbda4231ede153d01dc5bbe1de1d088ca4dcd885904203";
+            provenance measured;
+            archiveFile "j.fluid.2018.07.027.xml";
+            system    "224Trimethylpentane + diNButylEther";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/224Trimethylpentane-diNButylEther-HE-j.fluid.2009.11.010-b2.dat";
+            doi       "10.1016/j.fluid.2009.11.010";
+            sha256    "81effb2f72975681877bc8b7501df9f96d0cebcc8ec63f362ffbacdf16267ebd";
+            provenance measured;
+            archiveFile "j.fluid.2009.11.010.xml";
+            system    "224Trimethylpentane + diNButylEther";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/224Trimethylpentane-diNButylEther-HE-j.fluid.2011.11.005-b7.dat";
+            doi       "10.1016/j.fluid.2011.11.005";
+            sha256    "2751fbc8d6bb50cd5f2fc9ed5ec9a84b724e62376e54f7b2af03272fdd179686";
+            provenance measured;
+            archiveFile "j.fluid.2011.11.005.xml";
+            system    "224Trimethylpentane + diNButylEther";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0503; max 0.9907; n 55; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-diNButylEther.a_ij  1.34;   // +/- 0.18 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-diNButylEther.a_ji  -1.009;   // +/- 0.097 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-diNButylEther.b_ij  -47;   // +/- 66 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-diNButylEther.b_ji  73;   // +/- 37 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "a87d342e156adf11";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/224Trimethylpentane-diNButylEther-bubble-j.fluid.2018.07.027.dat";
+            doi       "10.1016/j.fluid.2018.07.027";
+            sha256    "4e5c048a08e1a3cf91bbda4231ede153d01dc5bbe1de1d088ca4dcd885904203";
+            provenance measured;
+            archiveFile "j.fluid.2018.07.027.xml";
+            system    "224Trimethylpentane + diNButylEther";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/224Trimethylpentane-diNButylEther-HE-j.fluid.2009.11.010-b2.dat";
+            doi       "10.1016/j.fluid.2009.11.010";
+            sha256    "81effb2f72975681877bc8b7501df9f96d0cebcc8ec63f362ffbacdf16267ebd";
+            provenance measured;
+            archiveFile "j.fluid.2009.11.010.xml";
+            system    "224Trimethylpentane + diNButylEther";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/224Trimethylpentane-diNButylEther-HE-j.fluid.2011.11.005-b7.dat";
+            doi       "10.1016/j.fluid.2011.11.005";
+            sha256    "2751fbc8d6bb50cd5f2fc9ed5ec9a84b724e62376e54f7b2af03272fdd179686";
+            provenance measured;
+            archiveFile "j.fluid.2011.11.005.xml";
+            system    "224Trimethylpentane + diNButylEther";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0503; max 0.9907; n 55; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-diNButylEther.a_ij  1.71;   // +/- 0.22 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-diNButylEther.a_ji  -1.33;   // +/- 0.13 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-diNButylEther.b_ij  -49;   // +/- 83 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-diNButylEther.b_ji  77;   // +/- 49 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "a87d342e156adf11";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/224Trimethylpentane-diNButylEther-bubble-j.fluid.2018.07.027.dat";
+            doi       "10.1016/j.fluid.2018.07.027";
+            sha256    "4e5c048a08e1a3cf91bbda4231ede153d01dc5bbe1de1d088ca4dcd885904203";
+            provenance measured;
+            archiveFile "j.fluid.2018.07.027.xml";
+            system    "224Trimethylpentane + diNButylEther";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/224Trimethylpentane-diNButylEther-HE-j.fluid.2009.11.010-b2.dat";
+            doi       "10.1016/j.fluid.2009.11.010";
+            sha256    "81effb2f72975681877bc8b7501df9f96d0cebcc8ec63f362ffbacdf16267ebd";
+            provenance measured;
+            archiveFile "j.fluid.2009.11.010.xml";
+            system    "224Trimethylpentane + diNButylEther";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/224Trimethylpentane-diNButylEther-HE-j.fluid.2011.11.005-b7.dat";
+            doi       "10.1016/j.fluid.2011.11.005";
+            sha256    "2751fbc8d6bb50cd5f2fc9ed5ec9a84b724e62376e54f7b2af03272fdd179686";
+            provenance measured;
+            archiveFile "j.fluid.2011.11.005.xml";
+            system    "224Trimethylpentane + diNButylEther";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0503; max 0.9907; n 55; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-diNButylEther.a_ij  1.71;   // +/- 0.22 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-diNButylEther.a_ji  -1.33;   // +/- 0.13 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-diNButylEther.b_ij  -49;   // +/- 83 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-diNButylEther.b_ji  77;   // +/- 49 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "a87d342e156adf11";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/224Trimethylpentane-diNButylEther-bubble-j.fluid.2018.07.027.dat";
+            doi       "10.1016/j.fluid.2018.07.027";
+            sha256    "4e5c048a08e1a3cf91bbda4231ede153d01dc5bbe1de1d088ca4dcd885904203";
+            provenance measured;
+            archiveFile "j.fluid.2018.07.027.xml";
+            system    "224Trimethylpentane + diNButylEther";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/224Trimethylpentane-diNButylEther-HE-j.fluid.2009.11.010-b2.dat";
+            doi       "10.1016/j.fluid.2009.11.010";
+            sha256    "81effb2f72975681877bc8b7501df9f96d0cebcc8ec63f362ffbacdf16267ebd";
+            provenance measured;
+            archiveFile "j.fluid.2009.11.010.xml";
+            system    "224Trimethylpentane + diNButylEther";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/224Trimethylpentane-diNButylEther-HE-j.fluid.2011.11.005-b7.dat";
+            doi       "10.1016/j.fluid.2011.11.005";
+            sha256    "2751fbc8d6bb50cd5f2fc9ed5ec9a84b724e62376e54f7b2af03272fdd179686";
+            provenance measured;
+            archiveFile "j.fluid.2011.11.005.xml";
+            system    "224Trimethylpentane + diNButylEther";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0503; max 0.9907; n 55; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-diNButylEther.a_ij  1.02;   // +/- 0.14 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-diNButylEther.a_ji  -0.743;   // +/- 0.070 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-diNButylEther.b_ij  -42;   // +/- 52 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-diNButylEther.b_ji  67;   // +/- 27 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "a87d342e156adf11";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/224Trimethylpentane-diNButylEther-bubble-j.fluid.2018.07.027.dat";
+            doi       "10.1016/j.fluid.2018.07.027";
+            sha256    "4e5c048a08e1a3cf91bbda4231ede153d01dc5bbe1de1d088ca4dcd885904203";
+            provenance measured;
+            archiveFile "j.fluid.2018.07.027.xml";
+            system    "224Trimethylpentane + diNButylEther";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/224Trimethylpentane-diNButylEther-HE-j.fluid.2009.11.010-b2.dat";
+            doi       "10.1016/j.fluid.2009.11.010";
+            sha256    "81effb2f72975681877bc8b7501df9f96d0cebcc8ec63f362ffbacdf16267ebd";
+            provenance measured;
+            archiveFile "j.fluid.2009.11.010.xml";
+            system    "224Trimethylpentane + diNButylEther";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/224Trimethylpentane-diNButylEther-HE-j.fluid.2011.11.005-b7.dat";
+            doi       "10.1016/j.fluid.2011.11.005";
+            sha256    "2751fbc8d6bb50cd5f2fc9ed5ec9a84b724e62376e54f7b2af03272fdd179686";
+            provenance measured;
+            archiveFile "j.fluid.2011.11.005.xml";
+            system    "224Trimethylpentane + diNButylEther";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0503; max 0.9907; n 55; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-diNButylEther.a_ij  1.02;   // +/- 0.14 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-diNButylEther.a_ji  -0.743;   // +/- 0.070 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-diNButylEther.b_ij  -42;   // +/- 52 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-diNButylEther.b_ji  67;   // +/- 27 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "a87d342e156adf11";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/224Trimethylpentane-diNButylEther-bubble-j.fluid.2018.07.027.dat";
+            doi       "10.1016/j.fluid.2018.07.027";
+            sha256    "4e5c048a08e1a3cf91bbda4231ede153d01dc5bbe1de1d088ca4dcd885904203";
+            provenance measured;
+            archiveFile "j.fluid.2018.07.027.xml";
+            system    "224Trimethylpentane + diNButylEther";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/224Trimethylpentane-diNButylEther-HE-j.fluid.2009.11.010-b2.dat";
+            doi       "10.1016/j.fluid.2009.11.010";
+            sha256    "81effb2f72975681877bc8b7501df9f96d0cebcc8ec63f362ffbacdf16267ebd";
+            provenance measured;
+            archiveFile "j.fluid.2009.11.010.xml";
+            system    "224Trimethylpentane + diNButylEther";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/224Trimethylpentane-diNButylEther-HE-j.fluid.2011.11.005-b7.dat";
+            doi       "10.1016/j.fluid.2011.11.005";
+            sha256    "2751fbc8d6bb50cd5f2fc9ed5ec9a84b724e62376e54f7b2af03272fdd179686";
+            provenance measured;
+            archiveFile "j.fluid.2011.11.005.xml";
+            system    "224Trimethylpentane + diNButylEther";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0503; max 0.9907; n 55; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_uniquac;   // type fitParameters
+    model          "UNIQUAC binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-diNButylEther.a_ij  -22;   // +/- 30 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-diNButylEther.a_ji  23;   // +/- 19 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-diNButylEther.b_ij  0.623;   // +/- 0.079 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-diNButylEther.b_ji  -0.486;   // +/- 0.049 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "a87d342e156adf11";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/224Trimethylpentane-diNButylEther-bubble-j.fluid.2018.07.027.dat";
+            doi       "10.1016/j.fluid.2018.07.027";
+            sha256    "4e5c048a08e1a3cf91bbda4231ede153d01dc5bbe1de1d088ca4dcd885904203";
+            provenance measured;
+            archiveFile "j.fluid.2018.07.027.xml";
+            system    "224Trimethylpentane + diNButylEther";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/224Trimethylpentane-diNButylEther-HE-j.fluid.2009.11.010-b2.dat";
+            doi       "10.1016/j.fluid.2009.11.010";
+            sha256    "81effb2f72975681877bc8b7501df9f96d0cebcc8ec63f362ffbacdf16267ebd";
+            provenance measured;
+            archiveFile "j.fluid.2009.11.010.xml";
+            system    "224Trimethylpentane + diNButylEther";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/224Trimethylpentane-diNButylEther-HE-j.fluid.2011.11.005-b7.dat";
+            doi       "10.1016/j.fluid.2011.11.005";
+            sha256    "2751fbc8d6bb50cd5f2fc9ed5ec9a84b724e62376e54f7b2af03272fdd179686";
+            provenance measured;
+            archiveFile "j.fluid.2011.11.005.xml";
+            system    "224Trimethylpentane + diNButylEther";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0503; max 0.9907; n 55; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_uniquac_start2;   // type fitParameters
+    model          "UNIQUAC binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-diNButylEther.a_ij  -22;   // +/- 30 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-diNButylEther.a_ji  23;   // +/- 19 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-diNButylEther.b_ij  0.623;   // +/- 0.079 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-diNButylEther.b_ji  -0.486;   // +/- 0.049 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "a87d342e156adf11";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/224Trimethylpentane-diNButylEther-bubble-j.fluid.2018.07.027.dat";
+            doi       "10.1016/j.fluid.2018.07.027";
+            sha256    "4e5c048a08e1a3cf91bbda4231ede153d01dc5bbe1de1d088ca4dcd885904203";
+            provenance measured;
+            archiveFile "j.fluid.2018.07.027.xml";
+            system    "224Trimethylpentane + diNButylEther";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/224Trimethylpentane-diNButylEther-HE-j.fluid.2009.11.010-b2.dat";
+            doi       "10.1016/j.fluid.2009.11.010";
+            sha256    "81effb2f72975681877bc8b7501df9f96d0cebcc8ec63f362ffbacdf16267ebd";
+            provenance measured;
+            archiveFile "j.fluid.2009.11.010.xml";
+            system    "224Trimethylpentane + diNButylEther";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/224Trimethylpentane-diNButylEther-HE-j.fluid.2011.11.005-b7.dat";
+            doi       "10.1016/j.fluid.2011.11.005";
+            sha256    "2751fbc8d6bb50cd5f2fc9ed5ec9a84b724e62376e54f7b2af03272fdd179686";
+            provenance measured;
+            archiveFile "j.fluid.2011.11.005.xml";
+            system    "224Trimethylpentane + diNButylEther";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0503; max 0.9907; n 55; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+);

@@ -31,8 +31,8 @@ golden: the outlet carries **2.0 kmol/h**<!--golden: stream outlet F *3600-->
   carry it.  H_in = H_out fixes the outlet temperature with the heat of mixing
   H^E = 0, so the real outlet is warmer.  Choosing NRTL would not add it: the
   engine includes H^E only when every pair of the activity model carries
-  `calorimetricFit true;` and no NRTL, UNIQUAC or Wilson pair of the standards
-  does.  The log says so once: "H^E: omitted, 0 ... the heat of mixing is an
+  `calorimetricFit true;` and the catalogue's ethanol + water pair does not
+  (it was not refitted to heats of mixing).  The log says so once: "H^E: omitted, 0 ... the heat of mixing is an
   announced omission".
 * The mixer merges its liquid inlets into one apparent liquid and solves no
   phase split; water + ethanol is fully miscible, so none is needed.

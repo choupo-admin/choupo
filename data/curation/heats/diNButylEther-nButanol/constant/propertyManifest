@@ -1,0 +1,65 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-25";
+    importerVersion    "3";
+    records
+    {
+        "components/diNButylEther.dat"
+        {
+            type          imported;
+            sha256        "a1dc949a464c29ab6df08d286b4fc00a6eb36c7bfdc1100c11496013d02a0614";
+            computationalSha256 "e48b4384426f3722ffe10e8a79e7c1a92e17c5afa1b6187b396f19dfd0a380ea";
+            origin        "data/standards/components/diNButylEther.dat";
+            originSha256  "e11e52e23917951eeecc516772f46a7995bcafa742d15b130916d59298b1672a";
+            release       Choupo-2608;
+        }
+        "components/nButanol.dat"
+        {
+            type          imported;
+            sha256        "f0d04e2650ffb4c5e8700e7c44ae0dca9d6d5a8b34a2f0fefffd6dad1bb04476";
+            computationalSha256 "7632c16ed8d2b0e91aea9b9ae34f2dbdf472ffb04a5a379e1d1799b9d85c4179";
+            origin        "data/standards/components/nButanol.dat";
+            originSha256  "45c9618ac519bec59f75c903e26d93b27ac981e6f73ef84688cc2991bc60dcec";
+            release       Choupo-2608;
+        }
+        "parameters/NRTL/diNButylEther-nButanol.dat"
+        {
+            type          imported;
+            sha256        "01550d94eab1caa05402d8d89ecf7870bd0a05fb0a80ae99f80151aee91b7e88";
+            computationalSha256 "ee1084a715e440423a8509459f07ef18e9698c0f67db11984258472a17f29cdc";
+            origin        "data/standards/parameters/NRTL/diNButylEther-nButanol.dat";
+            originSha256  "36871a70fbc973f2718835d48c81f52d3b2a5095a5e06ad1fbf21aa1871d2bfd";
+            release       Choupo-2608;
+        }
+        "parameters/UNIQUAC/diNButylEther-nButanol.dat"
+        {
+            type          imported;
+            sha256        "7c05ead523dbf3c533cb14919d6c55fa572b520f57c6206d271ac66dc1f611fe";
+            computationalSha256 "f00dc3f52f73c683fb1456e7df1b4ec5d4c795c469fa3520fe6f35758cfce5a0";
+            origin        "data/standards/parameters/UNIQUAC/diNButylEther-nButanol.dat";
+            originSha256  "4a72cd61a09e85943564732c61fc4e544b6b55017efe1f17252135964740bccd";
+            release       Choupo-2608;
+        }
+    }
+}
