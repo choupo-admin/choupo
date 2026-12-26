@@ -69,7 +69,9 @@ enum class KaForm { vantHoff, records, formula };
 
 //  C715 R1a: where a PACKED-bed reaction acts (`locus` on the reaction record).  `none` = the
 //  column's reaction (catalyst mass per reactive stage), which declares no locus.
-enum class ReactionLocus { none, bulk, catalyst, film };
+//  `liquid` (C677 S1): a homogeneous law, in the film in closed form AND in the bulk; `bulk` is the
+//  liquid with an inert film.
+enum class ReactionLocus { none, bulk, catalyst, film, liquid };
 
 //  The `reaction {}` block (reactive columns only; `reactive` false = all defaults).
 struct ColumnReaction
@@ -147,7 +149,7 @@ ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int 
 ColumnReaction readColumnReaction(const DictPtr& dict, const ThermoPackage& thermo,
                                   bool fullMeshWord);
 
-//  C715 R1a: the PACKED-bed entry, sharing the column's parse.  `locus bulk | catalyst | film;`
+//  C715 R1a: the PACKED-bed entry, sharing the column's parse.  `locus liquid | bulk | catalyst;`
 //  on the reaction record (required, one per record); a bulk or film law declares `basis
 //  reactorVolume` (r in kmol/(m3 s)); a catalyst-locus law declares `basis catalystMass` and the
 //  BED carries `catalyst { mass <kg>; }` (a sibling of `reaction` in `dict`).  No reactiveStages,

@@ -180,6 +180,11 @@ try
         check(r.locus == ci::ReactionLocus::film, "locus film");
     }
     //  refusals, by name
+    {
+        const auto r = ci::readPackedReaction(Dictionary::fromString(
+            reactionText("  locus liquid;\n", "reactorVolume", "", kVol), "t"), p, "who");
+        check(r.locus == ci::ReactionLocus::liquid && r.bedCatalystMass == 0.0, "locus liquid, basis reactorVolume");
+    }
     refuses("no locus", reactionText("", "reactorVolume", "", kVol), "declares WHERE it acts", p);
     refuses("unknown locus", reactionText("  locus wall;\n", "reactorVolume", "", kVol),
             "reaction locus", p);

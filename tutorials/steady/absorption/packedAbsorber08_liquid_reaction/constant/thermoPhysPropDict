@@ -1,0 +1,104 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  thermoPhysPropDict -- the package of the reacting packed bed: water the
+  solvent on the pure-liquid (Raoult) rung; methyl acetate, methanol and acetic
+  acid Henry solutes on the catalogue's pairs with water; N2 the carrier gas
+  (not a solute: the unit confines it to the gas).  Ideal activity model and
+  ideal-gas vapour, as `energy adiabatic;` requires (the caloric rung of a Henry
+  solute is refused on a non-ideal liquid).  Transport: gas viscosity (Chung),
+  gas diffusivity (Fuller, volumes in the overlays), gas thermal conductivity
+  (Eucken), liquid viscosity (the record's Vogel law), liquid thermal
+  conductivity (Sato-Riedel), surface tension (the record), and the liquid
+  diffusivity of each solute in water DECLARED below: the engine's Wilke-Chang
+  needs V_A at the normal boiling point, which a Henry solute does not have in
+  this package, so the door refuses it.  Methanol and acetic acid: measured
+  values read on the page; methyl acetate: no measured value in hand, a hand
+  Wilke-Chang ESTIMATE with its arithmetic written in the entry.
+\*---------------------------------------------------------------------------*/
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components       ( methylAcetate  methanol  aceticAcid  N2  water );
+
+equilibrium
+{
+    formulation diluteSolution;
+
+    liquid
+    {
+        solvent
+        {
+            component     water;
+            standardState pureLiquid;
+        }
+        solutes
+        {
+            components    ( methylAcetate  methanol  aceticAcid  N2 );
+            standardState infiniteDilution;
+            solutionModel henryDilute;
+            binaryParameters
+            {
+                methylAcetate-water { }
+                methanol-water { }
+                aceticAcid-water { }
+                N2-water  { }
+            }
+        }
+    }
+
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}
+
+transport
+{
+    vapour
+    {
+        viscosity           { model Chung; }
+        diffusivity         { model Fuller; }
+        thermalConductivity { model Eucken; }
+    }
+
+    liquid
+    {
+        viscosity           { model Vogel; }
+        thermalConductivity { model SatoRiedel; }
+
+        diffusivity
+        {
+            returns          infiniteDilution;
+            infiniteDilution
+            {
+                default { model WilkeChang; }
+                entries
+                (
+                    { solute methanol; solvent water; kind infiniteDilution;
+                      value 1.26e-09 m2/s;  T 288.15 K;  box { T (283.15 343.15); }
+                      reason "Wilke-Chang is refused for a Henry solute (no V_A at Tb in this package); the measured infinite-dilution value stands, carried to the bed temperature by the engine's Stokes-Einstein rule (T/T_entry)(mu(T_entry)/mu(T)), announced per call";
+                      source "Poling, Prausnitz and O'Connell, The Properties of Gases and Liquids, 5th ed. (2001), Table 11-5 (Diffusion coefficients in liquids at infinite dilution), methanol in water, 288 K: 1.26e-5 cm2/s (their ref. 10, Johnson and Babb 1956); read on the page image, p. 11.31 (PDF page 665), 2026-12-15.  Treybal 3rd ed. Table 2.4 gives 1.28e-9 m2/s at 15 C, 0 kmol/m3 (PDF page 51)."; }
+                    { solute aceticAcid; solvent water; kind infiniteDilution;
+                      value 1.19e-09 m2/s;  T 293.15 K;  box { T (283.15 343.15); }
+                      reason "Wilke-Chang is refused for a Henry solute (no V_A at Tb in this package); the measured infinite-dilution value stands, carried to the bed temperature by the engine's Stokes-Einstein rule, announced per call";
+                      source "Poling, Prausnitz and O'Connell, The Properties of Gases and Liquids, 5th ed. (2001), Table 11-5, acetic acid in water, 293 K: 1.19e-5 cm2/s (their ref. 13, Lewis 1955); read on the page image, p. 11.31 (PDF page 665), 2026-12-15."; }
+                    { solute methylAcetate; solvent water; kind infiniteDilution;
+                      value 9.7e-10 m2/s;  T 293.15 K;  box { T (283.15 343.15); }
+                      reason "ESTIMATE, not a measurement: neither Treybal Table 2.4 nor Poling Table 11-5 lists methyl acetate in water.  Wilke-Chang by hand, Treybal 3rd ed. Eq. (2.44), D = 117.3e-18 (phi M_B)^0.5 T / (mu V_A^0.6), phi 2.26, M_B 18.015, T 293.15 K, mu 1.0016e-3 kg/(m s) (water, IAPWS 2008 viscosity formulation), V_A = 3(14.8) + 6(3.7) + 7.4 (carbonyl O) + 9.1 (O in methyl esters) = 83.1e-3 m3/kmol (Le Bas volumes, Treybal Table 2.3, PDF page 48): 9.75e-10.  The same arithmetic against the measured siblings of Poling Table 11-5: ethyl acetate -16 %, acetic acid -8 %, methanol +9 %";
+                      source "estimate: Wilke and Chang (1955) as Treybal, Mass-Transfer Operations, 3rd ed. (1980), Eq. (2.44), with Le Bas volumes of Table 2.3, both read on the page images (PDF pages 50 and 48), 2026-12-15"; }
+                );
+            }
+        }
+    }
+    interface
+    {
+        surfaceTension { model StoredCorrelation; }
+    }
+}

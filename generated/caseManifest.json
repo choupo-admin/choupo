@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2217,
+  "cases": 2218,
   "witnesses": 16,
   "validationOp": 13,
   "anchored": 54
@@ -27977,6 +27977,21 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/absorption/packedAbsorber08_liquid_reaction": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "packedAbsorber"
+   ],
+   "unitModels": [
+    "BilletSchultes",
+    "expression"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/absorption/packedAbsorber90_refusal_concentrated_liquid": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -37929,6 +37944,7 @@
     "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T11",
     "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T12",
     "tutorials/steady/absorption/packedAbsorber07_catalytic",
+    "tutorials/steady/absorption/packedAbsorber08_liquid_reaction",
     "tutorials/steady/absorption/packedAbsorber90_refusal_concentrated_liquid",
     "tutorials/steady/absorption/packedAbsorber91_refusal_transferring_fraction_gas",
     "tutorials/steady/absorption/packedAbsorber92_refusal_packing_constants_missing",
@@ -39273,6 +39289,7 @@
     "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T11",
     "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T12",
     "tutorials/steady/absorption/packedAbsorber07_catalytic",
+    "tutorials/steady/absorption/packedAbsorber08_liquid_reaction",
     "tutorials/steady/absorption/packedAbsorber90_refusal_concentrated_liquid",
     "tutorials/steady/absorption/packedAbsorber91_refusal_transferring_fraction_gas",
     "tutorials/steady/absorption/packedAbsorber92_refusal_packing_constants_missing",

@@ -87,8 +87,29 @@ test/packed_section.cpp (built with g++ on PackedSection.cpp alone, no engine, n
       IT NAMES: a profile printed from another film solve than the one whose flux the bed used (the cell
       above, the half-mesh bed, the pass before), which looks right in a plot.
 
+  (12) A REACTION IN THE LIQUID, FILM AND BULK (C677 S1), on the harness
+      test/c715_packed_reaction_source_check.cpp (g++ on PackedSection.cpp and LinearReactiveFilm.cpp):
+      test A's bed with a first-order reaction at Ha 0.3, 2 and 10, in the film, in the bulk or in both,
+      on four meshes.  The recovery and the two consumptions converge at order 2.00 +- 0.02 and Richardson
+      of the two finest is the closed solution of the bed's two linear equations (EXACT_S1, 1e-7); the two
+      face fluxes of every cell are those of the film solved on its own; a = b = 1 is the inert film bit
+      for bit; the row that would lose its liquid inlet 24 times over in one cell gives no answer.
+  (13) THE SAME ON A CASE, packedAbsorber08, from its profile.csv: what the gas gives up plus what enters
+      with the liquid less what leaves is film + bulk (1e-7: the profile's digits), and each is recomputed
+      cell by cell from the case's own constant: the bulk as k x times the cell's bulk volume, the film as
+      N_0 - N_delta = A k_x (a - b)(x_I + x) with a and b of the Ha column.  Edited copies must refuse with the reason: a second-order law, a reverse leg, a second
+      dissolved reactant, a liquid inlet lost within one cell.  THE DEFECTS IT NAMES: the film's
+      consumption added to the bulk source as well (counted twice), the enhancement put on y - m x with
+      the bulk's source alone (the film's own consumption missing), and a law per volume read in mol where
+      the bed counts kmol (what `locus bulk;` did until 2026-12-26: 1000 times too fast).
+
 NOT CHECKED: the film coefficients, any measurement.
 
+SABOTAGES (arms 12 and 13, 2026-12-26, each restored after): the film's consumption entered twice in the
+liquid row (PackedSection.cpp): S1-a converges to 0.80333 against 0.79992, four rows do not converge, and the
+case stops on its own closure (0.36); the enhanced coefficient put on y - m x and the film's consumption left
+out of the liquid row: S1-a converges to 0.79313, S1-c to 0.76589 against 0.91963; the volume law answered in
+mol (ColumnReactionRate.cpp, the engine before): packedAbsorber08 does not run at its 40 cells.
 SABOTAGES (arm 11, 2026-12-26, PackedAbsorber.cpp, restored after): the table filled with the film of the
 neighboring cell: FAILS three times, the ends 9.5e-2 off profile.csv, -D dc/ds at the interface and the
 carbon flux 1.4e-2 off J0.
@@ -480,6 +501,114 @@ def film_profile_arm(kpis, rows, out, film, failures, notes):
 CHARGE = {"CO2aq": 0, "HCO3": -1, "CO3": -2, "NaHCO3": 0, "NaCO3": -1}     # carbon species of packedAbsorber05
 
 
+#  Test A's bed with r = k' c_A in the liquid, film share of the liquid 0.05: recovery, and what the film
+#  and the bulk consume over what is absorbed (the bed's 2 x 2 linear system, by its eigenvalues).
+EXACT_S1 = {
+    "A": (0.69714029, 0.0, 0.0), "S1-a": (0.79991611, 0.08304285, 0.77622228),
+    "S1-a0": (0.78943408, 0.0, 0.83468739), "S1-b": (0.93216857, 0.74596246, 0.46373997),
+    "S1-b0": (0.86162798, 0.0, 1.21714209), "S1-c": (0.91963476, 1.09532940, 0.0),
+    "S1-d'": (0.97365202, 0.99990968, 0.00009024), "S1-e": (0.97365062, 1.20539814, 0.0)}
+
+
+def liquid_reaction_rows(failures, notes):
+    """Arm (12): the bed with a reaction in film and bulk against its closed solution."""
+    pk = REPO / "src/unitOperations/separation/packed"
+    with tempfile.TemporaryDirectory(prefix="pk_s1_") as td:
+        exe = Path(td) / "s1"
+        r = subprocess.run(["g++", "-std=c++17", "-O1", "-Wall", "-Wextra", "-Wpedantic", "-I", str(REPO / "src"),
+                            str(REPO / "test/c715_packed_reaction_source_check.cpp"), str(pk / "PackedSection.cpp"),
+                            str(pk / "LinearReactiveFilm.cpp"), "-o", str(exe)], capture_output=True, text=True)
+        if r.returncode != 0 or r.stderr.strip():
+            failures.append("(12) the reaction harness did not build clean: " + r.stderr[-400:])
+            return
+        r = subprocess.run([str(exe)], capture_output=True, text=True, timeout=600)
+    if r.returncode != 0:
+        failures.append("(12) the reaction harness fails: " + "; ".join(
+            ln for ln in r.stdout.splitlines() if ln.startswith("FAIL"))[:600])
+    rows = {ln.split()[0]: [] for ln in r.stdout.splitlines() if ln.startswith("S1:")}
+    for ln in r.stdout.splitlines():
+        if ln.startswith("S1:"):
+            rows[ln.split()[0]].append({k: float(v) for k, v in (p.split("=") for p in ln.split()[1:])})
+    worst = 0.0
+    for name, exact in EXACT_S1.items():
+        run = rows.get("S1:" + name, [])
+        if len(run) != 4 or not all(q["converged"] for q in run):
+            failures.append(f"(12) row {name}: {len(run)} meshes, not four converged ones")
+            continue
+        for key, want in zip(("recovery", "filmShare", "bulkShare"), exact):
+            v = [q[key] for q in run]
+            if want == 0.0:
+                if any(v):
+                    failures.append(f"(12) row {name}: {key} {v[-1]:.3e}, expected exactly 0")
+                continue
+            rich = v[3] + (v[3] - v[2]) / 3.0
+            worst = max(worst, abs(rich - want))
+            if abs(rich - want) > 1e-7:
+                failures.append(f"(12) row {name}: {key} converges to {rich:.8f}, the closed solution is {want:.8f}")
+            elif name != "S1-d'" or key == "recovery":      # its two shares are converged from M 20: no order to read
+                o = [math.log2(abs(a - want_) / abs(b - want_)) for a, b, want_ in ((v[0], v[1], rich), (v[1], v[2], rich))]
+                if any(abs(p - 2.0) > 0.02 for p in o):
+                    failures.append(f"(12) row {name}: {key} converges at order {o[0]:.3f}, {o[1]:.3f}, not 2")
+        if max(abs(q["closure"]) for q in run) > 1e-12:
+            failures.append(f"(12) row {name}: absorbed + in - out is not film + bulk")
+    notes.append(f"first-order reaction in film and bulk at Ha 0.3, 2, 10: eight beds = their closed solution to "
+                 f"{worst:.0e}, order 2")
+
+
+def liquid_reaction_case(failures, notes):
+    """Arm (13): packedAbsorber08's film and bulk, recomputed from its profile and its own constant."""
+    name, A = "packedAbsorber08_liquid_reaction", "methylAcetate"
+    kpis, rows, feeds, _, _ = _case_output(name, "absorber")
+    text = (ABS / name / "system/flowsheetDict").read_text()
+    k = float(re.search(r"^\s*kx\s+([0-9.eE+-]+)\s+kmol/m3/s;", text, re.M).group(1))
+    L0 = kpis["L_in"] * feeds["liquidIn"]["composition"].get(A, 0.0)
+    dz = kpis["height_m"] / len(rows)
+    AT = math.pi * kpis["diameter_m"] ** 2 / 4
+    xUp, film, bulk, off = feeds["liquidIn"]["composition"].get(A, 0.0), 0.0, 0.0, {"film": 0.0, "bulk": 0.0, "Ndelta": 0.0}
+    for r in rows:
+        xb = 0.5 * (xUp + r["x_" + A])
+        xUp = r["x_" + A]
+        Ha, area = r["Ha"], r["ae_" + A] * AT * dz
+        a, b = Ha / math.tanh(Ha), Ha / math.sinh(Ha)
+        want = {"bulk": k * xb * r["holdup"] * (1.0 - r["filmShare"]) * AT * dz,
+                "film": area * r["kx_" + A] * (a - b) * (r["xI_" + A] + xb),
+                "Ndelta": area * r["kx_" + A] * (b * r["xI_" + A] - a * xb)}
+        got = {"bulk": r[f"bulkConsumed_{A}_kmol_s"], "film": r[f"filmConsumed_{A}_kmol_s"],
+               "Ndelta": area * r[f"Ndelta_{A}_kmol_m2_s"]}
+        for key in off:
+            off[key] = max(off[key], abs(got[key] / want[key] - 1.0))
+        film += got["film"]
+        bulk += got["bulk"]
+    for key, d in off.items():
+        if d > 1e-5:
+            failures.append(f"(13) {name}: {key} of a cell is {d:.2e} off its value recomputed from the profile and k = {k:g}")
+    absorbed = -sum(r[f"W_{A}_kmol_s"] for r in rows)
+    gap = abs(absorbed + L0 - kpis[f"x_out_{A}"] * kpis["F_liquidOut"] - film - bulk) / absorbed
+    if gap > 1e-7:
+        failures.append(f"(13) {name}: absorbed + in - out misses film + bulk by {gap:.2e}: {absorbed:.6e} absorbed, "
+                        f"{film:.6e} in the film, {bulk:.6e} in the bulk")
+    for what, edit, words in (
+            ("a second-order law", [("system/flowsheetDict", "kx * x[methylAcetate]", "kx * x[methylAcetate]^2")], "it has order 2 in"),
+            ("a reverse leg", [("system/flowsheetDict", "kx * x[methylAcetate]",
+                                "kx * (x[methylAcetate] - x[methanol]*x[aceticAcid])")], "with the products together"),
+            ("a second dissolved reactant", [("system/flowsheetDict", "component methanol;      nu  1;",
+                                              "component methanol;      nu -1;")], "carries ONE dissolved reactant"),
+            ("a rich liquid inlet", [("0/liquidIn", "water    120 kmol/h;", "water 119.4 kmol/h; methylAcetate 0.6 kmol/h;")],
+             "times over in the first cell")):
+        with gatekit.probe_copy(ABS / name) as case:
+            for rel, old, new in edit:
+                t = (case / rel).read_text()
+                if old not in t:
+                    raise gatekit.GateRefusal(f"{name}/{rel} no longer carries `{old}`")
+                (case / rel).write_text(t.replace(old, new))
+            rc, out = gatekit.run(gatekit.binary("choupoSolve"), case, inside=True)
+        if rc == 0 or words not in out:
+            failures.append(f"(13) {what} under `locus liquid;`: exit {rc}, and the reason (\"{words}\") is "
+                            f"{'printed' if words in out else 'missing'}")
+    notes.append(f"packedAbsorber08 at Ha {kpis['Ha_max']:.2f}: film {film:.3e} + bulk {bulk:.3e} kmol/s = absorbed + in - out "
+                 f"to {gap:.0e}, each cell recomputed from k; four misuses refused")
+
+
 def parse(out):
     rows = {}
     for ln in out.splitlines():
@@ -623,6 +752,11 @@ def main():
         stages_arm(R, failures, notes)
     except gatekit.GateRefusal as ex:
         failures.append(f"(10), (11) {ex}")
+    try:
+        liquid_reaction_rows(failures, notes)
+        liquid_reaction_case(failures, notes)
+    except gatekit.GateRefusal as ex:
+        failures.append(f"(12), (13) {ex}")
     return gatekit.verdict(
         NAME, failures,
         "the packed-section kernel equals the note's test A table (" + "; ".join(notes)

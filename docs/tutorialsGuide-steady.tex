@@ -989,6 +989,51 @@ THE CATALYST MASS (150 kg) IS ILLUSTRATIVE: no real column's loading. The bed's 
 \end{tutgolden}
 
 \clearpage
+\tutentry{packedAbsorber08\_liquid\_reaction}{tutorials/steady/absorption/packedAbsorber08\_liquid\_reaction}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (absorber) at (0.0,-0.0) {\textbf{absorber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(absorber.west)+(-1.05,-0.17)$) -- ($(absorber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(absorber.west)+(-1.05,0.17)$) -- ($(absorber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(absorber.east)+(0,-0.17)$) -- ($(absorber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(absorber.east)+(0,0.17)$) -- ($(absorber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Packed bed whose liquid reacts: methyl acetate from N2 absorbed into water and hydrolysed by an ILLUSTRATIVE first-order law, in the liquid film and in the bulk (Ha 1), adiabatic (C677 S1)}
+\begin{tutnarrative}
+a packed bed whose LIQUID reacts (C677 S1): the bed, the gas and the water of packedAbsorber07\_catalytic, without the resin. The methyl acetate that dissolves is hydrolysed by a first-order law in the liquid itself,
+
+methylAcetate + water $\to$ methanol + aceticAcid, r = kx x\_MeOAc,
+
+and the same law acts in the liquid film and in the bulk.
+
+THE CONSTANT IS ILLUSTRATIVE. 600 kmol/(m3 s) is 10.9 1/s on the ester's concentration: no measurement gives it, and the ester in plain water reacts many orders of magnitude slower. It is chosen so that Ha = sqrt(k' D)/k\_L is about one, where neither the film nor the bulk can be left out. Theory Guide sec:packedAbsorberLiquidReaction.
+
+\end{tutnarrative}
+\tutreadme{The bed, the gas and the water of packedAbsorber07\_catalytic without the resin: 1 kmol/h methyl acetate, 36 kmol/h N2 and 3.5 kmol/h water at 323.15 K, 1.3 bar, against 120 kmol/h of clean water in 4 m of 50 mm Pall rings, 0.6 m wide, adiabatic. The dissolved ester reacts in the liquid, methylAcetate + water $\to$ methanol + aceticAcid, r = kx x with kx = 600 kmol/(m3 s). Real methyl acetate in plain water is slower by many orders of magnitude; kx is chosen so that the film and the bulk both count.}
+\tutreadme{- k' = kx/c\_L = 600/54.8 = 10.9 1/s, so Ha = sqrt(k' D)/k\_L is 0.99 to 1.00: all 40 cells are in the intermediate regime. - Methyl acetate recovered from the gas: 82.5 \%. Without the reaction the same bed recovers 15.2 \%. - It reacts 36.9 \% in the film (8.426e-5 kmol/s) and 63.1 \% in the bulk (1.4384e-4). Together 2.2809e-4 kmol/s, which is what was absorbed (2.2903e-4) less what leaves dissolved (9.4e-7). - By hand: a film whose bulk is empty keeps 1 - 1/cosh(Ha) = 35 \% of what enters it. The run is a little above, because the bulk is not quite empty and what it holds feeds the film's reaction too. - The film is at most 3.9 \% of the liquid, yet it does 37 \% of the work: the ester is most concentrated there. - The liquid peaks at 327.7 K inside the bed, 4.5 K above both inlets, on the heat of solution and of reaction.}
+\tutreadme{One law, declared once with locus liquid;, is resolved as two places joined by a flux. The film is solved in closed form (a = Ha coth Ha, b = Ha/sinh Ha); the bulk is the holdup less the film. The columns N0\_, Ndelta\_, filmConsumed\_ and bulkConsumed\_methylAcetate of profile.csv give both in every cell (Theory Guide sec:packedAbsorberLiquidReaction).}
+\tutreadme{The run says that the liquid would lose its ester up to 9.5 times over while it crosses one cell (theta). The cell means are right, and so is the bed (halving the cells moves the outlet by 1.5e-3 of what is transferred), but the x of the liquid between two cells alternates about its slow profile: read the means, or declare more segments.}
+\tutreadme{Not a validation: the constant is invented, so no number here says anything about methyl acetate.}
+\begin{tutgolden}
+\goldrow{stream}{gasIn}{F}{0.01125}
+\goldrow{stream}{gasIn}{T}{323.15}
+\goldrow{stream}{gasOut}{F}{0.0112267973494}
+\goldrow{stream}{gasOut}{T}{325.099179208}
+\goldrow{stream}{liquidIn}{F}{0.0333333333333}
+\goldrow{stream}{liquidIn}{T}{323.15}
+\goldrow{stream}{liquidOut}{F}{0.0333565359839}
+\goldrow{stream}{liquidOut}{T}{322.812870911}
+\goldrow{kpi}{absorber}{F\_gasOut}{0.0112267973494}
+\goldrow{kpi}{absorber}{F\_liquidOut}{0.0333565359839}
+\goldrow{kpi}{absorber}{H\_OG\_methanol\_m}{0.411074931819}
+\goldrow{kpi}{absorber}{H\_OG\_methylAcetate\_m}{2.24510001927}
+\goldrow{kpi}{absorber}{Ha\_max}{0.998082120236}
+\goldrow{kpi}{absorber}{Ha\_min}{0.992387064202}
+\goldmore{92}
+\end{tutgolden}
+
+\clearpage
 \tutentry{packedAbsorber90\_refusal\_concentrated\_liquid}{tutorials/steady/absorption/packedAbsorber90\_refusal\_concentrated\_liquid}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -1111,7 +1156,7 @@ THE CATALYST MASS (150 kg) IS ILLUSTRATIVE: no real column's loading. The bed's 
 
 \end{tutnarrative}
 \tutreadme{The catalytic bed of packedAbsorber07\_catalytic with locus ( bulk catalyst ); instead of locus catalyst;.}
-\tutreadme{The run exits 2 and prints "a reaction record has ONE locus (bulk, catalyst or film); a reaction acting in two places is two records, each with its own law, never an excess-over-bulk form." No number is produced.}
+\tutreadme{The run exits 2 and prints "a reaction record has ONE locus: liquid (a homogeneous law, resolved as film and bulk), bulk (the same with an inert film) or catalyst (a solid); a reaction acting in the liquid and on a solid is two records, each with its own law, never an excess-over-bulk form." No number is produced.}
 \tutreadme{A reaction acts where its law says (the bulk liquid, a solid in the bed, or the film). One record, one place, one law: a reaction that acts in two places is written as two records. A list of loci would hide a second bookkeeping inside one row (Theory Guide sec:packedAbsorberReaction).}
 
 \clearpage

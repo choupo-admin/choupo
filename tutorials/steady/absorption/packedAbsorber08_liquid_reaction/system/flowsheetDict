@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  packedAbsorber08_liquid_reaction -- a packed bed whose LIQUID reacts (C677
+  S1): the bed, the gas and the water of packedAbsorber07_catalytic, without
+  the resin.  The methyl acetate that dissolves is hydrolysed by a first-order
+  law in the liquid itself,
+
+      methylAcetate + water  ->  methanol + aceticAcid,   r = kx x_MeOAc,
+
+  and the same law acts in the liquid film and in the bulk.
+
+  THE CONSTANT IS ILLUSTRATIVE.  600 kmol/(m3 s) is 10.9 1/s on the ester's
+  concentration: no measurement gives it, and the ester in plain water reacts
+  many orders of magnitude slower.  It is chosen so that Ha = sqrt(k' D)/k_L is
+  about one, where neither the film nor the bulk can be left out.
+  Theory Guide sec:packedAbsorberLiquidReaction.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        absorber;
+        type        packedAbsorber;
+        inputs      ( gasIn  liquidIn );     // gas (bottom) + liquid (top)
+        outputs     ( gasOut  liquidOut );
+
+        operation
+        {
+            energy     adiabatic;            // a reaction is solved with the bed's energy
+            packing
+            {
+                record     PallRing-metal-50;    // data/standards/assets (Billet & Schultes 1999, Table 2a)
+                model      BilletSchultes;
+                diameter   0.6 m;
+                height     4.0 m;
+                segments   40;
+            }
+            reaction
+            {
+                locus      liquid;           // the homogeneous liquid: the film in closed form AND the bulk
+                stoichiometry ( { component methylAcetate; nu -1; }
+                                { component water;         nu -1; }
+                                { component methanol;      nu  1; }
+                                { component aceticAcid;    nu  1; } );
+                kinetics
+                {
+                    model        expression;
+                    source       "ILLUSTRATIVE, declared, not measured: chosen so that Ha is about 1; the ester in plain water reacts many orders of magnitude slower";
+                    basis        reactorVolume;       // per m3 of liquid
+                    rateOf       extent;
+                    parameters
+                    {
+                        kx     600   kmol/m3/s;       // ILLUSTRATIVE
+                    }
+                    rate         "kx * x[methylAcetate]";
+                }
+            }
+        }
+    }
+);

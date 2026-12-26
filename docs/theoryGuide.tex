@@ -52892,8 +52892,10 @@ There is no extent unknown: $\xi_k$ is a function of the cell's own state.  The 
 film, $V_{L,b,k}=h_L A_T\,\mathrm{d}z-a_e A_T\,\mathrm{d}z\,\delta_L$ with $\delta_L=D/k_L$; it is refused where it is not positive.
 The film share $a_e\,\mathrm{d}z\,\delta_L/(h_L\,\mathrm{d}z)$ is printed in every case; a catalyst law does not read it.
 
-\emph{One locus, one law.}  A reaction record has ONE \code{locus} (\code{bulk}, \code{catalyst} or \code{film});
-a list is refused, because a reaction acting in two places is two records.  It carries a rate (\code{kinetics}) or a
+\emph{One site, one law.}  A reaction record has ONE \code{locus}, the place its law acts: \code{liquid}, a
+homogeneous law, resolved as the liquid film and the bulk liquid joined by the fluxes at the film's two faces
+(Sec.~\ref{sec:packedAbsorberLiquidReaction}); \code{bulk}, the same liquid with the film taken as inert, exact as
+$\mathrm{Ha}\to0$; or \code{catalyst}, a solid.  A list is refused, because a reaction acting in the liquid and on a solid is two records.  It carries a rate (\code{kinetics}) or a
 $K_a$ (\code{equilibrium}), never both (cases \code{packedAbsorber96\_refusal\_two\_loci} and
 \code{packedAbsorber97\_refusal\_ka\_and\_rate}).
 
@@ -52936,6 +52938,93 @@ $+9\,\%$ (methanol).  The engine carries each declared $D$ to $T$ by Stokes--Ein
 \emph{Validity and limits.}  Plug flow in both phases, ideal liquid for the rate, dilute liquid, catalyst inside the
 packing without changing its hydraulics. 
 \emph{Not a validation}: the loading is invented and the law's own scatter is 14.6\,\%.
+
+\subsubsection{A reaction in the liquid, film and bulk (\code{locus liquid;})}\label{sec:packedAbsorberLiquidReaction}
+
+A gas that dissolves and reacts starts to disappear in the liquid film, before it reaches the bulk.  How much of it
+does so is set by the Hatta number $\mathrm{Ha}=\sqrt{k'D_A}/k_L$.  Below 0.3 the film is nearly inert and the
+reaction belongs to the bulk; above 3 almost nothing reaches the bulk; between them both count.
+\code{reaction \{ locus liquid; \}} takes one homogeneous law and applies it to both.
+
+\emph{The first-order constant.}  $k'=|\nu_A|\,r/c_A$ is read from the case's law at $x_A=10^{-6}$, with the rest of
+the cell's liquid and its temperature as they are, $c_A=c_Lx_A$ and $c_L=\rho_L/M_L$.  It is not read at the cell's
+own $x_A$, where an exhausted bulk makes it $0/0$.
+
+\emph{The cell.}  With $a_k=\mathrm{Ha}\coth\mathrm{Ha}$ and $b_k=\mathrm{Ha}/\sinh\mathrm{Ha}$
+(Sec.~\ref{sec:linear-reactive-film}), $A_k=a_eA_T\,\mathrm dz$, the box means $\bar x$ and $\bar y$, $m$ the
+equilibrium ratio at the interface temperature and $W$ positive from liquid to gas,
+\[
+  W_k = A_kK_y'\Bigl(\frac{b_k}{a_k}\,m\,\bar x_k-\bar y_k\Bigr),\qquad
+  \frac1{K_y'}=\frac1{k_y'}+\frac{m}{a_kk_x},\qquad
+  x_{I,k}=\frac{b_kk_x\bar x_k+k_y'\bar y_k}{a_kk_x+m\,k_y'} ,
+\]
+\[
+  X_k=\Bigl(1-\frac{b_k}{a_k}\Bigr)(-W_k)+A_kk_x\,\frac{a_k^2-b_k^2}{a_k}\,\bar x_k=A_k(N_0-N_\delta)
+     =A_kk_x(a_k-b_k)(x_{I,k}+\bar x_k),
+\]
+\[
+  L_{k}-L_{k-1}+W_{k}-\nu\Bigl(\frac{X_k}{|\nu_A|}+r(\bar x_k,\bar T_{L,k})\,V_{L,b,k}\Bigr)=0 .
+\]
+$k_y'$ carries the gas film's drift.  $X_k$ is what the film consumes: the flux $N_0=-W_k/A_k$ that enters it at the
+interface less the flux $N_\delta$ that leaves it into the bulk.  $N_\delta$ is negative where the bulk feeds the film.
+Everything is linear in the cell's own $W$ and $\bar x$, so no unknown is added, and $a=b=1$ gives back the physical cell bit for bit.  The bulk volume
+is the holdup less the film \emph{of the reactant}, $\delta=D_A/k_{L,A}$, so film and bulk add up to the holdup and
+no liquid is counted twice.  Every other solute crosses an inert film.  \code{liquidResistanceShare} of the reactant is
+the one of the film as it acted, $a_kk_x$.
+
+\emph{Where the products and the heat go.}  The products of the film's reaction, and its heat, are released into the
+bulk liquid of the cell, not at the interface.  For a volatile product ($m>1$) at $\mathrm{Ha}>3$ that understates what
+it strips; the run says so.
+
+\emph{A cell that would lose its reactant more than once.}  The box mean is half of what enters a cell and half of
+what leaves.  With
+\[
+  \theta_k=\frac{k'V_{L,b,k}\,c_L+A_kk_x(a_k^2-b_k^2)/a_k}{L_k},\qquad a_k^2-b_k^2=\mathrm{Ha}^2 ,
+\]
+the liquid leaving a cell deviates from its slow profile by $(2-\theta)/(2+\theta)$ times the deviation of the
+liquid entering it.  Above $\theta=2$ that factor is negative: the liquid flow at the faces alternates about the
+profile, while the cell means, which the rates and the fluxes read, do not.  A liquid that enters clean stays
+positive, so the bed is solved and the cells are announced.  A liquid that \emph{brings} the reactant would leave the
+first cell negative: where $\theta_1$ plus what the gas strips, $(b/a)^2A_1K_y'm/L_1$, exceeds 1.8 the unit
+refuses and prints the \code{segments} it needs.  Such a bed is solved by bringing the reaction in by steps, from none
+to its own value, when the direct Newton fails.
+
+\emph{Scope, each refused by name.}  One dissolved reactant beside the solvent: a co-reactant in solution needs a
+tracked species that does not transfer, which the bed does not carry.  A law first order in that reactant and
+independent of the products (checked on the law itself, at $x_A=0$, $10^{-6}$ and $2\times10^{-6}$, and with each
+product and all of them at 0.01): the closed form is exact for no other.  \code{energy adiabatic;} and the default gas
+film.  Under \code{locus bulk;} the run prints Ha for a law of this kind and announces, above 0.3, that the film is
+not inert.
+
+\emph{Evidence.}  Eight beds with a closed solution (two linear equations in $x$ and $y$; $Z=1$~m, $g=20$, $l=60$,
+$k_y=2$, $k_x=3$~mol/(m$^2$\,s), $m=1.5$, $a_e=40$~m$^{-1}$, $y_Z=0.003$, $x_0=2\times10^{-4}$, film 5\,\% of the
+liquid), each on four meshes; the box scheme converges to them at order 2.00 and its extrapolation agrees to $10^{-8}$
+(\code{check\_packed\_section}, arm 12):
+\begin{center}
+\begin{tabular}{llrrr}
+\hline
+Ha & reacts in & recovered & film / absorbed & bulk / absorbed\\
+\hline
+0   & nowhere       & 0.697140 & 0        & 0\\
+0.3 & film and bulk & 0.799916 & 0.083043 & 0.776222\\
+0.3 & bulk only     & 0.789434 & 0        & 0.834687\\
+2   & film and bulk & 0.932169 & 0.745962 & 0.463740\\
+2   & bulk only     & 0.861628 & 0        & 1.217142\\
+2   & film only     & 0.919635 & 1.095329 & 0\\
+10  & film and bulk, $x_0=0$ & 0.973652 & 0.999910 & 0.000090\\
+10  & film only     & 0.973651 & 1.205398 & 0\\
+\hline
+\end{tabular}
+\end{center}
+The shares add up to more than one where the liquid brings reactant with it.
+
+\emph{Case} \code{packedAbsorber08\_liquid\_reaction}: the bed of \code{packedAbsorber07\_catalytic} without the
+resin, with a rate constant that is \emph{illustrative} ($k'=10.9$~s$^{-1}$, chosen for $\mathrm{Ha}=1$; methyl acetate
+in plain water is slower by many orders of magnitude).  It recovers 82.5\,\% of the ester (15.2\,\% without the
+reaction); 36.9\,\% of what reacts does so in the film, which is at most 3.9\,\% of the liquid, and film plus bulk is
+what was absorbed less what leaves dissolved, to round-off.  A film whose bulk is empty keeps
+$1-1/\cosh\mathrm{Ha}=35\,\%$ of what enters it.  With \code{locus bulk;} the same bed would recover 75.4\,\%.
+\emph{Not a validation}: it shows the method, on an invented constant.
 
 
 \subsubsection{The packing as a record (\code{record}, \code{installed}, \code{borrowed})}\label{sec:packing-record}

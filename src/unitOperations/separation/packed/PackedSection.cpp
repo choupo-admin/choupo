@@ -321,7 +321,7 @@ struct ThermalSection
     void cellRows(const std::vector<double>& x, int k, double* F,
                   std::vector<double>* xIout = nullptr, std::vector<double>* hbOut = nullptr,
                   double* eVout = nullptr, double* qAbsOut = nullptr,
-                  std::vector<double>* srcOut = nullptr) const
+                  std::vector<double>* srcOut = nullptr, double* filmOut = nullptr) const
     {
         const double* gu = gasFace(x, k);
         const double* gl = &x[iG(k, 0)];
@@ -383,6 +383,18 @@ struct ThermalSection
             const int c = k*n + s;
             const double m = in.kValue(s, TI, xb);
             const double kyE = in.ky[c]*(in.drift.empty() ? 1.0 : in.drift[c]);
+            if (s == in.filmSolute)
+            {
+                //  THE LINEAR REACTIVE FILM (C677 S1): the enhanced liquid side, and what the film consumes
+                const double a = in.filmA[k], b = in.filmB[k], kxE = a*in.kx[c], W = x[iW(k, s)];
+                const double Ky = 1.0/(1.0/kyE + m/kxE);
+                F[iW(0, s)] = W - in.area[c]*Ky*((b/a)*m*xb[s] - yb[s]);
+                xI[s] = (b*in.kx[c]*xb[s] + kyE*yb[s])/(kxE + m*kyE);
+                const double X = (1.0 - b/a)*(-W) + in.area[c]*in.kx[c]*((a*a - b*b)/a)*xb[s];
+                for (int q = 0; q < nw; ++q) F[iL(0, q)] -= in.filmNu[q]*X;
+                if (filmOut) *filmOut = X;
+                continue;
+            }
             const double Ky = 1.0/(1.0/kyE + m/in.kx[c]);
             F[iW(0, s)] = x[iW(k, s)] - in.area[c]*Ky*(m*xb[s] - yb[s]);
             xI[s] = (in.kx[c]*xb[s] + kyE*yb[s])/(in.kx[c] + m*kyE);
@@ -539,6 +551,19 @@ SectionResult solveSectionThermal(const SectionInput& in)
             return res;
         }
     }
+    if (in.filmSolute >= 0)
+    {
+        bool ok = !in.highFlux && in.filmSolute < n && int(in.filmA.size()) == M && int(in.filmB.size()) == M
+               && int(in.filmNu.size()) == n + 1 && in.filmNu[in.filmSolute] == -1.0;
+        for (int k = 0; ok && k < M; ++k)
+            ok = std::isfinite(in.filmA[k]) && in.filmB[k] >= 0.0 && in.filmB[k] <= 1.0 && in.filmA[k] >= 1.0;
+        if (!ok)
+        {
+            res.message = "packed section: the linear reactive film needs a >= 1 >= b >= 0 per cell, one mole of its"
+                          " solute consumed per mole, and a gas film without the high-flux correction";
+            return res;
+        }
+    }
     ThermalSection S(in);
     const int B = S.B, N = M*B, nw = S.nw;
     // seed: inlet flows through every cell, no transfer, each phase at its inlet T,
@@ -552,52 +577,98 @@ SectionResult solveSectionThermal(const SectionInput& in)
         x[S.iTI(k)] = 0.5*(in.gasInletT + in.liquidInletT);
     }
     std::vector<Mat> Lo, D, Up;
-    for (int it = 0; it <= in.maxIter; ++it)
+    bool singular = false;
+    auto newton = [&](const ThermalSection& T, bool clip, int maxIter) -> bool
     {
-        S.residual(x, F);
-        double nr = 0.0, raw = 0.0;
-        for (int r = 0; r < N; ++r)
+        for (int it = 0; it <= maxIter; ++it)
         {
-            nr = std::max(nr, std::fabs(F[r])/S.rowScale(r));
-            raw = std::max(raw, std::fabs(F[r]));
-        }
-        res.newtonHistory.push_back(nr);
-        res.residual = raw;
-        res.iterations = it;
-        if (!std::isfinite(nr)) break;
-        if (nr <= in.tol) { res.converged = true; break; }
-        if (it == in.maxIter) break;
-        S.jacobian(x, Lo, D, Up);
-        if (!blockTridiagonalSolve(M, B,
-                [&](int k, Mat& lo, Mat& d, Mat& up) { lo = Lo[k]; d = D[k]; up = Up[k]; }, F, dx))
-        {
-            res.message = "packed section: singular Jacobian block (thermal)";
-            return res;
-        }
-        // fraction to the boundary on every flow; a temperature moves at most 25 K a step.
-        //  A flow at the round-off of the flow balances (below 1e-15 of the total flow) that
-        //  the step would make negative steps to zero instead of limiting the step (R1b,
-        //  measured on a species absent from both inlets: its flows are 1e-20 noise around
-        //  zero, the solve's noise step -1e-18 drove alpha to 1e-14 and the Newton stalled).
-        const double flowFloor = 1.0e-15*S.flowScale;
-        double alpha = 1.0;
-        for (int k = 0; k < M; ++k)
-        {
-            for (int q = 0; q < nw; ++q)
+            T.residual(x, F);
+            double nr = 0.0, raw = 0.0;
+            for (int r = 0; r < N; ++r)
             {
-                for (int idx : {S.iG(k, q), S.iL(k, q)})
+                nr = std::max(nr, std::fabs(F[r])/T.rowScale(r));
+                raw = std::max(raw, std::fabs(F[r]));
+            }
+            res.newtonHistory.push_back(nr);
+            res.residual = raw;
+            res.iterations = it;
+            if (!std::isfinite(nr)) return false;
+            if (nr <= in.tol) { return true; }
+            if (it == maxIter) return false;
+            T.jacobian(x, Lo, D, Up);
+            if (!blockTridiagonalSolve(M, B,
+                    [&](int k, Mat& lo, Mat& d, Mat& up) { lo = Lo[k]; d = D[k]; up = Up[k]; }, F, dx))
+            {
+                singular = true;
+                return false;
+            }
+            // fraction to the boundary on every flow; a temperature moves at most 25 K a step.
+            //  A flow at the round-off of the flow balances (below 1e-15 of the total flow) that
+            //  the step would make negative steps to zero instead of limiting the step (R1b,
+            //  measured on a species absent from both inlets: its flows are 1e-20 noise around
+            //  zero, the solve's noise step -1e-18 drove alpha to 1e-14 and the Newton stalled).
+            const double flowFloor = 1.0e-15*S.flowScale;
+            double alpha = 1.0;
+            for (int k = 0; k < M; ++k)
+            {
+                for (int q = 0; q < nw; ++q)
                 {
-                    if (x[idx] + dx[idx] >= 0.0) continue;
-                    if (x[idx] <= flowFloor) { dx[idx] = -std::max(x[idx], 0.0); continue; }
-                    alpha = std::min(alpha, 0.995*x[idx]/(-dx[idx]));
+                    for (int idx : {S.iG(k, q), S.iL(k, q)})
+                    {
+                        if (x[idx] + dx[idx] >= 0.0) continue;
+                        if (x[idx] <= flowFloor) { dx[idx] = -std::max(x[idx], 0.0); continue; }
+                        if (clip) { dx[idx] = -0.995*x[idx]; continue; }
+                        alpha = std::min(alpha, 0.995*x[idx]/(-dx[idx]));
+                    }
+                }
+                for (int idx : {S.iTG(k), S.iTL(k), S.iTI(k)})
+                {
+                    if (std::fabs(dx[idx]) > 25.0) alpha = std::min(alpha, 25.0/std::fabs(dx[idx]));
                 }
             }
-            for (int idx : {S.iTG(k), S.iTL(k), S.iTI(k)})
-            {
-                if (std::fabs(dx[idx]) > 25.0) alpha = std::min(alpha, 25.0/std::fabs(dx[idx]));
-            }
+            for (int i = 0; i < N; ++i) x[i] += alpha*dx[i];
         }
-        for (int i = 0; i < N; ++i) x[i] += alpha*dx[i];
+        return false;
+    };
+    const std::vector<double> seed = x;
+    //  (a direct solve that such an inlet stalls shows it within a few steps)
+    const bool enters = in.filmSolute >= 0 && S.lIn[in.filmSolute] > 0.0;
+    res.converged = newton(S, false, enters ? 12 : in.maxIter);
+    //  THE REACTION BROUGHT IN BY STEPS (C677 S1), only where the direct solve fails.  A reactant that enters
+    //  with the liquid lies orders of magnitude below its inlet value down the bed: the seed is far off and the
+    //  first step asks for negative flows.  The same bed without the reaction is an easy start, and the film
+    //  (a, b) and the source follow a fraction f from 0 to 1, each solution the seed of the next; the last
+    //  solve is the section itself.  Here a flow that would go negative is held back alone (`clip`): one
+    //  exhausted cell must not stop the whole step.
+    if (!res.converged && in.filmSolute >= 0)
+    {
+        x = seed;
+        std::vector<double> good = seed;
+        double f = 0.0, step = 0.25, reached = -1.0;
+        for (int tries = 0; tries < 24 && reached < 1.0; ++tries)
+        {
+            SectionInput part = in;
+            for (int k = 0; k < M; ++k)
+            {
+                part.filmA[k] = 1.0 + f*(in.filmA[k] - 1.0);
+                part.filmB[k] = 1.0 - f*(1.0 - in.filmB[k]);
+            }
+            if (in.source)
+                part.source = [&in, f](int k, double T, const std::vector<double>& xb, std::vector<double>& s)
+                { in.source(k, T, xb, s); for (double& v : s) v *= f; };
+            singular = false;
+            if (f < 1.0 ? newton(ThermalSection(part), true, 30) : newton(S, true, 30)) { good = x; reached = f; }
+            else if (reached < 0.0) break;                  // not even without the reaction
+            else { x = good; step *= 0.5; }
+            f = std::min(1.0, std::max(reached, 0.0) + step);
+        }
+        res.converged = (reached >= 1.0);
+        res.continued = true;
+    }
+    if (singular)
+    {
+        res.message = "packed section: singular Jacobian block (thermal)";
+        return res;
     }
     if (!res.converged) res.message = "packed section: Newton did not converge (thermal)";
 
@@ -613,7 +684,9 @@ SectionResult solveSectionThermal(const SectionInput& in)
     {
         double eV = 0.0, qA = 0.0;
         std::vector<double> Sk;
-        S.cellRows(x, k, Fk.data(), &xI, &hb, &eV, &qA, &Sk);
+        double Xk = 0.0;
+        S.cellRows(x, k, Fk.data(), &xI, &hb, &eV, &qA, &Sk, &Xk);
+        if (in.filmSolute >= 0) res.filmExtent.push_back(Xk);
         if (in.source)
         {
             if (res.source.empty()) res.source.assign(static_cast<std::size_t>(M)*nw, 0.0);
@@ -664,6 +737,11 @@ SectionResult solveSection(const SectionInput& in)
 {
     SectionResult res;
     if (in.thermal) return solveSectionThermal(in);
+    if (in.filmSolute >= 0)
+    {
+        res.message = "packed section: the linear reactive film is solved by the thermal block only";
+        return res;
+    }
     if (in.source)
     {
         res.message = "packed section: a reaction source is solved by the thermal block only"
