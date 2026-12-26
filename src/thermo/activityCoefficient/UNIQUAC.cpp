@@ -161,6 +161,11 @@ UNIQUAC::UNIQUAC(const DictPtr& dict, const std::vector<std::string>& names)
         cMat_[i*n_ + j] = p->lookupScalarOrDefault("c_ij", 0.0);
         cMat_[j*n_ + i] = p->lookupScalarOrDefault("c_ji", 0.0);
         covered[i*n_ + j] = covered[j*n_ + i] = true;
+        // The molecular calorimetric gate, as NRTL's (spec sec.8b): per PAIR
+        // and conjunctive -- h^E enters the liquid enthalpy only when EVERY
+        // pair of the mixture was fitted to measured heats of mixing.
+        if (p->lookupWordOrDefault("calorimetricFit", "false") != "true")
+            calFitAll_ = false;
     };
 
     // Phase 1: inline pairs in the thermoPackage dict.
@@ -194,6 +199,7 @@ UNIQUAC::UNIQUAC(const DictPtr& dict, const std::vector<std::string>& names)
             {
                 idealDefaulted.push_back(names[i] + "-" + names[j]);
                 covered[i*n_ + j] = covered[j*n_ + i] = true;
+                calFitAll_ = false;   // an ideal-defaulted pair is unfitted
                 recordPair(PairResolution{
                     "UNIQUAC", names[i], names[j],
                     "idealDefault", "ideal-default", "" });

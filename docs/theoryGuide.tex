@@ -7741,7 +7741,7 @@ from \code{ActivityModel::excessEnthalpy} (\file{src/thermo/activityCoefficient/
 pair of the model carries \code{calorimetricFit true;} (\file{src/thermo/ThermoPackage.cpp}:2526); the entropy adds $h^E/T-\Rgas\sum_i x_i\ln\gamma_i$ with
 the same condition on $h^E$ (\file{src/thermo/ThermoPackage.cpp}:3206).  Without the flag the run prints that $h^E$ is omitted
 (\file{src/thermo/ResolvedView.cpp}:690), the enthalpy is that of ideal mixing, and the entropy carries $-g^E/T$, so that $g=h-Ts$ stays the function of
-the phase equilibrium.  No NRTL, Wilson or UNIQUAC record carries the flag today.  NRTL, Wilson and UNIQUAC are written in $T$ and $x$, so
+the phase equilibrium.  NRTL and UNIQUAC read the flag (Wilson does not); the NRTL and UNIQUAC pairs refitted to bubble temperatures and measured heats of mixing (\file{bin/curate/pairs\_heats.py}, lote 56) carry it, and \file{bin/curate/check\_uniquac\_caloric.py} holds the UNIQUAC route to the NRTL route's identities and to measured heats.  NRTL, Wilson and UNIQUAC are written in $T$ and $x$, so
 $v^E=0$ for every pair because the model is silent on pressure; the liquid volume is the sum by mole fraction
 (\file{src/thermo/ResolvedView.cpp}:591).
 
@@ -8207,7 +8207,7 @@ It carries no information about the vapour or the solid --- it gives
 $\gamma$ for the liquid only; you still supply $\Psat$ from Antoine
 (\S\ref{ch:vap}) and any $K_{sp}$ separately. The affine $\tau(T)$ is
 calorimetrically uncalibrated unless each pair is refit against
-measured $H^E$ (the \code{calorimetricFit} gate that NRTL exposes), so
+measured $H^E$ (the \code{calorimetricFit} gate that NRTL and UNIQUAC expose), so
 excess-enthalpy predictions from a VLE-only fit are not to be trusted.
 And because $\alpha$ is held fixed during a fit, a poor $\alpha$ choice
 cannot be repaired by the energy parameters.

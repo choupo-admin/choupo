@@ -2275,6 +2275,11 @@
       "exit": 0,
       "claim": "check_psat_at_boiling_point: OK -- 464 records give 1 atm at their own Tb within 5 %, 19 named exceptions, 7 with a Tb that says it is nominal",
       "seconds": 0.2
+    },
+    "check_uniquac_caloric": {
+      "exit": 0,
+      "claim": "check_uniquac_caloric: OK -- 23 rows: the UNIQUAC switch is on only when every pair is marked (binary, ternary with one unmarked pair off), as NRTL's; H = -T^2 d(G/T)/dT and S = -dG/dT of the liquid to 1e-7 for UNIQUAC and the NRTL control, the unmarked gap exactly h^E, the served h^E the model's own; measured heats of mixing, mean |dH| of the package: benzene-ethanol 46.2 J/mol (record 46.2, h^E omitted 824, bubble-only record 352); nHeptane-nPropylAcetate 25.5 J/mol (record 25.5, h^E omitted 859, bubble-only record 490).  NOT checked: heats outside the measured span; a UNIQUAC flash end to end.",
+      "seconds": 3.9
     }
   }
 }

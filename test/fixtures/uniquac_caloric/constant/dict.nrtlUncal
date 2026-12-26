@@ -1,0 +1,9 @@
+/*---------------------------------------------------------------------------*\
+  TEST FIXTURE of check_uniquac_caloric (lote 56): the NRTL control, NOT marked.
+  Inline numbers are a fixture (temperature-dependent tau so h^E is not
+  zero), NOT a regression and never a value's origin.
+\*---------------------------------------------------------------------------*/
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+components ( ethanol benzene );
+equilibrium { formulation gammaPhi; liquid { activityModel { model NRTL; binaryParameters { ethanol-benzene { i ethanol; j benzene; a_ij -0.04; b_ij 272.44; a_ji -2.1384; b_ji 1243.57; alpha 0.47; } } } } vapour { fugacityModel idealGas; } }

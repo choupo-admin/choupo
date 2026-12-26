@@ -113,6 +113,12 @@ public:
 
     const std::string& modelName() const override { return name_; }
 
+    //  True only when every resolved pair carries `calorimetricFit true;`
+    //  (fitted to measured heats of mixing): then H_liquid_formation adds
+    //  h^E = -R T^2 d(sum x ln gamma)/dT of this same model (ActivityModel's
+    //  excessEnthalpy), exactly as NRTL's gate (lote 56).
+    bool calorimetricFit() const override { return calFitAll_; }
+
     //  THE UNIT OF EACH PAIR PARAMETER THIS MODEL READS (DEV.md 4c C172),
     //  declared once, beside the formula that gives it its unit (the .cpp).
     //  A fit publishes it for a fitted pair parameter; a key absent here has
@@ -134,6 +140,7 @@ private:
     std::vector<scalar> aMat_;    // a_ij [K]
     std::vector<scalar> bMat_;    // b_ij [-]
     std::vector<scalar> cMat_;    // c_ij [1/K]
+    bool calFitAll_ = true;       // AND over pairs: measured-H_E refit flag
 
     // The declared temperature span of each pair RECORD, read at gamma().
     PairSpanGuard spanGuard_;
