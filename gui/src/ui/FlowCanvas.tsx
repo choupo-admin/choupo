@@ -108,7 +108,7 @@ import { runControl } from "../case/runControl.js";
 import { PANELS, readFlag, writeFlag, NODE_DETAILS_KEY } from "../state/prefs.js";
 import { operationScratch } from "../case/scratch.js";
 import { buildDrillSeed, feedsKeyFor, inheritKeyFor } from "../case/drillSeed.js";
-import { dutyStubFromRun, type DutyAllocationFacts } from "../case/dutyUtility.js";
+import { dutyStubFromRun, energyLeaves, type DutyAllocationFacts } from "../case/dutyUtility.js";
 import { writeCaseFile } from "../cases/workspace.js";
 import { computePerStream } from "../case/streamComposition.js";
 import {
@@ -1024,9 +1024,10 @@ function CanvasInner({ flowsheet, scrubInstant }: {
     const m = new Map<string, { idle: boolean; tier: "heating" | "cooling" | "unknown" }>();
     for (const n of graph.nodes) {
       const d = n.data as { dutyPort?: string; ownerUnit?: string; tier?: string };
-      if (d.dutyPort !== "Q" || !d.ownerUnit) continue;
+      const named = (n.data as { dutyKpi?: string }).dutyKpi !== undefined;
+      if ((d.dutyPort !== "Q" && !named) || !d.ownerUnit) continue;
       const pre = d.tier === "cooling" ? "cooling" : d.tier === "heating" ? "heating" : "unknown";
-      const st = dutyStubFromRun(runResult?.utilityAllocation, d.ownerUnit, "",
+      const st = dutyStubFromRun(runResult?.utilityAllocation, d.ownerUnit, named ? d.dutyPort! : "",
                                  runResult?.kpis?.[d.ownerUnit] !== undefined, pre);
       m.set(n.id, { idle: st.idle, tier: st.tier });
     }
@@ -1145,7 +1146,9 @@ function CanvasInner({ flowsheet, scrubInstant }: {
           // reboiler/condenser carry their own kW kpis; a plain heater/cooler
           // duty is kpi "Q_kW" and allocates under an EMPTY port.
           const kpiKey = dport === "reboiler" ? "Q_reboiler_kW"
-                       : dport === "condenser" ? "Q_condenser_kW" : "Q_kW";
+                       : dport === "condenser" ? "Q_condenser_kW"
+                       //  a NAMED duty (C716) says which kpi it is
+                       : (n.data as { dutyKpi?: string }).dutyKpi ?? "Q_kW";
           const allocPort = dport === "Q" ? "" : dport;
           const v = k?.[kpiKey];
           if (typeof v === "number") dutyKW = v;
@@ -1170,7 +1173,7 @@ function CanvasInner({ flowsheet, scrubInstant }: {
             if (typeof v === "number") { energyKW = v; break; }
           }
         }
-        const stubRun = dport === "Q" ? dutyRun.get(n.id) : undefined;
+        const stubRun = dport !== undefined ? dutyRun.get(n.id) : undefined;
         const unitOnLoop = show.recycle && n.type === "unitNode"
           && loops.unitOnLoop((n.data as { name?: string }).name
                               ?? n.id.slice("unit:".length));
@@ -1393,7 +1396,12 @@ function CanvasInner({ flowsheet, scrubInstant }: {
           // thickness, so it stays proportional to the flow (thickness
           // ∝ √F).  Slimmer than before --- narrower base, a touch longer
           // --- so it reads as a slender pointer, not a fat triangle.
-          markerEnd: arrowMarker(color),
+          //  HEAT AND WORK POINT THE WAY THEY FLOW (C716): a stub is always
+          //  the wire's source, so a cooling duty (and a generator's power)
+          //  carries its head at the stub, where the heat goes.
+          ...(energyLeaves(e, stubRun?.tier)
+            ? { markerStart: arrowMarker(color), markerEnd: undefined }
+            : { markerEnd: arrowMarker(color) }),
           style: {
             ...(e.style ?? {}),
             stroke: color,

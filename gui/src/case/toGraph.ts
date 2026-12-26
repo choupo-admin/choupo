@@ -53,7 +53,7 @@ import {
   DEFAULT_FOLD_OPTIONS, layoutFlowsheet, type LayoutEdge, type LayoutNode,
 } from "./flowsheetLayout.js";
 import { measureLayout } from "./layoutMetrics.js";
-import { stubNodeId } from "./stubDocking.js";
+import { stubNodeId, stubPortOf } from "./stubDocking.js";
 import { dashSpec } from "./edgeDashes.js";
 
 /** A kind's dash, from the ONE table (case/edgeDashes.ts): these edges used
@@ -62,7 +62,7 @@ import { dashSpec } from "./edgeDashes.js";
 const DASH = (k: "energy" | "duty" | "recipe"): string => dashSpec(k).dash!;
 import { DUTY_TIER_COLOUR, preRunDutyTier, type DutyTier } from "./dutySign.js";
 import { decanterOf, decanterNodeId } from "./decanterView.js";
-import { COLUMN_TYPES, HEAT_DUTY_TYPES, POWER_DRAW_TYPES, POWER_DRAWING_FEEDER_TYPES, PHASE_SPLIT_TYPES, DYNAMIC_HOLDUP_TYPES } from "./dutyTypes.js";
+import { COLUMN_TYPES, hasSingleHeatDuty, namedDuties, WORK_EXPORT_TYPES, type NamedDuty, POWER_DRAW_TYPES, POWER_DRAWING_FEEDER_TYPES, PHASE_SPLIT_TYPES, DYNAMIC_HOLDUP_TYPES } from "./dutyTypes.js";
 
 import { ink, phaseInk } from "../theme/inks";
 export interface FlowsheetGraph {
@@ -77,6 +77,8 @@ export interface FlowsheetGraph {
    *  (flowsheetLayout.ts) -- so a node placed later beside a saved
    *  arrangement, and the layout metric, measure boxes the same way. */
   sizes: Map<string, { width: number; height: number }>;
+  /** at least one stub asked for no room (StubPlan `light`) */
+  lightStubs?: true;
 }
 
 // Assign a stable PFD number to every stream in a view: feeds first (in unit
@@ -139,6 +141,7 @@ const UNIT_LINE_H = 21;          // one `k = v` parameter line (xs mono + gap)
 const TERMINAL_W = 230;          // a feed/product terminal with its state line
 const TERMINAL_H = 64;
 const STUB_H = 42;               // a docked utility / power stub
+const STUB_WITH_PRICE = 196;     // its width once a run writes its utility and its price
 const DECANTER_H = 62;
 const CONDPART_H = 62;           // a column's condenser part (C589 S3), above the top
 const REBPART_H = 50;            // a column's reboiler part, below the base            // the decanter box docked above a column top
@@ -193,16 +196,26 @@ export function stubSize(port: string): { width: number; height: number } {
   if (port === "condPart") return { width: 150, height: CONDPART_H };
   if (port === "reboilerPart") return { width: 130, height: REBPART_H };
   if (port.startsWith("eout:") || port.startsWith("ein:")) return { width: 150, height: STUB_H };
+  if (port.startsWith("duty-")) return { width: 150, height: STUB_H };
   return { width: port === "power" ? 150 : 96, height: STUB_H };
 }
 
 /** A utility stub docked to a unit, and on which side of the box it sits. */
 export interface StubPlan {
   port: "reboiler" | "condenser" | "Q" | "jacket" | "power" | "decanter" | "condPart" | "reboilerPart"
-    | `eout:${string}` | `ein:${string}`;
+    | `eout:${string}` | `ein:${string}` | `duty-${string}`;
   side: "above" | "below";
   width: number;
+  /** a stub that asks the layout for no room of its own unless the drawing has
+   *  none for it (`flowsheetToGraph`), so the boxes stay where they were */
+  light?: true;
+  /** docked to the LEFT of the side's other stubs, which keep their places
+   *  (the products leave on the right) */
+  beside?: true;
 }
+
+/** The stub port of a named duty (dutyTypes.ts `namedDuties`). */
+export const namedDutyPort = (d: NamedDuty): `duty-${string}` => `duty-${d.port}`;
 
 /** Heating or cooling, for a dynamicCSTR's jacket (pre-run sign). */
 function jacketHeating(
@@ -233,9 +246,13 @@ export interface UnpairedEnergyPort {
   kind: "work" | "heat";
   /** the unit kpi the stub reads (without `_kW`), from the declared expression */
   quantity?: string;
+  /** the dictionary declares no such port: what the unit is implies it */
+  implied?: true;
 }
 
-export function unpairedEnergyPorts(units: UnitSpec[]): Map<string, UnpairedEnergyPort[]> {
+export function unpairedEnergyPorts(
+  units: UnitSpec[], workCoupled: ReadonlySet<string> = new Set(),
+): Map<string, UnpairedEnergyPort[]> {
   const names = new Set(units.map((u) => u.name));
   const consumed = new Set<string>();
   for (const cu of units)
@@ -255,6 +272,11 @@ export function unpairedEnergyPorts(units: UnitSpec[]): Map<string, UnpairedEner
       if (d > 0 && names.has(ein.from.slice(0, d))) continue;
       list.push({ dir: "in", name: ein.target, kind: ein.kind });
     }
+    //  A unit that makes shaft work and declares no port for it (C716): the
+    //  work still leaves it, so it is drawn like a declared one.
+    if (WORK_EXPORT_TYPES.has(u.type) && !workCoupled.has(u.name)
+        && !(u.energyOutputs ?? []).some((eo) => (eo.kind ?? "work") === "work"))
+      list.push({ dir: "out", name: "shaft", kind: "work", quantity: "W_shaft", implied: true });
     if (list.length > 0) out.set(u.name, list);
   }
   return out;
@@ -264,8 +286,10 @@ export function unpairedEnergyPorts(units: UnitSpec[]): Map<string, UnpairedEner
  *  stub nodes it builds, gathered once so the layout can keep their room free. */
 function stubPlanFor(
   u: UnitSpec, flowsheet: JsonDict, rawFiles: { [relPath: string]: string } | undefined,
-  heatLinked: Set<string>, workCoupled: Set<string>, dutyTier: DutyTier,
-  unpaired?: UnpairedEnergyPort[],
+  heatLinked: Set<string>, workCoupled: Set<string>,
+  /** the pre-run sign of the unit's one generic duty; undefined: it has none */
+  dutyTier: DutyTier | undefined,
+  op: JsonDict, unpaired?: UnpairedEnergyPort[],
 ): StubPlan[] {
   const plan: StubPlan[] = [];
   if (COLUMN_TYPES.has(u.type)) {
@@ -282,8 +306,11 @@ function stubPlanFor(
       plan.push({ port: "reboilerPart", side: "below", width: stubSize("reboilerPart").width });
     }
   }
-  if (HEAT_DUTY_TYPES.has(u.type))
-    plan.push({ port: "Q", side: dutyQSide(dutyTier), width: stubSize("Q").width });
+  //  A heat and a power stub on one side: each needs the width its run fills.
+  const both = dutyTier !== undefined && POWER_DRAW_TYPES.has(u.type);
+  if (dutyTier !== undefined)
+    plan.push({ port: "Q", side: dutyQSide(dutyTier), width: both ? STUB_WITH_PRICE : stubSize("Q").width,
+                ...(LIGHT_STUB_TYPES.has(u.type) ? { light: true as const } : {}) });
   if (DYNAMIC_HOLDUP_TYPES.has(u.type)) {
     const ua = scalarToSI((u.operation as { [k: string]: JsonValue } | undefined)?.["UA"]);
     if (Number.isFinite(ua) && ua > 0)
@@ -292,10 +319,16 @@ function stubPlanFor(
   }
   const isDraw = POWER_DRAW_TYPES.has(u.type);
   if (u.type === "electricLoad" || (isDraw && !workCoupled.has(u.name)))
-    plan.push({ port: "power", side: "below", width: stubSize("power").width });
+    plan.push({ port: "power", side: "below", width: both ? STUB_WITH_PRICE : stubSize("power").width,
+                ...(LIGHT_STUB_TYPES.has(u.type) ? { light: true as const } : {}) });
   for (const ep of unpaired ?? [])
     plan.push({ port: `${ep.dir === "out" ? "eout" : "ein"}:${ep.name}`, side: "below",
-                width: stubSize("eout:").width });
+                width: stubSize("eout:").width, ...(ep.implied ? { light: true as const } : {}) });
+  for (const d of namedDuties(u.type, op)) {
+    const port = namedDutyPort(d);
+    plan.push({ port, side: d.tier === "cooling" ? "above" : "below",
+                width: stubSize(port).width, beside: true, light: true });
+  }
   return plan;
 }
 
@@ -307,9 +340,14 @@ export function dutyQSide(tier: DutyTier): "above" | "below" {
   return tier === "cooling" ? "above" : "below";
 }
 
+/** The unit types whose stubs joined the drawing in C716, when the shipped
+ *  drawings were already arranged: their stubs are `light` (StubPlan). */
+const LIGHT_STUB_TYPES = new Set(["mixer", "agitatedVessel", "packedAbsorber",
+  "spiralWoundModule", "membraneSW", "mill"]);
+
 /** The room a unit's stubs need on one side of its box. */
-function stubClearance(plan: StubPlan[], side: "above" | "below"): number {
-  const hs = plan.filter((s) => s.side === side).map((s) => stubSize(s.port).height);
+function stubClearance(plan: StubPlan[], side: "above" | "below", reserveLight: boolean): number {
+  const hs = plan.filter((s) => s.side === side && !(s.light && !reserveLight)).map((s) => stubSize(s.port).height);
   return hs.length > 0 ? STUB_GAP + Math.max(...hs) : 0;
 }
 
@@ -325,19 +363,33 @@ export function flowsheetToGraph(
   //  the next-ranked fold is tried (up to FOLD_TRIES), else no fold.  A
   //  return wire has more corners than the wire it replaces: that is the
   //  price of a fold, and the only one it may charge.
-  const first = buildGraph(flowsheet, rawFiles, 0);
+  const build = (rank: number | null) => buildRoomy(flowsheet, rawFiles, rank);
+  const first = build(0);
   if (!isFolded(first)) return first;
-  const flat = buildGraph(flowsheet, rawFiles, null);
+  const flat = build(null);
   const b = measureLayout(flat);
   let g: FlowsheetGraph = first;
   for (let rank = 0; rank < FOLD_TRIES; rank++) {
-    if (rank > 0) g = buildGraph(flowsheet, rawFiles, rank);
+    if (rank > 0) g = build(rank);
     if (!isFolded(g)) break;
     const a = measureLayout(g);
     if (a.overlaps <= b.overlaps && a.throughNodes <= b.throughNodes && a.crossings <= b.crossings)
       return g;
   }
   return flat;
+}
+
+/** The drawing with the boxes where they are without the `light` stubs, unless
+ *  one of those stubs then lands on something: only then does the layout make
+ *  room for them (C716). */
+function buildRoomy(
+  flowsheet: JsonDict, rawFiles: { [relPath: string]: string } | undefined, rank: number | null,
+): FlowsheetGraph {
+  const tight = buildGraph(flowsheet, rawFiles, rank, false);
+  if (!tight.lightStubs) return tight;
+  const roomy = buildGraph(flowsheet, rawFiles, rank, true);
+  const hits = (g: FlowsheetGraph) => { const m = measureLayout(g); return m.overlaps + m.throughNodes; };
+  return hits(tight) <= hits(roomy) ? tight : roomy;
 }
 
 const FOLD_TRIES = 3;
@@ -348,6 +400,7 @@ function buildGraph(
   flowsheet: JsonDict,
   rawFiles: { [relPath: string]: string } | undefined,
   foldRank: number | null,
+  reserveLight: boolean,
 ): FlowsheetGraph {
   const view = readFlowsheet(flowsheet, rawFiles);
 
@@ -425,14 +478,26 @@ function buildGraph(
   const dutyCtx = { producers, unitsByName,
                     streams: view.streams,
                     operationOf: (u: UnitSpec) => memberOperation(u, rawFiles) };
+  const opFor = dutyCtx.operationOf;
+  // A unit at either end of a heat WIRE: its duty is on that wire (C716).
+  const heatWired = new Set<string>();
+  for (const cu of view.units)
+    for (const ein of cu.energyInputs ?? []) {
+      const src = typeof ein.from === "string" ? ein.from.split(".")[0]! : "";
+      if (ein.kind !== "heat" || !unitsByName.has(src)) continue;
+      heatWired.add(cu.name);
+      heatWired.add(src);
+    }
   const dutyTierOf = new Map<string, DutyTier>();
   for (const u of view.units)
-    if (HEAT_DUTY_TYPES.has(u.type)) dutyTierOf.set(u.name, preRunDutyTier(u, dutyCtx));
-  const unpairedOf = unpairedEnergyPorts(view.units);
+    if (hasSingleHeatDuty(u.type, opFor(u)) && !(LIGHT_STUB_TYPES.has(u.type) && heatWired.has(u.name)))
+      dutyTierOf.set(u.name, preRunDutyTier(u, dutyCtx));
+  const unpairedOf = unpairedEnergyPorts(view.units, workCoupled);
   const stubsOf = new Map<string, StubPlan[]>();
   for (const u of view.units)
     stubsOf.set(u.name, stubPlanFor(u, flowsheet, rawFiles, heatLinked, workCoupled,
-                                    dutyTierOf.get(u.name) ?? "unknown", unpairedOf.get(u.name)));
+                                    dutyTierOf.get(u.name), opFor(u),
+                                    unpairedOf.get(u.name)));
 
   const lNodes: LayoutNode[] = [];
   for (const f of feeds)
@@ -451,8 +516,8 @@ function buildGraph(
         id: s,
         frac: portFracOf(PHASE_SPLIT_TYPES.has(u.type) ? u.outputs.length - 1 - j : j, u.outputs.length),
       })),
-      above: stubClearance(plan, "above"),
-      below: stubClearance(plan, "below"),
+      above: stubClearance(plan, "above", reserveLight),
+      below: stubClearance(plan, "below", reserveLight),
     });
   }
   // Product terminals in a stable order: by producing unit, then its output
@@ -535,12 +600,28 @@ function buildGraph(
   const stubPosition = (u: UnitSpec, plan: StubPlan): { x: number; y: number } => {
     const p = posOf(`unit:${u.name}`);
     const size = unitCardSize(u, composite);
-    const list = (stubsOf.get(u.name) ?? []).filter((s) => s.side === plan.side);
+    const all = (stubsOf.get(u.name) ?? []).filter((s) => s.side === plan.side);
+    //  A `beside` stub never moves the ones that were there: they are centred
+    //  as if it did not exist, and it precedes the first of them on the left.
+    const others = all.filter((s) => !s.beside);
+    if (plan.beside && others.length > 0) {
+      const left = Math.min(...others.map((o) => stubPosition(u, o).x));
+      const mine = all.filter((s) => s.beside);
+      const shift = mine.slice(0, mine.indexOf(plan) + 1).reduce((a, q) => a + q.width + 16, 0);
+      //  Beside a decanter column's parts the row is full, and the neighbour's
+      //  own stub ends there: one row further out, under the unit's left edge,
+      //  where the wire can pass beside them.
+      if (left > p.x && others.some((o) => o.port === "condPart" || o.port === "reboilerPart"))
+        return { x: Math.round(p.x - 14 + plan.width / 2 + 16 - shift),
+                 y: stubPosition(u, others[0]!).y + (plan.side === "below" ? 1 : -1) * (REBPART_H + 8) };
+      return { x: left - shift, y: stubPosition(u, others[0]!).y };
+    }
+    const list = plan.beside ? all : others;
     const k = list.indexOf(plan);
     const n = list.length;
     //  A side that carries a column PART (condenser / decanter / reboiler) is packed by the
     //  widths of its items, so the utility stub and the part beside it never overlap.
-    const packed = list.some((q) => q.port === "condPart" || q.port === "reboilerPart");
+    const packed = list.some((q) => q.port === "condPart" || q.port === "reboilerPart" || q.width === STUB_WITH_PRICE);
     let x = p.x + size.width / 2 - plan.width / 2 + (k - (n - 1) / 2) * (plan.width + 16);
     if (packed) {
       const total = list.reduce((a, q) => a + q.width, 0) + 24 * (n - 1);
@@ -598,12 +679,17 @@ function buildGraph(
     const linkedPorts = ["reboiler", "condenser"].filter((p) => heatLinked.has(`${u.name}:${p}`));
     // Does this unit get a ⚡ power stub? (a grid-drawing pump/compressor or a
     // generator) -> it needs a docking handle for the stub edge.
+    const energyPorts = unpairedOf.get(u.name) ?? [];
     const powerStub = u.type === "electricLoad"
       || (POWER_DRAW_TYPES.has(u.type) && !workCoupled.has(u.name));
     nodes.push({
       id: `unit:${u.name}`,
       type: "unitNode",
       data: { unit: u, heatLinkedPorts: linkedPorts, powerStub,
+              energyOut: energyPorts.some((e) => e.dir === "out"),
+              namedDuties: namedDuties(u.type, opFor(u)).map((d, i) => ({
+                port: namedDutyPort(d), tier: d.tier,
+                left: decanterOf(u) ? 1 : Math.max(8, 26 - 9 * i) })),
               ...(dutyTierOf.has(u.name)
                 ? { dutyQTier: dutyTierOf.get(u.name), dutyQSide: dutyQSide(dutyTierOf.get(u.name)!) }
                 : {}),
@@ -685,7 +771,7 @@ function buildGraph(
   // utility + €/h fill post-run from the result (FlowCanvas reads kpi "Q_kW"
   // and the utilityAllocation row with empty port).
   for (const u of view.units) {
-    if (!HEAT_DUTY_TYPES.has(u.type)) continue;
+    if (!dutyTierOf.has(u.name)) continue;
     // The pre-run sign: what the declaration says, or "unknown" -- never
     // "heating" by default (case/dutySign.ts).  Post-run the sign of the
     // resolved Q is authoritative (FlowCanvas/StreamTerminal).
@@ -703,6 +789,21 @@ function buildGraph(
       position: stubAt(u, "Q"),
     });
   }
+
+  // The NAMED duties beside the generic one (C716): each its own utility stub,
+  // valued from its own KPI (FlowCanvas reads `dutyKpi`).
+  for (const u of view.units)
+    for (const d of namedDuties(u.type, opFor(u))) {
+      const port = namedDutyPort(d);
+      nodes.push({
+        id: stubNodeId(u.name, port),
+        type: "streamTerminal",
+        data: { name: d.port, role: "utility", dutyPort: d.port, dutyKpi: d.kpi, ownerUnit: u.name,
+                tier: d.tier, dockSide: d.tier === "cooling" ? "above" : "below",
+                utilityName: d.utility },
+        position: stubAt(u, port),
+      });
+    }
 
   // Jacket stub: a dynamicCSTR's heat-transfer jacket (operation.UA + T_jacket)
   // is its energy boundary -- heat is a STREAM, never a Q= on the node.  Dock a
@@ -725,6 +826,11 @@ function buildGraph(
     });
   }
 
+  const generatorOf = (u: UnitSpec): boolean => u.type === "electricLoad"
+    && !(u.energyInputs ?? []).some((ei) => {
+      const src = view.units.find((x) => x.name === ei.from.split(".")[0]);
+      return src !== undefined && POWER_DRAWING_FEEDER_TYPES.has(src.type);
+    });
   // ⚡ Power stub: a pump / compressor MOTOR draws grid electricity (its W comes
   // from the grid when not wired), an electricLoad GENERATOR feeds it back.
   // The symmetric twin of the heat duty stub; value + €/h fill post-run from
@@ -735,12 +841,8 @@ function buildGraph(
     //  (a turbine) and a RECTIFIER when ANY feeder DRAWS power (the engine's
     //  rule, a feeder publishing `drawsPower`: dutyTypes.ts).  Pre-run guess
     //  only: after a run the stub reads the run's own utilityAllocation row.
-    const drawnBy = (u.energyInputs ?? []).some((ei) => {
-      const src = view.units.find((x) => x.name === ei.from.split(".")[0]);
-      return src !== undefined && POWER_DRAWING_FEEDER_TYPES.has(src.type);
-    });
     const isLoad = u.type === "electricLoad";
-    const isGen  = isLoad && !drawnBy;
+    const isGen  = generatorOf(u);
     if (!isDraw && !isLoad) continue;
     if (isDraw && workCoupled.has(u.name)) continue;   // mechanically driven -> no grid stub
     nodes.push({
@@ -1011,7 +1113,7 @@ function buildGraph(
   // units, docked on the unit's `Q` anchor; its colour follows the pre-run
   // sign (neutral while the sign is unknown).
   for (const u of view.units) {
-    if (!HEAT_DUTY_TYPES.has(u.type)) continue;
+    if (!dutyTierOf.has(u.name)) continue;
     const tier = dutyTierOf.get(u.name) ?? "unknown";
     edges.push({
       id: `e:duty:${u.name}:Q`,
@@ -1028,6 +1130,22 @@ function buildGraph(
       data: { kind: "duty", tier },
     });
   }
+
+  // The named duties' wires (C716), each on its own anchor.
+  for (const u of view.units)
+    for (const d of namedDuties(u.type, opFor(u))) {
+      const port = namedDutyPort(d);
+      edges.push({
+        id: `e:duty:${u.name}:${port}`,
+        source: stubNodeId(u.name, port),
+        target: `unit:${u.name}`,
+        targetHandle: port,
+        type: "smoothstep",
+        animated: false,
+        style: { stroke: DUTY_TIER_COLOUR[d.tier], strokeWidth: 1.6, strokeDasharray: DASH("duty") },
+        data: { kind: "duty", tier: d.tier },
+      });
+    }
 
   // Jacket-stub edges: the same dashed UTILITY edge for a dynamicCSTR's jacket.
   // No dedicated target handle (the dynamic unit has stream handles only), so
@@ -1068,7 +1186,7 @@ function buildGraph(
       type: "smoothstep",
       animated: false,
       style: { stroke: "#9775fa", strokeWidth: 1.6, strokeDasharray: DASH("duty") },
-      data: { kind: "duty", tier: "power" },
+      data: { kind: "duty", tier: "power", generates: generatorOf(u) },
     });
   }
 
@@ -1103,11 +1221,12 @@ function buildGraph(
       const port = n.type === "decanterNode" ? "decanter"
         : n.type === "columnPartNode"
           ? ((n.data as { part?: string }).part === "reboiler" ? "reboilerPart" : "condPart")
-          : (n.data as { dutyPort?: string }).dutyPort;
+          : stubPortOf(n.id);
       sizes.set(n.id, port !== undefined ? stubSize(port) : terminalSize(n.id));
     }
 
-  return { nodes, edges, view, streamNumbers, sizes };
+  const lightStubs = [...stubsOf.values()].some((l) => l.some((s) => s.light));
+  return { nodes, edges, view, streamNumbers, sizes, ...(lightStubs ? { lightStubs: true as const } : {}) };
 }
 
 // A COMPOSITE node (a sector): `children` + `connections` instead of a

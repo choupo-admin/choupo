@@ -6343,6 +6343,7 @@
    "src/outerDriver/OptimizationDriver.H",
    "src/outerDriver/OuterDriver.H",
    "src/outerDriver/ResponseExtractor.H",
+   "src/outerDriver/WeightedResponse.H",
    "src/postProcessing/PostProcessor.H",
    "src/reporting/BalanceAlarm.H",
    "src/result/ClosureVariable.H",
@@ -6405,6 +6406,7 @@
    "src/outerDriver/OptimizationDriver.H",
    "src/outerDriver/OuterDriver.H",
    "src/outerDriver/ResponseExtractor.H",
+   "src/outerDriver/WeightedResponse.H",
    "src/result/ClosureVariable.H",
    "src/result/ColumnParts.H",
    "src/result/HeadlinePointer.H",
@@ -6467,6 +6469,7 @@
    "src/outerDriver/OptimizationDriver.H",
    "src/outerDriver/OuterDriver.H",
    "src/outerDriver/ResponseExtractor.H",
+   "src/outerDriver/WeightedResponse.H",
    "src/postProcessing/PostProcessor.H",
    "src/result/ClosureVariable.H",
    "src/result/ColumnParts.H",
@@ -6531,6 +6534,7 @@
    "src/outerDriver/ParetoSweepDriver.H",
    "src/outerDriver/ResponseExtractor.H",
    "src/outerDriver/SweepDriver.H",
+   "src/outerDriver/WeightedResponse.H",
    "src/result/ClosureVariable.H",
    "src/result/ColumnParts.H",
    "src/result/HeadlinePointer.H",
@@ -6583,6 +6587,7 @@
    "src/outerDriver/OuterDriver.H",
    "src/outerDriver/ParetoSweepDriver.H",
    "src/outerDriver/ResponseExtractor.H",
+   "src/outerDriver/WeightedResponse.H",
    "src/result/ClosureVariable.H",
    "src/result/ColumnParts.H",
    "src/result/HeadlinePointer.H",
@@ -6685,6 +6690,7 @@
    "src/outerDriver/ResponseExtractor.H",
    "src/outerDriver/SweepDriver.H",
    "src/outerDriver/SweepPublication.H",
+   "src/outerDriver/WeightedResponse.H",
    "src/postProcessing/PostProcessor.H",
    "src/postProcessing/views/Views.H",
    "src/result/ClosureVariable.H",
@@ -30657,6 +30663,14 @@
   ],
   "src/outerDriver/SweepPublication.H": [
    "src/outerDriver/GridSweepDriver.cpp",
+   "src/outerDriver/SweepDriver.cpp"
+  ],
+  "src/outerDriver/WeightedResponse.H": [
+   "src/outerDriver/OptimizationDriver.cpp",
+   "src/outerDriver/OptimizationDriverColumn.cpp",
+   "src/outerDriver/OptimizationDriverIP.cpp",
+   "src/outerDriver/OuterDriver.cpp",
+   "src/outerDriver/ParetoSweepDriver.cpp",
    "src/outerDriver/SweepDriver.cpp"
   ],
   "src/postProcessing/BatchPlanPass.H": [

@@ -47,7 +47,7 @@ License
   here.
 \*---------------------------------------------------------------------------*/
 
-import { Fragment, useMemo, useState, type ReactNode } from "react";
+import { Fragment, useMemo, useState, type ReactElement, type ReactNode } from "react";
 import { SortTh, useSortable } from "./SortableTable.js";
 import { Badge, Box, Button, Group, ScrollArea, Stack, Table, Text } from "@mantine/core";
 import { IconDownload } from "@tabler/icons-react";
@@ -130,7 +130,7 @@ function CurationTable({ curation, model }: { curation: CurationRow[]; model: Wo
   );
 }
 
-export function PropsReports({ model, ledger, readiness, validation }: {
+export function PropsReports({ model, ledger, readiness, validation, comparison = null }: {
   model: WorkflowModel;
   /** the decision ledger (ui/DecisionLedger.tsx), null before a run */
   ledger: ReactNode;
@@ -138,6 +138,8 @@ export function PropsReports({ model, ledger, readiness, validation }: {
   readiness: ReactNode;
   /** the comparison with measured data (the AAD table), null when none */
   validation: ReactNode;
+  /** predicted against measured, point by point (C718), null when none */
+  comparison?: ReactElement | null;
 }) {
   const { result, rows, outline, propsDict, caseKey } = model;
   const ran = result?.status === "done";
@@ -211,8 +213,8 @@ export function PropsReports({ model, ledger, readiness, validation }: {
         </Section>
 
         <Section id="comparison" title="3 · Comparison with measured data"
-          hint="The engine's AAD of each model curve against the measured points -- a COMPARISON, not a validation.">
-          {!ran ? notRun : validation ?? <Text size="sm" c="dimmed">The run published no AAD against a measured dataset. A figure that draws measured points beside a model (under Studies) is not scored here.</Text>}
+          hint="What the run computed beside what was measured or published, point by point where the run publishes the points, then the engine's own AAD of each model curve -- a COMPARISON, not a validation.">
+          {!ran ? notRun : comparison || validation ? <Stack gap="lg">{comparison}{validation}</Stack> : <Text size="sm" c="dimmed">The run published no value beside a measured or published one. A figure that draws measured points beside a model (under Studies) is not scored here.</Text>}
         </Section>
 
         <Section id="decisions" title="4 · The decisions the run took"

@@ -104,7 +104,9 @@ function polyline(
     const sx = sb.x + sb.w / 2;
     const above = sb.y + sb.h / 2 < tb.y + tb.h / 2;
     const sy = above ? sb.y + sb.h : sb.y;
-    const tx = tb.x + tb.w / 2;
+    //  a NAMED duty docks on its own anchor, left of centre (UnitNode, C716)
+    const named = (tn.data as { namedDuties?: { port: string; left: number }[] } | undefined)?.namedDuties;
+    const tx = tb.x + tb.w * ((named?.find((d) => d.port === e.targetHandle)?.left ?? 50) / 100);
     const ty = above ? tb.y : tb.y + tb.h;
     const my = (sy + ty) / 2;
     return [{ x: sx, y: sy }, { x: sx, y: my }, { x: tx, y: my }, { x: tx, y: ty }];

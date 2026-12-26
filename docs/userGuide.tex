@@ -3823,6 +3823,25 @@ displays the engine's table; it computes and rewords nothing.  The section is
 absent from a result that has no such block.  What the three classes mean is
 in the Theory Guide, \emph{Where a unit takes its liquid properties from}.
 
+\paragraph{Predicted against measured.}\label{sec:reports-comparison}
+When a run, or its case, sets a computed value beside a measured or a published
+one, the Reports have a \emph{Comparison with measured data} section.  A case
+with nothing to compare does not have it.  The first drawing puts the predicted
+value against the measured one, with the line $y=x$ and bands at
+$\pm 5$~\% and $\pm 25$~\%, on logarithmic scales when the values span more
+than a decade and a half.  The second gives the deviation of each point against
+the variable that explains it, or against the measured value when the run
+publishes none.  A table of bars gives the mean absolute deviation of each
+model and data set.  Color is the model, the shape of the marker is the source,
+and an open marker is a point held out of the fit.  A temperature deviates in
+kelvin and has no bands.  The points are rows the run published (the points of
+a fit, a table with a measured and a model column) and the independent
+published values a case is held to, its \code{anchor} rows; the app takes the
+ratio of two such numbers and the mean of the ratios, and where the engine
+publishes the mean it shows the engine's.  The last column says which.  This is
+a comparison and not a validation: a fit lies close to the points it was fitted
+to.  \emph{All points (.csv)} downloads the rows.
+
 \paragraph{The PFD as a printable sheet.}\label{sec:pfd-sheet}
 Exporting the flowsheet has two forms.  The canvas \emph{Colours} menu,
 \emph{Export figure}, saves the coloured drawing as SVG or PNG.  The
@@ -5562,6 +5581,25 @@ table, thermo foundation) open on demand as workspaces.
 Stream colour encodes phase and comes straight from the solver ($vf$
 plus solid mass fraction); it never changes on hover or selection ---
 selection is signalled by a halo, not a recolour.
+
+\paragraph{Heat and work that leave or enter the flowsheet.}\label{sec:gui-energy-stubs}
+A heat or a work that joins two units is a wire between them.  One with no
+partner in the flowsheet is a short dashed stub docked to its unit: the shaft
+work of a turbine that drives nothing drawn, the electricity of a pump, a
+compressor or a mill, the heating of a boiler, the cooling of a condenser, the
+regeneration of a twin-bed adsorber.  The stub says its kind, and its arrow the
+direction: heating and electricity enter the unit, cooling and the work of a
+turbine leave it.  Before a run it carries no number; after one it shows the
+value the run published.  An \emph{electricity} stub shows what the motor draws
+from the grid, the number of the utility report; the card of a pump or a
+compressor shows the shaft work, which is smaller by the efficiency of the
+motor.
+The \emph{energy} chip shows or hides the wires and the stubs of ports that
+carry shaft work or heat between units, the \emph{utility} chip the heating,
+the cooling and the electricity that the site supplies.  The heat that passes
+between the two streams of an exchanger is a stub marked \emph{carried}: nothing
+outside supplies it.  An evaporator, a cooling tower and an exchanger of many
+streams have no such stub.
 
 \paragraph{The sequence of the calculation.}  While a steady run is going,
 the unit the solver is computing pulses with an outline and the label
