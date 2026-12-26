@@ -1107,6 +1107,8 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
     //  THE REACTIVE FILM, per cell (C715 E1b): the film's numbers, the bookkeeping W = -A J0 and
     //  the APPARENT element closure of every cell's flows (design 7.3.6).
     scalar rConsistency = 0.0, rCellClosure = 0.0;
+    std::vector<int> filmCells;                              // the cells whose film is published
+    scalar filmFluxGap = 0.0, filmReactedMin = 0.0;
     std::string rCellClosureElement;
     if (reactive)
     {
@@ -1168,6 +1170,68 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
         prof.columns["closureSpeciation_cell"] = cS;
         prof.columns["closureSpeciationH_cell"] = cHs;
         prof.columns["closureApparent_cell"] = cA;
+
+        //  THE FILM ITSELF (C677 S0b): the film solve that gave cell k its J0, node by node, for the
+        //  cell at the top, the middle and the bottom of the bed, as the side table filmProfile.csv.
+        //  Its first row (s = 0) is the interface and its last (s = delta) the bulk, so p*_s(0) = yI P
+        //  and p*_s(delta), pH, I are the numbers of that cell's row in profile.csv.
+        const std::string held = rfi->dissolvedSpecies();
+        UnitSideTable ft;
+        ft.name = "filmProfile";
+        ft.xAxis = "s_over_delta";
+        filmCells = { 0, M / 2, M - 1 };
+        for (int k : filmCells)
+        {
+            const auto& c = rcell[k];
+            const auto& f = c.film;
+            for (std::size_t p = 0; p < f.nodes.size(); ++p)
+            {
+                const auto& nd = f.nodes[p];
+                ft.columns["s_over_delta"].push_back(f.s[p] / f.delta);
+                ft.columns["s_m"].push_back(f.s[p]);
+                ft.columns["z_m"].push_back(zc[k]);
+                ft.columns["pH"].push_back(nd.pH);
+                ft.columns["I_mol_kg"].push_back(nd.I);
+                ft.columns["potential_F_RT"].push_back(f.x[p].back());
+                ft.columns["rate_" + held + "_mol_m3_s"].push_back(f.rate[p][0]);
+                scalar aHeld = 0.0;
+                for (const auto& sp : f.species)
+                {
+                    scalar mi = 0.0;
+                    for (const auto& r : nd.rows)
+                        if (r.name == sp) { mi = r.molality; if (sp == held) aHeld = r.activity; }
+                    ft.columns["c_" + sp + "_mol_m3"].push_back(mi * c.kgwPerM3);
+                }
+                ft.columns["pStar_" + nm + "_Pa"].push_back(c.pStarPerActivity * aHeld);
+            }
+        }
+        prof.sideTables.push_back(std::move(ft));
+
+        //  Every cell's film, checked on what the table shows: Fick's law on the profile of the
+        //  dissolved (uncharged) gas, -D dc/ds between two nodes, against J0 less what the rate
+        //  column consumed above that face.  And the part of J0 that reacts before the bulk.
+        std::vector<scalar> reacted(M, 0.0);
+        filmReactedMin = 1.0e300;
+        for (int k = 0; k < M; ++k)
+        {
+            const auto& c = rcell[k];
+            const auto& f = c.film;
+            const scalar D = c.D.at(held);
+            std::vector<scalar> ch(f.nodes.size(), 0.0);
+            for (std::size_t p = 0; p < f.nodes.size(); ++p)
+                for (const auto& r : f.nodes[p].rows) if (r.name == held) ch[p] = r.molality * c.kgwPerM3;
+            scalar left = f.J0;
+            for (std::size_t p = 0; p + 1 < f.nodes.size(); ++p)
+            {
+                const scalar V = 0.5 * (f.s[p + 1] - (p > 0 ? f.s[p - 1] : f.s[0]));   // the node's own slab
+                left -= V * f.rate[p][0];
+                const scalar fick = D * (ch[p] - ch[p + 1]) / (f.s[p + 1] - f.s[p]);
+                if (f.J0 != 0.0) filmFluxGap = std::max(filmFluxGap, std::fabs(fick - left) / std::fabs(f.J0));
+            }
+            if (f.J0 != 0.0) reacted[k] = f.consumed[0] / f.J0;
+            filmReactedMin = std::min(filmReactedMin, reacted[k]);
+        }
+        prof.columns["filmReactedShare_" + nm] = reacted;
     }
     if (spec && !reactive)
     {
@@ -1293,6 +1357,12 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
         kpis_["elementClosure_apparent_cellMax"] = rCellClosure;
         kpis_["W_vs_AJ0_max"] = rConsistency;
         kpis_["secantFloorCells"] = rClamped;
+        kpis_["filmReactedShare_min"] = filmReactedMin;
+        kpis_["filmProfile_fluxGap_max"] = filmFluxGap;
+        constexpr scalar kFilmFluxTol = 1.0e-6;              // of J0; the film's Newton leaves about 1e-10
+        if (filmFluxGap > kFilmFluxTol)
+            throw std::runtime_error(who + "the film's own profile does not carry its flux: max |-D dc/ds - (J0 - reacted above)|"
+                " / J0 = " + std::to_string(filmFluxGap) + " (tolerance 1e-6).");
         constexpr scalar kElementTol = 1.0e-8;
         if (cS > kElementTol || cH > kElementTol || rCellClosure > 1.0e-12)
             throw std::runtime_error(who + "the element closure of a cell fails: speciation " + cSel + " "
@@ -1668,6 +1738,18 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
                                   t += "  b of " + i + " = " + std::to_string(kin.b.at(i)) + " m3/kmol is STATED BY THE CASE (the record has none): a hypothesis.\n";
                               return t; }()
                       << kin.checkReport();
+            }
+            {
+                const auto& c0 = rcell[filmCells[1]];
+                std::cout << "  Film profile: filmProfile.csv, beside profile.csv (report `profiles`), gives the " << c0.film.nodes.size()
+                          << " film nodes of cells " << filmCells[0] + 1 << ", " << filmCells[1] + 1 << " and " << filmCells[2] + 1
+                          << " (top, middle, bottom);\n  s = 0 the interface, s = delta the bulk.  Middle cell: delta " << std::scientific
+                          << std::setprecision(4) << c0.film.delta << " m; D [m2/s]:";
+                for (const auto& [sp, D] : c0.D) std::cout << " " << sp << " " << D;
+                std::cout << ".\n  At least " << std::fixed << std::setprecision(3) << 100.0 * kpis_["filmReactedShare_min"] << " % of the "
+                          << nm << " crossing the interface reacts inside the film.  -D dc/ds of the published " << rfi->dissolvedSpecies()
+                          << " profile carries J0 less\n  what reacted above it to " << std::scientific << std::setprecision(1)
+                          << kpis_["filmProfile_fluxGap_max"] << " of J0 (every face, every cell).\n";
             }
             std::cout
                       << "  Enhancement E per cell " << std::fixed << std::setprecision(3) << kpis_["E_min"] << " to " << kpis_["E_max"]

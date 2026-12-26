@@ -52660,6 +52660,43 @@ $10^{-12}$; the unit refuses by name above either.  Isothermal; one volatile; no
 11.59--12.24 (pseudo-first order: $E\approx Ha$); $Da_b\ge1.19\times10^{4}$; bulk pH 13.48--13.53; closures: speciation
 $6.0\times10^{-15}$, H $1.9\times10^{-12}$, apparent flows $1.7\times10^{-16}$; 360 film solves; 4.2~s the run.
 Refusal case \code{packedAbsorber95\_refusal\_reactive\_film\_slow\_regime} (1e-4 mol/kg NaOH: $Ha=0.155$, $Da_b=2.11$).
+
+\paragraph{The concentrations inside the film.}\label{sec:reactiveFilmProfile}
+The report \code{profiles} writes, beside \file{profile.csv}, the film itself: \file{filmProfile.csv}, for the cells at the
+top, the middle and the bottom of the bed (column \code{z\_m}), one row per film node.  Columns: the depth $s$ and $s/\delta$, the
+concentration $c_i$ of every species, the local rate $r$ of the kinetic step, the pH, the ionic strength, the dimensionless potential
+$\varphi=F\psi/RT$, and $p^*$, the CO$_2$ pressure in equilibrium with the liquid at that depth.  It is the film solve that gave the
+cell its $J_0$, not a second one.  Its first row, $s=0$, is the interface: $p^*(0)=y^I P$; its last, $s=\delta$, is the
+bulk: $p^*$, pH and $I$ are those of the same cell in \file{profile.csv}.  In the middle cell of \code{packedAbsorber05}
+($\delta = 7.68$~\textmu m, $Ha = 11.9$):
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$s/\delta$ & CO$_2$(aq) & CO$_3^{2-}$ & OH$^-$ & $r$ & $p^*_{\mathrm{CO_2}}$\\
+ & mol/m$^3$ & mol/m$^3$ & mol/m$^3$ & mol/(m$^3$\,s) & Pa\\
+\midrule
+0 & 0.2185 & 20.23 & 451.7 & 1007 & 725\\
+0.043 & 0.1305 & 20.19 & 451.8 & 602 & 433\\
+0.119 & 0.0529 & 19.96 & 452.0 & 244 & 176\\
+0.288 & 0.0071 & 19.22 & 452.9 & 32.7 & 23.5\\
+0.664 & $8.3\times10^{-5}$ & 17.38 & 455.0 & 0.384 & 0.27\\
+1 & $1.1\times10^{-10}$ & 15.71 & 457.0 & 0 & $3.7\times10^{-7}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The dissolved CO$_2$ falls by a factor $e$ about every $\delta/Ha$, and 97\,\% of it is gone at $s/\delta=0.29$; the carbon crosses the
+rest of the film as carbonate.  At least 99.997\,\% of the CO$_2$ that enters reacts before the bulk (\code{filmReactedShare\_min}, the
+integral of $r$ over $J_0$).  Two readings of the table give the flux back.  Fick's law on the uncharged CO$_2$(aq), where the flux through a
+face is $J_0$ less what has reacted above it,
+\begin{equation}
+-D\,\frac{c_{p+1}-c_p}{s_{p+1}-s_p} = J_0-\sum_{q\le p} V_q\,r_q, \label{eq:reactiveFilmFick}
+\end{equation}
+with $V_q$ the slab of node $q$, holds at every face of every cell to $2\times10^{-12}$ of $J_0$
+(\code{filmProfile\_fluxGap\_max}; the unit refuses above $10^{-6}$).  And the carbon of \emph{all} the species,
+$-\sum_i D_i(\mathrm{d}c_i/\mathrm{d}s+z_ic_i\,\mathrm{d}\varphi/\mathrm{d}s)$ over CO$_2$(aq), HCO$_3^-$ and CO$_3^{2-}$, is $J_0$ at every depth, to
+$3\times10^{-5}$ with plain differences: a steady film stores no carbon.  The diffusivities are printed in the run.  Gate
+\code{check\_packed\_section}, arm~11.
+
 \emph{Held to a measured column (slice E2, comparison rows, not anchors).}  Tontiwachwuthikul, Meisen and Lim
 (Chem.\ Eng.\ Sci.\ 47 (1992) 381, Table~1) absorbed CO$_2$ from N$_2$ into NaOH in a 0.1~m column of 12.7~mm ceramic
 Berl saddles, twelve runs (T1--T12), with the liquid temperature and NaOH profiles measured along the bed.  Each run is a

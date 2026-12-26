@@ -73,8 +73,22 @@ test/packed_section.cpp (built with g++ on PackedSection.cpp alone, no engine, n
       transfer unit published under the stage's name: 8.48 units for 7.88 stages on case 01), and a
       liquid share computed with the physical k_L where the bed used the enhanced one.
 
+  (11) THE FILM'S OWN PROFILE (C677 S0b).  filmProfile.csv of packedAbsorber05, read as a student reads
+      it, for the cells at the top, the middle and the bottom of the bed: its first row is the interface
+      (p*_CO2 = yI_CO2 P of that cell in profile.csv, 1e-6) and its last the bulk (p*_CO2, pH, I of the
+      same row, 1e-6); -D dc/ds of CO2aq over the first interval, plus what the rate column consumes in
+      the node's half slab, is the J0 of that row (1e-5); and the TOTAL CARBON flux of every interval, by
+      the plain Nernst-Planck difference on the published c and potential with the D the run prints, is
+      that same J0 (1e-3: the solver's own face flux is exponential, this one is linear).  Carbon does not
+      accumulate in a steady film, so the flux in at the interface is the flux at every depth.  THE DEFECT
+      IT NAMES: a profile printed from another film solve than the one whose flux the bed used (the cell
+      above, the half-mesh bed, the pass before), which looks right in a plot.
+
 NOT CHECKED: the film coefficients, any measurement.
 
+SABOTAGES (arm 11, 2026-12-26, PackedAbsorber.cpp, restored after): the table filled with the film of the
+neighboring cell: FAILS three times, the ends 9.5e-2 off profile.csv, -D dc/ds at the interface and the
+carbon flux 1.4e-2 off J0.
 SABOTAGES (arm 10, 2026-12-26, PackedAbsorber.cpp, each restored after): the bed height over the number of
 transfer units published as the HETP: FAILS on both beds, 0.943 m x 7.878 stages = 7.43 m of an 8 m bed and
 0.377 m x 5.871 = 2.22 m of 4 m; the liquid film's height built with the physical k_x (the enhancement
@@ -279,22 +293,25 @@ def high_flux_arm(failures, notes):
 
 
 def _case_output(name):
-    """(KPIs of the bed, its profile rows, inlet states, stdout) of one shipped absorber case, run in a
-    private copy.  Raises gatekit.GateRefusal when the case does not run."""
+    """(KPIs of the bed, its profile rows, inlet states, stdout, film profile rows) of one shipped absorber
+    case, run in a private copy.  Raises gatekit.GateRefusal when the case does not run."""
     with gatekit.probe_copy(ABS / name) as case:
         rc, out = gatekit.run(gatekit.binary("choupoSolve"), case, inside=True)
         prof = case / "reports/unitOperations/scrubber/profile.csv"
         if rc != 0 or not prof.exists():
             raise gatekit.GateRefusal(f"{name} did not run (exit {rc}): {out[-300:]}")
-        with open(prof) as fh:
-            rows = [{k: float(v) for k, v in r.items()} for r in csv.DictReader(fh)]
+        def table(path):
+            with open(path) as fh:
+                return [{k: float(v) for k, v in r.items()} for r in csv.DictReader(fh)]
+        rows = table(prof)
+        film = table(prof.parent / "filmProfile.csv") if (prof.parent / "filmProfile.csv").exists() else []
     line = next(ln for ln in out.splitlines() if ln.lstrip().startswith('"scrubber": {') and '"height_m"' in ln)
     kpis = json.loads("{" + line.strip().rstrip(",") + "}")["scrubber"]
     feeds = {}
     for s in ("gasIn", "liquidIn"):
         line = next(ln for ln in out.splitlines() if ln.lstrip().startswith(f'"{s}": {{') and '"composition"' in ln)
         feeds[s] = json.loads("{" + line.strip().rstrip(",") + "}")[s]
-    return kpis, rows, feeds, out
+    return kpis, rows, feeds, out, film
 
 
 def _bed_books(kpis, rows, feeds, sol):
@@ -353,7 +370,7 @@ def stages_arm(R, failures, notes):
     said = []
     for case, sol in (("packedAbsorber01_CO2_N2_water_isothermal", "CO2"),
                       ("packedAbsorber02_NH3_air_water_adiabatic", "NH3")):
-        kpis, rows, feeds, _ = _case_output(case)
+        kpis, rows, feeds, _, _ = _case_output(case)
         b = _bed_books(kpis, rows, feeds, sol)
         hetp, A, share = (kpis.get(k) for k in (f"HETP_equivalent_{sol}_m", "absorptionFactor_" + sol,
                                                 "liquidResistanceShare_" + sol))
@@ -371,7 +388,7 @@ def stages_arm(R, failures, notes):
             failures.append(f"(10) {case}: {b['Z'] / hetp:.3f} stages by HETP_equivalent, {b['stepped']:.3f} stepped "
                             f"off between the operating and equilibrium lines ({100 * off:+.1f} %, tol 5 %)")
         said.append(f"{sol} {b['Z'] / hetp:.3f} (stepped {b['stepped']:.3f})")
-    kpis, rows, feeds, out = _case_output("packedAbsorber05_CO2_NaOH_reactive")
+    kpis, rows, feeds, out, film = _case_output("packedAbsorber05_CO2_NaOH_reactive")
     b = _bed_books(kpis, rows, feeds, "CO2")
     given = [k for k in kpis if k.startswith(("absorptionFactor_", "HETP_equivalent_"))]
     share = kpis.get("liquidResistanceShare_CO2", 0.0)
@@ -383,7 +400,55 @@ def stages_arm(R, failures, notes):
                         f"{b['share']:.7g} (the physical k_L in its place lands here)")
     notes.append("bed heights = HETP x stages recounted from the profile, " + ", ".join(said)
                  + f"; reactive bed gives its liquid share {share:.4f} and no HETP")
-    return kpis, rows, out
+    film_profile_arm(kpis, rows, out, film, failures, notes)
+
+
+def film_profile_arm(kpis, rows, out, film, failures, notes):
+    """Arm (11): the published concentration profile of the electrolyte film."""
+    cells = sorted({r["z_m"] for r in film})
+    if len(cells) != 3:
+        failures.append(f"(11) packedAbsorber05: filmProfile.csv carries {len(cells)} bed heights, expected 3")
+        return
+    m = re.search(r"D \[m2/s\]:((?: \S+ \S+)+?)\.\n", out)
+    D = dict(zip(m.group(1).split()[::2], map(float, m.group(1).split()[1::2]))) if m else {}
+    names = [k[2:-7] for k in film[0] if k.startswith("c_") and k.endswith("_mol_m3")]
+    carbon = {n: CHARGE[n] for n in names if "CO" in n}
+    if "CO2aq" not in D or not set(carbon) <= set(D):
+        failures.append(f"(11) the run prints D for {sorted(D)}; the carbon species are {sorted(carbon)}")
+        return
+    worst_end = worst_face = worst_carbon = 0.0
+    for z in cells:
+        row = min(rows, key=lambda r: abs(r["z_m"] - z))
+        f = [r for r in film if r["z_m"] == z]
+        ends = [(f[0]["pStar_CO2_Pa"], row["yI_CO2"] * row["P_Pa"]), (f[-1]["pStar_CO2_Pa"], row["pStar_CO2_Pa"]),
+                (f[-1]["pH"], row["pH_bulk"]), (f[-1]["I_mol_kg"], row["I_bulk_mol_kg"]),
+                (f[0]["s_over_delta"] + 1.0, 1.0), (f[-1]["s_over_delta"], 1.0)]
+        worst_end = max([worst_end] + [abs(a / b - 1.0) for a, b in ends])
+        J0 = row["J0_CO2_mol_m2_s"]
+        fick = D["CO2aq"] * (f[0]["c_CO2aq_mol_m3"] - f[1]["c_CO2aq_mol_m3"]) / (f[1]["s_m"] - f[0]["s_m"])
+        half = 0.5 * (f[1]["s_m"] - f[0]["s_m"]) * f[0]["rate_CO2aq_mol_m3_s"]
+        worst_face = max(worst_face, abs((fick + half) / J0 - 1.0))
+        for a, b in zip(f, f[1:]):
+            h, dphi = b["s_m"] - a["s_m"], b["potential_F_RT"] - a["potential_F_RT"]
+            J = 0.0
+            for n, zi in carbon.items():
+                ca, cb = a[f"c_{n}_mol_m3"], b[f"c_{n}_mol_m3"]
+                J -= D[n] * ((cb - ca) + zi * 0.5 * (ca + cb) * dphi) / h
+            worst_carbon = max(worst_carbon, abs(J / J0 - 1.0))
+    if worst_end > 1e-6:
+        failures.append(f"(11) packedAbsorber05: an end of the film profile is not the interface or bulk value of "
+                        f"profile.csv, worst {worst_end:.2e} (tol 1e-6)")
+    if worst_face > 1e-5:
+        failures.append(f"(11) packedAbsorber05: -D dc/ds of CO2aq at the interface misses the printed J0 by "
+                        f"{worst_face:.2e} (tol 1e-5)")
+    if worst_carbon > 1e-3:
+        failures.append(f"(11) packedAbsorber05: the carbon flux of the published profile misses J0 by "
+                        f"{worst_carbon:.2e} at some depth (tol 1e-3)")
+    notes.append(f"film profile of 3 cells: ends = profile.csv to {worst_end:.0e}, -D dc/ds at the interface = J0 to "
+                 f"{worst_face:.0e}, carbon flux at every depth = J0 to {worst_carbon:.0e}")
+
+
+CHARGE = {"CO2aq": 0, "HCO3": -1, "CO3": -2, "NaHCO3": 0, "NaCO3": -1}     # carbon species of packedAbsorber05
 
 
 def parse(out):
@@ -528,7 +593,7 @@ def main():
     try:
         stages_arm(R, failures, notes)
     except gatekit.GateRefusal as ex:
-        failures.append(f"(10) {ex}")
+        failures.append(f"(10), (11) {ex}")
     return gatekit.verdict(
         NAME, failures,
         "the packed-section kernel equals the note's test A table (" + "; ".join(notes)
