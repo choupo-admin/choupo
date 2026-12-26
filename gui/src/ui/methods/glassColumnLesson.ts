@@ -80,7 +80,9 @@ export const GLASS_STEPS: readonly LessonStep[] = [
     body: "Real glass draws the column as laboratory glassware, with the bubbling and the film of liquid in the "
       + "downcomers.  Augmented keeps the glass and adds the color of each plate, the engine's composition "
       + "on the ramp of the legend.  Schematic draws the same column as a process diagram, in flat "
-      + "shapes, with the arrows of the flows and the labels of the stages, duties and products.  The three show one set of numbers; only the drawing changes.  A button on the toolbar "
+      + "shapes, with the arrows of the flows and the labels of the stages, duties and products.  The three show one set of numbers; only the drawing changes.  Whole column shows every plate at once, "
+      + "numbered from the top, and Close view goes to one plate.  Seen whole, the two columns differ in shape: the plates of the pilot stand 0.30 m apart in a bore of 0.18 m, those of the industrial "
+      + "column 0.50 m apart in a bore of 1.35 m, so the wide column needs less height for each meter of its width.  A button on the toolbar "
       + "turns the sound on; it is off until pressed.",
   },
   {
@@ -95,7 +97,7 @@ export const GLASS_STEPS: readonly LessonStep[] = [
       + "free height, touches the plate above at 1, and above 1 drops are carried through that plate), the size and rise of the bubbles, the film and the motion "
       + "of the liquid, the {@film-condensation|condensate film} on the condenser coil (its thickness and the speed of its drops grow with the condenser duty, on a drawing scale), "
       + "the thickness of the reflux and distillate streams, the liquid level in the flask, the condenser coil, "
-      + "the picture of a flooded plate, the drawing scale of the industrial column, and the timbre of the sound.  The sound follows engine numbers in its rate and loudness: "
+      + "the picture of a flooded plate, the size of the head and the flask beside the industrial column, and the timbre of the sound.  The sound follows engine numbers in its rate and loudness: "
       + "bubbling follows the vapor flow of each plate, relative to the largest; a flooded plate sounds lower "
       + "and at full level; boiling follows the reboiler duty; dripping follows the reflux flow.  Which sound is "
       + "made, its pitch and its envelope, are choices of the page.",
@@ -150,8 +152,8 @@ export const GLASS_LIMITS: readonly LessonLimit[] = [
     body: "Froth height, bubble size and the motion of the liquid are drawn from the flood approach and the vapor "
       + "flow in a way that looks right; they are not predictions of the froth of a real plate.  The condensate film on the coil "
       + "is drawn from the condenser duty in the same way.  The weir height, "
-      + "plate spacing and diameter are those the case declares in its hydraulics block, drawn to the scale of "
-      + "the pilot glass column.",
+      + "plate spacing and diameter are those the case declares in its hydraulics block, drawn at one scale: 1 to 1 for "
+      + "the pilot and 1 to 7.5 for the industrial column.  The head and the flask follow no scale.",
   },
   {
     id: "one-mixture",

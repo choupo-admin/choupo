@@ -68,6 +68,8 @@ import { CHOOSING_STEPS } from "../src/ui/methods/choosingAModelLesson.js";
 import { ORDERS_QUIZ } from "../src/ui/methods/ordersOfMagnitudeQuiz.js";
 import { ORDERS_STEPS } from "../src/ui/methods/ordersOfMagnitudeLesson.js";
 import { OrdersOfMagnitudeTool } from "../src/ui/methods/OrdersOfMagnitudeTool.js";
+import { ChemicalNetworkTool } from "../src/ui/methods/ChemicalNetworkTool.js";
+import { NETWORK_QUIZ, NETWORK_STEPS } from "../src/ui/methods/chemicalNetworkLesson.js";
 import { ChemicalCompetitionTool } from "../src/ui/methods/ChemicalCompetitionTool.js";
 import { COMPETITION_QUIZ } from "../src/ui/methods/chemicalCompetitionQuiz.js";
 import { COMPETITION_STEPS } from "../src/ui/methods/chemicalCompetitionLesson.js";
@@ -77,15 +79,21 @@ import { LOGIC_QUIZ } from "../src/ui/methods/logicAndMeasurementQuiz.js";
 import { HEATPUMP_QUIZ, HEATPUMP_STEPS } from "../src/ui/methods/heatPumpCycleLesson.js";
 import { COLD_QUIZ, COLD_STEPS } from "../src/ui/methods/coldFromHeatLesson.js";
 import { CONVERGENCE_QUIZ, CONVERGENCE_STEPS } from "../src/ui/methods/columnConvergenceLesson.js";
+import { EFFLUENT_QUIZ, EFFLUENT_STEPS } from "../src/ui/methods/effluentTreatmentLesson.js";
+import { EMISSION_QUIZ, EMISSION_STEPS } from "../src/ui/methods/gasEmissionsLesson.js";
 import { CHILLER_QUIZ, CHILLER_STEPS } from "../src/ui/methods/absorptionChillerLesson.js";
+import { NETWORKS_QUIZ, NETWORKS_STEPS } from "../src/ui/methods/networksInThermodynamicsLesson.js";
 import { WINDOW_QUIZ, WINDOW_STEPS } from "../src/ui/methods/operatingWindowLesson.js";
 import { LAYERS_QUIZ, LAYERS_STEPS } from "../src/ui/methods/layersOfProtectionLesson.js";
 import { PLANT_TEST_QUIZ, PLANT_TEST_STEPS } from "../src/ui/methods/plantTestLesson.js";
+import { PLANT_HISTORIAN_QUIZ, PLANT_HISTORIAN_STEPS } from "../src/ui/methods/plantHistorianLesson.js";
 import { LOOP_INSTRUMENTS_QUIZ, LOOP_INSTRUMENTS_STEPS } from "../src/ui/methods/loopInstrumentsLesson.js";
 import { REACTIVE_QUIZ, REACTIVE_STEPS } from "../src/ui/methods/reactiveAbsorptionLesson.js";
+import { BIOREFINERY_QUIZ, BIOREFINERY_STEPS } from "../src/ui/methods/biorefineryReactionsLesson.js";
 import { DIFFUSION_QUIZ, DIFFUSION_STEPS } from "../src/ui/methods/diffusionFilmsLesson.js";
 import { PROFILE_QUIZ, PROFILE_STEPS } from "../src/ui/methods/velocityProfileLesson.js";
 import { CONDENSING_QUIZ, CONDENSING_STEPS } from "../src/ui/methods/condensingThroughAirLesson.js";
+import { EXTRACTOR_QUIZ, EXTRACTOR_STEPS } from "../src/ui/methods/extractorHardwareLesson.js";
 import { FILM_QUIZ, FILM_STEPS } from "../src/ui/methods/filmCoefficientLesson.js";
 import { QUALITY_QUIZ, QUALITY_STEPS } from "../src/ui/methods/qualityControlLesson.js";
 import { STEAMDIST_QUIZ, STEAMDIST_STEPS } from "../src/ui/methods/steamDistillationLesson.js";
@@ -550,6 +558,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "tree-of-chemistry": {
     quiz: TREE_QUIZ, quizName: "TREE_QUIZ", lesson: TREE_STEPS, lessonName: "TREE_STEPS",
     file: "src/ui/methods/TreeOfChemistryTool.tsx", tool: TreeOfChemistryTool,
+    maxQuestions: { n: 9, why: "C1075: the seven problems of the chapter keep their ids, and the section on the families of routes adds two" },
   },
   "patent-expiry": {
     quiz: PATENT_QUIZ, quizName: "PATENT_QUIZ", lesson: PATENT_STEPS, lessonName: "PATENT_STEPS",
@@ -653,6 +662,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
     quiz: EFZ_QUIZ, quizName: "EFZ_QUIZ", lesson: EFZ_STEPS, lessonName: "EFZ_STEPS",
     file: "src/ui/methods/EconomicsFromZeroTool.tsx", tool: EconomicsFromZeroTool,
   },
+  "chemical-network": {
+    quiz: NETWORK_QUIZ, quizName: "NETWORK_QUIZ", lesson: NETWORK_STEPS, lessonName: "NETWORK_STEPS",
+    file: "src/ui/methods/ChemicalNetworkTool.tsx", tool: ChemicalNetworkTool,
+  },
   "chemical-competition": {
     quiz: COMPETITION_QUIZ, quizName: "COMPETITION_QUIZ", lesson: COMPETITION_STEPS, lessonName: "COMPETITION_STEPS",
     file: "src/ui/methods/ChemicalCompetitionTool.tsx", tool: ChemicalCompetitionTool,
@@ -736,9 +749,21 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
     quiz: CONVERGENCE_QUIZ, quizName: "CONVERGENCE_QUIZ", lesson: CONVERGENCE_STEPS, lessonName: "CONVERGENCE_STEPS",
     file: "src/ui/methods/ColumnConvergenceTool.tsx",
   },
+  "effluent-treatment": {
+    quiz: EFFLUENT_QUIZ, quizName: "EFFLUENT_QUIZ", lesson: EFFLUENT_STEPS, lessonName: "EFFLUENT_STEPS",
+    file: "src/ui/methods/EffluentTreatmentTool.tsx",
+  },
+  "gas-emissions": {
+    quiz: EMISSION_QUIZ, quizName: "EMISSION_QUIZ", lesson: EMISSION_STEPS, lessonName: "EMISSION_STEPS",
+    file: "src/ui/methods/GasEmissionsTool.tsx",
+  },
   "absorption-chiller": {
     quiz: CHILLER_QUIZ, quizName: "CHILLER_QUIZ", lesson: CHILLER_STEPS, lessonName: "CHILLER_STEPS",
     file: "src/ui/methods/AbsorptionChillerTool.tsx",
+  },
+  "networks-in-thermodynamics": {
+    quiz: NETWORKS_QUIZ, quizName: "NETWORKS_QUIZ", lesson: NETWORKS_STEPS, lessonName: "NETWORKS_STEPS",
+    file: "src/ui/methods/NetworksInThermodynamicsTool.tsx",
   },
   "layers-of-protection": {
     quiz: LAYERS_QUIZ, quizName: "LAYERS_QUIZ", lesson: LAYERS_STEPS, lessonName: "LAYERS_STEPS",
@@ -756,6 +781,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
     quiz: PROFILE_QUIZ, quizName: "PROFILE_QUIZ", lesson: PROFILE_STEPS, lessonName: "PROFILE_STEPS",
     file: "src/ui/methods/VelocityProfileTool.tsx",
   },
+  "plant-historian": {
+    quiz: PLANT_HISTORIAN_QUIZ, quizName: "PLANT_HISTORIAN_QUIZ", lesson: PLANT_HISTORIAN_STEPS, lessonName: "PLANT_HISTORIAN_STEPS",
+    file: "src/ui/methods/PlantHistorianTool.tsx",
+  },
   "loop-instruments": {
     quiz: LOOP_INSTRUMENTS_QUIZ, quizName: "LOOP_INSTRUMENTS_QUIZ", lesson: LOOP_INSTRUMENTS_STEPS, lessonName: "LOOP_INSTRUMENTS_STEPS",
     file: "src/ui/methods/LoopInstrumentsTool.tsx",
@@ -764,6 +793,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
     quiz: QUALITY_QUIZ, quizName: "QUALITY_QUIZ", lesson: QUALITY_STEPS, lessonName: "QUALITY_STEPS",
     file: "src/ui/methods/QualityControlTool.tsx",
   },
+  "biorefinery-reactions": {
+    quiz: BIOREFINERY_QUIZ, quizName: "BIOREFINERY_QUIZ", lesson: BIOREFINERY_STEPS, lessonName: "BIOREFINERY_STEPS",
+    file: "src/ui/methods/BiorefineryReactionsTool.tsx",
+  },
   "reactive-absorption": {
     quiz: REACTIVE_QUIZ, quizName: "REACTIVE_QUIZ", lesson: REACTIVE_STEPS, lessonName: "REACTIVE_STEPS",
     file: "src/ui/methods/ReactiveAbsorptionTool.tsx",
@@ -771,6 +804,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "diffusion-and-films": {
     quiz: DIFFUSION_QUIZ, quizName: "DIFFUSION_QUIZ", lesson: DIFFUSION_STEPS, lessonName: "DIFFUSION_STEPS",
     file: "src/ui/methods/DiffusionFilmsTool.tsx",
+  },
+  "extractor-hardware": {
+    quiz: EXTRACTOR_QUIZ, quizName: "EXTRACTOR_QUIZ", lesson: EXTRACTOR_STEPS, lessonName: "EXTRACTOR_STEPS",
+    file: "src/ui/methods/ExtractorHardwareTool.tsx",
   },
   "condensing-through-air": {
     quiz: CONDENSING_QUIZ, quizName: "CONDENSING_QUIZ", lesson: CONDENSING_STEPS, lessonName: "CONDENSING_STEPS",
