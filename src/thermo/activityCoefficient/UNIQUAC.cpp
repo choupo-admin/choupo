@@ -233,7 +233,7 @@ UNIQUAC::UNIQUAC(const DictPtr& dict, const std::vector<std::string>& names)
             "family " + h.family,
             { predictedtier::describeError(err("bubblePressureError"), "bubble pressure"),
               predictedtier::describeError(err("excessEnthalpyError"), "excess enthalpy") },
-            predictedtier::standingSentence(h.verdict),
+            predictedtier::standingSentence(h.verdict, h.verdictText),
             win.str(), "`predictedPairs refuse;` in the activityModel block",
             h.familyDict,
             "constant/parameters/UNIQUAC/" + key + ".dat (fitParameters writes one)" });

@@ -9,7 +9,7 @@ the catalogue can serve for it: generated/pairs/<MODEL>.md.
 
 WHY.  The catalogue keeps a fitted pair as one record file each
 (data/standards/parameters/<MODEL>/<a>-<b>.dat) and the predicted pairs of the
-predicted tier as one table (data/standards/parameters/<MODEL>-predicted-*.dat,
+predicted tier as one table (data/standards/parameters/<MODEL>-predicted.dat,
 docs/design/predicted-tier.md).  Nobody could see both at once (Vítor,
 2026-12-25).  This list names every pair with its origin (fitted, predicted,
 ...), method, temperature window, typical error and the path of its home, in
@@ -70,7 +70,7 @@ def fitted_row(path, model):
 
 
 def predicted_tables(model):
-    return sorted(PARAMS.glob(f"{model}-predicted-*.dat"))
+    return sorted(PARAMS.glob(f"{model}-predicted*.dat"))
 
 
 def block(text, start):

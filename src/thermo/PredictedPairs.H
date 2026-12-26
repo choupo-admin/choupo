@@ -4,14 +4,14 @@
 
     PredictedPairs -- the LOWEST tier of an activity model's pair lookup: ONE
     table of PREDICTED binary pairs shipped in data/standards/parameters/
-    (Vítor, 2026-12-25: "use synthetic data from the published HANNA model to
-    expand the standard catalogue, saying openly that they come from HANNA").
+    (Vítor, 2026-12-25: expand the standard catalogue with values a published
+    model predicts, saying openly where they come from).
 
     A pair is read from here only when NO record of it exists at any level of
     the pair cascade (node, case, catalogue, local): a fitted record, when one
     arrives, wins by construction, because it is looked for first.  The table
     is one file, not one file per pair: data/standards/parameters/
-    UNIQUAC-predicted-HANNA.dat, grouped by family, each family carrying the
+    UNIQUAC-predicted.dat, grouped by family, each family carrying the
     typical error figures of its predictions; each row is
 
         <i>-<j> ( a_ij b_ij c_ij a_ji b_ji c_ji Tmin Tmax );
@@ -47,7 +47,9 @@ namespace fs = std::filesystem;
 //  the model has no predicted table.
 inline std::string tableSub(const std::string& model)
 {
-    if (model == "UNIQUAC") return "parameters/UNIQUAC-predicted-HANNA.dat";
+    //  ONE file per model, whatever predicted it: the table's own provenance
+    //  block names the method, so a different source is a data change.
+    if (model == "UNIQUAC") return "parameters/UNIQUAC-predicted.dat";
     return "";
 }
 
@@ -59,6 +61,7 @@ struct Hit
     double Tmin = 0, Tmax = 0;        // K: the window of the conversion
     std::string family;               // the row's family key
     std::string verdict;              // how its family did in tests (block name)
+    std::string verdictText;          // the table's own sentence for it (`verdicts {}`)
     DictPtr     familyDict;           // its error figures
     DictPtr     provenance;           // the table's provenance block
     std::string shown;                // the file as a run prints it
@@ -132,6 +135,8 @@ inline bool find(const std::string& model, const std::string& a,
         out.Tmin = v[6]; out.Tmax = v[7];
         out.family     = fam;
         out.verdict    = verdict;
+        if (t.root->found("verdicts") && t.root->subDict("verdicts")->found(verdict))
+            out.verdictText = t.root->subDict("verdicts")->lookupWordOrDefault(verdict, "");
         out.familyDict = fd;
         out.provenance = t.root->found("provenance")
                        ? t.root->subDict("provenance") : DictPtr{};

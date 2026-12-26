@@ -51,8 +51,7 @@ inline std::string describeError(const DictPtr& e, const std::string& what)
           << " measured systems)";
     const std::string graded = e->lookupWordOrDefault("graded", "");
     if (!graded.empty() && graded != "storedForm" && graded != "storedUNIQUAC")
-        o << ", the figure of " << graded
-          << " itself (too few systems to grade the stored form)";
+        o << ", the figure of " << graded << " itself";
     return o.str();
 }
 
@@ -156,18 +155,13 @@ inline RulerJudgement judgeAgainstRuler(const DictPtr& figures)
     return j;
 }
 
-//  A verdict word of a predicted table, as the sentence a run prints.
-inline std::string standingSentence(const std::string& verdict)
+//  A verdict of a predicted table, as the sentence a run prints: the table's
+//  own `verdicts { <word> "<sentence>"; }` (each source states what its
+//  verdicts mean), else the word itself.
+inline std::string standingSentence(const std::string& verdict,
+                                    const std::string& tableText)
 {
-    if (verdict == "better")
-        return "for this family the prediction beat the ideal solution and group contribution (UNIFAC)";
-    if (verdict == "noBetterThanUNIFAC")
-        return "for this family the prediction was NO better than group contribution (UNIFAC)";
-    if (verdict == "noBetterThanIdeal")
-        return "for this family the prediction was NO better than an ideal mixture";
-    if (verdict == "untested")
-        return "NOT tested: no measured system of this kind";
-    return verdict;
+    return tableText.empty() ? verdict : tableText;
 }
 
 //  THE words of the predicted tier: once per subject per run, on stdout and
@@ -213,8 +207,8 @@ inline void announce(const Notice& n)
                   : "      in tests: " + n.standing + ".\n")
               << "      typical error (" << n.group << "): "
               << (errs.empty() ? std::string("not graded (no measured system)") : errs)
-              << ".  Optimistic: the model was very probably trained on the"
-                 " data that graded it.\n"
+              << "." << (field("caveat").empty() ? std::string() : "  " + field("caveat"))
+              << "\n"
               << (rulerLine.empty() ? std::string() : "      " + rulerLine + ".\n")
               << "      window: " << n.window
               << " (a use outside it is announced).\n"
