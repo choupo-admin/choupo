@@ -503,8 +503,8 @@
     },
     "check_economic_sensitivity": {
       "exit": 0,
-      "claim": "check_economic_sensitivity: OK -- the tornado of both feasibility cases (ammoniaPEQ02_feasibility150bar / 50bar) is published row by row in sensitivity.csv, the console and the result JSON, which agree; the result's economics.sensitivity block (the one input of the GUI tornado) reproduces the CSV row for row, in its tornado order, under the same caveat sentence, and its every NPV and input end is a KPI the golden pins; from the BASE cashFlow.csv alone the discount-rate ends recompute, the product-price ends recompute with the working capital moving by its receivables line, and the capital ends are the declared accuracyBand applied to the FCI; on an economics01 probe the FCI ends recompute through WC, 0.180 FCI and depreciation; five malformed declarations refuse by name; a case without the block prints, publishes and writes nothing of it; and every discounting and after-tax expression lives inside appraise(), which both ends of every bar call; the land on ammonia02 recomputed from its two cashFlow.csv files (outlay at t = -2, untaxed recovery at t = 15, no other cell moved, the NPV shift exact, the IRR zeroing the cash flow, TCI unmoved, the area the layout's plot); the no-land run silent; `land.price` ends recomputed; 6 land refusals by name and a declared area priced; and the land's arithmetic lives inside appraise() alone.  NOT COVERED: whether an end is sensible (author's assumption), correlated inputs, a perturbed ramp-up or multi-year construction, IRR/payback recomputation, and byte-identity against the previous build (measured once, not gated).",
-      "seconds": 1.1
+      "claim": "check_economic_sensitivity: OK -- the tornado of both feasibility cases (ammoniaPEQ02_feasibility150bar / 50bar) is published row by row in sensitivity.csv, the console and the result JSON, which agree; the result's economics.sensitivity block (the one input of the GUI tornado) reproduces the CSV row for row, in its tornado order, under the same caveat sentence, and its every NPV and input end is a KPI the golden pins; from the BASE cashFlow.csv alone the discount-rate ends recompute, the product-price ends recompute with the working capital moving by its receivables line, and the capital ends are the declared accuracyBand applied to the FCI; on an economics01 probe the FCI ends recompute through WC, 0.180 FCI and depreciation; five malformed declarations refuse by name; a case without the block prints, publishes and writes nothing of it; and every discounting and after-tax expression lives inside appraise(), which both ends of every bar call; the land on ammonia02 recomputed from its two cashFlow.csv files (outlay at t = -2, untaxed recovery at t = 15, no other cell moved, the NPV shift exact, the IRR zeroing the cash flow, TCI unmoved, the area the layout's plot); the no-land run silent; `land.price` ends recomputed; 6 land refusals by name and a declared area priced; and the land's arithmetic lives inside appraise() alone; the cost of one kilogram (full, variable, bills) is COM_d and its variable group over the mass sold; a utility's price moved by value (EUR/GJ) prices the plant as the same factor on its bill does, and a price that follows another prices it as the two typed prices do.  NOT COVERED: whether an end is sensible (author's assumption), correlated inputs, a perturbed ramp-up or multi-year construction, IRR/payback recomputation, and byte-identity against the previous build (measured once, not gated).",
+      "seconds": 76.3
     },
     "check_economics_honesty": {
       "exit": 0,
@@ -1888,8 +1888,8 @@
     },
     "check_unit_duty_allocation": {
       "exit": 0,
-      "claim": "check_unit_duty_allocation: OK -- every boundary heat duty a unit publishes reaches the utility allocation through ONE home (reporting::unitHeatDuties); source: one home, 7 duty port(s) read; witness: the interbed coolers -> steamGenerationHP, credit -15029570 EUR/yr, 1 unserved counted; coverage: 17 published duty/duties over 6 case(s), each with a row; undeclared: CONVERTER.InterbedCooler1 auto-pick coolingWater, never the credit; undeclared: CONVERTER.InterbedCooler2 auto-pick coolingWater, never the credit; refusals: 4/4 fired with their reason; rectifier at eta 0.9: unit and bill both W_DC/eta, a cost; a two-wire rectifier is a rectifier; a turbine generator, and a load chained behind it, stay generated.  NOT CHECKED: whether a declared price is right, the GUI half (gui/tests/reactorDutyStub.test.ts), and the pinch / utilities-consumption readers, which ask other questions.",
-      "seconds": 147.5
+      "claim": "check_unit_duty_allocation: OK -- every boundary heat duty a unit publishes reaches the utility allocation through ONE home (reporting::unitHeatDuties); source: one home, 7 duty port(s) read; witness: the interbed coolers -> steamGenerationHP, credit -15029570 EUR/yr, 1 unserved counted; coverage: 17 published duty/duties over 6 case(s), each with a row; undeclared: CONVERTER.InterbedCooler1 auto-pick coolingWater, never the credit; undeclared: CONVERTER.InterbedCooler2 auto-pick coolingWater, never the credit; refusals: 4/4 fired with their reason; rectifier at eta 0.9: unit and bill both W_DC/eta, a cost; a two-wire rectifier is a rectifier; a turbine generator, and a load chained behind it, stay generated; a condenser designed on chilledWater is billed on it (18.89 EUR/h).  NOT CHECKED: whether a declared price is right, the GUI half (gui/tests/reactorDutyStub.test.ts), and the pinch / utilities-consumption readers, which ask other questions.",
+      "seconds": 329.3
     },
     "check_unit_families": {
       "exit": 0,
@@ -2218,8 +2218,8 @@
     },
     "check_optimisation_answers": {
       "exit": 0,
-      "claim": "check_optimisation_answers: OK -- the drivers solve the problem declared (bound kept with `method` omitted and through the integer enumeration, zero free variables, all-failed runs refused, a replay at another state refused, equality multipliers independent of `tol`, MADS tries every axial neighbour: 6250 runs; four published mixed-integer optima reached).  NOT CHECKED: a real flowsheet, pooled runs, global optimality.",
-      "seconds": 20.2
+      "claim": "check_optimisation_answers: OK -- the drivers solve the problem declared (bound kept with `method` omitted and through the integer enumeration, zero free variables, all-failed runs refused, a replay at another state refused, equality multipliers independent of `tol`, MADS tries every axial neighbour: 6250 runs; four published mixed-integer optima reached; a constraint on a weighted sum of responses, a complement in every simulation, the sign of an equality's multiplier against a re-solved problem).  NOT CHECKED: a real flowsheet, pooled runs, global optimality.",
+      "seconds": 52.7
     },
     "check_package_inputs": {
       "exit": 0,
@@ -2285,6 +2285,11 @@
       "exit": 0,
       "claim": "check_turbine_wet_inlet: OK -- 3 turbine stage(s) fed with wet steam in 2 of 2 turbine case(s) read: the published streams imply the declared isentropic efficiency on the saturation plateau within 1e-05 (worst 6.4e-07, 3 stage(s)), the unit's own entropy made equals the second-law ledger's, and each inlet is at or above the `minInletQuality` its unit declares; the sabotaged witness (inlet entropy on the vapour root) is reproved.  NOT judged on the plateau: 0 wet inlet(s) with a dry outlet; unread (stream names): 0; 19 turbine case(s) not run here.",
       "seconds": 0.2
+    },
+    "check_empty_merge": {
+      "exit": 0,
+      "claim": "check_empty_merge: OK -- a merge of zero flows leaves an empty stream (through a splitter and two mixers too, mass balance held), a composition asked of it is refused by name and the row without a division is evaluated.  NOT CHECKED: every unit downstream of an empty stream, a recycle seeded at zero flow.",
+      "seconds": 0.7
     }
   }
 }

@@ -6367,7 +6367,7 @@ Prices (product/raw-material/labour) live in constant/economics, each dated and 
 \goldrow{kpi}{heater}{F}{0.138888888889}
 \goldrow{kpi}{heater}{P}{101325}
 \goldrow{kpi}{heater}{Q}{300000}
-\goldmore{126}
+\goldmore{130}
 \end{tutgolden}
 
 \clearpage
@@ -6414,7 +6414,7 @@ Prices (product/raw-material/labour) live in constant/economics, each dated and 
 \goldrow{kpi}{heater}{F}{0.138888888889}
 \goldrow{kpi}{heater}{P}{101325}
 \goldrow{kpi}{heater}{Q}{300000}
-\goldmore{121}
+\goldmore{125}
 \end{tutgolden}
 
 \clearpage
@@ -6486,7 +6486,7 @@ HONEST SIMPLIFICATIONS. (1) The converter is a SINGLE adiabatic bed, so it runs 
 \goldrow{stream}{cwOut}{T}{303.638669756}
 \goldrow{stream}{hotEffluent}{F}{10.5340814673}
 \goldrow{stream}{hotEffluent}{T}{824.89578666}
-\goldmore{379}
+\goldmore{383}
 \end{tutgolden}
 
 \clearpage
@@ -6530,7 +6530,7 @@ The dryer atomises the feed with a 0.1 m disc spinning at 20 000 rpm.
 \goldrow{kpi}{dryer}{Sc}{0.602626607148}
 \goldrow{kpi}{dryer}{Sh}{2.33829452699}
 \goldrow{kpi}{dryer}{T\_out}{367.432248267}
-\goldmore{342}
+\goldmore{346}
 \end{tutgolden}
 
 \clearpage
@@ -6576,7 +6576,7 @@ The dryer atomises the feed with a 0.1 m disc spinning at 20 000 rpm.
 \goldrow{kpi}{books}{netProfitTotal}{14591196.2747}
 \goldrow{kpi}{books}{shareCapitalPaidIn}{4776222.99779}
 \goldrow{kpi}{books}{totalAssets\_y0}{4873425.65144}
-\goldmore{409}
+\goldmore{412}
 \end{tutgolden}
 
 \clearpage
@@ -6622,7 +6622,7 @@ The dryer atomises the feed with a 0.1 m disc spinning at 20 000 rpm.
 \goldrow{kpi}{books}{netProfitTotal}{14126136.5831}
 \goldrow{kpi}{books}{shareCapitalPaidIn}{2734223.0158}
 \goldrow{kpi}{books}{totalAssets\_y0}{4873425.65144}
-\goldmore{431}
+\goldmore{434}
 \end{tutgolden}
 
 \clearpage
@@ -16508,7 +16508,7 @@ So this case still demonstrates constrained SQP, shadow prices and a KKT certifi
 \goldrow{kpi}{heater}{F}{0.138888888889}
 \goldrow{kpi}{heater}{P}{101325}
 \goldrow{kpi}{heater}{Q}{200000}
-\goldmore{121}
+\goldmore{125}
 \end{tutgolden}
 
 \clearpage
@@ -16708,7 +16708,7 @@ So this case still demonstrates constrained SQP, shadow prices and a KKT certifi
 \goldrow{kpi}{heater}{F}{0.138888888889}
 \goldrow{kpi}{heater}{P}{101325}
 \goldrow{kpi}{heater}{Q}{200000}
-\goldmore{121}
+\goldmore{125}
 \end{tutgolden}
 
 \clearpage
@@ -16788,7 +16788,7 @@ TOPOLOGY ONLY. Stream state lives in 0/, one file per stream.
 \goldrow{stream}{HotEffluent}{T}{673.15}
 \goldrow{stream}{LetdownGas}{F}{0.000562288126086}
 \goldrow{stream}{LetdownGas}{T}{253.15}
-\goldmore{613}
+\goldmore{616}
 \end{tutgolden}
 
 \clearpage
@@ -17078,7 +17078,7 @@ The profit is the revenue of X and Y less the cost of A, B and C, each a price t
 
 \textbf{The carrier stream}
 
-Each blender has one more inlet, KX and KY: a NAMED carrier of pure benzene, 0.001 kmol/h each. Without it a product that receives nothing is an empty stream: its composition is undefined and the mixer refuses a zero inlet. With it no product is ever empty, so the mole fraction of a product is always defined and the optimiser can walk through the corner where one product receives only a carrier. The carrier is an input of the case (0/KX, 0/KY) and is priced as part of the products it leaves in: it moves the profit by well under a tenth of a per cent (measured below).
+Each blender has one more inlet, KX and KY: a NAMED carrier of pure benzene, 0.001 kmol/h each. Without it a product that receives nothing is an empty stream, whose composition is undefined: a limit on its mole fraction is refused by name. With it no product is ever empty, so the mole fraction of a product is always defined and the optimiser can walk through the corner where one product receives only a carrier. The carrier is an input of the case (0/KX, 0/KY) and is priced as part of the products it leaves in: it moves the profit by well under a tenth of a per cent (measured below).
 
 
 \textbf{The first start: feeds at 50 kmol/h, every share one half}

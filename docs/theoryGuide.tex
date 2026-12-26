@@ -22429,7 +22429,7 @@ Here $\nu_k$ is the multiplier of an active bound on variable $k$.  The
 engine writes every inequality as $g\le 0$ (an upper limit is
 $g=\mathrm{response}-\mathrm{limit}$, a lower limit
 $g=\mathrm{limit}-\mathrm{response}$) and divides an equality by its
-tolerance (\code{OptimizationDriver.cpp:1552--1555}); the multiplier of
+tolerance (\code{OptimizationDriver.cpp:1542--1545}); the multiplier of
 an equality is divided by that tolerance again before it is printed.  The multipliers are
 printed under the word \code{lambda}, the inequality ones marked
 \code{ACTIVE} above $10^{-8}$; on this page $\lambda$ stands for an
@@ -22457,7 +22457,7 @@ recovery rises for about $0.07$ of an element after each whole one, so for a
 limit at the plateau's value the optimal value \emph{jumps}.  The price is
 local: it holds on the smooth piece the optimum rides on and says nothing
 across a change of the active element.  A run that stopped
-(\code{OptimizationDriver.cpp:1910--1921}) prints no certificate, and
+(\code{OptimizationDriver.cpp:1900--1911}) prints no certificate, and
 the table holds no objective for it.
 
 \paragraph{What the certificate does not say.}  The five lines are first
@@ -22492,7 +22492,7 @@ $\sum_s p_s F_s-\sum_f\kappa_f F_f$ by seven decisions, the three feed flows and
 four split shares, under $x_{\mathrm{tol},s}\le\ell_s$ on each product and a
 demand limit on each product flow (\code{system/outerDict}).  A quality limit
 on a stream is read from the stream's published mole fraction
-(\code{ResponseExtractor.cpp:128--135}).  In flows the pool balance and the
+(\code{ResponseExtractor.cpp:128--145}).  In flows the pool balance and the
 product limits are
 \begin{align}
   q\,(u_X+u_Y) &= z_A\,a+z_B\,b, \label{eq:pool-balance}\\
@@ -22509,7 +22509,8 @@ with a certificate (\code{gui/src/case/poolingRuns.json}, recorded by
 \file{bin/curate/c1012\_pooling\_runs.py}).  Two further starts end in the
 active-set programme's refusal, \code{ActiveSetQP.cpp:451}; a run that stopped
 keeps no objective.  The carrier keeps every product defined: a mixer whose
-inlets are all zero is refused (\code{Mixer.cpp:399}), and a splitter whose
+inlets are all zero leaves an empty stream (\code{Mixer.cpp:409}), which has no
+composition to constrain, and a splitter whose
 fractions do not sum to one normalises them with a warning
 (\code{Splitter.cpp:104--110}).
 
@@ -30375,7 +30376,7 @@ with the concentrations from \file{src/unitOperations/reactor/PFR.cpp}:1003--100
 \begin{equation}
   J^*_n = \max_{T_1,\ldots,T_n} J(T_1,\ldots,T_n) , \qquad 300~\mathrm{K} \le T_i \le 400~\mathrm{K} , \label{eq:program-problem}
 \end{equation}
-solved by \code{nelderMead}, \code{sqp} or \code{interiorPoint} (\file{src/outerDriver/OptimizationDriver.cpp}:805 and :1690, \file{src/outerDriver/OptimizationDriverIP.cpp}:286) with the mole fraction of B in the product as the
+solved by \code{nelderMead}, \code{sqp} or \code{interiorPoint} (\file{src/outerDriver/OptimizationDriver.cpp}:835 and :1680, \file{src/outerDriver/OptimizationDriverIP.cpp}:278) with the mole fraction of B in the product as the
 objective (\file{src/outerDriver/ResponseExtractor.cpp}:131).
 \paragraph{Why the temperature falls.}  Divide the net gain of B in a slice by the A that reacts in it:
 \begin{equation}
@@ -56165,12 +56166,12 @@ equals the appraisal's taxable income (\code{:234-240}), and the owners' flows s
 The engine reports the worst relative error of each identity, in the summary line of \code{PlantBooks.cpp:338}, and the suite holds each to rounding; they are the
 reason a student may trust a row: two descriptions of the same money, written by different code, agree.
 
-\paragraph{Validity and limits.}  The depreciation is straight line over the depreciable life, $D_t=F/N_d$ (\code{src/postProcessing/EconomicsPass.cpp:1895-1896}); any other word
-in the case's \code{depreciation} entry is announced and replaced by straight line (\code{EconomicsPass.cpp:2995-3009}).  The books are those of one plant on constant prices, without
+\paragraph{Validity and limits.}  The depreciation is straight line over the depreciable life, $D_t=F/N_d$ (\code{src/postProcessing/EconomicsPass.cpp:1972-1973}); any other word
+in the case's \code{depreciation} entry is announced and replaced by straight line (\code{EconomicsPass.cpp:3088-3102}).  The books are those of one plant on constant prices, without
 dividends, deferred tax or loss carry-forward: a loss year earns a tax credit or none, as the case's \code{taxOnLoss} says.  The engine refuses what has no meaning: an
 appraisal with no yearly rows, or a loan schedule of another length than the cash flow (\code{PlantBooks.cpp:53-58}); a loan share outside the open interval $(0,1)$,
-because a share of 1 leaves the owners nothing invested and an equity return on nothing has no meaning (\code{EconomicsPass.cpp:1400-1409}); and, in the sensitivity block, a rate or a fraction outside its range
-(\code{EconomicsPass.cpp:2685-2694}).  The depreciation, the discounting and the working capital follow the textbook relations of~\cite{Turton};
+because a share of 1 leaves the owners nothing invested and an equity return on nothing has no meaning (\code{EconomicsPass.cpp:1474-1483}); and, in the sensitivity block, a rate or a fraction outside its range
+(\code{EconomicsPass.cpp:2778-2787}).  The depreciation, the discounting and the working capital follow the textbook relations of~\cite{Turton};
 the engine's own cost factors are those of Section~\ref{sec:plant-books}.  The ten-year plant and its prices are author-set teaching
 assumptions, announced as such by the engine, so the returns the chapter reads are those of the assumptions and validate nothing about spray drying.
 

@@ -524,7 +524,7 @@ options { maxIter 60; ipTol 1e-5; gradientAudit true; }
   of a count N is infeasible the counts below N are listed SKIPPED and not run.  An ASSUMPTION printed
   on the log, not a proof.
 * A feed declared by `feedStage` is MOVED by the neighbourhood; a
-  one-stage `feeds ( { stream f; stage k; } )` entry keeps it fixed (OptimizationDriverColumn.cpp:996-1001).
+  one-stage `feeds ( { stream f; stage k; } )` entry keeps it fixed (OptimizationDriverColumn.cpp:1003-1008).
 
 ## 4. Parameter estimation
 

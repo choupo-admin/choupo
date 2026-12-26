@@ -11,7 +11,7 @@ What the group "Optimality conditions (KKT)" of the chapter `optimizers` reads, 
   * RECORDED SQP RUNS of scratch copies of `optim04_membrane_recovery_scaling` (the tracked tree is not
     touched), the limit of the calcite wall constraint moved and all else as shipped.  For each run the
     generator PARSES WHAT THE ENGINE PRINTS: the status line, the multiplier rows
-    (src/outerDriver/OptimizationDriver.cpp:1849-1861), the five-line certificate (:1889-1905) or the
+    (src/outerDriver/OptimizationDriver.cpp:1839-1851), the five-line certificate (:1889-1905) or the
     refusal to certify (:1910-1921), the best variables, and the constraint values of the last row of the
     history CSV (:1575, :1799-1800).  A run that did not converge is recorded as such: its "best objective"
     is NEVER stored (the engine prints one for an iterate that may violate a constraint, request E9).
