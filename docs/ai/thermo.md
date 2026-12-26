@@ -1708,8 +1708,9 @@ that pair does **not** run the model you declared — it runs **ideal**.
 **UNIQUAC first looks in the predicted tier** (since 2026-12-25; Theory Guide
 `sec:uniquacPredictedPairs`): a UNIQUAC pair that no record holds at any level
 is taken from the catalogue's one table of predicted pairs,
-`data/standards/parameters/UNIQUAC-predicted-HANNA.dat` (HANNA's excess Gibbs
-energy, Hoffmann et al., Nat. Commun. 17 (2026) 3485, converted to UNIQUAC),
+`data/standards/parameters/UNIQUAC-predicted.dat` (the original UNIFAC,
+evaluated by the engine with the catalogue's group parameters, converted to
+UNIQUAC),
 and the run prints a `[predicted]` block: the pair, the method, the source,
 its family's typical error and the temperature window.  A fitted record, when
 one arrives, wins.  `activityModel { model UNIQUAC; predictedPairs refuse; }`

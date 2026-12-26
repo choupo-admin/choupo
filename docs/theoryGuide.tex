@@ -8846,41 +8846,39 @@ case's \file{constant/parameters/UNIQUAC/<a>-<b>.dat}, the catalogue's
 \file{data/standards/parameters/UNIQUAC/}, the private \file{data/local/}.
 
 Below every record sits ONE table of \emph{predicted} pairs,
-\file{data/standards/parameters/UNIQUAC-predicted-HANNA.dat}
-(\code{src/thermo/PredictedPairs.H}). Its rows are the excess Gibbs energy of
-HANNA, a published, thermodynamically consistent neural-network model of
-$g^E$ that takes only the molecular structures, $T$ and $x$ (Hoffmann,
-Specht, G\"ottl, Burger, Mandt, Hasse \& Jirasek, Nature Communications 17
-(2026) 3485, doi:10.1038/s41467-026-71430-y; code and weights under the MIT
-licence), converted to the form above by least squares on $\ln\gamma$ over
-five isotherms between $T_{\min}$ and $T_{\max}$ and 21 compositions, with
-$r_i$, $q_i$ the components' own. Every pair with a common liquid range is
-in it except those whose stored form gets the number of liquid phases wrong
-(it invents a liquid-liquid split HANNA does not predict, or loses one it
-does). Each family carries its typical error (median and 90th percentile of
-$100\,|\ln(P_{\mathrm{calc}}/P_{\mathrm{meas}})|$, and the median of
+\file{data/standards/parameters/UNIQUAC-predicted.dat}
+(\code{src/thermo/PredictedPairs.H}). Its rows are the original UNIFAC
+(Sec.~\ref{sec:unifac}), evaluated by this
+engine with the catalogue's group parameters (Hansen, Rasmussen, Fredenslund,
+Schiller \& Gmehling, Ind.\ Eng.\ Chem.\ Res.\ 30 (1991) 2352), converted to
+the form above by least squares on $\ln\gamma$ and $h^E$ over five isotherms
+between $T_{\min}$ and $T_{\max}$ and 21 compositions, with $r_i$, $q_i$ the
+components' own. Every pair with a common liquid range and all its groups and
+group interactions in the catalogue is in it, except those whose stored form
+gets the number of liquid phases wrong against UNIFAC itself (it invents or
+loses a liquid-liquid split). Each family carries UNIFAC's typical error
+against measured bubble pressures (the median of
+$100\,|\ln(P_{\mathrm{calc}}/P_{\mathrm{meas}})|$, and of
 $|h^E_{\mathrm{calc}}-h^E_{\mathrm{meas}}|$) and each row sits under its
-family's verdict in tests: \code{better} (beat the ideal solution and UNIFAC),
-\code{noBetterThanUNIFAC}, \code{noBetterThanIdeal}, or \code{untested}; the
-run prints that verdict. Every predicted value is judged on ONE ruler,
+family's verdict, printed by the run: \code{better} (UNIFAC beat the ideal
+solution), \code{noBetterThanIdeal}, or \code{untested}. Every predicted
+value is judged on ONE ruler,
 \file{data/standards/conventions/PredictionRuler-v1.dat} (temperature 2\,K;
 composition 15\,\% relative or 0.005 absolute in mass fraction, whichever is
 larger; the mean within it and nine points in ten within twice it): a family
 within it is announced as a prediction and nothing more; up to twice it, a
 WARNING; above twice, a STRONG WARNING to tune with records local to the
-case; with nothing to check against, \emph{not verified}, a WARNING. Those figures are optimistic:
-the model was very probably trained on the systems that graded it. A run
+case; with nothing to check against, \emph{not verified}, a WARNING. A run
 that takes a predicted pair prints a \code{[predicted]} block naming the
 pair, the method, the source, the family's error and the window
 $[T_{\min},T_{\max}]$ (a use outside it is announced by the same span guard
 as any pair record); a fitted record, when one arrives, wins because it is
 looked for first. The words are those of the predicted tier
 (\code{src/thermo/PredictedTier.H}), which any later kind of predicted record
-shares. Validity: the window and the families in the table; the two-liquid
-behaviour is HANNA's only where the conversion kept it. Witness:
-\file{tutorials/props/compare/predictedPair01\_ethylAcetate\_water}, two
-liquids, and the heteroazeotrope of ethyl acetate + water at 760 mm within
-0.4\,\% of Merriman's measured pressure.
+shares; the sentences specific to a source (its verdicts, its caveat) are in
+its table. Validity: the window and the families in the table; the
+two-liquid behaviour is UNIFAC's only where the conversion kept it.
+Witness: \file{tutorials/props/compare/predictedPair01\_ethylAcetate\_water}.
 
 A case refuses the table with \code{predictedPairs refuse;} in the
 \code{activityModel} block. A pair no level and no table holds does NOT run

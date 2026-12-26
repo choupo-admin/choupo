@@ -17,11 +17,24 @@ of those kinds, when one arrives, wins by construction, and no case that
 already runs on a record can move.
 
 The first member is ONE file, `data/standards/parameters/
-UNIQUAC-predicted-HANNA.dat`: UNIQUAC pairs converted from HANNA's excess
-Gibbs energy (Hoffmann et al., Nature Communications 17 (2026) 3485), grouped
-by family, each family carrying its published error figures.  Not one record
-per pair: a hundred thousand files would drown the curated records they sit
-beside.
+UNIQUAC-predicted.dat`: UNIQUAC pairs converted from the original UNIFAC
+(the engine's own `UNIFAC.cpp` with the catalogue's group parameters,
+Hansen et al. 1991), grouped by family, each family carrying its error
+figures.  Not one record per pair: 73 258 files would drown the curated
+records they sit beside.  The file name names the model, not the source:
+the table's `provenance {}` block names the method, and `verdicts {}` and
+`caveat` carry the sentences a run prints, so another source is a data
+change.
+
+**A table from HANNA is held back** (licence audit, 2026-12-26).  A first
+table converted the excess Gibbs energy of HANNA (Hoffmann et al., Nature
+Communications 17 (2026) 3485; code and weights MIT).  Two points are not
+cleared in writing: the language model embedded in HANNA states no licence,
+so nothing is granted for it; and predictions for pairs that were in HANNA's
+training data may carry a database-right exposure.  The owner keeps the
+project on the safe side: that table is not in the public tree or its
+history, and comes back as a pure data change of this one file if both
+points are cleared.
 
 ## How a case gets a pair: the three homes and the switch
 
@@ -49,11 +62,11 @@ which (`[properties] pair <a>-<b>: <home> (<file>)`):
    `data/standards/parameters/UNIQUAC/<a>-<b>.dat`: `pair <a>-<b>: standard (...)`.
    (Ethyl acetate + water has none today.)
 3. **The predicted table**, one file for all predicted pairs:
-   `pair ethylAcetate-water: predicted (data/standards/parameters/UNIQUAC-predicted-HANNA.dat)`,
+   `pair ethylAcetate-water: predicted (data/standards/parameters/UNIQUAC-predicted.dat)`,
    with the `[predicted]` block before it:
 
    ```
-   [predicted] UNIQUAC pair ethylAcetate-water: NO measured or fitted record exists, so this is a PREDICTION, read from data/standards/parameters/UNIQUAC-predicted-HANNA.dat.
+   [predicted] UNIQUAC pair ethylAcetate-water: NO measured or fitted record exists, so this is a PREDICTION, read from data/standards/parameters/UNIQUAC-predicted.dat.
        in tests: for this family the prediction beat the ideal solution and group contribution (UNIFAC).
        typical error (family esterCarbonate-water): bubble pressure 6 % (90th percentile 20.29 %), ...
        window: 280-428.15 K (a use outside it is announced).
@@ -82,10 +95,11 @@ WARNING naming the case-local record to tune; not verified (no figure) a
 WARNING.  The record also states that a model is never asked for more than
 the laboratories agree among themselves, that use outside the validated
 window is a warning whatever the error inside, and that the reference
-fluids of utilities and cycles are outside it.  For the pair table the
-figures are, per family, medians over the measured binary systems scored
-with the table's own pairs (temperature and mass fractions of 0.01 and
-above): 81 families green, 28 yellow, 16 red, 63 not verified.  The one
+fluids of utilities and cycles are outside it.  The UNIFAC pair table
+states no figure in the ruler's units yet (the private scoreboard scored
+temperatures and mass fractions only for the held-back HANNA pairs), so every
+pair it serves is `not verified`, a WARNING, until UNIFAC's own figures are
+scored.  The one
 exception to "everything": a pair whose stored form gets the number of
 liquid phases wrong stays out, because no error figure warns of a split
 that is not there.

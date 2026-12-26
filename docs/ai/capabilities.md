@@ -168,7 +168,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - Relative volatility of the olefin splitters against measured VLE (propylene/propane ...)
 - Hydrocarbon and light-gas mixtures from dilute gas to compressed liquid ...
 - Predicting an activity coefficient from molecular groups (UNIFAC, modified UNIFAC ...)
-- A UNIQUAC pair with no fitted record (predicted pairs, HANNA ...)
+- A UNIQUAC pair with no fitted record (predicted pairs, UNIFAC ...)
 - A PROOF that a liquid is stable (a column stage ...)
 - Extended UNIQUAC electrolyte model (Thomsen, Debye-Hueckel plus UNIQUAC, ion-specific parameters ...)
 
