@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  ejector06_argon_perfect_gas
+  ===========================
+
+  A CHECK case: argon entrained by argon.  The record's heat capacity is one
+  constant and the vapour is an ideal gas, so the fluid is a perfect gas and
+  the ejector has a closed formula, worked in the README.
+
+      motive, load -> stage1 (ejector) -> discharge
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        stage1;
+        type        ejector;
+        inputs      ( motive  load );   // order is the contract: motive first, suction second
+        outputs     ( discharge );
+
+        operation
+        {
+            eta_nozzle     0.95;    // DECLARED: kinetic energy of the jet over the isentropic enthalpy drop
+            eta_mixing     0.85;    // DECLARED: kinetic energy kept over that of momentum-conserving mixing
+            eta_diffuser   0.75;    // DECLARED: isentropic enthalpy rise over the kinetic energy entering
+        }
+    }
+);

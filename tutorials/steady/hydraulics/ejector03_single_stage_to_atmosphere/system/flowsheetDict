@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  ejector03_single_stage_to_atmosphere
+  ====================================
+
+  The load of ejector01 taken from 0.1 bar to the atmosphere in ONE stage.
+  Same units, same efficiencies; system/outerDict finds the motive flow that
+  puts the discharge at 1 atm.
+
+      motiveSteam, load -> stage1 (ejector) -> discharge
+
+  Read it beside ejector02, which does the same duty in two stages.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        stage1;
+        type        ejector;
+        inputs      ( motiveSteam  load );   // order is the contract: motive first, suction second
+        outputs     ( discharge );
+
+        operation
+        {
+            eta_nozzle     0.95;    // DECLARED: kinetic energy of the jet over the isentropic enthalpy drop
+            eta_mixing     0.85;    // DECLARED: kinetic energy kept over that of momentum-conserving mixing
+            eta_diffuser   0.75;    // DECLARED: isentropic enthalpy rise over the kinetic energy entering
+        }
+    }
+);

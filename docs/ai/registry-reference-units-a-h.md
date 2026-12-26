@@ -308,6 +308,15 @@ refluxReturn[].share* n >=0 <=1
 ```
 
 
+### ejector
+Steam-jet ejector, one stage, adiabatic, no shaft: inputs ( motive suction ), in that order, both all vapour [`src/unitOperations/ejector/Ejector.H`]
+```
+eta_nozzle* n >0 <=1
+eta_mixing* n >0 <=1
+eta_diffuser* n >0 <=1
+```
+
+
 ### electricLoad
 Shaft sink / electrical generator [`src/unitOperations/rotating/ElectricLoad.H`]
 ```

@@ -19,3 +19,5 @@ tutorials/unsteady/unsteady04_uf_feed_and_bleed_startup	UF	liquidDensity	declare
 tutorials/steady/reactors/cstr01_first_order	reactor	liquidDensity	idealMixing[anchoredRackett]
 tutorials/steady/reactors/pfr01_first_order	reactor	liquidDensity	idealMixing[anchoredRackett]
 tutorials/steady/membranes/membrane27_swro_energy_recovery	PX	liquidDensity	solutionLaw.NaCl-water
+tutorials/steady/hydraulics/ejector01_steam_jet_air_load	stage1	vapourVolume	kernel.vapourVolume.equationOfState
+tutorials/steady/hydraulics/ejector01_steam_jet_air_load	stage1	liquidDensity	referenceEquation.IAPWS95

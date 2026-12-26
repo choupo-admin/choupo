@@ -8365,6 +8365,48 @@ THE FIRST BUBBLE AND THE LAST DROP. A liquid of 50 mol \% benzene and 50 mol \% 
 \end{tutgolden}
 
 \clearpage
+\tutentry{flashSpec05\_ejector01\_chain}{tutorials/props/thermo/flashSpec05\_ejector01\_chain}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{nozzleIsentropic}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{nozzleExit}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{mixed}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{diffuserIsentropic}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{discharge}\\[-1pt]{\tiny flashSpec}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The five states inside the steam-jet ejector of ejector01\_steam\_jet\_air\_load, each asked of the general flash specification alone: the end of the nozzle without and with loss, the mixed stream, the end of the diffuser without loss, and the discharge}
+\begin{tutnarrative}
+A SECOND ROUTE to the numbers of the ejector unit. Inside the case ejector01\_steam\_jet\_air\_load (tutorials/steady/hydraulics) one unit walks through five states. Here each of them is one independent question to the flash specification, on the same property package:
+
+nozzleIsentropic P and the entropy of the motive steam nozzleExit P and the enthalpy the unit reports mixed P and the enthalpy the unit reports diffuserIsentropic the discharge P and the mixed stream's entropy discharge the discharge P and the enthalpy the feeds bring in
+
+The pressures, enthalpies and the entropy typed below are COPIED from that run, in the molar units of the dictionary (the unit prints them per kilogram). bin/curate/check\_ejector.py holds them to the run and closes the diffuser's balance on the answers: if the unit changes, this file is retyped on purpose, never silently.
+
+\end{tutnarrative}
+\tutreadme{The ejector of tutorials/steady/hydraulics/ejector01\_steam\_jet\_air\_load turns a jet of steam into a vacuum pump. Its unit walks through five states and prints one discharge pressure. This case asks for the same five states separately, with no ejector in it, from the general flash specification: give a pressure and an entropy (or an enthalpy) and it returns the temperature and how much is vapor.}
+\tutreadme{A device is a list of states joined by balances. Entropy says where a part $\ast$would$\ast$ end without loss, energy where it $\ast$does$\ast$ end, and the difference is what an efficiency measures.}
+\tutreadme{The mixture has 297 169 J/kg of kinetic energy (770.93 m/s) and 0.0193625 kg/mol, that is 5753.93 J/mol. The diffuser recovers 0.75 of it, 4315.45 J/mol. The enthalpies here are -208 977.76 and -213 293.21 J/mol: the difference is 4315.45. That closes the balance which fixes the discharge pressure, on states the unit did not supply.}
+\tutreadme{The pressures, the enthalpies and the entropy typed in system/propsDict are copied from the run of ejector01, and bin/curate/check\_ejector.py compares them with it: if the unit changes, this file must be retyped on purpose. The two cases share one property package and one flash, so what is checked is the unit's use of them, not the flash. The model is that of ejector01: equilibrium states, declared efficiencies, no measured ejector.}
+\begin{tutgolden}
+\goldrow{diag}{nozzleIsentropic}{H}{-248900.921121}
+\goldrow{diag}{nozzleIsentropic}{H\_per\_mass}{-13816.315355}
+\goldrow{diag}{nozzleIsentropic}{P}{10000}
+\goldrow{diag}{nozzleIsentropic}{S}{185.875358009}
+\goldrow{diag}{nozzleIsentropic}{S\_per\_mass}{10.3178106028}
+\goldrow{diag}{nozzleIsentropic}{T}{318.955607803}
+\goldrow{diag}{nozzleIsentropic}{dH\_fromReference}{-12387.9484088}
+\goldrow{diag}{nozzleIsentropic}{flashes}{0}
+\goldrow{diag}{nozzleIsentropic}{iterations}{0}
+\goldrow{diag}{nozzleIsentropic}{onSaturationPlateau}{1}
+\goldrow{diag}{nozzleIsentropic}{ref\_H}{-236512.972712}
+\goldrow{diag}{nozzleIsentropic}{ref\_P}{800000}
+\goldrow{diag}{nozzleIsentropic}{ref\_S}{185.875358009}
+\goldrow{diag}{nozzleIsentropic}{ref\_T}{453.15}
+\goldmore{74}
+\end{tutgolden}
+
+\clearpage
 \tutentry{headNumbers03\_boiling\_and\_vapour\_pressure}{tutorials/props/thermo/headNumbers03\_boiling\_and\_vapour\_pressure}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

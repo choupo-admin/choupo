@@ -2275,6 +2275,11 @@
       "exit": 0,
       "claim": "check_psat_at_boiling_point: OK -- 464 records give 1 atm at their own Tb within 5 %, 19 named exceptions, 7 with a Tb that says it is nominal",
       "seconds": 0.2
+    },
+    "check_ejector": {
+      "exit": 0,
+      "claim": "check_ejector: OK -- 6 ejector case(s): omega and momentum on the stream table's masses, the discharge's enthalpy that of the inlets to 1e-07 of it, entropy production the ledger's within its own tolerance and its exergy, the reversible limit returns the motive pressure, argon on the closed perfect-gas formula, P_out of the witness closed again on five states of flashSpec; 148 comparisons.  NOT CHECKED: a measured ejector (the efficiencies are declared), the state door both routes share",
+      "seconds": 8.0
     }
   }
 }

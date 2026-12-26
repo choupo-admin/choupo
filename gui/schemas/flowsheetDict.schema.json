@@ -97,6 +97,7 @@
             "reagentDoser",
             "splitter",
             "valve",
+            "ejector",
             "storageTank",
             "pipe",
             "agitatedVessel",

@@ -435,6 +435,12 @@ ENTRIES = [
        note="C1075: ethyl acetate + water on a typed UNIQUAC pair, without a pair, ideal and on the two group methods, beside the "
             "recommended solubilities typed from their pages; four NRTL pairs of 1-butanol + water scored on the measured files of "
             "curate14, read by the chapter networks-in-thermodynamics; needs the built engine"),
+    _e("ejectorPageVsUnit", ["gui/src/ui/methods/ejectorPageVsUnit.json"],
+       [PY, "bin/curate/c777_ejector_rows.py"],
+       [PY, "bin/curate/c777_ejector_rows.py", "--check"], "build",
+       note="C777: the perfect-gas formula of the chapter laval-nozzle beside the ejector unit on the same streams and efficiencies, and what one "
+            "normal shock in the mixed stream is worth; it also writes two marked blocks of the README of ejector01 (that file is not listed as an "
+            "output: the rest of it is written by hand); needs the built engine"),
     _e("gasEmissionsTable", ["gui/src/ui/methods/gasEmissionsTable.json"],
        [PY, "bin/curate/c206_gas_rows.py"],
        [PY, "bin/curate/c206_gas_rows.py", "--check"], "build",

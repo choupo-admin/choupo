@@ -207,6 +207,11 @@ export const SYMBOLS: readonly UnitSymbolSpec[] = [
     //  The bow-tie is the VALVE's own symbol and belongs to nothing else.
     path: "M11 15l13 9-13 9z M37 15L24 24l13 9z M24 24v-9 M18 15h12"
         + " M3 24h8 M37 24h8" },
+  { cls: "Ejector", label: "ejector (steam jet)",
+    //  A tube that narrows and widens again: the motive nozzle inside its
+    //  mouth, the load drawn in from below, the diffuser to the right.
+    path: "M11 14h6l9 7 14-7v20l-14-7-9 7h-6z M14 21l6 3-6 3z"
+        + " M3 24h11 M14 34v10 M40 24h5" },
   { cls: "GasSolidSplitter", label: "gas-solid splitter (ideal)",
     //  A splitter whose branches are PHASES.  It models no mechanism, so it
     //  is not drawn as a cyclone.
@@ -516,6 +521,7 @@ export const UNIT_CLASS: { readonly [type: string]: string } = {
   reagentDoser: "ReagentDoser",
   splitter: "Splitter",
   valve: "Valve",
+  ejector: "Ejector",
   storageTank: "StorageTank",
   pipe: "Pipe",
   agitatedVessel: "AgitatedVessel",

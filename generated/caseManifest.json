@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2217,
+  "cases": 2225,
   "witnesses": 16,
   "validationOp": 13,
   "anchored": 54
@@ -27011,6 +27011,17 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/thermo/flashSpec05_ejector01_chain": {
+   "application": "choupoProps",
+   "ops": [
+    "flashSpec"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/props/thermo/headNumbers03_boiling_and_vapour_pressure": {
    "application": "choupoProps",
    "ops": [
@@ -32801,6 +32812,88 @@
    ],
    "hasGolden": false
   },
+  "tutorials/steady/hydraulics/ejector01_steam_jet_air_load": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "ejector"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/hydraulics/ejector02_two_stage_intercondenser": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "condenser",
+    "ejector",
+    "isothermalFlash"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/hydraulics/ejector03_single_stage_to_atmosphere": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "ejector"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/hydraulics/ejector04_reversible_limit": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "ejector"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/hydraulics/ejector05_low_ratio_converging_nozzle": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "ejector"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/hydraulics/ejector06_argon_perfect_gas": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "ejector"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/hydraulics/ejector07_suction_below_triple_point_refused": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "ejector"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
+   },
+   "roles": [],
+   "hasGolden": false
+  },
   "tutorials/steady/hydraulics/letdown01_ammonia_flashing": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -37830,6 +37923,7 @@
     "tutorials/props/thermo/flashSpec02_window_edges",
     "tutorials/props/thermo/flashSpec03_vapour_fraction_edges",
     "tutorials/props/thermo/flashSpec04_benzene_toluene_bubble_dew",
+    "tutorials/props/thermo/flashSpec05_ejector01_chain",
     "tutorials/props/thermo/headNumbers03_boiling_and_vapour_pressure",
     "tutorials/props/thermo/heavyWater01_isotope_effect",
     "tutorials/props/thermo/phaseSplit01_freeze_water_ethanol",
@@ -38236,6 +38330,13 @@
     "tutorials/steady/hydraulics/agitation01_helical_ribbon_polymer_melt",
     "tutorials/steady/hydraulics/agitation02_yield_stress_refused",
     "tutorials/steady/hydraulics/agitation03_shear_thickening_refused",
+    "tutorials/steady/hydraulics/ejector01_steam_jet_air_load",
+    "tutorials/steady/hydraulics/ejector02_two_stage_intercondenser",
+    "tutorials/steady/hydraulics/ejector03_single_stage_to_atmosphere",
+    "tutorials/steady/hydraulics/ejector04_reversible_limit",
+    "tutorials/steady/hydraulics/ejector05_low_ratio_converging_nozzle",
+    "tutorials/steady/hydraulics/ejector06_argon_perfect_gas",
+    "tutorials/steady/hydraulics/ejector07_suction_below_triple_point_refused",
     "tutorials/steady/hydraulics/letdown01_ammonia_flashing",
     "tutorials/steady/hydraulics/pipe01_water_line",
     "tutorials/steady/hydraulics/pipe02_airwater_twophase",
@@ -38669,6 +38770,7 @@
     "tutorials/steady/heat/condenser02_surface_vacuum",
     "tutorials/steady/heat/condenser03_air_in_steam",
     "tutorials/steady/heat/phasechange01_partial_condenser",
+    "tutorials/steady/hydraulics/ejector02_two_stage_intercondenser",
     "tutorials/steady/power/rankine02_water",
     "tutorials/steady/power/rankine05_condensing_cycle"
    ],
@@ -38898,6 +39000,15 @@
     "tutorials/ctrl/ctrl24_tank_two_feeds_step",
     "tutorials/ctrl/ctrl25_tank_imposed_outflow_step",
     "tutorials/unsteady/unsteady05_tank_valve_drain"
+   ],
+   "ejector": [
+    "tutorials/steady/hydraulics/ejector01_steam_jet_air_load",
+    "tutorials/steady/hydraulics/ejector02_two_stage_intercondenser",
+    "tutorials/steady/hydraulics/ejector03_single_stage_to_atmosphere",
+    "tutorials/steady/hydraulics/ejector04_reversible_limit",
+    "tutorials/steady/hydraulics/ejector05_low_ratio_converging_nozzle",
+    "tutorials/steady/hydraulics/ejector06_argon_perfect_gas",
+    "tutorials/steady/hydraulics/ejector07_suction_below_triple_point_refused"
    ],
    "electricLoad": [
     "tutorials/steady/electrodialysis/ed01_nacl_desalination",
@@ -39172,6 +39283,7 @@
     "tutorials/steady/flowsheets/proxy01_gas_loop",
     "tutorials/steady/flowsheets/recycle_autoinit_tear",
     "tutorials/steady/heat/condenser03_air_in_steam",
+    "tutorials/steady/hydraulics/ejector02_two_stage_intercondenser",
     "tutorials/steady/hydraulics/letdown01_ammonia_flashing",
     "tutorials/steady/optimisation/optim02_process_cost",
     "tutorials/steady/optimisation/optim05_reactor_npv",
@@ -42399,6 +42511,7 @@
     "tutorials/steady/hydraulics/agitation01_helical_ribbon_polymer_melt",
     "tutorials/steady/hydraulics/agitation02_yield_stress_refused",
     "tutorials/steady/hydraulics/agitation03_shear_thickening_refused",
+    "tutorials/steady/hydraulics/ejector06_argon_perfect_gas",
     "tutorials/steady/hydraulics/pipe01_water_line",
     "tutorials/steady/hydraulics/pipe03_sucrose_syrup_measured",
     "tutorials/steady/hydraulics/pipe04_powerlaw_polymer_solution",
@@ -43649,6 +43762,7 @@
     "tutorials/props/thermo/flashSpec02_window_edges",
     "tutorials/props/thermo/flashSpec03_vapour_fraction_edges",
     "tutorials/props/thermo/flashSpec04_benzene_toluene_bubble_dew",
+    "tutorials/props/thermo/flashSpec05_ejector01_chain",
     "tutorials/props/thermo/piston01_adiabatic_n2",
     "tutorials/props/thermo/throttle01_gas_inversion"
    ],

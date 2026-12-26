@@ -17,7 +17,7 @@ person.  For prose, groupings and worked examples instead of an
 alphabetical dump, read [`unit-ops.md`](unit-ops.md) beside it; to be
 taught rather than to look something up, read the User Guide.
 
-*138 of 138 registered operations carry a schema and are documented below.*
+*139 of 139 registered operations carry a schema and are documented below.*
 
 ## `FUG`  (FUG operation)
 
@@ -463,6 +463,16 @@ A level-bearing storage tank of choupoCtrl / choupoSemiContinuous: a liquid hold
 | `outflow` | ✓ | object | — | The declared outflow (DynamicTank.cpp:80-107): `mode flow` (a manipulated molar flow F; the level integrates) or `mode valve` (a valve on… |
 | `UA` |   | number | W/K | U*A in W/K (raw SI). Heat to the holdup is UA (T_jacket - T). Defaults to 0: no jacket, adiabatic (DynamicTank.cpp:73). |
 | `T_jacket` |   | number | K | Jacket fluid temperature. Defaults to the initial temperature of the holdup (no heat flows) (DynamicTank.cpp:74). A controller's actuator… |
+
+## `ejector`  (ejector operation)
+
+Steam-jet ejector, one stage, adiabatic, no shaft: inputs ( motive suction ), in that order, both all vapour; outputs ( discharge ). Three DECLARED efficiencies (nozzle, constant-pressure mixing at the suction pressure, diffuser) and no geometry. The discharge pressure is a RESULT: to ask for one, manipulate the motive flow with a designSpec. No efficiency has a default; the unit is a balance held to no measured ejector.
+
+| Field | Required | Type | Unit | Description |
+|---|:-:|---|---|---|
+| `eta_nozzle` | ✓ | number | - | Kinetic energy of the motive jet over the isentropic enthalpy drop from the motive state to the suction pressure (0 < eta <= 1). |
+| `eta_mixing` | ✓ | number | - | Kinetic energy of the mixed stream over what momentum-conserving mixing with the load at rest would keep (0 < eta <= 1). |
+| `eta_diffuser` | ✓ | number | - | Isentropic enthalpy rise from the suction pressure to the discharge pressure over the kinetic energy entering the diffuser (0 < eta <= 1). |
 
 ## `electricLoad`  (electricLoad operation)
 

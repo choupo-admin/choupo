@@ -736,6 +736,26 @@ SOURCE_SABOTAGES = [
                "gamma with its mole fraction.  The `inert` witness arm and the Gibbs-Duhem and "
                "symmetry arms of the unifac groupless system must fail.",
     },
+    {
+        "gate": "check_ejector.py",
+        "kind": "source/omega-on-moles",
+        "file": "src/unitOperations/ejector/Ejector.cpp",
+        "find": 'const scalar omega = m_s / m_m;',
+        "replace": 'const scalar omega = load.F / motive.F;',
+        "why": "C777: the entrainment ratio taken on moles.  P_out moves by +31 % on ejector01 "
+               "while mass, energy and the second law all hold; only the stream table's own "
+               "masses, row (a), can refuse it.",
+    },
+    {
+        "gate": "check_ejector.py",
+        "kind": "source/first-law-half-percent",
+        "file": "src/unitOperations/ejector/Ejector.cpp",
+        "find": 'states.at(SpecPair::PH, P_d, H_0, z_x,',
+        "replace": 'states.at(SpecPair::PH, P_d, 1.005 * H_0, z_x,',
+        "why": "C777: a discharge enthalpy wrong by 0.5 %.  The unit declares no duty, so its "
+               "energy verdict is NOT_JUDGED, and 0.81 kW is under the 1 kW that "
+               "check_energy_closure allows a plant without a scale: row (j) must fail.",
+    },
 ]
 
 

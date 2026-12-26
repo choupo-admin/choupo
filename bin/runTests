@@ -10906,6 +10906,24 @@ if [ "$#" -eq 0 ]; then
     fi
     rm -f /tmp/swrogate.$$
 
+    # Ejector gate (2026-12-26, BACKLOG C777): the discharge enthalpy of an
+    # ejector is that of its feeds whatever it does in between, so mass and
+    # energy close while the discharge pressure is wrong (omega on moles
+    # +31 %, the kinetic energy on the wrong molar mass -11 %, the mixed stream
+    # priced dry +10 %, each compiled and seen).  The gate recomputes from the
+    # stream table, the ledgers, the closed perfect-gas formula and five states
+    # of the flash specification, and holds the unit's first law, which no
+    # duty makes visible elsewhere.
+    if gate_exec "$ROOT/bin/curate/check_ejector.py" > /tmp/ejector.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "ejector-gate" "$(gate_claim check_ejector /tmp/ejector.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_ejector.py)\n" "ejector-gate"
+        cat /tmp/ejector.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/ejector.$$
+
     # Boron-split gate (2026-11-02, DEV.md 4c C198 Stage 1): boron carried as
     # boric acid and borate split by the pH.  The record is the databank's
     # number; alpha is recomputed from the record, the declared pH and the

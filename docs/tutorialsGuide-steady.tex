@@ -13692,6 +13692,292 @@ The agitation01 case with a SHEAR-THICKENING flow curve (a power law with n = 1.
 \tutreadme{agitation01 with a power-law curve of index 1.3: the viscosity is highest at the impeller (p. 396).}
 
 \clearpage
+\tutentry{ejector01\_steam\_jet\_air\_load}{tutorials/steady/hydraulics/ejector01\_steam\_jet\_air\_load}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage1) at (0.0,-0.0) {\textbf{stage1}\\[-1pt]{\tiny ejector}};
+  \draw[->] ($(stage1.west)+(-1.05,-0.17)$) -- ($(stage1.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {motiveSteam};
+  \draw[->] ($(stage1.west)+(-1.05,0.17)$) -- ($(stage1.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {load};
+  \draw[->] ($(stage1.east)+(0,0.00)$) -- ($(stage1.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {discharge};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Steam-jet ejector: 8 bar steam draws humid air at 0.1 bar}
+\begin{tutnarrative}
+One ejector stage. Steam at 8 bar (the motive) leaves a nozzle as a fast jet at the suction pressure, draws humid air (the load) in from 0.1 bar, shares its momentum with it, and a widening passage (the diffuser) turns the speed of the mixture back into pressure.
+
+motiveSteam, load $\to$ stage1 (ejector) $\to$ discharge
+
+The discharge pressure is a RESULT. The three efficiencies are DECLARED: 0.95 and 0.85 are the values assumed by the EduTools chapter on nozzles; 0.75 was chosen a little below what one normal shock in this mixed stream followed by a loss-free diffusion is worth. No measured ejector is behind any of the three.
+
+\end{tutnarrative}
+\tutreadme{A steam-jet ejector is a tube with a small steam nozzle inside it. Steam at high pressure leaves the nozzle as a very fast jet at low pressure. The jet drags the surrounding gas along, the two streams mix, and a passage that slowly widens (the diffuser) brakes the mixture: the speed turns back into pressure. Nothing turns and nothing needs a motor, which is why ejectors keep the vacuum of condensers and of vacuum columns.}
+\tutreadme{Here 39.6 kg/h of steam at 8 bar and 453.15 K (the $\ast$motive$\ast$ stream) draws 14.5 kg/h of humid air at 0.1 bar and 303 K (the $\ast$load$\ast$). At what pressure does the mixture leave?}
+\tutreadme{At 0.479 bar: the air is compressed 4.79 times, not enough to reach the atmosphere. Each kilogram of steam draws 0.367 kg of load (the $\ast$entrainment ratio$\ast$, always on mass).}
+\tutreadme{$\ast$ The pressure is a result. The case gives both flows and three efficiencies; the unit finds the pressure. To ask for a pressure, let a design specification find the steam flow, as ejector02 and ejector03 do. $\ast$ The jet is wet and faster than sound. It leaves the nozzle at 1143 m/s and 319.0 K, with 83.4 \% of it still vapor. After mixing the stream moves at 771 m/s, 2.03 times the speed of sound. $\ast$ The discharge is hot. All the energy of the steam is still there: 423.6 K, all vapor. $\ast$ Mixing is where the work is lost. A fast stream and a slow one become one stream of a single speed. That step produces 9.98 W/K of the 13.94 W/K of entropy; the nozzle 1.19 W/K, the diffuser 2.78 W/K. $\ast$ There is a ceiling. With no load at all, these efficiencies give 1.58 bar, whatever the steam flow. $\ast$ Two throats are printed. The narrowest section of the nozzle has 3.52 mm if the steam condenses the moment it can, 3.46 mm if it stays dry. A real nozzle lies between, nearer the dry value.}
+\tutreadme{Flows. Load: 0.250 $\times$ 18.015 + 0.275 $\times$ 28.013 + 0.073 $\times$ 31.999 = 14.543 kg/h. Steam: 2.2 $\times$ 18.015 = 39.633 kg/h. Entrainment ratio 14.543 / 39.633 = 0.3669.}
+\tutreadme{The jet, from a steam table. Steam at 8 bar and 180 $^\circ$C: h = 2792.4 kJ/kg, s = 6.7154 kJ/(kg K). At 0.1 bar the saturated liquid has h = 191.8 and s = 0.6492, the saturated vapor h = 2583.9 and s = 8.1489.}
+\begin{tutgolden}
+\goldrow{stream}{discharge}{F}{0.000777222222222}
+\goldrow{stream}{discharge}{T}{423.607261577}
+\goldrow{stream}{load}{F}{0.000166111111111}
+\goldrow{stream}{load}{T}{303}
+\goldrow{stream}{motiveSteam}{F}{0.000611111111111}
+\goldrow{stream}{motiveSteam}{T}{453.15}
+\goldrow{kpi}{stage1}{A\_throat\_dryVapour}{9.39136018065e-06}
+\goldrow{kpi}{stage1}{A\_throat\_equilibrium}{9.70384271507e-06}
+\goldrow{kpi}{stage1}{G\_throat\_dryVapour}{1172.26540724}
+\goldrow{kpi}{stage1}{G\_throat\_equilibrium}{1134.51619012}
+\goldrow{kpi}{stage1}{P\_motive}{800000}
+\goldrow{kpi}{stage1}{P\_out}{47881.5509902}
+\goldrow{kpi}{stage1}{P\_out\_over\_zeroLoad}{0.302890972304}
+\goldrow{kpi}{stage1}{P\_out\_zeroLoad}{158081.802921}
+\goldmore{55}
+\end{tutgolden}
+
+\clearpage
+\tutentry{ejector02\_two\_stage\_intercondenser}{tutorials/steady/hydraulics/ejector02\_two\_stage\_intercondenser}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage1) at (0.0,-0.0) {\textbf{stage1}\\[-1pt]{\tiny ejector}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (interCondenser) at (2.9,-0.0) {\textbf{interCondenser}\\[-1pt]{\tiny condenser}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (knockOut) at (5.8,-0.0) {\textbf{knockOut}\\[-1pt]{\tiny isothermalFlash}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage2) at (8.7,-0.0) {\textbf{stage2}\\[-1pt]{\tiny ejector}};
+  \draw[->] ($(stage1.west)+(-1.05,-0.17)$) -- ($(stage1.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {motive1};
+  \draw[->] ($(stage1.west)+(-1.05,0.17)$) -- ($(stage1.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {load};
+  \draw[->] (stage1) -- (interCondenser) node[midway, above, font=\tiny] {d1};
+  \draw[->] (interCondenser) -- (knockOut) node[midway, above, font=\tiny] {d1cold};
+  \draw[->] ($(stage2.west)+(-1.05,0.00)$) -- ($(stage2.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {motive2};
+  \draw[->] (knockOut) -- (stage2) node[midway, above, font=\tiny] {vent};
+  \draw[->] ($(knockOut.east)+(0,0.00)$) -- ($(knockOut.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {condensate};
+  \draw[->] ($(stage2.east)+(0,0.00)$) -- ($(stage2.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {d2};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Two ejector stages with a condenser between them, from 0.1 bar to the atmosphere}
+\begin{tutnarrative}
+The load of ejector01 taken from 0.1 bar to the atmosphere in two stages, with a condenser between them.
+
+motive1, load $\to$ stage1 (ejector) $\to$ d1 d1 $\to$ interCondenser (outlet 313 K) $\to$ d1cold d1cold $\to$ knockOut (flash at its inlet T, P) $\to$ condensate $\to$ vent motive2, vent $\to$ stage2 (ejector) $\to$ d2
+
+The condenser takes out most of the first stage's steam as water, so the second stage does not have to compress it. system/outerDict finds the two motive flows that put stage1 at 0.30 bar and stage2 at 1 atm. The pressure between the stages is a choice, not an optimum.
+
+\end{tutnarrative}
+\tutreadme{An ejector uses a jet of steam to drag a gas from a low pressure to a higher one (ejector01 explains the parts). One stage of ejector01 lifts its humid air from 0.1 bar to about half a bar. To reach the atmosphere, plants put stages in series, and between them a condenser. Why the condenser?}
+\tutreadme{Because the second stage would otherwise have to lift the first stage's steam as well. Here the condenser turns 24.7 kg/h of the 36.8 kg/h that leave the first stage into water, and the second stage draws only 12.1 kg/h.}
+\tutreadme{The two stages take 22.25 and 34.41 kg/h of steam at 8 bar, 56.66 kg/h in all, for 14.54 kg/h of load: 3.90 kg of steam per kg of load. ejector03 does the same duty in one stage with 141.1 kg/h; two stages with a condenser save 60 \% of the steam.}
+\tutreadme{motive1, load $\to$ stage1 $\to$ d1 $\to$ interCondenser $\to$ d1cold $\to$ knockOut $\to$ condensate $\to$ vent motive2, vent $\to$ stage2 $\to$ d2}
+\tutreadme{$\ast$ The pressures are asked for, the steam is found. system/outerDict adjusts the two steam flows until the first stage leaves at 0.30 bar and the second at 1 atm. $\ast$ The condenser costs little. It gives 18.14 kW to the cooling water and works at 313 K, an ordinary temperature, because the first stage has already raised the pressure: at 0.1 bar the water in the load would condense only when colder. $\ast$ The air is not gone. All of it leaves through the vent, with some steam: 24.4 \% of the vent is water vapor. $\ast$ The second stage draws 0.351 kg per kg of steam, the first 0.654, because it compresses 3.38 times, not 3.}
+\tutreadme{The water. Into the first stage go 1.2349 kmol/h of steam and 0.2500 of water vapor in the load, 1.4849 in all. Out come 1.3725 as condensate (all of it water to five digits) and 0.2442 $\times$ 0.4604 = 0.1124 in the vent: 1.4849.}
+\begin{tutgolden}
+\goldrow{stream}{condensate}{F}{0.000381251146268}
+\goldrow{stream}{condensate}{T}{313}
+\goldrow{stream}{d1}{F}{0.00050915106643}
+\goldrow{stream}{d1}{T}{407.511747554}
+\goldrow{stream}{d1cold}{F}{0.00050915106643}
+\goldrow{stream}{d1cold}{T}{313}
+\goldrow{stream}{d2}{F}{0.000658501179385}
+\goldrow{stream}{d2}{T}{428.683132005}
+\goldrow{stream}{load}{F}{0.000166111111111}
+\goldrow{stream}{load}{T}{303}
+\goldrow{stream}{motive1}{F}{0.000343039955319}
+\goldrow{stream}{motive1}{T}{453.15}
+\goldrow{stream}{motive2}{F}{0.000530601259222}
+\goldrow{stream}{motive2}{T}{453.15}
+\goldmore{153}
+\end{tutgolden}
+
+\clearpage
+\tutentry{ejector03\_single\_stage\_to\_atmosphere}{tutorials/steady/hydraulics/ejector03\_single\_stage\_to\_atmosphere}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage1) at (0.0,-0.0) {\textbf{stage1}\\[-1pt]{\tiny ejector}};
+  \draw[->] ($(stage1.west)+(-1.05,-0.17)$) -- ($(stage1.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {motiveSteam};
+  \draw[->] ($(stage1.west)+(-1.05,0.17)$) -- ($(stage1.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {load};
+  \draw[->] ($(stage1.east)+(0,0.00)$) -- ($(stage1.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {discharge};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{One ejector stage from 0.1 bar to the atmosphere: how much steam it takes}
+\begin{tutnarrative}
+The load of ejector01 taken from 0.1 bar to the atmosphere in ONE stage. Same units, same efficiencies; system/outerDict finds the motive flow that puts the discharge at 1 atm.
+
+motiveSteam, load $\to$ stage1 (ejector) $\to$ discharge
+
+Read it beside ejector02, which does the same duty in two stages.
+
+\end{tutnarrative}
+\tutreadme{The same ejector and the same humid air as ejector01 (which explains the parts), but now the mixture must leave at 1 atm: a compression of 10.13 times in a single stage. How much steam does it take?}
+\tutreadme{141.1 kg/h of steam at 8 bar for 14.54 kg/h of load, 9.70 kg per kg. ejector01 compresses 4.79 times with 2.73 kg per kg.}
+\tutreadme{$\ast$ The steam grows much faster than the pressure. Twice the compression takes 3.6 times the steam. More steam per kg of load means a faster mixture (955 m/s against 771), and that speed is what the diffuser turns into pressure. $\ast$ There is a wall. With no load at all these efficiencies give 1.58 bar. The discharge is already at 64.1 \% of that, and the closer it comes, the more steam each kilogram of load needs. system/outerDict finds the flow because the pressure rises with the steam, all the way to that ceiling and never past it. $\ast$ Stages with a condenser between them do this duty with 60 \% less steam: read ejector02 next.}
+\tutreadme{entrainment ratio 14.543 / 141.075 = 0.1031 kg/kg jet the same nozzle as ejector01 = 1143 m/s mixture sqrt(0.85) x 1143.0 / 1.1031 = 955.3 m/s energy 7.8309 kmol/h of steam at -236 513 J/mol and 0.598 of load at -100 947 J/mol make -531.25 kW, and the discharge carries the same}
+\tutreadme{The three efficiencies are declared (0.95, 0.85, 0.75) and held to no measured ejector; the load is at rest before it mixes; every state is at phase equilibrium; there is no geometry. In this case one of the three is generous. The mixture moves at 2.51 times the speed of sound; one normal shock at that speed, with no other loss, would be worth a diffuser efficiency of 0.63, not 0.75. With that value the same steam gives 0.73 bar, and even with no load at all one shock at full speed gives 0.88 bar: such a stage never reaches the atmosphere. The table is in the README of ejector01.}
+\begin{tutgolden}
+\goldrow{stream}{discharge}{F}{0.00234137827459}
+\goldrow{stream}{discharge}{T}{443.490351814}
+\goldrow{stream}{load}{F}{0.000166111111111}
+\goldrow{stream}{load}{T}{303}
+\goldrow{stream}{motiveSteam}{F}{0.00217526716348}
+\goldrow{stream}{motiveSteam}{T}{453.15}
+\goldrow{kpi}{stage1}{A\_throat\_dryVapour}{3.34288103259e-05}
+\goldrow{kpi}{stage1}{A\_throat\_equilibrium}{3.45411006835e-05}
+\goldrow{kpi}{stage1}{G\_throat\_dryVapour}{1172.26540724}
+\goldrow{kpi}{stage1}{G\_throat\_equilibrium}{1134.51619012}
+\goldrow{kpi}{stage1}{P\_motive}{800000}
+\goldrow{kpi}{stage1}{P\_out}{101323.104362}
+\goldrow{kpi}{stage1}{P\_out\_over\_zeroLoad}{0.64095362331}
+\goldrow{kpi}{stage1}{P\_out\_zeroLoad}{158081.802921}
+\goldmore{55}
+\end{tutgolden}
+
+\clearpage
+\tutentry{ejector04\_reversible\_limit}{tutorials/steady/hydraulics/ejector04\_reversible\_limit}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage1) at (0.0,-0.0) {\textbf{stage1}\\[-1pt]{\tiny ejector}};
+  \draw[->] ($(stage1.west)+(-1.05,-0.17)$) -- ($(stage1.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {motiveSteam};
+  \draw[->] ($(stage1.west)+(-1.05,0.17)$) -- ($(stage1.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {load};
+  \draw[->] ($(stage1.east)+(0,0.00)$) -- ($(stage1.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {discharge};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The ejector with its three efficiencies at 1: with no load it returns the motive pressure}
+\begin{tutnarrative}
+A CHECK case: ejector01 with its three efficiencies at 1.
+
+motiveSteam, load $\to$ stage1 (ejector) $\to$ discharge
+
+With no loss in any part and no load, the jet must return exactly to the pressure it came from. With a load, a fast stream and one at rest still become one stream of a single speed, and that alone destroys work.
+
+\end{tutnarrative}
+\tutreadme{A check case. It is ejector01 (which explains what an ejector is) with the nozzle, the mixing and the diffuser all at an efficiency of 1. No machine does this; the case exists because logic alone says what the answer must be.}
+\tutreadme{With no load the jet is accelerated without loss and braked without loss, so it must come back to the pressure it left: 8 bar. The run gives 800 000 Pa. An error in the entropy of any state on the way would show here.}
+\tutreadme{With the load of ejector01 the discharge is at 1.24 bar, not 8, and entropy is still produced: 7.79 W/K, all of it in the mixing. The nozzle and the diffuser produce none.}
+\tutreadme{Momentum is conserved when a fast stream catches a slow one; kinetic energy is not. By hand, for one kilogram of steam at V and 0.3669 kg of load at rest:}
+\tutreadme{momentum 1 x V = 1.3669 x V\_mixed, so V\_mixed = V / 1.3669 kinetic energy after / before = 1.3669 x (V / 1.3669)\textasciicircum{}2 / V\textasciicircum{}2 = 1 / 1.3669 = 0.7316}
+\tutreadme{The other 26.8 \% becomes heat. The run prints 0.7316, with a jet of 1172.7 m/s and a mixture of 857.9 m/s (1172.7 / 1.3669 = 857.9). A turbine driving a compressor has no such step: between the same states, with no loss, it would lift about 2.5 times the load, because this ejector reaches 0.401 of what it would.}
+\begin{tutgolden}
+\goldrow{stream}{discharge}{F}{0.000777222222222}
+\goldrow{stream}{discharge}{T}{423.607261577}
+\goldrow{stream}{load}{F}{0.000166111111111}
+\goldrow{stream}{load}{T}{303}
+\goldrow{stream}{motiveSteam}{F}{0.000611111111111}
+\goldrow{stream}{motiveSteam}{T}{453.15}
+\goldrow{kpi}{stage1}{A\_throat\_dryVapour}{9.39136018065e-06}
+\goldrow{kpi}{stage1}{A\_throat\_equilibrium}{9.70384271507e-06}
+\goldrow{kpi}{stage1}{G\_throat\_dryVapour}{1172.26540724}
+\goldrow{kpi}{stage1}{G\_throat\_equilibrium}{1134.51619012}
+\goldrow{kpi}{stage1}{P\_motive}{800000}
+\goldrow{kpi}{stage1}{P\_out}{124060.933841}
+\goldrow{kpi}{stage1}{P\_out\_over\_zeroLoad}{0.155076167302}
+\goldrow{kpi}{stage1}{P\_out\_zeroLoad}{800000}
+\goldmore{55}
+\end{tutgolden}
+
+\clearpage
+\tutentry{ejector05\_low\_ratio\_converging\_nozzle}{tutorials/steady/hydraulics/ejector05\_low\_ratio\_converging\_nozzle}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage1) at (0.0,-0.0) {\textbf{stage1}\\[-1pt]{\tiny ejector}};
+  \draw[->] ($(stage1.west)+(-1.05,-0.17)$) -- ($(stage1.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {motiveSteam};
+  \draw[->] ($(stage1.west)+(-1.05,0.17)$) -- ($(stage1.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {load};
+  \draw[->] ($(stage1.east)+(0,0.00)$) -- ($(stage1.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {discharge};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{A steam ejector whose nozzle is not choked}
+\begin{tutnarrative}
+A CHECK case: steam at 5.5 bar entrained by steam at 8 bar.
+
+motiveSteam, load $\to$ stage1 (ejector) $\to$ discharge
+
+The suction pressure is above the pressure at which the nozzle would choke, so the nozzle only narrows and its exit is its smallest section.
+
+\end{tutnarrative}
+\tutreadme{A check case. Steam at 8 bar draws steam at 5.5 bar (ejector01 explains what an ejector is), as when a little high-pressure steam is used to raise the pressure of spent steam so that it can be used again.}
+\tutreadme{A gas that expands in a nozzle reaches the speed of sound at the narrowest section when the pressure falls to roughly half. Here it falls only to 0.69 of the start (5.5 / 8). The jet stays slower than sound, the nozzle only narrows, and its exit is its smallest section. The run says so, prints nozzleChoked 0 and an area ratio of 1.}
+\tutreadme{The mixture leaves at 6.12 bar: 1.113 times the suction, with 0.4545 kg of load per kg of steam.}
+\tutreadme{Both streams are water, so the ratio of the masses is that of the moles: 1.0 / 2.2 = 0.4545. The drop without loss is 75.54 kJ/kg, against 687.6 in ejector01.}
+\tutreadme{jet sqrt(2 x 0.95 x 75 543) = 378.9 m/s mixture sqrt(0.85) x 378.9 / 1.4545 = 240.1 m/s}
+\tutreadme{The run prints 378.9 and 240.1 m/s, 0.47 of the speed of sound.}
+\begin{tutgolden}
+\goldrow{stream}{discharge}{F}{0.000888888888889}
+\goldrow{stream}{discharge}{T}{446.911298932}
+\goldrow{stream}{load}{F}{0.000277777777778}
+\goldrow{stream}{load}{T}{433.15}
+\goldrow{stream}{motiveSteam}{F}{0.000611111111111}
+\goldrow{stream}{motiveSteam}{T}{453.15}
+\goldrow{kpi}{stage1}{A\_throat\_dryVapour}{1.01897402315e-05}
+\goldrow{kpi}{stage1}{A\_throat\_equilibrium}{1.03330397982e-05}
+\goldrow{kpi}{stage1}{G\_throat\_dryVapour}{1080.41681305}
+\goldrow{kpi}{stage1}{G\_throat\_equilibrium}{1065.43349118}
+\goldrow{kpi}{stage1}{P\_motive}{800000}
+\goldrow{kpi}{stage1}{P\_out}{612161.051687}
+\goldrow{kpi}{stage1}{P\_out\_over\_zeroLoad}{0.88617614278}
+\goldrow{kpi}{stage1}{P\_out\_zeroLoad}{690789.361319}
+\goldmore{55}
+\end{tutgolden}
+
+\clearpage
+\tutentry{ejector06\_argon\_perfect\_gas}{tutorials/steady/hydraulics/ejector06\_argon\_perfect\_gas}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage1) at (0.0,-0.0) {\textbf{stage1}\\[-1pt]{\tiny ejector}};
+  \draw[->] ($(stage1.west)+(-1.05,-0.17)$) -- ($(stage1.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {motive};
+  \draw[->] ($(stage1.west)+(-1.05,0.17)$) -- ($(stage1.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {load};
+  \draw[->] ($(stage1.east)+(0,0.00)$) -- ($(stage1.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {discharge};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Argon entrained by argon: the closed perfect-gas formula of the ejector is exact}
+\begin{tutnarrative}
+A CHECK case: argon entrained by argon. The record's heat capacity is one constant and the vapour is an ideal gas, so the fluid is a perfect gas and the ejector has a closed formula, worked in the README.
+
+motive, load $\to$ stage1 (ejector) $\to$ discharge
+
+\end{tutnarrative}
+\tutreadme{A check case. Argon draws argon (ejector01 explains what an ejector is). Argon is one atom per molecule, so its heat capacity is a constant, 5/2 of the gas constant, and here its vapor is an ideal gas: a $\ast$perfect gas$\ast$. For such a gas the whole ejector can be written in closed form, and the unit, which knows nothing of that formula and asks the property package for every state, must return the same pressure.}
+\tutreadme{Motive: 2 kmol/h at 600 K and 8 bar. Load: 1 kmol/h at 300 K and 2 bar. Efficiencies 0.95, 0.85 and 0.75, declared.}
+\tutreadme{The record gives 20.79 J/(mol K) and 39.948 kg/kmol: cp = 520.427 J/(kg K), and R / Cp = 8.314463 / 20.79 = 0.399926.}
+\tutreadme{end of the nozzle, no loss 600 x (2 / 8)\textasciicircum{}0.399926 = 344.645 K jet sqrt(2 x 0.95 x 520.427 x (600 - 344.645)) = 502.49 m/s mixture (1 kg of load per 2 of motive) speed sqrt(0.85) x 502.49 / 1.5 = 308.85 m/s temperature at rest (600 + 0.5 x 300) / 1.5 = 500 K temperature moving 500 - 308.85\textasciicircum{}2 / (2 x 520.427) = 408.356 K diffuser 0.75 x 308.85\textasciicircum{}2 / 2 = 35 770.5 J/kg pressure ratio (1 + 35 770.5 / (520.427 x 408.356))\textasciicircum{}(1 / 0.399926) = 1.4755}
+\tutreadme{The run gives 502.49 m/s, 308.85 m/s, 408.356 K, 500.00 K and a pressure ratio of 1.4755, that is 2.951 bar. bin/curate/check\_ejector.py repeats the calculation to nine digits on every full run of the test suite.}
+\tutreadme{It proves that the unit solves the equations it states. It says nothing about whether a real argon ejector would do this: the efficiencies are declared and no measured ejector is behind them. The model leaves out what ejector01 lists; condensation is not part of this case, because argon at these temperatures does not condense.}
+\begin{tutgolden}
+\goldrow{stream}{discharge}{F}{0.000833333333333}
+\goldrow{stream}{discharge}{T}{500}
+\goldrow{stream}{load}{F}{0.000277777777778}
+\goldrow{stream}{load}{T}{300}
+\goldrow{stream}{motive}{F}{0.000555555555556}
+\goldrow{stream}{motive}{T}{600}
+\goldrow{kpi}{stage1}{A\_throat\_dryVapour}{1.3500456178e-05}
+\goldrow{kpi}{stage1}{A\_throat\_equilibrium}{1.35004561773e-05}
+\goldrow{kpi}{stage1}{G\_throat\_dryVapour}{1643.89506849}
+\goldrow{kpi}{stage1}{G\_throat\_equilibrium}{1643.89506857}
+\goldrow{kpi}{stage1}{P\_motive}{800000}
+\goldrow{kpi}{stage1}{P\_out}{295095.547156}
+\goldrow{kpi}{stage1}{P\_out\_over\_zeroLoad}{0.644487399833}
+\goldrow{kpi}{stage1}{P\_out\_zeroLoad}{457876.363808}
+\goldmore{54}
+\end{tutgolden}
+
+\clearpage
+\tutentry{ejector07\_suction\_below\_triple\_point\_refused}{tutorials/steady/hydraulics/ejector07\_suction\_below\_triple\_point\_refused}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage1) at (0.0,-0.0) {\textbf{stage1}\\[-1pt]{\tiny ejector}};
+  \draw[->] ($(stage1.west)+(-1.05,-0.17)$) -- ($(stage1.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {motiveSteam};
+  \draw[->] ($(stage1.west)+(-1.05,0.17)$) -- ($(stage1.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {load};
+  \draw[->] ($(stage1.east)+(0,0.00)$) -- ($(stage1.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {discharge};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{REFUSED: with the suction at 400 Pa the motive steam would be liquid below the triple point}
+\begin{tutnarrative}
+A REFUSAL witness: the engine must stop with a message. The suction is at 400 Pa, below the triple-point pressure of water (611.657 Pa), so the jet would hold liquid water where the stable phase is ice, which the unit does not model.
+
+motiveSteam, load $\to$ stage1 (ejector) $\to$ discharge
+
+\end{tutnarrative}
+\tutreadme{The ejector of ejector01 (which explains the parts), asked to pull dry air from 400 Pa, 0.004 bar. The engine refuses the run, on purpose, and says why.}
+\tutreadme{Below 611.657 Pa and 273.16 K (the triple point of water) liquid water is not a stable phase: what condenses is ice. Steam at 8 bar that expands to 400 Pa cools below that temperature and part of it condenses. The property package would go on calling it liquid and return a number for a state that does not exist, so the unit stops:}
+\tutreadme{ejector 'stage1': liquid below the triple point of water REMEDY: raise the suction pressure (water: above 611.657 Pa).}
+\tutreadme{Water's equilibrium with its own vapor at 400 Pa is colder than at 611.657 Pa, and that is already 273.16 K: any wet steam at 400 Pa is colder than the triple point. The message gives the temperature the liquid would have had, 267.44 K, and its share, about a quarter of the jet.}
+\tutreadme{Nothing here says that an ejector cannot work at such a pressure. It says that ice would form in its jet, that this unit has no ice, and that the honest answer is then a refusal, not an estimate. There is no result to pin: the suite runs the case and requires a failed run whose text contains liquid below the triple point of water. The other limits of the unit (declared efficiencies, no measured ejector, no geometry) are those of ejector01.}
+
+\clearpage
 \tutentry{letdown01\_ammonia\_flashing}{tutorials/steady/hydraulics/letdown01\_ammonia\_flashing}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

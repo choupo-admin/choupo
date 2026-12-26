@@ -1,0 +1,108 @@
+{
+ "_comment": "RECORDED native runs by bin/curate/c777_ejector_rows.py (columns unit), and the arithmetic of lavalNozzle.ts repeated there (columns page); --check re-runs. No measured ejector. Do not edit.",
+ "duty": {
+  "Pm": 800000,
+  "Tm": 453.15,
+  "Ps": 10000,
+  "Ts": 303,
+  "etaN": 0.95,
+  "etaM": 0.85
+ },
+ "k": 1.312018,
+ "MW": 18.015,
+ "omega": 0.366948,
+ "cr": 4.788155,
+ "crAtmosphere": 10.1325,
+ "crAtmosphereRun": 10.13231,
+ "etaD": 0.75,
+ "etaDPage": 0.85,
+ "rows": [
+  {
+   "key": "jet",
+   "label": "jet velocity / m/s",
+   "page": 1039.987,
+   "unit": 1143.035,
+   "page85": 1039.987,
+   "unit85": 1143.035
+  },
+  {
+   "key": "cr",
+   "label": "compression ratio at the entrainment ratio of the case",
+   "page": 3.341668,
+   "unit": 4.788155,
+   "page85": 3.834496,
+   "unit85": 5.718886
+  },
+  {
+   "key": "omega",
+   "label": "entrainment ratio at the compression ratio of the case",
+   "page": 0.2158553,
+   "unit": 0.366948,
+   "page85": 0.2738783,
+   "unit85": 0.449265
+  },
+  {
+   "key": "steam",
+   "label": "kg of steam per kg of load, from 0.1 bar to 1 atm",
+   "page": 29.97924,
+   "unit": 9.70036,
+   "page85": 13.4698,
+   "unit85": 5.898548
+  },
+  {
+   "key": "zero",
+   "label": "compression ratio with no load",
+   "page": 12.44194,
+   "unit": 15.80818,
+   "page85": 15.90428,
+   "unit85": 21.42243
+  }
+ ],
+ "shock": [
+  {
+   "stream": "ejector01, the case of this page",
+   "V": 770.9333,
+   "PsAfter": 40855.71,
+   "TAfter": 405.1648,
+   "P0": 49003.06,
+   "etaShock": 0.7627875,
+   "etaDeclared": 0.75
+  },
+  {
+   "stream": "ejector02, first stage",
+   "V": 637.2524,
+   "PsAfter": 27417.22,
+   "TAfter": 382.4721,
+   "P0": 35393.68,
+   "etaShock": 0.8798398,
+   "etaDeclared": 0.75
+  },
+  {
+   "stream": "ejector02, second stage",
+   "V": 696.0738,
+   "PsAfter": 92982.9,
+   "TAfter": 405.8832,
+   "P0": 116172.8,
+   "etaShock": 0.8458238,
+   "etaDeclared": 0.75
+  },
+  {
+   "stream": "ejector03, one stage to 1 atm",
+   "V": 955.3407,
+   "PsAfter": 64012.53,
+   "TAfter": 430.1805,
+   "P0": 72662.25,
+   "etaShock": 0.6288743,
+   "etaDeclared": 0.75
+  },
+  {
+   "stream": "ejector01 with no load",
+   "V": 1053.826,
+   "PsAfter": 78933.42,
+   "TAfter": 441.6289,
+   "P0": 87942.82,
+   "etaShock": 0.5694247,
+   "etaDeclared": 0.75
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+type         designSpec;
+
+manipulate
+(
+    { variable streams.motive1.F;  initial 1.2 kmol/h;  min 0.8 kmol/h;  max 4.0 kmol/h; }
+    { variable streams.motive2.F;  initial 1.8 kmol/h;  min 0.6 kmol/h;  max 6.0 kmol/h; }
+);
+
+targets
+(
+    { path  stage1.P_out;   value 30000 Pa;    tol 10 Pa; }
+    { path  stage2.P_out;   value 101325 Pa;   tol 10 Pa; }
+);
+
+options
+{
+    maxIter      40;
+    tolF         1.0;
+    fdStep       1.0e-4;
+}

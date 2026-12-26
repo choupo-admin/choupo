@@ -157,6 +157,23 @@
    "refuses": [],
    "needs": []
   },
+  "ejector": {
+   "binary": "choupoSolve",
+   "judged": "each process inlet, before any unit runs when the inlet is authored, else at the unit's own solve",
+   "rule": "everyComponent",
+   "models": [
+    "Every component of the two inlets, mixed into one discharge and priced at phase equilibrium by the package."
+   ],
+   "mayPass": [
+    "Nothing: no pass-through is offered, so every component it is handed enters its equations or is refused."
+   ],
+   "refuses": [
+    "A feed that is not a vapour -- Both inlets are entrained or expanded as a vapour.",
+    "The motive inlet carrying something that is not a vapour -- The motive's nozzle starts from a vapour.",
+    "The suction inlet carrying something that is not a vapour -- The load is entrained as a vapour."
+   ],
+   "needs": []
+  },
   "electrodialysisStack": {
    "binary": "choupoSolve",
    "judged": "each process inlet, before any unit runs when the inlet is authored, else at the unit's own solve",

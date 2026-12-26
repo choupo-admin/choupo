@@ -7,11 +7,11 @@
 
 LOOK UP, never read end to end, and open only the part that holds the name.  Prose, reasons and worked examples: [`unit-ops.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/unit-ops.md); every description: [`schemas-reference.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/schemas-reference.md); components: [`components.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/components.md).  The key-line legend is at the head of each part.
 
-Registered names: 63 steady units, 9 batch vessels, 4 time-integrated units, 67 property operations.
+Registered names: 64 steady units, 9 batch vessels, 4 time-integrated units, 67 property operations.
 
 ## Parts: the file that holds each steady unit and each props operation
 
-- [`registry-reference-units-a-h.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-units-a-h.md): Steady units, 27 entries, `absorber` to `hydrocyclone`
+- [`registry-reference-units-a-h.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-units-a-h.md): Steady units, 28 entries, `absorber` to `hydrocyclone`
 - [`registry-reference-units-i-v.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-units-i-v.md): Steady units, 27 entries, `ionExchanger` to `valve`
 - [`registry-reference-props-a-f.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-props-a-f.md): Property operations, 21 entries, `activityCoefficients` to `freezingPoint`
 - [`registry-reference-props-f-p.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-props-f-p.md): Property operations, 21 entries, `frictionBench` to `polarisationIndex`

@@ -259,6 +259,7 @@ def arm_blind():
         ("diag", "monovalentWater", "permeateCharge_max", "residual_pore"),
         ("kpi", "CSTR", "newtonResidual", "residual_newton"),
         ("diag", "thiele", "newton_residual", "residual_newton"),
+        ("kpi", "stage1", "energyIdentity_W", "residual_ejector_energy"),
         ("diag", "h_identity", "water_kirchhoff_rel", "residual_identity"),
         ("diag", "h_identity", "worst_rel_err", "residual_identity"),
         ("kpi", "bed", "mass_closure_CO2", "residual_identity"),
