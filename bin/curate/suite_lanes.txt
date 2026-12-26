@@ -137,6 +137,7 @@ PRE  | ISO*2  | bin/curate/check_drill_in.py                       | ISO (privat
 PRE  | ISO    | bin/curate/check_feed_switch.py                    | ISO (private slot tree; measured: writes 0, 0/bed.profile (a case written in place; re-traced alone))
 PRE  | ISO    | bin/curate/check_thermal_bed.py                    | ISO (private slot tree; measured: writes 0 (+8 more))
 PRE  | PAR    | bin/curate/check_volatility_declaration.py         | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool
+PRE  | PAR    | bin/curate/check_assumed_enthalpy_datum.py         | gatekit.probe_copy: every run is in a private copy under /tmp; writes nothing in the tree
 PRE  | PAR    | bin/curate/check_seal_verdict.py                   | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool
 PRE  | ISO*2  | bin/curate/check_cycle_css.py                      | ISO (private slot tree; measured: writes 0 (+392 more))
 PRE  | PAR    | bin/curate/check_electrolyte_sidecars.py           | on the kit (DEV.md 4c C420 batch 2): every run is in a private gatekit.probe_copy under /tmp; writes nothing in the tree (checked: no file in the tree newer than the run)

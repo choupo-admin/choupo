@@ -4024,6 +4024,22 @@ PYEOF
     fi
     rm -f /tmp/volat.$$
 
+    # Assumed-enthalpy-datum gate (2026-12-26): a non-volatile liquid with no
+    # measured formation enthalpy may carry `assumedEnthalpyDatum pureLiquid;`,
+    # an IDENTITY that must cancel.  The plant balance of ionicLiquid01 is the
+    # same with the constant moved by -400 and +1000 kJ/mol, and a reactor
+    # consuming the component is refused by name.  Sabotage-verified
+    # 2026-12-26 (conservation check disabled -> arm (c) fails).
+    if gate_exec "$ROOT/bin/curate/check_assumed_enthalpy_datum.py" > /tmp/assumeddatum.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "assumed-enthalpy-datum-gate" "$(tail -1 /tmp/assumeddatum.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_assumed_enthalpy_datum.py)\n" "assumed-enthalpy-datum-gate"
+        cat /tmp/assumeddatum.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/assumeddatum.$$
+
     # Seal-verdict gate: the manifest's claim and its RETRACTION travel
     # together -- the tri-state verdict reaches the RESULT (it used to die
     # on stderr while every artefact inherited the release name), and the
