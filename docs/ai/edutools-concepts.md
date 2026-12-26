@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 466 concepts, each with one home section, and 1944 links to them from the prose of 203 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 469 concepts, each with one home section, and 1951 links to them from the prose of 204 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -106,7 +106,7 @@ There are 466 concepts, each with one home section, and 1944 links to them from 
 | System boundary (`system-boundary`) | system boundaries | `process-formulation`: Boundary and streams (`step=boundary-and-streams`) | 6 chapters |
 | Stream specification (`stream-specification`) | stream specifications | `process-formulation`: Stream variables and the basis (`step=stream-variables-and-the-basis`) | 2 chapters |
 | Basis of calculation (`basis-of-calculation`) | calculation basis | `process-formulation`: Stream variables and the basis (`step=stream-variables-and-the-basis`) | 1 chapters |
-| Steady state (`steady-state`) | steady-state, steady operation | `process-formulation`: Balances at steady state (`step=balances-at-steady-state`) | 34 chapters |
+| Steady state (`steady-state`) | steady-state, steady operation | `process-formulation`: Balances at steady state (`step=balances-at-steady-state`) | 35 chapters |
 | Component balance (`component-balance`) | component balances, species balance, species balances | `process-formulation`: Balances at steady state (`step=balances-at-steady-state`) | 15 chapters |
 | Element balance (`element-balance`) | element balances, atom balance, atom balances | `process-formulation`: Balances at steady state (`step=balances-at-steady-state`) | 16 chapters |
 | Degrees of freedom (`degrees-of-freedom`) | degree of freedom | `process-formulation`: Unknowns, equations and specifications (`step=unknowns-equations-and-specifications`) | 9 chapters |
@@ -212,13 +212,13 @@ There are 466 concepts, each with one home section, and 1944 links to them from 
 | Separating agent (`separating-agent`) | separating agents | `unit-operation-principle`: Energy or a second phase brings the difference about (`step=energy-or-a-second-phase-brings-the-difference-about`) | 0 chapters |
 | Equilibrium stage (`equilibrium-stage`) | equilibrium stages, theoretical stage, theoretical stages, ideal stage, ideal stages | `unit-operation-principle`: The equilibrium stage and the departure from it (`step=the-equilibrium-stage-and-the-departure-from-it`) | 23 chapters |
 | Countercurrent contact (`countercurrent-contact`) | countercurrent contacting, countercurrent flow, countercurrent cascade | `unit-operation-principle`: Stages repeated against a flow (`step=stages-repeated-against-a-flow`) | 3 chapters |
-| Flux (`flux`) | fluxes | `local-balance`: The balance on a differential volume (`step=the-balance-on-a-differential-volume`) | 27 chapters |
+| Flux (`flux`) | fluxes | `local-balance`: The balance on a differential volume (`step=the-balance-on-a-differential-volume`) | 28 chapters |
 | Newton's law of viscosity (`newtons-law-of-viscosity`) | - | `local-balance`: Three flux laws with one form (`step=three-flux-laws-with-one-form`) | 2 chapters |
 | Fourier's law (`fouriers-law`) | Fourier's law of conduction | `local-balance`: Three flux laws with one form (`step=three-flux-laws-with-one-form`) | 2 chapters |
 | Fick's law (`ficks-law`) | Fick's law of diffusion | `local-balance`: Three flux laws with one form (`step=three-flux-laws-with-one-form`) | 2 chapters |
 | Boundary condition (`boundary-condition`) | boundary conditions | `local-balance`: Boundary conditions and the heat balance of the same volume (`step=boundary-conditions-and-the-heat-balance-of-the-same-volume`) | 2 chapters |
 | Driving force (`driving-force`) | driving forces | `local-balance`: From the gradient at a wall to a transfer coefficient (`step=from-the-gradient-at-a-wall-to-a-transfer-coefficient`) | 23 chapters |
-| Boundary layer (`boundary-layer`) | boundary layers | `local-balance`: From the gradient at a wall to a transfer coefficient (`step=from-the-gradient-at-a-wall-to-a-transfer-coefficient`) | 6 chapters |
+| Boundary layer (`boundary-layer`) | boundary layers | `local-balance`: From the gradient at a wall to a transfer coefficient (`step=from-the-gradient-at-a-wall-to-a-transfer-coefficient`) | 7 chapters |
 | Random walk (`random-walk`) | random walks | `diffusion-and-films`: How far in a second (`step=how-far-in-a-second`) | 1 chapters |
 | Stokes-Einstein relation (`stokes-einstein-relation`) | - | `diffusion-and-films`: Why 10⁻⁹ in a liquid (`step=why-10-⁹-in-a-liquid`) | 0 chapters |
 | Film thickness (`film-thickness`) | film thicknesses | `diffusion-and-films`: How thin is the layer a flow leaves? (`step=how-thin-is-the-layer-a-flow-leaves`) | 4 chapters |
@@ -279,7 +279,7 @@ There are 466 concepts, each with one home section, and 1944 links to them from 
 | Stripping factor (`stripping-factor`) | stripping factors | `kremser`: Absorption factor and stripping factor (`step=absorption-factor-and-stripping-factor`) | 4 chapters |
 | Transfer unit (`transfer-unit`) | transfer units, H_OG, N_OG | `transfer-unit`: Differential balance and the transfer unit (`step=differential-balance-and-the-transfer-unit`) | 7 chapters |
 | Two-film model (`two-film-model`) | two film model | `one-flux-many-units`: Two-film model of the interfacial flux (`step=two-film-model-of-the-interfacial-flux`) | 7 chapters |
-| Mass-transfer coefficient (`mass-transfer-coefficient`) | mass-transfer coefficients, film coefficient, film coefficients | `one-flux-many-units`: Film coefficients and their driving forces (`step=film-coefficients-and-their-driving-forces`) | 22 chapters |
+| Mass-transfer coefficient (`mass-transfer-coefficient`) | mass-transfer coefficients, film coefficient, film coefficients | `one-flux-many-units`: Film coefficients and their driving forces (`step=film-coefficients-and-their-driving-forces`) | 23 chapters |
 | Henry's law (`henry-law`) | Henry constant, Henry's constant | `one-flux-many-units`: Henry's law constants (`step=henry-s-law-constants`) | 8 chapters |
 | Overall mass-transfer coefficient (`overall-mass-transfer-coefficient`) | overall mass-transfer coefficients, overall mass transfer coefficient | `one-flux-many-units`: Overall coefficients (`step=overall-coefficients`) | 2 chapters |
 | Hatta number (`hatta-number`) | Hatta | `one-flux-many-units`: Reaction in the liquid film (`step=reaction-in-the-liquid-film`) | 4 chapters |
@@ -348,8 +348,11 @@ There are 466 concepts, each with one home section, and 1944 links to them from 
 | Terminal velocity of a particle (`terminal-velocity`) | terminal velocity, terminal velocities | `fluidised-beds`: Terminal velocity and the regime boundaries (`step=terminal-velocity-and-the-regime-boundaries`) | 3 chapters |
 | Stage cut (`stage-cut`) | - | `membrane-separation`: Recovery, stage cut and rejection (`step=recovery-stage-cut-and-rejection`) | 0 chapters |
 | Rejection (`rejection`) | observed rejection, intrinsic rejection, salt rejection | `membrane-separation`: Recovery, stage cut and rejection (`step=recovery-stage-cut-and-rejection`) | 3 chapters |
-| Permeance (`permeance`) | permeances | `membrane-separation`: Flux, permeance and driving force (`step=flux-permeance-and-driving-force`) | 2 chapters |
+| Permeance (`permeance`) | permeances | `membrane-separation`: Flux, permeance and driving force (`step=flux-permeance-and-driving-force`) | 3 chapters |
 | Concentration polarization (`concentration-polarisation`) | - | `membrane-separation`: Concentration polarization: the wall is not the bulk (`step=concentration-polarization-the-wall-is-not-the-bulk`) | 2 chapters |
+| Diavolume (`diavolume`) | diavolumes | `batch-membrane`: Volume concentration factor and diavolumes (`step=volume-concentration-factor-and-diavolumes`) | 2 chapters |
+| Switch concentration (`switch-concentration`) | - | `uf-optimal-control`: The best moment to open the valve (`step=the-best-moment-to-open-the-valve`) | 0 chapters |
+| Pareto front (`pareto-front`) | Pareto fronts | `uf-optimal-control`: Time is not the only thing to count (`step=time-is-not-the-only-thing-to-count`) | 0 chapters |
 | Dispersed phase and continuous phase (`dispersed-phase`) | dispersed phase, continuous phase | `extractor-hardware`: Which liquid becomes drops (`step=which-liquid-becomes-drops`) | 0 chapters |
 | Holdup of the drops (`drop-holdup`) | - | `extractor-hardware`: Many drops: holdup and slip (`step=many-drops-holdup-and-slip`) | 1 chapters |
 | Slip velocity (`slip-velocity`) | slip velocities | `extractor-hardware`: Many drops: holdup and slip (`step=many-drops-holdup-and-slip`) | 0 chapters |

@@ -38116,6 +38116,56 @@ The case \file{diafilter07\_peg\_nacl\_fitted\_bench} runs the campaign of
 $18\,488$ and the end at $29\,478$\,s instead of $28\,847$, 2.2\,\% later, for a
 $k$ 3.7\,\% low and a $c_g$ 3.2\,\% high.
 
+\subsection{When to open the wash water: the optimum switch of an ultrafiltration batch}\label{sec:uf-optimum-switch}
+
+A batch of polymer mass $m$ is concentrated from $C_0$ to the switch $C_D$, washed there at constant volume with $N$ diavolumes, and, if the
+product asks for it, concentrated again to $C_F\ge C_D$.  The pressure is constant, the polymer is fully retained and the flux is a function of
+its concentration alone, $J_v(C)$.  With $V=m/C$ the time of a step of concentration is $\mathrm{d}t=m\,\mathrm{d}C/(A\,C^2J_v)$, on either side of the
+wash, so that
+\begin{equation}
+   t=\frac{m}{A}\left[\int_{C_0}^{C_F}\frac{\mathrm{d}C}{C^2J_v(C)}+\frac{N}{C_D\,J_v(C_D)}\right].
+   \label{eq:uf-switch-time}
+\end{equation}
+
+\paragraph{Two products, two optima.}  When $C_F$ is fixed the integral does not contain $C_D$: the two concentrations take the same sum of times
+wherever the wash is placed between them.  Only the second term is left, and the best switch is the concentration of the largest $F=CJ_v$, for any
+flux law and any $N$.  With the gel law it is $c_g/e$, where $J_v=k$; if $L_p\,\Delta p<k$ it is the corner of eq.~\eqref{eq:gel-cj-corner}.  When the wash is
+the last step $C_F=C_D$, the upper limit moves with the switch, and the result is that of section~\ref{sec:uf-gel-plateau},
+$C^*=c_g\exp[-N/(N-1)]<c_g/e$ for $N>1$.  The two answers belong to two products and neither corrects the other.  A third plan, the wash before any
+concentration, is eq.~\eqref{eq:uf-switch-time} with $C_D=C_0$.
+
+The salt of the wash is fixed on the product.  The membrane of the case holds back a little of the salt, so the last concentration raises it by some tenths
+of a percent, and the wash of the runs ends that much lower.  $N$ then depends on $C_D$ in the fourth digit, which moves the optimum by less than the
+spacing of the runs.
+
+\paragraph{How flat the minimum is.}  With $x=C_D/(c_g/e)-1$ and the gel law, $F/F_\text{max}=(1+x)[1-\ln(1+x)]=1-x^2/2+x^3/6-\dots$, and the time of the wash
+grows by the factor
+\begin{equation}
+   \frac{t_\text{DF}(x)}{t_\text{DF}(0)}\simeq 1+\frac{x^2}{2}.
+   \label{eq:uf-switch-flat}
+\end{equation}
+A switch 18\,\% low lengthens the wash by 1.7\,\%.  The total time feels only the share of the wash, about a third in the case below.
+
+\paragraph{Area and time budget.}  Every rate of eq.~\eqref{eq:uf-switch-time} is proportional to $A$.  The best switch does not depend on it, and the area for a time
+$t'$ is $A\,t/t'$.  This holds while the plant's $k$ is that of the run: a larger area with another flow along the membrane has another $k$.
+
+\paragraph{What the runs say.}  The chapter \emph{When to turn the wash water on} of the EduTools reads copies of \file{diafilter06\_peg\_nacl\_to\_targets} (1000\,L at
+5\,g/L of polymer and 1\,g/L of salt, 5.072\,m$^2$, 5\,bar, $c_g=300$\,g/L, $k=12.2$\,L/(m$^2$\,h)) for a product of 20\,mg/L of salt, 27 switches from 20 to 200\,g/L
+in each plan.  With $C_F=200$\,g/L the least row is 110\,g/L, 8.492\,h, and the row at $c_g/e=110.36$\,g/L needs the same time within a tenth of a second.  With the wash
+last the least row is 80\,g/L, 7.896\,h, beside 78.5\,g/L from the formula with the $N=3.930$ of the run.  From 85 to 130\,g/L the first plan loses less than 1\,\%.
+Washing first takes 21.1\,h and 3918\,L of water; switching at $c_g/e$ takes 178\,L and at 200\,g/L 98.6\,L in 9.54\,h.  Every switch above the least row trades time for water;
+every switch below it loses in both.
+
+\paragraph{A fitted model on the plant.}  The switch taken from the fit of the nine generated readings up to 40\,g/L ($c_g=285\pm70$\,g/L, switch 104.8\,g/L) costs 11\,s on the rig
+that generated them, and that of the fifteen up to 150\,g/L costs 7\,s, by eq.~\eqref{eq:uf-switch-flat}.  The time the model announces is not protected in this way.
+With $c_g$ held at either end of its 95\,\% interval and $k$ fitted again to the same readings, the first model announces 8.2 to 9.8\,h and the second 8.53 to 8.75\,h,
+where the rig takes 8.49\,h.  These are runs at two ends of one interval, not an interval of the time: the engine carries no uncertainty of $k$ and $c_g$ into a batch, and the
+interval of $k$ at fixed $c_g$ is left out.  The readings are generated, and nothing measured stands behind the comparison.
+
+\paragraph{Validity.}  Total retention of the polymer, a salt that passes, constant pressure, a flux without fouling, osmotic pressure or viscosity, one wash at constant
+volume, and the film coefficient of the bench on the plant (section~\ref{sec:uf-fit-from-bench}).  A wash whose make-up ratio changes in time is outside this section.
+Source of the wash rule: Ng, Lundblad \& Mitra, Sep.\ Sci.\ 11 (1976) 499; the argument for a fixed $C_F$ and the expansion are derived here.
+
 \subsection{Batch ultrafiltration of a polymer and a salt: concentration, constant-volume wash and the two-case chain}\label{sec:uf-batch-plant}
 
 The unit \code{batchDiafilter} (\file{src/unitOperations/batch/BatchDiafilter.cpp}) integrates the retentate of a membrane batch in ODE

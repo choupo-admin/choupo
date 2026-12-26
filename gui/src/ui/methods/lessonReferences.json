@@ -9226,6 +9226,40 @@
         }
       ]
     },
+    "uf-optimal-control": {
+      "references": [
+        {
+          "text": "Blatt, W. F.; Dravid, A.; Michaels, A. S.; Nelsen, L. (1970). Solute Polarization and Cake Formation in Membrane Ultrafiltration: Causes, Consequences, and Control Techniques. In: Membrane Science and Technology, pp. 47–97.",
+          "doi": "10.1007/978-1-4684-1851-4_4",
+          "note": "The film with a gel at the wall, the flux law of every run of the chapter.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1007/978-1-4684-1851-4_4: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Ng, P.; Lundblad, J.; Mitra, G. (1976). Optimization of Solute Separation by Diafiltration. Separation Science 11(5), 499–502.",
+          "doi": "10.1080/01496397608085339",
+          "note": "The wash of a batch at the concentration where the product of concentration and flux is largest: the rule of section 4.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1080/01496397608085339: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Paulen, R.; Fikar, M.; Foley, G.; Kovács, Z.; Czermak, P. (2012). Optimal feeding strategy of diafiltration buffer in batch membrane processes. Journal of Membrane Science 411–412, 160–172.",
+          "doi": "10.1016/j.memsci.2012.04.028",
+          "note": "Recipes whose wash rate changes in time, which this chapter leaves out.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.memsci.2012.04.028: authors, title, journal, volume, pages and year matched; the article was not read",
+            "date": "2026-12-26"
+          }
+        }
+      ]
+    },
     "titration-curve": {
       "references": [
         {

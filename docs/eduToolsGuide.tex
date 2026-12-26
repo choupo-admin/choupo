@@ -2133,6 +2133,22 @@ input alone.  The area is the report's hand design for the time budget (declared
 tells whether the budget is met.  The total-time
 curve against $C_D$ stays a hand check (it would take seventy runs).
 
+\subsection*{When to turn the wash water on \quad(\code{tool=uf-optimal-control})}\label{sec:edu-uf-optimal-control}
+\declaredanchor{sec:uf-optimum-switch}
+A handbook chapter (C1009), live, after the batch filtration of \emph{Membranes}, written for a student who will do the laboratory session: measure, fit, optimize,
+validate.  A vessel holds 1000\,L of a polymer and a salt; when should the wash water be opened?  Eight sections: the batch, its two moves and the one choice; what the
+bench measures; the two numbers of the gel law and how far to trust them; why washing early is dilute and washing late is slow; the best switch, for a product of fixed
+concentration and for a wash that comes last; what a wrong model costs in the recipe and in the promise; wash water against time and the area for a time budget; and
+what to compare with a run of one's own.  Eight worked examples and eight figures: three routes on a map of salt against polymer, flux against pressure, the two
+fits with their intervals, flux and the product of concentration and flux at three pressures, the parts of the time against the switch, the times that two models announce, time
+against water, and a test that fits in an afternoon.  Three controls over recorded rows: the pressure, what follows the wash, and the switch.  Six problems with worked
+solutions, a quiz of seven and the limits close the page.
+Rows are marked engine, page or assumption.  The page starts no run: \file{ufOptimalControlTable.json}, written by \file{bin/curate/c1009\_uf\_rows.py}, holds native runs of copies of
+\code{membrane29\_labstak\_m20\_peg\_nacl}, \code{membrane30\_uf\_bench\_fit}, \code{diafilter06\_peg\_nacl\_to\_targets} and \code{diafilter07\_peg\_nacl\_fitted\_bench}.  The readings of the two
+fits are generated and are called synthetic wherever they appear.  The transfer of the film from the bench to the plant is a named assumption.  The page gives no
+range in which a student's result is right: the reference is the engine, run with the conditions of the year.
+Theory: Theory Guide, \emph{When to open the wash water: the optimum switch of an ultrafiltration batch} (\theorydest{sec:uf-optimum-switch}).
+
 \subsection*{Dimensionless groups: ratios of mechanisms \quad(\code{tool=dimensionless-groups})}\label{sec:edu-dimensionless-groups}
 A handbook chapter (C721, slice G1) in the Modelling and scale-up family, and the one home of the dimensionless groups of transport.  Nine steps
 read a balance as a sum of mechanisms and divide two of them: the three diffusivities of momentum, heat and mass (kinematic viscosity, thermal

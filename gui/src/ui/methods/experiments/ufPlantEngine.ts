@@ -55,7 +55,11 @@ export interface PartialRatioRun {
   m_DF_kg: number; recovery_NaCl: number; recovery_PEG: number; cs_ppm: number;
 }
 /** What the recorder writes beside the page's own run. */
-export interface RecordedPlantRun extends EnginePlantRun { m_DF_kg: number; recovery_NaCl: number; partial: PartialRatioRun; }
+export interface RecordedPlantRun extends EnginePlantRun {
+  m_DF_kg: number; recovery_NaCl: number; partial: PartialRatioRun;
+  /** the case's declared c_gel, and the unit's own results on the product of concentration and flux: c_g/e and the largest product the run met */
+  c_gel_gL: number; c_gelOverE_gL: number; cJ_max_gm2h: number;
+}
 
 export const ENGINE_PLANT = run as unknown as RecordedPlantRun;
 

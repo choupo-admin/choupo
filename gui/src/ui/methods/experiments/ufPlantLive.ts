@@ -49,7 +49,7 @@ import { applyDictOverride, useCaseFilesRun, type DictOverride } from "../../../
 import { filesToCaseFiles, tutorialByName } from "../../../cases/tutorials.js";
 import type { CaseFiles } from "../../../case/types.js";
 import { ENGINE_PLANT, enginePlantOrigin, type EnginePlantRun, type EnginePoint } from "./ufPlantEngine.js";
-import { declaredCg, declaredK } from "./ufBenchModel.js";
+import { cgOverE, declaredCg, declaredK } from "./ufBenchModel.js";
 import { PROTOCOL, plantDiavolumes, plantPlan, saltAfter } from "./ufPlantModel.js";
 
 export const PLANT_CASE = "diafilter05_peg_nacl_one_run";
@@ -71,7 +71,7 @@ export interface LiveInputs {
 
 /** The inputs the recorded run was made at (the case as shipped). */
 export const RECORDED_INPUTS: LiveInputs = {
-  CD_gL: declaredCg() / Math.E, csf_ppm: PROTOCOL.csf_ppm, Rs: Number((1 - CASE_SIEVE_NACL).toPrecision(6)), sievePEG: 0, area_m2: ENGINE_PLANT.area_m2,
+  CD_gL: cgOverE(declaredCg()), csf_ppm: PROTOCOL.csf_ppm, Rs: Number((1 - CASE_SIEVE_NACL).toPrecision(6)), sievePEG: 0, area_m2: ENGINE_PLANT.area_m2,
 };
 const sameInputs = (a: LiveInputs, b: LiveInputs): boolean =>
   Math.abs(a.CD_gL - b.CD_gL) < 1e-6 && a.csf_ppm === b.csf_ppm && a.Rs === b.Rs && a.sievePEG === b.sievePEG && a.area_m2 === b.area_m2;

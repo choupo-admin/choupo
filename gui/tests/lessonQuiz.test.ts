@@ -83,6 +83,7 @@ import { EFFLUENT_QUIZ, EFFLUENT_STEPS } from "../src/ui/methods/effluentTreatme
 import { EMISSION_QUIZ, EMISSION_STEPS } from "../src/ui/methods/gasEmissionsLesson.js";
 import { VACUUM_QUIZ, VACUUM_STEPS } from "../src/ui/methods/vacuumSystemLesson.js";
 import { CHILLER_QUIZ, CHILLER_STEPS } from "../src/ui/methods/absorptionChillerLesson.js";
+import { UFOC_QUIZ, UFOC_STEPS } from "../src/ui/methods/ufOptimalControlLesson.js";
 import { TITRATION_QUIZ, TITRATION_STEPS } from "../src/ui/methods/titrationCurveLesson.js";
 import { FITTING_QUIZ, FITTING_STEPS } from "../src/ui/methods/modelFittingLesson.js";
 import { NETWORKS_QUIZ, NETWORKS_STEPS } from "../src/ui/methods/networksInThermodynamicsLesson.js";
@@ -767,6 +768,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "absorption-chiller": {
     quiz: CHILLER_QUIZ, quizName: "CHILLER_QUIZ", lesson: CHILLER_STEPS, lessonName: "CHILLER_STEPS",
     file: "src/ui/methods/AbsorptionChillerTool.tsx",
+  },
+  "uf-optimal-control": {
+    quiz: UFOC_QUIZ, quizName: "UFOC_QUIZ", lesson: UFOC_STEPS, lessonName: "UFOC_STEPS",
+    file: "src/ui/methods/UfOptimalControlTool.tsx",
   },
   "titration-curve": {
     quiz: TITRATION_QUIZ, quizName: "TITRATION_QUIZ", lesson: TITRATION_STEPS, lessonName: "TITRATION_STEPS",

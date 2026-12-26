@@ -118,6 +118,7 @@ def plant(k, rows):
         "V_r_L": k["arc1_V_final_m3"] * 1e3, "VCF": k["arc1_V_initial_m3"] / k["arc1_V_final_m3"],
         "diavolumes": k["arc2_diavolumes"], "V_DF_L": k["arc2_V_permeated_m3"] * 1e3, "m_DF_kg": k["arc2_m_diafiltrate_kg"],
         "R_obs_NaCl": k["R_final_NaCl"], "recovery_PEG": k["recovery_PEG20000"], "recovery_NaCl": k["recovery_NaCl"],
+        "c_gel_gL": float(re.search(r"^\s*c_gel\s+([0-9.]+)", op, re.M).group(1)), "c_gelOverE_gL": k["c_gelOverE_PEG20000"], "cJ_max_gm2h": k["cJ_max_PEG20000"],
         "washoutActual": k["arc2_recovery_NaCl"], "washoutIdeal": k["arc2_washoutIdeal_NaCl"], "points": points,
     }
 

@@ -84,7 +84,7 @@ export const UF_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Throughput and the concentration that minimizes the washing",
-    body: "To wash the salt out of a batch at constant volume the time is the number of diavolumes times the "
+    body: "To wash the salt out of a batch at constant volume the time is the number of {@diavolume|diavolumes} times the "
       + "volume divided by the permeate flow.  At a fixed mass of polymer the volume is inversely proportional to "
       + "the concentration, so the washing time is inversely proportional to the throughput \\(F = C J_v\\): "
       + "the concentration that maximizes \\(F\\) minimizes the washing time alone.  The protocol finds it as the "
@@ -147,6 +147,8 @@ export const UF_STEPS: readonly LessonStep[] = [
       { sym: "t", means: "Total time of the two stages, concentration plus washing.", unit: "h" },
     ],
     note: "For N tending to infinity the total-time optimum tends to c_g/e, the optimum of the washing alone.  It needs N above one.",
+    leadsTo: { tool: "uf-optimal-control", toolLabel: "When to wash", stepTitle: "The best moment to open the valve",
+      body: "That chapter runs the batch at many switches.  With a last concentration after the wash the best switch is c_g/e, and it says why." },
   },
   {
     n: 5,

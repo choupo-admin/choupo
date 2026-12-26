@@ -863,6 +863,7 @@
         "membrane-separation",
         "uf-virtual-lab",
         "batch-membrane",
+        "uf-optimal-control",
         "fluidised-beds",
         "solid-liquid-separation",
         "filter-press-cycle",
@@ -980,7 +981,8 @@
           "tools": [
             "membrane-separation",
             "uf-virtual-lab",
-            "batch-membrane"
+            "batch-membrane",
+            "uf-optimal-control"
           ]
         },
         {
@@ -2347,6 +2349,12 @@
           "label": "Batch filtration",
           "why": "Concentration and diafiltration of a UF or NF batch: the solute balance under two volume balances.",
           "href": "/app/?workspace=methods&tool=batch-membrane"
+        },
+        {
+          "tool": "uf-optimal-control",
+          "label": "When to wash",
+          "why": "Fit the flux of the bench, choose the moment to open the wash water, and compare a run of your own with the model.",
+          "href": "/app/?workspace=methods&tool=uf-optimal-control"
         }
       ]
     },
@@ -2786,8 +2794,8 @@
       ]
     }
   ],
-  "liveTools": 205,
-  "registryTools": 205,
+  "liveTools": 206,
+  "registryTools": 206,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -5122,6 +5130,28 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=batch-membrane"
+    },
+    {
+      "id": "uf-optimal-control",
+      "label": "When to turn the wash water on",
+      "blurb": "When to start washing a batch, from the bench to the plant.",
+      "level": "core",
+      "discipline": "Separations & phase equilibria",
+      "teaches": "Measure, fit, optimize and validate the ultrafiltration of a polymer and a salt: what the bench measures and the gel law by hand from two points; two synthetic sets of readings and what a poor one costs in the interval of the gel concentration; the product of concentration and flux and its summit at c_g/e; the switch that ends the batch first, for a product of fixed concentration and for a wash that comes last, on grids of engine runs; what a wrong model costs in the recipe and in the promised time; wash water against time and the area for a time budget; and what to compare with a run of one's own.  Eight worked examples, six problems with solutions and a quiz of seven.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "alt": [
+        "diafiltration",
+        "diafiltracao",
+        "optimal control",
+        "gel concentration",
+        "wash water",
+        "diavolume"
+      ],
+      "href": "/app/?workspace=methods&tool=uf-optimal-control"
     },
     {
       "id": "hunter-nash",
