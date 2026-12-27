@@ -34,10 +34,10 @@ License
 
 import {
   BOILING, BUNDLE, CEILING, CONDENSING, FILMS, GAS, GAS_ASKED, GAS_FLOWS, LAST, LAWS, NITROGEN, ROOM, SHELL, TIMES, TUBE, WATERS, WATER_ASKED, WATER_FLOWS, WIRE_PEAK,
-  coat, cooler, f, g, layerIn, layerOut, power, shares, sig, slope, type Run,
+  coat, cooler, f, falls, g, layerIn, layerOut, power, shares, sig, slope, whole, type Run,
 } from "./filmCoefficientFacts.js";
 import { DOUBT, GAS_DOUBT } from "./filmCoefficientLesson.js";
-import { Axes, COLD, DIM, FLOW, Frame, HEAT, INK, Key, LOSS, PAPER, Panels, REJECT, WORK, wide, type Pt } from "./figureMarks.js";
+import { Axes, COLD, DIM, FLOW, Frame, HEAT, INK, Key, LOSS, PAPER, Panels, REJECT, Thin, WORK, wide, type Pt } from "./figureMarks.js";
 
 const line = (p: readonly Pt[]): string => p.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`).join("");
 const scale = (d0: number, d1: number, r0: number, r1: number) => (v: number): number => r0 + (r1 - r0) * (v - d0) / (d1 - d0);
@@ -50,26 +50,72 @@ const S = ({ x, y, children, fill = INK, anchor = "start" as "start" | "middle" 
 
 const PARTS = [{ color: HEAT, name: "film inside the tube" }, { color: REJECT, name: "tube wall" }, { color: COLD, name: "film outside the tube" }] as const;
 
-export function SharesFigure({ gas, water }: { gas: string; water: string }): JSX.Element {
-  const X = scale(0, 1, 12, 418), rows: { name: string; r: Run; y: number }[] = [{ name: "water in the tubes, water outside", r: WATERS, y: 34 }, { name: `nitrogen in the tubes at ${gas} kmol/h, water outside at ${water}`, r: cooler(gas, water), y: 100 }];
+const TOP = 0.022, TIMES_LONGER = 50;   // right end of the common scale, m2 K/W, and the enlargement of the short bar
+
+/** The tube of the gas cooler in cross-section, to scale, with the points where the four temperatures belong. */
+function TubeSection({ r }: { r: Run }): JSX.Element {
+  const cx = 34, cy = 236, mm = 20.5, ri = 500 * BUNDLE.Di * mm, ro = 500 * BUNDLE.Do * mm, gas = 1000 * layerIn(r) * mm, water = 1000 * layerOut(r) * mm, side = 290;
+  const at = (rad: number, deg: number): Pt => [cx + rad * Math.cos((deg * Math.PI) / 180), cy - rad * Math.sin((deg * Math.PI) / 180)];
+  const ring = (a: number, b: number): string => { const [p, q, u, v] = [at(b, 0), at(b, 90), at(a, 90), at(a, 0)]; return `M${p}A${b},${b} 0 0 0 ${q}L${u}A${a},${a} 0 0 1 ${v}Z`; };
+  const dots: { deg: number; rad: number; name: React.ReactNode; dx: number; dy: number; anchor: "start" | "end" }[] = [
+    { deg: 12, rad: 0.62 * ri, name: <>T<tspan dy="3" fontSize={8}>i</tspan></>, dx: 0, dy: -9, anchor: "end" }, { deg: 12, rad: ri, name: <>T<tspan dy="3" fontSize={8}>w,i</tspan></>, dx: -8 - gas, dy: -7, anchor: "end" },
+    { deg: 12, rad: ro, name: <>T<tspan dy="3" fontSize={8}>w,o</tspan></>, dx: 7 + water, dy: -7, anchor: "start" }, { deg: 12, rad: ro + 42, name: <>T<tspan dy="3" fontSize={8}>o</tspan></>, dx: 7, dy: 14, anchor: "start" },
+  ];
   return (
-    <Frame id="shares" caption="Share of each layer in the resistance between the two fluids.  The bar has the same length for both exchangers.  The control moves the second one.">
-      <svg viewBox="0 0 430 142" style={wide(640)} role="img" aria-label="Shares of the three resistances in two exchangers">
-        {rows.map(({ name, r, y }) => {
-          const s = shares(r); let x = 0;
-          return (
-            <g key={name} data-exchanger={name}>
-              <S x={12} y={y - 9}>{name}</S><S x={418} y={y - 9} anchor="end" fill={DIM}>U = {g(r.U, 3)}</S>
-              {s.map((q, i) => {
-                const from = x; x += q;
-                return (
-                  <g key={PARTS[i]!.name}><rect x={X(from)} width={X(x) - X(from)} y={y} height={26} fill={PARTS[i]!.color} data-share={q} />
-                    {q > 0.09 && <text x={X(from + q / 2)} y={y + 17} fontSize={12} fontWeight={700} textAnchor="middle" fill={PAPER}>{f(100 * q, 0)} %</text>}</g>
-                );
-              })}
-            </g>
-          );
-        })}
+    <svg viewBox="0 0 360 262" style={wide(440)} role="img" aria-label="A quarter of the tube in cross-section: nitrogen inside, steel wall, water outside, with two radii and four temperatures">
+      <rect x={cx} y={16} width={side} height={cy - 16} fill={COLD} fillOpacity={0.1} />
+      <path d={ring(ro, ro + water)} fill={COLD} fillOpacity={0.75} data-ring-out={water / mm} /><path d={ring(ri, ro)} fill={REJECT} fillOpacity={0.55} /><path d={ring(0, ri)} fill={PAPER} /><path d={ring(0, ri)} fill={HEAT} fillOpacity={0.12} />
+      <path d={ring(ri - gas, ri)} fill={HEAT} fillOpacity={0.85} data-ring-in={gas / mm} />
+      <line x1={cx} x2={cx + side} y1={cy} y2={cy} stroke={DIM} strokeDasharray="5 4" /><line x1={cx} x2={cx} y1={16} y2={cy} stroke={DIM} strokeDasharray="5 4" />
+      <Thin from={at(0, 0)} to={at(ri, 74)} /><S x={at(0.7 * ri, 74)[0] + 9} y={at(0.7 * ri, 74)[1] + 4}>r<tspan dy="3" fontSize={8}>i</tspan><tspan dy="-3"> = {f(500 * BUNDLE.Di, 1)} mm</tspan></S>
+      <Thin from={at(0, 0)} to={at(ro, 46)} /><S x={at(0.55 * ri, 46)[0] + 11} y={at(0.55 * ri, 46)[1] + 4}>r<tspan dy="3" fontSize={8}>o</tspan><tspan dy="-3"> = {f(500 * BUNDLE.Do, 1)} mm</tspan></S>
+      <line x1={at(0.62 * ri, 12)[0]} y1={at(0.62 * ri, 12)[1]} x2={at(ro + 42, 12)[0]} y2={at(ro + 42, 12)[1]} stroke={INK} strokeDasharray="2 3" />
+      {dots.map((d, i) => { const [x, y] = at(d.rad, d.deg); return <g key={i} data-temperature={i}><circle cx={x} cy={y} r={3.8} fill={INK} stroke={PAPER} /><S x={x + d.dx} y={y + d.dy} anchor={d.anchor}>{d.name}</S></g>; })}
+      <S x={cx + side - 6} y={34} anchor="end" fill={COLD}>water, outside</S><S x={cx + 8} y={cy + 17} fill={HEAT}>nitrogen, inside</S><S x={cx + ri + 2} y={cy + 17}>steel</S>
+    </svg>
+  );
+}
+export function TubeFigure({ gas, water }: { gas: string; water: string }): JSX.Element {
+  const X = scale(0, 1.6, 50, 402), Y = scale(0, 60, 218, 26), r = cooler(gas, water), chosen = gas !== GAS_ASKED || water !== WATER_ASKED;
+  const path = (q: Run): Pt[] => { const R = whole(q), d = falls(q); let x = 0, T = d[0] + d[1] + d[2]; return [[X(0), Y(T)] as Pt, ...R.map((v, i): Pt => { x += 1000 * v; T -= d[i]!; return [X(x), Y(T)]; })]; };
+  const p = path(r), d = falls(r), names = ["in the gas", "in the wall", "in the water"];
+  return (
+    <Frame id="tube" caption="The gas cooler at the chosen flows.  First plot: a quarter of one tube, to scale; the strong colors are the equivalent still layers of section 2.  Second plot: mean temperature above that of the water against the resistance passed so far, for all the tubes together.  Dashed: the original case.  The temperatures of a real exchanger change along its length.  These are means over its whole surface: the heat of the run times each resistance.">
+      <Panels>
+        <TubeSection r={r} />
+        <svg viewBox="0 0 430 262" style={wide(480)} role="img" aria-label="Temperature against accumulated resistance: a long fall in the gas and two small ones in the wall and in the water">
+          {p.slice(1).map(([x], i) => <rect key={i} x={p[i]![0]} width={x - p[i]![0]} y={26} height={192} fill={PARTS[i]!.color} fillOpacity={0.2} />)}
+          <Axes x0={50} x1={402} y0={218} y1={26} X={X} Y={Y} xt={[0, 0.4, 0.8, 1.2, 1.6]} yt={[0, 20, 40, 60]} xname="resistance passed, 10⁻³ K/W" yname="kelvin above the water" />
+          {chosen && <path d={line(path(NITROGEN))} fill="none" stroke={DIM} strokeWidth={1.6} strokeDasharray="5 4" data-original="" />}
+          {p.slice(1).map((q, i) => <path key={i} d={line([p[i]!, q])} stroke={PARTS[i]!.color} strokeWidth={3.4} strokeLinecap="round" data-fall={d[i]} />)}
+          {p.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={3.4} fill={INK} stroke={PAPER} />)}
+          {names.map((n, i) => <S key={n} x={400} y={44 + 15 * i} anchor="end" fill={PARTS[i]!.color}>{n} {f(d[i]!, 1)} K</S>)}
+          <S x={400} y={93} anchor="end">slope: {f(r.Q, 1)} kW</S>
+        </svg>
+      </Panels>
+      <Key items={PARTS} />
+    </Frame>
+  );
+}
+
+export function SharesFigure({ gas, water }: { gas: string; water: string }): JSX.Element {
+  const x0 = 12, X = scale(0, TOP, x0, 418), r = cooler(gas, water), short = X(WATERS.Ri + WATERS.Rw + WATERS.Ro), long = x0 + TIMES_LONGER * (short - x0);
+  const bar = (q: Run, y: number, h: number, times: number): JSX.Element => {
+    let x = x0;
+    return <g>{[q.Ri, q.Rw, q.Ro].map((v, i) => { const w = times * (X(v) - x0), s = shares(q)[i]!, from = x; x += w; return <g key={i}><rect x={from} y={y} width={w} height={h} fill={PARTS[i]!.color} data-share={s} data-times={times} />{w > 34 && <text x={from + w / 2} y={y + h / 2 + 4} fontSize={12} fontWeight={700} textAnchor="middle" fill={PAPER}>{f(100 * s, 0)} %</text>}</g>; })}</g>;
+  };
+  const s = shares(r), end = X(r.Ri + r.Rw + r.Ro);
+  return (
+    <Frame id="shares" caption={`Resistance for one square meter of the outer surface, both exchangers on one scale, 10⁻⁴ m² K/W.  The control moves the first bar.  The third bar is the second one drawn ${TIMES_LONGER} times longer.  Percentages: shares of the sum.`}>
+      <svg viewBox="0 0 430 196" style={wide(640)} role="img" aria-label="Resistances of the two exchangers on one scale, and the short one enlarged">
+        {[0, 50, 100, 150, 200].map((v) => <g key={v}><line x1={X(v / 1e4)} x2={X(v / 1e4)} y1={20} y2={108} stroke={DIM} strokeOpacity={0.3} /><S x={X(v / 1e4)} y={122} anchor={v ? "middle" : "start"} size={10} fill={DIM}>{v}</S></g>)}
+        <S x={x0} y={14}>nitrogen at {gas}, water outside at {water} kmol/h</S><S x={418} y={14} anchor="end" fill={DIM}>U = {g(r.U, 3)}</S>
+        {bar(r, 21, 24, 1)}<S x={end < 260 ? end + 8 : 418} y={end < 260 ? 37 : 60} anchor={end < 260 ? "start" : "end"}>wall {f(100 * s[1], 1)} %, water {f(100 * s[2], 1)} %</S>
+        <S x={x0} y={78}>water in the tubes, water outside</S><S x={418} y={78} anchor="end" fill={DIM}>U = {g(WATERS.U, 3)}</S>
+        {bar(WATERS, 84, 24, 1)}
+        <path d={`M${x0},128L${x0},146M${short},128L${long},146`} stroke={DIM} strokeDasharray="3 3" fill="none" />
+        {bar(WATERS, 146, 24, TIMES_LONGER)}<S x={long + 8} y={162}>wall {f(100 * shares(WATERS)[1], 0)} %; {TIMES_LONGER} times longer</S>
+        <S x={x0} y={188} fill={DIM}>the same bar of the water exchanger</S>
       </svg>
       <Key items={PARTS} />
     </Frame>
@@ -143,7 +189,7 @@ function PricePanel({ title, runs, mark }: { title: string; runs: readonly { m: 
   const X = logScale(0.23, 2.2, 50, 372), Y = logScale(0.015, 12, 222, 34), base = runs.find((q) => q.m === 1)!.r, a = runs[0]!, b = LAST(runs);
   return (
     <svg viewBox="0 0 430 262" style={wide(480)} role="img" aria-label={`Film coefficient, pressure drop and friction power against the flow: ${title}`}>
-      <Axes x0={50} x1={372} y0={222} y1={34} X={X} Y={Y} xt={[0.25, 0.5, 1, 2]} yt={[0.02, 0.1, 0.5, 1, 2, 10]} xname="flow in the tubes over the shipped flow" yname="value over that of the shipped case" />
+      <Axes x0={50} x1={372} y0={222} y1={34} X={X} Y={Y} xt={[0.25, 0.5, 1, 2]} yt={[0.02, 0.1, 0.5, 1, 2, 10]} xname="flow in the tubes over that of the original case" yname="value over that of the original case" />
       <line x1={X(mark)} x2={X(mark)} y1={34} y2={222} stroke={INK} strokeDasharray="4 4" strokeOpacity={0.6} />
       {PRICE.map((q) => {
         const p = runs.map(({ m, r }): Pt => [X(m), Y(q.of(r) / q.of(base))]), n = slope(a.m, b.m, q.of(a.r), q.of(b.r));
@@ -155,7 +201,7 @@ function PricePanel({ title, runs, mark }: { title: string; runs: readonly { m: 
 }
 export function PriceFigure({ gas }: { gas: string }): JSX.Element {
   return (
-    <Frame id="price" caption="What more flow in the tubes brings and what it costs, each quantity over its value in the shipped case.  The numbers at the right are the slopes.  Dashed: the gas flow of the control in the first plot, the shipped flow in the second.">
+    <Frame id="price" caption="What more flow in the tubes brings and what it costs, each quantity over its value in the original case.  The numbers at the right are the slopes.  Dashed: the gas flow of the control in the first plot, the original flow in the second.">
       <Panels>
         <PricePanel title="nitrogen in the tubes" runs={GAS_FLOWS.map((k) => ({ m: Number(k) / 100, r: cooler(k) }))} mark={Number(gas) / 100} />
         <PricePanel title="water in the tubes" runs={TIMES.map((k) => ({ m: Number(k), r: TUBE[k]! }))} mark={1} />
@@ -176,9 +222,9 @@ export function LeverFigure({ gas, water }: { gas: string; water: string }): JSX
     { id: "shell", name: "water exchanger, more outside", color: WORK, dash: "2 4", p: TIMES.map((k) => [Number(k), SHELL[k]!.U / WATERS.U]) },
   ];
   return (
-    <Frame id="lever" caption="Overall coefficient over that of the shipped case, when one flow alone is changed.  Points: runs.  The large points follow the control, each flow on its own curve.">
+    <Frame id="lever" caption="Overall coefficient over that of the original case, when one flow alone is changed.  Points: runs.  The large points follow the control, each flow on its own curve.">
       <svg viewBox="0 0 430 276" style={wide(640)} role="img" aria-label="Relative overall coefficient of two exchangers against the flow of each side">
-        <Axes x0={50} x1={402} y0={236} y1={34} X={X} Y={Y} xt={[0.25, 0.5, 1, 2, 4]} yt={[0, 0.5, 1, 1.5]} xname="flow over the shipped flow" yname="overall coefficient over the shipped one" />
+        <Axes x0={50} x1={402} y0={236} y1={34} X={X} Y={Y} xt={[0.25, 0.5, 1, 2, 4]} yt={[0, 0.5, 1, 1.5]} xname="flow over that of the original case" yname="overall coefficient over the original one" />
         {curves.map((c) => <g key={c.id} data-lever={c.id}><path d={line(c.p.map(([m, u]): Pt => [X(m), Y(u)]))} fill="none" stroke={c.color} strokeWidth={2.4} strokeDasharray={c.dash} />{c.p.map(([m, u]) => <circle key={m} cx={X(m)} cy={Y(u)} r={m === c.mark ? 6.4 : 3.2} fill={c.color} stroke={PAPER} strokeWidth={1.2} />)}</g>)}
       </svg>
       <Key items={curves} />

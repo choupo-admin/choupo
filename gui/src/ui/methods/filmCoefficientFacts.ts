@@ -59,12 +59,12 @@ export const WALLS: Record<"water" | "gas", Runs> = table.walls, WALL_K: Record<
 export const CONDENSING = table.condensing, BOILING = table.boiling, LAWS: Record<"Gnielinski" | "DittusBoelter", Run> = table.laws, TEXTBOOK = table.bench;
 export const ROOM = table.room, WIRE_PEAK = table.room.wirePeak;
 
-/** The shipped flows of the gas cooler, kmol/h, and the recorded choices of the control. */
+/** The flows of the gas cooler in the original case, kmol/h, and the recorded choices of the control. */
 export const GAS_ASKED = "100", WATER_ASKED = "1500";
 export const GAS_FLOWS: readonly string[] = ["25", "50", "100", "200"], WATER_FLOWS: readonly string[] = ["750", "1500", "3000", "6000"];
 export const TIMES: readonly string[] = ["0.25", "0.5", "1", "2"];
 export const cooler = (gas = GAS_ASKED, water = WATER_ASKED): Run => GAS[gas]![water]!;
-/** The two exchangers as shipped. */
+/** The two exchangers of the original cases. */
 export const NITROGEN = cooler(), WATERS = TUBE["1"]!;
 export const at = (T: number): { cond: (typeof CONDENSING)[number]; boil: (typeof BOILING)[number] } => ({ cond: CONDENSING.find((r) => r.T === T)!, boil: BOILING.find((r) => r.T === T)! });
 export const FIRST = <X,>(a: readonly X[]): X => a[0]!;
@@ -74,6 +74,15 @@ export const LAST = <X,>(a: readonly X[]): X => a[a.length - 1]!;
 
 /** page: shares of the three resistances in their sum: tube side, wall, shell side. */
 export const shares = (r: Run): [number, number, number] => { const s = r.Ri + r.Rw + r.Ro; return [r.Ri / s, r.Rw / s, r.Ro / s]; };
+/** page: length of all the tubes of the gas cooler together, m, and their inner and outer surface, m2. */
+export const TUBE_LENGTH = BUNDLE.tubes * BUNDLE.gasLength, AREA_IN = Math.PI * BUNDLE.Di * TUBE_LENGTH, AREA_OUT = Math.PI * BUNDLE.Do * TUBE_LENGTH;
+/** page: resistances of the whole gas cooler, K/W, each with its own surface: inside film, wall, outside film.  The recorded ones are
+ *  for one square meter outside, m2 K/W, so each is divided by the outer surface. */
+export const whole = (r: Run): [number, number, number] => [r.Ri / AREA_OUT, r.Rw / AREA_OUT, r.Ro / AREA_OUT];
+/** page: mean fall of temperature across each of the three, K: the recorded heat times the resistance. */
+export const falls = (r: Run): [number, number, number] => { const [a, b, c] = whole(r); return [1000 * r.Q * a, 1000 * r.Q * b, 1000 * r.Q * c]; };
+/** page: heat that the gas of the original case gives up for each kelvin it cools, kW/K, from two runs with the same gas flow. */
+export const GAS_PER_KELVIN = (cooler(GAS_ASKED, "6000").Q - cooler(GAS_ASKED, "750").Q) / (cooler(GAS_ASKED, "750").Tout - cooler(GAS_ASKED, "6000").Tout);
 /** page: thickness of the equivalent still layer of the tube side, D/Nu, m, and conductivity h D/Nu, W/(m K). */
 export const layerIn = (r: Run): number => BUNDLE.Di / r.Nu;
 export const kIn = (r: Run): number => r.hi * layerIn(r);
@@ -90,6 +99,13 @@ export const slope = (x0: number, x1: number, y0: number, y1: number): number =>
 export const analogy = (r: Run): { heat: number; friction: number } => ({ heat: r.Nu / (r.Re * Math.cbrt(r.Pr)), friction: r.fG / 8 });
 /** page: U of a run whose tube-side coefficient is multiplied by `m`. */
 export const withFilm = (r: Run, m: number): number => 1 / (r.Ri / m + r.Rw + r.Ro);
+/** page: 10 kW more against friction in the gas cooler, on the power laws between the original gas flow and twice that flow: the factors
+ *  of the flow, of the film and of the heat, and the overall coefficient; and the overall coefficient with no water film at all. */
+export const TEN_KW = ((): { before: number; flow: number; film: number; U: number; heat: number; noWater: number } => {
+  const a = cooler(), b = cooler("200"), before = power(a), law = (of: (r: Run) => number, x: number): number => x ** slope(1, 2, of(a), of(b));
+  const flow = ((before + 10) / before) ** (1 / slope(1, 2, power(a), power(b))), film = law((r) => r.hi, flow);
+  return { before, flow, film, U: withFilm(a, film), heat: law((r) => r.Q, flow), noWater: 1 / (a.Ri + a.Rw) };
+})();
 /** page: superheat at which the cubic law of the runs reaches the critical flux, K, and the coefficient there. */
 export const CEILING = ((): { dT: number; h: number } => { const r = LAST(BOILING), dT = r.dT * Math.cbrt(r.qMax / r.q); return { dT, h: r.qMax / dT }; })();
 /** page: the temperature of the outside of a coat, degC. */
