@@ -342,6 +342,10 @@ int main()
                 gasArea(fg, 313, 0.99, 28.013, 1.4, 431.325, 222.009, 0.61, 1, 1).A_mm2,
                 gasArea(fs, 313, 0.99, 28.013, 1.4, 250.0, 222.009, 0.61, 1, 1).A_mm2,
                 liquidArea(fl, 0.997, 77.991, 0.61, 1, 1, 1));
+    //  A control valve wide open: the Handbook's own Cv for its Sample Problem 1.
+    auto vg = valveGasFlow(1504, 0.14, 520 / 1.8, 1.0, 17.38, 1.31, 214.7 * psiPa / 1e5, 1.0);
+    std::printf("valveG %.17g %.17g %.17g\nN1 %.17g\nFF %.17g\n", vg.W_kg_h, vg.xChoked, vg.Y, valveN1,
+                liquidFF(1.0, 4.0));
     std::printf("C0 %.17g\nSUB %.17g\nLIQ %.17g\nRHOW %.17g\n", api520C0, api520Subcritical, api520Liquid, waterRefDensity);
     std::printf("FA %.17g\nFI %.17g\nFX %.17g\n", fireCAdequate, fireCInadequate, fireExponent);
     std::printf("AS %.17g\nASP %.17g\nAF %.17g\nPATM %.17g\n", accumulationSingle, accumulationSingleMinPsi, accumulationFire, pAtmPa);
@@ -401,6 +405,18 @@ def arm_a():
         if rel(float(v[k][0]), 402.12) > 1e-12:
             fails.append("(a) %s: the flow of an opening of 402.12 mm2, put back into its area equation, "
                          "returns %.12g mm2" % (k, float(v[k][0])))
+    #  Control Valve Handbook 6th ed., p. 118: 6.0e6 scfh of natural gas need a Cv
+    #  of 1504, x choked 0.131, Y 0.667.  379.49 scf in a pound mole at 60 F, 1 atm.
+    want = 6.0e6 / 379.49 * 17.38 * 0.45359237
+    for what, got, exp, tol in (("the flow of its valve, kg/h", float(v["valveG"][0]), want, 5e-3),
+                                ("x choked", float(v["valveG"][1]), 0.131, 5e-3),
+                                ("Y", float(v["valveG"][2]), 0.667, 1e-3),
+                                ("F_F at Pv/Pc = 1/4", float(v["FF"][0]), 0.82, 1e-12)):
+        if rel(got, exp) > tol:
+            fails.append("(a) control valve, %s: %.6g against %.6g (within %g)" % (what, got, exp, tol))
+    m = re.search(r"N1_M3H_BAR = ([0-9.]+)", (ROOT / "gui/src/ui/methods/controlValveMath.ts").read_text())
+    if not m or float(m.group(1)) != float(v["N1"][0]):
+        fails.append("(a) N1 of the control-valve equation is not the EduTool's")
     if v["ex1"][0] != "1" or v["ex2"][0] != "0":
         fails.append("(a) the flow regime of Example 1 / 2 is not critical / subcritical")
 
@@ -931,6 +947,92 @@ def arm_f():
     return n
 
 
+# ---------------------------------------------------------------------------
+#  (g) a control valve that fails wide open (C645)
+# ---------------------------------------------------------------------------
+REG = ROOT / "tutorials/steady/hydraulics/letdown02_regulator_fails_open"
+CREDO = ROOT / "tutorials/steady/flowsheets/credo01_valve_heater_drum"
+DRUM = '''        { unitName %(u)s;  type vessel;  material carbonSteel;
+          designRules { pressureDesign %(pd)s;  volume 2.0 m3; } }
+        { unitName %(u)s;  type reliefValve;  material carbonSteel;
+          designRules { scenarios ( { scenario controlValveFailure; %(keys)s } ); } }
+'''
+
+
+def arm_g():
+    n = 0
+    with tempfile.TemporaryDirectory() as td:
+        #  A gas: the shipped case.
+        d, out, rc = fixture(td, "reg", None, REG)
+        n += 1
+        items = equipment(out)
+        if rc != 0 or "FuelDrum/psv" not in items:
+            fails.append("(g) %s does not size the drum's valve:\n%s" % (REG.name, out[-1500:]))
+            return n
+        it = items["FuelDrum/psv"]
+        check_valve("FuelDrum/psv", it, items, "(g)")
+        table_rows(d, "FuelDrum/psv", it, "(g)")
+        v = it["values"]
+        g = lambda k: v.get("valve_Regulator_" + k, float("nan"))
+        Ph, P1 = g("P_high"), p1_abs(5.0e5, False) / 1e5
+        M, k, Z = g("M"), g("k"), 1.0669       # Z at 140 bar: the run prints it beside the load
+        xc = k / 1.4 * 0.70
+        x = min((Ph - P1) / Ph, xc)
+        Y = 1 - x / (3 * xc)
+        open_ = 94.8 * 0.25 * Ph * Y * math.sqrt(x * M / (253.15 * Z))
+        ms = re.search(r"Purge\s+F = ([0-9.]+)\s+kmol/h", out)
+        normal = float(ms.group(1)) * M
+        for key, want, tol in (("P_high", 140.0, 1e-9), ("x", x, 1e-3), ("Y", Y, 1e-3), ("W_open", open_, 1e-3),
+                               ("W_normal", normal, 1e-5), ("W", g("W_open") - normal, 1e-5),
+                               ("P1_abs", P1, 1e-9)):
+            if not rel(g(key), want) <= tol:
+                fails.append("(g) valve_Regulator_%s is %.8g, by hand %.8g" % (key, g(key), want))
+        #  A liquid: the heated mixture of credo01, not choked at a high P1, choked
+        #  and already flashing in the control valve at a low one.
+        keys = "valve V1; Cv 12; FL 0.90;"
+        ideal = Ideal("benzene", "toluene")
+        z = {"benzene": 0.4, "toluene": 0.6}
+        for pd, chokes in ((3.0, False), (0.3, True)):
+            f, o, rc = fixture(td, "liq%g" % pd, DRUM % {"u": "D1", "pd": pd, "keys": keys}, CREDO)
+            n += 1
+            its = equipment(o)
+            if "D1/psv" not in its:
+                fails.append("(g) the liquid fixture at %g bar g has no valve:\n%s" % (
+                    pd, "\n".join(l for l in o.splitlines() if "FAILED" in l)[-900:]))
+                continue
+            check_valve("D1/psv", its["D1/psv"], its, "(g)")
+            w = its["D1/psv"]["values"]
+            h = lambda k: w.get("valve_V1_" + k, float("nan"))
+            Pv, Pc = ideal.p_bubble(z, h("T1")) / 1e5, 0.4 * 48.95 + 0.6 * 41.08
+            dPc = 0.81 * (10.0 - (0.96 - 0.28 * math.sqrt(Pv / Pc)) * Pv)
+            P1 = p1_abs(pd * 1e5, False) / 1e5
+            drop = min(10.0 - P1, dPc)
+            Wo = 0.865 * 12 * math.sqrt(drop / (h("rho") / RHO_W)) * h("rho")
+            if (10.0 - P1 > dPc) != chokes:
+                fails.append("(g) the liquid fixture at %g bar g no longer %s" % (
+                    pd, "chokes" if chokes else "stays below the choked drop"))
+            for key, want, tol in (("Pv", Pv, 1e-3), ("dP_choked", dPc, 1e-3), ("W_open", Wo, 1e-3),
+                                   ("W_normal", 100 * ideal.molar_mass(z), 1e-3),
+                                   ("W", h("W_open") - h("W_normal"), 1e-6)):
+                if not rel(h(key), want) <= tol:
+                    fails.append("(g) liquid at %g bar g: valve_V1_%s is %.8g, by hand %.8g" % (pd, key, h(key), want))
+            row = [r for r in table_rows(f, "D1/psv", its["D1/psv"], "(g)") if r["scenario"] == "controlValveFailure"]
+            words = "already flashes in the control valve"
+            if row and (row[0]["bound"] != "lower" or (words in row[0]["note"]) != chokes
+                        or "mole-fraction mean" not in row[0]["note"]):
+                fails.append("(g) liquid at %g bar g: the row says %r, bound %r" % (pd, row[0]["note"], row[0]["bound"]))
+        for name, keys, must in (("noCv", "valve V1; FL 0.90;", "declares no `Cv"),
+                                 ("small", "valve V1; Cv 2; FL 0.90;", "This is not the Cv"),
+                                 ("gasFactor", "valve V1; Cv 12; xT 0.70;", "is a liquid"),
+                                 ("notAValve", "valve H1; Cv 12; FL 0.90;", "whose outlet enters it")):
+            f, o, rc = fixture(td, name, DRUM % {"u": "D1", "pd": 3.0, "keys": keys}, CREDO)
+            n += 1
+            if must not in o or "D1/psv" in equipment(o):
+                fails.append("(g) %s: not refused naming %r:\n%s"
+                             % (name, must, "\n".join(l for l in o.splitlines() if "FAILED" in l)[-900:]))
+    return n
+
+
 def main():
     arm_a()
     nb = arm_b()
@@ -938,6 +1040,7 @@ def main():
     nd = arm_d()
     ne = arm_e()
     nf = arm_f()
+    ng = arm_g()
     if fails:
         print("check_relief_valve: FAILED")
         for f in fails:
@@ -963,9 +1066,11 @@ def main():
           "latent heat recomputed from the records, a partial condenser refused, and every cause of "
           "the family in the table with its status; %d fixture runs on an exchanger with two design "
           "pressures: the two ends of one tube, the flow through them and the expansion of a "
-          "liquid shut in, and 8 refusals.  NOT CHECKED: API 520/521 and ASME VIII themselves (none "
+          "liquid shut in, and 8 refusals; %d fixture runs on a control valve wide open: the "
+          "Handbook's Sample Problem 1, a gas, a liquid below and above its choked drop, the normal "
+          "flow taken off, and 4 refusals.  NOT CHECKED: API 520/521 and ASME VIII themselves (none "
           "was read), whether a scenario is credible, and the fluid properties "
-          "(the package's)." % (nb, CASE.name, nc, nd, ne, nf))
+          "(the package's)." % (nb, CASE.name, nc, nd, ne, nf, ng))
     return 0
 
 

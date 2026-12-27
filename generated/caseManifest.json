@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2239,
+  "cases": 2240,
   "witnesses": 16,
   "validationOp": 13,
   "anchored": 55
@@ -33056,6 +33056,18 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/hydraulics/letdown02_regulator_fails_open": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "isothermalFlash",
+    "valve"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/hydraulics/pipe01_water_line": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -38573,6 +38585,7 @@
     "tutorials/steady/hydraulics/ejector06_argon_perfect_gas",
     "tutorials/steady/hydraulics/ejector07_suction_below_triple_point_refused",
     "tutorials/steady/hydraulics/letdown01_ammonia_flashing",
+    "tutorials/steady/hydraulics/letdown02_regulator_fails_open",
     "tutorials/steady/hydraulics/pipe01_water_line",
     "tutorials/steady/hydraulics/pipe02_airwater_twophase",
     "tutorials/steady/hydraulics/pipe03_sucrose_syrup_measured",
@@ -39538,6 +39551,7 @@
     "tutorials/steady/heat/condenser03_air_in_steam",
     "tutorials/steady/hydraulics/ejector02_two_stage_intercondenser",
     "tutorials/steady/hydraulics/letdown01_ammonia_flashing",
+    "tutorials/steady/hydraulics/letdown02_regulator_fails_open",
     "tutorials/steady/hydraulics/vacuum01_column_head_two_stage",
     "tutorials/steady/hydraulics/vacuum02_deep_vacuum_three_stage",
     "tutorials/steady/optimisation/optim02_process_cost",
@@ -40015,6 +40029,7 @@
     "tutorials/steady/flowsheets/inletState01_undeclared_vapour",
     "tutorials/steady/flowsheets/valve_refusal_pressure_raise",
     "tutorials/steady/hydraulics/letdown01_ammonia_flashing",
+    "tutorials/steady/hydraulics/letdown02_regulator_fails_open",
     "tutorials/steady/power/heatPump01_ammonia_cycle",
     "tutorials/steady/power/heatPump02_water_vacuum_cycle",
     "tutorials/steady/power/libr04_single_effect_chiller",

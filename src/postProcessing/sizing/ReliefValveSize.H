@@ -43,7 +43,7 @@ Description
 
     THE SCENARIOS ARE DECLARED, because which causes of overpressure are
     CREDIBLE for an item is the designer's judgement and no converged state
-    can decide it.  Five are implemented:
+    can decide it.  Six are implemented:
 
       blockedOutlet   the outlet named (`outlet <stream>;`, or the unit's only
                       outlet) closes while everything upstream keeps coming:
@@ -99,10 +99,12 @@ Description
                       not applied.  Behind a utility only the pressures are
                       compared.
       thermalExpansion  a liquid shut in and heated by the unit's own duty.
+      controlValveFailure  the valve that feeds the item, wide open, less what
+                      it passes in the run; its flow coefficient and its
+                      factor (xT or FL) are declared.
 
-    NAMED AND REFUSED: controlValveFailure (needs the valve's capacity, which no
-    case declares), refluxFailure, runawayReaction (two-phase
-    venting).
+    NAMED AND REFUSED: gasBlowby (the gas of the vessel upstream, once its
+    liquid is gone), refluxFailure, runawayReaction (two-phase venting).
 
     ONE SIDE OF AN EXCHANGER is an item of its own for its valve: the entry
     says `side tube|shell;`, the set pressure is that side's own
@@ -138,6 +140,7 @@ Description
             blockedOutlet:  outlet <stream>   (required when the unit has several outlets)
             tubeRupture:    highPressureStream <stream>, dischargeCoefficient <-> (REQUIRED)
             thermalExpansion: blockedStream <stream>
+            controlValveFailure: valve <unit>, Cv <->, xT <-> (gas) or FL <-> (liquid)
             fire:           environmentFactor <->, drainage adequate|inadequate  (both REQUIRED)
         notCredible       list   { scenario <word>; reason "..."; } a cause the designer
                                  rules out; every other word of the family is listed

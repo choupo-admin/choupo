@@ -167,7 +167,10 @@ void complete(const reliefScenario::Context& c, ReliefService& r)
     for (const auto& o : c.unit.outs)
         if (!said.count(key("blockedOutlet", o)))
             r.absent.push_back({ "blockedOutlet", "NOT DECLARED",
-                                 "outlet '" + o + "'" });
+                                 "outlet '" + o + "'"
+                                 + (c.result.streams.count(o)
+                                    && c.result.streams.at(o).F > 0.0 ? ""
+                                    : ", which carries nothing in the run") });
 
     bool liquid = false;
     for (const auto& h : c.item.inventory.phases)

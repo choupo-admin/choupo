@@ -14212,6 +14212,51 @@ Package: the plant's own (Henry for the dissolved gases in ammonia, SRK for the 
 \end{tutgolden}
 
 \clearpage
+\tutentry{letdown02\_regulator\_fails\_open}{tutorials/steady/hydraulics/letdown02\_regulator\_fails\_open}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (Regulator) at (0.0,-0.0) {\textbf{Regulator}\\[-1pt]{\tiny valve}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (FuelDrum) at (2.9,-0.0) {\textbf{FuelDrum}\\[-1pt]{\tiny isothermalFlash}};
+  \draw[->] ($(Regulator.west)+(-1.05,0.00)$) -- ($(Regulator.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {Purge};
+  \draw[->] (Regulator) -- (FuelDrum) node[midway, above, font=\tiny] {LetdownGas};
+  \draw[->] ($(FuelDrum.east)+(0,-0.17)$) -- ($(FuelDrum.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {Condensate};
+  \draw[->] ($(FuelDrum.east)+(0,0.17)$) -- ($(FuelDrum.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {FuelGas};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{A pressure regulator that fails wide open: what the relief valve of the vessel behind it must pass}
+\begin{tutnarrative}
+The purge gas of letdown01\_ammonia\_flashing (140 bar, mostly hydrogen and nitrogen) goes down to a fuel header at 2 bar through a regulating valve, and a small drum behind the valve catches any liquid before the burners. The drum is built for 5 bar gauge and stands behind a gas at 140 bar: one valve is all that keeps them apart. The question of the case: the regulator fails wide open. What must the relief valve of the drum pass?
+
+WHERE THE STATES COME FROM. Purge (0/Purge) is letdown01's own, copied to the digit. The 2 bar header is that case's, set by the author. The size of the drum and of the valve are the author's too (system/postDict).
+
+THE DRUM HAS NO KNOBS: it takes T and P from the valve, whose outlet temperature is a result (an isenthalpic throttle).
+
+\end{tutnarrative}
+\tutreadme{The purge gas of letdown01\_ammonia\_flashing, mostly hydrogen and nitrogen at 140 bar, goes down to a fuel header at 2 bar through a regulating valve. A small drum behind the valve catches any liquid before the burners. The drum is built for 5 bar gauge: one valve is all that keeps it from a gas at 140 bar.}
+\tutreadme{The regulator fails and opens fully. What must the relief valve of the drum pass? Before you run it: more or less than the 95 kg/h of normal operation?}
+\tutreadme{The failed regulator governs, and nothing in the process decides its load. The size of the valve that was bought does. The run's flow needs a coefficient Cv of 0.076; the valve installed has 0.25, three times more.}
+\tutreadme{The pressure falls by 95 \% across the valve, so the gas chokes in it. Its pressure-drop ratio stops at x = 0.7015 and the expansion factor at 2/3:}
+\tutreadme{The burners still take the 95 kg/h of the run, so the relief valve passes the rest. If the outlet were also blocked, that would be two failures at once.}
+\tutreadme{A choked valve does not feel the pressure behind it: a drum built for 10 bar gauge would have the same load, and a smaller relief valve because the gas is denser at a higher relieving pressure.}
+\begin{tutgolden}
+\goldrow{stream}{Condensate}{F}{0}
+\goldrow{stream}{Condensate}{T}{248.248992505}
+\goldrow{stream}{FuelGas}{F}{0.00342759718297}
+\goldrow{stream}{FuelGas}{T}{248.248992505}
+\goldrow{stream}{LetdownGas}{F}{0.00342759718297}
+\goldrow{stream}{LetdownGas}{T}{248.248992505}
+\goldrow{stream}{Purge}{F}{0.00342759718297}
+\goldrow{stream}{Purge}{T}{253.15}
+\goldrow{kpi}{FuelDrum}{F\_alpha}{0}
+\goldrow{kpi}{FuelDrum}{F\_beta}{0.00342759718297}
+\goldrow{kpi}{FuelDrum}{F\_in}{0.00342759718297}
+\goldrow{kpi}{FuelDrum}{P}{200000}
+\goldrow{kpi}{FuelDrum}{Q}{0}
+\goldrow{kpi}{FuelDrum}{Q\_kW}{0}
+\goldmore{60}
+\end{tutgolden}
+
+\clearpage
 \tutentry{pipe01\_water\_line}{tutorials/steady/hydraulics/pipe01\_water\_line}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

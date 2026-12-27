@@ -41,13 +41,15 @@ namespace {
 //  this project has read.  A word outside both is refused as unknown.
 const std::vector<std::string> implemented = { "blockedOutlet", "fire",
                                                "coolingFailure", "tubeRupture",
-                                               "thermalExpansion" };
+                                               "thermalExpansion",
+                                               "controlValveFailure" };
 
 std::string notImplementedReason(const std::string& w)
 {
-    if (w == "controlValveFailure" || w == "gasBlowby")
-        return "the relieving rate is the capacity of the failed valve, which"
-               " needs its flow coefficient -- no case declares one";
+    if (w == "gasBlowby")
+        return "it is a level valve that opens until the vessel upstream has no"
+               " liquid left and its gas follows; `controlValveFailure` computes"
+               " the fluid the valve passes in the run, not the one behind it";
     if (w == "refluxFailure")
         return "with the reflux lost and the condenser still running, the load"
                " needs the column re-solved without it; `coolingFailure` is the"
@@ -308,7 +310,8 @@ std::vector<EquipmentSizing> ReliefValveSize::size(const std::string& unitName,
             { "coolingFailure",   { "scenario" } },
             { "tubeRupture",      { "scenario", "highPressureStream",
                                     "dischargeCoefficient" } },
-            { "thermalExpansion", { "scenario", "blockedStream" } } };
+            { "thermalExpansion", { "scenario", "blockedStream" } },
+            { "controlValveFailure", { "scenario", "valve", "Cv", "xT", "FL" } } };
         const auto& allowed = keysOf.at(w);
         for (const auto& key : sd->keys())
             if (std::find(allowed.begin(), allowed.end(), key) == allowed.end())
@@ -322,7 +325,8 @@ std::vector<EquipmentSizing> ReliefValveSize::size(const std::string& unitName,
         else if (w == "fire")           reliefScenario::fire(c, sd, rs);
         else if (w == "coolingFailure") reliefScenario::coolingFailure(c, sd, rs);
         else if (w == "tubeRupture")    reliefScenario::tubeRupture(c, sd, rs);
-        else                            reliefScenario::thermalExpansion(c, sd, rs);
+        else if (w == "thermalExpansion") reliefScenario::thermalExpansion(c, sd, rs);
+        else                            reliefScenario::controlValveFailure(c, sd, rs);
 
         if (rs.bound == "lower") bounds += (bounds.empty() ? "" : ", ") + rs.prefix;
         if (rs.status == "notSized") apart += (apart.empty() ? "" : ", ") + rs.prefix;

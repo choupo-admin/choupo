@@ -32,6 +32,7 @@
 #include <algorithm>
 #include <cctype>
 #include <cmath>
+#include <functional>
 #include <iomanip>
 #include <iostream>
 #include <sstream>
@@ -979,6 +980,197 @@ void thermalExpansion(Context& c, const DictPtr& entry, ReliefScenario& row)
                  " rho " << fmt(rho) << " kg/m3 at " << fmt(s.T) << " K -> it"
                  " grows by " << fmt(qV * 6.0e4) << " L/min\n";
     passLiquid(c, row, s.z, rho);
+}
+
+//  ---- controlValveFailure ---------------------------------------------------
+//
+//  THE CONTROL VALVE THAT FEEDS THE ITEM FAILS WIDE OPEN.  What it passes then,
+//  less what it passes in the run, which still leaves by the normal outlets.
+void controlValveFailure(Context& c, const DictPtr& entry, ReliefScenario& row)
+{
+    //  The valve is a unit of the case, and it feeds the protected item.
+    std::vector<std::string> feeding;
+    for (const auto& u : c.result.topology)
+        if (u.type == "valve" && !u.ins.empty() && !u.outs.empty()
+            && std::find(c.unit.ins.begin(), c.unit.ins.end(), u.outs.front())
+                   != c.unit.ins.end())
+            feeding.push_back(u.name);
+    if (!entry->found("valve"))
+        throw std::runtime_error(c.who + ": scenario controlValveFailure declares"
+            " no `valve <unit>;`: the valve that fails is a unit of the case.");
+    const std::string name = entry->lookupWord("valve");
+    if (std::find(feeding.begin(), feeding.end(), name) == feeding.end())
+        throw std::runtime_error(c.who + ": " + registryRefusal::message(
+            "valve that feeds this item", name, feeding,
+            "Units of type `valve` whose outlet enters it"));
+    const FlatUnit* v = nullptr;
+    for (const auto& u : c.result.topology) if (u.name == name) v = &u;
+    const std::string p = "valve_" + keyFragment(name);
+    row.prefix = p;
+    c.claim(p);
+    if (!entry->found("Cv"))
+        throw std::runtime_error(c.who + ": scenario controlValveFailure declares"
+            " no `Cv <->;`.  The flow of a valve wide open is its size, and the"
+            " size of the valve installed is on its data sheet, not in the run.");
+    const scalar Cv = entry->lookupScalar("Cv");
+    if (!(Cv > 0.0))
+        throw std::runtime_error(c.who + ": Cv " + fmt(Cv) + " is not positive.");
+
+    const std::string in = v->ins.front();
+    const ProcessStream& s = c.result.streams.at(in);
+    const ProcessStream& o = c.result.streams.at(v->outs.front());
+    row.stream = in;
+    for (scalar sv : s.s)
+        if (sv > 0.0)
+            throw std::runtime_error(c.who + ": '" + in + "' carries solids: no"
+                " valve equation here passes a slurry.");
+    const bool vapour = s.vf >= 1.0 - 1.0e-9;
+    if (!vapour && s.vf > 1.0e-9)
+        throw std::runtime_error(c.who + ": '" + in + "' reaches the valve"
+            " TWO-PHASE (vapour fraction " + fmt(s.vf) + ").  No two-phase valve"
+            " equation is implemented.");
+    const char* need = vapour ? "xT" : "FL";
+    const char* other = vapour ? "FL" : "xT";
+    if (entry->found(other) || !entry->found(need))
+        throw std::runtime_error(c.who + ": scenario controlValveFailure: '" + in
+            + "' is a " + (vapour ? "gas" : "liquid") + ", so the valve's factor"
+            " is `" + need + "` (" + (vapour
+                ? "the pressure-drop ratio at which a gas chokes in it"
+                : "the pressure recovery of a liquid in it")
+            + ") and not `" + other + "`.  It depends on the style of the valve"
+              " and has no default.");
+    const scalar factor = entry->lookupScalar(need);
+    if (!(factor > 0.0) || factor > 1.0)
+        throw std::runtime_error(c.who + ": " + std::string(need) + " "
+            + fmt(factor) + " is outside (0, 1].");
+
+    row.P1_Pa = reliefMath::relievingPressureAbs(c.Pset_g, false);
+    const scalar Wnormal = F_massTotal(s, c.tp) * 3600.0;
+    c.d.set(p + "_Cv",       Cv,           "-");
+    c.d.set(p + "_" + need,  factor,       "-");
+    c.d.set(p + "_P_high",   s.P * 1e-5,   "bar");
+    c.d.set(p + "_W_normal", Wnormal,      "kg/h");
+
+    const auto stop = [&](const char* status, const std::string& note)
+    {
+        row.status = status;
+        row.note = note;
+        std::cout << "  [relief] reliefValve '" << c.unitName << "' " << p
+                  << ": " << note << "\n";
+    };
+    const scalar Pset = c.Pset_g + reliefMath::pAtmPa;
+    if (s.P <= Pset)
+        return stop("notCause", "'" + in + "' stands at " + fmt(s.P * 1e-5)
+            + " bar abs, which does not reach the set pressure, "
+            + fmt(Pset * 1e-5) + " bar abs");
+    if (s.P <= row.P1_Pa)
+        return stop("opens", "'" + in + "' stands at " + fmt(s.P * 1e-5)
+            + " bar abs: it opens the relief valve and cannot raise the item to"
+              " P1, " + fmt(row.P1_Pa * 1e-5) + " bar abs");
+
+    //  The flow wide open against a downstream pressure `Pd` [Pa], kg/h.
+    scalar rho = 0.0, dPchoked = 0.0;
+    std::string how;
+    std::function<scalar(scalar)> open;
+    if (vapour)
+    {
+        const Vapour g = vapourAt(c.tp, s.T, s.P, s.z, c.who);
+        const auto at = [&, g](scalar Pd)
+        {
+            return reliefMath::valveGasFlow(Cv, factor, s.T, g.Z, g.M, g.k,
+                                            s.P * 1e-5, Pd * 1e-5);
+        };
+        open = [at](scalar Pd) { return at(Pd).W_kg_h; };
+        const auto f = at(row.P1_Pa);
+        c.d.set(p + "_x", f.x, "-");
+        c.d.set(p + "_Y", f.Y, "-");
+        how = "x " + fmt(f.x) + (f.x < f.xChoked ? "" : ", choked") + ", Y "
+            + fmt(f.Y) + ", Z " + fmt(g.Z);
+    }
+    else
+    {
+        rho = phaseDensity::of(c.result, in, "reliefValve '" + c.unitName + "'").rho;
+        const Flashing b = flashingOf(c, s.z, s.T, s.P);
+        if (!b.known)
+            throw std::runtime_error(c.who + ": scenario controlValveFailure: the"
+                " package gives no bubble pressure for '" + in + "', and the"
+                " drop at which a liquid chokes in a valve needs it.");
+        //  A mixture has no critical pressure in its records: the mole-fraction
+        //  mean is a rule, and the row says so.
+        scalar Pc = 0.0;
+        std::size_t n = 0;
+        for (std::size_t i = 0; i < s.z.size(); ++i)
+            if (s.z[i] > 0.0)
+            {
+                const scalar pc = c.tp.comp(i).Pc();
+                if (!(pc > 0.0))
+                    throw std::runtime_error(c.who + ": scenario"
+                        " controlValveFailure: component '" + c.tp.comp(i).name()
+                        + "' has no critical pressure, and the drop at which a"
+                          " liquid chokes in a valve needs it.");
+                Pc += s.z[i] * pc;
+                ++n;
+            }
+        if (n > 1) row.note = "critical pressure of the mixture, "
+            + fmt(Pc) + " bar, taken as the mole-fraction mean";
+        dPchoked = reliefMath::valveLiquidChokedDrop(factor, s.P * 1e-5,
+                                                     b.P * 1e-5, Pc);
+        if (!(dPchoked > 0.0))
+            throw std::runtime_error(c.who + ": scenario controlValveFailure: '"
+                + in + "' boils at " + fmt(b.P * 1e-5) + " bar abs at its own"
+                " temperature, above the " + fmt(s.P * 1e-5) + " bar abs it"
+                " stands at: it is not a liquid at the valve.");
+        open = [=](scalar Pd)
+        {
+            return reliefMath::valveLiquidFlow(Cv,
+                std::min((s.P - Pd) * 1e-5, dPchoked),
+                rho / reliefMath::waterRefDensity) * rho;
+        };
+        c.d.set(p + "_Pv",        b.P * 1e-5, "bar");
+        c.d.set(p + "_dP_choked", dPchoked,   "bar");
+        how = "a drop of " + fmt(std::min((s.P - row.P1_Pa) * 1e-5, dPchoked))
+            + " bar, choked above " + fmt(dPchoked) + ", rho " + fmt(rho)
+            + " kg/m3";
+    }
+    //  THE SAME VALVE MUST BE ABLE TO PASS THE RUN'S OWN FLOW.
+    const scalar Wrun = o.P < s.P ? open(o.P) : 0.0;
+    if (Wrun < Wnormal)
+        throw std::runtime_error(c.who + ": scenario controlValveFailure: wide"
+            " open, a valve of Cv " + fmt(Cv) + " passes " + fmt(Wrun)
+            + " kg/h between the pressures of the run, and '" + name + "'"
+              " passes " + fmt(Wnormal) + " kg/h there.  This is not the Cv of"
+              " that valve.");
+    const scalar Wopen = open(row.P1_Pa);
+    c.d.set(p + "_W_open", Wopen, "kg/h");
+    if (Wopen <= Wnormal)
+        return stop("notCause", "wide open against P1 it passes " + fmt(Wopen)
+            + " kg/h, no more than the " + fmt(Wnormal) + " kg/h of the run");
+    row.W_kg_h = Wopen - Wnormal;
+    row.T1_K   = s.T;
+    row.note = "'" + name + "' wide open, upstream at the pressure of the run, no"
+               " attached fittings; the normal flow still leaves by the outlets"
+             + (row.note.empty() ? "" : "; " + row.note);
+    if (vapour)
+    {
+        std::string dew;
+        row.T1_K = relievedAt(c, p, s.z, s.T, row.P1_Pa, dew);
+        row.note += "; relieved at the temperature upstream of the valve";
+        if (!dew.empty()) row.note += "; " + dew;
+    }
+    c.d.set(p + "_W",      row.W_kg_h,        "kg/h");
+    c.d.set(p + "_P1_abs", row.P1_Pa * 1e-5,  "bar");
+    c.d.set(p + "_T1",     row.T1_K,          "K");
+    std::cout << "  [relief] reliefValve '" << c.unitName << "' " << p << ": Cv "
+              << fmt(Cv) << ", " << need << " " << fmt(factor) << ", '" << in
+              << "' from " << fmt(s.P * 1e-5) << " to " << fmt(row.P1_Pa * 1e-5)
+              << " bar abs (" << how << ") -> wide open " << fmt(Wopen)
+              << " kg/h, less the " << fmt(Wnormal) << " kg/h of the run -> W = "
+              << fmt(row.W_kg_h) << " kg/h\n";
+    if (vapour) { passVapour(c, row, s.z); return; }
+    const scalar Pv = c.d.values.at(p + "_Pv") * 1.0e5;
+    passLiquid(c, row, s.z, rho);
+    if (Pv > row.P1_Pa * (1.0 + 1.0e-6))
+        row.note += "; it already flashes in the control valve";
 }
 
 } // namespace reliefScenario

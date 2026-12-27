@@ -204,6 +204,45 @@ inline scalar liquidFlow(scalar A_mm2, scalar G, scalar dP_kPa, scalar Cd)
     return A_mm2 / liquidArea(1.0, G, dP_kPa, Cd, 1.0, 1.0, 1.0);
 }
 
+//  ---- a control valve, wide open ---------------------------------------------
+//
+//  The sizing equations of a control valve solved for the flow (C645), with no
+//  attached fittings (F_P = 1).  Control Valve Handbook, 6th ed.: N1 for m3/h
+//  and bar, N8 for kg/h, bar and K, the Equation Constants table, p. 111; the
+//  choked liquid drop and F_F, p. 113; F_gamma, x choked and Y, p. 117.
+
+constexpr scalar valveN1 = 0.865;       // N1_M3H_BAR of controlValveMath.ts
+constexpr scalar valveN8 = 94.8;
+
+struct ValveGasFlow { scalar W_kg_h = 0.0, x = 0.0, xChoked = 0.0, Y = 0.0; };
+
+//  kg/h of a gas; pressures bar ABSOLUTE, T and Z of the UPSTREAM state.
+inline ValveGasFlow valveGasFlow(scalar Cv, scalar xT, scalar T_K, scalar Z,
+                                 scalar M, scalar k, scalar Ph_bar, scalar P1_bar)
+{
+    ValveGasFlow f;
+    f.xChoked = k / 1.4 * xT;
+    f.x = std::min((Ph_bar - P1_bar) / Ph_bar, f.xChoked);
+    f.Y = 1.0 - f.x / (3.0 * f.xChoked);
+    f.W_kg_h = valveN8 * Cv * Ph_bar * f.Y * std::sqrt(f.x * M / (T_K * Z));
+    return f;
+}
+
+//  The liquid's critical pressure ratio factor F_F.
+inline scalar liquidFF(scalar Pv, scalar Pc) { return 0.96 - 0.28 * std::sqrt(Pv / Pc); }
+
+//  The pressure drop above which a liquid's flow no longer grows, bar.
+inline scalar valveLiquidChokedDrop(scalar FL, scalar Ph_bar, scalar Pv_bar, scalar Pc_bar)
+{
+    return FL * FL * (Ph_bar - liquidFF(Pv_bar, Pc_bar) * Pv_bar);
+}
+
+//  m3/h of a liquid of specific gravity G through a drop in bar.
+inline scalar valveLiquidFlow(scalar Cv, scalar dP_bar, scalar G)
+{
+    return valveN1 * Cv * std::sqrt(dP_bar / G);
+}
+
 //  ---- the fire case ---------------------------------------------------------
 
 //  The coefficient of Q = C F A^0.82 in W with A in m2.      fireCoefficientSI

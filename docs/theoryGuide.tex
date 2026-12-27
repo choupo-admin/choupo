@@ -56316,6 +56316,39 @@ hundred times denser.  On the shell side 86.7 kW into the trapped water ask for 
 $0.34\,\mathrm{mm}^2$, less than any valve that is made: the finding is that a valve must exist, not its size.  In both cases the
 fluid already in that side, and its own flow, are not added to the load.
 
+\subsection{A control valve fails open}\label{sec:relief-valve-open}
+The valve that feeds the item opens fully.  The load is what it passes then, less what it passes in the run, because the
+outlets still take the normal flow:
+\begin{equation}
+W = W_\text{open}(P_h\to P_1) - W_\text{normal} . \label{eq:relief-valve-open}
+\end{equation}
+$P_h$ is the pressure of the run upstream of the valve.  $W_\text{open}$ is the sizing equation of a control valve solved for the
+flow, with no attached fittings (Control Valve Handbook, 6th ed., pp.\ 111--117).  For a gas, in kg/h, bar and K,
+\begin{equation}
+W_\text{open} = 94.8\,C_v P_h Y\sqrt{\frac{x M}{T Z}},\qquad
+x=\min\!\left(\frac{P_h-P_1}{P_h},\,\frac{k}{1.4}\,x_T\right),\qquad Y = 1-\frac{x}{3\,(k/1.4)\,x_T},
+\label{eq:relief-valve-gas}
+\end{equation}
+and for a liquid, in $\mathrm{m}^3/\mathrm{h}$ and bar,
+\begin{equation}
+q_\text{open} = 0.865\,C_v\sqrt{\frac{\Delta P}{\rho/\rho_w}},\qquad
+\Delta P=\min\!\left(P_h-P_1,\;F_L^2\,(P_h-F_F P_v)\right),\qquad F_F = 0.96-0.28\sqrt{P_v/P_c} .
+\label{eq:relief-valve-liquid}
+\end{equation}
+$C_v$ and the factor of the valve ($x_T$ for a gas, $F_L$ for a liquid) are on its data sheet and not in the run, so both are
+required.  Wide open between the pressures of the run the valve must pass at least the run's own flow: a smaller $C_v$ is
+refused, because it is not the coefficient of that valve.  $P_v$ is the bubble pressure at the temperature of the liquid.  A mixture
+has no critical pressure in its records; the mole-fraction mean is used and the row says so.  A liquid that flashes, in the
+control valve or in the relief valve, keeps the liquid equation as a lower bound.  A feed that reaches the valve as two phases is
+refused.
+
+In the tutorial \file{letdown02\_regulator\_fails\_open} a gas at 140\,bar feeds a drum built for 5\,bar gauge through a valve of
+$C_v=0.25$.  Wide open it passes 313\,kg/h, choked; the run needs 95, and the relief valve takes 218.  A choked valve does not feel
+the pressure behind it, so the load follows from the valve that was bought and not from the process.
+
+What is not computed is the \emph{gas that follows a liquid}: a level valve that stays open empties the vessel upstream, and then
+passes its gas.  The word \code{gasBlowby} is refused by name, because the fluid of the run is not the one that arrives.
+
 \subsection{Every cause on paper}\label{sec:relief-table}
 The cause left off the list is the one that fails.  The run therefore prints a table with a row for every cause of the
 family, declared or not, writes it on the sheet of the valve and in \file{reports/equipment/reliefScenarios.csv}, and

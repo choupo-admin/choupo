@@ -92,6 +92,7 @@ void coolingFailure(Context& c, const DictPtr& entry, ReliefScenario& row);
 
 void tubeRupture(Context& c, const DictPtr& entry, ReliefScenario& row);
 void thermalExpansion(Context& c, const DictPtr& entry, ReliefScenario& row);
+void controlValveFailure(Context& c, const DictPtr& entry, ReliefScenario& row);
 
 //  The words a row carries when its liquid flashes in the valve.
 extern const char* const flashingWords;
