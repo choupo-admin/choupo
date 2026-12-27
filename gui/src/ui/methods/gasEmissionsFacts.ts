@@ -89,8 +89,9 @@ export const mgNm3 = (kg: number, dryKmol: number): number => 1e6 * kg / (MOLAR 
 export const fromPpm = (ppm: number, mass: number): number => ppm * mass / MOLAR;
 export const PURGE_BENZENE = PURGE.kmol.benzene * PURGE.mw.benzene, PURGE_DRY = dryOf(PURGE.kmol), PURGE_MG = mgNm3(PURGE_BENZENE, PURGE_DRY);
 export const FLASH_ACETONE = FLASH.kmol.acetone * FLASH.mw.acetone, FLASH_DRY = dryOf(FLASH.kmol), FLASH_MG = mgNm3(FLASH_ACETONE, FLASH_DRY);
-/** page: mass of carbon in 1 mg of acetone. */
+/** page: mass of carbon in 1 mg of acetone, and the carbon of the two solvents of the gas, mg/Nm3. */
 export const CARBON_SHARE = 3 * M.C / FLASH.mw.acetone;
+export const CARBON_OF = { acetone: mgNm3(FLASH.kmol.acetone * 3 * M.C, FLASH_DRY), isopropanol: mgNm3(FLASH.kmol.isopropanol * 3 * M.C, FLASH_DRY) } as const;
 export const NH3_MOL = AMMONIA_GAS.nh3 / M.NH3 / AMMONIA_GAS.kmol;
 
 /** page: the correction to a reference oxygen, from an air balance. */
@@ -103,10 +104,11 @@ export const RATIO_REF = 1 + (V_REF - V0) / (STOICH_O2 / 0.21);
 
 // ---- section 3: burning the purge ------------------------------------------------------------------------------
 
-/** page: mg/Nm3 of benzene if NOTHING of it burned, and the part the flame must destroy to reach `limit`. */
+/** page: mg/Nm3 of benzene if NOTHING of it burned, and the part the flame must destroy to reach `limit`.  `dry` is the gas in which the level is read:
+ *  the measured gas for an oxidizer, V_REF for a furnace, whose reading is corrected to the reference oxygen. */
 export const unburned = (dry: number): number => mgNm3(PURGE_BENZENE, dry);
 export const mustDestroy = (dry: number, limit: number = LEVELS.benzene[1]): number => 1 - limit / unburned(dry);
-export const AIR_PER_KG = burn(2.5).air * M.air / PURGE.kg;
+export const AIR_PER_KG = burn(2.5).air * M.air / PURGE.kg, FURNACE_AIR_PER_KG = RATIO_REF * STOICH_O2 / 0.21 * M.air / PURGE.kg;
 export const CO2_KG = burn(2.5).co2 * M.CO2, CO2_PER_KG = CO2_KG / PURGE.kg;
 /** page: mean molar heat capacity of the cold mixture from the run at air ratio 2.5, J/(mol K), and the flame at another ratio with it. */
 export const CP_MEAN = left(2.5).warm * 3600 / (left(2.5).feed * (1123.15 - 298.15));
@@ -127,6 +129,8 @@ export const FUEL = (() => { const kmol = first.kW / METHANE_KW, kg = kmol * PUR
 /** page: the lower explosive limit of acetone in g/Nm3, and a quarter of it. */
 export const LEL_G = LEL / 100 * FLASH.mw.acetone / MOLAR * 1000, QUARTER_G = EPA.quarter * LEL_G;
 export const RICHER = TSA.rich.co2 / TSA.feed.co2;
+/** page: heat that warms the air of the vent once a bed has left it RICHER times smaller, and what is then to be bought at the first strength; the heat that empties the bed is not in it. */
+export const RICH_WARM = LINE.a / RICHER, RICH_KW = RICH_WARM - LINE.b * first.g;
 
 // ---- section 5: NO ---------------------------------------------------------------------------------------------------
 
@@ -134,12 +138,18 @@ export const RICHER = TSA.rich.co2 / TSA.feed.co2;
 export const G_NO = 77.8;                                          // kJ/mol at 1000 K, NIST-JANAF, a second route
 export const NO_BY_HAND = (() => { const r = burn(2.5), K = Math.exp(-G_NO * 1000 / (8.314 * 1000)), n2 = (r.air * 0.79) / r.wet, o2 = r.o2 / 100 * r.dry / r.wet, wet = 1e6 * K * Math.sqrt(n2 * o2); return { K, n2, o2, wet, dry: wet * r.wet / r.dry }; })();
 
+/** page: factor by which 50 K more multiply what one second makes, between two temperatures of the clock. */
+export const perFifty = (a: number, b: number): number => Math.pow(clock(b).s1 / clock(a).s1, 50 / (b - a));
+
 // ---- section 6: ammonia --------------------------------------------------------------------------------------------------
 
 export const NOX_IN = VESSELS[0]!.nox;
 export const noxMg = (ppm: number): number => fromPpm(ppm, M.NO2), nh3Mg = (ppm: number): number => fromPpm(ppm, M.NH3);
 export const BEST = VESSELS.reduce((a, b) => (b.nox < a.nox ? b : a));
-export const SLIP_PPM = LEVELS.slip[1] * MOLAR / M.NH3;
+export const SLIP_PPM = LEVELS.slip[1] * MOLAR / M.NH3, NOX_PPM = LEVELS.noxOxidizer[1] * MOLAR / M.NO2;
+/** page: the vessels that meet both levels. */
+export const BOTH = VESSELS.filter((r) => r.nox <= NOX_PPM && r.nh3 <= SLIP_PPM);
+export const together = (t: number): number => noxMg(vessel(t).nox) + nh3Mg(vessel(t).nh3);
 
 // ---- section 7: cold --------------------------------------------------------------------------------------------------------
 
@@ -165,3 +175,11 @@ export const perMeter = (h: number): number => wash(h).mg / wash(h + 1).mg;
 export const heightFor = (mg: number): number => 4 + Math.log(wash(4).mg / mg) / Math.log(wash(4).mg / wash(5).mg);
 export const WATER_KG = 120 * FLASH.mw.water, WATER_PER_KG = WATER_KG / wash(4).nh3Kg, NH3_WT = wash(4).nh3Kg / wash(4).liquidKg;
 export const DUST_NEEDED = 1 - LEVELS.dust[1] / DUST.baghouse.in;
+
+// ---- the last problem: two gases in one furnace --------------------------------------------------------------------------------------
+
+/** page: the gas that leaves the condenser at 253 K burned beside the purge; its dry gas less its acetone is hydrogen. */
+export const SHARED = (() => {
+  const c = cold(253), acetone = c.acetone / FLASH.mw.acetone, h2 = c.dry - acetone, n2 = (h2 / 2 + 4 * acetone) * 79 / 21, co2 = 3 * acetone, v0 = V0 + n2 + co2, dry = v0 * 21 / (21 - LEVELS.refOxygen);
+  return { h2, acetone, n2, co2, v0, dry, need: mustDestroy(dry) };
+})();

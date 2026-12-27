@@ -34,18 +34,18 @@ License
 \*---------------------------------------------------------------------------*/
 
 import {
-  AIR_PER_KG, BEST, CO2_PER_KG, DUST, EPA, FREEZE, FUEL, HYDROGEN_MW, LEAN, LEL, LEL_G, LEVELS, NH3_MOL, NH3_WT, PURGE_BENZENE, QUARTER_G, RICHER, RISE, TSA, WATER_PER_KG,
-  burn, clock, cold, f, heat, k, kelvin, left, mustDestroy, reaches, recovered, sci, selfSustaining, unburned, vessel, wash,
+  AIR_PER_KG, BEST, BOTH, CO2_PER_KG, DUST, EPA, FREEZE, FUEL, HYDROGEN_MW, LEAN, LEL, LEL_G, LEVELS, LINE, NH3_MOL, NH3_WT, PURGE_BENZENE, QUARTER_G, RICH_KW, RICH_WARM, RISE, TSA, V_REF, WATER_PER_KG,
+  burn, clock, cold, f, heat, k, kelvin, left, mustDestroy, perFifty, reaches, recovered, sci, selfSustaining, together, unburned, vessel, wash,
 } from "./gasEmissionsFacts.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 import type { LessonLimit, LessonStep } from "./lessonStep.js";
 
 export const GAS_TITLE = "Gas emissions: recover, burn, wash or filter";
 
-const two = burn(2.5), need = f(100 * mustDestroy(two.dry), 3), at253 = cold(253), at193 = cold(193);
+const two = burn(2.5), need = f(100 * mustDestroy(two.dry), 3), needFurnace = f(100 * mustDestroy(V_REF), 3), at253 = cold(253), at193 = cold(193);
 
 export const GAS_OPENING = "A plant that makes benzene lets a gas out all day long: methane, with ninety kilograms of benzene in it every hour.  A plant that makes acetone sends out hydrogen that carries four hundred and sixty kilograms of acetone.  "
-  + "The air may receive about one milligram of benzene in each cubic meter.  Which step takes each gas there, what does each kilogram cost, and what new stream does the step leave behind?";
+  + "The gas in the stack may hold about one milligram of benzene in each cubic meter of dry, cold gas.  Which step takes each gas there, what does each kilogram cost, and what new stream does the step leave behind?";
 
 export const EMISSION_STEPS: readonly LessonStep[] = [
   {
@@ -70,10 +70,10 @@ export const EMISSION_STEPS: readonly LessonStep[] = [
     body: "Stir a spoon of salt into one glass of water, and another spoon into three.  The taste is different and the salt is the same.  A chimney can play the same trick with air.\n\n"
       + "A gas adds two tricks of its own.  It swells when it is hot, and it carries water that condenses in the instrument.  So its concentration is counted in the normal cubic meter: the gas brought to 0 °C and one atmosphere, with the water vapor taken out.  One kilomole of any such gas fills 22.414 of them.\n\n"
       + "Air is caught by its oxygen.  Take 100 moles of dry flue gas with no oxygen left and add 100 moles of air.  The mixture holds 21 moles of oxygen in 200, or 10.5 %.  The pollutant is now half as concentrated.  The oxygen reading tells how much air came in, and the dilution can be undone.  "
-      + "The level to which it is undone is the reference oxygen level: 3 % for a furnace in the European decision.\n\n"
+      + "The level to which it is undone is the reference oxygen level: 3 % for a process furnace in the European decision.\n\n"
       + "The figure does this with the purge of the benzene plant, burned with more and more air.  The amount of air is given as the air ratio, the air supplied over the air that is just enough.  Follow the first curve.  It falls, and nothing has been removed: the same "
       + `${f(1000 * left(2.5).benzene, 0)} grams of benzene leave every hour.  Then follow the second.  Corrected to 3 % of oxygen, all the runs give one number.\n\n`
-      + "The rule: correct before comparing.  The rule has an exception, and it matters here.  The decision corrects furnaces only.  For every other source, a thermal oxidizer included, the reading counts as it stands.  What holds dilution back there is the count of kilograms: the same decision asks that vents are not diluted when they are joined, and it frees only very small flows from the levels.",
+      + "The rule: correct before comparing.  The rule has an exception, and it matters here.  The decision corrects process furnaces and heaters, in which the flame heats something through a wall.  For every other source, a thermal oxidizer included, the reading counts as it stands.  What holds dilution back there is the count of kilograms: the same decision asks that vents are not diluted when they are joined, and it frees only very small flows from the levels.",
     derivation: [
       { step: "Dry flue gas from just enough air has the volume \\(V_0\\) and no oxygen.  Extra air \\(A\\) adds its whole volume, and 21 % of it is oxygen.", eq: String.raw`O = 21\, \frac{A}{V_0 + A}` },
       { step: "Solve for the volume.", eq: String.raw`V_0 + A = V_0\, \frac{21}{21 - O}` },
@@ -95,24 +95,26 @@ export const EMISSION_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "How much must the flame destroy?",
-    body: `Begin with the question that a permit asks.  Burn the purge with 2.5 times the air it needs, and let no benzene burn at all.  The stack would then hold about ${k(unburned(two.dry), 3)} mg in each {@normal-cubic-meter|normal cubic meter}.  The upper level is ${LEVELS.benzene[1]}.  So the flame must destroy ${need} % of the benzene.  Out of eighteen hundred molecules, one may escape.\n\n`
+    body: "Begin with the question that a permit asks.  Suppose that everything burns except the benzene.  How much of it would the stack hold, and what part must the flame destroy?  The answer depends on where the purge is burned.\n\n"
+      + `In an oxidizer of its own, the reading counts as it stands.  With 2.5 times the air the gas would hold about ${k(unburned(two.dry), 3)} mg in each {@normal-cubic-meter|normal cubic meter}.  The upper level is ${LEVELS.benzene[1]}.  So the flame must destroy ${need} % of the benzene.  Out of eighteen hundred molecules, one may escape.\n\n`
+      + `In a furnace, as fuel, the reading is corrected to 3 % of oxygen.  Extra air no longer counts, and the same benzene stands at ${k(unburned(V_REF), 3)} mg.  Now the flame must destroy ${needFurnace} %, and one molecule in four thousand may escape.  It is the same gas and the same level, with two demands.\n\n`
       + "Can a flame do that?  Destruction is a reaction and needs its three things: a high temperature, enough time, and every molecule mixed with oxygen.  A manual of the US Environmental Protection Agency quotes a calculated temperature for this case: "
       + `99.99 % of benzene in one second at ${k(kelvin(EPA.benzeneF), 4)} K.  From tests in the field it promises less: ${EPA.fieldPercent} % at ${k(kelvin(EPA.fieldF), 4)} K and ${EPA.fieldS} s, because mixing is never perfect.  The answer for one oxidizer comes from a measurement in its own stack.\n\n`
-      + "What a balance does give is everything around the flame.  In the figure, look first at the temperature.  More air makes the flame colder, because the same heat warms more gas.  Then look at the flow.  It climbs without end, and every cubic meter has to be moved, heated and measured.  "
+      + "What a balance does give is everything around the flame.  In the figure, look first at the temperature.  More air makes the flame colder, because the same heat warms more gas.  Then look at the flow of gas.  It climbs without end, and every cubic meter has to be moved, heated and measured.  "
       + "A chemical equilibrium supplies these two curves.  It also says that no benzene is left, and that must not be believed: equilibrium knows where a reaction ends and nothing about how long it takes.\n\n"
       + `Each kilogram of purge takes ${f(AIR_PER_KG, 0)} kg of air and makes ${f(CO2_PER_KG, 2)} kg of carbon dioxide.  In return it gives heat.  A furnace at 3 % oxygen, with its gas cooled to 150 °C, takes ${f(heat(1.15, 423.15) / 1000, 1)} MW from the purge.  With 2.5 times the air it is ${f(heat(2.5, 423.15) / 1000, 1)} MW.\n\n`
       + "The rule: a gas that burns is a fuel, so burn it where its heat is wanted.  The exception is what the fuel carries.  Chlorine leaves the flame as hydrogen chloride and sulfur as sulfur dioxide, and either one asks for a wash behind the fire.",
-    formula: String.raw`\eta = 1 - \frac{c_\mathrm{level}}{c_0} \qquad c_0 = \frac{\dot m}{\dot V}`,
+    formula: String.raw`\begin{gathered} c_0 = \frac{\dot m}{\dot V} \\[2ex] \eta = 1 - \frac{c_\mathrm{level}}{c_0} \end{gathered}`,
     where: [
+      { sym: "c_0", means: "Concentration in the stack if none of the benzene were destroyed.", unit: "mg/Nm3" },
+      { sym: "\\dot m", means: "Benzene that enters the flame.", unit: "mg/h" },
+      { sym: "\\dot V", means: "Dry gas in which the level is read: as it leaves for an oxidizer, at 3 % of oxygen for a furnace.", unit: "Nm3/h" },
       { sym: "\\eta", means: "Part of the benzene that has to be destroyed.", unit: "-" },
       { sym: "c_\\mathrm{level}", means: "Concentration allowed in the stack.", unit: "mg/Nm3" },
-      { sym: "c_0", means: "Concentration in the stack if nothing were destroyed.", unit: "mg/Nm3" },
-      { sym: "\\dot m", means: "Benzene that enters the flame.", unit: "mg/h" },
-      { sym: "\\dot V", means: "Dry gas in the stack.", unit: "Nm3/h" },
     ],
     leadsTo: { tool: "utilities-heat-quality", toolLabel: "Heating and cooling utilities", stepTitle: "Carnot factor of heat",
       body: "Twenty megawatts at 1300 K are worth more than twenty at 450 K.  That section says how much more." },
-    note: "In the engine: the temperature and the gas come from a `gibbsReactor` with `mode adiabatic`.  The benzene of the previous figure comes from a `conversionReactor`, in which 99.99 % is a number typed into the case.",
+    note: "In the engine: the temperature and the gas come from a `gibbsReactor` with `mode adiabatic`.  The benzene of the previous figure comes from a `conversionReactor`, in which 99.99 % is a number typed into the case.  That much would pass in both.",
   },
   {
     n: 4,
@@ -122,8 +124,8 @@ export const EMISSION_STEPS: readonly LessonStep[] = [
       + "The figure gives the heat that has to be bought.  Follow the upper line to the right.  It falls, because the solvent pays more and more of the bill, and it reaches zero at "
       + `${f(selfSustaining(), 0)} g/Nm³.  The other two lines belong to an oxidizer with an exchanger, in which the hot gas warms the cold.  When 95 % of the heat comes back, ${f(selfSustaining(0.95), 0)} g/Nm³ are enough.\n\n`
       + "So there are two ways out: return the heat, or make the gas stronger.  A bed of adsorbent does the second.  It fills up from a large weak gas and is emptied into a small one, and what it takes each time is its {@working-capacity|working capacity}.  In a recorded run a bed takes a gas with "
-      + `${f(100 * TSA.feed.co2, 0)} % of carbon dioxide and gives it back with ${f(100 * TSA.rich.co2, 1)} %, in a ninth of the volume.  Nothing has been destroyed.  The flame that follows is nine times smaller.  The decision names this step for gases below about ${LEVELS.preconcentrate} g/Nm³.\n\n`
-      + `Can it be made as strong as one likes?  No.  Acetone in air burns from ${LEL} % by volume, which is ${f(LEL_G, 0)} g/Nm³.  A gas as strong as that can explode in its duct.  The same manual says that vents are generally kept below a quarter of that limit, here ${f(QUARTER_G, 0)} g/Nm³.  In the figure this is the shaded side.  The upper line reaches zero inside it.  A vent of acetone in air that is kept safe never burns without an exchanger or bought fuel.`,
+      + `${f(100 * TSA.feed.co2, 0)} % of carbon dioxide and gives it back with ${f(100 * TSA.rich.co2, 1)} %, in a ninth of the volume.  Nothing has been destroyed, and the air that has to be warmed is nine times less.  A bed for a solvent has a factor of its own, and emptying it takes heat.  The decision names this step for gases below about ${LEVELS.preconcentrate} g/Nm³.\n\n`
+      + `Can it be made as strong as one likes?  No.  Acetone in air burns from ${LEL} % by volume, which is ${f(LEL_G, 0)} g/Nm³.  A gas as strong as that can explode in its duct.  The same manual says that vents are generally kept below a quarter of that limit, here ${f(QUARTER_G, 0)} g/Nm³.  In the figure this is the shaded side.  The upper line reaches zero inside it.  So a vent of acetone in air that stays below that quarter always needs an exchanger or bought fuel.`,
     derivation: [
       { step: "The bought heat is what the gas needs, less what the exchanger returns, less what the solvent gives.", eq: String.raw`Q = Q_\mathrm{gas} \left(1 - r\right) - b\, c` },
       { step: "The vent keeps itself hot when nothing has to be bought.  Set \\(Q\\) to zero and solve for the strength." },
@@ -138,19 +140,20 @@ export const EMISSION_STEPS: readonly LessonStep[] = [
       { sym: "c_\\mathrm{self}", means: "Strength at which the vent keeps itself hot.", unit: "g/Nm3" },
     ],
     leadsTo: { tool: "process-safety", toolLabel: "Inherent safety", stepTitle: "The inherently safer principles",
-      body: "A gas kept far from its limit needs no alarm to be safe.  That section gives the principles behind this kind of choice." },
+      body: "A weaker gas makes a fire in the duct less likely.  It does not replace the alarm: an average of one gram per cubic meter can hide a short burst above the limit.  That section gives the principles behind this kind of choice." },
   },
   {
     n: 5,
     title: "Nitrogen oxides: a ceiling and a clock",
     defines: [{ id: "thermal-nox", name: "Thermal nitrogen oxide", terms: ["thermal nitrogen oxide", "thermal nitrogen oxides"] }],
     body: "The air that burns the purge is four fifths nitrogen.  In a very hot gas a little of it joins with oxygen.  This is the thermal nitrogen oxide, and it is made by the treatment itself: the purge had none.\n\n"
-      + "Two different questions hide here.  How much could form, if the gas had for ever?  And how much does form in the second it spends in the oxidizer?  Think of a tank under a dripping tap.  The rim is the most it can hold, and the drip decides what is in it when somebody looks.\n\n"
-      + "The figure draws both.  The upper curve is the ceiling, from an {@equilibrium-constant|equilibrium constant}.  The points below are what a hot gas has made after one second and after ten, from a mechanism of elementary reactions.  Look at the left side, near the temperature of an oxidizer.  "
-      + `At ${clock(1300).t} K the ceiling stands at ${k(clock(1300).top, 3)} ppm and one second makes almost nothing.  Now look at the right.  At ${k(clock(2125).t, 4)} K one second is enough for ${f(100 * clock(2125).s1 / clock(2125).top, 0)} % of the ceiling.  Between the two, every 50 K more makes the drip about three times faster.\n\n`
+      + "Two different questions hide here.  How much would there be, if the gas stayed at one temperature for ever?  And how much does form in the second it spends in the oxidizer?  Think of a tank under a dripping tap.  The rim is the most it can hold, and the drip decides what is in it when somebody looks.\n\n"
+      + "The figure draws both.  The upper curve is the ceiling at each temperature, from an {@equilibrium-constant|equilibrium constant}.  The points below are what a hot gas has made after one second and after ten, from a mechanism of elementary reactions.  Look at the left side, near the temperature of an oxidizer.  "
+      + `At ${clock(1300).t} K the ceiling stands at ${k(clock(1300).top, 3)} ppm and one second makes almost nothing.  Now look at the right.  At ${k(clock(2125).t, 4)} K one second is enough for ${f(100 * clock(2125).s1 / clock(2125).top, 0)} % of the ceiling.  Every 50 K more makes the drip faster, ${f(perFifty(1300, 1400), 1)} times at the cold end and ${f(perFifty(1950, 2125), 0)} times at the hot end.\n\n`
+      + `The ceiling holds for one temperature only.  A gas that is cooled in an instant keeps the oxide it made while it was hot.  One second at ${k(clock(2125).t, 4)} K makes ${k(clock(2125).s1, 2)} ppm.  Cooled at once to ${k(clock(1300).t, 4)} K it still holds them, ${f(clock(2125).s1 / clock(1300).top, 0)} times the ceiling there.\n\n`
       + "So the rule is short: keep the gas from getting very hot, and keep the hot time short.  The rule has two exceptions.  A flame has a hot front, whatever the average of the gas behind it.  And nitrogen that arrives inside the fuel, as in ammonia or aniline, burns to nitrogen oxide without great heat.\n\n"
-      + `What does the oxidizer of this purge send out?  Somewhere between zero and the ceiling, ${k(two.nox, 3)} mg/Nm³ at 2.5 times the air.  The decision allows up to ${LEVELS.noxOxidizer[1]}.  Neither bound settles it.  The burner does, and it has to be measured.`,
-    formula: String.raw`K = \exp\!\left(-\frac{\Delta G^\circ}{R T}\right) \qquad y_\mathrm{NO} = K \sqrt{y_\mathrm{N_2}\, y_\mathrm{O_2}}`,
+      + `What does the oxidizer of this purge send out?  This page cannot say.  Equilibrium at the temperature of its burned gas, ${k(two.t, 4)} K, is ${k(two.nox, 3)} mg/Nm³ at 2.5 times the air, and the decision allows up to ${LEVELS.noxOxidizer[1]}.  But the front of the flame is hotter than that gas, so ${k(two.nox, 3)} is no upper limit for a burner.  The burner decides, and the stack is measured.`,
+    formula: String.raw`\begin{gathered} K = \exp\!\left(-\frac{\Delta G^\circ}{R T}\right) \\[1ex] y_\mathrm{NO} = K \sqrt{y_\mathrm{N_2}\, y_\mathrm{O_2}} \end{gathered}`,
     where: [
       { sym: "K", means: "Equilibrium constant of ½ N₂ + ½ O₂ ⇌ NO.", unit: "-" },
       { sym: "\\Delta G^\\circ", means: "Standard Gibbs energy of that reaction.", unit: "J/mol" },
@@ -169,8 +172,9 @@ export const EMISSION_STEPS: readonly LessonStep[] = [
       + "The figure shows fourteen vessels that hold the same gas for a tenth of a second, each at its own temperature.  Three colder ones are not drawn, because nothing happened in them.  Follow the oxides first.  They fall steeply, reach a minimum and climb again, past the value they started from.  "
       + "Up there the ammonia itself burns, and it burns to nitrogen oxide.\n\n"
       + `Now follow the ammonia.  At ${BEST.t} K, where the oxides are lowest, a large part of it is still there.  It would leave through the stack, and it is called ammonia slip.  The best removal is not the best stack.  Fifty kelvin hotter the oxides are higher, and the ammonia is gone.\n\n`
-      + `The decision puts its window between ${LEVELS.windowC[0]} and ${k(LEVELS.windowC[1], 4)} °C, which is 1073 to 1273 K.  It allows ${LEVELS.slip[1]} mg/Nm³ of slip, and in these runs that is met just at the hot end.\n\n`
-      + "The rule: choose the temperature for the sum of the two gases.  Its exceptions stand on both sides.  On a cold day the ammonia leaves unused.  On a hot one it makes what it was bought to remove.  With a catalyst the window lies far lower, between 200 and 450 °C in the same decision.",
+      + `The decision puts its window between ${LEVELS.windowC[0]} and ${k(LEVELS.windowC[1], 4)} °C, which is 1073 to 1273 K.  It allows ${LEVELS.slip[1]} mg/Nm³ of slip, and ${LEVELS.noxOxidizer[1]} of oxides behind a thermal oxidizer.  The figure draws both limits.  Only two of the fourteen vessels meet both, at ${BOTH[0]!.t} and ${BOTH[1]!.t} K, just past the hot end.\n\n`
+      + `The rule: meet both limits first, and then choose the least oxide or the least cost.  Adding the two gases would mislead.  At 1250 K they make ${f(together(1250), 1)} mg/Nm³ together and at 1275 K ${f(together(1275), 1)}, yet the smaller sum breaks the limit for ammonia.\n\n`
+      + "Both sides of the window cost.  On a cold day the ammonia leaves unused.  On a hot one it makes what it was bought to remove.  With a catalyst the window lies far lower, between 200 and 450 °C in the same decision.",
     leadsTo: { tool: "methane-assembly", toolLabel: "Assembly of a methane mechanism", stepTitle: "Rate constant of an elementary reaction",
       body: "These vessels run on a list of elementary reactions.  That section shows what one line of such a list means." },
   },
@@ -182,14 +186,15 @@ export const EMISSION_STEPS: readonly LessonStep[] = [
       + "In the figure the axis goes up by factors of ten.  Look at the slope: every ten kelvin remove about half of what is left.  Then compare the three lines.  Pressure divides what is left by the same factor by which it grows.  Last, carry the middle line on until it meets the level.  "
       + `It does so near ${f(reaches(LEVELS.tvoc[1]), 0)} K, and acetone itself freezes at ${f(FREEZE, 0)} K.\n\n`
       + "The shaded side, below 273 K, carries a warning.  The gas brings water, and water freezes there.  The runs say nothing about ice: they keep the water liquid, dissolved in seven times as much acetone.  Example 8 finds that this is just possible.  A wall on which more water than acetone condenses can grow ice.  The ice holds back the heat and closes the passage, so the gas is dried first, or two condensers take turns.\n\n"
-      + `The rule: condense to recover, never to finish.  The first cold wall gives back ${f(recovered(cold(293)), 0)} kg/h for ${f(cold(293).kW, 0)} kW.  What leaves the last one is hydrogen with a little acetone.  That is a fuel again, worth about ${f(HYDROGEN_MW, 1)} MW.`,
+      + `The rule for this gas and this level: condense to recover, and let another step finish.  A level of a few thousand milligrams would be met by cold alone.  The first cold wall gives back ${f(recovered(cold(293)), 0)} kg/h for ${f(cold(293).kW, 0)} kW.  What leaves the last one is hydrogen with a little acetone.  That is a fuel again, worth about ${f(HYDROGEN_MW, 1)} MW.`,
     formula: String.raw`W_\mathrm{min} = Q_\mathrm{c} \left(\frac{T_0}{T} - 1\right)`,
     where: [
-      { sym: "W_\\mathrm{min}", means: "Least work of a refrigerator that takes the heat away.", unit: "kW" },
+      { sym: "W_\\mathrm{min}", means: "Least work of a refrigerator that takes all the heat away at the one temperature \\(T\\).", unit: "kW" },
       { sym: "Q_\\mathrm{c}", means: "Heat taken from the gas.", unit: "kW" },
       { sym: "T_0", means: "Temperature of the surroundings, 298 K.", unit: "K" },
       { sym: "T", means: "Temperature of the condenser.", unit: "K" },
     ],
+    note: "Cooling in steps needs less work, because part of the heat then leaves at a warmer wall.",
     leadsTo: { tool: "condensing-through-air", toolLabel: "Condensing through air", stepTitle: "What one per cent of air costs",
       body: "Here four fifths of the gas is hydrogen that never condenses.  That section shows what such a gas does to the size of a condenser." },
   },
@@ -201,13 +206,14 @@ export const EMISSION_STEPS: readonly LessonStep[] = [
       + `So ${f(100 * (1 - wash(4).mg / wash(4).in), 2)} % removed is not enough, and a fifth meter is.  Look at the single point under the line: more water does the work of more height.\n\n`
       + "The slope belongs to the {@transfer-unit|transfer unit}.  The water that comes down already holds some ammonia, and that makes each meter a little weaker than the unit alone would say.\n\n"
       + `The rule: a very soluble gas, water and enough height.  The exception is what the water becomes.  Every kilogram of ammonia now sits in ${f(WATER_PER_KG, 0)} kg of water, at ${f(100 * NH3_WT, 1)} %.  That is a liquid effluent.  Strip it with air and the ammonia is back in the gas.  The two towers together make a circle.  It opens only if the ammonia is used somewhere, or if an acid turns it into a salt that can be sold.`,
-    formula: String.raw`c = c_1\, s^{-(z - z_1)}`,
+    formula: String.raw`c = c_1\, s^{-(z - z_1)/\ell}`,
     where: [
       { sym: "c", means: "Ammonia in the gas that leaves.", unit: "mg/Nm3" },
       { sym: "c_1", means: "The same for a bed of height \\(z_1\\).", unit: "mg/Nm3" },
       { sym: "s", means: "Factor by which each meter of bed divides what is left.", unit: "-" },
       { sym: "z", means: "Height of the packed bed.", unit: "m" },
       { sym: "z_1", means: "Height of a bed whose outlet is known.", unit: "m" },
+      { sym: "\\ell", means: "Height for which \\(s\\) is counted, 1 m.", unit: "m" },
     ],
     leadsTo: { tool: "reactive-absorption", toolLabel: "Reactive absorption", stepTitle: "One tower, two liquids",
       body: "A gas that water hardly takes needs a liquid that reacts with it.  That section puts the two in the same tower." },
@@ -215,10 +221,10 @@ export const EMISSION_STEPS: readonly LessonStep[] = [
   {
     n: 9,
     title: "Dust, and the decision for each gas",
-    body: `Dust comes last, with one lesson.  A {@bag-filter|bag filter} takes ${f(100 * DUST.baghouse.efficiency, 2)} % of a dusty gas, and that sounds perfect.  The gas brought ${k(DUST.baghouse.in, 4)} mg/Nm³, so ${f(DUST.baghouse.out, 1)} are left.  The level is ${LEVELS.dust[1]}.  A {@gas-cyclone|cyclone} in front takes the coarse part and leaves ${k(DUST.cyclone.out, 3)}.  A percentage means nothing until the inlet is known.\n\n`
-      + "Now the decisions.  The purge of the benzene plant goes to a furnace as fuel.  The acetone gas goes to a condenser at 253 K, and the hydrogen that remains goes to the same furnace.  Air with ammonia is washed with water, and the water goes back to where ammonia is wanted.\n\n"
+    body: `Dust comes last, with one lesson.  A {@bag-filter|bag filter} takes ${f(100 * DUST.baghouse.efficiency, 2)} % of a dusty gas, and that sounds perfect.  The gas brought ${k(DUST.baghouse.in, 4)} mg/Nm³, so about ${f(DUST.baghouse.out, 0)} are left.  The level is ${LEVELS.dust[1]}.  A {@gas-cyclone|cyclone} in front takes the coarse part and leaves ${k(DUST.cyclone.out, 3)}.  A percentage means nothing until the inlet is known.\n\n`
+      + `Now the decisions.  The purge of the benzene plant goes to a furnace as fuel, and there ${needFurnace} % of its benzene must be destroyed.  The acetone gas goes to a condenser at 253 K, and the hydrogen that remains goes to the same furnace.  Air with ammonia is washed with water, and the water goes back to where ammonia is wanted.\n\n`
       + "The drawing shows the first two trains.  Look at the arrows that point down.  Each step leaves something behind: carbon dioxide and oxides of nitrogen, a cold liquid to be separated, water.  No step makes a substance vanish.  Fire comes nearest, and it pays with carbon dioxide.\n\n"
-      + "One number of the table stays open on purpose.  The oxides of nitrogen lie somewhere between zero and their ceiling, and a table that printed one value would be guessing.  The destruction of benzene is open as well: the balance says what is needed, and a measurement says whether it is reached.\n\n"
+      + "One number of the table stays open on purpose.  Neither curve of the section on nitrogen oxides is the emission of a burner, and a table that printed a value would be guessing.  The destruction of benzene is open as well: the balance says what is needed, and a measurement says whether it is reached.\n\n"
       + "What still leaves, leaves through the stack.  From there the wind takes over.",
     leadsTo: { tool: "stack-dispersion", toolLabel: "Stack height", stepTitle: "Least stack height for a limit value",
       body: "The levels here are for the gas inside the stack.  That section finds what a person at the ground breathes." },
@@ -230,10 +236,10 @@ export const GAS_LIMITS: readonly LessonLimit[] = [
     body: "The 99.99 % of the runs with a residue of benzene is a number typed into them.  The burning of benzene is a race between rates and time, and the runs carry only an end point.  The page gives the destruction that a level asks for.  Whether an oxidizer reaches it is measured." },
   { id: "equilibrium", title: "Flames by equilibrium",
     body: "Temperatures and gas flows come from an adiabatic equilibrium with all feeds at 25 °C.  The heat capacities hold up to 1500 K, so the page starts at twice the air needed.  The furnace at 3 % oxygen is given as heat only, for gas that has already been cooled." },
-  { id: "oxides", title: "Two bounds for the oxides",
-    body: "The clock runs on lean burned hydrogen in air at a constant temperature, with no radicals at the start.  The gas of the purge holds carbon dioxide and less water.  The oxide made in the flame front, and that from nitrogen in the fuel, are left out." },
+  { id: "oxides", title: "Two references for the oxides, not two bounds",
+    body: "The clock runs on lean burned hydrogen in air at a constant temperature, with no radicals at the start.  The gas of the purge holds carbon dioxide and less water.  The oxide made in the flame front, and that from nitrogen in the fuel, are left out, so a real burner can lie above both curves." },
   { id: "window", title: "The window of one experiment",
-    body: "The seventeen vessels have the conditions of a published flow reactor: helium, a tenth of a second, 225 ppm of oxide and twice as much ammonia.  In a real flue gas the window moves with time, water and carbon monoxide, and the ammonia is never perfectly mixed." },
+    body: "The seventeen vessels have the conditions of a published flow reactor: helium, a tenth of a second, 225 ppm of oxide and twice as much ammonia.  They hold less than one part in a thousand of water, so their wet and dry readings agree.  In a real flue gas the water has to be taken out first, the window moves with time, water and carbon monoxide, and the ammonia is never perfectly mixed." },
   { id: "ice", title: "Cold gas without ice",
     body: "The condenser is a single equilibrium between gas and liquid.  Ice, fog and the wall of a tube are outside it.  Vapor pressures are carried below the range of their fits, so the coldest points show a direction more than a value." },
   { id: "left-out", title: "Steps left aside",
@@ -256,7 +262,7 @@ export function gasQuiz(): QuizQuestion[] {
       feedback: "The oxygen shows how much air came in after the fuel had what it needed.  Taking the water out is another step, and it comes before this one.",
       hint: "One hundred moles of flue gas and one hundred of air.", hintStep: 2 },
     { id: "gas-ceiling", steps: [5], origins: ["engine"],
-      q: `Equilibrium puts ${k(two.noPpm, 3)} ppm of nitrogen oxide in a gas at ${k(two.t, 4)} K. How much does the heat of that gas alone make in one second?`,
+      q: `Equilibrium puts ${k(two.noPpm, 3)} ppm of nitrogen oxide in a gas held at ${k(two.t, 4)} K. How much does the heat of that gas alone make in one second?`,
       options: [`${k(two.noPpm, 3)} ppm`, "more than that", "half of it", "almost none"], correct: 3,
       feedback: `At 1300 K the clock gives ${sci(clock(1300).s1, 1)} ppm in one second.  A ceiling is not a rate.  The front of a flame is hotter and can make much more.`,
       hint: "The rim of the tank and the dripping tap.", hintStep: 5 },
@@ -276,9 +282,9 @@ export function gasQuiz(): QuizQuestion[] {
       feedback: `It is in ${f(wash(4).liquidKg / 1000, 1)} t/h of water, at ${f(100 * NH3_WT, 1)} % by mass.  Someone has to use it, or it becomes a liquid effluent.`,
       hint: "Follow the arrow that points down.", hintStep: 8 },
     { id: "gas-lean", steps: [4], origins: ["engine", "page"],
-      q: `A large vent of air carries ${LEAN[0]!.g} g/Nm³ of a solvent. Which treatment uses the least fuel?`,
-      options: ["burn it as it is", "add clean air and then burn it", `cool it to ${cold(213).t} K`, "collect it on an adsorbent, then burn the small rich stream"], correct: 3,
-      feedback: `As it is, each kilogram takes ${f(FUEL.perKg, 0)} kg of methane.  The bed of the recorded run makes a gas ${f(RICHER, 0)} times richer in a ninth of the volume.  Cooling fails: at ${cold(213).t} K and 2.63 bar a gas saturated with acetone still holds ${f(cold(213).mg / 1000, 1)} g/Nm³.`,
+      q: `A large vent of air carries ${LEAN[0]!.g} g/Nm³ of acetone. A bed collects all of it and gives it back in a ninth of the air. What changes for the flame behind the bed?`,
+      options: ["nothing: the acetone is the same", "less acetone has to be burned", "it needs no bought fuel any more", "far less air has to be warmed"], correct: 3,
+      feedback: `Warming the whole vent takes ${k(LINE.a, 4)} kW, and the small stream takes ${k(RICH_WARM, 3)}.  The acetone pays ${f(LINE.b, 0)} kW in both.  So ${k(RICH_KW, 3)} kW are still to be bought, in the place of ${k(LEAN[0]!.kW, 4)}.  The heat that empties the bed comes on top and is not counted here.`,
       hint: "Who pays for warming the air?", hintStep: 4 },
   ];
 }
