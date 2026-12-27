@@ -286,12 +286,13 @@ int Stripper::solve(const DictPtr& dict,
              " this unit: the gas leaves without it, and the liquid is not cooled"
              " by it.  At the top (" << std::fixed << std::setprecision(1) << T_top
           << " K) the gas could hold a mole fraction of ";
+        const scalar solventFed = L_in * x_in[iSolv];
         if (ySat < 1.0)
         {
             const scalar carried = V_out * ySat / (1.0 - ySat);
-            m << std::setprecision(4) << ySat << ", that is " << std::setprecision(2)
-              << 100.0 * carried / std::max<scalar>(L_in * x_in[iSolv], 1.0e-300)
-              << " % of the solvent fed";
+            m << std::setprecision(4) << ySat;
+            if (solventFed > 0.0)
+                m << ", that is " << std::setprecision(2) << 100.0 * carried / solventFed << " % of the solvent fed";
         }
         else m << "1: the liquid would boil there";
         m << ".  A `distillationColumn` solves the solvent too (stripper01_sour_water)";

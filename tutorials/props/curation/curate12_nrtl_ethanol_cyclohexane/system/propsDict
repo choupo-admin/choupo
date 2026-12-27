@@ -57,17 +57,13 @@
   kelvin, unweighted.
 
   WHAT THE RUN FOUND (pinned in `expected`; measured, not argued).
-    * fit_nrtl: b_ij = 355.0 K, b_ji = 566.4 K, in-sample rms 1.30 K
-      (reduced chi2 5.5); fit_nrtl_start2 lands on the same pair.  Five of the
-      25 fitted points and two of the 14 held out lie inside the gap this pair
-      predicts: since 2026-12-26 each is scored on the boiling point of the TWO
-      liquids the pair puts there (before, of one liquid it says cannot exist:
-      b_ij 354.7, b_ji 565.4).
-    * HELD OUT (101.325 kPa, no author in common): AAD 0.32 K (0.093 %)
+    * fit_nrtl: b_ij = 354.7 K, b_ji = 565.4 K, in-sample rms 1.30 K
+      (reduced chi2 5.5); fit_nrtl_start2 lands on the same pair.
+    * HELD OUT (101.325 kPa, no author in common): AAD 0.32 K (0.094 %)
       against a band of 0.41 % -> `validated`.
     * Overlay on the held-out set: NRTL 0.33 K, UNIFAC 0.59 K, ideal 9.2 K.
     * AND NOT PROMOTED.  The same pair predicts a liquid-liquid split up to
-      about 359.3 K -- across the WHOLE of its validity span (337.7-353.5
+      about 358.8 K -- across the WHOLE of its validity span (337.7-353.5
       K), where both studies report one liquid (the archive files each as
       liquid + gas).  The engine's VLLE flash at 340 K and 3 bar, run with
       this pair, splits a 43/57 feed into two liquids.  A bubble-temperature

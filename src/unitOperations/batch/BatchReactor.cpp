@@ -33,6 +33,7 @@ License
 #include "core/Constants.H"
 #include "streams/Composition.H"
 #include "thermo/ThermoPackage.H"
+#include "thermo/LiquidPropertyDoor.H"
 #include "thermo/Component.H"
 #include "thermo/ElementComposition.H"
 #include "thermo/reaction/Reaction.H"
@@ -1940,9 +1941,17 @@ void BatchReactor::noteBoiling_(scalar t)
     //  Only where the declared contents ARE the liquid that fills the vessel:
     //  a gas at constant T, or solutes whose solvent the case does not list,
     //  has no bubble point this unit could know.
-    scalar vLiq = 0.0;
-    for (std::size_t i = 0; i < n; ++i) vLiq += x[i] * thermo_->comp(i).Vliq();
-    const scalar filled = vLiq * nTot * 1000.0 / state_.V;      // kmol -> mol
+    scalar mass = 0.0;      // kg
+    for (std::size_t i = 0; i < n; ++i) mass += x[i] * nTot * thermo_->comp(i).MW();
+    scalar rho = 0.0;
+    try { rho = liquidProperty::evaluate(*thermo_, liquidProperty::Property::density, state_.T, state_.P, x).value; }
+    catch (const std::exception&)
+    {
+        boilDone_ = true;       // no liquid density: what fills the vessel is not known
+        return;
+    }
+    if (!(rho > 0.0)) return;
+    const scalar filled = mass / rho / state_.V;
     if (!(filled > 0.5 && filled < 2.0)) return;
 
     BubblePoint::PressureResult b;

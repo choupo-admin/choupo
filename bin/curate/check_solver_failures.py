@@ -368,9 +368,10 @@ def arm_source():
                if re.search(r"\bstepper\.advance\(",
                             strip_comments(p.read_text(errors="replace")))]
     if sorted(callers) != ["src/applications/choupoBatch/main.cpp",
-                           "src/dynamicDriver/DynamicDriver.cpp"]:
+                           "src/dynamicDriver/DynamicDriver.cpp",
+                           "src/solver/ODE/EventLocation.H"]:      # C1009 E2: retakes a step that holds an event
         fails.append(f"(d) AdaptiveTimeStepper::advance is called from "
-                     f"{sorted(callers)}, not exactly the two time loops")
+                     f"{sorted(callers)}, not exactly the two time loops and the event location between them")
     ats = strip_comments((ROOT / "src/solver/ODE/AdaptiveTimeStep.H")
                          .read_text())
     m = re.search(r"integrate\(y, t0, t1, f, ctrl\);(.*?)units\[u\]\.commit",

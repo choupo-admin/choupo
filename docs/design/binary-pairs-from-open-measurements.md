@@ -338,7 +338,7 @@ step 1"), so it can be read against the result.
 | 1-propanol-water | -25.1, 979.8 | 0.52 K | 0.21 K (0.057 %) | 0.26 % | validated | catalogue |
 | acetonitrile-water | 218.3, 616.3 | 0.52 K | 0.50 K (0.137 %) | 0.72 % | validated | catalogue |
 | acetone-ethanol | 149.8, 68.1 | 0.072 K | 0.093 K (0.028 %) | 0.14 % | validated | catalogue |
-| ethanol-cyclohexane | 355.0, 566.4 | 1.30 K | 0.32 K (0.093 %) | 0.41 % | validated | **its case only** |
+| ethanol-cyclohexane | 354.7, 565.4 | 1.30 K | 0.32 K (0.094 %) | 0.41 % | validated | **its case only** |
 
 Overlay on each held-out set: NRTL beats UNIFAC everywhere it can be drawn
 (0.21 vs 0.36 K; 0.093 vs 0.79 K; 0.33 vs 0.59 K); acetonitrile carries no
@@ -365,7 +365,7 @@ convex hull), the highest temperature at which each pair splits the liquid:
 | 1-propanol-water | 355.5 K | 360.5-368.6 K | stable in span; splits BELOW it |
 | acetonitrile-water | 323.6 K | 350.0-367.6 K | stable in span; splits BELOW it |
 | acetone-ethanol | none above 200 K | 329.7-348.9 K | stable |
-| ethanol-cyclohexane | 359.3 K | 337.7-353.5 K | **splits across its whole span** |
+| ethanol-cyclohexane | 358.8 K | 337.7-353.5 K | **splits across its whole span** |
 | isopropanol-water (slice 1) | 330.4 K | 353.1-371.4 K | stable in span; splits BELOW it |
 
 The engine agrees: a VLLE flash at 340 K and 3 bar with the ethanol +

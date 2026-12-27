@@ -109,7 +109,7 @@ Description
 #include "thermo/ThermoPackage.H"
 #include "thermo/RecordResolver.H"
 #include "thermo/ThermoPackageBuilder.H"
-#include "unitOperations/saturation/TwoLiquidBubblePoint.H"
+#include "unitOperations/saturation/BubblePoint.H"
 
 #include <algorithm>
 #include <cmath>
@@ -341,10 +341,8 @@ int FitParameters::runCompositeFit(const DictPtr& dict, const DictPtr& fitSource
     std::vector<std::size_t> offset(nB + 1, 0);
     for (std::size_t b = 0; b < nB; ++b) offset[b + 1] = offset[b] + blocks[b].nRows();
     const std::size_t N = offset[nB];
-    std::vector<int> twoLiquidRows(nB, 0);      // bubble rows of the report pass that boil as two liquids
     auto residuals = [&](const ThermoPackage& th, sVector& r, sVector* unw)
     {
-        if (unw) twoLiquidRows.assign(nB, 0);
         r.assign(N, 0.0);
         if (unw) unw->assign(N, 0.0);
         const std::size_t n = th.n();
@@ -381,9 +379,7 @@ int FitParameters::runCompositeFit(const DictPtr& dict, const DictPtr& fitSource
                 {
                     sVector x(n, 0.0);
                     x[i1] = B.x[k]; x[i2] = 1.0 - B.x[k];
-                    twoLiquidBubble::Liquids split;     // inside the model's gap: the two liquids' boiling point
-                    auto bp = twoLiquidBubble::temperature(th, x, B.P[k], &split);
-                    if (unw && split.two) ++twoLiquidRows[b];
+                    auto bp = BubblePoint::compute(th, x, B.P[k]);
                     const scalar d = bp.converged ? bp.T - B.T[k] : lle::penalty;
                     r[offset[b] + k] = bp.converged ? d / B.sigma : lle::penalty;
                     if (unw) (*unw)[offset[b] + k] = d;
@@ -553,11 +549,6 @@ int FitParameters::runCompositeFit(const DictPtr& dict, const DictPtr& fitSource
     thermo = buildThermo(val);
     sVector rF, uF;
     residuals(thermo, rF, &uF);
-    for (std::size_t b = 0; b < nB; ++b)
-        if (twoLiquidRows[b] > 0 && verbosity >= 2)
-            std::cout << "  TWO LIQUIDS: block " << blocks[b].a << " + " << blocks[b].b << ": " << twoLiquidRows[b] << " of "
-                      << blocks[b].x.size() << " boiling points lie inside the gap this model predicts and are"
-                         " scored on the boiling temperature of the two liquids.\n";
     std::vector<sVector> J;
     jacobian(J);
     std::size_t nGood = 0, nPen = 0;
@@ -965,7 +956,7 @@ int FitParameters::runCompositeFit(const DictPtr& dict, const DictPtr& fitSource
                     x[i1] = 0.02 * q; x[i2] = 1.0 - x[i1];
                     try
                     {
-                        auto bp = twoLiquidBubble::temperature(thermo, x, pLo);
+                        auto bp = BubblePoint::compute(thermo, x, pLo);
                         if (bp.converged) c.rows.push_back({ x[i1], bp.y[i1], bp.T });
                     }
                     catch (...) {}

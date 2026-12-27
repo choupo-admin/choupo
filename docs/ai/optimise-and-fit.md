@@ -96,10 +96,7 @@ estimate faster under the inexact line search.
 
 Choupo's fitting is `fitParameters` (and `kinetics1D`) under `choupoProps`: the
 engine regresses, you only prepare the case; the user judges the result.  What
-exists, and what does not (a boiling point measured INSIDE the model's own
-miscibility gap is scored as the boiling point of two liquids, which does not
-depend on the overall composition; the run counts those points and its table
-gains a `liquids` column: Theory Guide sec:fit-two-liquid-boiling):
+exists, and what does not:
 
 | Measured data | Operation | Witness (under `tutorials/props/`) |
 |---|---|---|
