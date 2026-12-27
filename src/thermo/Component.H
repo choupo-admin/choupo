@@ -105,7 +105,8 @@ public:
     scalar MW()    const { return MW_;    }   // [kg/kmol]
     scalar Tc()    const { return Tc_;    }   // [K]
     scalar Pc()    const { return Pc_;    }   // [bar]
-    scalar omega() const { return omega_; }   // acentric factor [-]
+    scalar omega() const { if (!hasOmega_) refuseAbsentOmega_(); return omega_; }   // acentric factor [-]; refuses by name when absent
+    bool   hasOmega() const { return hasOmega_; }
     scalar Tb()    const { return Tb_;    }   // normal boiling point [K]
     scalar Hvap_Tb() const { return Hvap_Tb_; } // latent heat at Tb [J/mol]
     scalar Vliq()  const { return Vliq_;  }   // liquid molar volume at VliqT() [m³/mol]
@@ -400,9 +401,13 @@ public:
     // and the VLE machinery treats them as never going to vapour (K_i = 0).
     // `dissociation nu` is the van't Hoff factor used by the osmotic-pressure
     // calculation in membrane modules (NaCl → ν = 2, MgCl2 → ν = 3, glucose
-    // → ν = 1).  Default `nonvolatile = false`, `dissociation = 1`.
+    // → ν = 1).  Derived from `dissociatesTo` or the dissolution masters;
+    // otherwise read from `dissociation`; with neither it is ABSENT and
+    // dissociation() refuses by name (readDissociation, Component.cpp).
     bool   isNonvolatile() const { return role_ == "nonvolatile"; }
-    scalar dissociation() const { return nu_; }
+    scalar dissociation() const { if (!hasNu_) refuseAbsentDissociation_(); return nu_; }
+    bool   hasDissociation() const { return hasNu_; }
+    void   readDissociation(const DictPtr& d);   // after readAqueousMapping
 
     // ---- The SUBSTANCE's volatility, orthogonal to the case's `role` ------
     //  `role` says how THIS CASE models the component; `volatility` states
@@ -984,6 +989,7 @@ private:
     scalar      Tc_      = 0.0;
     scalar      Pc_      = 0.0;
     scalar      omega_   = 0.0;
+    bool        hasOmega_ = false;
     scalar      Tb_      = 0.0;
     scalar      Hvap_Tb_ = 0.0;
     mutable CacheGuard     bridgeGuard_;               // datumBridge298 is read by parallel Jacobians
@@ -1026,6 +1032,9 @@ private:
 
     // Solute support
     scalar      nu_          = 1.0;       // van't Hoff factor for osmotic pressure
+    bool        hasNu_       = false;     // ABSENT unless derived or written
+    [[noreturn]] void refuseAbsentDissociation_() const;
+    [[noreturn]] void refuseAbsentOmega_() const;
 
     // Role / category:  volatile (default), solute, nonvolatile, gasOnly, gasData.
     // Populated by readFromDict from either `role <word>;` directly or from

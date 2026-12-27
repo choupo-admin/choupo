@@ -184,7 +184,7 @@ bool carriesSpeciatingSpecies(const ProcessStream& s, const ThermoPackage& elec)
                           || (i < s.s.size() && s.s[i] > 0.0);
         if (!present) continue;
         const Component& c = elec.comp(i);
-        if (c.dissociation() > 1.5 || c.hasElectrolyteSpec()) return true;
+        if ((c.hasDissociation() && c.dissociation() > 1.5) || c.hasElectrolyteSpec()) return true;
     }
     return false;
 }

@@ -250,6 +250,72 @@ void Component::readAqueousMapping(const DictPtr& d)
     }
 }
 
+// THE VAN 'T HOFF FACTOR, never assumed.  DERIVED from the record's own ion
+// stoichiometry when it has one -- `dissociatesTo` (sum of the coefficients:
+// 1 + 1 = 2 for NaCl, 1 + 2 = 3 for CaCl2) or, for a mineral, the masters of
+// its dissolution less H, OH and water (the same bridge readAqueousMapping
+// derives) -- and a written `dissociation` that disagrees is refused (two
+// fields, one fact).  Otherwise the written `dissociation` is read.  With
+// neither, the factor is ABSENT and dissociation() refuses by name: a salt
+// read as nu = 1 halves its osmotic pressure in silence.  An explicit
+// `aqueousMapping` is a speciation bridge, not a colligative extent (CO2 maps
+// to HCO3 + H yet is a weak acid), so it does not set the factor.
+void Component::readDissociation(const DictPtr& d)
+{
+    hasNu_ = false;
+    nu_ = 1.0;
+    std::string from;
+    if (d->found("dissociatesTo"))
+    {
+        nu_ = 0.0;
+        auto d2t = d->subDict("dissociatesTo");
+        for (const auto& ion : d2t->keys()) nu_ += d2t->lookupScalar(ion);
+        hasNu_ = true;
+        from = "the sum of its `dissociatesTo` coefficients";
+    }
+    else if (!d->found("aqueousMapping") && d->found("solidPhases")
+             && !aqueousMapping_.empty())
+    {
+        nu_ = 0.0;
+        for (const auto& m : aqueousMapping_)
+        {
+            const std::string& k = m.species.key;
+            if (k == "H2O" || k == "water") continue;
+            nu_ += m.nu;
+        }
+        hasNu_ = nu_ > 0.0;
+        from = "the sum of the ions of its dissolution masters (less H, OH and water)";
+    }
+    if (d->found("dissociation"))
+    {
+        const scalar w = d->lookupScalar("dissociation");
+        if (hasNu_ && std::abs(w - nu_) > 1e-9)
+            throw std::runtime_error("component '" + name_ + "': `dissociation "
+                + std::to_string(w) + "` disagrees with " + from + " ("
+                + std::to_string(nu_) + ").  The factor is derived from the ion"
+                " stoichiometry; delete the written `dissociation` (or correct"
+                " the stoichiometry).");
+        if (!hasNu_) { nu_ = w; hasNu_ = true; }
+    }
+}
+
+void Component::refuseAbsentDissociation_() const
+{
+    throw std::runtime_error("component '" + name_ + "': the van 't Hoff factor"
+        " `dissociation` is not in its record and cannot be derived (no"
+        " `dissociatesTo`, no dissolution masters).  The osmotic pressure needs"
+        " it.  Remedy: write `dissociation 1;` for a molecular (non-ionising)"
+        " solute, or the ion map `dissociatesTo { <ion> <nu>; ... }` for a salt.");
+}
+
+void Component::refuseAbsentOmega_() const
+{
+    throw std::runtime_error("component '" + name_ + "': the acentric factor"
+        " `omega` is missing from its record, and the calculation asked for it"
+        " (cubic equation of state, corresponding-states estimate or Rackett"
+        " volume).  Remedy: add `omega <value>;` from a cited source.");
+}
+
 Component::HansenBlock Component::readHansenBlock(const DictPtr& h,
                                                   const std::string& owner)
 {
@@ -331,7 +397,11 @@ void Component::readFromDict(const DictPtr& d)
     //  `Pc` is in BAR in every record (the catalogue convention, bare); a
     //  declared unit is converted, never read as bar (DEV.md 4c C454).
     Pc_      = d->lookupScalarInOrDefault("Pc", 0.0, Dims::pressure, "bar");
-    omega_   = d->lookupScalarOrDefault("omega",   0.0);
+    //  `omega` ABSENT is ABSENT, never 0 (0 is a valid acentric factor --
+    //  argon -- so a default could not be told from a datum): omega() refuses
+    //  by the component's name when a consumer asks for it.
+    hasOmega_ = d->found("omega");
+    omega_   = hasOmega_ ? d->lookupScalar("omega") : 0.0;
     Tb_      = d->lookupScalarOrDefault("Tb",      0.0);
     Hvap_Tb_ = d->lookupScalarOrDefault("HvapTb",  0.0);
     Vliq_    = d->lookupScalarOrDefault("Vliq",    0.0);
@@ -439,16 +509,8 @@ void Component::readFromDict(const DictPtr& d)
     // (the colligative factor is its only speciation fact; a non-electrolyte
     // defaults to 1).  Two fields must never encode one fact -- when the map
     // exists, it is canonical and nu derives from it.
-    if (d->found("dissociatesTo"))
-    {
-        nu_ = 0.0;
-        auto d2t = d->subDict("dissociatesTo");
-        for (const auto& ion : d2t->keys()) nu_ += d2t->lookupScalar(ion);
-    }
-    else
-        nu_ = d->lookupScalarOrDefault("dissociation", 1.0);
-
     readAqueousMapping(d);
+    readDissociation(d);
 
     // Aqueous-speciation FACT (substance-level, classifier-read; ratified
     // 2026-07-26): `aqueousSpeciation none;` = curated fact that the
@@ -1996,7 +2058,7 @@ void Component::buildVP_(std::size_t idx)
     //  resolved view lists them.)
     if (!vpd->found("Tc"))    vpd->insert("Tc",    Tc_);
     if (!vpd->found("Pc"))    vpd->insert("Pc",    Pc_);
-    if (!vpd->found("omega")) vpd->insert("omega", omega_);
+    if (!vpd->found("omega") && hasOmega_) vpd->insert("omega", omega_);   // absent stays absent
     if (!vpd->found("Tb") && Tb_ > 0.0) vpd->insert("Tb", Tb_);
     if (!vpd->found("owner")) vpd->insert("owner", name_);
     vp_ = VaporPressureModel::New(vpd);

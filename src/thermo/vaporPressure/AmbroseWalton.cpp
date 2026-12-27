@@ -71,8 +71,10 @@ AmbroseWalton::AmbroseWalton(const DictPtr& dict)
     Pc_    = dict->lookupScalarInOrDefault("Pc", 0.0, Dims::pressure, "bar") * 1.0e5;   // bar -> Pa (C454)
     omega_ = dict->lookupScalarOrDefault("omega", 0.0);
 
-    if (Tc_ <= 0.0 || Pc_ <= 0.0)
-        throw std::runtime_error("AmbroseWalton vapour pressure needs Tc and Pc "
+    if (Tc_ <= 0.0 || Pc_ <= 0.0 || !dict->found("omega"))
+        throw std::runtime_error("AmbroseWalton vapour pressure"
+            + std::string(dict->found("owner") ? " of '" + dict->lookupWord("owner") + "'" : "")
+            + " needs Tc and Pc "
             "(> 0) and omega on the component.  This corresponding-states model "
             "takes them from the component automatically -- declare Tc, Pc and "
             "omega (a Joback + Lee-Kesler estimate provides all three).");
