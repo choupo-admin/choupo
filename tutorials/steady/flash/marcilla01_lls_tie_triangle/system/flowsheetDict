@@ -30,8 +30,8 @@
   The run reports ONE liquid where the paper measures two, so the organic
   vertex of the tie-triangle is NOT reproduced, and no number here was tuned
   to change that.  The corpus' UNIFAC is the VLE table (Hansen 1991).  It does
-  split water/1-butanol at 25 C (51.8 and 98.0 mol % water), and this charge
-  without its salt (weakly: tm = -0.0064); whether the water the ions hold
+  split water/1-butanol at 25 C, and this charge without its salt, weakly
+  (the numbers are in README.md); whether the water the ions hold
   back closes that shallow gap is what the reactive route answers, and no
   independent calculation has confirmed the answer (2026-12-27).  The named
   remedy is curation: a UNIFAC-LLE parameter set (Magnussen, Rasmussen &
