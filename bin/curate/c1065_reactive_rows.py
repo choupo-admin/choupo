@@ -29,7 +29,11 @@ engine gives it.  Every run is a copy of a shipped case with a few words changed
              block added; no such case is shipped
 
 `base` also keeps the profile inside the film of its top cell, as filmProfile.csv
-prints it: depth over thickness, free CO2 and hydroxide.
+prints it: depth over thickness, free CO2 and hydroxide.  For the figure of three
+films (BACKLOG C1096) the runs of FILM_BOTTOM keep the same profile of their last
+cell, where the gas enters (`filmBottom`), and water-3 and bulk-3 keep the flux per
+square meter of that cell (`bottom`), the water with its two mole fractions and its
+coefficient on mole fractions.
 
 A run that the engine refuses is a row with the numbers of its message.  A
 profile keeps at most 21 cells.  Each cell carries what profile.csv prints and
@@ -45,6 +49,8 @@ six numbers derived here, because the engine does not print them:
   python3 bin/curate/c1065_reactive_rows.py --check    re-run a sample of fifteen runs and
                                                        hold the table to them (1e-4 relative)
   python3 bin/curate/c1065_reactive_rows.py --check --full    re-run everything
+  python3 bin/curate/c1065_reactive_rows.py --only base,m-2   re-run the towers named and write their rows,
+                                                       for a field added to a few of them
 
 At most three engine processes run at a time.  Binaries: this tree's if built, else
 those of CHOUPO_BIN (default: the primary checkout).  CHOUPO_HOME is this tree.
@@ -212,10 +218,20 @@ def solve(job):
         with open(d / "reports/streams/streamTable.csv") as f:
             streams = {r["stream"]: r for r in csv.DictReader(f)}
         out = row(name, log, k, rows, streams)
-        if name == "base":
+        if name in FILM_BOTTOM:
             with open(d / "reports/unitOperations/scrubber/filmProfile.csv") as f:
-                film = [r for r in csv.DictReader(f) if float(r["z_m"]) == rows[0]["z_m"]]
-            out["film"] = [{"s": r5(float(r["s_over_delta"])), "CO2": r5(float(r["c_CO2aq_mol_m3"])), "OH": r5(float(r["c_OH_mol_m3"]))} for r in film]
+                printed = list(csv.DictReader(f))
+            inside = lambda z: [r for r in printed if float(r["z_m"]) == z]
+            curve = lambda film: [{"s": r5(float(r["s_over_delta"])), "CO2": r5(float(r["c_CO2aq_mol_m3"])), "OH": r5(float(r["c_OH_mol_m3"]))} for r in film]
+            out["filmBottom"] = curve(inside(rows[-1]["z_m"]))
+        if name in ("water-3", "bulk-3"):
+            last, cell = rows[-1], math.pi * 0.3 ** 2 / 4 * 3.0 / len(rows)      # the tower is 0.3 m wide and 3 m high
+            out["bottom"] = {"J": r5(-1000 * last["W_CO2_kmol_s"] / (last["ae_CO2"] * cell))}
+            if name == "water-3":
+                out["bottom"].update(kx=r5(1000 * last["kx_CO2"]), xI=r7(last["xI_CO2"]), x=r7(last["x_CO2"]))
+        if name == "base":
+            film = inside(rows[0]["z_m"])
+            out["film"] = curve(film)
             out["filmThickness"] = r5(float(film[-1]["s_m"]) / float(film[-1]["s_over_delta"]))
         return name, out
     finally:
@@ -356,6 +372,7 @@ def film_bench(base):
 
 # ---- the list of runs -----------------------------------------------------------------------------------
 
+FILM_BOTTOM = ("m-0.1", "base", "m-2")
 STRENGTHS = [0.0003, 0.001, 0.003, 0.01, 0.03, 0.1, 0.2, 1, 2, 4]
 TAGS = ["T%02d" % i for i in range(1, 13)]
 SCATTER = 0.233                 # the largest |log10 ratio| of the record's own Table 5 rows, printed by every run; checked below
@@ -465,9 +482,16 @@ def main(argv):
         if bad:
             print("c1065_reactive_rows: %s is stale; run bin/curate/c1065_reactive_rows.py" % OUT.relative_to(ROOT))
         return 1 if bad else 0
+    if "--only" in argv:
+        table = json.loads(OUT.read_text())
+        table["runs"].update(record(argv[argv.index("--only") + 1].split(",")))
+        return write(table)
     regimes = record_regimes(list(regime_jobs()))
     runs = record(names)
-    table = {"_comment": "RECORDED native runs by bin/curate/c1065_reactive_rows.py; --check re-runs a sample. Do not edit.", **statics(), "filmBench": film_bench(runs["base"]), "runs": runs, "regimes": regimes}
+    return write({"_comment": "RECORDED native runs by bin/curate/c1065_reactive_rows.py; --check re-runs a sample. Do not edit.", **statics(), "filmBench": film_bench(runs["base"]), "runs": runs, "regimes": regimes})
+
+
+def write(table):
     text = json.dumps(table, indent=1, ensure_ascii=False) + "\n"
     text = re.sub(r"\{\s+([^{}\[\]]+?)\s+\}", lambda m: "{ " + re.sub(r"\s+", " ", m.group(1)) + " }", text)
     text = re.sub(r"\[\s+([^{}\[\]]+?)\s+\]", lambda m: "[" + re.sub(r"\s+", " ", m.group(1)) + "]", text)

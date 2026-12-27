@@ -45,7 +45,7 @@ import { MantineProvider } from "@mantine/core";
 import { describe, expect, it } from "vitest";
 
 import * as F from "../src/ui/methods/reactiveAbsorptionFacts.js";
-import { ColumnFigure, DepletionFigure, FilmFigure, HattaFigure, HeightFigure, LadderFigure, ParityFigure, SHARES, ShareFigure, WhereFigure } from "../src/ui/methods/ReactiveAbsorptionFigures.js";
+import { ColumnFigure, DepletionFigure, FilmFigure, HattaFigure, HeightFigure, LadderFigure, ParityFigure, SHARES, ShareFigure, ThreeFilmsFigure, WhereFigure } from "../src/ui/methods/ReactiveAbsorptionFigures.js";
 import { REACTIVE_LIMITS, REACTIVE_OPENING, REACTIVE_QUIZ, REACTIVE_STEPS } from "../src/ui/methods/reactiveAbsorptionLesson.js";
 import { ReactiveAbsorptionTool } from "../src/ui/methods/ReactiveAbsorptionTool.js";
 
@@ -77,6 +77,29 @@ describe("the balances and the derived numbers", () => {
   it("the gas-side flux and the simple film agree with the solved film", () => {
     expect(rel(F.TOP.ky * (F.TOP.y - F.TOP.yI), F.TOP.J)).toBeLessThan(0.01); expect(rel(F.BENCH.E, F.C0.E)).toBeLessThan(0.01);
   });
+});
+
+describe("the numbers a reader repeats (BACKLOG C1096)", () => {
+  it("the moles left at the top are one minus the recovery, in every run with a result; the mole fraction is not", () => {
+    for (const id of ["base", "m-2", "rich-10-0.5", ...F.WITH_NUMBER]) { const r = F.solved(id); expect(Math.abs(100 * (1 - F.gasLeft(r.cells[0]!.y, r.yIn)) - r.recovery), id).toBeLessThan(2e-3); }
+    const r = F.RICH, y = r.cells[0]!.y; expect(F.f(F.gasLeft(y, r.yIn), 3)).toBe("0.645"); expect(F.f(y / r.yIn, 3)).toBe("0.669"); expect(page).toContain("it is 0.669 of its first value and the moles are 0.645");
+    expect(html(createElement(ColumnFigure, { id: "rich-10-0.5", name: "x", height: 3 }))).toContain("not caught: 0.645"); expect(F.upperFace(r.cells, r.cells[0]!)).toBe(0);
+  });
+  it("the logarithm for still nitrogen gives the flux of the run", () => { expect(rel(F.stagnantFlux(F.TOP.ky, F.TOP.y, F.TOP.yI), F.TOP.J)).toBeLessThan(1e-4); });
+  it("the printed factors of a stronger liquid multiply to the printed product", () => {
+    const s = F.STRONGER, [a, b, c] = [s.hydroxide, s.salt, s.solubility].map((v) => Number(v.toFixed(3))); expect((a! * b! * c!).toFixed(2)).toBe(s.liquid.toFixed(2)); expect(page).toContain(`= ${F.f(s.liquid, 2)}.`);
+    expect((Number(F.solved("m-2").Hog.toFixed(3)) * Number(F.unitsFor(90).toFixed(3))).toFixed(1)).toBe(F.heightFor(90, F.solved("m-2").Hog).toFixed(1));
+  });
+  it("three films: water level, a straight line with an empty bulk, the printed curve E times steeper; fluxes are D times the slope", () => {
+    for (const { id } of F.FILM_STRENGTHS) {
+      const q = F.threeFilms(id), p = q.film.profile!, D = F.BASE.D; expect(q.water.cB / q.water.cI).toBeGreaterThan(0.999); expect(q.water.J).toBeLessThan(1e-3 * q.bulk.J);
+      expect(rel((D * q.bulk.cI) / q.thickness, q.bulk.J)).toBeLessThan(1e-3); expect(rel(q.film.J, (q.E * D * q.film.cI) / q.thickness)).toBeLessThan(0.01); expect(rel(p[0]!.CO2, q.film.cI)).toBeLessThan(1e-3);
+      expect(rel((D * (p[0]!.CO2 - p[1]!.CO2)) / ((p[1]!.s - p[0]!.s) * q.thickness), q.film.J)).toBeLessThan(0.04);
+      const h = html(createElement(ThreeFilmsFigure, { id })); expect(h).not.toMatch(/NaN|undefined/); expect((h.match(/data-film-line=/g) ?? []).length).toBe(3); expect((h.match(/data-flux=/g) ?? []).length).toBe(3); expect(h).toContain("a film without reaction");
+    }
+    expect(rel(F.threeFilms("base").film.J / F.threeFilms("base").bulk.J, 10.73)).toBeLessThan(0.01);
+  });
+  it("the feed is water with the hydroxide in it: 0.9 kmol/h, 22.5 % of a gas with 20 % CO2, 15 % of one with 30 %", () => { expect(page).toContain("0.5 × 0.5 × 3.6 = 0.9 kmol/h"); expect(page).toContain("after 22.5 % of the CO₂"); expect(page).toContain("which is 15 % of the CO₂"); expect(rel(F.LEDGER.OH[0]!, 0.9)).toBeLessThan(0.03); });
 });
 
 describe("the words of the sections", () => {
@@ -158,9 +181,9 @@ describe("the words of the sections", () => {
 });
 
 describe("the page and its figures", () => {
-  it("ten sections with one example each, five problems, quiz of eight, no broken number", () => {
+  it("ten sections with one example each, six problems, quiz of eight, no broken number", () => {
     expect(REACTIVE_STEPS.length).toBe(10); expect([...page.matchAll(/Example (\d+)\. /g)].map((m) => Number(m[1]))).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-    expect((page.match(/data-problem=/g) ?? []).length).toBe(5); expect(page).not.toMatch(/NaN|undefined|Infinity/);
+    expect((page.match(/data-problem=/g) ?? []).length).toBe(6); expect(page).not.toMatch(/NaN|undefined|Infinity/);
     expect(REACTIVE_QUIZ.length).toBe(8); for (const q of REACTIVE_QUIZ) { expect(new Set(q.options).size).toBe(4); expect(q.options[q.correct]).toBeTruthy(); }
   });
   it("the film figure draws the printed profile, its two ends and two slopes", () => {
