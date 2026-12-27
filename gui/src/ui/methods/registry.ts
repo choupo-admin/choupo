@@ -107,7 +107,7 @@ export type MethodToolId =
   | "column-design" | "column-network" | "feed-stage"
   | "fitted-model-limits"
   | "control-valve" | "compressor-choice" | "calculated-to-bought"
-  | "filter-press-cycle" | "crystallization" | "freeze-drying" | "calorimetry"
+  | "filter-press-cycle" | "crystallization" | "freeze-drying" | "calorimetry" | "heat-of-reaction"
   | "particle-size-milling"
   | "solid-liquid-separation"
   | "cyclones"
@@ -2262,6 +2262,18 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "reference", "assumption"],
     teaches: "That the standard reaction enthalpy is a function of temperature, the degree sign fixing the state and not the temperature; Kirchhoff's relation, and how the engine evaluates it by integrating each species' heat-capacity polynomial from its formation enthalpy at 298.15 K; the engine's values for ammonia synthesis from 298.15 K to 800 K; the isothermal balance by two paths, the inlet temperature of an adiabatic bed, and the energy balance on the elements datum that needs no reaction enthalpy.",
     theory: "sec:elements-reference",
+  },
+  {
+    //  C288 (2026-12-27): how well the heat of a reaction is known and what that does to the cooling;
+    //  rows recorded by bin/curate/c288_reaction_heat_rows.py.  Kirchhoff and the elements datum stay above.
+    id: "heat-of-reaction", level: "core",
+    blurb: "How well a reaction's heat is known, and what its error costs.",
+    label: "Heat of reaction: computed, measured, and the cooling it sets",
+    discipline: "Reaction engineering", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    teaches: "Where the heat of a reaction in the liquid comes from and how far it can be trusted: four values for one esterification; the sum of enthalpies of formation on a level diagram; the step from gases to liquids and the pairs of acetic acid vapor; the small effect of temperature; the heat as a small difference of large numbers, with an error placed on one record as a control over eleven recorded runs; the reaction calorimeter, the slope of the equilibrium constant and the heat of neutralization beside its measured value; the duty of a tank at one temperature and the rise of an insulated batch, by hand beside the runs; a measured heat declared in a case, compared by the engine and not applied, with the corrected duty worked out on the page over five recorded runs; the final temperature of a batch that loses its cooling against its boiling point. Nine worked examples, four problems with solutions and a quiz of seven.",
+    theory: "sec:heat-of-reaction-measured",
+    fedBy: "gui/src/ui/methods/heatOfReactionTable.json (bin/curate/c288_reaction_heat_rows.py: props runs on the catalogue, copies of cstr07_lhhw_methylAcetate, batch07_lhhw_methylAcetate, batch02_adiabatic and batch26_cooling_failure) and two rows of calorimetryTable.json",
   },
   //  COMMISSIONED 2026-10-03 (DEV.md 4c, C32), out of a long conversation
   //  that began on the page above and kept introducing symbols before the

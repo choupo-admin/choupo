@@ -166,6 +166,9 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "calorimetry", label: "Calorimetry", why: "Shape, disorder, strain, ions and equilibrium of molecules, each read from one kind of measured heat." },
             { tool: "gibbs-chemical-potential", label: "Gibbs energy", why: "The Gibbs energy as the potential at fixed T and P, the chemical potential, and what equal potentials mean, on water on its saturation line, a reacting gas and a liquid pair." },
           ],
+          seeAlso: [
+            { tool: "heat-of-reaction", why: "How well the heat of a reaction in the liquid is known, how it is measured, and what an error does to the cooling." },
+          ],
         },
         {
           id: "pure-fluids-cycles", title: "Pure substances and cycles",
@@ -247,6 +250,7 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "syngas", label: "Synthesis gas", why: "Synthesis gas" },
           ],
           seeAlso: [
+            { tool: "heat-of-reaction", why: "How well the heat of a reaction in the liquid is known, how it is measured, and what an error does to the cooling." },
             { tool: "approach-to-equilibrium", why: "The Gibbs reactor, the temperature approach and its sign." },
             { tool: "biorefinery-reactions", why: "The atoms of sugar and water at equilibrium: charcoal, methane or hydrogen, and why yeast stops at ethanol." },
             { tool: "route-screening", why: "Screening routes to a product, cheapest filter first." },
@@ -399,6 +403,7 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "approach-to-equilibrium", label: "Equilibrium limit", why: "The composition no reactor exceeds, and the temperature approach of a converter in service." },
             { tool: "optimal-temperature", label: "Temperature program", why: "Hot first, then cool: why the best temperature falls along a tube, and how an optimizer's answer is tested." },
             { tool: "limiting-reactant", label: "Feed ratio", why: "Fresh-feed and reactor-inlet ratios of a recycle loop, and which reactant to limit." },
+            { tool: "heat-of-reaction", label: "Heat of reaction", why: "How well the heat of a reaction in the liquid is known, how it is measured, and what an error does to the cooling." },
             { tool: "vanheerden", label: "Stability", why: "Heat generated against heat removed in a stirred tank: steady states, ignition and extinction." },
             { tool: "operating-window", label: "Operating windows", why: "Why six routes run at such different temperatures and pressures: equilibrium, rate, rivals and heat, then a card for each." },
           ],
@@ -406,6 +411,7 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "reaction-enthalpy", why: "Standard reaction enthalpy at any temperature: Kirchhoff and the engine." },
             { tool: "equilibrium-landscapes", why: "Equilibrium composition against T and P, and the approach temperature." },
             { tool: "process-safety", why: "Removal of the hazard before protective layers are added." },
+            { tool: "calorimetry", why: "Shape, disorder, strain, ions and equilibrium of molecules, each read from one kind of measured heat." },
           ],
         },
         {
@@ -815,6 +821,7 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "process-safety", label: "Inherent safety", why: "Removal of the hazard before protective layers are added." },
           ],
           seeAlso: [
+            { tool: "heat-of-reaction", why: "How well the heat of a reaction in the liquid is known, how it is measured, and what an error does to the cooling." },
             { tool: "vanheerden", why: "Heat generated against heat removed: steady states, ignition, extinction." },
           ],
         },

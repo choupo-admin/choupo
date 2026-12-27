@@ -134,6 +134,8 @@ export const CAL_STEPS: readonly LessonStep[] = [
       { sym: "\\Delta_\\mathrm{f}H_{\\mathrm{H_2O}}", means: "Enthalpy of formation of liquid water.", unit: "J/mol" },
       { sym: "\\Delta_\\mathrm{c}H", means: "Enthalpy of combustion, negative: minus the heat given off.", unit: "J/mol" },
     ],
+    leadsTo: { tool: "heat-of-reaction", toolLabel: "Heat of reaction", stepTitle: "A small difference between large numbers",
+      body: "That section subtracts enthalpies of formation once more, to find the heat of a reaction, and shows what is left of their precision." },
   },
   {
     n: 5,

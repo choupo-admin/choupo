@@ -407,6 +407,59 @@
         }
       ]
     },
+    "heat-of-reaction": {
+      "references": [
+        {
+          "text": "Pöpken, T.; Götze, L.; Gmehling, J. (2000). Reaction Kinetics and Chemical Equilibrium of Homogeneously and Heterogeneously Catalyzed Acetic Acid Esterification with Methanol and Methyl Acetate Hydrolysis. Ind. Eng. Chem. Res. 39(7), 2601–2611.",
+          "doi": "10.1021/ie000063q",
+          "note": "The equilibrium constant at 298.15 K with the heat of reaction of its slope, and the activation energies of the adsorption-based rate law, as the shipped cases quote them.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie000063q: authors, title, journal, volume, issue, pages and year matched; the numbers are those of column05_reactive_methylacetate (README) and cstr07_lhhw_methylAcetate (constant/reactions, Table 11); the paper was not reopened",
+            "date": "2026-12-27"
+          }
+        },
+        {
+          "text": "Hall, H. K., Jr.; Baldt, J. H. (1971). Thermochemistry of strained-ring bridgehead nitriles and esters. J. Am. Chem. Soc. 93(1), 140–145.",
+          "doi": "10.1021/ja00730a025",
+          "note": "The second value of the enthalpy of formation of liquid methyl acetate, with its uncertainty, in Example 5.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ja00730a025: authors, title, journal, volume, issue, pages and year matched; the value is the check written on the record methylAcetate.dat, which names the authors; the paper was not opened",
+            "date": "2026-12-27"
+          }
+        },
+        {
+          "text": "Parker, V. B. (1965). Thermal Properties of Aqueous Uni-univalent Electrolytes. NSRDS-NBS 2. National Bureau of Standards, Washington.",
+          "note": "Page 1: heat of ionization of water at 25 °C and infinite dilution, 13 345 cal/mol, the measured heat of neutralization of Example 6.",
+          "verified": {
+            "method": "web",
+            "evidence": "the reference of the chapter calorimetry, verified there on 2026-12-23; the value is read here from calorimetryFacts.ts",
+            "date": "2026-12-27"
+          }
+        },
+        {
+          "text": "Furusawa, T.; Nishimura, H.; Miyauchi, T. (1969). Experimental study of a bistable continuous stirred-tank reactor. J. Chem. Eng. Japan 2(1), 95–100.",
+          "doi": "10.1252/jcej.2.95",
+          "note": "The temperature rise of the hydration of propylene oxide, measured in an insulated vessel and in the running reactor (Example 9).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1252/jcej.2.95: authors, title, journal, volume, issue, pages and year matched; the two rises are those stated in cstr08_furusawa_bistable (flowsheetDict); the paper was not reopened",
+            "date": "2026-12-27"
+          }
+        },
+        {
+          "text": "Stoessel, F. (2020). Thermal Safety of Chemical Processes, 2nd ed. Wiley-VCH.",
+          "doi": "10.1002/9783527696918",
+          "note": "Cooling failure of an exothermic batch and the technical limit to which its final temperature is compared; heats of reaction measured in a reaction calorimeter.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/9783527696918: authors, title, container, volume, pages and year matched (C259 safety-and-layout audit)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
+    },
     "syngas": {
       "references": [
         {

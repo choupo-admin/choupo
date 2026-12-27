@@ -585,6 +585,9 @@ const ExcessPropertiesTool = lazy(() =>
 const TwoElectrolyteRulersTool = lazy(() =>
   import("./methods/TwoElectrolyteRulersTool.js")
     .then((m) => ({ default: m.TwoElectrolyteRulersTool })));
+const HeatOfReactionTool = lazy(() =>
+  import("./methods/HeatOfReactionTool.js")
+    .then((m) => ({ default: m.HeatOfReactionTool })));
 const CalorimetryTool = lazy(() =>
   import("./methods/CalorimetryTool.js")
     .then((m) => ({ default: m.CalorimetryTool })));
@@ -998,6 +1001,7 @@ export function MethodsWorkspace() {
               : tool === "machine-stages" ? <MachineStagesTool />
               : tool === "steam-cycle-equipment" ? <SteamCycleEquipmentTool />
               : tool === "calorimetry" ? <CalorimetryTool />
+              : tool === "heat-of-reaction" ? <HeatOfReactionTool />
               : tool === "excess-properties" ? <ExcessPropertiesTool />
               : tool === "electrolyte-property-ledger" ? <ElectrolytePropertyLedgerTool />
               : tool === "two-electrolyte-rulers" ? <TwoElectrolyteRulersTool />

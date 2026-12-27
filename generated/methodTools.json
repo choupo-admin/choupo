@@ -746,6 +746,7 @@
         "approach-to-equilibrium",
         "optimal-temperature",
         "limiting-reactant",
+        "heat-of-reaction",
         "vanheerden",
         "operating-window",
         "thiele",
@@ -778,6 +779,7 @@
             "approach-to-equilibrium",
             "optimal-temperature",
             "limiting-reactant",
+            "heat-of-reaction",
             "vanheerden",
             "operating-window"
           ]
@@ -1884,6 +1886,12 @@
           "href": "/app/?workspace=methods&tool=limiting-reactant"
         },
         {
+          "tool": "heat-of-reaction",
+          "label": "Heat of reaction",
+          "why": "How well the heat of a reaction in the liquid is known, how it is measured, and what an error does to the cooling.",
+          "href": "/app/?workspace=methods&tool=heat-of-reaction"
+        },
+        {
           "tool": "vanheerden",
           "label": "Stability",
           "why": "Heat generated against heat removed in a stirred tank: steady states, ignition and extinction.",
@@ -2794,8 +2802,8 @@
       ]
     }
   ],
-  "liveTools": 206,
-  "registryTools": 206,
+  "liveTools": 207,
+  "registryTools": 207,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -4840,6 +4848,21 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=reaction-enthalpy"
+    },
+    {
+      "id": "heat-of-reaction",
+      "label": "Heat of reaction: computed, measured, and the cooling it sets",
+      "blurb": "How well a reaction's heat is known, and what its error costs.",
+      "level": "core",
+      "discipline": "Reaction engineering",
+      "teaches": "Where the heat of a reaction in the liquid comes from and how far it can be trusted: four values for one esterification; the sum of enthalpies of formation on a level diagram; the step from gases to liquids and the pairs of acetic acid vapor; the small effect of temperature; the heat as a small difference of large numbers, with an error placed on one record as a control over eleven recorded runs; the reaction calorimeter, the slope of the equilibrium constant and the heat of neutralization beside its measured value; the duty of a tank at one temperature and the rise of an insulated batch, by hand beside the runs; a measured heat declared in a case, compared by the engine and not applied, with the corrected duty worked out on the page over five recorded runs; the final temperature of a batch that loses its cooling against its boiling point. Nine worked examples, four problems with solutions and a quiz of seven.",
+      "origins": [
+        "engine",
+        "page",
+        "reference"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=heat-of-reaction"
     },
     {
       "id": "standard-state",

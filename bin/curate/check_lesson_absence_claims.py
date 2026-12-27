@@ -92,6 +92,31 @@ M = "gui/src/ui/methods/"
 
 #  file, needle, what is claimed absent, probes
 CLAIMS = [
+    #  C288 (2026-12-27): an unknown heat of reaction stops the balance that needs it; a declared one is refused where it decides T.
+    (M + "heatOfReactionLesson.ts", "whose temperature depends on the heat refuses a declared value",
+     "a steady reactor that solves its temperature with a declared heat",
+     [("present", "src/unitOperations/reactor/ReactionHeat.cpp", r"formation route and would not use the declared value")]),
+    (M + "heatOfReactionLesson.ts", "an adiabatic batch refuses to run when",
+     "an adiabatic batch run with an unknown heat of reaction",
+     [("present", "src/unitOperations/batch/BatchReactor.cpp", r"temperature from this heat and cannot run without it")]),
+    (M + "heatOfReactionLesson.ts", "the record of 1,2-propanediol lacks the data",
+     "an enthalpy of vaporization in the record of 1,2-propanediol",
+     [("present", "src/unitOperations/batch/BatchReactor.cpp", r"temperature from this heat and cannot run without it"),
+      ("absent", "data/standards/components/12Propanediol.dat", r"^\s*HvapTb\s")]),
+    (M + "heatOfReactionLesson.ts", "and the engine refuses to invent it",
+     "the same record, and the balance that needs it",
+     [("present", "src/unitOperations/batch/BatchReactor.cpp", r"temperature from this heat and cannot run without it"),
+      ("absent", "data/standards/components/12Propanediol.dat", r"^\s*HvapTb\s")]),
+    (M + "HeatOfReactionTool.tsx", "\"the engine refuses\"",
+     "the same record, in the table of section 9",
+     [("present", "src/unitOperations/batch/BatchReactor.cpp", r"temperature from this heat and cannot run without it"),
+      ("absent", "data/standards/components/12Propanediol.dat", r"^\s*HvapTb\s")]),
+    (M + "heatOfReactionFacts.ts", "MISSING = table.missing",
+     "the recorded words of that stop",
+     [("present", "src/unitOperations/batch/BatchReactor.cpp", r"temperature from this heat and cannot run without it")]),
+    (M + "reactionEnthalpyLesson.ts", "and a balance that needs it is refused",
+     "a balance run with an unknown heat of reaction",
+     [("present", "src/unitOperations/batch/BatchReactor.cpp", r"temperature from this heat and cannot run without it")]),
     #  C1067 (2026-12-26): a count written with a fraction is refused by the dictionary's own reader, for every unit.
     (M + "MinlpFigures.tsx", "and the run is refused.",
      "a stage count with a fraction, refused before anything is solved", [("present", "src/core/Dictionary.cpp", r"a count is a positive integer")]),

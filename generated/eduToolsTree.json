@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 206,
+      "chapterCount": 207,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -453,6 +453,12 @@
           "label": "Feed ratio",
           "why": "Fresh-feed and reactor-inlet ratios of a recycle loop, and which reactant to limit.",
           "href": "/app/?workspace=methods&tool=limiting-reactant"
+        },
+        {
+          "tool": "heat-of-reaction",
+          "label": "Heat of reaction",
+          "why": "How well the heat of a reaction in the liquid is known, how it is measured, and what an error does to the cooling.",
+          "href": "/app/?workspace=methods&tool=heat-of-reaction"
         },
         {
           "tool": "vanheerden",
@@ -1816,7 +1822,12 @@
         }
       ],
       "toWrite": [],
-      "seeAlso": []
+      "seeAlso": [
+        {
+          "tool": "heat-of-reaction",
+          "why": "How well the heat of a reaction in the liquid is known, how it is measured, and what an error does to the cooling."
+        }
+      ]
     },
     {
       "id": "pure-fluids-cycles",
@@ -2241,6 +2252,10 @@
       ],
       "toWrite": [],
       "seeAlso": [
+        {
+          "tool": "heat-of-reaction",
+          "why": "How well the heat of a reaction in the liquid is known, how it is measured, and what an error does to the cooling."
+        },
         {
           "tool": "approach-to-equilibrium",
           "why": "The Gibbs reactor, the temperature approach and its sign."
@@ -2787,7 +2802,7 @@
       "sequence": true,
       "lookup": false,
       "published": true,
-      "chapterCount": 11,
+      "chapterCount": 12,
       "chapters": [
         {
           "tool": "reactor-balances",
@@ -2830,6 +2845,12 @@
           "label": "Feed ratio",
           "why": "Fresh-feed and reactor-inlet ratios of a recycle loop, and which reactant to limit.",
           "href": "/app/?workspace=methods&tool=limiting-reactant"
+        },
+        {
+          "tool": "heat-of-reaction",
+          "label": "Heat of reaction",
+          "why": "How well the heat of a reaction in the liquid is known, how it is measured, and what an error does to the cooling.",
+          "href": "/app/?workspace=methods&tool=heat-of-reaction"
         },
         {
           "tool": "vanheerden",
@@ -2899,7 +2920,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 7,
+      "chapterCount": 8,
       "chapters": [
         {
           "tool": "levenspiel",
@@ -2932,6 +2953,12 @@
           "href": "/app/?workspace=methods&tool=limiting-reactant"
         },
         {
+          "tool": "heat-of-reaction",
+          "label": "Heat of reaction",
+          "why": "How well the heat of a reaction in the liquid is known, how it is measured, and what an error does to the cooling.",
+          "href": "/app/?workspace=methods&tool=heat-of-reaction"
+        },
+        {
           "tool": "vanheerden",
           "label": "Stability",
           "why": "Heat generated against heat removed in a stirred tank: steady states, ignition and extinction.",
@@ -2957,6 +2984,10 @@
         {
           "tool": "process-safety",
           "why": "Removal of the hazard before protective layers are added."
+        },
+        {
+          "tool": "calorimetry",
+          "why": "Shape, disorder, strain, ions and equilibrium of molecules, each read from one kind of measured heat."
         }
       ]
     },
@@ -5467,6 +5498,10 @@
       "toWrite": [],
       "seeAlso": [
         {
+          "tool": "heat-of-reaction",
+          "why": "How well the heat of a reaction in the liquid is known, how it is measured, and what an error does to the cooling."
+        },
+        {
           "tool": "vanheerden",
           "why": "Heat generated against heat removed: steady states, ignition, extinction."
         }
@@ -6166,7 +6201,9 @@
       "id": "calorimetry",
       "home": "thermodynamics",
       "family": "thermodynamics",
-      "referencedFrom": []
+      "referencedFrom": [
+        "ideal-reactors"
+      ]
     },
     {
       "id": "what-is-temperature",
@@ -6960,6 +6997,16 @@
       "family": "chemical-equilibrium",
       "referencedFrom": [
         "ideal-reactors"
+      ]
+    },
+    {
+      "id": "heat-of-reaction",
+      "home": "ideal-reactors",
+      "family": "reactors",
+      "referencedFrom": [
+        "thermodynamics",
+        "chemical-equilibrium",
+        "inherent-safety"
       ]
     },
     {

@@ -189,6 +189,8 @@ import { EPL_QUIZ } from "../src/ui/methods/electrolytePropertyLedgerQuiz.js";
 import { EPL_STEPS } from "../src/ui/methods/electrolytePropertyLedgerLesson.js";
 import { EXC_QUIZ } from "../src/ui/methods/excessPropertiesQuiz.js";
 import { EXC_STEPS } from "../src/ui/methods/excessPropertiesLesson.js";
+import { HEAT_QUIZ } from "../src/ui/methods/heatOfReactionQuiz.js";
+import { HEAT_STEPS } from "../src/ui/methods/heatOfReactionLesson.js";
 import { CAL_QUIZ } from "../src/ui/methods/calorimetryQuiz.js";
 import { CAL_STEPS } from "../src/ui/methods/calorimetryLesson.js";
 import { FD_QUIZ } from "../src/ui/methods/freezeDryingQuiz.js";
@@ -450,6 +452,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "excess-properties": {
     quiz: EXC_QUIZ, quizName: "EXC_QUIZ", lesson: EXC_STEPS, lessonName: "EXC_STEPS",
     file: "src/ui/methods/ExcessPropertiesTool.tsx",
+  },
+  "heat-of-reaction": {
+    quiz: HEAT_QUIZ, quizName: "HEAT_QUIZ", lesson: HEAT_STEPS, lessonName: "HEAT_STEPS",
+    file: "src/ui/methods/HeatOfReactionTool.tsx",
   },
   "calorimetry": {
     quiz: CAL_QUIZ, quizName: "CAL_QUIZ", lesson: CAL_STEPS, lessonName: "CAL_STEPS",

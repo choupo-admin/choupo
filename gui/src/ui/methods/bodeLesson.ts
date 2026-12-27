@@ -146,11 +146,11 @@ export const BODE_STEPS: readonly LessonStep[] = [
     body: "A constant-volume stirred tank fed with a tracer is the one element that the engine "
       + "measures, and its lag follows from the engine's own balance.  The unit integrates "
       + "dn/dt = F z_in - F (n/Sum n), with the outflow equal to the inflow "
-      + "(src/unitOperations/dynamic/DynamicCSTR.cpp:805-808).  The witness case holds F fixed "
+      + "(src/unitOperations/dynamic/DynamicCSTR.cpp:818-821).  The witness case holds F fixed "
       + "by substituting tracer for carrier, so that the residence time cannot move with the "
       + "experiment.  Written for the tracer in mole fraction, the balance is a first-order "
       + "ordinary differential equation whose {@time-constant|time constant} is the residence time that the "
-      + "unit computes for itself (src/unitOperations/dynamic/DynamicCSTR.cpp:629).  Substituting "
+      + "unit computes for itself (src/unitOperations/dynamic/DynamicCSTR.cpp:642).  Substituting "
       + "\\(x_\\mathrm{in}=\\exp(i\\omega t)\\) gives the response in one line, and its "
       + "magnitude and angle are the two curves of the diagram, the frequency response of a first-order lag.",
     derivation: [
