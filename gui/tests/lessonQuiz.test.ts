@@ -81,7 +81,11 @@ import { COLD_QUIZ, COLD_STEPS } from "../src/ui/methods/coldFromHeatLesson.js";
 import { CONVERGENCE_QUIZ, CONVERGENCE_STEPS } from "../src/ui/methods/columnConvergenceLesson.js";
 import { EFFLUENT_QUIZ, EFFLUENT_STEPS } from "../src/ui/methods/effluentTreatmentLesson.js";
 import { EMISSION_QUIZ, EMISSION_STEPS } from "../src/ui/methods/gasEmissionsLesson.js";
+import { VACUUM_QUIZ, VACUUM_STEPS } from "../src/ui/methods/vacuumSystemLesson.js";
 import { CHILLER_QUIZ, CHILLER_STEPS } from "../src/ui/methods/absorptionChillerLesson.js";
+import { UFOC_QUIZ, UFOC_STEPS } from "../src/ui/methods/ufOptimalControlLesson.js";
+import { TITRATION_QUIZ, TITRATION_STEPS } from "../src/ui/methods/titrationCurveLesson.js";
+import { FITTING_QUIZ, FITTING_STEPS } from "../src/ui/methods/modelFittingLesson.js";
 import { NETWORKS_QUIZ, NETWORKS_STEPS } from "../src/ui/methods/networksInThermodynamicsLesson.js";
 import { WINDOW_QUIZ, WINDOW_STEPS } from "../src/ui/methods/operatingWindowLesson.js";
 import { LAYERS_QUIZ, LAYERS_STEPS } from "../src/ui/methods/layersOfProtectionLesson.js";
@@ -185,6 +189,8 @@ import { EPL_QUIZ } from "../src/ui/methods/electrolytePropertyLedgerQuiz.js";
 import { EPL_STEPS } from "../src/ui/methods/electrolytePropertyLedgerLesson.js";
 import { EXC_QUIZ } from "../src/ui/methods/excessPropertiesQuiz.js";
 import { EXC_STEPS } from "../src/ui/methods/excessPropertiesLesson.js";
+import { HEAT_QUIZ } from "../src/ui/methods/heatOfReactionQuiz.js";
+import { HEAT_STEPS } from "../src/ui/methods/heatOfReactionLesson.js";
 import { CAL_QUIZ } from "../src/ui/methods/calorimetryQuiz.js";
 import { CAL_STEPS } from "../src/ui/methods/calorimetryLesson.js";
 import { FD_QUIZ } from "../src/ui/methods/freezeDryingQuiz.js";
@@ -446,6 +452,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "excess-properties": {
     quiz: EXC_QUIZ, quizName: "EXC_QUIZ", lesson: EXC_STEPS, lessonName: "EXC_STEPS",
     file: "src/ui/methods/ExcessPropertiesTool.tsx",
+  },
+  "heat-of-reaction": {
+    quiz: HEAT_QUIZ, quizName: "HEAT_QUIZ", lesson: HEAT_STEPS, lessonName: "HEAT_STEPS",
+    file: "src/ui/methods/HeatOfReactionTool.tsx",
   },
   "calorimetry": {
     quiz: CAL_QUIZ, quizName: "CAL_QUIZ", lesson: CAL_STEPS, lessonName: "CAL_STEPS",
@@ -753,6 +763,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
     quiz: EFFLUENT_QUIZ, quizName: "EFFLUENT_QUIZ", lesson: EFFLUENT_STEPS, lessonName: "EFFLUENT_STEPS",
     file: "src/ui/methods/EffluentTreatmentTool.tsx",
   },
+  "vacuum-system": {
+    quiz: VACUUM_QUIZ, quizName: "VACUUM_QUIZ", lesson: VACUUM_STEPS, lessonName: "VACUUM_STEPS",
+    file: "src/ui/methods/VacuumSystemTool.tsx",
+  },
   "gas-emissions": {
     quiz: EMISSION_QUIZ, quizName: "EMISSION_QUIZ", lesson: EMISSION_STEPS, lessonName: "EMISSION_STEPS",
     file: "src/ui/methods/GasEmissionsTool.tsx",
@@ -760,6 +774,18 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "absorption-chiller": {
     quiz: CHILLER_QUIZ, quizName: "CHILLER_QUIZ", lesson: CHILLER_STEPS, lessonName: "CHILLER_STEPS",
     file: "src/ui/methods/AbsorptionChillerTool.tsx",
+  },
+  "uf-optimal-control": {
+    quiz: UFOC_QUIZ, quizName: "UFOC_QUIZ", lesson: UFOC_STEPS, lessonName: "UFOC_STEPS",
+    file: "src/ui/methods/UfOptimalControlTool.tsx",
+  },
+  "titration-curve": {
+    quiz: TITRATION_QUIZ, quizName: "TITRATION_QUIZ", lesson: TITRATION_STEPS, lessonName: "TITRATION_STEPS",
+    file: "src/ui/methods/TitrationCurveTool.tsx",
+  },
+  "model-fitting": {
+    quiz: FITTING_QUIZ, quizName: "FITTING_QUIZ", lesson: FITTING_STEPS, lessonName: "FITTING_STEPS",
+    file: "src/ui/methods/ModelFittingTool.tsx",
   },
   "networks-in-thermodynamics": {
     quiz: NETWORKS_QUIZ, quizName: "NETWORKS_QUIZ", lesson: NETWORKS_STEPS, lessonName: "NETWORKS_STEPS",
@@ -800,6 +826,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "reactive-absorption": {
     quiz: REACTIVE_QUIZ, quizName: "REACTIVE_QUIZ", lesson: REACTIVE_STEPS, lessonName: "REACTIVE_STEPS",
     file: "src/ui/methods/ReactiveAbsorptionTool.tsx",
+    maxQuestions: { n: 8, why: "C677: the seven questions of the page keep their ids, and the section between the film and the bulk adds one" },
   },
   "diffusion-and-films": {
     quiz: DIFFUSION_QUIZ, quizName: "DIFFUSION_QUIZ", lesson: DIFFUSION_STEPS, lessonName: "DIFFUSION_STEPS",

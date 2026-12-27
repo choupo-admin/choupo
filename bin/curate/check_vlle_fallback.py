@@ -76,7 +76,8 @@ WHAT THIS CHECKS:
       2026-10-05), on a fresh run of a COPY of the witness
       tutorials/steady/flash/vlle05_produced_feed: a heater (`preheater`,
       Q = 50 kW) produces the VLLE decanter's feed, solving and pricing it
-      on the vapour-liquid surface (352.33 K, vf 0.0089).  The consumer's
+      itself (343.46 K, vf 0.1286 with its two liquids since C1013; before,
+      with one liquid, 352.33 K and vf 0.0089).  The consumer's
       three-phase search may re-read a stream only when it MEANS it -- an
       authored inlet, or one a three-phase search published
       (`flashState::consumerSearchApplies`).
@@ -545,7 +546,7 @@ def main() -> int:
                         f"(f1) `{u}` leaves {rem} kW the energy report cannot "
                         f"attribute (tolerance {TOL_UNIT_KW} kW): the heater's "
                         "outlet was re-read with the decanter's three-phase "
-                        "search while its producer priced it vapour-liquid "
+                        "search and not in the state its producer priced "
                         "(193.92 kW before C37 item 4)")
             geb = res.get("globalEnergyBoundary") or {}
             r5 = geb.get("residual_kW")
@@ -876,7 +877,7 @@ def main() -> int:
           "equilibrium in the unit, the report and the stream table alike "
           f"(Q = 0 and plant residual within {TOL_UNIT_KW} kW, feed vf = the "
           "unit's beta_vapor); and a feed ANOTHER unit produced keeps its "
-          "producer's answer (witness vlle05: a heater's vapour-liquid outlet "
+          "producer's answer (witness vlle05: a heater's outlet "
           f"read the heater's way by the report and the decanter, both rows "
           f"and the plant within {TOL_UNIT_KW} kW; the rule "
           "`consumerSearchApplies` in one home, called by the stamp and the "

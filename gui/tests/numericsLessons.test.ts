@@ -434,18 +434,18 @@ describe("every file:line these pages cite into the engine resolves", () => {
     //  288-291 and still covers it; this list holds the ONE line that must
     //  carry the string.  (Drift found 2026-09-16 by an unrelated slice --
     //  a pre-existing red that had nothing to do with it.)
-    ["src/applications/choupoSolve/main.cpp", 340, "Mass balance (global)"],
+    ["src/applications/choupoSolve/main.cpp", 341, "Mass balance (global)"],
     ["src/streams/ProcessStream.H", 96, "kmol/s"],
     // --- tear streams: the plan contract
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5830, "Flowsheet::validateSequentialPlan"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5921, "MISSING TEAR"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5929, "INVALID ORDER"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5957, "INLET TEAR"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5964, "UNCONSUMED TEAR"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5975, "FORWARD TEAR"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 6031, "OFF-CYCLE TEAR"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 6088, "[plan] material recycle"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5972, "c <= p->second"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5833, "Flowsheet::validateSequentialPlan"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5924, "MISSING TEAR"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5932, "INVALID ORDER"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5960, "INLET TEAR"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5967, "UNCONSUMED TEAR"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5978, "FORWARD TEAR"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 6034, "OFF-CYCLE TEAR"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 6091, "[plan] material recycle"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5975, "c <= p->second"],
     //  C259: the plan is validated AFTER 0/ is read and seeded and before any
     //  unit solves (tearLesson step 7, caseAssemblyLesson step 3).
     ["src/unitOperations/flowsheet/Flowsheet.cpp", 2875, "validateSequentialPlan(tears"],
@@ -459,7 +459,7 @@ describe("every file:line these pages cite into the engine resolves", () => {
     ["src/solver/ActiveSetQP.H", 120, "struct QPProblem"],
     ["src/solver/ActiveSetQP.H", 128, "Aineq"],
     ["src/solver/SQP.cpp", 998, "activeSetQP(qp)"],
-    ["src/outerDriver/OptimizationDriver.cpp", 1701, "verifyActiveSetQP"],
+    ["src/outerDriver/OptimizationDriver.cpp", 1750, "verifyActiveSetQP"],
     ["src/streams/AnalysisReconciler.cpp", 192, "solver::activeSetQP(qp)"],
     //  the normalised law rows the multipliers belong to (C22 slice 2)
     ["src/streams/AnalysisReconciler.cpp", 129, "c.coeff[r] * req.rows[r].sigma"],

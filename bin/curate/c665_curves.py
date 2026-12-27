@@ -77,12 +77,12 @@ def pipe_curve(case_rel, mults):
     pts = []
     for m in mults:
         out, _ = run(case, scale_feed(m))
-        row = re.search(r'"P1": \{[^}]*"frictionFactor": ([0-9.eE+-]+)[^}]*"reynolds": ([0-9.eE+-]+)', out)
+        row = re.search(r'"P1": \{[^}]*"frictionFactorDarcy": ([0-9.eE+-]+)[^}]*"reynolds": ([0-9.eE+-]+)', out)
         if not row:
             sys.exit(f"{case.name}: no P1 row at multiplier {m}")
         pts.append({"multiplier": m, "Re": float(row.group(2)), "f": float(row.group(1))})
     base = [p for p in pts if p["multiplier"] == 1][0]
-    for key, val in (("frictionFactor", base["f"]), ("reynolds", base["Re"])):
+    for key, val in (("frictionFactorDarcy", base["f"]), ("reynolds", base["Re"])):
         g = golden(case, key)
         if abs(val - g) > 1e-4 * abs(g):
             sys.exit(f"{case.name}: the multiplier-1 run ({key} {val}) differs from the golden row ({g})")

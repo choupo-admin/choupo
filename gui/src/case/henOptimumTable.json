@@ -1,0 +1,459 @@
+{
+ "areaMin": 0.1,
+ "generator": "bin/curate/c1012_hen_optimum.py",
+ "moved": [
+  {
+   "by": 1,
+   "objective": 69.86799,
+   "stream": "h2Out"
+  },
+  {
+   "by": -1,
+   "objective": 70.20079,
+   "stream": "h2Out"
+  },
+  {
+   "by": 1,
+   "objective": 71.08837,
+   "stream": "c1Out"
+  },
+  {
+   "by": -1,
+   "objective": 68.92867,
+   "stream": "c1Out"
+  }
+ ],
+ "origin": "ENGINE: native runs of copies of hen03_area_optimisation; `independent` is a closed form with a direct search, no engine",
+ "prices": [
+  {
+   "area": {
+    "recH1C1": 14.75792,
+    "recH1C2": 2.043105,
+    "recH2C1": 8.352002,
+    "recH2C2": 14.07661
+   },
+   "areaPrice": 0.6,
+   "bill": {
+    "heaterC1": {
+     "eurPerHour": 0.2713871,
+     "utility": "steamMP"
+    },
+    "heaterC2": {
+     "eurPerHour": 2.698896,
+     "utility": "steamLP"
+    }
+   },
+   "exchangers": {
+    "recH1C1": {
+     "LMTD": 19.09926,
+     "Q_kW": 140.9969,
+     "T_cold_in": 339.7342,
+     "T_cold_out": 396.1394,
+     "T_hot_in": 423.15,
+     "T_hot_out": 352.6421
+    },
+    "recH1C2": {
+     "LMTD": 38.15667,
+     "Q_kW": 38.9805,
+     "T_cold_in": 298.15,
+     "T_cold_out": 311.1444,
+     "T_hot_in": 352.6421,
+     "T_hot_out": 333.15
+    },
+    "recH2C1": {
+     "LMTD": 27.88214,
+     "Q_kW": 116.4512,
+     "T_cold_in": 293.15,
+     "T_cold_out": 339.7342,
+     "T_hot_in": 363.15,
+     "T_hot_out": 326.0332
+    },
+    "recH2C2": {
+     "LMTD": 17.5469,
+     "Q_kW": 123.5249,
+     "T_cold_in": 311.1444,
+     "T_cold_out": 352.3231,
+     "T_hot_in": 363.15,
+     "T_hot_out": 337.7426
+    }
+   },
+   "independent": {
+    "area": {
+     "recH1C1": 14.76,
+     "recH1C2": 2.045,
+     "recH2C1": 8.358,
+     "recH2C2": 14.08
+    },
+    "objective": 47.3097,
+    "split": 0.6077,
+    "utilities": {
+     "coolerH1": 0.0,
+     "heaterC1": 5.027,
+     "heaterC2": 62.47
+    }
+   },
+   "iterations": 12,
+   "objective": 47.30004,
+   "pinch": {
+    "Q_C_min_kW": 39.99115,
+    "Q_H_min_kW": 107.4913,
+    "Q_cool_current_kW": 0.0,
+    "Q_heat_current_kW": 67.50012
+   },
+   "price": {
+    "c1Out": 1.0798,
+    "c2Out": 1.0367,
+    "h1Out": 0.25812,
+    "h2Out": 1.0318
+   },
+   "simulatorRuns": 421,
+   "split": 0.607784,
+   "utilities": {
+    "coolerH1": 0.0,
+    "heaterC1": 5.025687,
+    "heaterC2": 62.47443
+   }
+  },
+  {
+   "area": {
+    "recH1C1": 12.86075,
+    "recH1C2": 0.9713788,
+    "recH2C1": 6.52486,
+    "recH2C2": 13.6163
+   },
+   "areaPrice": 1.2,
+   "bill": {
+    "coolerH1": {
+     "eurPerHour": 0.01883252,
+     "utility": "coolingWater"
+    },
+    "heaterC1": {
+     "eurPerHour": 0.7762594,
+     "utility": "steamMP"
+    },
+    "heaterC2": {
+     "eurPerHour": 2.859979,
+     "utility": "steamLP"
+    }
+   },
+   "exchangers": {
+    "recH1C1": {
+     "LMTD": 22.67801,
+     "Q_kW": 145.8843,
+     "T_cold_in": 334.0389,
+     "T_cold_out": 392.3991,
+     "T_hot_in": 423.15,
+     "T_hot_out": 350.1982
+    },
+    "recH1C2": {
+     "LMTD": 43.26756,
+     "Q_kW": 21.01497,
+     "T_cold_in": 298.15,
+     "T_cold_out": 305.1555,
+     "T_hot_in": 350.1982,
+     "T_hot_out": 339.6897
+    },
+    "recH2C1": {
+     "LMTD": 31.32741,
+     "Q_kW": 102.2144,
+     "T_cold_in": 293.15,
+     "T_cold_out": 334.0389,
+     "T_hot_in": 363.15,
+     "T_hot_out": 326.8035
+    },
+    "recH2C2": {
+     "LMTD": 20.23103,
+     "Q_kW": 137.7617,
+     "T_cold_in": 305.1555,
+     "T_cold_out": 351.08,
+     "T_hot_in": 363.15,
+     "T_hot_out": 336.5909
+    }
+   },
+   "independent": {
+    "area": {
+     "recH1C1": 12.86,
+     "recH1C2": 0.9715,
+     "recH2C1": 6.528,
+     "recH2C2": 13.62
+    },
+    "objective": 70.0246,
+    "split": 0.6483,
+    "utilities": {
+     "coolerH1": -13.11,
+     "heaterC1": 14.39,
+     "heaterC2": 66.22
+    }
+   },
+   "iterations": 12,
+   "objective": 70.00852,
+   "pinch": {
+    "Q_C_min_kW": 39.99125,
+    "Q_H_min_kW": 107.4915,
+    "Q_cool_current_kW": 13.07814,
+    "Q_heat_current_kW": 80.57839
+   },
+   "price": {
+    "c1Out": 1.0799,
+    "c2Out": 1.0367,
+    "h1Out": -0.023038,
+    "h2Out": -0.16862
+   },
+   "simulatorRuns": 427,
+   "split": 0.648438,
+   "utilities": {
+    "coolerH1": -13.07814,
+    "heaterC1": 14.37517,
+    "heaterC2": 66.20321
+   }
+  },
+  {
+   "area": {
+    "recH1C1": 11.19561,
+    "recH1C2": 0.1,
+    "recH2C1": 5.335649,
+    "recH2C2": 12.39123
+   },
+   "areaPrice": 1.6,
+   "bill": {
+    "coolerH1": {
+     "eurPerHour": 0.04321694,
+     "utility": "coolingWater"
+    },
+    "heaterC1": {
+     "eurPerHour": 1.267772,
+     "utility": "steamMP"
+    },
+    "heaterC2": {
+     "eurPerHour": 3.198315,
+     "utility": "steamLP"
+    }
+   },
+   "exchangers": {
+    "recH1C1": {
+     "LMTD": 26.33291,
+     "Q_kW": 147.4547,
+     "T_cold_in": 329.7696,
+     "T_cold_out": 388.7578,
+     "T_hot_in": 423.15,
+     "T_hot_out": 349.4129
+    },
+    "recH1C2": {
+     "LMTD": 50.21635,
+     "Q_kW": 2.510822,
+     "T_cold_in": 298.15,
+     "T_cold_out": 298.987,
+     "T_hot_in": 349.4129,
+     "T_hot_out": 348.1574
+    },
+    "recH2C1": {
+     "LMTD": 34.31026,
+     "Q_kW": 91.542,
+     "T_cold_in": 293.15,
+     "T_cold_out": 329.7696,
+     "T_hot_in": 363.15,
+     "T_hot_out": 328.4072
+    },
+    "recH2C2": {
+     "LMTD": 23.95402,
+     "Q_kW": 148.4342,
+     "T_cold_in": 298.987,
+     "T_cold_out": 348.4692,
+     "T_hot_in": 363.15,
+     "T_hot_out": 335.4795
+    }
+   },
+   "independent": {
+    "area": {
+     "recH1C1": 11.19,
+     "recH1C2": 0.1,
+     "recH2C1": 5.338,
+     "recH2C2": 12.39
+    },
+    "objective": 82.5277,
+    "split": 0.6705,
+    "utilities": {
+     "coolerH1": -30.05,
+     "heaterC1": 23.49,
+     "heaterC2": 74.06
+    }
+   },
+   "iterations": 10,
+   "objective": 82.51041,
+   "pinch": {
+    "Q_C_min_kW": 39.99115,
+    "Q_H_min_kW": 107.4917,
+    "Q_cool_current_kW": 30.01176,
+    "Q_heat_current_kW": 97.51233
+   },
+   "price": {
+    "c1Out": 1.0799,
+    "c2Out": 1.0367,
+    "h1Out": -0.023038,
+    "h2Out": -0.30002
+   },
+   "simulatorRuns": 358,
+   "split": 0.670611,
+   "utilities": {
+    "coolerH1": -30.01176,
+    "heaterC1": 23.47725,
+    "heaterC2": 74.03508
+   }
+  },
+  {
+   "area": {
+    "recH1C1": 8.173795,
+    "recH1C2": 0.1,
+    "recH2C1": 6.160722,
+    "recH2C2": 10.703
+   },
+   "areaPrice": 2.4,
+   "bill": {
+    "coolerH1": {
+     "eurPerHour": 0.07048758,
+     "utility": "coolingWater"
+    },
+    "heaterC1": {
+     "eurPerHour": 1.776505,
+     "utility": "steamMP"
+    },
+    "heaterC2": {
+     "eurPerHour": 3.609435,
+     "utility": "steamLP"
+    }
+   },
+   "exchangers": {
+    "recH1C1": {
+     "LMTD": 31.32215,
+     "Q_kW": 128.041,
+     "T_cold_in": 333.7671,
+     "T_cold_out": 384.989,
+     "T_hot_in": 423.15,
+     "T_hot_out": 359.1208
+    },
+    "recH1C2": {
+     "LMTD": 59.72601,
+     "Q_kW": 2.986306,
+     "T_cold_in": 298.15,
+     "T_cold_out": 299.1455,
+     "T_hot_in": 359.1208,
+     "T_hot_out": 357.6275
+    },
+    "recH2C1": {
+     "LMTD": 32.95878,
+     "Q_kW": 101.5348,
+     "T_cold_in": 293.15,
+     "T_cold_out": 333.7671,
+     "T_hot_in": 363.15,
+     "T_hot_out": 329.9636
+    },
+    "recH2C2": {
+     "LMTD": 25.86606,
+     "Q_kW": 138.4413,
+     "T_cold_in": 299.1455,
+     "T_cold_out": 345.2964,
+     "T_hot_in": 363.15,
+     "T_hot_out": 335.1236
+    }
+   },
+   "independent": {
+    "area": {
+     "recH1C1": 8.189,
+     "recH1C2": 0.1,
+     "recH2C1": 6.156,
+     "recH2C2": 10.72
+    },
+    "objective": 104.001,
+    "split": 0.618,
+    "utilities": {
+     "coolerH1": -48.85,
+     "heaterC1": 32.86,
+     "heaterC2": 83.49
+    }
+   },
+   "iterations": 10,
+   "objective": 103.9815,
+   "pinch": {
+    "Q_C_min_kW": 39.99106,
+    "Q_H_min_kW": 107.4913,
+    "Q_cool_current_kW": 48.94971,
+    "Q_heat_current_kW": 116.45
+   },
+   "price": {
+    "c1Out": 1.0799,
+    "c2Out": 1.0367,
+    "h1Out": -0.023038,
+    "h2Out": -1.0603
+   },
+   "simulatorRuns": 358,
+   "split": 0.617521,
+   "utilities": {
+    "coolerH1": -48.94971,
+    "heaterC1": 32.89823,
+    "heaterC2": 83.55173
+   }
+  }
+ ],
+ "starts": [
+  {
+   "area": {
+    "recH1C1": 12.86075,
+    "recH1C2": 0.9713786,
+    "recH2C1": 6.524859,
+    "recH2C2": 13.6163
+   },
+   "initial": {
+    "A_E1": 20,
+    "A_E2": 20,
+    "A_E3": 20,
+    "A_E4": 20,
+    "Q_cH1": -100,
+    "Q_hC1": 150,
+    "Q_hC2": 150,
+    "f_a": 0.3
+   },
+   "iterations": 19,
+   "objective": 70.00852,
+   "simulatorRuns": 650,
+   "split": 0.648438,
+   "utilities": {
+    "coolerH1": -13.07814,
+    "heaterC1": 14.37517,
+    "heaterC2": 66.20321
+   }
+  },
+  {
+   "area": {
+    "recH1C1": 12.86076,
+    "recH1C2": 0.9713784,
+    "recH2C1": 6.524858,
+    "recH2C2": 13.6163
+   },
+   "initial": {
+    "A_E1": 2,
+    "A_E2": 2,
+    "A_E3": 2,
+    "A_E4": 2,
+    "Q_cH1": -100,
+    "Q_hC1": 60,
+    "Q_hC2": 120,
+    "f_a": 0.8
+   },
+   "iterations": 17,
+   "objective": 70.00852,
+   "simulatorRuns": 587,
+   "split": 0.648438,
+   "utilities": {
+    "coolerH1": -13.07814,
+    "heaterC1": 14.37517,
+    "heaterC2": 66.20322
+   }
+  }
+ ],
+ "weights": {
+  "area": 1.2,
+  "coolerH1": 0.01152,
+  "heaterC1": 0.432,
+  "heaterC2": 0.3456
+ }
+}

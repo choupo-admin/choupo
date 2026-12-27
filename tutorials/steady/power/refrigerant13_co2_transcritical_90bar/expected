@@ -82,3 +82,10 @@ utility compressor             power.electricity.T -1                 1e-4
 utility compressor             power.electricity.kg_s 0                  1e-4
 utility compressor             power.electricity.eur_h 7.31361457531      1e-4
 source  expansionValve         liquidDensity    pureFluid.Helmholtz exact
+kpi     compressor             Q_in             0.0140479456102  1e-4
+kpi     compressor             Q_out            0.00589135794799 1e-4
+kpi     compressor             massFlow         1                1e-4
+kpi     compressor             rho_in           71.1847858576    1e-4
+kpi     compressor             rho_out          169.74015309     1e-4
+kpi     compressor             volumeRatio      0.419375053938   1e-4
+kpi     compressor             vf_out_isen      1                1e-4

@@ -228,12 +228,12 @@ describe("(f) the numbers of steps 7-12 and the problems", () => {
     expect(v(10, "steepest change between two stages")).toBe(a.dT);
     expect(a.dT).toBeGreaterThan(v(10, "mean change of temperature per tray"));
   });
-  it("step 11: the overhead vapour is D (1 + R), the drum volume over the condensate flow is the residence time, the refusal is in the engine", () => {
+  it("step 11: the overhead vapour is D (1 + R), the drum volume over the condensate flow is the residence time, the cause is one the engine computes", () => {
     expect(overheadVapour()!).toBeCloseTo(flowKmolH("distillate")! * (1 + gold("sized", "kpi", "splitter", "R")!), 9);
     expect(v(11, "drum volume over condensate flow")).toBeCloseTo(v(11, "residence time the drum is sized for"), 1);
     const src = read("src/postProcessing/sizing/ReliefValveSize.cpp");
-    expect(src).toContain('const std::vector<std::string> implemented = { "blockedOutlet", "fire" };');
-    expect(src).toContain('w == "coolingFailure"');
+    const implemented = /implemented = \{([^}]*)\}/.exec(src)![1]!;
+    for (const w of ["blockedOutlet", "fire", "coolingFailure"]) expect(implemented).toContain(`"${w}"`);
   });
   it("step 12: the three refusals are in the engine's own source", () => {
     const col = read("src/unitOperations/distillation/ColumnSpec.cpp") + read("src/unitOperations/distillation/ColumnDiagnosis.cpp");

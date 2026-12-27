@@ -29,7 +29,7 @@ compA -> compB at k = 0.02 kmol/(m3 s) (A = 0.02, Ea = 0: a rate the holdup
 cannot stop, so n_A crosses zero at t = 50 s and the exact solution at
 t = 100 s is A = -1, B = 2 -- the review's numbers); tank2 is an idle vessel
 fed by tank1's outlet; the feed is 1e-9 kmol/s of compA so the holdup total
-is invariant (F_out = F_in).  Adaptive stepping with deltaTmax = 100 s, so
+is invariant (F_out = F_in: A and B have one molar volume).  Adaptive stepping with deltaTmax = 100 s, so
 the integrator's first grown step reaches past the crossing in ONE step whose
 local error is exactly zero.
 
@@ -402,7 +402,7 @@ def main():
             na, nb = k["n_compA_final"], k["n_compB_final"]
             a_before = (na, nb)
             # the 1e-9 kmol/s feed adds F (1 - x_A) dt ~ 1.6e-8 kmol of A over
-            # the 40 s; the TOTAL is exactly invariant (F_out = F_in).
+            # the 40 s; the TOTAL is exactly invariant (one molar volume, one T).
             if abs(na - (NA0 - K * 40)) > 5e-8 or abs(nb - K * 40) > 5e-8:
                 failures.append(f"(a) two units before the crossing: tank1"
                                 f" n_compA = {na:.9g}, n_compB = {nb:.9g};"

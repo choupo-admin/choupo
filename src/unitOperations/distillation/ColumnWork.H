@@ -196,9 +196,13 @@ inline solver::NDResult columnNewton(ColumnWork& w, const char* rungTag,
             appendHex(dump, "F", tr.iteration, tr.F);
         };
     }
+    //  An assembled Jacobian (`jacobian` set) costs no residual pass: what is
+    //  counted under it is its one dense finite-difference audit (C1068: that
+    //  audit was filed as "FD-coloured").
     const char* kind = opts.denseJacobian ? "analytic-dense"
                      : opts.closedFormJacobian ? "closed-form-term+FD"
-                     : (opts.blockTri.nBlocks > 0 ? "FD-coloured" : "FD-dense");
+                     : opts.blockTri.nBlocks == 0 ? "FD-dense"
+                     : opts.blockTri.jacobian ? "FD audit of the assembled Jacobian" : "FD-coloured";
     const solver::NDResult r = solver::newtonND(counted, x0, opts);
 
     ColumnWork::Rung& g = w.rungs[rung];

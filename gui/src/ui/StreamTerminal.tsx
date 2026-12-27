@@ -35,7 +35,7 @@ import { Group, Stack, Text, Tooltip, useComputedColorScheme } from "@mantine/co
 import { IconBolt } from "@tabler/icons-react";
 
 import type { StreamSpec } from "../case/types.js";
-import { dutyUtilityLabel, type DutyAllocationFacts } from "../case/dutyUtility.js";
+import { dutyUtilityLabel, singleDutyWord, type DutyAllocationFacts } from "../case/dutyUtility.js";
 import { DUTY_TIER_COLOUR } from "../case/dutySign.js";
 import { scalarToSI } from "../dict/scalarSI.js";
 import { useStore } from "../state/store.js";
@@ -98,7 +98,7 @@ interface StreamTerminalData {
   /** Distillation duty stub: "reboiler" (heating, docks at the column's
    *  base) or "condenser" (cooling, top).  dutyKW is filled post-run from
    *  the column's Q_reboiler_kW / Q_condenser_kW KPI. */
-  dutyPort?: "reboiler" | "condenser" | "Q" | "power" | "jacket";
+  dutyPort?: "reboiler" | "condenser" | "Q" | "power" | "jacket" | (string & {});
   /** The unit the stub is docked to. */
   ownerUnit?: string;
   /** "unknown": a single duty whose sign the declaration does not fix --
@@ -108,6 +108,8 @@ interface StreamTerminalData {
    *  handle faces the unit from there, whatever sign the run later shows. */
   dockSide?: "above" | "below";
   dutyKW?: number;
+  /** A NAMED duty (dutyTypes.ts `namedDuties`): the kpi that carries it. */
+  dutyKpi?: string;
   /** Utility the case DECLARES for this duty: on a column port
    *  (operation.<port>.utility) or, for a single-duty unit, `utility <name>;`
    *  beside its `type` (C52).  When absent the allocation picks one by
@@ -139,7 +141,7 @@ interface StreamTerminalData {
 export function StreamTerminal({ data, selected }: NodeProps) {
   const { name, role, stream, phaseColor, phaseLabel, phaseGlyph, utilityCategory, resolved,
           streamNumber, showNumbers, streamOrigin, feedDrivenTag,
-          dutyPort, ownerUnit, tier, dockSide, dutyKW, utilityName, dutyAlloc, dutyEurH, seed,
+          dutyPort, dutyKpi, ownerUnit, tier, dockSide, dutyKW, utilityName, dutyAlloc, dutyEurH, seed,
           energyStub, energyKW } =
     data as StreamTerminalData;
   const prefs = useStore((s) => s.displayPrefs);
@@ -151,7 +153,7 @@ export function StreamTerminal({ data, selected }: NodeProps) {
   if (energyStub) {
     const isWork = energyStub.kind === "work";
     const color = isWork ? ink("work") : ink("heat");   // semantic tokens, per mode
-    const word = `${isWork ? "POWER" : "HEAT"} ${energyStub.dir}`;
+    const word = `${isWork ? "WORK" : "HEAT"} ${energyStub.dir}`;
     const sym = energyStub.quantity ? (isWork && energyStub.quantity === "W_shaft" ? "W" : energyStub.quantity) : (isWork ? "W" : "Q");
     return (
       <div
@@ -224,15 +226,17 @@ export function StreamTerminal({ data, selected }: NodeProps) {
           <Text size="11px" fw={700} ff="monospace" tt="uppercase"
                 style={{ color, letterSpacing: 0.4 }}>
             {(dutyPort === "condenser" || dutyPort === "reboiler") && ownerUnit
-              ? <ColumnPartLink unit={ownerUnit} part={dutyPort}>{dutyPort}</ColumnPartLink>
-              : dutyPort === "Q" ? "duty" : dutyPort}
+              ? <ColumnPartLink unit={ownerUnit} part={dutyPort as "condenser" | "reboiler"}>{dutyPort}</ColumnPartLink>
+              //  a single duty says its KIND once its sign is known (C716)
+              : dutyPort === "Q" ? singleDutyWord(tier, service?.kind) : dutyPort?.replace(/([a-z])([A-Z])/g, "$1 $2")}
           </Text>
           {/*  ONE WORD, and the sentence in the tooltip.  The run's typed
                facts win over the declared name; where the engine has prose
                to add ("its own process streams (heatExchanger)"), it is the
                TITLE, never the label -- the same rule D13 gave the case
                description.  */}
-          {service && (
+          {/*  a named duty's own name fills the line; its utility is in the tooltip  */}
+          {service && dutyKpi === undefined && (
             <Text size="11px" fw={600} ff="monospace" c="dimmed"
                   title={service.detail ?? undefined}
                   style={service.detail ? { cursor: "help",
@@ -242,11 +246,12 @@ export function StreamTerminal({ data, selected }: NodeProps) {
             </Text>
           )}
         </Group>
-        <Text size="xs" c="dimmed" ff="monospace">
+        <Text size="xs" c="dimmed" ff="monospace"
+              title={dutyKpi !== undefined && service ? service.detail ?? service.word : undefined}>
           {dutyKW !== undefined && Number.isFinite(dutyKW)
             ? `${valLabel} = ${dutyKW > 0 ? "+" : ""}${dutyText(dutyKW, 1, prefs)}`
             : isPower ? "electricity" : heating ? "heating" : unknown ? "sign after run" : "cooling"}
-          {dutyEurH !== undefined && Number.isFinite(dutyEurH) && dutyEurH !== 0
+          {dutyKpi === undefined && dutyEurH !== undefined && Number.isFinite(dutyEurH) && dutyEurH !== 0
             ? `  ·  ${dutyEurH.toFixed(1)} €/h`
             : ""}
         </Text>

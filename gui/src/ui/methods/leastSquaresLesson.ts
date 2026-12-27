@@ -121,6 +121,8 @@ export const LS_STEPS: readonly LessonStep[] = [
     ],
     note: "In the engine: src/propertyOps/FitWeighting.H (the weights) and "
       + "src/propertyOps/FitParameters.cpp (the residual routine).",
+    leadsTo: { tool: "model-fitting", toolLabel: "One table, many measurements", stepTitle: "Unlike things in one sum: a scale and a balance",
+      body: "When activities, heats and solubilities enter one sum and their scatter is not known, a scale for each kind and a balance between the kinds take the place of this weight." },
   },
   {
     n: 3,

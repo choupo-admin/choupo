@@ -85,6 +85,7 @@ Description
 #include "GibbsMethod.H"
 
 #include "thermo/Component.H"
+#include "thermo/heatCapacity/HeatCapacityModel.H"
 
 #include <algorithm>
 #include <cmath>
@@ -266,6 +267,35 @@ GibbsEquilibrium GibbsMethod::solve(const GibbsProblem& p, scalar T,
 
     // 2. ONE solid present: bisect n_s on the monotone residual.
     const std::size_t c = supersaturated.front();
+
+    //  A DEPOSIT NEEDS A POTENTIAL THE RECORD SUPPORTS (C1067).  A record with
+    //  no `solidHeatCapacity` prices its solid by integrating the LIQUID Cp,
+    //  which for a sugar is the apparent heat capacity in water, measured over
+    //  thirty kelvins: continued to 1150 K that parabola makes g_s fall
+    //  without limit and re-forms solid glucose out of CO and H2, where
+    //  Delta G of that reaction is above +1000 kJ/mol.  An ABSENT solid stands
+    //  (the fluid is the answer); a PRESENT one outside that window is not
+    //  published.
+    {
+        const Component& cs = thermo.comp(p.compIdx[c]);
+        const scalar Tmax = (!cs.hasCpSolid() && cs.hasCpLiquid())
+                          ? cs.cpLiquid().windowTmax() : 0.0;
+        if (Tmax > 0.0 && Tchem > Tmax)
+        {
+            GibbsEquilibrium out = expand(e0, nS);
+            out.solids    = verdicts;
+            out.converged = false;
+            std::ostringstream m;
+            m << "solid " << nameOf(c) << " would deposit at " << Tchem
+              << " K, but its record has no solidHeatCapacity: its potential"
+                 " there rests on the LIQUID heat capacity continued past its"
+                 " window, which ends at " << Tmax << " K.  Give the record a"
+                 " `solidHeatCapacity { }` valid at this temperature, or drop "
+              << nameOf(c) << " from `species` where it cannot survive";
+            out.notConvergedCause = m.str();
+            return out;
+        }
+    }
     scalar nMax = -1.0;
     for (std::size_t k = 0; k < M; ++k)
         if (p.A[k][c] > 0.0)

@@ -10,18 +10,24 @@
  *  camera-facing half of it, instanced, true size; above the tier's cap, and
  *  always for a powder, an opaque PACKING SKIN of jittered discs at the true
  *  pitch.  Every number on an instrument comes from `instrumentTexts`
- *  (sceneParams.ts), which reads glassBed.ts.  NOT drawn: bubbles, a U-tube
+ *  (sceneParams.ts), which reads glassBed.ts.  In the augmented mode (A4) each
+ *  particle takes the color of its loading at its height (paint, below) and
+ *  overlay.ts draws the zone; both read the engine's profile at the scene's
+ *  clock, so a picture between two clocks is again an engine instant or the
+ *  straight line between two.  The schematic is a flat drawing (BedSchematic.tsx)
+ *  shown in place of this scene.  NOT drawn: bubbles, a U-tube
  *  manometer, Bourdon gauges, a thermometer (design 3 says why).
  */
 import type * as T from "three";
 import type { Kit, KitScene } from "../../glassLab/mountGlassLab.js";
 import type { RoomOptions } from "../../glassLab/room.js";
 import { makeRng, paintSkin, scatterWallLayer, skinDiscs } from "../../glassLab/instances.js";
-import type { GlassBedRun } from "../../../case/glassBed.js";
+import type { GlassBedProfile, GlassBedRun } from "../../../case/glassBed.js";
 import {
   BED, EXTRUDATE_DRAWN_MM, bedDrawing, floatPosition, instrumentTexts, packingColour,
-  PAIR_GAP_M, recorderCurve, recorderMarks, unpair, type BedState,
+  PAIR_GAP_M, overlayAt, particleColour, recorderCurve, recorderMarks, unpair, type BedOverlay, type BedState,
 } from "./sceneParams.js";
+import { buildOverlay } from "./overlay.js";
 
 const RI = BED.boreD / 2, RO = RI + BED.wall;
 const Y_TOP = BED.y0 + BED.L;                 // top of the bed
@@ -61,6 +67,7 @@ export function makeBuildPair(a: GlassBedRun, b: GlassBedRun) {
           obj.traverse((c) => { c.layers.set(1); (c as T.Mesh).renderOrder = order; });
           group.add(obj); return obj;
         },
+        pickable(obj, id) { kit.pickable(obj, `${label}:${id}`); },
       };
       return { scene: buildBed(proxy, run, label, ox !== 0), group };
     };
@@ -104,12 +111,27 @@ function buildBed(kit: Kit, run: GlassBedRun, label?: string, ownRod = false): K
   kit.pickable(sinter, "support");
 
   // ---- the bed
-  const partMat = keep(new T3.MeshStandardMaterial({ color: colour, roughness: 0.75, metalness: 0 }));
+  //  The material is white and the color sits on the particles (on the vertices of the skin): the illustrative
+  //  color of the adsorbent in the real glass, the loading at that height in the augmented mode.
+  const base = new T3.Color(colour), tint = new T3.Color(), load = new T3.Color();
+  let ys: number[] = [], colours: T.BufferAttribute | null = null;   // the height of each colored item, and its color
+  const paint = (profile: GlassBedProfile | null, w: number): void => {
+    if (!colours) return;
+    const a = colours.array as Float32Array;
+    ys.forEach((y, i) => {
+      tint.copy(base);
+      if (profile && w > 0) tint.lerp(load.setRGB(...particleColour(profile, y), T3.SRGBColorSpace), w);
+      a[3 * i] = tint.r; a[3 * i + 1] = tint.g; a[3 * i + 2] = tint.b;
+    });
+    colours.needsUpdate = true;
+  };
+  const partMat = keep(new T3.MeshStandardMaterial({ color: 0xffffff, roughness: 0.75, metalness: 0 }));
   const coreMat = keep(new T3.MeshStandardMaterial({ color: new T3.Color(colour).multiplyScalar(0.18), roughness: 1, metalness: 0 }));
   let instanced: T.InstancedMesh | null = null;
   if (drawing.kind === "instances") {
     const core = add(new T3.Mesh(keep(new T3.CylinderGeometry(RI - d, RI - d, BED.L, 48)), coreMat)) as T.Mesh;
     core.position.y = BED.y0 + BED.L / 2;
+    kit.pickable(core, "bed");
     const cyl = p.id === "extrudates13X";
     const geo = keep(cyl
       ? new T3.CylinderGeometry(EXTRUDATE_DRAWN_MM.d / 2000, EXTRUDATE_DRAWN_MM.d / 2000, EXTRUDATE_DRAWN_MM.l / 1000, 14)
@@ -125,6 +147,8 @@ function buildBed(kit: Kit, run: GlassBedRun, label?: string, ownRod = false): K
       sc.setScalar(cyl ? 1 : d);
       pool.mesh.setMatrixAt(i, m4.compose(pos, q, sc));
     });
+    pool.mesh.setColorAt(0, base);
+    colours = pool.mesh.instanceColor; ys = pts.map((w) => BED.y0 + w.y);
     pool.setCount(drawing.count); pool.flush();
     pool.mesh.castShadow = false;
     add(pool.mesh);
@@ -136,13 +160,22 @@ function buildBed(kit: Kit, run: GlassBedRun, label?: string, ownRod = false): K
     const tex = keep(new T3.CanvasTexture(cv));
     tex.colorSpace = T3.SRGBColorSpace; tex.wrapS = tex.wrapT = T3.RepeatWrapping; tex.anisotropy = 8;
     tex.repeat.set(Math.PI * BED.boreD / d / SKIN_CELLS, BED.L / (0.866 * d) / SKIN_CELLS);
-    const skin = M.packingSkin(tex, colour);
-    const body = add(new T3.Mesh(keep(new T3.CylinderGeometry(RI * 0.999, RI * 0.999, BED.L, 96, 1, true)), skin)) as T.Mesh;
+    const skin = M.packingSkin(tex, 0xffffff);
+    skin.vertexColors = true;
+    const geo = keep(new T3.CylinderGeometry(RI * 0.999, RI * 0.999, BED.L, 96, 120, true)), at = geo.attributes.position!;
+    ys = Array.from({ length: at.count }, (_, i) => BED.y0 + BED.L / 2 + at.getY(i));
+    colours = new T3.Float32BufferAttribute(new Float32Array(3 * at.count), 3);
+    geo.setAttribute("color", colours);
+    const body = add(new T3.Mesh(geo, skin)) as T.Mesh;
     body.position.y = BED.y0 + BED.L / 2;
     const core = add(new T3.Mesh(keep(new T3.CylinderGeometry(RI - 0.002, RI - 0.002, BED.L, 48)), coreMat)) as T.Mesh;
     core.position.y = BED.y0 + BED.L / 2;
     kit.pickable(body, "bed");
   }
+
+  paint(null, 0);
+  const overlay = buildOverlay(kit);
+  let seenT = NaN, seenW = 0, shown: BedOverlay | null = null;
 
   // ---- tubing and the rotameter on the feed (ILLUSTRATIVE geometry)
   const tubeMat = M.glassSkin("tube");
@@ -244,7 +277,15 @@ function buildBed(kit: Kit, run: GlassBedRun, label?: string, ownRod = false): K
       float.position.set(XR, yRotLo + 0.012 + (yRotHi - yRotLo - 0.024) * floatPosition(s.u), 0);
       all.forEach((d2) => d2.redraw());
       dRec.redraw();
+      // the profile at the scene's own clock; painted again only when the clock or the mode moved
+      const w = run.profiles.length ? M.weights().augmented : 0;
+      if (w !== seenW || (w > 0 && s.t_s !== seenT)) {
+        if (s.t_s !== seenT || !shown) shown = overlayAt(run, s.t_s);
+        seenT = s.t_s; seenW = w;
+        paint(shown?.profile ?? null, w);
+      }
+      overlay.update(shown, w, s.zPick >= 0 ? s.zPick : null);
     },
-    dispose() { objs.forEach((o) => kit.scene.remove(o)); disposables.forEach((x) => x.dispose()); instanced?.dispose(); },
+    dispose() { overlay.dispose(); objs.forEach((o) => kit.scene.remove(o)); disposables.forEach((x) => x.dispose()); instanced?.dispose(); },
   };
 }

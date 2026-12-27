@@ -25,7 +25,14 @@ Per cell: E 11.52 to 12.20, Ha 11.59 to 12.24 (pseudo-first order, E close to Ha
 ## What the numbers say, and what they do not
 
 * The hydroxide reacts with CO2 inside the film and multiplies the liquid-side transfer about twelvefold; the
-  liquid film still controls, so the recovery is far below the gas-film limit.
+  liquid film still controls (95.3 % of the resistance to transfer, `liquidResistanceShare_CO2`), so the recovery is
+  far below the gas-film limit.
+* **Inside the film.**  `reports/unitOperations/scrubber/filmProfile.csv` gives the concentrations across the film at the
+  top, the middle and the bottom of the bed.  In the middle cell the film is 7.7 micrometers thick; the dissolved CO2
+  falls from 0.218 to 0.007 mol/m3 in its first 29 %, and carbonate carries the carbon the rest of the way.  At least
+  99.997 % of the CO2 reacts before it reaches the bulk.
+* No absorption factor and no equivalent HETP: m G/L is 1e-9 here, so one equilibrium stage would take all the CO2.  The
+  bed is short because the CO2 crosses slowly, not because the liquid is near equilibrium with the gas.
 * **Not a validation.**  Not yet held to Tontiwachwuthikul, Meisen and Lim (1992) or to Pohorecki and Moniuk (1988)
   Table 5: slice E2 does that, with the kinetics record.  The b of HCO3- is not in Pohorecki's Table 6 and is stated 0
   in the case (an assumption).  Billet-Schultes constants are in-sample.

@@ -7,17 +7,19 @@
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
 /*---------------------------------------------------------------------------*\
-  membrane30_uf_bench_fit -- from the bench to a fitted model, step one.
-  The student measures a membrane's pure-water flux, fits the water
-  permeability, and judges what the engine says of the points.  The case
-  shows the same fit on three kinds of points: the NOISE-FREE output of the
+  membrane30_uf_bench_fit -- from the bench to a fitted model.
+  The student measures a membrane's pure-water flux and fits the water
+  permeability, then measures the plateau of a PEG solution and fits the film
+  coefficient and the gel concentration.  The case shows the first fit on three kinds of points: the NOISE-FREE output of the
   declared reference rig (the witness), GENERATED noisy bench readings of
   that rig (source synthetic, never measurements), and the three MEASURED
   pure-water fluxes of one student group.  The NaCl rejection of the gel law
   is DECLARED (the rig's sieving), and scored against the same group's
-  measured rejections, never fitted.
+  measured rejections, never fitted.  The gel fits read generated points only,
+  in two designs of concentrations, and the second writes the membrane record
+  that the Process mode of this case reads.
 \*---------------------------------------------------------------------------*/
-application   choupoProps;
-description   "Ultrafiltration bench fit: water permeability from generated and measured pure-water points, NaCl rejection declared";
+application   choupoSolve;
+description   "Ultrafiltration bench fit: water permeability, film coefficient and gel concentration from generated and measured points, then the bench at 80 g/L on the fitted record";
 
 verbosity     3;

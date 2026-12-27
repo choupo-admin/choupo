@@ -20,40 +20,41 @@ process.
 | transmembrane pressure | 5 bar | the solution report's pressure; above the plateau threshold, so the flux is `k ln(c_g/C)` |
 
 The charge (`0/internalStates/retentate`) is 1000 L nominal: water 55.1123
-kmol, NaCl 0.017112 kmol (1 g/L), PEG 2.5e-4 kmol (5 g/L).  The unit's own
-density gives V0 = 0.99973 m3.
+kmol, NaCl 0.017112 kmol (1 g/L), PEG 2.5e-4 kmol (5 g/L).  These moles
+occupy V0 = 0.99973 m3 at the density the package gives them.
 
 ## How the two stages are chained (choice and reason)
 
-`batchDiafilter` has one `mode` per unit (`concentration` or `constantVolume`)
-and no run-time parameter (`setOperationParameter` is not overridden), so one
-unit cannot switch from the first to the second.  A recipe `transfer`
-into a second unit was built and tried: the receiving unit filters (and makes
-up solvent) from t = 0, so its permeated volume, diavolumes and recoveries
-count five hours of idle pure-water permeation.  The two stages are therefore
-TWO cases: stage 2's `0/internalStates/retentate` is the final state of this
-case's `trajectory.csv` (last row), copied with its digits.  The hand-over
-is not a transcription of a different number: totalMoles and mole fractions
-are those moles, and the volume is the one the unit prints here.  Engine
-gap, for the architect: a `mode` change by recipe (`setParameter`) in
-`batchDiafilter` would make this one case.
+One unit can do both: `diafilter05_peg_nacl_one_run` concentrates and washes
+this same charge in one run, its recipe changing the make-up ratio
+(`diafiltrateRatio`) from 0 to 1.  This pair does it in TWO runs: stage 2's
+`0/internalStates/retentate` holds the moles of the last instant this case
+writes, copied with their digits.  The volume is not handed over, it follows
+from the moles: stage 2 begins at the 45.31<!--golden: kpi retentate V_final_m3 *1000--> L this case ends at, because
+the unit asks for the density of the liquid it holds at every instant.  The gate
+`check_diafiltration` compares the two stages with each other and with the one
+run.
 
 ## Closures (campaign, printed and gated)
 
-Mass 3.6e-15, worst element 3.7e-15 (H, O for water; Na, Cl for NaCl; C for
-PEG, zero), all far inside 1e-9.
+Mass and every element (H, O for water; Na, Cl for NaCl; C for PEG) close to
+round-off, below 1e-15: what leaves is the difference of what the vessel held.
 
 ## Hand check against the quadrature of the design note
 
 With `J = k ln(c_g/C)`, `C = m/V`, m = 5000 g, from V0 to `V_r = m/(c_g/e)`
 (Simpson, 20 000 intervals):
 
-* `V_r` 45.30 L; the engine ends at 45.30 L (`V_final_m3` 0.0453022), C = 110.37 g/L.
-* `VCF` 22.07; engine 22.068.
-* `t_conc` with V0 = 0.99973 m3 (the unit's volume): 18 487.6 s (5.1354 h);
-  engine run, C* reached at 18 487 s (5.1353 h); the case is ended there.
-  With V0 = 1 m3 exactly the quadrature gives 18 491.4 s (5.1365 h), the 5.14 h of the report.
-* `J` at the end: engine 12.1993 L/(m2 h); hand `k ln(e) = 12.2`.
+* `t_conc` from the unit's V0 to `V_r` = 45.305 L (C* = 110.364 g/L):
+  18 487.6 s (5.1354 h).  The case ends at 18 487 s, 0.6 s before C*: the
+  engine holds 45.314<!--golden: kpi retentate V_final_m3 *1000--> L, 110.34 g/L, a volume 22.06<!--golden: kpi retentate concentrationFactor--> times smaller than the
+  charge.  With V0 = 1 m3 exactly the quadrature gives 18 491.4 s (5.1365 h),
+  the 5.14 h of the report.
+* The hand law integrated to 18 487 s gives 45.31427 L; the engine's volume
+  is 1e-6 of that away, which is its integration error at `rtol 1e-9`.
+* `J` at the end: engine 12.2025<!--golden: kpi retentate J_w_final_LMH--> L/(m2 h); hand `k ln(e) = 12.2` at C*.
 
-The difference engine against quadrature is 0.6 s, the integrator's
-tolerance.  The area (5.072 m2) is an input here, not a result.
+The liquid gets denser as the polymer concentrates, from 999.12<!--golden: kpi retentate rho_initial_kgm3--> to
+1016.92<!--golden: kpi retentate rho_final_kgm3--> kg/m3, while the permeate leaves at 998.27 kg/m3.  The volumes of this
+liquid add, so `dV/dt = -Q_p` holds and the hand law needs no density.  The
+area (5.072 m2) is an input here, not a result.

@@ -30,9 +30,10 @@ License
   Physics held by recomputation (batch-membrane lesson): three statements
   that read as laws of nature and are properties of THIS tool.
 
-  1. "exactly two pure batch operations" -- the unit's diafiltrate rate is
-     only ever zero or the permeate rate (BatchDiafilter.cpp:399): that is a
-     scope, and the page says diafiltration at variable volume exists.
+  1. "exactly two pure batch operations" -- the two modes are the unit's
+     make-up ratio at 0 and at 1, and a recipe may set any ratio between
+     (diafiltrateRatio, BatchDiafilter.cpp): two is the scope of the page, which
+     says diafiltration at variable volume exists.
   2. "in real equipment the flux falls" -- it falls when something makes it:
      the osmotic pressure rising with concentration is recomputed here
      (J = A_w (dP - pi(c)), pi = i R T c, monotone in c); a washing rig at
@@ -41,7 +42,7 @@ License
   3. "a stirred vessel cannot [correlate k_film]" -- stirred-cell correlations
      exist; the unit is declared a pressure and an area, so none could be fed
      (the refusal text names stirrer speed and geometry as what it is NOT told,
-     BatchDiafilter.cpp:130-138).
+     BatchDiafilter.cpp, initialise).
 \*---------------------------------------------------------------------------*/
 
 import { readFileSync } from "node:fs";
@@ -51,9 +52,8 @@ import { describe, expect, it } from "vitest";
 import { BATCH_MEMBRANE_LIMITS, BATCH_MEMBRANE_STEPS } from "../src/ui/methods/batchMembraneLesson.js";
 
 const prose = (s: string): string => s.replace(/\s+/g, " ").trim();
-const src = readFileSync(new URL(
-  "../../src/unitOperations/batch/BatchDiafilter.cpp", import.meta.url), "utf-8")
-  .split("\n");
+const engine = (ext: string): string => prose(readFileSync(new URL(
+  `../../src/unitOperations/batch/BatchDiafilter.${ext}`, import.meta.url), "utf-8"));
 const step = (n: number): string => prose(BATCH_MEMBRANE_STEPS.find((s) => s.n === n)!.body);
 
 describe("osmotic pressure makes the flux fall as the retentate concentrates", () => {
@@ -73,7 +73,9 @@ describe("the page states its scope, not a law", () => {
     expect(b).not.toContain("There are exactly two pure batch operations");
     expect(b).toContain("This chapter treats two batch modes");
     expect(b).toContain("Diafiltration at variable volume");
-    expect(src[399 - 1]).toContain("constantVolume_ ? f.Q_p : 0.0");
+    expect(engine("cpp")).toContain('if (mode == "constantVolume") ratio_ = 1.0;');
+    expect(engine("cpp")).toContain('else if (mode == "concentration") ratio_ = 0.0;');
+    expect(engine("cpp")).toContain("f.Q_d = ratio_ * f.Q_p;");
   });
   it("step 6: the flux CAN fall, for named reasons", () => {
     const b = step(6);
@@ -88,8 +90,9 @@ describe("the page states its scope, not a law", () => {
     expect(l).not.toContain("CAN correlate");
     expect(l).toContain("Correlations for stirred cells exist in the membrane literature");
     expect(l).toContain("no geometry or stirrer speed to feed any correlation");
-    const refusal = src.slice(130 - 1, 138).join(" ");
-    expect(refusal).toContain("stirrer speed");
-    expect(refusal).toContain("geometry");
+    const cpp = engine("cpp");
+    const at = cpp.indexOf("hydrodynamics (stirrer speed");
+    expect(at).toBeGreaterThan(0);
+    expect(cpp.slice(at - 300, at + 300)).toContain("geometry");
   });
 });

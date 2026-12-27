@@ -79,8 +79,13 @@
       "type": "number",
       "exclusiveMinimum": 0,
       "title": "Film mass-transfer coefficient",
-      "description": "Constant concentration-polarisation film coefficient. The `massTransfer {}` block computes it from a correlation instead.",
+      "description": "Constant concentration-polarisation film coefficient. The `massTransfer {}` block computes it from a correlation instead; with `transport gelPolarisation` a fitted membrane record may carry it (`film {}`).",
       "unit": "m/s"
+    },
+    "filmTransfer": {
+      "type": "string",
+      "title": "Why the bench's film holds here",
+      "description": "With `transport gelPolarisation` and a fitted membrane record that carries a `film {}`: the assumption, in words, under which the film coefficient measured on the bench is used in this unit.  REQUIRED when the area or the temperature is not the bench's; printed and listed as an assumption.  Refused beside `k_film` or with a record that has no film."
     },
     "nNodes": {
       "type": "integer",
@@ -97,7 +102,7 @@
     "transportParameters": {
       "type": "object",
       "title": "Transport-law parameters",
-      "description": "Parameters a transport law reads for itself (the block batchDiafilter hands its law too).  `gelPolarisation` reads `gel { solute <gel-forming solute>; c_gel <kg/m3>; sieving { <solute> <S>; ... }; source \"...\"; }` -- S in [0, 1) for EVERY solute, and `source` says where c_g and S come from.  `DSPM-DE` reads `poreSolver { method finiteDifference; nodes <n>; grid uniform | graded | adaptive; grading <beta>; gridTolerance <cells>; gridPasses <n>; wallClosure porePermeate | solutionDiffusion; }`, `hindrance DechadilokDeen2006;`, `activity wallDavies | ideal | bulkOverPoreDavies;` and `bulkDielectric <eps>;` -- and nothing else (an unknown key or word refuses).  `constantRejection` reads `rejection { <solute> <R_int>; ... }` -- R in [0, 1] for EVERY solute present, keyed by the component name (one R per salt on a feed declared by salts; one R per ion on a feed declared ion by ion, where a CHARGED permeate, relative charge > 1e-6, is refused naming `transport SDEM;`) -- and `source \"...\";` saying where the R's come from.",
+      "description": "Parameters a transport law reads for itself (the block batchDiafilter hands its law too).  `gelPolarisation` reads `gel { solute <gel-forming solute>; c_gel <kg/m3>; sieving { <solute> <S>; ... }; source \"...\"; }` -- S in [0, 1) for EVERY solute, and `source` says where c_g and S come from; omit the block when the fitted membrane record carries its own `gel {}`.  `DSPM-DE` reads `poreSolver { method finiteDifference; nodes <n>; grid uniform | graded | adaptive; grading <beta>; gridTolerance <cells>; gridPasses <n>; wallClosure porePermeate | solutionDiffusion; }`, `hindrance DechadilokDeen2006;`, `activity wallDavies | ideal | bulkOverPoreDavies;` and `bulkDielectric <eps>;` -- and nothing else (an unknown key or word refuses).  `constantRejection` reads `rejection { <solute> <R_int>; ... }` -- R in [0, 1] for EVERY solute present, keyed by the component name (one R per salt on a feed declared by salts; one R per ion on a feed declared ion by ion, where a CHARGED permeate, relative charge > 1e-6, is refused naming `transport SDEM;`) -- and `source \"...\";` saying where the R's come from.",
       "properties": {
         "poreSolver": {
           "type": "object",

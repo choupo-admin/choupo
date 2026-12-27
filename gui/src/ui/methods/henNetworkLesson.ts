@@ -33,6 +33,9 @@ import {
   CASE_ONE, CASE_TWO, DT_MIN, celsius, coolers, cpCold, cpHot, crossingHeat, excessCooling, excessHeating, g3, g4,
   heaters, minimumUnits, networkCase, pairOf, region, streamCount, unitCount,
 } from "./henNetworkFacts.js";
+import {
+  BASE, CASE_THREE, HOURS, OPT, RULE, W, atBound, cost, heating, movedBy, sizesOf, smallestApproach, totalArea,
+} from "./henOptimumFacts.js";
 
 export const ONE = networkCase(CASE_ONE);
 export const TWO = networkCase(CASE_TWO);
@@ -42,7 +45,7 @@ export const HEN_OPENING = "{@heat-pinch|Pinch analysis} gives the least heating
   + "pinch temperature that separates two regions. A heat exchanger network is a set of exchangers that "
   + "reaches those targets. This chapter builds one for the four streams of a classic exercise and "
   + "checks that the utilities equal the targets. A second network moves one exchange across the pinch, "
-  + "and the extra utility equals the heat that crossed.";
+  + "and the extra utility equals the heat that crossed. The last part lets the cost choose the size of each exchanger.";
 
 export const HEN_STEPS: readonly LessonStep[] = [
   {
@@ -113,11 +116,56 @@ export const HEN_STEPS: readonly LessonStep[] = [
   },
   {
     n: 6,
+    title: "Sizes chosen by cost",
+    body: `The approach of ${g3(DT_MIN)} K was a rule, not a result. A small approach saves steam and needs a large exchanger. `
+      + `${CASE_THREE} keeps the first network, unit by unit, and lets Choupo choose the four areas, the split and the three `
+      + "utility duties. It looks for the least yearly cost, with the four outlet temperatures as conditions. The cost has two kinds of term: "
+      + `each kilowatt of steam or cooling water has a price, and each square meter of exchanger has a yearly charge of ${g3(1000 * W.area)} EUR. `
+      + `The chosen network uses ${g4(heating(sizesOf(BASE)))} kW of heating and ${g4(totalArea(sizesOf(BASE)))} m² where the rule gave ${g4(heating(RULE))} kW and ${g4(totalArea(RULE))} m². `
+      + `It costs ${g3(cost(RULE, W.area).total - BASE.objective)} thousand EUR less each year, ${g3(100 * (1 - BASE.objective / cost(RULE, W.area).total))} %. The smallest approach is now ${g3(smallestApproach(sizesOf(BASE)))} K, and it is a result.`,
+    formula: String.raw`\min\; c_1 Q_1 + c_2 Q_2 + c_w Q_w + c_A \sum_i A_i`,
+    where: [
+      { sym: "Q_1", means: "duty of the heater of C1", unit: "kW" },
+      { sym: "Q_2", means: "duty of the heater of C2", unit: "kW" },
+      { sym: "Q_w", means: "heat that the cooling water takes from H1", unit: "kW" },
+      { sym: "A_i", means: "area of each exchanger between two streams", unit: "m2" },
+      { sym: "c_1", means: `price of one kilowatt of medium-pressure steam during ${HOURS} hours, ${g3(W.heaterC1)}`, unit: "thousand EUR/kW" },
+      { sym: "c_2", means: `price of one kilowatt of low-pressure steam, ${g4(W.heaterC2)}`, unit: "thousand EUR/kW" },
+      { sym: "c_w", means: `price of one kilowatt of cooling water, ${g4(W.coolerH1)}`, unit: "thousand EUR/kW" },
+      { sym: "c_A", means: `yearly charge of one square meter, ${g3(W.area)}`, unit: "thousand EUR/m2" },
+    ],
+    note: "The network uses less steam than the target of pinch analysis. That is possible because the target belongs to an approach of "
+      + `${g3(DT_MIN)} K. A smaller approach has a lower target. The run ends with its {@kkt-conditions|optimality conditions} satisfied, which speaks for this point and the points near it. `
+      + "Two other starting points reach the same network.",
+  },
+  {
+    n: 7,
+    title: "The approach follows the prices",
+    body: "The same case is solved for four charges on area. Cheap area gives a network without cooling water: "
+      + "all the heat of the hot streams is recovered, and more area could save nothing. As area becomes dearer, the network "
+      + "becomes smaller, uses more steam, and its approach grows. "
+      + `From a charge of ${g3(1000 * OPT.prices.find((p) => atBound(p).length > 0)!.areaPrice)} EUR/m² the exchanger of H1 and C2 stops at the smallest area allowed, ${g3(OPT.areaMin)} m². `
+      + "The search says that this exchanger is not worth its area. It cannot take the unit out: which units exist was decided before.",
+    note: "The last column solves the same problem a second way: constant heat capacities, the {@log-mean-difference|log-mean temperature "
+      + "difference}, and a direct search in a script beside the page. It does not use Choupo.",
+  },
+  {
+    n: 8,
+    title: "What one degree is worth",
+    body: `C1 must leave at 125 °C. One degree more is ${g3(cpCold(ONE.exchangers[0]!))} kW more from its heater, so by hand it costs `
+      + `${g3(cpCold(ONE.exchangers[0]!) * W.heaterC1)} thousand EUR each year. The {@lagrange-multiplier|multiplier} of that condition says ${g4(BASE.price.c1Out)}. `
+      + `Only the exchangers cool H2. If H2 may leave one degree warmer, the exchangers give up part of its heat, and the yearly cost `
+      + `changes by ${g3(BASE.price.h2Out)} thousand EUR: the last degree of H2 was the dearest to recover.`,
+    note: `Solved again with that outlet one degree warmer and one degree colder, the cost changes by ${g3(movedBy("h2Out").up)} and ${g3(movedBy("h2Out").down)}. `
+      + `The mean, ${g3(movedBy("h2Out").mean)}, agrees with the multiplier.`,
+  },
+  {
+    n: 9,
     title: "What the cases state",
     body: "Pinch analysis gives targets and compares a network with them. It does not design, rank or cost a "
-      + "network. The design here was made by hand for the two regions, and the areas follow from its "
-      + "temperatures and U. Finding the best trade-off between area and utility is a separate problem, not "
-      + "treated here.",
+      + "network. The design here was made by hand for the two regions. The third case chooses sizes, not structure: "
+      + "the pairs of streams, the split and the order of the units stay as they were drawn. "
+      + "Choosing the structure and the sizes together is a harder problem, with a yes or no for each possible exchanger. Choupo does not solve it.",
   },
 ];
 
@@ -127,8 +175,14 @@ export const HEN_LIMITS: readonly LessonLimit[] = [
       + "design rules. The analysis only checks whether the utilities meet the targets. The cases use the "
       + "four streams of the pinch examples, with an imaginary fluid of constant heat capacity." },
   { id: "areas-follow", title: "Areas follow from the declared coefficient",
-    body: "Every exchanger has the same overall coefficient, chosen as an input. The areas are results and "
-      + "carry no cost. No area or cost target is computed." },
+    body: "Every exchanger has the same overall coefficient, chosen as an input. In the first two cases the areas are "
+      + "results and carry no cost. Pinch analysis computes no target for area or cost." },
+  { id: "cost-is-declared", title: "The cost is a teaching cost",
+    body: `The charge on area is proportional to the area and is an assumption, not a quotation. A real exchanger costs more for each square meter when it is small, `
+      + `so a network with few units would do better than here. The heaters and the cooler pay no area. The prices of steam and water are the assumed ones of Choupo's utility records, for ${HOURS} hours a year.` },
+  { id: "local-optimum", title: "The best near where it stands",
+    body: "The certificate says that no small change of the sizes lowers the cost. Three starting points and a search by another "
+      + "method give the same network, which is good evidence and not a proof that it is the best." },
   { id: "pinch-labels", title: "The pinch temperature appears more than once in the analysis of a network",
     body: "When the analysis is run on a network with exchangers, it splits the streams into more segments and "
       + "reports the same {@heat-pinch|pinch temperature} several times. The targets and utilities are those "
@@ -171,5 +225,8 @@ export const HEN_QUIZ: readonly QuizQuestion[] = (() => {
       ...q4, feedback: "Four exchangers and four utility units: the cooler of the second hot stream is the extra one.", steps: [5], origins: ["page"] },
     { id: "q-hen-cp", q: "Above the pinch, the exchanger of H1 and C1 satisfies the CP rule.  What does that mean for its numbers?",
       ...q5, feedback: "Above the pinch the hot CP is at most the cold CP, so that moving away from the pinch the approach does not shrink.", steps: [2], origins: ["page"] },
+    { id: "q-hen-price", q: "The yearly charge on exchanger area doubles.  What does the cheapest network do?",
+      options: ["It uses more area and less steam", "It uses less area and more steam", "It keeps its areas and costs more", "It uses less area and less steam"], correct: 1,
+      feedback: "Dear area makes small exchangers, which recover less heat; the heaters supply the difference.", steps: [6, 7], origins: ["engine"] },
   ] as QuizQuestion[];
 })();

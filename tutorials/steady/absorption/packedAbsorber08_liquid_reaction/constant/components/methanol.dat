@@ -1,0 +1,14 @@
+/*---------------------------------------------------------------------------*\
+  methanol -- a case-local OVERLAY of the catalogue record (which is frozen): it
+  declares the component a Henry SOLUTE of this water package (role solute),
+  so the packed bed transfers it across the films on its catalogue Henry pair
+  methanol-water (data/standards/parameters/Henry).  And the Fuller diffusion volume the gas binary
+  diffusivity needs, summed from the Fuller et al. (1969) atomic increments
+  C 15.9, H 2.31, O 6.11 (Poling, Prausnitz and O'Connell, The Properties of
+  Gases and Liquids, 5th ed. (2001), Table 11-1, p. 11.11): 1C+4H+1O = 31.25.  The increments
+  were read on the page image (PDF page 645), 2026-12-15.
+\*---------------------------------------------------------------------------*/
+overlayOf        methanol;
+variationReason  "role solute: dilute in water, transferred on the catalogue Henry pair methanol-water (the catalogue record is a pure liquid with no role) and the Fuller diffusion volume summed from the atomic increments";
+role             solute;
+diffusionVolume  31.25;

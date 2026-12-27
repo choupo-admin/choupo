@@ -320,7 +320,7 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "steam-systems-higher-and-hotter-and-ultra-pure-water": "steam-generation-critical-pressure-and-feedwater",
     "subcritical-and-supercritical-steam": "example-10-subcritical-or-supercritical-boiler-and-the-carnot-bound-of-its-steam",
     "the-fraction-of-each-kj-that-could-become-work": "example-2-work-obtainable-from-100-kj-of-heat-at-three-temperatures",
-    "the-ladder-ranked-by-distance-from-ambient": "example-5-work-equivalent-of-heat-at-chosen-header-pressures-and-at-two-higher-l",
+    "the-ladder-ranked-by-distance-from-ambient": "example-5-work-equivalent-of-heat-from-three-steam-headers-a-hot-oil-and-a-furna",
     "the-question": "utility-levels-and-the-choice-by-temperature",
     "the-utility-ladder": "utility-levels-and-the-choice-by-temperature",
     "try-it-with-the-engine": "utility-levels-and-the-choice-by-temperature",
@@ -328,7 +328,8 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "which-fluid-can-serve-which-cold": "refrigerants-and-their-temperature-ranges",
     "why-it-goes-wrong": "steam-generation-critical-pressure-and-feedwater",
     // 2026-12-23 (C1028): examples in reading order, or reworded.
-    "example-4-work-equivalent-of-heat-at-chosen-header-pressures-and-at-two-higher-l": "example-5-work-equivalent-of-heat-at-chosen-header-pressures-and-at-two-higher-l",
+    "example-4-work-equivalent-of-heat-at-chosen-header-pressures-and-at-two-higher-l": "example-5-work-equivalent-of-heat-from-three-steam-headers-a-hot-oil-and-a-furna",
+    "example-5-work-equivalent-of-heat-at-chosen-header-pressures-and-at-two-higher-l": "example-5-work-equivalent-of-heat-from-three-steam-headers-a-hot-oil-and-a-furna",
     "example-5-work-per-kw-of-cold-carnot-and-real-coefficient-of-performance": "example-6-work-per-kw-of-cold-carnot-and-real-coefficient-of-performance",
     "example-6-working-range-of-seven-refrigerants": "example-7-working-range-of-seven-refrigerants",
     "example-7-heat-pump-raising-heat-from-a-source-at-20-c-to-80-c": "example-8-heat-pump-raising-heat-from-a-source-at-20-c-to-80-c",

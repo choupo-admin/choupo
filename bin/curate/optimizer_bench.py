@@ -793,7 +793,7 @@ SCRATCH = ROOT / "build" / "optbench" / "steady" / "optimisation"   # inside the
 FLOW = {
     "optim01_column_reflux": dict(
         vars=[("system/flowsheetDict", r"(refluxRatio\s+)[^;]+;", "%.12g;", 3.0, 5.0, 4.0),
-              ("system/flowsheetDict", r"(feedStage\s+)[^;]+;", "%.12g;", 6.0, 12.0, 8.0)],
+              ("system/flowsheetDict", r"(feedStage\s+)[^;]+;", "%.0f;", 6.0, 12.0, 8.0)],
         obj=("kpi", "column01.V_strip"), sense=+1, cons=[]),
     "optim02_process_cost": dict(
         vars=[("system/flowsheetDict", r"(operation\s*\{\s*V_R\s+)[^;]+;", "%.12g;", 0.002, 0.010, 0.005),

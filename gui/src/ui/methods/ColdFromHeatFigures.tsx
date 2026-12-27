@@ -45,7 +45,7 @@ import { KnobSlider } from "./knobPanel.js";
 import { OriginMark } from "./origin.js";
 import {
   ABSORPTION_QUOTE, BOILER, KELVIN, VALVE, boundFactors, boundTemperatures, compressionPerKg, compressorCop,
-  jetHeatRatio, pumpPerKg, reversibleHeatRatio, sig, specificVolumes, state, type BoundTemperatures,
+  jetHeatRatio, pumpPerKg, reversibleHeatRatio, sig, specificVolumes, state, unitJetHeatRatio, type BoundTemperatures,
 } from "./coldFromHeatFacts.js";
 
 const INK = "var(--mantine-color-text)", DIM = "var(--mantine-color-dimmed)", PAPER = "var(--mantine-color-body)";
@@ -510,7 +510,7 @@ export function RejectedHeatFigure({ r }: { r: RunResult | null | undefined }): 
       caption={"What one unit of cold costs, and what the cooling water receives for it.  Each bar starts with the same unit of cold; the second part is what the machine is "
       + "paid; by the first law the whole bar is the heat that goes to the cooling water.  The part paid in work and the parts paid in heat are not of equal worth, but the lengths of the "
       + `bars compare directly, and they size the cooling tower.  The absorption bar is a typical machine of the literature (${ABSORPTION_QUOTE.reference}, ${ABSORPTION_QUOTE.table}), at the conditions of `
-      + "that source; the steam jet rests on the ejector model; the work of the small pumps is left out."}>
+      + `that source; the steam jet rests on the hand model of the ejector, and with the engine's ejector unit its bar would end at ${g3(1 + 1 / (unitJetHeatRatio(r) ?? NaN))}, still the longest; the work of the small pumps is left out.`}>
       <svg viewBox={`0 0 360 ${foot + 40}`} style={wide(640)} role="img" aria-label="Bars of the heat rejected per unit of cold by the compressor machine, the absorption machine, the steam jet machine and the reversible limit">
         {ticks.map((v) => <g key={v}><line x1={X(v)} x2={X(v)} y1={foot} y2={foot + 4} stroke={INK} /><T x={X(v)} y={foot + 17}>{v}</T></g>)}
         <line x1={x0} x2={x0 + len} y1={foot} y2={foot} stroke={INK} />

@@ -149,36 +149,13 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
     title: "Wilson record of the case",
     body: "{@wilson-equation|Wilson's equation} takes two energy constants per pair, A_ij and A_ji (J/mol), "
       + "and the liquid molar volumes of the pure components "
-      + "(src/thermo/activityCoefficient/Wilson.cpp).  The constants this chapter's case reads "
+      + "(src/thermo/activityCoefficient/Wilson.cpp).  From them it forms one coefficient Λ_ij for "
+      + "each ordered pair, and the activity coefficients are written on those coefficients.  "
+      + "The constants this chapter's case reads "
       + "are the case's own record "
       + "(constant/parameters/Wilson/ethanol-water.dat), whose provenance "
       + "is declared as assumed: the case names no source for them, and "
       + "the run reports the record as read from the case.",
-    formula: String.raw`\Lambda_{ij} = \frac{V_j}{V_i}\exp\!\left(-\frac{A_{ij}}{R\,T}\right),
-      \qquad \ln\gamma_i = 1 - \ln\sum_j x_j\,\Lambda_{ij}
-      - \sum_k \frac{x_k\,\Lambda_{ki}}{\sum_j x_j\,\Lambda_{kj}}`,
-    where: [
-      { sym: "\\Lambda_{ij}", means: "the Wilson parameter of the ordered "
-        + "pair (i, j); Λ_ii = 1" },
-      { sym: "\\Lambda_{ki}", means: "the Wilson parameter of the ordered "
-        + "pair (k, i)" },
-      { sym: "\\Lambda_{kj}", means: "the Wilson parameter of the ordered "
-        + "pair (k, j)" },
-      { sym: "V_j", means: "the liquid molar volume of pure component j at "
-        + "25 °C", unit: "m3/mol" },
-      { sym: "V_i", means: "the liquid molar volume of pure component i at "
-        + "25 °C", unit: "m3/mol" },
-      { sym: "A_{ij}", means: "the energy constant of the ordered pair, "
-        + "λ_ij − λ_ii", unit: "J/mol" },
-      { sym: "R", means: "the gas constant", unit: "J/(mol K)" },
-      { sym: "T", means: "the temperature", unit: "K" },
-      { sym: "\\gamma_i", means: "the activity coefficient of component i" },
-      { sym: "x_j", means: "the liquid mole fraction of component j" },
-      { sym: "x_k", means: "the liquid mole fraction of component k" },
-      { sym: "i", means: "the component whose coefficient is evaluated" },
-      { sym: "j", means: "a summation index over the components" },
-      { sym: "k", means: "a summation index over the components" },
-    ],
   },
   {
     n: 5,
@@ -187,7 +164,8 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
       + "τ_ji and one non-randomness constant α "
       + "(src/thermo/activityCoefficient/NRTL.cpp).  The engine writes "
       + "τ_ij = a_ij + b_ij/T, with a_ij a pure number and b_ij in kelvin, "
-      + "and takes α symmetric.  The catalogue record read here "
+      + "and takes α symmetric; the activity coefficients follow from those τ and α.  "
+      + "The catalogue record read here "
       + "(data/standards/parameters/NRTL/ethanol-water.dat) was regressed "
       + "on 256 measured bubble "
       + "temperatures of 16 laboratories between 13 and 101 kPa together "
@@ -198,38 +176,6 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
       + "regression.  The constants of a fitted pair record an experiment: "
       + "they hold over the pressures, temperatures and compositions of "
       + "the data they were regressed on.",
-    formula: String.raw`\tau_{ij} = a_{ij} + \frac{b_{ij}}{T}, \qquad
-      G_{ij} = \exp\!\left(-\alpha_{ij}\,\tau_{ij}\right), \qquad
-      \ln\gamma_i = \frac{\sum_j \tau_{ji}\,G_{ji}\,x_j}{\sum_k G_{ki}\,x_k}
-      + \sum_j \frac{x_j\,G_{ij}}{\sum_k G_{kj}\,x_k}
-      \left(\tau_{ij} - \frac{\sum_k \tau_{kj}\,G_{kj}\,x_k}{\sum_l G_{lj}\,x_l}\right)`,
-    where: [
-      { sym: "\\tau_{ij}", means: "the dimensionless interaction parameter "
-        + "of the ordered pair (i, j); τ_ii = 0" },
-      { sym: "\\tau_{ji}", means: "the interaction parameter of the ordered "
-        + "pair (j, i)" },
-      { sym: "\\tau_{kj}", means: "the interaction parameter of the ordered "
-        + "pair (k, j)" },
-      { sym: "a_{ij}", means: "the temperature-independent part of τ_ij" },
-      { sym: "b_{ij}", means: "the coefficient of 1/T in τ_ij", unit: "K" },
-      { sym: "T", means: "the temperature", unit: "K" },
-      { sym: "G_{ij}", means: "the local-composition weight of the ordered "
-        + "pair; G_ii = 1" },
-      { sym: "G_{ji}", means: "the weight of the ordered pair (j, i)" },
-      { sym: "G_{ki}", means: "the weight of the ordered pair (k, i)" },
-      { sym: "G_{kj}", means: "the weight of the ordered pair (k, j)" },
-      { sym: "G_{lj}", means: "the weight of the ordered pair (l, j)" },
-      { sym: "\\alpha_{ij}", means: "the non-randomness constant, "
-        + "α_ij = α_ji" },
-      { sym: "\\gamma_i", means: "the activity coefficient of component i" },
-      { sym: "x_j", means: "the liquid mole fraction of component j" },
-      { sym: "x_k", means: "the liquid mole fraction of component k" },
-      { sym: "x_l", means: "the liquid mole fraction of component l" },
-      { sym: "i", means: "the component whose coefficient is evaluated" },
-      { sym: "j", means: "a summation index over the components" },
-      { sym: "k", means: "a summation index over the components" },
-      { sym: "l", means: "a summation index over the components" },
-    ],
   },
   {
     n: 6,
@@ -249,14 +195,6 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
       + "the chemistry the group tables were regressed on.  A component "
       + "for which no group decomposition is declared is evaluated with "
       + "γ = 1, and the run announces it.",
-    formula: String.raw`\ln\gamma_i = \ln\gamma_i^{\mathrm{C}} + \ln\gamma_i^{\mathrm{R}}`,
-    where: [
-      { sym: "\\gamma_i", means: "the activity coefficient of component i" },
-      { sym: "\\gamma_i^{\\mathrm{C}}", means: "its combinatorial part, "
-        + "from the sizes and surfaces of the molecules" },
-      { sym: "\\gamma_i^{\\mathrm{R}}", means: "its residual part, from the "
-        + "group interactions" },
-    ],
   },
   {
     n: 7,

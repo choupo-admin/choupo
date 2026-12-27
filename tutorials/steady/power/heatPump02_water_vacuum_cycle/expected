@@ -129,3 +129,10 @@ utility liquidPump             power.electricity.duty_kW 0.00914017574902 1e-4
 utility liquidPump             power.electricity.T -1               1e-4
 utility liquidPump             power.electricity.kg_s 0                1e-4
 utility liquidPump             power.electricity.eur_h 0.000914748788962 1e-4
+kpi     compressor             Q_in             147.016864658    1e-4
+kpi     compressor             Q_out            33.0935509565    1e-4
+kpi     compressor             massFlow         1                1e-4
+kpi     compressor             rho_in           0.00680194073195 1e-4
+kpi     compressor             rho_out          0.0302173677679  1e-4
+kpi     compressor             volumeRatio      0.225100372216   1e-4
+kpi     compressor             vf_out_isen      1                1e-4

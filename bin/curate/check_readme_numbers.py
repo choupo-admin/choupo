@@ -21,7 +21,8 @@ own `expected` file it comes from (the three leading columns of the row):
     V/F = **0.7685**<!--golden: kpi flash02 V_over_F-->
     conversion 50.75 %<!--golden: kpi cstr01 X *100-->
 
-The comment is invisible in rendered Markdown.  `@steady/flash/flash01_x` first in the marker reads another case's
+In a case of two modes the row may be in `expected.props` or
+`expected.process` beside it.  The comment is invisible in rendered Markdown.  `@steady/flash/flash01_x` first in the marker reads another case's
 `expected` (a number quoted from a sister case).  Several rows are summed with `&` and subtracted with `&-`
 (`kpi a x & kpi b x`, `kpi a x &- kpi b x`).  Optional trailing
 words say how the README's unit differs from the golden's SI value: `*F` multiplies the row
@@ -67,6 +68,18 @@ def rows(expected: Path):
     return out
 
 
+def case_rows(case: Path):
+    """The golden rows of a case: `expected` and, for a case of two modes, the
+    `expected.<mode>` beside it (the default mode's row wins a shared name).
+    None when it has no golden."""
+    files = [f for f in (case / "expected", case / "expected.props", case / "expected.process") if f.exists()]
+    out = {}
+    for f in files:
+        for k, v in rows(f).items():
+            out.setdefault(k, v)
+    return out if files else None
+
+
 def verify_marker(m, table, rel, what):
     """The error text of one marker (a MARK match) held to the case's `expected`
     rows `table` (None: no file), or None when the number agrees.  Shared with
@@ -75,9 +88,9 @@ def verify_marker(m, table, rel, what):
     spec = m.group("spec").split()
     other = None
     if spec and spec[0].startswith("@"):
-        other = ROOT / "tutorials" / spec[0][1:] / "expected"
+        other = ROOT / "tutorials" / spec[0][1:]
         spec = spec[1:]
-    tbl = table if other is None else (rows(other) if other.exists() else None)
+    tbl = table if other is None else case_rows(other)
     keys, cur, scale, off, signs = [], [], 1.0, 0.0, [1.0]
     for t in spec:
         if t in ("&", "&-"):
@@ -120,9 +133,8 @@ def main() -> int:
         if "<!--golden:" not in text and "<!-- golden:" not in text:
             continue
         case = readme.parent
-        exp = case / "expected"
         rel = readme.relative_to(ROOT)
-        table = rows(exp) if exp.exists() else None
+        table = case_rows(case)
         found = list(MARK.finditer(text))
         seen = {m.end() for m in found}
         for h in re.finditer(r"<!--\s*golden:[^>]*-->", text):

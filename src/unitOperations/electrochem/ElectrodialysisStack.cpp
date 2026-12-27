@@ -184,7 +184,7 @@ int ElectrodialysisStack::solve(const DictPtr& dict,
     }
 
     const int N = hasStack ? stk->cellPairs()
-                           : static_cast<int>(op->lookupScalar("N_cellpairs"));
+                           : op->lookupCount("N_cellpairs");
     if (N <= 0)
         throw std::runtime_error("electrodialysisStack: N_cellpairs must be > 0");
 

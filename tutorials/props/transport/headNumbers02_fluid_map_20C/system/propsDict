@@ -1,16 +1,15 @@
 /*---------------------------------------------------------------------------*\
   headNumbers02_fluid_map_20C --- the map of fluids: density against
-  viscosity at 20 C and 1 atm, eight liquids and three gases (a fourth gas,
-  hydrogen, with its viscosity only).
+  viscosity at 20 C and 1 atm, eight liquids and four gases, with the molar
+  mass and the density of air.
 
   Liquid density is the property kernel's (rho_liquid_kernel; water and the
   catalogue fluids with a reference equation read it from there), liquid
   viscosity the records' preferred laws.  Gas DENSITY is the reference
-  equation's (Span 2000 N2, Span-Wagner 1996 CO2, Setzmann-Wagner 1991 CH4):
-  the property route prints no molar mass yet, so hydrogen has no density
-  row here and the map omits it from the density axis; its viscosity stays,
-  because it is the lightest gas the page quotes.  The range of the viscous
-  end is spanned by 1,3-butanediol (0.13 Pa s), inside its law's window.
+  equation's (Span 2000 N2, Span-Wagner 1996 CO2, Setzmann-Wagner 1991 CH4).
+  Hydrogen and air have no reference equation here: their density is the
+  ideal gas's, `rho_vapour` = MW P / (R T), beside the molar mass `MW`.  The
+  viscous end is 1,3-butanediol (0.13 Pa s), inside its law's window.
   Glycerol is not here: its record has no viscosity law, and the engine
   refuses it by name.
 \*---------------------------------------------------------------------------*/
@@ -86,7 +85,16 @@ operations
         name        G_H2;
         type        propertyPoint;
         state       { T 293.15 K;  P 101325 Pa;  composition { H2 1.0; } }
-        properties  ( v_molar viscosity thermal_conductivity );
+        properties  ( v_molar viscosity thermal_conductivity MW rho_vapour );
+    }
+    {
+        //  Dry air, US Standard Atmosphere 1976, as in the catalogue's
+        //  mixtures/air.dat: its molar mass is the mole-fraction mean.  O2 and
+        //  Ar have no Lennard-Jones pair here, so no viscosity is asked.
+        name        G_air;
+        type        propertyPoint;
+        state       { T 293.15 K;  P 101325 Pa;  composition { N2 0.7808; O2 0.2095; Ar 0.0093; } }
+        properties  ( v_molar MW rho_vapour );
     }
     {
         name     R_N2;
@@ -157,7 +165,7 @@ views
         name    gasDensity;
         type    table;
         title   "Gases differ by their molar mass in density: three gases at 20 C and 1 atm";
-        note    "Reference equations (Span 2000, Span-Wagner 1996, Setzmann-Wagner 1991). Hydrogen has no row: the property route prints no molar mass yet.";
+        note    "Reference equations (Span 2000, Span-Wagner 1996, Setzmann-Wagner 1991). Hydrogen and air are in the table of molar masses: ideal gas.";
         columns
         (
             { name rho; label "density"; unit "kg/m3"; }
@@ -168,6 +176,22 @@ views
             { name N2; label "N2"; op R_N2; cells { rho rho; cp cp; } }
             { name CO2; label "CO2"; op R_CO2; cells { rho rho; cp cp; } }
             { name CH4; label "CH4"; op R_CH4; cells { rho rho; cp cp; } }
+        );
+    }
+    {
+        name    molarMass;
+        type    table;
+        title   "Molar mass sets the density of a gas: hydrogen and air at 20 C and 1 atm";
+        note    "Ideal gas: density = molar mass x pressure / (R T). Air is N2, O2 and Ar in the proportions of the US Standard Atmosphere 1976.";
+        columns
+        (
+            { name MW;  label "molar mass"; unit "kg/kmol"; }
+            { name rho; label "density"; unit "kg/m3"; }
+        );
+        rows
+        (
+            { name H2;  label "H2";  op G_H2;  cells { MW MW; rho rho_vapour; } }
+            { name air; label "air"; op G_air; cells { MW MW; rho rho_vapour; } }
         );
     }
 );

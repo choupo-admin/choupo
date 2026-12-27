@@ -22,9 +22,9 @@
   NO PROPERTY IS EVALUATED HERE.  A row is a number the engine printed (a golden
   row), a count of the catalogue, a ratio of instruction counts, or the page's
   declared arithmetic on those (a ratio, a difference, a percentage of two engine
-  numbers).  Each row says which (by: engine | catalogue | page).  A density is
-  never converted to another basis: the engine's molar volumes stand beside the
-  reference density (kg/m3) with no percentage until the engine prints a molar mass.
+  numbers).  Each row says which (by: engine | catalogue | page).  The engine's
+  molar volumes stand beside the reference density (kg/m3); the percentages, through
+  the molar mass the run prints (key `MW`), are in logicAndMeasurementFacts.ts.
 \*---------------------------------------------------------------------------*/
 
 import TABLE from "./choosingAModelTable.json";

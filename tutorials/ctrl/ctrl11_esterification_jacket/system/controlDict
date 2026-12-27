@@ -29,14 +29,17 @@
   it falls by four, which says which of those dominates:
 
       deltaT [s]     energy_closure_rel
-        1.0            5.70e-07
-        0.5            1.42e-07        <- shipped
-        0.25           3.56e-08
-        0.125          8.90e-09
+        1.0            2.98e-06
+        0.5            7.45e-07        <- shipped
+        0.25           1.86e-07
+        0.125          4.65e-08
 
   Second order, cleanly.  RK4 is fourth; the TRAPEZOID that accumulates the
   boundary fluxes is second, so what this number measures is the quadrature
-  on the ledger, not the error in the trajectory.  Worth knowing before
+  on the ledger, not the error in the trajectory.  The mass closure falls by
+  four as well (5.67e-07 as shipped): the full tank warms from 340 to 365 K and
+  spills what its liquid expands, so the outflow is not constant and the
+  trapezoid is not exact on it.  Worth knowing before
   reading any first-law residual as a physical statement -- here and in the
   batch campaign ledgers, which teach the same lesson in the other time
   regime.

@@ -18,7 +18,8 @@
 
   Every number drawn here is read through optimizersKktFacts.ts: native SQP
   runs of copies of optim04 (origin: engine), and sums, quotients and
-  means of them (origin: page).  Step 23's last box is a NAMED SLOT: the
+  means of them (origin: page).  The price of an equality is read on the
+  pooling problem (globalOptimisationFacts.ts), because optim04 has none.  Step 23's last box is a NAMED SLOT: the
   gradients and the bound multipliers wait for the engine.  A run that stopped
   is drawn as stopped, with no objective.
 \*---------------------------------------------------------------------------*/
@@ -31,6 +32,7 @@ import {
   CALCITE, KKT_CASE, KKT_GENERATOR, KKT_TABLE as T, backwardStep, certificateRows, complementarityRows, convergedOf, convergedRuns, f4, f5, f6,
   insidePiece, plateauAt, plainRuns, priceOver, runOf, sci, secondPlateauStep, stoppedRuns, variablesOnBounds, multiplierOf,
 } from "./optimizersKktFacts.js";
+import { FLOW_CASE, FLOW_HAND, ORDERS, g4, g6 } from "./globalOptimisationFacts.js";
 import { KKT_PROBLEM } from "./optimizersKktLesson.js";
 
 const BORDER = "1px solid var(--mantine-color-default-border)";
@@ -69,7 +71,7 @@ export function KktCertificateCard(): JSX.Element {
   const run = convergedOf("shipped");
   return (
     <Frame id="certificate" title={`The five lines of the certificate, shipped run of ${T.case}`}>
-      <OriginMark of="engine" run={recorded} note={FROM + "; the lines are those of src/outerDriver/OptimizationDriver.cpp:2075-2091"} />
+      <OriginMark of="engine" run={recorded} note={FROM + "; the lines are those of src/outerDriver/OptimizationDriver.cpp:2129-2145"} />
       <Box data-pan-x="" style={{ overflowX: "auto" }}>
         <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3} data-kkt-certificate="">
           <Table.Thead><Table.Tr><Table.Th>condition</Table.Th><Table.Th>printed quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>tolerance</Table.Th><Table.Th>within</Table.Th></Table.Tr></Table.Thead>
@@ -156,6 +158,37 @@ export function KktPriceCard(): JSX.Element {
           })}</Table.Tbody>
         </Table>
       </Box>
+    </Frame>
+  );
+}
+
+// ---- step 24, second exhibit: the price of an equality ------------------------------------------------------------------
+
+export function KktEqualityCard(): JSX.Element {
+  return (
+    <Frame id="equality" title="An order that must be delivered: the price of an equality">
+      <OriginMark of={["engine", "page"]} run={{ mode: "recorded", case: `steady/optimisation/${FLOW_CASE}`, commit: "stored results" }} note="each order solved three times; the difference is worked out on this page" />
+      <Text size="sm">
+        A blending problem earns money from two products, X and Y.  A customer now asks for an exact amount of one of them.  In the problem that is an equality.  Its multiplier says what one more
+        kmol/h of the order does to the profit, and it can have either sign.
+      </Text>
+      <Box data-pan-x="" style={{ overflowX: "auto" }}>
+        <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3} data-kkt-equality="">
+          <Table.Thead><Table.Tr><Table.Th>order</Table.Th><Table.Th>profit, money/h</Table.Th><Table.Th>with 1 kmol/h less</Table.Th><Table.Th>with 1 kmol/h more</Table.Th><Table.Th>half the difference</Table.Th><Table.Th>price printed, per kmol</Table.Th><Table.Th>by hand</Table.Th></Table.Tr></Table.Thead>
+          <Table.Tbody>{ORDERS.map((o) => (
+            <Table.Tr key={o.product} data-row={o.product}><Cell>{o.product}, exactly {o.order} kmol/h</Cell><Cell>{g6(o.profit)}</Cell><Cell>{g6(o.below)}</Cell><Cell>{g6(o.above)}</Cell>
+              <Cell>{g4(o.resolved)}</Cell><Cell>{g4(o.pricePerKmol)}</Cell><Cell>{g4(o.product === "Y" ? FLOW_HAND.Y.margin : FLOW_HAND.marginXfromC)}</Cell></Table.Tr>
+          ))}</Table.Tbody>
+        </Table>
+      </Box>
+      <Text size="sm">
+        More of Y earns: the price is positive.  More of X costs: the pool is already used for Y, so X is made of the feed C alone, bought at {-FLOW_HAND.prices.C} and sold at {FLOW_HAND.prices.X}.  The price is negative, and it
+        tells the least that the customer should pay on top.
+      </Text>
+      <Text size="sm">
+        Choupo prints this price on a line of its own, as the change of the objective per unit of the order, so no sign has to be remembered.  The run prints it per kmol/s; the table divides by 3600.
+        In a minimization the multiplier itself has the opposite sign of the price.
+      </Text>
     </Frame>
   );
 }

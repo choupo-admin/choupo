@@ -27,6 +27,7 @@ License
 \*---------------------------------------------------------------------------*/
 
 #include "PropertyEvaluator.H"
+#include "propertyOps/PhasePlacement.H"
 #include "thermo/PropertyDomainError.H"
 #include "thermo/ThermoPackage.H"
 #include "thermo/activityCoefficient/ActivityModel.H"
@@ -121,12 +122,34 @@ bool inGap(const Hetero& h, scalar x1)
     return h.exists && x1 > h.xa + 1.0e-6 && x1 < h.xb - 1.0e-6;
 }
 
-} // namespace
+//  WHOSE KEY IS IT.  A transport key that is read at the state's own
+//  composition belongs to one phase.  Not in the list: the keys that name
+//  their own system and never read the composition (`D_gas`, the pair of the
+//  first two components; `D_L_inf_<solute>_in_<solvent>`; every
+//  `<key>_<component>` of a pure component).
+enum class Owner { none, vapour, liquid };
 
-scalar evaluateProperty(const std::string& propKey,
-                        const ThermoPackage& thermo,
-                        scalar T, scalar P_Pa,
-                        const sVector& xLiquid)
+Owner ownerOf(const std::string& k)
+{
+    auto starts = [&](const char* p) { return k.rfind(p, 0) == 0; };
+    if (const auto p = transportKeys::phaseOf(k); p != transportKeys::Phase::none)
+        return p == transportKeys::Phase::liquid ? Owner::liquid : Owner::vapour;
+    if (k == "viscosity" || k == "viscosity_gas" || k == "mu"
+        || k == "thermal_conductivity" || k == "thermalConductivity"
+        || k == "k_gas" || k == "k" || starts("D_G_effective_"))
+        return Owner::vapour;
+    if (k == "viscosity_liquid" || k == "mu_L"
+        || k == "thermal_conductivity_liquid" || k == "k_liquid" || k == "k_L"
+        || k == "rho_liquid_kernel" || k == "diffusivity_liquid_effective"
+        || starts("D_L_effective") || starts("D_L_MS_") || starts("D_L_Fick_"))
+        return Owner::liquid;
+    return Owner::none;
+}
+
+scalar valueOf(const std::string& propKey,
+               const ThermoPackage& thermo,
+               scalar T, scalar P_Pa,
+               const sVector& xLiquid)
 {
     // Per-component properties of the form <prefix>_<componentName>.
     auto matchPerComp = [&](const std::string& prefix,
@@ -201,6 +224,20 @@ scalar evaluateProperty(const std::string& propKey,
                 + std::to_string(c.Tc()) + " K) -- there is no latent heat"
                 " above the critical point");
         return c.Hvap_latent(T);
+    }
+
+    // MW_<comp> and MW: the molar mass of one component, and the mole-fraction
+    // mean of the state's composition [kg/kmol, the records' unit].  It is what
+    // turns a molar number of this bench into one per kilogram (C656, C665).
+    // It belongs to no phase and reads neither T nor P.
+    if (matchPerComp("MW", i))
+        return thermo.comp(i).MW();
+    if (propKey == "MW")
+    {
+        scalar M = 0.0;
+        for (std::size_t j = 0; j < thermo.n(); ++j)
+            if (xLiquid[j] > 0.0) M += xLiquid[j] * thermo.comp(j).MW();
+        return M;
     }
 
     if (matchPerComp("s_ig", i))
@@ -314,10 +351,12 @@ scalar evaluateProperty(const std::string& propKey,
     if (propKey == "diffusivity" || propKey == "D_gas" || propKey == "D")
         return thermo.diffusivityGas(T, P_Pa, 0, 1);        // m²/s (comps 0,1)
     if (propKey == "viscosity_liquid" || propKey == "mu_L")
-        return thermo.viscosityLiquid(T, xLiquid);          // Pa·s (sat. liquid)
+        return liquidProperty::evaluate(thermo, liquidProperty::Property::viscosity,
+                                        T, P_Pa, xLiquid).value;          // Pa·s (sat. liquid)
     if (propKey == "thermal_conductivity_liquid" || propKey == "k_liquid"
         || propKey == "k_L")
-        return thermo.thermalConductivityLiquid(T, xLiquid); // W/(m·K)
+        return liquidProperty::evaluate(thermo, liquidProperty::Property::thermalConductivity,
+                                        T, P_Pa, xLiquid).value;          // W/(m·K)
     if (propKey == "diffusivity_liquid" || propKey == "D_liquid"
         || propKey == "D_L")
         return thermo.diffusivityLiquid(T, 0, 1);           // m²/s (solute 0, solvent 1)
@@ -513,8 +552,78 @@ scalar evaluateProperty(const std::string& propKey,
       + "'.  See PropertyEvaluator.H for the catalogue.");
 }
 
+} // namespace
+
+//  The value, then whether the state may be asked for it (C742): a package
+//  with no model for the key says so in its own words first.
+scalar evaluateProperty(const std::string& propKey,
+                        const ThermoPackage& thermo,
+                        scalar T, scalar P_Pa,
+                        const sVector& xLiquid,
+                        const Asked& asked)
+{
+    const Owner who = ownerOf(propKey);
+    const auto phaseHolds = [&]
+    {
+        if (who == Owner::vapour)
+            requireVapour(propKey, thermo, T, P_Pa, xLiquid);
+        else if (who == Owner::liquid && asked.liquidAt == LiquidAt::state)
+            requireLiquid(propKey, thermo, T, P_Pa, xLiquid);
+    };
+    //  The saturated liquid of one component stands at its own saturation
+    //  pressure when the state's is below it (the density reads it).
+    scalar P = P_Pa;
+    if (who == Owner::liquid && asked.liquidAt == LiquidAt::saturation)
+        P = std::max(P_Pa, placeState(thermo, T, P_Pa, xLiquid).saturationP);
+
+    //  A group prints what entered it, so its phase is settled before.
+    if (transportKeys::phaseOf(propKey) != transportKeys::Phase::none)
+    {
+        phaseHolds();
+        return transportKeys::value(propKey, thermo, T, P, xLiquid, asked.scales);
+    }
+    const scalar v = valueOf(propKey, thermo, T, P, xLiquid);
+    phaseHolds();
+    return v;
+}
+
+Asked readAsked(const DictPtr& op)
+{
+    Asked a;
+    const auto state = op->subDict("state");
+    if (state->found("liquidAt"))
+    {
+        const std::string w = state->lookupWord("liquidAt");
+        if (w != "saturation")
+            throw std::runtime_error("state: `liquidAt " + w + ";` is not a word this block"
+                " knows.  Write `liquidAt saturation;` to read the liquid keys on the"
+                " saturated liquid at T whatever the pressure, or leave it out: the"
+                " liquid keys are then refused where (T, P) is a vapour.");
+        a.liquidAt = LiquidAt::saturation;
+    }
+    if (op->found("scales"))
+    {
+        const auto s = op->subDict("scales");
+        a.scales.declared = true;
+        a.scales.velocity = s->lookupScalar("velocity", Dims::velocity);
+        a.scales.length   = s->lookupScalar("length", Dims::length);
+        if (!(a.scales.velocity > 0.0) || !(a.scales.length > 0.0))
+            throw std::runtime_error("scales: the velocity and the length must be above zero.");
+        bool read = false;
+        if (op->found("properties"))
+            for (const auto& k : op->lookupWordList("properties"))
+                read = read || transportKeys::readsScales(k);
+        if (!read)
+            throw std::runtime_error("scales: nothing in `properties` reads them.  Ask one of"
+                " Re_liquid, Re, Pe_heat_liquid, Pe_heat, Pe_mass_liquid_<solute>_in_<solvent>,"
+                " Pe_mass_gas_<component>, or delete the block.");
+    }
+    return a;
+}
+
 std::string propertyUnit(const std::string& k)
 {
+    if (const std::string u = transportKeys::unitOf(k); !u.empty()) return u;
     //  ONE line per keyword family above, in the unit the branch returns.
     auto perComp = [&](const char* prefix)
     {
@@ -525,6 +634,7 @@ std::string propertyUnit(const std::string& k)
     if (perComp("gamma") || perComp("y_eq"))              return "-";
     if (perComp("Hvap") || perComp("h_ig"))               return "J/mol";
     if (perComp("s_ig") || perComp("Cp_liquid"))          return "J/(mol*K)";
+    if (k == "MW" || perComp("MW"))                       return "kg/kmol";
     if (k == "rho_liquid_kernel")                         return "kg/m3";
     if (perComp("rho_liquid"))                            return "kg/m3";
     if (k == "T" || k == "T_bubble")                      return "K";

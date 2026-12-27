@@ -1,0 +1,238 @@
+{
+ "_comment": "Written by bin/curate/c1012_pooling_flow_runs.py: SQP runs of scratch copies of optim22_pooling_limits_in_flows, parsed from what the engine prints; `hand` is arithmetic on the numbers the case declares.  Flows in kmol/h, money per hour; --check does it again.",
+ "case": "optim22_pooling_limits_in_flows",
+ "equality": [
+  {
+   "above": 168.3333,
+   "below": 165.0,
+   "flows": {
+    "A": 0.0,
+    "B": 66.666667,
+    "C": 33.333333,
+    "X": 0.0,
+    "Y": 100.0
+   },
+   "lambda": 6000.0,
+   "order": 100,
+   "priceLine": 6000.0,
+   "pricePerKmol": 1.6666666666666667,
+   "product": "Y",
+   "profit": 166.6667,
+   "reason": "KKT conditions satisfied",
+   "resolved": 1.6666500000000042,
+   "status": "CONVERGED"
+  },
+  {
+   "above": 245.6667,
+   "below": 247.6667,
+   "flows": {
+    "A": 0.0,
+    "B": 106.666667,
+    "C": 73.333333,
+    "X": 20.0,
+    "Y": 160.0
+   },
+   "lambda": -3600.0,
+   "order": 20,
+   "priceLine": -3600.0,
+   "pricePerKmol": -1.0,
+   "product": "X",
+   "profit": 246.6667,
+   "reason": "KKT conditions satisfied",
+   "resolved": -1.0,
+   "status": "CONVERGED"
+  }
+ ],
+ "hand": {
+  "X": {
+   "margin": 0.33333333333333304,
+   "profit": 39.999999999999964,
+   "shareA": 0.3333333333333332
+  },
+  "Y": {
+   "margin": 1.6666666666666679,
+   "profit": 266.66666666666686,
+   "shareB": 0.6666666666666667
+  },
+  "demand": {
+   "X": 120.0,
+   "Y": 160.0
+  },
+  "halvesCost": 12.333333333333332,
+  "halvesMargin": -1.3333333333333321,
+  "limits": {
+   "X": 0.03,
+   "Y": 0.015
+  },
+  "marginXfromC": -1.0,
+  "prices": {
+   "A": -5.0,
+   "B": -14.0,
+   "C": -9.0,
+   "X": 8.0,
+   "Y": 14.0
+  },
+  "quality": {
+   "A": 0.04,
+   "B": 0.01,
+   "C": 0.025
+  }
+ },
+ "starts": [
+  {
+   "flows": {
+    "A": 0.0,
+    "B": 106.666667,
+    "C": 53.333333,
+    "X": 0.0,
+    "Y": 160.0
+   },
+   "profit": 266.6667,
+   "reason": "KKT conditions satisfied",
+   "start": {
+    "A": 10,
+    "B": 90,
+    "C": 90,
+    "sCX": 0.1,
+    "sPX": 0.1
+   },
+   "status": "CONVERGED"
+  },
+  {
+   "flows": {
+    "A": 0.0,
+    "B": 106.666667,
+    "C": 53.333333,
+    "X": 0.0,
+    "Y": 160.0
+   },
+   "profit": 266.6667,
+   "reason": "KKT conditions satisfied",
+   "start": {
+    "A": 0,
+    "B": 80,
+    "C": 80,
+    "sCX": 0.0,
+    "sPX": 0.0
+   },
+   "status": "CONVERGED"
+  },
+  {
+   "flows": {
+    "A": 40.0,
+    "B": 0.0,
+    "C": 80.0,
+    "X": 120.0,
+    "Y": 0.0
+   },
+   "profit": 40.0,
+   "reason": "KKT conditions satisfied",
+   "start": {
+    "A": 40,
+    "B": 0,
+    "C": 80,
+    "sCX": 1.0,
+    "sPX": 1.0
+   },
+   "status": "CONVERGED"
+  },
+  {
+   "flows": {
+    "A": 40.0,
+    "B": 0.0,
+    "C": 80.0,
+    "X": 120.0,
+    "Y": 0.0
+   },
+   "profit": 40.0,
+   "reason": "KKT conditions satisfied",
+   "start": {
+    "A": 40,
+    "B": 0,
+    "C": 80,
+    "sCX": 0.95,
+    "sPX": 0.95
+   },
+   "status": "CONVERGED"
+  },
+  {
+   "flows": {
+    "A": 40.0,
+    "B": 0.0,
+    "C": 80.0,
+    "X": 120.0,
+    "Y": 0.0
+   },
+   "profit": 40.0,
+   "reason": "KKT conditions satisfied",
+   "start": {
+    "A": 60,
+    "B": 5,
+    "C": 60,
+    "sCX": 0.8,
+    "sPX": 0.8
+   },
+   "status": "CONVERGED"
+  },
+  {
+   "flows": {
+    "A": 0.0,
+    "B": 0.0,
+    "C": 0.0,
+    "X": 0.0,
+    "Y": 0.0
+   },
+   "profit": 0.0,
+   "reason": "KKT conditions satisfied",
+   "start": {
+    "A": 50,
+    "B": 50,
+    "C": 50,
+    "sCX": 0.5,
+    "sPX": 0.5
+   },
+   "status": "CONVERGED"
+  },
+  {
+   "flows": {
+    "A": 0.0,
+    "B": 0.0,
+    "C": 0.0,
+    "X": 0.0,
+    "Y": 0.0
+   },
+   "profit": 0.0,
+   "reason": "KKT conditions satisfied",
+   "start": {
+    "A": 5,
+    "B": 5,
+    "C": 5,
+    "sCX": 0.5,
+    "sPX": 0.5
+   },
+   "status": "CONVERGED"
+  },
+  {
+   "reason": "line search failed -- no merit decrease above alphaMin (FD-gradient noise or a too-flat merit)",
+   "start": {
+    "A": 100,
+    "B": 100,
+    "C": 0,
+    "sCX": 0.5,
+    "sPX": 0.5
+   },
+   "status": "stopped"
+  },
+  {
+   "reason": "QP subproblem failed: activeSetQP: active-set did not settle within 200 working-set changes (possible cycling or ill-conditioned QP).",
+   "start": {
+    "A": 30,
+    "B": 30,
+    "C": 100,
+    "sCX": 0.3,
+    "sPX": 0.7
+   },
+   "status": "stopped"
+  }
+ ]
+}

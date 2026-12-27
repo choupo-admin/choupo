@@ -39,7 +39,7 @@ License
 #include "streams/StreamMass.H"
 #include "unitOperations/flash/StreamEquilibrium.H"   // the ONE resolve-and-price home
 #include "unitOperations/saturation/BubblePoint.H"    // the mixture's surface pressure (C111)
-
+#include "thermo/Dimensionless.H"
 #include <algorithm>
 #include <cmath>
 #include <iomanip>
@@ -50,7 +50,7 @@ License
 #include "thermo/SolidMixture.H"
 #include "unitOperations/heatTransfer/Psychrometry.H"
 #include "thermo/heatCapacity/HeatCapacityModel.H"
-
+#include "core/TransportGroups.H"
 namespace Choupo {
 
 int SprayDryer::solve(const DictPtr& dict,
@@ -673,10 +673,10 @@ int SprayDryer::solve(const DictPtr& dict,
     if (mu_g > 0.0 && d > 0.0)
     {
         v_t = (rho_L - rho_g) * G * d * d / (18.0 * mu_g);
-        Re  = rho_g * v_t * d / mu_g;
+        Re  = dimensionless::reynolds(rho_g, v_t, d, mu_g);
         const scalar cp_g_mass = cp_air_molar / (MW_air / 1000.0);         // J/(kg·K)
-        if (k_g  > 0.0) Pr = cp_g_mass * mu_g / k_g;
-        if (Dab  > 0.0) Sc = mu_g / (rho_g * Dab);
+        if (k_g  > 0.0) Pr = dimensionless::prandtl(cp_g_mass, mu_g, k_g);
+        if (Dab  > 0.0) Sc = dimensionless::schmidt(mu_g, rho_g, Dab);
         Nu = 2.0 + 0.6 * std::sqrt(Re) * (Pr > 0.0 ? std::cbrt(Pr) : 0.0);
         Sh = 2.0 + 0.6 * std::sqrt(Re) * (Sc > 0.0 ? std::cbrt(Sc) : 0.0);
         if (k_g > 0.0) h  = Nu * k_g / d;                  // W/(m^2·K)
@@ -701,7 +701,7 @@ int SprayDryer::solve(const DictPtr& dict,
     //  time) keeps the Le = 1 construction, and the run says so.
     if (Pr > 0.0 && Sc > 0.0)
     {
-        const scalar Le = Sc / Pr;
+        const scalar Le = dimensionless::lewisFromGroups(Sc, Pr);
         if (std::abs(Le - 1.0) > 0.20)
         {
             std::ostringstream m;

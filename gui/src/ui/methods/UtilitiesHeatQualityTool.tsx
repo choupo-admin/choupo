@@ -42,6 +42,7 @@ import { OriginMark } from "./origin.js";
 import { PointChart } from "./recordedCharts.js";
 import {
   APPROACH_OPS, NEUTRAL_PH, STEAM_LEVELS, STEAM_WITNESS, SUBCRITICAL_OPS, SUPERCRITICAL_OPS, WATER_WITNESS,
+  FURNACE_LEVEL, HEAT_LEVEL_WITNESS, OIL_LEVEL, entropyLost, meanHeatTemperature,
   RATING_ROWS, RATING_WITNESS, dTminFallsWithArea, dutyRisesWithArea, lastGainShare,
   latentHeat, relGap, steamRow, tsatAtRecordPressure,
 } from "./utilitiesHeatFacts.js";
@@ -312,8 +313,6 @@ function LadderCard(): JSX.Element {
   const [pLp, setPLp] = useState(3);
   const [pMp, setPMp] = useState(10);
   const [pHp, setPHp] = useState(40);
-  const [oilC, setOilC] = useState(300);
-  const [fireC, setFireC] = useState(600);
   const T0 = t0C + KELVIN;
   const sat = (bar: number): number | null => {
     const t = tsatWater(bar * 1e5);
@@ -323,28 +322,27 @@ function LadderCard(): JSX.Element {
     { name: "LP steam", tC: sat(pLp), basis: "engine rows: saturation at the pressure set" },
     { name: "MP steam", tC: sat(pMp), basis: "engine rows: saturation at the pressure set" },
     { name: "HP steam", tC: sat(pHp), basis: "engine rows: saturation at the pressure set" },
-    { name: "thermal oil", tC: oilC, basis: "input" },
-    { name: "fired heater", tC: fireC, basis: "input" },
+    ...([["hot oil", OIL_LEVEL], ["furnace gas", FURNACE_LEVEL]] as const).map(([name, l]): Rung => ({
+      name, tC: meanHeatTemperature(l) - KELVIN, basis: `a run: cools from ${degC(l.T_in)} to ${degC(l.T_out)} °C` })),
   ];
   const worth = (r: Rung): number | null => (r.tC === null ? null : carnotFactor(r.tC + KELVIN, T0));
   return (
-    <Example n={5} title="Work-equivalent of heat at chosen header pressures and at two higher levels">
+    <Example n={5} title="Work-equivalent of heat from three steam headers, a hot oil and a furnace">
       <OriginMark of={["engine", "page", "assumption"]}
         run={{ mode: "recorded", case: SATURATION_WITNESS, commit: "recorded rows" }}
-        arithmetic="steam: T_sat read between the two adjacent rows of the engine's recorded saturation line (steam tables, rows 1 K apart, ln p linear in 1/T); work-equivalent = 1 − T0/T per kW of heat"
-        set={["the three header pressures", "the oil and fired-heater temperatures", "the ambient temperature T0"]}
+        arithmetic="steam: T_sat read between the two adjacent rows of the engine's recorded saturation line (steam tables, rows 1 K apart, ln p linear in 1/T); oil and furnace: duty over entropy lost; work-equivalent = 1 − T0/T per kW of heat"
+        set={["the three header pressures", "the ambient temperature T0"]}
         note="the work-equivalent is exergy per unit of heat, not a price" />
+      <OriginMark of="engine" run={{ mode: "recorded", case: HEAT_LEVEL_WITNESS, commit: "recorded rows" }} note="the furnace gas and the hot oil: temperatures, duties and the entropy of each stream before and after" />
       <Box style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
         <Num id="ladder-T0" label="ambient T0, °C" value={t0C} min={-20} max={45} step={1} onChange={setT0C} />
         <Num id="ladder-pLp" label="LP steam, bar" value={pLp} min={1} max={8} step={0.5} onChange={setPLp} />
         <Num id="ladder-pMp" label="MP steam, bar" value={pMp} min={8} max={25} step={1} onChange={setPMp} />
         <Num id="ladder-pHp" label="HP steam, bar" value={pHp} min={25} max={200} step={5} onChange={setPHp} />
-        <Num id="ladder-oil" label="thermal oil, °C" value={oilC} min={150} max={400} step={10} onChange={setOilC} />
-        <Num id="ladder-fire" label="fired heater, °C" value={fireC} min={300} max={1000} step={50} onChange={setFireC} />
       </Box>
       <Box style={SCROLL}>
         <Table withTableBorder fz="xs" w="auto">
-          <Table.Thead><Table.Tr><Table.Th>level</Table.Th><Table.Th>T, °C</Table.Th><Table.Th>kW of work-equivalent per kW of heat</Table.Th><Table.Th>origin of T</Table.Th></Table.Tr></Table.Thead>
+          <Table.Thead><Table.Tr><Table.Th>level</Table.Th><Table.Th>T of the heat, °C</Table.Th><Table.Th>kW of work-equivalent per kW of heat</Table.Th><Table.Th>origin of T</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>
             {rungs.map((r) => (
               <Table.Tr key={r.name}><Table.Td>{r.name}</Table.Td>
@@ -356,6 +354,18 @@ function LadderCard(): JSX.Element {
           </Table.Tbody>
         </Table>
       </Box>
+      <Text size="sm">
+        Steam condenses at one temperature.  An oil and a furnace gas give their heat while they cool, so the table needs one temperature that stands for the whole range.
+        It is the duty divided by the entropy that the stream loses.
+      </Text>
+      <Text size="sm" data-hand="furnace">
+        By hand, the furnace gas: it gives {g3(-FURNACE_LEVEL.Q_kW)} kW and loses {g4(entropyLost(FURNACE_LEVEL))} W/K, so T = {g3(-FURNACE_LEVEL.Q_kW * 1000)}/{g4(entropyLost(FURNACE_LEVEL))} = {g3(meanHeatTemperature(FURNACE_LEVEL))} K.
+        The flame is at {degC(FURNACE_LEVEL.T_in)} °C, but much of the heat comes from gas that is already colder, and the whole counts as heat at {g3(meanHeatTemperature(FURNACE_LEVEL) - KELVIN)} °C.
+      </Text>
+      <Text size="sm">
+        The run burns methane with twice the air it needs, to stay where the heat capacities of the gases are known.  A furnace with less air is hotter, and its heat a little better.
+        The oil of the run is biphenyl, one of the two constituents of the oil in the catalogue: the record of the commercial oil has no heat of formation, and without it the run cannot judge the entropy.
+      </Text>
     </Example>
   );
 }

@@ -16,7 +16,6 @@ diag    ccl4_298K              gamma            1.11067353453    1e-4
 diag    ccl4_298K              rho_liquid_kernel 1584.24291985    1e-4
 diag    ccl4_298K              surface_tension  0.025110186356   1e-4
 diag    ccl4_298K              v_molar          0.0247895702956  1e-4
-diag    ccl4_298K              viscosity        9.90992227242e-06 1e-4
 diag    ccl4_298K              viscosity_liquid 0.00090365725931 1e-4
 diag    methanol_293K          Cp_ig            43.4468986852    1e-4
 diag    methanol_293K          D_L_inf_CO2_in_methanol 3.823e-09        1e-4
@@ -33,5 +32,4 @@ diag    methanol_293K          gamma            1.23666057777    1e-4
 diag    methanol_293K          rho_liquid_kernel 793.063406859    1e-4
 diag    methanol_293K          surface_tension  0.0228767829921  1e-4
 diag    methanol_293K          v_molar          0.0243738471647  1e-4
-diag    methanol_293K          viscosity        7.01114149702e-06 1e-4
 diag    methanol_293K          viscosity_liquid 0.000579995947066 1e-4

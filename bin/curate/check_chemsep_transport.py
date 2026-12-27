@@ -235,12 +235,12 @@ def write_case(dirpath: Path, comp: str, ops: str):
     (dirpath / "system" / "propsDict").write_text(f"operations\n(\n{ops});\n")
 
 
-def scan(name, comp, prop, model_block, T, n=1):
+def scan(name, comp, prop, model_block, T, saturated=""):
     return (f'    {{\n'
             f'        name        {name};\n'
             f'        type        propertyScan1D;\n'
             f'        vary        {{ variable T;  from {T} K;  to {T} K;  n 2; }}\n'
-            f'        state       {{ P 1 bar;  composition {{ {comp} 1.0; }} }}\n'
+            f'        state       {{ P 1 bar;  {saturated}composition {{ {comp} 1.0; }} }}\n'
             f'        thermo      {{ {model_block} }}\n'
             f'        properties  ( {prop} );\n'
             f'        output      {{ file {name}.csv; }}\n'
@@ -390,7 +390,7 @@ def main() -> int:
         write_case(case, PROBE, scan(
             "k_hot", PROBE, "thermal_conductivity_liquid",
             "transport { liquid { thermalConductivity { model chemsepEq16; } } }",
-            T_out))
+            T_out, "liquidAt saturation;  "))      # past its boiling point at 1 bar (C742)
         rc, out = run_props(case)
         if rc != 0:
             fails.append("evaluating OUTSIDE the declared window did not complete"

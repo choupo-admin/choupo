@@ -195,10 +195,11 @@ export const LOGIC_STEPS: readonly LessonStep[] = [
       + "three of them give the volume of steam at low pressure within a small fraction of a per cent of one another.  Near the "
       + "critical point the choice is the answer.  At a state of water just above the critical temperature and near the critical "
       + "pressure the volumes of the three equations spread by a factor of about two, two of them return one root and the third "
-      + "returns two, a liquid and a vapor, where the fluid has one phase and the reference equation finds one density.  The "
-      + "ratio between equations needs no molar mass, so the card gives ratios; the reference density stands "
-      + "beside them on its own basis, a mass per volume.  The page tags this exhibit assumes: three models, none of "
-      + "them a measurement here.",
+      + "returns two, a liquid and a vapor, where the fluid has one phase and the reference equation finds one density.  "
+      + "The molar mass the run prints turns each volume into a density, so the card also gives how far each equation is "
+      + "from the reference, in per cent: a fraction of one per cent at low pressure, and tens of per cent near the "
+      + "critical point, with the two roots of the third equation on opposite sides.  The page tags this exhibit "
+      + "assumes: three models against a fourth equation, which was fitted to measurements, and no measurement here.",
     leadsTo: {
       tool: "pure-fluid-states",
       toolLabel: "States of a pure fluid",
@@ -254,7 +255,7 @@ export const LOGIC_LIMITS: readonly LessonLimit[] = [
   { id: "alarm", title: "Second law and energy are alarms", body: "A violation of the second law or of the energy balance is reported and the run continues; mass and elements are the gross checks.  An efficiency above one stops the run at the input, before any entropy is counted." },
   { id: "recorded", title: "Most runs are recorded", body: "The ladder, the damaged pairs and the other models are native runs written once into a table; the slider of step 4 and the laws it shows are a live run in the browser." },
   { id: "two-scales", title: "Two scales in one file", body: "The element row prints a deviation under a band written as a closure; the page explains it once, in step 1." },
-  { id: "molar-mass", title: "Ratios of volumes, and no percentage of density", body: "Step 8 gives ratios between the equations and the root counts; the percentage of each against the reference density would need the molar mass of water, and the page types no property of its own." },
+  { id: "reference-density", title: "A reference equation is not a measurement", body: "Step 8 compares three equations with the reference equation of water at two states.  The percentages are the page's arithmetic on the volumes, the molar mass and the reference density of one run; they say nothing about other states or other substances." },
   { id: "model-held", title: "Pitzer-HMW is a model", body: "Step 9 compares a simple law with a model that is itself held to measured coefficients; the comparison is between two models, and the measurement is the third card." },
   { id: "decanter-scope", title: "One decanter at one temperature", body: "The scaled pair is one pair in one case; its numbers are not a general sensitivity of any decanter." },
 ];

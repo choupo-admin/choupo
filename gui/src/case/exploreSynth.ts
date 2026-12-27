@@ -359,6 +359,11 @@ export function synthesizeExploreCase(spec: ExploreSpec): CaseFiles {
   const state: JsonDict = { composition: { ...spec.state.composition } };
   if (spec.state.P !== undefined) state.P = spec.state.P;
   if (spec.state.T !== undefined) state.T = spec.state.T;
+  // The Explorer draws a liquid's transport as a curve over temperature at one
+  // pressure, through its boiling point: that is the SATURATED liquid's curve,
+  // and the engine is told so (a liquid key at a vapour state is refused).
+  if (spec.properties.some((p) => p === "viscosity_liquid" || p === "thermal_conductivity_liquid"))
+    state.liquidAt = "saturation";
 
   // Ternary: the grid IS the composition, so state carries only T/P.
   const ternaryState: JsonDict = {};

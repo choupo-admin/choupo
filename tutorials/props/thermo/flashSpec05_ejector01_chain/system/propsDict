@@ -1,0 +1,95 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  flashSpec05_ejector01_chain
+  ===========================
+
+  A SECOND ROUTE to the numbers of the ejector unit.  Inside the case
+  ejector01_steam_jet_air_load (tutorials/steady/hydraulics) one unit walks
+  through five states.  Here each of them is one independent question to the
+  flash specification, on the same property package:
+
+      nozzleIsentropic    P and the entropy of the motive steam
+      nozzleExit          P and the enthalpy the unit reports
+      mixed               P and the enthalpy the unit reports
+      diffuserIsentropic  the discharge P and the mixed stream's entropy
+      discharge           the discharge P and the enthalpy the feeds bring in
+
+  The pressures, enthalpies and the entropy typed below are COPIED from that
+  run, in the molar units of the dictionary (the unit prints them per
+  kilogram).  bin/curate/check_ejector.py holds them to the run and closes the
+  diffuser's balance on the answers: if the unit changes, this file is retyped
+  on purpose, never silently.
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        //  the jet if the nozzle lost nothing
+        name          nozzleIsentropic;
+        type          flashSpec;
+        composition   { water 1; }
+        spec
+        {
+            pair        PS;
+            P           0.1 bar;
+            targetFrom  { T 453.15 K;  P 8 bar; }   // the motive steam
+        }
+        //  the entropy search of a pure fluid stops on rounding just above the default
+        convergence   { tolerance 1e-8; }
+    }
+    {
+        //  the jet as it is, after the nozzle's loss
+        name          nozzleExit;
+        type          flashSpec;
+        composition   { water 1; }
+        spec
+        {
+            pair        PH;
+            P           0.1 bar;
+            H           -248281.523701 J/mol;
+        }
+    }
+    {
+        //  motive and load mixed, still moving (kmol/h of both feeds)
+        name          mixed;
+        type          flashSpec;
+        composition   { water 2.45; N2 0.275; O2 0.073; }
+        spec
+        {
+            pair        PH;
+            P           0.1 bar;
+            H           -213293.206989 J/mol;
+        }
+    }
+    {
+        //  the mixed stream slowed down without loss
+        name          diffuserIsentropic;
+        type          flashSpec;
+        composition   { water 2.45; N2 0.275; O2 0.073; }
+        spec
+        {
+            pair        PS;
+            P           47881.5509902 Pa;
+            S           207.506589738 J/mol/K;
+        }
+    }
+    {
+        //  the discharge at rest
+        name          discharge;
+        type          flashSpec;
+        composition   { water 2.45; N2 0.275; O2 0.073; }
+        spec
+        {
+            pair        PH;
+            P           47881.5509902 Pa;
+            H           -207539.272931 J/mol;
+        }
+    }
+);

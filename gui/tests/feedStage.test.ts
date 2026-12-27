@@ -396,7 +396,8 @@ describe("the lesson", () => {
     const steps = METHOD_FAMILIES.find((f) => f.id === "distillation")!.steps.map((s) => s.tool);
     //  C588: reboiler-condenser-choice joined the family between column-design and the feed
     expect(steps.indexOf("reboiler-condenser-choice")).toBe(steps.indexOf("column-design") + 1);
-    expect(steps.indexOf("feed-stage")).toBe(steps.indexOf("reboiler-condenser-choice") + 1);
+    expect(steps.indexOf("vacuum-system")).toBe(steps.indexOf("reboiler-condenser-choice") + 1);
+    expect(steps.indexOf("feed-stage")).toBe(steps.indexOf("vacuum-system") + 1);
     expect(METHOD_FAMILIES.find((f) => f.id === "distillation")!.steps
       .find((s) => s.tool === "feed-stage")!.label).toBe("Feed");
   });

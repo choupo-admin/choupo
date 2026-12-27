@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://choupo.org/schemas/operations/turbine.schema.json",
   "title": "turbine operation",
-  "description": "Gas-phase turbine (expander). Isentropic efficiency plus EXACTLY ONE of W_shaft (the discharge pressure is the result) or P_out (the shaft power is the result, a closed-form inversion).",
+  "description": "Turbine (expander) for a vapor, or for wet steam down to a declared quality. Isentropic efficiency plus EXACTLY ONE of W_shaft (the discharge pressure is the result) or P_out (the shaft power is the result, a closed-form inversion).",
   "type": "object",
   "properties": {
     "W_shaft": {
@@ -26,6 +26,15 @@
       "title": "Discharge pressure",
       "description": "Specify the outlet pressure instead of the power (below the inlet pressure); the shaft work follows from the isentropic state at (P_out, s_in) and eta.",
       "unit": "Pa"
+    },
+    "minInletQuality": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1,
+      "default": 1,
+      "title": "Minimum inlet quality",
+      "description": "The smallest vapor fraction of the inlet this stage admits (default 1: a vapor only). A wetter inlet is refused. Only for one fluid with a `pureFluids` method (water on IF97): the inlet is priced on its equilibrium state and expanded at the declared eta, with no supersaturation and no moisture loss.",
+      "unit": "-"
     },
     "maxExhaustMoisture": {
       "type": "number",

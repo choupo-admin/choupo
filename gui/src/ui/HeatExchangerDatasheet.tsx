@@ -285,7 +285,7 @@ function buildDatasheetHtml(unit: UnitSpec, kpis: Kpis,
     row("ΔP tube side", `<b>${N(kpis["dP_tube_kPa"])}</b> kPa`),
     row("ΔP shell side", `<b>${N(kpis["dP_shell_kPa"])}</b> kPa`),
     row("Baffles", `${Math.round(kpis["nBaffles"] ?? 0)}`),
-    row("f tube / f shell", `${N(kpis["f_tube"], 4)} / ${N(kpis["f_shell"], 4)}`),
+    row("f tube (Fanning) / f shell (Kern)", `${N(kpis["f_tube"], 4)} / ${N(kpis["f_shell"], 4)}`),
   ].join(""));
   const tubeSide = sec("TUBE SIDE (rating)", "#37536e", [
     row("Fluid (in → out)", `${tube.name}: ${K(tube.inlet?.T)} → ${K(tube.outlet?.T)} °C`),

@@ -27,15 +27,15 @@
 
   WHAT THIS CASE CURRENTLY WITNESSES, honestly (2026-08-10): the brine +
   solid halite half of the anchor, and a MODEL FINDING on the other half.
-  The corpus' UNIFAC is the VLE table (Hansen 1991), and under it the
-  water/1-butanol pair is fully miscible at 25 C -- g_mix stays convex
-  (independently confirmed by a propertyScanBinary sweep), so the Gibbs
-  decision correctly reports ONE liquid where the paper measures two.
-  The organic vertex of the tie-triangle is therefore NOT reproduced, and
-  no number here was tuned to change that.  The named remedy is curation:
-  a UNIFAC-LLE parameter set (Magnussen, Rasmussen & Fredenslund, Ind.
-  Eng. Chem. Process Des. Dev. 20 (1981) 331 -- the parameterisation
-  created precisely because the VLE table misses binodals), or fitted
+  The run reports ONE liquid where the paper measures two, so the organic
+  vertex of the tie-triangle is NOT reproduced, and no number here was tuned
+  to change that.  The corpus' UNIFAC is the VLE table (Hansen 1991).  It does
+  split water/1-butanol at 25 C (51.8 and 98.0 mol % water), and this charge
+  without its salt (weakly: tm = -0.0064); whether the water the ions hold
+  back closes that shallow gap is what the reactive route answers, and no
+  independent calculation has confirmed the answer (2026-12-27).  The named
+  remedy is curation: a UNIFAC-LLE parameter set (Magnussen, Rasmussen &
+  Fredenslund, Ind. Eng. Chem. Process Des. Dev. 20 (1981) 331), or fitted
   NRTL pairs for water/1-butanol and ethanol/1-butanol.  See README.md.
 \*---------------------------------------------------------------------------*/
 

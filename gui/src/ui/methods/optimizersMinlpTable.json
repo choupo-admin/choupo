@@ -244,10 +244,8 @@
  "halfTray": {
   "case": "optim06_integer_stages",
   "edit": "system/outerDict removed; flowsheetDict `nStages 12.5;`",
-  "exitCode": 0,
-  "feedStage": 8.0,
-  "linesNamingTheCount": 0,
-  "nStages": 12.0,
+  "exitCode": 2,
+  "refusal": "`nStages 12.5`: a count is a positive integer (got 12.5)",
   "written": 12.5
  },
  "integerSearch": {
@@ -2672,12 +2670,12 @@
  "sentences": {
   "boundsNothing": {
    "file": "src/outerDriver/OptimizationDriverColumn.cpp",
-   "line": 1364,
+   "line": 1371,
    "text": "The relaxed value bounds nothing unless the relaxation found its global minimum, which nothing here proves; the gap is printed, not attributed."
   },
   "relaxedLocal": {
    "file": "src/outerDriver/OptimizationDriverColumn.cpp",
-   "line": 951,
+   "line": 958,
    "text": "The relaxed optimum is a local one; nothing here proves it global."
   }
  },

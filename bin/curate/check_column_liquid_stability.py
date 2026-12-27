@@ -185,4 +185,4 @@ if bad:
     for b in bad:
         print("  " + b)
     sys.exit(1)
-print("column-liquid-stability: OK -- water + butanol (column25) is refused by stage, T, x and tm < -1e-3, the kinetic MTBE column (column20) on modified UNIFAC is tested and stable, the LL flash agrees at the refused stage, and an ideal liquid (column01) stays stable.  NOT CHECKED: that the test finds every gap (a search by starts, not a proof), the packed/rate-based and reactive-equilibrium columns (announced not tested).")
+print("column-liquid-stability: OK -- water + butanol (column29) is refused by stage, T, x and tm < -1e-3, the kinetic MTBE column (column20) on modified UNIFAC is tested and stable, the LL flash agrees at the refused stage, and an ideal liquid (column01) stays stable.  NOT CHECKED: that the test finds every gap (a search by starts, not a proof), the packed/rate-based and reactive-equilibrium columns (announced not tested).")

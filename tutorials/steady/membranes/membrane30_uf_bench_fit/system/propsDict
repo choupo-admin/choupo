@@ -7,7 +7,7 @@
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
 /*---------------------------------------------------------------------------*\
-  PROPERTIES & DATA MODE of membrane30_uf_bench_fit (choupoProps).  Four
+  PROPERTIES & DATA MODE of membrane30_uf_bench_fit (choupoProps).  Seven
   operations, one membrane record (constant/assets/UF10_labstak.dat, the
   declared reference rig of membrane29_labstak_m20_peg_nacl):
 
@@ -24,12 +24,19 @@
   flux is 0 and the normal matrix singular).  The trace's osmotic pressure
   is about 5 Pa, 5e-5 of the lowest TMP.
 
-  WHAT THE GEL LAW'S FIT WAITS FOR: `model gelPolarisation` is not a law
-  this fit evaluates (FitParametersMembrane.cpp); the generated PEG designs
-  in constant/experimental/ (synthetic_design*.dat) are written for that fit
-  and are read by no operation here.  The group-A table has no pure-water
-  point and two pressure columns the report does not tell apart; it is kept
-  as printed and read by nothing.
+  THE GEL LAW'S FIT.  Two numbers are free, the film coefficient k_film and the
+  gel concentration c_gel; the sieving is declared.  All its points are
+  GENERATED (bin/curate/c1009_synthetic_bench.py), PEG with 1 g/L of NaCl:
+
+    fit_gel_exact       noise-free points up to 40 g/L: the declared k and c_gel
+                        come back;
+    fit_gel_upTo40      noisy points at 5, 20, 40 g/L, the range the groups
+                        measured; those up to 150 g/L held out;
+    fit_gel_bracket     noisy points at 20 to 150 g/L, on both sides of c_gel/e;
+                        writes constant/assets/UF10_labstak_fitted.dat.
+
+  The group-A table has no pure-water point and two pressure columns the report
+  does not tell apart; it is kept as printed and read by nothing.
 \*---------------------------------------------------------------------------*/
 operations
 (
@@ -113,5 +120,126 @@ operations
             }
             k_film      3.3889e-6;
         }
+    }
+    {
+        // THE WITNESS OF THE GEL FIT: noise-free fluxes, PEG up to 40 g/L, return the declared k and c_gel
+        name      fit_gel_exact;
+        type      fitParameters;
+        parameters
+        (
+            { path k_film;                         initial 1.0e-5; min 1.0e-7; max 1.0e-3; }   // m/s
+            { path transportParameters.gel.c_gel;  initial 150;    min 10;     max 5000;  }    // kg/m3
+        );
+        evidence
+        (
+            { dataset "constant/experimental/synthetic_designA_exact.dat"; role fit; }
+        );
+        residual
+        {
+            kind        membrane;
+            model       gelPolarisation;
+            membrane    UF10_labstak;
+            weighting   absolute;
+            film
+            {
+                area        0.036 m2;
+                conditions  "LabStak M20 stack, two 10 kDa sheets, recirculation 300 L/h";
+            }
+            transportParameters
+            {
+                gel
+                {
+                    solute    PEG20000;
+                    sieving   { PEG20000 0.0; NaCl 0.99; }
+                    source    "sieving DECLARED, not fitted: PEG 20 000 retained by a 10 kDa membrane, NaCl free to pass (membrane29_labstak_m20_peg_nacl)";
+                }
+            }
+        }
+        options { maxIter 60; tolerance 1.0e-12; fdStep 1.0e-4; lambda0 1.0e-2; }
+    }
+    {
+        // THE RANGE THE GROUPS MEASURED: PEG 5, 20, 40 g/L fitted; the points up to 150 g/L held out
+        name      fit_gel_upTo40;
+        type      fitParameters;
+        parameters
+        (
+            { path k_film;                         initial 1.0e-5; min 1.0e-7; max 1.0e-3; }   // m/s
+            { path transportParameters.gel.c_gel;  initial 150;    min 10;     max 5000;  }    // kg/m3
+        );
+        evidence
+        (
+            { dataset "constant/experimental/synthetic_designA_upTo40gL.dat"; role fit; }
+            { dataset "constant/experimental/synthetic_designB_bracket150gL.dat"; role validation; }
+        );
+        acceptance
+        {
+            maxAAD  10 percent;
+            origin  "declared before the fit, by this case: the fluxes of the other design within 10 percent on average, about three times the 3 percent reading sigma of the timed cylinder -- the same criterion as the water fit";
+        }
+        residual
+        {
+            kind        membrane;
+            model       gelPolarisation;
+            membrane    UF10_labstak;
+            weighting   absolute;
+            film
+            {
+                area        0.036 m2;
+                conditions  "LabStak M20 stack, two 10 kDa sheets, recirculation 300 L/h";
+            }
+            transportParameters
+            {
+                gel
+                {
+                    solute    PEG20000;
+                    sieving   { PEG20000 0.0; NaCl 0.99; }
+                    source    "sieving DECLARED, not fitted: PEG 20 000 retained by a 10 kDa membrane, NaCl free to pass (membrane29_labstak_m20_peg_nacl)";
+                }
+            }
+        }
+        options { maxIter 60; tolerance 1.0e-12; fdStep 1.0e-4; lambda0 1.0e-2; }
+    }
+    {
+        // POINTS ON BOTH SIDES OF c_gel/e: PEG 20 to 150 g/L fitted; this fit writes the membrane record
+        name      fit_gel_bracket;
+        type      fitParameters;
+        parameters
+        (
+            { path k_film;                         initial 1.0e-5; min 1.0e-7; max 1.0e-3; }   // m/s
+            { path transportParameters.gel.c_gel;  initial 150;    min 10;     max 5000;  }    // kg/m3
+        );
+        evidence
+        (
+            { dataset "constant/experimental/synthetic_designB_bracket150gL.dat"; role fit; }
+            { dataset "constant/experimental/synthetic_designA_upTo40gL.dat"; role validation; }
+        );
+        acceptance
+        {
+            maxAAD  10 percent;
+            origin  "declared before the fit, by this case: the fluxes of the other design within 10 percent on average, about three times the 3 percent reading sigma of the timed cylinder -- the same criterion as the water fit";
+        }
+        residual
+        {
+            kind        membrane;
+            model       gelPolarisation;
+            membrane    UF10_labstak;
+            weighting   absolute;
+            film
+            {
+                area        0.036 m2;
+                conditions  "LabStak M20 stack, two 10 kDa sheets, recirculation 300 L/h";
+            }
+            transportParameters
+            {
+                gel
+                {
+                    solute    PEG20000;
+                    sieving   { PEG20000 0.0; NaCl 0.99; }
+                    source    "sieving DECLARED, not fitted: PEG 20 000 retained by a 10 kDa membrane, NaCl free to pass (membrane29_labstak_m20_peg_nacl)";
+                }
+            }
+        }
+        output { record "constant/assets/UF10_labstak_fitted.dat"; }
+        options { maxIter 60; tolerance 1.0e-12; fdStep 1.0e-4; lambda0 1.0e-2; }
     }
 );

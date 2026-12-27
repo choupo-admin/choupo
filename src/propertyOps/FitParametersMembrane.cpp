@@ -95,6 +95,29 @@ Description
     use (each row's law keeps its own warm-started pore, so the series run
     is deterministic).
 
+    THE GEL LAW (`model gelPolarisation`, C1009 E4).  Two numbers are fitted,
+    the film coefficient and the gel concentration, both in ln-space:
+        parameters
+        (
+            { path k_film;                        initial 5.0e-6; }   // m/s
+            { path transportParameters.gel.c_gel; initial 200; }      // kg/m3
+        );
+        residual
+        {
+            kind membrane; model gelPolarisation; membrane <base record>;
+            film { area 0.036 m2; conditions "..."; }   // the bench of the data
+            transportParameters { gel { solute PEG20000; sieving { ... } source "..."; } }
+        }
+    A free number is not typed a second time (`k_film`, `c_gel`): its start is
+    `initial`.  The sieving coefficients are DECLARED and a free one is refused:
+    the law's observed rejection, (1-S)/(1-S+S e^{J/k}), is never negative and
+    within a reading's noise of zero for a salt, so such a fit ends on its bound.
+    Rows impose `dP` and measure `Jv_measured`; `rejection` is asked for only
+    when an R_ column is there.  The run prints the range of gel-solute
+    concentrations the fit saw and where c_gel/e falls against it.  The record
+    carries the gel in `gel {}` and the film, with its bench, in `film {}`
+    (unitOperations/membrane/RecordedGelFilm.H is the one reader).
+
     THE RESIDUAL.  A rejection enters as R_model - R_measured (absolute, a
     fraction), a flux as (J_model - J_measured)/J_measured; under `weighting
     sigma;` each is divided by its sigma.  THE HELD-OUT STATISTIC the band
@@ -180,6 +203,8 @@ struct MemParam
     std::string path;        // as declared
     std::string inner;       // the path inside its home (record or law block)
     bool        inLaw = false;   // true: transportParameters.<inner>
+    bool        isFilm = false;  // true: the film coefficient, k_film
+    std::string recordPath;      // where the fitted record keeps it
     bool        logScale = true;
     scalar      initial = 0.0, lo = -INFINITY, hi = INFINITY;
     std::string unit;        // the field's raw convention
@@ -279,18 +304,18 @@ int FitParameters::runMembraneFit(const DictPtr& dict, const ThermoPackage& ther
     // ---- the law and the base record -------------------------------------
     if (!res->found("model"))
         throw std::runtime_error(site + ": declare `residual { model <law>; }` -- DSPM-DE,"
-            " SDEM, solutionDiffusion or constantRejection; the law whose parameters are"
+            " SDEM, solutionDiffusion, constantRejection or gelPolarisation; the law whose parameters are"
             " fitted is the author's choice, never a default");
     const std::string law = res->lookupWord("model");
     membrane::TransportModel::registerBuiltins();
     {
         const auto av = membrane::TransportModel::availableTypes();
-        if (std::find(av.begin(), av.end(), law) == av.end()
-            || law == "gelPolarisation")
+        if (std::find(av.begin(), av.end(), law) == av.end())
             throw std::runtime_error(site + ": `model " + law + ";` is not a law this fit"
                 " evaluates.  Accepted: DSPM-DE, SDEM, solutionDiffusion,"
-                " constantRejection.");
+                " constantRejection, gelPolarisation.");
     }
+    const bool gelLaw = law == "gelPolarisation";
     if (res->found("dataset") || res->found("data"))
         throw std::runtime_error(site + ": the data are declared by the operation's"
             " `evidence ( { dataset \"...\"; role fit|validation; } ... )` list (or the"
@@ -313,7 +338,7 @@ int FitParameters::runMembraneFit(const DictPtr& dict, const ThermoPackage& ther
             " record '" + baseName + "' carries none -- start from a record with one");
 
     const std::string rejection = res->lookupWordOrDefault("rejection", "");
-    if (rejection != "intrinsic" && rejection != "observed")
+    if (rejection != "intrinsic" && rejection != "observed" && !(gelLaw && rejection.empty()))
         throw std::runtime_error(site + ": declare `rejection intrinsic;` (R = 1 - c_p/c_wall:"
             " the data were corrected for concentration polarisation) or `rejection"
             " observed;` (R = 1 - c_p/c_bulk: as measured) -- there is no default, because"
@@ -349,19 +374,46 @@ int FitParameters::runMembraneFit(const DictPtr& dict, const ThermoPackage& ther
                 mp.inner = mp.path.substr(20);
                 mp.logScale = false;
                 mp.unit = "-";
+                if (gelLaw)
+                {
+                    if (mp.inner != "gel.c_gel")
+                        throw std::runtime_error(site + ": parameter '" + mp.path + "' is not one"
+                            " the gel law's fit frees.  Accepted: k_film,"
+                            " transportParameters.gel.c_gel, A_w."
+                            + (mp.inner.rfind("gel.sieving.", 0) == 0 ? "  A sieving coefficient"
+                               " is DECLARED with its source: the law's observed rejection is"
+                               " never negative and lies within a reading's noise of zero for a"
+                               " solute that passes, so the fit would end on its bound." : ""));
+                    mp.logScale = true;
+                    mp.unit = "kg/m3";
+                    mp.recordPath = mp.inner;
+                }
                 if (!res->found("transportParameters"))
                     throw std::runtime_error(site + ": parameter '" + mp.path + "' points into"
                         " transportParameters {}, and the residual declares none");
             }
+            else if (mp.path == "k_film")
+            {
+                if (!gelLaw)
+                    throw std::runtime_error(site + ": `k_film` is a free parameter of"
+                        " `model gelPolarisation;` only -- a flux at the gel limit is"
+                        " proportional to it.  Under " + law + " declare the film.");
+                mp.isFilm = true;
+                mp.logScale = true;
+                mp.unit = "m/s";
+                mp.recordPath = "film.k_film";
+            }
             else
             {
                 mp.inner = mp.path;
+                mp.recordPath = mp.path;
                 if (!knownRecordPath(mp.path, mp.logScale, mp.unit))
                     throw std::runtime_error(site + ": parameter path '" + mp.path + "' is"
                         " not a fittable field of a membrane record.  Accepted:"
                         " poreModel.poreRadius, poreModel.porosityOverThickness,"
                         " poreModel.chargeDensity, poreModel.poreDielectric, A_w,"
-                        " permeabilities.<solute>, transportParameters.<path>");
+                        " permeabilities.<solute>, transportParameters.<path>, and k_film"
+                        " with gelPolarisation");
             }
             if (!p->found("initial"))
                 throw std::runtime_error(site + ": parameter '" + mp.path + "' declares no"
@@ -393,7 +445,30 @@ int FitParameters::runMembraneFit(const DictPtr& dict, const ThermoPackage& ther
                 throw std::runtime_error(site + ": '" + mp.path + "' is a solution-diffusion"
                     " B_s, and DSPM-DE does not read it -- a free parameter the law never"
                     " reads is unidentifiable by construction");
+    if (gelLaw)
+        for (const auto& mp : params)
+            if (!mp.inLaw && !mp.isFilm && mp.path != "A_w")
+                throw std::runtime_error(site + ": the gel law does not read '" + mp.path
+                    + "' -- a free parameter the law never reads is unidentifiable by"
+                      " construction.  Accepted: k_film, transportParameters.gel.c_gel, A_w.");
     for (const auto& mp : params) paramPaths_.push_back(mp.path);
+    const auto freeParam = [&](const std::string& path)
+    {
+        return std::any_of(params.begin(), params.end(),
+                           [&](const MemParam& m) { return m.path == path; });
+    };
+    const bool filmFree = freeParam("k_film");
+    if (gelLaw && freeParam("transportParameters.gel.c_gel"))
+    {
+        auto tp = res->subDict("transportParameters");
+        if (tp->found("gel") && tp->subDict("gel")->found("c_gel"))
+            throw std::runtime_error(site + ": `gel { c_gel }` is typed in the residual and is a"
+                " free parameter -- its start is the parameter's `initial`; remove the typed one");
+        //  the law's reader asks for the whole block: it is given the start
+        if (tp->found("gel"))
+            for (const auto& mp : params)
+                if (mp.inLaw) tp->setScalarAtPath(mp.inner, mp.initial);
+    }
 
     // ---- the evidence ------------------------------------------------------
     const std::string opLabel = "fitParameters(membrane)";
@@ -468,6 +543,10 @@ int FitParameters::runMembraneFit(const DictPtr& dict, const ThermoPackage& ther
             }
             if ((n.rfind("R_", 0) == 0 && n.size() > 2) || n == "Jv_measured")
             {
+                if (n != "Jv_measured" && rejection.empty())
+                    throw std::runtime_error(where + ": column '" + n + "' is a rejection --"
+                        " declare `rejection observed;` (against the bulk, as measured) or"
+                        " `rejection intrinsic;` (against the wall) in the residual");
                 if (n == "Jv_measured" && cdP < 0)
                     throw std::runtime_error(where + ": `Jv_measured` beside an imposed `Jv`"
                         " is the same number twice -- a measured flux is fitted only where"
@@ -622,7 +701,14 @@ int FitParameters::runMembraneFit(const DictPtr& dict, const ThermoPackage& ther
     std::unique_ptr<MassTransferModel> corr;
     MassTransferContext hyd;
     scalar kConst = 0.0;
-    if (res->found("massTransfer"))
+    if (filmFree)
+    {
+        if (res->found("k_film") || res->found("massTransfer"))
+            throw std::runtime_error(site + ": the film is a free parameter (`path k_film`) and"
+                " the residual also declares it -- its start is the parameter's `initial`;"
+                " remove `k_film` / `massTransfer {}`");
+    }
+    else if (res->found("massTransfer"))
     {
         if (res->found("k_film"))
             throw std::runtime_error(site + ": declare `k_film` OR `massTransfer {}`, not both");
@@ -680,6 +766,45 @@ int FitParameters::runMembraneFit(const DictPtr& dict, const ThermoPackage& ther
                                      [](const MemParam& m) { return m.inLaw; });
     bool firstEval = true;
 
+    //  THE GEL: whose, and at what concentrations the evidence was taken.
+    std::string gelSolute;
+    scalar gelMW = 0.0;
+    DictPtr film;                               // the bench the film belongs to
+    if (gelLaw)
+    {
+        auto law0 = membrane::TransportModel::New(law);
+        if (lawParams0) law0->readParameters(lawParams0);
+        if (!law0->gelLimit())
+            throw std::runtime_error(site + ": `model gelPolarisation;` needs `transportParameters"
+                " { gel { solute; sieving {}; source; } }` in the residual");
+        gelSolute = law0->gelLimit()->solute;
+        if (!hasComponent(thermo, gelSolute))
+            throw std::runtime_error(site + ": the gel solute '" + gelSolute + "' is not a"
+                " component of this case's thermoPhysPropDict");
+        gelMW = thermo.comp(thermo.indexOf(gelSolute)).MW();
+        if (res->found("film"))
+        {
+            film = res->subDict("film");
+            for (const char* k : { "area", "conditions" })
+                if (!film->found(k))
+                    throw std::runtime_error(site + ": `film {}` declares no `" + std::string(k)
+                        + "` -- write `film { area <m2>; conditions \"...\"; }`, the bench"
+                          " whose channel and flow the coefficient belongs to");
+            if (!(film->lookupScalar("area", Dims::area) > 0.0) || film->lookupWord("conditions").empty())
+                throw std::runtime_error(site + ": `film {}` needs an area above 0 and its"
+                    " conditions in words");
+        }
+    }
+    else if (res->found("film"))
+        throw std::runtime_error(site + ": `film {}` names the bench of a fitted film"
+            " coefficient, and only `model gelPolarisation;` fits one");
+    const auto gelConc = [&](const MemRow& r)                 // kg/m3
+    {
+        scalar c = 0.0;
+        for (const auto& f : r.feed) if (f.first == gelSolute) c += f.second * gelMW;
+        return c;
+    };
+
     // ---- one evaluation: the model value of every measurement --------------
     struct Eval { std::vector<std::vector<scalar>> model; std::vector<scalar> Jw; bool ok = true; std::string why; };
     auto natural = [&](const sVector& th) -> sVector
@@ -697,8 +822,10 @@ int FitParameters::runMembraneFit(const DictPtr& dict, const ThermoPackage& ther
         {
             DictPtr rec = baseDict->deepCopy();
             DictPtr lp  = lawParams0 ? lawParams0->deepCopy() : nullptr;
+            scalar kFilm = kConst;
             for (std::size_t i = 0; i < P; ++i)
-                (params[i].inLaw ? lp : rec)->setScalarAtPath(params[i].inner, vals[i]);
+                if (params[i].isFilm) kFilm = vals[i];
+                else (params[i].inLaw ? lp : rec)->setScalarAtPath(params[i].inner, vals[i]);
             Membrane mem;
             mem.readFromDict(rec);
             for (std::size_t k = 0; k < rows.size(); ++k)
@@ -717,9 +844,9 @@ int FitParameters::runMembraneFit(const DictPtr& dict, const ThermoPackage& ther
                 std::vector<scalar> c_b;
                 for (const auto& f : row.feed)
                 { soluteIdx.push_back(thermo.indexOf(f.first)); c_b.push_back(f.second); }
-                if (!rowPol[k])
+                if (!rowPol[k] || filmFree)
                     rowPol[k] = std::make_unique<Polarisation>(buildPolarisation(res, thermo,
-                        soluteIdx, corr.get(), kConst, Dneutral, row.T,
+                        soluteIdx, corr.get(), kFilm, Dneutral, row.T,
                         "membrane fit '" + opName + "'", firstEval ? verbosity : 0,
                         rowLaw[k]->decomposesSaltsIntoIons()));
                 std::vector<scalar> B_s(soluteIdx.size(), 0.0);
@@ -811,7 +938,8 @@ int FitParameters::runMembraneFit(const DictPtr& dict, const ThermoPackage& ther
                   << "  Data:       " << rows.size() << " operating point(s) in "
                   << sets.size() << " dataset(s): " << nFitTerms << " fitted measurement(s), "
                   << nHeldTerms << " held out\n"
-                  << "  Rejection:  " << rejection << "   weighting " << weighting
+                  << "  Rejection:  " << (rejection.empty() ? "none measured" : rejection)
+                  << "   weighting " << weighting
                   << (weighting == "absolute" ? " (a rejection as a fraction, a flux relative;"
                                                 " no measurement uncertainty is read)" : "")
                   << "\n  Rows are evaluated in SERIES, each with its own warm-started law.\n";
@@ -1114,6 +1242,40 @@ int FitParameters::runMembraneFit(const DictPtr& dict, const ThermoPackage& ther
         if (n) diag_["feedC_mean_molm3"] = sum / scalar(n);
         memUnits_["feedC_mean_molm3"] = "mol/m3";
     }
+    //  THE RANGE OF THE EVIDENCE, for the gel law: where the fitted plateau was
+    //  seen, where c_gel/e falls against it, and how many of the fluxes belong
+    //  to the pressure (they say nothing of the film or of the gel).
+    scalar cLo = INFINITY, cHi = 0.0, cOverE = NaN, cOverE95 = NaN;
+    std::size_t nPressure = 0;
+    if (gelLaw)
+    {
+        scalar cGel = NaN, Aw = baseMem.A_w();
+        for (std::size_t i = 0; i < P; ++i)
+        {
+            if (params[i].inLaw)
+            {
+                cGel = vals[i];
+                if (identifiable) cOverE95 = tc * se[i] / std::exp(1.0);
+            }
+            if (params[i].path == "A_w") Aw = vals[i];
+        }
+        if (std::isnan(cGel)) cGel = lawParams0->subDict("gel")->lookupScalar("c_gel");
+        cOverE = cGel / std::exp(1.0);
+        for (std::size_t k = 0; k < rows.size(); ++k)
+        {
+            if (rows[k].heldOut) continue;
+            cLo = std::min(cLo, gelConc(rows[k]));
+            cHi = std::max(cHi, gelConc(rows[k]));
+            if (EF.Jw[k] >= Aw * rows[k].dP * (1.0 - 1.0e-12)) ++nPressure;
+        }
+        const auto put = [&](const std::string& k, scalar v, const std::string& u)
+        { diag_[k] = v; memUnits_[k] = u; };
+        put("evidence_cMin_" + gelSolute, cLo, "kg/m3");
+        put("evidence_cMax_" + gelSolute, cHi, "kg/m3");
+        put("c_gelOverE_" + gelSolute, cOverE, "kg/m3");
+        if (std::isfinite(cOverE95)) put("c_gelOverE_ci95_" + gelSolute, cOverE95, "kg/m3");
+        put("n_pressureControlled", static_cast<scalar>(nPressure), "-");
+    }
     headline_ = { "heldOut_AAD_pct", "chi2_reduced", "converged", "identifiable" };
     if (!nH) headline_.erase(headline_.begin());
 
@@ -1183,7 +1345,7 @@ int FitParameters::runMembraneFit(const DictPtr& dict, const ThermoPackage& ther
             std::cout << "    chi2 " << std::scientific << std::setprecision(5) << chi2
                       << " over " << nFitTerms << " fitted measurement(s), dof " << dof
                       << ";  in-sample AAD " << std::fixed << std::setprecision(3) << aadFit
-                      << " points  [IN-SAMPLE]\n"
+                      << (memInSampleUnit_ == "%" ? " % of the flux" : " points") << "  [IN-SAMPLE]\n"
                       << "  IDENTIFIABILITY\n"
                       << "    condition number (relative-scaled Jacobian) "
                       << std::scientific << std::setprecision(3) << condScaled
@@ -1206,6 +1368,22 @@ int FitParameters::runMembraneFit(const DictPtr& dict, const ThermoPackage& ther
             std::cout << "    -> " << (identifiable ? "IDENTIFIABLE" : "NOT IDENTIFIABLE")
                       << " (requires: converged, J^T J invertible, cond < 1e8, |corr| < 0.999, no active"
                          " bound)\n";
+        }
+        if (gelLaw)
+        {
+            std::cout << std::defaultfloat << std::setprecision(4)
+                      << "  RANGE OF THE EVIDENCE\n"
+                      << "    " << gelSolute << " from " << cLo << " to " << cHi << " kg/m3 in the"
+                         " fitted rows; " << nPressure << " of them under pressure control\n"
+                      << "    c_gel/e = " << cOverE;
+            if (std::isfinite(cOverE95)) std::cout << " +/- " << cOverE95 << " (95 %)";
+            std::cout << " kg/m3, "
+                      << (cOverE > cHi ? "ABOVE every point: an extrapolation, "
+                          : cOverE < cLo ? "BELOW every point: an extrapolation, "
+                          : "inside the range\n");
+            if (cOverE > cHi) std::cout << cOverE / cHi << " times the highest\n";
+            if (cOverE < cLo) std::cout << cOverE / cLo << " times the lowest\n";
+            std::cout << std::setprecision(6);
         }
         std::cout << "  HELD-OUT EVIDENCE\n";
         if (nH)
@@ -1247,7 +1425,15 @@ int FitParameters::runMembraneFit(const DictPtr& dict, const ThermoPackage& ther
         if (predicting)
             throw std::runtime_error(site + ": `output { record ...; }` on an operation with no"
                 " free parameter -- a prediction fits nothing, so there is no fitted record");
-        if (lawFree)
+        if (gelLaw && !film)
+            throw std::runtime_error(site + ": a record of the gel law carries its film, and the"
+                " film belongs to a bench -- declare `film { area <m2>; conditions \"...\"; }`"
+                " in the residual");
+        if (gelLaw && corr)
+            throw std::runtime_error(site + ": a record of the gel law carries ONE film"
+                " coefficient, and this fit computes the film from a correlation -- declare"
+                " `k_film` or free it");
+        if (lawFree && !gelLaw)
             throw std::runtime_error(site + ": `output { record ...; }` with a free parameter in"
                 " transportParameters -- " + law + "'s numbers are the law's block, not a"
                 " membrane record's; the fit reports them and the case declares them");
@@ -1267,11 +1453,13 @@ int FitParameters::runMembraneFit(const DictPtr& dict, const ThermoPackage& ther
         const std::string caseName = fs::current_path().filename().string();
 
         DictPtr rec = baseDict->deepCopy();
-        for (std::size_t i = 0; i < P; ++i) rec->setScalarAtPath(params[i].inner, vals[i]);
+        for (std::size_t i = 0; i < P; ++i)
+            if (!params[i].inLaw && !params[i].isFilm)
+                rec->setScalarAtPath(params[i].inner, vals[i]);
         Membrane fm; fm.readFromDict(rec);
         auto isFree = [&](const std::string& p) -> int
         {
-            for (std::size_t i = 0; i < P; ++i) if (params[i].path == p) return int(i);
+            for (std::size_t i = 0; i < P; ++i) if (params[i].recordPath == p) return int(i);
             return -1;
         };
         auto valueLine = [&](const std::string& key, const std::string& path, scalar v,
@@ -1281,7 +1469,8 @@ int FitParameters::runMembraneFit(const DictPtr& dict, const ThermoPackage& ther
             const int i = isFree(path);
             o << key << std::string(key.size() < 22 ? 22 - key.size() : 1, ' ')
               << (i >= 0 ? sig6(v) : full(v)) << ";   // " << unit << ", "
-              << (i >= 0 ? "FITTED" : "held at " + baseName + "'s value");
+              << (i >= 0 ? "FITTED" : path.rfind("gel.", 0) == 0 || path.rfind("film.", 0) == 0
+                      ? std::string("declared by the fit") : "held at " + baseName + "'s value");
             return o.str();
         };
         std::ostringstream body;
@@ -1313,20 +1502,52 @@ int FitParameters::runMembraneFit(const DictPtr& dict, const ThermoPackage& ther
                                             fm.poreDielectric(), "-") << "\n";
             body << "}\n";
         }
+        if (gelLaw)
+        {
+            //  The law's block with the fitted number in it, and the film with its
+            //  bench: read back by unitOperations/membrane/RecordedGelFilm.H only.
+            const DictPtr g = lawParams0->subDict("gel");
+            scalar cGel = NaN, k = kConst;
+            for (std::size_t i = 0; i < P; ++i)
+                if (params[i].inLaw) cGel = vals[i];
+                else if (params[i].isFilm) k = vals[i];
+            if (std::isnan(cGel)) cGel = g->lookupScalar("c_gel");
+            scalar Tlo = INFINITY, Thi = 0.0;
+            for (const auto& r : rows) { Tlo = std::min(Tlo, r.T); Thi = std::max(Thi, r.T); }
+            if (Thi - Tlo > 0.5)
+                throw std::runtime_error(site + ": the rows span " + full(Tlo) + " to " + full(Thi)
+                    + " K, and a record's film has one temperature");
+            body << "\ngel\n{\n    solute                " << gelSolute << ";\n    "
+                 << valueLine("c_gel", "gel.c_gel", cGel, "kg/m3") << "\n    sieving               { ";
+            for (const auto& s : g->subDict("sieving")->keys())
+                body << s << " " << full(g->subDict("sieving")->lookupScalar(s)) << "; ";
+            body << "}\n    source                \"" << g->lookupWord("source") << "\";\n}\n"
+                 << "\nfilm\n{\n    " << valueLine("k_film", "film.k_film", k, "m/s") << "\n"
+                 << "    area                  " << full(film->lookupScalar("area", Dims::area)) << " m2;\n"
+                 << "    T                     " << full(Tlo) << " K;\n"
+                 << "    conditions            \"" << film->lookupWord("conditions") << "\";\n}\n";
+        }
         if (fm.P_max_bar() > 0) body << "\nP_max          " << full(fm.P_max_bar()) << ";   // bar, " << baseName << "'s rating\n";
         if (fm.T_max_K()   > 0) body << "T_max          " << full(fm.T_max_K()) << ";   // K\n";
         if (fm.pH_min()    > 0) body << "pH_min         " << full(fm.pH_min()) << ";\n";
         if (fm.pH_max()    > 0) body << "pH_max         " << full(fm.pH_max()) << ";\n";
         if (fm.MWCO_Da()   > 0) body << "MWCO           " << full(fm.MWCO_Da()) << ";   // Da\n";
 
+        const auto measured = [&](bool flux)
+        {
+            return std::any_of(rows.begin(), rows.end(), [&](const MemRow& r) {
+                return std::any_of(r.meas.begin(), r.meas.end(),
+                                   [&](const MemMeas& m) { return m.isFlux == flux; }); });
+        };
+        const std::string measuredWords = !measured(false) ? "fluxes"
+            : rejection + " rejections" + (measured(true) ? " and fluxes" : "");
+        //  "Points" are of rejection; a flux deviates in per cent of itself
+        const auto word = [](const std::string& unit) { return unit == "%" ? "Percent" : "Points"; };
         std::ostringstream fit;
         fit << "\nfit\n{\n"
             << "    origin            fitted;\n"
             << "    method            \"fitParameters, residual kind membrane, model " << law
-            << ": Levenberg-Marquardt on " << rejection << " rejections"
-            << (std::any_of(rows.begin(), rows.end(), [](const MemRow& r) {
-                    return std::any_of(r.meas.begin(), r.meas.end(), [](const MemMeas& m) { return m.isFlux; }); })
-                    ? " and fluxes" : "")
+            << ": Levenberg-Marquardt on " << measuredWords
             << ", weighting " << weighting << "\";\n"
             << "    fittedInCase      " << caseName << ";\n"
             << "    operation         " << opName << ";\n"
@@ -1345,14 +1566,14 @@ int FitParameters::runMembraneFit(const DictPtr& dict, const ThermoPackage& ther
         if (part.hasAcceptance())
         {
             std::ostringstream b; b << part.acceptanceMaxAADPct();
-            fit << "    acceptance        { maxAADPoints " << b.str() << "; origin \""
+            fit << "    acceptance        { maxAAD" << word(memHeldOutUnit_) << " " << b.str() << "; origin \""
                 << part.acceptanceOrigin() << "\"; }\n";
         }
         else
             fit << "    acceptance        none;   // no band was declared before the fit\n";
-        fit << "    heldOut           { measurements " << nH << "; AADPoints "
+        fit << "    heldOut           { measurements " << nH << "; AAD" << word(memHeldOutUnit_) << " "
             << (nH ? sig6(aadHeld) : std::string("none")) << "; }\n"
-            << "    inSample          { measurements " << nF << "; AADPoints " << sig6(aadFit)
+            << "    inSample          { measurements " << nF << "; AAD" << word(memInSampleUnit_) << " " << sig6(aadFit)
             << "; chi2Reduced " << sig6(s2) << "; }\n"
             << "    identifiability   { conditionNumber " << sig6(condScaled)
             << "; maxAbsCorrelation " << sig6(maxAbsCorr) << "; }\n"
@@ -1364,16 +1585,16 @@ int FitParameters::runMembraneFit(const DictPtr& dict, const ThermoPackage& ther
             std::vector<std::string> order;
             for (std::size_t i = 0; i < P; ++i)
             {
-                const auto dot = params[i].path.find('.');
-                const std::string g = dot == std::string::npos ? "" : params[i].path.substr(0, dot);
+                const auto dot = params[i].recordPath.find('.');
+                const std::string g = dot == std::string::npos ? "" : params[i].recordPath.substr(0, dot);
                 if (!groups.count(g)) order.push_back(g);
                 groups[g].push_back(i);
             }
             auto entry = [&](std::size_t i, const std::string& in)
             {
-                const auto dot = params[i].path.find('.');
-                const std::string leaf = dot == std::string::npos ? params[i].path
-                                                                  : params[i].path.substr(dot + 1);
+                const auto dot = params[i].recordPath.find('.');
+                const std::string leaf = dot == std::string::npos ? params[i].recordPath
+                                                                  : params[i].recordPath.substr(dot + 1);
                 fit << in << leaf << "  { origin fitted; stderr " << sig6(se[i]) << "; ci95 "
                     << sig6(tc * se[i]) << "; unit \"" << params[i].unit << "\"; }\n";
             };
@@ -1391,7 +1612,7 @@ int FitParameters::runMembraneFit(const DictPtr& dict, const ThermoPackage& ther
         {
             const auto a = std::stoul(kv.first.substr(5, kv.first.find('.', 5) - 5));
             const auto b = std::stoul(kv.first.substr(kv.first.rfind('.') + 1));
-            fit << "        { a " << params[a].path << "; b " << params[b].path << "; r "
+            fit << "        { a " << params[a].recordPath << "; b " << params[b].recordPath << "; r "
                 << sig6(kv.second) << "; }\n";
         }
         fit << "    );\n}\n";

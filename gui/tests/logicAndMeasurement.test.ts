@@ -43,7 +43,7 @@ import { KNOBS } from "../src/ui/methods/rankineCycleFacts.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import {
   CASES, EXHIBIT_TAGS, PAIR_CASES, TABLE, agreementSpreadPct, anchorRowsOf, anchoredCases, certificateWord, ceilingWork, etaRows,
-  gold, guessShortfallPct, daviesRows, eosReference, eosRows, eosSpread, hamerWu, problemSolutions, daviesAdvisory, handAnchors, hxRatios, lawOf, lawRowsOf, pairRows, plantAnchors, productChangePct, turbineRefusal, workAtEta,
+  gold, guessShortfallPct, daviesRows, eosMolarMass, eosReference, eosRows, eosSpread, hamerWu, problemSolutions, daviesAdvisory, handAnchors, hxRatios, lawOf, lawRowsOf, pairRows, plantAnchors, productChangePct, turbineRefusal, workAtEta,
 } from "../src/ui/methods/logicAndMeasurementFacts.js";
 import { LOGIC_LIMITS, LOGIC_STEPS } from "../src/ui/methods/logicAndMeasurementLesson.js";
 import { LOGIC_PROBLEMS, LOGIC_QUIZ } from "../src/ui/methods/logicAndMeasurementQuiz.js";
@@ -211,6 +211,16 @@ describe("logic-and-measurement: steps 8 and 9, the quiz and the place in the tr
     const rows = eosRows();
     expect(rows.map((r) => r.roots650)).toEqual([1, 1, 2]);
     const ref = eosReference();
+    // C656 (1): the molar mass is the engine's, and each percentage is M/v against the reference density
+    expect(eosMolarMass()).toBe(18.015);
+    for (const r of rows) {
+      expect(r.dev450!).toBeCloseTo(100 * (18.015e-3 / r.v450! / ref.rho450! - 1), 9);
+      expect(Math.abs(r.dev450!)).toBeLessThan(0.2);
+      expect(Math.abs(r.dev650!)).toBeGreaterThan(25);
+    }
+    // by hand, SRK at 450 K and 1 bar: 0.018015 / 0.0372315 = 0.48387 against 0.48458 kg/m3
+    expect(rows[0]!.dev450!).toBeCloseTo(-0.15, 2);
+    expect(rows[2]!.dev650second!).toBeGreaterThan(50);
     expect(ref.roots650).toBe(1);
     expect(ref.rho650!).toBeCloseTo(388.4927, 3);
   });

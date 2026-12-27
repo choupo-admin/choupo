@@ -237,15 +237,13 @@ describe("equilibrium-or-rate-based: the lesson", () => {
       ],
       "RateBasedSegment.cpp": [
         "const scalar HGk = dz * s.vm / c.betaV, HLk = dz * s.lm / c.betaL;",
-        "const scalar HOGk = HGk + c.m * s.vm / s.lm * HLk;",
+        "transferUnits::heights(HGk, HLk, c.m * s.vm / s.lm);", "const scalar HOGk = tu.HOG",
         "profile_.columns[\"V\"]", "profile_.columns[\"L\"]", "profile_.columns[\"HOG\"]",
         "profile_.columns[\"HG\"]", "profile_.columns[\"HL\"]", "profile_.columns[\"m\"]",
         "profile_.columns[\"liquidFilmShare\"]", "kpis_[\"HETP\"] = HETP;",
       ],
-      "PackingDelft.cpp": [
-        "r.HOG = r.HG + s.lambda * r.HL;",
-        "r.HETP = (std::abs(s.lambda - 1.0) < 1.0e-9) ? r.HOG",
-      ],
+      "PackingDelft.cpp": ["transferUnits::heights(r.HG, r.HL, s.lambda);", "r.HETP = tu.HETP;"],
+      "TransferUnits.H": ["h.HOG = HG + lambda * HL;", "h.HETP = (std::fabs(lambda - 1.0) < 1.0e-9) ? h.HOG", "h.HOG * std::log(lambda) / (lambda - 1.0);"],
     };
     for (const [file, wants] of Object.entries(CLAIMS)) {
       expect(all, `the chapter no longer names ${file}`).toContain(file);
@@ -267,7 +265,7 @@ describe("equilibrium-or-rate-based: the lesson", () => {
     for (const r of [...DECISION_ROWS, ...EQ_RB_COSTS]) {
       const parts = r.origin.split(";").map((p) => p.trim());
       for (const p of parts) {
-        const ok = /^Examples? [1-6]/.test(p) || surnames.some((s) => p.startsWith(s));
+        const ok = /^Examples? [1-7]/.test(p) || surnames.some((s) => p.startsWith(s));
         expect(ok, `origin '${p}'`).toBe(true);
       }
     }
@@ -338,22 +336,23 @@ describe("equilibrium-or-rate-based: the handbook form", () => {
     expect(first).toBeGreaterThan(-1);
     expect(fig).toBeGreaterThan(first);
     expect(fig).toBeLessThan(h.indexOf("Definition. On tray j"));
-    const order = ["murphree", "overall", "point", "hetp", "rate-based", "local-hetp", "published", "choice"]
+    const order = ["murphree", "overall", "point", "hetp", "rate-based", "local-hetp", "feed-products", "published", "choice", "worked-problem"]
       .map((id) => h.indexOf(`data-handbook-section="${id}"`));
     for (const i of order) expect(i).toBeGreaterThan(-1);
     expect([...order].sort((x, y) => x - y)).toEqual(order);
     expect(h.indexOf('data-lesson-section="check"')).toBeGreaterThan(order[order.length - 1]!);
     expect(h.indexOf('data-lesson-section="limits"')).toBeGreaterThan(h.indexOf('data-lesson-section="check"'));
   });
-  it("six worked examples stand under their own headings, each in the section of its quantity", () => {
+  it("seven worked examples stand under their own headings, each in the section of its quantity", () => {
     const h = html();
     const titles = ["Example 1. Distillate impurity for 0.1 of efficiency", "Example 2. Real trays for a ppm specification",
       "Example 3. Three correlations on one sieve tray", "Example 4. HETP from the height of a transfer unit",
-      "Example 5. Interface and film resistances of the engine&#x27;s bed", "Example 6. Stripping factor and local HETP along the bed"];
+      "Example 5. Interface and film resistances of the engine&#x27;s bed", "Example 6. Stripping factor and local HETP along the bed",
+      "Example 7. One separation, by stages and by transfer units"];
     const at = titles.map((x) => h.indexOf(x));
     for (const i of at) expect(i).toBeGreaterThan(-1);
     expect([...at].sort((x, y) => x - y)).toEqual(at);
-    for (let k = 1; k <= 6; k++) expect(h).toContain(`data-example="${k}"`);
+    for (let k = 1; k <= 7; k++) expect(h).toContain(`data-example="${k}"`);
   });
   it("the tone: no second person, no coaching words in the chapter's text", () => {
     const prose = [EQ_RB_OPENING, ...EQ_RB_STEPS.flatMap((s) => [s.title, s.body, s.note ?? ""]),
@@ -365,10 +364,10 @@ describe("equilibrium-or-rate-based: the handbook form", () => {
     expect(prose).not.toMatch(/\(step \d\)/);
   });
   it("the problems keep their ids and point at steps the chapter has", () => {
-    expect(EQ_RB_QUIZ.map((q) => q.id)).toEqual(["murphree", "trace-spec", "where-from", "limits-of-one-number", "hetp-times-stages", "hetp"]);
+    expect(EQ_RB_QUIZ.map((q) => q.id)).toEqual(["murphree", "trace-spec", "where-from", "limits-of-one-number", "hetp-times-stages", "hetp", "two-sections"]);
     for (const q of EQ_RB_QUIZ) for (const n of q.steps) expect(EQ_RB_STEPS.some((s) => s.n === n), q.id).toBe(true);
     expect(EQ_RB_LIMITS.map((l) => l.id)).toEqual(["engine-lines", "papers-opened", "hetp-source", "no-rate-based",
-      "easy-column", "measured", "incomplete", "hetp-local", "overall-relation", "browser"]);
+      "easy-column", "measured", "incomplete", "hetp-local", "overall-relation", "feed-column", "browser"]);
   });
 });
 

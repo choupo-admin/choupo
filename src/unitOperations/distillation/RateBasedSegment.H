@@ -32,7 +32,8 @@ Class
     a `distillationColumn` (DEV.md 4c C329 part 2, slice B1; design record
     docs/design/c329-ratebased-at-general-reflux.md, sections 4 and 7.2).
 
-    WHAT IS SOLVED.  A binary packed bed at TOTAL reflux, cut into M
+    WHAT IS SOLVED.  A binary packed bed, at TOTAL reflux or with ONE FEED
+    AND TWO PRODUCTS (C677 D1), cut into M
     segments of height dz = H/M, numbered k = 0 (top) .. M-1 (bottom).  In
     each segment the vapour and the liquid are SEPARATE control volumes
     that meet at an interface; nothing assumes that the phases leaving a
@@ -47,7 +48,7 @@ Class
         T_I         the interface temperature
         v, l        V_k and L_k divided by the reference boil-up
 
-    and 5n + 5 equations (RateBasedSegment.cpp, `residual`):
+    and 5n + 5 equations (RateBasedKernel.cpp, `residual`):
 
         vapour component balances (n)    v y - v_in y_in - w = 0
         liquid component balances (n)    l x - l_in x_in + w = 0
@@ -76,15 +77,30 @@ Class
     equimolar counter-diffusion.  Without it the binary is under-determined,
     which is why it is not optional.
 
-    THE ENDS.  The reboiler is an EQUILIBRIUM stage below the bed: its liquid
+    THE ENDS AT TOTAL REFLUX.  The reboiler is an EQUILIBRIUM stage below the bed: its liquid
     composition is declared (totalReflux.composition, as on the transfer-unit
     bed), its vapour is y*(x_N) at its bubble point at the bed's bottom
     pressure, and its rate is the declared F-factor on the tower area.  The
     condenser is TOTAL: the reflux is the top vapour's composition returned
     at its bubble point at the declared top pressure, L_0 = V_0.
 
+    THE ENDS WITH A FEED (`feeds ( { stream <name>; height <m>; } );`, the
+    height measured from the TOP of the packing).  The feed cuts the bed into
+    a rectifying and a stripping SECTION, each with its own even segments, and
+    enters at the face between them: its liquid part joins the liquid entering
+    the stripping section, its vapour part the vapour entering the rectifying
+    one, each at the FEED'S OWN enthalpy.  The reboiler is a partial one,
+    solved with the bed (x_R, T_R, the boil-up V_R and the bottoms B: n + 3
+    unknowns, padded to a block of 5n + 5), so M (5n + 5) + (n + 3) unknowns
+    in all.  The total condenser returns R/(R + 1) of the top vapour, at its
+    bubble point or at a declared `refluxTemperature`; it adds no unknown.
+    One specification at each end: the top's `refluxRatio` or
+    `distillateRate`, the bottom's `bottomsRate`, `boilupRatio` or `fFactor`
+    (the pair refluxRatio and distillateRate is read as B = F - D).  The
+    PURITIES are results.  Equations: Theory Guide, \label{sec:rateBasedProducts}.
+
     THE STRUCTURE.  Every row of segment k reads segments k-1, k and k+1
-    only, so the Jacobian is block-tridiagonal with blocks of 5n + 5; it is
+    only (the reboiler's block, segment M-1 and itself), so the Jacobian is block-tridiagonal with blocks of 5n + 5; it is
     DECLARED to the Newton (solver/NewtonND.H, BlockTri) and AUDITED against
     the dense Jacobian on the first iteration.
 

@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 202,
+      "chapterCount": 207,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -115,7 +115,7 @@
         {
           "tool": "machine-stages",
           "label": "Stages",
-          "why": "A compressor and a turbine split into stages: the pressure and temperature at every station, the efficiency of the machine against the efficiency of its stage, and cooling between stages.",
+          "why": "A compressor, a gas turbine and a steam turbine split into stages: the pressure and temperature at every station, the efficiency of the machine against the efficiency of its stage, cooling between stages, and the stage where steam starts to condense.",
           "href": "/app/?workspace=methods&tool=machine-stages"
         },
         {
@@ -133,7 +133,7 @@
         {
           "tool": "cold-from-heat",
           "label": "Cold from heat",
-          "why": "Can steam make cold: the reversible bound of a heat-driven refrigerator, water at vacuum on the engine with a compressor against a pump, the absorption machine drawn, and the steam jet through the Laval chapter's ejector model.",
+          "why": "Can steam make cold: the reversible bound of a heat-driven refrigerator, water at vacuum on the engine with a compressor against a pump, the absorption machine drawn, and the steam jet by a hand estimate beside the engine's ejector unit.",
           "href": "/app/?workspace=methods&tool=cold-from-heat"
         },
         {
@@ -293,6 +293,12 @@
           "href": "/app/?workspace=methods&tool=bjerrum"
         },
         {
+          "tool": "titration-curve",
+          "label": "Titration and dosing",
+          "why": "How much reagent takes a water to a pH: three acids on one dose, the slope that makes the last tenth hard, the heat, and a dosing unit with a strong and a weak reagent.",
+          "href": "/app/?workspace=methods&tool=titration-curve"
+        },
+        {
           "tool": "isopiestic-method",
           "label": "The isopiestic method",
           "why": "Where a measured activity coefficient comes from: dishes weighed at one vapor pressure.",
@@ -449,6 +455,12 @@
           "href": "/app/?workspace=methods&tool=limiting-reactant"
         },
         {
+          "tool": "heat-of-reaction",
+          "label": "Heat of reaction",
+          "why": "How well the heat of a reaction in the liquid is known, how it is measured, and what an error does to the cooling.",
+          "href": "/app/?workspace=methods&tool=heat-of-reaction"
+        },
+        {
           "tool": "vanheerden",
           "label": "Stability",
           "why": "Heat generated against heat removed in a stirred tank: steady states, ignition and extinction.",
@@ -593,6 +605,12 @@
           "href": "/app/?workspace=methods&tool=reboiler-condenser-choice"
         },
         {
+          "tool": "vacuum-system",
+          "label": "Vacuum system",
+          "why": "What a condenser cannot hold: the air that leaks in and its vapor, and the ejectors, condensers or pump that take them to the atmosphere.",
+          "href": "/app/?workspace=methods&tool=vacuum-system"
+        },
+        {
           "tool": "feed-stage",
           "label": "Feed",
           "why": "Optimum feed stage, and the penalty of a misplaced feed.",
@@ -679,7 +697,7 @@
         {
           "tool": "reactive-absorption",
           "label": "Reactive absorption",
-          "why": "A gas that reacts in the liquid film: capacity and rate, the Hatta number of a tower by hand, the bed or the hydroxide that 90 % costs, and twelve measured runs beside the model.",
+          "why": "A gas that reacts in the liquid film: capacity and rate, the Hatta number of a tower by hand, the bed or the hydroxide that 90 % costs, twelve measured runs beside the model, and a slower reaction shared between film and bulk.",
           "href": "/app/?workspace=methods&tool=reactive-absorption"
         },
         {
@@ -801,6 +819,12 @@
           "label": "Batch filtration",
           "why": "Concentration and diafiltration of a UF or NF batch: the solute balance under two volume balances.",
           "href": "/app/?workspace=methods&tool=batch-membrane"
+        },
+        {
+          "tool": "uf-optimal-control",
+          "label": "When to wash",
+          "why": "Fit the flux of the bench, choose the moment to open the wash water, and compare a run at the bench with the model.",
+          "href": "/app/?workspace=methods&tool=uf-optimal-control"
         },
         {
           "tool": "fluidised-beds",
@@ -1127,6 +1151,12 @@
           "href": "/app/?workspace=methods&tool=networks-in-thermodynamics"
         },
         {
+          "tool": "model-fitting",
+          "label": "Fitting",
+          "why": "One table of numbers fitted to every kind of measurement: the way back, the balance, and the honest test.",
+          "href": "/app/?workspace=methods&tool=model-fitting"
+        },
+        {
           "tool": "least-squares",
           "label": "Least squares",
           "why": "Fitted parameters",
@@ -1426,7 +1456,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 49,
+      "chapterCount": 50,
       "chapters": [
         {
           "tool": "thermodynamic-system",
@@ -1485,7 +1515,7 @@
         {
           "tool": "machine-stages",
           "label": "Stages",
-          "why": "A compressor and a turbine split into stages: the pressure and temperature at every station, the efficiency of the machine against the efficiency of its stage, and cooling between stages.",
+          "why": "A compressor, a gas turbine and a steam turbine split into stages: the pressure and temperature at every station, the efficiency of the machine against the efficiency of its stage, cooling between stages, and the stage where steam starts to condense.",
           "href": "/app/?workspace=methods&tool=machine-stages"
         },
         {
@@ -1503,7 +1533,7 @@
         {
           "tool": "cold-from-heat",
           "label": "Cold from heat",
-          "why": "Can steam make cold: the reversible bound of a heat-driven refrigerator, water at vacuum on the engine with a compressor against a pump, the absorption machine drawn, and the steam jet through the Laval chapter's ejector model.",
+          "why": "Can steam make cold: the reversible bound of a heat-driven refrigerator, water at vacuum on the engine with a compressor against a pump, the absorption machine drawn, and the steam jet by a hand estimate beside the engine's ejector unit.",
           "href": "/app/?workspace=methods&tool=cold-from-heat"
         },
         {
@@ -1663,6 +1693,12 @@
           "href": "/app/?workspace=methods&tool=bjerrum"
         },
         {
+          "tool": "titration-curve",
+          "label": "Titration and dosing",
+          "why": "How much reagent takes a water to a pH: three acids on one dose, the slope that makes the last tenth hard, the heat, and a dosing unit with a strong and a weak reagent.",
+          "href": "/app/?workspace=methods&tool=titration-curve"
+        },
+        {
           "tool": "isopiestic-method",
           "label": "The isopiestic method",
           "why": "Where a measured activity coefficient comes from: dishes weighed at one vapor pressure.",
@@ -1786,7 +1822,12 @@
         }
       ],
       "toWrite": [],
-      "seeAlso": []
+      "seeAlso": [
+        {
+          "tool": "heat-of-reaction",
+          "why": "How well the heat of a reaction in the liquid is known, how it is measured, and what an error does to the cooling."
+        }
+      ]
     },
     {
       "id": "pure-fluids-cycles",
@@ -1819,7 +1860,7 @@
         {
           "tool": "machine-stages",
           "label": "Stages",
-          "why": "A compressor and a turbine split into stages: the pressure and temperature at every station, the efficiency of the machine against the efficiency of its stage, and cooling between stages.",
+          "why": "A compressor, a gas turbine and a steam turbine split into stages: the pressure and temperature at every station, the efficiency of the machine against the efficiency of its stage, cooling between stages, and the stage where steam starts to condense.",
           "href": "/app/?workspace=methods&tool=machine-stages"
         },
         {
@@ -1837,7 +1878,7 @@
         {
           "tool": "cold-from-heat",
           "label": "Cold from heat",
-          "why": "Can steam make cold: the reversible bound of a heat-driven refrigerator, water at vacuum on the engine with a compressor against a pump, the absorption machine drawn, and the steam jet through the Laval chapter's ejector model.",
+          "why": "Can steam make cold: the reversible bound of a heat-driven refrigerator, water at vacuum on the engine with a compressor against a pump, the absorption machine drawn, and the steam jet by a hand estimate beside the engine's ejector unit.",
           "href": "/app/?workspace=methods&tool=cold-from-heat"
         },
         {
@@ -2137,6 +2178,10 @@
         {
           "tool": "networks-in-thermodynamics",
           "why": "A predicted pair where none was measured: what a neural network is, and how far one prediction holds."
+        },
+        {
+          "tool": "model-fitting",
+          "why": "How such a set is fitted to activities, heats and solubilities together, and how it is tested on a salt it never saw."
         }
       ]
     },
@@ -2208,6 +2253,10 @@
       "toWrite": [],
       "seeAlso": [
         {
+          "tool": "heat-of-reaction",
+          "why": "How well the heat of a reaction in the liquid is known, how it is measured, and what an error does to the cooling."
+        },
+        {
           "tool": "approach-to-equilibrium",
           "why": "The Gibbs reactor, the temperature approach and its sign."
         },
@@ -2234,12 +2283,12 @@
         "electrolyte-solutions"
       ],
       "line": null,
-      "intro": "The entry chapter on ionic solutions, then speciation against pH, the activity models of aqueous electrolytes, the mixing parameters of a salt mixture from ternary solubility, and the volatile weak electrolytes of a sour-water stripper.",
+      "intro": "The entry chapter on ionic solutions, then speciation against pH, the dose that reaches a pH, the activity models of aqueous electrolytes, the mixing parameters of a salt mixture from ternary solubility, and the volatile weak electrolytes of a sour-water stripper.",
       "entry": "ionic-solutions",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 11,
+      "chapterCount": 12,
       "chapters": [
         {
           "tool": "ionic-solutions",
@@ -2252,6 +2301,12 @@
           "label": "Speciation",
           "why": "Carbonate speciation against pH from 44 engine equilibrium calculations.",
           "href": "/app/?workspace=methods&tool=bjerrum"
+        },
+        {
+          "tool": "titration-curve",
+          "label": "Titration and dosing",
+          "why": "How much reagent takes a water to a pH: three acids on one dose, the slope that makes the last tenth hard, the heat, and a dosing unit with a strong and a weak reagent.",
+          "href": "/app/?workspace=methods&tool=titration-curve"
         },
         {
           "tool": "isopiestic-method",
@@ -2727,6 +2782,10 @@
         {
           "tool": "laval-nozzle",
           "why": "The ejector that pumps the air out."
+        },
+        {
+          "tool": "vacuum-system",
+          "why": "How much gas the vent of a condenser gives, and the set that pumps it."
         }
       ]
     },
@@ -2743,7 +2802,7 @@
       "sequence": true,
       "lookup": false,
       "published": true,
-      "chapterCount": 11,
+      "chapterCount": 12,
       "chapters": [
         {
           "tool": "reactor-balances",
@@ -2786,6 +2845,12 @@
           "label": "Feed ratio",
           "why": "Fresh-feed and reactor-inlet ratios of a recycle loop, and which reactant to limit.",
           "href": "/app/?workspace=methods&tool=limiting-reactant"
+        },
+        {
+          "tool": "heat-of-reaction",
+          "label": "Heat of reaction",
+          "why": "How well the heat of a reaction in the liquid is known, how it is measured, and what an error does to the cooling.",
+          "href": "/app/?workspace=methods&tool=heat-of-reaction"
         },
         {
           "tool": "vanheerden",
@@ -2855,7 +2920,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 7,
+      "chapterCount": 8,
       "chapters": [
         {
           "tool": "levenspiel",
@@ -2888,6 +2953,12 @@
           "href": "/app/?workspace=methods&tool=limiting-reactant"
         },
         {
+          "tool": "heat-of-reaction",
+          "label": "Heat of reaction",
+          "why": "How well the heat of a reaction in the liquid is known, how it is measured, and what an error does to the cooling.",
+          "href": "/app/?workspace=methods&tool=heat-of-reaction"
+        },
+        {
           "tool": "vanheerden",
           "label": "Stability",
           "why": "Heat generated against heat removed in a stirred tank: steady states, ignition and extinction.",
@@ -2913,6 +2984,10 @@
         {
           "tool": "process-safety",
           "why": "Removal of the hazard before protective layers are added."
+        },
+        {
+          "tool": "calorimetry",
+          "why": "Shape, disorder, strain, ions and equilibrium of molecules, each read from one kind of measured heat."
         }
       ]
     },
@@ -2991,7 +3066,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 61,
+      "chapterCount": 63,
       "chapters": [
         {
           "tool": "unit-operation-principle",
@@ -3114,6 +3189,12 @@
           "href": "/app/?workspace=methods&tool=reboiler-condenser-choice"
         },
         {
+          "tool": "vacuum-system",
+          "label": "Vacuum system",
+          "why": "What a condenser cannot hold: the air that leaks in and its vapor, and the ejectors, condensers or pump that take them to the atmosphere.",
+          "href": "/app/?workspace=methods&tool=vacuum-system"
+        },
+        {
           "tool": "feed-stage",
           "label": "Feed",
           "why": "Optimum feed stage, and the penalty of a misplaced feed.",
@@ -3200,7 +3281,7 @@
         {
           "tool": "reactive-absorption",
           "label": "Reactive absorption",
-          "why": "A gas that reacts in the liquid film: capacity and rate, the Hatta number of a tower by hand, the bed or the hydroxide that 90 % costs, and twelve measured runs beside the model.",
+          "why": "A gas that reacts in the liquid film: capacity and rate, the Hatta number of a tower by hand, the bed or the hydroxide that 90 % costs, twelve measured runs beside the model, and a slower reaction shared between film and bulk.",
           "href": "/app/?workspace=methods&tool=reactive-absorption"
         },
         {
@@ -3322,6 +3403,12 @@
           "label": "Batch filtration",
           "why": "Concentration and diafiltration of a UF or NF batch: the solute balance under two volume balances.",
           "href": "/app/?workspace=methods&tool=batch-membrane"
+        },
+        {
+          "tool": "uf-optimal-control",
+          "label": "When to wash",
+          "why": "Fit the flux of the bench, choose the moment to open the wash water, and compare a run at the bench with the model.",
+          "href": "/app/?workspace=methods&tool=uf-optimal-control"
         },
         {
           "tool": "fluidised-beds",
@@ -3455,7 +3542,12 @@
         }
       ],
       "toWrite": [],
-      "seeAlso": []
+      "seeAlso": [
+        {
+          "tool": "vacuum-system",
+          "why": "Ejectors in series with condensers, or a pump, on the gas of a vacuum column."
+        }
+      ]
     },
     {
       "id": "heat",
@@ -3526,7 +3618,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 43,
+      "chapterCount": 45,
       "chapters": [
         {
           "tool": "column-system",
@@ -3575,6 +3667,12 @@
           "label": "Reboiler and condenser",
           "why": "A kettle and a vertical thermosiphon on one duty, and the condenser variants, with the engine's numbers.",
           "href": "/app/?workspace=methods&tool=reboiler-condenser-choice"
+        },
+        {
+          "tool": "vacuum-system",
+          "label": "Vacuum system",
+          "why": "What a condenser cannot hold: the air that leaks in and its vapor, and the ejectors, condensers or pump that take them to the atmosphere.",
+          "href": "/app/?workspace=methods&tool=vacuum-system"
         },
         {
           "tool": "feed-stage",
@@ -3663,7 +3761,7 @@
         {
           "tool": "reactive-absorption",
           "label": "Reactive absorption",
-          "why": "A gas that reacts in the liquid film: capacity and rate, the Hatta number of a tower by hand, the bed or the hydroxide that 90 % costs, and twelve measured runs beside the model.",
+          "why": "A gas that reacts in the liquid film: capacity and rate, the Hatta number of a tower by hand, the bed or the hydroxide that 90 % costs, twelve measured runs beside the model, and a slower reaction shared between film and bulk.",
           "href": "/app/?workspace=methods&tool=reactive-absorption"
         },
         {
@@ -3785,6 +3883,12 @@
           "label": "Batch filtration",
           "why": "Concentration and diafiltration of a UF or NF batch: the solute balance under two volume balances.",
           "href": "/app/?workspace=methods&tool=batch-membrane"
+        },
+        {
+          "tool": "uf-optimal-control",
+          "label": "When to wash",
+          "why": "Fit the flux of the bench, choose the moment to open the wash water, and compare a run at the bench with the model.",
+          "href": "/app/?workspace=methods&tool=uf-optimal-control"
         }
       ],
       "toWrite": [],
@@ -3805,7 +3909,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 17,
+      "chapterCount": 18,
       "chapters": [
         {
           "tool": "column-system",
@@ -3854,6 +3958,12 @@
           "label": "Reboiler and condenser",
           "why": "A kettle and a vertical thermosiphon on one duty, and the condenser variants, with the engine's numbers.",
           "href": "/app/?workspace=methods&tool=reboiler-condenser-choice"
+        },
+        {
+          "tool": "vacuum-system",
+          "label": "Vacuum system",
+          "why": "What a condenser cannot hold: the air that leaks in and its vapor, and the ejectors, condensers or pump that take them to the atmosphere.",
+          "href": "/app/?workspace=methods&tool=vacuum-system"
         },
         {
           "tool": "feed-stage",
@@ -3988,7 +4098,7 @@
         {
           "tool": "reactive-absorption",
           "label": "Reactive absorption",
-          "why": "A gas that reacts in the liquid film: capacity and rate, the Hatta number of a tower by hand, the bed or the hydroxide that 90 % costs, and twelve measured runs beside the model.",
+          "why": "A gas that reacts in the liquid film: capacity and rate, the Hatta number of a tower by hand, the bed or the hydroxide that 90 % costs, twelve measured runs beside the model, and a slower reaction shared between film and bulk.",
           "href": "/app/?workspace=methods&tool=reactive-absorption"
         },
         {
@@ -4164,7 +4274,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 3,
+      "chapterCount": 4,
       "chapters": [
         {
           "tool": "membrane-separation",
@@ -4183,6 +4293,12 @@
           "label": "Batch filtration",
           "why": "Concentration and diafiltration of a UF or NF batch: the solute balance under two volume balances.",
           "href": "/app/?workspace=methods&tool=batch-membrane"
+        },
+        {
+          "tool": "uf-optimal-control",
+          "label": "When to wash",
+          "why": "Fit the flux of the bench, choose the moment to open the wash water, and compare a run at the bench with the model.",
+          "href": "/app/?workspace=methods&tool=uf-optimal-control"
         }
       ],
       "toWrite": [],
@@ -4744,6 +4860,10 @@
           "why": "Water that is never taken in never has to be cleaned."
         },
         {
+          "tool": "titration-curve",
+          "why": "The neutralization step in full: the curve, the stages and the reagent."
+        },
+        {
           "tool": "sour-water",
           "why": "A stripper in which ammonia and acid gases hold one another as ions."
         },
@@ -5163,6 +5283,10 @@
         {
           "tool": "control-valve",
           "why": "The other end of the loop: a valve's characteristic, authority, gain and fail position."
+        },
+        {
+          "tool": "titration-curve",
+          "why": "A process whose gain changes a hundred thousand times along its own curve."
         }
       ]
     },
@@ -5374,6 +5498,10 @@
       "toWrite": [],
       "seeAlso": [
         {
+          "tool": "heat-of-reaction",
+          "why": "How well the heat of a reaction in the liquid is known, how it is measured, and what an error does to the cooling."
+        },
+        {
           "tool": "vanheerden",
           "why": "Heat generated against heat removed: steady states, ignition, extinction."
         }
@@ -5521,7 +5649,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 19,
+      "chapterCount": 20,
       "chapters": [
         {
           "tool": "equations-to-result",
@@ -5552,6 +5680,12 @@
           "label": "Networks",
           "why": "A neural network built by hand and placed inside the Gibbs-Duhem relation, and one predicted pair judged in mass per cent and kelvin.",
           "href": "/app/?workspace=methods&tool=networks-in-thermodynamics"
+        },
+        {
+          "tool": "model-fitting",
+          "label": "Fitting",
+          "why": "One table of numbers fitted to every kind of measurement: the way back, the balance, and the honest test.",
+          "href": "/app/?workspace=methods&tool=model-fitting"
         },
         {
           "tool": "least-squares",
@@ -5655,7 +5789,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 4,
+      "chapterCount": 5,
       "chapters": [
         {
           "tool": "property-origins",
@@ -5680,6 +5814,12 @@
           "label": "Networks",
           "why": "A neural network built by hand and placed inside the Gibbs-Duhem relation, and one predicted pair judged in mass per cent and kelvin.",
           "href": "/app/?workspace=methods&tool=networks-in-thermodynamics"
+        },
+        {
+          "tool": "model-fitting",
+          "label": "Fitting",
+          "why": "One table of numbers fitted to every kind of measurement: the way back, the balance, and the honest test.",
+          "href": "/app/?workspace=methods&tool=model-fitting"
         }
       ],
       "toWrite": [],
@@ -6014,6 +6154,14 @@
       ]
     },
     {
+      "id": "model-fitting",
+      "home": "property-estimation",
+      "family": "property-estimation",
+      "referencedFrom": [
+        "mixtures"
+      ]
+    },
+    {
       "id": "gas-emissions",
       "home": "effluents-emissions",
       "family": "effluents-emissions",
@@ -6024,6 +6172,15 @@
       "home": "pure-fluids-cycles",
       "family": "pure-fluids-cycles",
       "referencedFrom": []
+    },
+    {
+      "id": "titration-curve",
+      "home": "electrolyte-solutions",
+      "family": "electrolyte-solutions",
+      "referencedFrom": [
+        "effluents-emissions",
+        "instrumentation"
+      ]
     },
     {
       "id": "operating-window",
@@ -6044,7 +6201,9 @@
       "id": "calorimetry",
       "home": "thermodynamics",
       "family": "thermodynamics",
-      "referencedFrom": []
+      "referencedFrom": [
+        "ideal-reactors"
+      ]
     },
     {
       "id": "what-is-temperature",
@@ -6318,6 +6477,15 @@
       "referencedFrom": [
         "heat-transfer",
         "sizing-selection"
+      ]
+    },
+    {
+      "id": "vacuum-system",
+      "home": "distillation",
+      "family": "distillation",
+      "referencedFrom": [
+        "simultaneous-transport",
+        "pressure-and-flow"
       ]
     },
     {
@@ -6832,6 +7000,16 @@
       ]
     },
     {
+      "id": "heat-of-reaction",
+      "home": "ideal-reactors",
+      "family": "reactors",
+      "referencedFrom": [
+        "thermodynamics",
+        "chemical-equilibrium",
+        "inherent-safety"
+      ]
+    },
+    {
       "id": "standard-state",
       "home": "chemical-equilibrium",
       "family": "chemical-equilibrium",
@@ -6953,6 +7131,12 @@
     },
     {
       "id": "batch-membrane",
+      "home": "membranes",
+      "family": "membranes",
+      "referencedFrom": []
+    },
+    {
+      "id": "uf-optimal-control",
       "home": "membranes",
       "family": "membranes",
       "referencedFrom": []

@@ -207,6 +207,13 @@ private:
     sVector solveColumn_(const sVector& y0, scalar T_pot, scalar R,
                          bool* closed = nullptr);
 
+    // The same cascade with every stage solved together (one tridiagonal
+    // system per component between bubble points), used when the upward sweep
+    // of solveColumn_ finds no feasible x_D (C1043).  True when it closed to
+    // `tol`; xD is then y_N and resid the largest move of a stage vapour.
+    bool closeCascadeTogether_(const sVector& y0, scalar R, scalar tol,
+                               sVector& xD, scalar& resid);
+
     // constantComposition: the bracketed R-solve over a feasibility map
     // (never a bare Newton).  Returns true and sets refluxRatio_ when the
     // target is reachable from the CURRENT pot; returns false when the

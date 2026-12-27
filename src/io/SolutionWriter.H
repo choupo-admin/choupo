@@ -145,6 +145,7 @@ Description
 #include <map>
 #include <set>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace Choupo {
@@ -229,18 +230,25 @@ public:
     //  zeros trimmed: `0`, `0.5`, `1`, `10.5`), in the layout of `0/`:
     //      <time>/<stream>                  every stream, ONE file each
     //      <time>/internalStates/<unit>     every inventory unit's holdup
+    //      <time>/<unit file>               what a unit hands over for itself
+    //                                       (the fixed bed's <unit>.profile)
     //  Written into a temporary directory and renamed into place whole, so a
     //  reader never meets a half-written instant.  Appends one row per time
     //  to `solution.log` and refreshes the `latest` symlink.  Purge is OFF for
     //  the dynamic path (a transient trajectory is the whole point --- you
     //  keep every written time).  `t` is the absolute time; `app` labels the
     //  headers; `thermo` prices nothing -- the stream writer needs it for the
-    //  component names and the phase pin.
+    //  component names and the phase pin.  `unitFiles` are (leaf name, text)
+    //  pairs: a RESULT of the instant, never read back; a leaf that is empty,
+    //  repeated, a path, a stream's or `internalStates` is an engine defect
+    //  and throws std::logic_error before anything is written.
     void writeDynamicInstant(scalar                                        t,
                              const std::string&                            app,
                              const std::vector<InternalStateIO::Holdup>&   holdups,
                              const std::map<std::string, ProcessStream>&   streams,
-                             const ThermoPackage&                          thermo);
+                             const ThermoPackage&                          thermo,
+                             const std::vector<std::pair<std::string, std::string>>&
+                                                                           unitFiles = {});
 
     // THE TIME-INTEGRATED BINARIES' reading of `solutionControl {}` -- ONE
     // home for both drivers (choupoBatch; choupoCtrl + choupoSemiContinuous).

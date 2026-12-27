@@ -19,10 +19,15 @@ behind any of them).  A producer differs from the shipped case by two scalars on
   * the scale f of the plant: the hydrogen and nitrogen feeds, the four compressor shaft powers and
     the tear seed (the five composition flows of 0/Recycle) are multiplied together.
 
-Per producer: the engine's annual production (revenue / product price), cash cost of manufacture per kg
-(`productionCostPerKg`), the break-even price of the product (`breakEven_price_ProductNH3`, the full
-cost), the direct variable cost ((C_RM + C_UT + C_WT) over the annual production, a page ratio on engine rows; Turton's group 1.23 (C_RM + C_UT + C_WT), `breakEven_operating_variable`, is recorded beside it), the
-fixed capital and the NPV at the case's product price, and the engine's rows of the whole appraisal.
+Per producer, all engine rows: the annual production (`annualProductMass`), the bills per kg
+(`directVariableCostPerKg`, C1000 E1), the variable cost per kg with the method's factor 1.23
+(`variableCostPerKg`), the cash cost of manufacture per kg (`productionCostPerKg`), the break-even price of
+the product (`breakEven_price_ProductNH3`, the full cost), the fixed capital and the NPV at the case's
+product price, and the engine's rows of the whole appraisal.
+The FORMULA PRICE (C1000 E3): for each share s the product price is declared as `price { base ...;
+coefficient s x gamma; stream H2Feed; }` (gamma the hydrogen bought per kg of product) in a case whose
+hydrogen costs 1.7, and the case's own `sensitivity` on `price.H2Feed` moves the two prices together to the other
+hydrogen costs: two ends per run.  The PRICE OF ELECTRICITY is moved in its own unit (EUR/GJ) by the same block.
 Also recorded: producer C (the case as shipped) at the three prices of the case's sensitivity and at the
 cash cost of every producer rounded to four decimals (the prices a live run of the page can be asked at),
 and the golden `kpi economics` rows of the case, read from its `expected` file, which the test holds
@@ -40,7 +45,7 @@ ENV = dict(os.environ, CHOUPO_HOME=str(ROOT))
 BIN = Path(os.environ.get("CHOUPO_SOLVE") or (ROOT / "choupoSolve"))   # a worktree without a build: CHOUPO_SOLVE=<primary>/choupoSolve
 
 ECON = "constant/economics"
-KEYS = ("productionCostPerKg", "breakEven_price_ProductNH3", "breakEven_price_H2Feed", "breakEven_operating_variable",
+KEYS = ("annualProductMass", "directVariableCostPerKg", "variableCostPerKg", "C_OL", "productionCostPerKg", "breakEven_price_ProductNH3", "breakEven_price_H2Feed", "breakEven_operating_variable",
         "breakEven_operating_fixed", "C_RM", "C_UT", "FCI", "NPV")
 FEEDS = {"0/H2Feed": [("H2", 4410.0)], "0/N2Feed": [("N2", 1469.853), ("Ar", 0.147)],
          "0/Recycle": [("N2", 6524.0), ("H2", 19572.0), ("NH3", 650.0), ("Ar", 325.0)]}
@@ -98,7 +103,7 @@ def extrapolations(out):
     return res
 
 
-def run(price=None, h2=None, scale=1.0, rate=None):
+def run(price=None, h2=None, scale=1.0, rate=None, formula=None, ends=None):
     """Copy the case, apply the overrides, run, return the parsed result."""
     tmp = Path(tempfile.mkdtemp(prefix="c779_"))
     dst = tmp / CASE.name
@@ -111,6 +116,14 @@ def run(price=None, h2=None, scale=1.0, rate=None):
         if h2 is not None:
             t = price_edit(t, 2, h2)
         p.write_text(t)
+    if formula is not None:
+        base, coefficient = formula
+        p = dst / ECON
+        p.write_text(sub1(p.read_text(), r"(stream[ \t]+ProductNH3;\s*\n[ \t]*price[ \t]+)[0-9.]+;",
+                          r"\g<1>{ base %.12g; coefficient %.12g; stream H2Feed; }" % (base, coefficient), "price of ProductNH3"))
+    for key, (lo, hi) in (ends or {}).items():
+        p = dst / "system/postDict"
+        p.write_text(sub1(p.read_text(), r"(^[ \t]*%s[ \t]+)\{[^}]*\}" % re.escape(key), r"\g<1>{ absolute ( %.12g %.12g ); }" % (lo, hi), key))
     if rate is not None:
         p = dst / "system/postDict"
         p.write_text(sub1(p.read_text(), r"(^[ \t]*streamFactor[ \t]+)[0-9.]+(;)", r"\g<1>%s\g<2>" % num(rate), "streamFactor"))
@@ -147,6 +160,14 @@ def record(d):
     rec["operatingHours"] = e["operatingHours"]
     rec["costExtrapolations"] = d.get("_extrapolations", [])
     return rec
+
+
+def sens(d, name):
+    """The published row of one input of the case's sensitivity."""
+    rows = [x for x in d["economics"]["sensitivity"]["inputs"] if x["input"] == name]
+    if len(rows) != 1:
+        raise SystemExit("sensitivity row '%s' found %d times" % (name, len(rows)))
+    return rows[0]
 
 
 def golden():
@@ -188,6 +209,8 @@ RATE_PRICES = [0.530, 0.692]
 IDX_H2 = [1.7, 2.0, 2.8, 3.9, 8.0]                           # the hydrogen costs of the contract families
 IDX_SHARES = [0.0, 0.25, 0.5, 0.75, 1.0, 1.23]               # share of the hydrogen cost passed to the product price
 IDX_BASE_H2, IDX_BASE_PRICE = 1.7, 0.692
+IDX_ENDS = [(2.0, 8.0), (2.8, 3.9)]                          # the ends of the two sensitivities of each share
+POWER_MWH = [0.0, 50.0, 200.0, 400.0]                        # price of electricity, EUR/MWh: free, half, twice and four times the catalogue's round figure
 TABLETS = {  # label, case path under tutorials/
     "apalutamide01_tablets": "batch/plant/apalutamide01_tablets",
     "donepezil01_tablets": "batch/plant/donepezil01_tablets",
@@ -239,13 +262,13 @@ def build():
     for pid, h2, scale, skey in PRODUCERS:
         d = run(h2=h2, scale=scale)
         r = record(d)
-        kg = r["revenue"] / base_price
+        kg = r["annualProductMass"]
         producers.append({
             "id": pid, "hydrogen": h2, "scale": scale, "source": skey,
             "overrides": {"hydrogenPrice": h2, "scale": scale},
             "annualKg": kg, "capacity_kt": kg / 1e6,
-            "variable": (r["C_RM"] + r["C_UT"] + r["C_WT"]) / kg,                    # DIRECT variable cost, page arithmetic on engine rows (review D-1)
-            "variableTurton": r["breakEven_operating_variable"] / kg,                # Turton's 1.23 (C_RM + C_UT + C_WT) over the production
+            "variable": r["directVariableCostPerKg"],                                # the engine's bills per kg (C1000 E1; review D-1)
+            "variableTurton": r["variableCostPerKg"],                                # with the method's 1.23
             "cash": r["productionCostPerKg"], "full": r["breakEven_price_ProductNH3"],
             "FCI": r["FCI"], "NPV": r["NPV"], "run": r,
         })
@@ -278,12 +301,29 @@ def build():
             rate_runs.append({"rate": rate, "price": pr, "cash": r["productionCostPerKg"], "full": r["breakEven_price_ProductNH3"], "C_RM": r["C_RM"],
                               "C_UT": r["C_UT"], "NPV": r["NPV"], "revenue": r["revenue"],
                               "breakEven_operating_variable": r["breakEven_operating_variable"], "breakEven_operating_fixed": r["breakEven_operating_fixed"]})
-    idx_runs = []
-    for h in IDX_H2:
-        for sh in IDX_SHARES:
-            price = round(IDX_BASE_PRICE + sh * h2_per_kg * (h - IDX_BASE_H2), 4)
-            r = record(run(h2=h, price=price))
-            idx_runs.append({"hydrogen": h, "share": sh, "price": price, "NPV": r["NPV"]})
+    idx_runs, idx_formulas = [], []
+    for sh in IDX_SHARES:
+        coefficient = sh * h2_per_kg
+        base_of = IDX_BASE_PRICE - coefficient * IDX_BASE_H2
+        idx_formulas.append({"share": sh, "base": base_of, "coefficient": coefficient})
+        at = {}
+        for lo, hi in IDX_ENDS:
+            d = run(h2=IDX_BASE_H2, formula=(base_of, coefficient), ends={"price.H2Feed": (lo, hi)})
+            s = sens(d, "price.H2Feed")
+            if (s["valueLow"], s["valueHigh"]) != (lo, hi):
+                raise SystemExit("the ends of price.H2Feed came back as %s, %s" % (s["valueLow"], s["valueHigh"]))
+            at[IDX_BASE_H2], at[lo], at[hi] = record(d)["NPV"], s["NPV_low"], s["NPV_high"]
+        for h in IDX_H2:
+            idx_runs.append({"hydrogen": h, "share": sh, "price": base_of + coefficient * h, "NPV": at[h]})
+    power = []
+    for lo, hi in ((POWER_MWH[0], POWER_MWH[2]), (POWER_MWH[1], POWER_MWH[3])):
+        d = run(ends={"utility.electricity": (lo / 3.6, hi / 3.6)})
+        s = sens(d, "utility.electricity")
+        power += [{"eurPerMWh": lo, "eurPerGJ": s["valueLow"], "NPV": s["NPV_low"]}, {"eurPerMWh": hi, "eurPerGJ": s["valueHigh"], "NPV": s["NPV_high"]}]
+        lines = [u for u in d["utilityAllocation"] if u["utility"] == "electricity"]
+        electricity = {"baseEurPerGJ": s["baseValue"], "kW": sum(u["duty_kW"] for u in lines), "eurPerHour": sum(u["eur_h"] for u in lines),
+                       "operatingHours": d["economics"]["operatingHours"], "NPV": record(d)["NPV"]}
+    electricity["runs"] = sorted(power, key=lambda x: x["eurPerMWh"])
     specialty = [{"case": name, "path": "tutorials/" + path,
                   "rows": golden_of(ROOT / "tutorials" / path, ("breakEven_operating_variable", "breakEven_operating_fixed", "breakEven_operating_fraction", "productionCostPerKg"))}
                  for name, path in TABLETS.items()]
@@ -296,7 +336,7 @@ def build():
         "market": market, "sources": sources, "producers": producers, "priceRunsC": price_runs,
         "golden": {k: v for k, v in golden().items() if k in KEYS or k.startswith("sens_price_ProductNH3")},
         "scaleRuns": scale_runs, "hydrogenRuns": h2_runs, "h2PerKgProduct": h2_per_kg, "rateRuns": rate_runs,
-        "indexedRuns": idx_runs, "indexedBase": {"hydrogen": IDX_BASE_H2, "price": IDX_BASE_PRICE},
+        "indexedRuns": idx_runs, "indexedFormulas": idx_formulas, "electricity": electricity, "indexedBase": {"hydrogen": IDX_BASE_H2, "price": IDX_BASE_PRICE},
         "specialty": specialty, "royalty": royalty,
     }
     return json.dumps(data, indent=1, ensure_ascii=False) + "\n"

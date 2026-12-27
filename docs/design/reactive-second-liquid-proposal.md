@@ -709,6 +709,12 @@ in the split's own ln-moles space, and the Newton polishes from that
 basin: *Gibbs decides, the Newton solves*, the same division of labour
 §14 already settled and the molecular LL path settled before it.
 
+> **Corrected 2026-12-27.**  The paragraph below says that this UNIFAC table
+> keeps water/1-butanol fully miscible.  It does not: the binary splits (51.8
+> and 98.0 mol % water at 25 °C); the probe had tested x = 0.5, just outside
+> the gap.  The charge of marcilla01 without its salt splits too, weakly.
+> Whether the ions close that gap is open (backlog C1087).
+
 **What the anchor then said.**  With the machinery correct, the Gibbs
 descent drives the organic to zero: under the corpus UNIFAC — the **VLE**
 table (Hansen 1991) — water/1-butanol is fully miscible at 25 °C (binary

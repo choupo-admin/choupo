@@ -29,8 +29,13 @@
 \*---------------------------------------------------------------------------*/
 
 import { readFileSync } from "node:fs";
+import { MantineProvider } from "@mantine/core";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
+import { FLOW_HAND, orderOf } from "../src/ui/methods/globalOptimisationFacts.js";
+import { KktEqualityCard } from "../src/ui/methods/OptimizersKktCards.js";
 import { OPT_STEPS } from "../src/ui/methods/optimizersLesson.js";
 import { OPT_KKT_LIMITS, OPT_KKT_QUIZ, OPT_KKT_STEPS, KKT_PROBLEM } from "../src/ui/methods/optimizersKktLesson.js";
 import { QP_STEPS } from "../src/ui/methods/activeSetQpLesson.js";
@@ -168,13 +173,13 @@ describe("R4 and the shadow price, each recomputed a second way", () => {
 
 describe("the engine lines the page cites hold what the page says they hold", () => {
   const ANCHORS: [string, number, string][] = [
-    ["src/outerDriver/OptimizationDriver.cpp", 1548, "(resp - c.rhs) / c.tol"],
-    ["src/outerDriver/OptimizationDriver.cpp", 1922, "lam / constraints_[eqIdx[e]].tol"],
-    ["src/outerDriver/OptimizationDriver.cpp", 2034, "Lagrange multipliers (shadow prices)"],
-    ["src/outerDriver/OptimizationDriver.cpp", 2047, "<- ACTIVE"],
-    ["src/outerDriver/OptimizationDriver.cpp", 2075, "KKT certificate (N&W 18.1)"],
-    ["src/outerDriver/OptimizationDriver.cpp", 2097, "NOT a certified optimum"],
-    ["src/outerDriver/OptimizationDriverIP.cpp", 478, "active bounds"],
+    ["src/outerDriver/OptimizationDriver.cpp", 1597, "(resp - c.rhs) / c.tol"],
+    ["src/outerDriver/OptimizationDriver.cpp", 1971, "lam / constraints_[eqIdx[e]].tol"],
+    ["src/outerDriver/OptimizationDriver.cpp", 2083, "Lagrange multipliers (shadow prices)"],
+    ["src/outerDriver/OptimizationDriver.cpp", 2096, "<- ACTIVE"],
+    ["src/outerDriver/OptimizationDriver.cpp", 2129, "KKT certificate (N&W 18.1)"],
+    ["src/outerDriver/OptimizationDriver.cpp", 2151, "NOT a certified optimum"],
+    ["src/outerDriver/OptimizationDriverIP.cpp", 470, "active bounds"],
     ["src/solver/SQP.cpp", 888, "Damped-BFGS Hessian of the LAGRANGIAN"],
     ["src/solver/SQP.cpp", 1110, "drop the bound"],
     ["src/solver/SQP.cpp", 1257, "gL[boundRow[r].first]"],
@@ -231,6 +236,15 @@ describe("quiz, problem, homes", () => {
       ["kkt-conditions", "complementary-slackness", "active-constraint", "stationarity-condition"]);
   });
 
+  it("the price of an equality equals the re-solved slope and the hand value, with either sign (C1012 E7)", () => {
+    const y = orderOf("Y"), x = orderOf("X");
+    for (const o of [y, x]) expect(o.pricePerKmol).toBeCloseTo((o.above - o.below) / 2, 3);
+    expect(y.pricePerKmol).toBeCloseTo(FLOW_HAND.Y.margin, 3);
+    expect(x.pricePerKmol).toBeCloseTo(FLOW_HAND.marginXfromC, 3);
+    expect(y.pricePerKmol > 0 && x.pricePerKmol < 0).toBe(true);
+    const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(KktEqualityCard)));
+    expect((html.match(/data-row="[XY]"/g) ?? []).length).toBe(2);
+  });
   it("the limits name the slot and the equality scaling", () => {
     expect(OPT_KKT_LIMITS.map((l) => l.id)).toEqual(["kkt-first-order", "kkt-one-case", "kkt-slot", "kkt-equality"]);
   });

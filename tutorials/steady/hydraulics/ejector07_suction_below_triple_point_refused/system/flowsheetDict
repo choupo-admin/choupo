@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  ejector07_suction_below_triple_point_refused
+  ============================================
+
+  A REFUSAL witness: the engine must stop with a message.  The suction is at
+  400 Pa, below the triple-point pressure of water (611.657 Pa), so the jet
+  would hold liquid water where the stable phase is ice, which the unit does
+  not model.
+
+      motiveSteam, load -> stage1 (ejector) -> discharge
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        stage1;
+        type        ejector;
+        inputs      ( motiveSteam  load );   // order is the contract: motive first, suction second
+        outputs     ( discharge );
+
+        operation
+        {
+            eta_nozzle     0.95;    // DECLARED: kinetic energy of the jet over the isentropic enthalpy drop
+            eta_mixing     0.85;    // DECLARED: kinetic energy kept over that of momentum-conserving mixing
+            eta_diffuser   0.75;    // DECLARED: isentropic enthalpy rise over the kinetic energy entering
+        }
+    }
+);

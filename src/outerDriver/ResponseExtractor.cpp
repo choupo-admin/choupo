@@ -131,6 +131,16 @@ scalar extractResponse(const SimulationResult& r,
         for (const char* pre : { "x_", "w_", "m_", "wpct_" })
             if (b.rfind(pre, 0) == 0)
             {
+                //  C1012 E7: an empty stream has no composition; its component
+                //  FLOW is zero and is answered.
+                if (s.F == 0.0 && std::string(pre) != "m_"
+                    && std::all_of(s.z.begin(), s.z.end(), [](scalar v) { return v == 0.0; })
+                    && std::all_of(s.s.begin(), s.s.end(), [](scalar v) { return v == 0.0; }))
+                    throw std::runtime_error(ctx + ": stream '" + a + "' is EMPTY (F = 0), so it"
+                        " has no composition and '" + b + "' does not exist there.  Remedy: ask for"
+                        " a flow (F, F_mass, m_<c>), or limit a mole fraction without its division,"
+                        " `terms ( { kpi " + a + ".m_<c>; weight 1 h/kg; } { kpi " + a + ".F; weight"
+                        " -<limit * MW> h/kmol; } ); atMost 0;`.");
                 for (const auto& pub : views::publicationsOfRun(r))
                     if (pub.name == "stream:" + a)
                     {

@@ -29,23 +29,27 @@ Class
     Choupo::Turbine
 
 Description
-    Credo-pure gas-phase turbine (expander).  The mirror of the
-    compressor: it EXTRACTS shaft work from a gas, dropping its
+    Turbine (expander).  The mirror of the compressor: it EXTRACTS shaft
+    work from a vapour, or from wet steam the case admits, dropping its
     pressure and temperature.
     A computed pure inlet that this unit's own world places beyond the
     saturation band on the LIQUID side is refused when the flowsheet hands
     it over, naming both worlds (flashState::heldPhaseBeyondBandRefusal).
 
-    Hardware (the only OP parameters):
-        W_shaft  --  shaft power extracted from the fluid  [W, NEGATIVE]
+    Operation keys:
         eta      --  isentropic efficiency                 [-]  (0 < eta <= 1)
+        EXACTLY ONE of
+        W_shaft  --  shaft power extracted from the fluid  [W, NEGATIVE]
+        P_out    --  discharge pressure                    [Pa] (below P_in)
+        minInletQuality     --  the smallest inlet vapour fraction admitted
+                     [-]  (0 < q <= 1; default 1, a vapour only).  One pure
+                     fluid on a `pureFluids` method only: the inlet is priced
+                     on its equilibrium state, and the expansion is an
+                     equilibrium one at the declared eta.
+        maxExhaustMoisture  --  an advisory's limit [-]; changes no number
 
-    P_out, T_out, the expansion ratio and dS_gen are RESULTS.  Per the
-    credo, the discharge pressure is a property of the outlet stream:
-    if the flowsheet requires the turbine to exhaust at a specific
-    pressure (a condenser, the atmosphere), that is a DesignSpec that
-    manipulates $W_shaft until compressor/turbine P_out hits the
-    boundary pressure --- NOT a unit-op spec.
+    T_out, the expansion ratio and dS_gen are RESULTS, and so is whichever of
+    W_shaft and P_out the case does not give.
 
     Efficiency convention (turbine):
         eta = w_real / w_isen          =>  w_isen = w_real / eta
@@ -101,10 +105,13 @@ public:
         return kpis_;
     }
 
-    //  What it accepts (C188 item 5, slice D): a vapour inlet.
+    //  What it accepts (C188 item 5, slice D; C1004 E1): a vapour inlet, or
+    //  one pure fluid wet down to the declared `minInletQuality`.
     UnitAcceptance acceptance() const override;
 
 private:
+    static bool isOnePureFluid(const sVector& z, const ThermoPackage& thermo);
+
     inline static const std::string type_ = "turbine";
     std::vector<ProcessStream>      produced_;
     std::map<std::string, scalar>   kpis_;

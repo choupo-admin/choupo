@@ -33,8 +33,8 @@
 import type { LessonLimit, LessonStep } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 import {
-  CARRIER_SIZES, CASE_ONE, CASE_TWO, DECL, RELAX, SHIPPED_CARRIER, closedNodes, convergedStarts,
-  envelopeAt, envelopeRows, g3, g4, g6, incumbent, intervalText, mccormick, nodeBound, nodes, poolQuality, profitByBalance, rootGap, rootNode,
+  CARRIER_SIZES, CASE_ONE, CASE_TWO, DECL, FLOW_CASE, FLOW_HAND, FLOW_STARTS, RELAX, SHIPPED_CARRIER, closedNodes, convergedStarts,
+  envelopeAt, envelopeRows, flowCount, g3, g4, g6, incumbent, intervalText, mccormick, nodeBound, nodes, poolQuality, profitByBalance, rootGap, rootNode,
   startRun, stoppedRuns, unitPerKmolh,
   type Box,
 } from "./globalOptimisationFacts.js";
@@ -53,6 +53,7 @@ const AT_CENTRE = envelopeAt(POOL_BOX, CENTRE.q, CENTRE.u);
 const ENV = envelopeRows();
 const SPLIT = ROOT.split as number;
 const LEFT = nodes()[(ROOT.children as number[])[0]!]!, RIGHT = nodes()[(ROOT.children as number[])[1]!]!;
+const numberWord = (n: number): string => ["None", "One", "Two", "Three", "Four", "Five", "Six"][n] ?? String(n);
 const pc = (x: number): string => `${g4(x * 100)} %`;
 
 export const GLOBAL_OPENING = "A refinery blends several feeds in a pool and sends the pool on to products that have a limit on "
@@ -142,11 +143,32 @@ q\,u_X + z_C\,c_X &\le \ell_X\,(u_X + c_X + k)
       + "defined at every step. The carrier is sold as part of the product it leaves in. Both starts were "
       + `run again with the carrier at ${CARRIER_SIZES.map((c) => g3(c)).join(", ")} kmol/h, and all ${CARRIER_SIZES.length * 2} runs converged. The objective changes only by `
       + "the revenue of the carrier (see the table). The bound of the later steps includes the same carrier.",
-    note: "Without a carrier the profits are 800/3 and 40, by hand. The values in the table differ from these "
+    note: "Without a carrier the profits are 800/3 and 40, by hand, and the next section runs that problem. The values in the table differ from these "
       + "by the revenue of the carrier.",
   },
   {
     n: 5,
+    title: "The limits written in flows, and the answer that makes nothing",
+    body: "There is another way out of the empty product. A limit on a mole fraction can be written as a balance: the toluene that enters "
+      + "the product is at most the limit times the flow of the product. The two say the same for every real product, and an empty one "
+      + `satisfies the balance, zero against zero. The case ${FLOW_CASE} is written that way, without a carrier. `
+      + `It was run from ${FLOW_STARTS.length} starts. ${numberWord(flowCount("Y"))} end with the blend for Y, at ${g4(FLOW_HAND.Y.profit)} money per hour, and ${numberWord(flowCount("X")).toLowerCase()} with the blend for X, at `
+      + `${g4(FLOW_HAND.X.profit)}. Both are the values worked out by hand. ${numberWord(flowCount("nothing"))} converge to a third answer: make nothing, earn nothing. `
+      + "Choupo reports the optimality conditions there as well, and they do hold. In those starts each feed is shared in two halves, so both products "
+      + `get the same blend, and it must meet the limit of Y. The cheapest such blend costs ${g4(FLOW_HAND.halvesCost)} per kmol and sells for ${g4(FLOW_HAND.halvesCost + FLOW_HAND.halvesMargin)} on average. `
+      + "Every kmol loses money, so the best flow is zero. At zero flow the shares stop mattering, and nothing pushes them away from one half. "
+      + "Only a move of the flows and the shares together finds the profit.",
+    formula: String.raw`x_X \le \ell_X \quad\Leftrightarrow\quad n_X - \ell_X\,F_X \le 0 \qquad (F_X > 0)`,
+    where: [
+      { sym: "x_X", means: "mole fraction of toluene in the product X, undefined when the product is empty" },
+      { sym: "n_X", means: "flow of toluene in the product X", unit: "kmol/h" },
+      { sym: "F_X", means: "flow of the product X", unit: "kmol/h" },
+    ],
+    note: `The first start of this chapter, every feed at 50 kmol/h and every split at one half, is among the ones that end at nothing. With limits on mole fractions it reached ${g6(ONE.objective)}. `
+      + "The way a limit is written changes the path of the optimizer, not the best answer.",
+  },
+  {
+    n: 6,
     title: "The envelope of one product",
     defines: [
       { id: "mccormick-envelope", name: "McCormick envelope",
@@ -182,7 +204,7 @@ w &\le q_U\,u + u_L\,q - q_U\,u_L & w &\le q_L\,u + u_U\,q - q_L\,u_U
     note: "McCormick (1976) for the inequalities. The table is worked out on this page; it is not a simulation.",
   },
   {
-    n: 6,
+    n: 7,
     title: "The relaxation of the whole instance bounds the profit from above",
     defines: [
       { id: "optimality-gap", name: "Optimality gap",
@@ -207,7 +229,7 @@ w &\le q_U\,u + u_L\,q - q_U\,u_L & w &\le q_L\,u + u_U\,q - q_L\,u_U
       + "checked against the streams of the Choupo runs.",
   },
   {
-    n: 7,
+    n: 8,
     title: "Branch and bound on the pool quality",
     defines: [
       { id: "branch-and-bound", name: "Branch and bound",
@@ -235,7 +257,7 @@ w &\le q_U\,u + u_L\,q - q_U\,u_L & w &\le q_L\,u + u_U\,q - q_L\,u_U
       + "for each box. The calculation is done on this page.",
   },
   {
-    n: 8,
+    n: 9,
     title: "What is certified, and by whom",
     body: "Three statements are made in this chapter, and each has its own source. Choupo states that each "
       + "converged run satisfies the KKT conditions: it is a {@local-optimum|local optimum} candidate. The "
@@ -262,15 +284,15 @@ export const GLOBAL_LIMITS: readonly LessonLimit[] = [
   { id: "analogy", title: "Toluene stands for the limited quality",
     body: "A limit in mole per cent of toluene plays the part of a sulfur limit in a refinery blend. No "
       + "species here contains sulfur; the example only illustrates the method." },
-  { id: "two-starts", title: "Two converged runs and two stopped ones",
-    body: "The search is closed using the better of two converged runs. The two other starts stopped without "
-      + "converging; only their message and starting point are shown." },
+  { id: "two-starts", title: "The bound is closed on the problem with the carrier",
+    body: "The search is closed using the better of two converged runs of the problem with a carrier. The problem without it has the same "
+      + "best blend, and a bound lower by the revenue of the carriers. A run that stopped is shown by its message and its starting point." },
   { id: "bisection", title: "Bisection at the midpoint",
     body: "The splitting rule is the simplest one, and a single split is enough for this example. Another "
       + "problem may need many levels, and the cost grows with the number of products of unknowns." },
 ];
 
-// ---- the quiz: six questions, keys computed from the rows --------------------------------------------------------------
+// ---- the quiz: seven questions, keys computed from the rows --------------------------------------------------------------
 
 /** The options with the key put at a position the question's number chooses, so the key is not always first. */
 function place(right: string, wrong: readonly string[], at: number): { options: string[]; correct: number } {
@@ -312,7 +334,7 @@ export const GLOBAL_QUIZ: readonly QuizQuestion[] = (() => {
       options: ["A linear program, whose local answer is its best", "A problem with several local optima still", "A problem whose bound is the optimality certificate", "An integer program"],
       correct: 0,
       feedback: "With q fixed, q u is a constant times a flow and every balance and limit is linear in the flows.",
-      steps: [1, 5],
+      steps: [1, 6],
       origins: ["page"],
     },
     {
@@ -321,8 +343,18 @@ export const GLOBAL_QUIZ: readonly QuizQuestion[] = (() => {
       options: q3.options,
       correct: q3.correct,
       feedback: `The upper rows give ${g4(mc.upper)} and ${g4(mc.otherUpper)} (qU u + uL q - qU uL and qL u + uU q - qL uU); the tighter is the smaller, ${g4(mc.upper)}.  The product itself is ${g4(mc.product)} and the largest lower row is ${g4(mc.lower)}.`,
-      steps: [5],
+      steps: [6],
       origins: ["page"],
+    },
+    {
+      id: "q-glob-nothing",
+      q: "A run ends with every flow at zero, and the optimality conditions hold.  A better blend is known from another start.  How can both be true?",
+      options: ["The run was stopped before it converged", "The conditions compare the answer with small moves only, and every small move from there loses money or changes nothing",
+        "The better blend breaks a limit", "The conditions do not apply at zero flow"],
+      correct: 1,
+      feedback: "With the shares at one half every blend loses money, and with zero flow the shares do not matter.  Small moves therefore gain nothing, and the conditions look no farther.",
+      steps: [5],
+      origins: ["engine", "page"],
     },
     {
       id: "q-glob-closed",
@@ -330,7 +362,7 @@ export const GLOBAL_QUIZ: readonly QuizQuestion[] = (() => {
       options: [...q4opts, "Neither half: both have the same bound"],
       correct: nodes().filter((n) => n.depth > 0).indexOf(lowerNode),
       feedback: `Node ${lowerNode.id} has the bound ${g6(nodeBound(lowerNode))}, far below the incumbent.  A node whose bound is at most the incumbent plus the tolerance holds no better blend and is closed; the nodes closed here are ${closed.join(" and ")}${open.length ? ", and nodes " + open.join(", ") + " remain open" : ""}.`,
-      steps: [7],
+      steps: [8],
       origins: ["page"],
     },
     {
@@ -344,7 +376,7 @@ export const GLOBAL_QUIZ: readonly QuizQuestion[] = (() => {
       ],
       correct: 0,
       feedback: "A certificate is first order and local.  A bound that covers the whole range, such as the relaxation's, is what turns the better run into the best blend of the instance.",
-      steps: [2, 8],
+      steps: [2, 9],
       origins: ["engine", "page"],
     },
     {
@@ -353,7 +385,7 @@ export const GLOBAL_QUIZ: readonly QuizQuestion[] = (() => {
       options: ["The number of boxes grows with the number of bilinear terms that are branched on", "The step size of the optimizer", "The carrier stream's flow", "The price of the products"],
       correct: 0,
       feedback: "Each split of a variable doubles the boxes that may have to be examined, so the work grows with the number of bilinear terms that need branching.  The method stays exact; the cost is the limit.",
-      steps: [7, 8],
+      steps: [8, 9],
       origins: ["page"],
     },
   ] as QuizQuestion[];

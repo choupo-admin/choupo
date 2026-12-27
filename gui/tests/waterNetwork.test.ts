@@ -19,7 +19,10 @@
   load over the concentration (no interval logic), and the two agree to 1e-6.
   (2) The golden fresh flows are the `expected` rows of the case (read here
   from the file) and the network closes by the named streams.
-  (3) The page draws the label of the target and every table.
+  (3) REGENERATION: the hand arithmetic is redone here from the declared loads and
+  limits, the recorded shipped run is the golden of its case, and the rule of
+  when cleaning pays separates the recorded runs.
+  (4) The page draws the label of the target and every table.
 \*---------------------------------------------------------------------------*/
 
 import { readFileSync } from "node:fs";
@@ -31,7 +34,10 @@ import { describe, expect, it } from "vitest";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { WATER_LIMITS, WATER_OPENING, WATER_QUIZ, WATER_STEPS } from "../src/ui/methods/waterNetworkLesson.js";
 import { WaterNetworkTool } from "../src/ui/methods/WaterNetworkTool.js";
-import { TARGET, engineFresh, engineVersusTarget, networkBalance, pinchInterval } from "../src/ui/methods/waterNetworkFacts.js";
+import {
+  BESIDE, COST, COSTS, HAND, REGEN, REMOVALS, REUSE_ONLY, STARTS, TARGET, TRAP, TRAP_MOVE, breakEven, engineFresh, engineVersusTarget, freshByHand, leastRemoval,
+  networkBalance, pinchInterval, trapFall,
+} from "../src/ui/methods/waterNetworkFacts.js";
 
 const CASE_DIR = "../tutorials/steady/optimisation/optim20_water_network_reuse";
 
@@ -82,6 +88,42 @@ describe("the engine rows beside the target", () => {
   });
 });
 
+describe("the network with a cleaning step", () => {
+  it("the shipped run is the golden of its case", () => {
+    const exp = readFileSync("../tutorials/steady/optimisation/optim21_water_network_regeneration/expected", "utf8");
+    for (const n of ["WA", "WB", "WC", "aR", "bC", "removed"])
+      expect(REGEN.flows[n]! / 3600).toBeCloseTo(Number(new RegExp(`^stream\\s+${n}\\s+F\\s+(\\S+)`, "m").exec(exp)![1]), 8);
+  });
+  it("the hand figures follow from the loads and the limits, and the run is within the load's share of them", () => {
+    const wa = 0.002 / 100e-6, wb = (0.0002 + 0.003) / 150e-6 - wa, wc = (0.003 / 300e-6) * (1 - 100 / 150);
+    expect(HAND.fresh).toBeCloseTo(wa + wb + wc, 9);
+    expect(freshByHand(HAND.removal)).toBeCloseTo(HAND.fresh, 9);
+    expect(Math.abs(REGEN.fresh / HAND.fresh - 1)).toBeLessThan(1e-3);
+    expect(Math.abs(REUSE_ONLY.fresh / TARGET.targetFresh - 1)).toBeLessThan(1e-3);
+  });
+  it("cleaning is used exactly where the rule says that it pays", () => {
+    for (const r of COSTS) expect(r.flows.aR! > 1).toBe(r.cost < breakEven(HAND.removal));
+    for (const r of REMOVALS) {
+      expect(r.flows.aR! > 1).toBe(r.removal > leastRemoval(COST));
+      const hand = r.removal > leastRemoval(COST) ? freshByHand(r.removal) : TARGET.targetFresh;
+      expect(Math.abs(r.fresh / hand - 1)).toBeLessThan(1e-3);
+    }
+  });
+  it("one start ends at a higher bill, and the move by hand from it falls by e times d within every limit", () => {
+    expect(STARTS.every((s) => s.status === "CONVERGED")).toBe(true);
+    expect(TRAP.bill).toBeGreaterThan(REGEN.bill + 7);
+    expect(BESIDE.bill).toBeCloseTo(REGEN.bill, 4);
+    const { e, d } = TRAP_MOVE, oB = TRAP.flows.oB! - d, m = TRAP.flows.oB! * TRAP.ppm.oB! * 1e-6;
+    expect((m / oB) * 1e6).toBeLessThanOrEqual(HAND.limitPpm.oB);
+    const bC = (1 - e) * oB, wc = (1 - e) * d, iC = bC + wc;
+    expect((((1 - e) * m) / iC) * 1e6).toBeCloseTo(HAND.limitPpm.iC, 3);
+    expect((((1 - e) * m + HAND.load.C) / iC) * 1e6).toBeLessThan(HAND.limitPpm.oC);
+    expect(d - wc).toBeCloseTo(trapFall(e, d), 12);
+    expect(trapFall(e, 0)).toBe(0);
+    expect(trapFall(0, d)).toBe(0);
+  });
+});
+
 describe("the chapter", () => {
   const tool = METHOD_TOOLS.find((t) => t.id === "water-network")!;
   it("is live and its theory label is declared", () => {
@@ -89,7 +131,7 @@ describe("the chapter", () => {
     expect(tool.theory).toBe("sec:water-network");
   });
   it("quiz keys follow the rows", () => {
-    expect(WATER_QUIZ.length).toBe(4);
+    expect(WATER_QUIZ.length).toBe(6);
     expect(WATER_QUIZ[0]!.options[WATER_QUIZ[0]!.correct]).toBe("30 kmol/h");
     const op = TARGET.operations[1]!;
     expect(op.limitingFlow).toBeCloseTo(30, 9);
@@ -97,9 +139,9 @@ describe("the chapter", () => {
   it("states the contract label and draws every table", () => {
     const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(WaterNetworkTool)));
     expect(html).toContain("worked out on this page");
-    for (const t of ["operations", "intervals", "network"]) expect(html).toContain(`data-table="${t}"`);
+    for (const t of ["operations", "intervals", "network", "regeneration", "costs", "starts"]) expect(html).toContain(`data-table="${t}"`);
     expect(WATER_OPENING.length).toBeGreaterThan(0);
-    expect(WATER_STEPS.length).toBe(4);
+    expect(WATER_STEPS.length).toBe(7);
     expect(WATER_LIMITS.length).toBeGreaterThan(0);
   });
 });

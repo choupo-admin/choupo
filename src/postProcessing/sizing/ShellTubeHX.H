@@ -49,6 +49,10 @@ Description
                            heatExchanger unit uses); `U`/`LMTD` beside it
                            refuse.  See ShellTubeHX.cpp, "ROUTE 4".
         pressureDesign   — design pressure [bar], every route
+        pressureDesignTube, pressureDesignShell — the two sides' own [bar],
+                           both or neither (C645); `pressureDesign` is then
+                           the larger, the one the machine is rated and
+                           costed on
         material         — already passed in
 
     Output:
@@ -150,6 +154,12 @@ public:
     static scalar bundleWeight(scalar A, const Material& material);
 
 private:
+    //  The four routes; `size()` adds what the entry says of the two sides.
+    std::vector<EquipmentSizing> sizeRoutes(const std::string& unitName,
+        const SimulationResult& result,
+        const Material&         material,
+        const DictPtr&          designRules) const;
+
     inline static const std::string type_ = "shellTubeHX";
 };
 

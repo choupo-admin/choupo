@@ -54,6 +54,12 @@ WHAT THIS GATE CHECKS.
       so this arm demands agreement to 1e-9 and would catch a single changed
       coefficient.
 
+      The gain is on the columns declared, kmol here, and a controller that reads
+      a mole fraction needs another number (C1068): `Kc_moleFraction` must be Kc
+      times the vessel's total moles, summed here from the record, and must be
+      empty for the temperature loop.  Sabotage, 2026-12-26 (ReactionCurve.cpp, Kc
+      divided by the holdup, restored): FAILS on every composition row, segment 1 zieglerNichols PI Kc_moleFraction 55703086.6 against 8021.24
+
   (d) EVERY SETTING CARRIES ITS SOURCE.  The rules disagree by a factor of
       eight on this case, so a setting quoted without saying which rule and
       which paper produced it is not a result.  The `source` column must be
@@ -404,7 +410,13 @@ def check_identification(label, traj_path, seg_path, u_col, y_col, failures):
     return published
 
 
-def check_tuning(label, seg_path, tune_path, lambda_over_tau, failures):
+def vessel_moles(traj):
+    """Sum of the reactor's n_* columns, kmol, when the record holds it constant (1e-6); None otherwise."""
+    sums = [sum(float(v) for k, v in r.items() if k.startswith("reactor.n_")) for r in csv.DictReader(open(traj))]
+    return 0.5 * (max(sums) + min(sums)) if max(sums) - min(sums) <= 1.0e-6 * max(sums) else None
+
+
+def check_tuning(label, seg_path, tune_path, lambda_over_tau, failures, moles=None):
     segs = {int(r["segment"]): r for r in csv.DictReader(open(seg_path))}
     rows = list(csv.DictReader(open(tune_path)))
     seen_rules = set()
@@ -422,6 +434,11 @@ def check_tuning(label, seg_path, tune_path, lambda_over_tau, failures):
                 f"{label} segment {n} {rule} {form}: published Kc {r['Kc']} "
                 f"against {kc} recomputed from the engine's own "
                 f"(K, tau, theta) (rel. dev. {rel(float(r['Kc']), kc):.3e})")
+        got_x = r.get("Kc_moleFraction", "")
+        if (moles is None) != (got_x == "") or (moles and rel(float(got_x), kc * moles) > 1.0e-8):
+            failures.append(
+                f"{label} segment {n} {rule} {form}: Kc_moleFraction '{got_x}' against "
+                + (f"{kc * moles:.9g}, Kc times the {moles:g} kmol of the vessel" if moles else "none: this measured column is no holdup"))
         for key, want in (("Ti", ti), ("Td", td)):
             got = r[key]
             if want is None:
@@ -499,7 +516,7 @@ def main() -> int:
         comp_rules = check_tuning("composition",
                                   good / "reactionCurveSegments.csv",
                                   good / "reactionCurveTuning.csv",
-                                  1.0, failures)
+                                  1.0, failures, vessel_moles(traj))
         temp_rules = check_tuning("temperature",
                                   good / "reactionCurveSegmentsT.csv",
                                   good / "reactionCurveTuningT.csv",
@@ -651,7 +668,7 @@ def main() -> int:
         shutil.copy(good / "reactionCurveSegments.csv",
                     s6 / "reactionCurveSegments.csv")
         check_tuning("s6", s6 / "reactionCurveSegments.csv",
-                     s6 / "reactionCurveTuning.csv", 1.0, s6_failures)
+                     s6 / "reactionCurveTuning.csv", 1.0, s6_failures, vessel_moles(traj))
         if not s6_failures:
             failures.append("S6 self-sabotage (Kc x 1.01 in the published "
                             "tuning table) was NOT caught by arm (c) -- the "

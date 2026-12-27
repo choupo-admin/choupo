@@ -47,13 +47,15 @@ scalar rate(const columnInternal::ColumnReaction& rx, const ThermoPackage& therm
         //  The law WRITTEN in the case (C233): T, P, x[i] and the activities
         //  a[i] = gamma_i x_i the package prices at this stage.  Returns
         //  kmol/(kg s), numerically mol/(g s) -- the unit the extent multiplies
-        //  by the catalyst mass in grams.  A non-finite value (a_MeOH -> 0)
-        //  throws from the law; the trial wrapper turns it into an infeasible
-        //  trial, never a floor.
+        //  by the catalyst mass in grams -- or kmol/(m3 s) for a law per liquid
+        //  volume (a packed bed): amountPerKmol = 1 asks for kmol, where the
+        //  default answers in mol/(m3 s), 1000 times the extent (C677 S1).
+        //  A non-finite value (a_MeOH -> 0) throws from the law; the trial
+        //  wrapper turns it into an infeasible trial, never a floor.
         sVector act(n, 0.0);
         for (std::size_t i = 0; i < n; ++i) act[i] = gam[i] * xj[i];
         RateState st;
-        st.T = Tj; st.P = P; st.x = &xj; st.act = &act;
+        st.T = Tj; st.P = P; st.x = &xj; st.act = &act; st.amountPerKmol = 1.0;
         return rx.exprLaw->netRate(thermo, st);
     }
     const scalar Rg = 8.314462;

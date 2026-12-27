@@ -27,6 +27,7 @@
 \*---------------------------------------------------------------------------*/
 
 #include "unitOperations/separation/packed/PackedSection.H"
+#include "unitOperations/distillation/TransferUnits.H"
 
 #include <algorithm>
 #include <cmath>
@@ -242,6 +243,26 @@ int main()
         A.M = 80; const Out b = run(A);
         const double rich = (4.0*b.y0 - a.y0)/3.0;
         std::printf("A_richardson y0=%.17g diff=%.3e\n", rich, rich - ya);
+    }
+    {
+        // the bed's stages counted cell by cell (TransferUnits.H BedStages) on the kernel's own
+        // state, as the packed absorber counts them: lambda is constant here, so the count is the
+        // closed form, H_OG = 0.25 + 0.5*0.5 = 0.5 m, HETP = 0.5 ln(0.5)/(0.5 - 1) = ln 2 m
+        A.M = 80;
+        const Out o = run(A);
+        Choupo::transferUnits::BedStages st;
+        for (int k = 0; k < A.M; ++k)
+        {
+            const double dz = A.Z/A.M, y0 = o.r.G[k]/A.g, y1 = (k + 1 < A.M) ? o.r.G[k + 1]/A.g : A.yZ;
+            st.add(A.g*dz*(o.r.yI[k] - o.r.yBar[k])/o.r.W[k], A.l/(A.ae*A.area*A.kx), A.m*A.g/A.l,
+                   (y1 - y0)/(o.r.yBar[k] - A.m*o.r.xBar[k]));
+        }
+        // Kremser's cascade of N_th stages at that A leaves the gas where the bed does
+        const double Af = st.absorptionFactor(), Nth = st.stages();
+        const double left = (Af - 1.0)/(std::pow(Af, Nth + 1.0) - 1.0);          // (y0 - m x0)/(yZ - m x0)
+        std::printf("A_stages counts=%d N=%.17g A=%.17g Nth=%.17g HETP=%.17g share=%.17g bed_left=%.17g kremser_left=%.17g\n",
+                    int(st.counts()), st.transferUnits(), Af, Nth, st.HETP(A.Z), st.liquidShare(),
+                    (o.y0 - A.m*A.x0)/(A.yZ - A.m*A.x0), left);
     }
     // l = m g (alpha = 1): the profile is linear and the box scheme exact at every M
     for (int M : {1, 3, 10, 80})

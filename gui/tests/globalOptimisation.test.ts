@@ -43,7 +43,7 @@ import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { GLOBAL_CLAIMS, GLOBAL_LIMITS, GLOBAL_OPENING, GLOBAL_QUIZ, GLOBAL_STEPS, MC_QUESTION } from "../src/ui/methods/globalOptimisationLesson.js";
 import { GlobalOptimisationTool, PREDICTIONS } from "../src/ui/methods/GlobalOptimisationTool.js";
 import {
-  DECL, RELAX, RUNS, bestRunIn, convergedStarts, envelopeAt, incumbent, mccormick, nodeBound, nodes, profitByBalance, rootGap, startRun, stoppedRuns,
+  DECL, FLOW_HAND, FLOW_STARTS, RELAX, RUNS, answerOf, bestRunIn, convergedStarts, flowBound, orderOf, envelopeAt, incumbent, mccormick, nodeBound, nodes, profitByBalance, rootGap, startRun, stoppedRuns,
 } from "../src/ui/methods/globalOptimisationFacts.js";
 
 const ROOT = new URL("../../", import.meta.url);
@@ -142,6 +142,43 @@ describe("(1) every bound of the table, by a second route", () => {
   }
 });
 
+describe("(1b) the problem with its limits in flows and no carrier", () => {
+  const made = (a: string) => FLOW_STARTS.filter((r) => answerOf(r) === a);
+  it("the two blends are the hand figures, and a third answer makes nothing", () => {
+    expect(FLOW_HAND.Y.profit).toBeCloseTo(800 / 3, 9);
+    expect(FLOW_HAND.X.profit).toBeCloseTo(40, 9);
+    for (const [a, p] of [["Y", 800 / 3], ["X", 40], ["nothing", 0]] as const) {
+      expect(made(a).length).toBeGreaterThan(0);
+      for (const r of made(a)) expect(Math.abs(r.profit! - p)).toBeLessThan(1e-4);
+    }
+    for (const r of made("stopped")) expect(r.profit).toBeUndefined();
+  });
+  it("one blend in both products costs more than it sells for (a grid over every blend that meets the limit of Y)", () => {
+    const { prices: p, quality: z, limits } = FLOW_HAND;
+    let best = -Infinity;
+    for (let a = 0; a <= 1; a += 0.005) for (let b = 0; a + b <= 1 + 1e-12; b += 0.005) {
+      const c = 1 - a - b;
+      if (a * z.A + b * z.B + c * z.C <= limits.Y + 1e-12) best = Math.max(best, (p.X + p.Y) / 2 + a * p.A + b * p.B + c * p.C);
+    }
+    expect(best).toBeLessThan(0);
+    expect(best).toBeLessThanOrEqual(FLOW_HAND.halvesMargin + 1e-9);
+    expect(best).toBeGreaterThan(FLOW_HAND.halvesMargin - 0.05);
+  });
+  it("the bound without a carrier is the profit of the blend for Y", () => {
+    expect(flowBound()).toBeCloseTo(FLOW_HAND.Y.profit, 9);
+    expect(RELAX.noCarrier.right).toBeCloseTo(FLOW_HAND.X.profit, 9);
+  });
+  it("the printed price of an order is the difference of two problems solved again, with its sign", () => {
+    for (const s of ["X", "Y"] as const) {
+      const o = orderOf(s);
+      expect(Math.abs(o.pricePerKmol - (o.above - o.below) / 2)).toBeLessThan(1e-3);
+      expect(o.pricePerKmol).toBeCloseTo(o.priceLine / 3600, 12);
+    }
+    expect(orderOf("Y").pricePerKmol).toBeCloseTo(FLOW_HAND.Y.margin, 4);
+    expect(orderOf("X").pricePerKmol).toBeCloseTo(FLOW_HAND.marginXfromC, 4);
+  });
+});
+
 describe("(2) the bounds against the engine's numbers", () => {
   const INC = incumbent();
   it("the incumbent is the recorded engine row with the largest objective, and equals the profit by the balance of the golden streams", () => {
@@ -235,8 +272,8 @@ describe("(4) the quiz", () => {
     const lowest = halves.reduce((a, b) => (nodeBound(b) < nodeBound(a) ? b : a));
     expect(q.options[q.correct]).toContain(`Node ${lowest.id},`);
   });
-  it("six questions, each pointing at steps of the chapter, one correct option inside range", () => {
-    expect(GLOBAL_QUIZ).toHaveLength(6);
+  it("seven questions, each pointing at steps of the chapter, one correct option inside range", () => {
+    expect(GLOBAL_QUIZ).toHaveLength(7);
     for (const q of GLOBAL_QUIZ) {
       expect(q.correct).toBeGreaterThanOrEqual(0);
       expect(q.correct).toBeLessThan(q.options.length);
@@ -285,7 +322,7 @@ describe("(7) the page", () => {
   beforeAll(() => { for (const p of PREDICTIONS) commitPrediction(p.id, p.observed ?? 0); });
   const page = (): string => renderToStaticMarkup(createElement(MantineProvider, null, createElement(OriginWordsProvider, { value: "words" }, createElement(GlobalOptimisationTool))));
   it("draws every table and the label of the relaxation", () => {
-    for (const t of ["instance", "optima", "stopped", "carrier", "envelope", "relaxation", "tree", "statements", "problems"]) expect(page()).toContain(`data-card="${t}"`);
+    for (const t of ["instance", "optima", "stopped", "carrier", "flows", "envelope", "relaxation", "tree", "statements", "problems"]) expect(page()).toContain(`data-card="${t}"`);
     expect(page()).toMatch(/worked out on this page/i);
   });
   it("is a live chapter with the Theory anchor and two origins", () => {
@@ -294,8 +331,8 @@ describe("(7) the page", () => {
     expect(t.theory).toBe("sec:pooling-bilinear");
     expect([...t.origins].sort()).toEqual(["engine", "page"]);
   });
-  it("eight steps in order; the homes of the design are declared once", () => {
-    expect(GLOBAL_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+  it("nine steps in order; the homes of the design are declared once", () => {
+    expect(GLOBAL_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
     const ids = GLOBAL_STEPS.flatMap((s) => (s.defines ?? []).map((d) => d.id)).sort();
     expect(ids).toEqual(["bilinear-term", "branch-and-bound", "convex-relaxation", "global-optimum", "local-optimum", "mccormick-envelope", "multi-start", "optimality-gap", "pooling-problem"]);
   });

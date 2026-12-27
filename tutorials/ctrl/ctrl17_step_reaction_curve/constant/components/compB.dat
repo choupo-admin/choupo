@@ -18,12 +18,12 @@ formula     B;
 CAS         00-00-0;
 
 MW          30.0;
-Tc          550.0;
-Pc          40.0;
-omega       0.20;
 Tb          355.0;
 HvapTb      35000;
-Vliq        1.0e-4;
+Vliq        8.0e-5;   // of compA and compB alike, and no Tc, Pc or omega:
+                     //   the vessel is FULL of an incompressible liquid of one molar
+                     //   volume, the assumption under which F_out = F_in is exact:
+                     //   without Tc and Pc the engine holds Vliq constant.
 
 vaporPressure
 {

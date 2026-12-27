@@ -1,8 +1,8 @@
-# Pack: pressure changers (pump, compressor, turbine, valve, pipe)
+# Pack: pressure changers (pump, compressor, turbine, ejector, valve, pipe)
 
 > A page that arrives cut short (about 13 KB) is available whole through the Copy button at https://www.choupo.org/llm/; the unread part is not inferred.
 
-budget: 1980 words (~3168 tokens)
+budget: 2200 words (~3520 tokens)
 
 This pack applies when the design raises, lowers or loses pressure.  Binary:
 `choupoSolve`.  Pressure is NOT a free knob on a machine: the case chooses the
@@ -14,7 +14,7 @@ engine computes the rest.
 | Stream | Raise P | Lower P (work recovered) | Lower P (no work) | Lose P in a line |
 |---|---|---|---|---|
 | liquid | `pump` | - | `valve` | `pipe` |
-| vapour | `compressor` | `turbine` | `valve` | `pipe` (gas line §2) |
+| vapour | `compressor`; `ejector` (driven by steam or another high-pressure gas) | `turbine` | `valve` | `pipe` (gas line §2) |
 | two-phase | - | - | `valve` | `pipe` (own correlations) |
 
 * `valve` is isenthalpic: T drops for a real gas or a flashing liquid.
@@ -56,9 +56,10 @@ operation { eta 0.75;  P_out 12 bar; }    // or  W_shaft 130 kW;
 * `eta` (isentropic) REQUIRED.  **Exactly one** of `P_out`, `W_shaft`:
   `P_out` -> power is the result; `W_shaft` -> `P_out` is the result.
 * Computed: `W_shaft` (and `_kW`), `T_out`, `T_out_isen`, `W_isen`, `ratio`,
-  `dS_gen`.  Path is isentropic to `P_out` with the package's own entropy; the
+  `dS_gen`, `massFlow`, `Q_in`, `Q_out` [m3/s], `rho_in`, `rho_out`,
+  `vf_out_isen` (below 1: a two-phase isentropic outlet at Tsat).  Path is isentropic to `P_out` with the package's own entropy; the
   real work is isentropic work / eta.
-* Refusals (`Compressor.cpp:97-107,133-157`): `Compressor: give eta plus
+* Refusals (`Compressor.cpp:97-108,144-161`): `Compressor: give eta plus
   EXACTLY ONE of W_shaft ... and P_out ...`; `Compressor: P_out must exceed
   the inlet pressure ... a let-down is a valve, an expansion a turbine`; a
   liquid or two-phase suction is refused (acceptance check): the inlet must be
@@ -66,15 +67,38 @@ operation { eta 0.75;  P_out 12 bar; }    // or  W_shaft 130 kW;
 
 ### `turbine`  (vapour expander)
 ```
-operation { eta 0.8;  W_shaft -100 kW; }  // W_shaft NEGATIVE = work extracted
+operation { eta 0.8;  P_out 1 bar; }      // or  W_shaft -100 kW;  (NEGATIVE = extracted)
 ```
-* The turbine takes **`W_shaft` and `eta` only; there is NO `P_out` key.**
-  `P_out` is the result of extracting that work (`Turbine.cpp:78-86`).
-  To hit a target outlet pressure, put a design specification on `W_shaft`
-  (see the outer-driver documentation).
-* Refusals: `Turbine: W_shaft must be NEGATIVE (work is extracted from the
-  gas). A compressor block is the unit for compression`; vapour inlet required.
+* `eta` REQUIRED.  **Exactly one** of `P_out`, `W_shaft` (`Turbine.cpp:86-121`);
+  the other is the result.
+* Inlet: a vapour.  Wet steam (one fluid with a `pureFluids` method) needs
+  `minInletQuality 0.90;`, the smallest vapour fraction admitted (default 1).
+  No moisture loss is modelled.
+* Refusals: `W_shaft must be NEGATIVE`; `P_out must satisfy 0 < P_out < P_in`;
+  a wet mixture, steam below the limit.
 * Computed: `P_out`, `T_out`, `T_out_isen`, `ratio` (P_in/P_out), `W_gen_kW`.
+
+### `ejector`  (a jet of high-pressure vapour draws a low-pressure vapour in)
+```
+inputs   ( motive suction );              // in THIS order, both all vapour
+outputs  ( discharge );
+operation { eta_nozzle 0.95;  eta_mixing 0.85;  eta_diffuser 0.75; }
+```
+* No shaft: the vacuum pump of a column or a condenser.  The
+  three efficiencies are REQUIRED (no default) and are the case's assumption.
+* `P_out` is a RESULT.  For a wanted pressure, a `designSpec` moves the motive
+  flow.  A `P_out` in `operation` is refused.
+* Computed: `omega` (kg of load per kg of motive), `steamPerLoad`,
+  `compressionRatio`, `P_out_zeroLoad` (the ceiling), `V_jet`, the throat, the entropy made in each part.
+* For a large compression ratio, use two stages with a condenser between them:
+  from 0.1 bar to the atmosphere `ejector02_two_stage_intercondenser` takes
+  3.90 kg of steam per kg of load, one stage (`ejector03`) 9.70.
+* NOT computed: geometry, off-design, the back pressure at which it stops.
+  Held to its own balances and to no measured ejector.
+* Full entry: `docs/ai/unit-ops.md` (`### ejector`); Theory Guide
+  `sec:ejector-unit`; witness `steady/hydraulics/ejector01_steam_jet_air_load`;
+  a column's whole vacuum system: `vacuum01_column_head_two_stage`,
+  `vacuum02_deep_vacuum_three_stage` (`sec:vacuum-system-column`).
 
 ### `valve`
 ```
@@ -261,9 +285,10 @@ The hand estimate was 10 % low: Cp rises with T and the gas is real.
      Variants run: one stage 1->12 bar (299.9 kW, 546.2 K); turbine->compressor energy wire (exit 0, residual -0.0002 kW), first attempt without ';' after energyOutputs list -> parse error quoted above. -->
 <!-- SOURCES
  Pump: src/unitOperations/rotating/Pump.cpp:82-86 (eta), :144-154 (exactly one of W_shaft/P_out/dP), :169-175 (dP>0), :104-115 (Vliq), :255-310 (first-law note), KPIs :363-375; liquid-only acceptance :389-394.
- Compressor: Compressor.cpp:95-107 (eta + exactly one of W_shaft/P_out), :140-147 (P_out > P_in), :61-79 (liquid suction refused via acceptance), KPIs W_shaft/T_out/T_out_isen/ratio from :170+ and the run.
- Turbine: Turbine.cpp:78-86 (W_shaft required and negative, eta 0<eta<=1); no P_out lookup (P_out is disc.P_out :108); vapour acceptance :64-75.
- Valve: src/unitOperations/valve/Valve.cpp:53 (operation P required), :58-62 (P>=Pfeed warning only), acceptance :378 (any phase).
+ Compressor: Compressor.cpp:96-108 (eta + exactly one of W_shaft/P_out), :144-150 (P_out > P_in), :65-85 (liquid suction refused via acceptance), KPIs W_shaft/T_out/T_out_isen/ratio from :234 and the run.
+ Turbine: Turbine.cpp:86-121 (exactly one of W_shaft/P_out, eta 0<eta<=1, P_out < P_in, W_shaft negative); acceptance and wet limit :64-78, :301-351.
+ Ejector: src/unitOperations/ejector/Ejector.H (equations, keys), Ejector.cpp; the two steam demands are the goldens of ejector02 and ejector03.
+ Valve: src/unitOperations/valve/Valve.cpp:54 (operation P required), acceptance :302 (any phase).
  Pipe: src/unitOperations/hydraulics/Pipe.cpp:101-104 (D, L, roughness required; dz optional), :113-119 (fittings list of {K, count}), :510-511 (model word, default Churchill), :474-496 (viscosity), :170-206 (gas refused; a declared single phase is not flashed, :141-162), :210-216 (twoPhase model), :590-592 (dP sum), KPIs :650-654.
  Friction models registered: src/unitOperations/hydraulics/friction/FrictionFactorCorrelation.cpp:402-405.
  PhaseChanger: src/unitOperations/heatTransfer/PhaseChanger.cpp:159-161 (P optional, held from inlet), :191-204 (exactly one coordinate; message quoted), outletT :328.

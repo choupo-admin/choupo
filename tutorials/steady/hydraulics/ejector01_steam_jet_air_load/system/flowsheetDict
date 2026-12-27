@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  ejector01_steam_jet_air_load
+  ============================
+
+  One ejector stage.  Steam at 8 bar (the motive) leaves a nozzle as a fast
+  jet at the suction pressure, draws humid air (the load) in from 0.1 bar,
+  shares its momentum with it, and a widening passage (the diffuser) turns
+  the speed of the mixture back into pressure.
+
+      motiveSteam, load -> stage1 (ejector) -> discharge
+
+  The discharge pressure is a RESULT.  The three efficiencies are DECLARED:
+  0.95 and 0.85 are the values assumed by the EduTools chapter on nozzles;
+  0.75 was chosen a little below what one normal shock in this mixed stream
+  followed by a loss-free diffusion is worth.  No measured ejector is behind
+  any of the three.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        stage1;
+        type        ejector;
+        inputs      ( motiveSteam  load );   // order is the contract: motive first, suction second
+        outputs     ( discharge );
+
+        operation
+        {
+            eta_nozzle     0.95;    // DECLARED: kinetic energy of the jet over the isentropic enthalpy drop
+            eta_mixing     0.85;    // DECLARED: kinetic energy kept over that of momentum-conserving mixing
+            eta_diffuser   0.75;    // DECLARED: isentropic enthalpy rise over the kinetic energy entering
+        }
+    }
+);

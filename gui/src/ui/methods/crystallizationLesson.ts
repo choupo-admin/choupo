@@ -102,6 +102,8 @@ export const CRYST_STEPS: readonly LessonStep[] = [
     ],
     note: "The relation holds for a solute that crystallizes without solvent.  A hydrate carries water into the crystal, and "
       + "both balances then change.",
+    leadsTo: { tool: "model-fitting", toolLabel: "One table, many measurements", stepTitle: "The hardest target: salt, water, alcohol, a crystal and temperature",
+      body: "The solubility in the mixed solvent is taken as given here.  That section shows what a model needs to supply it, and which measurements fix each part." },
   },
   {
     n: 3,

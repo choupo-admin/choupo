@@ -591,9 +591,8 @@ economics
     //  highest price of hydrogen the plant can bear, every other price held.
     //  The ammonia price is the market price of CONVENTIONAL ammonia
     //  (constant/economics); the first number is the price this plant needs
-    //  for its product (a little above the market at the 2.0 EUR/kg
-    //  hydrogen) and the second is how cheap the hydrogen must be (about
-    //  1.69 EUR/kg) for the NPV to reach zero.
+    //  for its product and the second is how cheap the hydrogen must be for
+    //  the NPV to reach zero.
     breakEven
     {
         price ( ProductNH3 H2Feed );

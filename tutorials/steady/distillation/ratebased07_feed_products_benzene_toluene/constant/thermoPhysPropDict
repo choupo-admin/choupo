@@ -1,0 +1,75 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  thermoPhysPropDict (v2) -- benzene / toluene at atmospheric pressure:
+  Raoult (gamma = 1), ideal-gas vapour, the records' Antoine fits, as column01.
+
+  Transport for the packing law, every value from the package, none fitted:
+    vapour viscosity   Chung (Vc ESTIMATED from Zc(omega), announced)
+    vapour diffusion   Fuller (benzene's diffusion volume added by the case,
+                       constant/components/benzene.dat)
+    liquid viscosity   the records' own laws
+    liquid diffusion   Wilke-Chang at infinite dilution both ways, combined by
+                       the Anderson-Babb rule, thermodynamic factor 1 (exact
+                       for an ideal solution)
+    surface tension    Brock-Bird
+    conductivities     Eucken (vapour) and Sato-Riedel (liquid), for the film
+                       heat-transfer coefficients
+\*---------------------------------------------------------------------------*/
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components ( benzene toluene );
+
+equilibrium
+{
+    formulation gammaPhi;
+
+    liquid
+    {
+        activityModel ideal;
+        standardState pureLiquid;
+    }
+
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}
+
+transport
+{
+    vapour
+    {
+        viscosity   { model Chung; }
+        diffusivity { model Fuller; }
+        thermalConductivity { model Eucken; }
+    }
+
+    liquid
+    {
+        viscosity { }       // the component records' own laws
+
+        diffusivity
+        {
+            returns             effective;
+            composition         { rule AndersonBabb; }
+            infiniteDilution    { default { model WilkeChang; } }
+            thermodynamicFactor { take 1; }
+        }
+
+        thermalConductivity { model SatoRiedel; }
+    }
+
+    interface
+    {
+        surfaceTension { model BrockBird; }
+    }
+}

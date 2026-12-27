@@ -145,12 +145,13 @@ export const BODE_STEPS: readonly LessonStep[] = [
     ],
     body: "A constant-volume stirred tank fed with a tracer is the one element that the engine "
       + "measures, and its lag follows from the engine's own balance.  The unit integrates "
-      + "dn/dt = F z_in - F (n/Sum n), with the outflow equal to the inflow "
-      + "(src/unitOperations/dynamic/DynamicCSTR.cpp:805-808).  The witness case holds F fixed "
+      + "dn/dt = F z_in - F (n/Sum n) (src/unitOperations/dynamic/DynamicCSTR.cpp:1086).  The outflow "
+      + "is what keeps the liquid volume (src/unitOperations/dynamic/DynamicCSTR.cpp:1076); it equals "
+      + "the inflow here because tracer and carrier have one molar volume and the temperature does not move.  The witness case holds F fixed "
       + "by substituting tracer for carrier, so that the residence time cannot move with the "
       + "experiment.  Written for the tracer in mole fraction, the balance is a first-order "
       + "ordinary differential equation whose {@time-constant|time constant} is the residence time that the "
-      + "unit computes for itself (src/unitOperations/dynamic/DynamicCSTR.cpp:629).  Substituting "
+      + "unit computes for itself (src/unitOperations/dynamic/DynamicCSTR.cpp:701).  Substituting "
       + "\\(x_\\mathrm{in}=\\exp(i\\omega t)\\) gives the response in one line, and its "
       + "magnitude and angle are the two curves of the diagram, the frequency response of a first-order lag.",
     derivation: [
@@ -218,7 +219,7 @@ G(i\omega) &= \frac{1}{1 + i\omega\tau}\\[4pt]
       + "(a pipe run, a conveyor, an analyzer cycle) has a magnitude of exactly one at every "
       + "frequency, so that the magnitude curve does not show it, and a phase that falls "
       + "without bound.  The gain of the process is identified by the engine from a step "
-      + "response and published with the dead time and the lag (src/propertyOps/ReactionCurve.H:221).  "
+      + "response and published with the dead time and the lag (src/propertyOps/ReactionCurve.H:229).  "
       + "Choupo's unit operations lack a transport delay; the only delay in the dynamic "
       + "driver is one step between a routed outlet and its inlet, announced as such "
       + "(src/unitOperations/dynamic/DynamicUnitOperation.H:151-154), so the dead-time curve has "

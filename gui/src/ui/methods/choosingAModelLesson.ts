@@ -297,10 +297,10 @@ export const CHOOSING_LIMITS: readonly { id: string; title: string; body: string
     id: "no-density-percent",
     title: "Densities stay on their own bases",
     body: "The engine prints molar volumes in cubic meters per mole and the reference equation prints densities in kilograms per "
-      + "cubic meter; a molar mass joins them, and the engine prints it as no result key.  The page therefore gives the ratios among "
-      + "the three equations at one state and the reference density beside them, and forms no percentage between the two bases.  A "
-      + "question that needs one (the sign of a deviation of a liquid density, the error of a pump head from it) waits until the "
-      + "molar mass is printed.",
+      + "cubic meter; a molar mass joins them.  This page compares the three equations with one another, so it gives ratios of volumes "
+      + "at one state and sets the reference density beside them.  How far each equation is from the reference, in per cent of "
+      + "density, is in the case's own page of notes for all seven states, and in the chapter What a run proves and what it assumes "
+      + "for two states of water.",
   },
   {
     id: "no-wall-time",

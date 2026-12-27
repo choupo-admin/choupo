@@ -44,7 +44,8 @@ three feed flows (0 to 300 kmol/h) and four split shares (0 to 1).
 
 Each blender has one more inlet, `KX` and `KY`: a NAMED carrier of pure
 benzene, 0.001 kmol/h each.  Without it a product that receives nothing is an
-empty stream: its composition is undefined and the mixer refuses a zero inlet.
+empty stream, whose composition is undefined: a limit on its mole fraction is
+refused by name.
 With it no product is ever empty, so the mole fraction of a product is always
 defined and the optimiser can walk through the corner where one product
 receives only a carrier.  The carrier is an input of the case (`0/KX`, `0/KY`)

@@ -785,8 +785,27 @@ void SolutionWriter::writeDynamicInstant(
     const std::string&                            app,
     const std::vector<InternalStateIO::Holdup>&   holdups,
     const std::map<std::string, ProcessStream>&   streams,
-    const ThermoPackage&                          thermo)
+    const ThermoPackage&                          thermo,
+    const std::vector<std::pair<std::string, std::string>>& unitFiles)
 {
+    //  A unit's file must not replace a file of the instant or leave its
+    //  directory: refused before anything touches the disk.
+    std::set<std::string> leaves;
+    for (const auto& [leaf, text] : unitFiles)
+    {
+        const char* why =
+            leaf.empty() || leaf == "." || leaf == ".."   ? "it is no file name"
+          : leaf.find('/') != std::string::npos           ? "it is a path"
+          : leaf == InternalStateIO::ROOT || streams.count(leaf)
+                                                          ? "the instant already holds that name"
+          : !leaves.insert(leaf).second                   ? "it is handed over twice"
+          : nullptr;
+        if (why)
+            throw std::logic_error("SolutionWriter: unit file '" + leaf
+                + "' of the instant t = " + formatTime(t) + " s refused: " + why
+                + ".");
+    }
+
     std::error_code ec;
     fs::create_directories(caseRoot_, ec);
 
@@ -820,6 +839,17 @@ void SolutionWriter::writeDynamicInstant(
         { discard("holdup of " + h.unit); return; }
         if (cfg_.flushEach)
             fsyncPath(tmpDir / InternalStateIO::ROOT / h.unit, /*isDir=*/false);
+    }
+
+    // ---- the units' own files, as they were handed over -----------------
+    for (const auto& [leaf, text] : unitFiles)
+    {
+        const fs::path p = tmpDir / leaf;
+        std::ofstream f(p.string(), std::ios::out | std::ios::trunc);
+        f << text;
+        f.close();
+        if (!f) { discard("unit file " + leaf); return; }
+        if (cfg_.flushEach) fsyncPath(p, /*isDir=*/false);
     }
 
     // Atomic publish.

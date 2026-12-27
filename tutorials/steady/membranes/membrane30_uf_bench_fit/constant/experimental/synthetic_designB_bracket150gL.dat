@@ -6,12 +6,10 @@
   case steady/membranes/membrane29_labstak_m20_peg_nacl (its declared model
   fingerprint 3e571867e997); the engine computed every noise-free
   flux and rejection, this file's noise is the generator's:
-    seed 1009; flux relative sigma 0.03 (timed measuring cylinder);
-    observed NaCl rejection absolute sigma 0.02 (conductivity meter).
+    seed 1009; flux relative sigma 0.03 (timed measuring cylinder).
     Columns: dP in Pa; c_PEG20000 and c_NaCl the feed concentrations the engine
-    printed at the module inlet (mol/m3; 1 mol/m3 of PEG 20 000 is 20 g/L); Jv_measured
-    in m/s; R_NaCl the OBSERVED rejection (1 - c_p/c_b) with its noise.  The gel law
-    cannot return a negative rejection; a negative draw here is the noise alone.
+    printed at the module inlet (mol/m3; 1 mol/m3 of PEG 20 000 is 20 g/L);
+    Jv_measured in m/s.
   The role this dataset plays -- fit or held out -- is declared by the
   operation that reads it, never here.  Do not edit: --check re-runs it.
 \*--------------------------------------------------------------------------*/
@@ -36,24 +34,23 @@ columns
     { name c_PEG20000;  unit mol/m3; }
     { name c_NaCl;      unit mol/m3; }
     { name Jv_measured; unit m/s; }
-    { name R_NaCl;     unit -; }
 );
 
 data
 (
-  200000  1.0017  17.1407  9.37399e-06  -0.0155026
-  400000  1.0017  17.1407  9.23171e-06  -0.00164058
-  600000  1.0017  17.1407  9.44733e-06  0.0150941
-  200000  3.02564  17.2578  5.33117e-06  -0.0127395
-  400000  3.02564  17.2578  5.46563e-06  0.0159093
-  600000  3.02564  17.2578  5.71293e-06  0.0193082
-  200000  5.07742  17.3765  3.76873e-06  -0.00308009
-  400000  5.07742  17.3765  3.57985e-06  0.00990246
-  600000  5.07742  17.3765  3.48924e-06  0.00242215
-  200000  6.63487  17.4666  2.75114e-06  0.00639654
-  400000  6.63487  17.4666  2.60482e-06  0.021197
-  600000  6.63487  17.4666  2.70957e-06  0.000657172
-  200000  7.68218  17.5272  2.30811e-06  -0.00113285
-  400000  7.68218  17.5272  2.13485e-06  0.0247271
-  600000  7.68218  17.5272  2.31551e-06  -0.00239723
+  200000  1.0017  17.1407  9.01758e-06
+  400000  1.0017  17.1407  9.15502e-06
+  600000  1.0017  17.1407  8.56251e-06
+  200000  3.02564  17.2578  5.17736e-06
+  400000  3.02564  17.2578  5.58283e-06
+  600000  3.02564  17.2578  5.61167e-06
+  200000  5.07742  17.3765  3.48455e-06
+  400000  5.07742  17.3765  3.71911e-06
+  600000  5.07742  17.3765  3.49371e-06
+  200000  6.63487  17.4666  2.82534e-06
+  400000  6.63487  17.4666  2.69531e-06
+  600000  6.63487  17.4666  2.78246e-06
+  200000  7.68218  17.5272  2.25814e-06
+  400000  7.68218  17.5272  2.33583e-06
+  600000  7.68218  17.5272  2.31502e-06
 );

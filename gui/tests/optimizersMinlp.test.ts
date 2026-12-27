@@ -200,8 +200,8 @@ describe("hand checks H1 to H8", () => {
     expect(stageBlock(13).unknowns).toBe(91);
     const h = halfTray();
     expect(h.written).toBe(12.5);
-    expect(h.wholePart).toBe(true);
-    expect(h.exitCode).toBe(0);
+    expect(h.refusal).toContain("a count is a positive integer");
+    expect(h.exitCode).toBe(2);
   });
 });
 

@@ -31,6 +31,12 @@ Struct
     THE one constraint grammar of the outer drivers (forum #102.6/#103):
 
         constraints ( { kpi <path>; atMost|atLeast|equals <rhs>; tol <x>; } ... );
+        constraints ( { terms ( { kpi <path>; weight <w> [unit]; } ... );
+                        atMost|atLeast|equals <rhs>; tol <x>; } ... );
+
+    The second form limits a weighted SUM of responses (C1012 E5), the grammar
+    and the arithmetic of the objective's `kind weightedSum` (WeightedResponse.H):
+    a ratio's limit written without the division, a budget over several streams.
 
     parsed by parseConstraints() and evaluated by evaluateConstraint() --
     shared by the SQP optimizer (which needs constraints to optimise) and
@@ -54,6 +60,7 @@ Struct
 #include "core/Dictionary.H"
 #include "result/SimulationResult.H"
 #include "ResponseExtractor.H"
+#include "WeightedResponse.H"
 
 #include <algorithm>
 #include <cmath>
@@ -66,7 +73,8 @@ namespace Choupo {
 struct ConstraintSpec
 {
     enum class Op { AtMost, AtLeast, Equals };
-    std::string path;        // "<unit>.<kpi>" or "<stream>.<field>"
+    std::string path;        // "<unit>.<kpi>" or "<stream>.<field>"; with `terms`, the printed sum
+    std::vector<ResponseTerm> terms;   // empty: the one response `path`
     Op          op = Op::AtMost;
     scalar      rhs = 0.0;
     scalar      tol = 1.0e-4;
@@ -82,12 +90,22 @@ struct ConstraintSpec
     }
 };
 
+//  THE one reading of a constraint's response.  Throws what the extractor
+//  throws; a WeightError is a declaration no evaluation can mend.
+inline scalar constraintResponse(const ConstraintSpec& c, const SimulationResult& r,
+                                 const std::string& ctx)
+{
+    return c.terms.empty() ? extractResponse(r, c.path, ctx)
+                           : weightedResponse(r, c.terms, ctx, "constraint terms");
+}
+
 struct ConstraintEval
 {
     scalar value     = 0.0;
     scalar residual  = 0.0;   // signed, normalised; > 0 == violated
     bool   satisfied = false;
     bool   evaluated = false; // false when the response was unreadable
+    std::string why;          // ... and what the extractor said
 };
 
 inline std::vector<ConstraintSpec> parseConstraints(const DictPtr& d,
@@ -98,7 +116,15 @@ inline std::vector<ConstraintSpec> parseConstraints(const DictPtr& d,
     for (const auto& c : d->lookupDictList("constraints"))
     {
         ConstraintSpec con;
-        con.path = c->lookupWord("kpi");
+        if (c->found("kpi") == c->found("terms"))
+            throw std::runtime_error(who + ": each constraint names EXACTLY one of"
+                " `kpi <response>;` and `terms ( { kpi <response>; weight <w>; } ... );`");
+        if (c->found("terms"))
+        {
+            con.terms = parseResponseTerms(c, who + ": constraint");
+            con.path  = shownTerms(con.terms);
+        }
+        else con.path = c->lookupWord("kpi");
         int nForm = 0;
         if (c->found("atMost"))
         { con.op = ConstraintSpec::Op::AtMost;  con.rhs = c->lookupScalar("atMost");  ++nForm; }
@@ -123,8 +149,9 @@ inline ConstraintEval evaluateConstraint(const ConstraintSpec& c,
                                          const std::string& who)
 {
     ConstraintEval e;
-    try { e.value = extractResponse(r, c.path, who); }
-    catch (const std::exception&) { return e; }        // evaluated = false
+    try { e.value = constraintResponse(c, r, who); }
+    catch (const WeightError&) { throw; }
+    catch (const std::exception& x) { e.why = x.what(); return e; }   // evaluated = false
     e.evaluated = true;
     const scalar scale = std::max({ std::abs(c.rhs), c.tol, 1.0e-12 });
     switch (c.op)

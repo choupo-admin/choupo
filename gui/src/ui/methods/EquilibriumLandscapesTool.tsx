@@ -59,7 +59,7 @@ License
   the local slope of the curve is steepest (lesson step 4).  Nothing here
   forms a conversion, reads an enthalpy or decides a sign: the sign is in
   the CSV's `deltaT_K` column and in the run's tally diagnostics, both
-  written by the engine (GibbsMapOp.cpp:201–203 and 268–292).
+  written by the engine (GibbsMapOp.cpp:239–241 and 307–336).
 
   MEASURED before this file was written, natively, on the sealed witnesses
   (the runs are in the record docs/design/what-the-approach-model-can-reach.md):
@@ -232,7 +232,7 @@ export const SRK_CONTRAST = {
 } as const;
 
 /** The two anchor KPIs the contrast reads, exactly as GibbsMapOp names them
- *  (`metric_T<C>C_P<atm>atm`, GibbsMapOp.cpp:307–311): 298.15 K rounds to
+ *  (`metric_T<C>C_P<atm>atm`, GibbsMapOp.cpp:351–355): 298.15 K rounds to
  *  25 C and 1e5 Pa to 1 atm; 700 K is 427 C and 2e7 Pa rounds to 197 atm. */
 export const CONTRAST_ANCHORS = {
   ambient: { key: "metric_T25C_P1atm", label: "298 K, 1 bar" },
@@ -302,7 +302,7 @@ export function largestShift(base: Curve[], shifted: Curve[]): LargestShift[] {
 }
 
 /** The engine's tally of which sign it took, read off the run's diagnostics
- *  (GibbsMapOp.cpp:268–292).  `null` when the run declared no approach --
+ *  (GibbsMapOp.cpp:307–336).  `null` when the run declared no approach --
  *  the keys are then absent, which is the engine's way of saying nothing
  *  was assigned. */
 export interface DirectionTally { exo: number; endo: number; undetermined: number; }

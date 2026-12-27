@@ -79,6 +79,7 @@ export function unitIconFor(type: string | undefined, size = 18): ReactNode {
       case "cyclone":          return IconTornado;
       case "bagFilter":        return IconFilter;
       case "gasSolidSplitter": return IconGitFork;
+      case "declaredSeparator": return IconGitFork;
       case "sprayDryer":       return IconSpray;
       case "solidDryer":       return IconWind;
       case "crystalliser":     return IconDiamond;
@@ -112,6 +113,7 @@ export const UNIT_LABEL: Record<string, string> = {
   cyclone: "Cyclone",
   bagFilter: "Bag filter",
   gasSolidSplitter: "Gas-solid splitter",
+  declaredSeparator: "Declared separator",
   sprayDryer: "Spray Dryer",
   solidDryer: "Solid Dryer",
   crystalliser: "Crystallizer",

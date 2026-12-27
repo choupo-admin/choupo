@@ -73,7 +73,7 @@ From `tutorials/steady/optimisation/optim01_column_reflux`:
 ```
 type optimization;  method nelderMead;                 // | sqp
 variables ( { path units[0].operation.refluxRatio; min 3.0; max 5.0; initial 4.0; }
-            { path units[0].operation.feedStage;   min 6;   max 12; } );
+            { path units[0].operation.feedStage;   integer true;   min 6;   max 12; } );
 objective { kind kpi; path column01.V_strip; sense minimise; }    // kind: kpi | stream | cost | costTotal; sense minimise (default) | maximise
 options   { maxIter 80; tolX 5e-3; tolF 1e-4; simplexInit 0.15; }
 report    { file optimization_history.csv; }

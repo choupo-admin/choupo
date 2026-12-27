@@ -210,9 +210,10 @@ public:
     scalar lookupTemperatureDifference(const std::string& key) const;
 
     //  A COUNT (C614 slice 1).  A number of repeats of a thing (a group's
-    //  occurrences in a molecule): no declared dimension, equal to its own
-    //  floor, and >= 1.  `count 2.9`, `count -1`, `count 0` and `count 2 K`
-    //  are REFUSED naming the key and the value, never truncated to an int.
+    //  occurrences in a molecule, a column's stages): no declared
+    //  dimension, whole to 1e-9 (a sweep's 10.999999999999998 is 11), and
+    //  >= 1.  `count 2.9`, `count -1`, `count 0` and `count 2 K` are REFUSED
+    //  naming the key and the value, never truncated to an int.
     //  `lookupCountOrDefault` answers `def` when the key is absent.
     int lookupCount(const std::string& key) const;
     int lookupCountOrDefault(const std::string& key, int def) const;

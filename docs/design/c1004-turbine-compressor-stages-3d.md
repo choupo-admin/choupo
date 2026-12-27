@@ -1,7 +1,7 @@
 # C1004 -- Turbine and compressor in a 3D cut-away, stage by stage
 
-Kind: DESIGN.  Status: DESIGNED, not built, not reviewed (an independent
-reviewer challenges it against the code before slice 1).  Date: 2026-12-20.
+Kind: DESIGN.  Status: reviewed 2026-12-20 (section 10); S1 to S3 built 2026-12-21,
+S4 (steam) built 2026-12-26.  Date: 2026-12-20.
 Base: `claude/choupo-simulator-new-session-s494v2` at `035e122425`.
 Request (Vítor, 2026-12-20, BACKLOG row C1004): a 3D cross-section in the
 "augmented glass" style of a steam or gas turbine and of a compressor, so
@@ -326,7 +326,13 @@ lazy load, fallback kept; headless stills (SwiftShader) for the compressor
 and the gas turbine, sent to the architect.  Acceptance: `--gui`; the scene
 test holds every dial and tint to a table row; the banner text is asserted.
 
-**S4 -- steam** (after E1 lands and WASM is rebuilt).  `stages04`, its rows
+**S4 -- steam** -- BUILT 2026-12-26 on E1 (`minInletQuality`).  Recorded rows only:
+no live steam run is offered, so the published WASM is not read.  Sections 6 and 7
+of the chapter, the third machine of the scene (drops in the wet stages, logarithmic
+dials), the runs of `stages04` at seven stage counts, seven efficiencies and four
+inlet temperatures.  The text below is the plan as it was written.
+
+**S4 as planned** (after E1 lands and WASM is rebuilt).  `stages04`, its rows
 in the table, the mist, experiment 4, the update of the limit
 `no-moisture-penalty` of `rankineCycleLesson.ts:241`.  Then the chapter goes
 live: tree, `curriculumTree.test.ts` count, `lessonQuiz`/`lessonDocument`

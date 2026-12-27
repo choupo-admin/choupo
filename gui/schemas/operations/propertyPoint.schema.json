@@ -2,8 +2,12 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://choupo.org/schemas/operations/propertyPoint.schema.json",
   "title": "propertyPoint operation",
-  "x-choupo": {"discipline": "Thermodynamics", "activity": "evaluate", "package": true},
-  "description": "Single-point property evaluation: at a given (T, P, composition) the thermo package reports every property the chosen models can compute (Psat, gamma_i, K_i, Cp_ig, H, S, Z, v, ...). Results print to the run log.",
+  "x-choupo": {
+    "discipline": "Thermodynamics",
+    "activity": "evaluate",
+    "package": true
+  },
+  "description": "Single-point property evaluation: at a given (T, P, composition) the thermo package reports every property the chosen models can compute (Psat, gamma_i, K_i, Cp_ig, H, S, Z, v, ...). Results print to the run log. A transport property belongs to one phase: `viscosity` and `thermal_conductivity` are the vapour's and are refused, or left out of the default set, where the package places the state in the liquid; the `_liquid` keys are refused in the vapour unless `state` declares `liquidAt saturation;`.",
   "type": "object",
   "properties": {
     "state": {
@@ -26,6 +30,14 @@
         "composition": {
           "type": "object",
           "title": "Mole composition (Sum xi = 1)"
+        },
+        "liquidAt": {
+          "type": "string",
+          "enum": [
+            "saturation"
+          ],
+          "title": "Where the liquid keys are read",
+          "description": "Absent: the transport keys of a liquid are read at (T, P) and refused where the package places that state in the vapour (the vapour keys are refused in the liquid, always). `saturation`: they are read on the saturated liquid at T, whatever P is."
         }
       },
       "required": [
@@ -37,11 +49,34 @@
     "properties": {
       "type": "array",
       "title": "Properties to evaluate",
-      "description": "What to compute at the declared state. Fixed names (Z, Z_vapour, Z_liquid, molarVolume, v_molar, T_bubble, P_bubble, viscosity, surface_tension, thermal_conductivity, ...) and per-component patterns (Psat_<comp>, gamma_<comp>, y_eq_<comp>, y_eqT_<comp>, Hvap_<comp>) — the same vocabulary the scan operations use. Z and Z_vapour are the vapour-label root of the equation of state, Z_liquid the liquid-label root of the same equation at the same state (P v_L / RT); a phase with no real root of its kind is priced on the announced pseudo-root. Omit to report the operation's default set.",
+      "description": "What to compute at the declared state. Fixed names (Z, Z_vapour, Z_liquid, molarVolume, v_molar, T_bubble, P_bubble, viscosity, surface_tension, thermal_conductivity, ...) and per-component patterns (Psat_<comp>, gamma_<comp>, y_eq_<comp>, y_eqT_<comp>, Hvap_<comp>) — the same vocabulary the scan operations use. Z and Z_vapour are the vapour-label root of the equation of state, Z_liquid the liquid-label root of the same equation at the same state (P v_L / RT); a phase with no real root of its kind is priced on the announced pseudo-root. `MW` is the molar mass of the state's composition (the mole-fraction mean) and `MW_<comp>` the one of a component, in kg/kmol: what turns a molar number into one per kilogram. Omit to report the operation's default set. Transport groups, each from the inputs the run prints with their sources: kinematic_viscosity_liquid (nu_L), thermal_diffusivity_liquid (alpha_L), Pr_liquid, Sc_liquid_<solute>_in_<solvent>, Le_liquid_<solute>_in_<solvent>, cp_mass_liquid for the liquid; kinematic_viscosity (nu), thermal_diffusivity (alpha), Pr, Sc_gas_<comp>, Le_gas_<comp>, cp_mass_vapour, rho_vapour for the vapour; with `scales {}` also Re_liquid, Pe_heat_liquid, Pe_mass_liquid_<solute>_in_<solvent>, Re, Pe_heat, Pe_mass_gas_<comp> (Theory Guide sec:transport-groups).",
       "items": {
         "type": "string"
       },
       "minItems": 1
+    },
+    "scales": {
+      "type": "object",
+      "title": "Scales of the flow",
+      "description": "The velocity and the length the Reynolds and Peclet keys compare the fluid with (a pipe: the mean velocity and the inside diameter). Refused when no key in `properties` reads it.",
+      "properties": {
+        "velocity": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "title": "Velocity",
+          "unit": "m/s"
+        },
+        "length": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "title": "Length",
+          "unit": "m"
+        }
+      },
+      "required": [
+        "velocity",
+        "length"
+      ]
     }
   },
   "required": [

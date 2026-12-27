@@ -26,7 +26,7 @@
   2. THE HAND LAW AGAINST THE ENGINE'S OWN PUBLISHED IDEAL.  Both shipped
      witnesses carry `washoutIdeal_<s>` in their goldens, and the engine builds
      it from the run's own `R_initial_<s>` and `diavolumes`
-     (src/unitOperations/batch/BatchDiafilter.cpp:651-661).  `washoutIdeal`
+     (src/unitOperations/batch/BatchDiafilter.cpp:1064-1087).  `washoutIdeal`
      here must REPRODUCE that number from those two -- which is the check that
      the page and the engine are quoting one law rather than two.
 
@@ -46,6 +46,9 @@
 \*---------------------------------------------------------------------------*/
 
 import { readFileSync } from "node:fs";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { MantineProvider } from "@mantine/core";
 import { describe, expect, it, vi } from "vitest";
 
 // The tool's module graph reaches the Plotly bundle through the plotting
@@ -72,13 +75,14 @@ import {
 } from "../src/ui/methods/batchMembraneMath.js";
 import {
   BATCH_MEMBRANE_KNOBS, BATCH_MEMBRANE_WITNESS_CLEAN,
-  BATCH_MEMBRANE_WITNESS_FOULING, DESIGN_WASH_DIAVOLUMES, buildView,
+  BATCH_MEMBRANE_WITNESS_FOULING, DESIGN_WASH_DIAVOLUMES, PartialRatioExample, buildView,
   defaultKnobValues, knobOverrides,
 } from "../src/ui/methods/BatchMembraneTool.js";
 import {
   BATCH_MEMBRANE_LIMITS, BATCH_MEMBRANE_OPENING, BATCH_MEMBRANE_QUIZ,
   BATCH_MEMBRANE_STEPS,
 } from "../src/ui/methods/batchMembraneLesson.js";
+import { ENGINE_PLANT } from "../src/ui/methods/experiments/ufPlantEngine.js";
 import { methodCase } from "../src/case/methodRun.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 
@@ -137,7 +141,7 @@ describe("the classical batch results, against their limiting cases", () => {
     expect(diafiltrationTime(1, 0.010, 5, 1e-4)).toBeCloseTo(20, 10);
     expect(diafiltrationTime(5, 0.010, 5, 1e-4)).toBeCloseTo(100, 10);
     //  The engine's own LMH conversion, so the page and the run agree on
-    //  what the unit means (BatchDiafilter.cpp:575).
+    //  what the unit means (BatchDiafilter.cpp:959).
     expect(LMH_PER_MS).toBe(3.6e6);
   });
 });
@@ -236,7 +240,7 @@ describe("detectDiafilter -- which unit in a run is a batch membrane vessel", ()
     expect(d.unit).toBe("retentate");
     expect(d.solutes).toEqual(["MgSO4", "NaCl"]);
     //  Constant volume is read from the engine's own counter, never from a
-    //  dict word (BatchDiafilter.H:268-269).
+    //  dict word (BatchDiafilter.cpp:675).
     expect(d.constantVolume).toBe(true);
     expect(detectDiafilter(["retentate.V_m3"],
       { retentate: { ...block, diavolumes: 0 } }).constantVolume).toBe(false);
@@ -444,7 +448,7 @@ describe("readVessel -- the witnesses' own declared operation", () => {
     expect(v.fouling).not.toBeNull();
     expect(v.fouling!.law).toBe("cake");
     expect(v.fouling!.k).toBeCloseTo(4.0e11, 0);
-    //  The engine refuses the block without one (BatchDiafilter.cpp:181-188),
+    //  The engine refuses the block without one (BatchDiafilter.cpp:175-187),
     //  and the page quotes it verbatim -- so it must actually arrive.
     expect(v.fouling!.reason).toMatch(/HYPOTHETICAL/);
     //  Everything ELSE is the clean twin's: the two differ by the fouling
@@ -605,7 +609,7 @@ describe("buildView -- what the page draws, assembled once", () => {
     expect(v.VpermState).toBeCloseTo(7.0e-3, 12);
     //  The trapezoid over the WRITTEN samples is a DIFFERENT number, and
     //  that difference is the whole point of the row
-    //  (BatchDiafilter.H:261-269).
+    //  (BatchDiafilter.H:375-380).
     expect(v.VpermTrapezoid).toBeCloseTo(
       trapezoid(traj.t, traj.vars["retentate.Q_p_m3s"]), 15);
     expect(v.VpermTrapezoid).not.toBeCloseTo(v.VpermState!, 6);
@@ -639,7 +643,7 @@ describe("the batch membrane lesson", () => {
   it("puts each mode's own clock on the page, and neither of them is time", () => {
     const s3 = BATCH_MEMBRANE_STEPS[2]!;
     expect(s3.formula).toContain(String.raw`\mathrm{VCF} &= \frac{V_0}{V}`);
-    expect(s3.formula).toContain(String.raw`N &= \frac{\int Q_d\, \mathrm{d}t}{V_0}`);
+    expect(s3.formula).toContain(String.raw`N &= \int \frac{Q_d}{V}\, \mathrm{d}t`);
   });
 
   it("derives the closed forms rather than stating them", () => {
@@ -1025,8 +1029,32 @@ describe("the chapter is a handbook chapter, in the third person", () => {
     ]);
   });
 
-  it("draws seven numbered worked examples under their sections", () => {
+  it("draws seven numbered worked examples under their sections, and Example 8 on a recorded run", () => {
     for (let n = 1; n <= 7; n++)
       expect(toolSrc).toContain(`<Example n={${n}} `);
+    const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(PartialRatioExample)));
+    expect(html).toContain("Example 8. A make-up ratio between 0 and 1");
+    expect(html).toContain("0.559 throughout");
+    for (const shown of ["8.014", "11.64", "177.7", "1206", "19.66", "45.31"]) expect(html).toContain(shown);
+  });
+
+  it("Example 8 compares two runs that end at one product, and its hand laws are the engine's numbers", () => {
+    const a = ENGINE_PLANT, p = a.partial, end = a.points[a.points.length - 1]!;
+    expect(Math.abs(p.V_final_L / end.V_L - 1)).toBeLessThan(1e-4);
+    expect(Math.abs(p.recovery_NaCl / a.recovery_NaCl - 1)).toBeLessThan(5e-4);
+    const lnVcf = Math.log(p.V_initial_L / p.V_final_L);
+    expect(p.diavolumes).toBeCloseTo((p.ratio / (1 - p.ratio)) * lnVcf, 5);
+    expect(p.t_end_s / a.t_conc_s).toBeCloseTo(1 / (1 - p.ratio), 4);
+    //  volumes add in this case: what permeated is what left the vessel plus what was made up
+    expect(p.V_perm_L).toBeCloseTo(p.V_initial_L - p.V_final_L + p.V_DF_L, 4);
+    expect(p.recovery_PEG).toBe(1);
+  });
+
+  it("does not draw a run whose ratio is neither 0 nor 1 all along", () => {
+    const block = { V_permeated_m3: 1, diavolumes: 3.9, V_initial_m3: 1, V_final_m3: 1, R_initial_NaCl: 0 };
+    const cols = ["retentate.V_m3"];
+    expect(detectDiafilter(cols, { retentate: block }).constantVolume).toBe(true);
+    expect(detectDiafilter(cols, { retentate: { ...block, V_final_m3: 0.045 } }).active).toBe(false);
+    expect(detectDiafilter(cols, { retentate: { ...block, arc2_tStart_s: 10 } }).active).toBe(false);
   });
 });

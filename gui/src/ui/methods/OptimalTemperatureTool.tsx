@@ -41,7 +41,7 @@ import { useState } from "react";
 import { Box, SegmentedControl, Stack, Table, Text, Title } from "@mantine/core";
 
 import {
-  BATCH, COUNTS, DETAIL, EQUAL, EXIT_RATIO, FAMILIES, FEED_ROWS, GAIN_LIMIT, KIN, LIMIT, LOOSE, ORDERS, PIECES, PLANT, RESTART, REVERSE, SHIFT, SHIFT_PIECES, SHORT_BEST, START_CHOICES, STARTS, STUCK, STUCK_PIECES,
+  BATCH, CHECKED, COUNTS, DETAIL, EQUAL, EXIT_RATIO, FAMILIES, FEED_ROWS, GAIN_LIMIT, KIN, LIMIT, LOOSE, ORDERS, PIECES, PLANT, RESTART, REVERSE, SHIFT, SHIFT_PIECES, SHORT_BEST, START_CHOICES, STARTS, STUCK, STUCK_PIECES,
   answer, beatenBy, best, bestInTime, breakEven, divisors, f, family, g, gain, gap, k1, k2, kept, list, pct, share, singleAt, timeOfBest,
 } from "./optimalTemperatureFacts.js";
 import { KeptFigure, LengthFigure, MarchFigure, METHODS, NestingFigure, RatioFigure, RunsFigure, ShiftFigure, SingleFigure, StaircaseFigure, TrainFigure, VerdictFigure } from "./OptimalTemperatureFigures.js";
@@ -178,13 +178,14 @@ function TrialCard(): JSX.Element {
         <VerdictFigure row={STUCK} name="395 K" />
         <Text size="sm">This program came back with the word converged and a yield of {pct(STUCK.J)}.  The best single temperature gives {pct(one.J)}.  Ten pieces at {f(one.T[0]!)} K are a program of ten pieces, so the answer is wrong.</Text>
         <Text size="sm">The shape says where.  Pieces {STUCK_PIECES.join(" and ")} stand at {f(STUCK.T[STUCK_PIECES[0]! - 1]!, 0)} K between neighbors near {f(STUCK.T[STUCK_PIECES[0]!]!, 0)} K and {f(STUCK.T[STUCK_PIECES[1]!]!, 0)} K, and almost nothing reacts in them.  One run with the two pieces 10 K warmer gives {pct(ORDERS.nudged.J)}, already more.  The program was not even the best one in its own neighborhood.  With each of them set half-way between its neighbors the yield is {pct(ORDERS.repaired.J)}.  That is still a little below one temperature, because the other eight pieces were tuned to the two cold ones.  A new search has to move all ten.</Text>
+        <Text size="sm">This run was recorded before 26 December 2026.  Since then Choupo checks the answer before it prints the word: it moves one temperature at a time, up and down, and where that pays it searches again from there.  From the same 395 K it now ends at {pct(CHECKED.J)} after {CHECKED.runs} runs of the search.  The check looks along one temperature at a time, so the word is still no proof.</Text>
       </Card>
       <Card id="cure" title="Example 8. The cure, and a warning about the opposite error" marks={<>{runMark("ten pieces from four starts; ten and twenty pieces started from the best program with half as many; single runs")}</>}>
         <Text size="sm">Now the right answers.  Started from the best program with five pieces, each temperature written twice, the search of the second case ends at {pct(RESTART.tight.J)} for ten pieces.  Started from its own ten-piece program, the search of the first case ends at {pct(RESTART.loose.J)} for twenty.  It no longer falls below its own ten pieces, and yet it is below the {pct(RESTART.tight.J)} just found, so the rule convicts it again.  A better start is not enough when the search may stop too early.  With the tight tolerance twenty pieces give {pct(best(20).J)}.</Text>
         <Text size="sm">Other starts are a second check.</Text>
         <Choice label="Start of the search, ten pieces" value={s} data={START_CHOICES.map((q) => ({ value: q.id, label: q.name }))} onChange={setS} />
         <VerdictFigure row={c.row} name={c.T0} truth />
-        <Text size="sm">From {c.T0}: {pct(c.row.J)} after {c.row.runs} runs, with the word {c.row.word}.  {c.row === STUCK ? "This is the start that fails.  The other three end at one and the same program." : "Three of the four starts end at this program."}</Text>
+        <Text size="sm">From {c.T0}: {pct(c.row.J)} after {c.row.runs} runs, with the word {c.row.word}.  {c.row === STUCK ? "This is the start that failed, in the run of the second case.  The other three end at one and the same program." : "Three of the four starts end at this program."}</Text>
         <Text size="sm">The opposite error exists too.  With three pieces SQP, started from 395 K, reached {pct(sqp.J)}, the right yield, and then reported that its {sqp.why}: the last step no longer improved anything it could measure.  The interior-point method did not certify {pct(ip.J)} for one piece.  Near the top the yield is very flat.  One kelvin more in piece 5 of the best ten costs only {f(bump, 3)} mol per 100 mol of A.  A search that asks for more precision than that can fail its own test at the right place.</Text>
       </Card>
     </Stack>

@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  letdown02_regulator_fails_open -- the drum, and the relief valve on it.
+
+  `controlValveFailure` needs three things that are not in the run:
+    valve   which valve fails: a unit of the case whose outlet enters the drum;
+    Cv      its flow coefficient WIDE OPEN, from the data sheet of the valve
+            that was bought.  0.25 is the author's: a small valve, three times
+            the size this flow needs, which is what is usually installed;
+    xT      the pressure-drop ratio at which a gas chokes in it.  0.70 is the
+            author's, of the size usual for a globe valve.
+  A liquid would need `FL` in the place of `xT`.
+
+  The load is what the open valve passes LESS what it passes in the run: the
+  burners still take that.
+\*---------------------------------------------------------------------------*/
+
+sizing
+{
+    units
+    (
+        {
+            unitName    FuelDrum;
+            type        vessel;
+            material    carbonSteel;
+            designRules
+            {
+                pressureDesign  5.0;        // bar gauge
+                volume          2.0 m3;     // one minute of the gas; the author's
+            }
+        }
+
+        {
+            unitName    FuelDrum;
+            type        reliefValve;
+            material    carbonSteel;
+            designRules
+            {
+                scenarios
+                (
+                    { scenario controlValveFailure;
+                      valve  Regulator;
+                      Cv     0.25;
+                      xT     0.70; }
+                    { scenario blockedOutlet;  outlet FuelGas; }
+                );
+                notCredible
+                (
+                    { scenario fire;
+                      reason "the drum runs dry: no liquid wets its wall"; }
+                );
+            }
+        }
+    );
+}

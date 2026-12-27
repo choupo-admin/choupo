@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  Maximise the profit of the two products (price x flow, money per hour).
+
+  "At most 3 % of toluene in X" is written as the balance
+
+      (toluene, kg/h)  -  0.03 x 92.141 kg/kmol x (flow of X, kmol/h)  <=  0
+
+  The weight is the limit times the molar mass of toluene in
+  data/standards/components.  The two shares of each splitter are one unknown
+  (`complement`).  The start written here leads to the better answer.  Another
+  start leads to the other product, and others to making nothing (README).
+\*---------------------------------------------------------------------------*/
+
+type    optimization;
+method  sqp;
+
+variables
+(
+    { path streams.A.F;  min 0 kmol/h; max 300 kmol/h; initial 10 kmol/h; }
+    { path streams.B.F;  min 0 kmol/h; max 300 kmol/h; initial 90 kmol/h; }
+    { path streams.C.F;  min 0 kmol/h; max 300 kmol/h; initial 90 kmol/h; }
+    { path variables.sPX; complement variables.sPY; min 0; max 1; initial 0.1; }
+    { path variables.sCX; complement variables.sCY; min 0; max 1; initial 0.1; }
+);
+
+objective
+{
+    kind   weightedSum;
+    terms  ( { kpi X.F; weight 8 h/kmol; }
+             { kpi Y.F; weight 14 h/kmol; }
+             { kpi A.F; weight -5 h/kmol; }
+             { kpi B.F; weight -14 h/kmol; }
+             { kpi C.F; weight -9 h/kmol; } );
+    sense  maximise;
+}
+
+constraints
+(
+    { terms ( { kpi X.m_toluene; weight 1 h/kg; } { kpi X.F; weight -2.76423 h/kmol; } ); atMost 0; }   // X, 3 %
+    { terms ( { kpi Y.m_toluene; weight 1 h/kg; } { kpi Y.F; weight -1.382115 h/kmol; } ); atMost 0; }   // Y, 1.5 %
+    { kpi X.F; atMost 120 kmol/h; }
+    { kpi Y.F; atMost 160 kmol/h; }
+);
+
+options
+{
+    maxIter   80;
+}
+
+report
+{
+    file        optimization_history.csv;
+}

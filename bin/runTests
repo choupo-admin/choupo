@@ -4128,10 +4128,18 @@ PYEOF
     #                          eps-NTU DUTY; U.A.LMTD says what it checks (R14)
     #   sequential-plan        MISSING TEAR / INVALID ORDER / FORWARD TEAR
     #                          refuse through the binary (R27)
+    #   exit-zero-answers      C1067, C1078, C1013, C1052, C1043: wrong answers
+    #                          that ended at exit 0 or under a false sentence,
+    #                          one arm each, listed in the gate's docstring (fractional counts, a false
+    #                          miscibility, a drop above the inlet pressure,
+    #                          a dead `mode`, a liquid past its boiling
+    #                          point, a hot mixer called liquid, a steady
+    #                          state denied, a search stuck on its bound)
     for _c150 in check_gibbs_condensables:gibbs-condensables-gate \
                  check_departure_convention:departure-convention-gate \
                  check_exchanger_phase_change:exchanger-phase-change-gate \
-                 check_sequential_plan:sequential-plan-gate; do
+                 check_sequential_plan:sequential-plan-gate \
+                 check_exit_zero_answers:exit-zero-answers-gate; do
         _c150g=${_c150%%:*}; _c150l=${_c150##*:}
         if gate_exec "$ROOT/bin/curate/$_c150g.py" > /tmp/c150.$$ 2>&1; then
             printf "PASS  %-40s  (%s)\n" "$_c150l" "$(tail -1 /tmp/c150.$$)"
@@ -6169,6 +6177,31 @@ PYEOF
     fi
     rm -f /tmp/optans.$$
 
+    # empty merge gate (C1012 E7): a mixer whose inlets are all at zero flow
+    # leaves an empty stream, and a composition asked of one is refused by name.
+    if gate_exec "$ROOT/bin/curate/check_empty_merge.py" > /tmp/emptymerge.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "empty-merge-gate" "$(gate_claim check_empty_merge /tmp/emptymerge.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_empty_merge.py)\n" "empty-merge-gate"
+        cat /tmp/emptymerge.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/emptymerge.$$
+
+    # declared separator gate (C1012 E10): each component divided by the fraction
+    # the case declares, nothing lost, a removed vapour's latent heat published,
+    # a wrong declaration refused by name.
+    if gate_exec "$ROOT/bin/curate/check_declared_separator.py" > /tmp/declsep.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "declared-separator-gate" "$(gate_claim check_declared_separator /tmp/declsep.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_declared_separator.py)\n" "declared-separator-gate"
+        cat /tmp/declsep.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/declsep.$$
+
     # package inputs gate (2026-12-20): a missing Tc/Pc, a repeated pair or a
     # pair declared by name never changes an answer in silence; the shortcut
     # column's duties close on a two-phase feed.
@@ -6645,6 +6678,60 @@ PYEOF
         fail=$((fail+1))
     fi
     rm -f /tmp/transportc.$$
+
+    # compressor-outlet gate (2026-12-26, BACKLOG C1011 E2, E3).  What a
+    # compressor publishes of its outlet and its volumes are states of its
+    # fluid.  Runs shipped cases in private copies; writes nothing in the tree.
+    if gate_exec "$ROOT/bin/curate/check_compressor_outlet.py" > /tmp/compressoro.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "compressor-outlet-gate" "$(gate_claim check_compressor_outlet /tmp/compressoro.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_compressor_outlet.py)\n" "compressor-outlet-gate"
+        cat /tmp/compressoro.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/compressoro.$$
+
+    # batch-rectifier gate (2026-12-26, BACKLOG C1043).  The cascade of still04 at
+    # 3 to 10 stages against the same cascade stepped from the condenser down.
+    # Private copies; writes nothing in the tree.
+    if gate_exec "$ROOT/bin/curate/check_batch_rectifier.py" > /tmp/batchrect.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "batch-rectifier-gate" "$(gate_claim check_batch_rectifier /tmp/batchrect.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_batch_rectifier.py)\n" "batch-rectifier-gate"
+        cat /tmp/batchrect.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/batchrect.$$
+
+    # one-meaning gate (2026-12-26, BACKLOG C1068, C1085, C1043).  A published name
+    # says which quantity it is, and a key no unit reads is refused.  Private
+    # copies of shipped cases; writes nothing in the tree.
+    if gate_exec "$ROOT/bin/curate/check_one_meaning.py" > /tmp/onemean.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "one-meaning-gate" "$(gate_claim check_one_meaning /tmp/onemean.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_one_meaning.py)\n" "one-meaning-gate"
+        cat /tmp/onemean.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/onemean.$$
+
+    # transport-keys gate (2026-12-26, BACKLOG C742).  `viscosity` is the
+    # vapour's: asked of liquid ethylene glycol it answered 6.74e-6 Pa s at
+    # exit 0, and propertyPoint added the number unasked to every liquid point
+    # (48 golden rows pinned it).  Runs one small package in a temporary
+    # directory; writes nothing in the tree.
+    if gate_exec "$ROOT/bin/curate/check_transport_keys.py" > /tmp/transportk.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "transport-keys-gate" "$(gate_claim check_transport_keys /tmp/transportk.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_transport_keys.py)\n" "transport-keys-gate"
+        cat /tmp/transportk.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/transportk.$$
 
     # srk-h2n2-aad gate (2026-09-09).  Vitor asked whether the thermodynamic
     # models the green ammonia plant runs on are backed by measurement at its
@@ -10922,6 +11009,24 @@ if [ "$#" -eq 0 ]; then
     fi
     rm -f /tmp/swrogate.$$
 
+    # Ejector gate (2026-12-26, BACKLOG C777): the discharge enthalpy of an
+    # ejector is that of its feeds whatever it does in between, so mass and
+    # energy close while the discharge pressure is wrong (omega on moles
+    # +31 %, the kinetic energy on the wrong molar mass -11 %, the mixed stream
+    # priced dry +10 %, each compiled and seen).  The gate recomputes from the
+    # stream table, the ledgers, the closed perfect-gas formula and five states
+    # of the flash specification, and holds the unit's first law, which no
+    # duty makes visible elsewhere.
+    if gate_exec "$ROOT/bin/curate/check_ejector.py" > /tmp/ejector.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "ejector-gate" "$(gate_claim check_ejector /tmp/ejector.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_ejector.py)\n" "ejector-gate"
+        cat /tmp/ejector.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/ejector.$$
+
     # Boron-split gate (2026-11-02, DEV.md 4c C198 Stage 1): boron carried as
     # boric acid and borate split by the pH.  The record is the databank's
     # number; alpha is recomputed from the record, the declared pH and the
@@ -11100,6 +11205,22 @@ if [ "$#" -eq 0 ]; then
         fail=$((fail+1))
     fi
     rm -f /tmp/energyclos.$$
+
+    #  A WET TURBINE STAGE TAKES ITS ENTROPY FROM ITS PUBLISHED INLET
+    #  (2026-12-26, BACKLOG C1004 E1).  With the inlet entropy left on the
+    #  vapour root the first law closes, the second law holds, the run exits 0
+    #  and the witness gives 2.58 kW instead of 3.99: beside the energy gate
+    #  because that gate cannot see it.  Reads the published streams, KPIs and
+    #  the entropy ledger of every turbine fed with 0 < vf < 1.
+    if gate_exec "$ROOT/bin/curate/check_turbine_wet_inlet.py" > /tmp/wetturb.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "turbine-wet-inlet-gate" "$(gate_claim check_turbine_wet_inlet /tmp/wetturb.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_turbine_wet_inlet.py)\n" "turbine-wet-inlet-gate"
+        cat /tmp/wetturb.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/wetturb.$$
 
     #  A PUBLISHED PHASE IS A STABLE PHASE (2026-12-20, BACKLOG C1003; the
     #  defect is C1002: `phaseSplitScan` published ONE vapour of the feed
@@ -11397,8 +11518,12 @@ if [ -n "${FAST:-}" ] || [ -n "${SCOPE:-}" ]; then
     else export CHOUPO_SUITE_SCOPE_KIND=fast; fi
     nosubject=0
     echo
+    #  check_turbine_wet_inlet (C1004 E1) joins under --scope only: the fast
+    #  set holds no turbine fed with wet steam, so under --fast it would judge
+    #  nothing.  It reads the reports the named cases have just written.
     for fg in check_mass_closure check_campaign_closure check_energy_closure check_element_balance \
-              check_closure_ledger_pinned check_energy_boundary_pinned; do
+              check_closure_ledger_pinned check_energy_boundary_pinned \
+              ${SCOPE:+check_turbine_wet_inlet}; do
         gate_exec "$ROOT/bin/curate/$fg.py" > /tmp/fastgate.$$ 2>&1
         fgrc=$?
         if [ "$fgrc" -eq 3 ] && [ -n "${SCOPE:-}" ]; then
@@ -11452,8 +11577,9 @@ if [ -n "${FAST:-}" ]; then
 fi
 if [ -n "${SCOPE:-}" ]; then
     echo '  ^ AND THIS WAS --scope: the named cases with the per-case checks of the'
-    echo "    sweep, then five conservation gates SCOPED to that same pass.  It ran"
-    echo "    NO other gate and says nothing about any case it was not given."
+    echo "    sweep, then six conservation gates and the wet-turbine gate SCOPED to"
+    echo "    that same pass.  It ran NO other gate and says nothing about any case"
+    echo "    it was not given."
     if [ "${nosubject:-0}" -gt 0 ]; then
         echo "    $nosubject of those gates had NO SUBJECT in the named cases (NOSUBJ"
         echo "    above): they judged nothing, which is neither a PASS nor a FAIL."

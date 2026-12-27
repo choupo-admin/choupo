@@ -47,7 +47,7 @@ import { applyDictOverride, methodCase } from "../src/case/methodRun.js";
 import { RC_LIMITS, RC_OPENING, RC_PROBLEMS, RC_QUIZ, RC_STEPS } from "../src/ui/methods/reboilerCondenserChoiceLesson.js";
 import { REBOILER_KNOBS, ReboilerCondenserChoiceTool, liveOverrides, reboilerBlocks } from "../src/ui/methods/ReboilerCondenserChoiceTool.js";
 import {
-  DP_TERMS, scanRows, HEATING_WORDS, REBOILER_RUNS, SHARED_CONDENSER, SHARED_KPIS, caseName, cornerFor, gc, gk, gv,
+  COOLANT, SUBCOOLER, bill, crossingSentence, pairBill, singleBill, zoneRows, DP_TERMS, scanRows, HEATING_WORDS, REBOILER_RUNS, SHARED_CONDENSER, SHARED_KPIS, caseName, cornerFor, gc, gk, gv,
   kettleBasisSentence, noWeepPressureRange, pressureBalance, problemSolutions, reboilerDecisionRows, condenserDecisionRows, condenserWarnings, condenserStopSentence, readLive, stopSentence, rv, run, sizingRow, stepRows, extrapolatedCost,
 } from "../src/ui/methods/reboilerCondenserChoiceFacts.js";
 
@@ -268,6 +268,20 @@ describe("(h) RC-2: a row of a decision table is an engine number or the engine'
     expect(condenserWarnings("C2").some((w) => w.includes("wavy/turbulent"))).toBe(true);
     expect(condenserWarnings("base").some((w) => w.includes("MIXTURE"))).toBe(true);
     expect(condenserStopSentence("C4")).toContain("INSIDE horizontal tubes");
+  });
+  it("C5 is billed on the utility of its design: the bill is the duty times the price of chilled water, ten times the base", () => {
+    const q = Math.abs(rv("C5", "K", "condenser", "Q_kW")!);
+    close(bill("C5", "K", "condenser")!, q * 3.6e-3 * COOLANT.chilledWater.cost, 1e-6);
+    close(bill("base", "K", "condenser")!, q * 3.6e-3 * COOLANT.coolingWater.cost, 1e-6);
+  });
+  it("the subcooler: the two duties are the column's, each log-mean difference and bill is the hand value, and one exchanger costs more", () => {
+    const z = zoneRows("Z0"), one = zoneRows("Z1")[0]!;
+    expect(z.map((r) => r.id)).toEqual(["condenser-condense", "condenser-subcool"]);
+    close(z[0]!.duty + z[1]!.duty, Math.abs(SUBCOOLER.Z0.Q_condenser_kW), 1e-9);
+    for (const r of [...z, one]) { close(r.LMTD, r.LMTDbyHand, 1e-9); close(r.eur, r.eurByHand, 1e-6); }
+    expect(singleBill()).toBeGreaterThan(4 * pairBill());
+    expect(z[1]!.Tout).toBeCloseTo(SUBCOOLER.Z0.decanterT_K, 9);
+    expect(crossingSentence()).toMatch(/temperature cross/);
   });
   it("the condenser run C5 changes only the coolant: duty and temperatures as the base, area down, flow up", () => {
     close(rv("C5", "K", "condenser", "Q_kW"), gv("K", "condenser", "Q_kW"), 1e-6);

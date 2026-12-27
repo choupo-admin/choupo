@@ -451,22 +451,22 @@ export interface EngineFact { file: string; line: number; needle: string; says: 
 
 export const ENGINE_FACTS = {
   ramp: {
-    file: "src/postProcessing/EconomicsPass.cpp", line: 1034,
+    file: "src/postProcessing/EconomicsPass.cpp", line: 1108,
     needle: "rampUp[static_cast<std::size_t>(t - 1)] : 1.0",
     says: "the production fraction of operating year t is the t-th rampUp entry, 1 beyond the list.",
   },
   bounds: {
-    file: "src/postProcessing/EconomicsPass.cpp", line: 1132,
+    file: "src/postProcessing/EconomicsPass.cpp", line: 1206,
     needle: "for (const auto p : tl.rampUp)",
     says: "each rampUp entry must lie in [0, 1]; a list longer than projectLife stops the run.",
   },
   revenue: {
-    file: "src/postProcessing/EconomicsPass.cpp", line: 1922,
+    file: "src/postProcessing/EconomicsPass.cpp", line: 1999,
     needle: "auto revenueAt  = [&](int t) { return timeline.productionFraction(t) * R; };",
     says: "the revenue of operating year t is the production fraction times one full-production revenue R, built from one price per product.",
   },
   discount: {
-    file: "src/postProcessing/EconomicsPass.cpp", line: 2298,
+    file: "src/postProcessing/EconomicsPass.cpp", line: 2375,
     needle: "row.discountFactor  = 1.0 / std::pow(1.0 + discountRate, t);",
     says: "year t is discounted by (1 + i)^-t, year 0 being the end of construction.",
   },

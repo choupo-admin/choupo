@@ -37,7 +37,7 @@ import {
   CASES, ETA_CASE, ETA_GUESS, EXHIBIT_TAGS, TABLE, TAG_WORDS, agreementSpreadPct, anchoredCases, ceilingWork, etaRows,
   guessShortfallPct, handAnchors, hxRatios, hxRows, lawOf, lawRowsOf, modelRows, pairRows, plantAnchors, productChangePct,
   relPct, scaleChangePct, turbineRefusal, wilsonRefusal, workAtEta, RANKINE_WITNESS,
-  daviesAdvisory, daviesRows, eosReference, eosRows, eosSpread, hamerWu, problemSolutions,
+  daviesAdvisory, daviesRows, eosMolarMass, eosReference, eosRows, eosSpread, hamerWu, problemSolutions,
   type AnchorLine, type ExhibitId, type LawRow, type RecordedRun,
 } from "./logicAndMeasurementFacts.js";
 import { LOGIC_LIMITS, LOGIC_OPENING, LOGIC_STEPS } from "./logicAndMeasurementLesson.js";
@@ -49,6 +49,8 @@ const RECORDED_AT = "ebedb2d7ea";
 const sig = (n: number) => (v: number | null | undefined): string =>
   typeof v === "number" && Number.isFinite(v) ? String(Number(v.toPrecision(n))) : "\u2014";
 export const g3 = sig(3), g4 = sig(4), g6 = sig(6);
+/** A difference in per cent, two significant figures, with its sign. */
+const pct2 = (v: number | null): string => (v === null ? "\u2014" : `${v < 0 ? "\u2212" : "+"}${sig(2)(Math.abs(v))} %`);
 const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 } as const;
 const SCROLL = { overflowX: "auto", maxWidth: "100%" } as const;
 const rec = (c: string): EngineRun => ({ mode: "recorded", case: c, commit: RECORDED_AT });
@@ -338,9 +340,15 @@ export function EosCard(): JSX.Element {
   const rows = eosRows(); const ref = eosReference();
   return (
     <Frame id="critical-point" tag="criticalPoint" title="Example 8. Three equations of state far from and near the critical point (stored results)" run={rec(CASES.eosLadder)}
-      arithmetic="the largest volume over the smallest among the three equations at each state">
-      {SIMPLE(["equation", "volume at the low-pressure state, m3/mol", "volume at the near-critical state, m3/mol", "roots at the near-critical state"], "eos",
-        rows.map((r) => ({ key: r.label, by: "engine", cells: [r.label, g6(r.v450), g6(r.v650), String(r.roots650)] })))}
+      arithmetic="the largest volume over the smallest among the three equations at each state; the density of each equation, molar mass over volume, against the reference density">
+      {SIMPLE(["equation", "volume at 450 K and 1 bar, m3/mol", "density against the reference", "volume at 650 K and 230 bar, m3/mol", "density against the reference"], "eos",
+        rows.map((r) => ({ key: r.label, by: "engine", cells: [r.label, g6(r.v450), pct2(r.dev450),
+          r.v650second === null ? g6(r.v650) : `${g6(r.v650)} and ${g6(r.v650second)} (two roots)`,
+          r.v650second === null ? pct2(r.dev650) : `${pct2(r.dev650)} and ${pct2(r.dev650second)}`] })))}
+      <Text size="xs" mt={4} data-eos-hand="">
+        By hand, {rows[0]!.label} at 450 K: the molar mass of water, {g6(eosMolarMass())} kg/kmol, over 1000 and over the volume is a density of
+        {" "}{g4(eosMolarMass()! / 1000 / rows[0]!.v450!)} kg/m3; the reference is {g4(ref.rho450)} kg/m3, so the difference is {pct2(rows[0]!.dev450)}.
+      </Text>
       <Text size="xs" mt={4} data-eos-spread="">
         Largest volume over smallest: {g4(eosSpread("v450"))} at the low-pressure state, {g4(eosSpread("v650"))} at the near-critical state (page).
         The reference equation finds {g3(ref.roots650)} density root there ({g6(ref.rho650)} kg/m3) and {g3(ref.roots450)} at the low-pressure state (engine).

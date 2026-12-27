@@ -411,7 +411,7 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \goldrow{kpi}{scrubber}{L\_in}{0.6}
 \goldrow{kpi}{scrubber}{L\_over\_V}{60}
 \goldrow{kpi}{scrubber}{N\_OG\_CO2}{8.4845391898}
-\goldmore{40}
+\goldmore{43}
 \end{tutgolden}
 
 \clearpage
@@ -428,7 +428,7 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \tutwhat{Packed absorber, NH3 from air into water: two films, ADIABATIC, Billet-Schultes packing (C715 S3b)}
 \tutreadme{A 0.6 m diameter, 4 m bed of 50 mm metal Pall rings. 40 kmol/h of gas (5 mol \% NH3, 2.25 mol \% water vapour, balance N2) enters the bottom at 298.15 K and 1.3 bar; 120 kmol/h of water enters the top at 298.15 K (L/V = 3). energy adiabatic; makes the bed solve its own energy: three temperatures per cell (gas, liquid, interface), the solvent crossing the gas film, and the film heat conductances from the heat/mass analogy on the packing record. packedAbsorber01 is the isothermal twin of this case (CO2); this one shows the bed's temperature profile and the heat of absorption that the isothermal unit only prices as a duty.}
 \tutreadme{1. The liquid has no interior bulge here. With 120 kmol/h of water the liquid is a large heat sink: its temperature rises monotonically towards the gas inlet and its maximum is the outlet. The GAS temperature does pass through a maximum inside the bed (303.38 K at 3.4 m) and cools again against the cold liquid; the position is printed with the profile. 2. The heat of absorption is a result. It is not a source term anywhere: it is W (Hbar\textasciicircum{}V - Hbar\textasciicircum{}L) at the interface on the package's own liquid surface. The per-mole value it returns, 33700 J/mol, equals the staged absorber's dHdiss298\_NH3 on the same package: one reference, one count. 3. The closure. The four end streams close the first law to 1.9e-16 relative.}
-\tutreadme{$\ast$ Packing constants: data/standards/assets record PallRing-metal-50 (Billet and Schultes 1999, Table 2a). In-sample: no measured packed-absorber anchor. $\ast$ Henry constant and heat of solution of NH3 in water: the catalogue's pair and its caloric rung. $\ast$ Gas diffusivity: Fuller with the NH3 diffusion volume 20.7, Poling, Prausnitz and O'Connell, The Properties of Gases and Liquids, 5th ed., Table 11-1 (p. 11.11), read on the page image; carried by the case's overlay constant/components/NH3.dat because the frozen catalogue record has none. (An earlier draft used 14.9 from memory: wrong; the recovery moved from 99.982 \% to 99.970 \%, N\_OG 11.32 $\to$ 10.64.) $\ast$ Liquid diffusivity of NH3 in water: the engine's Wilke-Chang route is REFUSED for NH3 (a Henry solute has no pure-liquid density at its normal boiling point in this package), so the case declares a measured datum: Treybal, Mass-Transfer Operations, 3rd ed., Table 2.4, NH3 in water, 15 C, 1.0 kmol/m3: 1.77e-9 m2/s (read on the page image). It is a finite- concentration value used for the dilute limit (the liquid here stays below 0.8 kmol/m3). An earlier draft had 1.64e-9 at 285 K "from Treybal": that number is not in the table. $\ast$ Film heat coefficients: the heat/mass analogy, not a measured quantity. This case is NOT a validation.}
+\tutreadme{$\ast$ Packing constants: data/standards/assets record PallRing-metal-50 (Billet and Schultes 1999, Table 2a). In-sample: no measured packed-absorber anchor. $\ast$ Henry constant and heat of solution of NH3 in water: the catalogue's pair and its caloric rung. $\ast$ Gas diffusivity: Fuller with the NH3 diffusion volume 20.7, Poling, Prausnitz and O'Connell, The Properties of Gases and Liquids, 5th ed., Table 11-1 (p. 11.11), read on the page image; carried by the case's overlay constant/components/NH3.dat because the frozen catalogue record has none. (An earlier draft used 14.9 from memory: wrong; the recovery moved from 99.982 \% to 99.970 \%.) $\ast$ Liquid diffusivity of NH3 in water: the engine's Wilke-Chang route is REFUSED for NH3 (a Henry solute has no pure-liquid density at its normal boiling point in this package), so the case declares a measured datum: Treybal, Mass-Transfer Operations, 3rd ed., Table 2.4, NH3 in water, 15 C, 1.0 kmol/m3: 1.77e-9 m2/s (read on the page image). It is a finite- concentration value used for the dilute limit (the liquid here stays below 0.8 kmol/m3). An earlier draft had 1.64e-9 at 285 K "from Treybal": that number is not in the table. $\ast$ Film heat coefficients: the heat/mass analogy, not a measured quantity. This case is NOT a validation.}
 \tutreadme{$\ast$ Refused with energy adiabatic;: limit dilute;, a non-ideal activity model, no film heat-conductivity models in the package, no carrier gas. $\ast$ No reaction, no enhancement factor; no measured temperature profile to compare with. $\ast$ The liquid's properties are the solvent's; the solvent and carrier do not otherwise transfer.}
 \tutreadme{Refusal cases beside it: packedAbsorber90-93 (the isothermal refusals).}
 \begin{tutgolden}
@@ -442,11 +442,11 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \goldrow{stream}{liquidOut}{T}{305.401797517}
 \goldrow{kpi}{scrubber}{F\_gasOut}{0.0105639636077}
 \goldrow{kpi}{scrubber}{F\_liquidOut}{0.0338804808368}
-\goldrow{kpi}{scrubber}{H\_OG\_NH3\_m}{0.37595211956}
+\goldrow{kpi}{scrubber}{H\_OG\_NH3\_m}{0.377423140179}
 \goldrow{kpi}{scrubber}{L\_in}{0.0333333333333}
 \goldrow{kpi}{scrubber}{L\_over\_V}{3}
-\goldrow{kpi}{scrubber}{N\_OG\_NH3}{10.6396527427}
-\goldmore{50}
+\goldrow{kpi}{scrubber}{N\_OG\_NH3}{10.5981843034}
+\goldmore{53}
 \end{tutgolden}
 
 \clearpage
@@ -569,7 +569,7 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \tutreadme{A small scrubber (0.3 m diameter, 3 m of 25 mm metal Pall rings, Billet-Schultes, 40 cells) takes CO2 out of 10 kmol/h of N2 with 1 mol \% CO2 at 1 atm, with 0.5 kg/s of 0.5 mol/kg aqueous NaOH (1 \% carbonate impurity), ISOTHERMAL at 298.15 K, with interface reactiveFilm; solutes ( CO2 );. Each cell's bulk liquid is speciated at full equilibrium on Pitzer (HMW), pH solved; the liquid film between the gas and that bulk is the electrolyte film with CO2aq + OH- $\to$ HCO3- kinetic (k\_f of Pohorecki and Moniuk 1988, eq 33-34, declared in the case), and both phases take W = A\_k J0 (apparent flows; Theory Guide sec:reactiveFilmColumn).}
 \tutreadme{The E = 1 column is the same bed on interface speciatedBulk; (physical film on the free CO2aq), a hand run in scratch on the corrected liquid-film coefficient of that interface (kmol/(m2 s), fixed 2026-12-15); it is not a shipped case.}
 \tutreadme{Per cell: E 11.52 to 12.20, Ha 11.59 to 12.24 (pseudo-first order, E close to Ha), Da\_b at least 1.19e4, bulk pH 13.48 to 13.53. Element closure of every cell: bulk speciation 6.0e-15 (C, Na), H 1.9e-12; apparent flows of the cell 1.7e-16; max 1.5e-10. Cost: 360 film solves (2 cold), bed solves on M/2 and M 3.4 s wall.}
-\tutreadme{$\ast$ The hydroxide reacts with CO2 inside the film and multiplies the liquid-side transfer about twelvefold; the liquid film still controls, so the recovery is far below the gas-film limit. $\ast$ Not a validation. Not yet held to Tontiwachwuthikul, Meisen and Lim (1992) or to Pohorecki and Moniuk (1988) Table 5: slice E2 does that, with the kinetics record. The b of HCO3- is not in Pohorecki's Table 6 and is stated 0 in the case (an assumption). Billet-Schultes constants are in-sample. $\ast$ Isothermal: no heat of absorption or reaction.}
+\tutreadme{$\ast$ The hydroxide reacts with CO2 inside the film and multiplies the liquid-side transfer about twelvefold; the liquid film still controls (95.3 \% of the resistance to transfer, liquidResistanceShare\_CO2), so the recovery is far below the gas-film limit. $\ast$ Inside the film. reports/unitOperations/scrubber/filmProfile.csv gives the concentrations across the film at the top, the middle and the bottom of the bed. In the middle cell the film is 7.7 micrometers thick; the dissolved CO2 falls from 0.218 to 0.007 mol/m3 in its first 29 \%, and carbonate carries the carbon the rest of the way. At least 99.997 \% of the CO2 reacts before it reaches the bulk. $\ast$ No absorption factor and no equivalent HETP: m G/L is 1e-9 here, so one equilibrium stage would take all the CO2. The bed is short because the CO2 crosses slowly, not because the liquid is near equilibrium with the gas. $\ast$ Not a validation. Not yet held to Tontiwachwuthikul, Meisen and Lim (1992) or to Pohorecki and Moniuk (1988) Table 5: slice E2 does that, with the kinetics record. The b of HCO3- is not in Pohorecki's Table 6 and is stated 0 in the case (an assumption). Billet-Schultes constants are in-sample. $\ast$ Isothermal: no heat of absorption or reaction.}
 \tutreadme{Refusal beside it: packedAbsorber95\_refusal\_reactive\_film\_slow\_regime (Ha < 3 and Da\_b < 10).}
 \begin{tutgolden}
 \goldrow{stream}{gasIn}{F}{0.00277777777778}
@@ -586,7 +586,7 @@ Demonstrates: `phases (...)` syntax with TWO liquid phases `phaseSet LL` in the 
 \goldrow{kpi}{scrubber}{F\_gasOut}{0.00276533253995}
 \goldrow{kpi}{scrubber}{F\_liquidOut}{0.0280205007934}
 \goldrow{kpi}{scrubber}{H\_OG\_CO2\_m}{5.08683282151}
-\goldmore{55}
+\goldmore{58}
 \end{tutgolden}
 
 \clearpage
@@ -981,11 +981,56 @@ THE CATALYST MASS (150 kg) IS ILLUSTRATIVE: no real column's loading. The bed's 
 \goldrow{stream}{liquidOut}{T}{321.726664402}
 \goldrow{kpi}{hydrolyser}{F\_gasOut}{0.0113323497042}
 \goldrow{kpi}{hydrolyser}{F\_liquidOut}{0.0332509836291}
-\goldrow{kpi}{hydrolyser}{H\_OG\_aceticAcid\_m}{0.543029713143}
-\goldrow{kpi}{hydrolyser}{H\_OG\_methanol\_m}{0.441967985513}
-\goldrow{kpi}{hydrolyser}{H\_OG\_methylAcetate\_m}{2.44355708856}
+\goldrow{kpi}{hydrolyser}{H\_OG\_aceticAcid\_m}{0.543318310499}
+\goldrow{kpi}{hydrolyser}{H\_OG\_methanol\_m}{0.443583247135}
+\goldrow{kpi}{hydrolyser}{H\_OG\_methylAcetate\_m}{2.0611279124}
 \goldrow{kpi}{hydrolyser}{L\_in}{0.0333333333333}
-\goldmore{78}
+\goldmore{83}
+\end{tutgolden}
+
+\clearpage
+\tutentry{packedAbsorber08\_liquid\_reaction}{tutorials/steady/absorption/packedAbsorber08\_liquid\_reaction}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (absorber) at (0.0,-0.0) {\textbf{absorber}\\[-1pt]{\tiny packedAbsorber}};
+  \draw[->] ($(absorber.west)+(-1.05,-0.17)$) -- ($(absorber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {gasIn};
+  \draw[->] ($(absorber.west)+(-1.05,0.17)$) -- ($(absorber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {liquidIn};
+  \draw[->] ($(absorber.east)+(0,-0.17)$) -- ($(absorber.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {gasOut};
+  \draw[->] ($(absorber.east)+(0,0.17)$) -- ($(absorber.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {liquidOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Packed bed whose liquid reacts: methyl acetate from N2 absorbed into water and hydrolysed by an ILLUSTRATIVE first-order law, in the liquid film and in the bulk (Ha 1), adiabatic (C677 S1)}
+\begin{tutnarrative}
+a packed bed whose LIQUID reacts (C677 S1): the bed, the gas and the water of packedAbsorber07\_catalytic, without the resin. The methyl acetate that dissolves is hydrolysed by a first-order law in the liquid itself,
+
+methylAcetate + water $\to$ methanol + aceticAcid, r = kx x\_MeOAc,
+
+and the same law acts in the liquid film and in the bulk.
+
+THE CONSTANT IS ILLUSTRATIVE. 600 kmol/(m3 s) is on the ester's mole fraction: no measurement gives it, and the ester in plain water reacts many orders of magnitude slower. It is chosen so that Ha = sqrt(k' D)/k\_L is about one, where neither the film nor the bulk can be left out. Theory Guide sec:packedAbsorberLiquidReaction.
+
+\end{tutnarrative}
+\tutreadme{The bed, the gas and the water of packedAbsorber07\_catalytic without the resin: 1 kmol/h methyl acetate, 36 kmol/h N2 and 3.5 kmol/h water at 323.15 K, 1.3 bar, against 120 kmol/h of clean water in 4 m of 50 mm Pall rings, 0.6 m wide, adiabatic. The dissolved ester reacts in the liquid, methylAcetate + water $\to$ methanol + aceticAcid, r = kx x with kx = 600 kmol/(m3 s). Real methyl acetate in plain water is slower by many orders of magnitude; kx is chosen so that the film and the bulk both count.}
+\tutreadme{- k' = kx/c\_L = 600/54.8 = 10.9 1/s, so Ha = sqrt(k' D)/k\_L is 0.99 to 1.00: all 40 cells are in the intermediate regime. - Methyl acetate recovered from the gas: 82.5 \%. Without the reaction the same bed recovers 15.2 \%. - It reacts 36.9 \% in the film (8.426e-5 kmol/s) and 63.1 \% in the bulk (1.4384e-4). Together 2.2809e-4 kmol/s, which is what was absorbed (2.2903e-4) less what leaves dissolved (9.4e-7). - By hand: a film whose bulk is empty keeps 1 - 1/cosh(Ha) = 35 \% of what enters it. The run is a little above, because the bulk is not quite empty and what it holds feeds the film's reaction too. - The film is at most 3.9 \% of the liquid, yet it does 37 \% of the work: the ester is most concentrated there. - The liquid peaks at 327.7 K inside the bed, 4.5 K above both inlets, on the heat of solution and of reaction.}
+\tutreadme{One law, declared once with locus liquid;, is resolved as two places joined by a flux. The film is solved in closed form (a = Ha coth Ha, b = Ha/sinh Ha); the bulk is the holdup less the film. The columns N0\_, Ndelta\_, filmConsumed\_ and bulkConsumed\_methylAcetate of profile.csv give both in every cell (Theory Guide sec:packedAbsorberLiquidReaction).}
+\tutreadme{The run says that the liquid would lose its ester up to 9.5 times over while it crosses one cell (theta). The cell means are right, and so is the bed (halving the cells moves the outlet by 1.5e-3 of what is transferred), but the x of the liquid between two cells alternates about its slow profile: read the means, or declare more segments.}
+\tutreadme{Not a validation: the constant is invented, so no number here says anything about methyl acetate.}
+\begin{tutgolden}
+\goldrow{stream}{gasIn}{F}{0.01125}
+\goldrow{stream}{gasIn}{T}{323.15}
+\goldrow{stream}{gasOut}{F}{0.0112267973494}
+\goldrow{stream}{gasOut}{T}{325.099179208}
+\goldrow{stream}{liquidIn}{F}{0.0333333333333}
+\goldrow{stream}{liquidIn}{T}{323.15}
+\goldrow{stream}{liquidOut}{F}{0.0333565359839}
+\goldrow{stream}{liquidOut}{T}{322.812870911}
+\goldrow{kpi}{absorber}{F\_gasOut}{0.0112267973494}
+\goldrow{kpi}{absorber}{F\_liquidOut}{0.0333565359839}
+\goldrow{kpi}{absorber}{H\_OG\_methanol\_m}{0.411074931819}
+\goldrow{kpi}{absorber}{H\_OG\_methylAcetate\_m}{2.24510001927}
+\goldrow{kpi}{absorber}{Ha\_max}{0.998082120236}
+\goldrow{kpi}{absorber}{Ha\_min}{0.992387064202}
+\goldmore{92}
 \end{tutgolden}
 
 \clearpage
@@ -1111,7 +1156,7 @@ THE CATALYST MASS (150 kg) IS ILLUSTRATIVE: no real column's loading. The bed's 
 
 \end{tutnarrative}
 \tutreadme{The catalytic bed of packedAbsorber07\_catalytic with locus ( bulk catalyst ); instead of locus catalyst;.}
-\tutreadme{The run exits 2 and prints "a reaction record has ONE locus (bulk, catalyst or film); a reaction acting in two places is two records, each with its own law, never an excess-over-bulk form." No number is produced.}
+\tutreadme{The run exits 2 and prints "a reaction record has ONE locus: liquid (a homogeneous law, resolved as film and bulk), bulk (the same with an inert film) or catalyst (a solid); a reaction acting in the liquid and on a solid is two records, each with its own law, never an excess-over-bulk form." No number is produced.}
 \tutreadme{A reaction acts where its law says (the bulk liquid, a solid in the bed, or the film). One record, one place, one law: a reaction that acts in two places is written as two records. A list of loci would hide a second bookkeeping inside one row (Theory Guide sec:packedAbsorberReaction).}
 
 \clearpage
@@ -1338,7 +1383,7 @@ ANTISOLVENT (drowning-out) crystallisation
 
 The crystalliser receives BOTH feeds directly -- a saturated aqueous NaCl brine AND the ethanol antisolvent -- combines them internally, and discharges its TWO natural products: the crystals and the saturated mother liquor. No separate mixer, no separate filter: an equilibrium crystalliser already KNOWS how much solid forms and what the saturated liquor is.
 
-The physics: ethanol's low dielectric (24.3 vs water's 78.5) lowers the mixture permittivity, which RAISES the mean ionic activity gamma\_pm (eNRTL mixed-solvent + Born), so the saturation molality m\_sat COLLAPSES (6.14 $\to$ \textasciitilde{}1.3 mol/kg) and NaCl precipitates with NO cooling and NO boil-off. The saturation is the SAME ion-activity product Ksp = (gamma\_pm $\ast$ m\_sat)\textasciicircum{}2 anchored in pure water, solved with the mixed-solvent gamma\_pm at the feed's salt-free ethanol fraction -- the physics the aqueous Pitzer model cannot reach (the reason eNRTL exists).
+The physics: ethanol's low dielectric (24.3 vs water's 78.5) lowers the mixture permittivity, which RAISES the mean ionic activity gamma\_pm (eNRTL mixed-solvent + Born), so the saturation molality m\_sat COLLAPSES (6.14 $\to$ 0.885 mol/kg) and NaCl precipitates with NO cooling and NO boil-off. The saturation is the SAME ion-activity product Ksp = (gamma\_pm $\ast$ m\_sat)\textasciicircum{}2 anchored in pure water, solved with the mixed-solvent gamma\_pm at the feed's salt-free ethanol fraction -- the physics the aqueous Pitzer model cannot reach (the reason eNRTL exists).
 
 Basis: 100 kmol/h saturated brine (x\_water 0.900, x\_NaCl 0.100; \textasciitilde{}6.14 mol/kg) + 60.0 kmol/h ethanol $\to$ salt-free x\_ethanol \textasciitilde{} 0.40. Components live case-local in constant/components/; the eNRTL ion/tau records resolve from data/standards/ at runtime.
 
@@ -3069,6 +3114,51 @@ NOTHING ABOUT THE PROCESS SIDE IS TYPED. The temperatures are the column's own (
 \end{tutgolden}
 
 \clearpage
+\tutentry{column17b\_relief\_scenarios}{tutorials/steady/distillation/column17b\_relief\_scenarios}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column17) at (0.0,-0.0) {\textbf{column17}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column17.west)+(-1.05,0.00)$) -- ($(column17.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column17.east)+(0,-0.17)$) -- ($(column17.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column17.east)+(0,0.17)$) -- ($(column17.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Relief valve of a distillation column: a failed condenser against two blocked outlets}
+\begin{tutnarrative}
+the column of column17\_exchanger\_design, unchanged, with a RELIEF VALVE on its shell.
+
+The benzene/toluene column below is column17's to the last key. What changes is system/postDict: the last entry sizes one pressure-relief valve for the shell, on three causes of overpressure the case declares:
+
+the cooling of the condenser fails; the distillate line is blocked; the bottoms line is blocked.
+
+The question: which cause sets the size of the valve, and what does the column really make when nothing condenses any more? Read the README.
+
+\end{tutnarrative}
+\tutreadme{The benzene and toluene column of column17\_exchanger\_design (15 stages, reflux ratio 2, 50 kmol/h of distillate at 1 atm), unchanged, with one pressure-relief valve on its shell. A relief valve opens by itself when the pressure reaches its set pressure, here 2 bar gauge, the design pressure of the shell. It must pass whatever the column makes at that moment.}
+\tutreadme{Three causes are declared in system/postDict: the cooling of the condenser fails, the distillate line is blocked, the bottoms line is blocked. The engine computes the three and keeps the largest area.}
+\tutreadme{Before you run it: which of the three asks for the largest valve, and by how much?}
+\tutreadme{The failed condenser governs. Its flow is three times that of the blocked bottoms and its area is 36 times larger: a kilogram of vapour needs far more room than a kilogram of liquid.}
+\tutreadme{In the run the condenser removes 1312 kW. When it stops, that heat leaves as latent heat of the overhead vapour, which has the composition of the distillate and sits at its dew point at the relieving pressure:}
+\tutreadme{That is 12 \% more than the 11820 kg/h of vapour that leaves the top of the column in normal operation. Two things make the difference, and only one is physics:}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.0138888888889}
+\goldrow{stream}{bottoms}{T}{381.514100302}
+\goldrow{stream}{distillate}{F}{0.0138888888889}
+\goldrow{stream}{distillate}{T}{354.247899371}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{370}
+\goldrow{kpi}{column17}{B}{0.0138888888889}
+\goldrow{kpi}{column17}{D}{0.0138888888889}
+\goldrow{kpi}{column17}{L\_rect}{0.0277777777778}
+\goldrow{kpi}{column17}{L\_strip}{0.0361877251337}
+\goldrow{kpi}{column17}{Q\_condensate\_m3\_s}{0.00403798363642}
+\goldrow{kpi}{column17}{Q\_condenser\_kW}{-1311.577642}
+\goldrow{kpi}{column17}{Q\_reboiler\_kW}{683.969927082}
+\goldrow{kpi}{column17}{Q\_reboiler\_ownEnvelope\_kW}{757.349557139}
+\goldmore{216}
+\end{tutgolden}
+
+\clearpage
 \tutentry{column18\_partial\_condenser}{tutorials/steady/distillation/column18\_partial\_condenser}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -3654,10 +3744,10 @@ DESIGN (system/postDict, the `hydraulics \{\}` blocks below): both columns are r
 \tutentry{column29\_refused\_two\_liquids}{tutorials/steady/distillation/column29\_refused\_two\_liquids}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
-  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column25) at (0.0,-0.0) {\textbf{column25}\\[-1pt]{\tiny distillationColumn}};
-  \draw[->] ($(column25.west)+(-1.05,0.00)$) -- ($(column25.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
-  \draw[->] ($(column25.east)+(0,-0.17)$) -- ($(column25.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
-  \draw[->] ($(column25.east)+(0,0.17)$) -- ($(column25.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column29) at (0.0,-0.0) {\textbf{column29}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column29.west)+(-1.05,0.00)$) -- ($(column29.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column29.east)+(0,-0.17)$) -- ($(column29.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column29.east)+(0,0.17)$) -- ($(column29.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
 \end{tikzpicture}
 \end{tutscheme}
 \tutwhat{Water + 1-butanol column, refused: a stage liquid splits (C538 slice A)}
@@ -3675,10 +3765,10 @@ water + 1-butanol on a 15-stage column, REFUSED BY NAME (C538 slice A). On the u
 \tutentry{column29b\_two\_liquid\_stages}{tutorials/steady/distillation/column29b\_two\_liquid\_stages}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
-  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column25) at (0.0,-0.0) {\textbf{column25}\\[-1pt]{\tiny distillationColumn}};
-  \draw[->] ($(column25.west)+(-1.05,0.00)$) -- ($(column25.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
-  \draw[->] ($(column25.east)+(0,-0.17)$) -- ($(column25.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
-  \draw[->] ($(column25.east)+(0,0.17)$) -- ($(column25.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column29b) at (0.0,-0.0) {\textbf{column29b}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column29b.west)+(-1.05,0.00)$) -- ($(column29b.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column29b.east)+(0,-0.17)$) -- ($(column29b.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column29b.east)+(0,0.17)$) -- ($(column29b.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
 \end{tikzpicture}
 \end{tutscheme}
 \tutwhat{Water + 1-butanol column, refused: a stage liquid splits (C538 slice A)}
@@ -3698,14 +3788,14 @@ column29\_refused\_two\_liquids -- water + 1-butanol on a 15-stage column, REFUS
 \goldrow{stream}{distillate}{T}{367.746968905}
 \goldrow{stream}{feed}{F}{0.0277777777778}
 \goldrow{stream}{feed}{T}{340}
-\goldrow{kpi}{column25}{B}{0.0138888888889}
-\goldrow{kpi}{column25}{D}{0.0138888888889}
-\goldrow{kpi}{column25}{Q\_condenser\_kW}{-1776.70667147}
-\goldrow{kpi}{column25}{Q\_reboiler\_kW}{2493.47226268}
-\goldrow{kpi}{column25}{Q\_reboiler\_ownEnvelope\_kW}{2493.47226268}
-\goldrow{kpi}{column25}{R}{3}
-\goldrow{kpi}{column25}{T\_bottom}{380.170960133}
-\goldrow{kpi}{column25}{T\_top}{367.746968905}
+\goldrow{kpi}{column29b}{B}{0.0138888888889}
+\goldrow{kpi}{column29b}{D}{0.0138888888889}
+\goldrow{kpi}{column29b}{Q\_condenser\_kW}{-1776.70667147}
+\goldrow{kpi}{column29b}{Q\_reboiler\_kW}{2493.47226268}
+\goldrow{kpi}{column29b}{Q\_reboiler\_ownEnvelope\_kW}{2493.47226268}
+\goldrow{kpi}{column29b}{R}{3}
+\goldrow{kpi}{column29b}{T\_bottom}{380.170960133}
+\goldrow{kpi}{column29b}{T\_top}{367.746968905}
 \goldmore{46}
 \end{tutgolden}
 
@@ -4377,7 +4467,7 @@ CITED: Kiss et al., Energy 47 (2012) 531-542, Table 3 note (p. 539): boiler effi
 \tutreadme{Kiss, Flores Landaeta and Infante Ferreira, Energy 47 (2012) 531-542 (the review of heat-pump distillation, in the literature folder), gives two of the four:}
 \tutreadme{$\ast$ CITED, Table 3 note (p. 539): boiler efficiency 0.85 and efficiency of electricity conversion 0.42 (primary factor 2.38). Used here: steam duty / 0.85 and shaft work / 0.42. The earlier grid factor 0.40 was an assumption and is replaced. $\ast$ ASSUMED, not in Kiss 2012: compressor isentropic efficiency 0.75 (the paper gives no machine efficiency, only the resulting COP) and approach dTmin = 5 K between the coil's outlet (its cold end, bubble point) and the reboiler's boiling temperature 335.085 K (the paper gives the boiling-point difference dTb and the lift dTlift of each case, not a heat-exchanger approach); the discharge pressure (1100 kPa) is the one that gives 340.16 K at that end. $\ast$ exergy of the purchased steam at the steamLP record's own temperature, 400.3 K, T0 = 298.15 K.}
 \tutreadme{A column publishes only its products and side draws (ColumnPublish.cpp lines 488-509): not its top vapour V1 = (R+1) D, not its reflux. Its reboiler duty is a heat PORT that cools one supplier (docs/ai/energy.md sec. 4), so a stream cannot supply a part of it. The loop is therefore built BESIDE the column: 0/ovhVapour is declared at the column's own top state (distillate composition, V1 = 1766.8 kmol/h, T\_top, P\_top) and the first law of the loop is checked against the column's own condenser (below). The steam trim is computed here, not wired.}
-\tutreadme{W\_sep\_min = 188.6 kW is the engine's least work of separation of the feed into the two products (exergyBalance\_byUnit.csv, PLANT row). The PLANT row of THIS run also prints eta\_II = 0.250: that is W\_sep\_min over the SHAFT work only, blind to the steam trim; the 14.1 \% above counts both.}
+\tutreadme{W\_sep\_min = 188.6 kW is the engine's least work of separation of the feed into the two products (exergyBalance\_byUnit.csv, PLANT row). The PLANT row of THIS run also prints eta\_II = 0.249: that is W\_sep\_min over the SHAFT work only, blind to the steam trim; the 14.1 \% above counts both.}
 \tutreadme{The engine's ledger takes each heat at the stream temperature that favours the unit, so every value is a LOWER BOUND, and a negative one is a violation: the coil's -92.8 kW (-311 W/K) is the package's entropy of condensing this mixture at 11 bar being 1.4 \% larger than its enthalpy allows at the coil's cold end (the same value with a heater in the coil's place: the phase changer is not the cause). It was -46.9 kW on the Watson estimate of the latent heats that the sourced data of 2026-12 replaced, so that estimate was not the cause either. Open engine finding, not hidden. By hand, the temperature-difference loss of the coil is T0 Q (1/T\_reboiler - 1/T\_coil) = 104 kW; and the loss of steam condensing at 400.3 K against the reboiler's 335.1 K, which the engine's ledger does not see because the steam is a utility, not a unit, is 1468 kW before and 331 kW after. That is where the heat pump pays: it takes the purchase of grade out of a step that destroyed more exergy than the whole column.}
 \begin{tutgolden}
 \goldrow{stream}{bottoms}{F}{0.0863020558333}
@@ -4389,12 +4479,12 @@ CITED: Kiss et al., Energy 47 (2012) 531-542, Table 3 note (p. 539): boiler effi
 \goldrow{stream}{ovhCondensed}{F}{0.490781922876}
 \goldrow{stream}{ovhCondensed}{T}{340.160715447}
 \goldrow{stream}{ovhHot}{F}{0.490781922876}
-\goldrow{stream}{ovhHot}{T}{341.516558025}
+\goldrow{stream}{ovhHot}{T}{341.516821818}
 \goldrow{stream}{ovhLetdown}{F}{0.490781922876}
 \goldrow{stream}{ovhLetdown}{T}{318.53382614}
 \goldrow{stream}{ovhReflux}{F}{0.490781922876}
 \goldrow{stream}{ovhReflux}{T}{291.649999483}
-\goldmore{107}
+\goldmore{114}
 \end{tutgolden}
 
 \clearpage
@@ -4491,6 +4581,82 @@ SOURCE, the only one for a measured number here: Jakobsson, K.; Aittamaa, J.; Ke
 \goldrow{kpi}{dehexaniser}{Q\_condenser\_kW}{-19298.8192393}
 \goldrow{kpi}{dehexaniser}{Q\_reboiler\_kW}{18047.4763184}
 \goldmore{76}
+\end{tutgolden}
+
+\clearpage
+\tutentry{column47\_decanter\_subcooler}{tutorials/steady/distillation/column47\_decanter\_subcooler}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column47) at (0.0,-0.0) {\textbf{column47}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column47.west)+(-1.05,0.00)$) -- ($(column47.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column47.east)+(0,-0.17)$) -- ($(column47.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column47.east)+(0,0.17)$) -- ($(column47.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{A decanter column whose condenser is two exchangers: a condenser on cooling water and a subcooler on chilled water}
+\begin{tutnarrative}
+Wet ethyl acetate (90 kmol/h with 10 kmol/h of water) is dried in a column of 10 stages at 1 atm. The dry ester leaves at the bottom.
+
+
+\textbf{The idea}
+
+Ethyl acetate and water boil together at 71 C, below either of them alone. When that vapor is condensed and cooled it forms two layers. The ester layer goes back to the column and the water layer leaves.
+
+A decanter at 25 C needs cold liquid. The overhead must first condense and then cool by 45 K. Cooling water arrives at 25 C, so it cannot bring anything to 25 C. Two exchangers in series share the work:
+
+condenser \{ zones ( \{ name condense; to saturatedLiquid; utility coolingWater; ... \} \{ name subcool; to outlet; utility chilledWater; ... \} ); \}
+
+Nobody types a duty. The run takes the condenser duty of the column, -849.69 kW, and splits it by enthalpy.
+
+
+\textbf{By hand and by the run}
+
+
+{\footnotesize\noindent\begin{tabular}{@{}lll@{}}
+ & condenser & subcooler \\
+\hline
+duty, kW & 718.0 & 131.7 \\
+process side, K & 344.55 to 343.55 & 343.55 to 298.15 \\
+utility, K & 298.15 to 308.15 & 280.15 to 285.15 \\
+log-mean difference by hand, K & (45.40 - 36.40) / ln(45.40/36.40) = 40.7 & (58.40 - 18.00) / ln(58.40/18.00) = 34.3 \\
+the same in the run, K & 40.73 & 34.33 \\
+bill by hand, EUR/h & 718.0 x 0.0036 x 0.4 = 1.034 & 131.7 x 0.0036 x 4 = 1.896 \\
+the same in the run, EUR/h & 1.034 & 1.896 \\
+\end{tabular}}
+
+One exchanger on chilled water would do the whole duty at 849.7 x 0.0036 x 4 = 12.24 EUR/h, four times the 2.93 EUR/h of the pair. Only 15 \% of the duty needs the expensive cold.
+
+
+\textbf{What to do}
+
+1. Replace the zones by one block with utility chilledWater; (keep the design of the first zone). The bill becomes 12.24 EUR/h. Do not compare its area: that design takes the whole duty as condensation at one film. 2. Set utility coolingWater; in the second zone and read the message. 3. Raise the decanter temperature T to 313.15 K. Which utility can finish the cooling now?
+
+
+\textbf{Limits}
+
+\begin{itemize}
+\item The liquid is UNIFAC, an estimate from groups. It puts 6.2 mass \% of the ester in the water layer at 25 C. No measurement is checked in this case.
+\item The condensate is two liquids for part of its way. Its film is computed as one liquid with mixed properties.
+\item The reboiler has a declared U and LMTD. The decanter vessel is not sized.
+\item The subcooler (6.1 m2) is below the smallest size of the cost correlation, 10 m2, and the run says so.
+\end{itemize}
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.0251388888889}
+\goldrow{stream}{bottoms}{T}{349.718576543}
+\goldrow{stream}{distillate}{F}{0.00263888888889}
+\goldrow{stream}{distillate}{T}{298.15}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{344}
+\goldrow{kpi}{column47}{B}{0.0251388888889}
+\goldrow{kpi}{column47}{D}{0.00263888888889}
+\goldrow{kpi}{column47}{Q\_condensate\_m3\_s}{0.00163249824105}
+\goldrow{kpi}{column47}{Q\_condenser\_kW}{-849.694908065}
+\goldrow{kpi}{column47}{Q\_reboiler\_kW}{864.863989181}
+\goldrow{kpi}{column47}{Q\_reboiler\_ownEnvelope\_kW}{864.863989182}
+\goldrow{kpi}{column47}{R}{6.60342034188}
+\goldrow{kpi}{column47}{T\_bottom}{349.718576543}
+\goldmore{219}
 \end{tutgolden}
 
 \clearpage
@@ -4935,6 +5101,51 @@ INPUTS: as ratebased05. MEASURED: nothing. ESTIMATED: every transport property o
 \goldrow{kpi}{column}{aeOverAp\_mean}{0.855688278341}
 \goldrow{kpi}{column}{alpha\_mean}{1.83840568699}
 \goldmore{41}
+\end{tutgolden}
+
+\clearpage
+\tutentry{ratebased07\_feed\_products\_benzene\_toluene}{tutorials/steady/distillation/ratebased07\_feed\_products\_benzene\_toluene}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column) at (0.0,-0.0) {\textbf{column}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column.west)+(-1.05,0.00)$) -- ($(column.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column.east)+(0,-0.17)$) -- ($(column.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column.east)+(0,0.17)$) -- ($(column.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{A packed distillation column with a feed and two products, solved as rate-based segments: how many meters of 25 mm Pall rings the benzene and toluene split of column01 takes, with no HETP and no stage efficiency declared}
+\begin{tutnarrative}
+A PACKED COLUMN THAT MAKES SOMETHING: one feed, two products and a finite reflux on rate-based segments (`model rateBased;`, C677 D1; Theory Guide sec:rateBasedProducts).
+
+WHAT THIS CASE IS. 20 kmol/h of equimolar benzene and toluene, liquid at its bubble point, in 5 m of 25 mm metal Pall rings at 1 atm, reflux ratio 2, half the feed taken overhead: the separation of column01 on a packing instead of stages. The height is given and the two purities are the answer. No number of stages, no HETP and no efficiency is declared: the run computes the transfer units, the ideal stages and the HETP of the section above the feed and of the one below it.
+
+WHAT IT IS NOT. A VALIDATION. No measured packed column with these products is in the tree; the six constants of the packing are the authors' fit to their own database. The golden pins what the engine prints. What is proved is the arithmetic: the same equations on a fluid of constant relative volatility give back a height known by quadrature (bin/curate/check\_ratebased\_segment.py).
+
+INPUTS: the feed, the reflux ratio, the diameter and the height are chosen for the case. MEASURED: nothing. ESTIMATED: the transport properties (see constant/thermoPhysPropDict). FITTED: nothing here.
+
+\end{tutnarrative}
+\tutreadme{20 kmol/h of equimolar benzene and toluene, liquid at its bubble point, enter halfway down 5 m of 25 mm metal Pall rings in a column 0.6 m wide at 1 atm. The reflux ratio is 2 and half the feed leaves at the top: the separation of column01\_benzene\_toluene, on a packing instead of stages. You declare the height; the purities are the answer. Nothing in the case says how good a packing is: no HETP, no efficiency, no number of stages.}
+\tutreadme{The distillate is 0.9743 benzene and the bottoms 0.9743 toluene. The condenser takes 261.4 kW and the reboiler gives 264.3 kW.}
+\tutreadme{1. The two sections in the Log tab. Above the feed the bed holds 6.43 transfer units of 0.389 m; below it, 7.46 of 0.335 m. Both sections are 2.5 m of the same rings. The one below also carries the feed's liquid, which wets more of the packing. 2. HETP is a result. The same two sections are worth 5.85 and 7.37 ideal stages, so a stage takes 0.428 m above the feed and 0.339 m below it. One number for the whole column would hide that. 3. Check it by hand. The slope of the equilibrium line over that of the operating line, lambda, averages 0.801 above the feed. Then HETP = H\_OG ln(lambda)/(lambda - 1) = 0.389 x 0.222/0.199 = 0.434 m, against the 0.428 m stepped on the curved line. 4. The vapor changes on the way up. 28.1 kmol/h leaves the reboiler and 30.0 reaches the condenser, although the feed brings no vapor: toluene needs more heat to boil than benzene, so each mole of it that condenses raises more than one of benzene. 5. Two duties, two routes. The reboiler's duty closes the first law of the whole column, and is computed again from what crosses the reboiler alone. Both give 264.3 kW.}
+\tutreadme{The bed is worth 13.2 ideal stages and the reboiler is one more. The stages of column01, with this feed, nStages 14, feedStage 7 and model fullMESH;, give 0.9735 in both products and 263.9 kW (run once, 2026-12-26; not pinned). Two models that share only the equilibrium and the enthalpies meet within 0.001 in purity.}
+\tutreadme{- refluxRatio 3.0: both products reach 0.987, and the reboiler asks for 351 kW, a third more. - The feed at the wrong height: height 1.5 m gives 0.960 and 3.5 m 0.958, for the same heat. - A cold feed, 326.45 K in 0/feed: the reboiler gives 35 kW more, the heat the feed lacks, and the purity hardly moves (0.978). - Another published law on the same rings, model Onda;: 0.995, because its HETP is about two thirds of this one. Which law is right for this pair no case here can say: the difference is the size of what is not known. - A narrower column, diameter 0.4 m: the bed floods, and the run stops with the vapor velocity it was asked for and the one at which it floods.}
+\tutreadme{Theory Guide: "A rate-based column with a feed and two products" (sec:rateBasedProducts).}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.00277777777778}
+\goldrow{stream}{bottoms}{T}{383.012102869}
+\goldrow{stream}{distillate}{F}{0.00277777777778}
+\goldrow{stream}{distillate}{T}{353.770078923}
+\goldrow{stream}{feed}{F}{0.00555555555556}
+\goldrow{stream}{feed}{T}{366.45}
+\goldrow{kpi}{column}{B}{0.00277777777778}
+\goldrow{kpi}{column}{D}{0.00277777777778}
+\goldrow{kpi}{column}{HETP\_rectifying}{0.427525481335}
+\goldrow{kpi}{column}{HETP\_stripping}{0.339046378365}
+\goldrow{kpi}{column}{H\_OG\_rectifying}{0.388798646931}
+\goldrow{kpi}{column}{H\_OG\_stripping}{0.335227236946}
+\goldrow{kpi}{column}{N\_OG\_rectifying}{6.43006352963}
+\goldrow{kpi}{column}{N\_OG\_stripping}{7.45762791466}
+\goldmore{59}
 \end{tutgolden}
 
 \clearpage
@@ -6277,7 +6488,7 @@ Prices (product/raw-material/labour) live in constant/economics, each dated and 
 \goldrow{kpi}{heater}{F}{0.138888888889}
 \goldrow{kpi}{heater}{P}{101325}
 \goldrow{kpi}{heater}{Q}{300000}
-\goldmore{126}
+\goldmore{130}
 \end{tutgolden}
 
 \clearpage
@@ -6324,7 +6535,7 @@ Prices (product/raw-material/labour) live in constant/economics, each dated and 
 \goldrow{kpi}{heater}{F}{0.138888888889}
 \goldrow{kpi}{heater}{P}{101325}
 \goldrow{kpi}{heater}{Q}{300000}
-\goldmore{121}
+\goldmore{125}
 \end{tutgolden}
 
 \clearpage
@@ -6396,7 +6607,7 @@ HONEST SIMPLIFICATIONS. (1) The converter is a SINGLE adiabatic bed, so it runs 
 \goldrow{stream}{cwOut}{T}{303.638669756}
 \goldrow{stream}{hotEffluent}{F}{10.5340814673}
 \goldrow{stream}{hotEffluent}{T}{824.89578666}
-\goldmore{379}
+\goldmore{397}
 \end{tutgolden}
 
 \clearpage
@@ -6440,7 +6651,7 @@ The dryer atomises the feed with a 0.1 m disc spinning at 20 000 rpm.
 \goldrow{kpi}{dryer}{Sc}{0.602626607148}
 \goldrow{kpi}{dryer}{Sh}{2.33829452699}
 \goldrow{kpi}{dryer}{T\_out}{367.432248267}
-\goldmore{342}
+\goldmore{346}
 \end{tutgolden}
 
 \clearpage
@@ -6486,7 +6697,7 @@ The dryer atomises the feed with a 0.1 m disc spinning at 20 000 rpm.
 \goldrow{kpi}{books}{netProfitTotal}{14591196.2747}
 \goldrow{kpi}{books}{shareCapitalPaidIn}{4776222.99779}
 \goldrow{kpi}{books}{totalAssets\_y0}{4873425.65144}
-\goldmore{409}
+\goldmore{412}
 \end{tutgolden}
 
 \clearpage
@@ -6532,7 +6743,7 @@ The dryer atomises the feed with a 0.1 m disc spinning at 20 000 rpm.
 \goldrow{kpi}{books}{netProfitTotal}{14126136.5831}
 \goldrow{kpi}{books}{shareCapitalPaidIn}{2734223.0158}
 \goldrow{kpi}{books}{totalAssets\_y0}{4873425.65144}
-\goldmore{431}
+\goldmore{434}
 \end{tutgolden}
 
 \clearpage
@@ -7836,7 +8047,7 @@ The letdown of adiabaticFlash03 (450 K, 20 $\to$ 1 bar, 1e-5 methanol) with wate
 \goldrow{kpi}{comp1}{T\_in}{372.755409219}
 \goldrow{kpi}{comp1}{T\_out}{421.282002985}
 \goldrow{kpi}{comp1}{T\_out\_isen}{409.704006831}
-\goldmore{28}
+\goldmore{35}
 \end{tutgolden}
 
 \clearpage
@@ -9536,7 +9747,7 @@ Absorption as an ADIABATIC MIXER: a strong LiBr solution (60 wt \%, 45 C) and wa
   \draw[->] ($(flash01.east)+(0,0.17)$) -- ($(flash01.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {vapor};
 \end{tikzpicture}
 \end{tutscheme}
-\tutwhat{LLS anchor contact vs Marcilla 1995 (Table 10A row 4 charge): brine + solid halite reproduced; the organic vertex is NOT -- the corpus UNIFAC (VLE table) keeps water/1-butanol miscible, a named model finding, never tuned}
+\tutwhat{LLS anchor contact vs Marcilla 1995 (Table 10A row 4 charge): brine + solid halite reproduced; the organic vertex is NOT -- one liquid where the paper measures two, a named finding, never tuned}
 \begin{tutnarrative}
 THE FLAGSHIP LLS WITNESS (solid-equilibrium migration S5).
 
@@ -9544,7 +9755,7 @@ One isothermal flash at the paper's own conditions: 25.0 C, 1 atm. The feed is M
 
 What the engine must do at once here, through the ONE mechanism each: dissolve NaCl onto the Na/Cl master families (the typed dissociatesTo bridge), split the molecular backbone into two liquids by equality of activity, and hold the halite complementarity through the solid- equilibrium service while that split resolves. No unit below declares any of that chemistry -- the case does (thermoPhysPropDict + chemistryDict), and the flash reads it.
 
-WHAT THIS CASE CURRENTLY WITNESSES, honestly (2026-08-10): the brine + solid halite half of the anchor, and a MODEL FINDING on the other half. The corpus' UNIFAC is the VLE table (Hansen 1991), and under it the water/1-butanol pair is fully miscible at 25 C -- g\_mix stays convex (independently confirmed by a propertyScanBinary sweep), so the Gibbs decision correctly reports ONE liquid where the paper measures two. The organic vertex of the tie-triangle is therefore NOT reproduced, and no number here was tuned to change that. The named remedy is curation: a UNIFAC-LLE parameter set (Magnussen, Rasmussen \& Fredenslund, Ind. Eng. Chem. Process Des. Dev. 20 (1981) 331 -- the parameterisation created precisely because the VLE table misses binodals), or fitted NRTL pairs for water/1-butanol and ethanol/1-butanol. See README.md.
+WHAT THIS CASE CURRENTLY WITNESSES, honestly (2026-08-10): the brine + solid halite half of the anchor, and a MODEL FINDING on the other half. The run reports ONE liquid where the paper measures two, so the organic vertex of the tie-triangle is NOT reproduced, and no number here was tuned to change that. The corpus' UNIFAC is the VLE table (Hansen 1991). It does split water/1-butanol at 25 C (51.8 and 98.0 mol \% water), and this charge without its salt (weakly: tm = -0.0064); whether the water the ions hold back closes that shallow gap is what the reactive route answers, and no independent calculation has confirmed the answer (2026-12-27). The named remedy is curation: a UNIFAC-LLE parameter set (Magnussen, Rasmussen \& Fredenslund, Ind. Eng. Chem. Process Des. Dev. 20 (1981) 331), or fitted NRTL pairs for water/1-butanol and ethanol/1-butanol. See README.md.
 
 \end{tutnarrative}
 \tutreadme{PRIMARY: A. Marcilla, F. Ru?z, M. M. Olaya, $\ast$Fluid Phase Equilibria$\ast$ 105 (1995) 71--91, DOI 10.1016/0378-3812(94)02595-R. Water--ethanol--1-butanol--NaCl at 25.0 $\pm$ 0.1 $^\circ$C. Anchor values staged in [docs/design/solid-migration-witness-data.md](../../../../docs/design/solid-migration-witness-data.md) ?2 (reviewStatus interim; this case cites the primary).}
@@ -9587,11 +9798,11 @@ THE TERNARY LLS INVARIANT (solid-equilibrium migration S5b).
 
 Water + 1-butanol + NaCl at 25.0 C, 1 atm: with solid NaCl present the two-liquid tie-line is INVARIANT (F = 0 at fixed T, P), so the paper reports ONE tie-triangle for the whole three-phase region -- Table 4B: aqueous 73.14 / 0.72 / 26.14 (W / B / NaCl, wt\%) organic 7.53 / 92.28 / 0.19 solid NaCl PRIMARY: A. Marcilla, F. Ruiz, M. M. Olaya, Fluid Phase Equilibria 105 (1995) 71-91, DOI 10.1016/0378-3812(94)02595-R.
 
-This is the state marcilla01 could not reach: there the UNIFAC (VLE) backbone kept water/1-butanol miscible. Here the backbone is UNIQUAC on the CITED Winkelman 2009 water/1-butanol set -- the same values vlle01 consumes inline, where they demonstrably open the gap -- so the wet organic (water a declared member) is PRESENT, and all three phases coexist through their one mechanism each: the halite complementarity, the activity-equality split with the ionic a\_w factor on water, and the Davies speciation of the brine.
+This is the state marcilla01 does not reach: there the UNIFAC (VLE) backbone opens only a shallow gap and the run ends with one liquid. Here the backbone is UNIQUAC on the CITED Winkelman 2009 water/1-butanol set -- the same values vlle01 consumes inline, where they demonstrably open the gap -- so the wet organic (water a declared member) is PRESENT, and all three phases coexist through their one mechanism each: the halite complementarity, the activity-equality split with the ionic a\_w factor on water, and the Davies speciation of the brine.
 
 \end{tutnarrative}
 \tutreadme{PRIMARY: A. Marcilla, F. Ru?z, M. M. Olaya, $\ast$Fluid Phase Equilibria$\ast$ 105 (1995) 71--91, DOI 10.1016/0378-3812(94)02595-R, Table 4B --- water + 1-butanol + NaCl at 25.0 $\pm$ 0.1 $^\circ$C. With solid NaCl present the two-liquid tie-line is invariant, so one tie-triangle describes the whole three-phase region. Anchors staged in docs/design/solid-migration-witness-data.md ?2a (interim).}
-\tutreadme{This is the state marcilla01 could not reach (its UNIFAC-VLE backbone keeps water/1-butanol miscible). The backbone here is UNIQUAC on the cited Winkelman 2009 water/1-butanol set (case-local record --- the same values vlle01\_waterButanol consumes inline, where they demonstrably open the gap). The engine's first PRESENT wet organic: all three phases coexist, each through its one mechanism --- halite complementarity, activity-equality split with the ionic a\_w factor on water, Davies speciation of the brine.}
+\tutreadme{This is the state marcilla01 does not reach (its UNIFAC-VLE backbone opens only a shallow gap, and the run ends with one liquid). The backbone here is UNIQUAC on the cited Winkelman 2009 water/1-butanol set (case-local record --- the same values vlle01\_waterButanol consumes inline, where they demonstrably open the gap). The engine's first PRESENT wet organic: all three phases coexist, each through its one mechanism --- halite complementarity, activity-equality split with the ionic a\_w factor on water, Davies speciation of the brine.}
 \tutreadme{Every deviation is a NAMED model approximation, announced by the run:}
 \tutreadme{$\ast$ Aqueous NaCl low (16.2 vs 26.1 wt\%): Davies saturates halite at 3.65 mol/kg against the measured 6.14 --- the same number marcilla01 measured, seven times outside Davies' band, announced. $\ast$ Aqueous butanol high (7.7 vs 0.72 wt\%): Davies prices neutral solutes at $\gamma$ = 1, so the brine's salting-out of butanol --- an order of magnitude in the anchor --- is invisible to the ionic leg. $\ast$ Organic too wet (13.6 vs 7.53 wt\% water): Davies' $\varphi$ = 1 water activity (a\_w $\approx$ 0.88 vs the real $\approx$ 0.75 over saturated brine) under-prices the salt's pull on the water, so too much crosses.}
 \tutreadme{The internal identities the gate pins: the cross-liquid equality residual including water's a\_w factor is at machine precision ( \textasciitilde{} 1e-15 per member), and the dissolved salt over the AQUEOUS water alone reproduces the Davies saturation molality --- the conversion-basis bug this case caught (a total-water basis overstated the crystal by exactly the organic water's share, while every mass balance still closed: a wrong basis conserves mass perfectly).}
@@ -9921,26 +10132,24 @@ The copied record names `fittedInCase`, so check\_regressed\_pairs re-runs curat
   \draw[->] ($(decanter01.east)+(0,0.34)$) -- ($(decanter01.east)+(1.05,0.34)$) node[at end, above, font=\tiny, anchor=south east] {liquidB};
 \end{tikzpicture}
 \end{tutscheme}
-\tutwhat{Synthetic VLLE decanter fed by a heater: a produced stream keeps its producer's vapour-liquid answer (DEV.md C37 item 4).}
+\tutwhat{Synthetic VLLE decanter fed by a heater that ends in a vapour and two liquids: heater, stream table and decanter read one state.}
 \begin{tutnarrative}
 a `phaseSet VLLE` decanter whose feed ANOTHER unit produced: whose search does that stream mean?
 
 A STRUCTURAL WITNESS on vlle03's synthetic system (compA, compB, compC: not real substances). Its three component records are ADOPTED copies that carry an INVENTED formation datum (dHf\_298 = 0, s\_298 = 200 for all three) so that the energy report runs; only differences of it are read. No number here is a property of any real mixture.
 
-THE QUESTION. An unpinned (T, P, z) means its own equilibrium (R-E2), and for a feed to a unit that admits a vapour and TWO liquids that equilibrium is the three-phase one -- which is why, since DEV.md C35 item 4, a stream fed to a VLLE flash is resolved with the flash's own search by the energy report and the stream table. But a PRODUCED stream keeps its PRODUCER's answer (CLAUDE.md ?3). `preheater` is a heater: it solves for the outlet whose enthalpy is H\_in + Q on the VAPOUR-LIQUID surface, and publishes `heated` at 352.33 K with vf = 0.0089 -- one liquid and a whisker of vapour. Under the decanter's three-phase search the same (T, P, z) is two liquids and a fifth of vapour.
+THE QUESTION. `preheater` takes 50 kW and must publish an outlet; the package declares a vapour and TWO liquids. A heater solves for the outlet whose enthalpy is H\_in + Q, and a stream at (T, P, z) means its own equilibrium (R-E2), so the outlet it looks for is a vapour beside two liquids: 343.46 K, 12.9 \% vapour and two liquids of 43.6 \% each.
 
-WHAT WENT WRONG (measured 2026-10-05, before C37 item 4). The report re-read `heated` with the decanter's search while the heater had priced it vapour-liquid: the preheater's row left 193.92 kW unattributed and the plant's first law missed by -193.92 kW, at exit 0.
+WHAT WENT WRONG, TWICE. Until C37 item 4 (2026-10-05) the heater priced its outlet with one liquid and the energy report re-read it with the decanter's three-phase search: 193.92 kW of the preheater's row had no owner. The rule since then: a PRODUCED stream keeps its PRODUCER's answer (`flashState::consumerSearchApplies`), so every row closed, on the wrong state: the heater still ended at 352.33 K with one liquid and 0.9 \% vapour, and the missing heat was paid by the decanter (169.7 kW where 77.9 are due). Since C1013 the outlet of a heater, a cooler, a valve or a mixer on such a package is resolved with its two liquids.
 
-THE RULE (DEV.md C37 item 4). A stream means its CONSUMER's search only when it is an AUTHORED inlet or a three-phase search itself published it (`flashState::consumerSearchApplies`). `heated` is a heater's outlet, so the report, the stream table and the decanter's own duty all read the state the heater published; the demixing it undergoes in the drum is the decanter's duty (169.8 kW at 350 K), and every row closes.
-
-What to read: the energy balance by unit (both rows close) and the plant first law; the decanter's `Q\_kW`, which is the cost of bringing the heater's vapour-liquid outlet to the drum's three-phase state. Gate: check\_vlle\_fallback arm (f).
+What to read: the energy balance by unit (both rows close) and the plant first law; `T\_out` and `vf\_out` of the preheater; the decanter's `Q\_kW`, which is now only the heat from 343.46 K to 350 K. Set the decanter to 343.4607 K and its duty is zero: the two units find one state. Gates: check\_vlle\_fallback arm (f), check\_exit\_zero\_answers arm twoliquids.
 
 \end{tutnarrative}
 \begin{tutgolden}
 \goldrow{stream}{feed}{F}{0.0277777777778}
 \goldrow{stream}{feed}{T}{340}
 \goldrow{stream}{heated}{F}{0.0277777777778}
-\goldrow{stream}{heated}{T}{352.322796834}
+\goldrow{stream}{heated}{T}{343.460727574}
 \goldrow{stream}{liquidA}{F}{0.0113076145125}
 \goldrow{stream}{liquidA}{T}{350}
 \goldrow{stream}{liquidB}{F}{0.0113111804692}
@@ -12825,6 +13034,46 @@ Gas film: Gnielinski on the engine's nitrogen properties (Chapman-Enskog viscosi
 \end{tutgolden}
 
 \clearpage
+\tutentry{heatExchanger06b\_relief\_scenarios}{tutorials/steady/heat/heatExchanger06b\_relief\_scenarios}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (hx) at (0.0,-0.0) {\textbf{hx}\\[-1pt]{\tiny heatExchanger}};
+  \draw[->] ($(hx.west)+(-1.05,-0.17)$) -- ($(hx.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {hotTube};
+  \draw[->] ($(hx.west)+(-1.05,0.17)$) -- ($(hx.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {coldShell};
+  \draw[->] ($(hx.east)+(0,-0.17)$) -- ($(hx.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {hotOut};
+  \draw[->] ($(hx.east)+(0,0.17)$) -- ($(hx.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {coldOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Relief valves of the two sides of an exchanger: a broken tube against a liquid shut in}
+\begin{tutnarrative}
+The gas cooler of heatExchanger06\_gas\_cooler\_in\_tubes, unchanged: 100 kmol/h of nitrogen at 1 atm cooled in 160 tubes by water at 3 bar abs in the shell. What changes is system/postDict, which gives the exchanger one pressure-relief valve on each side. The question: which side needs the larger valve, and for which cause? Read the README.
+
+\end{tutnarrative}
+\tutreadme{The gas cooler of heatExchanger06\_gas\_cooler\_in\_tubes, unchanged: 100 kmol/h of nitrogen at 1 atm in 160 tubes of 16 mm bore, cooled by water at 3 bar abs in the shell. The two sides are built for different pressures, 1 bar gauge for the tubes and 3 bar gauge for the shell, so each side has its own relief valve, set at that side's own design pressure (side tube; and side shell; in system/postDict).}
+\tutreadme{Before you run it: a tube breaks. Which side is in danger, and how much water crosses, a trickle or a good part of the 27 t/h that flow through the shell?}
+\tutreadme{On the tube side the blocked outlet governs. The water of the broken tube is six times the mass of the nitrogen and needs a third of the area, because it is some four hundred times denser. Load and area are two different questions.}
+\tutreadme{The tube breaks clean across and the water enters through both ends, 402 mm$^2$ in all. The shell may reach 4.313 bar abs, its own accumulated design pressure; the tube side relieves at 2.220 bar abs:}
+\tutreadme{At the pressure of the run, 3 bar abs, the same hole passes 11010 kg/h. The valve is sized for the larger one, because the break may come on the day the shell is at its limit.}
+\tutreadme{A mental check: a hole of 4 cm$^2$, water, two bar behind it. The speed is sqrt(2 dP/rho), about 20 m/s, less the 0.61 of a sharp edge. Twelve meters per second through 4 cm$^2$ are 5 liters per second.}
+\begin{tutgolden}
+\goldrow{stream}{coldOut}{F}{0.416666666667}
+\goldrow{stream}{coldOut}{T}{302.764000518}
+\goldrow{stream}{coldShell}{F}{0.416666666667}
+\goldrow{stream}{coldShell}{T}{300}
+\goldrow{stream}{hotOut}{F}{0.0277777777778}
+\goldrow{stream}{hotOut}{T}{313.14634785}
+\goldrow{stream}{hotTube}{F}{0.0277777777778}
+\goldrow{stream}{hotTube}{T}{420}
+\goldrow{kpi}{hx}{C\_cold}{31378.7698828}
+\goldrow{kpi}{hx}{C\_hot}{811.154872445}
+\goldrow{kpi}{hx}{C\_r}{0.0258504356759}
+\goldrow{kpi}{hx}{H\_closure\_gap\_kW}{1.56134660756e-10}
+\goldrow{kpi}{hx}{LMTD}{47.5719884651}
+\goldrow{kpi}{hx}{NTU}{2.31584231492}
+\goldmore{97}
+\end{tutgolden}
+
+\clearpage
 \tutentry{heater02\_wet\_inlet\_off\_saturation\_refusal}{tutorials/steady/heat/heater02\_wet\_inlet\_off\_saturation\_refusal}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -12981,7 +13230,7 @@ The unknowns of the design are SOLVED, not typed (system/outerDict, a designSpec
 \tutreadme{The four streams of pinch01\_four\_stream\_classic (H1 150 $\to$ 60 $^\circ$C at CP 2 kW/K, H2 90 $\to$ 60 $^\circ$C at CP 8, C1 20 $\to$ 125 $^\circ$C at CP 2.5, C2 25 $\to$ 100 $^\circ$C at CP 3; the synthetic constant-cp fluid, $\Delta$T\_min = 20 K) wired as a network: four counter-current heatExchanger units (one declared U), two heaters, one cooler, a splitter and a mixer. Above the pinch H1 meets C1 (CP rule: 2 $\le$ 2.5); below it both cold streams reach the pinch and only H2 (CP 8) satisfies the rule against both, so H2 is split, one branch per cold stream; C2's first part is served by H1 away from the pinch and H1's last part goes to the cooler.}
 \tutreadme{The areas, the three utility duties and the split are solved, not typed: system/outerDict is a designSpec with eight unknowns and eight terminal temperatures of the hand design. The values in system/flowsheetDict are the start (a poor start can land the Newton step on another solution: this is why they are the previous solve).}
 \tutreadme{$\ast$ The pinch pass reads the exchangers as heat already recovered, so what it compares with the targets is the utility units. Current heating 107.5 kW against a target of 107.5 kW; current cooling 40 kW against 40 kW. The pass reports the same pinch as on the unintegrated problem, hot 363.15 K / cold 343.15 K. The two differ in the fifth digit because the case's enthalpy datum is synthetic (the heater's liquid enthalpy is not exactly linear in T). $\ast$ Energy closure is gated: the case-local fluid carries a declared (synthetic) formation datum so that the energy balance of every unit closes; the laws line says energy=HOLDS. $\ast$ The heat recovered by the four exchangers is 380 kW; the unintegrated problem bought 487.5 kW of heating. $\ast$ Seven heat-transfer units: the smallest number for this problem (N - 1 above the pinch, N - 1 below: 3 + 4).}
-\tutreadme{Open reports/pinch/candidateMatches.csv: the candidate table of the pass lists the pairs the network chose; the class line of the pass counts the pinch several times (the network's segments break at the same temperature) --- the targets are those of one pinch. Then see hen02\_cross\_pinch, where one match is moved.}
+\tutreadme{Open reports/pinch/candidateMatches.csv: the candidate table of the pass lists the pairs the network chose; the class line of the pass counts the pinch several times (the network's segments break at the same temperature) --- the targets are those of one pinch. Then see hen02\_cross\_pinch, where one match is moved, and hen03\_area\_optimisation, where the cost chooses the areas.}
 \begin{tutgolden}
 \goldrow{stream}{c1In}{F}{0.025}
 \goldrow{stream}{c1In}{T}{293.15}
@@ -13065,6 +13314,72 @@ The two H2 branches leave at the SAME temperature (a target of the design specif
 \goldrow{stream}{c2a}{F}{0.03}
 \goldrow{stream}{c2a}{T}{308.15}
 \goldmore{193}
+\end{tutgolden}
+
+\clearpage
+\tutentry{hen03\_area\_optimisation}{tutorials/steady/heat/hen03\_area\_optimisation}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (splitH2) at (0.0,-0.0) {\textbf{splitH2}\\[-1pt]{\tiny splitter}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (recH2C1) at (2.9,-0.0) {\textbf{recH2C1}\\[-1pt]{\tiny heatExchanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (recH1C1) at (5.8,-0.0) {\textbf{recH1C1}\\[-1pt]{\tiny heatExchanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (recH1C2) at (8.7,-0.0) {\textbf{recH1C2}\\[-1pt]{\tiny heatExchanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (recH2C2) at (11.6,-0.0) {\textbf{recH2C2}\\[-1pt]{\tiny heatExchanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (mixH2) at (14.5,-0.0) {\textbf{mixH2}\\[-1pt]{\tiny mixer}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (heaterC1) at (8.7,-1.7) {\textbf{heaterC1}\\[-1pt]{\tiny heater}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (heaterC2) at (14.5,-1.7) {\textbf{heaterC2}\\[-1pt]{\tiny heater}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (coolerH1) at (11.6,-1.7) {\textbf{coolerH1}\\[-1pt]{\tiny heater}};
+  \draw[->] ($(splitH2.west)+(-1.05,0.00)$) -- ($(splitH2.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {h2In};
+  \draw[->] (splitH2) -- (recH2C1) node[midway, above, font=\tiny] {h2b};
+  \draw[->] ($(recH2C1.west)+(-1.05,0.00)$) -- ($(recH2C1.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {c1In};
+  \draw[->] ($(recH1C1.west)+(-1.05,0.00)$) -- ($(recH1C1.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {h1In};
+  \draw[->] (recH2C1) -- (recH1C1) node[midway, above, font=\tiny] {c1a};
+  \draw[->] (recH1C1) -- (recH1C2) node[midway, above, font=\tiny] {h1a};
+  \draw[->] ($(recH1C2.west)+(-1.05,0.00)$) -- ($(recH1C2.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {c2In};
+  \draw[->] (splitH2) -- (recH2C2) node[midway, above, font=\tiny] {h2a};
+  \draw[->] (recH1C2) -- (recH2C2) node[midway, above, font=\tiny] {c2a};
+  \draw[->] (recH2C2) -- (mixH2) node[midway, above, font=\tiny] {h2aOut};
+  \draw[->] (recH2C1) -- (mixH2) node[midway, above, font=\tiny] {h2bOut};
+  \draw[->] (recH1C1) -- (heaterC1) node[midway, above, font=\tiny] {c1b};
+  \draw[->] (recH2C2) -- (heaterC2) node[midway, above, font=\tiny] {c2b};
+  \draw[->] (recH1C2) -- (coolerH1) node[midway, above, font=\tiny] {h1b};
+  \draw[->] ($(mixH2.east)+(0,0.00)$) -- ($(mixH2.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {h2Out};
+  \draw[->] ($(heaterC1.east)+(0,0.00)$) -- ($(heaterC1.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {c1Out};
+  \draw[->] ($(heaterC2.east)+(0,0.00)$) -- ($(heaterC2.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {c2Out};
+  \draw[->] ($(coolerH1.east)+(0,0.00)$) -- ($(coolerH1.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {h1Out};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The four-stream network with its areas, split and utility duties chosen at the least annual cost (SQP, KKT certificate)}
+\begin{tutnarrative}
+the network of hen01, its sizes released
+
+The same four streams and the same nine units as hen01\_four\_stream\_mer (H1 150 $\to$ 60 C, CP 2.0 kW/K; H2 90 $\to$ 60 C, CP 8.0; C1 20 $\to$ 125 C, CP 2.5; C2 25 $\to$ 100 C, CP 3.0; the synthetic hxFluid). There the areas follow from a minimum approach of 20 K. Here they are VARIABLES of system/outerDict, which weighs area against steam and cooling water.
+
+The values below are the start: the solution of hen01, rounded.
+
+\end{tutnarrative}
+\tutreadme{hen01\_four\_stream\_mer sizes its exchangers with a rule: no approach below 20 K. This case keeps the same nine units and the same four streams and drops the rule. The optimizer (system/outerDict, method sqp) chooses the four areas, the split of H2 and the three utility duties at the least yearly cost; the four outlet temperatures are equalities.}
+\tutreadme{The cost, in thousand EUR per year, is linear: 0.432 per kW of medium-pressure steam (heater of C1), 0.3456 per kW of low-pressure steam (heater of C2), 0.01152 per kW of cooling water and 1.2 per m$^2$ of exchanger. The first three are the prices of the utility records over 8000 h; the last is a declared teaching value.}
+\tutreadme{$\ast$ The search ends CONVERGED, with its KKT certificate, at 70.01 thousand EUR a year. The network of hen01 costs 73.17 at the same prices. $\ast$ Heating 80.578 kW and cooling 13.078 kW, against 107.5 and 40 kW with the 20 K rule. The pinch pass still runs at 20 K and says that the network is below that target: an exchanger works with a smaller approach. $\ast$ Areas: H1-C1 12.861 m$^2$, H1-C2 0.97138 m$^2$, H2-C2 13.616 m$^2$, H2-C1 6.5249 m$^2$: 33.97 m$^2$ where the rule gave 28.37. $\ast$ Heating minus cooling is 67.5 kW in both networks: the first law of the four streams.}
+\tutreadme{One degree more on C1 is 2.5 kW more steam: 2.5 $\times$ 0.432 = 1.08 thousand EUR a year. The run prints 1.0799 as the price of that condition. For C2: 3 $\times$ 0.3456 = 1.037. For H1, whose outlet a cooler closes: -2 $\times$ 0.01152 = -0.02304.}
+\tutreadme{bin/curate/c1012\_hen\_optimum.py solves the same problem in closed form with a direct search and no engine: 70.02 thousand EUR, areas within 0.01 m$^2$.}
+\tutreadme{The certificate is local. The structure is not chosen: an exchanger that is not worth its area goes to its lower bound (0.1 m$^2$) and stays in the flowsheet. The cost has no charge per unit, and the heaters and the cooler pay no area.}
+\begin{tutgolden}
+\goldrow{stream}{c1In}{F}{0.025}
+\goldrow{stream}{c1In}{T}{293.15}
+\goldrow{stream}{c1Out}{F}{0.025}
+\goldrow{stream}{c1Out}{T}{398.15}
+\goldrow{stream}{c1a}{F}{0.025}
+\goldrow{stream}{c1a}{T}{334.03893592}
+\goldrow{stream}{c1b}{F}{0.025}
+\goldrow{stream}{c1b}{T}{392.399144351}
+\goldrow{stream}{c2In}{F}{0.03}
+\goldrow{stream}{c2In}{T}{298.15}
+\goldrow{stream}{c2Out}{F}{0.03}
+\goldrow{stream}{c2Out}{T}{373.15}
+\goldrow{stream}{c2a}{F}{0.03}
+\goldrow{stream}{c2a}{T}{305.155485335}
+\goldmore{173}
 \end{tutgolden}
 
 \clearpage
@@ -13199,7 +13514,7 @@ NOTHING ABOUT THE PROCESS SIDE IS TYPED. The temperatures are the column's own (
 \goldrow{kpi}{column17}{Q\_condenser\_kW}{-1311.577642}
 \goldrow{kpi}{column17}{Q\_reboiler\_kW}{683.969927082}
 \goldrow{kpi}{column17}{Q\_reboiler\_ownEnvelope\_kW}{757.349557139}
-\goldmore{210}
+\goldmore{211}
 \end{tutgolden}
 
 \clearpage
@@ -13692,6 +14007,292 @@ The agitation01 case with a SHEAR-THICKENING flow curve (a power law with n = 1.
 \tutreadme{agitation01 with a power-law curve of index 1.3: the viscosity is highest at the impeller (p. 396).}
 
 \clearpage
+\tutentry{ejector01\_steam\_jet\_air\_load}{tutorials/steady/hydraulics/ejector01\_steam\_jet\_air\_load}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage1) at (0.0,-0.0) {\textbf{stage1}\\[-1pt]{\tiny ejector}};
+  \draw[->] ($(stage1.west)+(-1.05,-0.17)$) -- ($(stage1.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {motiveSteam};
+  \draw[->] ($(stage1.west)+(-1.05,0.17)$) -- ($(stage1.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {load};
+  \draw[->] ($(stage1.east)+(0,0.00)$) -- ($(stage1.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {discharge};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Steam-jet ejector: 8 bar steam draws humid air at 0.1 bar}
+\begin{tutnarrative}
+One ejector stage. Steam at 8 bar (the motive) leaves a nozzle as a fast jet at the suction pressure, draws humid air (the load) in from 0.1 bar, shares its momentum with it, and a widening passage (the diffuser) turns the speed of the mixture back into pressure.
+
+motiveSteam, load $\to$ stage1 (ejector) $\to$ discharge
+
+The discharge pressure is a RESULT. The three efficiencies are DECLARED: 0.95 and 0.85 are the values assumed by the EduTools chapter on nozzles; 0.75 was chosen a little below what one normal shock in this mixed stream followed by a loss-free diffusion is worth. No measured ejector is behind any of the three.
+
+\end{tutnarrative}
+\tutreadme{A steam-jet ejector is a tube with a small steam nozzle inside it. Steam at high pressure leaves the nozzle as a very fast jet at low pressure. The jet drags the surrounding gas along, the two streams mix, and a passage that slowly widens (the diffuser) brakes the mixture: the speed turns back into pressure. Nothing turns and nothing needs a motor, which is why ejectors keep the vacuum of condensers and of vacuum columns.}
+\tutreadme{Here 39.6 kg/h of steam at 8 bar and 453.15 K (the $\ast$motive$\ast$ stream) draws 14.5 kg/h of humid air at 0.1 bar and 303 K (the $\ast$load$\ast$). At what pressure does the mixture leave?}
+\tutreadme{At 0.479 bar: the air is compressed 4.79 times, not enough to reach the atmosphere. Each kilogram of steam draws 0.367 kg of load (the $\ast$entrainment ratio$\ast$, always on mass).}
+\tutreadme{$\ast$ The pressure is a result. The case gives both flows and three efficiencies; the unit finds the pressure. To ask for a pressure, let a design specification find the steam flow, as ejector02 and ejector03 do. $\ast$ The jet is wet and faster than sound. It leaves the nozzle at 1143 m/s and 319.0 K, with 83.4 \% of it still vapor. After mixing the stream moves at 771 m/s, 2.03 times the speed of sound. $\ast$ The discharge is hot. All the energy of the steam is still there: 423.6 K, all vapor. $\ast$ Mixing is where the work is lost. A fast stream and a slow one become one stream of a single speed. That step produces 9.98 W/K of the 13.94 W/K of entropy; the nozzle 1.19 W/K, the diffuser 2.78 W/K. $\ast$ There is a ceiling. With no load at all, these efficiencies give 1.58 bar, whatever the steam flow. $\ast$ Two throats are printed. The narrowest section of the nozzle has 3.52 mm if the steam condenses the moment it can, 3.46 mm if it stays dry. A real nozzle lies between, nearer the dry value.}
+\tutreadme{Flows. Load: 0.250 $\times$ 18.015 + 0.275 $\times$ 28.013 + 0.073 $\times$ 31.999 = 14.543 kg/h. Steam: 2.2 $\times$ 18.015 = 39.633 kg/h. Entrainment ratio 14.543 / 39.633 = 0.3669.}
+\tutreadme{The jet, from a steam table. Steam at 8 bar and 180 $^\circ$C: h = 2792.4 kJ/kg, s = 6.7154 kJ/(kg K). At 0.1 bar the saturated liquid has h = 191.8 and s = 0.6492, the saturated vapor h = 2583.9 and s = 8.1489.}
+\begin{tutgolden}
+\goldrow{stream}{discharge}{F}{0.000777222222222}
+\goldrow{stream}{discharge}{T}{423.607261577}
+\goldrow{stream}{load}{F}{0.000166111111111}
+\goldrow{stream}{load}{T}{303}
+\goldrow{stream}{motiveSteam}{F}{0.000611111111111}
+\goldrow{stream}{motiveSteam}{T}{453.15}
+\goldrow{kpi}{stage1}{A\_throat\_dryVapour}{9.39136018065e-06}
+\goldrow{kpi}{stage1}{A\_throat\_equilibrium}{9.70384271507e-06}
+\goldrow{kpi}{stage1}{G\_throat\_dryVapour}{1172.26540724}
+\goldrow{kpi}{stage1}{G\_throat\_equilibrium}{1134.51619012}
+\goldrow{kpi}{stage1}{P\_motive}{800000}
+\goldrow{kpi}{stage1}{P\_out}{47881.5509902}
+\goldrow{kpi}{stage1}{P\_out\_over\_zeroLoad}{0.302890972304}
+\goldrow{kpi}{stage1}{P\_out\_zeroLoad}{158081.802921}
+\goldmore{55}
+\end{tutgolden}
+
+\clearpage
+\tutentry{ejector02\_two\_stage\_intercondenser}{tutorials/steady/hydraulics/ejector02\_two\_stage\_intercondenser}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage1) at (0.0,-0.0) {\textbf{stage1}\\[-1pt]{\tiny ejector}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (interCondenser) at (2.9,-0.0) {\textbf{interCondenser}\\[-1pt]{\tiny condenser}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (knockOut) at (5.8,-0.0) {\textbf{knockOut}\\[-1pt]{\tiny isothermalFlash}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage2) at (8.7,-0.0) {\textbf{stage2}\\[-1pt]{\tiny ejector}};
+  \draw[->] ($(stage1.west)+(-1.05,-0.17)$) -- ($(stage1.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {motive1};
+  \draw[->] ($(stage1.west)+(-1.05,0.17)$) -- ($(stage1.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {load};
+  \draw[->] (stage1) -- (interCondenser) node[midway, above, font=\tiny] {d1};
+  \draw[->] (interCondenser) -- (knockOut) node[midway, above, font=\tiny] {d1cold};
+  \draw[->] ($(stage2.west)+(-1.05,0.00)$) -- ($(stage2.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {motive2};
+  \draw[->] (knockOut) -- (stage2) node[midway, above, font=\tiny] {vent};
+  \draw[->] ($(knockOut.east)+(0,0.00)$) -- ($(knockOut.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {condensate};
+  \draw[->] ($(stage2.east)+(0,0.00)$) -- ($(stage2.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {d2};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Two ejector stages with a condenser between them, from 0.1 bar to the atmosphere}
+\begin{tutnarrative}
+The load of ejector01 taken from 0.1 bar to the atmosphere in two stages, with a condenser between them.
+
+motive1, load $\to$ stage1 (ejector) $\to$ d1 d1 $\to$ interCondenser (outlet 313 K) $\to$ d1cold d1cold $\to$ knockOut (flash at its inlet T, P) $\to$ condensate $\to$ vent motive2, vent $\to$ stage2 (ejector) $\to$ d2
+
+The condenser takes out most of the first stage's steam as water, so the second stage does not have to compress it. system/outerDict finds the two motive flows that put stage1 at 0.30 bar and stage2 at 1 atm. The pressure between the stages is a choice, not an optimum.
+
+\end{tutnarrative}
+\tutreadme{An ejector uses a jet of steam to drag a gas from a low pressure to a higher one (ejector01 explains the parts). One stage of ejector01 lifts its humid air from 0.1 bar to about half a bar. To reach the atmosphere, plants put stages in series, and between them a condenser. Why the condenser?}
+\tutreadme{Because the second stage would otherwise have to lift the first stage's steam as well. Here the condenser turns 24.7 kg/h of the 36.8 kg/h that leave the first stage into water, and the second stage draws only 12.1 kg/h.}
+\tutreadme{The two stages take 22.25 and 34.41 kg/h of steam at 8 bar, 56.66 kg/h in all, for 14.54 kg/h of load: 3.90 kg of steam per kg of load. ejector03 does the same duty in one stage with 141.1 kg/h; two stages with a condenser save 60 \% of the steam.}
+\tutreadme{motive1, load $\to$ stage1 $\to$ d1 $\to$ interCondenser $\to$ d1cold $\to$ knockOut $\to$ condensate $\to$ vent motive2, vent $\to$ stage2 $\to$ d2}
+\tutreadme{$\ast$ The pressures are asked for, the steam is found. system/outerDict adjusts the two steam flows until the first stage leaves at 0.30 bar and the second at 1 atm. $\ast$ The condenser costs little. It gives 18.14 kW to the cooling water and works at 313 K, an ordinary temperature, because the first stage has already raised the pressure: at 0.1 bar the water in the load would condense only when colder. $\ast$ The air is not gone. All of it leaves through the vent, with some steam: 24.4 \% of the vent is water vapor. $\ast$ The second stage draws 0.351 kg per kg of steam, the first 0.654, because it compresses 3.38 times, not 3.}
+\tutreadme{The water. Into the first stage go 1.2349 kmol/h of steam and 0.2500 of water vapor in the load, 1.4849 in all. Out come 1.3725 as condensate (all of it water to five digits) and 0.2442 $\times$ 0.4604 = 0.1124 in the vent: 1.4849.}
+\begin{tutgolden}
+\goldrow{stream}{condensate}{F}{0.000381251146268}
+\goldrow{stream}{condensate}{T}{313}
+\goldrow{stream}{d1}{F}{0.00050915106643}
+\goldrow{stream}{d1}{T}{407.511747554}
+\goldrow{stream}{d1cold}{F}{0.00050915106643}
+\goldrow{stream}{d1cold}{T}{313}
+\goldrow{stream}{d2}{F}{0.000658501179385}
+\goldrow{stream}{d2}{T}{428.683132005}
+\goldrow{stream}{load}{F}{0.000166111111111}
+\goldrow{stream}{load}{T}{303}
+\goldrow{stream}{motive1}{F}{0.000343039955319}
+\goldrow{stream}{motive1}{T}{453.15}
+\goldrow{stream}{motive2}{F}{0.000530601259222}
+\goldrow{stream}{motive2}{T}{453.15}
+\goldmore{153}
+\end{tutgolden}
+
+\clearpage
+\tutentry{ejector03\_single\_stage\_to\_atmosphere}{tutorials/steady/hydraulics/ejector03\_single\_stage\_to\_atmosphere}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage1) at (0.0,-0.0) {\textbf{stage1}\\[-1pt]{\tiny ejector}};
+  \draw[->] ($(stage1.west)+(-1.05,-0.17)$) -- ($(stage1.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {motiveSteam};
+  \draw[->] ($(stage1.west)+(-1.05,0.17)$) -- ($(stage1.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {load};
+  \draw[->] ($(stage1.east)+(0,0.00)$) -- ($(stage1.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {discharge};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{One ejector stage from 0.1 bar to the atmosphere: how much steam it takes}
+\begin{tutnarrative}
+The load of ejector01 taken from 0.1 bar to the atmosphere in ONE stage. Same units, same efficiencies; system/outerDict finds the motive flow that puts the discharge at 1 atm.
+
+motiveSteam, load $\to$ stage1 (ejector) $\to$ discharge
+
+Read it beside ejector02, which does the same duty in two stages.
+
+\end{tutnarrative}
+\tutreadme{The same ejector and the same humid air as ejector01 (which explains the parts), but now the mixture must leave at 1 atm: a compression of 10.13 times in a single stage. How much steam does it take?}
+\tutreadme{141.1 kg/h of steam at 8 bar for 14.54 kg/h of load, 9.70 kg per kg. ejector01 compresses 4.79 times with 2.73 kg per kg.}
+\tutreadme{$\ast$ The steam grows much faster than the pressure. Twice the compression takes 3.6 times the steam. More steam per kg of load means a faster mixture (955 m/s against 771), and that speed is what the diffuser turns into pressure. $\ast$ There is a wall. With no load at all these efficiencies give 1.58 bar. The discharge is already at 64.1 \% of that, and the closer it comes, the more steam each kilogram of load needs. system/outerDict finds the flow because the pressure rises with the steam, all the way to that ceiling and never past it. $\ast$ Stages with a condenser between them do this duty with 60 \% less steam: read ejector02 next.}
+\tutreadme{entrainment ratio 14.543 / 141.075 = 0.1031 kg/kg jet the same nozzle as ejector01 = 1143 m/s mixture sqrt(0.85) x 1143.0 / 1.1031 = 955.3 m/s energy 7.8309 kmol/h of steam at -236 513 J/mol and 0.598 of load at -100 947 J/mol make -531.25 kW, and the discharge carries the same}
+\tutreadme{The three efficiencies are declared (0.95, 0.85, 0.75) and held to no measured ejector; the load is at rest before it mixes; every state is at phase equilibrium; there is no geometry. In this case one of the three is generous. The mixture moves at 2.51 times the speed of sound; one normal shock at that speed, with no other loss, would be worth a diffuser efficiency of 0.63, not 0.75. With that value the same steam gives 0.73 bar, and even with no load at all one shock at full speed gives 0.88 bar: such a stage never reaches the atmosphere. The table is in the README of ejector01.}
+\begin{tutgolden}
+\goldrow{stream}{discharge}{F}{0.00234137827459}
+\goldrow{stream}{discharge}{T}{443.490351814}
+\goldrow{stream}{load}{F}{0.000166111111111}
+\goldrow{stream}{load}{T}{303}
+\goldrow{stream}{motiveSteam}{F}{0.00217526716348}
+\goldrow{stream}{motiveSteam}{T}{453.15}
+\goldrow{kpi}{stage1}{A\_throat\_dryVapour}{3.34288103259e-05}
+\goldrow{kpi}{stage1}{A\_throat\_equilibrium}{3.45411006835e-05}
+\goldrow{kpi}{stage1}{G\_throat\_dryVapour}{1172.26540724}
+\goldrow{kpi}{stage1}{G\_throat\_equilibrium}{1134.51619012}
+\goldrow{kpi}{stage1}{P\_motive}{800000}
+\goldrow{kpi}{stage1}{P\_out}{101323.104362}
+\goldrow{kpi}{stage1}{P\_out\_over\_zeroLoad}{0.64095362331}
+\goldrow{kpi}{stage1}{P\_out\_zeroLoad}{158081.802921}
+\goldmore{55}
+\end{tutgolden}
+
+\clearpage
+\tutentry{ejector04\_reversible\_limit}{tutorials/steady/hydraulics/ejector04\_reversible\_limit}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage1) at (0.0,-0.0) {\textbf{stage1}\\[-1pt]{\tiny ejector}};
+  \draw[->] ($(stage1.west)+(-1.05,-0.17)$) -- ($(stage1.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {motiveSteam};
+  \draw[->] ($(stage1.west)+(-1.05,0.17)$) -- ($(stage1.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {load};
+  \draw[->] ($(stage1.east)+(0,0.00)$) -- ($(stage1.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {discharge};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The ejector with its three efficiencies at 1: with no load it returns the motive pressure}
+\begin{tutnarrative}
+A CHECK case: ejector01 with its three efficiencies at 1.
+
+motiveSteam, load $\to$ stage1 (ejector) $\to$ discharge
+
+With no loss in any part and no load, the jet must return exactly to the pressure it came from. With a load, a fast stream and one at rest still become one stream of a single speed, and that alone destroys work.
+
+\end{tutnarrative}
+\tutreadme{A check case. It is ejector01 (which explains what an ejector is) with the nozzle, the mixing and the diffuser all at an efficiency of 1. No machine does this; the case exists because logic alone says what the answer must be.}
+\tutreadme{With no load the jet is accelerated without loss and braked without loss, so it must come back to the pressure it left: 8 bar. The run gives 800 000 Pa. An error in the entropy of any state on the way would show here.}
+\tutreadme{With the load of ejector01 the discharge is at 1.24 bar, not 8, and entropy is still produced: 7.79 W/K, all of it in the mixing. The nozzle and the diffuser produce none.}
+\tutreadme{Momentum is conserved when a fast stream catches a slow one; kinetic energy is not. By hand, for one kilogram of steam at V and 0.3669 kg of load at rest:}
+\tutreadme{momentum 1 x V = 1.3669 x V\_mixed, so V\_mixed = V / 1.3669 kinetic energy after / before = 1.3669 x (V / 1.3669)\textasciicircum{}2 / V\textasciicircum{}2 = 1 / 1.3669 = 0.7316}
+\tutreadme{The other 26.8 \% becomes heat. The run prints 0.7316, with a jet of 1172.7 m/s and a mixture of 857.9 m/s (1172.7 / 1.3669 = 857.9). A turbine driving a compressor has no such step: between the same states, with no loss, it would lift about 2.5 times the load, because this ejector reaches 0.401 of what it would.}
+\begin{tutgolden}
+\goldrow{stream}{discharge}{F}{0.000777222222222}
+\goldrow{stream}{discharge}{T}{423.607261577}
+\goldrow{stream}{load}{F}{0.000166111111111}
+\goldrow{stream}{load}{T}{303}
+\goldrow{stream}{motiveSteam}{F}{0.000611111111111}
+\goldrow{stream}{motiveSteam}{T}{453.15}
+\goldrow{kpi}{stage1}{A\_throat\_dryVapour}{9.39136018065e-06}
+\goldrow{kpi}{stage1}{A\_throat\_equilibrium}{9.70384271507e-06}
+\goldrow{kpi}{stage1}{G\_throat\_dryVapour}{1172.26540724}
+\goldrow{kpi}{stage1}{G\_throat\_equilibrium}{1134.51619012}
+\goldrow{kpi}{stage1}{P\_motive}{800000}
+\goldrow{kpi}{stage1}{P\_out}{124060.933841}
+\goldrow{kpi}{stage1}{P\_out\_over\_zeroLoad}{0.155076167302}
+\goldrow{kpi}{stage1}{P\_out\_zeroLoad}{800000}
+\goldmore{55}
+\end{tutgolden}
+
+\clearpage
+\tutentry{ejector05\_low\_ratio\_converging\_nozzle}{tutorials/steady/hydraulics/ejector05\_low\_ratio\_converging\_nozzle}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage1) at (0.0,-0.0) {\textbf{stage1}\\[-1pt]{\tiny ejector}};
+  \draw[->] ($(stage1.west)+(-1.05,-0.17)$) -- ($(stage1.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {motiveSteam};
+  \draw[->] ($(stage1.west)+(-1.05,0.17)$) -- ($(stage1.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {load};
+  \draw[->] ($(stage1.east)+(0,0.00)$) -- ($(stage1.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {discharge};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{A steam ejector whose nozzle is not choked}
+\begin{tutnarrative}
+A CHECK case: steam at 5.5 bar entrained by steam at 8 bar.
+
+motiveSteam, load $\to$ stage1 (ejector) $\to$ discharge
+
+The suction pressure is above the pressure at which the nozzle would choke, so the nozzle only narrows and its exit is its smallest section.
+
+\end{tutnarrative}
+\tutreadme{A check case. Steam at 8 bar draws steam at 5.5 bar (ejector01 explains what an ejector is), as when a little high-pressure steam is used to raise the pressure of spent steam so that it can be used again.}
+\tutreadme{A gas that expands in a nozzle reaches the speed of sound at the narrowest section when the pressure falls to roughly half. Here it falls only to 0.69 of the start (5.5 / 8). The jet stays slower than sound, the nozzle only narrows, and its exit is its smallest section. The run says so, prints nozzleChoked 0 and an area ratio of 1.}
+\tutreadme{The mixture leaves at 6.12 bar: 1.113 times the suction, with 0.4545 kg of load per kg of steam.}
+\tutreadme{Both streams are water, so the ratio of the masses is that of the moles: 1.0 / 2.2 = 0.4545. The drop without loss is 75.54 kJ/kg, against 687.6 in ejector01.}
+\tutreadme{jet sqrt(2 x 0.95 x 75 543) = 378.9 m/s mixture sqrt(0.85) x 378.9 / 1.4545 = 240.1 m/s}
+\tutreadme{The run prints 378.9 and 240.1 m/s, 0.47 of the speed of sound.}
+\begin{tutgolden}
+\goldrow{stream}{discharge}{F}{0.000888888888889}
+\goldrow{stream}{discharge}{T}{446.911298932}
+\goldrow{stream}{load}{F}{0.000277777777778}
+\goldrow{stream}{load}{T}{433.15}
+\goldrow{stream}{motiveSteam}{F}{0.000611111111111}
+\goldrow{stream}{motiveSteam}{T}{453.15}
+\goldrow{kpi}{stage1}{A\_throat\_dryVapour}{1.01897402315e-05}
+\goldrow{kpi}{stage1}{A\_throat\_equilibrium}{1.03330397982e-05}
+\goldrow{kpi}{stage1}{G\_throat\_dryVapour}{1080.41681305}
+\goldrow{kpi}{stage1}{G\_throat\_equilibrium}{1065.43349118}
+\goldrow{kpi}{stage1}{P\_motive}{800000}
+\goldrow{kpi}{stage1}{P\_out}{612161.051687}
+\goldrow{kpi}{stage1}{P\_out\_over\_zeroLoad}{0.88617614278}
+\goldrow{kpi}{stage1}{P\_out\_zeroLoad}{690789.361319}
+\goldmore{55}
+\end{tutgolden}
+
+\clearpage
+\tutentry{ejector06\_argon\_perfect\_gas}{tutorials/steady/hydraulics/ejector06\_argon\_perfect\_gas}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage1) at (0.0,-0.0) {\textbf{stage1}\\[-1pt]{\tiny ejector}};
+  \draw[->] ($(stage1.west)+(-1.05,-0.17)$) -- ($(stage1.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {motive};
+  \draw[->] ($(stage1.west)+(-1.05,0.17)$) -- ($(stage1.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {load};
+  \draw[->] ($(stage1.east)+(0,0.00)$) -- ($(stage1.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {discharge};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Argon entrained by argon: the closed perfect-gas formula of the ejector is exact}
+\begin{tutnarrative}
+A CHECK case: argon entrained by argon. The record's heat capacity is one constant and the vapour is an ideal gas, so the fluid is a perfect gas and the ejector has a closed formula, worked in the README.
+
+motive, load $\to$ stage1 (ejector) $\to$ discharge
+
+\end{tutnarrative}
+\tutreadme{A check case. Argon draws argon (ejector01 explains what an ejector is). Argon is one atom per molecule, so its heat capacity is a constant, 5/2 of the gas constant, and here its vapor is an ideal gas: a $\ast$perfect gas$\ast$. For such a gas the whole ejector can be written in closed form, and the unit, which knows nothing of that formula and asks the property package for every state, must return the same pressure.}
+\tutreadme{Motive: 2 kmol/h at 600 K and 8 bar. Load: 1 kmol/h at 300 K and 2 bar. Efficiencies 0.95, 0.85 and 0.75, declared.}
+\tutreadme{The record gives 20.79 J/(mol K) and 39.948 kg/kmol: cp = 520.427 J/(kg K), and R / Cp = 8.314463 / 20.79 = 0.399926.}
+\tutreadme{end of the nozzle, no loss 600 x (2 / 8)\textasciicircum{}0.399926 = 344.645 K jet sqrt(2 x 0.95 x 520.427 x (600 - 344.645)) = 502.49 m/s mixture (1 kg of load per 2 of motive) speed sqrt(0.85) x 502.49 / 1.5 = 308.85 m/s temperature at rest (600 + 0.5 x 300) / 1.5 = 500 K temperature moving 500 - 308.85\textasciicircum{}2 / (2 x 520.427) = 408.356 K diffuser 0.75 x 308.85\textasciicircum{}2 / 2 = 35 770.5 J/kg pressure ratio (1 + 35 770.5 / (520.427 x 408.356))\textasciicircum{}(1 / 0.399926) = 1.4755}
+\tutreadme{The run gives 502.49 m/s, 308.85 m/s, 408.356 K, 500.00 K and a pressure ratio of 1.4755, that is 2.951 bar. bin/curate/check\_ejector.py repeats the calculation to nine digits on every full run of the test suite.}
+\tutreadme{It proves that the unit solves the equations it states. It says nothing about whether a real argon ejector would do this: the efficiencies are declared and no measured ejector is behind them. The model leaves out what ejector01 lists; condensation is not part of this case, because argon at these temperatures does not condense.}
+\begin{tutgolden}
+\goldrow{stream}{discharge}{F}{0.000833333333333}
+\goldrow{stream}{discharge}{T}{500}
+\goldrow{stream}{load}{F}{0.000277777777778}
+\goldrow{stream}{load}{T}{300}
+\goldrow{stream}{motive}{F}{0.000555555555556}
+\goldrow{stream}{motive}{T}{600}
+\goldrow{kpi}{stage1}{A\_throat\_dryVapour}{1.3500456178e-05}
+\goldrow{kpi}{stage1}{A\_throat\_equilibrium}{1.35004561773e-05}
+\goldrow{kpi}{stage1}{G\_throat\_dryVapour}{1643.89506849}
+\goldrow{kpi}{stage1}{G\_throat\_equilibrium}{1643.89506857}
+\goldrow{kpi}{stage1}{P\_motive}{800000}
+\goldrow{kpi}{stage1}{P\_out}{295095.547156}
+\goldrow{kpi}{stage1}{P\_out\_over\_zeroLoad}{0.644487399833}
+\goldrow{kpi}{stage1}{P\_out\_zeroLoad}{457876.363808}
+\goldmore{54}
+\end{tutgolden}
+
+\clearpage
+\tutentry{ejector07\_suction\_below\_triple\_point\_refused}{tutorials/steady/hydraulics/ejector07\_suction\_below\_triple\_point\_refused}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage1) at (0.0,-0.0) {\textbf{stage1}\\[-1pt]{\tiny ejector}};
+  \draw[->] ($(stage1.west)+(-1.05,-0.17)$) -- ($(stage1.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {motiveSteam};
+  \draw[->] ($(stage1.west)+(-1.05,0.17)$) -- ($(stage1.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {load};
+  \draw[->] ($(stage1.east)+(0,0.00)$) -- ($(stage1.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {discharge};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{REFUSED: with the suction at 400 Pa the motive steam would be liquid below the triple point}
+\begin{tutnarrative}
+A REFUSAL witness: the engine must stop with a message. The suction is at 400 Pa, below the triple-point pressure of water (611.657 Pa), so the jet would hold liquid water where the stable phase is ice, which the unit does not model.
+
+motiveSteam, load $\to$ stage1 (ejector) $\to$ discharge
+
+\end{tutnarrative}
+\tutreadme{The ejector of ejector01 (which explains the parts), asked to pull dry air from 400 Pa, 0.004 bar. The engine refuses the run, on purpose, and says why.}
+\tutreadme{Below 611.657 Pa and 273.16 K (the triple point of water) liquid water is not a stable phase: what condenses is ice. Steam at 8 bar that expands to 400 Pa cools below that temperature and part of it condenses. The property package would go on calling it liquid and return a number for a state that does not exist, so the unit stops:}
+\tutreadme{ejector 'stage1': liquid below the triple point of water REMEDY: raise the suction pressure (water: above 611.657 Pa).}
+\tutreadme{Water's equilibrium with its own vapor at 400 Pa is colder than at 611.657 Pa, and that is already 273.16 K: any wet steam at 400 Pa is colder than the triple point. The message gives the temperature the liquid would have had, 267.44 K, and its share, about a quarter of the jet.}
+\tutreadme{Nothing here says that an ejector cannot work at such a pressure. It says that ice would form in its jet, that this unit has no ice, and that the honest answer is then a refusal, not an estimate. There is no result to pin: the suite runs the case and requires a failed run whose text contains liquid below the triple point of water. The other limits of the unit (declared efficiencies, no measured ejector, no geometry) are those of ejector01.}
+
+\clearpage
 \tutentry{letdown01\_ammonia\_flashing}{tutorials/steady/hydraulics/letdown01\_ammonia\_flashing}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -13751,6 +14352,51 @@ Package: the plant's own (Henry for the dissolved gases in ammonia, SRK for the 
 \end{tutgolden}
 
 \clearpage
+\tutentry{letdown02\_regulator\_fails\_open}{tutorials/steady/hydraulics/letdown02\_regulator\_fails\_open}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (Regulator) at (0.0,-0.0) {\textbf{Regulator}\\[-1pt]{\tiny valve}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (FuelDrum) at (2.9,-0.0) {\textbf{FuelDrum}\\[-1pt]{\tiny isothermalFlash}};
+  \draw[->] ($(Regulator.west)+(-1.05,0.00)$) -- ($(Regulator.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {Purge};
+  \draw[->] (Regulator) -- (FuelDrum) node[midway, above, font=\tiny] {LetdownGas};
+  \draw[->] ($(FuelDrum.east)+(0,-0.17)$) -- ($(FuelDrum.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {Condensate};
+  \draw[->] ($(FuelDrum.east)+(0,0.17)$) -- ($(FuelDrum.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {FuelGas};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{A pressure regulator that fails wide open: what the relief valve of the vessel behind it must pass}
+\begin{tutnarrative}
+The purge gas of letdown01\_ammonia\_flashing (140 bar, mostly hydrogen and nitrogen) goes down to a fuel header at 2 bar through a regulating valve, and a small drum behind the valve catches any liquid before the burners. The drum is built for 5 bar gauge and stands behind a gas at 140 bar: one valve is all that keeps them apart. The question of the case: the regulator fails wide open. What must the relief valve of the drum pass?
+
+WHERE THE STATES COME FROM. Purge (0/Purge) is letdown01's own, copied to the digit. The 2 bar header is that case's, set by the author. The size of the drum and of the valve are the author's too (system/postDict).
+
+THE DRUM HAS NO KNOBS: it takes T and P from the valve, whose outlet temperature is a result (an isenthalpic throttle).
+
+\end{tutnarrative}
+\tutreadme{The purge gas of letdown01\_ammonia\_flashing, mostly hydrogen and nitrogen at 140 bar, goes down to a fuel header at 2 bar through a regulating valve. A small drum behind the valve catches any liquid before the burners. The drum is built for 5 bar gauge: one valve is all that keeps it from a gas at 140 bar.}
+\tutreadme{The regulator fails and opens fully. What must the relief valve of the drum pass? Before you run it: more or less than the 95 kg/h of normal operation?}
+\tutreadme{The failed regulator governs, and nothing in the process decides its load. The size of the valve that was bought does. The run's flow needs a coefficient Cv of 0.076; the valve installed has 0.25, three times more.}
+\tutreadme{The pressure falls by 95 \% across the valve, so the gas chokes in it. Its pressure-drop ratio stops at x = 0.7015 and the expansion factor at 2/3:}
+\tutreadme{The burners still take the 95 kg/h of the run, so the relief valve passes the rest. If the outlet were also blocked, that would be two failures at once.}
+\tutreadme{A choked valve does not feel the pressure behind it: a drum built for 10 bar gauge would have the same load, and a smaller relief valve because the gas is denser at a higher relieving pressure.}
+\begin{tutgolden}
+\goldrow{stream}{Condensate}{F}{0}
+\goldrow{stream}{Condensate}{T}{248.248992505}
+\goldrow{stream}{FuelGas}{F}{0.00342759718297}
+\goldrow{stream}{FuelGas}{T}{248.248992505}
+\goldrow{stream}{LetdownGas}{F}{0.00342759718297}
+\goldrow{stream}{LetdownGas}{T}{248.248992505}
+\goldrow{stream}{Purge}{F}{0.00342759718297}
+\goldrow{stream}{Purge}{T}{253.15}
+\goldrow{kpi}{FuelDrum}{F\_alpha}{0}
+\goldrow{kpi}{FuelDrum}{F\_beta}{0.00342759718297}
+\goldrow{kpi}{FuelDrum}{F\_in}{0.00342759718297}
+\goldrow{kpi}{FuelDrum}{P}{200000}
+\goldrow{kpi}{FuelDrum}{Q}{0}
+\goldrow{kpi}{FuelDrum}{Q\_kW}{0}
+\goldmore{60}
+\end{tutgolden}
+
+\clearpage
 \tutentry{pipe01\_water\_line}{tutorials/steady/hydraulics/pipe01\_water\_line}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -13769,7 +14415,7 @@ Friction factor: Churchill (default) --- one explicit expression for every Re, c
 
 \end{tutnarrative}
 \tutreadme{Water at 27 $^\circ$C and 5 bar flows at 2000 kmol/h (36 t/h) through 50 m of steel pipe of 0.1 m, with two elbows, an open globe valve and a rise of 2 m. At what pressure does it arrive?}
-\tutreadme{$\ast$ The rise takes half. Of the 0.370 bar, 0.195 is height, 0.096 is fittings and 0.079 is friction along 50 m of wall. $\ast$ One valve is worth more than the pipe. The globe valve has a loss coefficient of 10, against 1.8 for the two elbows and 9.6 for the whole straight pipe. $\ast$ The flow is turbulent. The Reynolds number is 149$\times$10\textasciicircum{}3 and the friction factor 0.0193. $\ast$ Pressure is a result. The case gives the pipe and the flow; the outlet pressure follows.}
+\tutreadme{$\ast$ The rise takes half. Of the 0.370 bar, 0.195 is height, 0.096 is fittings and 0.079 is friction along 50 m of wall. $\ast$ One valve is worth more than the pipe. The globe valve has a loss coefficient of 10, against 1.8 for the two elbows and 9.6 for the whole straight pipe. $\ast$ The flow is turbulent. The Reynolds number is 149$\times$10\textasciicircum{}3 and the Darcy friction factor 0.0193. $\ast$ Pressure is a result. The case gives the pipe and the flow; the outlet pressure follows.}
 \tutreadme{With a density of 996.7 kg/m$^3$ and a velocity of 1.278 m/s, the kinetic term (half the density times the velocity squared) is 814.6 Pa.}
 \tutreadme{friction 0.01929 $\times$ (50/0.1) $\times$ 814.6 = 7.86 kPa fittings (2 $\times$ 0.9 + 10) $\times$ 814.6 = 9.61 kPa height 996.7 $\times$ 9.807 $\times$ 2 = 19.55 kPa total = 37.02 kPa}
 \tutreadme{With the flow doubled to 4000 kmol/h the friction goes from 7.9 to 29.5 kPa, a little less than four times, while the height term stays. With D changed to 0.08 m the friction triples, to 24.2 kPa. With the globe valve replaced by an open gate valve (K = 0.2) the whole line takes 29.0 kPa.}
@@ -13785,7 +14431,7 @@ Friction factor: Churchill (default) --- one explicit expression for every Re, c
 \goldrow{kpi}{P1}{dP\_friction}{7855.43860432}
 \goldrow{kpi}{P1}{deltaP}{37016.760576}
 \goldrow{kpi}{P1}{density}{996.735849804}
-\goldrow{kpi}{P1}{frictionFactor}{0.0192870918591}
+\goldrow{kpi}{P1}{frictionFactorDarcy}{0.0192870918591}
 \goldrow{kpi}{P1}{head\_loss\_m}{1.78702049482}
 \goldrow{kpi}{P1}{regime}{2}
 \goldrow{kpi}{P1}{reynolds}{149291.31749}
@@ -13872,7 +14518,7 @@ The golden master pins the `source` of the pipe's viscosity as the stated table 
 \goldrow{kpi}{L1}{dP\_friction}{35133.2310837}
 \goldrow{kpi}{L1}{deltaP}{42428.5468645}
 \goldrow{kpi}{L1}{density}{1046.61284245}
-\goldrow{kpi}{L1}{frictionFactor}{0.0216713771721}
+\goldrow{kpi}{L1}{frictionFactorDarcy}{0.0216713771721}
 \goldrow{kpi}{L1}{head\_loss\_m}{4.13381867449}
 \goldmore{14}
 \end{tutgolden}
@@ -13908,7 +14554,7 @@ ANCHOR. The book prints (p. 114-115): Q = 6.46e-4 m3/s, V = 1.32 m/s, -dP = 110 
 \goldrow{kpi}{L1}{dP\_friction}{110128.775973}
 \goldrow{kpi}{L1}{deltaP}{110000}
 \goldrow{kpi}{L1}{density}{1074.99997016}
-\goldrow{kpi}{L1}{frictionFactor}{0.295763139381}
+\goldrow{kpi}{L1}{frictionFactorDarcy}{0.295763139381}
 \goldrow{kpi}{L1}{head\_loss\_m}{10.446521069}
 \goldmore{17}
 \end{tutgolden}
@@ -13944,7 +14590,7 @@ ANCHOR. The book prints (p. 122-123): phi = tau\_0/tau\_w = 0.58, tau\_w = 29.31
 \goldrow{kpi}{L1}{dP\_friction}{1466794.73855}
 \goldrow{kpi}{L1}{deltaP}{1.46e+06}
 \goldrow{kpi}{L1}{density}{1500}
-\goldrow{kpi}{L1}{frictionFactor}{0.625832424262}
+\goldrow{kpi}{L1}{frictionFactorDarcy}{0.625832424262}
 \goldrow{kpi}{L1}{head\_loss\_m}{99.7142917339}
 \goldmore{20}
 \end{tutgolden}
@@ -13978,7 +14624,7 @@ A dilute polymer solution (rho 1000 kg/m3, power law m = 0.05 Pa s\textasciicirc
 \goldrow{kpi}{L1}{dP\_friction}{82615.6681434}
 \goldrow{kpi}{L1}{deltaP}{82615.6681434}
 \goldrow{kpi}{L1}{density}{1000}
-\goldrow{kpi}{L1}{frictionFactor}{0.0183590373678}
+\goldrow{kpi}{L1}{frictionFactorDarcy}{0.0183590373678}
 \goldrow{kpi}{L1}{head\_loss\_m}{8.42445362518}
 \goldmore{17}
 \end{tutgolden}
@@ -14158,6 +14804,136 @@ The sweep straddles that crossing (0.4..1.6 kmol/s); each point is a complete co
 \goldrow{kpi}{P1}{head\_loss\_m}{5.65292132656}
 \goldrow{kpi}{P1}{regime}{2}
 \goldmore{26}
+\end{tutgolden}
+
+\clearpage
+\tutentry{vacuum01\_column\_head\_two\_stage}{tutorials/steady/hydraulics/vacuum01\_column\_head\_two\_stage}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (mainCondenser) at (0.0,-0.0) {\textbf{mainCondenser}\\[-1pt]{\tiny condenser}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (refluxDrum) at (2.9,-0.0) {\textbf{refluxDrum}\\[-1pt]{\tiny isothermalFlash}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (ventCondenser) at (5.8,-0.0) {\textbf{ventCondenser}\\[-1pt]{\tiny condenser}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (ventDrum) at (8.7,-0.0) {\textbf{ventDrum}\\[-1pt]{\tiny isothermalFlash}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage1) at (11.6,-0.0) {\textbf{stage1}\\[-1pt]{\tiny ejector}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (interCondenser) at (14.5,-0.0) {\textbf{interCondenser}\\[-1pt]{\tiny condenser}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (knockOut) at (17.4,-0.0) {\textbf{knockOut}\\[-1pt]{\tiny isothermalFlash}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage2) at (20.3,-0.0) {\textbf{stage2}\\[-1pt]{\tiny ejector}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (afterCondenser) at (23.2,-0.0) {\textbf{afterCondenser}\\[-1pt]{\tiny condenser}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (afterDrum) at (26.1,-0.0) {\textbf{afterDrum}\\[-1pt]{\tiny isothermalFlash}};
+  \draw[->] ($(mainCondenser.west)+(-1.05,0.00)$) -- ($(mainCondenser.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {overhead};
+  \draw[->] (mainCondenser) -- (refluxDrum) node[midway, above, font=\tiny] {ovA};
+  \draw[->] (refluxDrum) -- (ventCondenser) node[midway, above, font=\tiny] {mainVent};
+  \draw[->] (ventCondenser) -- (ventDrum) node[midway, above, font=\tiny] {ovB};
+  \draw[->] ($(stage1.west)+(-1.05,0.00)$) -- ($(stage1.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {motive1};
+  \draw[->] (ventDrum) -- (stage1) node[midway, above, font=\tiny] {load};
+  \draw[->] (stage1) -- (interCondenser) node[midway, above, font=\tiny] {d1};
+  \draw[->] (interCondenser) -- (knockOut) node[midway, above, font=\tiny] {d1cold};
+  \draw[->] ($(stage2.west)+(-1.05,0.00)$) -- ($(stage2.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {motive2};
+  \draw[->] (knockOut) -- (stage2) node[midway, above, font=\tiny] {vent};
+  \draw[->] (stage2) -- (afterCondenser) node[midway, above, font=\tiny] {d2};
+  \draw[->] (afterCondenser) -- (afterDrum) node[midway, above, font=\tiny] {d2cold};
+  \draw[->] ($(refluxDrum.east)+(0,0.00)$) -- ($(refluxDrum.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {distillate};
+  \draw[->] ($(ventDrum.east)+(0,0.00)$) -- ($(ventDrum.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {ventLiquid};
+  \draw[->] ($(knockOut.east)+(0,0.00)$) -- ($(knockOut.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {condensate1};
+  \draw[->] ($(afterDrum.east)+(0,-0.17)$) -- ($(afterDrum.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {condensate2};
+  \draw[->] ($(afterDrum.east)+(0,0.17)$) -- ($(afterDrum.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {exhaust};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The head of a column at 0.1 bar: total condenser, vent condenser and two ejector stages}
+\begin{tutnarrative}
+The head of a column that runs at 0.10 bar with a water overhead, and the set that keeps it there.
+
+overhead $\to$ mainCondenser (316 K) $\to$ refluxDrum $\to$ distillate $\to$ mainVent mainVent $\to$ ventCondenser (303 K) $\to$ ventDrum $\to$ ventLiquid $\to$ load motive1, load $\to$ stage1 (ejector) $\to$ d1 d1 $\to$ interCondenser (313 K) $\to$ knockOut $\to$ condensate1 $\to$ vent motive2, vent $\to$ stage2 (ejector) $\to$ d2 d2 $\to$ afterCondenser (313 K) $\to$ afterDrum $\to$ condensate2 $\to$ exhaust
+
+`overhead` is the whole vapor of the top tray with the air that leaked into the column; the air is DECLARED (README). The condensers are a temperature and a duty; they have no area and no pressure drop. system/outerDict finds the two motive flows that put stage1 at 0.37 bar and stage2 at 1 atm.
+
+\end{tutnarrative}
+\tutreadme{A column runs at 0.10 bar. Its condenser turns the vapor at the top into liquid, 3565 kg/h of it. Why does it still need a pump, and 54.49 kg/h of steam to drive it?}
+\tutreadme{Because some of the gas at the top never condenses. Air leaks into every vessel that is under vacuum. Here it is 0.348 kmol/h, 10.04 kg/h, and this number is declared: nobody measured it. If the air were not taken out, it would collect in the condenser and the pressure would rise.}
+\tutreadme{overhead $\to$ mainCondenser (316 K) $\to$ refluxDrum $\to$ distillate, mainVent mainVent $\to$ ventCondenser (303 K) $\to$ ventDrum $\to$ ventLiquid, load motive1, load $\to$ stage1 $\to$ interCondenser (313 K) $\to$ knockOut $\to$ condensate1, vent motive2, vent $\to$ stage2 $\to$ afterCondenser (313 K) $\to$ afterDrum $\to$ condensate2, exhaust}
+\tutreadme{A small condenser on the vent comes first, then two steam ejectors with a condenser after each. ejector01 explains the parts of an ejector and ejector02 why a condenser stands between two of them.}
+\tutreadme{$\ast$ Almost nothing reaches the ejectors. Of the 3613 kg/h that leave the column, 14.60 kg/h do: 0.40 \%. $\ast$ The air never travels alone. It leaves each condenser saturated with water. At 316 K the vent is 85.8 \% water by moles, and at 303 K it is 42.1 \%. The vent condenser removes 33.4 kg/h of water for 22.87 kW, water that the steam would otherwise have to lift. $\ast$ The utility report gives the vent condenser chilled water. It asks for 10 K between the gas at 303 K and the water, and cooling water at 298.15 K leaves only 5. $\ast$ The pressures are asked for, the steam is found. system/outerDict adjusts the two motive flows until the first stage delivers at 0.37 bar and the second at 1 atm: 28.85 kg/h and 25.64 kg/h. $\ast$ Beside the column, the set is small. The motive steam carries about 30 kW of heat of condensation; the main condenser takes 2385 kW.}
+\tutreadme{The load. The run puts the vapor pressure of water at 303 K at 0.4210 x 10 000 = 4210 Pa. Each mole of air then carries 4210 / (10 000 - 4210) = 0.727 mol of water: 0.348 x 0.727 = 0.253 kmol/h, or 4.56 kg/h. With the 10.04 kg/h of air that is 14.60 kg/h.}
+\begin{tutgolden}
+\goldrow{stream}{condensate1}{F}{0.000491327182096}
+\goldrow{stream}{condensate1}{T}{313}
+\goldrow{stream}{condensate2}{F}{0.000411671444279}
+\goldrow{stream}{condensate2}{T}{313}
+\goldrow{stream}{d1}{F}{0.00061184752203}
+\goldrow{stream}{d1}{T}{415.181750576}
+\goldrow{stream}{d1cold}{F}{0.00061184752203}
+\goldrow{stream}{d1cold}{T}{313}
+\goldrow{stream}{d2}{F}{0.000515856831592}
+\goldrow{stream}{d2}{T}{423.738012814}
+\goldrow{stream}{d2cold}{F}{0.000515856831592}
+\goldrow{stream}{d2cold}{T}{313}
+\goldrow{stream}{distillate}{F}{0.0549697831342}
+\goldrow{stream}{distillate}{T}{316}
+\goldmore{255}
+\end{tutgolden}
+
+\clearpage
+\tutentry{vacuum02\_deep\_vacuum\_three\_stage}{tutorials/steady/hydraulics/vacuum02\_deep\_vacuum\_three\_stage}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage1) at (0.0,-0.0) {\textbf{stage1}\\[-1pt]{\tiny ejector}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (interCondenser1) at (2.9,-0.0) {\textbf{interCondenser1}\\[-1pt]{\tiny condenser}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (knockOut1) at (5.8,-0.0) {\textbf{knockOut1}\\[-1pt]{\tiny isothermalFlash}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage2) at (8.7,-0.0) {\textbf{stage2}\\[-1pt]{\tiny ejector}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (interCondenser2) at (11.6,-0.0) {\textbf{interCondenser2}\\[-1pt]{\tiny condenser}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (knockOut2) at (14.5,-0.0) {\textbf{knockOut2}\\[-1pt]{\tiny isothermalFlash}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage3) at (17.4,-0.0) {\textbf{stage3}\\[-1pt]{\tiny ejector}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (afterCondenser) at (20.3,-0.0) {\textbf{afterCondenser}\\[-1pt]{\tiny condenser}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (afterDrum) at (23.2,-0.0) {\textbf{afterDrum}\\[-1pt]{\tiny isothermalFlash}};
+  \draw[->] ($(stage1.west)+(-1.05,-0.17)$) -- ($(stage1.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {motive1};
+  \draw[->] ($(stage1.west)+(-1.05,0.17)$) -- ($(stage1.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {load};
+  \draw[->] (stage1) -- (interCondenser1) node[midway, above, font=\tiny] {d1};
+  \draw[->] (interCondenser1) -- (knockOut1) node[midway, above, font=\tiny] {d1cold};
+  \draw[->] ($(stage2.west)+(-1.05,0.00)$) -- ($(stage2.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {motive2};
+  \draw[->] (knockOut1) -- (stage2) node[midway, above, font=\tiny] {vent1};
+  \draw[->] (stage2) -- (interCondenser2) node[midway, above, font=\tiny] {d2};
+  \draw[->] (interCondenser2) -- (knockOut2) node[midway, above, font=\tiny] {d2cold};
+  \draw[->] ($(stage3.west)+(-1.05,0.00)$) -- ($(stage3.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {motive3};
+  \draw[->] (knockOut2) -- (stage3) node[midway, above, font=\tiny] {vent2};
+  \draw[->] (stage3) -- (afterCondenser) node[midway, above, font=\tiny] {d3};
+  \draw[->] (afterCondenser) -- (afterDrum) node[midway, above, font=\tiny] {d3cold};
+  \draw[->] ($(knockOut1.east)+(0,0.00)$) -- ($(knockOut1.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {condensate1};
+  \draw[->] ($(knockOut2.east)+(0,0.00)$) -- ($(knockOut2.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {condensate2};
+  \draw[->] ($(afterDrum.east)+(0,-0.17)$) -- ($(afterDrum.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {condensate3};
+  \draw[->] ($(afterDrum.east)+(0,0.17)$) -- ($(afterDrum.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {exhaust};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Three ejector stages with condensers between them, from 20 mbar to the atmosphere}
+\begin{tutnarrative}
+Dry air taken from 20 mbar to the atmosphere in three ejector stages, with a condenser after each one.
+
+motive1, load $\to$ stage1 $\to$ d1 $\to$ interCondenser1 (313 K) $\to$ knockOut1 $\to$ condensate1 $\to$ vent1 motive2, vent1 $\to$ stage2 $\to$ d2 $\to$ interCondenser2 (313 K) $\to$ knockOut2 $\to$ condensate2 $\to$ vent2 motive3, vent2 $\to$ stage3 $\to$ d3 $\to$ afterCondenser (313 K) $\to$ afterDrum $\to$ condensate3 $\to$ exhaust
+
+The load is DRY: the column is taken to have a heavy overhead whose vapor in the vent is neglected (DECLARED). The air is that of vacuum01, 10.04 kg/h. The first stage delivers at 0.20 bar, well above the vapor pressure of water at 313 K, so that the condenser after it has something to condense. system/outerDict finds the three motive flows.
+
+\end{tutnarrative}
+\tutreadme{Some products break down before they boil at 0.1 bar. Their columns run at a few hundredths of a bar. This case takes air from 20 mbar to the atmosphere, a compression of 50 times, in three ejector stages with a condenser after each.}
+\tutreadme{One stage cannot do it. With these efficiencies its pressure stops at 0.905 bar however much steam it gets.}
+\tutreadme{motive1, load $\to$ stage1 $\to$ interCondenser1 (313 K) $\to$ knockOut1 $\to$ condensate1, vent1 motive2, vent1 $\to$ stage2 $\to$ interCondenser2 (313 K) $\to$ knockOut2 $\to$ condensate2, vent2 motive3, vent2 $\to$ stage3 $\to$ afterCondenser (313 K) $\to$ afterDrum $\to$ condensate3, exhaust}
+\tutreadme{The air is that of vacuum01, 10.04 kg/h, declared. It is dry: the column is taken to have a heavy overhead whose vapor in the vent is neglected.}
+\tutreadme{$\ast$ The steam. 29.99, 17.44 and 19.23 kg/h, 66.67 kg/h in all, 6.64 kg per kg of air. $\ast$ The first stage does the hardest part. It compresses 10 times, the others 2.25 times. An equal split would give each of them 3.70. $\ast$ Why not an equal split? It would put the first condenser at 0.074 bar. Water at 313 K has a vapor pressure of 0.0733 bar, so nothing would condense there, and the second stage would lift all the steam of the first.}
+\tutreadme{The pressures were varied one pair at a time, with the second near the geometric mean of the first and the atmosphere:}
+\begin{tutgolden}
+\goldrow{stream}{condensate1}{F}{0.000406612050691}
+\goldrow{stream}{condensate1}{T}{313}
+\goldrow{stream}{condensate2}{F}{0.000305985312418}
+\goldrow{stream}{condensate2}{T}{313}
+\goldrow{stream}{condensate3}{F}{0.000307842722308}
+\goldrow{stream}{condensate3}{T}{313}
+\goldrow{stream}{d1}{F}{0.000559157305061}
+\goldrow{stream}{d1}{T}{432.150976546}
+\goldrow{stream}{d1cold}{F}{0.000559157305061}
+\goldrow{stream}{d1cold}{T}{313}
+\goldrow{stream}{d2}{F}{0.00042144824692}
+\goldrow{stream}{d2}{T}{405.941525134}
+\goldrow{stream}{d2cold}{F}{0.00042144824692}
+\goldrow{stream}{d2cold}{T}{313}
+\goldmore{284}
 \end{tutgolden}
 
 \subsection{membranes}
@@ -15587,45 +16363,49 @@ ONE seawater RO stage on the ION basis: a high-pressure pump and a bank of TM820
 \tutentry{membrane30\_uf\_bench\_fit}{tutorials/steady/membranes/membrane30\_uf\_bench\_fit}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
-  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{fit\_Aw\_exact}\\[-1pt]{\tiny fitParameters}};
-  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{fit\_Aw\_synthetic}\\[-1pt]{\tiny fitParameters}};
-  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{fit\_Aw\_groupB}\\[-1pt]{\tiny fitParameters}};
-  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{score\_NaCl\_declared}\\[-1pt]{\tiny fitParameters}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (modPEG80) at (0.0,-0.0) {\textbf{modPEG80}\\[-1pt]{\tiny spiralWoundModule}};
+  \draw[->] ($(modPEG80.west)+(-1.05,0.00)$) -- ($(modPEG80.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feedPEG80};
+  \draw[->] ($(modPEG80.east)+(0,-0.17)$) -- ($(modPEG80.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {retentate\_PEG80};
+  \draw[->] ($(modPEG80.east)+(0,0.17)$) -- ($(modPEG80.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {permeate\_PEG80};
 \end{tikzpicture}
 \end{tutscheme}
-\tutwhat{Ultrafiltration bench fit: water permeability from generated and measured pure-water points, NaCl rejection declared}
+\tutwhat{Ultrafiltration bench fit: water permeability, film coefficient and gel concentration from generated and measured points, then the bench at 80 g/L on the fitted record}
 \begin{tutnarrative}
-PROPERTIES \& DATA MODE of membrane30\_uf\_bench\_fit (choupoProps). Four operations, one membrane record (constant/assets/UF10\_labstak.dat, the declared reference rig of membrane29\_labstak\_m20\_peg\_nacl):
+PROPERTIES \& DATA MODE of membrane30\_uf\_bench\_fit (choupoProps). Seven operations, one membrane record (constant/assets/UF10\_labstak.dat, the declared reference rig of membrane29\_labstak\_m20\_peg\_nacl):
 
 fit\_Aw\_exact the noise-free points of the rig: the fit returns the declared A\_w (a witness of the machinery); fit\_Aw\_synthetic generated noisy points, TMP 1-3 bar fitted, 4-6 bar held out, a band declared before the fit; fit\_Aw\_groupB the three MEASURED pure-water fluxes of one group; score\_NaCl\_declared the rig's DECLARED NaCl rejection, scored (no free parameter) on the nine measured rejections of that group.
 
 THE FEED OF A PURE-WATER ROW is NaCl at a trace (0.001 mol/m3): the fit grammar needs a solute (a feed of water alone leaves the law no solute, the flux is 0 and the normal matrix singular). The trace's osmotic pressure is about 5 Pa, 5e-5 of the lowest TMP.
 
-WHAT THE GEL LAW'S FIT WAITS FOR: `model gelPolarisation` is not a law this fit evaluates (FitParametersMembrane.cpp); the generated PEG designs in constant/experimental/ (synthetic\_design$\ast$.dat) are written for that fit and are read by no operation here. The group-A table has no pure-water point and two pressure columns the report does not tell apart; it is kept as printed and read by nothing.
+THE GEL LAW'S FIT. Two numbers are free, the film coefficient k\_film and the gel concentration c\_gel; the sieving is declared. All its points are GENERATED (bin/curate/c1009\_synthetic\_bench.py), PEG with 1 g/L of NaCl:
+
+fit\_gel\_exact noise-free points up to 40 g/L: the declared k and c\_gel come back; fit\_gel\_upTo40 noisy points at 5, 20, 40 g/L, the range the groups measured; those up to 150 g/L held out; fit\_gel\_bracket noisy points at 20 to 150 g/L, on both sides of c\_gel/e; writes constant/assets/UF10\_labstak\_fitted.dat.
+
+The group-A table has no pure-water point and two pressure columns the report does not tell apart; it is kept as printed and read by nothing.
 
 \end{tutnarrative}
-\tutreadme{Step one of the ultrafiltration laboratory's path from the bench to a fitted model (C1009). The student measures the flux of pure water against the transmembrane pressure and fits the water permeability A\_w of the membrane. This case does it on three kinds of points and says what each is.}
+\tutreadme{The ultrafiltration laboratory's path from the bench to a fitted model (C1009). First the flux of pure water against the transmembrane pressure gives the water permeability A\_w of the membrane. Then the flux of PEG solutions on the plateau gives the film coefficient k and the gel concentration c\_gel. The case does the first on three kinds of points and the second on generated points only, and says what each is.}
 \tutreadme{The reference rig. UF10\_labstak is the declared membrane of membrane29\_labstak\_m20\_peg\_nacl: A\_w = 6.9444e-11 m/s/Pa = 25.0 L/(m2 h bar) (constant/assets/UF10\_labstak.dat), a through-origin slope of one group's three points, declared and not a datasheet value.}
-\tutreadme{Four operations (system/propsDict), each a membrane fit of solutionDiffusion on rows of a transmembrane pressure dP and a measured flux Jv\_measured:}
+\tutreadme{Four operations (system/propsDict), each on rows of a transmembrane pressure dP and a measured flux Jv\_measured:}
 \tutreadme{In L/(m2 h bar) the values are 25.0003 (exact), 25.47 +- 0.75 (generated), 27.28 +- 12.56 (measured, group B); the declared one is 25.0.}
-\tutreadme{A feed of water alone leaves the solution-diffusion law no solute: every modelled flux is 0, chi2 equals the number of points (4 for 4) and the normal matrix is singular ("check that parameters are independent"). The datasets therefore declare NaCl at 0.001 mol/m3; its osmotic pressure is about 5 Pa. The dP column is written in Pa.}
-\tutreadme{$\ast$ Fitted: A\_w only. $\ast$ Declared, not fitted: the NaCl rejection. The gel law's observed rejection is (1 - S)/(1 - S + S e) with S = 0.99: 2e-3 at 20 L/(m2 h) and below 4e-5 at 68 L/(m2 h), never negative. A conductivity reading with any noise cannot tell that from zero, and the measured sets print -4 \% to -22 \% (group B) and +6 \% to -7 \% (group A), which the law cannot produce; the data files record the calibration (made in water without PEG) as the only supported reason. The case scores the declared rejection on group B's nine values and does not repair them. $\ast$ The generated datasets (constant/experimental/synthetic\_$\ast$.dat, source synthetic) come from bin/curate/c1009\_synthetic\_bench.py: the engine's exact flux of the reference rig at declared points times a seeded Gaussian (seed 1009, flux sigma 3 \%, rejection sigma 0.02, each in the file's header). The fit announces them as GENERATED: a verdict on them is a statement about the machinery, never about physics. Two further designs are written for the gel-law fit and read by nothing yet: PEG 5, 20, 40 g/L (the range the groups measured) and PEG 20 to 150 g/L (brackets c\_gel/e). $\ast$ The measured tables m20\_group\{A,B\}\_$\ast$.dat are copies of those of membrane29, as printed. Group B's three water points and nine rejections are converted column by column in m20\_groupB\_water\_fit.dat and m20\_groupB\_nacl\_rejection.dat (their headers say how). Group A is NOT read: it has no pure-water point and two pressure columns the report does not tell apart, and choosing one would repair a number the file forbids repairing.}
+\tutreadme{On the plateau the flux does not depend on the pressure: J = k ln(c\_gel/C). Against ln C it is a straight line of slope -k that reaches zero at c\_gel. Two numbers are fitted, k and c\_gel; the generating rig has 3.3889e-6 m/s and 300 kg/m3.}
+\tutreadme{The generating numbers lie inside both intervals. The first design is 4.6 times less certain of c\_gel. Its nine points against fifteen explain a factor of 1.4; the rest is WHERE they are. At 5 to 40 g/L the flux changes little with c\_gel, and a higher c\_gel with a lower k draws almost the same line there (correlation -0.968).}
 \begin{tutgolden}
-\goldrow{diag}{fit\_Aw\_exact}{chi2}{1.206946633e-09}
-\goldrow{diag}{fit\_Aw\_exact}{chi2\_reduced}{2.41389326599e-10}
-\goldrow{diag}{fit\_Aw\_exact}{cond\_scaled}{1}
-\goldrow{diag}{fit\_Aw\_exact}{converged}{1}
-\goldrow{diag}{fit\_Aw\_exact}{dof}{5}
-\goldrow{diag}{fit\_Aw\_exact}{feedC\_mean\_molm3}{0.001}
-\goldrow{diag}{fit\_Aw\_exact}{identifiable}{1}
-\goldrow{diag}{fit\_Aw\_exact}{inSample\_AAD\_pct}{0.00112648777081}
-\goldrow{diag}{fit\_Aw\_exact}{iter}{5}
-\goldrow{diag}{fit\_Aw\_exact}{maxAbsCorr}{0}
-\goldrow{diag}{fit\_Aw\_exact}{n\_fit}{6}
-\goldrow{diag}{fit\_Aw\_exact}{n\_heldOut}{0}
-\goldrow{diag}{fit\_Aw\_exact}{n\_params}{1}
-\goldrow{diag}{fit\_Aw\_exact}{n\_points}{6}
-\goldmore{55}
+\goldrow{stream}{feedPEG80}{F}{0.00430620374167}
+\goldrow{stream}{feedPEG80}{T}{298.15}
+\goldrow{stream}{permeate\_PEG80}{F}{8.91687271513e-06}
+\goldrow{stream}{permeate\_PEG80}{T}{298.15}
+\goldrow{stream}{retentate\_PEG80}{F}{0.00429728686895}
+\goldrow{stream}{retentate\_PEG80}{T}{298.15}
+\goldrow{kpi}{modPEG80}{Gamma\_NaCl\_avg}{0.00746823476287}
+\goldrow{kpi}{modPEG80}{Gamma\_PEG20000\_avg}{2.86529373524}
+\goldrow{kpi}{modPEG80}{J\_w\_avg}{4.41297756768e-06}
+\goldrow{kpi}{modPEG80}{R\_obs\_NaCl}{0.00260396745961}
+\goldrow{kpi}{modPEG80}{R\_obs\_PEG20000}{1}
+\goldrow{kpi}{modPEG80}{dP\_feed}{0}
+\goldrow{kpi}{modPEG80}{mass\_closure\_rel}{3.2926885699e-16}
+\goldrow{kpi}{modPEG80}{rho\_feed}{1011.83321543}
+\goldmore{3}
 \end{tutgolden}
 
 \subsection{optimisation}
@@ -15815,13 +16595,13 @@ Benzene/toluene distillation, used by the optimisation driver. Same column as se
 \goldrow{kpi}{column01}{L\_rect}{0.0416666666667}
 \goldrow{kpi}{column01}{L\_strip}{0.0500766140226}
 \goldrow{kpi}{column01}{R}{3}
-\goldrow{kpi}{column01}{T\_bottom}{383.044555292}
-\goldrow{kpi}{column01}{T\_top}{354.047300015}
+\goldrow{kpi}{column01}{T\_bottom}{382.964078047}
+\goldrow{kpi}{column01}{T\_top}{354.134516713}
 \goldrow{kpi}{column01}{V\_rect}{0.0555555555556}
 \goldrow{kpi}{column01}{V\_strip}{0.0361877251337}
-\goldrow{kpi}{column01}{feedStage}{9}
+\goldrow{kpi}{column01}{feedStage}{6}
 \goldrow{kpi}{column01}{nStages}{15}
-\goldmore{22}
+\goldmore{25}
 \end{tutgolden}
 
 \clearpage
@@ -15998,7 +16778,7 @@ So this case still demonstrates constrained SQP, shadow prices and a KKT certifi
 \goldrow{kpi}{heater}{F}{0.138888888889}
 \goldrow{kpi}{heater}{P}{101325}
 \goldrow{kpi}{heater}{Q}{200000}
-\goldmore{121}
+\goldmore{125}
 \end{tutgolden}
 
 \clearpage
@@ -16198,7 +16978,7 @@ So this case still demonstrates constrained SQP, shadow prices and a KKT certifi
 \goldrow{kpi}{heater}{F}{0.138888888889}
 \goldrow{kpi}{heater}{P}{101325}
 \goldrow{kpi}{heater}{Q}{200000}
-\goldmore{121}
+\goldmore{125}
 \end{tutgolden}
 
 \clearpage
@@ -16278,7 +17058,7 @@ TOPOLOGY ONLY. Stream state lives in 0/, one file per stream.
 \goldrow{stream}{HotEffluent}{T}{673.15}
 \goldrow{stream}{LetdownGas}{F}{0.000562288126086}
 \goldrow{stream}{LetdownGas}{T}{253.15}
-\goldmore{613}
+\goldmore{637}
 \end{tutgolden}
 
 \clearpage
@@ -16568,7 +17348,7 @@ The profit is the revenue of X and Y less the cost of A, B and C, each a price t
 
 \textbf{The carrier stream}
 
-Each blender has one more inlet, KX and KY: a NAMED carrier of pure benzene, 0.001 kmol/h each. Without it a product that receives nothing is an empty stream: its composition is undefined and the mixer refuses a zero inlet. With it no product is ever empty, so the mole fraction of a product is always defined and the optimiser can walk through the corner where one product receives only a carrier. The carrier is an input of the case (0/KX, 0/KY) and is priced as part of the products it leaves in: it moves the profit by well under a tenth of a per cent (measured below).
+Each blender has one more inlet, KX and KY: a NAMED carrier of pure benzene, 0.001 kmol/h each. Without it a product that receives nothing is an empty stream, whose composition is undefined: a limit on its mole fraction is refused by name. With it no product is ever empty, so the mole fraction of a product is always defined and the optimiser can walk through the corner where one product receives only a carrier. The carrier is an input of the case (0/KX, 0/KY) and is priced as part of the products it leaves in: it moves the profit by well under a tenth of a per cent (measured below).
 
 
 \textbf{The first start: feeds at 50 kmol/h, every share one half}
@@ -16744,9 +17524,9 @@ Mass closure by the named streams (the page's sum of the golden rows): water and
 The golden pins the streams of the answer and the closures. The engine's result file carries no optimisation block (request E3), so the objective and the multipliers are printed lines of the run, not golden rows. The splitter fraction is a ratio of two weights (fractions ( \$rAB \$rAC ), rAC a declared constant), a parametrisation that keeps every share inside the bounds.
 
 
-\textbf{Not built here}
+\textbf{Regeneration}
 
-Regeneration (a unit that removes a declared fraction of the contaminant, so that cleaned water is reused) is not part of this case: no shipped unit states a declared recovery on a liquid stream without a physical model (design request E10 of C1012). The chapter says so and shows no regeneration number.
+A unit that takes part of the contaminant out, so that cleaned water is used again, is the next case: optim21\_water\_network\_regeneration, the same three operations with a declaredSeparator between them.
 
 
 \textbf{What to do}
@@ -16770,6 +17550,185 @@ Regeneration (a unit that removes a declared fraction of the contaminant, so tha
 \goldrow{stream}{aC}{F}{0.00277666665277}
 \goldrow{stream}{aC}{T}{300}
 \goldmore{28}
+\end{tutgolden}
+
+\clearpage
+\tutentry{optim21\_water\_network\_regeneration}{tutorials/steady/optimisation/optim21\_water\_network\_regeneration}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (opA) at (0.0,-0.0) {\textbf{opA}\\[-1pt]{\tiny mixer}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (spA) at (2.9,-0.0) {\textbf{spA}\\[-1pt]{\tiny splitter}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (spX) at (5.8,-0.0) {\textbf{spX}\\[-1pt]{\tiny splitter}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (regen) at (8.7,-0.0) {\textbf{regen}\\[-1pt]{\tiny declaredSeparator}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (inB) at (11.6,-0.0) {\textbf{inB}\\[-1pt]{\tiny mixer}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (opB) at (14.5,-0.0) {\textbf{opB}\\[-1pt]{\tiny mixer}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (spB) at (17.4,-0.0) {\textbf{spB}\\[-1pt]{\tiny splitter}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (inC) at (20.3,-0.0) {\textbf{inC}\\[-1pt]{\tiny mixer}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (opC) at (23.2,-0.0) {\textbf{opC}\\[-1pt]{\tiny mixer}};
+  \draw[->] ($(opA.west)+(-1.05,-0.17)$) -- ($(opA.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {WA};
+  \draw[->] ($(opA.west)+(-1.05,0.17)$) -- ($(opA.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {LA};
+  \draw[->] (opA) -- (spA) node[midway, above, font=\tiny] {oA};
+  \draw[->] (spA) -- (spX) node[midway, above, font=\tiny] {aX};
+  \draw[->] (spX) -- (regen) node[midway, above, font=\tiny] {aR};
+  \draw[->] ($(inB.west)+(-1.05,0.00)$) -- ($(inB.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {WB};
+  \draw[->] (spA) -- (inB) node[midway, above, font=\tiny] {aB};
+  \draw[->] (regen) -- (inB) node[midway, above, font=\tiny] {tR};
+  \draw[->] (inB) -- (opB) node[midway, above, font=\tiny] {iB};
+  \draw[->] ($(opB.west)+(-1.05,0.00)$) -- ($(opB.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {LB};
+  \draw[->] (opB) -- (spB) node[midway, above, font=\tiny] {oB};
+  \draw[->] ($(inC.west)+(-1.05,0.00)$) -- ($(inC.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {WC};
+  \draw[->] (spX) -- (inC) node[midway, above, font=\tiny] {aC};
+  \draw[->] (spB) -- (inC) node[midway, above, font=\tiny] {bC};
+  \draw[->] (inC) -- (opC) node[midway, above, font=\tiny] {iC};
+  \draw[->] ($(opC.west)+(-1.05,0.00)$) -- ($(opC.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {LC};
+  \draw[->] ($(regen.east)+(0,0.00)$) -- ($(regen.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {removed};
+  \draw[->] ($(spB.east)+(0,0.00)$) -- ($(spB.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {dB};
+  \draw[->] ($(opC.east)+(0,0.00)$) -- ($(opC.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {oC};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Water network with a regeneration step: a declared removal cleans used water for reuse; least fresh water by SQP}
+\begin{tutnarrative}
+The three water-using operations of optim20\_water\_network\_reuse (same phenol loads, same limits) with a REGENERATION step between them: part of the used water loses 90 \% of its phenol and is used again. The optimiser chooses the three fresh waters and the three splits.
+
+
+\textbf{What is new against the reuse case}
+
+
+{\footnotesize\noindent\begin{tabular}{@{}lll@{}}
+ & reuse (optim20) & regeneration (this case) \\
+\hline
+used water of A & to B or to C, as it is & to B, to C, or cleaned and then to B \\
+used water of B & discharged & discharged or reused in C \\
+the bill & fresh water & fresh water + 0.2 per kmol treated \\
+the limits & mole fractions & balances (terms), so a branch may carry nothing \\
+the splits & two weights & one unknown each (complement) \\
+\end{tabular}}
+
+The regeneration is a declaredSeparator: the 90 \% is written by the case, no equipment stands behind it, and the phenol leaves in the stream removed.
+
+
+\textbf{By hand}
+
+Operation A must take clean water and may leave at 100 ppm (parts per million, mole basis): 0.0020 / 100e-6 = 20 kmol/h. Send all of it to regeneration: it comes back at 10 ppm. In B it may pick up phenol until 150 ppm:
+
+(0.0002 + 0.0030) / 150e-6 = 21.33 kmol/h, so B asks 1.33 of fresh water.
+
+C needs 0.0030 / (400 - 100)e-6 = 10 kmol/h at 100 ppm: two parts of B's outlet at 150 ppm and one part of fresh water, 3.33 kmol/h. In all 20 + 1.33 + 3.33 = 24.67 kmol/h, where reuse alone needs 36.67.
+
+The run gives 19.998 to A, 1.332 to B and 3.332 to C. They are a little below the hand figures because the engine's mole fraction counts the phenol in the stream. The regeneration takes 20.000 kmol/h and removes 0.0018 of phenol.
+
+
+\textbf{When it pays}
+
+Each kmol treated loses 90 ppm of phenol, and B needs 90 / 150 = 0.6 kmol less fresh water for it. So regeneration pays while treating a kmol costs less than 0.6 kmol of fresh water. The case takes 0.2, a figure of its own.
+
+
+\textbf{What to do}
+
+1. Change the weight of aR.F in system/outerDict to 0.7 and read the flow sent to regeneration. 2. Change the removal from 0.90 to 0.50 and predict the new fresh water. 3. Start from WA 30, WB 30, WC 10, sAB 0.2, sXC 1, sBC 1. The run converges, its optimality conditions hold, and the bill is 36.00 instead of 28.66. Discharge half of the water of B and give B 10 kmol/h less fresh water, by hand: what happens to the total, and what does that say about the point?
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{LA}{F}{5.55555555556e-07}
+\goldrow{stream}{LA}{T}{300}
+\goldrow{stream}{LB}{F}{8.33333333333e-07}
+\goldrow{stream}{LB}{T}{300}
+\goldrow{stream}{LC}{F}{8.33333333333e-07}
+\goldrow{stream}{LC}{T}{300}
+\goldrow{stream}{WA}{F}{0.005555}
+\goldrow{stream}{WA}{T}{300}
+\goldrow{stream}{WB}{F}{0.000370037037037}
+\goldrow{stream}{WB}{T}{300}
+\goldrow{stream}{WC}{F}{0.000925555555556}
+\goldrow{stream}{WC}{T}{300}
+\goldrow{stream}{aB}{F}{0}
+\goldrow{stream}{aB}{T}{300}
+\goldmore{55}
+\end{tutgolden}
+
+\clearpage
+\tutentry{optim22\_pooling\_limits\_in\_flows}{tutorials/steady/optimisation/optim22\_pooling\_limits\_in\_flows}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (pool) at (0.0,-0.0) {\textbf{pool}\\[-1pt]{\tiny mixer}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (splitP) at (2.9,-0.0) {\textbf{splitP}\\[-1pt]{\tiny splitter}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (splitC) at (0.0,-1.7) {\textbf{splitC}\\[-1pt]{\tiny splitter}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (blendX) at (5.8,-0.0) {\textbf{blendX}\\[-1pt]{\tiny mixer}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (blendY) at (5.8,-1.7) {\textbf{blendY}\\[-1pt]{\tiny mixer}};
+  \draw[->] ($(pool.west)+(-1.05,-0.17)$) -- ($(pool.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {A};
+  \draw[->] ($(pool.west)+(-1.05,0.17)$) -- ($(pool.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {B};
+  \draw[->] (pool) -- (splitP) node[midway, above, font=\tiny] {P};
+  \draw[->] ($(splitC.west)+(-1.05,0.00)$) -- ($(splitC.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {C};
+  \draw[->] (splitP) -- (blendX) node[midway, above, font=\tiny] {pX};
+  \draw[->] (splitC) -- (blendX) node[midway, above, font=\tiny] {cX};
+  \draw[->] (splitP) -- (blendY) node[midway, above, font=\tiny] {pY};
+  \draw[->] (splitC) -- (blendY) node[midway, above, font=\tiny] {cY};
+  \draw[->] ($(blendX.east)+(0,0.00)$) -- ($(blendX.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {X};
+  \draw[->] ($(blendY.east)+(0,0.00)$) -- ($(blendY.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {Y};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Pooling problem with its quality limits written as balances: no carrier stream, and a product may be zero}
+\begin{tutnarrative}
+The problem of optim18\_pooling\_two\_optima (three feeds, one pool, a bypass, two products with a limit on toluene) without its two carrier streams.
+
+
+\textbf{What is new against `optim18`}
+
+A limit on a mole fraction needs a product: an empty stream has no composition, so optim18 keeps a trickle of benzene on each blender. Here the same limit is a balance,
+
+(toluene in X, kg/h) - 0.03 x 92.141 x (flow of X, kmol/h) <= 0
+
+written with terms ( ... ); atMost 0; in system/outerDict. It says the same for every product that exists, and an empty product satisfies it. A blender with nothing coming in gives an empty product. The two shares of each splitter are one unknown (complement).
+
+
+\textbf{By hand}
+
+
+{\footnotesize\noindent\begin{tabular}{@{}llll@{}}
+ & the blend at its limit & profit per kmol & at full demand \\
+\hline
+Y & 2/3 of B, 1/3 of C (1.5 \%) & 14 - 37/3 = 5/3 & 160 x 5/3 = 266.67 \\
+X & 1/3 of A, 2/3 of C (3 \%) & 8 - 23/3 = 1/3 & 120 x 1/3 = 40 \\
+\end{tabular}}
+
+The case takes 106.67 kmol/h of B and 53.33 of C, all for Y: 160.00 kmol/h, the first row.
+
+
+\textbf{Three answers, each with its optimality conditions satisfied}
+
+
+{\footnotesize\noindent\begin{tabular}{@{}lll@{}}
+start: A, B, C (kmol/h), sPX, sCX & the answer & profit \\
+\hline
+10, 90, 90, 0.1, 0.1 & the blend for Y & 266.67 \\
+40, 0, 80, 1, 1 & the blend for X & 40 \\
+50, 50, 50, 0.5, 0.5 & make nothing & 0 \\
+\end{tabular}}
+
+With every share at one half both products get the same blend, which must meet the limit of Y. The cheapest costs 12.33 per kmol and sells for 11 on average, so the best flow is zero, and at zero flow the shares do not matter. Some starts stop without an answer (A 100, B 100, C 0, shares 0.5).
+
+
+\textbf{What to do}
+
+1. Run the three starts of the table. 2. Replace kpi Y.F; atMost 160 kmol/h; by equals 100 kmol/h. Read the line d(objective)/d(Y.F ...), divide it by 3600 and compare it with 5/3. 3. Put kpi X.F; equals 20 kmol/h in place of the limit on X. Predict the sign of its price before you run.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{A}{F}{0}
+\goldrow{stream}{A}{T}{300}
+\goldrow{stream}{B}{F}{0.0296296296296}
+\goldrow{stream}{B}{T}{300}
+\goldrow{stream}{C}{F}{0.0148148148148}
+\goldrow{stream}{C}{T}{300}
+\goldrow{stream}{P}{F}{0.0296296296296}
+\goldrow{stream}{P}{T}{300}
+\goldrow{stream}{X}{F}{3.09044545133e-20}
+\goldrow{stream}{X}{T}{300}
+\goldrow{stream}{Y}{F}{0.0444444444445}
+\goldrow{stream}{Y}{T}{300}
+\goldrow{stream}{cX}{F}{4.07909155011e-20}
+\goldrow{stream}{cX}{T}{300}
+\goldmore{21}
 \end{tutgolden}
 
 \clearpage
@@ -17033,7 +17992,7 @@ The turbine shaft power is NOT guessed: a DesignSpec (system/outerDict) manipula
 \goldrow{kpi}{combustor}{dT}{613.029767665}
 \goldrow{kpi}{compressor}{F}{0.001}
 \goldrow{kpi}{compressor}{P\_in}{100000}
-\goldmore{44}
+\goldmore{51}
 \end{tutgolden}
 
 \clearpage
@@ -17115,7 +18074,7 @@ The turbine shaft power is NOT guessed: a DesignSpec (system/outerDict) manipula
 \goldrow{kpi}{compressor}{P\_out}{828817.033759}
 \goldrow{kpi}{compressor}{T\_in}{300}
 \goldrow{kpi}{compressor}{T\_out}{592.090873455}
-\goldmore{123}
+\goldmore{130}
 \end{tutgolden}
 
 \clearpage
@@ -17164,7 +18123,7 @@ The loop is slaved (the liquid state is fixed by the condensing pressure), so th
 \goldrow{kpi}{compressor}{T\_in}{263.14999874}
 \goldrow{kpi}{compressor}{T\_out}{402.87992242}
 \goldrow{kpi}{compressor}{T\_out\_isen}{373.507250339}
-\goldmore{68}
+\goldmore{75}
 \end{tutgolden}
 
 \clearpage
@@ -17225,7 +18184,7 @@ The loop is slaved (the liquid state is fixed by the condensing pressure), so th
 \goldrow{stream}{twoPhaseLP}{T}{278.15}
 \goldrow{stream}{vapourHP}{F}{0.0555092978074}
 \goldrow{stream}{vapourHP}{T}{529.624890549}
-\goldmore{109}
+\goldmore{116}
 \end{tutgolden}
 
 \clearpage
@@ -17540,7 +18499,7 @@ The two pressures are the specification of the cycle: they are the pressures at 
 \goldrow{kpi}{compressor}{T\_in}{263.150003369}
 \goldrow{kpi}{compressor}{T\_out}{411.171728467}
 \goldrow{kpi}{compressor}{T\_out\_isen}{379.574418962}
-\goldmore{67}
+\goldmore{74}
 \end{tutgolden}
 
 \clearpage
@@ -17584,7 +18543,7 @@ The two pressures are the specification of the cycle: they are the pressures at 
 \goldrow{kpi}{compressor}{T\_in}{263.149996574}
 \goldrow{kpi}{compressor}{T\_out}{323.491991637}
 \goldrow{kpi}{compressor}{T\_out\_isen}{313.632736557}
-\goldmore{67}
+\goldmore{74}
 \end{tutgolden}
 
 \clearpage
@@ -17628,7 +18587,7 @@ The two pressures are the specification of the cycle: they are the pressures at 
 \goldrow{kpi}{compressor}{T\_in}{263.149999246}
 \goldrow{kpi}{compressor}{T\_out}{330.897955271}
 \goldrow{kpi}{compressor}{T\_out\_isen}{319.98678789}
-\goldmore{68}
+\goldmore{75}
 \end{tutgolden}
 
 \clearpage
@@ -17656,24 +18615,24 @@ The two pressures are the specification of the cycle: they are the pressures at 
 \end{tutnarrative}
 \tutreadme{Cycle of isobutane (R-600a) on Peng-Robinson: saturation at 263.15 K and 308.15 K. The flowsheet is heatPump01\_ammonia\_cycle's (valve, evaporator, adiabatic compressor at isentropic efficiency 0.75, condenser), 1 kg/s; only the fluid and its property surface differ.}
 \tutreadme{Read by the EduTool chapter heat-pump-cycle (C1011), through bin/curate/c1011\_fluid\_runs.py.}
-\tutreadme{$\ast$ compressor shaft work 72.39 kW $\ast$ evaporator duty 256.7 kW $\ast$ condenser duty -329.1 kW $\ast$ compressor outlet 313.38 K $\ast$ vapour fraction after the valve 0.291}
-\tutreadme{The isentropic outlet lies below the condensing temperature (inside the dome); the run prices it on the vapour branch.}
+\tutreadme{$\ast$ compressor shaft work 72.30 kW $\ast$ evaporator duty 256.7 kW $\ast$ condenser duty -329.0 kW $\ast$ compressor outlet 313.33 K $\ast$ vapour fraction after the valve 0.291}
+\tutreadme{The isentropic outlet is inside the dome: at the entropy of the suction the fluid leaves the compressor at its condensing temperature with a vapour fraction of 0.973 (Theory Guide sec:compressor-wet-isentropic).}
 \begin{tutgolden}
 \goldrow{stream}{liquidHP}{F}{0.0172051298815}
 \goldrow{stream}{liquidHP}{T}{308.150001289}
 \goldrow{stream}{twoPhaseLP}{F}{0.0172051298815}
 \goldrow{stream}{twoPhaseLP}{T}{263.15000055}
 \goldrow{stream}{vapourHP}{F}{0.0172051298815}
-\goldrow{stream}{vapourHP}{T}{313.377963023}
+\goldrow{stream}{vapourHP}{T}{313.329753504}
 \goldrow{stream}{vapourLP}{F}{0.0172051298815}
 \goldrow{stream}{vapourLP}{T}{263.15000055}
 \goldrow{kpi}{compressor}{F}{0.0172051298815}
 \goldrow{kpi}{compressor}{P\_in}{108655.544}
 \goldrow{kpi}{compressor}{P\_out}{462938.531}
 \goldrow{kpi}{compressor}{T\_in}{263.15000055}
-\goldrow{kpi}{compressor}{T\_out}{313.377963023}
-\goldrow{kpi}{compressor}{T\_out\_isen}{303.413086056}
-\goldmore{67}
+\goldrow{kpi}{compressor}{T\_out}{313.329753504}
+\goldrow{kpi}{compressor}{T\_out\_isen}{308.150001289}
+\goldmore{74}
 \end{tutgolden}
 
 \clearpage
@@ -17701,24 +18660,24 @@ The two pressures are the specification of the cycle: they are the pressures at 
 \end{tutnarrative}
 \tutreadme{Cycle of butane (R-600) on Peng-Robinson: saturation at 263.15 K and 308.15 K. The flowsheet is heatPump01\_ammonia\_cycle's (valve, evaporator, adiabatic compressor at isentropic efficiency 0.75, condenser), 1 kg/s; only the fluid and its property surface differ.}
 \tutreadme{Read by the EduTool chapter heat-pump-cycle (C1011), through bin/curate/c1011\_fluid\_runs.py.}
-\tutreadme{$\ast$ compressor shaft work 79.21 kW $\ast$ evaporator duty 288.1 kW $\ast$ condenser duty -367.3 kW $\ast$ compressor outlet 315.61 K $\ast$ vapour fraction after the valve 0.267}
-\tutreadme{The isentropic outlet lies below the condensing temperature (inside the dome); the run prices it on the vapour branch.}
+\tutreadme{$\ast$ compressor shaft work 79.16 kW $\ast$ evaporator duty 288.1 kW $\ast$ condenser duty -367.2 kW $\ast$ compressor outlet 315.58 K $\ast$ vapour fraction after the valve 0.267}
+\tutreadme{The isentropic outlet is inside the dome: at the entropy of the suction the fluid leaves the compressor at its condensing temperature with a vapour fraction of 0.982 (Theory Guide sec:compressor-wet-isentropic).}
 \begin{tutgolden}
 \goldrow{stream}{liquidHP}{F}{0.0172048930716}
 \goldrow{stream}{liquidHP}{T}{308.150000115}
 \goldrow{stream}{twoPhaseLP}{F}{0.0172048930716}
 \goldrow{stream}{twoPhaseLP}{T}{263.150000271}
 \goldrow{stream}{vapourHP}{F}{0.0172048930716}
-\goldrow{stream}{vapourHP}{T}{315.6080546}
+\goldrow{stream}{vapourHP}{T}{315.58145427}
 \goldrow{stream}{vapourLP}{F}{0.0172048930716}
 \goldrow{stream}{vapourLP}{T}{263.150000271}
 \goldrow{kpi}{compressor}{F}{0.0172048930716}
 \goldrow{kpi}{compressor}{P\_in}{69794.8705}
 \goldrow{kpi}{compressor}{P\_out}{327852.02}
 \goldrow{kpi}{compressor}{T\_in}{263.150000271}
-\goldrow{kpi}{compressor}{T\_out}{315.6080546}
-\goldrow{kpi}{compressor}{T\_out\_isen}{304.620181576}
-\goldmore{67}
+\goldrow{kpi}{compressor}{T\_out}{315.58145427}
+\goldrow{kpi}{compressor}{T\_out\_isen}{308.150000115}
+\goldmore{74}
 \end{tutgolden}
 
 \clearpage
@@ -17762,7 +18721,7 @@ The two pressures are the specification of the cycle: they are the pressures at 
 \goldrow{kpi}{compressor}{T\_in}{263.149999954}
 \goldrow{kpi}{compressor}{T\_out}{335.628563604}
 \goldrow{kpi}{compressor}{T\_out\_isen}{321.312362519}
-\goldmore{67}
+\goldmore{74}
 \end{tutgolden}
 
 \clearpage
@@ -17806,7 +18765,7 @@ The two pressures are the specification of the cycle: they are the pressures at 
 \goldrow{kpi}{compressor}{T\_in}{263.150000026}
 \goldrow{kpi}{compressor}{T\_out}{323.927021908}
 \goldrow{kpi}{compressor}{T\_out\_isen}{312.939994005}
-\goldmore{67}
+\goldmore{74}
 \end{tutgolden}
 
 \clearpage
@@ -17850,7 +18809,7 @@ The two pressures are the specification of the cycle: they are the pressures at 
 \goldrow{kpi}{compressor}{T\_in}{263.149998884}
 \goldrow{kpi}{compressor}{T\_out}{367.636978394}
 \goldrow{kpi}{compressor}{T\_out\_isen}{350.441308835}
-\goldmore{67}
+\goldmore{74}
 \end{tutgolden}
 
 \clearpage
@@ -17878,24 +18837,24 @@ The two pressures are the specification of the cycle: they are the pressures at 
 \end{tutnarrative}
 \tutreadme{Cycle of 2,3,3,3-tetrafluoropropene (R-1234yf) on Peng-Robinson: saturation at 263.15 K and 308.15 K. The flowsheet is heatPump01\_ammonia\_cycle's (valve, evaporator, adiabatic compressor at isentropic efficiency 0.75, condenser), 1 kg/s; only the fluid and its property surface differ.}
 \tutreadme{Read by the EduTool chapter heat-pump-cycle (C1011), through bin/curate/c1011\_fluid\_runs.py.}
-\tutreadme{$\ast$ compressor shaft work 33.55 kW $\ast$ evaporator duty 109.9 kW $\ast$ condenser duty -143.5 kW $\ast$ compressor outlet 312.42 K $\ast$ vapour fraction after the valve 0.359}
-\tutreadme{The isentropic outlet lies below the condensing temperature (inside the dome); the run prices it on the vapour branch.}
+\tutreadme{$\ast$ compressor shaft work 33.51 kW $\ast$ evaporator duty 109.9 kW $\ast$ condenser duty -143.4 kW $\ast$ compressor outlet 312.39 K $\ast$ vapour fraction after the valve 0.359}
+\tutreadme{The isentropic outlet is inside the dome: at the entropy of the suction the fluid leaves the compressor at its condensing temperature with a vapour fraction of 0.971 (Theory Guide sec:compressor-wet-isentropic).}
 \begin{tutgolden}
 \goldrow{stream}{liquidHP}{F}{0.0087687300073}
 \goldrow{stream}{liquidHP}{T}{308.150000013}
 \goldrow{stream}{twoPhaseLP}{F}{0.0087687300073}
 \goldrow{stream}{twoPhaseLP}{T}{263.150000171}
 \goldrow{stream}{vapourHP}{F}{0.0087687300073}
-\goldrow{stream}{vapourHP}{T}{312.424991013}
+\goldrow{stream}{vapourHP}{T}{312.389320573}
 \goldrow{stream}{vapourLP}{F}{0.0087687300073}
 \goldrow{stream}{vapourLP}{T}{263.150000171}
 \goldrow{kpi}{compressor}{F}{0.0087687300073}
 \goldrow{kpi}{compressor}{P\_in}{220969.422}
 \goldrow{kpi}{compressor}{P\_out}{896644.289}
 \goldrow{kpi}{compressor}{T\_in}{263.150000171}
-\goldrow{kpi}{compressor}{T\_out}{312.424991013}
-\goldrow{kpi}{compressor}{T\_out\_isen}{304.14230032}
-\goldmore{68}
+\goldrow{kpi}{compressor}{T\_out}{312.389320573}
+\goldrow{kpi}{compressor}{T\_out\_isen}{308.150000013}
+\goldmore{75}
 \end{tutgolden}
 
 \clearpage
@@ -17923,24 +18882,24 @@ The two pressures are the specification of the cycle: they are the pressures at 
 \end{tutnarrative}
 \tutreadme{Cycle of trans-1,3,3,3-tetrafluoropropene (R-1234ze(E)) on Peng-Robinson: saturation at 263.15 K and 308.15 K. The flowsheet is heatPump01\_ammonia\_cycle's (valve, evaporator, adiabatic compressor at isentropic efficiency 0.75, condenser), 1 kg/s; only the fluid and its property surface differ.}
 \tutreadme{Read by the EduTool chapter heat-pump-cycle (C1011), through bin/curate/c1011\_fluid\_runs.py.}
-\tutreadme{$\ast$ compressor shaft work 37.79 kW $\ast$ evaporator duty 130.3 kW $\ast$ condenser duty -168.1 kW $\ast$ compressor outlet 315.29 K $\ast$ vapour fraction after the valve 0.318}
-\tutreadme{The isentropic outlet lies below the condensing temperature (inside the dome); the run prices it on the vapour branch.}
+\tutreadme{$\ast$ compressor shaft work 37.77 kW $\ast$ evaporator duty 130.3 kW $\ast$ condenser duty -168.1 kW $\ast$ compressor outlet 315.28 K $\ast$ vapour fraction after the valve 0.318}
+\tutreadme{The isentropic outlet is inside the dome: at the entropy of the suction the fluid leaves the compressor at its condensing temperature with a vapour fraction of 0.984 (Theory Guide sec:compressor-wet-isentropic).}
 \begin{tutgolden}
 \goldrow{stream}{liquidHP}{F}{0.0087687300073}
 \goldrow{stream}{liquidHP}{T}{308.150000398}
 \goldrow{stream}{twoPhaseLP}{F}{0.0087687300073}
 \goldrow{stream}{twoPhaseLP}{T}{263.149999939}
 \goldrow{stream}{vapourHP}{F}{0.0087687300073}
-\goldrow{stream}{vapourHP}{T}{315.294801992}
+\goldrow{stream}{vapourHP}{T}{315.27918707}
 \goldrow{stream}{vapourLP}{F}{0.0087687300073}
 \goldrow{stream}{vapourLP}{T}{263.149999939}
 \goldrow{kpi}{compressor}{F}{0.0087687300073}
 \goldrow{kpi}{compressor}{P\_in}{147046.545}
 \goldrow{kpi}{compressor}{P\_out}{666575.818}
 \goldrow{kpi}{compressor}{T\_in}{263.149999939}
-\goldrow{kpi}{compressor}{T\_out}{315.294801992}
-\goldrow{kpi}{compressor}{T\_out\_isen}{305.461867883}
-\goldmore{67}
+\goldrow{kpi}{compressor}{T\_out}{315.27918707}
+\goldrow{kpi}{compressor}{T\_out\_isen}{308.150000398}
+\goldmore{74}
 \end{tutgolden}
 
 \clearpage
@@ -17984,7 +18943,7 @@ The two pressures are the specification of the cycle: they are the pressures at 
 \goldrow{kpi}{compressor}{T\_in}{263.149999936}
 \goldrow{kpi}{compressor}{T\_out}{336.629831858}
 \goldrow{kpi}{compressor}{T\_out\_isen}{328.622639611}
-\goldmore{67}
+\goldmore{74}
 \end{tutgolden}
 
 \clearpage
@@ -18028,7 +18987,7 @@ The heat sink of the other cases (308.15 K) is above the critical temperature of
 \goldrow{kpi}{compressor}{T\_in}{263.149999936}
 \goldrow{kpi}{compressor}{T\_out}{356.724259624}
 \goldrow{kpi}{compressor}{T\_out\_isen}{346.592544971}
-\goldmore{66}
+\goldmore{73}
 \end{tutgolden}
 
 \clearpage
@@ -18072,7 +19031,7 @@ The heat sink of the other cases (308.15 K) is above the critical temperature of
 \goldrow{kpi}{compressor}{T\_in}{263.149999936}
 \goldrow{kpi}{compressor}{T\_out}{367.902398966}
 \goldrow{kpi}{compressor}{T\_out\_isen}{356.582931778}
-\goldmore{66}
+\goldmore{73}
 \end{tutgolden}
 
 \clearpage
@@ -18116,7 +19075,7 @@ The heat sink of the other cases (308.15 K) is above the critical temperature of
 \goldrow{kpi}{compressor}{T\_in}{263.149999936}
 \goldrow{kpi}{compressor}{T\_out}{378.081243581}
 \goldrow{kpi}{compressor}{T\_out\_isen}{365.668303419}
-\goldmore{66}
+\goldmore{73}
 \end{tutgolden}
 
 \subsection{reactors}
@@ -18345,7 +19304,7 @@ CHANGED, and each change is a consequence of the converter: the INTERCHANGER fal
 \goldrow{stream}{compMakeup}{T}{656.394258382}
 \goldrow{stream}{compRecycle}{F}{5.48220033103}
 \goldrow{stream}{compRecycle}{T}{273.422010053}
-\goldmore{295}
+\goldmore{309}
 \end{tutgolden}
 
 \clearpage
@@ -18891,7 +19850,7 @@ Adiabatic nitrobenzene hydrogenation beds: H2:NB 120 and 200 with the pellet fac
 \tutreadme{Feed 10 kmol/h nitrobenzene, 300 C, 300 kPa, H2:NB 120 and 200 (the third unit is the 120 bed at eta = 1). Bed 1.5 m diameter, 5 mm particles, voidage 0.4, bulk density 780 kg/m3 (declared); volumes sized for X >= 99.99 \%.}
 \tutreadme{WHSV of bed120: 1231 kg NB/h / 1404 kg = 0.88 kg/kg/h. The pellet costs a factor 6.0 in catalyst at 120 (1404 against 234 kg; the factor is 1/eta\_effective, eta 0.18 at the inlet). eta at the bed inlet: rate\_in 0.05415 (pellet) / 0.29468 (eta = 1) kmol/kg/h = 0.1837 = the bench's closed form 0.18374 at the same state (one number, one home). Both outlets stay below Ullmann's 460 C ceiling (427 C at 120, 378 C at 200).}
 \tutreadme{DeltaH\_r(298 K, ideal gas) = 2(-241.826) + 87.1 - 67.5 = -464.05 kJ/mol (dHf\_298 of water, aniline, nitrobenzene records). Per 10 kmol/h: 4.64e6 kJ/h = 1289 kW. The unit's Q = 0 (second-route gap 2.5e-7 kW), so dT = 1289 kW / (sum F cp) = 127.1 K for 1210 kmol/h: the implied mean cp is 30.2 J/mol/K, in line with hydrogen-rich gas (H2 29-30).}
-\tutreadme{$\ast$ [pellet] ... NO pellet is resolved ... eta = 1: the engine applies no effectiveness factor of its own (PFR.cpp:1069-1073); the correction is the formula's, in definitions. Left standing deliberately. $\ast$ T 698.0 K is above the law's 548-698 K window (outlet 700.27 K, 2 K above): extrapolated and ANNOUNCED. 300 kPa is also outside the fitted pressures. $\ast$ eta is a LOWER estimate (uniform Pd); with Knudsen diffusion in a 100 nm pore the bench gives 0.113 instead of 0.184, which would make the bed larger by about 60 \%. The pellet is isothermal (Prater check in the bench case's README) and hydrogen's gradient is neglected.}
+\tutreadme{$\ast$ [pellet] ... NO pellet is resolved ... eta = 1: the engine applies no effectiveness factor of its own (PFR.cpp:1078-1083); the correction is the formula's, in definitions. Left standing deliberately. $\ast$ T 698.0 K is above the law's 548-698 K window (outlet 700.27 K, 2 K above): extrapolated and ANNOUNCED. 300 kPa is also outside the fitted pressures. $\ast$ eta is a LOWER estimate (uniform Pd); with Knudsen diffusion in a 100 nm pore the bench gives 0.113 instead of 0.184, which would make the bed larger by about 60 \%. The pellet is isothermal (Prater check in the bench case's README) and hydrogen's gradient is neglected.}
 \tutreadme{Closures (every run): mass 100.000 \%, worst element 0.0000 \%, energy verified by a second route in all three units.}
 \begin{tutgolden}
 \goldrow{stream}{feed120}{F}{0.336111111111}
@@ -20497,7 +21456,7 @@ Hand check (ideal gas, Cp \textasciitilde{} 29.2 J/(mol$\ast$K), gamma \textasci
 \goldrow{kpi}{compressor01}{W\_shaft\_kW}{10}
 \goldrow{kpi}{compressor01}{dS\_gen}{4.22615345389}
 \goldrow{kpi}{compressor01}{dT}{335.224206884}
-\goldmore{13}
+\goldmore{20}
 \end{tutgolden}
 
 \clearpage
@@ -20533,7 +21492,7 @@ Converges to W\_shaft \textasciitilde{} 9.36 kW (slightly below compressor01's 1
 \goldrow{kpi}{compressor}{W\_shaft\_kW}{9.35640696301}
 \goldrow{kpi}{compressor}{dS\_gen}{4.08116534481}
 \goldrow{kpi}{compressor}{dT}{314.26049696}
-\goldmore{13}
+\goldmore{20}
 \end{tutgolden}
 
 \clearpage
@@ -20571,7 +21530,7 @@ The flowsheet unit is ONE adiabatic compressor: air at 1 bar and 25 degC, eta\_i
 \goldrow{kpi}{compressor1}{W\_isen\_kW}{1128.23893054}
 \goldrow{kpi}{compressor1}{W\_shaft}{1504318.57405}
 \goldrow{kpi}{compressor1}{W\_shaft\_kW}{1504.31857405}
-\goldmore{82}
+\goldmore{89}
 \end{tutgolden}
 
 \clearpage
@@ -20622,7 +21581,7 @@ The wire makes the energy flow visible at the case level --- a single edge in th
 \goldrow{kpi}{compressor}{W\_isen\_kW}{3.75}
 \goldrow{kpi}{compressor}{W\_shaft}{5000}
 \goldrow{kpi}{compressor}{W\_shaft\_kW}{5}
-\goldmore{29}
+\goldmore{36}
 \end{tutgolden}
 
 \clearpage
@@ -20833,7 +21792,7 @@ The stage-by-stage numbers, the sum of the stage works and the overall efficienc
 \goldrow{stream}{s4}{T}{727.233370833}
 \goldrow{stream}{wholeOut}{F}{3.46619732769}
 \goldrow{stream}{wholeOut}{T}{646.845166309}
-\goldmore{102}
+\goldmore{137}
 \end{tutgolden}
 
 \clearpage
@@ -20888,7 +21847,7 @@ The stage-by-stage numbers, the sum of the stage works and the overall efficienc
 \goldrow{stream}{s1}{T}{374.453087902}
 \goldrow{stream}{s2}{F}{3.46619732769}
 \goldrow{stream}{s2}{T}{374.453087902}
-\goldmore{150}
+\goldmore{185}
 \end{tutgolden}
 
 \clearpage
@@ -20938,6 +21897,59 @@ The stage-by-stage numbers, the sum of the stage works and the overall efficienc
 \goldrow{stream}{wholeOut}{F}{3.46619732769}
 \goldrow{stream}{wholeOut}{T}{586.36553664}
 \goldmore{81}
+\end{tutgolden}
+
+\clearpage
+\tutentry{stages04\_steam\_turbine\_chain}{tutorials/steady/rotating/stages04\_steam\_turbine\_chain}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage1) at (0.0,-0.0) {\textbf{stage1}\\[-1pt]{\tiny turbine}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage2) at (2.9,-0.0) {\textbf{stage2}\\[-1pt]{\tiny turbine}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage3) at (5.8,-0.0) {\textbf{stage3}\\[-1pt]{\tiny turbine}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage4) at (8.7,-0.0) {\textbf{stage4}\\[-1pt]{\tiny turbine}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (whole) at (0.0,-1.7) {\textbf{whole}\\[-1pt]{\tiny turbine}};
+  \draw[->] ($(stage1.west)+(-1.05,0.00)$) -- ($(stage1.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {steam};
+  \draw[->] (stage1) -- (stage2) node[midway, above, font=\tiny] {s1};
+  \draw[->] (stage2) -- (stage3) node[midway, above, font=\tiny] {s2};
+  \draw[->] (stage3) -- (stage4) node[midway, above, font=\tiny] {s3};
+  \draw[->] ($(whole.west)+(-1.05,0.00)$) -- ($(whole.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {steamTwin};
+  \draw[->] ($(stage4.east)+(0,0.00)$) -- ($(stage4.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {exhaust};
+  \draw[->] ($(whole.east)+(0,0.00)$) -- ($(whole.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {wholeOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Steam turbine as four stages, 80 bar 773.15 K to 0.1 bar, eta 0.85 per stage, stages 3 and 4 on wet steam, with a whole-machine reference unit}
+\begin{tutnarrative}
+One condensing steam turbine drawn as four stages: four `turbine` units in series on 1 mol/s of water (IAPWS-IF97), 80 bar and 773.15 K in, 0.1 bar out, an equal pressure ratio in every stage, isentropic efficiency 0.85 in every stage. Each stage is fixed by its outlet pressure P\_out; its work and its outlet state are RESULTS.
+
+The steam crosses its saturation line inside the second stage, so stages 3 and 4 are fed with WET steam. They declare how wet it may be with `minInletQuality`; stages 1 and 2 are fed with a vapor and declare nothing.
+
+`whole` is the REFERENCE machine: one turbine over the same overall pressure ratio at eta 1, fed by `steamTwin` (the same state as `steam`). Its isentropic work is the denominator of the overall efficiency, so that efficiency is a quotient of two rows of THIS run.
+
+The expansion is an equilibrium one: no supersaturation and no moisture loss are modeled. The stage-by-stage numbers and the hand check are in the README, marked to the golden rows.
+
+\end{tutnarrative}
+\tutreadme{Steam (3.6 kmol/h of water, which is 1 mol/s; IAPWS-IF97) expands from 80 bar and 773.15 K to 0.1 bar through four turbine units of equal expansion ratio (800\textasciicircum{}(1/4) = 5.318) and isentropic efficiency 0.85 each. Each stage is fixed by its outlet pressure; work and outlet state are results. whole is the reference machine: one turbine over the same 80 to 0.1 bar at eta 1, on the twin stream steamTwin. The figures of the run are rows of expected.}
+\tutreadme{The steam becomes wet inside the second stage, so stages 3 and 4 are fed with WET steam. A turbine refuses that unless the case says how wet its steam may be; these two declare minInletQuality 0.90.}
+\tutreadme{$\ast$ Total work of the four stages: 20.108 kW. $\ast$ Overall isentropic efficiency (hand check, quotient of two rows): 20.108 / 22.865 = 0.8794, ABOVE the stage's 0.85. What one stage loses to friction stays in the steam as heat, and the next stage turns part of it into work. $\ast$ Sum of the stage isentropic works (each stage's work over 0.85, hand check) 23.657 kW over the whole machine's 22.865 kW = 1.0346 (the reheat factor). $\ast$ The same expansion in ONE unit at eta 0.85 (rankine05\_condensing\_cycle) gives 19.435 kW. An efficiency of 0.85 per stage makes a better machine than 0.85 for the whole, so a quoted efficiency must say which of the two it is. $\ast$ More work leaves wetter steam: 12.6 \% liquid in the exhaust, above the 12 \% default of maxExhaustMoisture, so stage 4 prints the erosion advisory. Real plants reheat the steam or drain the liquid between stages.}
+\tutreadme{On the saturation line the pressure and the quality x name the state, and h = h\_f + x (h\_g - h\_f), s the same. The saturated values are the engine's own IF97 values, read from a choupoProps flashSpec at fixed pressure and vapor fraction (J/mol and J/(mol K)); so this checks the arithmetic of the stages, not the steam tables.}
+\tutreadme{1. h\_in = 9960.78 + 0.994714 x 39079.34 = 48833.55 J/mol; s\_in = 29.73844 + 0.994714 x 96.56872 = 125.79670 J/(mol K). 2. x\_s = (125.79670 - 19.98329) / 116.42627 = 0.908845; h\_s = 6250.54 + 0.908845 x 41449.29 = 43921.51 J/mol. 3. Work 0.85 x 4912.03 = 4175.23 J/mol = 4.17523 kW at 1 mol/s. 4. h\_out = 44658.32 J/mol, x\_out = (44658.32 - 6250.54) / 41449.29 = 0.926621.}
+\tutreadme{Stage 4, inlet quality 0.926621: s\_in = 127.86630, x\_s = 0.859844, h\_s = 40508.95, work 0.85 x 4149.37 = 3526.96 J/mol = 3.52697 kW, x\_out = 0.874287.}
+\begin{tutgolden}
+\goldrow{stream}{exhaust}{F}{0.001}
+\goldrow{stream}{exhaust}{vf}{0.874287505622}
+\goldrow{stream}{exhaust}{T}{318.957548207}
+\goldrow{stream}{s1}{F}{0.001}
+\goldrow{stream}{s1}{T}{557.302446348}
+\goldrow{stream}{s2}{F}{0.001}
+\goldrow{stream}{s2}{vf}{0.994714395223}
+\goldrow{stream}{s2}{T}{404.6781426}
+\goldrow{stream}{s3}{F}{0.001}
+\goldrow{stream}{s3}{vf}{0.926621230615}
+\goldrow{stream}{s3}{T}{356.011618397}
+\goldrow{stream}{steam}{F}{0.001}
+\goldrow{stream}{steam}{T}{773.15}
+\goldrow{stream}{steamTwin}{F}{0.001}
+\goldmore{85}
 \end{tutgolden}
 
 \clearpage
@@ -21209,8 +22221,117 @@ Pedagogical caveat: the stream that crosses from the turbine (SRK) into the flas
 \goldmore{37}
 \end{tutgolden}
 
+\clearpage
+\tutentry{turbine08\_wet\_inlet\_stage}{tutorials/steady/rotating/turbine08\_wet\_inlet\_stage}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage) at (0.0,-0.0) {\textbf{stage}\\[-1pt]{\tiny turbine}};
+  \draw[->] ($(stage.west)+(-1.05,0.00)$) -- ($(stage.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {wetSteam};
+  \draw[->] ($(stage.east)+(0,0.00)$) -- ($(stage.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {exhaust};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Steam turbine stage fed with wet steam: 5 bar at quality 0.95 to 1 bar, eta 0.85, admitted by minInletQuality}
+\begin{tutnarrative}
+One late stage of a steam turbine: its feed is already wet. A turbine accepts a vapor and nothing else unless the case says how wet its steam may be: `minInletQuality` is the smallest vapor fraction this stage admits. Without the key the same stage is refused by name.
+
+The admitted inlet is priced on its equilibrium state (the lever rule between saturated liquid and saturated vapor), the isentropic outlet is the state at P\_out with the inlet's entropy, and eta multiplies the drop. The stage is fixed by its outlet pressure; the work and the exhaust quality are RESULTS. No supersaturation and no moisture loss are modeled.
+
+The numbers and the hand check are in the README, marked to the golden rows.
+
+\end{tutnarrative}
+\tutreadme{The last stages of a condensing steam turbine are fed with steam that is already wet: a mixture of saturated vapor and a little saturated liquid. This case is one such stage. Water (3.6 kmol/h, which is 1 mol/s; IAPWS-IF97) enters at 5 bar with a vapor fraction (quality) of 0.95 and leaves at 1 bar; the isentropic efficiency is 0.85.}
+\tutreadme{A turbine accepts a vapor and nothing else unless the case says how wet its steam may be:}
+\tutreadme{minInletQuality is the smallest vapor fraction this stage admits. It is a statement about the machine, so the engine offers no value of its own: without the key a wet inlet is refused by name.}
+\tutreadme{$\ast$ The steam leaves wetter than it came: as it gives up work, part of the vapor condenses. $\ast$ The isentropic outlet and the real outlet have the SAME temperature (372.756 K). On the saturation line of a pure fluid, temperature follows pressure; what the lost work changes is the quality, not the temperature. $\ast$ The exhaust carries 11.2 \% liquid, below the 12 \% default of maxExhaustMoisture, so no erosion advisory is printed.}
+\tutreadme{On the saturation line the pressure and the quality x name the state, and every property is a weighted mean (the lever rule), h = h\_f + x (h\_g - h\_f). The four saturated values at each pressure are the engine's own IF97 values, read from a choupoProps flashSpec at fixed pressure and vapor fraction (J/mol and J/(mol K)); so this checks the arithmetic of the stage, not the steam tables.}
+\tutreadme{1. Inlet: h\_in = 11532.94 + 0.95 x 37974.22 = 47608.45 J/mol; s\_in = 33.51870 + 0.95 x 89.35407 = 118.40506 J/(mol K). 2. Isentropic outlet, the state at 1 bar with the inlet's entropy: x\_s = (118.40506 - 23.46562) / 109.10328 = 0.870180; h\_s = 7520.12 + 0.870180 x 40669.10 = 42909.54 J/mol. 3. Work: 0.85 x (47608.45 - 42909.54) = 0.85 x 4698.91 = 3994.08 J/mol, which at 1 mol/s is 3.99408 kW. 4. Real outlet: h\_out = 47608.45 - 3994.08 = 43614.37 J/mol; x\_out = (43614.37 - 7520.12) / 40669.10 = 0.887511. 5. Entropy made: s\_out = 23.46562 + 0.887511 x 109.10328 = 120.29593, so 120.29593 - 118.40506 = 1.89087 J/(mol K). Because both outlets sit at one temperature it is also the lost work over that temperature: 0.15 x 4698.91 / 372.7559 = 1.89088.}
+\begin{tutgolden}
+\goldrow{stream}{exhaust}{F}{0.001}
+\goldrow{stream}{exhaust}{vf}{0.887510520126}
+\goldrow{stream}{exhaust}{T}{372.755918611}
+\goldrow{stream}{wetSteam}{F}{0.001}
+\goldrow{stream}{wetSteam}{T}{424.986243877}
+\goldrow{kpi}{stage}{F}{0.001}
+\goldrow{kpi}{stage}{P\_in}{500000}
+\goldrow{kpi}{stage}{P\_out}{100000}
+\goldrow{kpi}{stage}{T\_in}{424.986243877}
+\goldrow{kpi}{stage}{T\_out}{372.755918611}
+\goldrow{kpi}{stage}{T\_out\_isen}{372.755918611}
+\goldrow{kpi}{stage}{W\_gen\_kW}{3.99407575427}
+\goldrow{kpi}{stage}{W\_generated}{3994.07575427}
+\goldrow{kpi}{stage}{W\_shaft}{-3994.07575427}
+\goldmore{12}
+\end{tutgolden}
+
 \subsection{separation}
 \grouptheory{separation}
+\clearpage
+\tutentry{declaredSep01\_used\_water}{tutorials/steady/separation/declaredSep01\_used\_water}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (regen) at (0.0,-0.0) {\textbf{regen}\\[-1pt]{\tiny declaredSeparator}};
+  \draw[->] ($(regen.west)+(-1.05,0.00)$) -- ($(regen.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {used};
+  \draw[->] ($(regen.east)+(0,-0.17)$) -- ($(regen.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {treated};
+  \draw[->] ($(regen.east)+(0,0.17)$) -- ($(regen.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {removed};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{One used water split in two by declared removal fractions: a treated water and the removed part, balances only}
+\begin{tutnarrative}
+The unit declaredSeparator: one inlet, two outlets, and for each component the fraction that leaves with the second outlet, WRITTEN BY THE CASE. It is the box on a drawing whose content is not designed yet: somebody has decided that a used water must lose 90 \% of its phenol before it is used again, and nobody has yet chosen between a stripper, an adsorber and a biological basin. The balances of the plant can be closed today; the equipment comes later.
+
+
+\textbf{What the case declares}
+
+20 kmol/h of water with 0.002 kmol/h of phenol (100 parts per million, mole basis), and removal \{ phenol 0.90; water 0.01; \}: 1 \% of the water leaves with the phenol. Loads and fractions are the case's own (a teaching exhibit).
+
+
+\textbf{By hand}
+
+
+{\footnotesize\noindent\begin{tabular}{@{}llll@{}}
+ & in & removed & treated \\
+\hline
+phenol, kmol/h & 0.002 & 0.90 x 0.002 = 0.0018 & 0.0002 \\
+water, kmol/h & 20 & 0.01 x 20 = 0.2 & 19.8 \\
+phenol, mole ppm & 100 & 0.0018 / 0.2018 = 8920 & 0.0002 / 19.8002 = 10.1 \\
+\end{tabular}}
+
+The run gives 19.8002 kmol/h of treated water and 0.2018 kmol/h of removed stream. The treated water is ten times cleaner; the removed stream is small, about ninety times dirtier than the used water, and still has to be dealt with.
+
+
+\textbf{What the run says that the hand sum does not}
+
+\begin{itemize}
+\item The fractions are declared, not predicted. The unit prints it. No equipment, no size and no energy use follows from this run.
+\item The heat is zero. Both outlets keep the inlet's temperature and the liquid is ideal, so the enthalpies add up. Where the removed part is a vapour at that temperature the unit publishes its latent heat as Q.
+\item The second-law table marks the unit (SECOND LAW ALARM), and it is right: separating a mixture needs work and this case declares none. The entropy the unit is short of, times the temperature of the surroundings, is the least power a real separation with this split would draw (reports/balances/exergyBalance\_byUnit.csv, column Ex\_destroyed\_kW, sign changed). Real equipment draws far more.
+\end{itemize}
+
+\textbf{What to do}
+
+1. Raise the removal of phenol to 0.99 and to 0.999. The balance gets better each time and the run never objects. Say why that is a warning. 2. Set the water that leaves with the phenol to 0 and look at the removed stream. Which equipment gives pure phenol? 3. Read the least power in the exergy table, divide it by the flow of water and compare it with the pumping work of the same water.
+
+The network that uses this unit is tutorials/steady/optimisation/optim21\_water\_network\_regeneration.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{removed}{F}{5.60555555556e-05}
+\goldrow{stream}{removed}{T}{300}
+\goldrow{stream}{treated}{F}{0.00550005555556}
+\goldrow{stream}{treated}{T}{300}
+\goldrow{stream}{used}{F}{0.00555611111111}
+\goldrow{stream}{used}{T}{300}
+\goldrow{kpi}{regen}{Q}{0}
+\goldrow{kpi}{regen}{Q\_kW}{0}
+\goldrow{kpi}{regen}{removal\_phenol}{0.9}
+\goldrow{kpi}{regen}{removal\_water}{0.01}
+\goldrow{kpi}{regen}{removedMassFlow}{0.00104788895333}
+\goldrow{kpi}{regen}{removedMassFraction}{0.0104646975872}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-1587.24518482}
+\goldrow{boundary}{global}{Q\_boundary\_kW}{0}
+\goldmore{2}
+\end{tutgolden}
+
 \clearpage
 \tutentry{psa01\_h2\_psa}{tutorials/steady/separation/psa01\_h2\_psa}
 \begin{tutscheme}
@@ -22438,7 +23559,7 @@ The same liquid as the pipe's feed (20 mol \% ethanol, 300 K, 3 bar), priced twi
 \goldrow{kpi}{line}{dP\_friction}{3950.30092088}
 \goldrow{kpi}{line}{deltaP}{3950.30092088}
 \goldrow{kpi}{line}{density}{901.983273911}
-\goldrow{kpi}{line}{frictionFactor}{0.020412696263}
+\goldrow{kpi}{line}{frictionFactorDarcy}{0.020412696263}
 \goldrow{kpi}{line}{head\_loss\_m}{0.446592083431}
 \goldmore{14}
 \end{tutgolden}
@@ -22811,5 +23932,55 @@ Why ever write the C++ one, if the formula is shorter? Because some laws are not
 \goldrow{kpi}{condChiller}{T\_cold\_out}{273.765850607}
 \goldrow{kpi}{condChiller}{T\_hot\_in}{330}
 \goldmore{10}
+\end{tutgolden}
+
+\clearpage
+\tutentry{utility04\_heat\_of\_oil\_and\_furnace}{tutorials/steady/utilities/utility04\_heat\_of\_oil\_and\_furnace}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (burner) at (0.0,-0.0) {\textbf{burner}\\[-1pt]{\tiny gibbsReactor}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (furnace) at (2.9,-0.0) {\textbf{furnace}\\[-1pt]{\tiny heater}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (oilUser) at (0.0,-1.7) {\textbf{oilUser}\\[-1pt]{\tiny heater}};
+  \draw[->] ($(burner.west)+(-1.05,0.00)$) -- ($(burner.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {fuelAndAir};
+  \draw[->] (burner) -- (furnace) node[midway, above, font=\tiny] {fireGas};
+  \draw[->] ($(oilUser.west)+(-1.05,0.00)$) -- ($(oilUser.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {hotOil};
+  \draw[->] ($(furnace.east)+(0,0.00)$) -- ($(furnace.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {stackGas};
+  \draw[->] ($(oilUser.east)+(0,0.00)$) -- ($(oilUser.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {oilReturn};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The two hottest heat supplies of a site as runs: methane burnt with twice its air (1491 K) gives 200 kW, 90 \% of its heating value, and leaves at 434 K; a hot-oil loop of biphenyl gives 85.5 kW between 350 and 270 C. The entropy ledger of the run says how much of each heat is work-equivalent.}
+\begin{tutnarrative}
+how good is the heat of a furnace, and of a hot-oil loop?
+
+Steam gives its heat at one temperature. A furnace gas and a hot oil give theirs while they cool, so one temperature does not describe them. The run gives the duty Q and the entropy the stream loses, dS. Their quotient, Tm = Q / dS, is the one temperature at which the same heat would carry the same entropy, and 1 - T0/Tm is the work-equivalent of each kilowatt.
+
+furnace the gas of a burner gives a DECLARED 200 kW, 90 \% of the heating value of the methane (1 kmol/h at 802 kJ/mol); the stack temperature is a result. oilUser a loop of liquid biphenyl supplied at 350 C, as the catalogue's record of the hot-oil utility, gives 85.5 kW; the return temperature is a result.
+
+WHY TWICE THE AIR. The heat capacities of the gases are fitted to 1500 K. With the 15 \% of excess air of a real furnace the flame of this model lies far above that window and is not to be trusted; with twice the air it is 1491 K, inside. A real furnace is hotter near the flame, so its heat is a little better than here.
+
+WHY BIPHENYL. The record of the commercial oil carries no heat of formation, on purpose, and the second law of a unit is then not judged. Biphenyl is one of the two constituents of that oil and has the full record. At 10 bar it stays liquid at 350 C.
+
+\end{tutnarrative}
+\tutreadme{Condensing steam gives its heat at one temperature. A furnace gas and a hot oil give theirs while they cool, so no single temperature of the stream describes them. This run gives, for each, the duty and the entropy that the stream loses. Read by the chapter utilities-heat-quality (Example 5).}
+\tutreadme{The report reports/balances/entropyBalance\_byUnit.csv holds the entropy of each stream before and after: 1409.70 and 1180.16 W/K for the gas, 1376.90 and 1230.15 W/K for the oil.}
+\tutreadme{$\ast$ One temperature for each supply. Tm = duty / entropy lost. Gas: 200 000 / 229.55 = 871 K. Oil: 85 500 / 146.76 = 583 K. $\ast$ Check on the oil. With a constant heat capacity Tm is the logarithmic mean of the two ends: (623.15 - 542.61) / ln(623.15/542.61) = 582 K. $\ast$ Work-equivalent of one kilowatt, with the surroundings at 298.15 K: 1 - T0/Tm. Gas: 0.658. Oil: 0.488. $\ast$ Duty of the furnace. 1 kmol/h of methane gives 802 kJ/mol / 3.6 = 223 kW when it burns to vapor; the declared 200 kW are 90 \% of it.}
+\tutreadme{$\ast$ Twice the air of the reaction. The heat capacities of the gases are fitted up to 1500 K, and this flame is just inside. A real furnace burns with little excess air, its flame is hotter, and its heat is a little better than here. $\ast$ Biphenyl stands for the oil. The catalogue's record of the commercial fluid carries no heat of formation, so the second law of a unit with it is not judged. Biphenyl is one of its two constituents. Its record is reviewStatus interim: UNVERIFIED. Because Tm depends almost only on the two temperatures, the liquid matters little. $\ast$ A declared duty. The furnace has no surface and the stack temperature is a result. The heat that leaves with the stack gas is not a duty here. $\ast$ Ideal gases; the burner is at chemical equilibrium, without loss to the walls.}
+\tutreadme{Mass and elements close, the energy closes on the declared duties, and the second law holds in the three units.}
+\begin{tutgolden}
+\goldrow{stream}{fireGas}{F}{0.0055687810891}
+\goldrow{stream}{fireGas}{T}{1491.17794349}
+\goldrow{stream}{fuelAndAir}{F}{0.00556877777778}
+\goldrow{stream}{fuelAndAir}{T}{298.15}
+\goldrow{stream}{hotOil}{F}{0.00277777777778}
+\goldrow{stream}{hotOil}{T}{623.15}
+\goldrow{stream}{oilReturn}{F}{0.00277777777778}
+\goldrow{stream}{oilReturn}{T}{542.608477284}
+\goldrow{stream}{stackGas}{F}{0.0055687810891}
+\goldrow{stream}{stackGas}{T}{434.09571906}
+\goldrow{kpi}{burner}{F\_in\_kmol\_h}{20.0476}
+\goldrow{kpi}{burner}{F\_out\_kmol\_h}{20.0476119208}
+\goldrow{kpi}{burner}{N\_in\_mol\_s}{5.56877777778}
+\goldrow{kpi}{burner}{N\_out\_mol\_s}{5.5687810891}
+\goldmore{47}
 \end{tutgolden}
 

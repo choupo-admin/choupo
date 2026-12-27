@@ -9,5 +9,12 @@ verbosity     3;
 
 startTime       0;
 endTime         10363;     // s
-deltaT          1;         // s   (adaptive; the unit is in ODE form)
+deltaT          1;         // s   (the adaptive sweep's STARTING step)
 writeInterval   60;        // s
+
+timeStepping    adaptive;  // Rosenbrock23, error-controlled
+timeSteppingControl
+{
+    rtol        1.0e-9;    // integration error below 2e-6 on every number printed
+    atol        1.0e-14;   // kmol, small beside the 1.5e-5 kmol of salt in the vessel
+}

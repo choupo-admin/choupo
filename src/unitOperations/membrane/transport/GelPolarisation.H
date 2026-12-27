@@ -102,10 +102,11 @@ public:
 
     TransportSolution localFluxes(const TransportContext& ctx) const override;
 
+    const GelLimit* gelLimit() const override { return read_ ? &gel_ : nullptr; }
+
 private:
     bool                          read_ = false;
-    std::string                   gelSolute_;
-    scalar                        cGelMass_ = 0.0;    // kg/m3
+    GelLimit                      gel_;
     std::map<std::string, scalar> sieving_;
 };
 

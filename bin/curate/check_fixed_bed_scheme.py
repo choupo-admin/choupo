@@ -65,9 +65,12 @@ each tolerance is that measurement with a margin, and says so):
              has no first-order numerical dispersion and publishes 0.
   REFUSAL    an unknown `convectionScheme` word is refused naming the two.
   PROFILES   C375 (b): with `solutionControl { write false; }` the bed
-             writes no <t>/ directory at all; by default it writes
-             0/<unit>.profile (its later <t>/ profiles are erased by the
-             driver's own instant write -- a separate defect, see the arm).
+             writes no <t>/ directory at all.  C706: by default it writes
+             0/<unit>.profile and every published <t>/ holds the profile of
+             each bed, whose last c and mean q are the numbers of that
+             instant's trajectory row (bed_profiles.py; the defect: the unit
+             wrote the file and the snapshot writer replaced the directory,
+             so a run announced a file it did not leave).
 
 Exit 1 listing failures."""
 import json
@@ -75,6 +78,7 @@ import math
 import os
 import re
 import shutil
+import bed_profiles  # noqa: E402
 import case_records  # noqa: E402
 import subprocess
 import sys
@@ -362,14 +366,14 @@ def main() -> int:
         on = variant(tmp, B29, "profiles_on", [(r"nCells\s+100\s*;",
                                                   "nCells 25;")])
         rc, out, _ = run(on)
-        #  Only 0/ is asserted: at t > 0 the driver's atomic instant write
-        #  (SolutionWriter::writeDynamicInstant, remove_all + rename)
-        #  replaces the <t>/ directory the bed had already written its
-        #  profile into -- a defect found by this arm and reported (C375),
-        #  not fixed in this slice.
         need(rc == 0 and (on / "0" / "bedUpwind.profile").exists()
              and (on / "0" / "bedVanLeer.profile").exists(),
              "PROFILES: the default no longer writes the 0/ profiles")
+        if rc == 0:
+            both = {"bedUpwind": 25, "bedVanLeer": 25}
+            found = bed_profiles.check(on, both, out) \
+                + bed_profiles.teeth(on, both, out)
+            failures.extend(f"PROFILES (batch29): {f}" for f in found)
 
     if failures:
         print("check_fixed_bed_scheme: FAIL")
@@ -381,7 +385,7 @@ def main() -> int:
           " v dz/2); batch13 mesh: " + mesh_note + "; bounded at Dax = 0;"
           " mass (and batch20's energy, padded blocks) closed at round-off;"
           " RK4 bound 6u/dz refuses and holds; announcement, refusal and the"
-          " solutionControl switch")
+          " solutionControl switch; a profile of each bed in every <t>/")
     return 0
 
 

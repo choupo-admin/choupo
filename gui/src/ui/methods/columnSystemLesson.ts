@@ -298,7 +298,7 @@ export const COLUMN_VARIANTS: readonly ColumnVariant[] = [
   { id: "vacuum", variant: "Vacuum and pressure columns",
     changes: "The balances are unchanged; the pressure sets the boiling temperatures, hence the coolant "
       + "of the condenser and the heating medium of the reboiler, and it changes the relative volatility.",
-    chapters: ["column-design"], where: "" },
+    chapters: ["column-design", "vacuum-system"], where: "" },
   { id: "multi", variant: "Several feeds, side draws, partial condenser, pump-around",
     changes: "One term for each stream or duty that crosses the boundary; the stage flows of Example 5 are "
       + "derived by the page for one feed and two products only.",

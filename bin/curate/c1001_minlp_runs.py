@@ -21,8 +21,8 @@ What the MINLP section of the chapter `optimizers` reads, in ONE file:
     superstructure needs N >= 3, its reflux on a declared candidate, each feed on stage 2..N and on a
     declared candidate): the number of ordinary columns of the posed problem, by enumeration.
   * RECORDED RUNS of scratch copies (the tracked tree is not touched):
-      - `optim06_integer_stages` without its outerDict and with `nStages 12.5;`: the exit code, the
-        stage count and feed stage of the result JSON, and how many output lines name the count;
+      - `optim06_integer_stages` without its outerDict and with `nStages 12.5;`: the exit code and
+        the sentence the engine refuses it with (until 2026-12-26 it ran 12 stages, in silence);
       - `optim14_column_relaxation_mt1` whole: the listing of the relaxation's variables, the end line of
         each relaxed step, the relaxed answer with its shares, every row of the neighbourhood of ordinary columns, the best
         row, the gap and the replay.  LONG: `--check` stops the run when the neighbourhood starts
@@ -170,14 +170,10 @@ def run_half_tray():
     f.write_text(s)
     p = subprocess.run([str(BIN)], cwd=dst, env=ENV, capture_output=True, text=True)
     out = p.stdout + p.stderr
-    row = re.search(r'"column01": \{[^}]*\}', out, flags=re.S)
-    block = row.group(0) if row else out
-    g = lambda k: one(r'"' + k + r'": ([0-9.eE+-]+)', block, "half tray " + k).group(1)
-    naming = [ln for ln in out.splitlines() if "12.5" in ln]
+    said = one(r"ERROR: ([^\n]*)", out, "half tray refusal").group(1)
     shutil.rmtree(tmp, ignore_errors=True)
     return {"case": case.name, "edit": "system/outerDict removed; flowsheetDict `nStages 12.5;`",
-            "written": 12.5, "exitCode": p.returncode, "nStages": float(g("nStages")), "feedStage": float(g("feedStage")),
-            "linesNamingTheCount": len(naming)}
+            "written": 12.5, "exitCode": p.returncode, "refusal": said}
 
 
 def scratch(case, edits=()):

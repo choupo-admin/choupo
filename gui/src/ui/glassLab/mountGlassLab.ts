@@ -62,7 +62,8 @@ export interface MountOptions<S extends NumRecord> {
   reducedMotion?: boolean;
   /** render ONE frame at this clock and stop (headless pictures) */
   frozenTime?: number;
-  onPick?(id: string): void;
+  /** the id of the clicked object, and where it was hit (scene coordinates, m) */
+  onPick?(id: string, at: { x: number; y: number; z: number }): void;
   grips?: GripSet;
   onTier?(tier: TierName): void;
   /** the lowest tier is still slower than 50 ms: offer the drawing */
@@ -323,7 +324,7 @@ export function mountGlassLab<S extends NumRecord>(o: MountOptions<S>): GlassLab
     raycaster.setFromCamera(ndc, camera);
     const hit = raycaster.intersectObjects([...pickables.keys()], true)[0];
     if (!hit) return;
-    for (let n: T.Object3D | null = hit.object; n; n = n.parent) { const id = pickables.get(n); if (id) { o.onPick(id); return; } }
+    for (let n: T.Object3D | null = hit.object; n; n = n.parent) { const id = pickables.get(n); if (id) { o.onPick(id, { x: hit.point.x, y: hit.point.y, z: hit.point.z }); return; } }
   };
   renderer.domElement.addEventListener("click", onClick);
 

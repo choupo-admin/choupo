@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  The three operations of optim20_water_network_reuse (same loads, same
+  limits), with one more piece: REGENERATION, a step that takes most of the
+  phenol out of a used water so that it can be used again.
+
+      operation A   WA + LA           -> oA
+      split of oA   aB (to B as it is), aC (to C as it is), aR (to regeneration)
+      regeneration  aR                -> tR (cleaned water) + removed (phenol)
+      operation B   WB + aB + tR = iB,  iB + LB -> oB
+      split of oB   bC (reused in C), dB (discharged)
+      operation C   WC + aC + bC = iC,  iC + LC -> oC (discharged)
+
+  WA, WB, WC are fresh water.  LA, LB, LC are the phenol each operation puts
+  into its water, a stream with a name.  A splitter has two outlets, so the
+  three-way split of oA is two splitters in a row (spA, then spX).
+
+  THE REGENERATION IS A DECLARED SPLIT (`declaredSeparator`): 90 % of the
+  phenol leaves by a stream of its own, all the water goes on.  No equipment
+  stands behind the number.  The two fractions of each splitter are one
+  unknown: the second is written as the complement of the first in
+  system/outerDict.
+\*---------------------------------------------------------------------------*/
+
+variables
+{
+    sAB   0.1;     // share of the outlet of A that goes to B as it is
+    sAX   0.9;     // the rest, to the second splitter
+    sXC   0.1;     // share of that rest that goes to C as it is
+    sXR   0.9;     // share of that rest that goes to regeneration
+    sBC   0.3;     // share of the outlet of B reused in C
+    sBD   0.7;     // share of the outlet of B discharged
+}
+
+units
+(
+    { name opA;   type mixer;    inputs ( WA LA );      outputs ( oA ); }
+    { name spA;   type splitter; in oA; outputs ( aB aX );
+      operation { fractions ( $sAB $sAX ); } }
+    { name spX;   type splitter; in aX; outputs ( aC aR );
+      operation { fractions ( $sXC $sXR ); } }
+    { name regen; type declaredSeparator; in aR; outputs ( tR removed );
+      operation { removal { phenol 0.90; } } }
+    { name inB;   type mixer;    inputs ( WB aB tR );   outputs ( iB ); }
+    { name opB;   type mixer;    inputs ( iB LB );      outputs ( oB ); }
+    { name spB;   type splitter; in oB; outputs ( bC dB );
+      operation { fractions ( $sBC $sBD ); } }
+    { name inC;   type mixer;    inputs ( WC aC bC );   outputs ( iC ); }
+    { name opC;   type mixer;    inputs ( iC LC );      outputs ( oC ); }
+);

@@ -172,6 +172,18 @@
     "utilityAllocated": {
      "reboiler": "steamLP",
      "condenser": "coolingWater"
+    },
+    "bills": {
+     "reboiler": {
+      "utility": "steamLP",
+      "duty_kW": 683.969927082,
+      "eurPerHour": 29.5475008499
+     },
+     "condenser": {
+      "utility": "coolingWater",
+      "duty_kW": -1311.577642,
+      "eurPerHour": 1.88867180448
+     }
     }
    },
    "T": {
@@ -382,6 +394,18 @@
     "utilityAllocated": {
      "reboiler": "steamLP",
      "condenser": "coolingWater"
+    },
+    "bills": {
+     "reboiler": {
+      "utility": "steamLP",
+      "duty_kW": 683.969927082,
+      "eurPerHour": 29.5475008499
+     },
+     "condenser": {
+      "utility": "coolingWater",
+      "duty_kW": -1311.577642,
+      "eurPerHour": 1.88867180448
+     }
     }
    }
   },
@@ -555,8 +579,20 @@
      }
     },
     "utilityAllocated": {
-     "reboiler": "steamLP",
+     "reboiler": "steamMP",
      "condenser": "coolingWater"
+    },
+    "bills": {
+     "reboiler": {
+      "utility": "steamMP",
+      "duty_kW": 683.969927082,
+      "eurPerHour": 36.9343760624
+     },
+     "condenser": {
+      "utility": "coolingWater",
+      "duty_kW": -1311.577642,
+      "eurPerHour": 1.88867180448
+     }
     }
    },
    "T": {
@@ -649,6 +685,18 @@
     "utilityAllocated": {
      "reboiler": "steamLP",
      "condenser": "coolingWater"
+    },
+    "bills": {
+     "reboiler": {
+      "utility": "steamLP",
+      "duty_kW": 683.969927082,
+      "eurPerHour": 29.5475008499
+     },
+     "condenser": {
+      "utility": "coolingWater",
+      "duty_kW": -1311.577642,
+      "eurPerHour": 1.88867180448
+     }
     }
    }
   },
@@ -824,6 +872,18 @@
     "utilityAllocated": {
      "reboiler": "steamLP",
      "condenser": "coolingWater"
+    },
+    "bills": {
+     "reboiler": {
+      "utility": "steamLP",
+      "duty_kW": 709.329058765,
+      "eurPerHour": 30.6430153386
+     },
+     "condenser": {
+      "utility": "coolingWater",
+      "duty_kW": -1297.02134126,
+      "eurPerHour": 1.86771073141
+     }
     }
    },
    "T": {
@@ -1035,6 +1095,18 @@
     "utilityAllocated": {
      "reboiler": "steamLP",
      "condenser": "coolingWater"
+    },
+    "bills": {
+     "reboiler": {
+      "utility": "steamLP",
+      "duty_kW": 709.329058765,
+      "eurPerHour": 30.6430153386
+     },
+     "condenser": {
+      "utility": "coolingWater",
+      "duty_kW": -1297.02134126,
+      "eurPerHour": 1.86771073141
+     }
     }
    }
   },
@@ -1208,8 +1280,20 @@
      }
     },
     "utilityAllocated": {
-     "reboiler": "steamMP",
+     "reboiler": "steamLP",
      "condenser": "coolingWater"
+    },
+    "bills": {
+     "reboiler": {
+      "utility": "steamLP",
+      "duty_kW": 732.102851307,
+      "eurPerHour": 31.6268431765
+     },
+     "condenser": {
+      "utility": "coolingWater",
+      "duty_kW": -1284.30221579,
+      "eurPerHour": 1.84939519073
+     }
     }
    },
    "T": {
@@ -1302,6 +1386,18 @@
     "utilityAllocated": {
      "reboiler": "steamMP",
      "condenser": "coolingWater"
+    },
+    "bills": {
+     "reboiler": {
+      "utility": "steamMP",
+      "duty_kW": 732.102851307,
+      "eurPerHour": 39.5335539706
+     },
+     "condenser": {
+      "utility": "coolingWater",
+      "duty_kW": -1284.30221579,
+      "eurPerHour": 1.84939519073
+     }
     }
    }
   },
@@ -1476,6 +1572,18 @@
     "utilityAllocated": {
      "reboiler": "steamLP",
      "condenser": "coolingWater"
+    },
+    "bills": {
+     "reboiler": {
+      "utility": "steamLP",
+      "duty_kW": 585.894445226,
+      "eurPerHour": 25.3106400338
+     },
+     "condenser": {
+      "utility": "coolingWater",
+      "duty_kW": -1374.98432087,
+      "eurPerHour": 1.97997742206
+     }
     }
    },
    "T": {
@@ -1686,6 +1794,18 @@
     "utilityAllocated": {
      "reboiler": "steamLP",
      "condenser": "coolingWater"
+    },
+    "bills": {
+     "reboiler": {
+      "utility": "steamLP",
+      "duty_kW": 585.894445226,
+      "eurPerHour": 25.3106400338
+     },
+     "condenser": {
+      "utility": "coolingWater",
+      "duty_kW": -1374.98432087,
+      "eurPerHour": 1.97997742206
+     }
     }
    }
   },
@@ -1899,6 +2019,18 @@
     "utilityAllocated": {
      "reboiler": "steamLP",
      "condenser": "coolingWater"
+    },
+    "bills": {
+     "reboiler": {
+      "utility": "steamLP",
+      "duty_kW": 683.969927082,
+      "eurPerHour": 29.5475008499
+     },
+     "condenser": {
+      "utility": "coolingWater",
+      "duty_kW": -1311.577642,
+      "eurPerHour": 1.88867180448
+     }
     }
    }
   },
@@ -1994,6 +2126,18 @@
     "utilityAllocated": {
      "reboiler": "steamLP",
      "condenser": "coolingWater"
+    },
+    "bills": {
+     "reboiler": {
+      "utility": "steamLP",
+      "duty_kW": 683.969927082,
+      "eurPerHour": 29.5475008499
+     },
+     "condenser": {
+      "utility": "coolingWater",
+      "duty_kW": -1311.577642,
+      "eurPerHour": 1.88867180448
+     }
     }
    }
   },
@@ -2088,6 +2232,18 @@
     "utilityAllocated": {
      "reboiler": "steamLP",
      "condenser": "coolingWater"
+    },
+    "bills": {
+     "reboiler": {
+      "utility": "steamLP",
+      "duty_kW": 683.969927082,
+      "eurPerHour": 29.5475008499
+     },
+     "condenser": {
+      "utility": "coolingWater",
+      "duty_kW": -1311.577642,
+      "eurPerHour": 1.88867180448
+     }
     }
    },
    "T": {
@@ -2179,6 +2335,18 @@
     "utilityAllocated": {
      "reboiler": "steamLP",
      "condenser": "coolingWater"
+    },
+    "bills": {
+     "reboiler": {
+      "utility": "steamLP",
+      "duty_kW": 683.969927082,
+      "eurPerHour": 29.5475008499
+     },
+     "condenser": {
+      "utility": "coolingWater",
+      "duty_kW": -1311.577642,
+      "eurPerHour": 1.88867180448
+     }
     }
    }
   },
@@ -2273,6 +2441,18 @@
     "utilityAllocated": {
      "reboiler": "steamLP",
      "condenser": "coolingWater"
+    },
+    "bills": {
+     "reboiler": {
+      "utility": "steamLP",
+      "duty_kW": 683.969927082,
+      "eurPerHour": 29.5475008499
+     },
+     "condenser": {
+      "utility": "coolingWater",
+      "duty_kW": -1311.577642,
+      "eurPerHour": 1.88867180448
+     }
     }
    }
   },
@@ -2367,6 +2547,18 @@
     "utilityAllocated": {
      "reboiler": "steamLP",
      "condenser": "coolingWater"
+    },
+    "bills": {
+     "reboiler": {
+      "utility": "steamLP",
+      "duty_kW": 683.969927082,
+      "eurPerHour": 29.5475008499
+     },
+     "condenser": {
+      "utility": "coolingWater",
+      "duty_kW": -1311.577642,
+      "eurPerHour": 1.88867180448
+     }
     }
    }
   },
@@ -2542,6 +2734,18 @@
     "utilityAllocated": {
      "reboiler": "steamLP",
      "condenser": "coolingWater"
+    },
+    "bills": {
+     "reboiler": {
+      "utility": "steamLP",
+      "duty_kW": 683.969927082,
+      "eurPerHour": 29.5475008499
+     },
+     "condenser": {
+      "utility": "coolingWater",
+      "duty_kW": -1311.577642,
+      "eurPerHour": 1.88867180448
+     }
     }
    }
   },
@@ -2716,6 +2920,18 @@
     "utilityAllocated": {
      "reboiler": "steamLP",
      "condenser": "coolingWater"
+    },
+    "bills": {
+     "reboiler": {
+      "utility": "steamLP",
+      "duty_kW": 694.891719405,
+      "eurPerHour": 30.0193222783
+     },
+     "condenser": {
+      "utility": "coolingWater",
+      "duty_kW": -885.306886992,
+      "eurPerHour": 1.27484191727
+     }
     }
    }
   },
@@ -2890,6 +3106,18 @@
     "utilityAllocated": {
      "reboiler": "steamLP",
      "condenser": "coolingWater"
+    },
+    "bills": {
+     "reboiler": {
+      "utility": "steamLP",
+      "duty_kW": 683.969927082,
+      "eurPerHour": 29.5475008499
+     },
+     "condenser": {
+      "utility": "coolingWater",
+      "duty_kW": -1311.577642,
+      "eurPerHour": 1.88867180448
+     }
     }
    }
   },
@@ -3065,6 +3293,18 @@
     "utilityAllocated": {
      "reboiler": "steamLP",
      "condenser": "coolingWater"
+    },
+    "bills": {
+     "reboiler": {
+      "utility": "steamLP",
+      "duty_kW": 683.969927082,
+      "eurPerHour": 29.5475008499
+     },
+     "condenser": {
+      "utility": "coolingWater",
+      "duty_kW": -1311.577642,
+      "eurPerHour": 1.88867180448
+     }
     }
    }
   },
@@ -3175,6 +3415,18 @@
     "utilityAllocated": {
      "reboiler": "steamLP",
      "condenser": "coolingWater"
+    },
+    "bills": {
+     "reboiler": {
+      "utility": "steamLP",
+      "duty_kW": 683.969927082,
+      "eurPerHour": 29.5475008499
+     },
+     "condenser": {
+      "utility": "coolingWater",
+      "duty_kW": -1311.577642,
+      "eurPerHour": 1.88867180448
+     }
     }
    }
   },
@@ -3349,9 +3601,163 @@
     },
     "utilityAllocated": {
      "reboiler": "steamLP",
-     "condenser": "coolingWater"
+     "condenser": "chilledWater"
+    },
+    "bills": {
+     "reboiler": {
+      "utility": "steamLP",
+      "duty_kW": 683.969927082,
+      "eurPerHour": 29.5475008499
+     },
+     "condenser": {
+      "utility": "chilledWater",
+      "duty_kW": -1311.577642,
+      "eurPerHour": 18.8867180448
+     }
     }
    }
+  }
+ },
+ "subcooler": {
+  "Z0": {
+   "Q_condenser_kW": -849.694908065,
+   "decanterT_K": 298.15,
+   "xEsterInWaterLayer": 0.0134490495601,
+   "items": {
+    "condenser-condense": {
+     "Q_kW": -718.004236538,
+     "A": 28.3061161185,
+     "LMTD": 40.7337527948,
+     "F": 0.998988874228,
+     "U": 628.720443468,
+     "nTubes": 194,
+     "h_shell": 1287.84909752,
+     "h_tube": 4753.07211172,
+     "mdot_utility": 17.1771348454,
+     "T_process_in": 344.550881774,
+     "T_process_out": 343.547528435,
+     "bareModule": 105980.853795
+    },
+    "condenser-subcool": {
+     "Q_kW": -131.690671527,
+     "A": 6.12812823185,
+     "LMTD": 34.3253176275,
+     "F": 0.96452742471,
+     "U": 654.193063246,
+     "nTubes": 42,
+     "h_shell": 1323.36556195,
+     "h_tube": 5668.39998817,
+     "mdot_utility": 6.27098435842,
+     "T_process_in": 343.547528435,
+     "T_process_out": 298.15,
+     "bareModule": 96257.8074303
+    }
+   },
+   "bills": {
+    "reboiler": {
+     "utility": "steamLP",
+     "duty_kW": 864.863989181,
+     "eurPerHour": 37.3621243326
+    },
+    "condenser-condense": {
+     "utility": "coolingWater",
+     "duty_kW": -718.004236538,
+     "eurPerHour": 1.03392610061
+    },
+    "condenser-subcool": {
+     "utility": "chilledWater",
+     "duty_kW": -131.690671527,
+     "eurPerHour": 1.89634566998
+    }
+   },
+   "notSized": []
+  },
+  "Z1": {
+   "Q_condenser_kW": -849.694908065,
+   "decanterT_K": 298.15,
+   "xEsterInWaterLayer": 0.0134490495601,
+   "items": {
+    "condenser": {
+     "Q_kW": -849.694908065,
+     "A": 21.3025409964,
+     "LMTD": 34.6759258814,
+     "F": 0.964395406847,
+     "U": 1206.95386568,
+     "nTubes": 146,
+     "h_shell": 6879.83695974,
+     "h_tube": 9785.13627911,
+     "mdot_utility": 40.4616622888,
+     "T_process_in": 344.550881774,
+     "T_process_out": 298.15,
+     "bareModule": 101519.445615
+    }
+   },
+   "bills": {
+    "reboiler": {
+     "utility": "steamLP",
+     "duty_kW": 864.863989181,
+     "eurPerHour": 37.3621243326
+    },
+    "condenser": {
+     "utility": "chilledWater",
+     "duty_kW": -849.694908065,
+     "eurPerHour": 12.2356066761
+    }
+   },
+   "notSized": []
+  },
+  "Z2": {
+   "Q_condenser_kW": -849.694908065,
+   "decanterT_K": 298.15,
+   "xEsterInWaterLayer": 0.0134490495601,
+   "items": {
+    "condenser-condense": {
+     "Q_kW": -718.004236538,
+     "A": 28.3061161185,
+     "LMTD": 40.7337527948,
+     "F": 0.998988874228,
+     "U": 628.720443468,
+     "nTubes": 194,
+     "h_shell": 1287.84909752,
+     "h_tube": 4753.07211172,
+     "mdot_utility": 17.1771348454,
+     "T_process_in": 344.550881774,
+     "T_process_out": 343.547528435,
+     "bareModule": 105980.853795
+    }
+   },
+   "bills": {
+    "reboiler": {
+     "utility": "steamLP",
+     "duty_kW": 864.863989181,
+     "eurPerHour": 37.3621243326
+    },
+    "condenser-condense": {
+     "utility": "coolingWater",
+     "duty_kW": -718.004236538,
+     "eurPerHour": 1.03392610061
+    },
+    "condenser-subcool": {
+     "utility": "(refused: coolingWater 298.15 -> 308.15 K crosses zone 'subcool' 343.55 -> 298.15 K)",
+     "duty_kW": -131.690671527,
+     "eurPerHour": 0
+    }
+   },
+   "notSized": [
+    "the condenser-subcool of column 'column47' was NOT sized: ShellTubeHX: unit 'column47' cannot be served by utility 'coolingWater': a cooling duty with the process going 343.55 -> 298.15 K and the utility 298.15 -> 308.15 K gives terminal differences 35.40 K and 0.00 K -- a temperature cross.  Name a colder utility.  Nothing was substituted -- an assumed value here would be priced into the capital cost as though it were the author's."
+   ]
+  }
+ },
+ "coolants": {
+  "coolingWater": {
+   "cost": 0.4,
+   "Tin": 298.15,
+   "Tout": 308.15
+  },
+  "chilledWater": {
+   "cost": 4.0,
+   "Tin": 280.15,
+   "Tout": 285.15
   }
  },
  "pressureScan": [

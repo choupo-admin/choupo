@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://choupo.org/schemas/operations/declaredSeparator.schema.json",
+  "title": "declaredSeparator operation",
+  "description": "A separation stated by its result: for each component, the fraction that leaves with the second outlet. The fractions are DECLARED by the case and not predicted: no equipment, size or energy use follows, and the run says so. `outputs ( <treated> <removed> );`: both outlets keep the inlet's temperature and pressure, what is removed always leaves in a named stream, and the heat that holds the outlets there is published as Q (zero for an ideal liquid, the latent heat for a removed vapour).",
+  "type": "object",
+  "properties": {
+    "removal": {
+      "type": "object",
+      "title": "Removal fractions",
+      "description": "Fraction of each component of the inlet that leaves with the removed stream (0 to 1, not a percentage). A component left out stays with the treated stream, and the run names it.",
+      "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 },
+      "unit": "-"
+    }
+  },
+  "required": [
+    "removal"
+  ],
+  "additionalProperties": false
+}

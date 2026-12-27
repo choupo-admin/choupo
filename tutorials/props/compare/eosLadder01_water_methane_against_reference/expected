@@ -385,3 +385,5 @@ diag    water_650K_230bar_ref  s                4277.6536262       1e-4
 diag    water_650K_230bar_ref  u                1943817.28253      1e-4
 diag    water_650K_230bar_ref  w                335.86304718       1e-4
 diag    water_650K_230bar_ref  worstCheckRelDev 4.99275183559e-07  1e-4
+diag    ch4_300K_10bar_srk     MW               16.043           1e-4
+diag    water_450K_1bar_srk    MW               18.015           1e-4

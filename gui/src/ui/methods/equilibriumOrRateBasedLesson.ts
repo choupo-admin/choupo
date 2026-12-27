@@ -44,9 +44,11 @@ License
   RateBasedSegment.H, PackingDelft.cpp); gui/tests/equilibriumOrRateBased.test.ts
   holds each named file to the text the chapter attributes to it.  No engine
   result is typed here: the numbers of the examples are read from runs on the
-  page (EquilibriumOrRateBasedTool.tsx).
+  page (EquilibriumOrRateBasedTool.tsx), and those of section 7 (BACKLOG C677)
+  from recorded runs (feedColumnFacts.ts).
 \*---------------------------------------------------------------------------*/
 
+import { HIGHEST, f } from "./feedColumnFacts.js";
 import type { LessonLimit, LessonStep } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 
@@ -69,8 +71,8 @@ export const EQ_RB_OPENING = "A column model either takes the vapor and the liqu
   + "when its value is uncertain, for mixtures whose components transfer at different "
   + "rates, and along a bed in which \\(\\lambda\\) crosses 1. The engine's tray columns "
   + "take a declared \\(E_{\\mathrm{MV}}\\); a binary tray column at total reflux computes "
-  + "it from the tray geometry; the engine's rate-based column is a binary packed bed at "
-  + "total reflux. The figure is the engine's benzene and toluene column run at seven "
+  + "it from the tray geometry; the engine's rate-based column is a binary packed bed, at "
+  + "total reflux or with a feed and two products. The figure is the engine's benzene and toluene column run at seven "
   + "declared efficiencies, on a per-cent and on a ppm specification.";
 
 export const EQ_RB_STEPS: readonly LessonStep[] = [
@@ -238,12 +240,12 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       + "\\(\\ln\\lambda/(\\lambda - 1)\\) is 1 at \\(\\lambda = 1\\), greater than 1 below it "
       + "and less than 1 above it. The same packing at the same \\(H_{OG}\\) therefore has "
       + "a different HETP in a section where the flows differ or for a mixture whose "
-      + "equilibrium line is steeper. As the engine evaluates it. The HETP a packed bed "
+      + "equilibrium line is steeper. As the engine evaluates it. The HETP a packed bed at total reflux "
       + "reports (the KPI `HETP`, DistillationColumn.cpp and RateBasedSegment.cpp) is the "
       + "third relation: the bed height over the Fenske number of stages between the "
       + "reflux and the liquid leaving the bed, with the geometric mean of the relative "
       + "volatilities at the two ends. The packing model of the transfer-unit bed "
-      + "(PackingDelft.cpp) also evaluates the first relation at each point of the bed "
+      + "(PackingDelft.cpp, by the relations of TransferUnits.H) also evaluates the first relation at each point of the bed "
       + "from its own film heights, taking the factor as exactly 1 where "
       + "\\(|\\lambda - 1| < 10^{-9}\\).  "
       + "When the packed height is N_t times the HETP. The product holds for one section of the "
@@ -281,9 +283,9 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       + "other. The textbook form for dilute or equimolar transfer is "
       + "\\(N = k_y (y^I - y) = k_x (x - x^I)\\), from which, on a straight equilibrium "
       + "line, the resistances add: \\(1/K_y = 1/k_y + m/k_x\\) and "
-      + "\\(H_{OG} = H_G + \\lambda H_L\\). As the engine evaluates it (RateBasedSegment.H "
-      + "and RateBasedSegment.cpp; `model rateBased;`). The bed is binary, at total "
-      + "reflux, cut into segments numbered from the top. Per segment the unknowns are "
+      + "\\(H_{OG} = H_G + \\lambda H_L\\). As the engine evaluates it (RateBasedSegment.H, "
+      + "RateBasedKernel.cpp and RateBasedSegment.cpp; `model rateBased;`). The bed is binary, at total "
+      + "reflux or with one feed and two products, cut into segments numbered from the top. Per segment the unknowns are "
       + "the two bulk compositions, the two interface compositions, the transfer rate of "
       + "each component, the temperatures of the bulk vapor, the bulk liquid and the "
       + "interface, and the two flows: 5n + 5 for n components, 15 for a binary. The "
@@ -335,7 +337,7 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       { sym: "v", means: "vapor flow of the segment divided by the reference boil-up" },
       { sym: "l", means: "liquid flow of the segment divided by the reference boil-up" },
     ],
-    note: "Validity and guards: a binary at total reflux. Fewer than 10 segments stop the "
+    note: "Validity and guards: a binary, at total reflux or with one feed. Fewer than 10 segments stop the "
       + "run, and so does a relative discretization error of the HETP, estimated by "
       + "solving the bed on half the segments, above 0.01. With `limit transferUnits;` the model "
       + "reduces to the transfer-unit bed \\(dy/dz = (y^{*} - y)/H_{OG}\\), which is how it "
@@ -363,8 +365,9 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       + "engine model leaves unchecked. As the engine evaluates it. The rate-based bed "
       + "publishes \\(m\\), \\(V\\), \\(L\\) and \\(H_{OG}\\) per segment "
       + "(RateBasedSegment.cpp); the local stripping factor and the local HETP of "
-      + "Example 6 are the page's arithmetic on those columns. The rate-based bed "
-      + "reports one HETP, the Fenske value of the whole bed.",
+      + "Example 6 are the page's arithmetic on those columns. At total reflux "
+      + "the rate-based bed reports one HETP, the Fenske value of the whole bed. With a feed it reports "
+      + "one for each section, and the next section compares the two.",
     formula: String.raw`\mathrm{HETP}_k = H_{OG,k}\,\frac{\ln\lambda_k}{\lambda_k - 1}, \qquad \lambda_k = \frac{m_k\,V_k}{L_k}`,
     where: [
       { sym: "\\mathrm{HETP}_k", means: "local HETP of segment k", unit: "m" },
@@ -379,16 +382,70 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
   },
   {
     n: 7,
+    title: "A packed column with a feed and two products",
+    body: "One climb, counted twice. A staircase and a ramp lead to the same floor. The staircase is "
+      + "counted in steps and the ramp in meters. A packed bed is a ramp: the vapor grows richer little "
+      + "by little on its way up. Its height can still be counted, and there are two units for it. One is "
+      + "the {@equilibrium-stage|equilibrium stage}, a step taken all the way to equilibrium. The other is the "
+      + "{@transfer-unit|transfer unit}, the piece of bed in which the vapor changes by as much as the "
+      + "mean {@driving-force|driving force} that moves it.\n\n"
+      + "The first figure shows one separation with both. Benzene and toluene enter halfway down a "
+      + "bed of rings, and two products leave. The lines come from the rate-based bed. The dots come from a "
+      + "column of equilibrium stages with the same feed and the same reflux. The dots follow the "
+      + "lines. They lag a little in the middle of the column, because the stages are drawn equally high "
+      + "within a section, and in the bed they are not. The dots are fewer above the feed than below it, although both halves are equally high and hold "
+      + "the same rings.\n\n"
+      + "Why the halves differ. The slope of the {@operating-line|operating line} is \\(L/V\\), and the slope "
+      + "of the equilibrium line is \\(m\\). Their ratio is \\(\\lambda = mV/L\\). When the two lines "
+      + "run side by side, \\(\\lambda = 1\\), the driving force is the same everywhere, and a stage takes "
+      + "exactly one transfer unit. When the lines close toward the top, \\(\\lambda < 1\\), a stage takes more than one. When "
+      + "they open toward the top, \\(\\lambda > 1\\), it takes less. Above the feed the liquid is rich in benzene, "
+      + "and there the equilibrium line is flat. Below the feed it is steep.\n\n"
+      + "What the reflux does. More reflux brings \\(L/V\\) closer to 1 in both sections: from below in "
+      + "the upper one and from above in the lower one. So \\(\\lambda\\) falls above the feed and rises "
+      + "below it. The control moves the reflux ratio through five recorded runs. In the second figure the heights of a "
+      + "transfer unit cross as the reflux grows, because the liquid film weighs with \\(\\lambda\\). The "
+      + "heights of a stage stay apart in all five runs. The packing is the same, and "
+      + "each section has its own {@hetp|HETP}.\n\n"
+      + "What the agreement proves. The two calculations share the vapor-liquid equilibrium and the "
+      + "enthalpies, and the number of stages was rounded from the count of the bed. Their agreement "
+      + "says that the counting is right. Whether the rings do this work in a real tower is a question for the "
+      + "law of the packing, and no measured column stands behind this example.",
+    formula: String.raw`\begin{aligned} N_{OG} &= \int_{y_{\mathrm{in}}}^{y_{\mathrm{out}}} \frac{\mathrm{d}y}{y^{*} - y} \\ Z_s &= N_{OG}\,H_{OG} = N_t\,\mathrm{HETP} \\ \mathrm{HETP} &\approx H_{OG}\,\frac{\ln\lambda}{\lambda - 1}, \qquad \lambda = \frac{m\,V}{L} \end{aligned}`,
+    where: [
+      { sym: "N_{OG}", means: "number of overall gas-phase transfer units of a section" },
+      { sym: "y", means: "mole fraction of benzene in the vapor" },
+      { sym: "y_{\\mathrm{in}}", means: "mole fraction in the vapor that enters the section at its foot" },
+      { sym: "y_{\\mathrm{out}}", means: "mole fraction in the vapor that leaves the section at its top" },
+      { sym: "y^{*}", means: "mole fraction in a vapor in equilibrium with the liquid at the same height" },
+      { sym: "Z_s", means: "packed height of the section", unit: "m" },
+      { sym: "H_{OG}", means: "height of an overall gas-phase transfer unit, a mean over the section", unit: "m" },
+      { sym: "N_t", means: "number of equilibrium stages the section is worth" },
+      { sym: "\\mathrm{HETP}", means: "height of the section divided by the number of stages it is worth", unit: "m" },
+      { sym: "\\lambda", means: "stripping factor, a mean over the section" },
+      { sym: "m", means: "slope of the equilibrium line" },
+      { sym: "V", means: "molar vapor flow in the section", unit: "kmol/s" },
+      { sym: "L", means: "molar liquid flow in the section", unit: "kmol/s" },
+    ],
+    note: "In the engine: the packed height is declared, and the {@purity|purities}, the transfer units and the HETP are "
+      + "results. The stages of a section are stepped on the curved equilibrium line, so the last relation above is "
+      + "a check by hand; Example 7 shows how far the two lie apart. The reboiler is one equilibrium "
+      + "stage more, below the bed, and the condenser is total.",
+    leadsTo: { tool: "transfer-unit", toolLabel: "Transfer units", stepTitle: "HETP and its relation to the height of a transfer unit",
+      body: "That section compares the two heights for one bed." },
+  },
+  {
+    n: 8,
     title: "Published comparisons of the two models",
     body: "The engine applies one efficiency to all components and its rate-based column "
-      + "is a binary packed bed at total reflux. The cases in which one efficiency is "
+      + "is a binary packed bed, at total reflux or with one feed. The cases in which one efficiency is "
       + "insufficient (tray columns with a feed, three or more components, reaction in "
       + "the liquid film) are therefore taken from published comparisons. Each entry "
       + "states what was compared, what the equilibrium-stage model gave and the source. "
       + "Which papers were opened for this chapter is stated under Limits and sources.",
   },
   {
-    n: 8,
+    n: 9,
     title: "Choice of model",
     body: "The table collects the conditions under which each model is adequate. Every "
       + "row names its origin: an example of this chapter, computed by the engine, or a "
@@ -621,10 +678,10 @@ export const EQ_RB_LIMITS: readonly LessonLimit[] = [
       + "that carries the efficiency in the simultaneous methods; the binary restriction "
       + "of the computed tray efficiency; the Fenske stages and the overall efficiency "
       + "of the total-reflux column.  TrayEfficiency.H: the three tray models and the "
-      + "source of each equation.  RateBasedSegment.H and RateBasedSegment.cpp: the "
+      + "source of each equation.  RateBasedSegment.H, RateBasedKernel.cpp and RateBasedSegment.cpp: the "
       + "unknowns and equations of a segment and the published columns V, L, HOG, HG, "
-      + "HL and m.  PackingDelft.cpp: the film heights and the HETP relation of the "
-      + "transfer-unit bed.",
+      + "HL and m.  PackingDelft.cpp: the film heights of the transfer-unit bed.  "
+      + "TransferUnits.H: H_OG and the HETP from the two film heights, for every packed bed.",
   },
   {
     id: "papers-opened",
@@ -650,13 +707,14 @@ export const EQ_RB_LIMITS: readonly LessonLimit[] = [
   {
     id: "no-rate-based",
     title: "Scope of the engine's rate-based model.",
-    body: "The engine's rate-based column is a binary packed bed at total reflux; its "
+    body: "The engine's rate-based column is a binary packed bed, at total reflux or "
+      + "with one feed and two products; its "
       + "packed absorber (PackedAbsorber.H) is rate-based too, for gas-liquid "
       + "absorption and stripping in a packed bed.  "
-      + "Statements about rate-based models of tray columns, of columns with a feed, of "
-      + "three or more components are taken from the papers cited; a fast reaction in the "
-      + "liquid film is computed only in the packed absorber (packedAbsorber05, CO2 into "
-      + "NaOH).  Component efficiencies that differ within one mixture are "
+      + "Statements about rate-based models of tray columns, of "
+      + "three or more components are taken from the papers cited; a reaction in "
+      + "the liquid is computed only in the packed absorber (packedAbsorber05, CO2 into "
+      + "NaOH, and packedAbsorber08, a slower one shared between the film and the bulk).  Component efficiencies that differ within one mixture are "
       + "outside what the engine computes.",
   },
   {
@@ -705,9 +763,18 @@ export const EQ_RB_LIMITS: readonly LessonLimit[] = [
       + "number of the examples.",
   },
   {
+    id: "feed-column",
+    title: "The packed column of Example 7.",
+    body: "It is a designed case: one binary, one column, one published law for the rings. A second "
+      + "published law gives a clearly better packing, and the page shows both. The number of stages "
+      + "is a whole number in each section, and every stage is drawn on an equal share of the packed "
+      + "height, a choice of the page.",
+  },
+  {
     id: "browser",
     title: "Engine runs of the chapter.",
-    body: "Every engine number is computed in the browser by the engine compiled "
+    body: "The numbers of Example 7 are recorded native runs of the engine, five reflux ratios on a packed "
+      + "bed and five on stages. Every other engine number is computed in the browser by the engine compiled "
       + "to WebAssembly, on five tutorial cases, with declared numbers changed only "
       + "where the chapter says so.",
   },
@@ -765,7 +832,7 @@ export const EQ_RB_QUIZ: readonly QuizQuestion[] = [
       + "for the same tray.",
   },
   {
-    id: "limits-of-one-number", steps: [7],
+    id: "limits-of-one-number", steps: [8],
     q: "Which result is outside an equilibrium-stage model with one efficiency?",
     options: [
       "A number of trays for a binary separation",
@@ -775,7 +842,7 @@ export const EQ_RB_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 1,
     hint: "The published comparisons report what the rate-based models computed per component.",
-    hintStep: 7,
+    hintStep: 8,
     feedback: "One efficiency is applied to every component.  In mixtures of three or "
       + "more components the component efficiencies differ and vary along the column; "
       + "the published rate-based studies compute them.",
@@ -811,5 +878,21 @@ export const EQ_RB_QUIZ: readonly QuizQuestion[] = [
     feedback: "The factor is ln(0.5)/(0.5 - 1) = 1.386 at lambda = 0.5 and "
       + "ln(2)/(2 - 1) = 0.693 at lambda = 2: the HETP differs by a factor of two at the "
       + "same H_OG.",
+  },
+  {
+    id: "two-sections", steps: [7],
+    q: "A packed column with a feed runs at a high reflux ratio. The height of a transfer unit is nearly the same above and below the feed. In which section does a stage take more height?",
+    options: [
+      "Below the feed, where the liquid flow is larger",
+      "In both alike, since the packing is the same",
+      "Above the feed, where lambda is below 1",
+      "It depends only on the diameter of the column",
+    ],
+    correct: 2,
+    hint: "Evaluate ln(lambda)/(lambda - 1) on both sides of lambda = 1.",
+    hintStep: 7,
+    feedback: "Above the feed the equilibrium line is flat, lambda is below 1 and a stage needs more than one "
+      + "transfer unit. Below the feed lambda is above 1 and a stage needs less than one. In Example 7, at a reflux "
+      + `ratio of ${HIGHEST.R}, a stage takes ${f(HIGHEST.packed.rectifying.HETP, 2)} m above and ${f(HIGHEST.packed.stripping.HETP, 2)} m below.`,
   },
 ];

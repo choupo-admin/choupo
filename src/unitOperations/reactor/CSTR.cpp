@@ -32,6 +32,7 @@ License
 #include "core/PropertySourceLog.H"
 #include "thermo/LiquidPropertyDoor.H"
 #include "CatalystPellet.H"
+#include "ReactionHeat.H"
 #include "ReactorOutlet.H"
 #include "core/Advisory.H"
 #include "core/Constants.H"
@@ -233,8 +234,10 @@ int CSTR::solve(const DictPtr& dict,
 
     // ---- MULTI-REACTION?  `reactions ( r1 r2 ... );` -----------------
     //  R coupled design equations solved together; the single-reaction path
-    //  below (`reaction <name>;`) is untouched (bracketed Newton-1D).
-    if (dict->hasDictList("reactions"))
+    //  below (`reaction <name>;`, bracketed Newton-1D) is ISOTHERMAL; with
+    //  another thermalMode the one reaction goes through here too (C288).
+    if (dict->hasDictList("reactions")
+        || reactorOutlet::kineticThermalMode(*operDict, "cstr", unitNameOf(dict)) != "isothermal")
         return solveMultiReaction(dict, thermo, verbosity, F_in_kmols, T,
                                   feedDict->lookupScalarOrDefault("P", 101325.0),
                                   V_R, vf_in, z_in);
@@ -284,6 +287,10 @@ int CSTR::solve(const DictPtr& dict,
     if (nu[iLim] >= 0.0)
         throw std::runtime_error("CSTR: limitingReactant '" + limiting
             + "' has non-negative ν -- must be a reactant");
+    //  A declared `heatOfReaction {}` is compared with the formation route and
+    //  reported; the duty below is the streams' enthalpy difference either way.
+    const auto declaredHeatKpis = steadyDeclaredHeats(thermo, { rxnDict },
+        { rxnDict->name() }, { nu }, "cstr", unitNameOf(dict), "isothermal");
 
     auto kinDict = rxnDict->subDict("kinetics");
     const std::string ktype = kinDict->lookupWord("type");
@@ -662,6 +669,7 @@ int CSTR::solve(const DictPtr& dict,
     // leaks out of globalEnergyBoundary.csv (the ~8.6% hole on process05).
     kpis_["Q_kW"] = cstrDutyKW(F_in_kmols, T, P_feed, pinned_in, vf_in,
                                z_in, produced_, thermo);
+    kpis_.insert(declaredHeatKpis.begin(), declaredHeatKpis.end());
 
     return r.converged ? 0 : 1;
 }
@@ -686,7 +694,7 @@ int CSTR::solveMultiReaction(const DictPtr&       dict,
                              const sVector&       z_in)
 {
     const std::size_t n = thermo.n();
-    auto rxnList = dict->lookupDictList("reactions");
+    const auto rxnList = reactorOutlet::reactionList(dict);
     const std::size_t R = rxnList.size();
     if (R == 0) throw std::runtime_error("CSTR: the `reactions ( ... )` list is empty");
 
@@ -736,13 +744,15 @@ int CSTR::solveMultiReaction(const DictPtr&       dict,
     //  This is where a CSTR shows MULTIPLICITY -- up to three steady states.  The
     //  Newton lands on ONE of them, chosen by `T_guess`; sweep it to find them all.
     auto operDict = dict->subDict("operation");
-    const std::string tmode = operDict->lookupWordOrDefault("thermalMode", "isothermal");
+    const std::string tmode = reactorOutlet::kineticThermalMode(*operDict, "cstr", unitNameOf(dict));
     const bool isoT  = (tmode == "isothermal");
     const bool adiab = (tmode == "adiabatic");
     const bool hx    = (tmode == "heatExchange");
     if (!isoT && !adiab && !hx)
         throw std::runtime_error("CSTR: thermalMode must be `isothermal`, `adiabatic` "
             "or `heatExchange` (got '" + tmode + "')");
+    const auto declaredHeatKpis = steadyDeclaredHeats(thermo, rxnList, rname, nu,
+        "cstr", unitNameOf(dict), tmode);
     const scalar UA = hx ? operDict->lookupScalar("UA") : 0.0;               // W/K
     const scalar Tc = hx ? operDict->lookupScalar("T_coolant", Dims::temperature) : 0.0;
     const scalar Tguess = operDict->lookupScalarOrDefault("T_guess", T, Dims::temperature);
@@ -982,6 +992,62 @@ int CSTR::solveMultiReaction(const DictPtr&       dict,
             nIter  += sw.iterations;
             if (sw.converged) sl = std::move(sw);
         }
+        //  THE START-UP, WHEN THE NEWTON FROM ZERO EXTENTS MISSES (C1067).
+        //  tau dxi/dt = r(xi) V_R - xi with xi = 0 at t = 0 is this reactor
+        //  filled with its feed and left to run, at this temperature and with
+        //  the feed's Q; where it stands still is a steady state, and one the
+        //  reactor holds.  Implicit Euler with the step growing from tau/100
+        //  (backward steps are stable for any step), then the same Newton
+        //  polishes the point it ends at to 1e-11 of the feed.  Reached only
+        //  where the solve has failed, so no answer that existed moves.  A
+        //  law with no root drives a species below zero, every step fails,
+        //  and the refusal below speaks as before.
+        if (!sl.converged)
+        {
+            sVector x(R, 0.0);
+            scalar  h = 0.01;                                   // [tau]
+            solver::NDOptions os = o;
+            os.tolerance = 1.0e-9 * F_in;      // a step on the way, not the answer
+            for (int step = 0; step < 200 && h > 1.0e-9 && h < 1.0e6; ++step)
+            {
+                auto resStep = [&](const sVector& xi) -> sVector
+                {
+                    sVector g = res(xi);                        // xi - r V_R
+                    for (std::size_t j = 0; j < R; ++j)
+                        g[j] = (xi[j] - x[j]) / (1.0 + h) + h / (1.0 + h) * g[j];
+                    return g;
+                };
+                try
+                {
+                    auto st = solver::newtonND(resStep, x, os);
+                    nIter += st.iterations;
+                    if (st.converged) { x = st.x; h *= 2.0; continue; }
+                }
+                catch (const InfeasibleTrial&) {}
+                h *= 0.25;
+            }
+            if (h >= 1.0e6)
+            {
+                os.tolerance = 1.0e-11 * F_in;     // of the feed: a stiff law's round-off floor
+                auto sp = solver::newtonND(res, x, os);
+                nIter += sp.iterations;
+                if (sp.converged)
+                {
+                    sl = std::move(sp);
+                    if (AdvisoryLog::instance().addAnnouncedOnce(
+                            "cstrStartUpRoute:" + unitNameOf(dict), "model", "info",
+                            "cstr '" + unitNameOf(dict) + "'",
+                            "the steady state was reached by following the reactor's"
+                            " start-up from a vessel full of feed: the direct solve"
+                            " from zero extents did not converge.  It is the state"
+                            " that start-up leads to; another start may lead to"
+                            " another") && verbosity >= 1)
+                        std::cout << "  [cstr] the direct solve from zero extents did not"
+                                     " converge; the steady state below is the one the"
+                                     " start-up of a vessel full of feed leads to\n";
+                }
+            }
+        }
         if (sl.converged) { lastGoodXi = sl.x; haveGoodXi = true; }
         okOut = sl.converged;
         lastRes = sl.residual;
@@ -997,8 +1063,16 @@ int CSTR::solveMultiReaction(const DictPtr&       dict,
     //  Read off the last iterate: the species whose outlet flow was driven to
     //  zero, by which reaction, and what to change.  Only when such a species
     //  exists; any other non-convergence keeps its own report.
-    auto refuseNoRoot = [&](const sVector& xiLast)
+    //
+    //  AND IT CLAIMS "NO STEADY STATE" ONLY WHERE THE BOUNDARY PROVES IT
+    //  (C1067).  With the species' own amount at zero, its balance is
+    //  dn/dt = F_in + V_R SUM nu r.  Positive, the reactor refills it: the
+    //  boundary repels, a root may lie inside, and what failed is the SEARCH
+    //  (Monod growth with decay, whose rates vanish with the substrate, was
+    //  told it had no steady state while the transient reached one).
+    auto refuseNoRoot = [&](const sVector& xiLast, scalar Tk)
     {
+        std::string refilled;
         std::ostringstream m;
         bool any = false;
         for (std::size_t i = 0; i < n; ++i)
@@ -1013,6 +1087,25 @@ int CSTR::solveMultiReaction(const DictPtr&       dict,
             }
             if (consumedBy > 0.0 && F_i_in[i] > 0.0 && v <= 1.0e-5 * F_in)
             {
+                sVector Fi = flowsOf(xiLast);
+                Fi[i] = 0.0;
+                sVector conc(n, 0.0), xx(n, 0.0);
+                scalar Ftot = 0.0;
+                for (std::size_t k = 0; k < n; ++k) { conc[k] = Fi[k] / Q; Ftot += Fi[k]; }
+                if (Ftot > 0.0) for (std::size_t k = 0; k < n; ++k) xx[k] = Fi[k] / Ftot;
+                const sVector gT = gibbsAtT(Tk);
+                RateState rs;
+                rs.T = Tk; rs.P = P; rs.conc = &conc; rs.x = &xx;
+                rs.amountPerKmol = 1000.0;
+                rs.gibbs = gT.empty() ? nullptr : &gT;
+                scalar dndt = F_i_in[i];
+                for (std::size_t j = 0; j < R; ++j)
+                    dndt += nu[j][i] * catFactor * law[j]->netRate(thermo, rs) * V_R;
+                if (dndt > 0.0)
+                {
+                    refilled += (refilled.empty() ? "'" : ", '") + thermo.comp(i).name() + "'";
+                    continue;
+                }
                 if (!any)
                     m << "CSTR: the extent equations have no root inside the feasible"
                          " region, so this reactor has no steady state at these feeds"
@@ -1025,6 +1118,14 @@ int CSTR::solveMultiReaction(const DictPtr&       dict,
                 any = true;
             }
         }
+        if (!any && !refilled.empty())
+            throw InfeasibleTrial("CSTR: the extent search, started from zero"
+                " extents, ended where " + refilled + " runs out, and that is NOT"
+                " a proof that this reactor has no steady state: with none left"
+                " the consuming rates stop and the feed brings more, so a root may"
+                " lie inside.  This unit has no other starting point; run the same"
+                " reactor as a `dynamicCSTR` (choupoCtrl) until it stands still,"
+                " or approach the volume in steps.");
         if (!any) return;
         m << ".  A rate that does not fall to zero as its reactant does (a ZERO"
              " order in it) or a volume too large for the feed has no root;"
@@ -1152,7 +1253,7 @@ int CSTR::solveMultiReaction(const DictPtr&       dict,
         xi = extentsAt(T_iso, ok);
         converged = ok;
         recordResidual(lastRes);
-        if (!ok) refuseNoRoot(xi);
+        if (!ok) refuseNoRoot(xi, T_iso);
         auditExtentRoots(T_iso, xi[0]);
         if (!ok && verbosity >= 1)
             std::cout << "  [cstr] WARNING: the multi-reaction Newton did not converge "
@@ -1410,7 +1511,7 @@ int CSTR::solveMultiReaction(const DictPtr&       dict,
         xi = extentsAt(T_out, ok);
         converged = ok && !roots.empty();
         recordResidual(lastRes);
-        if (!ok) refuseNoRoot(xi);
+        if (!ok) refuseNoRoot(xi, T_out);
         auditExtentRoots(T_out, xi[0]);
 
         if (verbosity >= 2)
@@ -1509,6 +1610,13 @@ int CSTR::solveMultiReaction(const DictPtr&       dict,
         kpis_["xi_" + rname[j] + "_mol_per_s"] = xi[j];
         if (law[j]->hasRateConstant())
             kpis_["k_"  + rname[j]] = law[j]->rateConstant(thermo, outState);
+        //  Declared as one `reaction <name>;` (C288): the conversion keeps the
+        //  name it has on the isothermal path, so a view of the case still reads it.
+        if (!dict->hasDictList("reactions"))
+        {
+            const std::size_t iLim = thermo.indexOf(rxnList[j]->lookupWord("limitingReactant"));
+            if (F_i_in[iLim] > 0.0) kpis_["X_limiting"] = -nu[j][iLim] * xi[j] / F_i_in[iLim];
+        }
     }
     // Duty from the ENTHALPY BALANCE on the formation datum (one reaction-heat
     // resolver -- never a per-reaction dH_rxn key).
@@ -1518,6 +1626,7 @@ int CSTR::solveMultiReaction(const DictPtr&       dict,
                                    z_in, produced_, thermo);
     }
     catch (const std::exception&) { rethrowHardRefusal(); /* a species lacks formation data -- no duty */ }
+    kpis_.insert(declaredHeatKpis.begin(), declaredHeatKpis.end());
     //  The non-isothermal balance above is solved on the surface the duty is
     //  priced on (C77), so the duty IS the external heat: zero adiabatic, the
     //  jacket's U A (T_c - T_out) jacketed.  A steady state that leaves more

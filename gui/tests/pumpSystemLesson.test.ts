@@ -422,8 +422,11 @@ describe("the engine is as the chapter states it", () => {
     expect(prose(s3.body)).toContain("the case of the figure declares Churchill's");
     expect(s3.body).toContain("{@friction-factor|");
     expect(fricCpp).toContain("r.f = 8.0 * std::pow(term, 1.0 / 12.0);");
-    expect(pipeCpp).toMatch(/Re_laminar = 2300\.0;/);
-    expect(pipeCpp).toMatch(/Re_turb\s+= 4000\.0;/);
+    expect(pipeCpp).toMatch(/Re_laminar = pipeLaminarBelowRe;/);
+    expect(pipeCpp).toMatch(/Re_turb\s+= pipeTurbulentAboveRe;/);
+    const fricH = readFileSync(join(REPO, "src/unitOperations/hydraulics/friction/FrictionFactorCorrelation.H"), "utf-8");
+    expect(fricH).toMatch(/pipeLaminarBelowRe\s+= 2300\.0;/);
+    expect(fricH).toMatch(/pipeTurbulentAboveRe\s+= 4000\.0;/);
     expect(prose(s3.note!)).toContain("laminar below Re = 2300 and turbulent from 4000");
     //  The case of the figure declares Churchill.
     expect(readFileSync(join(WITNESS, "system/flowsheetDict"), "utf-8")).toMatch(/model\s+Churchill;/);

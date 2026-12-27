@@ -241,7 +241,8 @@ def main() -> int:
     if "P_bubble" not in fitsrc or "BubblePoint::pressure" not in fitsrc:
         fails.append("FitParameters.cpp no longer carries the P_bubble kind on BubblePoint::pressure")
     comp = (ROOT / "src" / "unitOperations" / "rotating" / "Compressor.cpp").read_text()
-    if '"P_out"' not in comp or "solveT_for_S" not in comp:
+    core = (ROOT / "src" / "unitOperations" / "rotating" / "IsentropicCore.cpp").read_text()
+    if '"P_out"' not in comp or "rotating::isentropicEnd(" not in comp or "solveT_for_S" not in core:
         fails.append("Compressor.cpp no longer carries the P_out form on the isentropic inner solve")
     if fails:
         print("check_ppr78_route: FAILED")

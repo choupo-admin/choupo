@@ -23,7 +23,10 @@
   closure of each case is in its goldens.  (4) The count of units: the first case
   reaches the smallest number, the second exceeds it.  (5) The CP rule holds on
   every match at the pinch of the first case.  (6) The quiz keys are the computed
-  values.  (7) The page draws every table.
+  values.  (7) The page draws every table.  (8) The network sized by cost (S5b): the
+  page's cost is the objective of each run and the run's own utility bill, a closed
+  form with a direct search gives the same areas, and the prices of a degree are the
+  hand values and the re-solved ones.
 \*---------------------------------------------------------------------------*/
 
 import { readFileSync } from "node:fs";
@@ -40,6 +43,10 @@ import { HeatExchangerNetworkTool, PREDICTIONS } from "../src/ui/methods/HeatExc
 import {
   CASE_ONE, CASE_TWO, atPinch, cpRuleHolds, crossingHeat, excessCooling, excessHeating, minimumUnits, networkCase, region, unitCount,
 } from "../src/ui/methods/henNetworkFacts.js";
+
+import {
+  BASE, CASE_THREE, HOURS, HX, OPT, RULE, W, atBound, billPerHour, cooling, cost, heating, movedBy, sizesOf, smallestApproach, totalArea,
+} from "../src/ui/methods/henOptimumFacts.js";
 
 const ROOT = new URL("../../", import.meta.url);
 const golden = (c: string): Record<string, Record<string, number>> => {
@@ -121,11 +128,56 @@ describe("energy closure is gated in the cases", () => {
   }
 });
 
+describe("the sizes chosen by cost (S5b)", () => {
+  it("the base run is the golden of the shipped case", () => {
+    const g = golden(CASE_THREE);
+    for (const h of HX) expect(BASE.area[h] / g[h]!.area!).toBeCloseTo(1, 4);
+    expect(heating(sizesOf(BASE))).toBeCloseTo(g.pinch!.Q_heat_current_kW!, 2);
+  });
+  it("the prices on the page are the weights of the case, and the page's cost is the objective of every run", () => {
+    const od = readFileSync(new URL(`tutorials/steady/heat/${CASE_THREE}/system/outerDict`, ROOT), "utf-8");
+    for (const [k, v] of [["heaterC1.Q_kW", W.heaterC1], ["heaterC2.Q_kW", W.heaterC2], ["coolerH1.Q_kW", -W.coolerH1], ["recH1C1.area", W.area]] as const)
+      expect(Number(new RegExp(`kpi ${k.replace(".", "\\.")};\\s+weight ([-0-9.]+);`).exec(od)![1])).toBe(v);
+    for (const r of OPT.prices) expect(Math.abs(cost(sizesOf(r), r.areaPrice).total / r.objective - 1)).toBeLessThan(1e-5);
+  });
+  it("the run's own utility bill over the year is the heat and water of the objective", () => {
+    const c = cost(sizesOf(BASE), W.area);
+    expect(Math.abs((billPerHour(BASE) * HOURS) / 1000 / (c.heat + c.water) - 1)).toBeLessThan(1e-5);
+  });
+  it("the first law of the four streams holds in every run", () => {
+    for (const r of OPT.prices) expect(heating(sizesOf(r)) - cooling(sizesOf(r))).toBeCloseTo(67.5, 1);
+    expect(heating(RULE) - cooling(RULE)).toBeCloseTo(67.5, 1);
+  });
+  it("the closed form with a direct search gives the same cost and the same areas", () => {
+    for (const r of OPT.prices) {
+      expect(Math.abs(r.independent.objective / r.objective - 1)).toBeLessThan(5e-4);
+      for (const h of HX) expect(Math.abs(r.independent.area[h] - r.area[h])).toBeLessThan(2e-3 * totalArea(sizesOf(r)));
+    }
+  });
+  it("cheaper than the rule, dearer area makes a smaller network, and one exchanger ends at its bound", () => {
+    expect(BASE.objective).toBeLessThan(cost(RULE, W.area).total);
+    for (let i = 1; i < OPT.prices.length; i++) {
+      const [a, b] = [sizesOf(OPT.prices[i - 1]!), sizesOf(OPT.prices[i]!)];
+      expect(totalArea(b)).toBeLessThan(totalArea(a)); expect(heating(b)).toBeGreaterThan(heating(a)); expect(smallestApproach(b)).toBeGreaterThan(smallestApproach(a));
+    }
+    expect(cooling(sizesOf(OPT.prices[0]!))).toBeLessThan(1e-3);
+    expect(atBound(OPT.prices[2]!)).toEqual(["recH1C2"]);
+  });
+  it("two other starts reach the same network", () => {
+    for (const s of OPT.starts) { expect(Math.abs(s.objective / BASE.objective - 1)).toBeLessThan(1e-6); for (const h of HX) expect(s.area[h]).toBeCloseTo(BASE.area[h], 3); }
+  });
+  it("the prices of a degree: by hand where a utility closes the stream, and by solving again", () => {
+    expect(BASE.price.c1Out).toBeCloseTo(2.5 * W.heaterC1, 3); expect(BASE.price.c2Out).toBeCloseTo(3 * W.heaterC2, 3); expect(BASE.price.h1Out).toBeCloseTo(-2 * W.coolerH1, 4);
+    expect(Math.abs(movedBy("c1Out").mean / BASE.price.c1Out - 1)).toBeLessThan(1e-3);
+    expect(Math.abs(movedBy("h2Out").mean / BASE.price.h2Out - 1)).toBeLessThan(0.03);
+  });
+});
+
 describe("the chapter", () => {
   beforeAll(() => { for (const p of PREDICTIONS) commitPrediction(p.id, p.observed ?? 0); });
   const page = (): string => renderToStaticMarkup(createElement(MantineProvider, null, createElement(OriginWordsProvider, { value: "words" }, createElement(HeatExchangerNetworkTool))));
   it("draws every table", () => {
-    for (const t of ["targets", "matches", "utilities", "current", "crossMatches", "crossUtilities", "crossCurrent", "problems"]) expect(page()).toContain(`data-card="${t}"`);
+    for (const t of ["targets", "matches", "utilities", "current", "crossMatches", "crossUtilities", "crossCurrent", "chosen", "prices", "degree", "problems"]) expect(page()).toContain(`data-card="${t}"`);
   });
   it("is a live chapter with the Theory anchor", () => {
     const t = METHOD_TOOLS.find((x) => x.id === "heat-exchanger-network")!;
@@ -133,9 +185,9 @@ describe("the chapter", () => {
     expect(t.theory).toBe("sec:hen-sequential");
     expect([...t.origins].sort()).toEqual(["engine", "page"]);
   });
-  it("six steps in order and five quiz questions with keys inside the options", () => {
-    expect(HEN_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6]);
-    expect(HEN_QUIZ).toHaveLength(5);
+  it("nine steps in order and six quiz questions with keys inside the options", () => {
+    expect(HEN_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    expect(HEN_QUIZ).toHaveLength(6);
     for (const q of HEN_QUIZ) expect(q.options[q.correct]).toBeDefined();
   });
   it("the key of the crossing question is the crossing heat; of the units question, the unit count", () => {

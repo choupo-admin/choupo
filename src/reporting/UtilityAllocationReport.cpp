@@ -437,6 +437,7 @@ allocateUtilities(const SimulationResult& result, const DictPtr& flowsheet, scal
                           " in the column's sizing `designRules {}`), each on"
                           " its own utility.");
                 declaredServed.insert(declKey);
+                r.declared = true;
             }
             if (!u && r.T > 0.0) u = pick(Q > 0.0, r.T);
             if (dit == declaredUtility.end() && u && Tcold > 0.0

@@ -34,7 +34,9 @@ License
   printed one; a word of the text (which gap is rate, where E leaves Ha, how many
   runs give a number, by how much they are off) that a new recording contradicts;
   a sentence that turns the bound of section 8 into a cause or a validation; a
-  figure drawn from something else than the rows, or a curve drawn inside the film.
+  figure drawn from something else than the rows; a share of the film (C677) that no
+  longer follows from the ends of the film, or an illustrative constant that the page
+  forgets to call so.
 \*---------------------------------------------------------------------------*/
 
 import { createElement } from "react";
@@ -43,7 +45,7 @@ import { MantineProvider } from "@mantine/core";
 import { describe, expect, it } from "vitest";
 
 import * as F from "../src/ui/methods/reactiveAbsorptionFacts.js";
-import { ColumnFigure, DepletionFigure, FilmFigure, HattaFigure, HeightFigure, LadderFigure, ParityFigure, SHARES, ShareFigure } from "../src/ui/methods/ReactiveAbsorptionFigures.js";
+import { ColumnFigure, DepletionFigure, FilmFigure, HattaFigure, HeightFigure, LadderFigure, ParityFigure, SHARES, ShareFigure, WhereFigure } from "../src/ui/methods/ReactiveAbsorptionFigures.js";
 import { REACTIVE_LIMITS, REACTIVE_OPENING, REACTIVE_QUIZ, REACTIVE_STEPS } from "../src/ui/methods/reactiveAbsorptionLesson.js";
 import { ReactiveAbsorptionTool } from "../src/ui/methods/ReactiveAbsorptionTool.js";
 
@@ -90,7 +92,11 @@ describe("the words of the sections", () => {
   });
   it("3: a tenth of the film is a little more than the reaction depth", () => {
     expect(F.depth(F.C0) / F.thickness(F.C0)).toBeLessThan(0.1); expect(Math.exp(-F.C0.Ha / 10)).toBeLessThan(0.5); expect(Math.exp(-F.C0.Ha / 3)).toBeLessThan(0.05);
-    expect(step(3)).toMatch(/prints only the values at the two ends/); expect(step(3)).toMatch(/tangent and not the path/);
+    expect(step(3)).toMatch(/tangent and not the path/); expect(step(3)).toContain(`${F.f(100 * F.freeAt(1 / F.C0.Ha) / F.freeAt(0), 0)} %`);
+    /* the printed profile falls all the way, along the tangent at first, and its two ends are the values worked back */
+    for (let i = 1; i < F.PROFILE.length; i++) expect(F.PROFILE[i]!.CO2).toBeLessThan(F.PROFILE[i - 1]!.CO2 + 1e-12);
+    const last = F.PROFILE[F.PROFILE.length - 1]!; expect(rel(F.PROFILE[0]!.CO2, F.C0.cI)).toBeLessThan(0.01); expect(rel(last.OH, F.C0.cOH)).toBeLessThan(0.01); expect(rel(F.PRINTED_THICKNESS, F.thickness(F.C0))).toBeLessThan(0.01);
+    expect(last.CO2 / F.PROFILE[0]!.CO2).toBeLessThan(0.001);
   });
   it("4: E is Ha while hydroxide is plentiful, and E times the film coefficient hardly moves with the liquid", () => {
     for (const c of cells("base")) expect(rel(c.E, c.Ha)).toBeLessThan(0.02);
@@ -127,7 +133,24 @@ describe("the words of the sections", () => {
     const said = [step(8), ...REACTIVE_LIMITS.map((l) => l.body)].join(" "); expect(said).not.toMatch(/\b(wrong|too fast|overestimat|to blame|culprit|agrees well)\b/i);
     expect((page.match(/<li>/g) ?? []).length).toBeGreaterThanOrEqual(4); for (const t of F.WITHOUT) expect(page).toContain(`${F.short(t)}, measured`);
   });
-  it("9: the three ends, and the amine row says what it is", () => {
+  it("9: the hand film gives the printed share, the shares close, and Ha goes with the square root of the constant", () => {
+    const h = F.BY_HAND; expect(rel(h.Ha, F.HALFWAY.Ha)).toBeLessThan(1e-3); expect(rel(h.N0, F.HALFWAY.N0)).toBeLessThan(0.01); expect(rel(h.Nd, F.HALFWAY.Nd)).toBeLessThan(0.01); expect(Math.abs(h.share - h.printed)).toBeLessThan(0.3);
+    expect(rel((F.HALFWAY.N0 - F.HALFWAY.Nd) * F.HALFWAY.area, F.HALFWAY.film)).toBeLessThan(2e-3);
+    for (const kx of F.KX) { const r = F.liquidRun(kx); expect(rel(r.Ha, F.haOf(kx)), String(kx)).toBeLessThan(0.03);
+      const sum = r.cells.reduce((s, c) => s + c.film + c.bulk, 0) * (F.LIQUID_BED.Z / r.cells.length); expect(rel(sum, r.film + r.bulk), String(kx)).toBeLessThan(1e-3); }
+  });
+  it("9: the film does its share of the volume when slow and all when fast; the bulk alone flattens and the whole goes on rising", () => {
+    const part = F.KX.map((k) => F.filmPart(F.liquidRun(k))), rec = F.KX.map((k) => F.liquidRun(k).recovery), only = F.KX_BULK.map((k) => F.regime(`bulk-${k}`).recovery);
+    for (let i = 1; i < part.length; i++) { expect(part[i]!).toBeGreaterThan(part[i - 1]! - 0.05); expect(rec[i]!).toBeGreaterThan(rec[i - 1]!); }
+    expect(Math.abs(part[0]! - 100 * F.liquidRun(F.KX[0]!).filmVolume)).toBeLessThan(0.5); expect(part[part.length - 1]!).toBeGreaterThan(99.9); expect(rec[0]! - F.NO_REACTION).toBeLessThan(3);
+    const flat = only[only.length - 1]!; expect(flat - F.regime("bulk-600").recovery).toBeLessThan(2); expect(flat).toBeLessThan(80); expect(rec[rec.length - 1]!).toBeGreaterThan(99);
+    for (const k of [0.6, 6]) expect(F.liquidRun(k).recovery - F.regime(`bulk-${k}`).recovery, String(k)).toBeLessThan(1.5); expect(F.MIDDLE.recovery - F.regime("bulk-600").recovery).toBeGreaterThan(5);
+    expect(F.KX_BULK).toEqual(expect.arrayContaining([40, 60, 200, 300])); expect(F.KX_BULK.length).toBe(F.KX.length + 2);
+  });
+  it("9: the constant is called illustrative in the text, on the card and among the limits", () => {
+    expect(step(9)).toMatch(/rate constant is illustrative/); expect(step(9)).toMatch(/no measurement stands behind it/); expect(page).toMatch(/the rate constant is illustrative: chosen for the example and never measured/); expect(REACTIVE_LIMITS.some((l) => l.id === "illustrative")).toBe(true);
+  });
+  it("10: the three ends, and the amine row says what it is", () => {
     expect(F.GAS_NTU).toBeGreaterThan(10); expect(F.run("m-0.001").stopped).toBe("slow"); expect(F.run("rich-20-0.5").stopped).toBeTruthy();
     expect(page).toMatch(/It is not a shipped case/); expect(page).toMatch(/two hypotheses/); expect(page).toMatch(/Nothing measured stands beside it/);
   });
@@ -135,13 +158,13 @@ describe("the words of the sections", () => {
 });
 
 describe("the page and its figures", () => {
-  it("nine sections with one example each, four problems, quiz of seven, no broken number", () => {
-    expect(REACTIVE_STEPS.length).toBe(9); expect([...page.matchAll(/Example (\d)\. /g)].map((m) => Number(m[1]))).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
-    expect((page.match(/data-problem=/g) ?? []).length).toBe(4); expect(page).not.toMatch(/NaN|undefined|Infinity/);
-    expect(REACTIVE_QUIZ.length).toBe(7); for (const q of REACTIVE_QUIZ) { expect(new Set(q.options).size).toBe(4); expect(q.options[q.correct]).toBeTruthy(); }
+  it("ten sections with one example each, five problems, quiz of eight, no broken number", () => {
+    expect(REACTIVE_STEPS.length).toBe(10); expect([...page.matchAll(/Example (\d+)\. /g)].map((m) => Number(m[1]))).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    expect((page.match(/data-problem=/g) ?? []).length).toBe(5); expect(page).not.toMatch(/NaN|undefined|Infinity/);
+    expect(REACTIVE_QUIZ.length).toBe(8); for (const q of REACTIVE_QUIZ) { expect(new Set(q.options).size).toBe(4); expect(q.options[q.correct]).toBeTruthy(); }
   });
-  it("the film figure draws two ends and two slopes, and no curve", () => {
-    const h = html(createElement(FilmFigure)); expect((h.match(/data-slope=/g) ?? []).length).toBe(2); expect(h).not.toContain("<path"); expect((h.match(/<circle/g) ?? []).length).toBe(2);
+  it("the film figure draws the printed profile, its two ends and two slopes", () => {
+    const h = html(createElement(FilmFigure)); expect((h.match(/data-slope=/g) ?? []).length).toBe(2); expect(data(h, "data-profile")).toEqual([F.PROFILE.length]); expect((h.match(/<circle/g) ?? []).length).toBe(2);
     expect(data(h, "data-reach")[0]!).toBeCloseTo((F.thickness(F.C0) * 1e6) / F.C0.E, 6);
   });
   it("bars and dots are the rows", () => {
@@ -149,6 +172,9 @@ describe("the page and its figures", () => {
     const p = html(createElement(ParityFigure)); expect((p.match(/data-dot=/g) ?? []).length).toBe(8); expect((p.match(/data-cross=/g) ?? []).length).toBe(4); expect((p.match(/data-factored=/g) ?? []).length).toBe(4);
     expect((html(createElement(DepletionFigure)).match(/data-line=/g) ?? []).length).toBe(4); expect((html(createElement(HeightFigure)).match(/data-curve=/g) ?? []).length).toBe(4);
     expect((html(createElement(HattaFigure)).match(/<circle/g) ?? []).length).toBe(F.CLOUD.length);
+  });
+  it("the figure of film and bulk draws every recorded constant", () => {
+    for (const kx of F.KX) { const h = html(createElement(WhereFigure, { kx })); expect(h).not.toMatch(/NaN|undefined/); expect(data(h, "data-film")).toEqual(F.KX.map((k) => F.filmPart(F.liquidRun(k)))); expect(data(h, "data-recovery")).toEqual(F.KX.map((k) => F.liquidRun(k).recovery)); }
   });
   it("every choice of the two controls can be drawn, or says why it stopped", () => {
     for (const id of [...F.STRENGTHS.map((s) => s.id), "rich-10-0.5", ...F.TAGS]) { const r = F.run(id); if (r.cells) expect(html(createElement(ColumnFigure, { id, name: id, height: r.cells[0]!.z + r.cells[r.cells.length - 1]!.z }))).not.toMatch(/NaN|undefined/); else expect(F.stopWords(r)).toMatch(/^stopped/); }

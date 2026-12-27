@@ -42,6 +42,7 @@ export type { LessonStep, SymbolGloss };
 export interface GasCite { readonly file: string; readonly contains: string }
 
 const PIPE = "src/unitOperations/hydraulics/Pipe.cpp";
+const FRIC_H = "src/unitOperations/hydraulics/friction/FrictionFactorCorrelation.H";
 const FRIC = "src/unitOperations/hydraulics/friction/FrictionFactorCorrelation.cpp";
 
 /** The engine statements the sections rely on (a fragment, never a line number). */
@@ -52,8 +53,8 @@ export const GAS_CITES: Readonly<Record<string, GasCite>> = {
   reynolds: { file: PIPE, contains: "const scalar Re   = G * D / mu;" },
   frictionDefault: { file: PIPE, contains: 'operDict->lookupWordOrDefault("model", "Churchill")' },
   transitionBand: { file: PIPE, contains: "is an interpolation, not a prediction" },
-  laminarBound: { file: PIPE, contains: "constexpr scalar Re_laminar = 2300.0;" },
-  turbulentBound: { file: PIPE, contains: "constexpr scalar Re_turb    = 4000.0;" },
+  laminarBound: { file: FRIC_H, contains: "constexpr scalar pipeLaminarBelowRe   = 2300.0;" },
+  turbulentBound: { file: FRIC_H, contains: "constexpr scalar pipeTurbulentAboveRe = 4000.0;" },
   churchillInner: { file: FRIC, contains: "const scalar a_inner = std::pow(7.0 / c.Re, 0.9) + 0.27 * c.relRough;" },
   churchillA: { file: FRIC, contains: "A = std::pow(-2.457 * std::log(a_inner), 16.0);" },
   churchillB: { file: FRIC, contains: "B = std::pow(37530.0 / c.Re, 16.0);" },

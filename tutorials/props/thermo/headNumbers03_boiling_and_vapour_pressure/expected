@@ -140,3 +140,6 @@ diag    scan_ethanol           n_points         12                 1e-4
 diag    scan_toluene           n_emptyCurves    0                  1e-4
 diag    scan_toluene           n_failures       0                  1e-4
 diag    scan_toluene           n_points         12                 1e-4
+diag    hv_water               MW               18.015           1e-4
+diag    hv_ethanol             MW               46.069           1e-4
+diag    hv_toluene             MW               92.141           1e-4

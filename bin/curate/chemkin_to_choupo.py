@@ -42,7 +42,7 @@ efficiencies, LOW, TROE, SRI, PLOG, REV, DUPLICATE/DUP, FORD, RORD.  Comments
 are `!`.
 
 WHAT IS WRITTEN AS A REACTION.  The engine's own CHEMKIN-native kinetics grammar
-(src/unitOperations/batch/BatchReactor.cpp:226-312): `kinetics { type; A; b; Ea;
+(src/unitOperations/batch/BatchReactor.cpp:227-313): `kinetics { type; A; b; Ea;
 units { A "cm3/mol/s"; Ea "<unit>"; } }`.  A and Ea are written AS PRINTED; the
 engine converts A (cm-mol-s -> kmol-m3-s, ckA_) and Ea (ckEa_) itself, so this
 tool does no A conversion.  Mapping: plain -> modifiedArrhenius (b may be 0, as

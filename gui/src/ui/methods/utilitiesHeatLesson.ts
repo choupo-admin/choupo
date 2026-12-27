@@ -201,7 +201,8 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
       + "both ends, while the engine's test reads the supply end only.  By that test, at the default "
       + "\\(\\Delta T_\\mathrm{min}\\) of 10 K, the oil serves duties up to 340 °C and the salt up to "
       + "490 °C.  Above the salt the catalogue holds nothing: the heat is supplied directly in a fired "
-      + "heater, whose temperature is an input in the examples of this chapter.",
+      + "heater, and the gas of its flame gives the heat while it cools down to the stack.  Example 5 takes "
+      + "the oil and the furnace from a run.",
     formula: String.raw`q = c_p\,(T_\mathrm{in} - T_\mathrm{out}), \qquad \dot m = \frac{Q}{q}`,
     where: [
       { sym: "q", means: "The heat a kilogram of the medium delivers between supply and return: the key dutyPerKg of its record.", unit: "J/kg" },
@@ -318,7 +319,7 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
       body: "That chapter finds, for a whole set of streams, the least hot and cold utility any recovery network can reach and where the pinch lies: the trade-off of this section without the single-exchanger restriction." },
     body: "A hot stream that must be cooled and a colder process stream that must be heated exchange "
       + "heat before either meets a utility; each kilowatt exchanged saves one of hot utility and one "
-      + "of cold.  The exchanger needs the area \\(A = Q/(U\\,\\Delta T_\\mathrm{lm})\\).  With "
+      + "of cold.  The exchanger needs the area \\(A = Q/(U\\,\\Delta T_\\mathrm{lm})\\) for the duty \\(Q\\).  With "
       + "\\(\\Delta T_\\mathrm{min}\\) the smallest temperature difference accepted between the two "
       + "streams, a counter-current exchanger recovers at most "
       + "\\(\\mathrm{CP}_\\mathrm{min}\\,(T_\\mathrm{h,in} - T_\\mathrm{c,in} - \\Delta T_\\mathrm{min})\\), "
@@ -333,13 +334,11 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
       + "or air.  For such low-grade heat the alternatives are the heat pump, computed above, and the "
       + "{@absorption-refrigeration|absorption chiller} and the organic Rankine cycle, which this chapter names and does not "
       + "compute.  \\(U\\) and the streams are the case's inputs: the example is a rating, not a design.",
-    formula: String.raw`Q = U A\,\Delta T_\mathrm{lm}, \quad \Delta T_\mathrm{lm} = \frac{\Delta T_1 - \Delta T_2}{\ln(\Delta T_1/\Delta T_2)}, \quad Q_\mathrm{rec} = \mathrm{CP}_\mathrm{min}\,(T_\mathrm{h,in} - T_\mathrm{c,in} - \Delta T_\mathrm{min})`,
+    formula: String.raw`Q_\mathrm{rec} = \mathrm{CP}_\mathrm{min}\,(T_\mathrm{h,in} - T_\mathrm{c,in} - \Delta T_\mathrm{min})`,
     where: [
       { sym: "U", means: "The {@overall-heat-transfer-coefficient|overall heat-transfer coefficient}.  An input; real values depend on the fluids and the exchanger.", unit: "kW/(m2 K)" },
       { sym: "A", means: "The heat-transfer area the duty needs.", unit: "m2" },
-      { sym: "\\Delta T_\\mathrm{lm}", means: "The log-mean temperature difference of the counter-current exchanger.", unit: "K" },
-      { sym: "\\Delta T_1", means: "The temperature difference between the streams at one end of the exchanger.", unit: "K" },
-      { sym: "\\Delta T_2", means: "The temperature difference between the streams at the other end.", unit: "K" },
+      { sym: "\\Delta T_\\mathrm{lm}", means: "The log-mean temperature difference of the counter-current exchanger: a mean of the temperature differences between the streams at its two ends, written out in the chapter on exchanger rating.", unit: "K" },
       { sym: "Q_\\mathrm{rec}", means: "The heat recovered between the two streams when the closer end reaches the minimum difference.", unit: "kW" },
       { sym: "\\mathrm{CP}_\\mathrm{min}", means: "The smaller of the two streams' heat-capacity flows (mass flow times specific heat).", unit: "kW/K" },
       { sym: "T_\\mathrm{h,in}", means: "The inlet temperature of the hot stream.", unit: "K" },
@@ -513,8 +512,7 @@ export const UTILITIES_LIMITS: readonly { id: string; title: string; body: strin
   {
     id: "inputs-not-facts",
     title: "Utility levels entered as inputs",
-    body: "The temperatures of the thermal oil and of the fired heater in Example 5, the header "
-      + "pressures, the fraction of the Carnot COP, the exchanger differences and the heat-transfer "
+    body: "The header pressures and the ambient temperature in Example 5, the fraction of the Carnot COP, the exchanger differences and the heat-transfer "
       + "coefficient are inputs whose defaults are placeholders.  The page states no price: the "
       + "catalogue's costs are declared assumptions of its records, and worth is shown as work per unit "
       + "of heat or of cold.",

@@ -255,6 +255,40 @@ struct Setting
     bool   hasTd = false;
 };
 
+//  THE UNIT OF A TRAJECTORY COLUMN, read from the name its writer gives it
+//  (`reactor.n_compB` is kmol); "" when the name does not say, which is the
+//  case of a controller's own MV, SP and PV.
+std::string unitOfColumn(const std::string& column)
+{
+    const std::string v = column.substr(column.rfind('.') + 1);
+    if (v.rfind("n_", 0) == 0) return "kmol";
+    if (v.rfind("x_", 0) == 0 || v.rfind("y_", 0) == 0 || v.rfind("z_", 0) == 0) return "mol/mol";
+    if (v == "T" || v.rfind("T_", 0) == 0) return "K";
+    if (v == "P" || v.rfind("P_", 0) == 0) return "Pa";
+    return "";
+}
+
+//  A HOLDUP READ AS A COMPOSITION (C1068).  A gain identified on `<unit>.n_<c>` is per kmol; a
+//  controller that reads `x_<c>` of the same vessel needs it per mole fraction, and the two
+//  differ by the vessel's total moles.  Returns that total when the record holds it constant
+//  (1e-6 relative), so that the conversion is exact; 0 when it moves or the column is no holdup.
+scalar constantHoldup(const Trajectory& tr, const std::string& column)
+{
+    const std::size_t dot = column.rfind('.');
+    if (dot == std::string::npos || column.compare(dot + 1, 2, "n_") != 0) return 0.0;
+    const std::string head = column.substr(0, dot + 3);
+    scalar lo = 0.0, hi = 0.0;
+    for (std::size_t r = 0; r < tr.values.front().size(); ++r)
+    {
+        scalar sum = 0.0;
+        for (std::size_t c = 0; c < tr.columns.size(); ++c)
+            if (tr.columns[c].rfind(head, 0) == 0) sum += tr.values[c][r];
+        lo = r ? std::min(lo, sum) : sum;
+        hi = r ? std::max(hi, sum) : sum;
+    }
+    return (lo > 0.0 && hi - lo <= 1.0e-6 * hi) ? 0.5 * (lo + hi) : 0.0;
+}
+
 const char* ZN_SOURCE =
     "Ziegler & Nichols, Trans. ASME 64 (1942) 759-765 -- open-loop"
     " (process reaction curve) settings, R = K/tau and L = theta";
@@ -299,6 +333,11 @@ int ReactionCurve::run(const DictPtr& dict,
     const std::vector<scalar>& u = tr.values[cU];
     const std::vector<scalar>& y = tr.values[cY];
     const std::size_t n = t.size();
+    const scalar holdup = constantHoldup(tr, yName);      // kmol; 0 = no conversion
+    const std::string uUnit = unitOfColumn(uName).empty() ? "unit of " + uName : unitOfColumn(uName);
+    const std::string yUnit = unitOfColumn(yName).empty() ? "unit of " + yName : unitOfColumn(yName);
+    const std::string xName = holdup > 0.0
+        ? yName.substr(0, yName.rfind('.') + 1) + "x_" + yName.substr(yName.rfind('.') + 3) : std::string();
 
     //  The sampling interval: the MEDIAN of the record's own spacing, so a
     //  short final step (endTime not a multiple of writeInterval) cannot
@@ -921,7 +960,10 @@ int ReactionCurve::run(const DictPtr& dict,
         std::cout << "\n  ---- the identification, segment " << reference
                   << " (the headline) ----\n"
                   << "    K     = " << fmtG(ref.K) << "   ["
-                  << yName << " per " << uName << "]\n"
+                  << yName << " per " << uName << ": " << yUnit << " / " << uUnit << "]\n"
+                  << (holdup > 0.0 ? "            " + fmtG(ref.K / holdup) + "   [" + xName
+                          + ", mole fraction, per " + uName + ": K over the vessel's " + fmtG(holdup)
+                          + " kmol, constant over this record]\n" : std::string())
                   << "    tau   = " << fmtG(ref.tau) << " s\n"
                   << "    theta = " << fmtG(ref.theta) << " s"
                   << (ref.thetaAtLowerBound ? "   (AT ITS LOWER BOUND)" : "")
@@ -942,8 +984,11 @@ int ReactionCurve::run(const DictPtr& dict,
                   << ", both against tolerance " << fmtG(settleTol) << "\n";
 
         std::cout << "\n  ---- the classical rules, and their disagreement ----\n"
+                  << "  Kc in " << uUnit << " / " << yUnit << (holdup > 0.0
+                         ? "; Kc(x) is for a controller that reads " + xName + " (Kc times " + fmtG(holdup) + " kmol)"
+                         : std::string()) << "\n"
                   << "  seg  rule             form     Kc            "
-                     "Ti [s]        Td [s]\n";
+                     "Ti [s]        Td [s]" << (holdup > 0.0 ? "       Kc(x)" : "") << "\n";
         for (const auto& [segIdx, st] : settings)
             std::cout << "  " << std::setw(3) << segIdx
                       << "  " << std::left << std::setw(16) << st.rule
@@ -953,6 +998,7 @@ int ReactionCurve::run(const DictPtr& dict,
                       << (st.hasTi ? sci(st.Ti, 5) : std::string("-"))
                       << "  " << std::setw(12)
                       << (st.hasTd ? sci(st.Td, 5) : std::string("-"))
+                      << (holdup > 0.0 ? "  " + sci(st.Kc * holdup, 5) : std::string())
                       << "\n";
         if (!lambdaHow.empty())
             std::cout << "    IMC closed-loop speed: " << lambdaHow << "\n";
@@ -1036,7 +1082,7 @@ int ReactionCurve::run(const DictPtr& dict,
     {
         std::ofstream f(tuneCsv);
         if (!f) throw std::runtime_error(locus + ": cannot write '" + tuneCsv + "'.");
-        f << "segment,du,rule,source,form,Kc,Ti,Td,KcK,thetaOverTau\n";
+        f << "segment,du,rule,source,form,Kc,Ti,Td,KcK,thetaOverTau,Kc_moleFraction\n";
         for (const auto& [segIdx, st] : settings)
         {
             const Segment& s = segs[static_cast<std::size_t>(segIdx - 1)];
@@ -1045,7 +1091,8 @@ int ReactionCurve::run(const DictPtr& dict,
               << ',' << fmtG(st.Kc)
               << ',' << (st.hasTi ? fmtG(st.Ti) : std::string(""))
               << ',' << (st.hasTd ? fmtG(st.Td) : std::string(""))
-              << ',' << fmtG(st.Kc * s.K) << ',' << fmtG(s.theta / s.tau) << '\n';
+              << ',' << fmtG(st.Kc * s.K) << ',' << fmtG(s.theta / s.tau)
+              << ',' << (holdup > 0.0 ? fmtG(st.Kc * holdup) : std::string("")) << '\n';
         }
         if (verbosity >= 2)
             std::cout << "    tuning settings -> " << tuneCsv << "\n";
@@ -1060,6 +1107,7 @@ int ReactionCurve::run(const DictPtr& dict,
     diag_["reference_segment"]     = static_cast<scalar>(reference);
     diag_["sampleInterval_s"]      = dtSample;
     diag_["K"]                     = ref.K;
+    if (holdup > 0.0) diag_["K_moleFraction"] = ref.K / holdup;
     diag_["tau_s"]                 = ref.tau;
     diag_["theta_s"]               = ref.theta;
     diag_["theta_atLowerBound"]    = ref.thetaAtLowerBound ? 1.0 : 0.0;

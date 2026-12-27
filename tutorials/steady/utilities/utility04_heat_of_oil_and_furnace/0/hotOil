@@ -1,0 +1,7 @@
+componentMolarFlows
+{
+    biphenyl    10 kmol/h;
+}
+
+T               623.15 K;
+P               10 bar;

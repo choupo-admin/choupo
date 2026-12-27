@@ -199,13 +199,41 @@ struct ReliefScenario
     std::string stream;      // the relieved stream, or the liquid that boils
     std::string phase;       // vapour | liquid  (what passes the device)
     std::string regime;      // critical | subcritical | liquid
+    //  GOVERNS | sized | notCause (computed: it cannot reach the set pressure)
+    //  | opens (it opens the valve and cannot accumulate) | notSized (a cause
+    //  this sizer has no method for, said with its reason).
+    std::string status;
+    //  One sentence a number cannot carry: the hypothesis of the row, or what
+    //  its number is not.  Empty when there is nothing to add.
+    std::string note;
+    //  What the row's area is when it is not THE area (C645): `lower` -- the
+    //  liquid equation on a liquid that flashes in the valve; `upper` -- a load
+    //  whose credits are printed and not taken; empty otherwise.
+    std::string bound;
+    //  The row's four numbers, as `values` publishes them under `prefix`.
+    scalar      W_kg_h = 0.0, P1_Pa = 0.0, T1_K = 0.0, A_mm2 = 0.0;
+};
+
+//  A cause of the family that has NO row of its own on this valve (C645): the
+//  designer ruled it out (`notCredible`, with a reason), nobody declared it
+//  (`NOT DECLARED`), or its load equation cannot be written for this item
+//  (`does not apply`).  Listed so that a cause left off is visible.
+struct ReliefAbsence
+{
+    std::string scenario;
+    std::string status;
+    std::string reason;
 };
 
 struct ReliefService
 {
     std::string                 protects;    // the protected item's id
+    std::string                 side;        // tube | shell, on an exchanger with two design pressures
+    scalar                      Pset_g = 0.0;// [Pa] gauge
     std::vector<ReliefScenario> scenarios;
+    std::vector<ReliefAbsence>  absent;
     std::string                 governing;   // the governing scenario's prefix
+    std::string                 caveat;      // what the governing claim leaves open; empty when nothing
 
     bool present() const { return !protects.empty(); }
 };
@@ -656,6 +684,7 @@ struct UtilityAllocation
     //  `unserved` and heatExchanger01 stood for a month as 93.79 kW of
     //  UNSERVED HEATING.  `carried` is the typed fact; `allocated` stays.
     bool        carried   = false;
+    bool        declared  = false;   // the FLOWSHEET named the utility (not the temperature pick)
 };
 
 //  A ZONED CONDENSER'S ROWS IN PLACE OF THE COLUMN'S ONE (C539).  `zoneRows`

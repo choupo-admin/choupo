@@ -450,8 +450,7 @@ Extractor::seedInterior(const DictPtr&                    unitDict,
     const sVector feedMol = molOf(inputs[0]);
     const sVector solvMol = molOf(inputs[1]);
 
-    const int N = static_cast<int>(
-        std::lround(unitDict->subDict("operation")->lookupScalar("stages")));
+    const int N = unitDict->subDict("operation")->lookupCount("stages");
     if (N < 1) throw std::runtime_error("Extractor: `stages` must be >= 1");
 
     std::vector<sVector> Emol(N, sVector(n, 0.0)), Rmol(N, sVector(n, 0.0));
@@ -537,7 +536,7 @@ int Extractor::solve(const DictPtr& dict,
 
     // ---- Operation block ----------------------------------------------
     auto oper = dict->subDict("operation");
-    const int N = static_cast<int>(std::lround(oper->lookupScalar("stages")));
+    const int N = oper->lookupCount("stages");
     if (N < 1) throw std::runtime_error("Extractor: `stages` must be >= 1");
 
     // One isothermal temperature for the whole column (LLE is weakly
@@ -871,13 +870,21 @@ int Extractor::solve(const DictPtr& dict,
                   << " search evaluations; restart runs are not in this count)\n";
     if (verbosity >= 2)
     {
+        scalar mFeed = 0.0, mSolv = 0.0;
+        for (std::size_t i = 0; i < n; ++i)
+        {
+            mFeed += feedMol[i] * thermo.comp(i).MW();
+            mSolv += solvMol[i] * thermo.comp(i).MW();
+        }
+        const scalar massRatio = (mFeed > 0.0) ? mSolv / mFeed : 0.0;
         std::cout << "\n=============  Liquid-Liquid Extraction (counter-current)  ===========\n"
-                  << "  Stages (theoretical, HARDWARE):  N = " << N << "\n"
+                  << "  Stages:  N = " << N << "   (equilibrium stages, the count the case declares)\n"
                   << "  Feed     F = " << std::scientific << std::setprecision(4) << F_feed
                   << " kmol/s  (stage 1, " << std::fixed << std::setprecision(1) << T_feed << " K)\n"
                   << "  Solvent  F = " << std::scientific << std::setprecision(4) << F_solv
                   << " kmol/s  (stage " << N << ", " << std::fixed << std::setprecision(1) << T_solv << " K)\n"
                   << "  Solvent / feed = " << std::setprecision(2) << (F_solv / F_feed)
+                  << " kmol/kmol (molar basis; " << massRatio << " kg/kg)"
                   << ",  T = " << std::setprecision(1) << T << " K,  P = "
                   << std::setprecision(3) << (P / 1.0e5) << " bar\n";
         std::cout << "  Extract  F = " << std::scientific << std::setprecision(4) << F_extract
@@ -905,11 +912,12 @@ int Extractor::solve(const DictPtr& dict,
                       << "   recovery = " << std::setprecision(1) << (100.0 * recovery[i]) << " %\n";
         }
         if (!std::isnan(shortcutN))
-            std::cout << "  Shortcut CHECK (Perry Eq. 15-43, case A, straight line):  N = "
+            std::cout << "  Shortcut ESTIMATE of the stage number (Perry Eq. 15-43, case A, straight\n"
+                         "  line, solute-free mole ratios, solvent and carrier taken as immiscible):  N = "
                       << std::fixed << std::setprecision(2) << shortcutN
                       << " from K'(feed end) = " << std::setprecision(4) << shortcutK1
                       << ", K'(raffinate end) = " << shortcutKr
-                      << ", E = " << std::setprecision(3) << shortcutE
+                      << ", E = " << std::setprecision(3) << shortcutE << " (molar)"
                       << "   (rigorous N = " << N << ";  a check, not a design)\n";
         else if (!shortcutWhy.empty())
             std::cout << "  Shortcut check not published: " << shortcutWhy << ".\n";

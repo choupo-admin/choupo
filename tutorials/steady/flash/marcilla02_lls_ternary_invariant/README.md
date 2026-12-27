@@ -7,8 +7,8 @@ two-liquid tie-line is **invariant**, so one tie-triangle describes the
 whole three-phase region.  Anchors staged in
 `docs/design/solid-migration-witness-data.md` §2a (interim).
 
-This is the state marcilla01 could not reach (its UNIFAC-VLE backbone
-keeps water/1-butanol miscible).  The backbone here is **UNIQUAC on the
+This is the state marcilla01 does not reach (its UNIFAC-VLE backbone
+opens only a shallow gap, and the run ends with one liquid).  The backbone here is **UNIQUAC on the
 cited Winkelman 2009 water/1-butanol set** (case-local record — the same
 values `vlle01_waterButanol` consumes inline, where they demonstrably
 open the gap).  The engine's first **PRESENT wet organic**: all three

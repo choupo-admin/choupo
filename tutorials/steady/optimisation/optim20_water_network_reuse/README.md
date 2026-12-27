@@ -58,12 +58,11 @@ the multipliers are printed lines of the run, not golden rows.  The splitter
 fraction is a ratio of two weights (`fractions ( $rAB $rAC )`, `rAC` a declared constant), a parametrisation
 that keeps every share inside the bounds.
 
-## Not built here
+## Regeneration
 
-Regeneration (a unit that removes a declared fraction of the contaminant, so
-that cleaned water is reused) is not part of this case: no shipped unit
-states a declared recovery on a liquid stream without a physical model (design
-request E10 of C1012).  The chapter says so and shows no regeneration number.
+A unit that takes part of the contaminant out, so that cleaned water is used
+again, is the next case: `optim21_water_network_regeneration`, the same three
+operations with a `declaredSeparator` between them.
 
 ## What to do
 

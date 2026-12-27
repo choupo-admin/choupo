@@ -155,12 +155,12 @@ def pipe_row(d, t_k, flow):
     dst, log = run("choupoSolve", PIPE, edit)
     k = json.loads(log.split("<<<Choupo:result-begin>>>")[1].split("<<<Choupo:result-end")[0])["kpis"]["P1"]
     if (d, t_k, flow) == (0.1, 300, 2000):
-        for key in ("velocity", "reynolds", "frictionFactor", "viscosity"):
+        for key in ("velocity", "reynolds", "frictionFactorDarcy", "viscosity"):
             g = float(re.search(r"^kpi\s+P1\s+%s\s+(\S+)" % key, (dst / "expected").read_text(), re.M).group(1))
             if abs(k[key] / g - 1) > 1e-6:
                 die("the %s of %s leaves its golden row" % (key, PIPE))
     shutil.rmtree(dst.parent, ignore_errors=True)
-    return {"v": float("%.7g" % k["velocity"]), "Re": float("%.7g" % k["reynolds"]), "f": float("%.7g" % k["frictionFactor"])}
+    return {"v": float("%.7g" % k["velocity"]), "Re": float("%.7g" % k["reynolds"]), "f": float("%.7g" % k["frictionFactorDarcy"])}
 
 
 def golden(case, kind, name, key):

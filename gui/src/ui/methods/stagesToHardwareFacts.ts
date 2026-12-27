@@ -204,22 +204,19 @@ export function fastReaction(): { haMin: number; haMax: number; eMin: number; eM
 }
 
 // ---- steps 11 and 12: one packing, two solutes (A2b) -----------------------------------------
-//  R9 (engine request, not in src): the absorption factor, the equivalent height and the liquid-film
-//  share are NOT printed by the engine today, so the page shows no number for them (named slots).
+//  The absorption factor, the equivalent height of a stage and the liquid film's share of the
+//  resistance are the engine's own (Theory Guide sec:packedAbsorberStages), read from the goldens.
 
 export interface PackedPair {
   label: string; solute: string; height: number; hog: number; nog: number; lOverV: number; recovery: number;
+  absorptionFactor: number; hetp: number; liquidShare: number;
 }
 export function packedPair(): PackedPair[] {
   const row = (which: "co2Water" | "nh3Water", solute: string, label: string): PackedPair => ({
     label, solute, height: golden(which, "height_m"), hog: golden(which, `H_OG_${solute}_m`),
     nog: golden(which, `N_OG_${solute}`), lOverV: golden(which, "L_over_V"), recovery: golden(which, `recovery_${solute}`),
+    absorptionFactor: golden(which, `absorptionFactor_${solute}`), hetp: golden(which, `HETP_equivalent_${solute}_m`),
+    liquidShare: golden(which, `liquidResistanceShare_${solute}`),
   });
   return [row("co2Water", "CO2", "carbon dioxide in water"), row("nh3Water", "NH3", "ammonia in water")];
 }
-/** The quantities of steps 11 and 12 the engine does not print yet (request R9): shown as empty slots. */
-export const R9_SLOTS: readonly { id: string; label: string }[] = [
-  { id: "lambda", label: "absorption factor of the solute (liquid flow over slope times gas flow)" },
-  { id: "hetp", label: "height equivalent to a theoretical stage of the bed" },
-  { id: "liquid-share", label: "share of the transfer resistance in the liquid film" },
-];

@@ -395,8 +395,46 @@ int Mixer::solve(const DictPtr& dict,
         publishPsdBlend(carriedMix);
         return 0;
     }
+    //  ---- NOTHING ARRIVES (C1012 E7) -------------------------------------
+    //
+    //  Every inlet at zero flow: the outlet is an EMPTY stream (F = 0, no
+    //  composition), which is an answer and not a failure -- the product a
+    //  plant does not make at one end of a design search.  Until then the
+    //  unit refused, so an optimiser could not visit the point.  T and P are
+    //  labels, nothing carries them: the declared T or the first inlet's, and
+    //  the lowest inlet pressure.  A composition asked of the stream is
+    //  refused by name (ResponseExtractor.cpp).  An inlet with a NEGATIVE
+    //  flow is still refused.
     if (F_out <= 0.0)
-        throw std::runtime_error("Mixer: total inlet flow is zero");
+    {
+        for (const auto& st : inletStates)
+            if (st.F != 0.0)
+                throw std::runtime_error("Mixer: inlet '" + st.name + "' has F = "
+                    + std::to_string(st.F * 3600.0) + " kmol/h and the inlets sum to "
+                    + std::to_string(F_out * 3600.0) + " kmol/h: no stream state exists");
+        ProcessStream out;
+        out.name = "mixed";
+        out.F    = 0.0;
+        out.T    = isothermal ? T_spec : T_first;
+        out.P    = std::isfinite(P_out) ? P_out : 101325.0;
+        out.z    = sVector(n, 0.0);
+        out.vf   = 0.0;
+        out.s    = s_out;
+        const std::string msg = "every inlet is at zero flow: the outlet is an EMPTY"
+            " stream (F = 0, no composition); its T and P are labels";
+        AdvisoryLog::instance().add("mixer", "info", "empty merge", msg);
+        if (verbosity >= 1) std::cout << "  [mixer] " << msg << "\n";
+        kpis_.clear();
+        kpis_["F_out"] = 0.0;
+        kpis_["T_out"] = out.T;
+        kpis_["P_out"] = out.P;
+        kpis_["vf"]    = 0.0;
+        kpis_["n_in"]  = static_cast<scalar>(inputs.size());
+        if (isothermal) kpis_["Q_kW"] = 0.0;
+        produced_.clear();
+        produced_.push_back(out);
+        return 0;
+    }
 
     sVector z_out(n);
     for (std::size_t i = 0; i < n; ++i) z_out[i] = Fz[i] / F_out;
@@ -426,6 +464,7 @@ int Mixer::solve(const DictPtr& dict,
     scalar vf_out    = vfFix;
     bool   outletPinned   = false;    // a pure fluid's quality, see below
     bool   resolvedOutlet = false;    // the adiabatic outlet on the report's surface
+    bool   ownEquilibrium = false;    // a declared-T outlet that left the inlets' one phase
     std::string regime = gasDominant ? "vapour" : "liquid";
     const std::string unitName = dict->name().empty() ? type() : dict->name();
 
@@ -722,6 +761,48 @@ int Mixer::solve(const DictPtr& dict,
     }
 
 
+    //  ---- A DECLARED T THAT CROSSES THE INLETS' OWN PHASE (C1067) ----
+    //
+    //  The label below is the inlets' phase, and it is exact when they agree
+    //  AND the outlet stays on their side.  A declared T need not: two cold
+    //  liquids merged at `T 385 K;`, 11 K above their dew point, left as a
+    //  LIQUID (vf 0) with the duty of a liquid -- 762 kW where bringing that
+    //  stream to a vapour takes 2546 -- at exit 0 and without a word.  So
+    //  where every inlet is of ONE phase, the outlet is asked its own
+    //  equilibrium at (T, P, z), as the adiabatic form's is, and publishes
+    //  it.  Inlets of UNLIKE phases keep the dominant label, which the
+    //  sentence further down explains and the energy report judges.
+    if (isothermal && (nVapIn == 0 || nLiqIn == 0) && F_out > 0.0)
+    {
+        std::string deferred;
+        const auto fs = flashState::equilibriumAt(T_out, P_out, z_out, false, vf_out,
+            thermo, "mixer '" + unitName + "' outlet", "model", &deferred);
+        if (fs)
+        {
+            const scalar vfEq = flashState::vapourFractionOf(*fs);
+            if (std::abs(vfEq - vf_out) > 1.0e-6)
+            {
+                std::ostringstream m;
+                m << std::setprecision(5) << "every inlet is " << regime
+                  << ", but at the declared T = " << T_out << " K and P = "
+                  << P_out / 1.0e5 << " bar this mixture is "
+                  << (vfEq >= 1.0 ? "all vapour"
+                      : vfEq <= 0.0 ? "all liquid"
+                      : "part vapour (vf = " + flashState::fmtG(vfEq, 5) + ")")
+                  << ": the outlet is published, and its duty priced, in that state";
+                if (AdvisoryLog::instance().addAnnouncedOnce(
+                        "mixerDeclaredTCrossesPhase:" + unitName, "model", "info",
+                        "mixer '" + unitName + "'", m.str()) && verbosity >= 1)
+                    std::cout << "  [mixer] " << m.str() << ".\n";
+                vf_out = vfEq;
+                regime = vfEq >= 1.0 ? "vapour (its own equilibrium at the declared T)"
+                       : vfEq <= 0.0 ? "liquid (its own equilibrium at the declared T)"
+                                     : "two-phase (its own equilibrium at the declared T)";
+                ownEquilibrium = true;
+            }
+        }
+    }
+
     //  ---- THE DUTY A DECLARED OUTLET TEMPERATURE IMPLIES (DEV.md 4c C74) ----
     //
     //  A declared `operation { T ...; }` is legitimate -- it is a mixer and a
@@ -868,7 +949,7 @@ int Mixer::solve(const DictPtr& dict,
         }
         std::cout
                   << "  Phase:         " << regime
-                  << (resolvedOutlet ? "  (vf = " : "  (dominant; vf = ")
+                  << (resolvedOutlet || ownEquilibrium ? "  (vf = " : "  (dominant; vf = ")
                   << std::fixed << std::setprecision(6) << vf_out << ")\n"
                   << "  Datum:         " << (useFormation ? "formation (H_stream)"
                                                           : "sensible (Hliquid)") << "\n"

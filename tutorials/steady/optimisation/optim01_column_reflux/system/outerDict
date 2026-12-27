@@ -10,9 +10,12 @@
   Minimise the reboiler vapour flow V_strip on the benzene/toluene
   column by tuning two design variables:
       * refluxRatio          continuous, [3.0, 5.0]
-      * feedStage            integer-valued (but treated as continuous by
-                              the simplex; the column code rounds to the
-                              nearest stage internally if asked), [6, 12]
+      * feedStage            a whole number, [6, 12]: `integer true;`
+
+  A feed enters ON a stage, so feedStage is declared `integer true;` and
+  the driver runs one Nelder-Mead search over R for EACH of its seven
+  values (a value with a fraction, which a simplex over both variables
+  would try, names no column and is refused).
 
   V_strip is a proxy for the reboiler duty Q_reboiler (Q_reb = V·ΔHvap
   at near-saturated bottoms).  Less V_strip → less steam → less OPEX.
@@ -21,17 +24,16 @@
   R rises but V grows with R via V = (R+1)·D); the trade-off is the
   product purity floor.  In this tutorial we do not impose a purity
   constraint — the student observes that, without it, Nelder-Mead
-  drives R to the floor (R = 3, V_strip = 0.0556 kmol/s).
+  drives R to the floor, R = 3.
 
   IMPORTANT — feedStage is an INACTIVE variable here.  With D fixed by
   the spec, the objective V_strip = (R+1)·D depends ONLY on R; feedStage
-  does NOT enter it, so the simplex never converges feedStage to anything
-  meaningful — it simply FLOATS (it drifts to ~9.8 in this run with no
-  effect on fBest).  It is kept in the variable list to show that an
-  optimiser will happily carry a variable the objective is insensitive
-  to.  To make feedStage matter you would add a purity-penalty term to
-  the objective (so the feed location changes the achievable purity) —
-  left as an exercise / future v0.18 SQP wrapper.
+  does NOT enter it, so the seven searches end at the same V_strip and
+  the stage reported is one of seven equal answers, NOT a design.  It is
+  kept in the list to show that an optimiser will happily carry a variable
+  the objective is insensitive to.  To make feedStage matter you would add
+  a purity-penalty term to the objective (so the feed location changes the
+  achievable purity), or a purity constraint under `method sqp;`.
 \*---------------------------------------------------------------------------*/
 
 type    optimization;
@@ -47,6 +49,7 @@ variables
     }
     {
         path     units[0].operation.feedStage;
+        integer  true;
         min      6;
         max      12;
     }

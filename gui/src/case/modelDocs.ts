@@ -98,6 +98,8 @@ const THEORY_DEST: Record<string, string> = {
   pfr: "ch:pfr",
   // the post-processing sizer of a catalyst converter's ONE pressure shell (C440): the beds' kinetic rate, Eq 39/40 and its 150 atm clamp, the wall
   converterShell: "sec:converter-shell",
+  // the post-processing sizer of a relief valve on an item already sized: the declared causes, the area equations, the governing one (C645)
+  reliefValve: "sec:relief-valve-sizing",
   gibbsReactor: "ch:gibbs-reactor",
   // the declared-reaction equilibrium reactor is derived inside the Gibbs-reactor chapter (same minimisation over the extents; its start is sec:equil-start)
   equilibriumReactor: "ch:gibbs-reactor",
@@ -174,6 +176,7 @@ const THEORY_DEST: Record<string, string> = {
   // rotating + electrical
   compressor: "ch:rotating",
   turbine: "ch:rotating",
+  ejector: "sec:ejector-unit",
   pump: "sec:pump-selection",   // choosing a pump: the generic estimates and the maker's curve (C441); the unit's chapter is ch:rotating
   pressureExchanger: "sec:pressure-exchanger",
   electricLoad: "ch:simple-ops",
@@ -181,6 +184,7 @@ const THEORY_DEST: Record<string, string> = {
   cyclone: "sec:cyclone",
   bagFilter: "ch:solids-sep",
   gasSolidSplitter: "ch:solids-sep",
+  declaredSeparator: "sec:declared-separator",  // removal fractions the case states, balances and duty only (C1012 E10)
   crystalliser: "ch:crystalliser",
   batchCrystalliser: "ch:crystalliser",
   coolingTower: "ch:coolingTower",   // Merkel enthalpy driving force
@@ -196,6 +200,7 @@ const THEORY_DEST: Record<string, string> = {
   batchStill: "ch:rayleigh",
   still: "ch:rayleigh",
   batchAccumulator: "ch:rk4-packed",
+  batchDiafilter: "sec:batch-diafiltration",   // three liquids, three densities; the washout law
   // simple plumbing
   mixer: "ch:simple-ops",
   reagentDoser: "sec:reagent-doser",   // the dose-to-pH law (sec:dose-to-ph) on a stream, its energy route; T_out includes the heat of the aqueous reactions, sec:reactive-reaction-heat (C629, C631)
@@ -241,6 +246,11 @@ const THEORY_DEST: Record<string, string> = {
   speciate: "ch:speciation",
   scalingScan: "ch:speciation",
 };
+
+// The types above that name a SIZER of the postDict's sizing pass and no unit
+// of the flowsheet: on a postDict line the section answers for the sizer
+// (case/keyHelp).  A word both registries know (`compressor`) stays the unit's.
+export const SIZER_SECTIONS: ReadonlySet<string> = new Set(["converterShell", "reliefValve"]);
 
 // A link that opens the theory guide at the unit's section, or null.
 export function theoryLink(type: string): string {
@@ -545,6 +555,7 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   "column.operation.seed:default":                                 { guide: "user",   dest: "sec:column-practice-converge" },
   "distillationColumn.model:totalReflux":                          { guide: "theory", dest: "sec:total-reflux" },
   "distillationColumn.model:rateBased":                            { guide: "theory", dest: "sec:rateBasedSegment" },
+  "distillationColumn.operation.feeds.height":                     { guide: "theory", dest: "sec:rateBasedProducts" },
   "distillationColumn.operation.condenser.type:decanter":          { guide: "theory", dest: "sec:column-decanter" },
   "distillationColumn.operation.efficiency":           { guide: "theory", dest: "sec:tray-efficiency-mesh" },
   "distillationColumn.operation.efficiency.lightKey":   { guide: "theory", dest: "sec:tray-efficiency-pseudobinary" },
@@ -598,6 +609,7 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   "flash.model:gibbsMinimisation":                                 { guide: "theory", dest: "sec:ll-stability-driven" },
   "column.model:totalReflux":                                      { guide: "theory", dest: "sec:total-reflux" },
   "column.model:rateBased":                                        { guide: "theory", dest: "sec:rateBasedSegment" },
+  "column.operation.feeds.height":                                 { guide: "theory", dest: "sec:rateBasedProducts" },
   "column.operation.efficiency":                       { guide: "theory", dest: "sec:tray-efficiency-mesh" },
   "column.operation.efficiency.lightKey":   { guide: "theory", dest: "sec:tray-efficiency-pseudobinary" },
   "column.operation.efficiency.heavyKey":   { guide: "theory", dest: "sec:tray-efficiency-pseudobinary" },
@@ -675,6 +687,7 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   "packedAbsorber.operation.interface:speciatedBulk": { guide: "theory", dest: "sec:speciatedFilm" },
   //  The packed absorber with a reaction source (C715 R1b).
   "packedAbsorber.operation.reaction": { guide: "theory", dest: "sec:packedAbsorberReaction" },
+  "packedAbsorber.operation.reaction.locus:liquid": { guide: "theory", dest: "sec:packedAbsorberLiquidReaction" },
   "packedAbsorber.operation.catalyst": { guide: "theory", dest: "sec:packedAbsorberReaction" },
   "packedAbsorber.operation.interface:reactiveFilm": { guide: "theory", dest: "sec:reactiveFilmColumn" },
   //  The packed absorber on a structured packing and the aqueous laws (C715 S4f).
@@ -781,6 +794,19 @@ const RECYCLE_KEY_DEST: Record<string, string> = {
 // section of its own.
 export function recycleKeyTheoryLink(key: string): string | null {
   const dest = RECYCLE_KEY_DEST[key];
+  return dest ? guideUrl("theoryGuide", dest) : null;
+}
+
+// The keys of a REACTION (constant/reactions) with a section of their own (C288): `heatOfReaction {}`
+// opens what the engine compares, what each reactor does with it and what it refuses.
+const REACTION_KEY_DEST: Record<string, string> = {
+  heatOfReaction: "sec:heat-of-reaction-measured",
+  dH_rxn: "sec:heat-of-reaction-measured",
+};
+
+// The Theory link of a reaction's key, or null for a key with no section of its own.
+export function reactionKeyTheoryLink(key: string): string | null {
+  const dest = REACTION_KEY_DEST[key];
   return dest ? guideUrl("theoryGuide", dest) : null;
 }
 

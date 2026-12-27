@@ -235,6 +235,10 @@ extent must satisfy `xi = r(xi) V_R` with every outlet flow >= 0 BEFORE any clip
 law with no root inside the interval (a zero order in the reactant that runs out)
 is refused naming it.  The multi-reaction probe tolerance is relative to the feed.
 `limitingReactant` is only the reference of X.  Theory Guide `sec:cstr-feasible-extent`.
+In the multi-reaction path a direct solve that misses (Monod growth with
+decay) is followed by the reactor's own start-up from a vessel full of feed,
+announced; "no steady state" is said only where the exhausted reactant's
+balance proves it (C1067).
 
 **THE OUTLET IS ITS OWN EQUILIBRIUM (2026-10-17, DEV.md 4c C73)** -- for the
 `cstr` and the `pfr` as for the `conversionReactor` (C72, one home:
@@ -299,7 +303,7 @@ resin, activity basis on UNIQUAC, kinetically limited at 49 % against the 76 %
 activity-based equilibrium the same rate law converges to as `V_R` grows.
 (`batchReactor`/`dynamicCSTR` remain power-law only.)
 
-**Non-isothermal** (multi-reaction path).  `thermalMode isothermal` (default) ·
+**Non-isothermal** (`reactions ( ... );`, or one `reaction <name>;`, which then takes the same path).  `thermalMode isothermal` (default) ·
 `adiabatic` · `heatExchange` (with flat `UA;` and `T_coolant;` keys beside it in
 `operation`), plus `T_guess` (K).
 ```
@@ -381,7 +385,7 @@ the feed at the feed's own T, P and composition -- no longer the sum of each com
 25 C `Vliq`.  The run's liquid-properties table names the unit and the method.  The bed's gas
 side (Ergun) was never on the liquid basis.  A property typed in `operation` is not read.
 
-**Non-isothermal** (multi-reaction path).  `thermalMode isothermal` (default — T imposed,
+**Non-isothermal** (`reactions ( ... );`, or one `reaction <name>;`, which then takes the same path).  `thermalMode isothermal` (default — T imposed,
 duty a result) · `adiabatic` · `heatExchange` (with flat `U;`, `areaPerVolume;` and
 `T_coolant;` keys beside it in `operation`).
 ```
@@ -519,7 +523,8 @@ Wire `V_R` to a DesignSpec on `approach_K` to SIZE the bed.  Example: the Dyson 
 of 4 of the ammonia reactor-model ladder: the engine SOLVES the bed volume),
 `ammoniaPEQ03_basicDesign`, and with Eq 39 in the props bench
 `tutorials/props/kinetics/ammoniaRate01_dyson_simon` (`rateLawBench`).
-The single-reaction paths (`reaction <name>;`) of `cstr` and `pfr` read `Arrhenius` only.
+An ISOTHERMAL `cstr` or `pfr` written with one `reaction <name>;` reads `Arrhenius` only; with another
+`thermalMode` it goes through the `reactions ( )` path and reads any law.  The key `mode` is refused on both.
 
 **CHEMKIN laws in the MULTI path (C-CHEMKIN slice 3).**  `kinetics { type modifiedArrhenius | thirdBody | falloff; ... }`
 (`ElementaryRate`) is read here with the SAME grammar as `batchReactor` (`A`, `b`, `Ea`, `units { A "cm3/mol/s"; Ea "kcal/mol"; }`,
@@ -554,7 +559,7 @@ reactor** (HDA, hydrotreating, …) where per-pass conversion is set by the
 catalyst / residence time, not by equilibrium.  It keeps a **finite**
 per-pass conversion, so it is the right reactor when a **recycle** is the
 point of the flowsheet (unlike `gibbsReactor`, which runs to ~complete
-conversion for an irreversible reaction).  Isothermal; the heat of reaction is
+conversion for an irreversible reaction).  Isothermal only (`mode adiabatic;` is refused by name); the heat of reaction is
 **computed from each species' `standardThermochemistry`** (elements datum) — it reports the
 resulting `dHrxn_kJ_per_mol` KPI and the duty `Q`.  A `dH_rxn` key in the reactions
 dict is **ignored** by the steady reactors; it is an announced override only for
@@ -646,7 +651,7 @@ reached only **kinetically**, needing rate data + residence).
 ```
 operation
 {
-    T                    <K>;   // isothermal (default = feed T)
+    T                    <K>;   // ISOTHERMAL only (default = feed T); `mode adiabatic;` is refused (C1067)
     temperatureApproach  <K>;   // optional MAGNITUDE >= 0; the sign is the engine's, per reaction
 }
 reactions   ( r1 r2 ... );      // names from constant/reactions (stoichiometry only;
@@ -792,6 +797,15 @@ judged: a feed already past the equilibrium at T (a quench stage) runs the
 transformation the other way, and the approach then lands on the feed's
 side.  A `gibbsMap` applies the same rule at every cell.
 
+**A `gibbsMap` cell says `converged 1` only on an equilibrium (C1067).**  A
+cell whose gas-only answer leaves a liquid of SEVERAL species unformed is
+solved again by `reactiveFlash` (KPI `n_mixed_liquid`; the mole fractions
+are those of the gas beside the liquid); a cell with no answer is written
+`converged 0` with `nan` and its cause is printed, and the other cells
+stand.  A map with no converged cell is refused.  A pure solid that would
+deposit above the window of the LIQUID heat capacity it is priced on, with
+no `solidHeatCapacity` in its record, is such a cell (glucose above 327 K).
+
 Three limits the engine states itself: the parameter is EMPIRICAL
 (calibrated against a real unit, never predicted); it is GLOBAL (one number
 for the whole reactor, so it cannot resolve per-reaction approaches such as
@@ -831,8 +845,8 @@ priced on the solid rung by the energy report and counted by the mass and
 element balances).  Limits, refused or unbuilt: one solid present at a time
 (two supersaturated at once REFUSES by name); `directMin` REFUSES (it
 publishes no element potentials, so the test has nothing to read); the
-`gibbsMap` props op does not carry the phase (`equilibriumReactor` does, since
-C14 slice 2 -- see its section).  Witness `tutorials/steady/gibbs/gibbs11_carbon_deposition`
+`gibbsMap` props op carries it cell by cell (CSV column `s_<name>`), and so does
+`equilibriumReactor` (C14 slice 2 -- see its section).  Witness `tutorials/steady/gibbs/gibbs11_carbon_deposition`
 (S/C 0.8 cokes, S/C 3 does not); gate `check_gibbs_solid_phase`.
 
 **THE SOLVE, LOGGED: `newtonLog <file>;` (2026-09-27, C15).**  Optional, in
@@ -879,13 +893,28 @@ unit that **takes** a Q (its hardware knob); a flash **gives** one.  That makes
 "impose 500 kW then separate" a `heater → flash` chain — see [`energy.md`](energy.md)
 → "the flash/heater rule".
 
+On a speciating electrolyte package a duty that passes the boiling point ends in
+the two-phase state the isothermal flash finds; one that passes every state the
+package can resolve is refused with the last state and the duty it takes
+(Theory Guide `sec:heater-refused-state`).
+
+**A package that declares two liquids** (`liquidPhases ( … … )` beside a
+`vapour`): the outlet of a heater, `phaseChanger`, valve, exchanger, mixer
+or `adiabaticFlash` is resolved with its two liquids when the liquid splits, and
+the duty is that of the vapour plus each layer; the log says `the liquid
+leaving is TWO liquids`.  The stream still carries only T, P, composition and
+vapour fraction.  A BINARY that ends exactly on its three-phase line (one
+temperature at one pressure, any vapour fraction) is refused by name: ask for a
+temperature or a duty off the line.  Theory Guide `sec:two-liquid-outlet`.
+
 ### `phaseChanger`  (aliases `boiler`, `condenser`)
 The dome-crossing phase-change unit: one stream in, one (two-phase-aware) stream
 out, the heat duty Q a **result**.  Where a `heater` takes a duty and returns the
 state, a `phaseChanger` takes a target state and lands the outlet **anywhere** on the
 (T, vf) surface — subcooled liquid, inside the dome (0 < vf < 1), or superheated
 vapour.  It wraps the isothermal-flash (vf, x, y) kernel + the dome-aware
-enthalpy `h = (1−vf)·h_f + vf·h_g`; Tsat(P) comes from the pure-fluid (IF97)
+enthalpy `h = (1−vf)·h_f + vf·h_g`; the KPI `Tsat` of a mixture is its DOMINANT component's, alone at the
+TOTAL pressure (the report says so: with air in a steam condenser the dew point is lower); Tsat(P) comes from the pure-fluid (IF97)
 kernel for an effectively-pure feed, else from inverting the **dominant**
 component's Antoine Psat curve.  `boiler`/`condenser` are the SAME class — the
 direction (and the role label `boiler` / `partial boiler` / `condenser` /
@@ -980,9 +1009,14 @@ reason "..."; tubeLengths ( { length <m>; } ... ); shellIDs ( { insideDiameter
 the calculated area stays what it was, the loop asks the duty times (1 + area) on
 each listed length, buys the length of smallest installed area and the smallest
 listed shell that holds the bundle, and the sheet shows `A_calculated`,
-`A_margined`, `A_bought` (the area the cost is priced on).  `overdesign` keeps its
+`A_margined`, `A_bought` (the area the cost is priced on), `A_neededByBought` (what the
+bought bundle needs with its own U; `A_calculated` is at the DECLARED tube length).  `overdesign` keeps its
 key and is named the rounding surplus on the sheet.  Case:
 `tutorials/steady/heat/hxBought01_margin_and_stock`; theory `sec:hx-bought`.
+
+**A pressure drop at or above the inlet pressure of its side is REFUSED**, and
+one above a tenth of it is announced for a vapour side: both correlations take
+the inlet density all along (C1067).
 
 `model geometry;` rates a declared tube bundle (U and area COMPUTED from the
 tubes, Gnielinski/Kern films and the wall) and `model design;` sizes one for a
@@ -1155,6 +1189,13 @@ operation { W_shaft  <W>;    eta 0.75; }   // motor given -> P_out, T_out result
 operation { P_out    30 bar; eta 0.75; }   // header given -> W_shaft, T_out results
 ```
 Both or neither refuses; `P_out <= P_in` refuses (a let-down is a `valve`).
+Volumes under the valve's names: `massFlow`, `Q_in`, `Q_out` [m3/s], `rho_in`, `rho_out`, `volumeRatio`; read the
+suction volume here, never from an upstream valve.  Theory Guide `sec:compressor-volume`.
+**The isentropic outlet may be WET** (C1011 E3): `vf_out_isen` stands beside `T_out_isen`; below 1 the run announces
+"WET ISENTROPIC COMPRESSION".  One fluid whose suction entropy is below its saturated vapour's at `P_out` (isobutane,
+butane, R-1234yf ... from a saturated suction) ends on the plateau: `T_out_isen` = Tsat(P_out), the vapour fraction by
+the lever rule, the work priced there; the real outlet likewise (vf < 1 published).  A mixture whose vapour-branch
+answer is not dry goes to the (P, S) and (P, H) flashes too.  Witnesses `refrigerant04_isobutane`, `column44_klemola_mvr`; Theory Guide `sec:compressor-wet-isentropic`.
 **Liquid in the suction refuses** (2026-10-21): the inlet is read by what it
 means -- an authored stream at its own (T, P, z), a produced one at its
 producer's answer -- and a vapour fraction below 1 stops the run, quoting it.
@@ -1199,23 +1240,35 @@ A two-phase discharge whose liquid MASS fraction (moisture) exceeds
 `operation { maxExhaustMoisture 0.12; }` (dimensionless, default 0.12, the
 usual last-stage erosion limit) prints an ADVISORY once; it changes no number
 and adds no KPI (witness `turbine05_exhaust_moisture_advisory`).
-A turbine on a MIXTURE finds both discharge states through the same door (PS, PH), never a Newton on T(S): S(T) has a kink at the dew point and the root can sit in its two-phase sliver (witnesses `turbine06_mixture_near_dew`, `turbine07_mixture_near_dew_low_p`, `turbine04_wet_expansion_deeper`); a single component and a compressor keep the T search.
+A turbine on a MIXTURE finds both discharge states through the same door (PS, PH), never a Newton on T(S): S(T) has a kink at the dew point and the root can sit in its two-phase sliver (witnesses `turbine06_mixture_near_dew`, `turbine07_mixture_near_dew_low_p`, `turbine04_wet_expansion_deeper`); a single component keeps the T search, and so does a compressor whose outlet is dry; inside the dome it uses the door (`vf_out_isen` < 1).
 A turbine on a PURE-FLUID package (IF97 water) finds its discharge by the state-inversion door
 (`flashState::specifiedFlash`, pairs PS then PH), so a wet exhaust inside the dome is exact
 (T = Tsat, vf by the lever rule); witness `rankine03_wet_exhaust` (quality 0.8735).
 A unit FED that wet exhaust (phaseChanger, heater, heatExchanger) prices its inlet at the vapour fraction the stream carries
 (`flashState::pinnedPureQuality` answers for a pinned or a produced pure stream; `declaredInletEnthalpy` prices it), never by a (T, P) flash on
 the plateau; witness `rankine04_wet_condenser` (condenser Q = -37.66 kW = m x h_fg, closure 100 %).
+**A WET INLET** is refused unless the case types `operation { minInletQuality q; }` (0 < q <= 1, default 1 = a
+vapour only): the smallest vapour fraction this stage admits.  Only ONE pure fluid on a `pureFluids` method
+(water: IF97): there a plain lever rule IS the stream's h and s, the price the reports use; a wet mixture needs
+its equilibrium split and is refused by name.  Also refused: steam wetter than the limit, a liquid at any limit, a
+limit out of bounds (judged before any unit runs, also on a stage fed by another unit).  The run announces the wet
+inlet once.  The expansion is an EQUILIBRIUM one at the declared `eta`: no supersaturation and no moisture loss, so
+declare an `eta` that allows for them.  In a steam chain only the stages after the saturation line need the key.
+Witnesses `turbine08_wet_inlet_stage` (5 bar, quality 0.95, to 1 bar, eta 0.85: 3.994 kW per mol/s, exhaust quality
+0.8875) and `stages04_steam_turbine_chain` (80 to 0.1 bar in four stages: 20.11 kW against 19.44 for one unit at the
+same eta).  The compressor has no such key: its wet suction stays refused, and the key typed there is announced as
+unread.  Theory Guide `sec:turbine-wet-inlet`.
 
 <!-- BEGIN GENERATED unit-acceptance turbine -- GENERATED by bin/curate/gen_unit_acceptance_docs.py from `choupoSolve --describe-units` and `choupoBatch --describe-units` (the one home: each unit's acceptance() declaration).  Do not edit; regenerate. -->
 **What `turbine` accepts** (generated from `choupoSolve --describe-units`; judged on each process inlet, before any unit runs when the inlet is authored, else at the unit's own solve):
 
 * **Models:**
-  * Every component of the inlet, as one vapour mixture priced by the package's enthalpy and entropy.
+  * Every component of the inlet: a dry inlet as one vapour mixture priced by the package's enthalpy and entropy, an admitted wet inlet as one pure fluid on its saturation line.
 * **May pass through:**
   * Nothing: no pass-through is offered, so every component it is handed enters its equations or is refused.
 * **Refuses:**
-  * A feed that is not a vapour -- The turbine prices its inlet and its isentropic path with the VAPOUR root of the package at the overall composition; a liquid or two-phase inlet would be expanded as if it were all vapour, hiding the latent heat of its liquid.
+  * A feed that is neither a vapour nor wet down to `minInletQuality` (default 1: vapour only) -- The turbine prices a dry inlet and its isentropic path with the VAPOUR root of the package at the overall composition; a liquid or two-phase inlet priced that way would be expanded as if it were all vapour, hiding the latent heat of its liquid.  An admitted wet inlet is priced on its equilibrium state (the lever rule between saturated liquid and saturated vapour), and the expansion is an equilibrium one at the declared eta: no supersaturation and no moisture loss are modelled.
+  * A feed failing `wetInletNeedsPureFluid` -- The wet-inlet expansion is written for ONE fluid on its saturation line, on a `pureFluids` method, where the vapour fraction and the pressure name the state.
 * **Needs:**
   * No package capability beyond the components' own records.
 <!-- END GENERATED unit-acceptance turbine -->
@@ -1844,14 +1897,13 @@ Delft).  Example: `packing05_schulz_record_0p10bar` (same numbers as packing01).
 Theory Guide: "The packing as a record".
 
 **Rate-based packed bed** (`model rateBased;`, the SAME `totalReflux {}` and
-`packing {}` blocks): the bed as M non-equilibrium segments (`packing { segments
+`packing {}` blocks, or a wired feed with two products, below): the bed as M non-equilibrium segments (`packing { segments
 100; }`), each with bulk vapour and liquid, interface compositions, the two
 fluxes and three temperatures; two films (the packing model's k_G, k_L, a_e),
 interface equilibrium, and the interface energy balance that fixes the two
 fluxes of a binary.  Needs the thermal conductivity of both phases in the package
 (`transport { vapour { thermalConductivity {...} } liquid { thermalConductivity
-{...} } }`).  Binary, packed, total reflux only; refused by name: a third
-component, a feed or reflux spec, trays, a non-ideal vapour, a reboiler composition
+{...} } }`).  Binary, packed; refused by name: a third component, trays, a non-ideal vapour, a reboiler composition
 with a component at zero (both components must be present; the transfer-unit
 `totalReflux` bed refuses it too), a non-positive height, diameter, pressure or
 F-factor, and a non-integer `segments`.  A non-ideal liquid
@@ -1861,6 +1913,25 @@ the transfer-unit bed.  Publishes the interface temperatures, the flux ratio and
 the liquid film's share along the bed.  Examples:
 `ratebased01_schulz_0p10bar` .. `ratebased04_schulz_delft_0p02bar`.
 Theory Guide: "The rate-based packed segment".
+
+**The same bed with ONE FEED AND TWO PRODUCTS** (no `totalReflux {}`): wire the
+feed (`in feed; outputs ( distillate bottoms );`) and write in `operation {}`
+`condenser { type total; }`, `feeds ( { stream feed; height 2.5 m; } );` (the
+height from the TOP of the packing, inside it), one specification at each end,
+and `packing {}` with its own `height`.  Pairs accepted: (`refluxRatio`,
+`distillateRate`) = bottoms by difference, (`refluxRatio`, `bottomsRate` or
+`boilupRatio` or `fFactor`), (`distillateRate`, `boilupRatio` or `fFactor`).
+`refluxTemperature` (K) subcools the reflux.  The bed HEIGHT is given and the
+PURITIES are results: there is no `nStages`, `feedStage`, efficiency or HETP to
+declare.  Put the feed stream at a pressure at least that of the bed at its
+height (top `P` plus the drop; 1.05 bar for a 1 atm column), or the run refuses it.
+Published per section (`_rectifying`, `_stripping`): `N_OG`, `H_OG`, `lambda`,
+`theoreticalStages`, `HETP`, `height`; and `x_D_LK`, `x_B_HK`, `boilupRatio`,
+`Q_condenser_kW`, `Q_reboiler_kW`.  Refused by name: a second feed (mix
+upstream), a partial condenser, `sideDraws`, `distillateRecovery`, a wired feed
+beside `totalReflux {}`.  With `limit transferUnits;` the feed must be saturated.
+Example: `ratebased07_feed_products_benzene_toluene`.
+Theory Guide: "A rate-based column with a feed and two products".
 ```
 { name column; type distillationColumn; model totalReflux;
   operation {
@@ -2086,7 +2157,7 @@ See [`energy.md`](energy.md) for the heat-port / heat-link / utility model.
 **What `distillationColumn` (alias `column`) accepts** (generated from `choupoSolve --describe-units`; judged on each process inlet, before any unit runs when the inlet is authored, else at the unit's own solve):
 
 * **Models:**
-  * Every component of every feed, equilibrated stage by stage on the package's K-values under constant molar overflow (a nonvolatile, K = 0, goes to the bottoms); the stage energy balance is NOT solved by the CMO method (the full MESH route solves it), and a Murphree efficiency only where declared (`model rateBased;`: a binary packed bed at total reflux, as non-equilibrium segments).
+  * Every component of every feed, equilibrated stage by stage on the package's K-values under constant molar overflow (a nonvolatile, K = 0, goes to the bottoms); the stage energy balance is NOT solved by the CMO method (the full MESH route solves it), and a Murphree efficiency only where declared (`model rateBased;`: a binary packed bed, at total reflux or with one feed and two products, as non-equilibrium segments).
 * **May pass through:**
   * Nothing: no pass-through is offered, so every component it is handed enters its equations or is refused.
 * **Refuses:**
@@ -2181,10 +2252,12 @@ operation { packing { record PallRing-metal-50; model BilletSchultes; diameter 0
 ```
 Structured packing: `model RochaBravoFair;` (record `Mellapak-250Y`) accepts `effectiveArea Tsai;` and `filmCoefficients Wang;` (aqueous laws; Theory Guide sec:packing-tsai, sec:packing-wang-films); `filmCoefficients Wang;` also under `model BilletSchultes;` on a random record with `correlations { Wang { MkL; MkG; } }` (Raschig Super-Ring #0.3, #0.5; Wang 2015 Table 5.3).  Refused by name: Tsai with any other model, Wang with Onda or Delft, Wang on a random record without the densities.  Measured on water: Tsai area within 6-7 %, Wang films 2-19 % in-sample, Valenz 2011 k_L a AAD 25 %; Rocha-Bravo-Fair's k_L ~2.6x measured.  Case `tutorials/steady/absorption/packedAbsorber03_CO2_water_mellapak250Y`.
 Speciated bulk (C715 E0b-1): `interface speciatedBulk; solutes ( NH3 );` on a reactive package speciates each cell's liquid (Davies, pH solved) and the physical film carries the FREE species, p* = 101325 a/K, E = 1 (a lower bound); isothermal only; default `interface molecularHenry;`.  Refused: I >= 0.5 mol/kg (use `ionic pitzerHMW`), non-reactive package, non-volatile solute.  Cases `packedAbsorber04_NH3_water_speciated` (recovery 99.9882 % vs 99.9808 % molecular), `packedAbsorber94_refusal_davies_ionic_strength`; Theory Guide sec:speciatedFilm.
-Reactive film (C715 E1b): `interface reactiveFilm; solutes ( CO2 ); kinetics { model PohoreckiMoniuk1988; A 11.916; B 2382; b { Na 0.12; OH 0.22; CO3 0.085; HCO3 0.0; } }` (optional `filmCells` 40, `filmGrading` 4) on a Pitzer reactive package: per cell the bulk is speciated at equilibrium and the electrolyte film (CO2aq + OH- -> HCO3- kinetic) is solved; W = -A J0 on both phases through a per-pass secant; isothermal.  Ha and Da_b printed per cell; Ha < 3 AND Da_b < 10 refused; element closures gated (1e-8 speciation, 1e-12 apparent), W + A J0 consistency 1e-6.  Cases `packedAbsorber05_CO2_NaOH_reactive` (recovery 44.80 % against 5.18 % at E = 1, E 11.5-12.2), `packedAbsorber95_refusal_reactive_film_slow_regime`; Theory Guide sec:reactiveFilmColumn.
+Reactive film (C715 E1b): `interface reactiveFilm; solutes ( CO2 ); kinetics { model PohoreckiMoniuk1988; A 11.916; B 2382; b { Na 0.12; OH 0.22; CO3 0.085; HCO3 0.0; } }` (optional `filmCells` 40, `filmGrading` 4) on a Pitzer reactive package: per cell the bulk is speciated at equilibrium and the electrolyte film (CO2aq + OH- -> HCO3- kinetic) is solved; W = -A J0 on both phases through a per-pass secant; isothermal.  Ha and Da_b printed per cell; Ha < 3 AND Da_b < 10 refused; element closures gated (1e-8 speciation, 1e-12 apparent), W + A J0 consistency 1e-6.  The report `profiles {}` also writes `filmProfile.csv` (no key): the film nodes of the top, middle and bottom cell (`z_m`), columns `s_over_delta`, `s_m`, `c_<species>_mol_m3`, `rate_CO2aq_mol_m3_s`, `pH`, `I_mol_kg`, `potential_F_RT`, `pStar_CO2_Pa`; s = 0 is the interface (p* = yI P), s = delta the bulk; KPIs `filmReactedShare_min`, `filmProfile_fluxGap_max`; Theory Guide sec:reactiveFilmProfile.  Cases `packedAbsorber05_CO2_NaOH_reactive` (recovery 44.80 % against 5.18 % at E = 1, E 11.5-12.2), `packedAbsorber95_refusal_reactive_film_slow_regime`; Theory Guide sec:reactiveFilmColumn.
 High-flux gas film (C715 E4b): `gasFilm highFlux;` (default `drift`, unchanged) replaces the linearised drift 1/(1-ytilde) and its 0.5 cap with the film at a finite total flux, N_i = y_I N_t + ky Xi(N_t/ky)(y_I - y), Xi = Phi/(e^Phi - 1), carrier stagnant (Taylor & Kooijman 2014 eqs 3.78-3.82); under `energy adiabatic;` the solvent carries it too and h_G gets Ackermann's Xi(sum W Cp / Gam_V) (Treybal 1980 eq 3.70); isothermal it is a frozen factor (1/(1-y)_logmean for one solute).  Refused: with `limit dilute;`; an isothermal film with no carrier left.  Code `src/unitOperations/separation/packed/HighFluxFilm.H`; test `test/high_flux_film.cpp` (gate check_packed_section arm 9); Theory Guide sec:packedHighFluxFilm.  The reactive film with `energy adiabatic;` stays refused.
-Reaction source (C715 R1b): `catalyst { mass 150 kg; }` and `reaction { locus bulk|catalyst|film; stoichiometry ( { component methanol; nu -1; } ... ); kinetics { model expression; ... } }` (or `equilibrium { Ka ...; }`, never both; ONE `locus`, a list is refused).  The source nu r (times m_cat dz/Z, locus catalyst) enters the liquid row of every cell: no extent unknown, no -dH_r r term (energy rows are on the elements datum), V_L,b = holdup less the film printed, film share printed, element closures gated; a species absent from both inlets is stepped to zero by a fraction-to-boundary rule.  A declared diffusivity absent from the catalogue is announced (Stokes-Einstein to T).  Cases `packedAbsorber07_catalytic` (methyl acetate hydrolysis on Amberlyst 15, extent -5.905e-6 kmol/s, 12.5 % of the absorbed ester), refusals `packedAbsorber96_refusal_two_loci`, `packedAbsorber97_refusal_ka_and_rate`; Theory Guide sec:packedAbsorberReaction.
+Reaction source (C715 R1b): `catalyst { mass 150 kg; }` and `reaction { locus liquid|bulk|catalyst; stoichiometry ( { component methanol; nu -1; } ... ); kinetics { model expression; ... } }` (or `equilibrium { Ka ...; }`, never both; ONE `locus`, a list is refused).  The source nu r (times m_cat dz/Z, locus catalyst) enters the liquid row of every cell: no extent unknown, no -dH_r r term (energy rows are on the elements datum), V_L,b = holdup less the film printed, film share printed, element closures gated; a species absent from both inlets is stepped to zero by a fraction-to-boundary rule.  A declared diffusivity absent from the catalogue is announced (Stokes-Einstein to T).  Cases `packedAbsorber07_catalytic` (methyl acetate hydrolysis on Amberlyst 15, extent -5.905e-6 kmol/s, 12.5 % of the absorbed ester), refusals `packedAbsorber96_refusal_two_loci`, `packedAbsorber97_refusal_ka_and_rate`; Theory Guide sec:packedAbsorberReaction.
+Reaction in the liquid, film AND bulk (C677 S1): `reaction { locus liquid; ... kinetics { model expression; basis reactorVolume; rateOf extent; ... } }`, `energy adiabatic;`: one homogeneous law, the film in closed form per cell (a = Ha coth Ha, b = Ha/sinh Ha, Ha = sqrt(k' D)/k_L), the bulk = holdup less the reactant's film.  The law must be first order in ONE dissolved reactant (the solvent may react too) and independent of the products; refused by name otherwise, and with `gasFilm highFlux;`, `energy isothermal;`, `interface speciatedBulk|reactiveFilm;`, a `catalyst` block, or a liquid inlet whose reactant would be lost more than 1.8 times over in the first cell (the message gives the `segments`).  `locus bulk;` is the same liquid with an inert film: it prints Ha and announces when the film is not inert (Ha > 0.3).  KPIs `Ha_min`, `Ha_max`, `cells_Ha_below_0p3`, `cells_Ha_0p3_to_3`, `cells_Ha_above_3`, `filmConsumed_<s>_kmol_s`, `bulkConsumed_<s>_kmol_s`, `filmConsumedShare_<s>`, `reactantClosure_<s>`, `theta_max`; profile columns `Ha`, `N0_<s>_kmol_m2_s`, `Ndelta_<s>_kmol_m2_s`, `filmConsumed_<s>_kmol_s`, `bulkConsumed_<s>_kmol_s`, `filmEnhancement_<s>`, `theta`.  Case `packedAbsorber08_liquid_reaction` (illustrative constant: Ha 1, recovery 82.5 %, 36.9 % of the reaction in the film); Theory Guide sec:packedAbsorberLiquidReaction.
 Case: `tutorials/steady/absorption/packedAbsorber01_CO2_N2_water_isothermal`; adiabatic: `tutorials/steady/absorption/packedAbsorber02_NH3_air_water_adiabatic` (Theory Guide sec:packedAbsorberEnergy).
+KPIs per transferring solute `<s>`: `recovery_<s>`, `N_OG_<s>`, `H_OG_<s>_m`; `absorptionFactor_<s>` (A = L/(m G), a mean over the bed), `HETP_equivalent_<s>_m` (bed height over its theoretical stages, counted cell by cell) and `liquidResistanceShare_<s>` (0-1, the liquid film's part of the resistance to transfer; not the volume share `filmShare`).  A and HETP are absent, with the reason printed, on `interface speciatedBulk|reactiveFilm` and when the driving force changes sign; HETP also with a `reaction` in the bed.  Profile columns `lambda_<s>` (= m G/L), `liquidResistanceShare_<s>`.  `packedAbsorber01`: A 1.162, HETP 1.016 m, share 0.884; `02`: 3.755, 0.681 m, 0.175; `05`: share 0.953 only.  Theory Guide sec:packedAbsorberStages.
 Theory Guide: sec:packedAbsorber (equations, validity, refusals, evidence: identities plus an in-sample correlation, no measured anchor yet).  Refusal cases `packedAbsorber90`-`93`.
 
 <!-- BEGIN GENERATED unit-acceptance packedAbsorber -- GENERATED by bin/curate/gen_unit_acceptance_docs.py from `choupoSolve --describe-units` and `choupoBatch --describe-units` (the one home: each unit's acceptance() declaration).  Do not edit; regenerate. -->
@@ -2206,7 +2279,10 @@ Theory Guide: sec:packedAbsorber (equations, validity, refusals, evidence: ident
 <!-- END GENERATED unit-acceptance packedAbsorber -->
 
 ### `stripper`
-Mirror of absorber.
+Mirror of absorber.  The solvent does NOT evaporate: the run says so and prints
+the mole fraction the leaving gas could hold and its share of the solvent fed
+(9.7 % on `stripper01_NH3_water`).  KPIs `K_<c>` at the feed's temperature,
+`K_top_<c>` and `K_bottom_<c>` at the two ends of the solved profile.
 ```
 inputs  (liquidIn  strippingGas );
 outputs (strippedLiquid  richGas );
@@ -2329,8 +2405,9 @@ transport { liquid {
 ```
 The viscosity is asked only under a `massTransfer` or `pressureDrop` model; the
 module publishes the density and viscosity it used as the KPIs `rho_feed` and
-`mu_feed`.  The batch diafilter takes its density the same way (the make-up
-solvent shares it).  An ion's film coefficient is priced on its species
+`mu_feed`.  The batch diafilter asks for three densities, each at the
+liquid's own composition: the retentate at every instant, the permeate, and
+the make-up solvent.  An ion's film coefficient is priced on its species
 record's D0, scaled to temperature by Stokes-Einstein when the case declares
 a liquid viscosity.
 
@@ -2452,7 +2529,9 @@ a 0.23, b 0.567, c 0.33 — Bowen et al. 1997, as used by Geraldes & Afonso
 2007).  Both are evaluated per solute on the solute's own D.
 
 Inputs (`feed`), outputs (`retentate permeate`).  KPIs: `J_w_avg`,
-`R_obs_<solute>`, `water_recovery`, `dP_feed`, etc.
+`R_obs_<solute>`, `recovery_volume` (permeate volume over feed volume, both at the
+feed's density; also published under its older name `water_recovery`),
+`recovery_water` (water in the permeate over water in the feed), `dP_feed`, etc.
 
 **Transport laws** (`transport <word>;`, the local J_w–c_m–c_p problem at
 each channel node):
@@ -2589,6 +2668,11 @@ each channel node):
   }                                   // c_gel in kg/m3
   ```
   `transportParameters {}` is the same block `batchDiafilter` hands its law.
+  A FITTED membrane record may carry the gel and the film (`gel {}`, `film {}`,
+  written by `fitParameters` with `model gelPolarisation`): then write neither
+  `transportParameters {}` nor `k_film`.  Its film was measured on a bench, so a
+  unit of another area or temperature must say `filmTransfer "why it holds";`
+  (`docs/ai/membrane-research.md` section 6).
   Witness `membrane19_uf_gel_polarisation` (every UF number in it is a
   HYPOTHETICAL teaching value, said in its header).
 * `constantRejection` — **a constant INTRINSIC rejection per solute**
@@ -2775,7 +2859,7 @@ balances its wall friction plus the gravity component along the pipe,
 ANNOUNCES it as an assumption (site line, end-of-run caveat block, result
 JSON) — a declared value announces nothing.  It is published as a KPI and
 printed in the verbosity ≥ 2 banner.  Gas friction Fanning (Blasius above
-Re 2100, 16/Re below); solids friction Yang (1974), on the voidage
+Re 2300, 16/Re below); solids friction Yang (1974), on the voidage
 `1−ε = ρ*/ρ_p` and `u_t/u_p` — his vertical equation when `|dz/L| > 0.5`,
 else the horizontal one, which adds the Froude number `u_g/√(gD)`; a voidage
 outside the window the unit applies (0.994 ≤ ε ≤ 0.9995, printed with the
@@ -3479,8 +3563,11 @@ energy report prices the same streams.  That duty is a boundary energy item
 is announced UNAVAILABLE and no `Q_kW` is published.  Use it when (a) a furnace/heater downstream fixes T
 anyway (e.g. a reactor feed whose furnace is lumped into the reactor's
 `operation.T`), or (b) the author wants the mixed temperature as a
-specification.  A declared-T mixer labels its outlet with the flow-weighted
-DOMINANT phase and does not resolve it.  Mixing (F, composition, P) is
+specification.  Where every inlet is of ONE phase the outlet is published in
+its own equilibrium at the declared T (two cold liquids at a T above their
+bubble point leave part or all vapour, with that duty; announced, C1067);
+with inlets of UNLIKE phases it carries the flow-weighted DOMINANT phase and
+is not resolved.  Mixing (F, composition, P) is
 exact either way; only the T datum is the question, and here the author
 owns it.
 ```
@@ -3488,6 +3575,15 @@ inputs  (s1  s2  s3 );  outputs (merged );
 operation {}                  // adiabatic: T_out is a result
 operation { T 330 K; }        // isothermal: T_out declared, its duty published as Q_kW
 ```
+
+**Every inlet at zero flow** (C1012 E7): the outlet is an EMPTY stream, F = 0
+with no composition, announced once; its T (the declared one, or the first
+inlet's) and P (the lowest inlet's) are labels, nothing carries them.  It was
+refused before ("total inlet flow is zero"), so an optimizer could not visit a
+plant that makes nothing of one product.  A driver that asks an empty stream
+for `x_<c>`, `w_<c>` or `wpct_<c>` is refused by name; `F`, `F_mass` and
+`m_<c>` are zero.  A `splitter` and another `mixer` pass it on; a unit that
+needs a composition refuses in its own words.
 
 **Powders alone** (2026-10-18): a merge whose inlets carry ONLY solids (a
 blender) is solved on the solid rung -- adiabatic, SUM H_solid(in) =
@@ -3593,6 +3689,40 @@ operation { fractions ( 0.6  0.4 ); }
   * No package capability beyond the components' own records.
 <!-- END GENERATED unit-acceptance splitter -->
 
+### `declaredSeparator`
+A separation STATED BY ITS RESULT: for each component, the fraction of the
+inlet that leaves with the second outlet, written by the case.  Use it for a
+step whose equipment is not chosen yet (a regeneration of water, a clean-up);
+the run says "the removal fractions are DECLARED by the case, not predicted".
+Both outlets keep the inlet's T and P and take their own phase there.
+```
+in  dirty;  outputs ( treated  removed );
+operation { removal { phenol 0.90;  water 0.01; } }
+```
+A component left out stays with `treated` and is named in the run.  A
+fraction outside [0, 1], a name that is no component, any other key, or a
+number of outlets other than two is refused.  KPIs: `removal_<component>`,
+`removedMassFlow` (kg/s), `removedMassFraction`, `Q` / `Q_kW` (the heat that
+holds the outlets at the inlet's T: zero for an ideal liquid, the latent heat
+when the removed part is a vapour there).  It declares no separation work, so
+the second-law table marks the unit; T0 times its entropy is the least power a
+real separation with that split needs.  Theory Guide `sec:declared-separator`;
+cases `tutorials/steady/separation/declaredSep01_used_water` and
+`tutorials/steady/optimisation/optim21_water_network_regeneration`.
+
+<!-- BEGIN GENERATED unit-acceptance declaredSeparator -- GENERATED by bin/curate/gen_unit_acceptance_docs.py from `choupoSolve --describe-units` and `choupoBatch --describe-units` (the one home: each unit's acceptance() declaration).  Do not edit; regenerate. -->
+**What `declaredSeparator` accepts** (generated from `choupoSolve --describe-units`; judged on each process inlet, before any unit runs when the inlet is authored, else at the unit's own solve):
+
+* **Models:**
+  * Every component of the one inlet, in any fluid phase, divided between two outlets by the fraction the case declares for it (none declared: all of it stays in the treated stream); the split is declared, never predicted, and both outlets keep the inlet's temperature and pressure.
+* **May pass through:**
+  * Nothing: no pass-through is offered, so every component it is handed enters its equations or is refused.
+* **Refuses:**
+  * No package capability beyond the components' own records.
+* **Needs:**
+  * No package capability beyond the components' own records.
+<!-- END GENERATED unit-acceptance declaredSeparator -->
+
 ### `valve`
 Isenthalpic throttle (outlet = the (P, H) flash via `flashState::specifiedFlash`; a pure fluid thrown into its saturation plateau leaves at Tsat(P) with the lever-rule vapour fraction: `valve02_wet_letdown_water`, and on an equation of state `valve03_propane_letdown_evaporator`): drops pressure to `P` at constant enthalpy; `T_out`
 and the vapour fraction are RESULTS (a real-gas EoS flashes the let-down).
@@ -3628,6 +3758,71 @@ by definition).  Worked example:
 * **Needs:**
   * No package capability beyond the components' own records.
 <!-- END GENERATED unit-acceptance valve -->
+
+### `ejector`
+Steam-jet ejector, one stage: a stream at high pressure (the MOTIVE) leaves a
+nozzle as a fast jet, drags a stream at low pressure (the LOAD) along, and the
+mixture is slowed in a diffuser, where its velocity becomes pressure.  No
+shaft, no moving part, adiabatic.  Three efficiencies, all REQUIRED and all
+DECLARED by the case (no default; the run announces them as declared), and no
+geometry.
+```
+inputs  ( motive  load );          // THE ORDER IS THE MEANING; both all vapour
+outputs ( discharge );
+operation { eta_nozzle 0.90;  eta_mixing 0.85;  eta_diffuser 0.80; }   // each in (0, 1]
+```
+* **The discharge pressure is a RESULT.**  There is no `P_out` key.  To reach a
+  given pressure, let a `designSpec` in `system/outerDict` move the motive
+  flow (`streams.<motive>.F`) until `<unit>.P_out` is the target
+  (`ejector02_two_stage_intercondenser`, `ejector03_single_stage_to_atmosphere`).
+* Equations, per kilogram, `omega` = kg of load per kg of motive (on MASS):
+  `V_jet^2/2 = eta_n [h_m - h(P_s, s_m)]`; mixing at the suction pressure with
+  the load at rest, `V_mixed = sqrt(eta_x) V_jet / (1 + omega)`;
+  `h_0 = (h_m + omega h_s)/(1 + omega)`; the discharge pressure is the one with
+  `h(P_out, s_mixed) - h_mixed = eta_d V_mixed^2/2`; the discharge leaves at
+  `(P_out, h_0)`.  Every state is the package's equilibrium state
+  (`flashState::specifiedFlash`), so a wet jet and a wet mixture are priced
+  with their liquid.
+* REFUSES by name: other than two inlets, one of them with no flow or not all
+  vapour, a motive pressure not above the load's, an efficiency missing or
+  outside (0, 1], a `P_out` typed in `operation`, a state inside the unit that
+  is fully condensed, and one with liquid below the triple point of the
+  condensing component
+  (`ejector07_suction_below_triple_point_refused`).
+* KPIs: `omega`, `P_out`, `compressionRatio`, `P_out_zeroLoad` (the highest
+  discharge pressure the efficiencies allow, at no load), `V_jet`, `V_mixed`,
+  `T_nozzleExit`, `vf_nozzleExit`, `T_mixed`, `vf_mixed`,
+  `T_out`, `vf_out`, `Sgen_nozzle` / `Sgen_mixing` / `Sgen_diffuser` /
+  `Sgen_total` [W/K], and the throat on two routes, `_equilibrium` (the vapor
+  condenses at once) and `_dryVapour` (it does not have the time):
+  `P_throat_`, `A_throat_`, `d_throat_`.
+* It publishes NO duty and NO shaft work, so its energy verdict reads
+  `NOT_JUDGED` (as a `valve`'s does); its own first law is the KPI
+  `energyIdentity_W`.
+* What it does not say: how the ejector behaves away from its design point, or
+  when it stops (that needs the geometry).  Held to no measured ejector.
+
+Worked example: `tutorials/steady/hydraulics/ejector01_steam_jet_air_load`; the
+whole vacuum system of a column head (condensers, vent condenser, two stages or
+three, each motive flow found by one `designSpec`):
+`vacuum01_column_head_two_stage`, `vacuum02_deep_vacuum_three_stage`, Theory
+Guide `sec:vacuum-system-column`.
+
+
+<!-- BEGIN GENERATED unit-acceptance ejector -- GENERATED by bin/curate/gen_unit_acceptance_docs.py from `choupoSolve --describe-units` and `choupoBatch --describe-units` (the one home: each unit's acceptance() declaration).  Do not edit; regenerate. -->
+**What `ejector` accepts** (generated from `choupoSolve --describe-units`; judged on each process inlet, before any unit runs when the inlet is authored, else at the unit's own solve):
+
+* **Models:**
+  * Every component of the two inlets, mixed into one discharge and priced at phase equilibrium by the package.
+* **May pass through:**
+  * Nothing: no pass-through is offered, so every component it is handed enters its equations or is refused.
+* **Refuses:**
+  * A feed that is not a vapour -- Both inlets are entrained or expanded as a vapour.
+  * The motive inlet carrying something that is not a vapour -- The motive's nozzle starts from a vapour.
+  * The suction inlet carrying something that is not a vapour -- The load is entrained as a vapour.
+* **Needs:**
+  * No package capability beyond the components' own records.
+<!-- END GENERATED unit-acceptance ejector -->
 
 ## Storage and inventory
 
@@ -3736,8 +3931,10 @@ line to write in the property dictionary (DEV.md 4c C421).
 }
 ```
 KPIs: `deltaP`, `dP_friction`, `dP_fittings`, `dP_elevation`, `P_in`,
-`P_out`, `velocity`, `reynolds`, `frictionFactor`, `regime` (0 laminar /
-1 transition / 2 turbulent), `head_loss_m`, `density`, `viscosity`.
+`P_out`, `velocity`, `reynolds`, `frictionFactorDarcy` (f of `dP = f L/D rho v^2/2`;
+`frictionFactor` is the same number under its older name; a Fanning factor, the kind of an
+exchanger's `f_tube`, is a quarter of it), `regime` (0 laminar, below Re 2300 / 1 transition /
+2 turbulent, above 4000), `head_loss_m`, `density`, `viscosity`.
 
 **A NON-NEWTONIAN liquid (C421 (7); Theory Guide `sec:pipe-nonnewtonian`).**  When the
 property dictionary declares the liquid's flow curve (`transport { liquid { rheology {
@@ -3753,8 +3950,9 @@ form 3 is asked at the wall stress (state, time dependence and domain refused th
 (eqs. 3.70-3.73, window `2900 <= Re_MR <= 36000`, `0.36 <= n' <= 1`; the book: methods differ by
 +-50 %).  Fittings take the Newtonian K with a warning.  Extra KPIs: `wallShearStress`,
 `wallShearRate`, `nPrime`, `mPrime`, `viscosityApparentWall`, `tailShare` (the part of the flow
-standing on the chord below the lowest measured rate); `viscosity` is the effective `tau_w D/(8V)`,
-`reynolds` is `Re_MR`, `frictionFactor` stays the Darcy factor.  Witnesses:
+standing on the chord below the lowest measured rate) and `viscosityEffective` = `tau_w D/(8V)` (older name
+`viscosity`), which is NOT `viscosityApparentWall` = tau/rate at the wall; `reynolds` is `Re_MR`, laminar below
+2100 where a Newtonian line uses 2300, and `frictionFactorDarcy` is the Darcy factor.  Witnesses:
 `tutorials/steady/hydraulics/pipe04_powerlaw_polymer_solution` (Example 3.1),
 `pipe05_herschelbulkley_clay_slurry` (Example 3.3).
 
@@ -3867,7 +4065,11 @@ Witness: `tutorials/steady/hydraulics/agitation01_helical_ribbon_polymer_melt` (
 
 ### `batchReactor`
 Closed vessel, RK4 in time.  `mode isothermal` (T held) or `adiabatic`
-(T integrated via Σ rᵢΔH/ΣnᵢCp).  Single or list of reactions
+(T integrated via Σ rᵢΔH/ΣnᵢCp).  **No vapour is modelled in a liquid vessel**:
+at the first step where the liquid would boil at the vessel's P the run
+announces `ABOVE ITS BUBBLE POINT` with the time, T and bubble pressure, once,
+and goes on (C1067); nothing is said when the package cannot price the bubble
+point or the listed components do not fill the declared V.  Single or list of reactions
 (`reactions (A B );`).
 **Adiabatic energy basis** `operation { mode adiabatic; energy liquidDH | gasConstantV | gasConstantP; }`:
 `liquidDH` (default) = sum r V dH(T) over liquid Cp, dH re-read at the vessel's T at every step so H = const on the canonical surface (a restart from a written instant reproduces the uninterrupted run; a declared `dH_rxn` override stays constant); `gasConstantV` = closed rigid ideal gas, dU = 0,
@@ -4085,8 +4287,17 @@ explicit RK4 is bounded by `6 u_i/dz` instead of `2 u_i/dz`.
 (`c_max_over_feed_<i>`, `c_min_<i>`, `q_max_over_qstar_feed_<i>`, `q_min_<i>`).
 Witness: `batch29_pulse_two_schemes` (a linear pulse, both schemes, against
 the closed-form moments); Theory Guide, section "The convection scheme and its
-numerical dispersion".  With `solutionControl { write false; }` in controlDict
-the bed writes no `<t>/<unit>.profile`.
+numerical dispersion".
+
+The field along the bed is `<t>/<unit>.profile`, one file per bed in every
+`<t>/` the run writes, the last instant included, plus `0/<unit>.profile` at
+the start: one row per cell, columns `z` (cell center, m), `P` (ergun, Pa),
+`c_<i>` (mol/m3), `q_<i>` (mol/kg), `T` (thermal, K).  Its last `c_<i>` is
+`c_out_<i>` and its mean `q_<i>` is `qbar_<i>` of the `trajectory.csv` row at
+that time.  `solutionControl { interval T; }` in controlDict (a whole multiple
+of `writeInterval`) sets how many there are, at most 100 by default;
+`solutionControl { write false; }` writes none.  It is a result, not restart
+state: a bed's `<t>/` renamed `0/` is refused.
 
 `transportCorrelations { }` (in `operation`; DEV.md 4c C450) answers "where
 would `Dax`, `k_f` and `k_LDF` come from?" from the literature, evaluated at
@@ -4346,11 +4557,31 @@ comes through the factory: `solutionDiffusion`, `DSPM-DE` and
 probe and has no batch case -- with the same `membrane` asset
 record, the same `osmotic {}` and `polarisation {}` blocks) once per instant
 instead of once per channel node.
-Well mixed, so one bulk composition; the permeate's solvent is closed on
-the SAME declared solution density the concentrations were built from, so
-the vessel conserves mass to machine precision.  Two modes, one line apart:
-`concentration` (no make-up: the vessel shrinks, solutes concentrate) and
-`constantVolume` (diafiltrate added at the permeate rate: solutes wash out).
+Well mixed, so one bulk composition.  Three liquids, each priced by the
+package at its OWN composition and all at `P_feed`: the retentate as it is
+now, the permeate, the make-up (pure solvent).  The solvent that left is
+make-up minus what the vessel gained, so mass closes as an identity.  Two
+modes, one line apart: `concentration` (no make-up: the vessel shrinks,
+solutes concentrate) and `constantVolume` (make-up at the permeate's
+VOLUMETRIC rate, `Q_d = Q_p`: solutes wash out; the level drifts only by a
+volume of mixing, published as `V_drift_rel`).  The mode is only where the run
+STARTS: a recipe changes the make-up ratio `Q_d/Q_p` while the vessel filters,
+so ONE run concentrates and then washes:
+
+```
+recipe
+(
+    { time 18487; action setParameter; unit retentate; key diafiltrateRatio; value 1; }
+);
+```
+
+`diafiltrateRatio` takes any value from 0 (concentration) to 1 (constant
+volume); above 1, `key mode` and any other key are refused by name.  A run of
+more than one ARC (a stretch at one ratio, no transfer) also publishes, per arc
+`k`: `arc<k>_tStart_s`, `_tEnd_s`, `_diafiltrateRatio`, `_V_initial_m3`,
+`_V_final_m3`, `_V_permeated_m3`, `_diavolumes`, `_m_permeated_kg`,
+`_m_diafiltrate_kg`, `_J_w_mean_LMH`, `_R_avg_<s>`, `_recovery_<s>`,
+`_washoutIdeal_<s>` (and `_V_drift_rel` at ratio 1).
 The vessel is open in BOTH directions, so the make-up enters the campaign
 ledger under its own kind word `externalIntake` (never as a re-declared
 feed).  Initial holdup comes from `0/internalStates/<unit>` (a `holdup {}`
@@ -4379,13 +4610,14 @@ block) — an inline `initial {}` is refused.
 }
 ```
 **The lesson is the point.**  The hand derivation of constant-volume
-diafiltration, `c/c0 = exp(−(1−R)·N)` with `N` the diavolumes, assumes a
+diafiltration, `c/c0 = exp(−(1−R)·N)` with `N = ∫Q_d/V dt` the diavolumes, assumes a
 CONSTANT rejection; it is not constant (the solute leaves, the osmotic
 pressure falls, the flux climbs, the observed rejection rises).  So the
-unit publishes `R_obs_<solute>` at every instant and, in `constantVolume`
-mode, `washoutActual_<solute>` beside `washoutIdeal_<solute>` — the ideal
+unit publishes `R_obs_<solute>` at every instant and, for a run that made up
+solvent, `washoutActual_<solute>` beside `washoutIdeal_<solute>` — the ideal
 evaluated from THIS RUN's own initial R and its own diavolumes, computed
-and never declared, so the gap cannot have been arranged.  Fouling is
+and never declared, so the gap cannot have been arranged.  Both are ratios of
+AMOUNTS; with the volume moving the ideal is `exp(−(1−R)·(N + ln(V0/V)))`.  Fouling is
 resistance in series on the permeance handed to the transport law,
 `1/A_eff = 1/A_w + r_f(v)`, `v = V_permeated/A`, by one of Hermia's
 blocking laws (`cake`: `r_f = k·v`; `intermediate`: `1/A_eff = e^{k v}/A_w`);
@@ -4402,21 +4634,45 @@ averaged over what permeated), `c_bInitial_<s>` = n0/V0, `R_avg_<s>` =
 permeate against the charge: below `R_avg` when the retentate concentrates,
 above it when the solute is washed out) -- the integral advanced by the same
 integrator as the inventory; definitions in `docs/ai/membrane-research.md`
-§5.  Declare `timeStepping adaptive;` in the case's `controlDict`: without
-it choupoBatch advances this vessel by its own fixed explicit Euler step of
-`deltaT` (first order).  NOT modelled,
+§5.  The liquids: `rho_initial_kgm3`, `rho_final_kgm3`, `m_permeated_kg`,
+`m_diafiltrate_kg`; columns `rho_kgm3`, `m_perm_kg`, `diafiltrateRatio`
+(`Q_d/Q_p`, 0 to 1).  With `transport gelPolarisation`: column `cJ_<gel>`
+(bulk concentration × flux, g/(m2 h)) and `c_gelOverE_<gel>` (c_gel/e),
+`cJ_max_<gel>` with `c_atCJmax_<gel>` (kg/m3; found on the flux law between the
+written rows) and `cJ_max_passed_<gel>` (1 only if the run went through the
+maximum; 0 = its largest value is where it stopped).  c_gel/e is the best
+concentration to wash at only if S = 0, the flux is at the gel limit there and a
+last concentration follows.  Declare `timeStepping adaptive;` with
+`timeSteppingControl { rtol 1.0e-9; atol 1.0e-14; }` in the case's
+`controlDict`: without it choupoBatch advances this vessel by a fixed RK4 step
+of `deltaT`.  The `V` of the holdup file is NOT read (the moles are; the run
+prints both when they differ).  A recipe `transfer` into or out of the vessel
+during the run opens a new arc and is never counted as permeate: `recovery_<s>`
+is then what did not cross the membrane over what was charged, and
+`concentrationFactor` and the washout pair are given by arc only.  A charge at
+another temperature and a continuous feed (another vessel's `dischargeTo`) are
+refused by name.  NOT modelled,
 said plainly: any k_film correlation, temperature transients, critical
 flux, gel layers, cleaning/backwash cycles, any prediction of `k`, and the
 pump work (`energyLedgerGap` names it; the campaign energy balance is
 UNAVAILABLE rather than closed with a term quietly zero).  Witnesses:
 `tutorials/batch/membrane/diafilter01_nf_desalting` (5.44 diavolumes: NaCl
-washed to 50.2 %, MgSO4 held at 99.2 %, actual 0.5015 vs ideal 0.4970) and
+washed to 50.2 %, MgSO4 held at 99.2 %, actual 0.5019 vs ideal 0.4966) and
 `diafilter02_fouling_decline` (same run plus a HYPOTHETICAL `cake` law:
 permeance to 72.5 % of clean, 4.74 diavolumes, 53.4 % of the NaCl left)
 and `diafilter03_dspmde_batch` (DSPM-DE, the pore solved at every instant,
 in batch concentration to a factor 3.9 under the adaptive sweep: the NaCl
 rejection falls 0.691 → 0.554 as the retentate concentrates; R_avg 0.635,
-against the charge 0.467).  Gate: `check_diafiltration`.
+against the charge 0.466), and the chained pair
+`diafilter04_peg_nacl_concentrate_wash` -> `diafilter04b_peg_nacl_wash`
+(ultrafiltration on the gel law, 1 m3 to 45.31 L, then the salt washed to
+20 ppm; the retentate goes from 999.1 to 1016.9 kg/m3 and the second case
+begins at the volume the first ended at), and `diafilter05_peg_nacl_one_run`,
+the same process in ONE run (22.06 times smaller, 3.932 diavolumes, 19.66 ppm;
+9.051e-4 of the salt kept against the ideal 8.899e-4), and
+`diafilter07_peg_nacl_fitted_bench`, the film and the gel read from a fitted
+record with a named transfer from 0.036 to 5.072 m2.  Gates:
+`check_diafiltration`, `check_fit_then_simulate`.
 
 <!-- BEGIN GENERATED unit-acceptance batchDiafilter -- GENERATED by bin/curate/gen_unit_acceptance_docs.py from `choupoSolve --describe-units` and `choupoBatch --describe-units` (the one home: each unit's acceptance() declaration).  Do not edit; regenerate. -->
 **What `batchDiafilter` accepts** (generated from `choupoBatch --describe-units`; judged on the vessel's initial holdup, in its initialise -- choupoBatch has no pre-solve pass):
@@ -4569,11 +4825,28 @@ recipe
     { time 200;  action setParameter; unit reactor;  key T_setpoint; value 350.0; }
     { when { unit reactor; quantity x_ethanol; op lt; value 0.30; }
       action transfer; from reactor; to still; fraction 0.5; }
+    { when { unit retentate; quantity c_b_NaCl; op le; value 3.4e-4; }
+      action end; }
 );
 ```
-Actions: `transfer` (partial via `fraction`), `setParameter`, `when`
-condition-triggered (`quantity` can be `T`, `total`, `n_<comp>`,
-`x_<comp>`; `op` is `gt`/`ge`/`lt`/`le`).
+Actions: `transfer` (partial via `fraction`), `setParameter`, `end` (stops
+the campaign; no other key).  An event has ONE trigger, `time` or `when`.
+
+`when { unit; quantity; op; value; tolerance; }`: `quantity` is `T`, `total`,
+`n_<comp>`, `x_<comp>`, or any column the unit writes to `trajectory.csv`, by
+its own name and in its own unit (`value` is then a bare number: a unit word on
+it is refused); `op` is `gt`/`ge`/`lt`/`le`.  It fires once.
+* `timeStepping adaptive;`: the event acts at the INSTANT the condition starts
+  to hold, located by integrating again inside the step to `tolerance` [s]
+  (optional; 1e-6 of `writeInterval`).  The run prints `[event] ... LOCATED at
+  t = ...`.  If a vessel of the run steps itself (a still, a fixed bed) it acts
+  at the next write point, and the run says so.
+* `timeStepping fixed;` (the default): it acts at the end of the step of
+  `deltaT` in which it happens; `tolerance` is refused.
+`action end` makes `t_end` the time to the target and publishes
+`campaign.ended_by_recipe` 1; 0, with a WARNING, if the condition never came
+(`t_end` is then `endTime`).  Refused if it already holds at the start.
+Witness: `tutorials/batch/membrane/diafilter06_peg_nacl_to_targets`.
 
 A `batchReactor` accepts `setParameter` keys `T_setpoint` and `T` (an
 announced T impulse) and, since 2026-10-11, `adiabatic`: `value 1` is a
@@ -4589,6 +4862,9 @@ feed event at the failure written as a transfer: the remaining feed held
 back, dosed on, or the whole tank entering) and
 `batch28_dosing_vessel_limit` (a day tank holding a quarter of the feed).
 
+A `batchDiafilter` accepts `diafiltrateRatio` (0 to 1, the make-up over the
+permeate by volume): `tutorials/batch/membrane/diafilter05_peg_nacl_one_run`.
+
 # choupoCtrl / choupoSemiContinuous (dynamic continuous, with / without control)
 
 The dynamic units below run under BOTH binaries (one driver,
@@ -4601,11 +4877,9 @@ control layer (`controllers (...)`).  The class boundary is refused one way
 
 ### `dynamicCSTR`
 Constant-volume continuous CSTR, optional jacket (UA·(T_j-T)).  RK4 on packed
-`(nᵢ, T)`.  MV/CV string-keyed registry so controllers bind by name.  Its outflow is
-molar and equal to the inflow, so a reaction that changes the number of moles
-(Σν ≠ 0) drains or swells the holdup at a fixed V and never reaches a steady state --
-ANNOUNCED at its site and in the caveat block (for a long-time answer use the steady
-`cstr`).  `reversible true;` or `A_rev`/`Ea_rev` on its `Arrhenius` word is read by
+`(nᵢ, T)`.  MV/CV string-keyed registry so controllers bind by name.  Its outflow
+keeps the liquid volume (below), so a reaction that changes the number of moles
+(Σν ≠ 0) reaches a steady state.  `reversible true;` or `A_rev`/`Ea_rev` on its `Arrhenius` word is read by
 the shared `RateLaw` (both legs; before 2026-10-25 the reverse leg was dropped).
 `kinetics { type Arrhenius; }` or **`type LHHW;`** (the shared `RateLaw`; same
 `catalystLoading` key as the batch reactor).  Example: `ctrl07_lhhw_inhibition` — the
@@ -4667,9 +4941,17 @@ a `Signal` `staircase` on `inletField F` for the exponential feed, and a publish
 the volume is the water's) with a named `lostMass` component for the mass its efficiencies < 1 take out, so the mass balance
 closes (1.6e-14).  The paper's V(t) is its own; Theory Guide `sec:fedbatch-mazzoleni` says which equations and tables were read.
 A `batchReactor` cannot carry a fed-batch: it has no continuous feed and its volume does not follow a recipe `transfer`.
-`operation { energy isothermal; }` holds T and solves no energy equation
-(announced; the first law is withheld) -- for a vessel with NO reaction and NO
-jacket (both refused), e.g. the recirculation tank of a feed-and-bleed loop
+**Constant volume (the default):** the outflow keeps the LIQUID volume of the
+charge, `F_out = (dV/dt with the outlet shut) / (V/n)`, on the package's liquid
+density; it equals the molar inflow only when nothing (reaction, temperature,
+composition) changes the volume.  A package with no liquid density gives
+`F_out = F_in`, announced.  A declared `V` that differs from the volume of the
+charge by more than 2 % is announced: the rate laws divide by the declared V.
+`operation { energy isothermal; }` holds T (no jacket: `UA` is refused).  With
+a reaction the duty that does it is computed and published at every instant as
+`Q_hold_kW` (needs per-species enthalpies, refused by name otherwise) and the
+first law is claimed.  Without one no energy equation is solved (announced; the
+first law is withheld), e.g. the recirculation tank of a feed-and-bleed loop
 whose solute carries no heat capacity (`unsteady04_uf_feed_and_bleed_startup`).
 Absent, the energy equation is chosen by probing, as before.
 
@@ -4736,7 +5018,7 @@ is `unsteady07_fast_tank_full` with its small tank reduced that way (the
 pass-through: it reads `inputStreams`, which a single inlet does not supply.
 
 **WHO SETS THE FLOW OF A LOOP (refused before integrating since 2026-11-12,
-review row TI-02).**  A constant-volume `dynamicCSTR` passes `F_out = F_in`
+review row TI-02).**  A constant-volume `dynamicCSTR` follows what it is fed
 and a quasi-steady unit's outflow follows its inflow, so on a loop made only
 of such units nothing says how much circulates.  The flow is determined when
 (i) the loop is FED from outside -- a domain inlet or a stream from another
@@ -4964,7 +5246,14 @@ carried to T by Watson — refuses without Tc/Tb/HvapTb or at T >= Tc),
 infinite-dilution value, the direction named), `D_L_effective` (the binary liquid's
 value by the declared rule), `D_L_effective_<c>`, `D_L_MS_<i>_<j>`, `Gamma_<i>_<j>`,
 `D_L_Fick_<i>_<j>`, `D_G_effective_<c>` (three or more components: Theory Guide
-"The multicomponent liquid diffusivity").  `Psat_<comp>`, `gamma_<comp>`,
+"The multicomponent liquid diffusivity").  A transport key belongs to one phase:
+a vapour key at a liquid state is refused, and the reverse; for a liquid's curve
+over T past its boiling point write `liquidAt saturation;` in `state {}`.
+Transport groups (`Pr`, `Pr_liquid`, `nu`, `nu_L`, `alpha`, `alpha_L`,
+`Sc_gas_<c>`, `Sc_liquid_<solute>_in_<solvent>`, the same for `Le`,
+`cp_mass_liquid`, `cp_mass_vapour`, `rho_vapour`; `Re`, `Pe_heat`,
+`Pe_mass_...` with `scales { velocity; length; }`): list in `thermo.md`.
+`MW` (molar mass of the composition, kg/kmol), `MW_<comp>`, `Psat_<comp>`, `gamma_<comp>`,
 `y_eq_<comp>`, `Cp_liquid_<comp>`, `Hvap_<comp>` are PER-COMPONENT (one value per named
 compound); the rest are mixture scalars at `state.composition`.
 
@@ -4996,10 +5285,12 @@ operation { stages 5;  solvent benzene;  temperature 298.15 K; }
 Example: `extract01_ethanol_water_benzene`.
 
 Beside the rigorous count the unit prints and publishes a Kremser-Souders-Brown
-CHECK (Perry's 9th ed. Eq. 15-43, case A): KPIs `N_shortcut`, `E_shortcut`,
+ESTIMATE of the stage number (Perry's 9th ed. Eq. 15-43, case A, straight line,
+immiscible solvents, molar solute-free ratios; the printed solvent/feed is
+kmol/kmol with the kg/kg beside it): KPIs `N_shortcut`, `E_shortcut`,
 `Kp_feedEnd`, `Kp_raffinateEnd`, with K' = Y/X read from the two end stages the
-cascade solved (solute-free mole ratios).  A check on a straight line, not a
-design; not published when a stage did not split.  An optional declared HETS
+cascade solved.  It can differ from the declared count by two or three stages
+and is not a design; not published when a stage did not split.  An optional declared HETS
 turns stages into a height, a rating on the case's own number (none ships):
 ```
 operation { stages 5;  solvent methylIsobutylKetone;
@@ -5266,7 +5557,7 @@ type       optimization;
 variables
 (
     { path units[0].operation.refluxRatio;  initial 2.5;  min 1.5;  max 5.0; }
-    { path units[0].operation.feedStage;    initial 6;    min 3;    max 10; }
+    { path units[0].operation.feedStage;    integer true;  min 3;  max 10; }
 );
 objective  { kind kpi; path units[0].V_strip;  sense minimize; }
 report     { file opt_history.csv; }

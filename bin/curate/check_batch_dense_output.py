@@ -35,10 +35,13 @@ batch06_adaptive_runaway on a 0.5 s write grid: one batchReactor, 1201 write poi
       steps, so most rows are interpolated): the H, O and N atoms of every row equal
       those of row 0 to 1e-7 relative.  The defect: a log-space interpolant on the
       species rows broke the atom balance by 7e-5 inside a step.
-  (f) THE DIRECTORIES STAY RESTARTABLE.  batch20 (a fixed bed that writes
-      <t>/<bed>.profile) writes a profile only into a directory the cadence gives, and
-      every directory holds internalStates/; batch24_tsa_until_css writes a directory at
-      the instant `repeat untilCSS` stops.
+  (f) THE DIRECTORIES STAY WHOLE.  Every directory of batch20 (a fixed bed, a directory at
+      every second write point) holds internalStates/ and the bed's profile, no profile sits
+      anywhere else, and its numbers are the trajectory row's (bed_profiles.py, C706);
+      batch24_tsa_until_css writes a directory at the instant `repeat untilCSS` stops, and
+      that one too holds its profile: as shipped, and with `solutionControl { interval 1500; }`,
+      where the stop (write point 48) is not a multiple of the cadence (5), so a unit told
+      BEFORE the stop whether the instant gets a directory is told wrongly.
 
   (g) THE GRID OF A STIFF NETWORK IS HELD TO A TIGHT REFERENCE (C473 h).  The 235-reaction
       nox03_millerbowman_large on a 1 ms write grid, free stepping, at rtol 1e-8 under
@@ -78,6 +81,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bed_profiles  # noqa: E402
 import gatekit  # noqa: E402
 
 CASE = "tutorials/batch/reactor/batch06_adaptive_runaway"
@@ -270,25 +274,34 @@ def main():
         if steps_in(outL) * 2 > len(rowsL) - 1:
             failures.append("(e) the rtol 1e-3 probe took a step per write point: its rows are not interpolated")
 
-    # (f) restartable directories
-    def beds(case, edit_wi=None):
+    # (f) whole directories
+    def beds(label, case, solution="", teeth=False):
         with gatekit.probe_copy(case, strip=STRIP) as c:
-            clean(c)
+            bed_profiles.fresh(c)
+            if solution:
+                cd = Path(c) / "system/controlDict"
+                cd.write_text(cd.read_text() + "\n" + solution + "\n")
             rc_, out_ = gatekit.run(batch, c, inside=True)
             dirs = sorted((d for d in Path(c).iterdir()
                            if d.is_dir() and re.fullmatch(r"[0-9.eE+-]+", d.name) and d.name != "0"),
                           key=lambda d: float(d.name))
             bad = [d.name for d in dirs if not (d / "internalStates").is_dir()]
             last = float(list(csv.reader(open(Path(c) / "trajectory.csv")))[-1][0]) if (Path(c) / "trajectory.csv").exists() else -1
-            return rc_, bad, (float(dirs[-1].name) if dirs else -1), last, len(dirs)
-    rc20, bad20, _, _, n20 = beds("tutorials/batch/adsorber/batch20_thermal_breakthrough")
-    if rc20 or bad20 or n20 == 0:
-        failures.append(f"(f) batch20: exit {rc20}, {len(bad20)} of {n20} directories lack internalStates/ "
-                        f"(e.g. {bad20[:3]}): a fixed-bed profile was written into a directory the cadence skipped")
-    rc24, bad24, lastDir, lastT, n24 = beds("tutorials/batch/adsorber/batch24_tsa_until_css")
-    if rc24 or bad24 or abs(lastDir - lastT) > 1e-6 * max(1.0, lastT):
-        failures.append(f"(f) batch24_tsa_until_css: the last directory is t = {lastDir:g} but the run stopped at "
-                        f"t = {lastT:g} (exit {rc24})")
+            lastDir = float(dirs[-1].name) if dirs else -1
+            if rc_ or bad or not dirs:
+                failures.append(f"(f) {label}: exit {rc_}, {len(bad)} of {len(dirs)} directories lack internalStates/ "
+                                f"(e.g. {bad[:3]})")
+                return
+            if abs(lastDir - last) > 1e-6 * max(1.0, last):
+                failures.append(f"(f) {label}: the last directory is t = {lastDir:g} but the run stopped at t = {last:g}")
+            found = bed_profiles.check(c, {"bed": 25}, out_)
+            if teeth:
+                found += bed_profiles.teeth(c, {"bed": 25}, out_)
+            failures.extend(f"(f) {label}: {f}" for f in found)
+    beds("batch20", "tutorials/batch/adsorber/batch20_thermal_breakthrough", teeth=True)
+    beds("batch24_tsa_until_css", "tutorials/batch/adsorber/batch24_tsa_until_css")
+    beds("batch24_tsa_until_css at interval 1500", "tutorials/batch/adsorber/batch24_tsa_until_css",
+         "solutionControl { interval 1500; }")
 
     # (g) the grid of a stiff network against a tight reference
     def nox(integ, rtol, atol, solver_extra=""):
@@ -391,7 +404,7 @@ def main():
         f"free stepping: {nF} accepted steps for {nWrite} write points against {nC} with the step cut at each; "
         f"rows equal the cut run's to {wT:.1e} relative in T (tol 1e-5) and {wN:.1e} of the total moles (tol 5e-4); "
         f"default tolerances: ignition delay within {dTau:.1e} s and T(41 us) within {dT41:.1e} of a tight reference; "
-        f"interpolated rows keep the atoms to {clos:.1e}; fixed-bed and untilCSS directories restartable; "
+        f"interpolated rows keep the atoms to {clos:.1e}; fixed-bed and untilCSS directories whole, a profile in each; "
         f"nox03 grid vs tight reference: " + ", ".join(f"{k} {v:.1e}" for k, v in worstG.items()) + "; "
         f"{dirsF} directories by default, 12 at interval 100 x writeInterval, trajectory.csv keeps {nWrite} rows",
     )

@@ -14,12 +14,16 @@
 
 /*---------------------------------------------------------------------------*\
   The chapter "The glass adsorption column" as DATA (tool id `glass-adsorber`;
-  BACKLOG C705, slices A2, A3 and A5: real mode).  NO RESULT NUMBER IS TYPED HERE: every
+  BACKLOG C705, slices A2 to A5).  NO RESULT NUMBER IS TYPED HERE: every
   time, pressure and fraction on the page is read from the engine's run of
-  batch/adsorber/batch31_glass_bed_packings by case/glassBed.ts.
+  batch/adsorber/batch31_glass_bed_packings by case/glassBed.ts, or from the
+  recorded positions of the zone by glassZoneFigures.tsx.
 \*---------------------------------------------------------------------------*/
 
 import type { LessonLimit, LessonStep } from "./lessonStep.js";
+import { ZONE_BEDS, meshExcess } from "./glassZoneFigures.js";
+
+const mm = (m: number): string => `${(1000 * m).toFixed(0)} mm`;
 
 export const GLASS_ADSORBER_OPENING = "A fixed bed of adsorbent in a glass tube is the laboratory form of the "
   + "breakthrough experiment: a gas of 15 % CO2 in nitrogen flows down through the bed, the adsorbent takes the CO2 up, "
@@ -39,7 +43,9 @@ export const GLASS_ADSORBER_STEPS: readonly LessonStep[] = [
       + "Beside the column are the instruments of the experiment: the rotameter on the feed, the differential "
       + "pressure across the bed, the pressures at the two ends, the CO2 analyzer on the outlet and a chart "
       + "recorder drawing the {@breakthrough-curve|breakthrough curve}.  This adsorbent does not change color as it loads; what moves is "
-      + "the instruments.",
+      + "the instruments.  That is the mode Real glass.  Two other modes stand above the picture: Augmented paints on "
+      + "the same column what the eye cannot see, and Schematic draws it as a section with its curves; the section "
+      + "Where the front is reads them.",
   },
   {
     n: 2,
@@ -70,8 +76,9 @@ export const GLASS_ADSORBER_STEPS: readonly LessonStep[] = [
     n: 4,
     title: "What the engine computed and what is assumed or drawn",
     body: "Computed by the engine: the breakthrough and stoichiometric times, the pressure drop of the Ergun "
-      + "equation, the outlet fraction against time, the loading of the bed.  Computed by the page: the two "
-      + "ratios of the section Capacity used and the unused bed.  Assumed, as the case states them: the particle diameters, the porosity and tortuosity "
+      + "equation, the outlet fraction against time, the loading of the bed.  Also the engine's: the gas, the solid and the pressure "
+      + "in each cell along the bed.  Computed by the page: the two "
+      + "ratios of the section Capacity used and the unused bed, and the edges, the length and the velocity of the zone.  Assumed, as the case states them: the particle diameters, the porosity and tortuosity "
       + "of the particle, the crystal diffusion, the voidage of the extrudates and the three isotherms, which are "
       + "teaching data of a sample, not measurements of a real sample.  The extrudate is drawn as a cylinder of 1.6 by "
       + "3.2 mm; the engine knows a particle only as the sphere of equal volume and a sphericity, and integrates "
@@ -94,17 +101,75 @@ export const GLASS_ADSORBER_STEPS: readonly LessonStep[] = [
   },
   {
     n: 6,
+    title: "Where the front is: the zone inside the bed",
+    body: "The analyzer says when the CO2 leaves the bed.  It says nothing of where the CO2 was before.  The engine "
+      + "knows: at each instant it gives, for each of the 30 slices (cells) of the bed, the concentration \\(c\\) of CO2 in the gas "
+      + "and the loading \\(q\\), the CO2 held by one kilogram of adsorbent.  Both are easier to read as fractions.  "
+      + "\\(c/c_\\mathrm{in}\\) compares the gas with the feed.  \\(q/q^*\\) compares the solid with the most it "
+      + "could hold in contact with the feed, the loading \\(q^*\\) of equilibrium.  A fraction of 1 means that the "
+      + "place has finished its work, and 0 that it has not begun.\n\n"
+      + "In the mode Augmented each particle takes the color of its \\(q/q^*\\): blue is clean, amber is loaded.  The strip "
+      + "beside the glass shows \\(c/c_\\mathrm{in}\\) in the same colors.  The mode Schematic draws both fractions against "
+      + "the distance from the inlet, which is at the top.  A click on the bed, or the slider under the picture, reads the "
+      + "values at one height.\n\n"
+      + "Three things are worth watching while the clock runs.  First, the bed does not fill evenly.  It is loaded at the top "
+      + "and clean at the foot, and the change takes place in a band between the two, the mass-transfer zone.  Only there does "
+      + "the solid still take up CO2.  The white rings mark its edges, where \\(c/c_\\mathrm{in}\\) is 0.95 (the trailing "
+      + "edge) and 0.05 (the leading edge).  Second, the zone travels, and far more slowly than the gas, because each slice of the bed must be "
+      + "loaded before the next one receives CO2.  The pink line is the stoichiometric front: the place that a front without any width would have "
+      + "reached.  It crosses the bed in the {@stoichiometric-time|stoichiometric time}, so its velocity is \\(L/t_{st}\\), and the zone "
+      + "keeps pace with it.  Third, the zone opens quickly at the start and then more and more slowly.  Slow uptake widens it.  The curved "
+      + "isotherm narrows it: gas of high concentration travels faster than gas of low concentration, so the back of the zone catches up with its front.  "
+      + "When the two effects balance, the length stays the same to the end of the bed.\n\n"
+      + "The length can be checked from outside.  A zone that no longer changes takes the time from \\(t_5\\) to \\(t_{95}\\) "
+      + "to leave the bed, so its length is that time multiplied by its velocity.",
+    formula: String.raw`u_\mathrm{sh} = \frac{L}{t_{st}}, \qquad L_\mathrm{MTZ} \approx u_\mathrm{sh}\,(t_{95} - t_5)`,
+    where: [
+      { sym: "u_\\mathrm{sh}", means: "velocity of the stoichiometric front", unit: "m/s" },
+      { sym: "L", means: "length of the packed bed", unit: "m" },
+      { sym: "t_{st}", means: "stoichiometric time of the bed (engine)", unit: "s" },
+      { sym: "L_\\mathrm{MTZ}", means: "length of the mass-transfer zone, between the two edges", unit: "m" },
+      { sym: "t_{95}", means: "time at which the outlet reaches 95 % of the feed (engine)", unit: "s" },
+      { sym: "t_5", means: "breakthrough time, outlet at 5 % of the feed (engine)", unit: "s" },
+    ],
+    leadsTo: {
+      tool: "breakthrough",
+      toolLabel: "Bed",
+      stepTitle: "Mass-transfer zone",
+      body: "The chapter Bed gives the width of a settled zone in closed form, from the uptake coefficient and the "
+        + "curvature of the isotherm.",
+    },
+  },
+  {
+    n: 7,
     title: "Two beds on one clock",
     body: "Choose two packings and answer first: which bed breaks through first, and which costs more pressure?  "
       + "Then run both.  The engine integrates each bed on its own; the page draws the two columns in one scene "
       + "under one clock, tabulates the numbers of the two beds with the ratio of the second to the first (a "
       + "division of the page), and draws both curves on one chart.  The default pair is the same 13X in beads of "
       + "4 mm and of 1 mm: the particle alone.  The other pair is the 13X against the activated carbon at the "
-      + "same size: the material alone.",
+      + "same size: the material alone.  The three modes work on the pair too: the Augmented mode shows the longer zone of the "
+      + "larger beads, and one height is read in both beds.",
   },
 ];
 
 export const GLASS_ADSORBER_LIMITS: readonly LessonLimit[] = [
+  {
+    id: "zone-on-a-coarse-mesh",
+    title: "The zone is read on 30 cells",
+    body: "A cell is 17 mm of bed, and the edges of the zone are read on the straight line between two cell centers; nothing is read in the "
+      + `half cell at each end.  The coarse mesh also widens the zone a little.  On ${ZONE_BEDS[0]!.mesh.nCells} cells the zone of the 4 mm beads is `
+      + `${mm(meshExcess(ZONE_BEDS[0]!))} shorter and that of the 1 mm beads ${mm(meshExcess(ZONE_BEDS[1]!))} shorter, at the same instant.  The narrower the zone, the more the mesh counts.  `
+      + "In time, the engine keeps a profile at every second instant, and the page draws the straight line between two.  With the fastest feed the "
+      + "front travels far from one profile to the next, and the zone drawn between them is a few percent too long; at a kept instant it is exact to the mesh.",
+  },
+  {
+    id: "one-loading-per-height",
+    title: "One loading for each height",
+    body: "The engine gives one loading for all the particles of a slice, the mean over each particle.  In a real bed the outside of a "
+      + "particle loads before its center, and the gas runs faster along the wall, so the edges of a real zone are neither flat nor so clean.  "
+      + "The colors belong to the drawing: nobody sees them in a real column, and the profile of this bed has not been compared with a measured one.",
+  },
   {
     id: "gas-bed-one-dimension",
     title: "A gas bed in one dimension",
@@ -154,5 +219,12 @@ export const GLASS_ADSORBER_PROBLEMS: readonly GlassProblem[] = [
       + "its capacity used at breakthrough and its unused length, read its pressure drop (first cell center to outlet), divide it "
       + "by the bed length, and express it as a fraction of the outlet pressure.  Compare it with the 4 mm bed and "
       + "say what the gain in unused length costs.",
+  },
+  {
+    n: 4, title: "How long is the zone, and how fast does it travel?",
+    statement: "The table of the section Where the front is gives the two edges of the mass-transfer zone of the 1 mm bed at "
+      + "two instants, and its times at the outlet.  Calculate the length of the zone at both instants, the velocity of each edge "
+      + "and the velocity L / t_st of the stoichiometric front, L being 0.50 m.  Then calculate the length again from the outlet alone, with "
+      + "t_5 and t_95.  Say whether this zone has settled, and whether that of the 4 mm bed has.",
   },
 ];

@@ -56,6 +56,7 @@ int EquilibriumReactor::solve(const DictPtr&       dict,
 
     auto feedDict = dict->subDict("feed");
     auto operDict = dict->subDict("operation");
+    reactorOutlet::refuseNonIsothermal(*operDict, "equilibriumReactor", dict->name());
     auto compDict = dict->subDict("composition");
 
     const scalar F_in   = feedDict->lookupScalar("F", Dims::molarFlow);   // kmol/s

@@ -29,7 +29,8 @@ License
 /*---------------------------------------------------------------------------*\
   reactiveAbsorptionLesson -- the text of the chapter `reactive-absorption`
   (BACKLOG C1065): CO2 absorbed by caustic soda in a packed tower, followed from
-  the film to the height of the bed.  Results quoted in the steps come from
+  the film to the height of the bed; and (C677) a slower reaction shared between
+  the film and the bulk, in another tower with an illustrative constant.  Results quoted in the steps come from
   reactiveAbsorptionFacts.ts; typed numbers are the specification of the case.
   The derivations of E, Ha and E_i live in `one-flux-many-units` and what a film
   thickness is in `diffusion-and-films`: here they are used, never derived again.
@@ -37,7 +38,7 @@ License
 \*---------------------------------------------------------------------------*/
 
 import {
-  BASE, C0, GAS_NTU, RICH, T7_END, T7_TOP, crossingTime, depth, f, factorFor, g, gasFilmCeiling, heightFor, kPrime, lessSoluble, paper, recovery, run, solved, thickness, waterCeiling,
+  BASE, C0, GAS_NTU, MIDDLE, RICH, T7_END, T7_TOP, crossingTime, depth, f, factorFor, filmPart, freeAt, g, gasFilmCeiling, haOf, heightFor, kPrime, lessSoluble, liquidRun, paper, recovery, regime, run, solved, thickness, waterCeiling,
 } from "./reactiveAbsorptionFacts.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 import type { LessonLimit, LessonStep } from "./lessonStep.js";
@@ -97,8 +98,8 @@ export const REACTIVE_STEPS: readonly LessonStep[] = [
     defines: [{ id: "reaction-depth", name: "Reaction depth", terms: ["reaction depth"] }],
     body: `How long is the corridor?  The {@mass-transfer-coefficient|coefficient} of the liquid film gives a {@film-thickness|film thickness} of ${um(thickness(C0))} µm, about a tenth of a hair.  By diffusion alone a molecule needs about ${f(1000 * crossingTime(C0), 0)} ms to cross it.\n\n`
       + `In the caustic its time is much shorter.  A dissolved molecule of CO₂ meets a hydroxide ion after ${f(1000 / kPrime(C0), 1)} ms on average.  In that time it gets ${um(depth(C0), 2)} µm far.  This is the reaction depth.  Most of the CO₂ is caught in the first tenth of the film and nearly all of it in the first third.  The rest of the film carries hydroxide in and carbonate out.\n\n`
-      + "Look at the figure.  The horizontal axis is the film, drawn to scale, with the gas on the left.  The dot is the concentration of CO₂ at the surface, and at the bulk edge it is zero.  Two straight lines start at the dot.  They are slopes, and a slope at the surface is a {@flux|flux}: the flat one belongs to a film without reaction, the steep one to this tower.  "
-      + "The steep line meets the axis at the reaction depth.\n\nWhat happens between the dot and the axis is left open on purpose.  The simulator solves the concentration inside the film, but it prints only the values at the two ends.  So the figure shows the ends, the two slopes and the depth.  The steep line is a tangent and not the path of the concentration, which bends away from it.",
+      + "Look at the figure.  The horizontal axis is the film, drawn to scale, with the gas on the left.  The solid curve is the free CO₂ that the simulator finds inside the film.  It starts at the dot, the concentration at the surface, and reaches the bulk at zero.  Two straight lines start at the same dot.  They are slopes, and a slope at the surface is a {@flux|flux}: the flat one belongs to a film without reaction, the steep one to this tower.  "
+      + `The steep line meets the axis at the reaction depth.\n\nThe steep line is a tangent and not the path of the CO₂.  The curve leaves the surface along it and then bends away, because fewer molecules are left to react.  At the reaction depth ${f(100 * freeAt(1 / C0.Ha) / freeAt(0), 0)} % of the CO₂ is still free.  At a third of the film it is ${f(100 * freeAt(1 / 3) / freeAt(0), 0)} %.`,
     formula: String.raw`\delta = \frac{D}{k_\mathrm{L}} \qquad k' = k_\mathrm{f}\, c_\mathrm{OH} \qquad \ell = \sqrt{\frac{D}{k'}}`,
     where: [
       { sym: "\\delta", means: "Film thickness.", unit: "m" },
@@ -158,7 +159,7 @@ export const REACTIVE_STEPS: readonly LessonStep[] = [
     body: "The film decides what one square meter does.  The tower adds up the square meters, and every meter of bed meets another gas and another liquid.\n\nThe gas enters at the bottom and loses CO₂ on its way up.  The liquid enters at the top and loses hydroxide on its way down.  What one loses the other must show: every mole of CO₂ that leaves the gas is found in the liquid, almost all of it as carbonate, and twice that amount of hydroxide is gone.  Example 6 closes this account.\n\n"
       + "The drawing stands like the tower, with the top at the top.  The first plot shows what is left of the CO₂ in the gas and of the hydroxide in the liquid, each as a part of what entered.  The second plot shows the enhancement factor.  With the control the liquid can be made weaker or stronger.\n\n"
       + "Begin with 0.5 mol/kg.  The gas line bends a little, the hydroxide line is almost upright and the enhancement hardly moves.  There is plenty of hydroxide, and the whole bed works alike.  Go down to 0.01.  Now the hydroxide line crosses the panel.  Most of the ions are used up before the liquid reaches the bottom, and the enhancement falls almost to 1.  "
-      + "With the three weakest liquids the run stops, and section 9 says why.",
+      + "With the three weakest liquids the run stops, and section 10 says why.",
     formula: String.raw`\ce{CO2 + 2 OH- -> CO3^2- + H2O}`,
     leadsTo: { tool: "equilibrium-or-rate-based", toolLabel: "Equilibrium or rate-based", stepTitle: "Rate-based model of a packed segment",
       body: "That section writes the balances of one slice of a packed bed." },
@@ -195,11 +196,32 @@ export const REACTIVE_STEPS: readonly LessonStep[] = [
   },
   {
     n: 9,
+    title: "Between the film and the bulk",
+    body: "A shop has a small counter at the door and a large store room behind it.  When the clerks are quick, every customer is served at the counter.  When they are slow, people walk past them and are served inside.  In between, both places work.\n\n"
+      + `The liquid on a packing is such a shop.  The film is the counter: thin, and next to the gas.  The bulk is the store.  In the caustic tower Ha is about ${f(C0.Ha, 0)}, and the CO₂ is served at the counter.  What if the reaction is much slower, so that the reaction depth is as long as the film is thick?  Then Ha is 1.  Part of the gas reacts on its way through the film, and the rest comes out at the other side and reacts in the bulk.\n\n`
+      + `The example is another tower with another gas, 4 m high, washed with water.  Its rate constant is illustrative.  It was chosen to put Ha at 1, and no measurement stands behind it.  The gas is absorbed to ${f(MIDDLE.recovery)} %.  Of what reacts, ${f(filmPart(MIDDLE), 0)} % reacts in the film and ${f(100 - filmPart(MIDDLE), 0)} % in the bulk.  Yet the film is only ${f(100 * MIDDLE.filmVolume, 0)} % of the liquid.  It does so much because the dissolved gas is most concentrated next to the surface.\n\n`
+      + "The first plot stands like the tower.  It shows how much reacts in each meter of bed, in the film and in the bulk.  The control changes the rate constant.  The second plot puts all the recorded towers side by side, from a reaction so slow that it hardly matters to one that ends within a thirtieth of the film.\n\n"
+      + "Read the second plot from left to right.  A very slow reaction leaves the dissolved gas spread over the whole liquid, and the film does no more than its small share of the volume.  Then the bulk becomes fast enough to stay almost empty.  That is capacity, the first gift of section 1.  "
+      + `The dashed line is the same tower with the reaction kept out of the film, and it flattens near ${f(regime("bulk-6000").recovery, 0)} %: an empty bulk cannot be emptier.  The solid line goes on rising, because the reaction has moved into the film.  That gap is rate, the second gift.  It opens where Ha passes from a few tenths to 1.`,
+    formula: String.raw`s_\mathrm{f} = \frac{N_0 - N_\delta}{N_0} \approx 1 - \frac{1}{\cosh \mathrm{Ha}}`,
+    where: [
+      { sym: "s_\\mathrm{f}", means: "Share of the film in what reacts.  The last form holds when the bulk liquid holds none of the gas.", unit: "-" },
+      { sym: "N_0", means: "{@flux|Flux} of the gas into the film at the surface.", unit: "mol/(m2 s)" },
+      { sym: "N_\\delta", means: "Flux out of the film into the bulk.", unit: "mol/(m2 s)" },
+      { sym: "\\cosh", means: "Hyperbolic cosine, \\(\\cosh z = (e^{z} + e^{-z})/2\\).", unit: "-" },
+      { sym: "\\mathrm{Ha}", means: "Hatta number.", unit: "-" },
+    ],
+    note: "In the engine: `locus liquid;` gives one rate law to the whole liquid.  The film is solved in closed form and the bulk is the liquid that the bed holds, less the film.  This works for one dissolved substance that reacts by a first-order law.  The bed keeps its own heat, and the liquid warms by a few kelvin.",
+    leadsTo: { tool: "one-flux-many-units", toolLabel: "Mass-transfer coefficients", stepTitle: "The reacting film with a finite bulk concentration",
+      body: "That section derives the two fluxes at the ends of the film." },
+  },
+  {
+    n: 10,
     title: "When the reaction does not help",
     body: `Hydroxide is no cure for every tower.  Three situations end the story, and each has its own sign.\n\nThe gas film can hold the resistance.  Then the liquid is no longer the stiff turnstile, and stronger caustic is money spent on the wrong one.  In the tower of this chapter the gas film alone would let ${f(GAS_NTU, 0)} transfer units through, so this end is far away.  In the laboratory column it is near.\n\n`
       + "The reaction can be too slow for the film.  With very little hydroxide the CO₂ crosses the film unharmed and reacts, if at all, in the bulk.  The bulk then holds free CO₂, and how much depends on how long the liquid stays in the bed.\n\n"
       + "The hydroxide can run out inside the bed.  From that point down the liquid is little better than water, and the lower part of the tower is wasted.  This is a matter of the balance.  Count the moles before anything else: two of hydroxide for each of CO₂.\n\n"
-      + "In the last two situations the simulator stops with a message.  Its model of the film takes the bulk liquid to be at equilibrium, and it checks in every cell whether the reaction is fast enough for that.  The check needs only one of two things: a fast film, measured by Ha, or enough time in the bulk, measured by the {@damkohler-number|Damköhler number} Da.  When both fail, the run ends without a result.",
+      + "In the last two situations the simulator stops with a message.  Its model of the film takes the bulk liquid to be at equilibrium, and it checks in every cell whether the reaction is fast enough for that.  The check needs only one of two things: a fast film, measured by Ha, or enough time in the bulk, measured by the {@damkohler-number|Damköhler number} Da.  When both fail, the run ends without a result.  The bed of section 9 needs no such check, because it follows one dissolved substance in the film and in the bulk together.",
     formula: String.raw`\mathrm{Ha} \ge 3 \quad\text{or}\quad \mathrm{Da} = \frac{k'\, h_\mathrm{L}}{k_\mathrm{L}\, a_\mathrm{e}} \ge 10`,
     where: [
       { sym: "\\mathrm{Ha}", means: "Hatta number of the cell.", unit: "-" },
@@ -220,7 +242,8 @@ export const REACTIVE_LIMITS: readonly LessonLimit[] = [
   { id: "film", title: "A still film", body: "The liquid film is taken as a still layer.  Other pictures of the liquid near a surface give slightly different enhancement factors at the same Hatta number." },
   { id: "dilute", title: "Properties of water", body: "Density and viscosity of the liquid are those of water at every strength.  At 0.5 mol/kg the difference is small.  At 4 mol/kg it is not, and the last point of the control should be read with care." },
   { id: "two-packages", title: "Two sets of properties", body: "The water wash is calculated with another set of properties than the caustic, because the reactive one needs an alkali.  Only recoveries are compared between the two.  The statement about solubility rests on the reactive set alone, with the weakest caustic standing in for water." },
-  { id: "derived", title: "Numbers worked out afterwards", body: "The simulator does not print the coefficient of the liquid film, the concentration of hydroxide or that of CO₂ at the surface.  They are worked back from the numbers that it does print, by the definitions of Ha, Da and E." },
+  { id: "derived", title: "Numbers worked out afterwards", body: "The coefficient of the liquid film, the hydroxide and the CO₂ at the surface are worked back, cell by cell, from the numbers that the simulator prints, by the definitions of Ha, Da and E.  In three cells of a bed (top, middle and bottom) it also prints the concentrations inside the film.  The curve of section 3 comes from the first of them, and its two ends agree with the values worked back within 1 %." },
+  { id: "illustrative", title: "An invented rate constant", body: "The tower of section 9 is a designed case with a rate constant that was chosen and never measured.  It shows how the work moves from the bulk to the film.  It says nothing about a real gas." },
 ];
 
 export function reactiveQuiz(): QuizQuestion[] {
@@ -260,6 +283,11 @@ export function reactiveQuiz(): QuizQuestion[] {
       options: ["that the rate constant is wrong", "that the wetted area is wrong", "that the measurement is wrong", "no single cause; several things act on the end values together"], correct: 3,
       feedback: "One pair of numbers cannot separate the area, the films, the temperature and the strength of the liquid.  It bounds what they can do together.  Profiles along the bed would say more.",
       hint: "Count the things that could move the result.", hintStep: 8 },
+    { id: "reactive-slow", steps: [9], origins: ["engine", "page"],
+      q: `In the tower of section 9 the film is ${f(100 * MIDDLE.filmVolume, 0)} % of the liquid.  The rate constant is made so small that Ha is ${f(haOf(6), 1)}. Where does the gas react?`,
+      options: ["half in the film and half in the bulk", `almost all in the bulk; the film does about ${f(filmPart(liquidRun(6)), 0)} %`, "almost all in the film", "at the surface only"], correct: 1,
+      feedback: "A slow reaction lets the gas spread through the liquid before it reacts.  Each part of the liquid then works by its volume, and the film is small.",
+      hint: "How far does the gas get before it reacts, compared with the film?", hintStep: 9 },
   ];
 }
 export const REACTIVE_QUIZ: readonly QuizQuestion[] = reactiveQuiz();

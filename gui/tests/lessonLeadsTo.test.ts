@@ -28,6 +28,7 @@ License
 
 import { describe, it, expect } from "vitest";
 import { ENTHALPY_STEPS } from "../src/ui/methods/reactionEnthalpyLesson";
+import { HEAT_STEPS } from "../src/ui/methods/heatOfReactionLesson";
 import { STANDARD_STATE_STEPS } from "../src/ui/methods/standardStateLesson";
 import { METHOD_TOOLS } from "../src/ui/methods/registry";
 import { renderTex } from "../src/ui/methods/lessonTex";
@@ -37,13 +38,15 @@ import { renderTex } from "../src/ui/methods/lessonTex";
 //  must land: on a LIVE tool, at a step that tool really has.
 const STEPS_OF: Record<string, readonly { title: string }[]> = {
   "standard-state": STANDARD_STATE_STEPS,
+  "heat-of-reaction": HEAT_STEPS,
 };
 
 describe("a lesson's 'where does this lead?' pointer lands", () => {
   const pointers = ENTHALPY_STEPS.filter((s) => s.leadsTo);
 
-  it("the Kirchhoff step carries one", () => {
+  it("the first step and the Kirchhoff step carry one", () => {
     expect(pointers.map((s) => s.title)).toEqual([
+      "Standard reaction enthalpy",
       expect.stringContaining("Kirchhoff"),
     ]);
   });

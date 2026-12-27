@@ -33,7 +33,7 @@ export interface GlassLabViewProps<S extends NumRecord> {
   mode?: ViewMode;
   tier?: TierName;
   frozenTime?: number;
-  onPick?(id: string): void;
+  onPick?(id: string, at: { x: number; y: number; z: number }): void;
   /** the parts the reader operates; keep `specs` the same array while they are the same parts */
   grips?: GripSet;
   onMode?(mode: ViewMode): void;

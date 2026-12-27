@@ -37,7 +37,7 @@ tutorials/batch/electrodialysis/edbatch03_multiionic_split	15
 tutorials/batch/membrane/diafilter01_nf_desalting	4
 tutorials/batch/membrane/diafilter02_fouling_decline	4
 tutorials/batch/reactor/batch01_first_order	5
-tutorials/batch/reactor/batch02_adiabatic	7
+tutorials/batch/reactor/batch02_adiabatic	6
 tutorials/batch/reactor/batch03_consecutive	2
 tutorials/batch/reactor/batch04_transient_dirs	8
 tutorials/batch/reactor/batch05_crystalliser	5
@@ -57,14 +57,13 @@ tutorials/batch/recipes/recipe04_charge_enthalpy	3
 tutorials/batch/still/still02_ethanol_water_azeo	4
 tutorials/batch/still/still04_rectifier_benzene_toluene	6
 tutorials/batch/still/still05_rectifier_constant_xD	2
-tutorials/ctrl/ctrl01_cstr_temp_control	1
 tutorials/ctrl/ctrl02_disturbance_rejection	1
 tutorials/ctrl/ctrl03_adaptive_disturbance	1
 tutorials/ctrl/ctrl05_disturbance_transient	1
 tutorials/ctrl/ctrl06_sine_disturbance	2
 tutorials/ctrl/ctrl08_prbs_ident	1
 tutorials/ctrl/ctrl09_stream_disturbance	1
-tutorials/ctrl/ctrl11_esterification_jacket	3
+tutorials/ctrl/ctrl11_esterification_jacket	4
 tutorials/ctrl/ctrl12_williams_otto	2
 tutorials/ctrl/ctrl16_williams_otto_optimal	3
 tutorials/ctrl/ctrl17_signal_shapes	5
@@ -190,7 +189,7 @@ tutorials/steady/flash/marcilla02_lls_ternary_invariant	4
 tutorials/steady/flash/vlle01_waterButanol	3
 tutorials/steady/flash/vlle03_audit_artificial	1
 tutorials/steady/flash/vlle04_two_liquids_decanter	2
-tutorials/steady/flash/vlle05_produced_feed	4
+tutorials/steady/flash/vlle05_produced_feed	5
 tutorials/steady/flowsheets/acetone03_luyben_reaction_section	5
 tutorials/steady/flowsheets/ammonia01_synthesis_loop	13
 tutorials/steady/flowsheets/cavett01_recycle_train	11
@@ -259,7 +258,7 @@ tutorials/steady/optimisation/optim09_sqp_fdmode_auto	5
 tutorials/steady/power/rankine05_condensing_cycle	9
 tutorials/steady/reactors/acetone02_declared_gas_is_liquid_refusal	20
 tutorials/steady/reactors/acetone02_luyben_reactor	5
-tutorials/steady/reactors/ammonia03_quench_converter	31
+tutorials/steady/reactors/ammonia03_quench_converter	30
 tutorials/steady/reactors/ammoniaReactor04_kineticSizing	2
 tutorials/steady/reactors/ammoniaRoutes01_screening	10
 tutorials/steady/reactors/conversion02_parallel_selectivity	1

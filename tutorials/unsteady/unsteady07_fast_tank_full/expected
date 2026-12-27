@@ -23,3 +23,5 @@ kpi     balance                mass_kg_initial  31.5             1e-4
 kpi     balance                mass_kg_out_cum  300              1e-4
 kpi     balance                mass_residual_kg -7.31859017833e-13 abs:1e-09
 kpi     balance                material_available 1                1e-4
+source  FAST                   liquidDensity    idealMixing[flatVliq] exact
+source  SLOW                   liquidDensity    idealMixing[flatVliq] exact

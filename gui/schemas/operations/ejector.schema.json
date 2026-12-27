@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://choupo.org/schemas/operations/ejector.schema.json",
+  "title": "ejector operation",
+  "description": "Steam-jet ejector, one stage, adiabatic, no shaft: inputs ( motive suction ), in that order, both all vapour; outputs ( discharge ). Three DECLARED efficiencies (nozzle, constant-pressure mixing at the suction pressure, diffuser) and no geometry. The discharge pressure is a RESULT: to ask for one, manipulate the motive flow with a designSpec. No efficiency has a default; the unit is a balance held to no measured ejector.",
+  "type": "object",
+  "properties": {
+    "eta_nozzle": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1,
+      "title": "Nozzle efficiency",
+      "description": "Kinetic energy of the motive jet over the isentropic enthalpy drop from the motive state to the suction pressure (0 < eta <= 1).",
+      "unit": "-"
+    },
+    "eta_mixing": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1,
+      "title": "Mixing efficiency",
+      "description": "Kinetic energy of the mixed stream over what momentum-conserving mixing with the load at rest would keep (0 < eta <= 1).",
+      "unit": "-"
+    },
+    "eta_diffuser": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1,
+      "title": "Diffuser efficiency",
+      "description": "Isentropic enthalpy rise from the suction pressure to the discharge pressure over the kinetic energy entering the diffuser (0 < eta <= 1).",
+      "unit": "-"
+    }
+  },
+  "required": [
+    "eta_nozzle",
+    "eta_mixing",
+    "eta_diffuser"
+  ],
+  "additionalProperties": false
+}

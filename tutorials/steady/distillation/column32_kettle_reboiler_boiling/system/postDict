@@ -19,9 +19,12 @@
       alone.  No C_sf.  (`model Cooper;` is the other reduced-pressure
       choice; in the textbook example both are checked against, it gives a
       coefficient TEN times Mostinski's -- pool boiling without surface data
-      is known that badly.  Try it here, with `mixtureCorrection
-      ThomeShakir;`: h_nb goes from 858 to 2405 W/m2/K and the bundle from
-      116 tubes to 76.  The choice of correlation IS the design margin.)
+      is known that badly.  To try it here, make THREE edits together:
+      `model Cooper;`, delete `pressureFactor` (Cooper's pressure function is
+      its own) and `mixtureCorrection ThomeShakir;` (Palen's belongs to
+      Mostinski); fewer than three is refused by name.  Then compare h_nb,
+      the number of tubes and the area on the two sheets: the choice of
+      correlation IS the design margin.)
     * `pressureFactor Palen;`  the pressure function Palen recommends for
       DESIGN, lower than Mostinski's own.
     * `bundleCorrection Palen;` with `naturalConvection 250 W/m2/K;`  the

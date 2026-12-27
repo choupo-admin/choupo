@@ -7,7 +7,7 @@
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
 application   choupoSolve;
-description   "LLS anchor contact vs Marcilla 1995 (Table 10A row 4 charge): brine + solid halite reproduced; the organic vertex is NOT -- the corpus UNIFAC (VLE table) keeps water/1-butanol miscible, a named model finding, never tuned";
+description   "LLS anchor contact vs Marcilla 1995 (Table 10A row 4 charge): brine + solid halite reproduced; the organic vertex is NOT -- one liquid where the paper measures two, a named finding, never tuned";
 verbosity     3;
 
 reports

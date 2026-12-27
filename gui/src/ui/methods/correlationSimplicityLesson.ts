@@ -561,7 +561,7 @@ export const SIMPLICITY_STEPS: readonly LessonStep[] = [
     note: "The spread measures how much the correlations disagree, not how uncertain "
       + "the friction factor is.  In the band the uncertainty is the regime itself, "
       + "which no spread of correlations can show.  In the engine: the band limits "
-      + "2300 and 4000 are Re_LAM and Re_TURB in FrictionFactorCorrelation.cpp, and "
+      + "2300 and 4000 are pipeLaminarBelowRe and pipeTurbulentAboveRe in FrictionFactorCorrelation.H, and "
       + "Pipe.cpp announces a pipe in the band once, as a validity caveat.",
   },
   {
