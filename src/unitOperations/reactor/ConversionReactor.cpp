@@ -32,6 +32,7 @@ Description
 #include "ConversionReactor.H"
 #include "thermo/PropertyDomainError.H"
 
+#include "ReactionHeat.H"                              // a declared heat: compared, reported
 #include "ReactorOutlet.H"                             // the ONE outlet-state home
 #include "unitOperations/flash/StreamEquilibrium.H"   // the ONE resolve-and-price home
 
@@ -313,6 +314,11 @@ int ConversionReactor::solve(const DictPtr& dict,
     s.vf = outSt.vf;                          // its own equilibrium
     produced_.push_back(s);
 
+    //  A declared `heatOfReaction {}` is compared with the formation route and
+    //  reported; the duty is the streams' enthalpy difference either way.
+    const auto declaredHeatKpis = steadyDeclaredHeats(thermo, { rxnDict },
+        { rxnDict->name() }, { nu }, "conversionReactor", unitName, "isothermal");
+    kpis_.insert(declaredHeatKpis.begin(), declaredHeatKpis.end());
     kpis_["conversion"]    = X;
     kpis_["extent_kmol_h"] = xi * 3600.0;
     kpis_["F_in_kmol_h"]   = F_in * 3600.0;
@@ -502,7 +508,10 @@ int ConversionReactor::solveMultiReaction(const DictPtr&       dict,
     produced_.push_back(out);
 
     // ---- KPIs -----------------------------------------------------------
+    const auto declaredHeatKpis = steadyDeclaredHeats(thermo, rxnList, rname, nu,
+        "conversionReactor", unitName, "isothermal");
     kpis_.clear();
+    kpis_.insert(declaredHeatKpis.begin(), declaredHeatKpis.end());
     kpis_["F_in_kmol_h"]  = F_in  * 3600.0;
     kpis_["F_out_kmol_h"] = F_out * 3600.0;
     kpis_["T"]            = T;

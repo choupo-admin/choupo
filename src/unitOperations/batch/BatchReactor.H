@@ -472,6 +472,7 @@ private:
     //                              squares, pivot-checked) and E = Sum
     //                              dH_j*xi_j with the announced overrides.
     std::vector<std::string> dutyMissing_;
+    std::map<std::string, scalar> declaredHeatKpis_;   // of `heatOfReaction {}` blocks; empty without one
     bool                     dutyByStateDiff_ = false;
 
     // ---- Rates of production (the glass box of a mechanism, opt-in) --------

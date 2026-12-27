@@ -32,6 +32,7 @@ License
 #include "core/PropertySourceLog.H"
 #include "thermo/LiquidPropertyDoor.H"
 #include "CatalystPellet.H"
+#include "ReactionHeat.H"
 #include "ReactorOutlet.H"
 #include "core/Advisory.H"
 #include "core/Constants.H"
@@ -284,6 +285,10 @@ int CSTR::solve(const DictPtr& dict,
     if (nu[iLim] >= 0.0)
         throw std::runtime_error("CSTR: limitingReactant '" + limiting
             + "' has non-negative ν -- must be a reactant");
+    //  A declared `heatOfReaction {}` is compared with the formation route and
+    //  reported; the duty below is the streams' enthalpy difference either way.
+    const auto declaredHeatKpis = steadyDeclaredHeats(thermo, { rxnDict },
+        { rxnDict->name() }, { nu }, "cstr", unitNameOf(dict), "isothermal");
 
     auto kinDict = rxnDict->subDict("kinetics");
     const std::string ktype = kinDict->lookupWord("type");
@@ -662,6 +667,7 @@ int CSTR::solve(const DictPtr& dict,
     // leaks out of globalEnergyBoundary.csv (the ~8.6% hole on process05).
     kpis_["Q_kW"] = cstrDutyKW(F_in_kmols, T, P_feed, pinned_in, vf_in,
                                z_in, produced_, thermo);
+    kpis_.insert(declaredHeatKpis.begin(), declaredHeatKpis.end());
 
     return r.converged ? 0 : 1;
 }
@@ -743,6 +749,8 @@ int CSTR::solveMultiReaction(const DictPtr&       dict,
     if (!isoT && !adiab && !hx)
         throw std::runtime_error("CSTR: thermalMode must be `isothermal`, `adiabatic` "
             "or `heatExchange` (got '" + tmode + "')");
+    const auto declaredHeatKpis = steadyDeclaredHeats(thermo, rxnList, rname, nu,
+        "cstr", unitNameOf(dict), tmode);
     const scalar UA = hx ? operDict->lookupScalar("UA") : 0.0;               // W/K
     const scalar Tc = hx ? operDict->lookupScalar("T_coolant", Dims::temperature) : 0.0;
     const scalar Tguess = operDict->lookupScalarOrDefault("T_guess", T, Dims::temperature);
@@ -1609,6 +1617,7 @@ int CSTR::solveMultiReaction(const DictPtr&       dict,
                                    z_in, produced_, thermo);
     }
     catch (const std::exception&) { rethrowHardRefusal(); /* a species lacks formation data -- no duty */ }
+    kpis_.insert(declaredHeatKpis.begin(), declaredHeatKpis.end());
     //  The non-isothermal balance above is solved on the surface the duty is
     //  priced on (C77), so the duty IS the external heat: zero adiabatic, the
     //  jacket's U A (T_c - T_out) jacketed.  A steady state that leaves more

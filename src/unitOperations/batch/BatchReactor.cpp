@@ -486,7 +486,11 @@ void BatchReactor::initialise(const DictPtr&       unitDict,
         // isothermal pins T, so its heat of reaction is inert and we skip the
         // resolve/announce to keep those cases byte-identical and quiet.
         const std::string heatCtx = "BatchReactor '" + name_ + "' reaction '" + rxnName + "'";
-        const std::optional<scalar> dictDH = resolveDeclaredHeat(thermo, r.comps, r.nu, parseDeclaredHeat(*rxn, heatCtx), heatCtx, verbosity_).overrideForResolver;
+        const HeatCorrection declaredHeat = resolveDeclaredHeat(thermo, r.comps, r.nu, parseDeclaredHeat(*rxn, heatCtx), heatCtx, verbosity_);
+        const std::optional<scalar> dictDH = declaredHeat.overrideForResolver;
+        announceNotApplied(declaredHeat, heatCtx, mode_ == Mode::Adiabatic
+            ? "the vessel temperature" : "the jacket duty");
+        publishDeclaredHeat(declaredHeat, rxnName, declaredHeatKpis_);
         {
             // Resolved in BOTH modes since the energy ledger (phase (a)):
             // the isothermal jacket duty IS this heat of reaction -- the old
@@ -496,15 +500,33 @@ void BatchReactor::initialise(const DictPtr&       unitDict,
             // throw: it POISONS the duty record, named below.
             const std::string phase =
                 isGas_() ? "gas" : "liquid";
-            std::string heatSource;
+            std::string heatSource, whyUnpriced;
             r.dH = reactionHeat(thermo, r.comps, r.nu, state_.T, phase, dictDH,
                                 "BatchReactor '" + name_ + "' reaction '"
                                     + rxnName + "'",
-                                verbosity_, heatSource);
+                                verbosity_, heatSource, &whyUnpriced);
             r.dHFormation = (heatSource == "formation");
             if (heatSource == "none")
                 dutyMissing_.push_back("reaction '" + rxnName
                     + "': no formation data and no dH_rxn override");
+            const bool unknown = (heatSource == "none" || heatSource == "unpriced");
+            //  An adiabatic liquid vessel finds its temperature from this heat:
+            //  unknown is a refusal, never a reaction that gives off nothing.
+            //  (The gas routes balance u_i or h_i and never read it.)
+            if (unknown && mode_ == Mode::Adiabatic && energy_ == Energy::LiquidDH)
+                throw std::runtime_error(heatCtx + ": " + unknownReactionHeat(thermo,
+                    r.comps, r.nu, phase, whyUnpriced) + ".  `mode adiabatic;` finds the"
+                    " temperature from this heat and cannot run without it.");
+            if (heatSource == "unpriced")
+            {
+                dutyMissing_.push_back("reaction '" + rxnName + "': the formation route"
+                    " cannot be priced in the " + phase + " phase (" + whyUnpriced
+                    + ") and the reaction declares no heat");
+                ProblemDivergence::instance().add("substitution", heatCtx,
+                    "an isothermal vessel with the duty of its jacket",
+                    "the composition only: the heat of reaction is unknown ("
+                        + whyUnpriced + ") and no duty is computed", "");
+            }
         }
 
         // Optional reversible flag: k_rev derived from k_fwd / K_eq
@@ -980,6 +1002,7 @@ std::map<std::string, scalar> BatchReactor::kpis() const
     std::map<std::string, scalar> k;
     for (const auto& [name, v] : trajectoryExtras())
         k[name + "_final"] = v;                      // route integrals, when declared
+    k.insert(declaredHeatKpis_.begin(), declaredHeatKpis_.end());   // a declared heat, when there is one
     if (!sensOn_) return k;
     k["sens_tau0"] = sensTau0_;
     for (std::size_t i = 0; i < sensResults_.size() && i < sensTop_; ++i)

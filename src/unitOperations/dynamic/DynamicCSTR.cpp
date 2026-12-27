@@ -207,6 +207,7 @@ void DynamicCSTR::initialise(const DictPtr&        unitDict,
             " has no constant/reactions library");
 
     reactions_.clear();
+    std::string unknownHeat;   // reactions whose heat nothing supplies; judged once the route is known
     for (const auto& rn : rxnNames)
     {
         auto rxn = kineticsLibrary::materialise(reactionsDict, thermo)->subDict(rn);   // C458: a set by name, else the dict itself
@@ -314,11 +315,16 @@ void DynamicCSTR::initialise(const DictPtr&        unitDict,
         // ctrl toy components (compA/compB, no standardThermochemistry) take the announced
         // dict-override branch -- their numbers are unchanged.
         const std::string heatCtx = "DynamicCSTR '" + name_ + "' reaction '" + rn + "'";
-        const std::optional<scalar> dictDH = resolveDeclaredHeat(thermo, r.comps, r.nu, parseDeclaredHeat(*rxn, heatCtx), heatCtx, 3).overrideForResolver;
-        std::string heatSource;
+        const HeatCorrection declaredHeat = resolveDeclaredHeat(thermo, r.comps, r.nu, parseDeclaredHeat(*rxn, heatCtx), heatCtx, 3);
+        const std::optional<scalar> dictDH = declaredHeat.overrideForResolver;
+        announceNotApplied(declaredHeat, heatCtx, "the vessel temperature");
+        std::string heatSource, whyUnpriced;
         r.dH = reactionHeat(thermo, r.comps, r.nu, T_, "liquid", dictDH,
                             "DynamicCSTR '" + name_ + "' reaction '" + rn + "'",
-                            /*verbosity*/ 3, heatSource);
+                            /*verbosity*/ 3, heatSource, &whyUnpriced);
+        if (heatSource == "none" || heatSource == "unpriced")
+            unknownHeat += (unknownHeat.empty() ? "" : "\n    ") + heatCtx + ": "
+                + unknownReactionHeat(thermo, r.comps, r.nu, "liquid", whyUnpriced);
         reactions_.push_back(std::move(r));
     }
 
@@ -462,6 +468,13 @@ void DynamicCSTR::initialise(const DictPtr&        unitDict,
                   << ".  The temperature is integrated as before; the"
                      " first-law ledger REFUSES, because this equation is not"
                      " the derivative of a stored H.\n";
+
+    //  The Cp/convective route is the only one that reads the per-reaction
+    //  heat resolved above.  Unknown is a refusal there, never a reaction that
+    //  gives off nothing; the other routes carry the heat inside H.
+    if (!unknownHeat.empty() && !canonicalEnergy_ && !mixtureH_ && !isothermal_)
+        throw std::runtime_error(unknownHeat + ".  This vessel's temperature comes"
+            " from that heat (the Cp/convective route) and it cannot run without it.");
 
     // ---- The vessel Cp, per route (roadmap #2, 2026-08-01) ----------------
     //

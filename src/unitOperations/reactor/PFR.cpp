@@ -337,6 +337,10 @@ int PFR::solve(const DictPtr& dict,
     }
     const std::string limiting = rxnDict->lookupWord("limitingReactant");
     const std::size_t iLim = thermo.indexOf(limiting);
+    //  A declared `heatOfReaction {}` is compared with the formation route and
+    //  reported; the duty below is the streams' enthalpy difference either way.
+    const auto declaredHeatKpis = steadyDeclaredHeats(thermo, { rxnDict },
+        { rxnDict->name() }, { nu }, "pfr", unitNameOf(dict), "isothermal");
 
     auto kinDict = rxnDict->subDict("kinetics");
     if (kinDict->lookupWord("type") != "Arrhenius")
@@ -687,6 +691,7 @@ int PFR::solve(const DictPtr& dict,
     kpis_["Da_kTau"]      = Da;
     kpis_["X_limiting"]   = X;
     kpis_["F_out_kmol_h"] = F_out * 3600.0 / 1000.0;
+    kpis_.insert(declaredHeatKpis.begin(), declaredHeatKpis.end());
 
     // -- Reactor duty on the ELEMENTS/formation datum --------------------
     // The PFR is isothermal (T_out = T_in = T); the heat it exchanges to hold T
@@ -843,6 +848,8 @@ int PFR::solveMultiReaction(const DictPtr&       dict,
     if (!isoT && !adiab && !hx)
         throw std::runtime_error("PFR: thermalMode must be `isothermal`, `adiabatic` "
             "or `heatExchange` (got '" + tmode + "')");
+    const auto declaredHeatKpis = steadyDeclaredHeats(thermo, rxnList, rname, nu,
+        "pfr", unitNameOf(dict), tmode);
     //  The coolant, the wall coefficient and the area per volume are read
     //  below, after the bed's geometry (the tubes give the area).  A key
     //  only `heatExchange` reads is refused in any other mode.
@@ -1527,6 +1534,7 @@ int PFR::solveMultiReaction(const DictPtr&       dict,
     // ---- KPIs ---------------------------------------------------------
     kpis_.clear();
     closures_.clear();
+    kpis_.insert(declaredHeatKpis.begin(), declaredHeatKpis.end());
     kpis_["V_R"]          = V_R;
     kpis_["T"]            = T;
     if (anyConcLaw) kpis_["tau_s"] = tau;        // liquid basis, as the single path
