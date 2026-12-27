@@ -359,7 +359,7 @@ function FilmCard(): JSX.Element {
   const rows = packedPair();
   return (
     <Box p="xs" style={CARD} data-card="film">
-      <Title order={5}>Example 12. Which film controls: the same bed, two solutes</Title>
+      <Title order={5}>Example 12. Which film controls: the same packing, two solutes</Title>
       <OriginMark of="engine" run={GOLDEN(CASE_NAMES.co2Water)} /><OriginMark of="engine" run={GOLDEN(CASE_NAMES.nh3Water)} />
       {pageMark("the ratio of the two heights of a transfer unit")}
       <Box style={SCROLL}>
