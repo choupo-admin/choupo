@@ -26225,7 +26225,9 @@ fluid phase at or above $T_c$.  A mixture is placed by its isothermal flash; it
 is a liquid when the vapour fraction is zero, a vapour when it is one.  A vapour
 key (\code{viscosity}, \code{thermal\_conductivity}, \code{D\_G\_effective\_<i>})
 at a state placed in the liquid is refused by name, and so is a liquid key at a
-state placed in the vapour.  A state the package cannot place (no
+state placed in the vapour.  Within 1\,\% of the saturation pressure no state
+is placed, because two published laws of one fluid put the line up to half a
+per cent apart.  A state the package cannot place (no
 vapour-pressure curve, a flash that refuses) refuses nothing.
 
 Example: ethylene glycol at 298.15~K and 1~bar is a liquid

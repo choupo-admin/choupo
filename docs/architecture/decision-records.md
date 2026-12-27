@@ -12,7 +12,7 @@
 
 ---
 
-## 1. Why an index, when 344 records already exist
+## 1. Why an index, when 346 records already exist
 
 The decisions were recorded.  What did not exist was any way to ask **"has
 this been decided, and where?"** — and that question is the whole reason the
@@ -27,7 +27,7 @@ Three concrete costs, all observed:
 - `project-philosophy.md` §5 lists eleven CLOSED decisions and, until this
   file, could not point at the argument for any of them (correspondence C5,
   recorded UNVERIFIABLE).
-- Of 344 design records, **239 state a rejected alternative and 105 do not** —
+- Of 346 design records, **240 state a rejected alternative and 106 do not** —
   so for two in five, the reasoning that would prevent re-litigation is
   absent, and nothing said so.
 
@@ -446,6 +446,8 @@ is this index failing its own purpose; they move below with their rulings.
 | [`c1004-e1-wet-turbine.md`](../design/c1004-e1-wet-turbine.md) | DESIGN | yes | **2026-12-26, C1004 E1 DESIGNED, REVIEWED and BUILT** -- a turbine stage takes wet steam and expands inside the dome on the property door, with a declared limit of liquid at the outlet that warns and moves no number (cases turbine06 to 08, stages04; gate `check_turbine_wet_inlet`). Review: [`2026-12-26-c1004-e1-review.md`](../reviews/2026-12-26-c1004-e1-review.md). |
 | [`c777-vacuum-chapter.md`](../design/c777-vacuum-chapter.md) | DESIGN | no | **2026-12-26, C777 part 2 DESIGNED and BUILT** (chapter `vacuum-system`, cases vacuum01 and vacuum02) -- the vacuum system of a column: the leak declared and measured by a pressure-rise test, the vapor the air carries, one to three ejector stages and the condensers between them, the pressure between stages, another leak on held steam, and pumps on one line of energy cost. The leak and every efficiency are declared; no correlation of leakage is cited for a number. |
 | [`c1081-model-fitting.md`](../design/c1081-model-fitting.md) | DESIGN | yes | **2026-12-26, C1081 DESIGNED, in construction** (chapter `model-fitting`) -- how a thermodynamic model is fitted to many measurements as a neural network is trained: one table serving every kind of measurement, the chain rule by hand, families weighted alike, freedom kept only if it earns it on data never seen, whole salts and ions held out. Its small examples are its own; the slots of the real fit stay closed until that set and its case land. |
+| [`c645-relief-scenarios.md`](../design/c645-relief-scenarios.md) | DESIGN | yes | **2026-12-27, C645 DESIGNED, REVIEWED and BUILT** (S0 to S6; cases column17b, heatExchanger06b, letdown02; gate `check_relief_valve`, seven arms) -- every cause of overpressure of an item has a row, declared or not: fire, a blocked outlet, cooling failure of a column (an upper bound), a broken tube, a liquid shut in, a control valve failed open. A relieved vapor is at least at its dew point; a liquid that flashes in the valve is a lower bound, said so. No load is held to a measurement; two-phase relief (C646) is not built. Review: [`2026-12-27-c645-review.md`](../reviews/2026-12-27-c645-review.md). |
+| [`c288-heat-of-reaction.md`](../design/c288-heat-of-reaction.md) | DESIGN | no | **2026-12-27, C288 DESIGNED, BUILT IN PART** (chapter `heat-of-reaction`; gate arm `thermal`) -- it continues `c288-measured-heat-of-reaction.md`. Built: every reactor reads a declared heat of reaction, compares it with the formation route and says it does not apply it, or refuses; the chapter. NOT built, with the number: the named term in the duty and in the energy report (about 1 % where the heat is large), and the non-isothermal solvers. |
 
 ### Historical
 
@@ -498,7 +500,7 @@ is not an argument.
 
 ## 5. What this index shows that no individual record could
 
-**105 of 344 records state no rejected alternative.**  For a FORUM or a STUDY
+**106 of 346 records state no rejected alternative.**  For a FORUM or a STUDY
 that is often fine.  For an ADR it means the decision is recorded without the
 argument that would prevent it being reopened — and reopening settled
 questions is the specific failure the constitutional layer exists to stop.

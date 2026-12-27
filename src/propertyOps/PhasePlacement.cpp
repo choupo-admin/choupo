@@ -44,7 +44,10 @@ namespace propertyOps {
 
 namespace {
 
-constexpr scalar onTheLine = 1.0e-6;     // relative, on the saturation pressure
+//  Relative, on the saturation pressure.  Two published laws of one fluid put
+//  the line up to half a per cent apart (water: the record's own law against
+//  the reference formulation's), so a state this near is not placed at all.
+constexpr scalar onTheLine = 1.0e-2;
 
 Placement placePure(const ThermoPackage& thermo, std::size_t i, scalar T, scalar P)
 {

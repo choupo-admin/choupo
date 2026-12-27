@@ -1480,7 +1480,7 @@ C402; a props operation's inline fragment still reads, as an unnamed variant).  
   and a liquid key (`viscosity_liquid`, `thermal_conductivity_liquid`,
   `D_L_effective`, ...) at a state it places in the vapour.  One component is
   placed by its saturation pressure, a mixture by its flash; a state the package
-  cannot place refuses nothing.  A liquid curve over T at one low pressure needs
+  cannot place, or within 1 % of the saturation pressure, refuses nothing.  A liquid curve over T at one low pressure needs
   `state { P 1 bar; liquidAt saturation; ... }`.  `propertyPoint` leaves
   `viscosity` and `thermal_conductivity` out of a liquid point and says so.
 - Transport groups are keys of `propertyPoint` and the scans
