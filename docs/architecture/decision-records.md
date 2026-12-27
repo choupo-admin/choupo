@@ -12,7 +12,7 @@
 
 ---
 
-## 1. Why an index, when 346 records already exist
+## 1. Why an index, when 347 records already exist
 
 The decisions were recorded.  What did not exist was any way to ask **"has
 this been decided, and where?"** — and that question is the whole reason the
@@ -27,7 +27,7 @@ Three concrete costs, all observed:
 - `project-philosophy.md` §5 lists eleven CLOSED decisions and, until this
   file, could not point at the argument for any of them (correspondence C5,
   recorded UNVERIFIABLE).
-- Of 346 design records, **240 state a rejected alternative and 106 do not** —
+- Of 347 design records, **241 state a rejected alternative and 106 do not** —
   so for two in five, the reasoning that would prevent re-litigation is
   absent, and nothing said so.
 
@@ -448,6 +448,7 @@ is this index failing its own purpose; they move below with their rulings.
 | [`c1081-model-fitting.md`](../design/c1081-model-fitting.md) | DESIGN | yes | **2026-12-26, C1081 DESIGNED, in construction** (chapter `model-fitting`) -- how a thermodynamic model is fitted to many measurements as a neural network is trained: one table serving every kind of measurement, the chain rule by hand, families weighted alike, freedom kept only if it earns it on data never seen, whole salts and ions held out. Its small examples are its own; the slots of the real fit stay closed until that set and its case land. |
 | [`c645-relief-scenarios.md`](../design/c645-relief-scenarios.md) | DESIGN | yes | **2026-12-27, C645 DESIGNED, REVIEWED and BUILT** (S0 to S6; cases column17b, heatExchanger06b, letdown02; gate `check_relief_valve`, seven arms) -- every cause of overpressure of an item has a row, declared or not: fire, a blocked outlet, cooling failure of a column (an upper bound), a broken tube, a liquid shut in, a control valve failed open. A relieved vapor is at least at its dew point; a liquid that flashes in the valve is a lower bound, said so. No load is held to a measurement; two-phase relief (C646) is not built. Review: [`2026-12-27-c645-review.md`](../reviews/2026-12-27-c645-review.md). |
 | [`c288-heat-of-reaction.md`](../design/c288-heat-of-reaction.md) | DESIGN | no | **2026-12-27, C288 DESIGNED, BUILT IN PART** (chapter `heat-of-reaction`; gate arm `thermal`) -- it continues `c288-measured-heat-of-reaction.md`. Built: every reactor reads a declared heat of reaction, compares it with the formation route and says it does not apply it, or refuses; the chapter. NOT built, with the number: the named term in the duty and in the energy report (about 1 % where the heat is large), and the non-isothermal solvers. |
+| [`c1088-kinetic-theory.md`](../design/c1088-kinetic-theory.md) | DESIGN | yes | **2026-12-27, C1088 DESIGNED and REVIEWED, in construction** -- the EduTools chapter `kinetic-theory`: pressure, speeds, free path, one picture for three fluxes, Chapman-Enskog, and the engine held to reference viscosities at 25 C. The moving schemes replay recorded event-driven simulations of hard discs in a plane, checked against theory; a 3D projection was rejected because collisions look like misses. Svehla's constants were fitted to viscosity, so the comparison is a consistency check. Review: [`2026-12-27-c1088-review.md`](../reviews/2026-12-27-c1088-review.md). |
 
 ### Historical
 
@@ -500,7 +501,7 @@ is not an argument.
 
 ## 5. What this index shows that no individual record could
 
-**106 of 346 records state no rejected alternative.**  For a FORUM or a STUDY
+**106 of 347 records state no rejected alternative.**  For a FORUM or a STUDY
 that is often fine.  For an ADR it means the decision is recorded without the
 argument that would prevent it being reopened — and reopening settled
 questions is the specific failure the constitutional layer exists to stop.
