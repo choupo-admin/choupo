@@ -45,7 +45,7 @@ export const HEAT_ENGINE_SOURCES = [
     claim: "a steady reactor whose temperature depends on the heat refuses a declared value" },
   { file: "src/unitOperations/reactor/ReactionHeat.cpp", line: 240, contains: "All six of value, T,",
     claim: "value, temperature, phase, method, source and reason are all required" },
-  { file: "src/unitOperations/batch/BatchReactor.cpp", line: 519, contains: "temperature from this heat and cannot run without it.",
+  { file: "src/unitOperations/batch/BatchReactor.cpp", line: 520, contains: "temperature from this heat and cannot run without it.",
     claim: "an adiabatic batch refuses to run when the heat of reaction is unknown" },
 ] as const;
 

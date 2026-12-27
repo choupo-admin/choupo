@@ -383,7 +383,7 @@ export const CITATIONS: readonly { file: string; line: number; contains: string 
   { file: "src/propertyOps/FitParameters.cpp", line: 422, contains: "\"P_bubble\"" },
   { file: "src/propertyOps/LleResidual.H", line: 102, contains: "T_bubble+LLE" },
   { file: "data/standards/parameters/NRTL/nButanol-water.dat", line: 26, contains: "tie lines" },
-  { file: "src/propertyOps/FitParameters.cpp", line: 3300, contains: "residual_rel" },
+  { file: "src/propertyOps/FitParameters.cpp", line: 3250, contains: "residual_rel" },
 ];
 
 /** The problems at the end of the chapter, optional; each names the section
