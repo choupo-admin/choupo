@@ -10096,7 +10096,7 @@ the `vapour` port carries ZERO flow; `liquidAlpha` and `liquidBeta` both carry f
 
 Gate: bin/curate/check\_vlle\_fallback.py. Record: DEV.md section 5, the entry dated 2026-10-05.
 
-WHY THESE NUMBERS ARE NOT PHYSICS. The NRTL pair is Choupo's OWN regression to measured BUBBLE TEMPERATURES of ethanol + cyclohexane (the case tutorials/props/curation/curate12\_nrtl\_ethanol\_cyclohexane, whose record is copied UNCHANGED into constant/parameters/NRTL/ here). It passed its held-out bubble-temperature test and was deliberately NOT promoted to the catalogue, because it predicts a liquid-liquid split up to about 359.3 K while the measurements it was fitted to show ONE liquid. That spurious split is exactly what this witness needs -- a VLLE flash that ends with two liquids and no vapour -- and exactly why no composition it prints may be quoted as the behaviour of real ethanol + cyclohexane. The run's own T-x-y diagnostic at 3 bar boils every composition at or above about 370 K, thirty kelvin above the drum, so the ABSENCE of vapour is the model's honest answer at these conditions; the SECOND LIQUID is what its own evidence does not support.
+WHY THESE NUMBERS ARE NOT PHYSICS. The NRTL pair is Choupo's OWN regression to measured BUBBLE TEMPERATURES of ethanol + cyclohexane (the case tutorials/props/curation/curate12\_nrtl\_ethanol\_cyclohexane, whose record is copied UNCHANGED into constant/parameters/NRTL/ here). It passed its held-out bubble-temperature test and was deliberately NOT promoted to the catalogue, because it predicts a liquid-liquid split up to about 358.8 K while the measurements it was fitted to show ONE liquid. That spurious split is exactly what this witness needs -- a VLLE flash that ends with two liquids and no vapour -- and exactly why no composition it prints may be quoted as the behaviour of real ethanol + cyclohexane. The run's own T-x-y diagnostic at 3 bar boils every composition at or above about 370 K, thirty kelvin above the drum, so the ABSENCE of vapour is the model's honest answer at these conditions; the SECOND LIQUID is what its own evidence does not support.
 
 The copied record names `fittedInCase`, so check\_regressed\_pairs re-runs curate12 and holds this copy to the fit: it cannot drift.
 
@@ -10104,18 +10104,18 @@ The copied record names `fittedInCase`, so check\_regressed\_pairs re-runs curat
 \begin{tutgolden}
 \goldrow{stream}{feed}{F}{0.0277777777778}
 \goldrow{stream}{feed}{T}{340}
-\goldrow{stream}{liquidAlpha}{F}{0.0143655479645}
+\goldrow{stream}{liquidAlpha}{F}{0.0143734685513}
 \goldrow{stream}{liquidAlpha}{T}{340}
-\goldrow{stream}{liquidBeta}{F}{0.0134122298132}
+\goldrow{stream}{liquidBeta}{F}{0.0134043092265}
 \goldrow{stream}{liquidBeta}{T}{340}
 \goldrow{stream}{vapour}{F}{0}
 \goldrow{stream}{vapour}{T}{340}
-\goldrow{kpi}{decanter01}{F\_alpha}{0.0143655479645}
-\goldrow{kpi}{decanter01}{F\_beta}{0.0134122298132}
+\goldrow{kpi}{decanter01}{F\_alpha}{0.0143734685513}
+\goldrow{kpi}{decanter01}{F\_beta}{0.0134043092265}
 \goldrow{kpi}{decanter01}{F\_in}{0.0277777777778}
 \goldrow{kpi}{decanter01}{P}{300000}
 \goldrow{kpi}{decanter01}{T}{340}
-\goldrow{kpi}{decanter01}{betaFraction}{0.482840273276}
+\goldrow{kpi}{decanter01}{betaFraction}{0.482555132153}
 \goldmore{7}
 \end{tutgolden}
 
