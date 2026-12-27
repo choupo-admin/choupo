@@ -265,7 +265,69 @@ def _sub_schema(node, key):
 
 
 CLASSES = ("metadata", "guard", "dead")
-LISTS = ("unknown", "missing") + CLASSES + ("duplicate",)
+LISTS = ("unknown", "missing") + CLASSES + ("duplicate", "badType", "badGuard")
+
+_NUM = re.compile(r"[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?")
+_BOOL = ("true", "false", "yes", "no", "on", "off")
+
+
+def kind_of(v):
+    """The dictionary form of a parsed value: number, word, string, list,
+    block, or several (a `key a b c;` entry that is not one list)."""
+    if isinstance(v, dict):
+        return "block"
+    if isinstance(v, list):
+        return "list"
+    if isinstance(v, Str):
+        return "string"
+    return "number" if _NUM.fullmatch(v) else "word"
+
+
+def type_ok(v, want):
+    """True when parsed value v has the schema type `want` (a word or a list
+    of words).  A quoted and a bare word are both a string; an integer is a
+    number without a point; a boolean is a word of _BOOL; an array is a
+    `( ... )` list (a single bare value is not one)."""
+    if isinstance(want, list):
+        return any(type_ok(v, w) for w in want)
+    k = kind_of(v)
+    if want == "number":
+        return k == "number"
+    if want == "integer":
+        return k == "number" and re.fullmatch(r"[-+]?\d+", v) is not None
+    if want == "string":
+        return k in ("word", "string", "number")
+    if want == "boolean":
+        return k == "word" and v in _BOOL
+    if want == "array":
+        return k == "list"
+    if want == "object":
+        return k == "block"
+    return True
+
+
+def _with_unit(v, want, node):
+    """`key 25820 J/mol;`: a number followed by its unit, where the schema
+    gives the key a unit (the reader looks it up with its dimensions and
+    converts a compatible unit)."""
+    wants = want if isinstance(want, list) else [want]
+    return ("number" in wants and node.get("unit") and isinstance(v, list)
+            and len(v) == 2 and kind_of(v[0]) == "number"
+            and kind_of(v[1]) == "word")
+
+
+def _same(a, b):
+    try:
+        return float(a) == float(b)
+    except (TypeError, ValueError):
+        return str(a) == str(b)
+
+
+def guard_ok(v, want):
+    """True when a guard key's value is the one the engine implements."""
+    if isinstance(v, (dict, list)):
+        return False
+    return any(_same(v, w) for w in (want if isinstance(want, list) else [want]))
 
 
 def compare(rec, schema):
@@ -295,6 +357,16 @@ def compare(rec, schema):
                 if k not in node.get("properties", {}):
                     p = f"{path}*"         # a block named by the author
                 present.add(p)
+                want = sub.get("type")
+                if (want and not sub.get("x-open") and not type_ok(v, want)
+                        and not _with_unit(v, want, sub)):
+                    out["badType"].append(
+                        f"{p}: {kind_of(v)} where the schema has {want}")
+                if (sub.get("x-status") == "guard" and "x-guardValue" in sub
+                        and not guard_ok(v, sub["x-guardValue"])):
+                    out["badGuard"].append(
+                        f"{p}: `{v if not isinstance(v, (dict, list)) else kind_of(v)}`"
+                        f" where the engine assumes {sub['x-guardValue']}")
                 status = sub.get("x-status", "read")
                 if status in CLASSES:
                     out[status].append(p)

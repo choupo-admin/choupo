@@ -32,6 +32,10 @@ For each kind: records read, then six lists with counts --
              without checking (the schema holds the one value it implements)
   dead       keys nobody reads, or a second home of a quantity
   duplicate  keys present that are a second spelling or home of a quantity
+  badType    values whose form (number, word, list, block) is not the
+             schema's type
+  badGuard   guard keys whose value is not the one the engine assumes (a
+             unit written differently is NOT converted)
 """
 import argparse
 import collections
