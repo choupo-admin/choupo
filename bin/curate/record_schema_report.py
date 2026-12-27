@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+# =============================================================================
+#        \|/       C hemicals     | Open-source, glass-box chemical process simulator
+#       \\|//      H eat-transfer | https://choupo.org
+#      \\\|///     O perations    |
+#       \\|//      U nits         | Copyright (C) 2026 Vítor Geraldes
+#        \|/       P roperties    | Licence: GPL-3.0-or-later
+#         |        O ptimization  |
+#        /|\                      |
+# -------------------------------------------------------------------------------
+#     SPDX-License-Identifier: GPL-3.0-or-later
+#     Credit and attribution: see AUTHORS
+#     Required legal notices:  see NOTICE
+# =============================================================================
+"""record_schema_report -- compare records with gui/schemas/records/*.schema.json
+and LIST what differs.  A report, not a gate: it always exits 0.
+
+  bin/curate/record_schema_report.py                 the catalogue (data/standards)
+  bin/curate/record_schema_report.py --cases DIR     records inside cases under DIR
+                                                     (constant/components, species,
+                                                     chemistry, parameters/...)
+  bin/curate/record_schema_report.py FILE.dat ...    single records (kind from path)
+  options: --kind K (only one kind), --files (name the files per finding),
+           --top N (findings shown per list, default 15)
+
+For each kind: records read, then four lists with counts --
+  unknown    keys the schema does not have (the engine ignores them silently)
+  missing    keys the schema marks required and the record lacks
+  unread     keys present that no engine reader reads
+  duplicate  keys present that are a second spelling or home of a quantity
+"""
+import argparse
+import collections
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import record_schemas as R  # noqa: E402
+
+LISTS = ("unknown", "missing", "unread", "duplicate")
+
+
+def collect(items, only=None):
+    schemas = R.load_schemas()
+    n = collections.Counter()
+    found = {k: {l: collections.defaultdict(list) for l in LISTS} for k in R.KINDS}
+    skipped = collections.Counter()
+    for path, rel in items:
+        try:
+            rec = R.parse_file(path)
+        except Exception as e:                       # noqa: BLE001
+            skipped[f"parse error: {e}"] += 1
+            continue
+        kind = R.classify(rec, rel)
+        if kind is None or kind not in schemas:
+            skipped["/".join(Path(rel).parts[:2 if rel.startswith("parameters") else 1])] += 1
+            continue
+        if only and kind != only:
+            continue
+        n[kind] += 1
+        res = R.compare(rec, schemas[kind])
+        for l in LISTS:
+            for key in res[l]:
+                found[kind][l][key].append(str(path))
+    return n, found, skipped
+
+
+def report(n, found, skipped, top, files):
+    total = collections.Counter()
+    for kind in R.KINDS:
+        if not n[kind]:
+            continue
+        print(f"\n== {kind}: {n[kind]} records")
+        for l in LISTS:
+            d = found[kind][l]
+            hits = sum(len(v) for v in d.values())
+            total[l] += hits
+            print(f"  {l:9s} {len(d):4d} keys, {hits:6d} occurrences")
+            for key, paths in sorted(d.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:top]:
+                ex = Path(paths[0]).name
+                print(f"      {len(paths):5d}  {key}   (e.g. {ex})")
+                if files:
+                    for p in paths:
+                        print(f"             {p}")
+            if len(d) > top:
+                print(f"      ... {len(d) - top} more")
+    print(f"\nrecords: {sum(n.values())} ("
+          + ", ".join(f"{k} {n[k]}" for k in R.KINDS if n[k]) + ")")
+    print("totals: " + ", ".join(f"{l} {total[l]}" for l in LISTS))
+    if skipped:
+        print("not covered by a schema: "
+              + ", ".join(f"{k} {v}" for k, v in sorted(skipped.items())))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("files", nargs="*")
+    ap.add_argument("--cases", metavar="DIR")
+    ap.add_argument("--kind", choices=R.KINDS)
+    ap.add_argument("--files", dest="show", action="store_true")
+    ap.add_argument("--top", type=int, default=15)
+    a = ap.parse_args()
+    if a.files:
+        items = []
+        for f in a.files:
+            p = Path(f).resolve()
+            s = p.as_posix()
+            rel = (s.split("/constant/", 1)[1] if "/constant/" in s
+                   else s.split("/data/standards/", 1)[1] if "/data/standards/" in s
+                   else p.parent.name + "/" + p.name)
+            items.append((p, rel))
+    elif a.cases:
+        items = R.case_files(a.cases)
+    else:
+        items = R.catalogue_files()
+    report(*collect(items, a.kind), a.top, a.show)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

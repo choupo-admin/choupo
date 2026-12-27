@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://choupo.org/schemas/records/uniquacPair.schema.json",
+  "title": "UNIQUAC pair record",
+  "description": "UNIQUAC binary interaction parameters of one pair. r and q come from the component records (uniquac { r; q; }). Read by UNIQUAC.cpp.",
+  "x-choupo": {
+    "home": "data/standards/parameters/UNIQUAC/<i>-<j>.dat",
+    "caseHome": "constant/parameters/UNIQUAC/<file>.dat",
+    "reader": "src/thermo/activityCoefficient/UNIQUAC.cpp 121-200, 285-304",
+    "audit": "No unread-key audit runs on records: a key the reader does not ask for is ignored without a message. `additionalProperties: false` here means 'not in the grammar', not 'refused by the engine'."
+  },
+  "type": "object",
+  "required": [
+    "parameters"
+  ],
+  "properties": {
+    "recordType": {
+      "type": "string",
+      "description": "Record type word (`binaryInteractionParameters`). Tells tools which kind of file this is; the record reader does not ask for it.",
+      "x-whenMissing": "ignore",
+      "x-status": "unread"
+    },
+    "schemaVersion": {
+      "type": "number",
+      "description": "Record format version (1). Not read by the record reader.",
+      "x-whenMissing": "ignore",
+      "x-status": "unread"
+    },
+    "pair": {
+      "type": "object",
+      "description": "Pair identity `{ i; j; }`; not read.",
+      "x-whenMissing": "ignore",
+      "x-status": "unread",
+      "x-duplicateOf": "parameters.i",
+      "x-open": true
+    },
+    "components": {
+      "type": "array",
+      "description": "The two components as a list; not read.",
+      "x-whenMissing": "ignore",
+      "x-status": "unread",
+      "x-duplicateOf": "parameters.i"
+    },
+    "model": {
+      "type": "string",
+      "description": "Model word (UNIQUAC).",
+      "x-reader": "src/thermo/activityCoefficient/UNIQUAC.cpp:285",
+      "x-whenMissing": "ignore"
+    },
+    "parameters": {
+      "type": "object",
+      "description": "The interaction parameters.",
+      "x-reader": "src/thermo/activityCoefficient/UNIQUAC.cpp:292",
+      "x-whenMissing": "refuse",
+      "properties": {
+        "i": {
+          "type": "string",
+          "description": "First component.",
+          "x-reader": "src/thermo/activityCoefficient/UNIQUAC.cpp:149",
+          "x-whenMissing": "refuse"
+        },
+        "j": {
+          "type": "string",
+          "description": "Second component.",
+          "x-reader": "src/thermo/activityCoefficient/UNIQUAC.cpp:150",
+          "x-whenMissing": "refuse"
+        },
+        "a_ij": {
+          "type": "number",
+          "description": "tau_ij = exp(-(a + b T + c T^2)/T): a term.",
+          "unit": "K",
+          "x-reader": "src/thermo/activityCoefficient/UNIQUAC.cpp:160",
+          "x-whenMissing": "default",
+          "x-default": 0.0
+        },
+        "a_ji": {
+          "type": "number",
+          "description": "tau_ji = exp(-(a + b T + c T^2)/T): a term.",
+          "unit": "K",
+          "x-reader": "src/thermo/activityCoefficient/UNIQUAC.cpp:161",
+          "x-whenMissing": "default",
+          "x-default": 0.0
+        },
+        "b_ij": {
+          "type": "number",
+          "description": "tau_ij = exp(-(a + b T + c T^2)/T): b term.",
+          "unit": "-",
+          "x-reader": "src/thermo/activityCoefficient/UNIQUAC.cpp:162",
+          "x-whenMissing": "default",
+          "x-default": 0.0
+        },
+        "b_ji": {
+          "type": "number",
+          "description": "tau_ji = exp(-(a + b T + c T^2)/T): b term.",
+          "unit": "-",
+          "x-reader": "src/thermo/activityCoefficient/UNIQUAC.cpp:163",
+          "x-whenMissing": "default",
+          "x-default": 0.0
+        },
+        "c_ij": {
+          "type": "number",
+          "description": "tau_ij = exp(-(a + b T + c T^2)/T): c term.",
+          "unit": "1/K",
+          "x-reader": "src/thermo/activityCoefficient/UNIQUAC.cpp:164",
+          "x-whenMissing": "default",
+          "x-default": 0.0
+        },
+        "c_ji": {
+          "type": "number",
+          "description": "tau_ji = exp(-(a + b T + c T^2)/T): c term.",
+          "unit": "1/K",
+          "x-reader": "src/thermo/activityCoefficient/UNIQUAC.cpp:165",
+          "x-whenMissing": "default",
+          "x-default": 0.0
+        },
+        "calorimetricFit": {
+          "type": "boolean",
+          "description": "true: fitted with excess enthalpy data as well.",
+          "x-reader": "src/thermo/activityCoefficient/UNIQUAC.cpp:170",
+          "x-whenMissing": "default",
+          "x-default": false
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "i",
+        "j"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Source, fit and review of the pair. Read by the pair audit; `source` is asked for.",
+      "x-reader": "src/thermo/activityCoefficient/UNIQUAC.cpp:301",
+      "x-whenMissing": "ignore",
+      "x-open": true
+    },
+    "curation": {
+      "type": "object",
+      "description": "Fit statistics and acceptance of the regression; not read.",
+      "x-whenMissing": "ignore",
+      "x-status": "unread",
+      "x-open": true
+    },
+    "validation": {
+      "type": "object",
+      "description": "Held-out verdict of the regression. Not read for activity pairs (a `validation` block is read for cubic kij pairs, ThermoPackageBuilder.cpp:3906).",
+      "x-whenMissing": "ignore",
+      "x-status": "unread",
+      "x-open": true
+    },
+    "overlayOf": {
+      "type": "string",
+      "description": "Case-local record only: a delta over the catalogue record of this name; only the keys written are changed.",
+      "x-reader": "src/thermo/PinCheck.cpp:420",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    },
+    "variationOf": {
+      "type": "string",
+      "description": "Case-local record only: a full record, read alone, that differs on purpose from the catalogue record of this name.",
+      "x-reader": "src/thermo/PinCheck.cpp:420",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    },
+    "distinctFrom": {
+      "type": "string",
+      "description": "Case-local record only: a record that shares a name with a catalogue record but is a different substance or pair.",
+      "x-reader": "src/thermo/PinCheck.cpp:420",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    },
+    "variationReason": {
+      "type": "string",
+      "description": "Why the case-local record differs. Required with overlayOf, variationOf or distinctFrom.",
+      "x-reader": "src/thermo/PinCheck.cpp:429",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    }
+  },
+  "additionalProperties": false
+}

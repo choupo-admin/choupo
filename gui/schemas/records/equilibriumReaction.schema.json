@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://choupo.org/schemas/records/equilibriumReaction.schema.json",
+  "title": "aqueous equilibrium reaction record",
+  "description": "One formation reaction of an aqueous species from master species, with log K at 25 C and its temperature dependence. Read by SpeciationSolver.",
+  "x-choupo": {
+    "home": "data/standards/chemistry/<species>-formation.dat",
+    "caseHome": "constant/chemistry/<file>.dat",
+    "reader": "src/thermo/electrolyte/SpeciationSolver.cpp 960-1010, 269-303",
+    "audit": "No unread-key audit runs on records: a key the reader does not ask for is ignored without a message. `additionalProperties: false` here means 'not in the grammar', not 'refused by the engine'.",
+    "notCovered": "gasLiquidEquilibrium and ionExchangeEquilibrium records in chemistry/ have their own readers and no schema here."
+  },
+  "type": "object",
+  "required": [
+    "recordType",
+    "species",
+    "masters",
+    "logK25"
+  ],
+  "properties": {
+    "recordType": {
+      "type": "string",
+      "description": "Must be `aqueousSpeciation`: the speciation solver reads a chemistry file only when it says so.",
+      "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:927",
+      "x-whenMissing": "skip",
+      "x-note": "absent or another word: the file is skipped without a message."
+    },
+    "schemaVersion": {
+      "type": "number",
+      "description": "Record format version (1). Not read by the record reader.",
+      "x-whenMissing": "ignore",
+      "x-status": "unread"
+    },
+    "species": {
+      "type": "string",
+      "description": "The species this reaction forms (a file in species/).",
+      "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:960",
+      "x-whenMissing": "refuse"
+    },
+    "ion": {
+      "type": "string",
+      "description": "Formula label of the formed species.",
+      "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:1203",
+      "x-whenMissing": "ignore"
+    },
+    "z": {
+      "type": "number",
+      "description": "Charge of the formed species; checked against species/<s>.dat charge.",
+      "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:975",
+      "x-whenMissing": "derived",
+      "x-note": "absent: read from the species record; a different value is refused."
+    },
+    "masters": {
+      "type": "array",
+      "description": "Master species and coefficients: formed species = sum nu * master.",
+      "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:82",
+      "x-whenMissing": "refuse",
+      "items": {
+        "type": "object",
+        "description": "One master species.",
+        "x-whenMissing": "ignore",
+        "properties": {
+          "ion": {
+            "type": "string",
+            "description": "Master species name.",
+            "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:82",
+            "x-whenMissing": "refuse"
+          },
+          "nu": {
+            "type": "number",
+            "description": "Coefficient.",
+            "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:83",
+            "x-whenMissing": "refuse"
+          },
+          "site": {
+            "type": "string",
+            "description": "Exchange-site label (ion exchange); not read by this reader.",
+            "x-whenMissing": "ignore",
+            "x-status": "unread"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ion",
+          "nu"
+        ]
+      }
+    },
+    "logK25": {
+      "type": "number",
+      "description": "log10 K of formation at 298.15 K.",
+      "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:1001",
+      "x-whenMissing": "refuse"
+    },
+    "dH": {
+      "type": "number",
+      "description": "Reaction enthalpy (van 't Hoff).",
+      "unit": "J/mol",
+      "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:1002",
+      "x-whenMissing": "announce",
+      "x-note": "absent and no analytic: K flat in T, listed in the run report."
+    },
+    "analytic": {
+      "type": "array",
+      "description": "Analytic log K(T) coefficients (1 to 6).",
+      "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:284",
+      "x-whenMissing": "ignore",
+      "x-note": "another length is refused."
+    },
+    "validC": {
+      "type": "array",
+      "description": "Span of the analytic form (2 values).",
+      "unit": "degC",
+      "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:296",
+      "x-whenMissing": "ignore"
+    },
+    "nuWater": {
+      "type": "number",
+      "description": "Water coefficient of the reaction.",
+      "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:1000",
+      "x-whenMissing": "default",
+      "x-default": 0.0
+    },
+    "source": {
+      "type": "string",
+      "description": "Citation of logK25 and dH.",
+      "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:1006",
+      "x-whenMissing": "default",
+      "x-default": "undeclared"
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Per-datum provenance.",
+      "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:269",
+      "x-whenMissing": "ignore",
+      "properties": {
+        "dH": {
+          "type": "object",
+          "description": "Origin and method of dH.",
+          "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:269",
+          "x-whenMissing": "ignore",
+          "properties": {
+            "origin": {
+              "type": "string",
+              "description": "Origin word.",
+              "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:272",
+              "x-whenMissing": "default",
+              "x-default": ""
+            },
+            "method": {
+              "type": "string",
+              "description": "Method.",
+              "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:273",
+              "x-whenMissing": "default",
+              "x-default": ""
+            }
+          },
+          "additionalProperties": false
+        },
+        "logK25": {
+          "type": "object",
+          "description": "Provenance of logK25 (inputs, cross-check, review, uncertainty, validity); not read.",
+          "x-whenMissing": "ignore",
+          "x-status": "unread",
+          "x-open": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "solvent": {
+      "type": "object",
+      "description": "Solvent declaration of the reaction set (component, species, lyonium, lyate). One record of the set carries it.",
+      "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:150",
+      "x-whenMissing": "ignore",
+      "x-open": true,
+      "x-note": "refused when no record of the set declares it."
+    },
+    "reference": {
+      "type": "string",
+      "description": "Citation (second spelling).",
+      "x-whenMissing": "ignore",
+      "x-status": "unread",
+      "x-duplicateOf": "source"
+    },
+    "reviewOwner": {
+      "type": "string",
+      "description": "Reviewer; not read.",
+      "x-whenMissing": "ignore",
+      "x-status": "unread"
+    },
+    "reviewStatus": {
+      "type": "string",
+      "description": "Review state; not read.",
+      "x-whenMissing": "ignore",
+      "x-status": "unread"
+    },
+    "reviewReason": {
+      "type": "string",
+      "description": "Review reason; not read.",
+      "x-whenMissing": "ignore",
+      "x-status": "unread"
+    },
+    "overlayOf": {
+      "type": "string",
+      "description": "Case-local record only: a delta over the catalogue record of this name; only the keys written are changed.",
+      "x-reader": "src/thermo/PinCheck.cpp:420",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    },
+    "variationOf": {
+      "type": "string",
+      "description": "Case-local record only: a full record, read alone, that differs on purpose from the catalogue record of this name.",
+      "x-reader": "src/thermo/PinCheck.cpp:420",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    },
+    "distinctFrom": {
+      "type": "string",
+      "description": "Case-local record only: a record that shares a name with a catalogue record but is a different substance or pair.",
+      "x-reader": "src/thermo/PinCheck.cpp:420",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    },
+    "variationReason": {
+      "type": "string",
+      "description": "Why the case-local record differs. Required with overlayOf, variationOf or distinctFrom.",
+      "x-reader": "src/thermo/PinCheck.cpp:429",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    }
+  },
+  "additionalProperties": false
+}

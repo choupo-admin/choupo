@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://choupo.org/schemas/records/mineral.schema.json",
+  "title": "mineral record",
+  "description": "A solid that only dissolves: formula and solidPhases with dissolutionReaction and equilibrium. The speciation solver reads solidPhases directly; the component reader needs MW, so a mineral without MW does not load as a component (it is still used as a solid phase). Same keys as the component record.",
+  "x-choupo": {
+    "home": "data/standards/components/<name>.dat",
+    "caseHome": "constant/components/<name>.dat",
+    "select": "a file in components/ that is not a salt, has a solidPhases entry with dissolutionReaction, and has no vaporPressure",
+    "audit": "No unread-key audit runs on records: a key the reader does not ask for is ignored without a message. `additionalProperties: false` here means 'not in the grammar', not 'refused by the engine'.",
+    "keysFrom": "component.schema.json",
+    "requiredDroppedWhy": "MW is refused by the component reader (Component.cpp:329) but not needed by the speciation solver."
+  },
+  "allOf": [
+    {
+      "$ref": "component.schema.json"
+    }
+  ],
+  "required": [
+    "solidPhases"
+  ],
+  "x-requiredDropped": [
+    "MW"
+  ]
+}

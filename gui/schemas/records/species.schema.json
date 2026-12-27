@@ -1,0 +1,471 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://choupo.org/schemas/records/species.schema.json",
+  "title": "aqueous species record",
+  "description": "One aqueous species (ion or neutral) of the speciation model. Read by bridgeTrueIon in SaltFromCatalogue.H, then by AqueousCaloric, IonTransport, AqueousVolumetric and SpeciationSolver.",
+  "x-choupo": {
+    "home": "data/standards/species/<name>.dat",
+    "caseHome": "constant/species/<name>.dat",
+    "reader": "src/thermo/electrolyte/SaltFromCatalogue.H (bridgeTrueIon 156-240)",
+    "audit": "No unread-key audit runs on records: a key the reader does not ask for is ignored without a message. `additionalProperties: false` here means 'not in the grammar', not 'refused by the engine'.",
+    "unitsNotRead": "Every `unit` inside { value; unit; } is not read: the engine assumes the unit given in this schema."
+  },
+  "type": "object",
+  "required": [
+    "charge"
+  ],
+  "properties": {
+    "recordType": {
+      "type": "string",
+      "description": "Record type word (`modelSpecies`). Tells tools which kind of file this is; the record reader does not ask for it.",
+      "x-whenMissing": "ignore",
+      "x-status": "unread"
+    },
+    "schemaVersion": {
+      "type": "number",
+      "description": "Record format version (1). Not read by the record reader.",
+      "x-whenMissing": "ignore",
+      "x-status": "unread"
+    },
+    "name": {
+      "type": "string",
+      "description": "Species name; the file name is what the engine uses.",
+      "x-whenMissing": "ignore",
+      "x-status": "unread"
+    },
+    "formula": {
+      "type": "string",
+      "description": "Formula with charge, e.g. \"HCO3-\".",
+      "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:164",
+      "x-whenMissing": "ignore"
+    },
+    "charge": {
+      "type": "number",
+      "description": "Charge number z.",
+      "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:165",
+      "x-whenMissing": "refuse"
+    },
+    "MW": {
+      "type": "object",
+      "description": "Molar mass.",
+      "unit": "g/mol",
+      "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:166",
+      "x-whenMissing": "ignore",
+      "properties": {
+        "value": {
+          "type": "number",
+          "description": "The number, in the unit the engine assumes: g/mol.",
+          "unit": "g/mol",
+          "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:166",
+          "x-whenMissing": "refuse"
+        },
+        "unit": {
+          "type": "string",
+          "description": "The unit as written. Not read: the engine assumes g/mol; another unit here is taken as g/mol.",
+          "x-whenMissing": "ignore",
+          "x-status": "unread"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "value"
+      ],
+      "x-note": "4 species have none; the species then has no MW."
+    },
+    "aqueousThermo": {
+      "type": "object",
+      "description": "Standard partial molar properties in water at 298.15 K.",
+      "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:167",
+      "x-whenMissing": "ignore",
+      "properties": {
+        "hfAq": {
+          "type": "object",
+          "description": "Standard enthalpy of formation.",
+          "unit": "J/mol",
+          "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:170",
+          "x-whenMissing": "announce",
+          "properties": {
+            "value": {
+              "type": "number",
+              "description": "The number, in the unit the engine assumes: J/mol.",
+              "unit": "J/mol",
+              "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:170",
+              "x-whenMissing": "refuse"
+            },
+            "unit": {
+              "type": "string",
+              "description": "The unit as written. Not read: the engine assumes J/mol; another unit here is taken as J/mol.",
+              "x-whenMissing": "ignore",
+              "x-status": "unread"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "value"
+          ],
+          "x-note": "absent: the species is marked missing for enthalpy balances."
+        },
+        "sAq": {
+          "type": "object",
+          "description": "Standard partial molar entropy.",
+          "unit": "J/mol/K",
+          "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:171",
+          "x-whenMissing": "announce",
+          "properties": {
+            "value": {
+              "type": "number",
+              "description": "The number, in the unit the engine assumes: J/mol/K.",
+              "unit": "J/mol/K",
+              "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:171",
+              "x-whenMissing": "refuse"
+            },
+            "unit": {
+              "type": "string",
+              "description": "The unit as written. Not read: the engine assumes J/mol/K; another unit here is taken as J/mol/K.",
+              "x-whenMissing": "ignore",
+              "x-status": "unread"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "value"
+          ]
+        },
+        "cpAq": {
+          "type": "object",
+          "description": "Standard partial molar heat capacity.",
+          "unit": "J/mol/K",
+          "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:172",
+          "x-whenMissing": "default",
+          "x-default": 0.0,
+          "properties": {
+            "value": {
+              "type": "number",
+              "description": "The number, in the unit the engine assumes: J/mol/K.",
+              "unit": "J/mol/K",
+              "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:172",
+              "x-whenMissing": "refuse"
+            },
+            "unit": {
+              "type": "string",
+              "description": "The unit as written. Not read: the engine assumes J/mol/K; another unit here is taken as J/mol/K.",
+              "x-whenMissing": "ignore",
+              "x-status": "unread"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "value"
+          ],
+          "x-note": "0 = flat in T; announced on one path (ThermoPackage.cpp:300)."
+        },
+        "cpAvg298": {
+          "type": "object",
+          "description": "Mean heat capacities from 298.15 K to five temperatures (Criss-Cobble).",
+          "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:905",
+          "x-whenMissing": "ignore",
+          "x-duplicateOf": "aqueousThermo.cpAq",
+          "properties": {
+            "averageFrom298": {
+              "type": "array",
+              "description": "Five nodes `{ T; value; }`.",
+              "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:907",
+              "x-whenMissing": "refuse",
+              "items": {
+                "type": "object",
+                "description": "One node.",
+                "x-whenMissing": "ignore",
+                "properties": {
+                  "T": {
+                    "type": "number",
+                    "description": "Upper temperature of the mean. Not read: the published grid 333.15, 373.15, 423.15, 473.15 K is assumed.",
+                    "unit": "K",
+                    "x-whenMissing": "ignore",
+                    "x-status": "unread"
+                  },
+                  "value": {
+                    "type": "number",
+                    "description": "Mean heat capacity.",
+                    "unit": "cal/mol/K",
+                    "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:912",
+                    "x-whenMissing": "refuse"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "units": {
+              "type": "string",
+              "description": "Unit as written; not read (4.184 J/cal applied in code).",
+              "x-whenMissing": "ignore",
+              "x-status": "unread"
+            },
+            "model": {
+              "type": "string",
+              "description": "Correlation name; not read.",
+              "x-whenMissing": "ignore",
+              "x-status": "unread"
+            },
+            "scale": {
+              "type": "string",
+              "description": "Entropy scale word; not read.",
+              "x-whenMissing": "ignore",
+              "x-status": "unread"
+            },
+            "potentiometric": {
+              "type": "boolean",
+              "description": "Data class flag; not read.",
+              "x-whenMissing": "ignore",
+              "x-status": "unread"
+            },
+            "source": {
+              "type": "string",
+              "description": "Citation; not read.",
+              "x-whenMissing": "ignore",
+              "x-status": "unread"
+            }
+          },
+          "additionalProperties": false
+        },
+        "source": {
+          "type": "string",
+          "description": "Citation of hfAq/sAq; not read.",
+          "x-whenMissing": "ignore",
+          "x-status": "unread"
+        },
+        "provenance": {
+          "type": "object",
+          "description": "Per-datum origin and method of hfAq, sAq, cpAq.",
+          "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:177",
+          "x-whenMissing": "ignore",
+          "properties": {
+            "hfAq": {
+              "type": "object",
+              "description": "Origin and method of hfAq.",
+              "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:181",
+              "x-whenMissing": "ignore",
+              "properties": {
+                "origin": {
+                  "type": "string",
+                  "description": "literature | estimated | ...",
+                  "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:184",
+                  "x-whenMissing": "ignore"
+                },
+                "method": {
+                  "type": "string",
+                  "description": "How the value was obtained.",
+                  "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:186",
+                  "x-whenMissing": "ignore"
+                }
+              },
+              "additionalProperties": {
+                "x-open": true
+              }
+            },
+            "sAq": {
+              "type": "object",
+              "description": "Origin and method of sAq.",
+              "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:181",
+              "x-whenMissing": "ignore",
+              "properties": {
+                "origin": {
+                  "type": "string",
+                  "description": "literature | estimated | ...",
+                  "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:184",
+                  "x-whenMissing": "ignore"
+                },
+                "method": {
+                  "type": "string",
+                  "description": "How the value was obtained.",
+                  "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:186",
+                  "x-whenMissing": "ignore"
+                }
+              },
+              "additionalProperties": {
+                "x-open": true
+              }
+            },
+            "cpAq": {
+              "type": "object",
+              "description": "Origin and method of cpAq.",
+              "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:181",
+              "x-whenMissing": "ignore",
+              "properties": {
+                "origin": {
+                  "type": "string",
+                  "description": "literature | estimated | ...",
+                  "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:184",
+                  "x-whenMissing": "ignore"
+                },
+                "method": {
+                  "type": "string",
+                  "description": "How the value was obtained.",
+                  "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:186",
+                  "x-whenMissing": "ignore"
+                }
+              },
+              "additionalProperties": {
+                "x-open": true
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "transport": {
+      "type": "object",
+      "description": "Transport data of the ion.",
+      "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:195",
+      "x-whenMissing": "ignore",
+      "properties": {
+        "D0": {
+          "type": "object",
+          "description": "Diffusion coefficient at infinite dilution, 25 C.",
+          "unit": "m2/s",
+          "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:199",
+          "x-whenMissing": "refuse",
+          "properties": {
+            "value": {
+              "type": "number",
+              "description": "The number, in the unit the engine assumes: m2/s.",
+              "unit": "m2/s",
+              "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:199",
+              "x-whenMissing": "refuse"
+            },
+            "unit": {
+              "type": "string",
+              "description": "The unit as written. Not read: the engine assumes m2/s; another unit here is taken as m2/s.",
+              "x-whenMissing": "ignore",
+              "x-status": "unread"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "value"
+          ],
+          "x-note": "refused by the consumer (IonTransport.H) when it needs it."
+        },
+        "radius": {
+          "type": "object",
+          "description": "Ion radius.",
+          "unit": "m",
+          "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:198",
+          "x-whenMissing": "refuse",
+          "properties": {
+            "value": {
+              "type": "number",
+              "description": "The number, in the unit the engine assumes: m.",
+              "unit": "m",
+              "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:198",
+              "x-whenMissing": "refuse"
+            },
+            "unit": {
+              "type": "string",
+              "description": "The unit as written. Not read: the engine assumes m; another unit here is taken as m.",
+              "x-whenMissing": "ignore",
+              "x-status": "unread"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "value"
+          ],
+          "x-note": "refused by the consumer when it needs it."
+        },
+        "provenance": {
+          "type": "object",
+          "description": "Sources of D0 and radius.",
+          "x-whenMissing": "ignore",
+          "x-status": "unread",
+          "x-open": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "volumetric": {
+      "type": "object",
+      "description": "Partial molar volume at infinite dilution.",
+      "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:231",
+      "x-whenMissing": "ignore",
+      "properties": {
+        "V0": {
+          "type": "object",
+          "description": "Partial molar volume.",
+          "unit": "cm3/mol",
+          "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:234",
+          "x-whenMissing": "refuse",
+          "properties": {
+            "value": {
+              "type": "number",
+              "description": "The number, in the unit the engine assumes: cm3/mol.",
+              "unit": "cm3/mol",
+              "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:234",
+              "x-whenMissing": "refuse"
+            },
+            "unit": {
+              "type": "string",
+              "description": "The unit as written. Not read: the engine assumes cm3/mol; another unit here is taken as cm3/mol.",
+              "x-whenMissing": "ignore",
+              "x-status": "unread"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "value"
+          ]
+        },
+        "convention": {
+          "type": "string",
+          "description": "Volume convention word.",
+          "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:236",
+          "x-whenMissing": "refuse"
+        },
+        "Trange": {
+          "type": "array",
+          "description": "Temperature span; not read.",
+          "unit": "K",
+          "x-whenMissing": "ignore",
+          "x-status": "unread"
+        },
+        "source": {
+          "type": "string",
+          "description": "Citation; not read.",
+          "x-whenMissing": "ignore",
+          "x-status": "unread"
+        }
+      },
+      "additionalProperties": false
+    },
+    "overlayOf": {
+      "type": "string",
+      "description": "Case-local record only: a delta over the catalogue record of this name; only the keys written are changed.",
+      "x-reader": "src/thermo/PinCheck.cpp:420",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    },
+    "variationOf": {
+      "type": "string",
+      "description": "Case-local record only: a full record, read alone, that differs on purpose from the catalogue record of this name.",
+      "x-reader": "src/thermo/PinCheck.cpp:420",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    },
+    "distinctFrom": {
+      "type": "string",
+      "description": "Case-local record only: a record that shares a name with a catalogue record but is a different substance or pair.",
+      "x-reader": "src/thermo/PinCheck.cpp:420",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    },
+    "variationReason": {
+      "type": "string",
+      "description": "Why the case-local record differs. Required with overlayOf, variationOf or distinctFrom.",
+      "x-reader": "src/thermo/PinCheck.cpp:429",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    }
+  },
+  "additionalProperties": false
+}

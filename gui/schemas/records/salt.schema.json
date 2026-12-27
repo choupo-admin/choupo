@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://choupo.org/schemas/records/salt.schema.json",
+  "title": "salt record",
+  "description": "A component record for an electrolyte: the component reader plus the ions it forms in water (dissociatesTo or dissociation). Same keys as the component record.",
+  "x-choupo": {
+    "home": "data/standards/components/<name>.dat",
+    "caseHome": "constant/components/<name>.dat",
+    "select": "a file in components/ with dissociatesTo or dissociation",
+    "audit": "No unread-key audit runs on records: a key the reader does not ask for is ignored without a message. `additionalProperties: false` here means 'not in the grammar', not 'refused by the engine'.",
+    "keysFrom": "component.schema.json"
+  },
+  "allOf": [
+    {
+      "$ref": "component.schema.json"
+    }
+  ],
+  "required": [
+    "MW"
+  ]
+}
