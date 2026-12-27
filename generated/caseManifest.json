@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2241,
+  "cases": 2242,
   "witnesses": 16,
   "validationOp": 13,
   "anchored": 55
@@ -32712,6 +32712,23 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/heat/hen03_area_optimisation": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "heatExchanger",
+    "heater",
+    "mixer",
+    "splitter"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/heat/hx01_heater": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -38579,6 +38596,7 @@
     "tutorials/steady/heat/heatlink02_condenser_feed_preheat",
     "tutorials/steady/heat/hen01_four_stream_mer",
     "tutorials/steady/heat/hen02_cross_pinch",
+    "tutorials/steady/heat/hen03_area_optimisation",
     "tutorials/steady/heat/hx01_heater",
     "tutorials/steady/heat/hx02_condensing_steam",
     "tutorials/steady/heat/hxBought01_margin_and_stock",
@@ -39441,6 +39459,7 @@
     "tutorials/steady/heat/heatExchanger06_gas_cooler_in_tubes",
     "tutorials/steady/heat/hen01_four_stream_mer",
     "tutorials/steady/heat/hen02_cross_pinch",
+    "tutorials/steady/heat/hen03_area_optimisation",
     "tutorials/steady/heat/hx02_condensing_steam",
     "tutorials/steady/heat/hxWorkflow1_design_from_duty",
     "tutorials/steady/heat/hxWorkflow2_rate_designed",
@@ -39469,6 +39488,7 @@
     "tutorials/steady/heat/heatlink02_condenser_feed_preheat",
     "tutorials/steady/heat/hen01_four_stream_mer",
     "tutorials/steady/heat/hen02_cross_pinch",
+    "tutorials/steady/heat/hen03_area_optimisation",
     "tutorials/steady/heat/hx01_heater",
     "tutorials/steady/heat/pinch01_four_stream_classic",
     "tutorials/steady/heat/pinch02_two_pinches_mer",
@@ -39637,6 +39657,7 @@
     "tutorials/steady/gibbs/claus01_thermal_stage",
     "tutorials/steady/heat/hen01_four_stream_mer",
     "tutorials/steady/heat/hen02_cross_pinch",
+    "tutorials/steady/heat/hen03_area_optimisation",
     "tutorials/steady/membranes/membrane18_nf_feed_and_bleed",
     "tutorials/steady/membranes/membrane27_swro_energy_recovery",
     "tutorials/steady/optimisation/optim18_pooling_two_optima",
@@ -39927,6 +39948,7 @@
     "tutorials/steady/flowsheets/recycle_autoinit_tear",
     "tutorials/steady/heat/hen01_four_stream_mer",
     "tutorials/steady/heat/hen02_cross_pinch",
+    "tutorials/steady/heat/hen03_area_optimisation",
     "tutorials/steady/membranes/membrane18_nf_feed_and_bleed",
     "tutorials/steady/membranes/membrane27_swro_energy_recovery",
     "tutorials/steady/optimisation/optim18_pooling_two_optima",
@@ -42803,6 +42825,7 @@
     "tutorials/steady/heat/heatlink02_condenser_feed_preheat",
     "tutorials/steady/heat/hen01_four_stream_mer",
     "tutorials/steady/heat/hen02_cross_pinch",
+    "tutorials/steady/heat/hen03_area_optimisation",
     "tutorials/steady/heat/hx01_heater",
     "tutorials/steady/heat/hx02_condensing_steam",
     "tutorials/steady/heat/hxBought01_margin_and_stock",

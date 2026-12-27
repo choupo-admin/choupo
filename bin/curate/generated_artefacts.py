@@ -204,6 +204,11 @@ ENTRIES = [
        note="C1012 S5: rows of the `expected` goldens of hen01_four_stream_mer and hen02_cross_pinch (duties, terminal "
             "temperatures and areas the design specification solved, the pinch pass's own KPIs); no engine is run, the "
             "goldens are what a run printed"),
+    _e("henOptimumTable", ["gui/src/case/henOptimumTable.json"],
+       [PY, "bin/curate/c1012_hen_optimum.py"],
+       [PY, "bin/curate/c1012_hen_optimum.py", "--check"], "build",
+       note="C1012 S5b: native runs of hen03_area_optimisation (four charges on area, two other starts, two outlet temperatures "
+            "moved by a degree) and, beside each charge, the same problem in closed form with a direct search; needs the built engine"),
     _e("usefulModelTable", ["gui/src/case/usefulModelTable.json"],
        [PY, "bin/curate/c1031_useful_model_runs.py"],
        [PY, "bin/curate/c1031_useful_model_runs.py", "--check"], "build",

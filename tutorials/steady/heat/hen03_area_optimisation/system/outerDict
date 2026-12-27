@@ -1,0 +1,74 @@
+/*---------------------------------------------------------------------------*\
+  hen03_area_optimisation -- the least annual cost of a fixed structure
+
+  Objective, thousand EUR per year:
+
+    0.432 per kW in heaterC1    medium-pressure steam at 15 EUR/GJ
+    0.3456 per kW in heaterC2   low-pressure steam at 12 EUR/GJ
+    0.01152 per kW in coolerH1  cooling water at 0.4 EUR/GJ
+    1.2 per m2 of exchanger     a DECLARED yearly charge, linear in the area
+
+  One kW through 8000 h is 28.8 GJ, so 12 x 28.8 = 345.6 EUR.  The prices
+  are those of the utility records (themselves assumptions), and each unit
+  has the utility the run's own bill gives it: C1 leaves at 125 C, too close
+  to the 127 C of low-pressure steam.  The charge on area is a teaching
+  value.
+
+  The four outlet temperatures are equalities.  The heaters and the cooler
+  pay no area.  No term counts UNITS: an area can go to its lower bound,
+  and the unit stays in the flowsheet.
+
+  Central differences: with forward ones the search stops short of its
+  certificate at some area prices.
+\*---------------------------------------------------------------------------*/
+
+type    optimization;
+method  sqp;
+
+variables
+(
+    { path variables.A_E1;  min 0.1 m2;  max 200 m2; initial 9.4 m2; }
+    { path variables.A_E2;  min 0.1 m2;  max 200 m2; initial 0.7 m2; }
+    { path variables.A_E3;  min 0.1 m2;  max 200 m2; initial 9.6 m2; }
+    { path variables.A_E4;  min 0.1 m2;  max 200 m2; initial 8.7 m2; }
+    { path variables.f_a;   complement variables.f_b; min 0.05; max 0.95; initial 0.479167; }
+    { path variables.Q_hC1; min 0 kW;    max 300 kW; initial 17.5 kW; }
+    { path variables.Q_hC2; min 0 kW;    max 300 kW; initial 90 kW; }
+    { path variables.Q_cH1; min -200 kW; max 0 kW;   initial -40 kW; }
+);
+
+objective
+{
+    kind   weightedSum;
+    terms
+    (
+        { kpi heaterC1.Q_kW; weight 0.432; }
+        { kpi heaterC2.Q_kW; weight 0.3456; }
+        { kpi coolerH1.Q_kW; weight -0.01152; }     // the duty is negative
+        { kpi recH1C1.area;  weight 1.2; }
+        { kpi recH1C2.area;  weight 1.2; }
+        { kpi recH2C2.area;  weight 1.2; }
+        { kpi recH2C1.area;  weight 1.2; }
+    );
+    sense  minimise;
+}
+
+constraints
+(
+    { kpi h1Out.T; equals 333.15 K; tol 1 K; }      // H1 at 60 C;  tol is the scale of the residual
+    { kpi h2Out.T; equals 333.15 K; tol 1 K; }      // H2 at 60 C
+    { kpi c1Out.T; equals 398.15 K; tol 1 K; }      // C1 at 125 C
+    { kpi c2Out.T; equals 373.15 K; tol 1 K; }      // C2 at 100 C
+);
+
+options
+{
+    maxIter   120;
+    fdMode    central;
+    fdStep    1e-4;
+}
+
+report
+{
+    file        optimization_history.csv;
+}

@@ -49197,11 +49197,12 @@ $\tfrac12\mathrm{p}K_\mathrm{w}$, solved by the engine from electroneutrality, a
 constant of water and on the Davies convention for the activity coefficient of the ions; the neutral value claims no measured anchor
 here.
 
-\subsection{From targets to a network: the sequential strategy on two cases}\label{sec:hen-sequential}
+\subsection{From targets to a network: the sequential strategy on three cases}\label{sec:hen-sequential}
 
 The EduTool \emph{From targets to a network} (C1012, slice S5; tool id
-\code{heat-exchanger-network}) reads two shipped cases,
-\code{hen01\_four\_stream\_mer} and \code{hen02\_cross\_pinch}, built on the
+\code{heat-exchanger-network}) reads three shipped cases,
+\code{hen01\_four\_stream\_mer}, \code{hen02\_cross\_pinch} and
+\code{hen03\_area\_optimisation}, built on the
 four streams of \code{pinch01\_four\_stream\_classic}.  The design method is
 that of Linnhoff and Hindmarsh \cite{Linnhoff1983}; the streams are the
 synthetic constant-$C_p$ fluid of the pinch cases, so every
@@ -49269,11 +49270,41 @@ pinch, so by Eq.~\eqref{eq:hen-cross} both utilities grow by that amount: the
 network uses $Q_{\mathrm{cross}}$ more of each utility than the target.  The excess is read from the pass; the crossing heat is the
 duty of the exchanger, and the two agree to the band of the golden.
 
+\paragraph{The sizes of a fixed structure, chosen by cost.}
+\code{hen03\_area\_optimisation} keeps the units of the first case and gives the
+optimizer (\code{method sqp}, Section~\ref{sec:outer-weighted-sum} for the
+objective) the four areas, the split of the second hot stream and the three
+utility duties:
+\begin{equation}
+  \min_{A_i,\,f,\,Q_{\mathrm u,j}}\;
+  \sum_j c_j\,|Q_{\mathrm u,j}| + c_A\sum_i A_i
+  \quad\text{with}\quad T_{\mathrm{out},k}=T_k^{\mathrm{target}},\; k=1,\dots,4 .
+  \label{eq:hen-cost}
+\end{equation}
+Eight variables and four equalities leave four choices, the energy that the
+network recovers among them.  No minimum approach is declared: each exchanger
+ends with its own.  The prices $c_j$ are those of the utility records over
+8000~h, for the utility the run's own bill gives each unit; the yearly charge
+$c_A=1.2$ thousand EUR/m$^2$ is a declared teaching value, linear in the area.
+The run ends with its certificate at 70.01 thousand EUR a year, 80.58~kW of
+steam, 33.97~m$^2$ and a smallest approach of 12.1~K; the network of the 20~K
+rule costs 73.17 at the same prices.  Two other starts reach the same point.
+The same problem in closed form ($CP$ constant, $A=Q/(U\Delta T_{\mathrm{lm}})$)
+with a direct search gives 70.02.  At 1.6 thousand EUR/m$^2$ one exchanger
+goes to its lower bound: the optimizer says that it is not worth its area, and
+cannot remove it.
+
+For an outlet closed by a utility the multiplier has a hand value.  One degree
+more on a cold stream is $CP$ more kilowatts of steam, so
+$\partial(\text{cost})/\partial T_{\mathrm{C1}}=2.5\times0.432=1.08$ thousand EUR
+a year, the value the run prints.  The second hot stream has no utility, and
+its value ($-0.169$) is a trade of area against steam; solving again at
+$\pm1$~K gives $-0.166$ on average.
+
 \paragraph{What the cases do not do.}  The pass is not asked to design, rank
-or cost a network.  The areas follow from the hand design and the declared
-$U$; no area or cost target is computed, and the optimum of the trade-off
-between area and utility is not searched (\code{PinchPass.H}: area and cost
-targets unauthorised).  The simultaneous formulation of the whole network
+or cost a network (\code{PinchPass.H}: area and cost targets unauthorised).
+The third case chooses sizes, not structure, for a declared linear cost with no
+charge per unit, and its certificate is local.  The simultaneous formulation of the whole network
 (matches, stages, splits) is a mixed-integer nonconvex programme that the
 engine does not solve.
 \section{Shortcut distillation: Fenske--Underwood--Gilliland}\label{ch:fug}

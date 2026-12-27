@@ -40,4 +40,5 @@ they are the previous solve).
 Open `reports/pinch/candidateMatches.csv`: the candidate table of the pass lists
 the pairs the network chose; the class line of the pass counts the pinch several
 times (the network's segments break at the same temperature) — the targets are those
-of one pinch.  Then see `hen02_cross_pinch`, where one match is moved.
+of one pinch.  Then see `hen02_cross_pinch`, where one match is moved,
+and `hen03_area_optimisation`, where the cost chooses the areas.

@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 470 concepts, each with one home section, and 1952 links to them from the prose of 204 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 470 concepts, each with one home section, and 1954 links to them from the prose of 204 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -373,8 +373,8 @@ There are 470 concepts, each with one home section, and 1952 links to them from 
 | Tear stream (`tear-stream`) | tear streams | `tear-streams`: Tear stream and the fixed-point problem (`step=tear-stream-and-the-fixed-point-problem`) | 7 chapters |
 | Jacobian (`jacobian`) | Jacobians | `linear-algebra-without-pain`: Newton step and the Jacobian system (`step=newton-step-and-the-jacobian-system`) | 18 chapters |
 | Loop gain of a recycle (`loop-gain`) | loop gain | `relaxation`: Direct substitution and the loop gain (`step=direct-substitution-and-the-loop-gain`) | 1 chapters |
-| Lagrange multiplier (`lagrange-multiplier`) | Lagrange multipliers, KKT multiplier, KKT multipliers, shadow price, shadow prices | `optimizers`: Local meaning of a multiplier (`step=limits/local-meaning-of-a-multiplier`) | 7 chapters |
-| KKT conditions (`kkt-conditions`) | Karush-Kuhn-Tucker conditions, Karush-Kuhn-Tucker | `optimizers`: The Lagrangian and the four conditions (`step=the-lagrangian-and-the-four-conditions`) | 5 chapters |
+| Lagrange multiplier (`lagrange-multiplier`) | Lagrange multipliers, KKT multiplier, KKT multipliers, shadow price, shadow prices | `optimizers`: Local meaning of a multiplier (`step=limits/local-meaning-of-a-multiplier`) | 8 chapters |
+| KKT conditions (`kkt-conditions`) | Karush-Kuhn-Tucker conditions, Karush-Kuhn-Tucker | `optimizers`: The Lagrangian and the four conditions (`step=the-lagrangian-and-the-four-conditions`) | 6 chapters |
 | Complementary slackness (`complementary-slackness`) | complementarity condition, complementarity conditions | `optimizers`: Complementarity read on a run (`step=complementarity-read-on-a-run`) | 0 chapters |
 | Active constraint (`active-constraint`) | active constraints | `optimizers`: Complementarity read on a run (`step=complementarity-read-on-a-run`) | 3 chapters |
 | Stationarity condition (`stationarity-condition`) | stationarity conditions | `optimizers`: Stationarity as a vector sum (`step=stationarity-as-a-vector-sum`) | 4 chapters |

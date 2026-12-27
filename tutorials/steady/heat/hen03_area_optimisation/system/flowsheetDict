@@ -1,0 +1,101 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  hen03_area_optimisation -- the network of hen01, its sizes released
+
+  The same four streams and the same nine units as hen01_four_stream_mer
+  (H1 150 -> 60 C, CP 2.0 kW/K; H2 90 -> 60 C, CP 8.0; C1 20 -> 125 C,
+  CP 2.5; C2 25 -> 100 C, CP 3.0; the synthetic hxFluid).  There the areas
+  follow from a minimum approach of 20 K.  Here they are VARIABLES of
+  system/outerDict, which weighs area against steam and cooling water.
+
+  The values below are the start: the solution of hen01, rounded.
+\*---------------------------------------------------------------------------*/
+
+variables
+{
+    U_hx    500 W/m2/K;      // overall coefficient of every exchanger (the case's input)
+    A_E1    9.4 m2;          // CHOSEN by system/outerDict, like every line below
+    A_E2    0.7 m2;
+    A_E3    9.6 m2;
+    A_E4    8.7 m2;
+    Q_hC1   17.5 kW;         // heater of C1
+    Q_hC2   90 kW;           // heater of C2
+    Q_cH1   -40 kW;          // cooler of H1
+    f_a     0.479167;        // share of H2 sent to C2 (recH2C2)
+    f_b     0.520833;        // = 1 - f_a, written by the driver beside it
+}
+
+// stream state lives on disk in 0/ (per-stream files); flowsheetDict is TOPOLOGY only
+
+units
+(
+    {
+        name        splitH2;
+        type        splitter;
+        in          h2In;
+        outputs     ( h2a  h2b );
+        operation   { fractions ( $f_a  $f_b ); }
+    }
+    {
+        name        recH2C1;
+        type        heatExchanger;
+        inputs      ( h2b  c1In );
+        outputs     ( h2bOut  c1a );
+        operation   { area  $A_E4;  U  $U_hx;  flow  counter; }
+    }
+    {
+        name        recH1C1;
+        type        heatExchanger;
+        inputs      ( h1In  c1a );
+        outputs     ( h1a  c1b );
+        operation   { area  $A_E1;  U  $U_hx;  flow  counter; }
+    }
+    {
+        name        recH1C2;
+        type        heatExchanger;
+        inputs      ( h1a  c2In );
+        outputs     ( h1b  c2a );
+        operation   { area  $A_E2;  U  $U_hx;  flow  counter; }
+    }
+    {
+        name        recH2C2;
+        type        heatExchanger;
+        inputs      ( h2a  c2a );
+        outputs     ( h2aOut  c2b );
+        operation   { area  $A_E3;  U  $U_hx;  flow  counter; }
+    }
+    {
+        name        mixH2;
+        type        mixer;
+        inputs      ( h2aOut  h2bOut );
+        outputs     ( h2Out );
+    }
+    {
+        name        heaterC1;
+        type        heater;
+        in          c1b;
+        outputs     ( c1Out );
+        operation   { Q  $Q_hC1; }
+    }
+    {
+        name        heaterC2;
+        type        heater;
+        in          c2b;
+        outputs     ( c2Out );
+        operation   { Q  $Q_hC2; }
+    }
+    {
+        name        coolerH1;
+        type        heater;
+        in          h1b;
+        outputs     ( h1Out );
+        operation   { Q  $Q_cH1; }
+    }
+);

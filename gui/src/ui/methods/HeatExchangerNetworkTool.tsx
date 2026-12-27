@@ -18,7 +18,8 @@
   handbook form (lessonDocument.tsx).
 
   THE TASK, in one sentence: read the pinch pass on a network that meets its
-  targets and on one with a match across the pinch.
+  targets and on one with a match across the pinch; then let the cost choose its
+  areas (hen03_area_optimisation, henOptimumTable.json).
 
   WHAT IS THE ENGINE'S AND WHAT IS THE PAGE'S.  Every table cell is a golden row
   of hen01_four_stream_mer or hen02_cross_pinch (henNetworkTable.json); the
@@ -37,6 +38,10 @@ import {
   CASE_ONE, CASE_TWO, atPinch, celsius, cpCold, cpHot, cpRuleHolds, crossingHeat, excessCooling, excessHeating, g3, g4, g5,
   minimumUnits, pairOf, processStreams, region, streamCount, unitCount, type NetworkCase,
 } from "./henNetworkFacts.js";
+import { PointChart } from "./recordedCharts.js";
+import {
+  BASE, CASE_THREE, HOURS, HX, HX_PAIR, OPT, RULE, W, approach, atBound, billPerHour, cooling, cost, heating, movedBy, sizesOf, smallestApproach, totalArea,
+} from "./henOptimumFacts.js";
 
 const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 } as const;
 const SCROLL = { overflowX: "auto", maxWidth: "100%" } as const;
@@ -135,6 +140,95 @@ function CurrentCard({ c, id }: { c: NetworkCase; id: string }): JSX.Element {
   );
 }
 
+// ---- step 6 to 8: the sizes chosen by cost -------------------------------------------------------------------------------
+
+function ChosenCard(): JSX.Element {
+  const S = sizesOf(BASE), a = cost(RULE, W.area), b = cost(S, W.area);
+  const line = (id: string, what: string, x: string, y: string): JSX.Element =>
+    <Table.Tr key={id} data-row={id}><Table.Td>{what}</Table.Td><Table.Td>{x}</Table.Td><Table.Td>{y}</Table.Td></Table.Tr>;
+  return (
+    <Box p="xs" style={CARD} data-card="chosen">
+      <Title order={5}>Example 8. The same network, sized by a rule and by cost</Title>
+      {engineMark(`${CASE_ONE}, ${CASE_THREE}`, "areas, duties and end temperatures")}{pageMark("cost = duty or area × its declared price; approach = the smaller end difference")}
+      <Box style={SCROLL}>
+        <Table withTableBorder withColumnBorders fz="xs" data-table="chosen">
+          <Table.Thead><Table.Tr><Table.Th>quantity</Table.Th><Table.Th>approach of 20 K</Table.Th><Table.Th>least yearly cost</Table.Th></Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {HX.map((h) => line(h, `area ${HX_PAIR[h]}, m² (approach, K)`, `${g3(RULE.area[h])} (${g3(approach(RULE.ends[h]))})`, `${g3(S.area[h])} (${g3(approach(S.ends[h]))})`))}
+            {line("total-area", "total area, m²", g4(totalArea(RULE)), g4(totalArea(S)))}
+            {line("heating", "steam in the two heaters, kW", g4(heating(RULE)), g4(heating(S)))}
+            {line("cooling", "cooling water, kW", g4(cooling(RULE)), g4(cooling(S)))}
+            {line("cost-heat", "steam, thousand EUR/year", g4(a.heat), g4(b.heat))}
+            {line("cost-water", "cooling water, thousand EUR/year", g3(a.water), g3(b.water))}
+            {line("cost-area", "area, thousand EUR/year", g4(a.area), g4(b.area))}
+            {line("cost-total", "total, thousand EUR/year", g4(a.total), g4(b.total))}
+          </Table.Tbody>
+        </Table>
+      </Box>
+      <Text size="sm" mt={4} data-row="objective-line">The optimizer prints {BASE.objective.toFixed(2)} for the last cell of the table.  The run's own bill for steam and water is {g4(billPerHour(BASE))} EUR/h, which is {g4(billPerHour(BASE) * HOURS / 1000)} thousand EUR in {HOURS} hours: the two lines of steam and water.  Heating minus cooling is {g4(heating(S) - cooling(S))} kW in the new network and {g4(heating(RULE) - cooling(RULE))} kW in the first: the first law of the four streams did not change.</Text>
+    </Box>
+  );
+}
+
+function PricesCard(): JSX.Element {
+  return (
+    <Box p="xs" style={CARD} data-card="prices">
+      <Title order={5}>Example 9. Four charges on area</Title>
+      {engineMark(CASE_THREE, "four runs, one for each charge")}{pageMark("sums; the last column is the second way described above")}
+      <Box style={SCROLL}>
+        <Table withTableBorder withColumnBorders fz="xs" data-table="prices">
+          <Table.Thead><Table.Tr><Table.Th>charge, EUR/m² each year</Table.Th><Table.Th>total area, m²</Table.Th><Table.Th>area H1 - C2, m²</Table.Th><Table.Th>steam, kW</Table.Th><Table.Th>cooling water, kW</Table.Th><Table.Th>smallest approach, K</Table.Th><Table.Th>cost, thousand EUR/year</Table.Th><Table.Th>second way</Table.Th></Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {OPT.prices.map((r) => {
+              const s = sizesOf(r);
+              return (
+                <Table.Tr key={r.areaPrice} data-row={`p${r.areaPrice}`}>
+                  <Table.Td>{g4(1000 * r.areaPrice)}</Table.Td><Table.Td>{g4(totalArea(s))}</Table.Td><Table.Td>{g3(r.area.recH1C2)}{atBound(r).includes("recH1C2") ? " (smallest allowed)" : ""}</Table.Td>
+                  <Table.Td>{g4(heating(s))}</Table.Td><Table.Td>{cooling(s) < 1e-6 ? "0" : g4(cooling(s))}</Table.Td><Table.Td>{g3(smallestApproach(s))}</Table.Td><Table.Td>{r.objective.toFixed(2)}</Table.Td><Table.Td>{r.independent.objective.toFixed(2)}</Table.Td>
+                </Table.Tr>
+              );
+            })}
+          </Table.Tbody>
+        </Table>
+      </Box>
+      <Box mt="xs">
+        <PointChart id="area-against-steam" xLabel="steam in the two heaters, kW" yLabel="total area, m²"
+          ariaLabel="Total exchanger area against the steam of the network, for the four charges on area and for the network of the 20 K rule"
+          series={[
+            { id: "chosen", label: "sized by cost", marker: "circle", line: false, points: OPT.prices.map((r) => ({ x: heating(sizesOf(r)), y: totalArea(sizesOf(r)), label: `${g4(1000 * r.areaPrice)} EUR/m²` })) },
+            { id: "rule", label: "approach of 20 K", marker: "square", line: false, points: [{ x: heating(RULE), y: totalArea(RULE) }] },
+          ]} />
+        <Text size="xs" c="dimmed">Each point is one run.  The least steam of these four streams is {g4(heating(sizesOf(OPT.prices[0]!)))} kW, where no cooling water is left to save.</Text>
+      </Box>
+    </Box>
+  );
+}
+
+function DegreeCard(): JSX.Element {
+  const cp = (kind: "c" | "h"): number => (kind === "c" ? cpCold(ONE.exchangers.find((x) => x.name === "recH1C1")!) : cpHot(ONE.exchangers.find((x) => x.name === "recH1C1")!));
+  const cp2 = cpCold(ONE.exchangers.find((x) => x.name === "recH2C2")!);
+  const rows = [
+    { id: "c1Out", what: "C1, 125 °C, heater on medium-pressure steam", m: BASE.price.c1Out, hand: `${g3(cp("c"))} × ${g3(W.heaterC1)} = ${g3(cp("c") * W.heaterC1)}`, again: g4(movedBy("c1Out").mean) },
+    { id: "c2Out", what: "C2, 100 °C, heater on low-pressure steam", m: BASE.price.c2Out, hand: `${g3(cp2)} × ${g4(W.heaterC2)} = ${g4(cp2 * W.heaterC2)}`, again: "not solved again" },
+    { id: "h1Out", what: "H1, 60 °C, cooler on water", m: BASE.price.h1Out, hand: `-${g3(cp("h"))} × ${g4(W.coolerH1)} = ${g4(-cp("h") * W.coolerH1)}`, again: "not solved again" },
+    { id: "h2Out", what: "H2, 60 °C, exchangers only", m: BASE.price.h2Out, hand: "area against steam: no single product", again: g4(movedBy("h2Out").mean) },
+  ];
+  return (
+    <Box p="xs" style={CARD} data-card="degree">
+      <Title order={5}>Example 10. The price of one degree more at each outlet</Title>
+      {engineMark(CASE_THREE, "multipliers of the four outlet conditions, and four more runs")}{pageMark("by hand: heat-capacity flow × price of the utility")}
+      <Box style={SCROLL}>
+        <Table withTableBorder withColumnBorders fz="xs" data-table="degree">
+          <Table.Thead><Table.Tr><Table.Th>outlet</Table.Th><Table.Th>multiplier, thousand EUR/year for 1 K</Table.Th><Table.Th>by hand</Table.Th><Table.Th>solved again, mean of +1 K and -1 K</Table.Th></Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {rows.map((r) => <Table.Tr key={r.id} data-row={r.id}><Table.Td>{r.what}</Table.Td><Table.Td>{g4(r.m)}</Table.Td><Table.Td>{r.hand}</Table.Td><Table.Td>{r.again}</Table.Td></Table.Tr>)}
+          </Table.Tbody>
+        </Table>
+      </Box>
+    </Box>
+  );
+}
+
 // ---- the problems ------------------------------------------------------------------------------------------------------
 
 function Problems(): JSX.Element {
@@ -155,6 +249,12 @@ function Problems(): JSX.Element {
           <Text size="sm" mt={4}>The case holds {ONE.exchangers.length} exchangers and {ONE.utilities.length} utility units, {unitCount(ONE)} in all.  Above the pinch {streamCount(ONE, "above")} streams need at least {streamCount(ONE, "above") - 1} units and below it {streamCount(ONE, "below")} streams need at least {streamCount(ONE, "below") - 1}: {minimumUnits(ONE)} in all, so the network reaches the smallest number.</Text>
         </details>
       </Box>
+      <Box mt="xs" data-problem="p3">
+        <Text size="sm">A supplier offers steam at a third less for both heaters.  Without a new run, say whether the exchangers of the third case should grow or shrink, and find the row of Example 9 that comes closest.</Text>
+        <details><summary style={{ cursor: "pointer" }}>Worked solution</summary>
+          <Text size="sm" mt={4}>Only the ratio of the prices places the optimum, if the small bill of the cooling water is left out.  Steam at two thirds of its price with area at {g4(1000 * W.area)} EUR/m² is the same problem as today&apos;s steam with area at {g4(1000 * W.area)} × 3/2 = {g4(1500 * W.area)} EUR/m².  The row at {g4(1000 * OPT.prices[2]!.areaPrice)} EUR/m² comes closest: {g4(totalArea(sizesOf(OPT.prices[2]!)))} m² instead of {g4(totalArea(sizesOf(BASE)))}, and {g4(heating(sizesOf(OPT.prices[2]!)))} kW of steam instead of {g4(heating(sizesOf(BASE)))}.  The exchangers shrink.</Text>
+        </details>
+      </Box>
     </Box>
   );
 }
@@ -168,7 +268,7 @@ export const PREDICTIONS: readonly Prediction[] = [
     why: "Excess heating is the current heating minus the target; it equals the duty of the exchanger." },
 ];
 
-export function heatExchangerNetworkBlocks(parts: Record<"targets" | "matches" | "utilities" | "current" | "cross" | "crossUtilities" | "crossCurrent" | "problems", React.ReactNode>): LessonBlock[] {
+export function heatExchangerNetworkBlocks(parts: Record<"targets" | "matches" | "utilities" | "current" | "cross" | "crossUtilities" | "crossCurrent" | "chosen" | "prices" | "degree" | "problems", React.ReactNode>): LessonBlock[] {
   const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
   const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
     ({ id, title: HEN_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
@@ -178,7 +278,10 @@ export function heatExchangerNetworkBlocks(parts: Record<"targets" | "matches" |
     section("network", 3, bench(parts.utilities)),
     section("current", 4, bench(parts.current)),
     section("cross", 5, { kind: "predict", id: "hen-a", children: <>{parts.cross}{parts.crossUtilities}{parts.crossCurrent}</> }),
-    section("states", 6, bench(parts.problems)),
+    section("chosen", 6, bench(parts.chosen)),
+    section("prices", 7, bench(parts.prices)),
+    section("degree", 8, bench(parts.degree)),
+    section("states", 9, bench(parts.problems)),
   ];
 }
 
@@ -189,7 +292,7 @@ export function HeatExchangerNetworkTool(): JSX.Element {
     question: HEN_OPENING,
     openingNumber: (
       <Text size="sm" data-opening-number="">
-        The first network uses {g5(ONE.pinch.Q_heat_current_kW)} kW of heating against a target of {g5(ONE.pinch.Q_H_min_kW)} kW; the second uses {g5(TWO.pinch.Q_heat_current_kW)} kW.
+        The first network uses {g5(ONE.pinch.Q_heat_current_kW)} kW of heating against a target of {g5(ONE.pinch.Q_H_min_kW)} kW; the second uses {g5(TWO.pinch.Q_heat_current_kW)} kW.  Sized by cost, the first network uses {g4(heating(sizesOf(BASE)))} kW.
         {" "}{engineMark(`${CASE_ONE}, ${CASE_TWO}`, "current and target heating from pinch analysis")}
       </Text>
     ),
@@ -200,7 +303,7 @@ export function HeatExchangerNetworkTool(): JSX.Element {
     blocks: heatExchangerNetworkBlocks({
       targets: <TargetsCard />, matches: <MatchesCard c={ONE} id="matches" />, utilities: <UtilitiesCard c={ONE} id="utilities" />,
       current: <CurrentCard c={ONE} id="current" />, cross: <MatchesCard c={TWO} id="crossMatches" />,
-      crossUtilities: <UtilitiesCard c={TWO} id="crossUtilities" />, crossCurrent: <CurrentCard c={TWO} id="crossCurrent" />, problems: <Problems />,
+      crossUtilities: <UtilitiesCard c={TWO} id="crossUtilities" />, crossCurrent: <CurrentCard c={TWO} id="crossCurrent" />, chosen: <ChosenCard />, prices: <PricesCard />, degree: <DegreeCard />, problems: <Problems />,
     }),
   };
   return <LessonDocument tool="heat-exchanger-network" doc={doc} />;
