@@ -21,9 +21,11 @@
 #include "core/RegistryRefusal.H"
 #include "solver/NewtonRaphson.H"
 #include "streams/StreamMass.H"
+#include "thermo/LiquidPropertyDoor.H"
 #include "thermo/PropertyDomainError.H"
 #include "thermo/ThermoPackage.H"
 #include "thermo/equationOfState/EquationOfState.H"
+#include "thermo/utility/UtilityCatalogue.H"
 #include "unitOperations/saturation/BubblePoint.H"
 #include "unitOperations/saturation/DewPoint.H"
 
@@ -678,6 +680,305 @@ void coolingFailure(Context& c, const DictPtr&, ReliefScenario& row)
     row.note = "upper bound: the whole condenser duty as latent heat at P1, no"
                " credit for the reboiler or the feed";
     passVapour(c, row, y);
+}
+
+//  ---- tubeRupture -----------------------------------------------------------
+//
+//  ONE TUBE, BROKEN CLEAN, BOTH ENDS OPEN: the high-pressure fluid crosses into
+//  the protected side through two openings of the tube's own bore.  The two
+//  area equations solved for the flow are the whole model.
+void tubeRupture(Context& c, const DictPtr& entry, ReliefScenario& row)
+{
+    const std::string p = "rupture";
+    row.prefix = p;
+    c.claim(p);
+    const scalar Pset = c.Pset_g + reliefMath::pAtmPa;
+    row.P1_Pa = reliefMath::relievingPressureAbs(c.Pset_g, false);
+
+    if (c.side.empty())
+    {
+        //  AN EXCHANGER SERVED BY A UTILITY (a column's condenser, reboiler):
+        //  the fluid behind the tube is a plant utility and not a component of
+        //  the case's package, so only the two pressures can be compared.
+        for (const char* key : { "highPressureStream", "dischargeCoefficient" })
+            if (entry->found(key))
+                throw std::runtime_error(c.who + ": scenario tubeRupture: `"
+                    + std::string(key) + "` belongs to an exchanger between two"
+                    " streams, whose sizing entry declares `pressureDesignTube`"
+                    " and `pressureDesignShell` and whose relief entry names a"
+                    " `side`.  This item declares neither.");
+        scalar Pu = 0.0;
+        std::string who, unknown;
+        for (const auto& [id, sz] : c.result.sizings)
+        {
+            if (sz.unitName != c.unitName || sz.equipmentType != "shellTubeHX")
+                continue;
+            std::string u;
+            for (const auto* s : { &sz.exchanger.tube, &sz.exchanger.shell })
+                if (!s->utility.empty()) u = s->utility;
+            if (u.empty())
+            {
+                unknown += (unknown.empty() ? "" : ", ") + sz.itemId();
+                continue;
+            }
+            const scalar P = UtilityCatalogue::byName(u).P;
+            if (P > Pu) { Pu = P; who = u + " in " + sz.itemId(); }
+        }
+        if (who.empty() && unknown.empty())
+            throw std::runtime_error(c.who + ": scenario tubeRupture on a unit"
+                " with no exchanger item: no tube to break.");
+        row.stream = who.empty() ? unknown : who;
+        if (Pu > 0.0) c.d.set(p + "_P_high", Pu * 1e-5, "bar");
+        if (Pu > 0.0 && Pu <= Pset && unknown.empty())
+        {
+            row.status = "notCause";
+            row.note = "the highest utility pressure, " + fmt(Pu * 1e-5)
+                     + " bar abs, does not reach the set pressure, "
+                     + fmt(Pset * 1e-5) + " bar abs";
+        }
+        else
+        {
+            row.status = "notSized";
+            row.note = !unknown.empty()
+                ? "the fluid on the other side of " + unknown
+                  + " is not declared, so its pressure cannot be compared"
+                : "the utility arrives at " + fmt(Pu * 1e-5) + " bar abs, above"
+                  " the set pressure " + fmt(Pset * 1e-5) + " bar abs, and its"
+                  " fluid is not in the case's package: size this cause apart";
+        }
+        std::cout << "  [relief] reliefValve '" << c.unitName << "' " << p
+                  << ": " << row.note << "\n";
+        return;
+    }
+
+    const std::string hs = entry->found("highPressureStream")
+        ? entry->lookupWord("highPressureStream") : std::string();
+    if (hs != c.otherInlet)
+        throw std::runtime_error(c.who + ": scenario tubeRupture on the "
+            + c.side + " side: `highPressureStream "
+            + (hs.empty() ? std::string("<stream>") : hs)
+            + ";` must name the stream that enters the OTHER side, '"
+            + c.otherInlet + "': the fluid that crosses when a tube breaks.");
+    if (!entry->found("dischargeCoefficient"))
+        throw std::runtime_error(c.who + ": scenario tubeRupture declares no"
+            " `dischargeCoefficient`.  It is the shape of the broken end (about"
+            " 0.6 for a sharp edge, near 1 for a rounded one) and there is no"
+            " default.");
+    const scalar Cd = entry->lookupScalar("dischargeCoefficient");
+    if (!(Cd > 0.0) || Cd > 1.0)
+        throw std::runtime_error(c.who + ": dischargeCoefficient " + fmt(Cd)
+            + " is outside (0, 1].");
+
+    //  THE BORE HAS ONE HOME: the item's own sheet when it was designed, else
+    //  the geometry the unit was rated with.
+    scalar dTube = 0.0;
+    const auto it = c.item.values.find("tubeID");
+    if (it != c.item.values.end()) dTube = it->second;
+    const auto kit = c.result.kpis.find(c.unitName);
+    if (kit != c.result.kpis.end())
+    {
+        const auto k = kit->second.find("tubeID");
+        if (k != kit->second.end())
+        {
+            if (dTube > 0.0 && std::abs(k->second - dTube) > 1.0e-9 * dTube)
+                throw std::runtime_error(c.who + ": the item's sheet says the"
+                    " tubes have a bore of " + fmt(dTube) + " m and the unit"
+                    " was rated with " + fmt(k->second) + " m: one exchanger,"
+                    " two tubes.");
+            dTube = k->second;
+        }
+    }
+    if (!(dTube > 0.0))
+        throw std::runtime_error(c.who + ": scenario tubeRupture needs the bore"
+            " of a tube, and neither the item (a `design {}` block) nor the"
+            " unit (`model geometry;`) publishes a `tubeID`.");
+    const scalar Ao = 2.0 * constant::pi / 4.0 * dTube * dTube * 1.0e6;   // mm2
+
+    const ProcessStream& s = c.result.streams.at(hs);
+    row.stream = hs;
+    for (scalar sv : s.s)
+        if (sv > 0.0)
+            throw std::runtime_error(c.who + ": the high-pressure stream '" + hs
+                + "' carries solids: no relief equation here passes a slurry.");
+    const bool vapour = s.vf >= 1.0 - 1.0e-9;
+    if (!vapour && s.vf > 1.0e-9)
+        throw std::runtime_error(c.who + ": the high-pressure stream '" + hs
+            + "' is carried TWO-PHASE (vapour fraction " + fmt(s.vf)
+            + ").  No two-phase relief method is implemented.");
+
+    //  THE HIGH SIDE STANDS AT ITS OWN ACCUMULATED DESIGN PRESSURE, the most
+    //  it may reach; at the pressure of the run the load is smaller, and is
+    //  printed beside.
+    const scalar Ph = reliefMath::relievingPressureAbs(c.otherPset_g, false);
+    c.d.set(p + "_dTube",      dTube,       "m");
+    c.d.set(p + "_Ao",         Ao,          "mm2");
+    c.d.set(p + "_Cd",         Cd,          "-");
+    c.d.set(p + "_P_high",     Ph * 1e-5,   "bar");
+    c.d.set(p + "_P_high_run", s.P * 1e-5,  "bar");
+    if (Ph <= Pset)
+    {
+        row.status = "notCause";
+        row.note = "the other side cannot pass " + fmt(Ph * 1e-5)
+                 + " bar abs, which does not reach the set pressure, "
+                 + fmt(Pset * 1e-5) + " bar abs";
+        std::cout << "  [relief] reliefValve '" << c.unitName << "' " << p
+                  << ": " << row.note << "\n";
+        return;
+    }
+    if (Ph <= row.P1_Pa)
+    {
+        row.status = "opens";
+        row.note = "the other side reaches " + fmt(Ph * 1e-5) + " bar abs: it"
+                   " opens the valve and cannot raise this side to P1, "
+                 + fmt(row.P1_Pa * 1e-5) + " bar abs, so no area is needed for"
+                   " it";
+        std::cout << "  [relief] reliefValve '" << c.unitName << "' " << p
+                  << ": " << row.note << "\n";
+        return;
+    }
+
+    scalar rho = 0.0;
+    if (!vapour)
+        rho = phaseDensity::of(c.result, hs, "reliefValve '" + c.unitName + "'").rho;
+    //  The flow through the two openings from `Pup` to P1, kg/h.
+    const auto through = [&](scalar Pup)
+    {
+        if (Pup <= row.P1_Pa) return scalar(0.0);
+        if (!vapour)
+            return reliefMath::liquidFlow(Ao, rho / reliefMath::waterRefDensity,
+                (Pup - row.P1_Pa) * 1.0e-3, Cd) * 1.0e-3 * 60.0 * rho;
+        const Vapour v = vapourAt(c.tp, s.T, Pup, s.z, c.who);
+        return reliefMath::gasFlow(Ao, s.T, v.Z, v.M, v.k, Pup * 1.0e-3,
+                                   row.P1_Pa * 1.0e-3, Cd);
+    };
+    row.W_kg_h = through(Ph);
+    const scalar Wrun = through(s.P);
+    row.T1_K = s.T;
+    row.note = "one tube broken clean, both ends open; the other side at its"
+               " own accumulated design pressure; nothing leaves by this side's"
+               " outlets";
+    if (vapour)
+    {
+        std::string how;
+        row.T1_K = relievedAt(c, p, s.z, s.T, row.P1_Pa, how);
+        if (!how.empty()) row.note += "; " + how;
+    }
+    c.d.set(p + "_W_run",  Wrun,               "kg/h");
+    c.d.set(p + "_W",      row.W_kg_h,         "kg/h");
+    c.d.set(p + "_P1_abs", row.P1_Pa * 1e-5,   "bar");
+    c.d.set(p + "_T1",     row.T1_K,           "K");
+    const scalar Wstream = F_massTotal(s, c.tp) * 3600.0;
+    std::cout << "  [relief] reliefValve '" << c.unitName << "' " << p
+              << ": two openings of a " << fmt(dTube * 1e3) << " mm bore, "
+              << fmt(Ao) << " mm2, Cd " << fmt(Cd) << "; '" << hs << "' from "
+              << fmt(Ph * 1e-5) << " bar abs (its side's accumulated design"
+                 " pressure) to " << fmt(row.P1_Pa * 1e-5) << " bar abs -> W = "
+              << fmt(row.W_kg_h) << " kg/h, " << fmt(100.0 * row.W_kg_h / Wstream)
+              << " % of that stream; from the pressure of the run, "
+              << fmt(s.P * 1e-5) << " bar abs, " << fmt(Wrun) << " kg/h\n";
+    if (vapour)
+    {
+        passVapour(c, row, s.z);
+        return;
+    }
+    if (c.result.streams.at(c.unit.ins.front()).vf > 1.0e-9)
+        row.note += "; the valve first passes the gas this liquid pushes out";
+    passLiquid(c, row, s.z, rho);
+    const auto pb = c.d.values.find(p + "_P_bubble");
+    if (pb != c.d.values.end() && pb->second * 1.0e5 > row.P1_Pa * (1.0 + 1.0e-6))
+        row.note += "; it already flashes in the broken tube";
+}
+
+//  ---- thermalExpansion ------------------------------------------------------
+//
+//  A LIQUID SHUT IN AND HEATED.  dV = beta V dT and Phi = rho V cp dT/dt: the
+//  trapped volume cancels, so only the heat and the liquid decide the rate.
+void thermalExpansion(Context& c, const DictPtr& entry, ReliefScenario& row)
+{
+    const std::string p = "expansion";
+    row.prefix = p;
+    c.claim(p);
+    if (!entry->found("blockedStream"))
+        throw std::runtime_error(c.who + ": scenario thermalExpansion declares"
+            " no `blockedStream <stream>;`: which liquid is shut in is the"
+            " designer's judgement.");
+    const std::string in = entry->lookupWord("blockedStream");
+    const auto at = std::find(c.unit.ins.begin(), c.unit.ins.end(), in);
+    if (at == c.unit.ins.end())
+        throw std::runtime_error(c.who + ": " + registryRefusal::message(
+            "blocked stream", in, c.unit.ins,
+            c.side.empty() ? "Inlets of this unit" : "Inlet of this side"));
+    const std::size_t i = static_cast<std::size_t>(at - c.unit.ins.begin());
+    const ProcessStream& s = c.result.streams.at(in);
+    if (s.vf > 1.0e-9)
+        throw std::runtime_error(c.who + ": scenario thermalExpansion: '" + in
+            + "' carries vapour (fraction " + fmt(s.vf) + ").  A trapped gas is"
+              " compressible and is not this cause.");
+    row.stream = in;
+
+    //  THE HEAT IS THE EXCHANGER'S OWN DUTY, and it must enter this liquid.
+    const auto kit = c.result.kpis.find(c.unitName);
+    scalar Q_kW = 0.0;
+    if (kit != c.result.kpis.end() && kit->second.count("Q_kW"))
+        Q_kW = kit->second.at("Q_kW");
+    if (!(std::abs(Q_kW) > 0.0))
+        throw std::runtime_error(c.who + ": scenario thermalExpansion reads the"
+            " heat from the unit's own duty, and this unit publishes no"
+            " `Q_kW`.");
+    if (i >= c.unit.outs.size() || !c.result.streams.count(c.unit.outs[i]))
+        throw std::runtime_error(c.who + ": scenario thermalExpansion: no outlet"
+            " is paired with '" + in + "', so whether it gains or loses heat"
+              " cannot be read.");
+    const ProcessStream& o = c.result.streams.at(c.unit.outs[i]);
+    if (o.vf <= s.vf && !(o.T > s.T))
+        throw std::runtime_error(c.who + ": scenario thermalExpansion: '" + in
+            + "' LOSES heat in this unit (" + fmt(s.T) + " K in, " + fmt(o.T)
+            + " K out).  Shut in, it cools and contracts: this is no cause of"
+              " overpressure on this side.");
+    const scalar Phi = std::abs(Q_kW) * 1.0e3;                      // W
+
+    //  One home for the density (`phaseDensity`); its slope by a central
+    //  difference on the same door, and the heat capacity as the slope of the
+    //  package's own liquid enthalpy, the form the exchanger design uses.
+    const scalar rho = phaseDensity::of(c.result, in,
+        "reliefValve '" + c.unitName + "'").rho;
+    const auto rhoAt = [&](scalar T)
+    {
+        return liquidProperty::evaluate(c.tp, liquidProperty::Property::density,
+                                        T, s.P, s.z).value;
+    };
+    const scalar dT = 0.05;
+    const scalar beta = -(rhoAt(s.T + dT) - rhoAt(s.T - dT)) / (2.0 * dT)
+                      / rhoAt(s.T);
+    const scalar M  = MWmix(s.z, c.tp);
+    const scalar cp = (c.tp.H_stream_formation(s.T + dT, s.P, 0.0, s.z)
+                     - c.tp.H_stream_formation(s.T - dT, s.P, 0.0, s.z))
+                    / (2.0 * dT) / (M * 1.0e-3);                    // J/(kg K)
+    if (!(beta > 0.0) || !(cp > 0.0) || !std::isfinite(beta) || !std::isfinite(cp))
+        throw std::runtime_error(c.who + ": scenario thermalExpansion: the"
+            " package gives '" + in + "' an expansion coefficient of "
+            + fmt(beta) + " 1/K and a heat capacity of " + fmt(cp)
+            + " J/kg/K at " + fmt(s.T) + " K.  A liquid that does not expand"
+              " when heated (water below 4 C) is no cause of overpressure.");
+    const scalar qV = beta * Phi / (rho * cp);                         // m3/s
+    row.W_kg_h = qV * rho * 3600.0;
+    row.P1_Pa  = reliefMath::relievingPressureAbs(c.Pset_g, false);
+    row.T1_K   = s.T;
+    c.d.set(p + "_beta",   beta,              "1/K");
+    c.d.set(p + "_cp",     cp,                "J/kg/K");
+    c.d.set(p + "_Phi",    Phi * 1e-3,        "kW");
+    c.d.set(p + "_W",      row.W_kg_h,        "kg/h");
+    c.d.set(p + "_P1_abs", row.P1_Pa * 1e-5,  "bar");
+    c.d.set(p + "_T1",     row.T1_K,          "K");
+    row.note = "'" + in + "' shut in and heated by the duty of the run, the"
+               " other side flowing; an area this small is below what is made,"
+               " so the smallest valve is fitted";
+    std::cout << "  [relief] reliefValve '" << c.unitName << "' " << p << ": '"
+              << in << "' shut in with " << fmt(Phi * 1e-3) << " kW entering;"
+                 " beta " << fmt(beta) << " 1/K, cp " << fmt(cp) << " J/kg/K,"
+                 " rho " << fmt(rho) << " kg/m3 at " << fmt(s.T) << " K -> it"
+                 " grows by " << fmt(qV * 6.0e4) << " L/min\n";
+    passLiquid(c, row, s.z, rho);
 }
 
 } // namespace reliefScenario

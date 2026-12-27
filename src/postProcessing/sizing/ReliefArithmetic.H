@@ -185,6 +185,25 @@ inline scalar liquidArea(scalar Q_L_min, scalar G, scalar dP_kPa,
     return api520Liquid * Q_L_min / (Kd * Kw * Kc * Kv) * std::sqrt(G / dP_kPa);
 }
 
+//  ---- the same two equations, solved for the flow -------------------------------
+//
+//  What an opening of area A passes with a discharge coefficient Cd: the area
+//  equations are linear in the flow, so the inverse is one division and holds
+//  the forward equation's constants by construction (C645: a broken tube).
+
+//  kg/h of a gas; pressures kPa ABSOLUTE.
+inline scalar gasFlow(scalar A_mm2, scalar T_K, scalar Z, scalar M, scalar k,
+                      scalar P1_kPa, scalar P2_kPa, scalar Cd)
+{
+    return A_mm2 / gasArea(1.0, T_K, Z, M, k, P1_kPa, P2_kPa, Cd, 1.0, 1.0).A_mm2;
+}
+
+//  L/min of a liquid.
+inline scalar liquidFlow(scalar A_mm2, scalar G, scalar dP_kPa, scalar Cd)
+{
+    return A_mm2 / liquidArea(1.0, G, dP_kPa, Cd, 1.0, 1.0, 1.0);
+}
+
 //  ---- the fire case ---------------------------------------------------------
 
 //  The coefficient of Q = C F A^0.82 in W with A in m2.      fireCoefficientSI

@@ -23,6 +23,7 @@
 
 #include <algorithm>
 #include <iostream>
+#include <map>
 #include <memory>
 #include <set>
 #include <stdexcept>
@@ -39,14 +40,11 @@ namespace {
 //  because a credible design would need what no case declares or no source
 //  this project has read.  A word outside both is refused as unknown.
 const std::vector<std::string> implemented = { "blockedOutlet", "fire",
-                                               "coolingFailure" };
+                                               "coolingFailure", "tubeRupture",
+                                               "thermalExpansion" };
 
 std::string notImplementedReason(const std::string& w)
 {
-    if (w == "tubeRupture")
-        return "the API 521 rule for when a tube rupture needs no relief (the"
-               " 2/3 rule and its 10/13 successor) was not read from the"
-               " standard and is unverified (DEV.md 4c C61)";
     if (w == "controlValveFailure" || w == "gasBlowby")
         return "the relieving rate is the capacity of the failed valve, which"
                " needs its flow coefficient -- no case declares one";
@@ -57,9 +55,6 @@ std::string notImplementedReason(const std::string& w)
     if (w == "runawayReaction")
         return "a runaway vents two-phase; the omega method and the DIERS"
                " methods are named in the EduTool and not built";
-    if (w == "thermalExpansion")
-        return "the rate needs the heat input to a blocked-in liquid, which no"
-               " case declares";
     return {};
 }
 
@@ -121,16 +116,39 @@ std::vector<EquipmentSizing> ReliefValveSize::size(const std::string& unitName,
             + std::to_string(candidates.size()) + " sized items (" + tags
             + " ) -- name the one the valve protects with `protects <tag>;`.");
     }
-    auto pd = item->values.find("pressureDesign");
+    //  WHICH SIDE OF AN EXCHANGER.  An item with two design pressures needs
+    //  the word, because each side has its own valve; no other item takes it.
+    const bool twoSides = item->values.count("pressureDesignTube") > 0;
+    std::string side;
+    if (designRules->found("side"))
+    {
+        side = designRules->lookupWord("side");
+        if (side != "tube" && side != "shell")
+            throw std::runtime_error(who + ": " + registryRefusal::message(
+                "side", side, { "tube", "shell" }, "Accepted"));
+        if (!twoSides)
+            throw std::runtime_error(who + ": `side " + side + ";` on '"
+                + item->itemId() + "', which has one design pressure.  Declare"
+                  " `pressureDesignTube` and `pressureDesignShell` on its own"
+                  " sizing entry, or drop the word.");
+    }
+    else if (twoSides)
+        throw std::runtime_error(who + ": '" + item->itemId() + "' has two"
+            " design pressures, `pressureDesignTube` and `pressureDesignShell`:"
+            " say which side the valve is on with `side tube;` or `side"
+            " shell;`.  Each side has its own valve.");
+    const std::string pdKey = side.empty() ? "pressureDesign"
+        : side == "tube" ? "pressureDesignTube" : "pressureDesignShell";
+    auto pd = item->values.find(pdKey);
     if (pd == item->values.end())
         throw std::runtime_error(who + ": the protected item '" + item->itemId()
             + "' publishes no `pressureDesign`, so there is no design pressure"
               " to set the valve at.  Only a pressure-holding item sized as such"
               " (a vessel, a catalyst-bed shell, a compressor casing) can be"
               " protected.");
-    if (item->unitOf("pressureDesign") != "bar")
+    if (item->unitOf(pdKey) != "bar")
         throw std::runtime_error(who + ": the protected item's `pressureDesign`"
-            " declares unit '" + item->unitOf("pressureDesign") + "', not bar --"
+            " declares unit '" + item->unitOf(pdKey) + "', not bar --"
             " this sizer reads it as bar GAUGE, as `VesselMechanics` does.");
     const scalar Pset_g = pd->second * 1.0e5;                 // Pa gauge
     if (!(Pset_g > 0.0))
@@ -175,6 +193,33 @@ std::vector<EquipmentSizing> ReliefValveSize::size(const std::string& unitName,
     }
     const FlatUnit* fu = fu0;
 
+    //  ONE SIDE OF AN EXCHANGER is protected as a unit of its own: the stream
+    //  that enters it and the one that leaves it.
+    FlatUnit sideUnit;
+    std::string otherInlet;
+    if (!side.empty())
+    {
+        std::size_t iTube = 2;
+        const auto k = result.kpis.find(unitName);
+        if (k != result.kpis.end() && k->second.count("tubeSideInput"))
+            iTube = k->second.at("tubeSideInput") < 1.5 ? 0 : 1;
+        else
+            for (std::size_t i = 0; i < fu->ins.size(); ++i)
+                if (fu->ins[i] == item->exchanger.tube.inlet) iTube = i;
+        if (iTube > 1 || fu->ins.size() != 2 || fu->outs.size() != 2)
+            throw std::runtime_error(who + ": `side " + side + ";` needs a unit"
+                " with two inlets and two outlets that says which of them runs"
+                " in the tubes.  A `heatExchanger` rated with `model geometry;`"
+                " and `tubeStream`, or designed with `design {}`, does.");
+        const std::size_t i = side == "tube" ? iTube : 1 - iTube;
+        sideUnit.name = fu->name;  sideUnit.type = fu->type;
+        sideUnit.sector = fu->sector;
+        sideUnit.ins  = { fu->ins[i] };
+        sideUnit.outs = { fu->outs[i] };
+        otherInlet = fu->ins[1 - i];
+        fu = &sideUnit;
+    }
+
     //  ---- THE VALVE MUST STAY SHUT WHILE THE UNIT RUNS -------------------
     //  Set below the pressure at which the unit delivers a product, the valve
     //  is open in normal operation and every area below is the size of a
@@ -193,7 +238,7 @@ std::vector<EquipmentSizing> ReliefValveSize::size(const std::string& unitName,
                   " set pressure " + fmt(Pset_g * 1e-5) + " bar g, which is the"
                   " design pressure of '" + item->itemId() + "'.  An item must"
                   " be designed above the pressure it runs at: raise"
-                  " `pressureDesign` on its own sizing entry (it is a GAUGE"
+                  " `" + pdKey + "` on its own sizing entry (it is a GAUGE"
                   " pressure).");
     }
 
@@ -204,10 +249,12 @@ std::vector<EquipmentSizing> ReliefValveSize::size(const std::string& unitName,
     //  tag, so a column can carry one on its shell and one on its drum.
     d.equipmentTag  = designRules->found("protects")
         ? "psv_" + item->equipmentTag : std::string("psv");
+    if (!side.empty()) d.equipmentTag += "_" + side;
     d.equipmentType = "reliefValve";
     d.material      = material.name;
     d.relief.protects = item->itemId();
     d.relief.Pset_g   = Pset_g;
+    d.relief.side     = side;
     d.notCostedBecause = "a pressure-relief valve: this engine carries no cost"
         " correlation for a relief device and none is invented, so the capital"
         " total does not include it";
@@ -227,8 +274,13 @@ std::vector<EquipmentSizing> ReliefValveSize::size(const std::string& unitName,
     d.set("P_back_gauge", Pback_g * 1.0e-5, "bar");
 
     reliefScenario::Context c{ result, tp, designRules, *item, *fu, unitName,
-                               who, Pset_g, P2, Kc, d, {} };
-    scalar Agov = -1.0;
+                               who, Pset_g, P2, Kc, d, {}, side, otherInlet,
+                               side.empty() ? 0.0 : 1.0e5 * item->values.at(
+                                   side == "tube" ? "pressureDesignShell"
+                                                  : "pressureDesignTube") };
+    scalar Agov = 0.0;
+    d.relief.governing = "none";        // until a declared cause needs an area
+    std::string apart;           // the rows this sizer could not size
     std::string bounds;          // the rows whose area is a lower bound
 
     for (const auto& sd : scen)
@@ -249,19 +301,38 @@ std::vector<EquipmentSizing> ReliefValveSize::size(const std::string& unitName,
             throw std::runtime_error(who + ": " + msg);
         }
 
+        //  A key no cause reads is a decision silently lost: refused.
+        static const std::map<std::string, std::vector<std::string>> keysOf = {
+            { "blockedOutlet",    { "scenario", "outlet" } },
+            { "fire",             { "scenario", "environmentFactor", "drainage" } },
+            { "coolingFailure",   { "scenario" } },
+            { "tubeRupture",      { "scenario", "highPressureStream",
+                                    "dischargeCoefficient" } },
+            { "thermalExpansion", { "scenario", "blockedStream" } } };
+        const auto& allowed = keysOf.at(w);
+        for (const auto& key : sd->keys())
+            if (std::find(allowed.begin(), allowed.end(), key) == allowed.end())
+                throw std::runtime_error(who + ": scenario " + w + ": "
+                    + registryRefusal::message("key", key, allowed,
+                                               "Keys of this scenario"));
+
         ReliefScenario rs;
         rs.scenario = w;
         if (w == "blockedOutlet")       reliefScenario::blockedOutlet(c, sd, rs);
         else if (w == "fire")           reliefScenario::fire(c, sd, rs);
-        else                            reliefScenario::coolingFailure(c, sd, rs);
+        else if (w == "coolingFailure") reliefScenario::coolingFailure(c, sd, rs);
+        else if (w == "tubeRupture")    reliefScenario::tubeRupture(c, sd, rs);
+        else                            reliefScenario::thermalExpansion(c, sd, rs);
 
         if (rs.bound == "lower") bounds += (bounds.empty() ? "" : ", ") + rs.prefix;
+        if (rs.status == "notSized") apart += (apart.empty() ? "" : ", ") + rs.prefix;
         if (rs.A_mm2 > Agov) { Agov = rs.A_mm2; d.relief.governing = rs.prefix; }
         d.relief.scenarios.push_back(rs);
     }
 
     for (auto& rs : d.relief.scenarios)
-        rs.status = rs.prefix == d.relief.governing ? "GOVERNS" : "sized";
+        if (rs.status.empty())          // else a cause that needs no area here
+            rs.status = rs.prefix == d.relief.governing ? "GOVERNS" : "sized";
     //  THE GOVERNING CAUSE IS THE LARGEST AREA COMPUTED, and a lower bound is
     //  not a size: said on the sheet and in the basis, never left bare.
     if (!bounds.empty())
@@ -271,12 +342,18 @@ std::vector<EquipmentSizing> ReliefValveSize::size(const std::string& unitName,
               " more area than printed, so the governing cause is the largest"
               " of the areas COMPUTED";
     }
+    if (!apart.empty())
+        d.relief.caveat += std::string(d.relief.caveat.empty() ? "" : "; ")
+            + apart + " was not sized, so the governing cause is the largest"
+              " among the sized only";
     reliefTable::complete(c, d.relief);
     reliefTable::print(d, unitName);
 
     d.set("A_relief", Agov, "mm2");
     d.basis = "ONE relief valve set at the protected item's design pressure"
-              " (read from " + item->itemId() + ", gauge), its MAWP ASSUMED equal to it; each"
+              " (read from " + item->itemId() + ", gauge"
+              + (side.empty() ? std::string() : ", its " + side + " side")
+              + "), its MAWP ASSUMED equal to it; each"
               " declared scenario sized by API 520 Part I at its relieving pressure"
               " (set + 10 % or 3 psi; fire + 21 %), the governing one the"
               " largest area (" + d.relief.governing + ")"

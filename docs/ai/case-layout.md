@@ -1033,6 +1033,9 @@ DECLARED credible scenarios of an item already sized above it:
             { scenario blockedOutlet;  outlet LetdownLiquid; }
             { scenario fire;  environmentFactor 1.0;  drainage adequate; }   // both REQUIRED
             // { scenario coolingFailure; }                      // a COLUMN: no key, everything is read
+            // on ONE SIDE of an exchanger (`side tube;` or `side shell;` beside `scenarios`):
+            // { scenario tubeRupture;  highPressureStream <the other side's inlet>;  dischargeCoefficient 0.61; }
+            // { scenario thermalExpansion;  blockedStream <this side's inlet>; }
         );
         // notCredible ( { scenario fire;  reason "..."; } );        // a cause ruled out; the reason is REQUIRED
         // KdVapour 0.975; KdLiquid 0.65; Kb 1; Kc 1; Kw 1; Kv 1;   else each ANNOUNCED
@@ -1069,7 +1072,26 @@ the run (`cooling_W_overhead`), what the reboiler's duty boils at P1 and the
 bottoms' boiling point against the utility (`cooling_W_reboiler`,
 `cooling_T_bottoms`, `cooling_T_utility`), and each feed's vapour fraction and
 bubble point at P1.  A partial condenser, a decanter and a unit with no
-condenser duty are refused.  EVERY CAUSE OF THE FAMILY GETS A ROW in the
+condenser duty are refused.  AN EXCHANGER HAS TWO
+SIDES: its `shellTubeHX` entry declares `pressureDesignTube` and
+`pressureDesignShell` (both or neither; the larger EQUALS `pressureDesign`,
+the one it is rated and costed on), each valve says `side tube|shell;`
+(REQUIRED then, refused on any other item) and is set at that side's own; the
+item is `psv_tube` or `psv_shell`, and only that side's inlet and outlet are
+its own.  Which stream runs in the tubes is the unit's fact
+(`heatExchanger` with `model geometry;` publishes `tubeSideInput` and
+`tubeID`).  `tubeRupture`: two ends of one tube, A_o = 2 (pi/4) d_i^2, the area
+equations solved for the flow, from the OTHER side's accumulated design
+pressure (`rupture_P_high`) to this side's P1; `rupture_W_run` is the smaller
+load from the pressure of the run; `dischargeCoefficient` is REQUIRED (no
+default).  Below this side's set pressure the row is `notCause`, between it and
+P1 `opens`: neither has an area.  On a unit whose exchangers are served by a
+utility (a column) the word takes no key and only compares the utility's
+pressure (`notCause` or `notSized`).  `thermalExpansion`: q = beta Phi/(rho cp),
+Phi the unit's own `Q_kW`, beta and cp the slopes of the package's liquid
+density and enthalpy; a stream that loses heat or carries vapour is refused.
+A key a cause does not read is refused.
+EVERY CAUSE OF THE FAMILY GETS A ROW in the
 table of the log, in the sheet's `relief {}` and in
 `reports/equipment/reliefScenarios.csv`: `GOVERNS` or `sized` (with `lower` or
 `upper` bound beside it), `notCredible` with the case's reason (`outlet <s>;`
@@ -1080,16 +1102,16 @@ exchanger, no reaction in the run).  A cause both declared and ruled out is
 refused; an undeclared one is no advisory.  Governing = the largest area, published as
 the REQUIRED effective area; NO API 526 orifice letter is selected (its
 area table is a no-grant standard's, not reproduced -- `check_source_licence`
-refuses it).  Named and refused: `tubeRupture`,
-`controlValveFailure`, `refluxFailure`, `runawayReaction`,
-`thermalExpansion`.  NOT COSTED: the costing table lists the valve as NOT
+refuses it).  Named and refused:
+`controlValveFailure`, `refluxFailure`, `runawayReaction`.  NOT COSTED: the costing table lists the valve as NOT
 COSTED and the capital total does not move.  Sheet: `design/<unit>/psv`,
 or `design/<unit>/psv_<tag>` when the entry names its item with `protects
 <tag>;` (one valve per protected item: a column may carry one on its shell and
 one on its drum),
 with a `relief {}` block naming each scenario's stream, phase and regime and
 the governing one.  Worked cases: `tutorials/plant/ammoniaPEQ03_basicDesign`
-and, for the column, `tutorials/steady/distillation/column17b_relief_scenarios`.
+and, for the column, `tutorials/steady/distillation/column17b_relief_scenarios`,
+for the two sides of an exchanger `tutorials/steady/heat/heatExchanger06b_relief_scenarios`.
 Equations: Theory Guide `sec:relief-valve-sizing`.
 A valve may also protect a SECTOR's own item (`unitName CONVERTER;`, below):
 its `blockedOutlet` streams are the sector's outlets, read from the topology.

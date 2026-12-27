@@ -66,7 +66,8 @@ struct Context
     const ThermoPackage&    tp;
     const DictPtr&          rules;       // the entry's `designRules {}`
     const EquipmentSizing&  item;        // the protected item
-    const FlatUnit&         unit;        // the protected unit (or sector)
+    const FlatUnit&         unit;        // the protected unit (or sector), or
+                                         // the one side of an exchanger
     std::string             unitName;
     std::string             who;         // how a refusal names the valve
     scalar                  Pset_g;      // [Pa] gauge
@@ -74,6 +75,9 @@ struct Context
     scalar                  Kc;
     EquipmentSizing&        d;           // the valve's item
     std::set<std::string>   prefixes;    // the rows already declared
+    std::string             side;        // tube | shell; empty elsewhere
+    std::string             otherInlet;  // the stream that enters the OTHER side
+    scalar                  otherPset_g = 0.0;   // [Pa] gauge, its design pressure
 
     //  A row's prefix is declared once.
     void claim(const std::string& prefix);
@@ -85,6 +89,9 @@ std::string keyFragment(const std::string& name);
 void blockedOutlet(Context& c, const DictPtr& entry, ReliefScenario& row);
 void fire(Context& c, const DictPtr& entry, ReliefScenario& row);
 void coolingFailure(Context& c, const DictPtr& entry, ReliefScenario& row);
+
+void tubeRupture(Context& c, const DictPtr& entry, ReliefScenario& row);
+void thermalExpansion(Context& c, const DictPtr& entry, ReliefScenario& row);
 
 //  The words a row carries when its liquid flashes in the valve.
 extern const char* const flashingWords;

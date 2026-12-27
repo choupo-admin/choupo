@@ -1,0 +1,45 @@
+/*---------------------------------------------------------------------------*\
+  heatExchanger06b_relief_scenarios
+
+  The gas cooler of heatExchanger06_gas_cooler_in_tubes, unchanged: 100 kmol/h
+  of nitrogen at 1 atm cooled in 160 tubes by water at 3 bar abs in the shell.
+  What changes is system/postDict, which gives the exchanger one pressure-relief
+  valve on each side.  The question: which side needs the larger valve, and for
+  which cause?  Read the README.
+\*---------------------------------------------------------------------------*/
+
+// stream state lives on disk in 0/ (per-stream files); flowsheetDict is TOPOLOGY only
+
+units
+(
+    {
+        name        hx;
+        type        heatExchanger;
+        model       geometry;
+        inputs      ( hotTube  coldShell );
+        outputs     ( hotOut  coldOut );
+
+        operation
+        {
+            flow        counter;
+            tubeStream  hotTube;         // the GAS is inside the tubes
+
+            geometry
+            {
+                tubeID         0.016 m;
+                tubeOD         0.019 m;
+                tubeLength     1.5 m;
+                nTubes         160;
+                passes         2;
+                shellID        0.387 m;
+                baffleSpacing  0.305 m;
+                tubePitch      0.025 m;
+                tubePattern    triangular;
+                wallMaterial   carbonSteel;
+            }
+
+            tubeSide  { model Gnielinski; }
+            shellSide { model Kern;       }
+        }
+    }
+);

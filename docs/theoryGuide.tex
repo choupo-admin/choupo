@@ -56271,6 +56271,51 @@ of an ideal-gas package, $\dot Q_c/V_\mathrm{top} = 31\,478$\,kJ/kmol (\code{coo
 \eqref{eq:relief-cooling} divides by the correlation of the substance records.  The valve needs 3840\,mm$^2$; the larger
 of the two blocked liquid outlets needs 105.
 
+\subsection{A broken tube}\label{sec:relief-rupture}
+An exchanger holds two pressures behind one thin wall.  One tube breaks clean across, and the fluid of the strong side
+crosses into the weak side through its two open ends,
+\begin{equation}
+A_o = 2\,\frac{\pi}{4}\,d_i^2 . \label{eq:relief-tube}
+\end{equation}
+The flow through them is that of the area equations solved for $W$: \eqref{eq:relief-liquid} gives Bernoulli,
+$W = C_d A_o\sqrt{2\rho\,(P_h-P_1)}$, and \eqref{eq:relief-gas} the choked nozzle.  No new constant enters.  The
+discharge coefficient $C_d$ is declared (about 0.6 for a sharp edge) and has no default, because the shape of a broken
+end is a judgement.
+
+$P_1$ is the relieving pressure of the weak side.  $P_h$ is the \emph{accumulated design pressure of the strong side},
+equation~\eqref{eq:relief-p1} with its own set pressure: the most that side may reach.  The flow from the pressure of the
+run is smaller and is printed beside it.  Three outcomes follow, and only the last one needs an area:
+\begin{itemize}
+\item $P_h$ does not reach the set pressure of the weak side: not a cause;
+\item $P_h$ lies between the set pressure and $P_1$: the valve opens and the pressure cannot build up;
+\item $P_h > P_1$: the valve must pass $W$.
+\end{itemize}
+A standard gives a rule that exempts a weak side built close enough to the strong one.  It was not read, and it is not
+applied.  Each side has its own valve, so the exchanger declares \code{pressureDesignTube} and
+\code{pressureDesignShell}, and the valve says which \code{side} it is on.  Behind the tubes of a column's condenser and
+reboiler runs a plant utility, whose fluid is not in the case's package: there only the pressures are compared, and
+a utility above the set pressure is reported as \code{notSized}.
+
+\subsection{A liquid shut in and heated}\label{sec:relief-expansion}
+A liquid trapped between two closed valves and heated has nowhere to expand.  From $dV=\beta V\,dT$ and
+$\Phi=\rho V c_p\,dT/dt$ the trapped volume cancels, and the valve must let out
+\begin{equation}
+\dot V = \frac{\beta\,\Phi}{\rho\,c_p},\qquad
+\beta = -\frac{1}{\rho}\left(\frac{\partial\rho}{\partial T}\right)_{\!P}. \label{eq:relief-expansion}
+\end{equation}
+$\Phi$ is the duty of the exchanger in the run, the largest heat the blocked side can receive while the other side keeps
+flowing.  $\beta$ is the slope of the package's own liquid density and $c_p$ that of its liquid enthalpy, both by a
+central difference of $\pm0.05$\,K at the inlet state.  A stream that \emph{loses} heat contracts and is refused, as is one
+that carries vapour.
+
+The tutorial \file{heatExchanger06b\_relief\_scenarios} does both on a gas cooler, with tubes of 16\,mm designed for 1\,bar gauge
+in a shell of 3.  One broken tube opens $402\,\mathrm{mm}^2$ and lets 18\,036 kg/h of water into the nitrogen side, two
+thirds of all the cooling water, which needs a valve of $497\,\mathrm{mm}^2$; the nitrogen itself, with its outlet shut,
+is 2801 kg/h and needs 1601.  Six times the mass needs a third of the area, because the liquid is some four
+hundred times denser.  On the shell side 86.7 kW into the trapped water ask for $0.34\,\mathrm{L/min}$ and
+$0.34\,\mathrm{mm}^2$, less than any valve that is made: the finding is that a valve must exist, not its size.  In both cases the
+fluid already in that side, and its own flow, are not added to the load.
+
 \subsection{Every cause on paper}\label{sec:relief-table}
 The cause left off the list is the one that fails.  The run therefore prints a table with a row for every cause of the
 family, declared or not, writes it on the sheet of the valve and in \file{reports/equipment/reliefScenarios.csv}, and
@@ -56278,6 +56323,9 @@ gives each row one of these states:
 \begin{description}
 \item[\code{GOVERNS}, \code{sized}] computed; the largest area governs.  A bound is written beside the word:
   \code{lower} for a liquid that flashes in the valve, \code{upper} for a failed condenser.
+\item[\code{notCause}, \code{opens}, \code{notSized}] computed as far as the pressures: the strong side of an exchanger cannot
+  reach the set pressure, reaches it and cannot build it up, or carries a fluid the case does not describe.  When a row is
+  \code{notSized} the governing cause is the largest among the sized only, and the table says so.
 \item[\code{notCredible}] the case ruled the cause out in its \code{notCredible} list, which requires a reason.
 \item[\code{NOT DECLARED}] nobody said anything about it.  The facts of the run that bear on it are printed: an inlet above
   the design pressure, a condenser duty, the exchangers of the unit.
@@ -56291,7 +56339,8 @@ second reader disputes it.
 \subsection{What the sizer does not do}\label{sec:relief-limits}
 The required area is published and no lettered orifice is chosen: the letter areas are a table of API~STD~526, a
 source that grants no reproduction.  The valve is not costed: the engine carries no cost correlation for a relief
-device.  Two-phase relief and runaway reactions are named and refused.  The arithmetic is held to the \emph{Designing
+device.  Two-phase relief and runaway reactions are named and refused.  What follows
+the break of a tube in its first milliseconds, a pressure wave in the weak side, is not a steady flow and is not here.  The arithmetic is held to the \emph{Designing
 for overpressure} EduTool and to three published examples by the gate \code{check\_relief\_valve}; no number here has
 been compared with a valve in service.
 

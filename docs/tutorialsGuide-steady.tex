@@ -12960,6 +12960,46 @@ Gas film: Gnielinski on the engine's nitrogen properties (Chapman-Enskog viscosi
 \end{tutgolden}
 
 \clearpage
+\tutentry{heatExchanger06b\_relief\_scenarios}{tutorials/steady/heat/heatExchanger06b\_relief\_scenarios}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (hx) at (0.0,-0.0) {\textbf{hx}\\[-1pt]{\tiny heatExchanger}};
+  \draw[->] ($(hx.west)+(-1.05,-0.17)$) -- ($(hx.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {hotTube};
+  \draw[->] ($(hx.west)+(-1.05,0.17)$) -- ($(hx.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {coldShell};
+  \draw[->] ($(hx.east)+(0,-0.17)$) -- ($(hx.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {hotOut};
+  \draw[->] ($(hx.east)+(0,0.17)$) -- ($(hx.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {coldOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Relief valves of the two sides of an exchanger: a broken tube against a liquid shut in}
+\begin{tutnarrative}
+The gas cooler of heatExchanger06\_gas\_cooler\_in\_tubes, unchanged: 100 kmol/h of nitrogen at 1 atm cooled in 160 tubes by water at 3 bar abs in the shell. What changes is system/postDict, which gives the exchanger one pressure-relief valve on each side. The question: which side needs the larger valve, and for which cause? Read the README.
+
+\end{tutnarrative}
+\tutreadme{The gas cooler of heatExchanger06\_gas\_cooler\_in\_tubes, unchanged: 100 kmol/h of nitrogen at 1 atm in 160 tubes of 16 mm bore, cooled by water at 3 bar abs in the shell. The two sides are built for different pressures, 1 bar gauge for the tubes and 3 bar gauge for the shell, so each side has its own relief valve, set at that side's own design pressure (side tube; and side shell; in system/postDict).}
+\tutreadme{Before you run it: a tube breaks. Which side is in danger, and how much water crosses, a trickle or a good part of the 27 t/h that flow through the shell?}
+\tutreadme{On the tube side the blocked outlet governs. The water of the broken tube is six times the mass of the nitrogen and needs a third of the area, because it is some four hundred times denser. Load and area are two different questions.}
+\tutreadme{The tube breaks clean across and the water enters through both ends, 402 mm$^2$ in all. The shell may reach 4.313 bar abs, its own accumulated design pressure; the tube side relieves at 2.220 bar abs:}
+\tutreadme{At the pressure of the run, 3 bar abs, the same hole passes 11010 kg/h. The valve is sized for the larger one, because the break may come on the day the shell is at its limit.}
+\tutreadme{A mental check: a hole of 4 cm$^2$, water, two bar behind it. The speed is sqrt(2 dP/rho), about 20 m/s, less the 0.61 of a sharp edge. Twelve meters per second through 4 cm$^2$ are 5 liters per second.}
+\begin{tutgolden}
+\goldrow{stream}{coldOut}{F}{0.416666666667}
+\goldrow{stream}{coldOut}{T}{302.764000518}
+\goldrow{stream}{coldShell}{F}{0.416666666667}
+\goldrow{stream}{coldShell}{T}{300}
+\goldrow{stream}{hotOut}{F}{0.0277777777778}
+\goldrow{stream}{hotOut}{T}{313.14634785}
+\goldrow{stream}{hotTube}{F}{0.0277777777778}
+\goldrow{stream}{hotTube}{T}{420}
+\goldrow{kpi}{hx}{C\_cold}{31378.7698828}
+\goldrow{kpi}{hx}{C\_hot}{811.154872445}
+\goldrow{kpi}{hx}{C\_r}{0.0258504356759}
+\goldrow{kpi}{hx}{H\_closure\_gap\_kW}{1.56134660756e-10}
+\goldrow{kpi}{hx}{LMTD}{47.5719884651}
+\goldrow{kpi}{hx}{NTU}{2.31584231492}
+\goldmore{97}
+\end{tutgolden}
+
+\clearpage
 \tutentry{heater02\_wet\_inlet\_off\_saturation\_refusal}{tutorials/steady/heat/heater02\_wet\_inlet\_off\_saturation\_refusal}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2238,
+  "cases": 2239,
   "witnesses": 16,
   "validationOp": 13,
   "anchored": 55
@@ -32613,6 +32613,25 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/heat/heatExchanger06b_relief_scenarios": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "heatExchanger"
+   ],
+   "unitModels": [
+    "Gnielinski",
+    "Kern",
+    "geometry"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/heat/heater02_wet_inlet_off_saturation_refusal": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -38524,6 +38543,7 @@
     "tutorials/steady/heat/heatExchanger04_bell_delaware_rating",
     "tutorials/steady/heat/heatExchanger05_bell_delaware_auto",
     "tutorials/steady/heat/heatExchanger06_gas_cooler_in_tubes",
+    "tutorials/steady/heat/heatExchanger06b_relief_scenarios",
     "tutorials/steady/heat/heater02_wet_inlet_off_saturation_refusal",
     "tutorials/steady/heat/heater03_wet_water_1atm_overspecified",
     "tutorials/steady/heat/heatlink01_condenser_to_heater",
@@ -39382,6 +39402,7 @@
     "tutorials/steady/heat/heatExchanger04_bell_delaware_rating",
     "tutorials/steady/heat/heatExchanger05_bell_delaware_auto",
     "tutorials/steady/heat/heatExchanger06_gas_cooler_in_tubes",
+    "tutorials/steady/heat/heatExchanger06b_relief_scenarios",
     "tutorials/steady/heat/hen01_four_stream_mer",
     "tutorials/steady/heat/hen02_cross_pinch",
     "tutorials/steady/heat/hx02_condensing_steam",
@@ -42736,6 +42757,7 @@
     "tutorials/steady/heat/heatExchanger04_bell_delaware_rating",
     "tutorials/steady/heat/heatExchanger05_bell_delaware_auto",
     "tutorials/steady/heat/heatExchanger06_gas_cooler_in_tubes",
+    "tutorials/steady/heat/heatExchanger06b_relief_scenarios",
     "tutorials/steady/heat/heater02_wet_inlet_off_saturation_refusal",
     "tutorials/steady/heat/heater03_wet_water_1atm_overspecified",
     "tutorials/steady/heat/heatlink01_condenser_to_heater",

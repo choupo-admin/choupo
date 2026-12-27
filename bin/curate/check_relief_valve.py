@@ -334,6 +334,14 @@ int main()
     std::printf("fireSI %.17g %.17g\n", fireCoefficientSI(true), fireCoefficientSI(false));
     std::printf("acc %.17g %.17g\n", maxAccumulatedGauge(10e5, false), maxAccumulatedGauge(1e5, false));
     std::printf("accfire %.17g\n", maxAccumulatedGauge(10e5, true));
+    //  The inverses: the flow of an opening, put back into its own area equation.
+    double fg = gasFlow(402.12, 313, 0.99, 28.013, 1.4, 431.325, 222.009, 0.61);
+    double fs = gasFlow(402.12, 313, 0.99, 28.013, 1.4, 250.0, 222.009, 0.61);
+    double fl = liquidFlow(402.12, 0.997, 77.991, 0.61);
+    std::printf("invG %.17g\ninvS %.17g\ninvL %.17g\n",
+                gasArea(fg, 313, 0.99, 28.013, 1.4, 431.325, 222.009, 0.61, 1, 1).A_mm2,
+                gasArea(fs, 313, 0.99, 28.013, 1.4, 250.0, 222.009, 0.61, 1, 1).A_mm2,
+                liquidArea(fl, 0.997, 77.991, 0.61, 1, 1, 1));
     std::printf("C0 %.17g\nSUB %.17g\nLIQ %.17g\nRHOW %.17g\n", api520C0, api520Subcritical, api520Liquid, waterRefDensity);
     std::printf("FA %.17g\nFI %.17g\nFX %.17g\n", fireCAdequate, fireCInadequate, fireExponent);
     std::printf("AS %.17g\nASP %.17g\nAF %.17g\nPATM %.17g\n", accumulationSingle, accumulationSingleMinPsi, accumulationFire, pAtmPa);
@@ -389,6 +397,10 @@ def arm_a():
         if p is not None and rel(got[k], p) > tol[k]:
             fails.append("(a) %s: the C++ gives %.12g, the EduTool's test pins %.12g "
                          "(rel %.2e > %g)" % (k, got[k], p, rel(got[k], p), tol[k]))
+    for k in ("invG", "invS", "invL"):
+        if rel(float(v[k][0]), 402.12) > 1e-12:
+            fails.append("(a) %s: the flow of an opening of 402.12 mm2, put back into its area equation, "
+                         "returns %.12g mm2" % (k, float(v[k][0])))
     if v["ex1"][0] != "1" or v["ex2"][0] != "0":
         fails.append("(a) the flow regime of Example 1 / 2 is not critical / subcritical")
 
@@ -473,25 +485,24 @@ def check_valve(item_id, it, items, where):
     v = it["values"]
     if it["cost"]:
         fails.append("%s %s carries a cost -- a relief valve is NOT costed" % (where, item_id))
-    m = re.search(r'read from (\S+), gauge', it["basis"])
+    m = re.search(r'read from ([^,\s]+), gauge', it["basis"])
     if not m or m.group(1) not in items:
         fails.append("%s %s: the basis names no protected item this run sized" % (where, item_id))
         return
     prot = items[m.group(1)]
     if prot["unit"] != it["unit"]:
         fails.append("%s %s protects an item of ANOTHER unit (%s)" % (where, item_id, m.group(1)))
-    if "pressureDesign" not in prot["values"] or \
-            rel(v["P_set_gauge"], prot["values"]["pressureDesign"]) > 1e-12:
+    #  One side of an exchanger is set at that side's own design pressure.
+    ms = re.search(r'gauge, its (tube|shell) side\)', it["basis"])
+    pdk = "pressureDesign" + (ms.group(1).capitalize() if ms else "")
+    if pdk not in prot["values"] or rel(v["P_set_gauge"], prot["values"][pdk]) > 1e-12:
         fails.append("%s %s: P_set_gauge %g is not the protected item's pressureDesign"
                      % (where, item_id, v.get("P_set_gauge", float("nan"))))
         return
     setg = v["P_set_gauge"] * 1e5
     P2 = v["P_back_gauge"] * 1e5 + PATM
     prefixes = sorted({k[:-len("_A")] for k in v if k.endswith("_A") and k != "A_relief"})
-    if not prefixes:
-        fails.append("%s %s publishes no scenario" % (where, item_id))
-        return
-    amax = -1.0
+    amax = 0.0           # every declared cause may prove unable to raise the pressure
     for p in prefixes:
         #  A liquid that flashes in the valve is a lower bound in the basis.
         if v.get(p + "_P_bubble", 0.0) > (v["P_back_gauge"] + PATM / 1e5) * (1 + 1e-6) \
@@ -662,8 +673,12 @@ def arm_c():
                                          "scen": GOOD_SCEN},
              None),
             ("order", PSV % {"extra": "", "scen": GOOD_SCEN} + vessel, "AFTER the unit's own sizing entry"),
-            ("tubeRupture", vessel + PSV % {"extra": "", "scen": "{ scenario tubeRupture; }"},
-             "unverified"),
+            ("runaway", vessel + PSV % {"extra": "", "scen": "{ scenario runawayReaction; }"},
+             "vents two-phase"),
+            ("ruptureNoTube", vessel + PSV % {"extra": "", "scen": "{ scenario tubeRupture; }"},
+             "no tube to break"),
+            ("unknownKey", vessel + PSV % {"extra": "", "scen": "{ scenario blockedOutlet; outlet vapor; flow 3; }"},
+             "Keys of this scenario"),
             ("coolingNoCondenser", vessel + PSV % {"extra": "", "scen": "{ scenario coolingFailure; }"},
              "no condensing to lose"),
             ("ruledOutTwice", vessel + PSV % {"extra": 'notCredible ( { scenario fire; reason "x"; } );',
@@ -835,12 +850,94 @@ COLUMN_SHELL = '''        { unitName column17;  type distillationColumn;  materi
 '''
 
 
+# ---------------------------------------------------------------------------
+#  (f) an exchanger with two design pressures (C645)
+# ---------------------------------------------------------------------------
+HXR = ROOT / "tutorials/steady/heat/heatExchanger06b_relief_scenarios"
+HX_WATER = ROOT / "tutorials/steady/heat/heatExchanger02_geometry_U"
+HX2 = '''        { unitName hx;  type shellTubeHX;  material carbonSteel;
+          designRules { pressureDesign %(p)s;  %(two)s } }
+        { unitName hx;  type reliefValve;  material carbonSteel;
+          designRules { %(side)s scenarios ( %(scen)s ); } }
+'''
+TWO = "pressureDesignTube 1.0;  pressureDesignShell 3.0;"
+RUP = "{ scenario tubeRupture; highPressureStream coldShell; dischargeCoefficient 0.61; }"
+
+
+def arm_f():
+    n = 0
+    with tempfile.TemporaryDirectory() as td:
+        d, out, rc = fixture(td, "hx", None, HXR)
+        n += 1
+        items = equipment(out)
+        if rc != 0 or not {"hx/psv_tube", "hx/psv_shell"} <= set(items):
+            fails.append("(f) %s does not size a valve on each side:\n%s" % (HXR.name, out[-1500:]))
+            return n
+        k = kpis_of(out, "hx")
+        bore = float(re.search(r"tubeID\s+([0-9.]+) m;", (HXR / "system" / "flowsheetDict").read_text()).group(1))
+        for side in ("tube", "shell"):
+            check_valve("hx/psv_" + side, items["hx/psv_" + side], items, "(f)")
+        v = items["hx/psv_tube"]["values"]
+        Ao = 2 * math.pi / 4 * bore ** 2                    # m2, both ends of ONE tube
+        P1, Ph = p1_abs(1.0e5, False), p1_abs(3.0e5, False)
+        rho = v.get("rupture_rho", float("nan"))
+        through = lambda P: 0.61 * Ao * math.sqrt(2 * rho * (P - P1)) * 3600
+        for key, want, tol in (("dTube", bore, 1e-9), ("Ao", Ao * 1e6, 1e-6), ("P_high", Ph / 1e5, 1e-9),
+                               ("P1_abs", P1 / 1e5, 1e-9),
+                               #  SI Bernoulli against the standard's rounded 11.78
+                               ("W", through(Ph), 1e-4), ("W_run", through(3.0e5), 1e-4)):
+            got = v.get("rupture_" + key, float("nan"))
+            if not rel(got, want) <= tol:
+                fails.append("(f) rupture_%s is %.8g; the tube, the two design pressures and Bernoulli give %.8g"
+                             % (key, got, want))
+        e = items["hx/psv_shell"]["values"]
+        Phi = abs(k["Q_kW"])
+        cold = [t for t in (k["T_cold_in"], k["T_cold_out"])]
+        mcp = Phi / (cold[1] - cold[0])                     # kW/K, the stream table's own
+        cp = mcp / (1500 * 18.015 / 3600) * 1e3
+        qv = (e.get("expansion_beta", float("nan")) * Phi * 1e3 / (e.get("expansion_rho", 1.0) * cp)) * 6e4
+        for key, want, tol in (("Phi", Phi, 1e-9), ("cp", cp, 5e-3), ("Q", qv, 5e-3),
+                               ("beta", 2.75e-4, 0.15), ("P1_abs", Ph / 1e5, 1e-9)):
+            got = e.get("expansion_" + key, float("nan"))
+            if not rel(got, want) <= tol:
+                fails.append("(f) expansion_%s is %.8g, expected %.8g (within %g)" % (key, got, want, tol))
+        if "rupture_A" in e:
+            fails.append("(f) the weak side's fluid is given an area on the strong side")
+        for side, w, st in (("tube", "tubeRupture", "sized"), ("tube", "blockedOutlet", "GOVERNS"),
+                            ("shell", "thermalExpansion", "GOVERNS"), ("shell", "tubeRupture", "notCause"),
+                            ("shell", "blockedOutlet", "notCredible")):
+            got = [r["status"] for r in table_rows(d, "hx/psv_" + side, items["hx/psv_" + side], "(f)")
+                   if r["scenario"] == w]
+            if got != [st]:
+                fails.append("(f) %s side, %s: the table says %s, expected %s" % (side, w, got, st))
+        good = {"p": "3.0", "two": TWO, "side": "side tube;", "scen": RUP}
+        for name, change, src, must in (
+                ("noSide", {"side": ""}, HXR, "has two design pressures"),
+                ("sideOnOne", {"two": ""}, HXR, "has one design pressure"),
+                ("oneOfTwo", {"two": "pressureDesignTube 1.0;"}, HXR, "declared together"),
+                ("notLarger", {"p": "4.0"}, HXR, "is not the larger"),
+                ("noCd", {"scen": "{ scenario tubeRupture; highPressureStream coldShell; }"}, HXR,
+                 "no `dischargeCoefficient`"),
+                ("ownStream", {"scen": RUP.replace("coldShell", "hotTube")}, HXR, "the OTHER side"),
+                ("gasShutIn", {"scen": "{ scenario thermalExpansion; blockedStream hotTube; }"}, HXR,
+                 "carries vapour"),
+                ("cools", {"scen": "{ scenario thermalExpansion; blockedStream hotShell; }",
+                           "side": "", "two": "", "p": "9.0"}, HX_WATER, "LOSES heat")):
+            f, o, rc = fixture(td, name, HX2 % dict(good, **change), src)
+            n += 1
+            if must not in o or any(i.startswith("hx/psv") for i in equipment(o)):
+                fails.append("(f) %s: not refused naming %r:\n%s"
+                             % (name, must, "\n".join(l for l in o.splitlines() if "FAILED" in l)[-900:]))
+    return n
+
+
 def main():
     arm_a()
     nb = arm_b()
     nc = arm_c()
     nd = arm_d()
     ne = arm_e()
+    nf = arm_f()
     if fails:
         print("check_relief_valve: FAILED")
         for f in fails:
@@ -856,16 +953,19 @@ def main():
           "the governing area the largest, no API 526 letter selected and the "
           "basis saying why), none is costed and the capital total stays complete; %d fixture "
           "runs: the sheet's relief {} block, a declared coefficient silent and an "
-          "undeclared one announced, and 8 refusals by name (order, tubeRupture, "
+          "undeclared one announced, and 10 refusals by name (order, a runaway, a broken "
+          "tube where there is no tube, a key no cause reads, "
           "a cause both declared and ruled out, one ruled out with no reason, "
           "a cooling failure where nothing condenses, an unnamed outlet, a supercritical fire case, a fire case with no "
           "inventory); %d fixture runs on the item itself: the fire area of a drum as it "
           "lies and as it stands, and a set pressure below an outlet's own pressure "
           "refused; %d fixture runs on a column whose condenser fails: load, dew point and "
           "latent heat recomputed from the records, a partial condenser refused, and every cause of "
-          "the family in the table with its status.  NOT CHECKED: API 520/521 and ASME VIII themselves (none "
+          "the family in the table with its status; %d fixture runs on an exchanger with two design "
+          "pressures: the two ends of one tube, the flow through them and the expansion of a "
+          "liquid shut in, and 8 refusals.  NOT CHECKED: API 520/521 and ASME VIII themselves (none "
           "was read), whether a scenario is credible, and the fluid properties "
-          "(the package's)." % (nb, CASE.name, nc, nd, ne))
+          "(the package's)." % (nb, CASE.name, nc, nd, ne, nf))
     return 0
 
 

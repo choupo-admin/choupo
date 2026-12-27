@@ -43,7 +43,7 @@ Description
 
     THE SCENARIOS ARE DECLARED, because which causes of overpressure are
     CREDIBLE for an item is the designer's judgement and no converged state
-    can decide it.  Three are implemented:
+    can decide it.  Five are implemented:
 
       blockedOutlet   the outlet named (`outlet <stream>;`, or the unit's only
                       outlet) closes while everything upstream keeps coming:
@@ -92,10 +92,22 @@ Description
                       there are printed as facts.  A partial condenser is
                       refused.
 
-    NAMED AND REFUSED: tubeRupture (the 2/3 versus 10/13 rule is unverified,
-    DEV.md 4c C61), controlValveFailure (needs the valve's capacity, which no
+      tubeRupture     on one side of an exchanger: the other side's fluid
+                      through the two ends of one broken tube, from that
+                      side's accumulated design pressure.  The standard's
+                      exemption rule (2/3, later 10/13) was not read and is
+                      not applied.  Behind a utility only the pressures are
+                      compared.
+      thermalExpansion  a liquid shut in and heated by the unit's own duty.
+
+    NAMED AND REFUSED: controlValveFailure (needs the valve's capacity, which no
     case declares), refluxFailure, runawayReaction (two-phase
-    venting), thermalExpansion.
+    venting).
+
+    ONE SIDE OF AN EXCHANGER is an item of its own for its valve: the entry
+    says `side tube|shell;`, the set pressure is that side's own
+    (`pressureDesignTube` / `pressureDesignShell`), and only the stream that
+    enters and the one that leaves that side are its inlet and its outlet.
 
     THE FLUID PROPERTIES ARE THE CASE'S.  Z is the package's EoS vapour root
     at (T, P1, y); k = Cp_ig/(Cp_ig - R) from the package's ideal-gas heat
@@ -121,8 +133,11 @@ Description
 
     designRules:
         protects          word   the protected item's tag (several-item units only)
+        side              word   tube | shell, on an exchanger with two design pressures
         scenarios         list   REQUIRED, at least one { scenario <word>; ... }
             blockedOutlet:  outlet <stream>   (required when the unit has several outlets)
+            tubeRupture:    highPressureStream <stream>, dischargeCoefficient <-> (REQUIRED)
+            thermalExpansion: blockedStream <stream>
             fire:           environmentFactor <->, drainage adequate|inadequate  (both REQUIRED)
         notCredible       list   { scenario <word>; reason "..."; } a cause the designer
                                  rules out; every other word of the family is listed

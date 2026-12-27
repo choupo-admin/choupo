@@ -83,7 +83,7 @@ SIZER, not always the unit type.
 | `compressor` | compressor | `pressureDesign`; power only unless `design { }` is present: then machine, stages, intercoolers, driver (keys: unit-ops.md), sheet `design/<unit>/compressor` |
 | `pfr` | catalyst bed | passes the bed's `V_R`; catalyst charge costed from a DECLARED bulk density and unit price |
 | `ratedMachine` | a machine with a vendor rating | pack `batch-plant` (kinds `batchVolume massRate tabletPress packagingLine`); `kind volumeRate` rates a PUMP: `rating { maxFlowPerUnit 500 m3/h; origin literature|assumed; source; reason; [pressureRating] }`, `installed { count }`, `spare { count }`, `perTrain yes;` (no batch plan) |
-| `reliefValve` | protects a sized item | relief area of the declared causes: `blockedOutlet`, `fire`, `coolingFailure` (keys: case-layout.md); NOT costed |
+| `reliefValve` | protects a sized item | relief area of each declared `scenario` (words and keys: case-layout.md); NOT costed |
 | `storage` list | atmospheric tanks | `{ stream <s>; material; storageTime 21 day; fillFraction 0.9; maxTankVolume 30000; }` or `{ unit <storageTank unit>; material; maxTankVolume; }`; a gas is refused |
 
 * Not sized: pumps (except `volumeRate`), valves, mixers, splitters, solid
