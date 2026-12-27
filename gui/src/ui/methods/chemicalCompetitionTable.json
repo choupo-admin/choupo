@@ -51,15 +51,19 @@
     "hydrogenPrice": 1.7,
     "scale": 1.0
    },
-   "annualKg": 388857365.2169811,
-   "capacity_kt": 388.8573652169811,
-   "variable": 0.4053118244260463,
-   "variableTurton": 0.4985335440459708,
+   "annualKg": 388857365.217,
+   "capacity_kt": 388.857365217,
+   "variable": 0.405311824427,
+   "variableTurton": 0.498533544046,
    "cash": 0.525840149388,
    "full": 0.550815422515,
    "FCI": 42089195.383,
    "NPV": -48130617.4479,
    "run": {
+    "annualProductMass": 388857365.217,
+    "directVariableCostPerKg": 0.405311824427,
+    "variableCostPerKg": 0.498533544046,
+    "C_OL": 1114402.72437,
     "productionCostPerKg": 0.525840149388,
     "breakEven_price_ProductNH3": 0.550815422515,
     "breakEven_price_H2Feed": 1.60753946287,
@@ -94,15 +98,19 @@
     "hydrogenPrice": 2.0,
     "scale": 4.0
    },
-   "annualKg": 1555429460.8660376,
-   "capacity_kt": 1555.4294608660375,
-   "variable": 0.45938808578381474,
-   "variableTurton": 0.5650473455135971,
+   "annualKg": 1555429460.87,
+   "capacity_kt": 1555.42946087,
+   "variable": 0.459388085784,
+   "variableTurton": 0.565047345514,
    "cash": 0.581841288432,
    "full": 0.603832782476,
    "FCI": 128219300.789,
    "NPV": -682881628.921,
    "run": {
+    "annualProductMass": 1555429460.87,
+    "directVariableCostPerKg": 0.459388085784,
+    "variableCostPerKg": 0.565047345514,
+    "C_OL": 1114402.72437,
     "productionCostPerKg": 0.581841288432,
     "breakEven_price_ProductNH3": 0.603832782476,
     "breakEven_price_H2Feed": 1.67204034793,
@@ -145,15 +153,19 @@
     "hydrogenPrice": 2.0,
     "scale": 1.0
    },
-   "annualKg": 388857365.2169811,
-   "capacity_kt": 388.8573652169811,
-   "variable": 0.4593880857828717,
-   "variableTurton": 0.5650473455154833,
+   "annualKg": 388857365.217,
+   "capacity_kt": 388.857365217,
+   "variable": 0.459388085784,
+   "variableTurton": 0.565047345515,
    "cash": 0.592353950857,
    "full": 0.618353714505,
    "FCI": 42089195.383,
    "NPV": -204296541.656,
    "run": {
+    "annualProductMass": 388857365.217,
+    "directVariableCostPerKg": 0.459388085784,
+    "variableCostPerKg": 0.565047345515,
+    "C_OL": 1114402.72437,
     "productionCostPerKg": 0.592353950857,
     "breakEven_price_ProductNH3": 0.618353714505,
     "breakEven_price_H2Feed": 1.60753946287,
@@ -188,15 +200,19 @@
     "hydrogenPrice": 2.0,
     "scale": 0.25
    },
-   "annualKg": 97214341.30396226,
-   "capacity_kt": 97.21434130396226,
-   "variable": 0.4593880857831805,
-   "variableTurton": 0.5650473455130137,
+   "annualKg": 97214341.304,
+   "capacity_kt": 97.214341304,
+   "variable": 0.459388085783,
+   "variableTurton": 0.565047345513,
    "cash": 0.624540937842,
    "full": 0.658360382998,
    "FCI": 15229505.2919,
    "NPV": -74200565.5309,
    "run": {
+    "annualProductMass": 97214341.304,
+    "directVariableCostPerKg": 0.459388085783,
+    "variableCostPerKg": 0.565047345513,
+    "C_OL": 1114402.72437,
     "productionCostPerKg": 0.624540937842,
     "breakEven_price_ProductNH3": 0.658360382998,
     "breakEven_price_H2Feed": 1.4298328583,
@@ -231,15 +247,19 @@
     "hydrogenPrice": 2.8,
     "scale": 1.0
    },
-   "annualKg": 388857365.2169811,
-   "capacity_kt": 388.8573652169811,
-   "variable": 0.603591449401073,
-   "variableTurton": 0.742417482764945,
+   "annualKg": 388857365.217,
+   "capacity_kt": 388.857365217,
+   "variable": 0.603591449403,
+   "variableTurton": 0.742417482765,
    "cash": 0.769724088108,
    "full": 0.798455826478,
    "FCI": 42089195.383,
    "NPV": -620739006.21,
    "run": {
+    "annualProductMass": 388857365.217,
+    "directVariableCostPerKg": 0.603591449403,
+    "variableCostPerKg": 0.742417482765,
+    "C_OL": 1114402.72437,
     "productionCostPerKg": 0.769724088108,
     "breakEven_price_ProductNH3": 0.798455826478,
     "breakEven_price_H2Feed": 1.60753946287,
@@ -274,15 +294,19 @@
     "hydrogenPrice": 3.9,
     "scale": 1.0
    },
-   "annualKg": 388857365.2169811,
-   "capacity_kt": 388.8573652169811,
-   "variable": 0.8018710743760996,
-   "variableTurton": 0.9863014214839193,
+   "annualKg": 388857365.217,
+   "capacity_kt": 388.857365217,
+   "variable": 0.801871074378,
+   "variableTurton": 0.986301421485,
    "cash": 1.01360802683,
    "full": 1.04609623044,
    "FCI": 42089195.383,
    "NPV": -1193347394.97,
    "run": {
+    "annualProductMass": 388857365.217,
+    "directVariableCostPerKg": 0.801871074378,
+    "variableCostPerKg": 0.986301421485,
+    "C_OL": 1114402.72437,
     "productionCostPerKg": 1.01360802683,
     "breakEven_price_ProductNH3": 1.04609623044,
     "breakEven_price_H2Feed": 1.60753946287,
@@ -317,15 +341,19 @@
     "hydrogenPrice": 4.95,
     "scale": 1.0
    },
-   "annualKg": 388857365.2169811,
-   "capacity_kt": 388.8573652169811,
-   "variable": 0.9911379891249887,
-   "variableTurton": 1.2190997266246415,
+   "annualKg": 388857365.217,
+   "capacity_kt": 388.857365217,
+   "variable": 0.991137989127,
+   "variableTurton": 1.21909972663,
    "cash": 1.24640633197,
    "full": 1.2824802524,
    "FCI": 42089195.383,
    "NPV": -1739928129.7,
    "run": {
+    "annualProductMass": 388857365.217,
+    "directVariableCostPerKg": 0.991137989127,
+    "variableCostPerKg": 1.21909972663,
+    "C_OL": 1114402.72437,
     "productionCostPerKg": 1.24640633197,
     "breakEven_price_ProductNH3": 1.2824802524,
     "breakEven_price_H2Feed": 1.60753946287,
@@ -360,15 +388,19 @@
     "hydrogenPrice": 8.0,
     "scale": 1.0
    },
-   "annualKg": 388857365.2169811,
-   "capacity_kt": 388.8573652169811,
-   "variable": 1.540913312919381,
-   "variableTurton": 1.895323374892875,
+   "annualKg": 388857365.217,
+   "capacity_kt": 388.857365217,
+   "variable": 1.54091331292,
+   "variableTurton": 1.89532337489,
    "cash": 1.92262998024,
    "full": 1.9691195543,
    "FCI": 42089195.383,
    "NPV": -3327615025.81,
    "run": {
+    "annualProductMass": 388857365.217,
+    "directVariableCostPerKg": 1.54091331292,
+    "variableCostPerKg": 1.89532337489,
+    "C_OL": 1114402.72437,
     "productionCostPerKg": 1.92262998024,
     "breakEven_price_ProductNH3": 1.9691195543,
     "breakEven_price_H2Feed": 1.60753946287,
@@ -462,12 +494,16 @@
   "sens_price_ProductNH3_NPV_low": -551135171.136,
   "sens_price_ProductNH3_value_high": 0.692,
   "sens_price_ProductNH3_value_low": 0.38,
+  "C_OL": 1114402.72437,
   "breakEven_operating_fixed": 15294951.8712,
   "breakEven_operating_variable": 219722822.0,
   "breakEven_price_H2Feed": 1.60753946287,
   "breakEven_price_ProductNH3": 0.618353714505,
   "sens_price_ProductNH3_IRR_high": 0.411648521423,
-  "sens_price_ProductNH3_payback_high": 2.9092503589
+  "sens_price_ProductNH3_payback_high": 2.9092503589,
+  "annualProductMass": 388857365.217,
+  "directVariableCostPerKg": 0.459388085784,
+  "variableCostPerKg": 0.565047345515
  },
  "scaleRuns": [
   {
@@ -713,7 +749,7 @@
    "NPV": -4368721187.2
   }
  ],
- "h2PerKgProduct": 0.1802542045227515,
+ "h2PerKgProduct": 0.18025420452274274,
  "rateRuns": [
   {
    "rate": 0.5,
@@ -964,70 +1000,10 @@
    "NPV": 326455102.391
   },
   {
-   "hydrogen": 1.7,
-   "share": 0.25,
-   "price": 0.692,
-   "NPV": 326455102.391
-  },
-  {
-   "hydrogen": 1.7,
-   "share": 0.5,
-   "price": 0.692,
-   "NPV": 326455102.391
-  },
-  {
-   "hydrogen": 1.7,
-   "share": 0.75,
-   "price": 0.692,
-   "NPV": 326455102.391
-  },
-  {
-   "hydrogen": 1.7,
-   "share": 1.0,
-   "price": 0.692,
-   "NPV": 326455102.391
-  },
-  {
-   "hydrogen": 1.7,
-   "share": 1.23,
-   "price": 0.692,
-   "NPV": 326455102.391
-  },
-  {
    "hydrogen": 2.0,
    "share": 0.0,
    "price": 0.692,
    "NPV": 170289178.183
-  },
-  {
-   "hydrogen": 2.0,
-   "share": 0.25,
-   "price": 0.7055,
-   "NPV": 201504654.836
-  },
-  {
-   "hydrogen": 2.0,
-   "share": 0.5,
-   "price": 0.719,
-   "NPV": 232720131.489
-  },
-  {
-   "hydrogen": 2.0,
-   "share": 0.75,
-   "price": 0.7326,
-   "NPV": 264166833.895
-  },
-  {
-   "hydrogen": 2.0,
-   "share": 1.0,
-   "price": 0.7461,
-   "NPV": 295382310.549
-  },
-  {
-   "hydrogen": 2.0,
-   "share": 1.23,
-   "price": 0.7585,
-   "NPV": 324054303.919
   },
   {
    "hydrogen": 2.8,
@@ -1036,70 +1012,10 @@
    "NPV": -246153286.371
   },
   {
-   "hydrogen": 2.8,
-   "share": 0.25,
-   "price": 0.7416,
-   "NPV": -131465312.89
-  },
-  {
-   "hydrogen": 2.8,
-   "share": 0.5,
-   "price": 0.7911,
-   "NPV": -17008565.1615
-  },
-  {
-   "hydrogen": 2.8,
-   "share": 0.75,
-   "price": 0.8407,
-   "NPV": 97679408.3199
-  },
-  {
-   "hydrogen": 2.8,
-   "share": 1.0,
-   "price": 0.8903,
-   "NPV": 212367381.801
-  },
-  {
-   "hydrogen": 2.8,
-   "share": 1.23,
-   "price": 0.9359,
-   "NPV": 317806325.163
-  },
-  {
    "hydrogen": 3.9,
    "share": 0.0,
    "price": 0.692,
    "NPV": -818761675.134
-  },
-  {
-   "hydrogen": 3.9,
-   "share": 0.25,
-   "price": 0.7911,
-   "NPV": -589616953.924
-  },
-  {
-   "hydrogen": 3.9,
-   "share": 0.5,
-   "price": 0.8903,
-   "NPV": -360241006.961
-  },
-  {
-   "hydrogen": 3.9,
-   "share": 0.75,
-   "price": 0.9894,
-   "NPV": -131096285.751
-  },
-  {
-   "hydrogen": 3.9,
-   "share": 1.0,
-   "price": 1.0886,
-   "NPV": 98279661.212
-  },
-  {
-   "hydrogen": 3.9,
-   "share": 1.23,
-   "price": 1.1798,
-   "NPV": 309157547.936
   },
   {
    "hydrogen": 8.0,
@@ -1108,36 +1024,217 @@
    "NPV": -2953029305.97
   },
   {
+   "hydrogen": 1.7,
+   "share": 0.25,
+   "price": 0.692,
+   "NPV": 326455102.391
+  },
+  {
+   "hydrogen": 2.0,
+   "share": 0.25,
+   "price": 0.7055190653392056,
+   "NPV": 201548738.811
+  },
+  {
+   "hydrogen": 2.8,
+   "share": 0.25,
+   "price": 0.7415699062437542,
+   "NPV": -131534897.404
+  },
+  {
+   "hydrogen": 3.9,
+   "share": 0.25,
+   "price": 0.7911398124875084,
+   "NPV": -589524897.199
+  },
+  {
    "hydrogen": 8.0,
    "share": 0.25,
-   "price": 0.9759,
-   "NPV": -2296579393.24
+   "price": 0.9759003721233197,
+   "NPV": -2296578532.8
+  },
+  {
+   "hydrogen": 1.7,
+   "share": 0.5,
+   "price": 0.692,
+   "NPV": 326455102.392
+  },
+  {
+   "hydrogen": 2.0,
+   "share": 0.5,
+   "price": 0.7190381306784114,
+   "NPV": 232808299.438
+  },
+  {
+   "hydrogen": 2.8,
+   "share": 0.5,
+   "price": 0.7911398124875084,
+   "NPV": -16916508.4366
+  },
+  {
+   "hydrogen": 3.9,
+   "share": 0.5,
+   "price": 0.8902796249750169,
+   "NPV": -360288119.265
   },
   {
    "hydrogen": 8.0,
    "share": 0.5,
-   "price": 1.2598,
-   "NPV": -1640129480.52
+   "price": 1.2598007442466397,
+   "NPV": -1640127759.62
+  },
+  {
+   "hydrogen": 1.7,
+   "share": 0.75,
+   "price": 0.692,
+   "NPV": 326455102.392
+  },
+  {
+   "hydrogen": 2.0,
+   "share": 0.75,
+   "price": 0.732557196017617,
+   "NPV": 264067860.066
+  },
+  {
+   "hydrogen": 2.8,
+   "share": 0.75,
+   "price": 0.8407097187312627,
+   "NPV": 97701880.5302
+  },
+  {
+   "hydrogen": 3.9,
+   "share": 0.75,
+   "price": 0.9894194374625254,
+   "NPV": -131051341.331
   },
   {
    "hydrogen": 8.0,
    "share": 0.75,
-   "price": 1.5437,
-   "NPV": -983679567.786
+   "price": 1.5437011163699594,
+   "NPV": -983676986.451
+  },
+  {
+   "hydrogen": 1.7,
+   "share": 1.0,
+   "price": 0.692,
+   "NPV": 326455102.391
+  },
+  {
+   "hydrogen": 2.0,
+   "share": 1.0,
+   "price": 0.7460762613568228,
+   "NPV": 295327420.693
+  },
+  {
+   "hydrogen": 2.8,
+   "share": 1.0,
+   "price": 0.8902796249750169,
+   "NPV": 212320269.497
+  },
+  {
+   "hydrogen": 3.9,
+   "share": 1.0,
+   "price": 1.088559249950034,
+   "NPV": 98185436.6037
   },
   {
    "hydrogen": 8.0,
    "share": 1.0,
-   "price": 1.8276,
-   "NPV": -327229655.056
+   "price": 1.8276014884932792,
+   "NPV": -327226213.273
+  },
+  {
+   "hydrogen": 1.7,
+   "share": 1.23,
+   "price": 0.692,
+   "NPV": 326455102.391
+  },
+  {
+   "hydrogen": 2.0,
+   "share": 1.23,
+   "price": 0.758513801468892,
+   "NPV": 324086216.47
+  },
+  {
+   "hydrogen": 2.8,
+   "share": 1.23,
+   "price": 0.9358839387192708,
+   "NPV": 317769187.346
+  },
+  {
+   "hydrogen": 3.9,
+   "share": 1.23,
+   "price": 1.1797678774385418,
+   "NPV": 309083272.302
   },
   {
    "hydrogen": 8.0,
    "share": 1.23,
-   "price": 2.0888,
-   "NPV": 276732011.745
+   "price": 2.0887898308467334,
+   "NPV": 276708498.044
   }
  ],
+ "indexedFormulas": [
+  {
+   "share": 0.0,
+   "base": 0.692,
+   "coefficient": 0.0
+  },
+  {
+   "share": 0.25,
+   "base": 0.6153919630778343,
+   "coefficient": 0.045063551130685685
+  },
+  {
+   "share": 0.5,
+   "base": 0.5387839261556686,
+   "coefficient": 0.09012710226137137
+  },
+  {
+   "share": 0.75,
+   "base": 0.46217588923350295,
+   "coefficient": 0.13519065339205705
+  },
+  {
+   "share": 1.0,
+   "base": 0.3855678523113373,
+   "coefficient": 0.18025420452274274
+  },
+  {
+   "share": 1.23,
+   "base": 0.3150884583429449,
+   "coefficient": 0.22171267156297356
+  }
+ ],
+ "electricity": {
+  "baseEurPerGJ": 27.8,
+  "kW": 14389.473684215,
+  "eurPerHour": 1440.0985263149,
+  "operatingHours": 7884,
+  "NPV": -204296541.656,
+  "runs": [
+   {
+    "eurPerMWh": 0.0,
+    "eurPerGJ": 0,
+    "NPV": -119267264.59
+   },
+   {
+    "eurPerMWh": 50.0,
+    "eurPerGJ": 13.8888888889,
+    "NPV": -161747918.599
+   },
+   {
+    "eurPerMWh": 200.0,
+    "eurPerGJ": 55.5555555556,
+    "NPV": -289189880.629
+   },
+   {
+    "eurPerMWh": 400.0,
+    "eurPerGJ": 111.111111111,
+    "NPV": -459112496.668
+   }
+  ]
+ },
  "indexedBase": {
   "hydrogen": 1.7,
   "price": 0.692

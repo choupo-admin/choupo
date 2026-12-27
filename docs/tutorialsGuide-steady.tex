@@ -4539,6 +4539,82 @@ SOURCE, the only one for a measured number here: Jakobsson, K.; Aittamaa, J.; Ke
 \end{tutgolden}
 
 \clearpage
+\tutentry{column47\_decanter\_subcooler}{tutorials/steady/distillation/column47\_decanter\_subcooler}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column47) at (0.0,-0.0) {\textbf{column47}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column47.west)+(-1.05,0.00)$) -- ($(column47.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column47.east)+(0,-0.17)$) -- ($(column47.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column47.east)+(0,0.17)$) -- ($(column47.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{A decanter column whose condenser is two exchangers: a condenser on cooling water and a subcooler on chilled water}
+\begin{tutnarrative}
+Wet ethyl acetate (90 kmol/h with 10 kmol/h of water) is dried in a column of 10 stages at 1 atm. The dry ester leaves at the bottom.
+
+
+\textbf{The idea}
+
+Ethyl acetate and water boil together at 71 C, below either of them alone. When that vapor is condensed and cooled it forms two layers. The ester layer goes back to the column and the water layer leaves.
+
+A decanter at 25 C needs cold liquid. The overhead must first condense and then cool by 45 K. Cooling water arrives at 25 C, so it cannot bring anything to 25 C. Two exchangers in series share the work:
+
+condenser \{ zones ( \{ name condense; to saturatedLiquid; utility coolingWater; ... \} \{ name subcool; to outlet; utility chilledWater; ... \} ); \}
+
+Nobody types a duty. The run takes the condenser duty of the column, -849.69 kW, and splits it by enthalpy.
+
+
+\textbf{By hand and by the run}
+
+
+{\footnotesize\noindent\begin{tabular}{@{}lll@{}}
+ & condenser & subcooler \\
+\hline
+duty, kW & 718.0 & 131.7 \\
+process side, K & 344.55 to 343.55 & 343.55 to 298.15 \\
+utility, K & 298.15 to 308.15 & 280.15 to 285.15 \\
+log-mean difference by hand, K & (45.40 - 36.40) / ln(45.40/36.40) = 40.7 & (58.40 - 18.00) / ln(58.40/18.00) = 34.3 \\
+the same in the run, K & 40.73 & 34.33 \\
+bill by hand, EUR/h & 718.0 x 0.0036 x 0.4 = 1.034 & 131.7 x 0.0036 x 4 = 1.896 \\
+the same in the run, EUR/h & 1.034 & 1.896 \\
+\end{tabular}}
+
+One exchanger on chilled water would do the whole duty at 849.7 x 0.0036 x 4 = 12.24 EUR/h, four times the 2.93 EUR/h of the pair. Only 15 \% of the duty needs the expensive cold.
+
+
+\textbf{What to do}
+
+1. Replace the zones by one block with utility chilledWater; (keep the design of the first zone). The bill becomes 12.24 EUR/h. Do not compare its area: that design takes the whole duty as condensation at one film. 2. Set utility coolingWater; in the second zone and read the message. 3. Raise the decanter temperature T to 313.15 K. Which utility can finish the cooling now?
+
+
+\textbf{Limits}
+
+\begin{itemize}
+\item The liquid is UNIFAC, an estimate from groups. It puts 6.2 mass \% of the ester in the water layer at 25 C. No measurement is checked in this case.
+\item The condensate is two liquids for part of its way. Its film is computed as one liquid with mixed properties.
+\item The reboiler has a declared U and LMTD. The decanter vessel is not sized.
+\item The subcooler (6.1 m2) is below the smallest size of the cost correlation, 10 m2, and the run says so.
+\end{itemize}
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.0251388888889}
+\goldrow{stream}{bottoms}{T}{349.718576543}
+\goldrow{stream}{distillate}{F}{0.00263888888889}
+\goldrow{stream}{distillate}{T}{298.15}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{344}
+\goldrow{kpi}{column47}{B}{0.0251388888889}
+\goldrow{kpi}{column47}{D}{0.00263888888889}
+\goldrow{kpi}{column47}{Q\_condensate\_m3\_s}{0.00163249824105}
+\goldrow{kpi}{column47}{Q\_condenser\_kW}{-849.694908065}
+\goldrow{kpi}{column47}{Q\_reboiler\_kW}{864.863989181}
+\goldrow{kpi}{column47}{Q\_reboiler\_ownEnvelope\_kW}{864.863989182}
+\goldrow{kpi}{column47}{R}{6.60342034188}
+\goldrow{kpi}{column47}{T\_bottom}{349.718576543}
+\goldmore{219}
+\end{tutgolden}
+
+\clearpage
 \tutentry{packing01\_schulz\_0p10bar}{tutorials/steady/distillation/packing01\_schulz\_0p10bar}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -13071,7 +13147,7 @@ The unknowns of the design are SOLVED, not typed (system/outerDict, a designSpec
 \tutreadme{The four streams of pinch01\_four\_stream\_classic (H1 150 $\to$ 60 $^\circ$C at CP 2 kW/K, H2 90 $\to$ 60 $^\circ$C at CP 8, C1 20 $\to$ 125 $^\circ$C at CP 2.5, C2 25 $\to$ 100 $^\circ$C at CP 3; the synthetic constant-cp fluid, $\Delta$T\_min = 20 K) wired as a network: four counter-current heatExchanger units (one declared U), two heaters, one cooler, a splitter and a mixer. Above the pinch H1 meets C1 (CP rule: 2 $\le$ 2.5); below it both cold streams reach the pinch and only H2 (CP 8) satisfies the rule against both, so H2 is split, one branch per cold stream; C2's first part is served by H1 away from the pinch and H1's last part goes to the cooler.}
 \tutreadme{The areas, the three utility duties and the split are solved, not typed: system/outerDict is a designSpec with eight unknowns and eight terminal temperatures of the hand design. The values in system/flowsheetDict are the start (a poor start can land the Newton step on another solution: this is why they are the previous solve).}
 \tutreadme{$\ast$ The pinch pass reads the exchangers as heat already recovered, so what it compares with the targets is the utility units. Current heating 107.5 kW against a target of 107.5 kW; current cooling 40 kW against 40 kW. The pass reports the same pinch as on the unintegrated problem, hot 363.15 K / cold 343.15 K. The two differ in the fifth digit because the case's enthalpy datum is synthetic (the heater's liquid enthalpy is not exactly linear in T). $\ast$ Energy closure is gated: the case-local fluid carries a declared (synthetic) formation datum so that the energy balance of every unit closes; the laws line says energy=HOLDS. $\ast$ The heat recovered by the four exchangers is 380 kW; the unintegrated problem bought 487.5 kW of heating. $\ast$ Seven heat-transfer units: the smallest number for this problem (N - 1 above the pinch, N - 1 below: 3 + 4).}
-\tutreadme{Open reports/pinch/candidateMatches.csv: the candidate table of the pass lists the pairs the network chose; the class line of the pass counts the pinch several times (the network's segments break at the same temperature) --- the targets are those of one pinch. Then see hen02\_cross\_pinch, where one match is moved.}
+\tutreadme{Open reports/pinch/candidateMatches.csv: the candidate table of the pass lists the pairs the network chose; the class line of the pass counts the pinch several times (the network's segments break at the same temperature) --- the targets are those of one pinch. Then see hen02\_cross\_pinch, where one match is moved, and hen03\_area\_optimisation, where the cost chooses the areas.}
 \begin{tutgolden}
 \goldrow{stream}{c1In}{F}{0.025}
 \goldrow{stream}{c1In}{T}{293.15}
@@ -13155,6 +13231,72 @@ The two H2 branches leave at the SAME temperature (a target of the design specif
 \goldrow{stream}{c2a}{F}{0.03}
 \goldrow{stream}{c2a}{T}{308.15}
 \goldmore{193}
+\end{tutgolden}
+
+\clearpage
+\tutentry{hen03\_area\_optimisation}{tutorials/steady/heat/hen03\_area\_optimisation}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (splitH2) at (0.0,-0.0) {\textbf{splitH2}\\[-1pt]{\tiny splitter}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (recH2C1) at (2.9,-0.0) {\textbf{recH2C1}\\[-1pt]{\tiny heatExchanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (recH1C1) at (5.8,-0.0) {\textbf{recH1C1}\\[-1pt]{\tiny heatExchanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (recH1C2) at (8.7,-0.0) {\textbf{recH1C2}\\[-1pt]{\tiny heatExchanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (recH2C2) at (11.6,-0.0) {\textbf{recH2C2}\\[-1pt]{\tiny heatExchanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (mixH2) at (14.5,-0.0) {\textbf{mixH2}\\[-1pt]{\tiny mixer}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (heaterC1) at (8.7,-1.7) {\textbf{heaterC1}\\[-1pt]{\tiny heater}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (heaterC2) at (14.5,-1.7) {\textbf{heaterC2}\\[-1pt]{\tiny heater}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (coolerH1) at (11.6,-1.7) {\textbf{coolerH1}\\[-1pt]{\tiny heater}};
+  \draw[->] ($(splitH2.west)+(-1.05,0.00)$) -- ($(splitH2.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {h2In};
+  \draw[->] (splitH2) -- (recH2C1) node[midway, above, font=\tiny] {h2b};
+  \draw[->] ($(recH2C1.west)+(-1.05,0.00)$) -- ($(recH2C1.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {c1In};
+  \draw[->] ($(recH1C1.west)+(-1.05,0.00)$) -- ($(recH1C1.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {h1In};
+  \draw[->] (recH2C1) -- (recH1C1) node[midway, above, font=\tiny] {c1a};
+  \draw[->] (recH1C1) -- (recH1C2) node[midway, above, font=\tiny] {h1a};
+  \draw[->] ($(recH1C2.west)+(-1.05,0.00)$) -- ($(recH1C2.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {c2In};
+  \draw[->] (splitH2) -- (recH2C2) node[midway, above, font=\tiny] {h2a};
+  \draw[->] (recH1C2) -- (recH2C2) node[midway, above, font=\tiny] {c2a};
+  \draw[->] (recH2C2) -- (mixH2) node[midway, above, font=\tiny] {h2aOut};
+  \draw[->] (recH2C1) -- (mixH2) node[midway, above, font=\tiny] {h2bOut};
+  \draw[->] (recH1C1) -- (heaterC1) node[midway, above, font=\tiny] {c1b};
+  \draw[->] (recH2C2) -- (heaterC2) node[midway, above, font=\tiny] {c2b};
+  \draw[->] (recH1C2) -- (coolerH1) node[midway, above, font=\tiny] {h1b};
+  \draw[->] ($(mixH2.east)+(0,0.00)$) -- ($(mixH2.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {h2Out};
+  \draw[->] ($(heaterC1.east)+(0,0.00)$) -- ($(heaterC1.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {c1Out};
+  \draw[->] ($(heaterC2.east)+(0,0.00)$) -- ($(heaterC2.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {c2Out};
+  \draw[->] ($(coolerH1.east)+(0,0.00)$) -- ($(coolerH1.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {h1Out};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The four-stream network with its areas, split and utility duties chosen at the least annual cost (SQP, KKT certificate)}
+\begin{tutnarrative}
+the network of hen01, its sizes released
+
+The same four streams and the same nine units as hen01\_four\_stream\_mer (H1 150 $\to$ 60 C, CP 2.0 kW/K; H2 90 $\to$ 60 C, CP 8.0; C1 20 $\to$ 125 C, CP 2.5; C2 25 $\to$ 100 C, CP 3.0; the synthetic hxFluid). There the areas follow from a minimum approach of 20 K. Here they are VARIABLES of system/outerDict, which weighs area against steam and cooling water.
+
+The values below are the start: the solution of hen01, rounded.
+
+\end{tutnarrative}
+\tutreadme{hen01\_four\_stream\_mer sizes its exchangers with a rule: no approach below 20 K. This case keeps the same nine units and the same four streams and drops the rule. The optimizer (system/outerDict, method sqp) chooses the four areas, the split of H2 and the three utility duties at the least yearly cost; the four outlet temperatures are equalities.}
+\tutreadme{The cost, in thousand EUR per year, is linear: 0.432 per kW of medium-pressure steam (heater of C1), 0.3456 per kW of low-pressure steam (heater of C2), 0.01152 per kW of cooling water and 1.2 per m$^2$ of exchanger. The first three are the prices of the utility records over 8000 h; the last is a declared teaching value.}
+\tutreadme{$\ast$ The search ends CONVERGED, with its KKT certificate, at 70.01 thousand EUR a year. The network of hen01 costs 73.17 at the same prices. $\ast$ Heating 80.578 kW and cooling 13.078 kW, against 107.5 and 40 kW with the 20 K rule. The pinch pass still runs at 20 K and says that the network is below that target: an exchanger works with a smaller approach. $\ast$ Areas: H1-C1 12.861 m$^2$, H1-C2 0.97138 m$^2$, H2-C2 13.616 m$^2$, H2-C1 6.5249 m$^2$: 33.97 m$^2$ where the rule gave 28.37. $\ast$ Heating minus cooling is 67.5 kW in both networks: the first law of the four streams.}
+\tutreadme{One degree more on C1 is 2.5 kW more steam: 2.5 $\times$ 0.432 = 1.08 thousand EUR a year. The run prints 1.0799 as the price of that condition. For C2: 3 $\times$ 0.3456 = 1.037. For H1, whose outlet a cooler closes: -2 $\times$ 0.01152 = -0.02304.}
+\tutreadme{bin/curate/c1012\_hen\_optimum.py solves the same problem in closed form with a direct search and no engine: 70.02 thousand EUR, areas within 0.01 m$^2$.}
+\tutreadme{The certificate is local. The structure is not chosen: an exchanger that is not worth its area goes to its lower bound (0.1 m$^2$) and stays in the flowsheet. The cost has no charge per unit, and the heaters and the cooler pay no area.}
+\begin{tutgolden}
+\goldrow{stream}{c1In}{F}{0.025}
+\goldrow{stream}{c1In}{T}{293.15}
+\goldrow{stream}{c1Out}{F}{0.025}
+\goldrow{stream}{c1Out}{T}{398.15}
+\goldrow{stream}{c1a}{F}{0.025}
+\goldrow{stream}{c1a}{T}{334.03893592}
+\goldrow{stream}{c1b}{F}{0.025}
+\goldrow{stream}{c1b}{T}{392.399144351}
+\goldrow{stream}{c2In}{F}{0.03}
+\goldrow{stream}{c2In}{T}{298.15}
+\goldrow{stream}{c2Out}{F}{0.03}
+\goldrow{stream}{c2Out}{T}{373.15}
+\goldrow{stream}{c2a}{F}{0.03}
+\goldrow{stream}{c2a}{T}{305.155485335}
+\goldmore{173}
 \end{tutgolden}
 
 \clearpage
@@ -17254,9 +17396,9 @@ Mass closure by the named streams (the page's sum of the golden rows): water and
 The golden pins the streams of the answer and the closures. The engine's result file carries no optimisation block (request E3), so the objective and the multipliers are printed lines of the run, not golden rows. The splitter fraction is a ratio of two weights (fractions ( \$rAB \$rAC ), rAC a declared constant), a parametrisation that keeps every share inside the bounds.
 
 
-\textbf{Not built here}
+\textbf{Regeneration}
 
-Regeneration (a unit that removes a declared fraction of the contaminant, so that cleaned water is reused) is not part of this case: no shipped unit states a declared recovery on a liquid stream without a physical model (design request E10 of C1012). The chapter says so and shows no regeneration number.
+A unit that takes part of the contaminant out, so that cleaned water is used again, is the next case: optim21\_water\_network\_regeneration, the same three operations with a declaredSeparator between them.
 
 
 \textbf{What to do}
@@ -17280,6 +17422,185 @@ Regeneration (a unit that removes a declared fraction of the contaminant, so tha
 \goldrow{stream}{aC}{F}{0.00277666665277}
 \goldrow{stream}{aC}{T}{300}
 \goldmore{28}
+\end{tutgolden}
+
+\clearpage
+\tutentry{optim21\_water\_network\_regeneration}{tutorials/steady/optimisation/optim21\_water\_network\_regeneration}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (opA) at (0.0,-0.0) {\textbf{opA}\\[-1pt]{\tiny mixer}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (spA) at (2.9,-0.0) {\textbf{spA}\\[-1pt]{\tiny splitter}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (spX) at (5.8,-0.0) {\textbf{spX}\\[-1pt]{\tiny splitter}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (regen) at (8.7,-0.0) {\textbf{regen}\\[-1pt]{\tiny declaredSeparator}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (inB) at (11.6,-0.0) {\textbf{inB}\\[-1pt]{\tiny mixer}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (opB) at (14.5,-0.0) {\textbf{opB}\\[-1pt]{\tiny mixer}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (spB) at (17.4,-0.0) {\textbf{spB}\\[-1pt]{\tiny splitter}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (inC) at (20.3,-0.0) {\textbf{inC}\\[-1pt]{\tiny mixer}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (opC) at (23.2,-0.0) {\textbf{opC}\\[-1pt]{\tiny mixer}};
+  \draw[->] ($(opA.west)+(-1.05,-0.17)$) -- ($(opA.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {WA};
+  \draw[->] ($(opA.west)+(-1.05,0.17)$) -- ($(opA.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {LA};
+  \draw[->] (opA) -- (spA) node[midway, above, font=\tiny] {oA};
+  \draw[->] (spA) -- (spX) node[midway, above, font=\tiny] {aX};
+  \draw[->] (spX) -- (regen) node[midway, above, font=\tiny] {aR};
+  \draw[->] ($(inB.west)+(-1.05,0.00)$) -- ($(inB.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {WB};
+  \draw[->] (spA) -- (inB) node[midway, above, font=\tiny] {aB};
+  \draw[->] (regen) -- (inB) node[midway, above, font=\tiny] {tR};
+  \draw[->] (inB) -- (opB) node[midway, above, font=\tiny] {iB};
+  \draw[->] ($(opB.west)+(-1.05,0.00)$) -- ($(opB.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {LB};
+  \draw[->] (opB) -- (spB) node[midway, above, font=\tiny] {oB};
+  \draw[->] ($(inC.west)+(-1.05,0.00)$) -- ($(inC.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {WC};
+  \draw[->] (spX) -- (inC) node[midway, above, font=\tiny] {aC};
+  \draw[->] (spB) -- (inC) node[midway, above, font=\tiny] {bC};
+  \draw[->] (inC) -- (opC) node[midway, above, font=\tiny] {iC};
+  \draw[->] ($(opC.west)+(-1.05,0.00)$) -- ($(opC.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {LC};
+  \draw[->] ($(regen.east)+(0,0.00)$) -- ($(regen.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {removed};
+  \draw[->] ($(spB.east)+(0,0.00)$) -- ($(spB.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {dB};
+  \draw[->] ($(opC.east)+(0,0.00)$) -- ($(opC.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {oC};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Water network with a regeneration step: a declared removal cleans used water for reuse; least fresh water by SQP}
+\begin{tutnarrative}
+The three water-using operations of optim20\_water\_network\_reuse (same phenol loads, same limits) with a REGENERATION step between them: part of the used water loses 90 \% of its phenol and is used again. The optimiser chooses the three fresh waters and the three splits.
+
+
+\textbf{What is new against the reuse case}
+
+
+{\footnotesize\noindent\begin{tabular}{@{}lll@{}}
+ & reuse (optim20) & regeneration (this case) \\
+\hline
+used water of A & to B or to C, as it is & to B, to C, or cleaned and then to B \\
+used water of B & discharged & discharged or reused in C \\
+the bill & fresh water & fresh water + 0.2 per kmol treated \\
+the limits & mole fractions & balances (terms), so a branch may carry nothing \\
+the splits & two weights & one unknown each (complement) \\
+\end{tabular}}
+
+The regeneration is a declaredSeparator: the 90 \% is written by the case, no equipment stands behind it, and the phenol leaves in the stream removed.
+
+
+\textbf{By hand}
+
+Operation A must take clean water and may leave at 100 ppm (parts per million, mole basis): 0.0020 / 100e-6 = 20 kmol/h. Send all of it to regeneration: it comes back at 10 ppm. In B it may pick up phenol until 150 ppm:
+
+(0.0002 + 0.0030) / 150e-6 = 21.33 kmol/h, so B asks 1.33 of fresh water.
+
+C needs 0.0030 / (400 - 100)e-6 = 10 kmol/h at 100 ppm: two parts of B's outlet at 150 ppm and one part of fresh water, 3.33 kmol/h. In all 20 + 1.33 + 3.33 = 24.67 kmol/h, where reuse alone needs 36.67.
+
+The run gives 19.998 to A, 1.332 to B and 3.332 to C. They are a little below the hand figures because the engine's mole fraction counts the phenol in the stream. The regeneration takes 20.000 kmol/h and removes 0.0018 of phenol.
+
+
+\textbf{When it pays}
+
+Each kmol treated loses 90 ppm of phenol, and B needs 90 / 150 = 0.6 kmol less fresh water for it. So regeneration pays while treating a kmol costs less than 0.6 kmol of fresh water. The case takes 0.2, a figure of its own.
+
+
+\textbf{What to do}
+
+1. Change the weight of aR.F in system/outerDict to 0.7 and read the flow sent to regeneration. 2. Change the removal from 0.90 to 0.50 and predict the new fresh water. 3. Start from WA 30, WB 30, WC 10, sAB 0.2, sXC 1, sBC 1. The run converges, its optimality conditions hold, and the bill is 36.00 instead of 28.66. Discharge half of the water of B and give B 10 kmol/h less fresh water, by hand: what happens to the total, and what does that say about the point?
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{LA}{F}{5.55555555556e-07}
+\goldrow{stream}{LA}{T}{300}
+\goldrow{stream}{LB}{F}{8.33333333333e-07}
+\goldrow{stream}{LB}{T}{300}
+\goldrow{stream}{LC}{F}{8.33333333333e-07}
+\goldrow{stream}{LC}{T}{300}
+\goldrow{stream}{WA}{F}{0.005555}
+\goldrow{stream}{WA}{T}{300}
+\goldrow{stream}{WB}{F}{0.000370037037037}
+\goldrow{stream}{WB}{T}{300}
+\goldrow{stream}{WC}{F}{0.000925555555556}
+\goldrow{stream}{WC}{T}{300}
+\goldrow{stream}{aB}{F}{0}
+\goldrow{stream}{aB}{T}{300}
+\goldmore{55}
+\end{tutgolden}
+
+\clearpage
+\tutentry{optim22\_pooling\_limits\_in\_flows}{tutorials/steady/optimisation/optim22\_pooling\_limits\_in\_flows}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (pool) at (0.0,-0.0) {\textbf{pool}\\[-1pt]{\tiny mixer}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (splitP) at (2.9,-0.0) {\textbf{splitP}\\[-1pt]{\tiny splitter}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (splitC) at (0.0,-1.7) {\textbf{splitC}\\[-1pt]{\tiny splitter}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (blendX) at (5.8,-0.0) {\textbf{blendX}\\[-1pt]{\tiny mixer}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (blendY) at (5.8,-1.7) {\textbf{blendY}\\[-1pt]{\tiny mixer}};
+  \draw[->] ($(pool.west)+(-1.05,-0.17)$) -- ($(pool.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {A};
+  \draw[->] ($(pool.west)+(-1.05,0.17)$) -- ($(pool.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {B};
+  \draw[->] (pool) -- (splitP) node[midway, above, font=\tiny] {P};
+  \draw[->] ($(splitC.west)+(-1.05,0.00)$) -- ($(splitC.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {C};
+  \draw[->] (splitP) -- (blendX) node[midway, above, font=\tiny] {pX};
+  \draw[->] (splitC) -- (blendX) node[midway, above, font=\tiny] {cX};
+  \draw[->] (splitP) -- (blendY) node[midway, above, font=\tiny] {pY};
+  \draw[->] (splitC) -- (blendY) node[midway, above, font=\tiny] {cY};
+  \draw[->] ($(blendX.east)+(0,0.00)$) -- ($(blendX.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {X};
+  \draw[->] ($(blendY.east)+(0,0.00)$) -- ($(blendY.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {Y};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Pooling problem with its quality limits written as balances: no carrier stream, and a product may be zero}
+\begin{tutnarrative}
+The problem of optim18\_pooling\_two\_optima (three feeds, one pool, a bypass, two products with a limit on toluene) without its two carrier streams.
+
+
+\textbf{What is new against `optim18`}
+
+A limit on a mole fraction needs a product: an empty stream has no composition, so optim18 keeps a trickle of benzene on each blender. Here the same limit is a balance,
+
+(toluene in X, kg/h) - 0.03 x 92.141 x (flow of X, kmol/h) <= 0
+
+written with terms ( ... ); atMost 0; in system/outerDict. It says the same for every product that exists, and an empty product satisfies it. A blender with nothing coming in gives an empty product. The two shares of each splitter are one unknown (complement).
+
+
+\textbf{By hand}
+
+
+{\footnotesize\noindent\begin{tabular}{@{}llll@{}}
+ & the blend at its limit & profit per kmol & at full demand \\
+\hline
+Y & 2/3 of B, 1/3 of C (1.5 \%) & 14 - 37/3 = 5/3 & 160 x 5/3 = 266.67 \\
+X & 1/3 of A, 2/3 of C (3 \%) & 8 - 23/3 = 1/3 & 120 x 1/3 = 40 \\
+\end{tabular}}
+
+The case takes 106.67 kmol/h of B and 53.33 of C, all for Y: 160.00 kmol/h, the first row.
+
+
+\textbf{Three answers, each with its optimality conditions satisfied}
+
+
+{\footnotesize\noindent\begin{tabular}{@{}lll@{}}
+start: A, B, C (kmol/h), sPX, sCX & the answer & profit \\
+\hline
+10, 90, 90, 0.1, 0.1 & the blend for Y & 266.67 \\
+40, 0, 80, 1, 1 & the blend for X & 40 \\
+50, 50, 50, 0.5, 0.5 & make nothing & 0 \\
+\end{tabular}}
+
+With every share at one half both products get the same blend, which must meet the limit of Y. The cheapest costs 12.33 per kmol and sells for 11 on average, so the best flow is zero, and at zero flow the shares do not matter. Some starts stop without an answer (A 100, B 100, C 0, shares 0.5).
+
+
+\textbf{What to do}
+
+1. Run the three starts of the table. 2. Replace kpi Y.F; atMost 160 kmol/h; by equals 100 kmol/h. Read the line d(objective)/d(Y.F ...), divide it by 3600 and compare it with 5/3. 3. Put kpi X.F; equals 20 kmol/h in place of the limit on X. Predict the sign of its price before you run.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{A}{F}{0}
+\goldrow{stream}{A}{T}{300}
+\goldrow{stream}{B}{F}{0.0296296296296}
+\goldrow{stream}{B}{T}{300}
+\goldrow{stream}{C}{F}{0.0148148148148}
+\goldrow{stream}{C}{T}{300}
+\goldrow{stream}{P}{F}{0.0296296296296}
+\goldrow{stream}{P}{T}{300}
+\goldrow{stream}{X}{F}{3.09044545133e-20}
+\goldrow{stream}{X}{T}{300}
+\goldrow{stream}{Y}{F}{0.0444444444445}
+\goldrow{stream}{Y}{T}{300}
+\goldrow{stream}{cX}{F}{4.07909155011e-20}
+\goldrow{stream}{cX}{T}{300}
+\goldmore{21}
 \end{tutgolden}
 
 \clearpage
@@ -21816,6 +22137,73 @@ The numbers and the hand check are in the README, marked to the golden rows.
 
 \subsection{separation}
 \grouptheory{separation}
+\clearpage
+\tutentry{declaredSep01\_used\_water}{tutorials/steady/separation/declaredSep01\_used\_water}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (regen) at (0.0,-0.0) {\textbf{regen}\\[-1pt]{\tiny declaredSeparator}};
+  \draw[->] ($(regen.west)+(-1.05,0.00)$) -- ($(regen.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {used};
+  \draw[->] ($(regen.east)+(0,-0.17)$) -- ($(regen.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {treated};
+  \draw[->] ($(regen.east)+(0,0.17)$) -- ($(regen.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {removed};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{One used water split in two by declared removal fractions: a treated water and the removed part, balances only}
+\begin{tutnarrative}
+The unit declaredSeparator: one inlet, two outlets, and for each component the fraction that leaves with the second outlet, WRITTEN BY THE CASE. It is the box on a drawing whose content is not designed yet: somebody has decided that a used water must lose 90 \% of its phenol before it is used again, and nobody has yet chosen between a stripper, an adsorber and a biological basin. The balances of the plant can be closed today; the equipment comes later.
+
+
+\textbf{What the case declares}
+
+20 kmol/h of water with 0.002 kmol/h of phenol (100 parts per million, mole basis), and removal \{ phenol 0.90; water 0.01; \}: 1 \% of the water leaves with the phenol. Loads and fractions are the case's own (a teaching exhibit).
+
+
+\textbf{By hand}
+
+
+{\footnotesize\noindent\begin{tabular}{@{}llll@{}}
+ & in & removed & treated \\
+\hline
+phenol, kmol/h & 0.002 & 0.90 x 0.002 = 0.0018 & 0.0002 \\
+water, kmol/h & 20 & 0.01 x 20 = 0.2 & 19.8 \\
+phenol, mole ppm & 100 & 0.0018 / 0.2018 = 8920 & 0.0002 / 19.8002 = 10.1 \\
+\end{tabular}}
+
+The run gives 19.8002 kmol/h of treated water and 0.2018 kmol/h of removed stream. The treated water is ten times cleaner; the removed stream is small, about ninety times dirtier than the used water, and still has to be dealt with.
+
+
+\textbf{What the run says that the hand sum does not}
+
+\begin{itemize}
+\item The fractions are declared, not predicted. The unit prints it. No equipment, no size and no energy use follows from this run.
+\item The heat is zero. Both outlets keep the inlet's temperature and the liquid is ideal, so the enthalpies add up. Where the removed part is a vapour at that temperature the unit publishes its latent heat as Q.
+\item The second-law table marks the unit (SECOND LAW ALARM), and it is right: separating a mixture needs work and this case declares none. The entropy the unit is short of, times the temperature of the surroundings, is the least power a real separation with this split would draw (reports/balances/exergyBalance\_byUnit.csv, column Ex\_destroyed\_kW, sign changed). Real equipment draws far more.
+\end{itemize}
+
+\textbf{What to do}
+
+1. Raise the removal of phenol to 0.99 and to 0.999. The balance gets better each time and the run never objects. Say why that is a warning. 2. Set the water that leaves with the phenol to 0 and look at the removed stream. Which equipment gives pure phenol? 3. Read the least power in the exergy table, divide it by the flow of water and compare it with the pumping work of the same water.
+
+The network that uses this unit is tutorials/steady/optimisation/optim21\_water\_network\_regeneration.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{removed}{F}{5.60555555556e-05}
+\goldrow{stream}{removed}{T}{300}
+\goldrow{stream}{treated}{F}{0.00550005555556}
+\goldrow{stream}{treated}{T}{300}
+\goldrow{stream}{used}{F}{0.00555611111111}
+\goldrow{stream}{used}{T}{300}
+\goldrow{kpi}{regen}{Q}{0}
+\goldrow{kpi}{regen}{Q\_kW}{0}
+\goldrow{kpi}{regen}{removal\_phenol}{0.9}
+\goldrow{kpi}{regen}{removal\_water}{0.01}
+\goldrow{kpi}{regen}{removedMassFlow}{0.00104788895333}
+\goldrow{kpi}{regen}{removedMassFraction}{0.0104646975872}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-1587.24518482}
+\goldrow{boundary}{global}{Q\_boundary\_kW}{0}
+\goldmore{2}
+\end{tutgolden}
+
 \clearpage
 \tutentry{psa01\_h2\_psa}{tutorials/steady/separation/psa01\_h2\_psa}
 \begin{tutscheme}

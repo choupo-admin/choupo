@@ -22611,6 +22611,24 @@ equivalence the page asserts, not one the engine proves.  Source: McCormick
 \cite{McCormick1976} for the inequalities; Haverly \cite{Haverly1978} for the
 problem class.
 
+\paragraph{The limit written in flows, and a third stationary point.}  The case
+\code{optim22\_pooling\_limits\_in\_flows} is the same problem with
+$n_X-\ell_X F_X\le 0$ in place of $x_X\le\ell_X$ ($n_X$ the flow of the limited
+component, Section~\ref{sec:outer-constraint-terms}) and no carrier: the two
+forms agree for $F_X>0$, and only the first is defined at $F_X=0$.  By hand the
+two blends earn $800/3$ and $40$, and the relaxation without a carrier is bounded
+by $800/3$, so the first is the best.  Starts with every share at one half
+converge at zero flow.  There both products receive one blend, which must meet
+the tighter limit; its cheapest cost, $37/3$ per kmol, is above the mean price, 11, and
+the derivative with respect to a share vanishes with the flow.  The KKT
+conditions hold and the profit is zero.
+
+\paragraph{The price of an order.}  With $F_Y=100$~kmol/h as an equality the run
+prints $\mathrm{d}(\text{objective})/\mathrm{d}(\text{rhs})=6000$ per kmol/s,
+$5/3$ per kmol, and the problems solved again at 99 and 101~kmol/h differ by twice that.
+With $F_X=20$~kmol/h it prints $-1$ per kmol: the pool serves $Y$, so $X$ is
+bought at 9 and sold at 8.
+
 \subsection{Water-using operations with a fixed contaminant load: the least fresh water}\label{sec:water-network}
 
 The EduTool \emph{How little fresh water} (C1012; tool id
@@ -22653,7 +22671,32 @@ whole stream (flow plus load) whereas \eqref{eq:water-target} divides by the
 water flow, so the engine's fresh water is below the target by the load's share
 of the stream.  The balance at a mixer fed by streams of unknown flow and
 unknown concentration is bilinear (Section~\ref{sec:pooling-bilinear}), so the
-certificate is local.  Regeneration is not built (request E10 of C1012).
+certificate is local.
+
+\paragraph{Regeneration of water.}  In
+\code{optim21\_water\_network\_regeneration} part of the used water of the first
+operation loses a DECLARED fraction $r$ of its contaminant
+(\code{declaredSeparator}, Section~\ref{sec:declared-separator}) and enters the
+second operation.  The second operation is at its outlet limit
+$C_2^{\mathrm{out}}$, so each mole of water treated at concentration $C$ carries
+$rC$ less contaminant into it and spares
+\begin{equation}
+  \frac{\Delta F}{F_{\mathrm{reg}}}=\frac{r\,C}{C_2^{\mathrm{out}}}\label{eq:water-regeneration}
+\end{equation}
+moles of fresh water ($0.9\times100/150=0.6$ in the case).  With a bill of one per
+mole of fresh water and $c$ per mole treated, regeneration pays while $c$ is
+below that ratio.  The limits are written as balances,
+$m_j-C_j^{\mathrm{lim}}F_j\le 0$ (Section~\ref{sec:outer-constraint-terms}), so a
+branch of zero flow satisfies them.  Validity: the same as above, plus a removal
+fraction that does not depend on the concentration, which no real step keeps.
+Since the certificate is of first order, a second start ends at a point where the
+KKT conditions hold and the bill is higher: all of the outlet of the second
+operation feeds the third.  Discharging a share $e$ of it while the second
+operation takes $d$ less fresh water changes the total by $-e\,d$, a term of second
+order, so that point is stationary and not a minimum.
+The result is a figure of this superstructure (the used water of the first
+operation, regenerated once, returned to the second), not a target over all
+networks.
 
 \subsection{From KKT to a quadratic program}
 
@@ -27820,8 +27863,8 @@ The chapter builds an industry from one flowsheet: the feasibility stage of the 
 (\code{tutorials/plant/ammoniaPEQ02\_feasibility150bar}), run eight times as eight producers that differ in two scalars, the price of the hydrogen
 bought at the fence (a figure of the case's own provenance for each) and the scale of the plant (the feeds, the four shaft powers and the tear seed
 move together).  The construction is declared a teaching construction: no company stands behind a producer.  For producer $k$ the engine gives the
-annual production $Q_k$ (revenue over the product price), the cash cost $c_k$ (\code{productionCostPerKg}, the cost of manufacture without depreciation
-per kilogram) and the full cost $f_k$ (\code{breakEven\_price\_ProductNH3}, the price at a net present value of zero); the page forms the direct variable cost
+annual production $Q_k$ (\code{annualProductMass}), the cash cost $c_k$ (\code{productionCostPerKg}, the cost of manufacture without depreciation
+per kilogram) and the full cost $f_k$ (\code{breakEven\_price\_ProductNH3}, the price at a net present value of zero) and the direct variable cost (\code{directVariableCostPerKg})
 \begin{equation}\label{eq:cc-variable}
 v_k=\frac{C_{\mathrm{RM},k}+C_{\mathrm{UT},k}+C_{\mathrm{WT},k}}{Q_k},\qquad v_k\le c_k\le f_k ,
 \end{equation}
@@ -27862,8 +27905,8 @@ the rates is the volume exposure of the seller.  A take-or-pay clause on the fee
 P_\mathrm{paid}=\max\bigl(C_\mathrm{RM}(u),\,m\,C_\mathrm{RM}(u_0)\bigr),
 \end{equation}
 where $u_0$ is the declared stream factor and $m$ the minimum paid share; the page forms it from the engine's bill, the engine runs no clause (Masten and Crocker 1985,
-\emph{Am.\ Econ.\ Rev.}\ 75(5), 1083, for the mechanism; Joskow 1987, \emph{Am.\ Econ.\ Rev.}\ 77(1), 168).  A formula price $p(h)=p_0+s\,\gamma\,(h-h_0)$ with the hydrogen per kilogram of product $\gamma$ is an
-input of the page, run by the engine; a share $s$ above one is an allocation of the general-expense factor of the costing method, not a commercial term.
+\emph{Am.\ Econ.\ Rev.}\ 75(5), 1083, for the mechanism; Joskow 1987, \emph{Am.\ Econ.\ Rev.}\ 77(1), 168).  A formula price $p(h)=p_0+s\,\gamma\,(h-h_0)$ with the hydrogen per kilogram of product $\gamma$ is
+declared in a copy of the case (Equation~\ref{eq:price-follows}, with $a=p_0-s\,\gamma\,h_0$ and $b=s\,\gamma$) and moved by one sensitivity on $h$; a share $s$ above one is an allocation of the general-expense factor of the costing method, not a commercial term.
 \emph{Geography.}  With the eight producers split between two regions (a declared construction), freight $\tau$ per tonne and one ad valorem duty $\delta$ on the
 customs value, the duty-paid delivered cost of producer $k$ in the other region is
 \begin{equation}\label{eq:cc-delivered}
@@ -49154,11 +49197,12 @@ $\tfrac12\mathrm{p}K_\mathrm{w}$, solved by the engine from electroneutrality, a
 constant of water and on the Davies convention for the activity coefficient of the ions; the neutral value claims no measured anchor
 here.
 
-\subsection{From targets to a network: the sequential strategy on two cases}\label{sec:hen-sequential}
+\subsection{From targets to a network: the sequential strategy on three cases}\label{sec:hen-sequential}
 
 The EduTool \emph{From targets to a network} (C1012, slice S5; tool id
-\code{heat-exchanger-network}) reads two shipped cases,
-\code{hen01\_four\_stream\_mer} and \code{hen02\_cross\_pinch}, built on the
+\code{heat-exchanger-network}) reads three shipped cases,
+\code{hen01\_four\_stream\_mer}, \code{hen02\_cross\_pinch} and
+\code{hen03\_area\_optimisation}, built on the
 four streams of \code{pinch01\_four\_stream\_classic}.  The design method is
 that of Linnhoff and Hindmarsh \cite{Linnhoff1983}; the streams are the
 synthetic constant-$C_p$ fluid of the pinch cases, so every
@@ -49226,11 +49270,41 @@ pinch, so by Eq.~\eqref{eq:hen-cross} both utilities grow by that amount: the
 network uses $Q_{\mathrm{cross}}$ more of each utility than the target.  The excess is read from the pass; the crossing heat is the
 duty of the exchanger, and the two agree to the band of the golden.
 
+\paragraph{The sizes of a fixed structure, chosen by cost.}
+\code{hen03\_area\_optimisation} keeps the units of the first case and gives the
+optimizer (\code{method sqp}, Section~\ref{sec:outer-weighted-sum} for the
+objective) the four areas, the split of the second hot stream and the three
+utility duties:
+\begin{equation}
+  \min_{A_i,\,f,\,Q_{\mathrm u,j}}\;
+  \sum_j c_j\,|Q_{\mathrm u,j}| + c_A\sum_i A_i
+  \quad\text{with}\quad T_{\mathrm{out},k}=T_k^{\mathrm{target}},\; k=1,\dots,4 .
+  \label{eq:hen-cost}
+\end{equation}
+Eight variables and four equalities leave four choices, the energy that the
+network recovers among them.  No minimum approach is declared: each exchanger
+ends with its own.  The prices $c_j$ are those of the utility records over
+8000~h, for the utility the run's own bill gives each unit; the yearly charge
+$c_A=1.2$ thousand EUR/m$^2$ is a declared teaching value, linear in the area.
+The run ends with its certificate at 70.01 thousand EUR a year, 80.58~kW of
+steam, 33.97~m$^2$ and a smallest approach of 12.1~K; the network of the 20~K
+rule costs 73.17 at the same prices.  Two other starts reach the same point.
+The same problem in closed form ($CP$ constant, $A=Q/(U\Delta T_{\mathrm{lm}})$)
+with a direct search gives 70.02.  At 1.6 thousand EUR/m$^2$ one exchanger
+goes to its lower bound: the optimizer says that it is not worth its area, and
+cannot remove it.
+
+For an outlet closed by a utility the multiplier has a hand value.  One degree
+more on a cold stream is $CP$ more kilowatts of steam, so
+$\partial(\text{cost})/\partial T_{\mathrm{C1}}=2.5\times0.432=1.08$ thousand EUR
+a year, the value the run prints.  The second hot stream has no utility, and
+its value ($-0.169$) is a trade of area against steam; solving again at
+$\pm1$~K gives $-0.166$ on average.
+
 \paragraph{What the cases do not do.}  The pass is not asked to design, rank
-or cost a network.  The areas follow from the hand design and the declared
-$U$; no area or cost target is computed, and the optimum of the trade-off
-between area and utility is not searched (\code{PinchPass.H}: area and cost
-targets unauthorised).  The simultaneous formulation of the whole network
+or cost a network (\code{PinchPass.H}: area and cost targets unauthorised).
+The third case chooses sizes, not structure, for a declared linear cost with no
+charge per unit, and its certificate is local.  The simultaneous formulation of the whole network
 (matches, stages, splits) is a mixed-integer nonconvex programme that the
 engine does not solve.
 \section{Shortcut distillation: Fenske--Underwood--Gilliland}\label{ch:fug}
@@ -50321,6 +50395,9 @@ and the engine prints a warning where the film Reynolds number of a vertical arr
 The page's own arithmetic is ratios of two engine rows, this sum, the difference of the
 steam and pool temperatures, and the area recovered from a duty, a coefficient and a temperature difference in the first problem.  The variants of the chapter (the steam level, the column pressure, the return line, the boiling law, and the condenser) are native runs of the two cases with one key changed,
 written by \code{bin/curate/c588\_reboiler\_runs.py}; the script stops if a run expected to be sized is refused and keeps the sentence the engine printed where it did not size an item.
+\emph{A condensate that must be cold.}  The decanter column \code{column47\_decanter\_subcooler} (wet ethyl acetate, decanter at 298.15~K) needs its overhead condensed and then cooled 45~K.  Its condenser is
+declared in two zones (Section~\ref{sec:condenser-zones}); the run gives 718.0~kW to a condenser on cooling water and 131.7~kW to a subcooler on chilled water.  With a coolant priced at $c$~EUR/GJ a duty $\dot Q$ in kW costs $3.6\times10^{-3}\,\dot Q\,c$ in EUR/h:
+$1.034+1.896=2.930$ for the pair, against $12.24$ for one exchanger on chilled water, which the run also prints.  The area of the single exchanger is not comparable, because its film takes the whole duty as condensation.  The liquid is UNIFAC, and no measurement is compared.
 \emph{Validity.}  The cost of the area is the engine's single purchase curve for a shell-and-tube exchanger, which reads the area alone; below its fitted range the engine warns that the cost is extrapolated.
 The thermosiphon is limited by the critical heat flux of a vertical thermosiphon, by a mist bound on the mass flux and by the turbulent threshold of the tube friction factor; a horizontal thermosiphon, a pumped loop and
 the sizing of the lines are not modelled (Section~\ref{sec:thermosiphon-reboiler}).  The knob of the live card, the column pressure, is held to the range in which the column's own tray check reports no weeping, measured natively.
@@ -55861,7 +55938,7 @@ measurement of any dryer.
 
 \section{The simple unit operations}\label{ch:simple-ops}
 
-Not every unit needs a chapter.  Four are one-liners, listed here for
+Not every unit needs a chapter.  A few are one-liners, listed here for
 completeness --- and because their very simplicity is the point: the
 flowsheet's plumbing (mixing, splitting, a furnished duty, a phase
 specification) is not where the modelling effort goes.
@@ -55883,6 +55960,30 @@ specification) is not where the modelling effort goes.
         flow split, \emph{not} a separation: contrast the
         \code{gasSolidSplitter}, which carries solids but likewise does
         not classify).
+  \item[Declared separator]\phantomsection\label{sec:declared-separator}
+        A separation stated by its \emph{result}, for a step whose equipment is
+        not chosen yet (\code{declaredSeparator}).  The case writes, for each
+        component $i$, the fraction $r_i\in[0,1]$ of the inlet that leaves with
+        the second outlet, and the unit does the balances:
+        \begin{gather*}
+          n_i^{\mathrm{removed}}=r_i\,n_i^{\mathrm{in}},\qquad
+          n_i^{\mathrm{treated}}=n_i^{\mathrm{in}}-n_i^{\mathrm{removed}},\\
+          Q=H^{\mathrm{treated}}+H^{\mathrm{removed}}-H^{\mathrm{in}}.
+        \end{gather*}
+        Both outlets keep the inlet's $T$ and $P$ and take their own phase
+        there, so $Q$ is the heat that holds them at $T$: zero for an ideal
+        liquid, the latent heat for a removed part that is a vapour.  What is
+        removed is matter, so it always leaves by a named stream.
+        \emph{Validity:} none is claimed.  The fractions are inputs, no
+        equipment, size or energy use follows from them, and the run says so.
+        Separation needs work and the case declares none, so the second-law
+        table marks the unit; $T_0$ times the entropy it is short of is the
+        least power any separation with that split can draw.  A fraction outside
+        $[0,1]$, a name that is no component and a missing outlet are refused.
+        Source: the balances themselves (first principles).
+        Case \code{declaredSep01\_used\_water}: 20~kmol/h of water with 100
+        parts per million of phenol, 90\,\% of the phenol and 1\,\% of the
+        water removed, leave 19.80~kmol/h at 10.1 parts per million.
   \item[Heater] A single process stream with a furnished duty $Q$
         (W, the only hardware); $T_{\text{out}}$ is a RESULT from a
         Newton-1D on the enthalpy balance $H(T_{\text{out}}) =

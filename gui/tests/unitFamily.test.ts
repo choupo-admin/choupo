@@ -176,6 +176,8 @@ describe("SHAPE IS THE EQUIPMENT, TAG IS THE CALCULATION MODEL", () => {
     ["distillationColumn", "extractor"],
     ["cyclone", "bagFilter"],
     ["cyclone", "gasSolidSplitter"],
+    ["splitter", "declaredSeparator"],   // a tee keeps the composition, this one changes it
+    ["gasSolidSplitter", "declaredSeparator"],
     ["psa", "tsaTwinBed"],
     ["psa", "ionExchanger"],
     ["sprayDryer", "solidDryer"],

@@ -119,6 +119,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - Labour (operators per shift, crew)
 - Profitability: NPV, IRR, payback, sensitivity (cash flow, tornado)
 - Effluent (wastewater, cleaning effluent, waste)
+- A separation whose equipment is not chosen yet (declared removal ...)
 
 ## Phase diagrams (ternary maps, envelopes), mixture models and fits (the `props` bench)
 

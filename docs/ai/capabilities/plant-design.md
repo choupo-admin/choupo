@@ -148,3 +148,11 @@ https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilities.md), which
 * Missing: the effluent load (COD, API content), any treatment unit and its
   cost.
 * Witness: `tutorials/batch/plant/donepezil01_tablets`.
+
+### A separation whose equipment is not chosen yet (declared removal fraction, black-box separator, regeneration of water)
+* Balances only: `unit:declaredSeparator`, one inlet and two named outlets; the
+  case writes the fraction of each component that leaves with the second one,
+  the unit does the mass balance and the duty that keeps the temperature, and
+  the run says that nothing is predicted (Theory `sec:declared-separator`).
+  Witness `tutorials/steady/separation/declaredSep01_used_water`; in a network of
+  water, `tutorials/steady/optimisation/optim21_water_network_regeneration`.

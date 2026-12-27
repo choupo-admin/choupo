@@ -17,7 +17,7 @@ person.  For prose, groupings and worked examples instead of an
 alphabetical dump, read [`unit-ops.md`](unit-ops.md) beside it; to be
 taught rather than to look something up, read the User Guide.
 
-*139 of 139 registered operations carry a schema and are documented below.*
+*140 of 140 registered operations carry a schema and are documented below.*
 
 ## `FUG`  (FUG operation)
 
@@ -395,6 +395,14 @@ Steady-state data reconciliation of a flow network. Mass-flow readings, each wit
 | `exclude` |   | ? | — | Optional. One metered stream, or a list of them, whose readings are not used. Their flows become unmeasured: the balances are projected o… |
 | `syntheticDrift` |   | object | — | Optional, for an invented exercise plant only: adds a declared offset to ONE reading before anything else, announced on every run. A real… |
 | `output` |   | object | — | Optional. The three tables the operation can write in the case directory; a path into data/standards/ is refused. |
+
+## `declaredSeparator`  (declaredSeparator operation)
+
+A separation stated by its result: for each component, the fraction that leaves with the second outlet. The fractions are DECLARED by the case and not predicted: no equipment, size or energy use follows, and the run says so. `outputs ( <treated> <removed> );`: both outlets keep the inlet's temperature and pressure, what is removed always leaves in a named stream, and the heat that holds the outlets there is published as Q (zero for an ideal liquid, the latent heat for a removed vapour).
+
+| Field | Required | Type | Unit | Description |
+|---|:-:|---|---|---|
+| `removal` | ✓ | object | - | Fraction of each component of the inlet that leaves with the removed stream (0 to 1, not a percentage). A component left out stays with t… |
 
 ## `dewT`  (dewT operation)
 

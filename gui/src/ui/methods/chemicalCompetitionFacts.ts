@@ -21,8 +21,9 @@
     chemicalCompetitionTable.json   native runs of tutorials/plant/
         ammoniaPEQ02_feasibility150bar, eight times, under two scalar overrides
         (the price of the hydrogen bought at the fence, the scale of the plant),
-        and of producer C at the prices a live run of the page can be asked at
-        (bin/curate/c779_cost_curve.py).
+        of producer C at the prices a live run of the page can be asked at, of a
+        formula price moved by a sensitivity on the hydrogen, and of the price of
+        electricity in EUR/GJ (bin/curate/c779_cost_curve.py).
 
   NO COST IS COMPUTED HERE.  A cost is an engine row of one run; what this
   module does is the PAGE's arithmetic on those rows, each function marked
@@ -42,6 +43,7 @@ export interface Run {
   productionCostPerKg: number; breakEven_price_ProductNH3: number; breakEven_price_H2Feed: number;
   breakEven_operating_variable: number; breakEven_operating_fixed: number; C_RM: number; C_UT: number;
   FCI: number; NPV: number; revenue: number; IRR: number | null; operatingHours: number;
+  annualProductMass: number; directVariableCostPerKg: number; variableCostPerKg: number; C_WT: number; C_OL: number;
 }
 export interface Producer {
   id: string; hydrogen: number; scale: number; source: string;
@@ -62,6 +64,8 @@ interface Table {
     breakEven_operating_variable: number; breakEven_operating_fixed: number }[];
   indexedRuns: { hydrogen: number; share: number; price: number; NPV: number }[];
   indexedBase: { hydrogen: number; price: number };
+  indexedFormulas: { share: number; base: number; coefficient: number }[];
+  electricity: { baseEurPerGJ: number; kW: number; eurPerHour: number; operatingHours: number; NPV: number; runs: { eurPerMWh: number; eurPerGJ: number; NPV: number }[] };
   specialty: { case: string; path: string; rows: Record<string, number> }[];
   royalty: { rate: number; basis: string; expiry: number; source: string; case: string; rows: Record<string, number> };
 }
@@ -169,6 +173,19 @@ export function sweepRate(ind: readonly Placed[], n = 40): { rate: number; price
 /** PAGE: the part of the cash cost that is not the direct variable cost, per kg (it holds the fixed cost without depreciation and Turton's general-expense factor). */
 export const cashMinusVariable = (p: Producer): number => p.cash - p.variable;
 
+/** The bills of a producer per kilogram, and the three engine rows they add up to.  The bills are engine rows over the engine's `annualProductMass` (a hand
+ *  division); `directVariableCostPerKg`, `variableCostPerKg` and `productionCostPerKg` are the run's own rows (C1000 E1), beside the hand sums.
+ *  The factors 1.23, 0.180 and 2.73 are the costing method's (Theory Guide par:cost-per-kg). */
+export interface CostBuild { bills: { label: string; perKg: number }[]; billsByHand: number; bills_run: number; variableByHand: number; variable_run: number;
+  labor: number; capitalShare: number; cashByHand: number; cash_run: number }
+export function costBuild(p: Producer): CostBuild {
+  const m = p.run.annualProductMass, r = p.run;
+  const bills = [{ label: "raw materials", perKg: r.C_RM / m }, { label: "utilities, less the steam sold", perKg: r.C_UT / m }, { label: "waste treatment", perKg: r.C_WT / m }];
+  const sum = bills.reduce((s, b) => s + b.perKg, 0), labor = 2.73 * r.C_OL / m, capitalShare = 0.18 * r.FCI / m;
+  return { bills, billsByHand: sum, bills_run: r.directVariableCostPerKg, variableByHand: 1.23 * sum, variable_run: r.variableCostPerKg,
+    labor, capitalShare, cashByHand: 1.23 * sum + labor + capitalShare, cash_run: r.productionCostPerKg };
+}
+
 /** PAGE: the capacity of the lump (producer B) over the capacity of the other producers together. */
 export function lumpOverRest(): number {
   return producerById(LUMP_ID).capacity_kt / totalCapacity(industry(false));
@@ -223,6 +240,17 @@ export const H2_PER_KG = CC_TABLE.h2PerKgProduct;
 /** The hydrogen override of a live run (the SECOND `price` of constant/economics is the hydrogen). */
 export const hydrogenOverrideValue = (h: number): number => Math.round(h * 1e4) / 1e4;
 
+/** The price of the electricity of producer C moved in its own unit by the case's sensitivity (engine rows), and the electricity bought. */
+export const ELECTRICITY = CC_TABLE.electricity;
+/** The rows of the electricity table: the runs of the sensitivity and the case at its own price. */
+export const powerRows = (): { eurPerMWh: number; eurPerGJ: number; NPV: number }[] =>
+  [...ELECTRICITY.runs, { eurPerMWh: 3.6 * ELECTRICITY.baseEurPerGJ, eurPerGJ: ELECTRICITY.baseEurPerGJ, NPV: ELECTRICITY.NPV }].sort((a, b) => a.eurPerMWh - b.eurPerMWh);
+/** PAGE: electricity bought per kilogram of ammonia, kWh/kg, and its bill per kilogram, EUR/kg (engine rows over the engine's production). */
+export const electricityPerKg = (): { kWh: number; eur: number } => {
+  const m = producerById(BASE_ID).run.annualProductMass / ELECTRICITY.operatingHours;   // kg/h
+  return { kWh: ELECTRICITY.kW / m, eur: ELECTRICITY.eurPerHour / m };
+};
+
 // ---- step 8: commodity against specialty ----------------------------------------------------------------------------
 export interface CostShare { label: string; path: string; variable: number; fixed: number; share: number; cashPerKg: number; operatingBreakEven: number | null }
 /** PAGE: the share of the yearly cost that is variable, V / (V + F), on the engine's break-even rows of the same costing method. */
@@ -271,10 +299,18 @@ export function takeOrPay(rate: number, minPaid: number): { taken: number; paid:
 /** The pass-through of the formula-price families: the hydrogens and the shares run. */
 export const INDEXED_HYDROGENS: readonly number[] = [...new Set(CC_TABLE.indexedRuns.map((r) => r.hydrogen))];
 export const INDEXED_SHARES: readonly number[] = [...new Set(CC_TABLE.indexedRuns.map((r) => r.share))];
-/** PAGE: the product price a formula would quote at a hydrogen cost: the base price plus a share of the hydrogen cost per kg of product times the rise of the hydrogen
- *  cost over its base (rounded to four decimals, the price a live run is asked at). */
+/** The formula price as the case declares it, `price { base; coefficient; stream H2Feed; }`: the coefficient is the share times the hydrogen bought per kg of
+ *  product, and the base makes the price equal the base price at the base hydrogen cost. */
+export const formulaOf = (share: number): { share: number; base: number; coefficient: number } => {
+  const f = CC_TABLE.indexedFormulas.find((x) => near(x.share, share));
+  if (!f) throw new Error(`share ${share} was not run`);
+  return f;
+};
+/** BY HAND: the product price the formula gives at a hydrogen cost.  In the recorded runs the engine evaluates it, moved by one sensitivity on the hydrogen;
+ *  a live run is asked at this number, both prices written as plain numbers. */
 export function indexedPrice(h: number, share: number): number {
-  return runPrice(CC_TABLE.indexedBase.price + share * H2_PER_KG * (h - CC_TABLE.indexedBase.hydrogen));
+  const f = formulaOf(share);
+  return f.base + f.coefficient * h;
 }
 export const indexedRecorded = (h: number, share: number): Table["indexedRuns"][number] | null =>
   CC_TABLE.indexedRuns.find((r) => near(r.hydrogen, h) && near(r.share, share)) ?? null;
@@ -418,7 +454,7 @@ export function shareToHoldNpv(h: number): number | null {
 }
 /** Override lists of the live runs, exported so a test applies them to the shipped dictionaries. */
 export const economicsOverrides = (price: number | null, hydrogen: number | null): { file: string; key: string; value: number; occurrence: number }[] => [
-  ...(price === null ? [] : [{ file: "constant/economics", key: "price", value: runPrice(price), occurrence: 1 }]),
+  ...(price === null ? [] : [{ file: "constant/economics", key: "price", value: Math.round(price * 1e10) / 1e10, occurrence: 1 }]),
   ...(hydrogen === null ? [] : [{ file: "constant/economics", key: "price", value: hydrogenOverrideValue(hydrogen), occurrence: 2 }]),
 ];
 export const rateOverride = (rate: number): { file: string; key: string; value: number; occurrence: number } =>

@@ -1,0 +1,20 @@
+# platform cpu=Intel(R) Xeon(R) Processor @ 2.10GHz; arch=x86_64; libc=glibc 2.39; cxx=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; simd=sse4_1,avx,avx2,fma,avx512f
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+stream  removed                F                5.60555555556e-05  1e-4
+stream  removed                T                300                1e-4
+stream  treated                F                0.00550005555556   1e-4
+stream  treated                T                300                1e-4
+stream  used                   F                0.00555611111111   1e-4
+stream  used                   T                300                1e-4
+kpi     regen                  Q                0                  1e-4
+kpi     regen                  Q_kW             0                  1e-4
+kpi     regen                  removal_phenol   0.9                1e-4
+kpi     regen                  removal_water    0.01               1e-4
+kpi     regen                  removedMassFlow  0.00104788895333   1e-4
+kpi     regen                  removedMassFraction 0.0104646975872    1e-4
+boundary global               H_feeds_kW       -1587.24518482     1e-4
+boundary global               Q_boundary_kW    0                  1e-4
+boundary global               H_products_kW    -1587.24518482     1e-4
+boundary global               noBoundary       false              exact

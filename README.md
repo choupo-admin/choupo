@@ -181,7 +181,7 @@ The five binaries share `src/{core,thermo,solver,materials,unitOperations,contro
 | Distillation                    | `distillationColumn` (alias `column`; Wang-Henke, simultaneous MESH or full MESH — see `docs/ai/separations-detail.md` for the current method list), `shortcutColumn` (alias `FUG`), `absorber`, `stripper` |
 | Heat transfer + phase change    | `heater`, `heatExchanger` (ε-NTU), `evaporator` |
 | Rotating equipment              | `compressor`, `turbine`, `pump` (W_shaft + η), `electricLoad` (shaft / work sink) |
-| Flow manipulation               | `mixer`, `splitter`, `valve` |
+| Flow manipulation               | `mixer`, `splitter`, `valve`, `declaredSeparator` (removal fractions stated by the case) |
 | Solids handling                 | `cyclone` (5 sub-models), `bagFilter`, `gasSolidSplitter`, `crystalliser` (MSMPR + FVM PBE), `sprayDryer`, `solidDryer` |
 | Membrane                        | `spiralWoundModule` (alias `membraneSW`; NF/RO, solution-diffusion + film model, spacer k_film + ΔP correlations, multi-element trains), plus further membrane units (electrodialysis stack, pressure exchanger); the complete unit list is generated in `generated/releaseInventory.json` |
 | Energy + heat ports             | scalar work wires (`energyInputs` / `energyOutputs`), distillation condenser / reboiler heat ports, forward heat-links between units, utility allocation by temperature level — see [`docs/ai/energy.md`](docs/ai/energy.md) |

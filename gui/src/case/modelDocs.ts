@@ -182,6 +182,7 @@ const THEORY_DEST: Record<string, string> = {
   cyclone: "sec:cyclone",
   bagFilter: "ch:solids-sep",
   gasSolidSplitter: "ch:solids-sep",
+  declaredSeparator: "sec:declared-separator",  // removal fractions the case states, balances and duty only (C1012 E10)
   crystalliser: "ch:crystalliser",
   batchCrystalliser: "ch:crystalliser",
   coolingTower: "ch:coolingTower",   // Merkel enthalpy driving force

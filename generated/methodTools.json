@@ -2867,7 +2867,7 @@
       "blurb": "Least fresh water of operations with a fixed load.",
       "level": "advanced",
       "discipline": "Flowsheeting & numerics",
-      "teaches": "Water-using operations with a fixed contaminant load, each a mixer with a named load stream: the limiting flow of an operation, the concentration intervals and the running load, the least fresh water as the largest ratio at an interval boundary (the pinch), and the network of three operations that the engine's optimizer finds with its mass closure gated, against that target (reuse only, no regeneration); a quiz of three.",
+      "teaches": "Water-using operations with a fixed contaminant load, each a mixer with a named load stream: the limiting flow of an operation, the concentration intervals and the running load, the least fresh water as the largest ratio at an interval boundary (the pinch), and the network of three operations that the engine's optimizer finds with its mass closure gated, against that target; then a declared cleaning step (regeneration of water) by hand and by the optimizer, when it pays, and five starts of which one ends at a point where the optimality conditions hold and the bill is higher; a quiz of six.",
       "origins": [
         "engine",
         "page"
@@ -2881,7 +2881,7 @@
       "blurb": "Local optima of a blend, and the bound that closes the gap.",
       "level": "advanced",
       "discipline": "Flowsheeting & numerics",
-      "teaches": "A pooling problem on two real hydrocarbons whose quality limits are products of two unknowns: why it has several local optima, the two answers the engine certifies as KKT points from two starts side by side (each certificate local), the starts that end in the active-set program's own sentence and the best of the converged runs, the carrier stream that keeps every product defined and its measured effect, the McCormick envelope of one product on a box, the relaxation of the whole instance as an upper bound of the profit, branch and bound on the pool quality until the bound meets the better engine run, and what each author (the engine, the page's arithmetic of the relaxation) does and does not state; a quiz of six and three problems with worked solutions.",
+      "teaches": "A pooling problem on two real hydrocarbons whose quality limits are products of two unknowns: why it has several local optima, the two answers the engine certifies as KKT points from two starts side by side (each certificate local), the starts that end in the active-set program's own sentence and the best of the converged runs, the carrier stream that keeps every product defined and its measured effect, the same limits written in flows with no carrier and the third answer that makes nothing, the McCormick envelope of one product on a box, the relaxation of the whole instance as an upper bound of the profit, branch and bound on the pool quality until the bound meets the better engine run, and what each author (the engine, the page's arithmetic of the relaxation) does and does not state; a quiz of seven and three problems with worked solutions.",
       "origins": [
         "engine",
         "page"
@@ -2895,7 +2895,7 @@
       "blurb": "From pinch targets to a network that meets them.",
       "level": "advanced",
       "discipline": "Heat transfer & energy",
-      "teaches": "The four-stream pinch problem wired as a network of exchangers, heaters and a cooler that the engine solves: the three numbers a network is judged against (minimum heating and cooling, the pinch, the smallest number of units as a page count), design above and below the pinch with the CP rule and a split of the second hot stream, the network as a case whose areas and utility duties a design specification solves, the pinch pass's current utilities equal to its targets, and a second network with one match across the pinch whose excess utility equals the heat that crossed; a quiz of five and two problems with worked solutions.",
+      "teaches": "The four-stream pinch problem wired as a network of exchangers, heaters and a cooler that the engine solves: the three numbers a network is judged against (minimum heating and cooling, the pinch, the smallest number of units as a page count), design above and below the pinch with the CP rule and a split of the second hot stream, the network as a case whose areas and utility duties a design specification solves, the pinch pass's current utilities equal to its targets, and a second network with one match across the pinch whose excess utility equals the heat that crossed; then the areas, the split and the utility duties of the first network chosen at the least yearly cost, for four charges on area, beside a closed form with a direct search, and the price of one degree at each outlet; a quiz of six and three problems with worked solutions.",
       "origins": [
         "engine",
         "page"

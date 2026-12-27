@@ -186,6 +186,12 @@ ENTRIES = [
        note="C1012 S3: native SQP runs of scratch copies of optim18/optim19 (the pooling problem from two starts, "
             "the carrier stream at three sizes, two starts that end in the QP's refusal; a stopped run keeps no "
             "objective); needs the built engine (CHOUPO_BIN or CHOUPO_SOLVE in a worktree)"),
+    _e("poolingFlowRuns", ["gui/src/case/poolingFlowRuns.json"],
+       [PY, "bin/curate/c1012_pooling_flow_runs.py"],
+       [PY, "bin/curate/c1012_pooling_flow_runs.py", "--check"], "build",
+       note="C1012 E2/E2b/E7: native SQP runs of scratch copies of optim22_pooling_limits_in_flows (nine starts; an order that must "
+            "be delivered, its printed price beside two problems solved again) and the hand arithmetic on the declared prices and "
+            "qualities, read by the chapters global-optimisation and optimizers; needs the built engine (CHOUPO_BIN or CHOUPO_SOLVE)"),
     _e("poolingRelaxation", ["gui/src/case/poolingRelaxation.json"],
        [PY, "bin/curate/c1012_pooling_relaxation.py"],
        [PY, "bin/curate/c1012_pooling_relaxation.py", "--check"], "build",
@@ -198,6 +204,11 @@ ENTRIES = [
        note="C1012 S5: rows of the `expected` goldens of hen01_four_stream_mer and hen02_cross_pinch (duties, terminal "
             "temperatures and areas the design specification solved, the pinch pass's own KPIs); no engine is run, the "
             "goldens are what a run printed"),
+    _e("henOptimumTable", ["gui/src/case/henOptimumTable.json"],
+       [PY, "bin/curate/c1012_hen_optimum.py"],
+       [PY, "bin/curate/c1012_hen_optimum.py", "--check"], "build",
+       note="C1012 S5b: native runs of hen03_area_optimisation (four charges on area, two other starts, two outlet temperatures "
+            "moved by a degree) and, beside each charge, the same problem in closed form with a direct search; needs the built engine"),
     _e("usefulModelTable", ["gui/src/case/usefulModelTable.json"],
        [PY, "bin/curate/c1031_useful_model_runs.py"],
        [PY, "bin/curate/c1031_useful_model_runs.py", "--check"], "build",
@@ -231,6 +242,12 @@ ENTRIES = [
        note="C1012 S6: ARITHMETIC OF THE TARGET, not an engine run: concentration intervals and the least fresh water of "
             "the three operations of optim20_water_network_reuse, from the numbers the case declares, plus the golden "
             "flows of its `expected` (settled-contracts: RELAXATION ARITHMETIC); no engine needed"),
+    _e("waterRegeneration", ["gui/src/case/waterRegeneration.json"],
+       [PY, "bin/curate/c1012_regeneration_runs.py"],
+       [PY, "bin/curate/c1012_regeneration_runs.py", "--check"], "build",
+       note="C1012 E10: native SQP runs of scratch copies of optim21_water_network_regeneration (five starts, five treatment "
+            "costs, six declared removal fractions) and the hand arithmetic on the declared loads and limits, read by the "
+            "chapter water-network; needs the built engine (CHOUPO_BIN or CHOUPO_SOLVE)"),
     _e("uf-synthetic-bench-datasets", ["tutorials/steady/membranes/membrane30_uf_bench_fit/constant/experimental/synthetic_*.dat"],
        [PY, "bin/curate/c1009_synthetic_bench.py"],
        [PY, "bin/curate/c1009_synthetic_bench.py", "--check"], "build",

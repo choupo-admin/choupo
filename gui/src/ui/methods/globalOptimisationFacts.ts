@@ -17,7 +17,7 @@
   C1012, slice S4; design docs/design/c1012-optimisation-kkt-global-networks.md,
   decisions R1-R11 of its section 10) reads, and the arithmetic the page does.
 
-  TWO SOURCES, KEPT APART BY ORIGIN.
+  THREE SOURCES, KEPT APART BY ORIGIN.
     * poolingRuns.json (bin/curate/c1012_pooling_runs.py): native SQP runs of
       optim18_pooling_two_optima and optim19_pooling_two_optima_start2, parsed
       from what the engine prints.  Origin: ENGINE.  A run that stopped has no
@@ -27,11 +27,16 @@
       the numbers the case declares.  Origin: PAGE.  The engine solves no
       linear programme and prints no bound; the contract is the block
       "RELAXATION ARITHMETIC" of docs/architecture/settled-contracts.md.
+    * poolingFlowRuns.json (bin/curate/c1012_pooling_flow_runs.py): native SQP
+      runs of optim22_pooling_limits_in_flows, the same problem with its limits
+      written as balances and no carrier (origin: ENGINE), and under `hand` the
+      profit per kmol of each blend from the declared prices (origin: PAGE).
 
   NO PHYSICS HERE.  Every sum, difference, quotient and envelope below is the
   page's arithmetic on those rows, each in one function.
 \*---------------------------------------------------------------------------*/
 
+import flowRuns from "../../case/poolingFlowRuns.json";
 import runs from "../../case/poolingRuns.json";
 import relax from "../../case/poolingRelaxation.json";
 
@@ -139,3 +144,24 @@ export function bestRunIn(n: RelaxNode): PoolRun | null {
 }
 /** `page`: the interval of a node as text, in per cent of toluene. */
 export const intervalText = (n: RelaxNode): string => `${g4(n.qLo * 100)} to ${g4(n.qHi * 100)} %`;
+
+// ---- the same problem with its limits written in flows, no carrier ----------------------------------------------------
+
+export const FLOW_CASE = flowRuns.case;
+export const FLOW_HAND = flowRuns.hand;
+export interface FlowRun {
+  status: string; reason: string; start: Record<"A" | "B" | "C" | "sPX" | "sCX", number>; profit?: number; flows?: Record<string, number>;
+}
+export const FLOW_STARTS = flowRuns.starts as readonly FlowRun[];
+export type FlowAnswer = "Y" | "X" | "nothing" | "stopped";
+/** `page`: what a run makes, read from its product flows. */
+export const answerOf = (r: FlowRun): FlowAnswer =>
+  r.status !== "CONVERGED" || !r.flows ? "stopped" : r.flows.Y! > 1 ? "Y" : r.flows.X! > 1 ? "X" : "nothing";
+export const flowCount = (a: FlowAnswer): number => FLOW_STARTS.filter((r) => answerOf(r) === a).length;
+/** `page`: the bound of the problem without a carrier: the larger of the two halves of the pool quality, relaxed. */
+export const flowBound = (): number => Math.max(RELAX.noCarrier.left, RELAX.noCarrier.right);
+
+export interface OrderRun { product: string; order: number; profit: number; below: number; above: number; resolved: number; priceLine: number; pricePerKmol: number; flows: Record<string, number> }
+/** The problem with an order that must be delivered: one equality, its printed price and the re-solved difference. */
+export const ORDERS = flowRuns.equality as unknown as readonly OrderRun[];
+export const orderOf = (product: "X" | "Y"): OrderRun => ORDERS.find((r) => r.product === product)!;

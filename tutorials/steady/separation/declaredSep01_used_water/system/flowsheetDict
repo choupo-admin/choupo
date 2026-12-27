@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  A used water carries a little phenol.  The unit `declaredSeparator` sends
+  a DECLARED fraction of each component to a second outlet: 90 % of the
+  phenol, and 1 % of the water that goes with it.
+
+      used ---[regen]---> treated
+                   \----> removed
+
+  Nothing here says how the phenol is taken out, or whether it can be: the
+  two fractions are inputs of the case.  What the run answers is the balance
+  that follows from them: the flow and the phenol content of the treated
+  water, and the stream somebody still has to deal with.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name       regen;
+        type       declaredSeparator;
+        in         used;
+        outputs    ( treated  removed );
+        operation
+        {
+            removal
+            {
+                phenol   0.90;      // declared, not predicted
+                water    0.01;      // the water that leaves with it
+            }
+        }
+    }
+);

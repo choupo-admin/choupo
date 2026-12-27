@@ -37,8 +37,8 @@ import { McCormickFigure, ProfitFigure } from "./poolingFigures.js";
 import { TwoBlendsFigure, TwoQualitiesFigure } from "./GlobalOptimisationFigures.js";
 import { GLOBAL_LIMITS, GLOBAL_OPENING, GLOBAL_QUIZ, GLOBAL_STEPS, POOL_BOX } from "./globalOptimisationLesson.js";
 import {
-  CARRIER_SIZES, CASE_ONE, CASE_TWO, DECL, RELAX, bestRunIn, carrierRuns, convergedStarts, envelopeAt,
-  envelopeRows, flowText, g3, g4, g6, incumbent, intervalText, mccormick, nodeBound, nodes, poolQuality, profitByBalance, rootGap, rootNode, sci,
+  CARRIER_SIZES, CASE_ONE, CASE_TWO, DECL, FLOW_CASE, FLOW_HAND, FLOW_STARTS, RELAX, answerOf, bestRunIn, carrierRuns, convergedStarts, envelopeAt,
+  envelopeRows, flowBound, flowText, g3, g4, g6, incumbent, intervalText, mccormick, nodeBound, nodes, poolQuality, profitByBalance, rootGap, rootNode, sci,
   startRun, stoppedRuns, unitPerKmolh, type PoolRun,
 } from "./globalOptimisationFacts.js";
 
@@ -156,14 +156,47 @@ function CarrierCard(): JSX.Element {
   );
 }
 
-// ---- step 5: the envelope --------------------------------------------------------------------------------------------
+// ---- step 5: the limits in flows, no carrier ------------------------------------------------------------------------
+
+const MAKES: Record<ReturnType<typeof answerOf>, string> = { Y: "the blend for Y", X: "the blend for X", nothing: "nothing", stopped: "no answer: the run stopped" };
+
+function FlowsCard(): JSX.Element {
+  const h = FLOW_HAND;
+  return (
+    <Box p="xs" style={CARD} data-card="flows">
+      <Title order={5}>Example 5. Nine starts without a carrier</Title>
+      {engineMark(FLOW_CASE, "one optimization for each row")}
+      <Box style={SCROLL}>
+        <Table withTableBorder withColumnBorders fz="xs" data-table="flows">
+          <Table.Thead><Table.Tr><Table.Th>feeds A, B, C at the start, kmol/h</Table.Th><Table.Th>shares to X (pool, bypass)</Table.Th><Table.Th>what the answer makes</Table.Th><Table.Th>feeds A, B, C found, kmol/h</Table.Th><Table.Th>profit, money per hour</Table.Th></Table.Tr></Table.Thead>
+          <Table.Tbody>{FLOW_STARTS.map((r, i) => (
+            <Table.Tr key={i} data-row={i + 1}>
+              <Table.Td>{r.start.A}, {r.start.B}, {r.start.C}</Table.Td><Table.Td>{r.start.sPX}, {r.start.sCX}</Table.Td><Table.Td>{MAKES[answerOf(r)]}</Table.Td>
+              <Table.Td>{r.flows ? ["A", "B", "C"].map((n) => g4(r.flows![n]!)).join(", ") : "—"}</Table.Td><Table.Td>{r.profit === undefined ? "—" : g4(r.profit)}</Table.Td>
+            </Table.Tr>))}
+          </Table.Tbody>
+        </Table>
+      </Box>
+      <Text size="sm">
+        By hand, the blend for Y is {g4(h.Y.shareB * 100)} % of B with C, and earns {g4(h.Y.margin)} per kmol on {h.demand.Y} kmol/h: {g4(h.Y.profit)}.
+        The blend for X is {g4(h.X.shareA * 100)} % of A with C, and earns {g4(h.X.margin)} on {h.demand.X} kmol/h: {g4(h.X.profit)}.
+      </Text>
+      <Text size="sm">
+        The later sections bound the profit of the problem with the carrier.  The same calculation without it gives {g4(flowBound())} as the most that any
+        blend can earn, and the blend for Y reaches it.
+      </Text>
+    </Box>
+  );
+}
+
+// ---- step 6: the envelope --------------------------------------------------------------------------------------------
 
 function EnvelopeCard(): JSX.Element {
   const rows = envelopeRows();
   const b = POOL_BOX;
   return (
     <Box p="xs" style={CARD} data-card="envelope">
-      <Title order={5}>Example 5. The envelope of one product on the declared box</Title>
+      <Title order={5}>Example 6. The envelope of one product on the declared box</Title>
       {relaxMark()}
       <Text size="sm">The box: pool quality {pc(b.qLo)} to {pc(b.qHi)}, flow of one product from the pool 0 to {g6(b.uHi)} kmol/h (declared demand less the carrier).</Text>
       <McCormickFigure />
@@ -180,7 +213,7 @@ function EnvelopeCard(): JSX.Element {
   );
 }
 
-// ---- step 6: the relaxation of the instance ---------------------------------------------------------------------------
+// ---- step 7: the relaxation of the instance ---------------------------------------------------------------------------
 
 function RelaxationCard(): JSX.Element {
   const gap = rootGap(INC), pt = ROOT.point as Record<string, number>;
@@ -195,7 +228,7 @@ function RelaxationCard(): JSX.Element {
   ];
   return (
     <Box p="xs" style={CARD} data-card="relaxation">
-      <Title order={5}>Example 6. The relaxation of the instance over the whole range</Title>
+      <Title order={5}>Example 7. The relaxation of the instance over the whole range</Title>
       {relaxMark()}{engineMark(CASE_ONE, "the lower bound is the best converged run")}
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="relaxation">
@@ -206,12 +239,12 @@ function RelaxationCard(): JSX.Element {
   );
 }
 
-// ---- step 7: the tree --------------------------------------------------------------------------------------------------
+// ---- step 8: the tree --------------------------------------------------------------------------------------------------
 
 function TreeCard(): JSX.Element {
   return (
     <Box p="xs" style={CARD} data-card="tree">
-      <Title order={5}>Example 7. The tree of the pool quality</Title>
+      <Title order={5}>Example 8. The tree of the pool quality</Title>
       {relaxMark()}{engineMark(`${CASE_ONE}, ${CASE_TWO}`, "the run inside each interval")}
       <ProfitFigure />
       <Box style={SCROLL}>
@@ -233,7 +266,7 @@ function TreeCard(): JSX.Element {
   );
 }
 
-// ---- step 8: who says what ---------------------------------------------------------------------------------------------
+// ---- step 9: who says what ---------------------------------------------------------------------------------------------
 
 function StatementsCard(): JSX.Element {
   const rows: { author: string; says: string }[] = [
@@ -244,7 +277,7 @@ function StatementsCard(): JSX.Element {
   ];
   return (
     <Box p="xs" style={CARD} data-card="statements">
-      <Title order={5}>Example 8. Who states what</Title>
+      <Title order={5}>Example 9. Who states what</Title>
       {engineMark(`${CASE_ONE}, ${CASE_TWO}`, "what Choupo reports")}{relaxMark()}
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="statements">
@@ -305,7 +338,7 @@ export const PREDICTIONS: readonly Prediction[] = [
     why: "From the search tree." },
 ];
 
-export function globalOptimisationBlocks(parts: Record<"instance" | "optima" | "stopped" | "carrier" | "envelope" | "relaxation" | "tree" | "statements" | "problems", React.ReactNode>): LessonBlock[] {
+export function globalOptimisationBlocks(parts: Record<"instance" | "optima" | "stopped" | "carrier" | "flows" | "envelope" | "relaxation" | "tree" | "statements" | "problems", React.ReactNode>): LessonBlock[] {
   const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
   const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
     ({ id, title: GLOBAL_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
@@ -314,10 +347,11 @@ export function globalOptimisationBlocks(parts: Record<"instance" | "optima" | "
     section("optima", 2, bench(parts.optima)),
     section("stopped", 3, bench(parts.stopped)),
     section("carrier", 4, bench(parts.carrier)),
-    section("envelope", 5, { kind: "predict", id: "go-a", children: parts.envelope }),
-    section("relaxation", 6, bench(parts.relaxation)),
-    section("tree", 7, { kind: "predict", id: "go-b", children: parts.tree }),
-    section("statements", 8, bench(parts.statements), bench(parts.problems)),
+    section("flows", 5, bench(parts.flows)),
+    section("envelope", 6, { kind: "predict", id: "go-a", children: parts.envelope }),
+    section("relaxation", 7, bench(parts.relaxation)),
+    section("tree", 8, { kind: "predict", id: "go-b", children: parts.tree }),
+    section("statements", 9, bench(parts.statements), bench(parts.problems)),
   ];
 }
 
@@ -337,7 +371,7 @@ export function GlobalOptimisationTool(): JSX.Element {
     limits: GLOBAL_LIMITS,
     predictions: PREDICTIONS,
     blocks: globalOptimisationBlocks({
-      instance: <InstanceCard />, optima: <><TwoBlendsFigure mark={<>{engineMark(`${CASE_ONE}, ${CASE_TWO}`, "the streams of the two runs")}{pageMark("the share of the pool and of the bypass in each product, from its total and its toluene balance")}</>} /><OptimaCard /></>, stopped: <StoppedCard />, carrier: <CarrierCard />, envelope: <EnvelopeCard />,
+      instance: <InstanceCard />, optima: <><TwoBlendsFigure mark={<>{engineMark(`${CASE_ONE}, ${CASE_TWO}`, "the streams of the two runs")}{pageMark("the share of the pool and of the bypass in each product, from its total and its toluene balance")}</>} /><OptimaCard /></>, stopped: <StoppedCard />, carrier: <CarrierCard />, flows: <FlowsCard />, envelope: <EnvelopeCard />,
       relaxation: <><RelaxationCard /><TwoQualitiesFigure mark={relaxMark()} /></>, tree: <TreeCard />, statements: <StatementsCard />, problems: <Problems />,
     }),
   };

@@ -64,6 +64,7 @@
     "bagFilter":        { "guide": "theory", "anchor": "ch:solids-sep",    "title": "Solids separation (cyclone / bag filter)" },
     "gasSolidSplitter": { "guide": "theory", "anchor": "ch:solids-sep",    "title": "Solids separation" },
     "mixer":            { "guide": "theory", "anchor": "ch:simple-ops",    "title": "Simple ops (mixer / splitter)" },
+    "declaredSeparator":{ "guide": "theory", "anchor": "sec:declared-separator", "title": "A separation stated by its result" },
     "splitter":         { "guide": "theory", "anchor": "ch:simple-ops",    "title": "Simple ops (mixer / splitter)" },
     "propertyPoint":    { "guide": "theory", "anchor": "ch:criticals",     "title": "Property evaluation" },
     "propertyScan1D":   { "guide": "theory", "anchor": "ch:criticals",     "title": "Property evaluation" },

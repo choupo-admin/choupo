@@ -144,6 +144,19 @@
    ],
    "needs": []
   },
+  "declaredSeparator": {
+   "binary": "choupoSolve",
+   "judged": "each process inlet, before any unit runs when the inlet is authored, else at the unit's own solve",
+   "rule": "everyComponent",
+   "models": [
+    "Every component of the one inlet, in any fluid phase, divided between two outlets by the fraction the case declares for it (none declared: all of it stays in the treated stream); the split is declared, never predicted, and both outlets keep the inlet's temperature and pressure."
+   ],
+   "mayPass": [
+    "Nothing: no pass-through is offered, so every component it is handed enters its equations or is refused."
+   ],
+   "refuses": [],
+   "needs": []
+  },
   "distillationColumn": {
    "binary": "choupoSolve",
    "judged": "each process inlet, before any unit runs when the inlet is authored, else at the unit's own solve",

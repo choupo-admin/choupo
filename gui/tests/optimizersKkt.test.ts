@@ -29,8 +29,13 @@
 \*---------------------------------------------------------------------------*/
 
 import { readFileSync } from "node:fs";
+import { MantineProvider } from "@mantine/core";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
+import { FLOW_HAND, orderOf } from "../src/ui/methods/globalOptimisationFacts.js";
+import { KktEqualityCard } from "../src/ui/methods/OptimizersKktCards.js";
 import { OPT_STEPS } from "../src/ui/methods/optimizersLesson.js";
 import { OPT_KKT_LIMITS, OPT_KKT_QUIZ, OPT_KKT_STEPS, KKT_PROBLEM } from "../src/ui/methods/optimizersKktLesson.js";
 import { QP_STEPS } from "../src/ui/methods/activeSetQpLesson.js";
@@ -231,6 +236,15 @@ describe("quiz, problem, homes", () => {
       ["kkt-conditions", "complementary-slackness", "active-constraint", "stationarity-condition"]);
   });
 
+  it("the price of an equality equals the re-solved slope and the hand value, with either sign (C1012 E7)", () => {
+    const y = orderOf("Y"), x = orderOf("X");
+    for (const o of [y, x]) expect(o.pricePerKmol).toBeCloseTo((o.above - o.below) / 2, 3);
+    expect(y.pricePerKmol).toBeCloseTo(FLOW_HAND.Y.margin, 3);
+    expect(x.pricePerKmol).toBeCloseTo(FLOW_HAND.marginXfromC, 3);
+    expect(y.pricePerKmol > 0 && x.pricePerKmol < 0).toBe(true);
+    const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(KktEqualityCard)));
+    expect((html.match(/data-row="[XY]"/g) ?? []).length).toBe(2);
+  });
   it("the limits name the slot and the equality scaling", () => {
     expect(OPT_KKT_LIMITS.map((l) => l.id)).toEqual(["kkt-first-order", "kkt-one-case", "kkt-slot", "kkt-equality"]);
   });

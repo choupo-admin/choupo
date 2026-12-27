@@ -36,7 +36,7 @@ import { OriginMark } from "./origin.js";
 import { PointChart } from "./recordedCharts.js";
 import { RC_LIMITS, RC_OPENING, RC_PROBLEMS, RC_QUIZ, RC_STEPS } from "./reboilerCondenserChoiceLesson.js";
 import {
-  HEATING_WORDS, KNOB_DEFAULTS, RC, caseName, condenserDecisionRows, condenserStopSentence, condenserWarnings, extrapolatedCost, kettleBasisSentence,
+  COOLANT, HEATING_WORDS, KNOB_DEFAULTS, SUBCOOLER, crossingSentence, pairBill, singleBill, subcoolShare, zoneRows, RC, caseName, condenserDecisionRows, condenserStopSentence, condenserWarnings, extrapolatedCost, kettleBasisSentence,
   noWeepPressureRange, problemSolutions, reboilerDecisionRows, type DecisionRow, readLive,
   stopSentence, reboilerDutyNote, scanRows, stepRows, type HeatingWord, type LiveRead, type Row,
 } from "./reboilerCondenserChoiceFacts.js";
@@ -229,9 +229,40 @@ function DecisionTable({ title, rows, ids, leftHead, rightHead }: { title: strin
   );
 }
 
+/** A condenser that must also cool: two exchangers beside one (column47, recorded runs). */
+export function SubcoolerCard(): JSX.Element {
+  const rows = [...zoneRows("Z0"), ...zoneRows("Z1")];
+  return (
+    <Box mt="sm" data-card="subcooler">
+      <Title order={6}>A condensate that must be cold: two exchangers in series</Title>
+      <OriginMark of={["engine", "page"]} run={{ mode: "recorded", case: RC.subcooler, commit: "recorded native runs" }} note="the two columns marked by hand are worked out on this page" />
+      <Text size="sm">
+        A decanter separates the two liquids of a wet solvent at {(SUBCOOLER.Z0.decanterT_K - 273.15).toFixed(0)} °C.  The overhead must condense and then cool by {(rows[1]!.Tin - rows[1]!.Tout).toFixed(1)} K.
+        Cooling water arrives at 25 °C and cannot finish that, so a second exchanger on chilled water does.  Choupo splits the duty of the column between the two by enthalpy: {(100 * subcoolShare()).toFixed(1)} % of it is cooling.
+      </Text>
+      <Box style={SCROLL}>
+        <Table withTableBorder withColumnBorders fz="xs" data-table="subcooler">
+          <Table.Thead><Table.Tr><Table.Th>exchanger</Table.Th><Table.Th>coolant</Table.Th><Table.Th>duty, kW</Table.Th><Table.Th>process side, K</Table.Th><Table.Th>log-mean difference, K</Table.Th><Table.Th>by hand, K</Table.Th>
+            <Table.Th>area, m²</Table.Th><Table.Th>bill, EUR/h</Table.Th><Table.Th>by hand, EUR/h</Table.Th></Table.Tr></Table.Thead>
+          <Table.Tbody>{rows.map((r) => (
+            <Table.Tr key={r.id} data-zone={r.id}><Table.Td>{r.what}</Table.Td><Table.Td>{r.utility}</Table.Td><Table.Td>{sig(r.duty)}</Table.Td><Table.Td>{r.Tin.toFixed(2)} to {r.Tout.toFixed(2)}</Table.Td>
+              <Table.Td>{sig(r.LMTD)}</Table.Td><Table.Td>{sig(r.LMTDbyHand)}</Table.Td><Table.Td>{sig(r.area)}</Table.Td><Table.Td>{sig(r.eur)}</Table.Td><Table.Td>{sig(r.eurByHand)}</Table.Td></Table.Tr>
+          ))}</Table.Tbody>
+        </Table>
+      </Box>
+      <Text size="sm">
+        The pair costs {sig(pairBill())} EUR/h and the single exchanger {sig(singleBill())} EUR/h.  By hand the bill is the duty in kW times 0.0036 GJ per kWh times the price of the coolant: {COOLANT.coolingWater.cost} EUR/GJ for cooling water and {COOLANT.chilledWater.cost} for chilled water.
+        The area of the single exchanger is no saving: its design treats all the duty as condensation, whose film is better than that of a liquid that cools.
+      </Text>
+      <Text size="sm">The liquids of this case come from a group-contribution estimate, and no measurement is compared.</Text>
+      {sentence("subcool-cross", "The subcooler on cooling water, the run does not size it:", crossingSentence())}
+    </Box>
+  );
+}
+
 const outsideTheRoute = (
   <Stack gap={2} mt="xs" data-outside-route="">
-    <Text size="xs">Outside the engine's design route (Theory Guide, {RC_THEORY_LABEL}, and the thermosiphon section it points to): a horizontal thermosiphon, a pumped (forced-circulation) loop, a subcooler of the reflux, and the wavy or turbulent condensing film.</Text>
+    <Text size="xs">Outside the engine's design route (Theory Guide, {RC_THEORY_LABEL}, and the thermosiphon section it points to): a horizontal thermosiphon, a pumped (forced-circulation) loop, and the wavy or turbulent condensing film.</Text>
   </Stack>
 );
 
@@ -280,6 +311,7 @@ export function reboilerBlocks(live?: LiveRuns): LessonBlock[] {
         {sentence("condenser-c4", "Condensation inside horizontal tubes, the engine stops:", condenserStopSentence("C4"))}
         {warnings("base", "The engine's warning on the shipped condenser:")}
         {warnings("C2", "The engine's warnings with the vapor on the shell of vertical tubes:")}
+        <SubcoolerCard />
       </>
     ),
     9: (

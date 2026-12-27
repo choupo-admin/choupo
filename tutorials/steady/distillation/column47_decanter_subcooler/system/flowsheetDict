@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  column47_decanter_subcooler -- wet ethyl acetate dried in one column whose
+  overhead goes to a decanter at 25 C.
+
+  WHAT THE CASE IS FOR.  A decanter needs COLD liquid.  The condenser
+  therefore does two duties: it condenses the overhead (71 C) and it cools the
+  condensate to 25 C.  Cooling water enters at 25 C, so it cannot finish the
+  second duty.  system/postDict declares two exchangers in series, a
+  condenser on cooling water and a subcooler on chilled water.
+
+  THE SPLIT.  Ethyl acetate and water boil together at a lower temperature
+  than either alone (a heteroazeotrope), and the condensate forms two layers.
+  The ester layer returns to the column; the water layer leaves.  One product
+  rate is the only specification.  See README.md.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        column47;
+        type        distillationColumn;
+        model       fullMESH;
+        in          feed;
+        outputs     ( distillate  bottoms );
+
+        operation
+        {
+            nStages        10;
+            feedStage      5;
+            distillateRate 9.5 kmol/h;      // of the 10 kmol/h of water fed
+            P              1.01325 bar;
+            condenser
+            {
+                type    decanter;
+                T       298.15 K;           // the outlet of the subcooler
+                reflux  organic;            // the whole ester layer returns
+            }
+            hydraulics
+            {
+                trayType               sieve;
+                traySpacing            0.50 m;
+                floodFraction          0.80;
+            }
+        }
+
+        compositionTol   1e-7;
+        maxOuterIter     200;
+    }
+);

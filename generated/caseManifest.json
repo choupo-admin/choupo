@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2237,
+  "cases": 2242,
   "witnesses": 16,
   "validationOp": 13,
   "anchored": 55
@@ -29425,6 +29425,24 @@
    ],
    "hasGolden": true
   },
+  "tutorials/steady/distillation/column47_decanter_subcooler": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "decanter",
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "UNIFAC"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/distillation/packing01_schulz_0p10bar": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -32694,6 +32712,23 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/heat/hen03_area_optimisation": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "heatExchanger",
+    "heater",
+    "mixer",
+    "splitter"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/heat/hx01_heater": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -34085,6 +34120,37 @@
    "hasGolden": true
   },
   "tutorials/steady/optimisation/optim20_water_network_reuse": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "mixer",
+    "splitter"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/optimisation/optim21_water_network_regeneration": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "declaredSeparator",
+    "mixer",
+    "splitter"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/optimisation/optim22_pooling_limits_in_flows": {
    "application": "choupoSolve",
    "unitTypes": [
     "mixer",
@@ -35618,6 +35684,20 @@
    "application": "choupoSolve",
    "unitTypes": [
     "turbine"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/separation/declaredSep01_used_water": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "declaredSeparator"
    ],
    "thermo": {
     "formulation": "gammaPhi",
@@ -38302,6 +38382,7 @@
     "tutorials/steady/distillation/column44_klemola_mvr",
     "tutorials/steady/distillation/column45_side_reboiler_intercooler",
     "tutorials/steady/distillation/column46_jakobsson_dehexaniser",
+    "tutorials/steady/distillation/column47_decanter_subcooler",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -38515,6 +38596,7 @@
     "tutorials/steady/heat/heatlink02_condenser_feed_preheat",
     "tutorials/steady/heat/hen01_four_stream_mer",
     "tutorials/steady/heat/hen02_cross_pinch",
+    "tutorials/steady/heat/hen03_area_optimisation",
     "tutorials/steady/heat/hx01_heater",
     "tutorials/steady/heat/hx02_condensing_steam",
     "tutorials/steady/heat/hxBought01_margin_and_stock",
@@ -38603,6 +38685,8 @@
     "tutorials/steady/optimisation/optim18_pooling_two_optima",
     "tutorials/steady/optimisation/optim19_pooling_two_optima_start2",
     "tutorials/steady/optimisation/optim20_water_network_reuse",
+    "tutorials/steady/optimisation/optim21_water_network_regeneration",
+    "tutorials/steady/optimisation/optim22_pooling_limits_in_flows",
     "tutorials/steady/optimisation/pareto01_purity_energy",
     "tutorials/steady/optimisation/sensitivity01_column_reflux",
     "tutorials/steady/optimisation/sensitivity02_feasibility_map",
@@ -38707,6 +38791,7 @@
     "tutorials/steady/rotating/turbine06_mixture_near_dew",
     "tutorials/steady/rotating/turbine07_mixture_near_dew_low_p",
     "tutorials/steady/rotating/turbine08_wet_inlet_stage",
+    "tutorials/steady/separation/declaredSep01_used_water",
     "tutorials/steady/separation/psa01_h2_psa",
     "tutorials/steady/separation/tsa01_co2_twin_bed",
     "tutorials/steady/separation/tsa02_refused_capacity",
@@ -39069,7 +39154,12 @@
     "tutorials/steady/distillation/column26_butanol_water_decanter",
     "tutorials/steady/distillation/column26b_butanol_water_decanter_split",
     "tutorials/steady/distillation/column26c_butanol_water_decanter_thermo",
-    "tutorials/steady/distillation/column28_young_benzene_dehydration"
+    "tutorials/steady/distillation/column28_young_benzene_dehydration",
+    "tutorials/steady/distillation/column47_decanter_subcooler"
+   ],
+   "declaredSeparator": [
+    "tutorials/steady/optimisation/optim21_water_network_regeneration",
+    "tutorials/steady/separation/declaredSep01_used_water"
    ],
    "dewT": [
     "tutorials/steady/flash/bubbleT03_ch4_ethane_near_critical",
@@ -39137,6 +39227,7 @@
     "tutorials/steady/distillation/column44_klemola_mvr",
     "tutorials/steady/distillation/column45_side_reboiler_intercooler",
     "tutorials/steady/distillation/column46_jakobsson_dehexaniser",
+    "tutorials/steady/distillation/column47_decanter_subcooler",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -39368,6 +39459,7 @@
     "tutorials/steady/heat/heatExchanger06_gas_cooler_in_tubes",
     "tutorials/steady/heat/hen01_four_stream_mer",
     "tutorials/steady/heat/hen02_cross_pinch",
+    "tutorials/steady/heat/hen03_area_optimisation",
     "tutorials/steady/heat/hx02_condensing_steam",
     "tutorials/steady/heat/hxWorkflow1_design_from_duty",
     "tutorials/steady/heat/hxWorkflow2_rate_designed",
@@ -39396,6 +39488,7 @@
     "tutorials/steady/heat/heatlink02_condenser_feed_preheat",
     "tutorials/steady/heat/hen01_four_stream_mer",
     "tutorials/steady/heat/hen02_cross_pinch",
+    "tutorials/steady/heat/hen03_area_optimisation",
     "tutorials/steady/heat/hx01_heater",
     "tutorials/steady/heat/pinch01_four_stream_classic",
     "tutorials/steady/heat/pinch02_two_pinches_mer",
@@ -39564,11 +39657,14 @@
     "tutorials/steady/gibbs/claus01_thermal_stage",
     "tutorials/steady/heat/hen01_four_stream_mer",
     "tutorials/steady/heat/hen02_cross_pinch",
+    "tutorials/steady/heat/hen03_area_optimisation",
     "tutorials/steady/membranes/membrane18_nf_feed_and_bleed",
     "tutorials/steady/membranes/membrane27_swro_energy_recovery",
     "tutorials/steady/optimisation/optim18_pooling_two_optima",
     "tutorials/steady/optimisation/optim19_pooling_two_optima_start2",
     "tutorials/steady/optimisation/optim20_water_network_reuse",
+    "tutorials/steady/optimisation/optim21_water_network_regeneration",
+    "tutorials/steady/optimisation/optim22_pooling_limits_in_flows",
     "tutorials/steady/power/libr04_single_effect_chiller",
     "tutorials/steady/reactors/ammonia03_quench_converter",
     "tutorials/steady/reactors/ammoniaReactor01_fixedConversion",
@@ -39852,11 +39948,14 @@
     "tutorials/steady/flowsheets/recycle_autoinit_tear",
     "tutorials/steady/heat/hen01_four_stream_mer",
     "tutorials/steady/heat/hen02_cross_pinch",
+    "tutorials/steady/heat/hen03_area_optimisation",
     "tutorials/steady/membranes/membrane18_nf_feed_and_bleed",
     "tutorials/steady/membranes/membrane27_swro_energy_recovery",
     "tutorials/steady/optimisation/optim18_pooling_two_optima",
     "tutorials/steady/optimisation/optim19_pooling_two_optima_start2",
     "tutorials/steady/optimisation/optim20_water_network_reuse",
+    "tutorials/steady/optimisation/optim21_water_network_regeneration",
+    "tutorials/steady/optimisation/optim22_pooling_limits_in_flows",
     "tutorials/steady/reactors/ammonia03_quench_converter",
     "tutorials/steady/reactors/ammoniaReactor01_fixedConversion",
     "tutorials/steady/reactors/ammoniaReactor02_equilibrium",
@@ -40987,6 +41086,7 @@
     "tutorials/steady/distillation/column19_mtbe_reactive_mesh",
     "tutorials/steady/distillation/column38_klemola_computed_efficiency",
     "tutorials/steady/distillation/column44_klemola_mvr",
+    "tutorials/steady/distillation/column47_decanter_subcooler",
     "tutorials/steady/distillation/shortcut02_klemola_c4_splitter",
     "tutorials/steady/distillation/shortcut02b_klemola_without_butenes",
     "tutorials/steady/flash/flash17_two_liquids_reactive",
@@ -42725,6 +42825,7 @@
     "tutorials/steady/heat/heatlink02_condenser_feed_preheat",
     "tutorials/steady/heat/hen01_four_stream_mer",
     "tutorials/steady/heat/hen02_cross_pinch",
+    "tutorials/steady/heat/hen03_area_optimisation",
     "tutorials/steady/heat/hx01_heater",
     "tutorials/steady/heat/hx02_condensing_steam",
     "tutorials/steady/heat/hxBought01_margin_and_stock",
@@ -42801,6 +42902,8 @@
     "tutorials/steady/optimisation/optim18_pooling_two_optima",
     "tutorials/steady/optimisation/optim19_pooling_two_optima_start2",
     "tutorials/steady/optimisation/optim20_water_network_reuse",
+    "tutorials/steady/optimisation/optim21_water_network_regeneration",
+    "tutorials/steady/optimisation/optim22_pooling_limits_in_flows",
     "tutorials/steady/optimisation/pareto01_purity_energy",
     "tutorials/steady/optimisation/sensitivity01_column_reflux",
     "tutorials/steady/optimisation/sensitivity02_feasibility_map",
@@ -42882,6 +42985,7 @@
     "tutorials/steady/rotating/turbine06_mixture_near_dew",
     "tutorials/steady/rotating/turbine07_mixture_near_dew_low_p",
     "tutorials/steady/rotating/turbine08_wet_inlet_stage",
+    "tutorials/steady/separation/declaredSep01_used_water",
     "tutorials/steady/separation/psa01_h2_psa",
     "tutorials/steady/separation/tsa01_co2_twin_bed",
     "tutorials/steady/separation/tsa02_refused_capacity",

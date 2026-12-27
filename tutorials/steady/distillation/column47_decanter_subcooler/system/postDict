@@ -1,0 +1,100 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  column47_decanter_subcooler -- the condenser in two zones.
+
+  `to saturatedLiquid` ends the first exchanger at the bubble point of the
+  overhead, `to outlet` ends the second at the decanter temperature.  Nobody
+  types a duty: the run splits the condenser duty of the column between them
+  by enthalpy.  The bundles are author-set (one tube size and one length for
+  both, so that the areas compare); U and LMTD of the reboiler are DECLARED
+  first estimates, not a design.  The decanter vessel is not sized (the run
+  says so).
+\*---------------------------------------------------------------------------*/
+
+sizing
+{
+    units
+    (
+        {
+            unitName    column47;
+            type        distillationColumn;
+            material    carbonSteel;
+            designRules
+            {
+                traySpacing          0.50;      // m -- the hydraulics' own
+                pressureDesign       2.0;       // bar (atmospheric column, x2 margin)
+                corrosionAllow       0.003;     // m
+                jointEfficiency      1.0;
+                disengagementHeight  1.2;       // m above the top tray
+                sumpHeight           1.5;       // m below the bottom tray
+                trayMaterial         carbonSteel;
+
+                condenser
+                {
+                    zones
+                    (
+                        {
+                            name            condense;
+                            to              saturatedLiquid;
+                            utility         coolingWater;       // 25 -> 35 C, its record
+                            pressureDesign  2.0;                // bar
+                            design
+                            {
+                                method          Kern;
+                                processSide     shell;
+                                tubeOD          19.05 mm;       // 3/4 in
+                                tubeID          15.75 mm;
+                                tubeLength      2.438 m;        // 8 ft
+                                tubePitch       23.81 mm;       // 1.25 x OD
+                                tubePattern     triangular;
+                                tubePasses      2;
+                                baffleSpacingRatio 1.0;
+                                tubeSide        { model Gnielinski; }
+                                condensation    { model NusseltFilm; orientation horizontalTube; }
+                                fouling         { tubeSide 0.00035 m2.K/W;  shellSide 0.0001 m2.K/W; }
+                            }
+                        }
+                        {
+                            name            subcool;
+                            to              outlet;             // the decanter temperature
+                            utility         chilledWater;       // 7 -> 12 C, its record
+                            pressureDesign  2.0;
+                            design
+                            {
+                                method          Kern;
+                                processSide     shell;
+                                tubeOD          19.05 mm;
+                                tubeID          15.75 mm;
+                                tubeLength      2.438 m;
+                                tubePitch       23.81 mm;
+                                tubePattern     triangular;
+                                tubePasses      2;
+                                baffleSpacingRatio 0.4;         // a liquid film needs velocity
+                                tubeSide        { model Gnielinski; }
+                                shellSide       { model Kern; }
+                                fouling         { tubeSide 0.00035 m2.K/W;  shellSide 0.0001 m2.K/W; }
+                            }
+                        }
+                    );
+                }
+                reboiler { utility steamLP;  U 800 W/m2/K;  LMTD 25 K;  pressureDesign 4.0; }
+            }
+        }
+    );
+}
+
+costing
+{
+    method      Turton;
+    year        2026;
+    cepci       820;        // target-year CEPCI
+    cepci2001   397;        // Turton base-year basis
+    usdToEur    0.92;
+}

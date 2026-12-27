@@ -780,6 +780,9 @@
   "DeclaredPhaseVerdict": [
    "src/unitOperations/flash/StreamEquilibrium.H"
   ],
+  "DeclaredSeparator": [
+   "src/unitOperations/separation/DeclaredSeparator.H"
+  ],
   "DedicatedDensity": [
    "src/thermo/liquidProperty/DedicatedDensity.H"
   ],
@@ -4647,6 +4650,10 @@
    {
     "key": "gasSolidSplitter",
     "type": "GasSolidSplitter"
+   },
+   {
+    "key": "declaredSeparator",
+    "type": "DeclaredSeparator"
    },
    {
     "key": "mill",
