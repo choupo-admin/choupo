@@ -42,7 +42,7 @@ import { MantineProvider } from "@mantine/core";
 import { describe, expect, it } from "vitest";
 
 import * as F from "../src/ui/methods/filmCoefficientFacts.js";
-import { DoubtFigure, FilmsFigure, LayersFigure, LeverFigure, PhaseFigure, PriceFigure, RoomFigure, SharesFigure } from "../src/ui/methods/FilmCoefficientFigures.js";
+import { DoubtFigure, FilmsFigure, LayersFigure, LeverFigure, PhaseFigure, PriceFigure, RoomFigure, SharesFigure, TubeFigure } from "../src/ui/methods/FilmCoefficientFigures.js";
 import { DOUBT, FILM_LIMITS, FILM_OPENING, FILM_QUIZ, FILM_STEPS, GAS_DOUBT } from "../src/ui/methods/filmCoefficientLesson.js";
 import { FilmCoefficientTool } from "../src/ui/methods/FilmCoefficientTool.js";
 
@@ -141,15 +141,34 @@ describe("what is typed, and what is said about it", () => {
 });
 
 describe("the page and its figures", () => {
-  it("nine sections, nine examples, four problems", () => {
+  it("nine sections, nine examples, five problems", () => {
     expect(FILM_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]); expect([...page.matchAll(/Example (\d+)\. [A-Z]/g)].map((m) => Number(m[1]))).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
-    expect((page.match(/data-problem=/g) ?? []).length).toBe(4); expect(page).not.toMatch(/NaN|undefined|Infinity/);
+    expect((page.match(/data-problem=/g) ?? []).length).toBe(5); expect(page).not.toMatch(/NaN|undefined|Infinity/);
   });
   it("every figure draws at every recorded pair of flows", () => {
-    for (const gas of F.GAS_FLOWS) for (const water of F.WATER_FLOWS) for (const fig of [SharesFigure, LeverFigure]) expect(html(createElement(fig, { gas, water }))).not.toMatch(/NaN|undefined|Infinity/);
+    for (const gas of F.GAS_FLOWS) for (const water of F.WATER_FLOWS) for (const fig of [SharesFigure, LeverFigure, TubeFigure]) expect(html(createElement(fig, { gas, water }))).not.toMatch(/NaN|undefined|Infinity/);
     for (const gas of F.GAS_FLOWS) expect(html(createElement(PriceFigure, { gas }))).not.toMatch(/NaN|undefined|Infinity/);
     for (const fig of [LayersFigure, FilmsFigure, PhaseFigure, DoubtFigure, RoomFigure]) expect(html(createElement(fig))).not.toMatch(/NaN|undefined|Infinity/);
   });
+  it("the tube: each fall is the heat times its resistance, the three make the mean difference Q/(U A), and more water moves only the last step", () => {
+    close(F.AREA_OUT, Math.PI * 0.019 * 160 * 1.5, 1e-9);
+    for (const g of F.GAS_FLOWS) for (const q of F.WATER_FLOWS) {
+      const r = F.cooler(g, q), d = F.falls(r), R = F.whole(r); close(R[0], 1 / (r.hi * F.AREA_IN), 1e-6); close(R[1], Math.log(19 / 16) / (2 * Math.PI * 50 * F.TUBE_LENGTH), 1e-6); close(R[2], 1 / (r.ho * F.AREA_OUT), 1e-6);
+      close(d[0] + d[1] + d[2], (1000 * r.Q) / (r.U * F.AREA_OUT), 1e-5); expect(d[0] + d[1] + d[2]).toBeLessThan(60); expect(1000 * (R[0] + R[1] + R[2])).toBeLessThan(1.6);
+      const drawn = [...html(createElement(TubeFigure, { gas: g, water: q })).matchAll(/data-fall="([\d.]+)"/g)].map((m) => Number(m[1])); expect(drawn).toEqual(d);
+    }
+    const a = F.falls(n), b = F.falls(F.cooler("100", "6000")), c = F.whole(F.cooler("200")); expect(b[2]).toBeLessThan(a[2] / 1.9); close(b[0], a[0], 0.02); expect(c[0]).toBeLessThan(0.6 * F.whole(n)[0]); expect(F.cooler("200").Q).toBeGreaterThan(1.8 * n.Q);
+  });
+  it("the two exchangers stand on one scale, and the enlarged bar says by how much", () => {
+    const svg = html(createElement(SharesFigure, { gas: "100", water: "1500" })), bars = [...svg.matchAll(/width="([\d.]+)"[^>]*data-share="([\d.]+)" data-times="(\d+)"/g)].map((m) => ({ w: Number(m[1]), s: Number(m[2]), t: Number(m[3]) })); expect(bars).toHaveLength(9);
+    const len = (i: number): number => bars.slice(i, i + 3).reduce((a, q) => a + q.w, 0); close(len(0) / len(3), w.U / n.U, 1e-4); close(len(6) / len(3), bars[6]!.t, 1e-9); expect(svg).toContain(`${bars[6]!.t} times longer`); for (const g of F.GAS_FLOWS) for (const q of F.WATER_FLOWS) expect(1 / F.cooler(g, q).U).toBeLessThan(0.022);
+  });
+  it("problem 5: ten kilowatts more, by a second route; the water cannot use them", () => {
+    const t = F.TEN_KW, r2 = F.cooler("200"), P = n.dP * n.volume; close(t.before, P, 1e-9); close(((t.before + 10) / t.before), t.flow ** (Math.log((r2.dP * r2.volume) / P) / Math.LN2), 1e-9);
+    expect(t.flow).toBeGreaterThan(1); expect(t.flow).toBeLessThan(2); close(1 / t.U, n.Ri / t.film + n.Rw + n.Ro, 1e-9); expect(t.noWater / n.U).toBeLessThan(1.06); expect(t.U / n.U).toBeGreaterThan(1.1);
+    close(F.GAS_PER_KELVIN, (n.Q / (420 - n.Tout)), 0.01);   // the nitrogen of the case enters at 420 K
+  });
+  it("the page explains its original case and says no more that a value is shipped", () => { expect(page).not.toMatch(/shipped/); expect(page).toContain("The original case of the gas cooler has nitrogen at 100 and water at 1500 kmol/h"); });
   it("the layers are drawn to scale, and the bore is about seven plots wide", () => {
     const svg = html(createElement(LayersFigure)), layer = [...svg.matchAll(/data-layer-in="([\d.]+)"/g)].map((m) => Number(m[1])); close(layer[0]!, 1000 * F.layerIn(w), 1e-9); close(layer[1]!, 1000 * F.layerIn(n), 1e-9); expect(Math.round(16 / (1.5 + 2 * 0.42))).toBe(7); expect(svg).toContain("about seven times as wide");
   });

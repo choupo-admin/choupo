@@ -52,28 +52,38 @@ export const FILM_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "Two exchangers, one kind of tube",
     defines: [{ id: "film-coefficient", name: "Film coefficient (heat)", terms: ["film coefficient of heat transfer", "heat-transfer film coefficient"] }],
-    body: "On a winter day a glass of tea can be held in the hand for a while.  A spoon dipped in the same tea burns the fingers.  Heat goes from the hot to the cold in both cases, but it does not cross every material equally well.  In an exchanger it has to cross three things in a row: the fluid next to one side of the tube wall, the wall itself, and the fluid next to the other side.\n\n"
-      + "The film coefficient of heat transfer says how well a fluid passes heat to a wall: the watts that cross one square meter for each kelvin between the wall and the bulk of the fluid.  Its reciprocal is a resistance.  The three resistances add up, and the reciprocal of the sum is the {@overall-heat-transfer-coefficient|overall heat-transfer coefficient}.\n\n"
-      + "The figure shows the sum as a bar for each exchanger, cut into its three shares.  Read the first bar.  Water with water spreads the blame: both films count, and even the wall takes its part.  Now read the second bar.  Almost all of it is one color.  The heat of the nitrogen gets stuck in the gas next to the wall, and the other two hardly appear.\n\n"
-      + "Move the control.  More water changes the small pieces and leaves the bar almost as it was.  That is why flooding the shell with water gained so little in the opening question.  The bar shows shares and not sizes: the second exchanger has a sum many times larger than the first.",
-    formula: String.raw`q = h\,(T_\mathrm{bulk} - T_w) \qquad \frac{1}{U} = R_i + R_w + R_o \qquad R_i = \frac{D_o}{D_i\,h_i} \qquad R_o = \frac{1}{h_o}`,
-    where: [
-      { sym: "q", means: "Heat {@flux|flux} through the wall.", unit: "W/m2" },
-      { sym: "h, h_i, h_o", means: "Film coefficient; inside the tube, and outside it.", unit: "W/(m2 K)" },
-      { sym: "T_\\mathrm{bulk}", means: "Temperature of the fluid far from the wall.", unit: "K" },
-      { sym: "T_w", means: "Temperature of the wall.", unit: "K" },
-      { sym: "U", means: "Overall coefficient, for one square meter of the outer surface.", unit: "W/(m2 K)" },
-      { sym: "R_i, R_w, R_o", means: "Resistance of the inside film, of the wall and of the outside film, all for one square meter of the outer surface.", unit: "m2 K/W" },
-      { sym: "D_i, D_o", means: "Inner and outer diameter of the tube.", unit: "m" },
+    body: "Heat that goes from one fluid to the other crosses three things in a row: the fluid next to one side of the tube wall, the wall itself, and the fluid next to the other side.\n\n"
+      + "The film coefficient of heat transfer says how well a fluid passes heat to a wall: the {@flux|heat flux}, in watts through one square meter, for each kelvin between the wall and the bulk of the fluid.  A film with a surface \\(A\\) passes \\(h A\\) watts for each kelvin.  Turned over, \\(1/(h A)\\) is a resistance: the kelvins needed to drive one watt.\n\n"
+      + "May the three resistances be added, although the inner surface of the tube is smaller than the outer one?  Yes, as long as each has its own surface in it.  The same heat crosses all three, one after the other, so the falls of temperature add up, and the resistances with them.\n\n"
+      + "A coefficient for one square meter is another matter.  It needs one surface to which everything is referred.  Here, as in the simulator, that is the outer surface.  The sum times this surface is the reciprocal of the {@overall-heat-transfer-coefficient|overall heat-transfer coefficient}, and the inside film gets the factor \\(D_o/D_i\\).\n\n"
+      + "The first figure shows the tube of the gas cooler and where the temperature falls.  Each fall is the heat times a resistance.  So the line is straight, and its slope is the heat.  Almost the whole fall is in the gas.  With more water the small last step shrinks, and little else happens.  With more gas the long step gets shorter in resistance and the line steeper: more heat crosses.\n\n"
+      + "The second figure puts both exchangers on one scale.  The sum of the gas cooler is many times that of the water exchanger.  Enlarged, the short bar shows that water with water spreads the resistance: both films count, and even the wall takes its part.",
+    derivation: [
+      { step: "The same heat crosses the inside film, the wall and the outside film:", eq: String.raw`\dot{Q} = h_i A_i\,(T_i - T_{w,i}) = \frac{2\pi k_w L}{\ln(r_o/r_i)}\,(T_{w,i} - T_{w,o}) = h_o A_o\,(T_{w,o} - T_o)` },
+      { step: "Solve each part for its fall of temperature.  In the sum the two wall temperatures cancel:", eq: String.raw`T_i - T_o = \dot{Q}\,(R_i + R_w + R_o)` },
+      { step: "Compare with \\(\\dot{Q} = U A_o\\,(T_i - T_o)\\), and put in \\(A_i = 2\\pi r_i L\\) and \\(A_o = 2\\pi r_o L\\).  The length goes:", eq: String.raw`\frac{1}{U} = A_o\,(R_i + R_w + R_o) = \frac{D_o}{D_i\,h_i} + \frac{D_o \ln(D_o/D_i)}{2\,k_w} + \frac{1}{h_o}` },
     ],
-    note: "In the engine: the exchanger unit with its geometry declared computes each film coefficient from the flow, the diameter and the properties of the fluid, publishes the three resistances, and names the largest one as controlling.",
-    leadsTo: { tool: "heat-between-two-streams", toolLabel: "Heat transfer between two streams", stepTitle: "Overall coefficient: resistances in series",
-      body: "That section derives the sum, with the wall of a tube and with fouling." },
+    formula: String.raw`\begin{gathered}R_i = \frac{1}{h_i A_i} \qquad R_w = \frac{\ln(r_o/r_i)}{2\pi k_w L} \qquad R_o = \frac{1}{h_o A_o} \\[4pt] \frac{1}{U A_o} = R_i + R_w + R_o\end{gathered}`,
+    where: [
+      { sym: "R_i, R_w, R_o", means: "Resistance of the inside film, of the wall and of the outside film.", unit: "K/W" },
+      { sym: "h_i, h_o", means: "Film coefficient inside the tube, and outside it.", unit: "W/(m2 K)" },
+      { sym: "A_i, A_o", means: "Inner and outer surface of the tubes.", unit: "m2" },
+      { sym: "r_i, r_o", means: "Inner and outer radius of the tube.", unit: "m" },
+      { sym: "D_i, D_o", means: "Inner and outer diameter of the tube.", unit: "m" },
+      { sym: "k_w", means: "Conductivity of the wall.", unit: "W/(m K)" },
+      { sym: "L", means: "Length of all the tubes together.", unit: "m" },
+      { sym: "\\pi", means: "Circumference of a circle over its diameter, 3.1416." },
+      { sym: "U", means: "Overall coefficient, for one square meter of the outer surface.", unit: "W/(m2 K)" },
+      { sym: "\\dot{Q}", means: "Heat that crosses the tubes.", unit: "W" },
+      { sym: "T_i, T_o", means: "Temperature of the bulk of the fluid inside, and of the one outside.", unit: "K" },
+      { sym: "T_{w,i}, T_{w,o}", means: "Temperature of the wall on its inner and on its outer side.", unit: "K" },
+    ],
+    note: "In the engine: the exchanger unit with its geometry declared computes each film coefficient from the flow, the diameter and the properties of the fluid, publishes the three resistances for one square meter of the outer surface, and names the largest one as controlling.",
   },
   {
     n: 2,
     title: "A film coefficient is a conductivity over a thickness",
-    body: "Snow is no heater, and yet it keeps the plants under it from freezing.  It holds air still.  A blanket and a double window do the same.  Heat can cross a layer that does not move only by conduction, and the thicker the layer, the slower the heat.\n\n"
+    body: "Snow is no heater, and yet it keeps the plants under it from freezing.  It holds air still.  Heat can cross a layer that does not move only by conduction, and the thicker the layer, the slower the heat.\n\n"
       + "Next to a wall every fluid holds something like such a layer.  The fluid at the wall itself stands still.  Close to it the eddies of the flow are weak.  Farther out they mix the fluid so well that almost no temperature difference is left.  So nearly the whole difference falls close to the wall.\n\n"
       + "Replace the true, blurred picture by a simple one: a layer at rest with a sharp edge, just thick enough to let the same heat through.  This is the equivalent still layer.  Its thickness is the {@film-thickness|film thickness} for heat.  {@fouriers-law|Fourier's law} then gives the coefficient at once: conductivity over thickness.  The {@nusselt-number|Nusselt number} gets a plain meaning too.  It counts how many of these layers fit across the tube.\n\n"
       + "The figure draws both exchangers to scale, near one tube wall.  Follow the line of temperature.  It drops steeply where a layer resists and runs almost flat where the heat passes easily.  In the gas cooler nearly all of the drop is inside the gas layer.  The figure is not a photograph.  Nobody finds a sharp edge in the fluid.",
@@ -115,10 +125,10 @@ export const FILM_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "Thinning the film costs pressure",
-    body: "Blowing on hot soup cools it faster than leaving it alone.  Faster flow brings stronger eddies closer to the surface, and the still layer gets thinner.  Where the flow is turbulent this is the main way to raise a film coefficient.\n\n"
+    body: "Faster flow brings stronger eddies closer to the surface, and the still layer gets thinner.  Where the flow is turbulent this is the main way to raise a film coefficient.\n\n"
       + "It needs the eddies.  In a long tube with laminar flow nothing stirs the fluid across, and the still layer is the tube itself.  With a wall at one temperature the Nusselt number settles at 3.66, whatever the speed.  Faster flow then leaves the coefficient where it was and only costs pressure.\n\n"
       + "It is not free.  The eddies that carry heat to the wall also carry fast fluid to the wall, and the wall slows it down.  That is friction, and a pump or a fan has to pay for it.  The two effects are one mechanism seen twice.\n\n"
-      + "They do not grow alike.  The figure follows both exchangers as the flow in the tubes changes, each quantity divided by its value in the shipped case.  The scales are logarithmic, so a steeper line is a higher power.  The film coefficient has a slope a little below 1.  The pressure drop has a slope near 2.  The power is pressure drop times flow, and its slope is close to 3.  Twice the flow buys less than twice the coefficient and costs about seven times the power.\n\n"
+      + "They do not grow alike.  The figure follows both exchangers as the flow in the tubes changes, each quantity divided by its value in the original case.  The scales are logarithmic, so a steeper line is a higher power.  The film coefficient has a slope a little below 1.  The pressure drop has a slope near 2.  The power is pressure drop times flow, and its slope is close to 3.  Twice the flow buys less than twice the coefficient and costs about seven times the power.\n\n"
       + "A part of the pressure is not even spent on the wall.  At the end of each pass the flow turns around, and the turn costs pressure without helping the heat much.  In the short gas cooler this is the larger part.",
     formula: String.raw`P_f = \Delta P\; Q_v \qquad \frac{\mathrm{Nu}}{\mathrm{Re}\,\mathrm{Pr}^{1/3}} \approx \frac{f}{8}`,
     where: [
@@ -137,23 +147,25 @@ export const FILM_STEPS: readonly LessonStep[] = [
   {
     n: 5,
     title: "Work on the film that controls",
-    body: "A traffic jam at a bridge does not get shorter when the road behind it is widened.  The same holds for heat.  To make an exchanger pass more, work on the largest resistance.  Work on the others brings almost nothing.\n\n"
+    body: "To make an exchanger pass more, work on the largest resistance.  Work on the others brings almost nothing.\n\n"
       + "The figure shows what each of four changes does to the overall coefficient.  In each curve only one flow changes.  Two curves belong to the water exchanger, and both climb: its two films share the resistance, so each of them helps a little.  The other two belong to the gas cooler.  One climbs almost as steeply as the gas film itself.  The other is flat.  Four times the water flow lifts it by the width of a line.\n\n"
       + "The wall follows the same rule.  Stainless steel conducts about three times worse than carbon steel.  Between two good films this is felt.  Next to a gas film nobody notices.  So the material of the tubes of a gas cooler can be chosen for corrosion and price alone.\n\n"
       + "There is another way to help a poor film: give it more area.  Fins on the gas side do that.  A car radiator has its fins on the air side for this reason, and none in the water.",
     formula: String.raw`\frac{\Delta U}{U} \approx \frac{R_j}{R_i + R_w + R_o}\,\frac{\Delta h_j}{h_j}`,
     where: [
       { sym: "\\Delta U / U", means: "Small relative change of the overall coefficient." },
-      { sym: "R_j", means: "Resistance of the film that is changed.", unit: "m2 K/W" },
-      { sym: "R_i, R_w, R_o", means: "The three resistances.", unit: "m2 K/W" },
+      { sym: "R_j", means: "Resistance of the film that is changed.", unit: "K/W" },
+      { sym: "R_i, R_w, R_o", means: "The three resistances of section 1.", unit: "K/W" },
       { sym: "\\Delta h_j / h_j", means: "Small relative change of its film coefficient." },
     ],
     note: "The rule holds for small changes: a film with 5 % of the resistance passes on 5 % of its own improvement.",
+    leadsTo: { tool: "heat-between-two-streams", toolLabel: "Heat transfer between two streams", stepTitle: "Overall coefficient: resistances in series",
+      body: "That section adds a further resistance to the sum: the deposit that grows on a wall in service." },
   },
   {
     n: 6,
     title: "Films made by a phase change",
-    body: "A cold bottle on a summer day gets wet.  Water vapor from the air condenses on it and covers it with a liquid film.  In a condenser the same happens on every tube.  The heat of condensation is set free at the surface of the film and has to cross the liquid to reach the wall.  Here the still layer is almost real: a skin of water, no thicker than a hair, that runs down slowly.\n\n"
+    body: "In a condenser the vapor turns to liquid on every tube and covers it with a film.  The heat of condensation is set free at the surface of the film and has to cross the liquid to reach the wall.  Here the still layer is almost real: a skin of water, no thicker than a hair, that runs down slowly.\n\n"
       + "No pump makes this film.  The heat makes it.  A colder wall condenses more steam, more liquid has to run off, and the film gets thicker.  So the film coefficient falls when the temperature difference grows.  The heat still grows, only less than in proportion.\n\n"
       + "In boiling it goes the other way.  Bubbles form at the hot wall, grow, and tear off.  Each one stirs the liquid.  The extra temperature of the wall above the boiling point is called the wall {@superheat|superheat}.  More of it wakes up more places where bubbles start, and the coefficient rises steeply.\n\n"
       + "The figure shows both, on logarithmic scales.  The line of the condensing steam falls gently.  The line of the boiling water climbs.  It cannot climb forever.  At the {@critical-heat-flux|critical heat flux} there is so much vapor that it covers the wall, and a gas film takes the place of the stirred liquid.  Section 3 has shown what that means.  The dashed part leads to this point.",
@@ -251,7 +263,7 @@ export const FILM_LIMITS: readonly LessonLimit[] = [
   { id: "inlet-properties", title: "Properties at the inlet",
     body: "Each film coefficient is computed once, with the properties of the fluid at its inlet temperature.  The nitrogen cools by about a hundred kelvin on its way, and its properties change with it." },
   { id: "gas-pressure", title: "The pressure drop of the gas",
-    body: `The pressure drop uses the density at the inlet along the whole tube.  At twice the shipped gas flow it reaches ${f(twice.dP, 0)} kPa of the 101 kPa that the gas has at the inlet.  There the density would change along the tube, and the number shows a tendency and is not a design value.` },
+    body: `The pressure drop uses the density at the inlet along the whole tube.  At twice the gas flow of the original case it reaches ${f(twice.dP, 0)} kPa of the 101 kPa that the gas has at the inlet.  There the density would change along the tube, and the number shows a tendency and is not a design value.` },
   { id: "phase-change", title: "Condensing and boiling in their simplest form",
     body: "The condensing steam is pure, at rest, on single horizontal tubes, and its film is laminar.  Air in the steam would lower the coefficient strongly.  The boiling law needs a constant for the pair of liquid and surface, here water on polished copper, and is good to a factor and not to a percent." },
   { id: "clean", title: "Clean surfaces", body: "Every run has clean tubes.  Deposits add a resistance of their own, and next to two good films it can be the largest." },
@@ -271,7 +283,7 @@ export function filmQuiz(): QuizQuestion[] {
       q: `Gas inside the tubes, water outside, and an overall coefficient of ${f(n.U, 0)} W/(m² K). The water flow is doubled. What is the new overall coefficient?`,
       options: [`about ${f(2 * n.U, 0)}`, `about ${f(n.U * 1.41, 0)}`, `about ${f(more.U, 0)}`, `lower than ${f(n.U, 0)}`], correct: 2,
       feedback: `The water film holds ${f(100 * shares(n)[2], 0)} % of the resistance.  Even a perfect water film could not gain more than about that.`,
-      hint: "Look for the water in the second bar of the first figure.", hintStep: 1 },
+      hint: "Look for the water in the bar of the gas cooler.", hintStep: 1 },
     { id: "film-gas", steps: [4], origins: ["engine"],
       q: "Now the gas flow is doubled. By what factor does the gas film coefficient grow?",
       options: [`about ${f(twice.hi / n.hi, 1)}`, "2", "1.4", "4"], correct: 0,
