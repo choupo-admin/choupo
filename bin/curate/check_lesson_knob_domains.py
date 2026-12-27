@@ -141,6 +141,12 @@ def knobs(root):
 #  A bound: None (unbounded), a number, ("read", path, regex, scale) or ("expr", "python expression").
 #  In an expression `k("id")` is the file's knob `id` with .min .max .dflt.
 DOMAINS = [
+    (M + "heatOfReactionFacts.ts", "formationShift", None, None,
+     "a deliberate error added to one enthalpy of formation, in kJ/mol: an error has no physical bound; the knob runs -5 to 5, eleven recorded runs, "
+     "around the 4.7 kJ/mol that the record of methyl acetate allows (C288)", False),
+    (M + "heatOfReactionFacts.ts", "declaredHeat", None, None,
+     "the heat of reaction a case declares: any value may be declared, the engine compares it with the formation route and does not apply it; the knob runs "
+     "-8 to -4 kJ/mol, five recorded runs of the tank (C288)", False),
     (M + "biorefineryReactionsFacts.ts", "boughtHydrogen", 0.0, 7.0,
      "moles of hydrogen bought per mole of glucose on the way to hexane: at 0 the sugar makes its own hydrogen and at 7 all six carbon atoms are in the "
      "hexane, so more hydrogen would be left over; both ends are recorded reactions and between them they are mixed (C215)", False),

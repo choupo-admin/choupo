@@ -170,9 +170,10 @@ FALSE_POSITIVES = [
      "a duty: crystallisation / sensible heat, kmol -> mol"),
     ("conversion", re.compile(r"\b(c_b|conc)\[\w+\]\s*\*\s*1\.0e3\s*/\s*rho|=\s*(c_b|conc)\[\w+\]"),
      "kmol/m3 -> mol/kg water; rho is the door's"),
-    ("conversion", re.compile(r"\bW_kg_h\s*/\s*rd\.rho\s*\*\s*1000\.0\s*/\s*60\.0"),
-     "m3 -> L and h -> min; rd.rho is the one door's phaseDensity"),
-    ("conversion", re.compile(r"\bQw\s*=\s*std::abs\(Q_kW\)"),
+    ("conversion", re.compile(r"\bW_kg_h\s*/\s*(rd\.)?rho\s*\*\s*1000\.0\s*/\s*60\.0"),
+     "m3 -> L and h -> min; rd.rho, and the rho every caller hands to ReliefScenarios.cpp's passLiquid (C645),"
+     " are the one door's phaseDensity"),
+    ("conversion", re.compile(r"\bQw\s*=\s*std::abs\(Q_kW\)|\bQ\s*=\s*std::abs\(Qc\)"),
      "a duty, kW -> W"),
     ("literal", re.compile(r"\bamountPerKmol\b"),
      "kmol -> mol factor; the name contains 'mu' (a-MU-nt)"),

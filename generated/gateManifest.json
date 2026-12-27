@@ -224,7 +224,7 @@
     "check_chemsep_transport": {
       "exit": 0,
       "claim": "check_chemsep_transport: OK -- all three ChemSep-form models (chemsepCp16 on both the ideal-gas and liquid rungs, chemsepEq101, chemsepEq16) are selectable through the engine and each returns EXACTLY what this script recomputes from the component record's own parameters (cp_l = 301.441 reproduced independently; cp_ig = 188.126 reproduced independently; mu = 0.00292937 reproduced independently; k = 0.154442 reproduced independently; Cp_liquid / Cp_ig = 1.6; fitted vs predictive conductivity 14.0 % apart; out-of-window extrapolation announced twice; chemsepEq16 refuses for methanol naming SatoRiedel; chemsepEq101 refuses for water naming andrade; predictive fallback still answers).  The J/kmol -> J/mol conversion is pinned by Cp_liquid > Cp_ig and by molar magnitude, and the unconverted conductivity by its W/(m.K) magnitude.  An out-of-window evaluation is ANNOUNCED twice -- at its site and in the caveat block -- and still returns its value (I4 announces, never enforces).  A component with no block makes each fitted model refuse BY NAME naming the predictive alternative, and that predictive route still answers.  NOT COVERED: any comparison against MEASURED data (the catalogue holds none for these properties -- the SatoRiedel cross-check is a correlation, and where the two disagree most it is the predictive one that is known to be weak), the gas-phase models, the Simpson quadratures chemsepCp16 uses for H and S, and every record this gate does not probe (reach rests on the emitter having one home, not on observed runs).",
-      "seconds": 0.1
+      "seconds": 0.2
     },
     "check_citation": {
       "exit": 0,
@@ -988,8 +988,8 @@
     },
     "check_lesson_knob_domains": {
       "exit": 0,
-      "claim": "check_lesson_knob_domains: OK 176 knob(s) held inside a declared validity, 0 KNOWN violation(s) still violating (the page fixer's list), 210 undeclared knob(s) in 52 file(s) each at its pin (ratchet: may only fall).  NOT checked: a validity that is the model's output (a saturation molality, a relieving pressure), a corner of the box other than the declared one, a knob built in code the scan does not read.",
-      "seconds": 1.0
+      "claim": "check_lesson_knob_domains: OK 179 knob(s) held inside a declared validity, 0 KNOWN violation(s) still violating (the page fixer's list), 208 undeclared knob(s) in 52 file(s) each at its pin (ratchet: may only fall).  NOT checked: a validity that is the model's output (a saturation molality, a relieving pressure), a corner of the box other than the declared one, a knob built in code the scan does not read.",
+      "seconds": 1.4
     },
     "check_lesson_prose_citations": {
       "exit": 0,
@@ -1033,8 +1033,8 @@
     },
     "check_liquid_property_ratchet": {
       "exit": 0,
-      "claim": "check_liquid_property_ratchet: OK -- 673 files of src/unitOperations and src/postProcessing hold 3 raw liquid-property site(s) (vliq 0, direct 0, phaseVariable 0, literal 2, keyRead 1, conversion 0), each within its pin; none new; the two door reviews' 38 probe lines all caught (direct and phaseVariable per statement).  NOT CHECKED: a value built from a non-literal term under a name that says no property (a variable read under an unrelated key, a constant spelled otherwise in another header), a brine density outside 997-1030 under a name that says no sea/brine, a conversion line that names no volume or flow, the kernel itself under src/thermo/ (propertyOps IS scanned since C402); a duty line that carries none of the exempt markers is counted although false (none today); the exemptions are listed in FALSE_POSITIVES; a phase-variable density call guarded by if/else rather than a ternary would be counted too (none today).",
-      "seconds": 11.2
+      "claim": "check_liquid_property_ratchet: OK -- 696 files of src/unitOperations and src/postProcessing hold 3 raw liquid-property site(s) (vliq 0, direct 0, phaseVariable 0, literal 2, keyRead 1, conversion 0), each within its pin; none new; the two door reviews' 38 probe lines all caught (direct and phaseVariable per statement).  NOT CHECKED: a value built from a non-literal term under a name that says no property (a variable read under an unrelated key, a constant spelled otherwise in another header), a brine density outside 997-1030 under a name that says no sea/brine, a conversion line that names no volume or flow, the kernel itself under src/thermo/ (propertyOps IS scanned since C402); a duty line that carries none of the exempt markers is counted although false (none today); the exemptions are listed in FALSE_POSITIVES; a phase-variable density call guarded by if/else rather than a ternary would be counted too (none today).",
+      "seconds": 8.5
     },
     "check_lithium_routes": {
       "exit": 0,
@@ -1058,7 +1058,7 @@
     },
     "check_marcilla_lls": {
       "exit": 0,
-      "claim": "check_marcilla_lls: OK -- brine + solid halite reproduced (one fluid liquid, V/F = 0), Davies extrapolation announced, wet-organic contract announced, and the water/1-butanol MISCIBILITY verdict of the corpus UNIFAC table still stands (the stale-pin arm fires the day curation opens the gap).  NOT covered: quantitative brine agreement (Davies out of band), and any PRESENT wet-organic split (no corpus case can exercise one until the same curation lands).",
+      "claim": "check_marcilla_lls: OK -- brine + solid halite reproduced (one fluid liquid, V/F = 0), Davies extrapolation announced, wet-organic contract announced, and the water/1-butanol gap of the corpus UNIFAC table found from a feed outside it (0.518 to 0.980 water).  NOT covered: quantitative brine agreement (Davies out of band), and whether one liquid is right for this charge with its salt.",
       "seconds": 0.2
     },
     "check_mass_closure": {
@@ -1309,7 +1309,7 @@
     "check_ppr78_route": {
       "exit": 0,
       "claim": "check_ppr78_route: OK -- the four source homes are in place; the op's kij(CO2,N2; 300 K) = -0.031748 reproduces Eq. 7 recomputed independently; the set reaches the PR and the run says at which T it was evaluated; an extrapolated pair is written as one and repeated on the run with its window; an inline kij refuses without variedBy and is announced with one; the P_bubble fit recovers a planted kij (0.0500 vs 0.05) with verdict validated and writes the pair record; a regressed pair record used with verdict notValidated is said, with its held-out AAD and band; a validated one is not; the compressor's P_out and W_shaft forms are inverses (20 bar <-> 5800 kW); the Brunner bubble pressures are continuous one FD step away (no row taken from one side; the PR vapour pseudo-root used and said; sigma 0.0035); a phaseChanger whose dominant component is a gas finds vf 0.9 at 374.95 K and says which window it searched.  NOT COVERED: no number is checked against a MEASURED equilibrium (the op is held to the equation it implements, the fit to what the engine planted); the 2010 / 2017 tables' values are not re-read here.",
-      "seconds": 1.6
+      "seconds": 5.5
     },
     "check_pressure_exchanger": {
       "exit": 0,
@@ -1654,7 +1654,7 @@
     "check_solver_failures": {
       "exit": 0,
       "claim": "check_solver_failures: OK -- a failed computation is refused, not returned: the probe (solver sources alone, bounds-checked) sees dy/dt = y^2 asked to t = 2 refused by name at t = 0.999972 s with NOTHING committed, a declared maxSteps 5 refused (and 8 bad maxSteps declarations -- 0, 2.5, 1e12, or under fixed stepping -- refused by name before integrating), a well-posed interval untouched; the QP gives x = 1 (not 0) for x >= 1, flags x >= 1 with x <= 0 INFEASIBLE instead of certifying it, and the reconciliation refuses laws that force b = -1; the SQP reaches x = -1 (not 0) on the reviewer's half-evaluable model under forward and central differences with the one-sided step counted, stops unconverged when no difference exists, and solves an inconsistent first linearisation under a counted Powell relaxation within 2.0e-05 of its box; 3 binaries (batch06, ctrl03, unsteady01) refuse a failed interval with no time directory, no converged/ and the t = 0 trajectory row alone; a sweep over the failing ctrl03 reports 2 of 2 evaluations FAILED; 5 `->integrate(` call site(s) outside src/solver/ODE read .ok.  NOT covered: the fixed-step RK4 time loop (units refuse on their own), whether a corpus case SHOULD converge, the SQP path on corpus cases (their goldens), any restoration beyond Powell's relaxation.",
-      "seconds": 11.8
+      "seconds": 30.7
     },
     "check_source_headers": {
       "exit": 0,
@@ -2308,8 +2308,8 @@
     },
     "check_exit_zero_answers": {
       "exit": 0,
-      "claim": "check_exit_zero_answers: OK -- a fractional stage count, a pressure drop above the inlet pressure and `mode adiabatic;` on an isothermal reactor are refused by name; a scan with its feed beside the gap returns the two liquids of a feed inside it; a batch reactor above its bubble point says so and one below does not; a mixer heated past its bubble point leaves in the flash's phase state with a duty the stream table closes; Monod growth with decay has its steady state (three balances by hand); three temperatures searched by Nelder-Mead give no less than one.  NOT checked: that a simplex passing the one-variable check is at the optimum.",
-      "seconds": 3.3
+      "claim": "check_exit_zero_answers: OK -- a fractional stage count, a pressure drop above the inlet pressure and `mode adiabatic;` on an isothermal reactor are refused by name; a scan with its feed beside the gap returns the two liquids of a feed inside it; a batch reactor above its bubble point says so and one below does not; a mixer heated past its bubble point leaves in the flash's phase state with a duty the stream table closes; Monod growth with decay has its steady state (three balances by hand); three temperatures searched by Nelder-Mead give no less than one; an adiabatic cstr or pfr written with one `reaction` leaves with the enthalpy of its feed; a heater and a phase changer on a package of two liquids leave in the state a drum at the same T and P finds, at no cost to it; a brine heated past its boiling point leaves boiling; a membrane module's two recoveries are those of the stream table; the extractor names the basis of its solvent ratio and calls its shortcut an estimate; the stripper says its solvent does not evaporate; a full stirred tank keeps its liquid volume and a duty that holds its temperature equals the steady reactor's.  NOT checked: that a simplex passing the one-variable check is at the optimum.",
+      "seconds": 18.1
     },
     "check_empty_merge": {
       "exit": 0,
@@ -2319,7 +2319,7 @@
     "check_declared_separator": {
       "exit": 0,
       "claim": "check_declared_separator: OK -- each component divided by its declared fraction and nothing lost, a removed vapour charged its latent heat as the energy report prices it, both ends run, six wrong declarations refused by name.  NOT CHECKED: that any equipment reaches the declared split, a pinned two-phase inlet, a recycle through the unit.",
-      "seconds": 1.3
+      "seconds": 1.1
     }
   }
 }

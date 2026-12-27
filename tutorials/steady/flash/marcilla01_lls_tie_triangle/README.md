@@ -43,21 +43,26 @@ so the predicted saturation is *indicative* — the model holds ~3.6 mol/kg
 against Pinho & Macedo's measured 6.14, and that gap is Davies', reported.
 
 **NOT reproduced — the finding this case exists to record:** the paper's
-organic (butanol-rich) liquid does not form.  Under the corpus UNIFAC
-table, water/1-butanol is **fully miscible** at 25 °C: the binary g_mix
-curve stays convex (independently confirmed with a `propertyScanBinary`
-sweep over the same table), so the engine's Gibbs decision — correctly —
-reports one liquid where the paper measures two.  Nothing was tuned to
-hide or shrink this disagreement.
+organic (butanol-rich) liquid does not form: the run reports one liquid
+where the paper measures two.  Nothing was tuned to hide or shrink this
+disagreement.
 
-This is a **model/data gap, not a machinery gap**: the wet-organic split
-(equality of activity with the ionic a_w factor, the split⇄speciation
-joint fixed point, Gibbs-decides seeding) is built and takes the decision
-on the real surface.  Three named remedies, sharpest first:
+**What the molecular model says without the salt (measured 2026-12-27).**
+The same UNIFAC table does split water/1-butanol at 25 °C, into liquids of
+51.8 and 98.0 mol % water, and it splits this very charge with the salt left
+out (62.3 and 92.5 mol % water), but weakly: the lowest tangent-plane
+distance is only −0.0064.  In the run the ions hold the water back
+(a_w = 0.877), and that is enough to close a gap this shallow or not; the
+reactive route answers that it is, and no independent calculation has
+confirmed it yet.  Until 2026-12-27 this page said that UNIFAC keeps the pair
+fully miscible.  That was wrong: the scan it rested on tested one feed,
+x = 0.5, which lies just outside the gap.
+
+Three named remedies, sharpest first:
 
 1. **Serve UNIQUAC on the reactive molecular backbone** (engine slice, no
    new data): the corpus *already carries* a fitted water/1-butanol
-   UNIQUAC pair that opens this gap — inline in
+   UNIQUAC pair with a much deeper gap — inline in
    `tutorials/steady/flash/vlle01_waterButanol`, where the molecular
    gammaGamma path splits exactly this binary.  That serves the paper's
    **ternary** W/B/NaCl LLS invariant (Table 4B: aqueous 73.14/0.72/26.14
@@ -65,16 +70,15 @@ on the real surface.  Three named remedies, sharpest first:
    quaternary tie-triangles additionally need ethanol pairs.
 2. A **UNIFAC-LLE** parameter set (Magnussen, Rasmussen & Fredenslund,
    *Ind. Eng. Chem. Process Des. Dev.* **20** (1981) 331 — the
-   parameterisation created precisely because the VLE table misses
-   binodals) — a curation act, reserved to the maintainer.
+   parameterisation created because the VLE table places binodals
+   poorly) — a curation act, reserved to the maintainer.
 3. Fitted NRTL pairs for water/1-butanol and ethanol/1-butanol — also
    curation.
 
-The gate (`bin/curate/check_marcilla_lls.py`) pins this verdict **in both
-directions**: it fails if the brine/solid half stops reproducing, and it
-also fails the day the model side starts splitting water/1-butanol —
-because that day this case must be upgraded to witness the full
-tie-triangle instead of the finding.
+The gate (`bin/curate/check_marcilla_lls.py`) pins the reproduced half (one
+liquid, brine and solid halite) and the binary gap of the UNIFAC table quoted
+above; it fails if either moves.  When an organic liquid appears in this case,
+the case is upgraded to witness the full tie-triangle.
 
 ## Named gaps beside the finding
 
