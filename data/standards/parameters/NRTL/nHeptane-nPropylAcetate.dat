@@ -1,37 +1,46 @@
 /*---------------------------------------------------------------------------*\
   NRTL binary interaction parameters --- nPropylAcetate(i) + nHeptane(j)
 
-  REGRESSED BY CHOUPO'S CURATION PIPELINE (bin/choupo-curate, DEV.md 4c C282;
-  record docs/design/binary-pairs-from-open-measurements.md) to measured
-  bubble temperatures.  The articles named under `evidence` are the
-  SOURCE of the measurements; the NIST/TRC ThermoML Archive located them.
-  NO MEASURED POINT IS IN THIS RECORD OR THIS TREE: the case regenerates
-  them from the DOIs and sha256 sums it declares (constant/archiveDatasets).
-  The PARAMETERS are Choupo's own work.
+  FITTED BY CHOUPO (bin/choupo-curate pair nPropylAcetate nHeptane --with-heats) to measured
+  bubble temperatures AND heats of mixing in one least-squares problem, under
+  the rule of docs/design/binary-pairs-from-open-measurements.md section 14.
+  The articles under `evidence` are the source of the measurements; the
+  NIST/TRC ThermoML Archive located them.  No measured point is in this record
+  or this tree.  The parameters are Choupo's own work.
 
   EQUATION: tau_ij = a_ij + b_ij / T [b in K], G_ij = exp(-alpha tau_ij),
-  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp).
-  a_ij = a_ji = 0 and alpha = 0.30 FIXED, not fitted.
-  FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
-  vapour-pressure records for both pure components.
+  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp);
+  a_ij, a_ji, b_ij, b_ji fitted, alpha 0.30 fixed (one of 0.20, 0.30,
+  0.47). FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
+  vapour-pressure records.
+
+  CATALOGUE RECORD -> THIS FIT, same points: mean |dT| 0.135 -> 0.093 K
+  (95th percentile 0.326 -> 0.270, max 0.410 -> 0.440) over 32 bubble
+  points of 1 article(s); mean |dH| 491 -> 25 J/mol (max 733 -> 63) over
+  46 heats of 3 article(s); held-out heat articles (1) 494 -> 43 J/mol
+  (max 700 -> 63); temperatures of nine that split the liquid 0 -> 0;
+  azeotrope at 101.32 kPa: measured x 0.445, 367.05 K, x 0.432, 367.22 K
+  -> x 0.420, 367.12 K.
+
+  HELD OUT (whole articles, never fitted, not even at the end): heats of
+  mixing of 10.1021/je3011979: mean |dH| 493.7 J/mol under the record it
+  replaces, 42.9 J/mol under this one.
 
   reviewStatus autoPromoted; review { by none; }: PROMOTED AUTOMATICALLY by
-  its fitting pipeline (every laboratory fitted, outliers beyond 3 K
-  discarded by name, max |T_model - T| over the kept points GRADED
-  clean / warning / severe at 1 / 2 / 4 K -- DEV.md 4c C283
-  amended, C285, C286; THIS fit: clean in-sample, 0.4098 K, CAPPED at warning by C300 (singleLaboratory); one liquid
-  across its validity span), and NO HUMAN HAS REVIEWED IT.  The
-  engine says so on every run that reads it, and voices a warning
-  or a severe grade beside it.
-  Nothing was held out: the `validation {}` block says so, and the
-  acceptance is the `curation {}` block.  A curator who reads the series
-  back against the articles records it in the `review {}` block (by,
-  reviewer, date, checked, verdict; DEV.md 4c C297).  Revert with
-  `bin/choupo-curate revert nHeptane-nPropylAcetate`.
+  `bin/choupo-curate pairs --with-heats --promote` on 2026-12-25, because the rule accepted
+  it against the catalogue record on the same points (the `curation {}`
+  block), and NO HUMAN HAS REVIEWED IT.  The engine says so on every run that
+  reads it.  It REPLACES the record fitted to bubble temperatures alone in
+  data/curation/pairs/nHeptane-nPropylAcetate (the git history keeps it; that case still regresses it).
 
-  REPRODUCE: run data/curation/pairs/nHeptane-nPropylAcetate (after `bin/choupo-curate fetch` on it); its fit
-  writes nHeptane-nPropylAcetate.proposal.dat, which bin/curate/check_regressed_pairs.py holds
-  equal to this record.
+  calorimetricFit true: the heats of mixing were fitted, so where EVERY
+  pair of an NRTL mixture carries the mark the liquid enthalpy takes h^E
+  from this activity model (src/thermo/ThermoPackage.cpp,
+  H_liquid_formation).
+
+  REPRODUCE: `bin/choupo-curate fetch data/curation/heats/nHeptane-nPropylAcetate`, then run the case; it
+  writes nHeptane-nPropylAcetate.proposal.dat, which bin/curate/check_regressed_pairs.py
+  (arm s) holds equal to this record.
 \*---------------------------------------------------------------------------*/
 
 recordType binaryInteractionParameters;
@@ -46,30 +55,27 @@ parameters
 {
     i           nPropylAcetate;
     j           nHeptane;
-    a_ij        0.00000000;
-    b_ij        175.70577440;
-    a_ji        0.00000000;
-    b_ji        106.99577095;
+    a_ij        -0.28067918;
+    b_ij        209.60615927;
+    a_ji        -0.85151232;
+    b_ji        491.69965432;
     alpha       0.30000000;
+    calorimetricFit true;   // heats of mixing fitted (section 14)
 }
 
 provenance
 {
     origin        fitted;
-    method        "fitParameters(T_bubble), Levenberg-Marquardt";
+    method        "fitParameters(T_bubble+HE), Levenberg-Marquardt";
     methodVersion "choupoProps Choupo-dev";
-    fittedInCase  "data/curation/pairs/nHeptane-nPropylAcetate";
+    fittedInCase  "data/curation/heats/nHeptane-nPropylAcetate";
     reviewStatus  autoPromoted;
     review        { by none; }   // DEV.md 4c C300 rule 4 (C297): nobody has reviewed it
-    fitGrade      warning;   // DEV.md 4c C285 (C286): max |T_model - T| over the kept points, graded 1 / 2 / 4 K
-    fitGradeBasis inSample;   // DEV.md 4c C300 rule 1: the residual of the points it was fitted to
-    fitGradeCap   ( singleLaboratory );   // DEV.md 4c C300 rule 2: in-sample clean, capped -- nothing held out could have contradicted it
-    fitGradeMaxTemperatureError_K 0.4098;
-    promotedBy    "bin/choupo-curate pair --promote";
-    promotedDate  "2026-11-11";
+    promotedBy    "bin/choupo-curate pairs --with-heats --promote";
+    promotedDate  "2026-12-25";
     reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
     reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
-    fitDate       "2026-11-11";
+    fitDate       "2026-12-25";
 
     evidence
     (
@@ -83,21 +89,39 @@ provenance
             system    "nPropylAcetate + nHeptane";
             pressure  "101320.000000 Pa";
         }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nPropylAcetate-nHeptane-HE-j.jct.2003.11.008-b46.dat";
+            doi       "10.1016/j.jct.2003.11.008";
+            sha256    "b55a79abcbc7bb4ee75232dd39189fe77b8ac6b088a3e8a836546f82f4a28102";
+            provenance measured;
+            archiveFile "j.jct.2003.11.008.xml";
+            system    "nPropylAcetate + nHeptane";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nPropylAcetate-nHeptane-HE-je060184i-b4.dat";
+            doi       "10.1021/je060184i";
+            sha256    "d7bfbaf0c6dae36c2bf49cea8f5a02307a952020530c1aa494d51e71104a075e";
+            provenance measured;
+            archiveFile "je060184i.xml";
+            system    "nPropylAcetate + nHeptane";
+        }
     );
-    fingerprint "2bdf755dcc4c1019";   // of the declaration, frozen before the fit
+    fingerprint "1022cf0e0ad9cd8f";   // of the declaration, frozen before the fit
 
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          71.69299472;
-    rms_K         0.17082363;
-    nDataPoints   32;
-    identifiable  true;
-    maxAbsCorr    0.99717959;
+    chi2          39.07101724;
+    rms_K         0.13319986;
+    nDataPoints   64;
+    identifiable  false;
+    maxAbsCorr    0.98546173;
 
     validity
     {
-        temperature { min 367.05 K; max 373.98 K; }
+        temperature { min 298.15 K; max 373.98 K; }
         pressure    { min 101320 Pa; max 101320 Pa; }
         note        "the span of the FIT evidence; outside it the pair is an extrapolation";
     }
@@ -115,18 +139,33 @@ validation
 
 curation
 {
-    rule            "DEV.md 4c C283 (amended) + C284, graded by C285 (C286)";
-    evidence        allLaboratories;   // every study fitted, none held out
-    objective       twoStage;
-    outlierLimit    3 K;   // |T_model - T| after the least-squares stage
-    outliersDropped 0;
-    pointsKept      32;
-    noBubblePoint   0;
-    maxAbsError     0.4098 K;
-    meanAbsError    0.1350 K;
-    acceptance      graded;   // max |T_model - T| over the kept points, DEV.md 4c C285 (C286)
-    gradeLimits_K   (1 2 4);   // upper limits of clean / warning / severe; above, refused
-    grade           clean;
-    oneLiquid       true;   // arm (f) over the validity span; a pair that splits ONE liquid is never promoted, whatever its grade
-    verdict         accepted;
+    replacesRecordOf               "data/curation/pairs/nHeptane-nPropylAcetate";
+    rule                           "bubble temperatures and heats of mixing in one fit (binary-pairs-from-open-measurements.md, section 14)";
+    activityModel                  NRTL;
+    residual                       "T_bubble+HE";
+    objective                      leastSquares;
+    alphaFree                      false;
+    sigmaHE                        61.81 J/mol;
+    outliersDropped                0;
+    bubbleArticles                 1;
+    bubbleArticlesHeldOut          0;
+    bubblePoints                   32;
+    meanAbsError                   0.0930 K;
+    meanAbsErrorBefore             0.1350 K;
+    p95AbsError                    0.2704 K;
+    p95AbsErrorBefore              0.3255 K;
+    maxAbsError                    0.4402 K;
+    maxAbsErrorBefore              0.4098 K;
+    heatArticles                   3;
+    heatArticlesHeldOut            1;
+    heatPoints                     46;
+    heatMeanAbsError               24.9 J/mol;
+    heatMeanAbsErrorBefore         490.9 J/mol;
+    heatMaxAbsError                63.2 J/mol;
+    heldOutHeatMeanAbsError        42.9 J/mol;
+    heldOutHeatMeanAbsErrorBefore  493.7 J/mol;
+    oneLiquid                      true;
+    acceptance                     againstCatalogueRecord;
+    failed                         (  );
+    verdict                        accepted;
 }

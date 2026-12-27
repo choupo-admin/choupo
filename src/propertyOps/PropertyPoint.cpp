@@ -83,30 +83,59 @@ int PropertyPoint::run(const DictPtr& dict,
     for (auto& v : z) v /= zsum;
 
     // Compute everything --- cheap.
-    const scalar H_ig   = thermo.H_ig(T, z);
-    const scalar S_ig   = thermo.S_ig(T, P_Pa, z);
-    const scalar Cp_ig  = thermo.Cp_ig(T, z);
-    const scalar gamma  = Cp_ig / (Cp_ig - constant::R);
+    //
+    //  THE VAPOUR-ROOT BLOCK NEEDS AN IDEAL-GAS ROUTE FOR EVERY PRESENT
+    //  COMPONENT, and a non-volatile liquid has none: an ionic liquid carries
+    //  no ideal-gas Cp and no formation datum, because it never becomes a
+    //  gas.  Until 2026-12-26 the block below ran unconditionally, so asking
+    //  such a liquid for its own density, viscosity or heat capacity died on
+    //  `h_pure_ig` -- a refusal of the wrong question.  The block is now
+    //  ATTEMPTED: where a present component has no ideal-gas route its keys
+    //  are omitted and the omission is announced with the component's own
+    //  reason (the transport keys below already work this way), and the
+    //  declared `properties ( ... )` list still computes or refuses each
+    //  name.  A state every component of which has the route is unchanged.
+    scalar H_ig = 0.0, S_ig = 0.0, Cp_ig = 0.0, gamma = 0.0;
+    scalar Zval = 0.0, vmol = 0.0, H_R = 0.0, S_R = 0.0, H_real = 0.0, S_real = 0.0;
+    bool hasVap = true;
+    std::string noVapWhy;
+    try
+    {
+        H_ig   = thermo.H_ig(T, z);
+        S_ig   = thermo.S_ig(T, P_Pa, z);
+        Cp_ig  = thermo.Cp_ig(T, z);
+        gamma  = Cp_ig / (Cp_ig - constant::R);
 
-    const scalar Zval   = thermo.eos().Z(T, P_Pa, z);
-    const scalar vmol   = thermo.eos().molarVolume(T, P_Pa, z);
-    //  The residual is the vapour MODEL's: the EoS departure plus, on an
-    //  ideal-gas vapour carrying a curated association, the dimer's
-    //  (ThermoPackage::associationResidualTotal, exactly 0 otherwise -- DEV.md
-    //  4c C201 item 1), so H_real here is the package's H_real.
-    const scalar H_R    = thermo.eos().H_residual(T, P_Pa, z)
-                        + thermo.associationResidualTotal(T, P_Pa, z, true);
-    const scalar S_R    = thermo.eos().S_residual(T, P_Pa, z)
-                        + thermo.associationResidualTotal(T, P_Pa, z, false);
-    const scalar H_real = H_ig + H_R;
-    const scalar S_real = S_ig + S_R;
+        Zval   = thermo.eos().Z(T, P_Pa, z);
+        vmol   = thermo.eos().molarVolume(T, P_Pa, z);
+        //  The residual is the vapour MODEL's: the EoS departure plus, on an
+        //  ideal-gas vapour carrying a curated association, the dimer's
+        //  (ThermoPackage::associationResidualTotal, exactly 0 otherwise -- DEV.md
+        //  4c C201 item 1), so H_real here is the package's H_real.
+        H_R    = thermo.eos().H_residual(T, P_Pa, z)
+               + thermo.associationResidualTotal(T, P_Pa, z, true);
+        S_R    = thermo.eos().S_residual(T, P_Pa, z)
+               + thermo.associationResidualTotal(T, P_Pa, z, false);
+        H_real = H_ig + H_R;
+        S_real = S_ig + S_R;
+    }
+    catch (const std::exception& e)
+    {
+        hasVap = false;
+        noVapWhy = e.what();
+        announceOmitted("H_ig, S_ig, Cp_ig, gamma, Z, v_molar, H_R, S_R, H_real, S_real",
+                        "ideal-gas mixture and vapour root of the state",
+                        "none needed for a liquid that never vaporises; ask for its"
+                        " liquid properties by name in `properties ( ... )`",
+                        noVapWhy);
+    }
 
     // LIQUID root, when the EoS resolves one at this state (cubics, SAFT):
     // explicitly labelled -- the block above is ALL vapour-root (the EoS
     // family contract), never a silent mix of roots.
     bool   hasLiq = false;
     scalar vLiq = 0.0, ZLiq = 0.0;
-    if (thermo.eos().hasLiquidRoot())
+    if (hasVap && thermo.eos().hasLiquidRoot())
     {
         try
         {
@@ -139,6 +168,10 @@ int PropertyPoint::run(const DictPtr& dict,
                           << thermo.comp(i).name() << "  "
                           << std::fixed << std::setprecision(6) << z[i] << "\n";
 
+        if (!hasVap)
+            std::cout << "\n  Ideal-gas mixture and vapour root: NOT AVAILABLE -- "
+                      << noVapWhy << "\n";
+        else
         std::cout << "\n  Ideal-gas MIXTURE:\n"
                   << "    H_ig         = " << std::scientific << std::setprecision(6)
                   << H_ig << "  J/mol\n"
@@ -175,6 +208,8 @@ int PropertyPoint::run(const DictPtr& dict,
     diag_.clear();
     diag_["T"]       = T;
     diag_["P"]       = P_Pa;
+    if (hasVap)
+    {
     diag_["H_ig"]    = H_ig;
     diag_["S_ig"]    = S_ig;
     diag_["Cp_ig"]   = Cp_ig;
@@ -185,6 +220,7 @@ int PropertyPoint::run(const DictPtr& dict,
     diag_["S_R"]     = S_R;
     diag_["H_real"]  = H_real;
     diag_["S_real"]  = S_real;
+    }
     if (hasLiq)
     {
         diag_["Z_liquid"]     = ZLiq;

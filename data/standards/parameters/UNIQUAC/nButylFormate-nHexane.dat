@@ -1,35 +1,46 @@
 /*---------------------------------------------------------------------------*\
   UNIQUAC binary interaction parameters --- nButylFormate(i) + nHexane(j)
 
-  REGRESSED BY CHOUPO'S CURATION PIPELINE (bin/choupo-curate pairs --models, DEV.md 4c C294 on C282;
-  record docs/design/binary-pairs-from-open-measurements.md) to measured
-  bubble temperatures.  The articles named under `evidence` are the
-  SOURCE of the measurements; the NIST/TRC ThermoML Archive located them.
-  NO MEASURED POINT IS IN THIS RECORD OR THIS TREE: the case regenerates
-  them from the DOIs and sha256 sums it declares (constant/archiveDatasets).
-  The PARAMETERS are Choupo's own work.
+  FITTED BY CHOUPO (bin/choupo-curate pair nButylFormate nHexane --with-heats) to measured
+  bubble temperatures AND heats of mixing in one least-squares problem, under
+  the rule of docs/design/binary-pairs-from-open-measurements.md section 14.
+  The articles under `evidence` are the source of the measurements; the
+  NIST/TRC ThermoML Archive located them.  No measured point is in this record
+  or this tree.  The parameters are Choupo's own work.
 
-  EQUATION: UNIQUAC, tau_ij = exp(-(a_ij + b_ij T + c_ij T^2) / T) [a in K],
-  Abrams & Prausnitz (src/thermo/activityCoefficient/UNIQUAC.cpp); r and q
-  each component's own record.  b_ij = b_ji = c_ij = c_ji = 0 FIXED, not
-  fitted: two parameters a_ij, a_ji (DEV.md 4c C294).
+  EQUATION: tau_ij = exp(-(a_ij + b_ij T + c_ij T^2) / T) [a in K],
+  Abrams & Prausnitz (src/thermo/activityCoefficient/UNIQUAC.cpp); r and
+  q each component's own record; a_ij, a_ji, b_ij, b_ji fitted, c = 0.
   FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
-  vapour-pressure records for both pure components.
+  vapour-pressure records.
+
+  CATALOGUE RECORD -> THIS FIT, same points: mean |dT| 0.161 -> 0.185 K
+  (95th percentile 0.358 -> 0.405, max 0.387 -> 0.460) over 23 bubble
+  points of 1 article(s); mean |dH| 589 -> 43 J/mol (max 838 -> 93) over
+  29 heats of 1 article(s); temperatures of nine that split the liquid 0
+  -> 0.
+
+  NOTHING WAS HELD OUT: neither property had three articles. Its
+  acceptance is IN-SAMPLE, as for 134 of the 143 fits the full run
+  accepted (data/curation/heats/heats-table.csv): it says how well the
+  equation serves both properties on its own data, not how well it
+  predicts.
 
   reviewStatus autoPromoted; review { by none; }: PROMOTED AUTOMATICALLY by
-  its fitting pipeline (the NRTL case's own evidence and kept points, the
-  max |T_model - T| over the kept points, graded 1 / 2 / 4 K -- DEV.md 4c C285, C294;
-  THIS fit: clean in-sample, 0.3874 K, CAPPED at warning by C300 (singleLaboratory); one liquid across its
-  validity span), and NO HUMAN HAS REVIEWED IT.  The engine says so on every
-  run that reads it, and voices a warning or a severe grade beside it.
-  Nothing was held out: the `validation {}` block says so, and the
-  acceptance is the `curation {}` block.  A curator who reads the series
-  back against the articles records it in the `review {}` block (DEV.md 4c
-  C297).  Revert by reverting the commit that promoted it.
+  `bin/choupo-curate pairs --with-heats --promote` on 2026-12-25, because the rule accepted
+  it against the catalogue record on the same points (the `curation {}`
+  block), and NO HUMAN HAS REVIEWED IT.  The engine says so on every run that
+  reads it.  It REPLACES the record fitted to bubble temperatures alone in
+  data/curation/pairs/nButylFormate-nHexane (the git history keeps it; that case still regresses it).
 
-  REPRODUCE: run data/curation/pairs/nButylFormate-nHexane (after `bin/choupo-curate fetch` on it); its fit_uniquac
-  writes nButylFormate-nHexane.UNIQUAC.proposal.dat, which bin/curate/check_regressed_pairs.py holds
-  equal to this record.
+  calorimetricFit true: the heats of mixing were fitted. The engine's
+  UNIQUAC does not read the mark yet (only NRTL turns h^E on,
+  src/thermo/activityCoefficient/NRTL.H): the liquid enthalpy of a
+  UNIQUAC mixture stays ideal.
+
+  REPRODUCE: `bin/choupo-curate fetch data/curation/heats/nButylFormate-nHexane`, then run the case; it
+  writes nButylFormate-nHexane.UNIQUAC.proposal.dat, which bin/curate/check_regressed_pairs.py
+  (arm s) holds equal to this record.
 \*---------------------------------------------------------------------------*/
 
 recordType binaryInteractionParameters;
@@ -44,31 +55,28 @@ parameters
 {
     i           nButylFormate;
     j           nHexane;
-    a_ij        -76.15637643;
-    b_ij        0.00000000;
+    a_ij        11.95373816;
+    b_ij        -0.14280277;
     c_ij        0.00000000;
-    a_ji        169.24376009;
-    b_ji        0.00000000;
+    a_ji        159.06882232;
+    b_ji        -0.11316459;
     c_ji        0.00000000;
+    calorimetricFit true;   // heats of mixing fitted (section 14)
 }
 
 provenance
 {
     origin        fitted;
-    method        "fitParameters(T_bubble), Levenberg-Marquardt";
+    method        "fitParameters(T_bubble+HE), Levenberg-Marquardt";
     methodVersion "choupoProps Choupo-dev";
-    fittedInCase  "data/curation/pairs/nButylFormate-nHexane";
+    fittedInCase  "data/curation/heats/nButylFormate-nHexane";
     reviewStatus  autoPromoted;
     review        { by none; }   // DEV.md 4c C300 rule 4 (C297): nobody has reviewed it
-    fitGrade      warning;   // DEV.md 4c C285 (C294): max |T_model - T| over the kept points, graded 1 / 2 / 4 K
-    fitGradeBasis inSample;   // DEV.md 4c C300 rule 1: the residual of the points it was fitted to
-    fitGradeCap   ( singleLaboratory );   // DEV.md 4c C300 rule 2: in-sample clean, capped -- nothing held out could have contradicted it
-    fitGradeMaxTemperatureError_K 0.3874;
-    promotedBy    "bin/choupo-curate pairs --models --promote";
-    promotedDate  "2026-11-11";
+    promotedBy    "bin/choupo-curate pairs --with-heats --promote";
+    promotedDate  "2026-12-25";
     reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
     reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
-    fitDate       "2026-11-11";
+    fitDate       "2026-12-25";
 
     evidence
     (
@@ -82,21 +90,30 @@ provenance
             system    "nButylFormate + nHexane";
             pressure  "101320.000000 Pa";
         }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nButylFormate-nHexane-HE-je060355j-b29.dat";
+            doi       "10.1021/je060355j";
+            sha256    "bba746eeb35ea6aef15b23e8c9324b9c61d47c99fdd6decb9735500c22150490";
+            provenance measured;
+            archiveFile "je060355j.xml";
+            system    "nButylFormate + nHexane";
+        }
     );
-    fingerprint "9ffa2e9fde5c7aa2";   // of the declaration, frozen before the fit
+    fingerprint "6a4c68be15d5e0a2";   // of the declaration, frozen before the fit
 
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          3.79563748;
-    rms_K         0.19340122;
-    nDataPoints   23;
+    chi2          20.60734230;
+    rms_K         0.22113926;
+    nDataPoints   52;
     identifiable  true;
-    maxAbsCorr    0.99875513;
+    maxAbsCorr    0.99657808;
 
     validity
     {
-        temperature { min 342.03 K; max 378.49 K; }
+        temperature { min 291.15 K; max 378.49 K; }
         pressure    { min 101320 Pa; max 101320 Pa; }
         note        "the span of the FIT evidence; outside it the pair is an extrapolation";
     }
@@ -114,24 +131,31 @@ validation
 
 curation
 {
-    rule            "DEV.md 4c C294 (the NRTL case's own evidence and kept points, another activity model) on DEV.md 4c C283 (amended) + C284, graded by C285 (C286)";
-    model           UNIQUAC;
-    discardsFrom    fit_nrtl;   // the outliers were decided ONCE, on the NRTL least-squares stage, and reused (C294)
-    evidence        allLaboratories;   // every study fitted, none held out
-    objective       twoStage;
-    outlierLimit    3 K;   // the NRTL least-squares stage's, reused
-    outliersDropped 0;
-    pointsKept      23;
-    noBubblePoint   0;
-    maxAbsError     0.3874 K;
-    meanAbsError    0.1609 K;
-    acceptance      graded;   // max |T_model - T| over the kept points, DEV.md 4c C285 (C286)
-    gradeLimits_K   (1 2 4);   // upper limits of clean / warning / severe; above, refused
-    grade           clean;
-    oneLiquid       true;   // arm (f) on this model's own equation over the validity span
-    temperatures    23;   // distinct stated temperatures in the kept evidence
-    laboratories    1;   // distinct articles in the kept evidence
-    singleTemperature false;
-    singleLaboratory  true;
-    verdict         accepted;
+    replacesRecordOf               "data/curation/pairs/nButylFormate-nHexane";
+    rule                           "bubble temperatures and heats of mixing in one fit (binary-pairs-from-open-measurements.md, section 14)";
+    activityModel                  UNIQUAC;
+    residual                       "T_bubble+HE";
+    objective                      leastSquares;
+    alphaFree                      false;
+    sigmaHE                        64.65 J/mol;
+    outliersDropped                0;
+    bubbleArticles                 1;
+    bubbleArticlesHeldOut          0;
+    bubblePoints                   23;
+    meanAbsError                   0.1849 K;
+    meanAbsErrorBefore             0.1609 K;
+    p95AbsError                    0.4048 K;
+    p95AbsErrorBefore              0.3576 K;
+    maxAbsError                    0.4604 K;
+    maxAbsErrorBefore              0.3874 K;
+    heatArticles                   1;
+    heatArticlesHeldOut            0;
+    heatPoints                     29;
+    heatMeanAbsError               42.9 J/mol;
+    heatMeanAbsErrorBefore         588.9 J/mol;
+    heatMaxAbsError                92.7 J/mol;
+    oneLiquid                      true;
+    acceptance                     againstCatalogueRecord;
+    failed                         (  );
+    verdict                        accepted;
 }

@@ -1,0 +1,52 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-25";
+    importerVersion    "3";
+    records
+    {
+        "components/ethylFormate.dat"
+        {
+            type          imported;
+            sha256        "e380f13916e31a57c4c6c9aa676da243768430dede1dfc72756e4a31e2a2b568";
+            computationalSha256 "1e5069a6854b7de8e0208141cf028492e252637e939082d04274b0288194b838";
+            origin        "data/standards/components/ethylFormate.dat";
+            originSha256  "5831f569d66eba56756eabc53571ef221980fd52cfb2326e043790dd40788200";
+            release       Choupo-2608;
+        }
+        "components/nOctane.dat"
+        {
+            type          imported;
+            sha256        "7886ed878f06a3ea989ee3b221b0f3fd08d57def7e378bf9e07c3e719a71b3a6";
+            computationalSha256 "606ff0d3f9a41b3a15819206a7b5cd6ac121c56fd044550be807f4ad39b1ddfc";
+            origin        "data/standards/components/nOctane.dat";
+            originSha256  "e84a9d2808409b960e1695bec0720200bfbe8202d73e704a002e320290f58bd4";
+            release       Choupo-2608;
+        }
+        "parameters/NRTL/ethylFormate-nOctane.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+    }
+}

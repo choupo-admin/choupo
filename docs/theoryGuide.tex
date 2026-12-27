@@ -4411,6 +4411,8 @@ answers the density of the whole set.  The leaves:
   \code{liquidMolarVolumeOf}, so they are today's numbers, bit for bit.
   Pressure is not applied.  Above the component's critical temperature the
   volume is refused by name: a hard limit.
+  A fourth route, \code{recordVolume.recordLaw}, comes FIRST when the record
+  carries its own density law (section~\ref{sec:nonvolatile-liquid-density}).
 \item \code{pureFluid} --- the case's \code{pureFluids} selection (IF97, or a
   Helmholtz record by name) on its liquid branch
   (\S\ref{sec:liquid-density-reference-leaf}).  The selection is an explicit
@@ -4472,6 +4474,54 @@ densities while the migration lasts --- a valve on the slice-0 wrapper and a
 pump on the methods --- and the table says so: \code{[twice]} when two
 consumers priced one exact state, \code{[two methods]} when one composition
 was priced by two methods anywhere in the run, with each consumer's range.
+
+\subsubsection{A liquid with no critical point: the record's density law}\label{sec:nonvolatile-liquid-density}
+A non-volatile liquid --- an ionic liquid is the case in point --- has no
+critical constants a Rackett curve could use, and before 2026-12-26 its only
+volume route was \code{Vliq} held flat in $T$ (announced).  Its density is
+measured and published as a law in temperature, and the record now carries it:
+\begin{equation}
+  \rho(T) = \sum_{i} c_i\,T^{\,i}\quad[\mathrm{kg\,m^{-3}},\ T\ \mathrm{in\ K}],
+  \qquad v(T) = M/\rho(T),
+\end{equation}
+written \code{liquidDensity \{ model polynomial; coefficients (c0 c1 ...); Trange (lo hi); \}}.
+The package takes it on the leaf \code{recordVolume.recordLaw}, ahead of every
+\code{Vliq} route (\code{ThermoPackage::liquidVolumeRouteOf}); its window is
+soft and a state outside it is announced, as for every polynomial law of a
+record.  The law is the record's one home for the volume: a record that also
+declares \code{Vliq} is refused, and \code{Vliq()} is derived as $M/\rho(298.15\,\mathrm{K})$
+for its other readers.  No pressure term is carried.  Validity: the law's own
+\code{Trange}; source: the record's \code{provenance \{ liquidDensity \{\} \}}.
+For [C$_6$mim][NTf$_2$] the law is eq.~2 of Chirico et al., Pure Appl.\ Chem.\
+81 (2009) 791: $\rho = 1640.95 - 0.9012\,T$, 258--373\,K, $U(k{=}2) = 0.1\,\%$
+(tutorial \code{ionicLiquid01\_nonvolatile\_heater\_flash}; record shape in
+\code{docs/design/nonvolatile-liquid-records.md}).
+
+\subsubsection{An assumed enthalpy datum for a conserved non-volatile liquid}\label{sec:assumed-enthalpy-datum}
+Every stream enthalpy is referred to the elements at 298.15\,K, so a
+component needs a formation enthalpy before any energy balance can price it.
+For most ionic liquids none has been measured.  A record may then declare
+\code{assumedEnthalpyDatum pureLiquid;}: the component's molar enthalpy is
+\begin{equation}
+  h_i(T) = h_i^\ast + \int_{298.15\,\mathrm{K}}^{T} c_{p,i}^{\mathrm{L}}\,\mathrm{d}T',
+  \qquad h_i^\ast \equiv 0\ \text{(assumed)},
+\end{equation}
+on the liquid only.  The liquid has no saturation line, so its pressure term
+is taken from $P_\mathrm{ref} = 0.1$\,MPa, the pressure its laws were measured
+at: $h_i$ gains $\int_{P_\mathrm{ref}}^{P} v_i(1-\alpha_i T)\,\mathrm{d}P = v_i(1-\alpha_i T)(P-P_\mathrm{ref})$,
+$v_i$ and $\alpha_i$ from the record's density law.  Over a unit the component contributes
+$(F_{i,\mathrm{out}} - F_{i,\mathrm{in}})\,h_i^\ast$ plus its sensible terms, so the
+stipulated $h_i^\ast$ cancels exactly when the unit conserves the component.
+The engine therefore enforces conservation: after every unit the flowsheet
+compares the component's amount in and out (relative $10^{-9}$) and refuses the
+run by name if they differ; a reaction heat with the component at
+$\nu_i \ne 0$, its gas, solid and ideal-gas legs and its entropy of formation are
+refused, each refusal ending with the sentence that a measured or estimated
+enthalpy of formation is what is missing.  The run, the energy report and
+\code{energyBalance\_byUnit.csv} say that the datum is assumed.  Validity: a
+flowsheet in which the component is conserved and liquid.  Gate
+\code{check\_assumed\_enthalpy\_datum}: the plant residual and every unit row are
+unchanged when $h_i^\ast$ is moved by $-400$ and $+1000$\,kJ/mol.
 
 \subsection{The reference leaf and the liquid branch}\label{sec:liquid-density-reference-leaf}
 
@@ -7741,7 +7791,7 @@ from \code{ActivityModel::excessEnthalpy} (\file{src/thermo/activityCoefficient/
 pair of the model carries \code{calorimetricFit true;} (\file{src/thermo/ThermoPackage.cpp}:2526); the entropy adds $h^E/T-\Rgas\sum_i x_i\ln\gamma_i$ with
 the same condition on $h^E$ (\file{src/thermo/ThermoPackage.cpp}:3206).  Without the flag the run prints that $h^E$ is omitted
 (\file{src/thermo/ResolvedView.cpp}:690), the enthalpy is that of ideal mixing, and the entropy carries $-g^E/T$, so that $g=h-Ts$ stays the function of
-the phase equilibrium.  No NRTL, Wilson or UNIQUAC record carries the flag today.  NRTL, Wilson and UNIQUAC are written in $T$ and $x$, so
+the phase equilibrium.  NRTL and UNIQUAC read the flag (Wilson does not); the NRTL and UNIQUAC pairs refitted to bubble temperatures and measured heats of mixing (\file{bin/curate/pairs\_heats.py}, lote 56) carry it, and \file{bin/curate/check\_uniquac\_caloric.py} holds the UNIQUAC route to the NRTL route's identities and to measured heats.  NRTL, Wilson and UNIQUAC are written in $T$ and $x$, so
 $v^E=0$ for every pair because the model is silent on pressure; the liquid volume is the sum by mole fraction
 (\file{src/thermo/ResolvedView.cpp}:591).
 
@@ -8291,7 +8341,7 @@ It carries no information about the vapour or the solid --- it gives
 $\gamma$ for the liquid only; you still supply $\Psat$ from Antoine
 (\S\ref{ch:vap}) and any $K_{sp}$ separately. The affine $\tau(T)$ is
 calorimetrically uncalibrated unless each pair is refit against
-measured $H^E$ (the \code{calorimetricFit} gate that NRTL exposes), so
+measured $H^E$ (the \code{calorimetricFit} gate that NRTL and UNIQUAC expose), so
 excess-enthalpy predictions from a VLE-only fit are not to be trusted.
 And because $\alpha$ is held fixed during a fit, a poor $\alpha$ choice
 cannot be repaired by the energy parameters.
@@ -36680,6 +36730,60 @@ against PHREEQC's 18.0153), and the page is a named comparison with its known
 misses, never a gate.  The same rule holds for Table 2's saturation indices.
 Case: \code{lowT01\_toner\_check}.
 
+\paragraph{The USGS Pitzer database as a set: \code{UsgsPitzer2025}.}\label{sec:pitzer-usgs-set}
+The Pitzer database the U.S.\ Geological Survey distributes with PHREEQC
+(\file{pitzer.dat}, version 3.8.6, 2025) is shipped as ONE closed set,
+\code{UsgsPitzer2025}, beside the tree's pairs, which it does not touch.  It holds
+the rows of the file among H, Li, Na, K, Mg, Ca, Sr, Ba, Cl, Br, SO$_4$, OH and
+HSO$_4$: its pairs, $\theta$, $\psi$ and solids.  The file's temperature
+function of every parameter (its program's \code{calc\_pitz\_param}) is
+\[
+P(T)=A_0+A_1\Bigl(\frac1T-\frac1{T_r}\Bigr)+A_2\ln\frac{T}{T_r}+A_3(T-T_r)
++A_4(T^2-T_r^2)+A_5\Bigl(\frac1{T^2}-\frac1{T_r^2}\Bigr),\quad T_r=298.15\,\mathrm{K},
+\]
+which is the engine's deviation series term by term (value $A_0$; bases
+\code{invT}, \code{lnT}, \code{T}, \code{T2}, \code{invT2}), so every number is
+the file's own text.  \code{-C0} is $C^\phi$; $\alpha_1=1.4$ for a 2--2 pair and 2
+otherwise, $\alpha_2=12$, the program's rule.  $A_\phi$ is not printed: the program
+computes it from the dielectric constant of Bradley and Pitzer and its water
+density at 1\,atm (at the vapour pressure above 100\,$^\circ$C); the set carries
+that function fitted on six bases (\code{T3} the sixth), largest residual
+$1.2\times10^{-5}$.  A solid's \code{-analytical\_expression},
+$\log_{10}K=A_1+A_2T+A_3/T+A_4\log_{10}T+A_5/T^2+A_6T^2$, is the engine's analytic
+form (\code{log10K \{ form phreeqcAnalytic; \}} in \file{solids.dat}); a solid with
+\code{log\_k} and \code{delta\_h} only is the program's van't Hoff line; a solid
+written on OH$^-$ is moved to the engine's master H$^+$ with the file's own water
+constant.  Left out, and why: carbonate, borate, silica, iron, manganese, MgOH$^+$
+and the dissolved gases, because a Pitzer set does not yet own its speciation
+constants and the tree's are not the file's ($\log K$ of HCO$_3^-$ formation
+10.329 against 10.3393).
+
+The mapping is proved by \file{bin/curate/check\_usgs\_pitzer\_set.py}, which
+reads the file itself: every pair priced alone by the engine equals the
+single-salt Pitzer equations written in the checker, 0--200\,$^\circ$C, to
+$2\times10^{-14}$ in $\ln\gamma_\pm$ and $\phi$; with the program's own $A_\phi$
+the fit costs at most $1.4\times10^{-4}$ in $\ln\gamma_\pm$ (a 2--2 salt at
+$I=12$); every solid's $\log_{10}K$ equals the file's expression to
+$3\times10^{-13}$; and the program itself, run on the unchanged file, agrees to
+$4\times10^{-5}$ on single salts at 25--100\,$^\circ$C and to
+$2\times10^{-6}$ on four mixed brines at 25\,$^\circ$C, where $\theta$, $\psi$
+and $E\theta$ act.  Against measurements: halite in the Mg--Ca chloride bitterns
+NBT-6 and WIPP-A, 0--100\,$^\circ$C~\cite{ClynnePotter1984}, total Na at saturation
+0 to $+9.6$\,\% (mean 4.5\,\%), worst in the CaCl$_2$-richest brine at 26\,$^\circ$C
+and $I=11$ (\code{usgsPitzer01\_halite\_bitterns}); gypsum in NaCl at 25, 70 and
+95\,$^\circ$C to 6\,mol/kg~\cite{MarshallSlusher1966}, mean 1.6\,\%, worst
+$-4.8$\,\% (\code{usgsPitzer02\_gypsum\_nacl\_T}).  Where it stops: 1\,atm only
+(the program's molar-volume pressure term on $\log K$ is not applied); only about
+two thirds of the pair records, one $\theta$ in eight and one $\psi$ in six carry
+a temperature function, the rest are 25\,$^\circ$C values held constant, as the program holds
+them, and nine solids are 25\,$^\circ$C constants; single-ion activities and the
+pH are not on the program's MacInnes scale.  Licence: the USGS User Rights
+Notice, which permits modification and redistribution with the notice and a
+statement of the modification; it is not a public-domain dedication
+(\file{NOTICE}, \file{thirdParty/usgs-phreeqc/}).  Primary of the temperature
+functions: Appelo~\cite{Appelo2015DB}, whose Table~2 names the data each fitted
+row rests on.
+
 \paragraph{Not the same as \file{PairSets.H}.}  The engine has two kinds of
 ``set'': the electrolyte \emph{families} of this section, which carry
 set-level physics ($A_\phi$, closure), and the molecular \emph{pair
@@ -56167,6 +56271,19 @@ eqs.~1--3 and steps 1--7 (p.~4580).
 327--337 (1978). Temperature slopes of $\beta^{(0)}$, $\beta^{(1)}$,
 $\beta^{(2)}$ and $C^\phi$ from calorimetry near 25\,\textdegree C, Tables~I--III
 (\S\ref{par:pitzer-linear-slopes-1978}).
+
+\bibitem{ClynnePotter1984} Clynne, M. A., Potter, R. W., II, NaCl solubility in
+NBT-6 and WIPP-A, 0--100\,$^\circ$C, U.S.\ Geological Survey Open-File Report
+84-217 (1984).
+
+\bibitem{MarshallSlusher1966} Marshall, W. L., Slusher, R., Thermodynamics of
+calcium sulfate dihydrate in aqueous sodium chloride solutions, 0--110$^\circ$,
+J.\ Phys.\ Chem.\ 70 (1966) 4015--4027, doi:10.1021/j100884a044.
+
+\bibitem{Appelo2015DB} Appelo, C. A. J., Principles, caveats and improvements in
+databases for calculating hydrogeochemical reactions in saline waters from 0 to
+200\,$^\circ$C and 1 to 1000\,atm, Appl.\ Geochem.\ 55 (2015) 62--71,
+doi:10.1016/j.apgeochem.2014.11.007.
 
 \bibitem{HolmesMesmer1983} Holmes, H. F., \& Mesmer, R. E.,
 ``Thermodynamic Properties of Aqueous Solutions of the Alkali Metal Chlorides

@@ -118,6 +118,26 @@ public:
     //  replaces no value.
     scalar VliqT() const { return VliqT_; }
     bool   hasVliqT() const { return hasVliqT_; }   // declared, not defaulted
+    //  THE RECORD'S OWN LIQUID-DENSITY LAW (`liquidDensity { model
+    //  polynomial; ... }`, non-volatile liquids, 2026-12-26): rho in kg/m3
+    //  at T in K, evaluated as written (the window is soft; the density
+    //  route announces a state outside it).  With the law, `Vliq()` is the
+    //  law's volume at 298.15 K, derived.
+    //  AN ASSUMED ENTHALPY DATUM (`assumedEnthalpyDatum pureLiquid;`,
+    //  2026-12-26; docs/design/nonvolatile-liquid-records.md sec. 4): a
+    //  non-volatile liquid whose formation enthalpy was never measured is
+    //  placed at h = 0 for its pure liquid at 298.15 K.  An IDENTITY, not a
+    //  datum: every balance it enters is a difference over a unit that
+    //  conserves the component, where the constant cancels.  Valid only while
+    //  conserved: the flowsheet checks each unit, a reaction naming it is
+    //  refused (assumedDatumRefusal), and no gas, solid or entropy leg is
+    //  ever priced from it.
+    bool   hasAssumedEnthalpyDatum() const { return assumedEnthalpyDatum_; }
+    std::string assumedDatumRefusal(const std::string& what) const;
+    bool   hasLiquidDensityLaw() const { return !rhoLawCoeffs_.empty(); }
+    scalar liquidDensityLaw(scalar T_K) const;
+    scalar liquidDensityLawTlo() const { return rhoLawTlo_; }
+    scalar liquidDensityLawThi() const { return rhoLawThi_; }
 
     //  The PUBLISHED Hildebrand solubility parameter [Pa^0.5], when the
     //  record declares one.  It is an ANCHOR, never an input: the engine
@@ -436,6 +456,8 @@ public:
     // that has one.  ONE parse, two callers.
     void   readIdentity(const DictPtr& d);
     void   readCubicAlpha(const DictPtr& d);   // C408 slice 0 (cubicAlpha {})
+    void readLiquidDensityLaw(const DictPtr& d);
+    void readAssumedEnthalpyDatum(const DictPtr& d);
     //  `VliqT`, the temperature of the `Vliq` datum (C378): one reader for
     //  both sites that read `Vliq`.
     void   readVliqT(const DictPtr& d);
@@ -974,6 +996,9 @@ private:
     scalar hansenR0_ = 0;             // Pa^0.5, a solute's radius; 0 = none
     std::string reviewReason_;
     scalar      Vliq_    = 0.0;
+    bool        assumedEnthalpyDatum_ = false;   // `assumedEnthalpyDatum pureLiquid;`
+    std::vector<scalar> rhoLawCoeffs_;   // liquidDensity law, kg/m3 = sum c_i T^i
+    scalar      rhoLawTlo_ = 0.0, rhoLawThi_ = 0.0;
     scalar      VliqT_   = 298.15;   // K, the datum's temperature (C378)
     bool        hasVliqT_ = false;
     scalar      solPar_  = 0.0;   // published Hildebrand delta [Pa^0.5]

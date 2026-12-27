@@ -1,0 +1,367 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CURATION DOSSIER -- a scientific work record, NOT runtime property data.
+
+  NOTHING IN THIS FILE IS VISIBLE TO THE SOLVER.  Record resolution looks only
+  in <case>/constant/, data/standards/ and data/local/, so a file here is out
+  of its reach BY CONSTRUCTION -- not by convention.
+
+  Nothing here has been promoted.  Curation state belongs to the evidence
+  process; runtime trust belongs to the numerical record actually admitted
+  to data/standards/, and only an explicit human promotion moves one there
+  (bin/curate/promote-from-dossier).
+
+  MATURITY IS PER PROPERTY, not per component: the properties below may hold
+  different verdicts, and any whole-component summary is DERIVED from them
+  rather than stored beside them.
+
+  Regenerated on every run.  Hand edits are lost.
+\*-----------------------------------------------------------------------------*/
+
+component      ethylBenzene;
+reviewStatus   unreviewed;
+
+properties
+(
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.ethylBenzene-dimethylCarbonate.a_ij  -0.721;   // +/- 0.049 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylBenzene-dimethylCarbonate.a_ji  0.649;   // +/- 0.075 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylBenzene-dimethylCarbonate.b_ij  187;   // +/- 12 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylBenzene-dimethylCarbonate.b_ji  175;   // +/- 18 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "040742365cdf4b20";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylBenzene-dimethylCarbonate-bubble-acs.jced.7b00372.dat";
+            doi       "10.1021/acs.jced.7b00372";
+            sha256    "d7db373526dce14490ebc7cd7c42f771c4b2aae1013b5b3e8a930cd4d5a5a0a5";
+            provenance measured;
+            archiveFile "acs.jced.7b00372.xml";
+            system    "ethylBenzene + dimethylCarbonate";
+            pressure  "93130.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylBenzene-dimethylCarbonate-HE-je020120h-b9.dat";
+            doi       "10.1021/je020120h";
+            sha256    "71bf3eb0107f008c3825280198cd32fde33ea7c62942c6faaf62b53896da29de";
+            provenance measured;
+            archiveFile "je020120h.xml";
+            system    "ethylBenzene + dimethylCarbonate";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0393; max 0.9499; n 30; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.ethylBenzene-dimethylCarbonate.a_ij  -0.721;   // +/- 0.049 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylBenzene-dimethylCarbonate.a_ji  0.649;   // +/- 0.075 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylBenzene-dimethylCarbonate.b_ij  187;   // +/- 12 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylBenzene-dimethylCarbonate.b_ji  175;   // +/- 18 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "040742365cdf4b20";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylBenzene-dimethylCarbonate-bubble-acs.jced.7b00372.dat";
+            doi       "10.1021/acs.jced.7b00372";
+            sha256    "d7db373526dce14490ebc7cd7c42f771c4b2aae1013b5b3e8a930cd4d5a5a0a5";
+            provenance measured;
+            archiveFile "acs.jced.7b00372.xml";
+            system    "ethylBenzene + dimethylCarbonate";
+            pressure  "93130.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylBenzene-dimethylCarbonate-HE-je020120h-b9.dat";
+            doi       "10.1021/je020120h";
+            sha256    "71bf3eb0107f008c3825280198cd32fde33ea7c62942c6faaf62b53896da29de";
+            provenance measured;
+            archiveFile "je020120h.xml";
+            system    "ethylBenzene + dimethylCarbonate";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0393; max 0.9499; n 30; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.ethylBenzene-dimethylCarbonate.a_ij  -0.974;   // +/- 0.067 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylBenzene-dimethylCarbonate.a_ji  0.995;   // +/- 0.100 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylBenzene-dimethylCarbonate.b_ij  178;   // +/- 16 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylBenzene-dimethylCarbonate.b_ji  163;   // +/- 24 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "040742365cdf4b20";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylBenzene-dimethylCarbonate-bubble-acs.jced.7b00372.dat";
+            doi       "10.1021/acs.jced.7b00372";
+            sha256    "d7db373526dce14490ebc7cd7c42f771c4b2aae1013b5b3e8a930cd4d5a5a0a5";
+            provenance measured;
+            archiveFile "acs.jced.7b00372.xml";
+            system    "ethylBenzene + dimethylCarbonate";
+            pressure  "93130.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylBenzene-dimethylCarbonate-HE-je020120h-b9.dat";
+            doi       "10.1021/je020120h";
+            sha256    "71bf3eb0107f008c3825280198cd32fde33ea7c62942c6faaf62b53896da29de";
+            provenance measured;
+            archiveFile "je020120h.xml";
+            system    "ethylBenzene + dimethylCarbonate";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0393; max 0.9499; n 30; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.ethylBenzene-dimethylCarbonate.a_ij  -0.974;   // +/- 0.067 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylBenzene-dimethylCarbonate.a_ji  0.995;   // +/- 0.100 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylBenzene-dimethylCarbonate.b_ij  178;   // +/- 16 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylBenzene-dimethylCarbonate.b_ji  163;   // +/- 24 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "040742365cdf4b20";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylBenzene-dimethylCarbonate-bubble-acs.jced.7b00372.dat";
+            doi       "10.1021/acs.jced.7b00372";
+            sha256    "d7db373526dce14490ebc7cd7c42f771c4b2aae1013b5b3e8a930cd4d5a5a0a5";
+            provenance measured;
+            archiveFile "acs.jced.7b00372.xml";
+            system    "ethylBenzene + dimethylCarbonate";
+            pressure  "93130.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylBenzene-dimethylCarbonate-HE-je020120h-b9.dat";
+            doi       "10.1021/je020120h";
+            sha256    "71bf3eb0107f008c3825280198cd32fde33ea7c62942c6faaf62b53896da29de";
+            provenance measured;
+            archiveFile "je020120h.xml";
+            system    "ethylBenzene + dimethylCarbonate";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0393; max 0.9499; n 30; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.ethylBenzene-dimethylCarbonate.a_ij  -0.550;   // +/- 0.037 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylBenzene-dimethylCarbonate.a_ji  0.335;   // +/- 0.057 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylBenzene-dimethylCarbonate.b_ij  205.6;   // +/- 8.5 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylBenzene-dimethylCarbonate.b_ji  206;   // +/- 14 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "040742365cdf4b20";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylBenzene-dimethylCarbonate-bubble-acs.jced.7b00372.dat";
+            doi       "10.1021/acs.jced.7b00372";
+            sha256    "d7db373526dce14490ebc7cd7c42f771c4b2aae1013b5b3e8a930cd4d5a5a0a5";
+            provenance measured;
+            archiveFile "acs.jced.7b00372.xml";
+            system    "ethylBenzene + dimethylCarbonate";
+            pressure  "93130.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylBenzene-dimethylCarbonate-HE-je020120h-b9.dat";
+            doi       "10.1021/je020120h";
+            sha256    "71bf3eb0107f008c3825280198cd32fde33ea7c62942c6faaf62b53896da29de";
+            provenance measured;
+            archiveFile "je020120h.xml";
+            system    "ethylBenzene + dimethylCarbonate";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0393; max 0.9499; n 30; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.ethylBenzene-dimethylCarbonate.a_ij  -0.550;   // +/- 0.037 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylBenzene-dimethylCarbonate.a_ji  0.335;   // +/- 0.057 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylBenzene-dimethylCarbonate.b_ij  205.6;   // +/- 8.5 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylBenzene-dimethylCarbonate.b_ji  206;   // +/- 14 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "040742365cdf4b20";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylBenzene-dimethylCarbonate-bubble-acs.jced.7b00372.dat";
+            doi       "10.1021/acs.jced.7b00372";
+            sha256    "d7db373526dce14490ebc7cd7c42f771c4b2aae1013b5b3e8a930cd4d5a5a0a5";
+            provenance measured;
+            archiveFile "acs.jced.7b00372.xml";
+            system    "ethylBenzene + dimethylCarbonate";
+            pressure  "93130.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylBenzene-dimethylCarbonate-HE-je020120h-b9.dat";
+            doi       "10.1021/je020120h";
+            sha256    "71bf3eb0107f008c3825280198cd32fde33ea7c62942c6faaf62b53896da29de";
+            provenance measured;
+            archiveFile "je020120h.xml";
+            system    "ethylBenzene + dimethylCarbonate";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0393; max 0.9499; n 30; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+);

@@ -1,0 +1,241 @@
+# platform cpu=13th Gen Intel(R) Core(TM) i7-13620H; arch=x86_64; libc=glibc 2.39; cxx=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0; simd=sse4_1,avx,avx2,fma
+# ANCHOR rows (12): MEASURED gypsum solubility in NaCl at 25, 70 and 95 C, constant/experiments/
+#   (Marshall & Slusher 1966, Table I), on the set UsgsPitzer2025.  Appelo (2015), the set's
+#   ref. 3, shows these measurements in his appendix (Table 3) but does not list them among the
+#   data of the gypsum and Ca-SO4 rows (Table 2: Block & Waters 1968, Blount & Dickson 1969,
+#   Freyer & Voigt 2004): seen by the fit's author, not fitted.  Tolerance 6 %: the set's own
+#   error here (worst -4.8 %, 6.13 mol/kg at 25 C).  The model's own solubility is held to 1e-4
+#   by n_gypsum.  Every other row is self-recorded.
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+diag    gypsum_25C_NaCl_0      I                0.0602145676226    1e-4
+diag    gypsum_25C_NaCl_0      SI_anhydrite     -0.348941968827    abs:3.489e-05
+diag    gypsum_25C_NaCl_0      SI_gypsum        1.93052684949e-10  abs:1e-09
+diag    gypsum_25C_NaCl_0      SI_portlandite   -11.0999268813     abs:0.00111
+diag    gypsum_25C_NaCl_0      T_K              298.15             1e-4
+diag    gypsum_25C_NaCl_0      aw               0.999623607988     1e-4
+diag    gypsum_25C_NaCl_0      chargeImposed    0                  1e-4
+diag    gypsum_25C_NaCl_0      chargeResidual   8.6108974535e-07   abs:8.611e-11
+diag    gypsum_25C_NaCl_0      gamma_Ca         0.332860234876     1e-4
+diag    gypsum_25C_NaCl_0      gamma_SO4        0.332859941785     1e-4
+diag    gypsum_25C_NaCl_0      m_Ca             0.0150536314523    1e-4
+diag    gypsum_25C_NaCl_0      m_SO4            0.0151           0.06    anchor
+diag    gypsum_25C_NaCl_0      mass_gypsum      31841.8463801      1e-4
+diag    gypsum_25C_NaCl_0      n_gypsum         0.184946368548     1e-4
+diag    gypsum_25C_NaCl_0      pH               7                  1e-4
+diag    gypsum_25C_NaCl_1p005  I                1.18702003918      1e-4
+diag    gypsum_25C_NaCl_1p005  SI_anhydrite     -0.318925497816    abs:3.189e-05
+diag    gypsum_25C_NaCl_1p005  SI_glauberite    -2.11387029185     abs:0.0002114
+diag    gypsum_25C_NaCl_1p005  SI_gypsum        2.77218248357e-11  abs:1e-09
+diag    gypsum_25C_NaCl_1p005  SI_halite        -1.9541113241      abs:0.0001954
+diag    gypsum_25C_NaCl_1p005  SI_labile_S      -4.71637053508     1e-4
+diag    gypsum_25C_NaCl_1p005  SI_mirabilite    -1.80564790093     abs:0.0001806
+diag    gypsum_25C_NaCl_1p005  SI_portlandite   -10.8939377441     abs:0.001089
+diag    gypsum_25C_NaCl_1p005  SI_thenardite    -2.5936603971      abs:0.0002594
+diag    gypsum_25C_NaCl_1p005  T_K              298.15             1e-4
+diag    gypsum_25C_NaCl_1p005  aw               0.965668952865     1e-4
+diag    gypsum_25C_NaCl_1p005  chargeImposed    0                  1e-4
+diag    gypsum_25C_NaCl_1p005  chargeResidual   -4.81468975264e-09 abs:1e-12
+diag    gypsum_25C_NaCl_1p005  gamma_Ca         0.189604998432     1e-4
+diag    gypsum_25C_NaCl_1p005  gamma_SO4        0.0685256919586    1e-4
+diag    gypsum_25C_NaCl_1p005  m_Ca             0.0455049897423    1e-4
+diag    gypsum_25C_NaCl_1p005  m_SO4            0.0457           0.06    anchor
+diag    gypsum_25C_NaCl_1p005  mass_gypsum      26599.0969261      1e-4
+diag    gypsum_25C_NaCl_1p005  n_gypsum         0.154495010258     1e-4
+diag    gypsum_25C_NaCl_1p005  pH               7                  1e-4
+diag    gypsum_25C_NaCl_2p024  I                2.24561431453      1e-4
+diag    gypsum_25C_NaCl_2p024  SI_anhydrite     -0.285422199322    abs:2.854e-05
+diag    gypsum_25C_NaCl_2p024  SI_glauberite    -1.59992202776     abs:0.00016
+diag    gypsum_25C_NaCl_2p024  SI_gypsum        6.8034466949e-12   abs:1e-09
+diag    gypsum_25C_NaCl_2p024  SI_halite        -1.32079964461     abs:0.0001321
+diag    gypsum_25C_NaCl_2p024  SI_labile_S      -3.75548060392     1e-4
+diag    gypsum_25C_NaCl_2p024  SI_mirabilite    -1.49271942792     abs:0.0001493
+diag    gypsum_25C_NaCl_2p024  SI_portlandite   -10.7417348243     abs:0.001074
+diag    gypsum_25C_NaCl_2p024  SI_thenardite    -2.11321543151     abs:0.0002113
+diag    gypsum_25C_NaCl_2p024  T_K              298.15             1e-4
+diag    gypsum_25C_NaCl_2p024  aw               0.929130292005     1e-4
+diag    gypsum_25C_NaCl_2p024  chargeImposed    0                  1e-4
+diag    gypsum_25C_NaCl_2p024  chargeResidual   -1.37859661615e-08 abs:1.379e-12
+diag    gypsum_25C_NaCl_2p024  gamma_Ca         0.238823670719     1e-4
+diag    gypsum_25C_NaCl_2p024  gamma_SO4        0.0396434741344    1e-4
+diag    gypsum_25C_NaCl_2p024  m_Ca             0.0554035575244    1e-4
+diag    gypsum_25C_NaCl_2p024  m_SO4            0.0540           0.06    anchor
+diag    gypsum_25C_NaCl_2p024  mass_gypsum      24894.8803081      1e-4
+diag    gypsum_25C_NaCl_2p024  n_gypsum         0.144596442476     1e-4
+diag    gypsum_25C_NaCl_2p024  pH               7                  1e-4
+diag    gypsum_25C_NaCl_4p125  I                4.34708636144      1e-4
+diag    gypsum_25C_NaCl_4p125  SI_anhydrite     -0.201688467889    abs:2.017e-05
+diag    gypsum_25C_NaCl_4p125  SI_glauberite    -0.991309880329    abs:9.913e-05
+diag    gypsum_25C_NaCl_4p125  SI_gypsum        6.83719747485e-12  abs:1e-09
+diag    gypsum_25C_NaCl_4p125  SI_halite        -0.546708859551    abs:5.467e-05
+diag    gypsum_25C_NaCl_4p125  SI_labile_S      -2.70572377192     1e-4
+diag    gypsum_25C_NaCl_4p125  SI_mirabilite    -1.38650966908     abs:0.0001387
+diag    gypsum_25C_NaCl_4p125  SI_portlandite   -10.4903048153     abs:0.001049
+diag    gypsum_25C_NaCl_4p125  SI_thenardite    -1.58833701551     abs:0.0001588
+diag    gypsum_25C_NaCl_4p125  T_K              298.15             1e-4
+diag    gypsum_25C_NaCl_4p125  aw               0.843742166359     1e-4
+diag    gypsum_25C_NaCl_4p125  chargeImposed    0                  1e-4
+diag    gypsum_25C_NaCl_4p125  chargeResidual   -1.22953930908e-08 abs:1.23e-12
+diag    gypsum_25C_NaCl_4p125  gamma_Ca         0.515604870936     1e-4
+diag    gypsum_25C_NaCl_4p125  gamma_SO4        0.0221726443439    1e-4
+diag    gypsum_25C_NaCl_4p125  m_Ca             0.0555215715212    1e-4
+diag    gypsum_25C_NaCl_4p125  m_SO4            0.0560           0.06    anchor
+diag    gypsum_25C_NaCl_4p125  mass_gypsum      24874.5620743      1e-4
+diag    gypsum_25C_NaCl_4p125  n_gypsum         0.144478428479     1e-4
+diag    gypsum_25C_NaCl_4p125  pH               7                  1e-4
+diag    gypsum_25C_NaCl_6p13   I                6.31619118652      1e-4
+diag    gypsum_25C_NaCl_6p13   SI_anhydrite     -0.099763687797    abs:9.976e-06
+diag    gypsum_25C_NaCl_6p13   SI_glauberite    -0.518948052676    abs:5.189e-05
+diag    gypsum_25C_NaCl_6p13   SI_gypsum        3.42836870004e-13  abs:1e-09
+diag    gypsum_25C_NaCl_6p13   SI_halite        0.00697711967622   abs:6.977e-07
+diag    gypsum_25C_NaCl_6p13   SI_labile_S      -1.96484967681     1e-4
+diag    gypsum_25C_NaCl_6p13   SI_mirabilite    -1.52569652202     abs:0.0001526
+diag    gypsum_25C_NaCl_6p13   SI_portlandite   -10.3040011067     abs:0.00103
+diag    gypsum_25C_NaCl_6p13   SI_thenardite    -1.21789996795     abs:0.0001218
+diag    gypsum_25C_NaCl_6p13   T_K              298.15             1e-4
+diag    gypsum_25C_NaCl_6p13   aw               0.750321452618     1e-4
+diag    gypsum_25C_NaCl_6p13   chargeImposed    0                  1e-4
+diag    gypsum_25C_NaCl_6p13   chargeResidual   -8.75217282127e-09 abs:1e-12
+diag    gypsum_25C_NaCl_6p13   gamma_Ca         1.19428579472      1e-4
+diag    gypsum_25C_NaCl_6p13   gamma_SO4        0.0172217198452    1e-4
+diag    gypsum_25C_NaCl_6p13   m_Ca             0.0465477811502    1e-4
+diag    gypsum_25C_NaCl_6p13   m_SO4            0.0489           0.06    anchor
+diag    gypsum_25C_NaCl_6p13   mass_gypsum      26419.5616149      1e-4
+diag    gypsum_25C_NaCl_6p13   n_gypsum         0.15345221885      1e-4
+diag    gypsum_25C_NaCl_6p13   pH               7                  1e-4
+diag    gypsum_70C_NaCl_0p0441 I                0.116860484799     1e-4
+diag    gypsum_70C_NaCl_0p0441 SI_anhydrite     0.138763239559     abs:1.388e-05
+diag    gypsum_70C_NaCl_0p0441 SI_glauberite    -4.08839575203     abs:0.0004088
+diag    gypsum_70C_NaCl_0p0441 SI_gypsum        1.84193993391e-10  abs:1e-09
+diag    gypsum_70C_NaCl_0p0441 SI_halite        -4.57047562221     abs:0.000457
+diag    gypsum_70C_NaCl_0p0441 SI_labile_S      -9.77369773736     1e-4
+diag    gypsum_70C_NaCl_0p0441 SI_mirabilite    -5.420160444       abs:0.000542
+diag    gypsum_70C_NaCl_0p0441 SI_portlandite   -8.76525900556     abs:0.0008765
+diag    gypsum_70C_NaCl_0p0441 SI_thenardite    -4.81273657943     abs:0.0004813
+diag    gypsum_70C_NaCl_0p0441 T_K              343.15             1e-4
+diag    gypsum_70C_NaCl_0p0441 aw               0.998119096131     1e-4
+diag    gypsum_70C_NaCl_0p0441 chargeImposed    0                  1e-4
+diag    gypsum_70C_NaCl_0p0441 chargeResidual   -1.23368216097e-05 abs:1.234e-09
+diag    gypsum_70C_NaCl_0p0441 gamma_Ca         0.234339221457     1e-4
+diag    gypsum_70C_NaCl_0p0441 gamma_SO4        0.22583773018      1e-4
+diag    gypsum_70C_NaCl_0p0441 m_Ca             0.0181898787702    1e-4
+diag    gypsum_70C_NaCl_0p0441 m_SO4            0.0176           0.06    anchor
+diag    gypsum_70C_NaCl_0p0441 mass_gypsum      31301.8849519      1e-4
+diag    gypsum_70C_NaCl_0p0441 n_gypsum         0.18181012123      1e-4
+diag    gypsum_70C_NaCl_0p0441 pH               7                  1e-4
+diag    gypsum_70C_NaCl_0p3887 I                0.51700862759      1e-4
+diag    gypsum_70C_NaCl_0p3887 SI_anhydrite     0.148862847349     abs:1.489e-05
+diag    gypsum_70C_NaCl_0p3887 SI_glauberite    -2.38486246063     abs:0.0002385
+diag    gypsum_70C_NaCl_0p3887 SI_gypsum        1.39117162234e-10  abs:1e-09
+diag    gypsum_70C_NaCl_0p3887 SI_halite        -2.79832555158     abs:0.0002798
+diag    gypsum_70C_NaCl_0p3887 SI_labile_S      -6.38683037019     1e-4
+diag    gypsum_70C_NaCl_0p3887 SI_mirabilite    -3.77722479957     abs:0.0003777
+diag    gypsum_70C_NaCl_0p3887 SI_portlandite   -8.69228902293     abs:0.0008692
+diag    gypsum_70C_NaCl_0p3887 SI_thenardite    -3.11930289583     abs:0.0003119
+diag    gypsum_70C_NaCl_0p3887 T_K              343.15             1e-4
+diag    gypsum_70C_NaCl_0p3887 aw               0.98658057598      1e-4
+diag    gypsum_70C_NaCl_0p3887 chargeImposed    0                  1e-4
+diag    gypsum_70C_NaCl_0p3887 chargeResidual   -2.63945536172e-06 abs:2.639e-10
+diag    gypsum_70C_NaCl_0p3887 gamma_Ca         0.160898694797     1e-4
+diag    gypsum_70C_NaCl_0p3887 gamma_SO4        0.108258696976     1e-4
+diag    gypsum_70C_NaCl_0p3887 m_Ca             0.0320768605946    1e-4
+diag    gypsum_70C_NaCl_0p3887 m_SO4            0.0317           0.06    anchor
+diag    gypsum_70C_NaCl_0p3887 mass_gypsum      28910.9910652      1e-4
+diag    gypsum_70C_NaCl_0p3887 n_gypsum         0.167923139405     1e-4
+diag    gypsum_70C_NaCl_0p3887 pH               7                  1e-4
+diag    gypsum_70C_NaCl_2p048  I                2.26451093312      1e-4
+diag    gypsum_70C_NaCl_2p048  SI_anhydrite     0.202441733368     abs:2.024e-05
+diag    gypsum_70C_NaCl_2p048  SI_glauberite    -1.12242717023     abs:0.0001122
+diag    gypsum_70C_NaCl_2p048  SI_gypsum        2.61088928255e-11  abs:1e-09
+diag    gypsum_70C_NaCl_2p048  SI_halite        -1.34801834527     abs:0.0001348
+diag    gypsum_70C_NaCl_2p048  SI_labile_S      -3.96911756153     1e-4
+diag    gypsum_70C_NaCl_2p048  SI_mirabilite    -2.83626282584     abs:0.0002836
+diag    gypsum_70C_NaCl_2p048  SI_portlandite   -8.452826474       abs:0.0008453
+diag    gypsum_70C_NaCl_2p048  SI_thenardite    -1.91044649144     abs:0.000191
+diag    gypsum_70C_NaCl_2p048  T_K              343.15             1e-4
+diag    gypsum_70C_NaCl_2p048  aw               0.927562361662     1e-4
+diag    gypsum_70C_NaCl_2p048  chargeImposed    0                  1e-4
+diag    gypsum_70C_NaCl_2p048  chargeResidual   -6.28827409199e-07 abs:6.288e-11
+diag    gypsum_70C_NaCl_2p048  gamma_Ca         0.187227087954     1e-4
+diag    gypsum_70C_NaCl_2p048  gamma_SO4        0.0369635528058    1e-4
+diag    gypsum_70C_NaCl_2p048  m_Ca             0.0541273955178    1e-4
+diag    gypsum_70C_NaCl_2p048  m_SO4            0.0546           0.06    anchor
+diag    gypsum_70C_NaCl_2p048  mass_gypsum      25114.5945685      1e-4
+diag    gypsum_70C_NaCl_2p048  n_gypsum         0.145872604482     1e-4
+diag    gypsum_70C_NaCl_2p048  pH               7                  1e-4
+diag    gypsum_70C_NaCl_4p29   I                4.51540236685      1e-4
+diag    gypsum_70C_NaCl_4p29   SI_anhydrite     0.292205982172     abs:2.922e-05
+diag    gypsum_70C_NaCl_4p29   SI_glauberite    -0.454363666548    abs:4.544e-05
+diag    gypsum_70C_NaCl_4p29   SI_gypsum        3.05533376377e-12  abs:1e-09
+diag    gypsum_70C_NaCl_4p29   SI_halite        -0.539324917609    abs:5.393e-05
+diag    gypsum_70C_NaCl_4p29   SI_labile_S      -2.8125190518      1e-4
+diag    gypsum_70C_NaCl_4p29   SI_mirabilite    -2.7067848151      abs:0.0002707
+diag    gypsum_70C_NaCl_4p29   SI_portlandite   -8.22087980133     abs:0.0008221
+diag    gypsum_70C_NaCl_4p29   SI_thenardite    -1.33214723656     abs:0.0001332
+diag    gypsum_70C_NaCl_4p29   T_K              343.15             1e-4
+diag    gypsum_70C_NaCl_4p29   aw               0.83649046184      1e-4
+diag    gypsum_70C_NaCl_4p29   chargeImposed    0                  1e-4
+diag    gypsum_70C_NaCl_4p29   chargeResidual   -2.98941501726e-07 abs:2.989e-11
+diag    gypsum_70C_NaCl_4p29   gamma_Ca         0.377225248087     1e-4
+diag    gypsum_70C_NaCl_4p29   gamma_SO4        0.0208136316596    1e-4
+diag    gypsum_70C_NaCl_4p29   m_Ca             0.0563502674405    1e-4
+diag    gypsum_70C_NaCl_4p29   m_SO4            0.0575           0.06    anchor
+diag    gypsum_70C_NaCl_4p29   mass_gypsum      24731.8871553      1e-4
+diag    gypsum_70C_NaCl_4p29   n_gypsum         0.143649732559     1e-4
+diag    gypsum_70C_NaCl_4p29   pH               7                  1e-4
+diag    gypsum_95C_NaCl_0      I                0.0494497154103    1e-4
+diag    gypsum_95C_NaCl_0      SI_anhydrite     0.369080759409     abs:3.691e-05
+diag    gypsum_95C_NaCl_0      SI_gypsum        2.5853452712e-10   abs:1e-09
+diag    gypsum_95C_NaCl_0      SI_portlandite   -7.90982902717     abs:0.000791
+diag    gypsum_95C_NaCl_0      T_K              368.15             1e-4
+diag    gypsum_95C_NaCl_0      aw               0.999715376723     1e-4
+diag    gypsum_95C_NaCl_0      chargeImposed    0                  1e-4
+diag    gypsum_95C_NaCl_0      chargeResidual   -0.000118356877883 abs:1.184e-08
+diag    gypsum_95C_NaCl_0      gamma_Ca         0.280080901191     1e-4
+diag    gypsum_95C_NaCl_0      gamma_SO4        0.280081307535     1e-4
+diag    gypsum_95C_NaCl_0      m_Ca             0.0123617299396    1e-4
+diag    gypsum_95C_NaCl_0      m_SO4            0.0123           0.06    anchor
+diag    gypsum_95C_NaCl_0      mass_gypsum      32305.3056798      1e-4
+diag    gypsum_95C_NaCl_0      n_gypsum         0.18763827006      1e-4
+diag    gypsum_95C_NaCl_0      pH               7                  1e-4
+diag    gypsum_95C_NaCl_0p973  I                1.14151126363      1e-4
+diag    gypsum_95C_NaCl_0p973  SI_anhydrite     0.398016644913     abs:3.98e-05
+diag    gypsum_95C_NaCl_0p973  SI_glauberite    -1.43132155786     abs:0.0001431
+diag    gypsum_95C_NaCl_0p973  SI_gypsum        4.70254946094e-11  abs:1e-09
+diag    gypsum_95C_NaCl_0p973  SI_halite        -2.03322639729     abs:0.0002033
+diag    gypsum_95C_NaCl_0p973  SI_labile_S      -5.42475180063     1e-4
+diag    gypsum_95C_NaCl_0p973  SI_mirabilite    -3.55246593517     abs:0.0003552
+diag    gypsum_95C_NaCl_0p973  SI_portlandite   -7.7344681732      abs:0.0007734
+diag    gypsum_95C_NaCl_0p973  SI_thenardite    -2.39800621766     abs:0.0002398
+diag    gypsum_95C_NaCl_0p973  T_K              368.15             1e-4
+diag    gypsum_95C_NaCl_0p973  aw               0.966959822168     1e-4
+diag    gypsum_95C_NaCl_0p973  chargeImposed    0                  1e-4
+diag    gypsum_95C_NaCl_0p973  chargeResidual   -3.93700545551e-06 abs:3.937e-10
+diag    gypsum_95C_NaCl_0p973  gamma_Ca         0.131553074819     1e-4
+diag    gypsum_95C_NaCl_0p973  gamma_SO4        0.0548829619485    1e-4
+diag    gypsum_95C_NaCl_0p973  m_Ca             0.0421268011748    1e-4
+diag    gypsum_95C_NaCl_0p973  m_SO4            0.0427           0.06    anchor
+diag    gypsum_95C_NaCl_0p973  mass_gypsum      27180.7128953      1e-4
+diag    gypsum_95C_NaCl_0p973  n_gypsum         0.157873198825     1e-4
+diag    gypsum_95C_NaCl_0p973  pH               7                  1e-4
+diag    gypsum_95C_NaCl_2p043  I                2.25643705243      1e-4
+diag    gypsum_95C_NaCl_2p043  SI_anhydrite     0.43335826772      abs:4.334e-05
+diag    gypsum_95C_NaCl_2p043  SI_glauberite    -0.862036650529    abs:8.62e-05
+diag    gypsum_95C_NaCl_2p043  SI_gypsum        1.87174720168e-11  abs:1e-09
+diag    gypsum_95C_NaCl_2p043  SI_halite        -1.35946212425     abs:0.0001359
+diag    gypsum_95C_NaCl_2p043  SI_labile_S      -4.35686523162     1e-4
+diag    gypsum_95C_NaCl_2p043  SI_mirabilite    -3.19523076482     abs:0.0003195
+diag    gypsum_95C_NaCl_2p043  SI_portlandite   -7.59498787616     abs:0.0007595
+diag    gypsum_95C_NaCl_2p043  SI_thenardite    -1.86406293314     abs:0.0001864
+diag    gypsum_95C_NaCl_2p043  T_K              368.15             1e-4
+diag    gypsum_95C_NaCl_2p043  aw               0.928405314447     1e-4
+diag    gypsum_95C_NaCl_2p043  chargeImposed    0                  1e-4
+diag    gypsum_95C_NaCl_2p043  chargeResidual   -1.97245557593e-06 abs:1.972e-10
+diag    gypsum_95C_NaCl_2p043  gamma_Ca         0.155338832876     1e-4
+diag    gypsum_95C_NaCl_2p043  gamma_SO4        0.0314277593145    1e-4
+diag    gypsum_95C_NaCl_2p043  m_Ca             0.0533582243158    1e-4
+diag    gypsum_95C_NaCl_2p043  m_SO4            0.0538           0.06    anchor
+diag    gypsum_95C_NaCl_2p043  mass_gypsum      25247.021236       1e-4
+diag    gypsum_95C_NaCl_2p043  n_gypsum         0.146641775684     1e-4
+diag    gypsum_95C_NaCl_2p043  pH               7                  1e-4

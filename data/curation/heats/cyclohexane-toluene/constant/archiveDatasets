@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  constant/archiveDatasets -- WHERE the measurements of cyclohexane-toluene
+  come from, and how to regenerate them.  NO MEASURED POINT IS IN THIS TREE
+  (Vitor, 2026-11-10: the measured series are not copied; only the fitted
+  parameters are kept).  `bin/choupo-curate fetch <case>` writes each
+  dataset into constant/archiveExtracts/ (gitignored): the article file is taken from
+  the local ThermoML cache when it holds it, else from the NIST URL below,
+  and BOTH sha256 sums are checked -- a mismatch refuses, an unreachable
+  NIST is reported NOT RUN, never a pass.
+\*-----------------------------------------------------------------------------*/
+
+recordType    archiveDatasets;
+
+archive
+{
+    tarball   "ThermoML.v2020-09-30.tgz";
+    doi       "10.18434/mds2-2422";
+    note      "the finding aid; each article file is also served one by one at the NIST URL";
+}
+
+datasets
+(
+    {
+        file          "constant/archiveExtracts/cyclohexane-toluene-bubble-j.tca.2017.12.010.dat";
+        role          fit;
+        doi           "10.1016/j.tca.2017.12.010";
+        url           "https://trc.nist.gov/ThermoML/10.1016/j.tca.2017.12.010.xml";
+        page          "https://trc.nist.gov/ThermoML/10.1016/j.tca.2017.12.010.json";
+        articleFile   "j.tca.2017.12.010.xml";
+        articleSha256 "dcbca938bc27cae77482212e0a66c77396586bd2406e1dd043ab2bd20e2d6a7b";
+        block         7;
+        filter        ( --interior-only );
+        extract       "bin/choupo-thermoml extract-vle <article file> --block 7 --interior-only --into <dir>";
+        sha256        "0d6463505d84479b10726f0badd4e848dfe641062a8a09eb5587efe0570dac88";
+        identity
+        {
+            cyclohexane    { cas "110-82-7"; inchiKey "XDTMQSROBMDMFD-UHFFFAOYSA-N"; }
+            toluene        { cas "108-88-3"; inchiKey "YXFVVABEGXRONW-UHFFFAOYSA-N"; }
+        }
+    }
+    {
+        file          "constant/archiveExtracts/cyclohexane-toluene-HE-j.jct.2008.12.004-b6.dat";
+        role          fit;
+        extractor     excessEnthalpy;
+        doi           "10.1016/j.jct.2008.12.004";
+        url           "https://trc.nist.gov/ThermoML/10.1016/j.jct.2008.12.004.xml";
+        page          "https://trc.nist.gov/ThermoML/10.1016/j.jct.2008.12.004.json";
+        articleFile   "j.jct.2008.12.004.xml";
+        articleSha256 "a255a95b05169166bd8754b114a617bf12a16def9a06b73d4da19657d31ccc76";
+        block         6;
+        xOf           cyclohexane;
+        tMin          270;
+        tMax          402.12;
+        extract       "bin/choupo-thermoml extract-he <article file> --block 6 --x-of cyclohexane --tmin 270 --tmax 402.12 --into <dir>";
+        sha256        "64661abebfc16d82cf77f6822ce610679cafd3d596670fa2f0f0f22a74aa8f36";
+        identity
+        {
+            cyclohexane    { cas "110-82-7"; inchiKey "XDTMQSROBMDMFD-UHFFFAOYSA-N"; }
+            toluene        { cas "108-88-3"; inchiKey "YXFVVABEGXRONW-UHFFFAOYSA-N"; }
+        }
+    }
+);

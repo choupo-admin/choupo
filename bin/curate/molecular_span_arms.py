@@ -10,7 +10,8 @@ Called by check_regressed_pairs.py after the electrolyte arms; runnable alone:
     bin/curate/molecular_span_arms.py        # exit 0 + one OK line, or 1
 
 ARM (p)  AN INFINITE-DILUTION gamma IS ANNOUNCED OFF THE SPAN (PO-01).
-         nButanol + nHeptane, NRTL, `activityCoefficients` at 303.15 K (below
+         nButanol + nHeptane, NRTL, `activityCoefficients` 15 K below the low end of the pair's
+         declared span, read from the record (303.15 K until lote 56 widened it; below
          the pair's declared span) with nButanol at EXACTLY zero: the value the
          op publishes IS the infinite-dilution coefficient, so the run prints
          exactly ONE `[pair-span]` line for the pair and records it in the
@@ -99,12 +100,22 @@ def _span_lines(out, needle=None):
             and (needle is None or needle in ln)]
 
 
+def below_span_T(stem="nButanol-nHeptane", by=15.0):
+    """15 K below the low end of the catalogue pair's declared temperature span:
+    the probe stays BELOW the span whatever span the record declares (lote 56
+    refitted this pair to heats of mixing down to 298.15 K)."""
+    t = (ROOT / "data" / "standards" / "parameters" / "NRTL" / f"{stem}.dat").read_text()
+    m = re.search(r"temperature\s*\{\s*min\s+([0-9.eE+-]+)\s*K", t)
+    return round(float(m.group(1)) - by, 2) if m else 303.15
+
+
 def arm_p(tmp, fails):
     comps = ["nButanol", "nHeptane"]
+    T = below_span_T()
     rc0, out0 = _case(tmp, "p0", comps, "NRTL",
-                      [_gamma_op("g", 303.15, {"nButanol": 0.0, "nHeptane": 1.0})])
+                      [_gamma_op("g", T, {"nButanol": 0.0, "nHeptane": 1.0})])
     rc1, out1 = _case(tmp, "p1", comps, "NRTL",
-                      [_gamma_op("g", 303.15, {"nButanol": 1e-9, "nHeptane": 1.0})])
+                      [_gamma_op("g", T, {"nButanol": 1e-9, "nHeptane": 1.0})])
     if rc0 or rc1:
         fails.append(f"arm (p): a probe exited {rc0}/{rc1} -- cannot run, so it must not pass")
         return 0
@@ -129,7 +140,7 @@ def arm_p(tmp, fails):
                      "an announcement must move no number")
     #  Over-reach: the pair's two components both absent (a pure third) is not read.
     rc2, out2 = _case(tmp, "p2", ["nButanol", "nHeptane", "water"], "NRTL",
-                      [_gamma_op("g", 303.15, {"nButanol": 0.0, "nHeptane": 0.0,
+                      [_gamma_op("g", T, {"nButanol": 0.0, "nHeptane": 0.0,
                                                "water": 1.0})])
     if rc2 == 0 and _span_lines(out2, "nButanol-nHeptane") + \
             _span_lines(out2, "nHeptane-nButanol"):

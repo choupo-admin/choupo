@@ -1,0 +1,473 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CURATION DOSSIER -- a scientific work record, NOT runtime property data.
+
+  NOTHING IN THIS FILE IS VISIBLE TO THE SOLVER.  Record resolution looks only
+  in <case>/constant/, data/standards/ and data/local/, so a file here is out
+  of its reach BY CONSTRUCTION -- not by convention.
+
+  Nothing here has been promoted.  Curation state belongs to the evidence
+  process; runtime trust belongs to the numerical record actually admitted
+  to data/standards/, and only an explicit human promotion moves one there
+  (bin/curate/promote-from-dossier).
+
+  MATURITY IS PER PROPERTY, not per component: the properties below may hold
+  different verdicts, and any whole-component summary is DERIVED from them
+  rather than stored beside them.
+
+  Regenerated on every run.  Hand edits are lost.
+\*-----------------------------------------------------------------------------*/
+
+component      nButylAcetate;
+reviewStatus   unreviewed;
+
+properties
+(
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nButylAcetate-cyclohexane.a_ij  0.78;   // +/- 0.52 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButylAcetate-cyclohexane.a_ji  -3.55;   // +/- 0.51 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButylAcetate-cyclohexane.b_ij  -330;   // +/- 130 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButylAcetate-cyclohexane.b_ji  1490;   // +/- 120 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "6fa63c322b219aa7";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nButylAcetate-cyclohexane-bubble-je3005408.dat";
+            doi       "10.1021/je3005408";
+            sha256    "54ca82165fb8598785c138cdc861048ca1db677e09b31cb7deb81f15b86fdddf";
+            provenance measured;
+            archiveFile "je3005408.xml";
+            system    "nButylAcetate + cyclohexane";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nButylAcetate-cyclohexane-HE-j.fluid.2005.06.011-b24.dat";
+            doi       "10.1016/j.fluid.2005.06.011";
+            sha256    "be5932c8f8e81ccb52922dd10439f6dbf0bbf7502aee18ac99acb276d7e4f096";
+            provenance measured;
+            archiveFile "j.fluid.2005.06.011.xml";
+            system    "nButylAcetate + cyclohexane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0375; max 0.9425; n 71; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nButylAcetate-cyclohexane.a_ij  0.78;   // +/- 0.52 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButylAcetate-cyclohexane.a_ji  -3.55;   // +/- 0.51 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButylAcetate-cyclohexane.b_ij  -330;   // +/- 130 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButylAcetate-cyclohexane.b_ji  1490;   // +/- 120 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "6fa63c322b219aa7";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nButylAcetate-cyclohexane-bubble-je3005408.dat";
+            doi       "10.1021/je3005408";
+            sha256    "54ca82165fb8598785c138cdc861048ca1db677e09b31cb7deb81f15b86fdddf";
+            provenance measured;
+            archiveFile "je3005408.xml";
+            system    "nButylAcetate + cyclohexane";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nButylAcetate-cyclohexane-HE-j.fluid.2005.06.011-b24.dat";
+            doi       "10.1016/j.fluid.2005.06.011";
+            sha256    "be5932c8f8e81ccb52922dd10439f6dbf0bbf7502aee18ac99acb276d7e4f096";
+            provenance measured;
+            archiveFile "j.fluid.2005.06.011.xml";
+            system    "nButylAcetate + cyclohexane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0375; max 0.9425; n 71; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nButylAcetate-cyclohexane.a_ij  0.84;   // +/- 0.63 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButylAcetate-cyclohexane.a_ji  -3.78;   // +/- 0.71 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButylAcetate-cyclohexane.b_ij  -470;   // +/- 150 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButylAcetate-cyclohexane.b_ji  1720;   // +/- 160 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "6fa63c322b219aa7";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nButylAcetate-cyclohexane-bubble-je3005408.dat";
+            doi       "10.1021/je3005408";
+            sha256    "54ca82165fb8598785c138cdc861048ca1db677e09b31cb7deb81f15b86fdddf";
+            provenance measured;
+            archiveFile "je3005408.xml";
+            system    "nButylAcetate + cyclohexane";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nButylAcetate-cyclohexane-HE-j.fluid.2005.06.011-b24.dat";
+            doi       "10.1016/j.fluid.2005.06.011";
+            sha256    "be5932c8f8e81ccb52922dd10439f6dbf0bbf7502aee18ac99acb276d7e4f096";
+            provenance measured;
+            archiveFile "j.fluid.2005.06.011.xml";
+            system    "nButylAcetate + cyclohexane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0375; max 0.9425; n 71; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nButylAcetate-cyclohexane.a_ij  0.84;   // +/- 0.63 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButylAcetate-cyclohexane.a_ji  -3.78;   // +/- 0.71 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButylAcetate-cyclohexane.b_ij  -470;   // +/- 150 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButylAcetate-cyclohexane.b_ji  1720;   // +/- 160 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "6fa63c322b219aa7";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nButylAcetate-cyclohexane-bubble-je3005408.dat";
+            doi       "10.1021/je3005408";
+            sha256    "54ca82165fb8598785c138cdc861048ca1db677e09b31cb7deb81f15b86fdddf";
+            provenance measured;
+            archiveFile "je3005408.xml";
+            system    "nButylAcetate + cyclohexane";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nButylAcetate-cyclohexane-HE-j.fluid.2005.06.011-b24.dat";
+            doi       "10.1016/j.fluid.2005.06.011";
+            sha256    "be5932c8f8e81ccb52922dd10439f6dbf0bbf7502aee18ac99acb276d7e4f096";
+            provenance measured;
+            archiveFile "j.fluid.2005.06.011.xml";
+            system    "nButylAcetate + cyclohexane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0375; max 0.9425; n 71; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nButylAcetate-cyclohexane.a_ij  0.71;   // +/- 0.40 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButylAcetate-cyclohexane.a_ji  -3.31;   // +/- 0.30 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButylAcetate-cyclohexane.b_ij  -197;   // +/- 98 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButylAcetate-cyclohexane.b_ji  1295;   // +/- 66 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "6fa63c322b219aa7";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nButylAcetate-cyclohexane-bubble-je3005408.dat";
+            doi       "10.1021/je3005408";
+            sha256    "54ca82165fb8598785c138cdc861048ca1db677e09b31cb7deb81f15b86fdddf";
+            provenance measured;
+            archiveFile "je3005408.xml";
+            system    "nButylAcetate + cyclohexane";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nButylAcetate-cyclohexane-HE-j.fluid.2005.06.011-b24.dat";
+            doi       "10.1016/j.fluid.2005.06.011";
+            sha256    "be5932c8f8e81ccb52922dd10439f6dbf0bbf7502aee18ac99acb276d7e4f096";
+            provenance measured;
+            archiveFile "j.fluid.2005.06.011.xml";
+            system    "nButylAcetate + cyclohexane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0375; max 0.9425; n 71; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nButylAcetate-cyclohexane.a_ij  0.71;   // +/- 0.40 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButylAcetate-cyclohexane.a_ji  -3.31;   // +/- 0.30 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButylAcetate-cyclohexane.b_ij  -197;   // +/- 98 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButylAcetate-cyclohexane.b_ji  1295;   // +/- 66 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "6fa63c322b219aa7";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nButylAcetate-cyclohexane-bubble-je3005408.dat";
+            doi       "10.1021/je3005408";
+            sha256    "54ca82165fb8598785c138cdc861048ca1db677e09b31cb7deb81f15b86fdddf";
+            provenance measured;
+            archiveFile "je3005408.xml";
+            system    "nButylAcetate + cyclohexane";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nButylAcetate-cyclohexane-HE-j.fluid.2005.06.011-b24.dat";
+            doi       "10.1016/j.fluid.2005.06.011";
+            sha256    "be5932c8f8e81ccb52922dd10439f6dbf0bbf7502aee18ac99acb276d7e4f096";
+            provenance measured;
+            archiveFile "j.fluid.2005.06.011.xml";
+            system    "nButylAcetate + cyclohexane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0375; max 0.9425; n 71; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_uniquac;   // type fitParameters
+    model          "UNIQUAC binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nButylAcetate-cyclohexane.a_ij  -349;   // +/- 92 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButylAcetate-cyclohexane.a_ji  677;   // +/- 70 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButylAcetate-cyclohexane.b_ij  0.98;   // +/- 0.38 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButylAcetate-cyclohexane.b_ji  -1.79;   // +/- 0.32 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "6fa63c322b219aa7";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nButylAcetate-cyclohexane-bubble-je3005408.dat";
+            doi       "10.1021/je3005408";
+            sha256    "54ca82165fb8598785c138cdc861048ca1db677e09b31cb7deb81f15b86fdddf";
+            provenance measured;
+            archiveFile "je3005408.xml";
+            system    "nButylAcetate + cyclohexane";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nButylAcetate-cyclohexane-HE-j.fluid.2005.06.011-b24.dat";
+            doi       "10.1016/j.fluid.2005.06.011";
+            sha256    "be5932c8f8e81ccb52922dd10439f6dbf0bbf7502aee18ac99acb276d7e4f096";
+            provenance measured;
+            archiveFile "j.fluid.2005.06.011.xml";
+            system    "nButylAcetate + cyclohexane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0375; max 0.9425; n 71; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_uniquac_start2;   // type fitParameters
+    model          "UNIQUAC binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nButylAcetate-cyclohexane.a_ij  -349;   // +/- 92 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButylAcetate-cyclohexane.a_ji  677;   // +/- 70 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButylAcetate-cyclohexane.b_ij  0.98;   // +/- 0.38 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButylAcetate-cyclohexane.b_ji  -1.79;   // +/- 0.32 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "6fa63c322b219aa7";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nButylAcetate-cyclohexane-bubble-je3005408.dat";
+            doi       "10.1021/je3005408";
+            sha256    "54ca82165fb8598785c138cdc861048ca1db677e09b31cb7deb81f15b86fdddf";
+            provenance measured;
+            archiveFile "je3005408.xml";
+            system    "nButylAcetate + cyclohexane";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nButylAcetate-cyclohexane-HE-j.fluid.2005.06.011-b24.dat";
+            doi       "10.1016/j.fluid.2005.06.011";
+            sha256    "be5932c8f8e81ccb52922dd10439f6dbf0bbf7502aee18ac99acb276d7e4f096";
+            provenance measured;
+            archiveFile "j.fluid.2005.06.011.xml";
+            system    "nButylAcetate + cyclohexane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0375; max 0.9425; n 71; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+);

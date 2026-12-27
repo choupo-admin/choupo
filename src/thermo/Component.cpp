@@ -335,7 +335,7 @@ void Component::readFromDict(const DictPtr& d)
     Tb_      = d->lookupScalarOrDefault("Tb",      0.0);
     Hvap_Tb_ = d->lookupScalarOrDefault("HvapTb",  0.0);
     Vliq_    = d->lookupScalarOrDefault("Vliq",    0.0);
-    readVliqT(d);
+    readVliqT(d);  readLiquidDensityLaw(d);   // the law, when the record carries one (2026-12-26)
     //  A saturated-liquid volume exists only below the critical point: a
     //  datum at or above Tc is not one (docs/design/liquid-volume-datum-
     //  temperature.md, grammar line 3).
@@ -1269,7 +1269,7 @@ void Component::readFromDict(const DictPtr& d)
         }
         catch (...) { elecCation_.clear(); elecAnion_.clear(); }
         hasElec_ = !elecCation_.empty() && !elecAnion_.empty();
-    }
+    }   readAssumedEnthalpyDatum(d);   // LAST (2026-12-26): it needs the liquid Cp and the datum block read above
 }
 
 // Per-component enthalpy at (T, target_phase) referenced to formation.
@@ -1305,8 +1305,8 @@ scalar Component::gasLegS_(scalar T) const
 
 scalar Component::h_formation(scalar T, const std::string& targetPhase) const
 {
-    if (!hasGibbsData_)
-        throw std::runtime_error("Component '" + name_ +
+    if (assumedEnthalpyDatum_ && targetPhase != "liquid") throw std::runtime_error(assumedDatumRefusal("its " + targetPhase + " enthalpy (only the liquid is placed by an assumed datum)"));
+    if (!hasGibbsData_ && !assumedEnthalpyDatum_) throw std::runtime_error("Component '" + name_ +
             "': h_formation needs standardThermochemistry block in .dat");
 
     // Integrators -- throws clearly if the relevant Cp model is missing.
@@ -1465,8 +1465,8 @@ scalar Component::h_formation(scalar T, const std::string& targetPhase) const
 //  record's own had nowhere to go.
 scalar Component::s_formation(scalar T_K, const std::string& targetPhase) const
 {
-    if (!hasGibbsData_)
-        throw std::runtime_error("Component '" + name_ +
+    if (assumedEnthalpyDatum_) throw std::runtime_error(assumedDatumRefusal("its entropy of formation"));
+    if (!hasGibbsData_) throw std::runtime_error("Component '" + name_ +
             "': s_formation needs a standardThermochemistry block");
 
     auto sLiqIntegral = [&](scalar Tend) -> scalar {
@@ -1859,8 +1859,8 @@ void Component::requireIdealGasRung(const char* fn) const
 
 scalar Component::h_pure_ig(scalar T) const
 {
-    if (!hasGibbsData_)
-        throw std::runtime_error("Component '" + name_ +
+    if (assumedEnthalpyDatum_) throw std::runtime_error(assumedDatumRefusal("its ideal-gas enthalpy"));
+    if (!hasGibbsData_) throw std::runtime_error("Component '" + name_ +
             "': h_pure_ig(T) needs a standardThermochemistry block in its .dat");
     requireIdealGasRung("h_pure_ig");
     if (!cpGas_)
@@ -1887,8 +1887,8 @@ scalar Component::h_pure_ig(scalar T) const
 
 scalar Component::s_pure_ig(scalar T) const
 {
-    if (!hasGibbsData_)
-        throw std::runtime_error("Component '" + name_ +
+    if (assumedEnthalpyDatum_) throw std::runtime_error(assumedDatumRefusal("its ideal-gas entropy"));
+    if (!hasGibbsData_) throw std::runtime_error("Component '" + name_ +
             "': s_pure_ig(T) needs a standardThermochemistry block in its .dat");
     requireIdealGasRung("s_pure_ig");
     if (!cpGas_)
@@ -2499,6 +2499,129 @@ void Component::readCubicAlpha(const DictPtr& d)
             cubicAlpha_[cubic] = f;
         }
     }
+}
+
+} // namespace Choupo
+
+#include <cstdlib>   // std::getenv, std::strtod (the sabotage hook below)
+
+namespace Choupo
+{
+
+//  THE RECORD'S OWN LIQUID-DENSITY LAW (non-volatile liquids, 2026-12-26;
+//  docs/design/nonvolatile-liquid-records.md).  A liquid with no critical
+//  constants -- an ionic liquid, which decomposes long before any critical
+//  point -- had one volume route only: `Vliq`, flat in T, announced.  Its
+//  measured density is printed as a law in T, and the law is the record's
+//  primitive:
+//
+//      liquidDensity { model polynomial; coefficients ( c0 c1 ... ); Trange ( lo hi ); }
+//      rho / (kg m-3) = sum_i c_i (T/K)^i
+//
+//  One quantity, one home: the record carries the LAW or a `Vliq`, never
+//  both (the volume at 298.15 K is derived from the law, for the readers
+//  that ask for `Vliq`).  The window is SOFT, as every polynomial law's is:
+//  outside it the value is returned and announced by the density route.
+void Component::readLiquidDensityLaw(const DictPtr& d)
+{
+    if (!d->found("liquidDensity")) return;
+    const auto ld = d->subDict("liquidDensity");
+    const std::string where = "component '" + name_ + "': liquidDensity";
+    if (ld->lookupWordOrDefault("model", "") != "polynomial")
+        throw std::runtime_error(where + " -- `model polynomial;` is the one"
+            " form this block takes (rho/(kg m-3) = sum_i c_i (T/K)^i);"
+            " write it, with `coefficients` and `Trange`.");
+    for (const char* k : { "coefficients", "Trange" })
+        if (!ld->found(k))
+            throw std::runtime_error(where + " -- `" + std::string(k)
+                + "` is required.");
+    for (const auto& w : ld->keys())
+        if (w != "model" && w != "coefficients" && w != "Trange")
+            throw std::runtime_error(where + " -- key `" + w + "` is not part"
+                " of this block (model, coefficients, Trange); the source goes"
+                " in the record's provenance { liquidDensity { ... } }.");
+    if (d->found("Vliq") || d->found("VliqT"))
+        throw std::runtime_error("component '" + name_ + "': declares both a"
+            " `liquidDensity` law and `Vliq` -- the volume at a temperature is"
+            " the law evaluated there, so the record gives it ONE home.  Remove"
+            " `Vliq` (and `VliqT`); the engine derives the volume from the law.");
+    rhoLawCoeffs_ = ld->lookupList("coefficients");
+    const auto tr = ld->lookupList("Trange");
+    if (rhoLawCoeffs_.empty() || tr.size() != 2 || !(tr[0] > 0.0) || !(tr[1] > tr[0]))
+        throw std::runtime_error(where + " -- `coefficients` must hold at"
+            " least one value and `Trange` two increasing temperatures (K).");
+    rhoLawTlo_ = tr[0];
+    rhoLawThi_ = tr[1];
+    const scalar rho298 = liquidDensityLaw(298.15);
+    if (!(rho298 > 0.0) || !(MW_ > 0.0))
+        throw std::runtime_error(where + " -- the law gives " + std::to_string(rho298)
+            + " kg/m3 at 298.15 K; a density must be positive (and MW declared).");
+    //  DERIVED, for the readers of `Vliq` (Hildebrand, Poynting, ...): the
+    //  law at 298.15 K, the default datum temperature.
+    Vliq_ = MW_ * 1.0e-3 / rho298;
+}
+
+scalar Component::liquidDensityLaw(scalar T) const
+{
+    scalar rho = 0.0, Tp = 1.0;
+    for (scalar c : rhoLawCoeffs_) { rho += c * Tp; Tp *= T; }
+    return rho;
+}
+
+} // namespace Choupo
+
+namespace Choupo
+{
+
+//  `assumedEnthalpyDatum pureLiquid;` -- opt-in by the RECORD, in one word
+//  that names the reference state the zero is placed on.  Refused beside a
+//  measured datum (two homes), on anything but a non-volatile liquid (a
+//  vapour or solid leg would need a latent heat the identity cannot
+//  supply), and without a liquid heat capacity (the sensible leg is the
+//  only part of h that is not assumed).
+void Component::readAssumedEnthalpyDatum(const DictPtr& d)
+{
+    if (!d->found("assumedEnthalpyDatum")) return;
+    const std::string where = "component '" + name_ + "': assumedEnthalpyDatum";
+    const std::string w = d->lookupWord("assumedEnthalpyDatum");
+    if (w != "pureLiquid")
+        throw std::runtime_error(where + " '" + w + "' -- the one reference"
+            " state this identity is placed on is `pureLiquid` (h = 0 for the"
+            " pure liquid at 298.15 K).");
+    if (d->found("standardThermochemistry"))
+        throw std::runtime_error(where + " beside a standardThermochemistry"
+            " block -- a record with a formation enthalpy has no use for an"
+            " assumed one.  Keep the measured datum and remove this line.");
+    if (role_ != "nonvolatile")
+        throw std::runtime_error(where + " on a component whose role is '"
+            + role_ + "' -- the assumed datum places the LIQUID only, so it is"
+            " for a non-volatile liquid (`role nonvolatile;`).");
+    if (!cpLiq_)
+        throw std::runtime_error(where + " without a liquidHeatCapacity --"
+            " the sensible leg is the only part of its enthalpy that is not"
+            " assumed, so the record must carry it.");
+    assumedEnthalpyDatum_ = true;
+    naturalPhase_ = "liquid";
+    refStateWord_ = "pureLiquid";
+    Hf298_ = 0.0;
+    //  THE SABOTAGE PROBE of check_assumed_enthalpy_datum: any other value of
+    //  the constant must leave every balance unchanged.  Announced loudly.
+    if (const char* e = std::getenv("CHOUPO_ASSUMED_DATUM_SABOTAGE"))
+    {
+        Hf298_ = std::strtod(e, nullptr);
+        std::cerr << "[sabotage] CHOUPO_ASSUMED_DATUM_SABOTAGE: '" << name_
+                  << "' assumed datum set to " << Hf298_ << " J/mol\n";
+    }
+}
+
+std::string Component::assumedDatumRefusal(const std::string& what) const
+{
+    return "Component '" + name_ + "' carries an ASSUMED enthalpy datum"
+        " (h = 0 for its pure liquid at 298.15 K), valid only while it is"
+        " conserved and stays liquid; " + what + " cannot be priced from it."
+        "  A reaction, dissociation, speciation or phase change that creates"
+        " or consumes it needs a measured or estimated enthalpy of formation"
+        " (a standardThermochemistry block), which is what is missing.";
 }
 
 } // namespace Choupo

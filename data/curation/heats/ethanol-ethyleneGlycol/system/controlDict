@@ -1,0 +1,6 @@
+/*  ethanol + ethyleneGlycol: NRTL fitted to measured boiling points and heats
+    of mixing together.  The declaration and the result are in system/propsDict.  */
+
+application   choupoProps;
+description   "NRTL ethanol-ethyleneGlycol regressed to measured bubble temperatures and heats of mixing together (ThermoML locates, the articles source)";
+verbosity     2;

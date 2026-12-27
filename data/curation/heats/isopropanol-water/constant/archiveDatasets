@@ -1,0 +1,260 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  constant/archiveDatasets -- WHERE the measurements of isopropanol-water
+  come from, and how to regenerate them.  NO MEASURED POINT IS IN THIS TREE
+  (Vitor, 2026-11-10: the measured series are not copied; only the fitted
+  parameters are kept).  `bin/choupo-curate fetch <case>` writes each
+  dataset into constant/archiveExtracts/ (gitignored): the article file is taken from
+  the local ThermoML cache when it holds it, else from the NIST URL below,
+  and BOTH sha256 sums are checked -- a mismatch refuses, an unreachable
+  NIST is reported NOT RUN, never a pass.
+\*-----------------------------------------------------------------------------*/
+
+recordType    archiveDatasets;
+
+archive
+{
+    tarball   "ThermoML.v2020-09-30.tgz";
+    doi       "10.18434/mds2-2422";
+    note      "the finding aid; each article file is also served one by one at the NIST URL";
+}
+
+datasets
+(
+    {
+        file          "constant/archiveExtracts/isopropanol-water-bubble-j.jct.2017.02.005.dat";
+        role          fit;
+        doi           "10.1016/j.jct.2017.02.005";
+        url           "https://trc.nist.gov/ThermoML/10.1016/j.jct.2017.02.005.xml";
+        page          "https://trc.nist.gov/ThermoML/10.1016/j.jct.2017.02.005.json";
+        articleFile   "j.jct.2017.02.005.xml";
+        articleSha256 "92b44d90896c814b6920d3dc41391cc18c29ecb274966b295e66d5d32758d7b5";
+        block         3;
+        filter        ( --interior-only );
+        extract       "bin/choupo-thermoml extract-vle <article file> --block 3 --interior-only --into <dir>";
+        sha256        "7cb561ad338979a01b4b11423f422a1899ee7343f4e688be67c79c77a213054f";
+        identity
+        {
+            isopropanol    { cas "67-63-0"; inchiKey "KFZMGEQAYNKOFK-UHFFFAOYSA-N"; }
+            water          { cas "7732-18-5"; inchiKey "XLYOFNOQVPJJNP-UHFFFAOYSA-N"; }
+        }
+    }
+    {
+        file          "constant/archiveExtracts/isopropanol-water-bubble-acs.jced.8b00895.dat";
+        role          fit;
+        doi           "10.1021/acs.jced.8b00895";
+        url           "https://trc.nist.gov/ThermoML/10.1021/acs.jced.8b00895.xml";
+        page          "https://trc.nist.gov/ThermoML/10.1021/acs.jced.8b00895.json";
+        articleFile   "acs.jced.8b00895.xml";
+        articleSha256 "6b75c7780f82fce113b30d9be69f968c49cb63834ea5bb1e103c8f0f3f468120";
+        block         0;
+        filter        ( --interior-only );
+        extract       "bin/choupo-thermoml extract-vle <article file> --block 0 --interior-only --into <dir>";
+        sha256        "65b83e699c6f407a2e592b83a15c89682d4f49c64e0be3131b1732d43411d26b";
+        identity
+        {
+            isopropanol    { cas "67-63-0"; inchiKey "KFZMGEQAYNKOFK-UHFFFAOYSA-N"; }
+            water          { cas "7732-18-5"; inchiKey "XLYOFNOQVPJJNP-UHFFFAOYSA-N"; }
+        }
+    }
+    {
+        file          "constant/archiveExtracts/isopropanol-water-bubble-j.tca.2017.12.010.dat";
+        role          validation;   // held out whole: every third article
+        doi           "10.1016/j.tca.2017.12.010";
+        url           "https://trc.nist.gov/ThermoML/10.1016/j.tca.2017.12.010.xml";
+        page          "https://trc.nist.gov/ThermoML/10.1016/j.tca.2017.12.010.json";
+        articleFile   "j.tca.2017.12.010.xml";
+        articleSha256 "dcbca938bc27cae77482212e0a66c77396586bd2406e1dd043ab2bd20e2d6a7b";
+        block         6;
+        filter        ( --interior-only );
+        extract       "bin/choupo-thermoml extract-vle <article file> --block 6 --interior-only --into <dir>";
+        sha256        "1f5e660da330d3d8761824e792216d9c5cd529a373070bdff204632c96d1fc08";
+        identity
+        {
+            isopropanol    { cas "67-63-0"; inchiKey "KFZMGEQAYNKOFK-UHFFFAOYSA-N"; }
+            water          { cas "7732-18-5"; inchiKey "XLYOFNOQVPJJNP-UHFFFAOYSA-N"; }
+        }
+    }
+    {
+        file          "constant/archiveExtracts/isopropanol-water-bubble-acs.jced.8b00228.dat";
+        role          fit;
+        doi           "10.1021/acs.jced.8b00228";
+        url           "https://trc.nist.gov/ThermoML/10.1021/acs.jced.8b00228.xml";
+        page          "https://trc.nist.gov/ThermoML/10.1021/acs.jced.8b00228.json";
+        articleFile   "acs.jced.8b00228.xml";
+        articleSha256 "3426c3eec1ba440d0741f20c2758750c39938a5f4aa97250b7a74de2e5a9f665";
+        block         3;
+        filter        ( --interior-only );
+        extract       "bin/choupo-thermoml extract-vle <article file> --block 3 --interior-only --into <dir>";
+        sha256        "326754d05e85be09278913d8556bab9c6bc6a0eb989349b05f5d671e64265a4b";
+        identity
+        {
+            isopropanol    { cas "67-63-0"; inchiKey "KFZMGEQAYNKOFK-UHFFFAOYSA-N"; }
+            water          { cas "7732-18-5"; inchiKey "XLYOFNOQVPJJNP-UHFFFAOYSA-N"; }
+        }
+    }
+    {
+        file          "constant/archiveExtracts/isopropanol-water-bubble-j.fluid.2017.09.010.dat";
+        role          fit;
+        doi           "10.1016/j.fluid.2017.09.010";
+        url           "https://trc.nist.gov/ThermoML/10.1016/j.fluid.2017.09.010.xml";
+        page          "https://trc.nist.gov/ThermoML/10.1016/j.fluid.2017.09.010.json";
+        articleFile   "j.fluid.2017.09.010.xml";
+        articleSha256 "e12e54388a1268364dfb145ddf9626100861bc28435021b4a16ba05426b5abb3";
+        block         4;
+        filter        ( --interior-only );
+        extract       "bin/choupo-thermoml extract-vle <article file> --block 4 --interior-only --into <dir>";
+        sha256        "86f3c3fda056c8cdf18ffee6ee1376c94953a0a472643d8b61d60e2c81d397b7";
+        identity
+        {
+            isopropanol    { cas "67-63-0"; inchiKey "KFZMGEQAYNKOFK-UHFFFAOYSA-N"; }
+            water          { cas "7732-18-5"; inchiKey "XLYOFNOQVPJJNP-UHFFFAOYSA-N"; }
+        }
+    }
+    {
+        file          "constant/archiveExtracts/isopropanol-water-bubble-j.fluid.2014.02.006.dat";
+        role          validation;   // held out whole: every third article
+        doi           "10.1016/j.fluid.2014.02.006";
+        url           "https://trc.nist.gov/ThermoML/10.1016/j.fluid.2014.02.006.xml";
+        page          "https://trc.nist.gov/ThermoML/10.1016/j.fluid.2014.02.006.json";
+        articleFile   "j.fluid.2014.02.006.xml";
+        articleSha256 "9e8073a3852f53a8bfb120ad542708bc742d2d149f4df27a0b624f71d489cd09";
+        block         10;
+        filter        ( --interior-only );
+        extract       "bin/choupo-thermoml extract-vle <article file> --block 10 --interior-only --into <dir>";
+        sha256        "9e2a9dd8e9c9d5325df5ff35eb9d10c5dc918a08500d2f94182097a5e181a989";
+        identity
+        {
+            isopropanol    { cas "67-63-0"; inchiKey "KFZMGEQAYNKOFK-UHFFFAOYSA-N"; }
+            water          { cas "7732-18-5"; inchiKey "XLYOFNOQVPJJNP-UHFFFAOYSA-N"; }
+        }
+    }
+    {
+        file          "constant/archiveExtracts/isopropanol-water-bubble-j.fluid.2015.09.052.dat";
+        role          fit;
+        doi           "10.1016/j.fluid.2015.09.052";
+        url           "https://trc.nist.gov/ThermoML/10.1016/j.fluid.2015.09.052.xml";
+        page          "https://trc.nist.gov/ThermoML/10.1016/j.fluid.2015.09.052.json";
+        articleFile   "j.fluid.2015.09.052.xml";
+        articleSha256 "353afba9682e7f03366a69cc45d85ccbed8ebb0a05183481ac6add4c6993a2a6";
+        block         12;
+        filter        ( --interior-only );
+        extract       "bin/choupo-thermoml extract-vle <article file> --block 12 --interior-only --into <dir>";
+        sha256        "c0b129147b4284a22911e2301da1687463f80017658dd896f9382a67f737986d";
+        identity
+        {
+            isopropanol    { cas "67-63-0"; inchiKey "KFZMGEQAYNKOFK-UHFFFAOYSA-N"; }
+            water          { cas "7732-18-5"; inchiKey "XLYOFNOQVPJJNP-UHFFFAOYSA-N"; }
+        }
+    }
+    {
+        file          "constant/archiveExtracts/isopropanol-water-bubble-j.jct.2006.04.006.dat";
+        role          fit;
+        doi           "10.1016/j.jct.2006.04.006";
+        url           "https://trc.nist.gov/ThermoML/10.1016/j.jct.2006.04.006.xml";
+        page          "https://trc.nist.gov/ThermoML/10.1016/j.jct.2006.04.006.json";
+        articleFile   "j.jct.2006.04.006.xml";
+        articleSha256 "3ae3f322ba4d20d4dbb646123889f6037a9eff7771ee9965fc52921d38aa7e21";
+        block         2;
+        filter        ( --interior-only );
+        extract       "bin/choupo-thermoml extract-vle <article file> --block 2 --interior-only --into <dir>";
+        sha256        "6617ba0934ba7d86dc69db4ed7706061246cadd4a1cbff8418cdd2995890c6f4";
+        identity
+        {
+            isopropanol    { cas "67-63-0"; inchiKey "KFZMGEQAYNKOFK-UHFFFAOYSA-N"; }
+            water          { cas "7732-18-5"; inchiKey "XLYOFNOQVPJJNP-UHFFFAOYSA-N"; }
+        }
+    }
+    {
+        file          "constant/archiveExtracts/isopropanol-water-bubble-j.fluid.2015.11.034.dat";
+        role          validation;   // held out whole: every third article
+        doi           "10.1016/j.fluid.2015.11.034";
+        url           "https://trc.nist.gov/ThermoML/10.1016/j.fluid.2015.11.034.xml";
+        page          "https://trc.nist.gov/ThermoML/10.1016/j.fluid.2015.11.034.json";
+        articleFile   "j.fluid.2015.11.034.xml";
+        articleSha256 "10b3c003adb3b1e245f9acbb1c74df18ec853c9010a6b2a83eebfb9fe88494ee";
+        block         0;
+        filter        ( --interior-only );
+        extract       "bin/choupo-thermoml extract-vle <article file> --block 0 --interior-only --into <dir>";
+        sha256        "dbd09d23137f4201e31c6ca84474c2a3b0840d39a9ec2e67ef634934a1016109";
+        identity
+        {
+            isopropanol    { cas "67-63-0"; inchiKey "KFZMGEQAYNKOFK-UHFFFAOYSA-N"; }
+            water          { cas "7732-18-5"; inchiKey "XLYOFNOQVPJJNP-UHFFFAOYSA-N"; }
+        }
+    }
+    {
+        file          "constant/archiveExtracts/isopropanol-water-bubble-j.jct.2016.10.001.dat";
+        role          fit;
+        doi           "10.1016/j.jct.2016.10.001";
+        url           "https://trc.nist.gov/ThermoML/10.1016/j.jct.2016.10.001.xml";
+        page          "https://trc.nist.gov/ThermoML/10.1016/j.jct.2016.10.001.json";
+        articleFile   "j.jct.2016.10.001.xml";
+        articleSha256 "1e95cedb6cfb19c444a837f01e0a8c40c736a13688aaa550674a6a4e2cd9e78d";
+        block         8;
+        filter        ( --interior-only );
+        extract       "bin/choupo-thermoml extract-vle <article file> --block 8 --interior-only --into <dir>";
+        sha256        "7480cbaf33979d8855a4210062c3eaef197fd2f826f44d1a511a17d3586c3d96";
+        identity
+        {
+            isopropanol    { cas "67-63-0"; inchiKey "KFZMGEQAYNKOFK-UHFFFAOYSA-N"; }
+            water          { cas "7732-18-5"; inchiKey "XLYOFNOQVPJJNP-UHFFFAOYSA-N"; }
+        }
+    }
+    {
+        file          "constant/archiveExtracts/isopropanol-water-bubble-acs.jced.8b01116.dat";
+        role          fit;
+        doi           "10.1021/acs.jced.8b01116";
+        url           "https://trc.nist.gov/ThermoML/10.1021/acs.jced.8b01116.xml";
+        page          "https://trc.nist.gov/ThermoML/10.1021/acs.jced.8b01116.json";
+        articleFile   "acs.jced.8b01116.xml";
+        articleSha256 "04e4c4947a824559677af56d8e79931bed4f3053f9c5b35a674cc7b1155ea386";
+        block         8;
+        filter        ( --interior-only );
+        extract       "bin/choupo-thermoml extract-vle <article file> --block 8 --interior-only --into <dir>";
+        sha256        "be4749fcdc2a4ecc131a0f82355338e972c3750cd18dbb4f9a4f8298677df276";
+        identity
+        {
+            isopropanol    { cas "67-63-0"; inchiKey "KFZMGEQAYNKOFK-UHFFFAOYSA-N"; }
+            water          { cas "7732-18-5"; inchiKey "XLYOFNOQVPJJNP-UHFFFAOYSA-N"; }
+        }
+    }
+    {
+        file          "constant/archiveExtracts/isopropanol-water-bubble-je7003808.dat";
+        role          validation;   // held out whole: every third article
+        doi           "10.1021/je7003808";
+        url           "https://trc.nist.gov/ThermoML/10.1021/je7003808.xml";
+        page          "https://trc.nist.gov/ThermoML/10.1021/je7003808.json";
+        articleFile   "je7003808.xml";
+        articleSha256 "0a4135586c208c25954d77a67310574e3186240b5b8f0d380df125f73b57ef02";
+        block         0;
+        filter        ( --interior-only );
+        extract       "bin/choupo-thermoml extract-vle <article file> --block 0 --interior-only --into <dir>";
+        sha256        "97cc0882883ecb10691a984a709da45402b8362e096e291788c1c93187ae8a17";
+        identity
+        {
+            isopropanol    { cas "67-63-0"; inchiKey "KFZMGEQAYNKOFK-UHFFFAOYSA-N"; }
+            water          { cas "7732-18-5"; inchiKey "XLYOFNOQVPJJNP-UHFFFAOYSA-N"; }
+        }
+    }
+    {
+        file          "constant/archiveExtracts/isopropanol-water-HE-j.jct.2007.12.002-b0.dat";
+        role          fit;
+        extractor     excessEnthalpy;
+        doi           "10.1016/j.jct.2007.12.002";
+        url           "https://trc.nist.gov/ThermoML/10.1016/j.jct.2007.12.002.xml";
+        page          "https://trc.nist.gov/ThermoML/10.1016/j.jct.2007.12.002.json";
+        articleFile   "j.jct.2007.12.002.xml";
+        articleSha256 "dc7434568f430714f95d20969c51c97d5c4d4e047c5d7c3c1a617b293713f352";
+        block         0;
+        xOf           isopropanol;
+        tMin          270;
+        tMax          392.42;
+        extract       "bin/choupo-thermoml extract-he <article file> --block 0 --x-of isopropanol --tmin 270 --tmax 392.42 --into <dir>";
+        sha256        "d293f29a468b1228a6e32c9384896aa29117cced5c51d9338d547bbaf4eb9e60";
+        identity
+        {
+            isopropanol    { cas "67-63-0"; inchiKey "KFZMGEQAYNKOFK-UHFFFAOYSA-N"; }
+            water          { cas "7732-18-5"; inchiKey "XLYOFNOQVPJJNP-UHFFFAOYSA-N"; }
+        }
+    }
+);

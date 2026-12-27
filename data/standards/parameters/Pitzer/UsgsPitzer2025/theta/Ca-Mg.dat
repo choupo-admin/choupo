@@ -1,0 +1,33 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Pitzer set UsgsPitzer2025 -- theta(Ca,Mg) (25 C value; no temperature function
+  printed, held constant as the program holds it).
+  Origin: pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...),
+  block PITZER, -THETA row 'Ca+2 Mg+2 0.007'.
+  The file names no source for this row.
+  MODIFIED from the USGS original (its User Rights Notice, thirdParty/
+  usgs-phreeqc/NOTICE, travels with it): the rows were cut from the file
+  and rewritten in Choupo's record grammar by Vitor Geraldes on
+  2026-12-26; the numbers are the file's own text, unchanged.  The
+  original: https://water.usgs.gov/water-resources/software/PHREEQC/phreeqc-3.8.6-17100.tar.gz
+\*-----------------------------------------------------------------------------*/
+recordType electrolyteMixingParameter;
+schemaVersion 1;
+kind theta;
+convention usgsPitzer2025;
+a Ca;
+b Mg;
+value 0.007;
+source "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), block PITZER, -THETA; the file names no source for this row";
+
+provenance
+{
+    origin        fitted;
+    source        "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), block PITZER, -THETA; the file names no source for this row";
+    method        "A0..A5 copied as printed; value A0, series invT A1, lnT A2, T A3, T2 A4, invT2 A5, no arithmetic";
+    licence       "USGS User Rights Notice (thirdParty/usgs-phreeqc/NOTICE); not public domain";
+    printed       { form phreeqcPitzer; coefficients ( 0.007 0 0 0 0 0 ); }
+    validity
+    {
+        temperature { min 298.15 K; max 298.15 K; }
+    }
+}

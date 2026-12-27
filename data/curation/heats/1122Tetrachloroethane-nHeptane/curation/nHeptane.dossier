@@ -1,0 +1,481 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CURATION DOSSIER -- a scientific work record, NOT runtime property data.
+
+  NOTHING IN THIS FILE IS VISIBLE TO THE SOLVER.  Record resolution looks only
+  in <case>/constant/, data/standards/ and data/local/, so a file here is out
+  of its reach BY CONSTRUCTION -- not by convention.
+
+  Nothing here has been promoted.  Curation state belongs to the evidence
+  process; runtime trust belongs to the numerical record actually admitted
+  to data/standards/, and only an explicit human promotion moves one there
+  (bin/curate/promote-from-dossier).
+
+  MATURITY IS PER PROPERTY, not per component: the properties below may hold
+  different verdicts, and any whole-component summary is DERIVED from them
+  rather than stored beside them.
+
+  Regenerated on every run.  Hand edits are lost.
+\*-----------------------------------------------------------------------------*/
+
+component      nHeptane;
+reviewStatus   unreviewed;
+
+properties
+(
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-1122Tetrachloroethane.a_ij  1.31;   // +/- 0.38 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-1122Tetrachloroethane.a_ji  -2.53;   // +/- 0.26 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-1122Tetrachloroethane.b_ij  -120;   // +/- 110 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-1122Tetrachloroethane.b_ji  726;   // +/- 90 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "d15dde1ef9ac6cf9";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHeptane-1122Tetrachloroethane-bubble-je0301085.dat";
+            doi       "10.1021/je0301085";
+            sha256    "b1fe3f87feb94add0759ccbac63caabc818e5ec6803f846b16b1badbb1ca828e";
+            provenance measured;
+            archiveFile "je0301085.xml";
+            system    "nHeptane + 1122Tetrachloroethane";
+            pressure  "95800.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHeptane-1122Tetrachloroethane-HE-j.fluid.2006.10.013-b19.dat";
+            doi       "10.1016/j.fluid.2006.10.013";
+            sha256    "34dfdd3c7dd6633ff148f2c0498336c87e0e41b37c950d70678edb18d417f096";
+            provenance measured;
+            archiveFile "j.fluid.2006.10.013.xml";
+            system    "nHeptane + 1122Tetrachloroethane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.067; max 0.9197; n 23; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-1122Tetrachloroethane.a_ij  1.31;   // +/- 0.38 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-1122Tetrachloroethane.a_ji  -2.53;   // +/- 0.26 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-1122Tetrachloroethane.b_ij  -120;   // +/- 110 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-1122Tetrachloroethane.b_ji  726;   // +/- 90 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "d15dde1ef9ac6cf9";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHeptane-1122Tetrachloroethane-bubble-je0301085.dat";
+            doi       "10.1021/je0301085";
+            sha256    "b1fe3f87feb94add0759ccbac63caabc818e5ec6803f846b16b1badbb1ca828e";
+            provenance measured;
+            archiveFile "je0301085.xml";
+            system    "nHeptane + 1122Tetrachloroethane";
+            pressure  "95800.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHeptane-1122Tetrachloroethane-HE-j.fluid.2006.10.013-b19.dat";
+            doi       "10.1016/j.fluid.2006.10.013";
+            sha256    "34dfdd3c7dd6633ff148f2c0498336c87e0e41b37c950d70678edb18d417f096";
+            provenance measured;
+            archiveFile "j.fluid.2006.10.013.xml";
+            system    "nHeptane + 1122Tetrachloroethane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.067; max 0.9197; n 23; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-1122Tetrachloroethane.a_ij  2.00;   // +/- 0.48 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-1122Tetrachloroethane.a_ji  -3.06;   // +/- 0.36 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-1122Tetrachloroethane.b_ij  -280;   // +/- 150 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-1122Tetrachloroethane.b_ji  830;   // +/- 130 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "d15dde1ef9ac6cf9";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHeptane-1122Tetrachloroethane-bubble-je0301085.dat";
+            doi       "10.1021/je0301085";
+            sha256    "b1fe3f87feb94add0759ccbac63caabc818e5ec6803f846b16b1badbb1ca828e";
+            provenance measured;
+            archiveFile "je0301085.xml";
+            system    "nHeptane + 1122Tetrachloroethane";
+            pressure  "95800.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHeptane-1122Tetrachloroethane-HE-j.fluid.2006.10.013-b19.dat";
+            doi       "10.1016/j.fluid.2006.10.013";
+            sha256    "34dfdd3c7dd6633ff148f2c0498336c87e0e41b37c950d70678edb18d417f096";
+            provenance measured;
+            archiveFile "j.fluid.2006.10.013.xml";
+            system    "nHeptane + 1122Tetrachloroethane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.067; max 0.9197; n 23; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-1122Tetrachloroethane.a_ij  2.00;   // +/- 0.48 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-1122Tetrachloroethane.a_ji  -3.06;   // +/- 0.36 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-1122Tetrachloroethane.b_ij  -280;   // +/- 150 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-1122Tetrachloroethane.b_ji  830;   // +/- 130 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "d15dde1ef9ac6cf9";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHeptane-1122Tetrachloroethane-bubble-je0301085.dat";
+            doi       "10.1021/je0301085";
+            sha256    "b1fe3f87feb94add0759ccbac63caabc818e5ec6803f846b16b1badbb1ca828e";
+            provenance measured;
+            archiveFile "je0301085.xml";
+            system    "nHeptane + 1122Tetrachloroethane";
+            pressure  "95800.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHeptane-1122Tetrachloroethane-HE-j.fluid.2006.10.013-b19.dat";
+            doi       "10.1016/j.fluid.2006.10.013";
+            sha256    "34dfdd3c7dd6633ff148f2c0498336c87e0e41b37c950d70678edb18d417f096";
+            provenance measured;
+            archiveFile "j.fluid.2006.10.013.xml";
+            system    "nHeptane + 1122Tetrachloroethane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.067; max 0.9197; n 23; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-1122Tetrachloroethane.a_ij  0.62;   // +/- 0.30 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-1122Tetrachloroethane.a_ji  -2.11;   // +/- 0.18 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-1122Tetrachloroethane.b_ij  42;   // +/- 81 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-1122Tetrachloroethane.b_ji  646;   // +/- 60 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "d15dde1ef9ac6cf9";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHeptane-1122Tetrachloroethane-bubble-je0301085.dat";
+            doi       "10.1021/je0301085";
+            sha256    "b1fe3f87feb94add0759ccbac63caabc818e5ec6803f846b16b1badbb1ca828e";
+            provenance measured;
+            archiveFile "je0301085.xml";
+            system    "nHeptane + 1122Tetrachloroethane";
+            pressure  "95800.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHeptane-1122Tetrachloroethane-HE-j.fluid.2006.10.013-b19.dat";
+            doi       "10.1016/j.fluid.2006.10.013";
+            sha256    "34dfdd3c7dd6633ff148f2c0498336c87e0e41b37c950d70678edb18d417f096";
+            provenance measured;
+            archiveFile "j.fluid.2006.10.013.xml";
+            system    "nHeptane + 1122Tetrachloroethane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.067; max 0.9197; n 23; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-1122Tetrachloroethane.a_ij  0.62;   // +/- 0.30 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-1122Tetrachloroethane.a_ji  -2.11;   // +/- 0.18 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-1122Tetrachloroethane.b_ij  42;   // +/- 81 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-1122Tetrachloroethane.b_ji  646;   // +/- 60 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "d15dde1ef9ac6cf9";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHeptane-1122Tetrachloroethane-bubble-je0301085.dat";
+            doi       "10.1021/je0301085";
+            sha256    "b1fe3f87feb94add0759ccbac63caabc818e5ec6803f846b16b1badbb1ca828e";
+            provenance measured;
+            archiveFile "je0301085.xml";
+            system    "nHeptane + 1122Tetrachloroethane";
+            pressure  "95800.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHeptane-1122Tetrachloroethane-HE-j.fluid.2006.10.013-b19.dat";
+            doi       "10.1016/j.fluid.2006.10.013";
+            sha256    "34dfdd3c7dd6633ff148f2c0498336c87e0e41b37c950d70678edb18d417f096";
+            provenance measured;
+            archiveFile "j.fluid.2006.10.013.xml";
+            system    "nHeptane + 1122Tetrachloroethane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.067; max 0.9197; n 23; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_uniquac;   // type fitParameters
+    model          "UNIQUAC binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-1122Tetrachloroethane.a_ij  -38;   // +/- 65 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-1122Tetrachloroethane.a_ji  171;   // +/- 45 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-1122Tetrachloroethane.b_ij  0.70;   // +/- 0.20 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-1122Tetrachloroethane.b_ji  -0.88;   // +/- 0.13 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "d15dde1ef9ac6cf9";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHeptane-1122Tetrachloroethane-bubble-je0301085.dat";
+            doi       "10.1021/je0301085";
+            sha256    "b1fe3f87feb94add0759ccbac63caabc818e5ec6803f846b16b1badbb1ca828e";
+            provenance measured;
+            archiveFile "je0301085.xml";
+            system    "nHeptane + 1122Tetrachloroethane";
+            pressure  "95800.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHeptane-1122Tetrachloroethane-HE-j.fluid.2006.10.013-b19.dat";
+            doi       "10.1016/j.fluid.2006.10.013";
+            sha256    "34dfdd3c7dd6633ff148f2c0498336c87e0e41b37c950d70678edb18d417f096";
+            provenance measured;
+            archiveFile "j.fluid.2006.10.013.xml";
+            system    "nHeptane + 1122Tetrachloroethane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.067; max 0.9197; n 23; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_uniquac_start2;   // type fitParameters
+    model          "UNIQUAC binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-1122Tetrachloroethane.a_ij  -38;   // +/- 65 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-1122Tetrachloroethane.a_ji  171;   // +/- 45 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-1122Tetrachloroethane.b_ij  0.70;   // +/- 0.20 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-1122Tetrachloroethane.b_ji  -0.88;   // +/- 0.13 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "d15dde1ef9ac6cf9";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHeptane-1122Tetrachloroethane-bubble-je0301085.dat";
+            doi       "10.1021/je0301085";
+            sha256    "b1fe3f87feb94add0759ccbac63caabc818e5ec6803f846b16b1badbb1ca828e";
+            provenance measured;
+            archiveFile "je0301085.xml";
+            system    "nHeptane + 1122Tetrachloroethane";
+            pressure  "95800.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHeptane-1122Tetrachloroethane-HE-j.fluid.2006.10.013-b19.dat";
+            doi       "10.1016/j.fluid.2006.10.013";
+            sha256    "34dfdd3c7dd6633ff148f2c0498336c87e0e41b37c950d70678edb18d417f096";
+            provenance measured;
+            archiveFile "j.fluid.2006.10.013.xml";
+            system    "nHeptane + 1122Tetrachloroethane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.067; max 0.9197; n 23; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+);

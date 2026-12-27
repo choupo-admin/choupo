@@ -38,8 +38,8 @@ and the temperature has not moved (**322.55 K**<!--golden: kpi tank T_final-->).
   SUMMED into one inlet (`0/feed` = the converged outlet of tank01); the step is on
   the ethanol component flow, which in tank01 is that of feed B.  The enthalpy
   of the two original feeds is carried by the inlet temperature.
-* **Ideal liquid:** no heat of mixing (water + ethanol does release some; no
-  NRTL, UNIQUAC or Wilson pair carries `calorimetricFit`).
+* **Ideal liquid:** no heat of mixing (water + ethanol does release some; the
+  catalogue's ethanol + water pairs do not carry `calorimetricFit`).
 * The drain is an orifice valve (Cv 1.0997e-5 m2, opening 1): self-regulating,
   not a flow-controlled pump.  No controller closes a loop here, only the
   `Signal` that makes the disturbance.

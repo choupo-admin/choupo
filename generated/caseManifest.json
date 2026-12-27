@@ -6,10 +6,10 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2218,
+  "cases": 2360,
   "witnesses": 16,
   "validationOp": 13,
-  "anchored": 55
+  "anchored": 58
  },
  "cases": {
   "data/curation/batches/henry_sander": {
@@ -2931,6 +2931,2381 @@
     "formulation": "gammaPhi",
     "activityModels": [
      "ideal"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/1122Tetrachloroethane-cyclohexane": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/1122Tetrachloroethane-dimethylSulfoxide": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/1122Tetrachloroethane-ethylBenzene": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/1122Tetrachloroethane-nHeptane": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/13Propanediol-water": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/14Dioxane-cyclohexane": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/1Hexanol-acetonitrile": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/1Hexene-2Pentanol": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/1Pentanol-cyclohexane": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/1Pentanol-diEthylCarbonate": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/1Pentanol-diNButylEther": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/1Pentanol-nHeptane": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/1Pentanol-nHexane": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/1Pentanol-nNonane": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/1Pentanol-pyrrole": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/1Propanol-diEthylCarbonate": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/1Propanol-dimethylCarbonate": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/1Propanol-dimethylSulfoxide": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/1Propanol-ethylLactate": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/1Propanol-ethyleneGlycol": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/1Propanol-methylTertButylEther": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/1Propanol-nPropylAcetate": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/1Propanol-nitrobenzene": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/1Propanol-pyrrole": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/224Trimethylpentane-diNButylEther": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/224Trimethylpentane-diisopropylEther": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/224Trimethylpentane-nButanol": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/244Trimethyl1Pentene-2Butanol": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL",
+     "UNIQUAC"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/244Trimethyl1Pentene-2Methyl2Propanol": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/244Trimethyl1Pentene-isopropanol": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL",
+     "UNIQUAC"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/2Butanol-dimethylCarbonate": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/2Butanol-methylTertButylEther": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/2Butanol-nitrobenzene": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/2Methyl2Butanol-methanol": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/2Methyl2Butanol-methylTertButylEther": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/2Methyl2Propanol-dimethylCarbonate": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/2Methyl2Propanol-ethylAcetate": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/2Methyl2Propanol-ethylButanoate": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL",
+     "UNIQUAC"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/2Methyl2Propanol-ethylFormate": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/2Methyl2Propanol-ethylPropionate": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL",
+     "UNIQUAC"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/2Methyl2Propanol-methylAcetate": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/2Methyl2Propanol-methylButanoate": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL",
+     "UNIQUAC"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/2Methyl2Propanol-methylFormate": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/2Methyl2Propanol-methylPropionate": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/2Methyl2Propanol-nButylAcetate": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/2Methyl2Propanol-nButylButanoate": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL",
+     "UNIQUAC"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/2Methyl2Propanol-nButylFormate": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL",
+     "UNIQUAC"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/2Methyl2Propanol-nButylPropionate": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL",
+     "UNIQUAC"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/2Methyl2Propanol-nPropylAcetate": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/2Methyl2Propanol-nPropylFormate": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/2Methyl2Propanol-nPropylPropionate": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL",
+     "UNIQUAC"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/2Pentanol-nHexane": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/Dichloroethane-dimethylSulfoxide": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/Dichloroethane-nNDimethylformamide": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/Dichloroethane-nPropylAcetate": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/acetone-ethanol": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/benzene-ethanol": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/benzene-methylal": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/benzene-nButylAcetate": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/bromobenzene-dimethylSulfoxide": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/cyclohexane-methylal": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/cyclohexane-morpholine": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/cyclohexane-nButylAcetate": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/cyclohexane-tetrahydrofuran": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/cyclohexane-toluene": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/cyclohexanone-dimethylSulfoxide": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/diEthylCarbonate-ethanol": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/diNButylEther-nButanol": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/diNButylEther-oXylene": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/diisopropylEther-ethanol": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/dimethylCarbonate-ethanol": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/dimethylCarbonate-ethylBenzene": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/dimethylCarbonate-isopropanol": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/dimethylCarbonate-mXylene": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/dimethylCarbonate-methanol": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/dimethylCarbonate-nButanol": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/dimethylCarbonate-nDecane": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/dimethylCarbonate-nNonane": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/dimethylCarbonate-pXylene": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/dimethylSulfoxide-ethylBenzene": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/dimethylSulfoxide-methanol": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/dimethylSulfoxide-methylEthylKetone": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/dimethylSulfoxide-methylIsobutylKetone": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/dimethylSulfoxide-monochlorobenzene": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/dimethylSulfoxide-nitrobenzene": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/dimethylSulfoxide-toluene": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/dimethylSulfoxide-trichloroethylene": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/ethanol-ethylAcetate": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/ethanol-ethyleneGlycol": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/ethanol-nitrobenzene": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/ethanol-tetrahydropyran": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/ethylAcetate-nDecane": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/ethylAcetate-nHeptane": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/ethylAcetate-nHexane": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/ethylAcetate-nNonane": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/ethylAcetate-nOctane": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/ethylAcetate-nPentane": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/ethylBenzene-monochlorobenzene": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/ethylFormate-nHeptane": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/ethylFormate-nHexane": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/ethylFormate-nNonane": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/ethylFormate-nOctane": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/ethylFormate-nPentane": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/ethylLactate-methanol": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/ethylPropionate-nHeptane": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/ethyleneGlycol-water": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/isopropanol-nitrobenzene": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/isopropanol-water": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/methanol-water": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/methylAcetate-nHeptane": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/methylDiEthanolAmine-water": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/methylPentanoate-nOctane": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL",
+     "UNIQUAC"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/methylPropionate-nHeptane": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/methylPropionate-nNonane": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/methylal-nHexane": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/monochlorobenzene-toluene": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/nButanol-nHeptane": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/nButanol-nitrobenzene": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/nButanol-pyrrole": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/nButanol-tetrahydropyran": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/nButylFormate-nHeptane": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL",
+     "UNIQUAC"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/nButylFormate-nHexane": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/nButylFormate-nNonane": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL",
+     "UNIQUAC"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/nButylFormate-nOctane": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/nButylFormate-nPentane": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/nDecane-nPropylAcetate": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/nDecane-tetrahydrofuran": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/nHeptane-nPropylAcetate": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/nHeptane-nPropylFormate": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/nHexane-nPropylAcetate": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/nHexane-nPropylFormate": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/nHexane-tetrahydropyran": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/nNonane-nPropylAcetate": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/nNonane-nPropylFormate": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/nOctane-nPropylAcetate": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/nOctane-nPropylFormate": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/nPentane-nPropylAcetate": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/nPentane-nPropylFormate": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/heats/triethyleneGlycol-water": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
     ]
    },
    "roles": [
@@ -25509,6 +27884,26 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/electrolyte/usgsPitzer01_halite_bitterns": {
+   "application": "choupoProps",
+   "ops": [
+    "speciate"
+   ],
+   "roles": [
+    "anchored"
+   ],
+   "hasGolden": true
+  },
+  "tutorials/props/electrolyte/usgsPitzer02_gypsum_nacl_T": {
+   "application": "choupoProps",
+   "ops": [
+    "speciate"
+   ],
+   "roles": [
+    "anchored"
+   ],
+   "hasGolden": true
+  },
   "tutorials/props/electrolyte/volatileAcids01_acetic_formic": {
    "application": "choupoProps",
    "ops": [
@@ -35833,6 +38228,27 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/thermo/ionicLiquid01_nonvolatile_heater_flash": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "heater",
+    "isothermalFlash",
+    "pump"
+   ],
+   "unitModels": [
+    "rachfordRice"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [
+    "anchored"
+   ],
+   "hasGolden": true
+  },
   "tutorials/steady/thermo/liquidDensity01_water": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -36535,6 +38951,145 @@
     "data/curation/electrolytes/Zn-Cl",
     "data/curation/electrolytes/Zn-I",
     "data/curation/electrolytes/Zn-NO3",
+    "data/curation/heats/1122Tetrachloroethane-cyclohexane",
+    "data/curation/heats/1122Tetrachloroethane-dimethylSulfoxide",
+    "data/curation/heats/1122Tetrachloroethane-ethylBenzene",
+    "data/curation/heats/1122Tetrachloroethane-nHeptane",
+    "data/curation/heats/13Propanediol-water",
+    "data/curation/heats/14Dioxane-cyclohexane",
+    "data/curation/heats/1Hexanol-acetonitrile",
+    "data/curation/heats/1Hexene-2Pentanol",
+    "data/curation/heats/1Pentanol-cyclohexane",
+    "data/curation/heats/1Pentanol-diEthylCarbonate",
+    "data/curation/heats/1Pentanol-diNButylEther",
+    "data/curation/heats/1Pentanol-nHeptane",
+    "data/curation/heats/1Pentanol-nHexane",
+    "data/curation/heats/1Pentanol-nNonane",
+    "data/curation/heats/1Pentanol-pyrrole",
+    "data/curation/heats/1Propanol-diEthylCarbonate",
+    "data/curation/heats/1Propanol-dimethylCarbonate",
+    "data/curation/heats/1Propanol-dimethylSulfoxide",
+    "data/curation/heats/1Propanol-ethylLactate",
+    "data/curation/heats/1Propanol-ethyleneGlycol",
+    "data/curation/heats/1Propanol-methylTertButylEther",
+    "data/curation/heats/1Propanol-nPropylAcetate",
+    "data/curation/heats/1Propanol-nitrobenzene",
+    "data/curation/heats/1Propanol-pyrrole",
+    "data/curation/heats/224Trimethylpentane-diNButylEther",
+    "data/curation/heats/224Trimethylpentane-diisopropylEther",
+    "data/curation/heats/224Trimethylpentane-nButanol",
+    "data/curation/heats/244Trimethyl1Pentene-2Butanol",
+    "data/curation/heats/244Trimethyl1Pentene-2Methyl2Propanol",
+    "data/curation/heats/244Trimethyl1Pentene-isopropanol",
+    "data/curation/heats/2Butanol-dimethylCarbonate",
+    "data/curation/heats/2Butanol-methylTertButylEther",
+    "data/curation/heats/2Butanol-nitrobenzene",
+    "data/curation/heats/2Methyl2Butanol-methanol",
+    "data/curation/heats/2Methyl2Butanol-methylTertButylEther",
+    "data/curation/heats/2Methyl2Propanol-dimethylCarbonate",
+    "data/curation/heats/2Methyl2Propanol-ethylAcetate",
+    "data/curation/heats/2Methyl2Propanol-ethylButanoate",
+    "data/curation/heats/2Methyl2Propanol-ethylFormate",
+    "data/curation/heats/2Methyl2Propanol-ethylPropionate",
+    "data/curation/heats/2Methyl2Propanol-methylAcetate",
+    "data/curation/heats/2Methyl2Propanol-methylButanoate",
+    "data/curation/heats/2Methyl2Propanol-methylFormate",
+    "data/curation/heats/2Methyl2Propanol-methylPropionate",
+    "data/curation/heats/2Methyl2Propanol-nButylAcetate",
+    "data/curation/heats/2Methyl2Propanol-nButylButanoate",
+    "data/curation/heats/2Methyl2Propanol-nButylFormate",
+    "data/curation/heats/2Methyl2Propanol-nButylPropionate",
+    "data/curation/heats/2Methyl2Propanol-nPropylAcetate",
+    "data/curation/heats/2Methyl2Propanol-nPropylFormate",
+    "data/curation/heats/2Methyl2Propanol-nPropylPropionate",
+    "data/curation/heats/2Pentanol-nHexane",
+    "data/curation/heats/Dichloroethane-dimethylSulfoxide",
+    "data/curation/heats/Dichloroethane-nNDimethylformamide",
+    "data/curation/heats/Dichloroethane-nPropylAcetate",
+    "data/curation/heats/acetone-ethanol",
+    "data/curation/heats/benzene-ethanol",
+    "data/curation/heats/benzene-methylal",
+    "data/curation/heats/benzene-nButylAcetate",
+    "data/curation/heats/bromobenzene-dimethylSulfoxide",
+    "data/curation/heats/cyclohexane-methylal",
+    "data/curation/heats/cyclohexane-morpholine",
+    "data/curation/heats/cyclohexane-nButylAcetate",
+    "data/curation/heats/cyclohexane-tetrahydrofuran",
+    "data/curation/heats/cyclohexane-toluene",
+    "data/curation/heats/cyclohexanone-dimethylSulfoxide",
+    "data/curation/heats/diEthylCarbonate-ethanol",
+    "data/curation/heats/diNButylEther-nButanol",
+    "data/curation/heats/diNButylEther-oXylene",
+    "data/curation/heats/diisopropylEther-ethanol",
+    "data/curation/heats/dimethylCarbonate-ethanol",
+    "data/curation/heats/dimethylCarbonate-ethylBenzene",
+    "data/curation/heats/dimethylCarbonate-isopropanol",
+    "data/curation/heats/dimethylCarbonate-mXylene",
+    "data/curation/heats/dimethylCarbonate-methanol",
+    "data/curation/heats/dimethylCarbonate-nButanol",
+    "data/curation/heats/dimethylCarbonate-nDecane",
+    "data/curation/heats/dimethylCarbonate-nNonane",
+    "data/curation/heats/dimethylCarbonate-pXylene",
+    "data/curation/heats/dimethylSulfoxide-ethylBenzene",
+    "data/curation/heats/dimethylSulfoxide-methanol",
+    "data/curation/heats/dimethylSulfoxide-methylEthylKetone",
+    "data/curation/heats/dimethylSulfoxide-methylIsobutylKetone",
+    "data/curation/heats/dimethylSulfoxide-monochlorobenzene",
+    "data/curation/heats/dimethylSulfoxide-nitrobenzene",
+    "data/curation/heats/dimethylSulfoxide-toluene",
+    "data/curation/heats/dimethylSulfoxide-trichloroethylene",
+    "data/curation/heats/ethanol-ethylAcetate",
+    "data/curation/heats/ethanol-ethyleneGlycol",
+    "data/curation/heats/ethanol-nitrobenzene",
+    "data/curation/heats/ethanol-tetrahydropyran",
+    "data/curation/heats/ethylAcetate-nDecane",
+    "data/curation/heats/ethylAcetate-nHeptane",
+    "data/curation/heats/ethylAcetate-nHexane",
+    "data/curation/heats/ethylAcetate-nNonane",
+    "data/curation/heats/ethylAcetate-nOctane",
+    "data/curation/heats/ethylAcetate-nPentane",
+    "data/curation/heats/ethylBenzene-monochlorobenzene",
+    "data/curation/heats/ethylFormate-nHeptane",
+    "data/curation/heats/ethylFormate-nHexane",
+    "data/curation/heats/ethylFormate-nNonane",
+    "data/curation/heats/ethylFormate-nOctane",
+    "data/curation/heats/ethylFormate-nPentane",
+    "data/curation/heats/ethylLactate-methanol",
+    "data/curation/heats/ethylPropionate-nHeptane",
+    "data/curation/heats/ethyleneGlycol-water",
+    "data/curation/heats/isopropanol-nitrobenzene",
+    "data/curation/heats/isopropanol-water",
+    "data/curation/heats/methanol-water",
+    "data/curation/heats/methylAcetate-nHeptane",
+    "data/curation/heats/methylDiEthanolAmine-water",
+    "data/curation/heats/methylPentanoate-nOctane",
+    "data/curation/heats/methylPropionate-nHeptane",
+    "data/curation/heats/methylPropionate-nNonane",
+    "data/curation/heats/methylal-nHexane",
+    "data/curation/heats/monochlorobenzene-toluene",
+    "data/curation/heats/nButanol-nHeptane",
+    "data/curation/heats/nButanol-nitrobenzene",
+    "data/curation/heats/nButanol-pyrrole",
+    "data/curation/heats/nButanol-tetrahydropyran",
+    "data/curation/heats/nButylFormate-nHeptane",
+    "data/curation/heats/nButylFormate-nHexane",
+    "data/curation/heats/nButylFormate-nNonane",
+    "data/curation/heats/nButylFormate-nOctane",
+    "data/curation/heats/nButylFormate-nPentane",
+    "data/curation/heats/nDecane-nPropylAcetate",
+    "data/curation/heats/nDecane-tetrahydrofuran",
+    "data/curation/heats/nHeptane-nPropylAcetate",
+    "data/curation/heats/nHeptane-nPropylFormate",
+    "data/curation/heats/nHexane-nPropylAcetate",
+    "data/curation/heats/nHexane-nPropylFormate",
+    "data/curation/heats/nHexane-tetrahydropyran",
+    "data/curation/heats/nNonane-nPropylAcetate",
+    "data/curation/heats/nNonane-nPropylFormate",
+    "data/curation/heats/nOctane-nPropylAcetate",
+    "data/curation/heats/nOctane-nPropylFormate",
+    "data/curation/heats/nPentane-nPropylAcetate",
+    "data/curation/heats/nPentane-nPropylFormate",
+    "data/curation/heats/triethyleneGlycol-water",
     "data/curation/henry/13Butadiene-1Pentanol",
     "data/curation/henry/13Butadiene-1Propanol",
     "data/curation/henry/13Butadiene-2Butanol",
@@ -37740,6 +40295,8 @@
     "tutorials/props/electrolyte/speciation_refuses_nonmaster_total",
     "tutorials/props/electrolyte/tartaricAcid_acidulation",
     "tutorials/props/electrolyte/titrate01_acetic_to_pH",
+    "tutorials/props/electrolyte/usgsPitzer01_halite_bitterns",
+    "tutorials/props/electrolyte/usgsPitzer02_gypsum_nacl_T",
     "tutorials/props/electrolyte/volatileAcids01_acetic_formic",
     "tutorials/props/electrolyte/wineAcids01_tartaric_malic",
     "tutorials/props/estimate/estimate_acetone",
@@ -38446,6 +41003,7 @@
     "tutorials/steady/thermo/basis01_two_unit_chain",
     "tutorials/steady/thermo/euniquac03_nacl_kcl_heater",
     "tutorials/steady/thermo/euniquac06_nacl_evaporator",
+    "tutorials/steady/thermo/ionicLiquid01_nonvolatile_heater_flash",
     "tutorials/steady/thermo/liquidDensity01_water",
     "tutorials/steady/thermo/liquidDensity02_waterEthanol",
     "tutorials/steady/thermo/liquidDensity03_NaOH",
@@ -39102,7 +41660,8 @@
     "tutorials/steady/power/rankine01_water",
     "tutorials/steady/thermo/air01_heater_expand",
     "tutorials/steady/thermo/basis01_two_unit_chain",
-    "tutorials/steady/thermo/euniquac03_nacl_kcl_heater"
+    "tutorials/steady/thermo/euniquac03_nacl_kcl_heater",
+    "tutorials/steady/thermo/ionicLiquid01_nonvolatile_heater_flash"
    ],
    "hydrocyclone": [
     "tutorials/steady/solids/hydrocyclone01_quartz_willsTable91"
@@ -39204,6 +41763,7 @@
     "tutorials/steady/rotating/turbine06_mixture_near_dew",
     "tutorials/steady/rotating/turbine07_mixture_near_dew_low_p",
     "tutorials/steady/thermo/basis01_two_unit_chain",
+    "tutorials/steady/thermo/ionicLiquid01_nonvolatile_heater_flash",
     "tutorials/steady/thermo/perUnitThermo01_srk_nrtl",
     "tutorials/steady/thermoTest/model5_nrtl_flash"
    ],
@@ -39427,6 +41987,7 @@
     "tutorials/steady/rotating/pump02_pressure_spec",
     "tutorials/steady/rotating/pump03_generic_selection",
     "tutorials/steady/rotating/pump04_manufacturer_curve",
+    "tutorials/steady/thermo/ionicLiquid01_nonvolatile_heater_flash",
     "tutorials/steady/thermo/liquidDensity01_water",
     "tutorials/steady/thermo/liquidDensity02_waterEthanol",
     "tutorials/steady/thermo/liquidDensity05_CO2water",
@@ -39691,6 +42252,145 @@
   },
   "byModel": {
    "NRTL": [
+    "data/curation/heats/1122Tetrachloroethane-cyclohexane",
+    "data/curation/heats/1122Tetrachloroethane-dimethylSulfoxide",
+    "data/curation/heats/1122Tetrachloroethane-ethylBenzene",
+    "data/curation/heats/1122Tetrachloroethane-nHeptane",
+    "data/curation/heats/13Propanediol-water",
+    "data/curation/heats/14Dioxane-cyclohexane",
+    "data/curation/heats/1Hexanol-acetonitrile",
+    "data/curation/heats/1Hexene-2Pentanol",
+    "data/curation/heats/1Pentanol-cyclohexane",
+    "data/curation/heats/1Pentanol-diEthylCarbonate",
+    "data/curation/heats/1Pentanol-diNButylEther",
+    "data/curation/heats/1Pentanol-nHeptane",
+    "data/curation/heats/1Pentanol-nHexane",
+    "data/curation/heats/1Pentanol-nNonane",
+    "data/curation/heats/1Pentanol-pyrrole",
+    "data/curation/heats/1Propanol-diEthylCarbonate",
+    "data/curation/heats/1Propanol-dimethylCarbonate",
+    "data/curation/heats/1Propanol-dimethylSulfoxide",
+    "data/curation/heats/1Propanol-ethylLactate",
+    "data/curation/heats/1Propanol-ethyleneGlycol",
+    "data/curation/heats/1Propanol-methylTertButylEther",
+    "data/curation/heats/1Propanol-nPropylAcetate",
+    "data/curation/heats/1Propanol-nitrobenzene",
+    "data/curation/heats/1Propanol-pyrrole",
+    "data/curation/heats/224Trimethylpentane-diNButylEther",
+    "data/curation/heats/224Trimethylpentane-diisopropylEther",
+    "data/curation/heats/224Trimethylpentane-nButanol",
+    "data/curation/heats/244Trimethyl1Pentene-2Butanol",
+    "data/curation/heats/244Trimethyl1Pentene-2Methyl2Propanol",
+    "data/curation/heats/244Trimethyl1Pentene-isopropanol",
+    "data/curation/heats/2Butanol-dimethylCarbonate",
+    "data/curation/heats/2Butanol-methylTertButylEther",
+    "data/curation/heats/2Butanol-nitrobenzene",
+    "data/curation/heats/2Methyl2Butanol-methanol",
+    "data/curation/heats/2Methyl2Butanol-methylTertButylEther",
+    "data/curation/heats/2Methyl2Propanol-dimethylCarbonate",
+    "data/curation/heats/2Methyl2Propanol-ethylAcetate",
+    "data/curation/heats/2Methyl2Propanol-ethylButanoate",
+    "data/curation/heats/2Methyl2Propanol-ethylFormate",
+    "data/curation/heats/2Methyl2Propanol-ethylPropionate",
+    "data/curation/heats/2Methyl2Propanol-methylAcetate",
+    "data/curation/heats/2Methyl2Propanol-methylButanoate",
+    "data/curation/heats/2Methyl2Propanol-methylFormate",
+    "data/curation/heats/2Methyl2Propanol-methylPropionate",
+    "data/curation/heats/2Methyl2Propanol-nButylAcetate",
+    "data/curation/heats/2Methyl2Propanol-nButylButanoate",
+    "data/curation/heats/2Methyl2Propanol-nButylFormate",
+    "data/curation/heats/2Methyl2Propanol-nButylPropionate",
+    "data/curation/heats/2Methyl2Propanol-nPropylAcetate",
+    "data/curation/heats/2Methyl2Propanol-nPropylFormate",
+    "data/curation/heats/2Methyl2Propanol-nPropylPropionate",
+    "data/curation/heats/2Pentanol-nHexane",
+    "data/curation/heats/Dichloroethane-dimethylSulfoxide",
+    "data/curation/heats/Dichloroethane-nNDimethylformamide",
+    "data/curation/heats/Dichloroethane-nPropylAcetate",
+    "data/curation/heats/acetone-ethanol",
+    "data/curation/heats/benzene-ethanol",
+    "data/curation/heats/benzene-methylal",
+    "data/curation/heats/benzene-nButylAcetate",
+    "data/curation/heats/bromobenzene-dimethylSulfoxide",
+    "data/curation/heats/cyclohexane-methylal",
+    "data/curation/heats/cyclohexane-morpholine",
+    "data/curation/heats/cyclohexane-nButylAcetate",
+    "data/curation/heats/cyclohexane-tetrahydrofuran",
+    "data/curation/heats/cyclohexane-toluene",
+    "data/curation/heats/cyclohexanone-dimethylSulfoxide",
+    "data/curation/heats/diEthylCarbonate-ethanol",
+    "data/curation/heats/diNButylEther-nButanol",
+    "data/curation/heats/diNButylEther-oXylene",
+    "data/curation/heats/diisopropylEther-ethanol",
+    "data/curation/heats/dimethylCarbonate-ethanol",
+    "data/curation/heats/dimethylCarbonate-ethylBenzene",
+    "data/curation/heats/dimethylCarbonate-isopropanol",
+    "data/curation/heats/dimethylCarbonate-mXylene",
+    "data/curation/heats/dimethylCarbonate-methanol",
+    "data/curation/heats/dimethylCarbonate-nButanol",
+    "data/curation/heats/dimethylCarbonate-nDecane",
+    "data/curation/heats/dimethylCarbonate-nNonane",
+    "data/curation/heats/dimethylCarbonate-pXylene",
+    "data/curation/heats/dimethylSulfoxide-ethylBenzene",
+    "data/curation/heats/dimethylSulfoxide-methanol",
+    "data/curation/heats/dimethylSulfoxide-methylEthylKetone",
+    "data/curation/heats/dimethylSulfoxide-methylIsobutylKetone",
+    "data/curation/heats/dimethylSulfoxide-monochlorobenzene",
+    "data/curation/heats/dimethylSulfoxide-nitrobenzene",
+    "data/curation/heats/dimethylSulfoxide-toluene",
+    "data/curation/heats/dimethylSulfoxide-trichloroethylene",
+    "data/curation/heats/ethanol-ethylAcetate",
+    "data/curation/heats/ethanol-ethyleneGlycol",
+    "data/curation/heats/ethanol-nitrobenzene",
+    "data/curation/heats/ethanol-tetrahydropyran",
+    "data/curation/heats/ethylAcetate-nDecane",
+    "data/curation/heats/ethylAcetate-nHeptane",
+    "data/curation/heats/ethylAcetate-nHexane",
+    "data/curation/heats/ethylAcetate-nNonane",
+    "data/curation/heats/ethylAcetate-nOctane",
+    "data/curation/heats/ethylAcetate-nPentane",
+    "data/curation/heats/ethylBenzene-monochlorobenzene",
+    "data/curation/heats/ethylFormate-nHeptane",
+    "data/curation/heats/ethylFormate-nHexane",
+    "data/curation/heats/ethylFormate-nNonane",
+    "data/curation/heats/ethylFormate-nOctane",
+    "data/curation/heats/ethylFormate-nPentane",
+    "data/curation/heats/ethylLactate-methanol",
+    "data/curation/heats/ethylPropionate-nHeptane",
+    "data/curation/heats/ethyleneGlycol-water",
+    "data/curation/heats/isopropanol-nitrobenzene",
+    "data/curation/heats/isopropanol-water",
+    "data/curation/heats/methanol-water",
+    "data/curation/heats/methylAcetate-nHeptane",
+    "data/curation/heats/methylDiEthanolAmine-water",
+    "data/curation/heats/methylPentanoate-nOctane",
+    "data/curation/heats/methylPropionate-nHeptane",
+    "data/curation/heats/methylPropionate-nNonane",
+    "data/curation/heats/methylal-nHexane",
+    "data/curation/heats/monochlorobenzene-toluene",
+    "data/curation/heats/nButanol-nHeptane",
+    "data/curation/heats/nButanol-nitrobenzene",
+    "data/curation/heats/nButanol-pyrrole",
+    "data/curation/heats/nButanol-tetrahydropyran",
+    "data/curation/heats/nButylFormate-nHeptane",
+    "data/curation/heats/nButylFormate-nHexane",
+    "data/curation/heats/nButylFormate-nNonane",
+    "data/curation/heats/nButylFormate-nOctane",
+    "data/curation/heats/nButylFormate-nPentane",
+    "data/curation/heats/nDecane-nPropylAcetate",
+    "data/curation/heats/nDecane-tetrahydrofuran",
+    "data/curation/heats/nHeptane-nPropylAcetate",
+    "data/curation/heats/nHeptane-nPropylFormate",
+    "data/curation/heats/nHexane-nPropylAcetate",
+    "data/curation/heats/nHexane-nPropylFormate",
+    "data/curation/heats/nHexane-tetrahydropyran",
+    "data/curation/heats/nNonane-nPropylAcetate",
+    "data/curation/heats/nNonane-nPropylFormate",
+    "data/curation/heats/nOctane-nPropylAcetate",
+    "data/curation/heats/nOctane-nPropylFormate",
+    "data/curation/heats/nPentane-nPropylAcetate",
+    "data/curation/heats/nPentane-nPropylFormate",
+    "data/curation/heats/triethyleneGlycol-water",
     "data/curation/pairs/1122Tetrachloroethane-1Hexanol",
     "data/curation/pairs/1122Tetrachloroethane-2Methyl1Butanol",
     "data/curation/pairs/1122Tetrachloroethane-acrylonitrile",
@@ -40683,6 +43383,18 @@
     "tutorials/steady/distillation/column20_mtbe_kinetic_mesh"
    ],
    "UNIQUAC": [
+    "data/curation/heats/244Trimethyl1Pentene-2Butanol",
+    "data/curation/heats/244Trimethyl1Pentene-isopropanol",
+    "data/curation/heats/2Methyl2Propanol-ethylButanoate",
+    "data/curation/heats/2Methyl2Propanol-ethylPropionate",
+    "data/curation/heats/2Methyl2Propanol-methylButanoate",
+    "data/curation/heats/2Methyl2Propanol-nButylButanoate",
+    "data/curation/heats/2Methyl2Propanol-nButylFormate",
+    "data/curation/heats/2Methyl2Propanol-nButylPropionate",
+    "data/curation/heats/2Methyl2Propanol-nPropylPropionate",
+    "data/curation/heats/methylPentanoate-nOctane",
+    "data/curation/heats/nButylFormate-nHeptane",
+    "data/curation/heats/nButylFormate-nNonane",
     "tutorials/batch/reactor/batch07_lhhw_methylAcetate",
     "tutorials/plant/aniline01_gas_phase",
     "tutorials/props/compare/aniline01_water_lle",
@@ -42581,6 +45293,7 @@
     "tutorials/steady/solids/splitter01_slurry_sizeDistribution",
     "tutorials/steady/solids/thickener01_settlingTest_talmageFitch",
     "tutorials/steady/thermo/air01_heater_expand",
+    "tutorials/steady/thermo/ionicLiquid01_nonvolatile_heater_flash",
     "tutorials/steady/thermo/liquidDensity01_water",
     "tutorials/steady/thermo/liquidDensity02_waterEthanol",
     "tutorials/steady/thermo/liquidDensity06_NaClwaterEthanol",
@@ -42774,6 +45487,145 @@
     "tutorials/props/compare/extractionShortcut01_perry_example15_1"
    ],
    "fitParameters": [
+    "data/curation/heats/1122Tetrachloroethane-cyclohexane",
+    "data/curation/heats/1122Tetrachloroethane-dimethylSulfoxide",
+    "data/curation/heats/1122Tetrachloroethane-ethylBenzene",
+    "data/curation/heats/1122Tetrachloroethane-nHeptane",
+    "data/curation/heats/13Propanediol-water",
+    "data/curation/heats/14Dioxane-cyclohexane",
+    "data/curation/heats/1Hexanol-acetonitrile",
+    "data/curation/heats/1Hexene-2Pentanol",
+    "data/curation/heats/1Pentanol-cyclohexane",
+    "data/curation/heats/1Pentanol-diEthylCarbonate",
+    "data/curation/heats/1Pentanol-diNButylEther",
+    "data/curation/heats/1Pentanol-nHeptane",
+    "data/curation/heats/1Pentanol-nHexane",
+    "data/curation/heats/1Pentanol-nNonane",
+    "data/curation/heats/1Pentanol-pyrrole",
+    "data/curation/heats/1Propanol-diEthylCarbonate",
+    "data/curation/heats/1Propanol-dimethylCarbonate",
+    "data/curation/heats/1Propanol-dimethylSulfoxide",
+    "data/curation/heats/1Propanol-ethylLactate",
+    "data/curation/heats/1Propanol-ethyleneGlycol",
+    "data/curation/heats/1Propanol-methylTertButylEther",
+    "data/curation/heats/1Propanol-nPropylAcetate",
+    "data/curation/heats/1Propanol-nitrobenzene",
+    "data/curation/heats/1Propanol-pyrrole",
+    "data/curation/heats/224Trimethylpentane-diNButylEther",
+    "data/curation/heats/224Trimethylpentane-diisopropylEther",
+    "data/curation/heats/224Trimethylpentane-nButanol",
+    "data/curation/heats/244Trimethyl1Pentene-2Butanol",
+    "data/curation/heats/244Trimethyl1Pentene-2Methyl2Propanol",
+    "data/curation/heats/244Trimethyl1Pentene-isopropanol",
+    "data/curation/heats/2Butanol-dimethylCarbonate",
+    "data/curation/heats/2Butanol-methylTertButylEther",
+    "data/curation/heats/2Butanol-nitrobenzene",
+    "data/curation/heats/2Methyl2Butanol-methanol",
+    "data/curation/heats/2Methyl2Butanol-methylTertButylEther",
+    "data/curation/heats/2Methyl2Propanol-dimethylCarbonate",
+    "data/curation/heats/2Methyl2Propanol-ethylAcetate",
+    "data/curation/heats/2Methyl2Propanol-ethylButanoate",
+    "data/curation/heats/2Methyl2Propanol-ethylFormate",
+    "data/curation/heats/2Methyl2Propanol-ethylPropionate",
+    "data/curation/heats/2Methyl2Propanol-methylAcetate",
+    "data/curation/heats/2Methyl2Propanol-methylButanoate",
+    "data/curation/heats/2Methyl2Propanol-methylFormate",
+    "data/curation/heats/2Methyl2Propanol-methylPropionate",
+    "data/curation/heats/2Methyl2Propanol-nButylAcetate",
+    "data/curation/heats/2Methyl2Propanol-nButylButanoate",
+    "data/curation/heats/2Methyl2Propanol-nButylFormate",
+    "data/curation/heats/2Methyl2Propanol-nButylPropionate",
+    "data/curation/heats/2Methyl2Propanol-nPropylAcetate",
+    "data/curation/heats/2Methyl2Propanol-nPropylFormate",
+    "data/curation/heats/2Methyl2Propanol-nPropylPropionate",
+    "data/curation/heats/2Pentanol-nHexane",
+    "data/curation/heats/Dichloroethane-dimethylSulfoxide",
+    "data/curation/heats/Dichloroethane-nNDimethylformamide",
+    "data/curation/heats/Dichloroethane-nPropylAcetate",
+    "data/curation/heats/acetone-ethanol",
+    "data/curation/heats/benzene-ethanol",
+    "data/curation/heats/benzene-methylal",
+    "data/curation/heats/benzene-nButylAcetate",
+    "data/curation/heats/bromobenzene-dimethylSulfoxide",
+    "data/curation/heats/cyclohexane-methylal",
+    "data/curation/heats/cyclohexane-morpholine",
+    "data/curation/heats/cyclohexane-nButylAcetate",
+    "data/curation/heats/cyclohexane-tetrahydrofuran",
+    "data/curation/heats/cyclohexane-toluene",
+    "data/curation/heats/cyclohexanone-dimethylSulfoxide",
+    "data/curation/heats/diEthylCarbonate-ethanol",
+    "data/curation/heats/diNButylEther-nButanol",
+    "data/curation/heats/diNButylEther-oXylene",
+    "data/curation/heats/diisopropylEther-ethanol",
+    "data/curation/heats/dimethylCarbonate-ethanol",
+    "data/curation/heats/dimethylCarbonate-ethylBenzene",
+    "data/curation/heats/dimethylCarbonate-isopropanol",
+    "data/curation/heats/dimethylCarbonate-mXylene",
+    "data/curation/heats/dimethylCarbonate-methanol",
+    "data/curation/heats/dimethylCarbonate-nButanol",
+    "data/curation/heats/dimethylCarbonate-nDecane",
+    "data/curation/heats/dimethylCarbonate-nNonane",
+    "data/curation/heats/dimethylCarbonate-pXylene",
+    "data/curation/heats/dimethylSulfoxide-ethylBenzene",
+    "data/curation/heats/dimethylSulfoxide-methanol",
+    "data/curation/heats/dimethylSulfoxide-methylEthylKetone",
+    "data/curation/heats/dimethylSulfoxide-methylIsobutylKetone",
+    "data/curation/heats/dimethylSulfoxide-monochlorobenzene",
+    "data/curation/heats/dimethylSulfoxide-nitrobenzene",
+    "data/curation/heats/dimethylSulfoxide-toluene",
+    "data/curation/heats/dimethylSulfoxide-trichloroethylene",
+    "data/curation/heats/ethanol-ethylAcetate",
+    "data/curation/heats/ethanol-ethyleneGlycol",
+    "data/curation/heats/ethanol-nitrobenzene",
+    "data/curation/heats/ethanol-tetrahydropyran",
+    "data/curation/heats/ethylAcetate-nDecane",
+    "data/curation/heats/ethylAcetate-nHeptane",
+    "data/curation/heats/ethylAcetate-nHexane",
+    "data/curation/heats/ethylAcetate-nNonane",
+    "data/curation/heats/ethylAcetate-nOctane",
+    "data/curation/heats/ethylAcetate-nPentane",
+    "data/curation/heats/ethylBenzene-monochlorobenzene",
+    "data/curation/heats/ethylFormate-nHeptane",
+    "data/curation/heats/ethylFormate-nHexane",
+    "data/curation/heats/ethylFormate-nNonane",
+    "data/curation/heats/ethylFormate-nOctane",
+    "data/curation/heats/ethylFormate-nPentane",
+    "data/curation/heats/ethylLactate-methanol",
+    "data/curation/heats/ethylPropionate-nHeptane",
+    "data/curation/heats/ethyleneGlycol-water",
+    "data/curation/heats/isopropanol-nitrobenzene",
+    "data/curation/heats/isopropanol-water",
+    "data/curation/heats/methanol-water",
+    "data/curation/heats/methylAcetate-nHeptane",
+    "data/curation/heats/methylDiEthanolAmine-water",
+    "data/curation/heats/methylPentanoate-nOctane",
+    "data/curation/heats/methylPropionate-nHeptane",
+    "data/curation/heats/methylPropionate-nNonane",
+    "data/curation/heats/methylal-nHexane",
+    "data/curation/heats/monochlorobenzene-toluene",
+    "data/curation/heats/nButanol-nHeptane",
+    "data/curation/heats/nButanol-nitrobenzene",
+    "data/curation/heats/nButanol-pyrrole",
+    "data/curation/heats/nButanol-tetrahydropyran",
+    "data/curation/heats/nButylFormate-nHeptane",
+    "data/curation/heats/nButylFormate-nHexane",
+    "data/curation/heats/nButylFormate-nNonane",
+    "data/curation/heats/nButylFormate-nOctane",
+    "data/curation/heats/nButylFormate-nPentane",
+    "data/curation/heats/nDecane-nPropylAcetate",
+    "data/curation/heats/nDecane-tetrahydrofuran",
+    "data/curation/heats/nHeptane-nPropylAcetate",
+    "data/curation/heats/nHeptane-nPropylFormate",
+    "data/curation/heats/nHexane-nPropylAcetate",
+    "data/curation/heats/nHexane-nPropylFormate",
+    "data/curation/heats/nHexane-tetrahydropyran",
+    "data/curation/heats/nNonane-nPropylAcetate",
+    "data/curation/heats/nNonane-nPropylFormate",
+    "data/curation/heats/nOctane-nPropylAcetate",
+    "data/curation/heats/nOctane-nPropylFormate",
+    "data/curation/heats/nPentane-nPropylAcetate",
+    "data/curation/heats/nPentane-nPropylFormate",
+    "data/curation/heats/triethyleneGlycol-water",
     "data/curation/pairs/1122Tetrachloroethane-1Hexanol",
     "data/curation/pairs/1122Tetrachloroethane-2Methyl1Butanol",
     "data/curation/pairs/1122Tetrachloroethane-acrylonitrile",
@@ -44103,6 +46955,145 @@
     "data/curation/batches/new_components_c309",
     "data/curation/batches/new_components_estimated",
     "data/curation/batches/transport_c327",
+    "data/curation/heats/1122Tetrachloroethane-cyclohexane",
+    "data/curation/heats/1122Tetrachloroethane-dimethylSulfoxide",
+    "data/curation/heats/1122Tetrachloroethane-ethylBenzene",
+    "data/curation/heats/1122Tetrachloroethane-nHeptane",
+    "data/curation/heats/13Propanediol-water",
+    "data/curation/heats/14Dioxane-cyclohexane",
+    "data/curation/heats/1Hexanol-acetonitrile",
+    "data/curation/heats/1Hexene-2Pentanol",
+    "data/curation/heats/1Pentanol-cyclohexane",
+    "data/curation/heats/1Pentanol-diEthylCarbonate",
+    "data/curation/heats/1Pentanol-diNButylEther",
+    "data/curation/heats/1Pentanol-nHeptane",
+    "data/curation/heats/1Pentanol-nHexane",
+    "data/curation/heats/1Pentanol-nNonane",
+    "data/curation/heats/1Pentanol-pyrrole",
+    "data/curation/heats/1Propanol-diEthylCarbonate",
+    "data/curation/heats/1Propanol-dimethylCarbonate",
+    "data/curation/heats/1Propanol-dimethylSulfoxide",
+    "data/curation/heats/1Propanol-ethylLactate",
+    "data/curation/heats/1Propanol-ethyleneGlycol",
+    "data/curation/heats/1Propanol-methylTertButylEther",
+    "data/curation/heats/1Propanol-nPropylAcetate",
+    "data/curation/heats/1Propanol-nitrobenzene",
+    "data/curation/heats/1Propanol-pyrrole",
+    "data/curation/heats/224Trimethylpentane-diNButylEther",
+    "data/curation/heats/224Trimethylpentane-diisopropylEther",
+    "data/curation/heats/224Trimethylpentane-nButanol",
+    "data/curation/heats/244Trimethyl1Pentene-2Butanol",
+    "data/curation/heats/244Trimethyl1Pentene-2Methyl2Propanol",
+    "data/curation/heats/244Trimethyl1Pentene-isopropanol",
+    "data/curation/heats/2Butanol-dimethylCarbonate",
+    "data/curation/heats/2Butanol-methylTertButylEther",
+    "data/curation/heats/2Butanol-nitrobenzene",
+    "data/curation/heats/2Methyl2Butanol-methanol",
+    "data/curation/heats/2Methyl2Butanol-methylTertButylEther",
+    "data/curation/heats/2Methyl2Propanol-dimethylCarbonate",
+    "data/curation/heats/2Methyl2Propanol-ethylAcetate",
+    "data/curation/heats/2Methyl2Propanol-ethylButanoate",
+    "data/curation/heats/2Methyl2Propanol-ethylFormate",
+    "data/curation/heats/2Methyl2Propanol-ethylPropionate",
+    "data/curation/heats/2Methyl2Propanol-methylAcetate",
+    "data/curation/heats/2Methyl2Propanol-methylButanoate",
+    "data/curation/heats/2Methyl2Propanol-methylFormate",
+    "data/curation/heats/2Methyl2Propanol-methylPropionate",
+    "data/curation/heats/2Methyl2Propanol-nButylAcetate",
+    "data/curation/heats/2Methyl2Propanol-nButylButanoate",
+    "data/curation/heats/2Methyl2Propanol-nButylFormate",
+    "data/curation/heats/2Methyl2Propanol-nButylPropionate",
+    "data/curation/heats/2Methyl2Propanol-nPropylAcetate",
+    "data/curation/heats/2Methyl2Propanol-nPropylFormate",
+    "data/curation/heats/2Methyl2Propanol-nPropylPropionate",
+    "data/curation/heats/2Pentanol-nHexane",
+    "data/curation/heats/Dichloroethane-dimethylSulfoxide",
+    "data/curation/heats/Dichloroethane-nNDimethylformamide",
+    "data/curation/heats/Dichloroethane-nPropylAcetate",
+    "data/curation/heats/acetone-ethanol",
+    "data/curation/heats/benzene-ethanol",
+    "data/curation/heats/benzene-methylal",
+    "data/curation/heats/benzene-nButylAcetate",
+    "data/curation/heats/bromobenzene-dimethylSulfoxide",
+    "data/curation/heats/cyclohexane-methylal",
+    "data/curation/heats/cyclohexane-morpholine",
+    "data/curation/heats/cyclohexane-nButylAcetate",
+    "data/curation/heats/cyclohexane-tetrahydrofuran",
+    "data/curation/heats/cyclohexane-toluene",
+    "data/curation/heats/cyclohexanone-dimethylSulfoxide",
+    "data/curation/heats/diEthylCarbonate-ethanol",
+    "data/curation/heats/diNButylEther-nButanol",
+    "data/curation/heats/diNButylEther-oXylene",
+    "data/curation/heats/diisopropylEther-ethanol",
+    "data/curation/heats/dimethylCarbonate-ethanol",
+    "data/curation/heats/dimethylCarbonate-ethylBenzene",
+    "data/curation/heats/dimethylCarbonate-isopropanol",
+    "data/curation/heats/dimethylCarbonate-mXylene",
+    "data/curation/heats/dimethylCarbonate-methanol",
+    "data/curation/heats/dimethylCarbonate-nButanol",
+    "data/curation/heats/dimethylCarbonate-nDecane",
+    "data/curation/heats/dimethylCarbonate-nNonane",
+    "data/curation/heats/dimethylCarbonate-pXylene",
+    "data/curation/heats/dimethylSulfoxide-ethylBenzene",
+    "data/curation/heats/dimethylSulfoxide-methanol",
+    "data/curation/heats/dimethylSulfoxide-methylEthylKetone",
+    "data/curation/heats/dimethylSulfoxide-methylIsobutylKetone",
+    "data/curation/heats/dimethylSulfoxide-monochlorobenzene",
+    "data/curation/heats/dimethylSulfoxide-nitrobenzene",
+    "data/curation/heats/dimethylSulfoxide-toluene",
+    "data/curation/heats/dimethylSulfoxide-trichloroethylene",
+    "data/curation/heats/ethanol-ethylAcetate",
+    "data/curation/heats/ethanol-ethyleneGlycol",
+    "data/curation/heats/ethanol-nitrobenzene",
+    "data/curation/heats/ethanol-tetrahydropyran",
+    "data/curation/heats/ethylAcetate-nDecane",
+    "data/curation/heats/ethylAcetate-nHeptane",
+    "data/curation/heats/ethylAcetate-nHexane",
+    "data/curation/heats/ethylAcetate-nNonane",
+    "data/curation/heats/ethylAcetate-nOctane",
+    "data/curation/heats/ethylAcetate-nPentane",
+    "data/curation/heats/ethylBenzene-monochlorobenzene",
+    "data/curation/heats/ethylFormate-nHeptane",
+    "data/curation/heats/ethylFormate-nHexane",
+    "data/curation/heats/ethylFormate-nNonane",
+    "data/curation/heats/ethylFormate-nOctane",
+    "data/curation/heats/ethylFormate-nPentane",
+    "data/curation/heats/ethylLactate-methanol",
+    "data/curation/heats/ethylPropionate-nHeptane",
+    "data/curation/heats/ethyleneGlycol-water",
+    "data/curation/heats/isopropanol-nitrobenzene",
+    "data/curation/heats/isopropanol-water",
+    "data/curation/heats/methanol-water",
+    "data/curation/heats/methylAcetate-nHeptane",
+    "data/curation/heats/methylDiEthanolAmine-water",
+    "data/curation/heats/methylPentanoate-nOctane",
+    "data/curation/heats/methylPropionate-nHeptane",
+    "data/curation/heats/methylPropionate-nNonane",
+    "data/curation/heats/methylal-nHexane",
+    "data/curation/heats/monochlorobenzene-toluene",
+    "data/curation/heats/nButanol-nHeptane",
+    "data/curation/heats/nButanol-nitrobenzene",
+    "data/curation/heats/nButanol-pyrrole",
+    "data/curation/heats/nButanol-tetrahydropyran",
+    "data/curation/heats/nButylFormate-nHeptane",
+    "data/curation/heats/nButylFormate-nHexane",
+    "data/curation/heats/nButylFormate-nNonane",
+    "data/curation/heats/nButylFormate-nOctane",
+    "data/curation/heats/nButylFormate-nPentane",
+    "data/curation/heats/nDecane-nPropylAcetate",
+    "data/curation/heats/nDecane-tetrahydrofuran",
+    "data/curation/heats/nHeptane-nPropylAcetate",
+    "data/curation/heats/nHeptane-nPropylFormate",
+    "data/curation/heats/nHexane-nPropylAcetate",
+    "data/curation/heats/nHexane-nPropylFormate",
+    "data/curation/heats/nHexane-tetrahydropyran",
+    "data/curation/heats/nNonane-nPropylAcetate",
+    "data/curation/heats/nNonane-nPropylFormate",
+    "data/curation/heats/nOctane-nPropylAcetate",
+    "data/curation/heats/nOctane-nPropylFormate",
+    "data/curation/heats/nPentane-nPropylAcetate",
+    "data/curation/heats/nPentane-nPropylFormate",
+    "data/curation/heats/triethyleneGlycol-water",
     "data/curation/pairs/1122Tetrachloroethane-1Hexanol",
     "data/curation/pairs/1122Tetrachloroethane-2Methyl1Butanol",
     "data/curation/pairs/1122Tetrachloroethane-acrylonitrile",
@@ -45118,6 +48109,8 @@
     "tutorials/props/electrolyte/speciation_refuses_nonmaster_total",
     "tutorials/props/electrolyte/tartaricAcid_acidulation",
     "tutorials/props/electrolyte/titrate01_acetic_to_pH",
+    "tutorials/props/electrolyte/usgsPitzer01_halite_bitterns",
+    "tutorials/props/electrolyte/usgsPitzer02_gypsum_nacl_T",
     "tutorials/props/electrolyte/volatileAcids01_acetic_formic",
     "tutorials/props/electrolyte/wineAcids01_tartaric_malic",
     "tutorials/props/thermoTest/model4_speciation_scaling"

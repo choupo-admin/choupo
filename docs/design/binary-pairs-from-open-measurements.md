@@ -1384,3 +1384,208 @@ After the migration (bin/curate/migrate_c300_grade_labels.py, idempotent):
 singleLaboratory).  Vapour pressures keep the C285 rule and gained the basis
 line only.  Rule 3 (severe records out of the default catalogue) is measured,
 not done: see DEV.md 4c C300.
+
+## 14. Boiling points and heats of mixing in one fit: the rule and its pilot (2026-12-25)
+
+A record fitted to bubble temperatures alone fixes g^E at the boiling point and
+leaves its slope with temperature, which is the heat of mixing, to chance.
+`bin/choupo-curate pair A B --with-heats` (`bin/curate/pairs_heats.py`) fits
+both, for any pair the catalogue already holds; `pairs --with-heats
+--list|--declare|--run [--only ...]` does several.  The rule and its numbers are
+that file's docstring and constants; each case under `data/curation/heats/`
+carries its declaration, written and committed before the fit.  Nothing is
+promoted until section 14.4: `--promote` refused while no gate arm held this rule.
+
+### 14.1 The pilot, under the first rule
+
+The pilot, catalogue record -> joint fit on the same points (all of them, the
+held-out articles included).  `held out`: the articles no fit saw.
+
+| pair, model | bubble mean, K | bubble max, K | heats mean, J/mol | held out | verdict |
+|---|---|---|---|---|---|
+| isopropanol-water, NRTL | 0.59 -> 0.73 | 3.40 -> 3.01 | 337 -> 72 | bubble 0.49 -> 0.73 K | no: bubble mean |
+| methylDiEthanolAmine-water, NRTL | 1.07 -> 1.03 | 2.39 -> 2.53 | 1474 -> 212 | none | yes, but see below |
+| 224Trimethylpentane-nButanol, NRTL | 0.55 -> 0.54 | 1.33 -> 1.42 | 211 -> 76 | heats 219 -> 62 J/mol | yes |
+| 224Trimethylpentane-nButanol, UNIQUAC | 0.57 -> 0.58 | 1.36 -> 1.49 | 83 -> 77 | heats 76 -> 64 J/mol | no: little gain, a false split |
+| ethanol-ethylAcetate, NRTL | 0.24 -> 0.23 | 1.58 -> 1.69 | 627 -> 46 | bubble 0.47 -> 0.50 K | yes |
+| ethylBenzene-monochlorobenzene, NRTL | 0.13 -> 0.12 | 0.38 -> 0.44 | 54 -> 2 | none | no: two starts differ |
+| 1122Tetrachloroethane-dimethylSulfoxide, NRTL | 0.15 -> 0.15 | 0.21 -> 0.29 | 2221 -> 132 | none | yes |
+| dimethylCarbonate-methanol, NRTL | 0.29 -> 0.24 | 1.64 -> 2.22 | 606 -> 42 | bubble 0.39 -> 0.37 K | no: bubble max |
+| diNButylEther-nButanol, NRTL | 0.22 -> 0.26 | 0.90 -> 0.71 | 221 -> 39 | none | yes |
+| diNButylEther-nButanol, UNIQUAC | 0.22 -> 0.29 | 0.88 -> 0.72 | 281 -> 37 | none | yes |
+| nHeptane-nPropylAcetate, NRTL | 0.14 -> 0.09 | 0.41 -> 0.44 | 491 -> 25 | heats 494 -> 43 J/mol | yes |
+| nHeptane-nPropylAcetate, UNIQUAC | 0.14 -> 0.09 | 0.41 -> 0.44 | 490 -> 25 | heats 495 -> 41 J/mol | yes |
+| benzene-ethanol, NRTL | 0.14 -> 0.14 | 0.24 -> 0.30 | 175 -> 56 | none | yes |
+| benzene-ethanol, UNIQUAC | 0.12 -> 0.13 | 0.31 -> 0.27 | 352 -> 46 | none | yes |
+| 2Methyl2Butanol-methanol, NRTL | 0.03 -> 0.03 | 0.09 -> 0.11 | 857 -> 49 | none | yes |
+| 2Methyl2Butanol-methanol, UNIQUAC | 0.03 -> 0.03 | 0.05 -> 0.07 | 1096 -> 48 | none | yes |
+| 14Dioxane-cyclohexane, NRTL | 0.41 -> 0.40 | 2.02 -> 3.12 | 642 -> 19 | none | no: bubble max |
+| 14Dioxane-cyclohexane, UNIQUAC | 0.52 -> 0.40 | 2.04 -> 3.10 | 607 -> 21 | none | no: bubble max |
+
+Where a pair has fewer than three articles of a property nothing is held out:
+its verdict is in-sample and says how well the form can serve both properties,
+not how well it predicts.
+
+What the pilot shows about the rule:
+
+* isopropanol + water: NRTL with alpha 0.30 does not serve both within the limits.
+  Fixing alpha at 0.20 or 0.47 moves the fitted bubble mean by 0.02 K only.
+* methylDiEthanolAmine + water passes and should not be promoted.  The outlier
+  stage set aside 13 points of one laboratory, all at x 0.825 or more in the amine; the joint fit is worse on them (5.5 -> 7.7 K), which the rule says but
+  does not judge.  And alpha 0.30 is on a poor minimum: at 0.20 and at 0.47 the
+  same evidence gives less than a fifth of the chi2, though both starts agree at 0.30.
+* The free-alpha fit was never taken: on most pairs it runs to an end of its
+  range and stops without converging.
+* `bubbleMax` failed 14Dioxane-cyclohexane and dimethylCarbonate-methanol on
+  single points of one laboratory, while the mean and the 95th percentile fell.
+* `twoStartsDiffer` failed ethylBenzene-monochlorobenzene on 1 % of a chi2 that is
+  already close to nothing.
+
+These limits were set before the fits and have not been changed after them.
+A pair whose only records come from bubble pressures cannot use this rule: the
+engine has no residual with bubble pressures and heats together.
+
+### 14.2 The rule as amended after the pilot (2026-12-25)
+
+Four changes, decided after the 12 results of 14.1 had been seen and written here
+before any further fit.  Everything else in the rule stays.
+
+* **The discarded points are judged.**  The points the outlier stage sets aside are
+  still never fitted; a pair is refused (`discardedWorse`) if their mean |dT| is
+  higher after the joint fit than under the catalogue record.  No margin.
+* **The bubble maximum is judged by the 95th percentile** (linear between order
+  statistics, all kept points): up by no more than 0.30 K, never above 4 K
+  (`bubbleP95`).  The worst point is reported, not judged.
+* **Two starts agree on one chi2 (1 %) or on one curve**: less than 0.02 K apart in
+  bubble temperature (101 compositions at the pressure of the largest series) and
+  less than 5 J/mol in heat (99 compositions at the lowest, middle and highest
+  heat temperature), whatever the parameters do.  A second start that ended on a
+  bound or stopped early is compared by its curve; the fit kept must be converged
+  and off every bound.
+* **alpha is 0.20, 0.30 or 0.47, never free.**  Two starts at each.  The better of
+  0.20 and 0.47 is taken only if its chi2 is at most 0.80 of the lowest chi2
+  reached at 0.30.  The choice is made on chi2 alone; every test, the false split
+  included, is applied to the value taken, with no falling back.
+
+Because the changes answer the 12 pilot pairs, those pairs cannot test them.  The
+test is 12 other pairs, drawn blind: every qualifying pair less the 12 and less
+the two the tool was tried on (nButanol-nHeptane, methanol-water), ordered by the
+sha256 of the record stem, the first 12.  A pair passes only if every record it
+holds is accepted; fewer than 8 of 12 stops the work.
+
+### 14.3 The blind test and the full run (2026-12-25)
+
+**Blind test: 10 of 12 pairs pass** (13 of 16 records).  Refused:
+1Pentanol-nNonane (both models, `heldOutBubble`) and ethyleneGlycol-water
+(`bubbleMean`, `bubbleP95`, `heldOutBubble`).  Only 3 of the 12 had a held-out
+article, and the two refusals are among those 3.
+
+**Full run: 139 pairs, 192 fits** (the 12 of the blind test, the 12 of the pilot
+declared again, the 2 tool pairs, 113 more).  One line a fit in
+`data/curation/heats/heats-table.csv` (`pairs --with-heats --table`); the full
+account of each is in its case.  Nothing was promoted by the run (see 14.4).
+
+| | fits | accepted | heats mean, J/mol (median) | bubble mean, K (median) |
+|---|---|---|---|---|
+| all | 192 | 143 | 630 -> 30 | 0.243 -> 0.193 |
+| accepted | 143 | 143 | 606 -> 30 | 0.215 -> 0.156 |
+| NRTL | 127 | 89 | 635 -> 30 | 0.272 -> 0.225 |
+| UNIQUAC | 65 | 54 | 607 -> 29 | 0.186 -> 0.165 |
+| with a held-out article | 17 | 9 | 530 -> 40 | 0.550 -> 0.429 |
+| with none | 175 | 134 | 636 -> 28 | 0.231 -> 0.187 |
+
+98 pairs have every record accepted, 103 at least one.  Alpha taken: 0.30 for 96
+NRTL fits, 0.47 for 23, 0.20 for 8.
+
+| test | fits it failed | fits it failed alone |
+|---|---|---|
+| bubbleP95 | 21 | 8 |
+| bubbleMean | 17 | 5 |
+| twoStartsDiffer | 11 | 7 |
+| discardedWorse | 7 | 5 |
+| splitsOneLiquid | 6 | 2 |
+| heldOutBubble | 6 | 4 |
+| heats | 2 | 1 |
+| heldOutHeats | 1 | 0 |
+
+What the run shows, and what it does not:
+
+* **134 of the 143 accepted fits are in-sample verdicts**: no article was held out.
+  Where a bubble article was held out (13 fits) the median error on it rose from
+  0.474 to 0.682 K and 6 of the 13 failed on it; where a heat article was
+  (4 fits, 3 passed) it fell from 356 to 44 J/mol.  The median fall in the heats
+  above is mostly the error of a fit on its own data.
+* The 95th percentile accepted 7 fits that the old limit on the maximum would have
+  refused.  The curve floor accepted one (diNButylEther-oXylene, UNIQUAC, whose
+  second start stopped without converging and whose correlation the engine does not
+  compute, the problem being ill-conditioned).
+* methylDiEthanolAmine-water, which the first rule accepted, is refused by
+  `discardedWorse` (5.5 -> 6.8 K on the 13 points set aside).
+* The rule asks that a measured azeotrope survive, not that none be invented.  On
+  the curves of the largest series no accepted fit invents one: only
+  cyclohexane-tetrahydrofuran (NRTL) gains a minimum deeper than 0.05 K (0.07 K at x
+  0.06), and the measured points have it (339.04 K at x 0.07, too shallow for the
+  0.15 K the tool asks of a measured azeotrope).
+
+The ten accepted pairs that agree worst with the data, by the larger of the 95th
+percentile over 1 K and the mean heat error over the pair's heat scale
+(max(20 J/mol, 5 % of the peak)):
+
+| pair, model | bubble p95, K | heats mean, J/mol |
+|---|---|---|
+| 2Methyl2Butanol-methylTertButylEther, NRTL | 0.36 -> 0.34 | 414 -> 67 |
+| 1Propanol-ethylLactate, NRTL | 1.83 -> 2.02 | 411 -> 15 |
+| nButanol-nHeptane, UNIQUAC | 1.19 -> 1.13 | 253 -> 76 |
+| 244Trimethyl1Pentene-2Methyl2Propanol, UNIQUAC | 0.23 -> 0.25 | 332 -> 84 |
+| ethylFormate-nNonane, NRTL | 2.78 -> 1.60 | 934 -> 39 |
+| methanol-water, NRTL | 1.83 -> 1.46 | 697 -> 65 |
+| 1Pentanol-nHeptane, UNIQUAC | 1.39 -> 1.03 | 564 -> 60 |
+| ethylAcetate-nDecane, NRTL | 2.26 -> 1.11 | 1075 -> 130 |
+| acetone-ethanol, NRTL | 1.41 -> 1.42 | 530 -> 11 |
+| 2Pentanol-nHexane, UNIQUAC | 3.54 -> 0.56 | 201 -> 71 |
+
+### 14.4 Promotion and the gate that holds it (lote 56, 2026-12-25)
+
+`bin/choupo-curate pairs --with-heats --promote` moves each accepted record into
+the catalogue OVER the record it was judged against: `reviewStatus autoPromoted`,
+`review { by none; }`, `promotedBy` the command, `calorimetricFit true;` in its
+parameters, and `replacesRecordOf` in its curation block naming the case that
+fitted the old record (the git history keeps that record; its case still
+regresses it, and its sealed copy there is recognised as a sealed copy).  The
+header says what the record was fitted to and, where an article was held out,
+which and what it gave; otherwise that the acceptance is in-sample.  A record
+that holds named sets (benzene-ethanol) has only its preferred set replaced.
+
+`bin/curate/check_regressed_pairs.py` arm (s) holds every record of this rule,
+catalogue and case-local, NRTL and UNIQUAC (the UNIQUAC temperature term b
+included), equal to what its case regresses now, the case to the rule, and the
+catalogue record to its promotion and its mark; a probe refuses sixteen wrong
+records by name.
+
+The cases that read a promoted record were then run (nine cases pin five of
+the records).  **The rule for what they show:** a pair is refused when a
+measured anchor of such a case moves AWAY by more than a small stated
+tolerance -- 0.2 K in temperature and 0.005 in mole fraction, or the series'
+own stated uncertainty where it states one -- not by any amount
+(`ANCHOR_TOL` in pairs_heats.py).  A move inside the tolerance is written in
+the record, in plain words.  ethanol-ethylAcetate NRTL moves two anchors
+away, both inside it (bubble temperature on curate07's fitted series 0.058 ->
+0.141 K, inside the series' stated 0.09 K; held-out vapour composition +0.001),
+while its heats of mixing go from hundreds of J/mol to tens: promoted, with the
+sentence.  methanol-water NRTL is refused: inside the tolerance on the held-out
+vapour composition of 10.1021/je200341c (+0.001), it moves the measured bubble
+pressures at 373.15 K of mhv01_methanol_water_100C away by 2.6 to 4 % (225.8 ->
+234.8 kPa against 216.5 kPa at x 0.352, past that case's 8 % band), about 0.7
+to 1 K in bubble temperature.  A first reading (any amount) had taken both
+back; it was stricter than the evidence, and it had missed the mhv01 anchors
+(`runTests --record` does not judge them; a plain run does).
+
+**The heat of mixing, NRTL and UNIQUAC alike.**  The engine's switch
+(`calorimetricFit()`) is true only when every pair of the mixture carries the
+mark; then the liquid enthalpy adds h^E = -R T^2 d(sum x_i ln gamma_i)/dT of
+the same activity model that gives the equilibrium.  NRTL had it; lote 56 gave
+UNIQUAC the same switch (src/thermo/activityCoefficient/UNIQUAC.H), proved by
+bin/curate/check_uniquac_caloric.py: the Gibbs-Helmholtz identities of the
+NRTL route's own test, the gap of an unmarked mixture equal to h^E, a mixture
+with one unmarked pair switched off, and the package's h^E against the
+measured heats of two promoted UNIQUAC pairs.

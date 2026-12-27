@@ -1,0 +1,473 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CURATION DOSSIER -- a scientific work record, NOT runtime property data.
+
+  NOTHING IN THIS FILE IS VISIBLE TO THE SOLVER.  Record resolution looks only
+  in <case>/constant/, data/standards/ and data/local/, so a file here is out
+  of its reach BY CONSTRUCTION -- not by convention.
+
+  Nothing here has been promoted.  Curation state belongs to the evidence
+  process; runtime trust belongs to the numerical record actually admitted
+  to data/standards/, and only an explicit human promotion moves one there
+  (bin/curate/promote-from-dossier).
+
+  MATURITY IS PER PROPERTY, not per component: the properties below may hold
+  different verdicts, and any whole-component summary is DERIVED from them
+  rather than stored beside them.
+
+  Regenerated on every run.  Hand edits are lost.
+\*-----------------------------------------------------------------------------*/
+
+component      nHeptane;
+reviewStatus   unreviewed;
+
+properties
+(
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-nButanol.a_ij  -0.49;   // +/- 0.21 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-nButanol.a_ji  0.43;   // +/- 0.19 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-nButanol.b_ij  741;   // +/- 54 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-nButanol.b_ji  1;   // +/- 39 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "644b759a21604d86";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHeptane-nButanol-bubble-je9006629.dat";
+            doi       "10.1021/je9006629";
+            sha256    "698da45fa199ecbebc0ec6e095540f93e0d29ff3af109d8c8801914f94f953a9";
+            provenance measured;
+            archiveFile "je9006629.xml";
+            system    "nHeptane + nButanol";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHeptane-nButanol-HE-j.jct.2009.07.014-b2.dat";
+            doi       "10.1016/j.jct.2009.07.014";
+            sha256    "e2b7c9dc80f7d4d5d01fe84163a0aa47af2c3d2509e100737512a8047dc549a3";
+            provenance measured;
+            archiveFile "j.jct.2009.07.014.xml";
+            system    "nHeptane + nButanol";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0048; max 0.992; n 90; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-nButanol.a_ij  -0.49;   // +/- 0.21 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-nButanol.a_ji  0.43;   // +/- 0.19 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-nButanol.b_ij  741;   // +/- 54 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-nButanol.b_ji  1;   // +/- 39 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "644b759a21604d86";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHeptane-nButanol-bubble-je9006629.dat";
+            doi       "10.1021/je9006629";
+            sha256    "698da45fa199ecbebc0ec6e095540f93e0d29ff3af109d8c8801914f94f953a9";
+            provenance measured;
+            archiveFile "je9006629.xml";
+            system    "nHeptane + nButanol";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHeptane-nButanol-HE-j.jct.2009.07.014-b2.dat";
+            doi       "10.1016/j.jct.2009.07.014";
+            sha256    "e2b7c9dc80f7d4d5d01fe84163a0aa47af2c3d2509e100737512a8047dc549a3";
+            provenance measured;
+            archiveFile "j.jct.2009.07.014.xml";
+            system    "nHeptane + nButanol";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0048; max 0.992; n 90; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-nButanol.a_ij  -0.61;   // +/- 0.31 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-nButanol.a_ji  0.60;   // +/- 0.28 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-nButanol.b_ij  848;   // +/- 72 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-nButanol.b_ji  -156;   // +/- 57 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "644b759a21604d86";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHeptane-nButanol-bubble-je9006629.dat";
+            doi       "10.1021/je9006629";
+            sha256    "698da45fa199ecbebc0ec6e095540f93e0d29ff3af109d8c8801914f94f953a9";
+            provenance measured;
+            archiveFile "je9006629.xml";
+            system    "nHeptane + nButanol";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHeptane-nButanol-HE-j.jct.2009.07.014-b2.dat";
+            doi       "10.1016/j.jct.2009.07.014";
+            sha256    "e2b7c9dc80f7d4d5d01fe84163a0aa47af2c3d2509e100737512a8047dc549a3";
+            provenance measured;
+            archiveFile "j.jct.2009.07.014.xml";
+            system    "nHeptane + nButanol";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0048; max 0.992; n 90; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-nButanol.a_ij  -0.61;   // +/- 0.31 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-nButanol.a_ji  0.60;   // +/- 0.28 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-nButanol.b_ij  848;   // +/- 72 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-nButanol.b_ji  -156;   // +/- 57 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "644b759a21604d86";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHeptane-nButanol-bubble-je9006629.dat";
+            doi       "10.1021/je9006629";
+            sha256    "698da45fa199ecbebc0ec6e095540f93e0d29ff3af109d8c8801914f94f953a9";
+            provenance measured;
+            archiveFile "je9006629.xml";
+            system    "nHeptane + nButanol";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHeptane-nButanol-HE-j.jct.2009.07.014-b2.dat";
+            doi       "10.1016/j.jct.2009.07.014";
+            sha256    "e2b7c9dc80f7d4d5d01fe84163a0aa47af2c3d2509e100737512a8047dc549a3";
+            provenance measured;
+            archiveFile "j.jct.2009.07.014.xml";
+            system    "nHeptane + nButanol";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0048; max 0.992; n 90; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-nButanol.a_ij  -0.94;   // +/- 0.14 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-nButanol.a_ji  0.12;   // +/- 0.13 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-nButanol.b_ij  872;   // +/- 50 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-nButanol.b_ji  230;   // +/- 26 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "644b759a21604d86";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHeptane-nButanol-bubble-je9006629.dat";
+            doi       "10.1021/je9006629";
+            sha256    "698da45fa199ecbebc0ec6e095540f93e0d29ff3af109d8c8801914f94f953a9";
+            provenance measured;
+            archiveFile "je9006629.xml";
+            system    "nHeptane + nButanol";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHeptane-nButanol-HE-j.jct.2009.07.014-b2.dat";
+            doi       "10.1016/j.jct.2009.07.014";
+            sha256    "e2b7c9dc80f7d4d5d01fe84163a0aa47af2c3d2509e100737512a8047dc549a3";
+            provenance measured;
+            archiveFile "j.jct.2009.07.014.xml";
+            system    "nHeptane + nButanol";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0048; max 0.992; n 90; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-nButanol.a_ij  -0.94;   // +/- 0.14 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-nButanol.a_ji  0.12;   // +/- 0.13 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-nButanol.b_ij  872;   // +/- 50 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-nButanol.b_ji  230;   // +/- 26 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "644b759a21604d86";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHeptane-nButanol-bubble-je9006629.dat";
+            doi       "10.1021/je9006629";
+            sha256    "698da45fa199ecbebc0ec6e095540f93e0d29ff3af109d8c8801914f94f953a9";
+            provenance measured;
+            archiveFile "je9006629.xml";
+            system    "nHeptane + nButanol";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHeptane-nButanol-HE-j.jct.2009.07.014-b2.dat";
+            doi       "10.1016/j.jct.2009.07.014";
+            sha256    "e2b7c9dc80f7d4d5d01fe84163a0aa47af2c3d2509e100737512a8047dc549a3";
+            provenance measured;
+            archiveFile "j.jct.2009.07.014.xml";
+            system    "nHeptane + nButanol";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0048; max 0.992; n 90; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_uniquac;   // type fitParameters
+    model          "UNIQUAC binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-nButanol.a_ij  321;   // +/- 27 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-nButanol.a_ji  -92;   // +/- 18 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-nButanol.b_ij  -0.13;   // +/- 0.12 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-nButanol.b_ji  0.028;   // +/- 0.087 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "644b759a21604d86";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHeptane-nButanol-bubble-je9006629.dat";
+            doi       "10.1021/je9006629";
+            sha256    "698da45fa199ecbebc0ec6e095540f93e0d29ff3af109d8c8801914f94f953a9";
+            provenance measured;
+            archiveFile "je9006629.xml";
+            system    "nHeptane + nButanol";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHeptane-nButanol-HE-j.jct.2009.07.014-b2.dat";
+            doi       "10.1016/j.jct.2009.07.014";
+            sha256    "e2b7c9dc80f7d4d5d01fe84163a0aa47af2c3d2509e100737512a8047dc549a3";
+            provenance measured;
+            archiveFile "j.jct.2009.07.014.xml";
+            system    "nHeptane + nButanol";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0048; max 0.992; n 90; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_uniquac_start2;   // type fitParameters
+    model          "UNIQUAC binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-nButanol.a_ij  321;   // +/- 27 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-nButanol.a_ji  -92;   // +/- 18 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-nButanol.b_ij  -0.13;   // +/- 0.12 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHeptane-nButanol.b_ji  0.028;   // +/- 0.087 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "644b759a21604d86";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHeptane-nButanol-bubble-je9006629.dat";
+            doi       "10.1021/je9006629";
+            sha256    "698da45fa199ecbebc0ec6e095540f93e0d29ff3af109d8c8801914f94f953a9";
+            provenance measured;
+            archiveFile "je9006629.xml";
+            system    "nHeptane + nButanol";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHeptane-nButanol-HE-j.jct.2009.07.014-b2.dat";
+            doi       "10.1016/j.jct.2009.07.014";
+            sha256    "e2b7c9dc80f7d4d5d01fe84163a0aa47af2c3d2509e100737512a8047dc549a3";
+            provenance measured;
+            archiveFile "j.jct.2009.07.014.xml";
+            system    "nHeptane + nButanol";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0048; max 0.992; n 90; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+);
