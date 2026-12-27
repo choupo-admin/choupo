@@ -279,7 +279,7 @@ C284	DONE		Produzir componentes e binários depressa			2026-11-10	L	c9e14c820
 C285	DONE		Pressões de vapor acima de 5% com avisos graduados			2026-11-10	S	e2d74e670	
 C286	DONE		Pares C284 graduados como as pressões de vapor			2026-11-10	M	31cdba40d	
 C287	DONE		Novos registos com propriedades de formação			2026-11-10	M	780bb82a2	
-C288	PARTIAL	79	Calor de reação declarado (fatia 1) e EduTool do calor de reação	Slices 2-4: corrigir o dever pelo termo nomeado nos reatores, linha própria no relatório de energia e EduTool (âmbito ao Vítor).	resto, tamanho M: primeiro a arquitetura, depois do mais fácil ao mais difícil (Vítor 19-11)	2026-11-10	M	2633bd976	
+C288	PARTIAL	79	Calor de reação declarado (fatia 1) e EduTool do calor de reação	Em construção desde 2026-12-27 no EduTools, para o lote seguinte (ramo eng/c288): o capítulo heat-of-reaction e a falha encontrada pelo desenho (cstr, pfr e conversionReactor ignoram sem aviso um calor de reação declarado). Fica depois: aplicar o calor medido ao dever e ao relatório de energia com nome próprio (fatias B a D do desenho; onde o calor é grande a correção é de cerca de 1 %).	resto, tamanho M: primeiro a arquitetura, depois do mais fácil ao mais difícil (Vítor 19-11)	2026-11-10	M	2633bd976	
 C289	DONE		Explorer compara registo ajustado com medições do utilizador	Carregar ficheiro no Explorer com sha256, outliers e nota do ajuste, no main (lote 2, 0828b6d74d).		2026-11-10	M	0828b6d74d	
 C291	DONE		Dois generais extra em caminhos disjuntos (PX-PA)			2026-11-10	M	26675191f	
 C292	DONE		Decisões sobre registos de componentes novos (Tb, IUPAC)			2026-11-10	M	8b7fa758e	
