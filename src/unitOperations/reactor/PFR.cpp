@@ -281,8 +281,10 @@ int PFR::solve(const DictPtr& dict,
 
     // ---- MULTI-REACTION?  `reactions ( r1 r2 ... );` ------------------
     //  dF_i/dV = SUM_j nu_ij r_j(F), marched by the same RK4.  The single-
-    //  reaction path below (`reaction <name>;`) is untouched.
-    if (dict->hasDictList("reactions"))
+    //  reaction path below (`reaction <name>;`) is ISOTHERMAL; with another
+    //  thermalMode the one reaction goes through here too (C288).
+    if (dict->hasDictList("reactions")
+        || reactorOutlet::kineticThermalMode(*operDict, "pfr", unitNameOf(dict)) != "isothermal")
     {
         try
         {
@@ -350,8 +352,7 @@ int PFR::solve(const DictPtr& dict,
             + kinDict->lookupWord("type") + "').  Every other law -- LHHW,"
             " `type expression`, a law registered from the case's code/ -- is"
             " read on the multi-reaction path: declare the reaction in a"
-            " `reactions ( <name> );` list (one element is fine), which is also"
-            " the only path with `thermalMode adiabatic`.");
+            " `reactions ( <name> );` list (one element is fine).");
     const scalar A_pre = kinDict->lookupScalar("A");
     const scalar Ea    = kinDict->lookupScalar("Ea");
     const scalar k     = Reaction::arrheniusRate(A_pre, Ea, T);
@@ -790,7 +791,7 @@ int PFR::solveMultiReaction(const DictPtr&       dict,
                             const sVector&       z_in)
 {
     const std::size_t n = thermo.n();
-    auto rxnList = dict->lookupDictList("reactions");
+    const auto rxnList = reactorOutlet::reactionList(dict);
     const std::size_t R = rxnList.size();
     if (R == 0) throw std::runtime_error("PFR: the `reactions ( ... )` list is empty");
 
@@ -841,7 +842,7 @@ int PFR::solveMultiReaction(const DictPtr&       dict,
     //  `heatExchange` (a jacket adds U a (T_c - T) per unit volume).  The
     //  temperature is marched WITH the species by the same RK4 -- a hot spot in
     //  an exothermic PFR is a RESULT you SEE in the axial profile, never a knob.
-    const std::string tmode = operDict->lookupWordOrDefault("thermalMode", "isothermal");
+    const std::string tmode = reactorOutlet::kineticThermalMode(*operDict, "pfr", unitNameOf(dict));
     const bool isoT  = (tmode == "isothermal");
     const bool adiab = (tmode == "adiabatic");
     const bool hx    = (tmode == "heatExchange");
@@ -1245,9 +1246,17 @@ int PFR::solveMultiReaction(const DictPtr&       dict,
     profile_.columns.clear();
     sVector ergunViscous, ergunInertial;      // a declared-diameter bed only
     profile_.xAxis = "V";
+    //  Declared as one `reaction <name>;` (C288): the conversion of the limiting
+    //  reactant keeps the column and the KPI it has on the isothermal path.
+    const bool  single = !dict->hasDictList("reactions");
+    const std::size_t iLimSingle =
+        single ? thermo.indexOf(rxnList[0]->lookupWord("limitingReactant")) : 0;
+    const scalar F_limIn = z_in[iLimSingle] * F_in_kmols * 1000.0;           // mol/s
     auto push = [&](scalar V, const sVector& y, scalar Tk)
     {
         profile_.columns["V"].push_back(V);
+        if (single && F_limIn > 0.0)
+            profile_.columns["X"].push_back((F_limIn - y[iLimSingle]) / F_limIn);
         for (std::size_t i = 0; i < n; ++i)
             profile_.columns["F_" + thermo.comp(i).name()].push_back(y[i]);
         profile_.columns["T"].push_back(Tk);
@@ -1567,6 +1576,8 @@ int PFR::solveMultiReaction(const DictPtr&       dict,
     kpis_["F_in_kmol_h"]  = F_in_kmols * 3600.0;
     kpis_["F_out_kmol_h"] = F_out * 3600.0 / 1000.0;
     kpis_["T_out"]        = T_out;                 // RESULT when non-isothermal
+    if (single && F_limIn > 0.0)
+        kpis_["X_limiting"] = profile_.columns["X"].back();
     if (!isoT) { kpis_["T_max"] = T_max; kpis_["T_min"] = T_min;
                  kpis_["dT_rise"] = T_out - T; kpis_["hotSpot_dT"] = T_max - T; }
     //  ---- THE COOLED BED (C69): what the wall and the coolant did ----------

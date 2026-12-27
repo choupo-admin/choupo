@@ -234,8 +234,10 @@ int CSTR::solve(const DictPtr& dict,
 
     // ---- MULTI-REACTION?  `reactions ( r1 r2 ... );` -----------------
     //  R coupled design equations solved together; the single-reaction path
-    //  below (`reaction <name>;`) is untouched (bracketed Newton-1D).
-    if (dict->hasDictList("reactions"))
+    //  below (`reaction <name>;`, bracketed Newton-1D) is ISOTHERMAL; with
+    //  another thermalMode the one reaction goes through here too (C288).
+    if (dict->hasDictList("reactions")
+        || reactorOutlet::kineticThermalMode(*operDict, "cstr", unitNameOf(dict)) != "isothermal")
         return solveMultiReaction(dict, thermo, verbosity, F_in_kmols, T,
                                   feedDict->lookupScalarOrDefault("P", 101325.0),
                                   V_R, vf_in, z_in);
@@ -692,7 +694,7 @@ int CSTR::solveMultiReaction(const DictPtr&       dict,
                              const sVector&       z_in)
 {
     const std::size_t n = thermo.n();
-    auto rxnList = dict->lookupDictList("reactions");
+    const auto rxnList = reactorOutlet::reactionList(dict);
     const std::size_t R = rxnList.size();
     if (R == 0) throw std::runtime_error("CSTR: the `reactions ( ... )` list is empty");
 
@@ -742,7 +744,7 @@ int CSTR::solveMultiReaction(const DictPtr&       dict,
     //  This is where a CSTR shows MULTIPLICITY -- up to three steady states.  The
     //  Newton lands on ONE of them, chosen by `T_guess`; sweep it to find them all.
     auto operDict = dict->subDict("operation");
-    const std::string tmode = operDict->lookupWordOrDefault("thermalMode", "isothermal");
+    const std::string tmode = reactorOutlet::kineticThermalMode(*operDict, "cstr", unitNameOf(dict));
     const bool isoT  = (tmode == "isothermal");
     const bool adiab = (tmode == "adiabatic");
     const bool hx    = (tmode == "heatExchange");
@@ -1608,6 +1610,13 @@ int CSTR::solveMultiReaction(const DictPtr&       dict,
         kpis_["xi_" + rname[j] + "_mol_per_s"] = xi[j];
         if (law[j]->hasRateConstant())
             kpis_["k_"  + rname[j]] = law[j]->rateConstant(thermo, outState);
+        //  Declared as one `reaction <name>;` (C288): the conversion keeps the
+        //  name it has on the isothermal path, so a view of the case still reads it.
+        if (!dict->hasDictList("reactions"))
+        {
+            const std::size_t iLim = thermo.indexOf(rxnList[j]->lookupWord("limitingReactant"));
+            if (F_i_in[iLim] > 0.0) kpis_["X_limiting"] = -nu[j][iLim] * xi[j] / F_i_in[iLim];
+        }
     }
     // Duty from the ENTHALPY BALANCE on the formation datum (one reaction-heat
     // resolver -- never a per-reaction dH_rxn key).

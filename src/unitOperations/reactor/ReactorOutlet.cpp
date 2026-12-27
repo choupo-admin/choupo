@@ -42,6 +42,7 @@ Description
 #include <cstdio>
 #include <iomanip>
 #include <iostream>
+#include <memory>
 #include <optional>
 #include <stdexcept>
 #include <string>
@@ -119,6 +120,28 @@ void refuseNonIsothermal(const Dictionary&  operation,
               " `thermalMode adiabatic;`; or vary T here until Q_kW is zero"
               " (`type designSpec;`).");
     }
+}
+
+std::string kineticThermalMode(const Dictionary&  operation,
+                               const std::string& unitType,
+                               const std::string& unitName)
+{
+    if (operation.found("mode") && operation.lookupWord("mode") != "isothermal")
+        throw std::runtime_error(unitType + " '" + unitName + "': `mode "
+            + operation.lookupWord("mode") + ";` is not read by this reactor --"
+              " its key is `thermalMode`: write `thermalMode "
+            + operation.lookupWord("mode") + ";` (isothermal | adiabatic |"
+              " heatExchange).");
+    return operation.lookupWordOrDefault("thermalMode", "isothermal");
+}
+
+std::vector<DictPtr> reactionList(const DictPtr& unit)
+{
+    if (unit->hasDictList("reactions")) return unit->lookupDictList("reactions");
+    const DictPtr single = unit->subDict("reaction");
+    auto named = std::make_shared<Dictionary>(*single);
+    if (!named->found("name")) named->insert("name", EntryValue(single->name()));
+    return { named };
 }
 
 OutletState outletState(scalar               T,

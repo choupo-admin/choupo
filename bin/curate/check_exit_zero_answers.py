@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # Copyright (C) 2026 Vítor Geraldes
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""check_exit_zero_answers -- eight runs that used to end at exit 0 (or with a
+"""check_exit_zero_answers -- nine runs that used to end at exit 0 (or with a
 false sentence) on a wrong answer, held to the right one (BACKLOG C1067, C1078,
-found by the lesson builders of the EduTools, 2026-12-23 to 26).
+C288, found by the lesson builders of the EduTools, 2026-12-23 to 27).
 
 Each arm is a scratch copy of a shipped case with one edit, and each right
 answer is reached another way than the code it judges:
@@ -34,6 +34,15 @@ answer is reached another way than the code it judges:
             (0.510 against 0.546).  A feasible point of the problem (the three
             equal, at the single optimum) is a floor no optimum may miss.
 
+  thermal   `thermalMode adiabatic;` on a cstr or a pfr written with one
+            `reaction <name>;` was read by nobody: both ran isothermal at
+            exit 0 (cstr01: T 350 K, X 0.5075, Q_kW -0.2137; pfr01: T 350 K,
+            X 0.6432, Q_kW -0.2708).  Now the outlet has the enthalpy of the
+            feed in the stream table, its T moves, the tank's conversion is
+            k tau / (1 + k tau) with k(T_out) computed here, and the
+            `reactions ( )` form gives the same outlet.  A heat declared on
+            the reaction, and the neighbors' key `mode`, are refused by name.
+
 NOT COVERED: that a simplex which passes the driver's one-variable check is at
 the optimum (a ridge at 45 degrees to the axes passes it), the shell-side drop,
 and a boiling liquid whose components' Psat the package cannot give (no claim
@@ -42,6 +51,7 @@ is made there, by the unit or here).
 Exit 1 listing failures."""
 import csv
 import json
+import math
 import os
 import re
 import shutil
@@ -59,7 +69,8 @@ T = ROOT / "tutorials"
 SCAN_ROOTS = ("src", "bin/curate/c523_temperature_rows.py", "tutorials/steady/optimisation/optim06_integer_stages",
               "tutorials/props/scan/binary01_lle_water_nbutanol", "tutorials/steady/heat/heatExchanger06_gas_cooler_in_tubes",
               "tutorials/steady/reactors/equil02_methanol_declared_pathways", "tutorials/batch/reactor/batch26_cooling_failure",
-              "tutorials/steady/flash/flash01_benzene_toluene", "tutorials/steady/reactors/cstr03_series_selectivity")
+              "tutorials/steady/flash/flash01_benzene_toluene", "tutorials/steady/reactors/cstr03_series_selectivity",
+              "tutorials/steady/reactors/cstr01_first_order", "tutorials/steady/reactors/pfr01_first_order")
 failures = []
 
 
@@ -227,12 +238,51 @@ def arm_simplex(tmp):
         fail("simplex: three temperatures from 399 K: %s" % three["word"])
 
 
+def arm_thermal(tmp):
+    fl = "system/flowsheetDict"
+    for unit, case in (("cstr", "steady/reactors/cstr01_first_order"), ("pfr", "steady/reactors/pfr01_first_order")):
+        volume = r"^((?:\s*operation\s*\{)?\s*)(V_R\s+0\.005;)"
+        adiabatic = (fl, volume, r"\g<1>thermalMode adiabatic; \g<2>", 1)
+        c = copy(tmp, unit + "one", case, [adiabatic])
+        rc, out = run("choupoSolve", c)
+        r = result(out)
+        if rc != 0 or not r:
+            fail("thermal: %s with `reaction <name>; thermalMode adiabatic;`: exit %d" % (unit, rc))
+            continue
+        k, feed, prod = r["kpis"]["reactor"], r["streams"]["feed"], r["streams"]["reactorOut"]
+        if abs(prod["T"] - feed["T"]) < 1.0 or abs(prod["H_kW"] - feed["H_kW"]) > 1e-4:
+            fail("thermal: an adiabatic %s written with one `reaction <name>;` leaves at T = %.2f K (feed %.2f), X = %.4f, and its stream"
+                 " table loses %.4f kW: it ran isothermal" % (unit, prod["T"], feed["T"], k["X_limiting"], feed["H_kW"] - prod["H_kW"]))
+            continue
+        if unit == "cstr":
+            law = (c / "constant/reactions").read_text()
+            a, ea = (float(re.search(r"^\s*%s\s+([-+0-9.eE]+)" % n, law, re.M).group(1)) for n in ("A", "Ea"))
+            da = a * math.exp(-ea / (8.314462618 * prod["T"])) * k["tau_s"]
+            if abs(k["X_limiting"] - da / (1.0 + da)) > 1e-4:
+                fail("thermal: the adiabatic cstr converts %.5f; k(T_out) tau / (1 + k tau) = %.5f" % (k["X_limiting"], da / (1.0 + da)))
+        c = copy(tmp, unit + "list", case, [adiabatic, (fl, r"^(\s*)reaction(\s+)(esterification_etac);", r"\g<1>reactions ( \g<3> );", 1)])
+        (c / "system/postDict").unlink()                           # its view reads the names of the one-reaction form
+        rc, out = run("choupoSolve", c)
+        two = result(out)
+        if rc != 0 or not two or abs(two["streams"]["reactorOut"]["T"] - prod["T"]) > 1e-6:
+            fail("thermal: %s: `reaction r;` and `reactions ( r );` leave at different temperatures (exit %d)" % (unit, rc))
+        rc, out = run("choupoSolve", copy(tmp, unit + "mode", case, [(fl, volume, r"\g<1>mode adiabatic; \g<2>", 1)]))
+        if rc == 0 or "its key is `thermalMode`" not in out:
+            fail("thermal: `mode adiabatic;` on a %s: exit %d, without the word to write" % (unit, rc))
+        block = ('\n    heatOfReaction { value -5 kJ/mol; T 298.15 K; phase liquid; method calorimetry; source "gate fixture"; reason "gate fixture"; }\n')
+        rc, out = run("choupoSolve", copy(tmp, unit + "heat", case,
+                      [adiabatic, ("constant/reactions", r"^(esterification_etac\s*\{)", r"\g<1>" + block, 1)]))
+        if rc == 0 or "would not use the declared value" not in out:
+            fail("thermal: a declared heat on an adiabatic %s with one `reaction <name>;`: exit %d, not refused" % (unit, rc))
+
+
 def main():
     if not (ROOT / "build/linux64Gcc/choupoSolve").exists():
         print("check_exit_zero_answers: the engine is not built -- build first")
         return 1
     with tempfile.TemporaryDirectory() as td:
-        for arm in (arm_counts, arm_scan, arm_drop, arm_mode, arm_boiling, arm_mixer, arm_cstr, arm_simplex):
+        for arm in (arm_counts, arm_scan, arm_drop, arm_mode, arm_boiling, arm_mixer, arm_cstr, arm_simplex,
+                    arm_thermal):
             arm(Path(td))
     if failures:
         for x in failures:
@@ -243,7 +293,8 @@ def main():
           " isothermal reactor are refused by name; a scan with its feed beside the gap returns the two liquids of a feed inside it; a"
           " batch reactor above its bubble point says so and one below does not; a mixer heated past its bubble point leaves in the"
           " flash's phase state with a duty the stream table closes; Monod growth with decay has its steady state (three balances by"
-          " hand); three temperatures searched by Nelder-Mead give no less than one.  NOT checked: that a simplex passing the"
+          " hand); three temperatures searched by Nelder-Mead give no less than one; an adiabatic cstr or pfr"
+          " written with one `reaction` leaves with the enthalpy of its feed.  NOT checked: that a simplex passing the"
           " one-variable check is at the optimum.")
     return 0
 
