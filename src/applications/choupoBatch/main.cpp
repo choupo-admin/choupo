@@ -1632,7 +1632,7 @@ if (flowsheetDict->found("cycle"))
         const scalar rhs = w->lookupScalar("value");
         if (!std::isfinite(lhs)) return -std::numeric_limits<scalar>::infinity();
         const scalar up  = (w->lookupWord("op")[0] == 'g') ? lhs - rhs : rhs - lhs;
-        const scalar g   = up / std::max(std::abs(rhs), 1.0e-300);
+        const scalar g   = (rhs != 0.0) ? up / std::abs(rhs) : up;   // against zero, the difference itself
         //  `ge` and `le` hold AT the value, where the difference is zero.
         return condTrue(w) ? std::max(g, std::numeric_limits<scalar>::min())
                            : std::min(g, 0.0);

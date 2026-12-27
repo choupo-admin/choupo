@@ -40,3 +40,4 @@ kpi     reactor                n_compB_final    0.000809426358856 1e-4
 kpi     reactor                t_end            27747            1e-4
 kpi     reactor                z_in_compA_final 0.958098139895   1e-4
 kpi     reactor                z_in_compB_final 0.0419018601048  1e-4
+source  reactor                liquidDensity    idealMixing[flatVliq] exact

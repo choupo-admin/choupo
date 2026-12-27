@@ -30,12 +30,14 @@ License
 #include "KremserStageEnergy.H"
 #include "thermo/henrysLaw/HenrysLawRegistry.H"
 #include "KremserAcceptance.H"
+#include "core/Advisory.H"
 #include "thermo/ThermoPackage.H"
 
 #include <algorithm>
 #include <cmath>
 #include <iomanip>
 #include <iostream>
+#include <sstream>
 #include <stdexcept>
 #include "thermo/heatCapacity/HeatCapacityModel.H"
 
@@ -267,6 +269,37 @@ int Stripper::solve(const DictPtr& dict,
         if (in_i > 0.0) frac[i] = (in_i - liqOut[i]) / in_i;
     }
     const scalar T_top = Tprof.front(), T_bot = Tprof.back();
+    const sVector Ktop = thermo.Kvec(T_top, P, x_in, y_in);
+    const sVector Kbot = thermo.Kvec(T_bot, P, x_in, y_in);
+
+    //  THE SOLVENT DOES NOT EVAPORATE IN THIS UNIT, and a gas that leaves a
+    //  wet column is wet.  What that leaves out is one line of arithmetic:
+    //  the vapour the leaving gas would hold at equilibrium with the liquid
+    //  at the top, y = K x, and the heat its evaporation would take from the
+    //  liquid.  Said on every run.
+    std::string dryGas;
+    if (iSolv < n && Ktop[iSolv] > 0.0 && std::isfinite(Ktop[iSolv]))
+    {
+        const scalar ySat = Ktop[iSolv] * xprof[iSolv].front();
+        std::ostringstream m;
+        m << "the solvent " << thermo.comp(iSolv).name() << " does not evaporate in"
+             " this unit: the gas leaves without it, and the liquid is not cooled"
+             " by it.  At the top (" << std::fixed << std::setprecision(1) << T_top
+          << " K) the gas could hold a mole fraction of ";
+        const scalar solventFed = L_in * x_in[iSolv];
+        if (ySat < 1.0)
+        {
+            const scalar carried = V_out * ySat / (1.0 - ySat);
+            m << std::setprecision(4) << ySat;
+            if (solventFed > 0.0)
+                m << ", that is " << std::setprecision(2) << 100.0 * carried / solventFed << " % of the solvent fed";
+        }
+        else m << "1: the liquid would boil there";
+        m << ".  A `distillationColumn` solves the solvent too (stripper01_sour_water)";
+        dryGas = m.str();
+        AdvisoryLog::instance().add("model", "warning", "stripper '"
+            + (dict->name().empty() ? type() : dict->name()) + "'", dryGas);
+    }
 
     produced_.clear();
     ProcessStream sl; sl.name = "strippedLiquid";
@@ -295,7 +328,9 @@ int Stripper::solve(const DictPtr& dict,
         if (L_in * x_in[i] <= 0.0) continue;
         const std::string& nm = thermo.comp(i).name();
         kpis_["recovery_" + nm] = frac[i];                       // fraction stripped
-        kpis_["K_" + nm]        = Kref[i];
+        kpis_["K_" + nm]        = Kref[i];                       // at the feed liquid's T
+        kpis_["K_top_" + nm]    = Ktop[i];                       // at the two ends of the
+        kpis_["K_bottom_" + nm] = Kbot[i];                       // solved temperature profile
         kpis_["S_" + nm]        = (L_in > 0.0) ? Kref[i] * V_in / L_in : 0.0;  // stripping factor
     }
 
@@ -340,7 +375,8 @@ int Stripper::solve(const DictPtr& dict,
             if (L_in * x_in[i] <= 0.0) continue;
             const scalar Si = (L_in > 0.0) ? Kref[i] * V_in / L_in : 0.0;
             std::cout << "    " << std::setw(10) << thermo.comp(i).name()
-                      << "   K(feed) = " << std::scientific << std::setprecision(3) << Kref[i]
+                      << "   K = " << std::scientific << std::setprecision(3) << Ktop[i]
+                      << " (top), " << Kbot[i] << " (bottom), " << Kref[i] << " (feed T)"
                       << "   S = " << std::fixed << std::setprecision(3) << Si;
             // The SOLVENT row's 0.0 % sits beside a Kremser S that would predict
             // ~17 % -- the 0 comes from the held-in-liquid assumption, not the
@@ -354,6 +390,7 @@ int Stripper::solve(const DictPtr& dict,
         }
         std::cout << "  Assumptions: counter-current, constant L/V (dilute),\n"
                   << "               lean gas, solvent stays in the liquid.\n"
+                  << (dryGas.empty() ? std::string() : "  NOTE: " + dryGas + ".\n")
                   << "==================================================================\n\n";
     }
     return 0;

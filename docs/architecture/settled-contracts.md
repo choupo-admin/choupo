@@ -3233,7 +3233,7 @@ check_element_composition / check_element_balance / check_ctrl_balance.
 **Ctrl FIRST LAW — three probed routes; the ledger CLAIMS (2026-08-01).**
 The dynamicCSTR's energy equation is chosen by PROBING the enthalpy surface
 (never by name): canonical per-species (stored H = Σnᵢhᵢ(T), the ODE its
-exact derivative — witness `ctrl11`, closure 1.4e-7, second-order in deltaT
+exact derivative — witness `ctrl11`, closure 7.4e-7, second-order in deltaT
 = the ledger's trapezoid, not the physics); **mixture-H** when the
 per-species leg cannot serve (the electrolyte salt is mixture-level,
 `aqueousSaltEnthalpy(m,T)` — the vessel stores TOTAL H as a STATE,

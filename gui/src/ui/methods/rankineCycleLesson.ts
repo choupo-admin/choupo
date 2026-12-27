@@ -267,7 +267,7 @@ export const RANKINE_LIMITS: readonly { id: string; title: string; body: string 
     id: "no-pressure-drop",
     title: "No pressure drop tied to the flow",
     body: "The boiler and the condenser hold the pressure of their inlet unless the case states another "
-      + "(PhaseChanger.cpp:238): the tubes lose no pressure, and a pressure drop that grows with the flow is not "
+      + "(PhaseChanger.cpp:240): the tubes lose no pressure, and a pressure drop that grows with the flow is not "
       + "computed.",
   },
   {

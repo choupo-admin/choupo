@@ -28,6 +28,7 @@ License
 
 #include "DynamicCSTR.H"
 #include "thermo/PropertyDomainError.H"
+#include "thermo/LiquidPropertyDoor.H"
 #include "core/Advisory.H"
 #include "core/Constants.H"
 #include "streams/Composition.H"
@@ -41,6 +42,7 @@ License
 #include <algorithm>
 #include <cmath>
 #include <iostream>
+#include <limits>
 #include <optional>
 #include <sstream>
 #include <stdexcept>
@@ -72,7 +74,7 @@ void DynamicCSTR::initialise(const DictPtr&        unitDict,
         else
             throw std::runtime_error("DynamicCSTR '" + name_ + "': volumeMode '"
                 + vm + "' is not one this vessel reads -- the two are `constant`"
-                " (V fixed, F_out = F_in; the default) and `variable` (the"
+                " (V fixed, the outflow follows; the default) and `variable` (the"
                 " liquid inventory is a state with a level)");
     }
     const std::string whoVV = "dynamicCSTR '" + name_ + "'";
@@ -88,6 +90,52 @@ void DynamicCSTR::initialise(const DictPtr&        unitDict,
             "DynamicCSTR '" + name_ + "' init");
         n_.assign(N, 0.0);
         for (std::size_t i = 0; i < N; ++i) n_[i] = nTot * x[i];
+
+        //  THE OUTFLOW CLOSES ON VOLUME where the package has a liquid
+        //  density: a full vessel spills volume, not moles.  Without one
+        //  (a species that is no substance) F_out = F_in in moles, said once.
+        std::string whyNot;
+        scalar vCharge = 0.0;
+        try
+        {
+            vCharge = VVH::liquidState(thermo, n_, T_, P_, whoVV, "dynamicCSTR", name_).volume;
+            idealVolumes_ = liquidProperty::evaluate(thermo, liquidProperty::Property::density,
+                T_, P_, x, liquidProperty::Consumer{"dynamicCSTR", name_})
+                .methodId.rfind("idealMixing[", 0) == 0;
+            volumeHeld_ = vCharge > 0.0;
+            if (!volumeHeld_) whyNot = "the vessel starts with no liquid";
+        }
+        catch (const std::exception& e)
+        {
+            rethrowHardRefusal();
+            whyNot = e.what();
+        }
+        if (volumeHeld_)
+        {
+            std::cout << "  [dynamicCSTR] '" << name_ << "': CONSTANT VOLUME -- the"
+                         " outflow is what keeps the liquid volume of the charge, "
+                      << vCharge << " m3 (density from the case's package); it"
+                         " equals the molar inflow only when nothing changes the"
+                         " volume.\n";
+            if (std::abs(vCharge - V_) > 0.02 * V_)
+            {
+                std::ostringstream m;
+                m << "the declared V = " << V_ << " m3, which the rate laws divide"
+                     " by, and the volume of the declared charge on this package, "
+                  << vCharge << " m3, differ by "
+                  << 100.0 * (vCharge / V_ - 1.0) << " %.  The concentrations are"
+                     " those of the declared V";
+                if (AdvisoryLog::instance().addAnnouncedOnce(
+                        "dynamicCSTR-volume:" + name_, "model", "warning",
+                        "dynamicCSTR '" + name_ + "'", m.str()))
+                    std::cout << "  [dynamicCSTR] WARNING: '" << name_ << "': "
+                              << m.str() << ".\n";
+            }
+        }
+        else
+            std::cout << "  [dynamicCSTR] '" << name_ << "': the outflow is F_out ="
+                         " F_in in MOLES: no liquid volume can be held ("
+                      << whyNot << ").\n";
     }
     else
     {
@@ -231,8 +279,8 @@ void DynamicCSTR::initialise(const DictPtr&        unitDict,
             r.order.push_back(ownLaw ? Reaction::forwardOrder(
                 *s, r.nu.back(), s->lookupWord("component"), "dynamicCSTR") : 0.0);
         }
-        //  THE OUTFLOW IS MOLAR AND EQUAL TO THE INFLOW (`F_out = F_in`, the
-        //  constant-volume closure in derivatives_), so the holdup's total
+        //  WITHOUT A LIQUID DENSITY THE OUTFLOW IS MOLAR AND EQUAL TO THE
+        //  INFLOW (`F_out = F_in`, volumeHeld_ false), so the holdup's total
         //  moles change only by SUM_i nu_i r V.  For a reaction that changes
         //  the number of moles there is then no steady state but a drain (or a
         //  swell) at a fixed declared V: measured (C131 reactors review,
@@ -243,10 +291,9 @@ void DynamicCSTR::initialise(const DictPtr&        unitDict,
         //  vessel.  ANNOUNCED, not refused: the material and element ledgers
         //  stay exact over any horizon (check_ctrl_balance proves them on an
         //  A -> 2B vessel), and a short start-up transient can be what the
-        //  case is about; what is false is a long-time "steady state".  The
-        //  constant-volume outflow is a proposal in
-        //  docs/design/review-c131-reactors.md (W8).
-        if (!variableVolume_)   // a variable-volume vessel follows its holdup
+        //  case is about; what is false is a long-time "steady state".  With a
+        //  density the outflow closes on volume (heldVolumeOutflow_).
+        if (!variableVolume_ && !volumeHeld_)
         {
             scalar sumNu = 0.0;
             for (auto v : r.nu) sumNu += v;
@@ -344,11 +391,6 @@ void DynamicCSTR::initialise(const DictPtr&        unitDict,
                 " is `isothermal`; leave `energy` out for the energy equation"
                 " the unit chooses by probing");
         isothermal_ = (e == "isothermal");
-        if (isothermal_ && !reactions_.empty())
-            throw std::runtime_error("DynamicCSTR '" + name_ + "': `energy"
-                " isothermal;` with a reaction -- holding T would need the duty"
-                " that removes the heat of reaction, which this declaration"
-                " does not compute; drop `energy isothermal;`");
         if (isothermal_ && UA_ != 0.0)
             throw std::runtime_error("DynamicCSTR '" + name_ + "': `energy"
                 " isothermal;` with a jacket (UA " + std::to_string(UA_)
@@ -437,9 +479,26 @@ void DynamicCSTR::initialise(const DictPtr&        unitDict,
 
     if (isothermal_)
     {
+        //  WITH A REACTION, holding T costs a duty, and it is computed: the
+        //  first law with dT/dt = 0 on the per-species enthalpies.  A package
+        //  that has none for a component present refuses here.
+        holdsDuty_ = !reactions_.empty();
+        if (holdsDuty_ && !canonicalEnergy_)
+            throw std::runtime_error("DynamicCSTR '" + name_ + "': `energy"
+                " isothermal;` with a reaction -- the duty that holds T is the"
+                " heat of the reaction and of the inlet, and it cannot be priced:"
+                " no per-species enthalpy for " + blocker + ".  Give the"
+                " components their formation data, or drop `energy isothermal;`");
         canonicalEnergy_ = false;
         mixtureH_        = false;
-        std::cout << "  [energy] DynamicCSTR '" << name_ << "': ISOTHERMAL,"
+        if (holdsDuty_)
+            std::cout << "  [energy] DynamicCSTR '" << name_ << "': ISOTHERMAL,"
+                         " as declared -- T is held at " << T_ << " K by a duty"
+                         " Q_hold, computed at every instant from the heat of the"
+                         " reactions and of the inlet, and reported beside the"
+                         " state.  The first-law ledger CLAIMS closure with it.\n";
+        else
+            std::cout << "  [energy] DynamicCSTR '" << name_ << "': ISOTHERMAL,"
                      " as declared -- T is held at " << T_ << " K and no"
                      " energy equation is solved.  Exact while every inlet"
                      " arrives at that temperature (no reaction, no jacket:"
@@ -818,8 +877,174 @@ scalar DynamicCSTR::rateOfReaction_(const ReactionSpec& rxn,
 //   dn_i/dt = F_in · z_in_i  -  F_out · (n_i/Σn)  +  Σ_r ν_{i,r} · r_r · V
 //   Σn·Cp · dT/dt = F_in·Cp_in·(T_in-T) + (UA/1000)·(T_j-T) - Σ_r r_r·V·ΔH_r
 //
-//  F_out = F_in (constant-volume CSTR; assumes incompressible liquid).
+//  F_out = heldVolumeOutflow_ (constant volume), the declared outflow
+//  (variable volume), or F_in where the package has no liquid density.
 // -----------------------------------------------------------------------
+sVector DynamicCSTR::packedState_() const
+{
+    sVector y = n_;
+    y.push_back(mixtureH_ ? H_ : T_);
+    return y;
+}
+
+void DynamicCSTR::molarVolumes_(const sVector& n, scalar T, sVector& v,
+                                sVector& dvdT) const
+{
+    const auto volume = [&](const sVector& m, scalar t)
+    {
+        return VariableVolumeHoldup::liquidState(*thermo_, m, t, P_,
+            "dynamicCSTR '" + name_ + "'", "dynamicCSTR", name_).volume;
+    };
+    constexpr scalar step = 0.5;                                        // K
+    const long k0 = static_cast<long>(std::floor(T / step));
+    const scalar u = T / step - static_cast<scalar>(k0);                // 0..1
+    //  Lagrange weights of the nodes k0-1 .. k0+2, and their slopes in u
+    const scalar w[4] = { -u * (u - 1.0) * (u - 2.0) / 6.0,
+                          (u + 1.0) * (u - 1.0) * (u - 2.0) / 2.0,
+                          -(u + 1.0) * u * (u - 2.0) / 2.0,
+                          (u + 1.0) * u * (u - 1.0) / 6.0 };
+    const scalar d[4] = { -(3.0 * u * u - 6.0 * u + 2.0) / 6.0,
+                          (3.0 * u * u - 4.0 * u - 1.0) / 2.0,
+                          -(3.0 * u * u - 2.0 * u - 2.0) / 2.0,
+                          (3.0 * u * u - 1.0) / 6.0 };
+    v.assign(n.size(), 0.0);
+    dvdT.assign(n.size(), 0.0);
+    for (int q = 0; q < 4; ++q)
+    {
+        const long k = k0 - 1 + q;
+        const auto it = volumeNodes_.try_emplace(k, n.size(),
+                            std::numeric_limits<scalar>::quiet_NaN()).first;
+        for (std::size_t i = 0; i < n.size(); ++i)
+        {
+            if (n[i] == 0.0 && nDotIn_[i] == 0.0 && !reacts_(i)) continue;
+            scalar& node = it->second[i];
+            if (std::isnan(node))
+            {
+                //  What a ten-thousandth of the holdup's mass of i adds to the
+                //  volume at the node: exact for volumes that add, and asked at
+                //  the holdup's own composition, inside every method's domain.
+                const scalar Tk = static_cast<scalar>(k) * step;
+                scalar mass = 0.0;
+                for (std::size_t c = 0; c < n.size(); ++c)
+                    mass += std::max<scalar>(n[c], 0.0) * thermo_->comp(c).MW();
+                const scalar dn = 1.0e-4 * mass / thermo_->comp(i).MW();
+                sVector m(n);
+                m[i] = std::max<scalar>(m[i], 0.0) + dn;
+                node = (volume(m, Tk) - volume(n, Tk)) / dn;
+            }
+            v[i]    += w[q] * node;
+            dvdT[i] += d[q] * node / step;
+        }
+    }
+}
+
+bool DynamicCSTR::reacts_(std::size_t i) const
+{
+    for (const auto& r : reactions_)
+        for (std::size_t c : r.comps)
+            if (c == i) return true;
+    return false;
+}
+
+scalar DynamicCSTR::heldVolumeOutflow_(const sVector& packed) const
+{
+    if (!volumeHeld_) return F_in_;
+    const std::size_t N = packed.size() - 1;
+    sVector n(packed.begin(), packed.begin() + static_cast<std::ptrdiff_t>(N));
+    const scalar T = mixtureH_ ? TfromH_(n, packed[N], T_) : packed[N];
+
+    //  dn/dt and dT/dt (dH/dt on the mixture-H route) with the outlet SHUT.
+    //  dT/dt does not depend on the outflow: the liquid leaves at T.
+    sVector s(N, 0.0);
+    for (std::size_t i = 0; i < N; ++i) s[i] = F_in_ * z_in_[i];
+    scalar heatRxn = 0.0;
+    const sVector gT = gibbsAt_(T);
+    for (const auto& rxn : reactions_)
+    {
+        const scalar rV = rateOfReaction_(rxn, T, n, V_, &gT) * V_;
+        for (std::size_t k = 0; k < rxn.comps.size(); ++k)
+            s[rxn.comps[k]] += rxn.nu[k] * rV;
+        heatRxn += (canonicalEnergy_ ? reactionEnthalpyAtT_(rxn, T) : rxn.dH) * rV;
+    }
+    const scalar jacket = (UA_ / 1000.0) * (T_jacket_ - T);
+    scalar dE = 0.0;
+    if (mixtureH_)
+        dE = F_in_ * hMix_(z_in_, T_in_) + jacket;
+    else if (!isothermal_)
+    {
+        scalar Cp = 0.0, conv = 0.0;
+        for (std::size_t i = 0; i < N; ++i)
+        {
+            Cp += n[i] * (canonicalEnergy_ ? cpSurface_(i, T)
+                                           : thermo_->comp(i).cpLiquid().Cp(T));
+            const scalar in = F_in_ * z_in_[i];
+            if (in != 0.0)
+                conv += canonicalEnergy_ ? in * (hLiq_(i, T_in_) - hLiq_(i, T))
+                                         : in * thermo_->comp(i).cpLiquid().Cp(T) * (T_in_ - T);
+        }
+        if (Cp > 1.0e-30) dE = (conv + jacket - heatRxn) / Cp;
+    }
+
+    scalar nTot = 0.0;
+    for (scalar v : n) nTot += v;
+    if (!(nTot > 0.0)) return F_in_;
+
+    scalar V0 = 0.0, dVdt = 0.0;
+    if (idealVolumes_ && !mixtureH_)
+    {
+        //  LINEAR in n, a negative trial amount included: a stage of the
+        //  integrator can step past zero (the step is then rejected), and a
+        //  clipped amount there would read as a volume the reaction made.
+        sVector v, dvdT;
+        molarVolumes_(n, T, v, dvdT);
+        for (std::size_t i = 0; i < N; ++i)
+        {
+            V0   += n[i] * v[i];
+            dVdt += s[i] * v[i] + dE * n[i] * dvdT[i];
+        }
+    }
+    else
+    {
+        //  The same derivative by a forward second-order difference along the
+        //  motion (a species entering an empty share must not step below
+        //  zero): a step of 1e-4 of the holdup or 0.01 K, whichever is shorter.
+        scalar sSum = 0.0;
+        for (scalar v : s) sSum += std::abs(v);
+        scalar h = (sSum > 0.0) ? 1.0e-4 * nTot / sSum : 1.0e300;
+        if (!mixtureH_ && dE != 0.0) h = std::min(h, 1.0e-2 / std::abs(dE));
+        if (mixtureH_ && dE != 0.0)
+            h = std::min(h, 1.0e-4 * std::abs(packed[N]) / std::abs(dE));
+        if (!(h < 1.0e299)) return 0.0;             // nothing moves the volume
+        const auto volume = [&](scalar tau)
+        {
+            sVector m(n);
+            for (std::size_t i = 0; i < N; ++i) m[i] += tau * s[i];
+            const scalar Tt = mixtureH_ ? TfromH_(m, packed[N] + tau * dE, T) : T + tau * dE;
+            return VariableVolumeHoldup::liquidState(*thermo_, m, Tt, P_,
+                "dynamicCSTR '" + name_ + "'", "dynamicCSTR", name_).volume;
+        };
+        V0   = volume(0.0);
+        dVdt = (-3.0 * V0 + 4.0 * volume(h) - volume(2.0 * h)) / (2.0 * h);
+    }
+    if (!(V0 > 0.0)) return F_in_;
+    //  A liquid that shrinks faster than it is fed would need an inflow at
+    //  the outlet: the outlet closes instead and the level falls.
+    return std::max<scalar>(dVdt * nTot / V0, 0.0);
+}
+
+scalar DynamicCSTR::holdingDuty_() const
+{
+    //  Sum n_i dh_i/dt = 0, so Q = sum_r r V dH_r - sum_i n_in,i [h_i(T_in) - h_i(T)].
+    scalar Q = 0.0;                                                          // kW
+    for (std::size_t i = 0; i < n_.size(); ++i)
+        if (nDotIn_[i] != 0.0) Q -= nDotIn_[i] * (hLiq_(i, T_in_) - hLiq_(i, T_));
+    const scalar V = variableVolume_ ? resolveVariable_(n_, T_, false).liquid.volume : V_;
+    const sVector gT = gibbsAt_(T_);
+    for (const auto& rxn : reactions_)
+        Q += reactionEnthalpyAtT_(rxn, T_) * rateOfReaction_(rxn, T_, n_, V, &gT) * V;
+    return Q;
+}
+
 sVector DynamicCSTR::derivatives_(const sVector& packed) const
 {
     const std::size_t N = packed.size() - 1;
@@ -838,7 +1063,7 @@ sVector DynamicCSTR::derivatives_(const sVector& packed) const
     //  The volume, the outflow and the jacket area are CONSTANTS of the
     //  constant-volume vessel and FUNCTIONS OF THE STATE of the variable one.
     scalar V     = V_;
-    scalar F_out = F_in_;   // constant-volume assumption
+    scalar F_out = F_in_;   // the fallback without a liquid density
     scalar UAnow = UA_;
     if (variableVolume_)
     {
@@ -847,6 +1072,8 @@ sVector DynamicCSTR::derivatives_(const sVector& packed) const
         F_out = rv.F_out;
         UAnow = rv.UA;
     }
+    else if (volumeHeld_)
+        F_out = heldVolumeOutflow_(packed);
 
     // ---- Mass balance per component -----------------------------------
     for (std::size_t i = 0; i < N; ++i)
@@ -1062,6 +1289,7 @@ sVector DynamicCSTR::stateVector() const
         s.push_back(r.liquid.density);
         s.push_back(r.F_out);
     }
+    if (holdsDuty_) s.push_back(holdingDuty_());
     return s;
 }
 
@@ -1081,13 +1309,14 @@ std::vector<std::string> DynamicCSTR::stateLabels() const
     if (variableVolume_)
         for (const char* l : { "level", "volume", "density", "F_out" })
             labels.push_back(l);
+    if (holdsDuty_) labels.push_back("Q_hold_kW");
     return labels;
 }
 
 ContinuousStream DynamicCSTR::outletStream() const
 {
     ContinuousStream s;
-    s.F = F_in_;                              // constant volume → F_out = F_in
+    s.F = variableVolume_ ? 0.0 : heldVolumeOutflow_(packedState_());
     s.T = T_;
     s.P = P_;
     if (variableVolume_)
@@ -1127,7 +1356,7 @@ BalanceSnapshot DynamicCSTR::balanceSnapshot() const
         return bs;
     }
     const std::size_t N = n_.size();
-    scalar Fout = F_in_;          // constant volume: F_out = F_in
+    scalar Fout = variableVolume_ ? 0.0 : heldVolumeOutflow_(packedState_());
     scalar UAnow = UA_;
     if (variableVolume_)
     {
@@ -1147,13 +1376,13 @@ BalanceSnapshot DynamicCSTR::balanceSnapshot() const
     in.direction = BalanceFace::Direction::in;
     in.role = BalanceFace::Role::boundary;
     in.molarFlows.assign(nDotIn_.begin(), nDotIn_.end());
-    if (canonicalEnergy_)
+    const bool perSpecies = canonicalEnergy_ || holdsDuty_;
+    if (perSpecies)
         for (std::size_t i = 0; i < N; ++i)
             in.enthalpyFlow_kW += nDotIn_[i] * hLiq_(i, T_in_);   // kmol/s·J/mol = kW
     bs.faces.push_back(std::move(in));
 
-    // Outlet face: constant volume => F_out = F_in at the tank composition
-    // (variable volume: the declared outflow at the current state).
+    // Outlet face: the vessel's outflow at the tank composition.
     BalanceFace outF;
     outF.id = name_ + ".out";
     outF.direction = BalanceFace::Direction::out;
@@ -1168,7 +1397,7 @@ BalanceSnapshot DynamicCSTR::balanceSnapshot() const
     //  and it is why the outlet term cancels out of the temperature ODE.  The
     //  ledger still needs it explicitly: the ODE's cancellation is between
     //  two things the balance reports separately.
-    if (canonicalEnergy_)
+    if (perSpecies)
         for (std::size_t i = 0; i < N; ++i)
             outF.enthalpyFlow_kW += outF.molarFlows[i] * hLiq_(i, T_);
     bs.faces.push_back(std::move(outF));
@@ -1187,13 +1416,14 @@ BalanceSnapshot DynamicCSTR::balanceSnapshot() const
     //
     //  Off that route the old sentence still holds word for word, and still
     //  refuses.
-    if (canonicalEnergy_)
+    if (perSpecies)
     {
         bs.functional = BalanceSnapshot::EnergyFunctional::H;
         bs.physicalEnergyAvailable = true;
         bs.energyReason.clear();
         bs.storedEnergy_kJ = storedEnthalpy_();
-        bs.heatInput_kW    = (UAnow / 1000.0) * (T_jacket_ - T_);   // kW
+        bs.heatInput_kW    = holdsDuty_ ? holdingDuty_()
+                           : (UAnow / 1000.0) * (T_jacket_ - T_);   // kW
     }
     else if (mixtureH_)
     {
@@ -1281,7 +1511,7 @@ void DynamicCSTR::setMV(const std::string& key, scalar value)
         if (!variableVolume_)
             throw std::runtime_error("DynamicCSTR '" + name_ + "': mv " + key
                 + " needs `operation { volumeMode variable; }` -- this vessel"
-                " is constant-volume, its outflow IS its inflow (F_out = F_in)");
+                " is constant-volume, its outflow follows what is fed to it");
         if (key == "F_out")
         {
             if (outflow_ != Outflow::flow)
@@ -1392,6 +1622,7 @@ scalar DynamicCSTR::getCV(const std::string& key) const
     if (key == "F_in")     return F_in_;
     if (key == "T_in")     return T_in_;
 
+    if (holdsDuty_ && key == "Q_hold_kW") return holdingDuty_();
     if (key == "n_total")
     {
         scalar s = 0;
@@ -1435,6 +1666,7 @@ std::vector<std::string> DynamicCSTR::availableMVs() const
 std::vector<std::string> DynamicCSTR::availableCVs() const
 {
     std::vector<std::string> v = { "T", "T_jacket", "F_in", "T_in", "n_total" };
+    if (holdsDuty_) v.push_back("Q_hold_kW");
     if (variableVolume_)
     {
         for (const char* k : { "level", "volume", "density", "F_out" }) v.push_back(k);

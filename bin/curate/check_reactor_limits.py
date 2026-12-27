@@ -50,10 +50,10 @@ WHAT IT CHECKS
       above their dew point (water y P/Psat 0.70 and methanol 0.68 at 330 K,
       1 bar; vf 0.81 on the package) are refused too -- the per-component
       test alone published that outlet at exit 0.
-  R7  the dynamicCSTR ANNOUNCES a mole-changing reaction, at its site and in
-      the caveat block (its F_out = F_in drains the holdup: 1.24 -> 0.051
-      kmol in 20 residence times; check_ctrl_balance runs such a vessel on
-      purpose to prove the ledger, so it is said, not refused), and
+  R7  the dynamicCSTR holds its liquid VOLUME under a mole-changing reaction
+      and says so (until 2026-12-26 F_out = F_in in moles drained the holdup,
+      1.24 -> 0.051 kmol in 20 residence times, with a warning; the volume
+      itself is held by check_exit_zero_answers, arm fullvessel), and
       honours `reversible true;` on its own Arrhenius word (ctrl11 with the
       key moves its holdup; it used to be identical, the reverse leg
       dropped).
@@ -464,7 +464,7 @@ def main() -> int:
             #  The probe drops the water product, so its declared reaction
             #  loses mass.  Since C495 (2026-11-24) the driver refuses a run
             #  whose material ledger does not close: exit 1 WITH the ledger
-            #  alarm, or a clean exit 0, and nothing else.  The announcement
+            #  alarm, or a clean exit 0, and nothing else.  The sentence
             #  this arm holds must be there either way.
             rc, out = run(d, "choupoCtrl")
             if rc != 0 and not (rc == 1 and "material ledger" in out
@@ -473,14 +473,11 @@ def main() -> int:
                                 f" {rc} without the closure alarm")
                 ok = False
             else:
-                warn = [ln for ln in out.splitlines()
-                        if "[dynamicCSTR] WARNING" in ln
-                        and "changes the number of moles" in ln and "DRAINS" in ln]
-                blk = out[out.find("ASSUMPTIONS AND CAVEATS"):]
-                if not warn or "changes the number of moles" not in blk:
-                    failures.append("R7: a mole-changing reaction in the dynamicCSTR"
-                                    " (F_out = F_in) is not announced at its site"
-                                    " and in the caveat block")
+                if "CONSTANT VOLUME -- the outflow is what keeps" not in out \
+                        or "DRAINS" in out:
+                    failures.append("R7: under a mole-changing reaction the"
+                                    " dynamicCSTR does not say that its outflow"
+                                    " holds the liquid volume")
                     ok = False
         base = probe(T / "ctrl/ctrl11_esterification_jacket", td / "r7_base")
         rev = probe(T / "ctrl/ctrl11_esterification_jacket", td / "r7_rev")
@@ -509,7 +506,7 @@ def main() -> int:
                                 f" reverse leg is dropped")
                 ok = False
             elif len(ends) == 2:
-                oks.append(f"R7 dynamicCSTR announces sum(nu) != 0; reverse leg moves"
+                oks.append(f"R7 dynamicCSTR holds its volume at sum(nu) != 0; reverse leg moves"
                            f" n_ethanol {ends[0]} -> {ends[1]}")
 
         # -- R8 (C245 slice 3): residuals that are not functions of the state

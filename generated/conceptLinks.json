@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 470,
-  "linkCount": 1954,
-  "chapterCount": 204,
+  "conceptCount": 471,
+  "linkCount": 1963,
+  "chapterCount": 205,
   "concepts": [
     {
       "id": "exact-differential",
@@ -4483,6 +4483,10 @@
           "marks": 1
         },
         {
+          "tool": "heat-of-reaction",
+          "marks": 1
+        },
+        {
           "tool": "equilibrium-landscapes",
           "marks": 1
         },
@@ -5035,6 +5039,10 @@
           "marks": 1
         },
         {
+          "tool": "heat-of-reaction",
+          "marks": 1
+        },
+        {
           "tool": "dryer-diagnosis",
           "marks": 1
         },
@@ -5567,6 +5575,10 @@
         },
         {
           "tool": "levenspiel",
+          "marks": 1
+        },
+        {
+          "tool": "heat-of-reaction",
           "marks": 1
         },
         {
@@ -6286,6 +6298,10 @@
           "marks": 1
         },
         {
+          "tool": "heat-of-reaction",
+          "marks": 1
+        },
+        {
           "tool": "standard-state",
           "marks": 1
         },
@@ -6413,6 +6429,10 @@
         },
         {
           "tool": "reaction-enthalpy",
+          "marks": 1
+        },
+        {
+          "tool": "heat-of-reaction",
           "marks": 1
         },
         {
@@ -10154,6 +10174,10 @@
       "title": "Log-mean temperature difference",
       "linkedFrom": [
         {
+          "tool": "heat-exchanger-network",
+          "marks": 1
+        },
+        {
           "tool": "reboiler-condenser-choice",
           "marks": 1
         },
@@ -11162,6 +11186,10 @@
           "marks": 1
         },
         {
+          "tool": "heat-of-reaction",
+          "marks": 1
+        },
+        {
           "tool": "limiting-reactant",
           "marks": 1
         },
@@ -11412,10 +11440,28 @@
       "title": "Kirchhoff's relation",
       "linkedFrom": [
         {
+          "tool": "heat-of-reaction",
+          "marks": 1
+        },
+        {
           "tool": "standard-state",
           "marks": 2
         }
       ]
+    },
+    {
+      "id": "reaction-calorimeter",
+      "name": "Reaction calorimeter",
+      "terms": [
+        "reaction calorimeter",
+        "reaction calorimetry"
+      ],
+      "not": [],
+      "tool": "heat-of-reaction",
+      "toolLabel": "Heat of reaction: computed, measured, and the cooling it sets",
+      "key": "three-ways-to-measure-a-heat-of-reaction",
+      "title": "Three ways to measure a heat of reaction",
+      "linkedFrom": []
     },
     {
       "id": "vant-hoff-equation",
@@ -11472,6 +11518,10 @@
         },
         {
           "tool": "reaction-enthalpy",
+          "marks": 1
+        },
+        {
+          "tool": "heat-of-reaction",
           "marks": 1
         },
         {
@@ -14810,6 +14860,10 @@
         {
           "concept": "kkt-conditions",
           "in": "Sizes chosen by cost"
+        },
+        {
+          "concept": "log-mean-difference",
+          "in": "The approach follows the prices"
         },
         {
           "concept": "lagrange-multiplier",
@@ -21215,6 +21269,45 @@
         {
           "concept": "equation-of-state",
           "in": "Standard pressure"
+        }
+      ]
+    },
+    {
+      "tool": "heat-of-reaction",
+      "label": "Heat of reaction: computed, measured, and the cooling it sets",
+      "homes": 1,
+      "marks": [
+        {
+          "concept": "equilibrium-constant",
+          "in": "One reaction, four heats"
+        },
+        {
+          "concept": "latent-heat",
+          "in": "Gas or liquid: the heats of vaporization enter"
+        },
+        {
+          "concept": "stoichiometric-coefficient",
+          "in": "Gas or liquid: the heats of vaporization enter"
+        },
+        {
+          "concept": "kirchhoff-relation",
+          "in": "The temperature of the reactor"
+        },
+        {
+          "concept": "vant-hoff-equation",
+          "in": "Three ways to measure a heat of reaction"
+        },
+        {
+          "concept": "extent-of-reaction",
+          "in": "Two reactors: heat removed, or temperature raised"
+        },
+        {
+          "concept": "bubble-point",
+          "in": "What an error does to the cooling and to the safety"
+        },
+        {
+          "concept": "vapour-pressure",
+          "in": "What the tolerances are"
         }
       ]
     },

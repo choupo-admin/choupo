@@ -46,6 +46,7 @@ Description
 #include "thermo/ThermoPackage.H"
 #include "unitOperations/UnitOperation.H"
 #include "streams/ProcessStream.H"
+#include "unitOperations/flash/TwoLiquidState.H"
 
 #include <functional>
 #include <map>
@@ -126,6 +127,12 @@ struct FlashSolution
     // liquid.  Only the ORGANIC side; the aqueous is the liquid minus it, so
     // the pair closes by subtraction instead of by two roundings agreeing.
     std::shared_ptr<const sVector> organicLiquid;
+
+    //  C1013: a VAPOUR-LIQUID answer whose liquid is two layers.  `x` is then
+    //  the liquid as a whole and `V_over_F` stays the VAPOUR fraction; the two
+    //  layers are here, for `hOfState` / `sOfState` and for a unit that says
+    //  so.  Set by `flashState::resolveTwoLiquids` alone; null otherwise.
+    std::shared_ptr<const LiquidLayers> twoLiquids;
 
     // The PRECIPITATED solid, per component [kmol/s].  Unlike the two above
     // this is NOT report-only: it becomes the stream's solid material, so the

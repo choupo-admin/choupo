@@ -1830,27 +1830,27 @@ THE EVIDENCE. FIT: doi 10.1016/j.fluid.2018.07.013 (25 interior points, 101.3 kP
 
 THE FIT. NRTL with a\_ij = a\_ji = 0 and alpha = 0.30 fixed: TWO parameters (b\_ij, b\_ji), because bubble temperatures over the ranges below do not identify more (fit\_nrtl\_ab in the methanol + water case asks that question directly). Each point is weighted by 1/U, U its OWN stated expanded uncertainty (`weighting uncertainty;`), so a point measured to 0.1 K is not outvoted by one measured to 1 K. The held-out AAD is plain kelvin, unweighted.
 
-WHAT THE RUN FOUND (pinned in `expected`; measured, not argued). fit\_nrtl: b\_ij = 354.7 K, b\_ji = 565.4 K, in-sample rms 1.30 K (reduced chi2 5.5); fit\_nrtl\_start2 lands on the same pair. HELD OUT (101.325 kPa, no author in common): AAD 0.32 K (0.094 \%) against a band of 0.41 \% $\to$ `validated`. Overlay on the held-out set: NRTL 0.33 K, UNIFAC 0.59 K, ideal 9.2 K. AND NOT PROMOTED. The same pair predicts a liquid-liquid split up to about 358.8 K -- across the WHOLE of its validity span (337.7-353.5 K), where both studies report one liquid (the archive files each as liquid + gas). The engine's VLLE flash at 340 K and 3 bar, run with this pair, splits a 43/57 feed into two liquids. A bubble-temperature scan solves for ONE liquid by construction, so the held-out verdict cannot see a second one: `validated` is necessary, not sufficient. The pair stays in this case as the authored record constant/parameters/NRTL/cyclohexane-ethanol.dat (verdict validated, reviewStatus interim); check\_regressed\_pairs arm (f) refuses it in the catalogue. The remedy -- a third parameter constrained by the phase count, or LLE data -- is a curation decision, Vitor's.
+WHAT THE RUN FOUND (pinned in `expected`; measured, not argued). fit\_nrtl: b\_ij = 355.0 K, b\_ji = 566.4 K, in-sample rms 1.30 K (reduced chi2 5.5); fit\_nrtl\_start2 lands on the same pair. Five of the 25 fitted points and two of the 14 held out lie inside the gap this pair predicts: since 2026-12-26 each is scored on the boiling point of the TWO liquids the pair puts there (before, of one liquid it says cannot exist: b\_ij 354.7, b\_ji 565.4). HELD OUT (101.325 kPa, no author in common): AAD 0.32 K (0.093 \%) against a band of 0.41 \% $\to$ `validated`. Overlay on the held-out set: NRTL 0.33 K, UNIFAC 0.59 K, ideal 9.2 K. AND NOT PROMOTED. The same pair predicts a liquid-liquid split up to about 359.3 K -- across the WHOLE of its validity span (337.7-353.5 K), where both studies report one liquid (the archive files each as liquid + gas). The engine's VLLE flash at 340 K and 3 bar, run with this pair, splits a 43/57 feed into two liquids. A bubble-temperature scan solves for ONE liquid by construction, so the held-out verdict cannot see a second one: `validated` is necessary, not sufficient. The pair stays in this case as the authored record constant/parameters/NRTL/cyclohexane-ethanol.dat (verdict validated, reviewStatus interim); check\_regressed\_pairs arm (f) refuses it in the catalogue. The remedy -- a third parameter constrained by the phase count, or LLE data -- is a curation decision, Vitor's.
 
 WHAT IS NOT CLAIMED. The pair is correct at these pressures and in this frame (ideal-gas vapour, the catalogue's Antoine records); nothing here tests it at high pressure, against LLE, or with another vapour model.
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{diag}{fit\_nrtl}{aad\_heldout\_K}{0.323443931811}
-\goldrow{diag}{fit\_nrtl}{aad\_heldout\_pct}{0.093961584242}
-\goldrow{diag}{fit\_nrtl}{chi2}{125.860527228}
-\goldrow{diag}{fit\_nrtl}{chi2\_in\_sample}{125.860527228}
-\goldrow{diag}{fit\_nrtl}{chi2\_reduced}{5.47219683598}
-\goldrow{diag}{fit\_nrtl}{cond\_JtJ}{15.8520572952}
+\goldrow{diag}{fit\_nrtl}{aad\_heldout\_K}{0.319512127951}
+\goldrow{diag}{fit\_nrtl}{aad\_heldout\_pct}{0.0928161572053}
+\goldrow{diag}{fit\_nrtl}{chi2}{126.525905018}
+\goldrow{diag}{fit\_nrtl}{chi2\_in\_sample}{126.525905018}
+\goldrow{diag}{fit\_nrtl}{chi2\_reduced}{5.50112630511}
+\goldrow{diag}{fit\_nrtl}{cond\_JtJ}{15.2266029701}
 \goldrow{diag}{fit\_nrtl}{converged}{1}
 \goldrow{diag}{fit\_nrtl}{corr\_computed}{1}
 \goldrow{diag}{fit\_nrtl}{dof}{23}
 \goldrow{diag}{fit\_nrtl}{identifiable}{1}
 \goldrow{diag}{fit\_nrtl}{invertible}{1}
-\goldrow{diag}{fit\_nrtl}{iter}{6}
-\goldrow{diag}{fit\_nrtl}{max\_abs\_corr}{0.940983736236}
-\goldrow{diag}{fit\_nrtl}{max\_abs\_resid}{2.85975730621}
-\goldmore{70}
+\goldrow{diag}{fit\_nrtl}{iter}{9}
+\goldrow{diag}{fit\_nrtl}{max\_abs\_corr}{0.935231416653}
+\goldrow{diag}{fit\_nrtl}{max\_abs\_resid}{2.87223438506}
+\goldmore{84}
 \end{tutgolden}
 
 \clearpage
@@ -1912,7 +1912,7 @@ The synthetic witness curate13 proves that the machinery recovers a pair it was 
 
 WHAT THE ARCHIVE HOLDS FOR THIS PAIR (found by reading the XML, not by the indexer). No file of the archive is a pure binary water + 1-butanol study. Every datum below is a BINARY BLOCK inside a ternary or quaternary study (the authors report the binary edge of their system), so: (a) bin/choupo-thermoml vle-index finds ONE usable isobaric bubble series (doi 10.1021/je700411p, 15 interior points) and the heteroazeotrope temperatures of two more; (b) the liquid-liquid blocks are not reached by `extract-vle`, so the tie-line files were written by a small curator script (kept out of the tree) that reads the same XML, pairs the two liquids of each temperature, and converts mass fractions to mole fractions (M 74.123 and 18.015 g/mol, said in the file). Whether a given binary row was measured by its authors or taken from the literature is not recorded in the archive; the files say `reviewStatus transcribedNotCheckedAgainstArticle` and the run announces it.
 
-THE PROMOTED OPERATION (C280, 2026-11-10; the sections below it are the negative results that led here, kept short). `fit\_binodal` fits the BINODAL and the HETEROAZEOTROPE temperature, not the homogeneous butanol-rich bubble series: least squares (declared: the water-rich tie lines carry a 15 \% scatter between laboratories, measured about a quadratic in T as mean 5.5 \%, max 18.6 \%, and a minimax objective equalises the largest error of both liquids at that scatter), binodal rows relative. FIT bubble: 10.1016/j.jct.2014.07.021 (2 heteroazeotrope points); tie lines: that study and 10.1021/acs.jced.7b00302, je5007218, j.fluid.2007.12.003, acs.jced.6b00941 -- 14 tie lines, 288-366 K. HELD OUT bubble: 10.1016/j.jct.2016.04.013 (2 heteroazeotrope points); 29 tie lines of 21 other studies including 10.1021/je700411p. The homogeneous bubble series of je700411p (15 points, x 0.56-0.99, 366-390 K) is scored by `report\_homogeneous\_bubble`, the SAME fit against that series only, so its miss is its own line and does not enter the heteroazeotrope verdict. (The mixed kind needed bubble evidence in the fit: the two heteroazeotrope points. Whether a fit with none is allowed was not tried.) REFITTED 2026-11-16. Water's catalogue vapour pressure moved from an Antoine fit to the IAPWS equation; this pair was fitted again on it: b\_ij 1894.04 $\to$ 1708.88, b\_ji -163.84 $\to$ -151.86, a\_ij -4.711 $\to$ -4.112, a\_ji 4.100 $\to$ 4.060, alpha 0.4459 $\to$ 0.4464, held-out bubble AAD 0.376 $\to$ 0.484 K, held-out tie-line AAD 0.0056 $\to$ 0.0075. The RESULT paragraph below states the earlier run; the `expected` file pins the current numbers.
+THE PROMOTED OPERATION (C280, 2026-11-10; the sections below it are the negative results that led here, kept short). `fit\_binodal` fits the BINODAL and the HETEROAZEOTROPE temperature, not the homogeneous butanol-rich bubble series: least squares (declared: the water-rich tie lines carry a 15 \% scatter between laboratories, measured about a quadratic in T as mean 5.5 \%, max 18.6 \%, and a minimax objective equalises the largest error of both liquids at that scatter), binodal rows relative. FIT bubble: 10.1016/j.jct.2014.07.021 (2 heteroazeotrope points); tie lines: that study and 10.1021/acs.jced.7b00302, je5007218, j.fluid.2007.12.003, acs.jced.6b00941 -- 14 tie lines, 288-366 K. HELD OUT bubble: 10.1016/j.jct.2016.04.013 (2 heteroazeotrope points); 29 tie lines of 21 other studies including 10.1021/je700411p. The homogeneous bubble series of je700411p (15 points, x 0.56-0.99, 366-390 K) is scored by `report\_homogeneous\_bubble`, the SAME fit against that series only, so its miss is its own line and does not enter the heteroazeotrope verdict. (The mixed kind needed bubble evidence in the fit: the two heteroazeotrope points. Whether a fit with none is allowed was not tried.) REFITTED 2026-11-16. Water's catalogue vapour pressure moved from an Antoine fit to the IAPWS equation; this pair was fitted again on it: b\_ij 1894.04 $\to$ 1708.88, b\_ji -163.84 $\to$ -151.86, a\_ij -4.711 $\to$ -4.112, a\_ji 4.100 $\to$ 4.060, alpha 0.4459 $\to$ 0.4464, held-out bubble AAD 0.376 $\to$ 0.484 K, held-out tie-line AAD 0.0056 $\to$ 0.0075. The RESULT paragraph below states the earlier run; the `expected` file pins the current numbers. REFITTED 2026-12-26. One of the two heteroazeotrope points of each study lies INSIDE the gap the pair predicts, and was scored on the boiling point of one liquid of that composition, which the pair says cannot exist; it is scored on the two liquids' boiling point now: b\_ij 1708.88 $\to$ 1714.45, b\_ji -151.86 $\to$ -149.64, a\_ij -4.112 $\to$ -4.125, a\_ji 4.060 $\to$ 4.052, alpha 0.4464 $\to$ 0.4465 (a move far inside the fit's own +/- 968 K on b\_ij), held-out bubble AAD 0.484 $\to$ 0.541 K (0.148 \% against the 0.23 \% band), held-out tie-line AAD 0.0075 $\to$ 0.0076.
 
 RESULT (the engine's ERROR REPORT; five parameters b\_ij 1894.0429, b\_ji -163.8364, a\_ij -4.7108, a\_ji 4.0996, alpha 0.4459): VERDICT validated -- held-out tie-line AAD 0.0056 against 0.01, held-out heteroazeotrope bubble 0.376 K = 0.103 \% against 0.23 \%. Relative error mean / max, fit | held out: water-rich 6.9 \% / 17.3 \% | 5.2 \% / 16.6 \%; butanol-rich 1.9 \% / 5.8 \% | 2.2 \% / 11.5 \%. Solubility of butanol in water, model: 0.0194 (288 K), 0.0175 (320 K), 0.0173 (340 K), 0.0183 (366 K) -- the shallow minimum is drawn. fit\_binodal\_start2 lands on the same pair (b\_ij 1894.08). `fit\_twoStage` (the fitter's default objective on this partition): b\_ij 2132.88; rich-liquid relative 5.6 \% mean, 15 \% max, held-out tie-line AAD 0.0143 -- notValidated: minimax follows the water-rich scatter. WHAT THE PAIR IS NOT FOR: `report\_homogeneous\_bubble` scores the homogeneous butanol-rich series held out: mean 2.18 K = 0.59 \% (max 3.2 K) against the 0.23 \% band, NOT loosened -- notValidated, as found. The pair is for the liquid-liquid split and the heteroazeotrope; at 1 atm on the butanol-rich homogeneous side it reads about 2-3 K high. The catalogue record says so. The explicit data of this section replace the "WHAT THE RUN FOUND" blocks below for the promoted record; those describe the earlier partition (je700411p in the fit, loso\_$\ast$ operations since dropped).
 
@@ -1928,21 +1928,21 @@ WHAT IS NOT CLAIMED. The pair lives in this frame: ideal-gas vapour, the catalog
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{diag}{fit\_binodal}{aad\_heldout\_K}{0.484484275825}
-\goldrow{diag}{fit\_binodal}{aad\_heldout\_pct}{0.132474099263}
-\goldrow{diag}{fit\_binodal}{bubble\_aad\_fit}{0.354084600217}
-\goldrow{diag}{fit\_binodal}{bubble\_aad\_heldout}{0.484484275825}
-\goldrow{diag}{fit\_binodal}{bubble\_max\_fit}{0.492780078017}
-\goldrow{diag}{fit\_binodal}{bubble\_max\_heldout}{0.623579429231}
-\goldrow{diag}{fit\_binodal}{chi2}{209.846056152}
-\goldrow{diag}{fit\_binodal}{chi2\_in\_sample}{209.846056152}
-\goldrow{diag}{fit\_binodal}{chi2\_reduced}{8.3938422461}
-\goldrow{diag}{fit\_binodal}{cond\_JtJ}{300.561274085}
+\goldrow{diag}{fit\_binodal}{aad\_heldout\_K}{0.54146777527}
+\goldrow{diag}{fit\_binodal}{aad\_heldout\_pct}{0.148055281437}
+\goldrow{diag}{fit\_binodal}{bubble\_aad\_fit}{0.4114677755}
+\goldrow{diag}{fit\_binodal}{bubble\_aad\_heldout}{0.54146777527}
+\goldrow{diag}{fit\_binodal}{bubble\_max\_fit}{0.60789314172}
+\goldrow{diag}{fit\_binodal}{bubble\_max\_heldout}{0.737893141259}
+\goldrow{diag}{fit\_binodal}{chi2}{215.596039364}
+\goldrow{diag}{fit\_binodal}{chi2\_in\_sample}{215.596039364}
+\goldrow{diag}{fit\_binodal}{chi2\_reduced}{8.62384157455}
+\goldrow{diag}{fit\_binodal}{cond\_JtJ}{307.919765599}
 \goldrow{diag}{fit\_binodal}{converged}{1}
 \goldrow{diag}{fit\_binodal}{corr\_computed}{1}
 \goldrow{diag}{fit\_binodal}{dof}{25}
 \goldrow{diag}{fit\_binodal}{identifiable}{1}
-\goldmore{162}
+\goldmore{166}
 \end{tutgolden}
 
 \clearpage
@@ -7707,13 +7707,13 @@ Expected map (14 intervals/edge, 78 nodes): VLLE 36, LL 29, VL 0, 1-phase 13, 22
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{diag}{lle}{failures}{1}
+\goldrow{diag}{lle}{failures}{0}
 \goldrow{diag}{lle}{n\_ll}{23}
-\goldrow{diag}{lle}{n\_nodes}{77}
+\goldrow{diag}{lle}{n\_nodes}{78}
 \goldrow{diag}{lle}{n\_onephase}{0}
 \goldrow{diag}{lle}{n\_tielines}{26}
 \goldrow{diag}{lle}{n\_vl}{0}
-\goldrow{diag}{lle}{n\_vlle}{54}
+\goldrow{diag}{lle}{n\_vlle}{55}
 \end{tutgolden}
 
 \clearpage

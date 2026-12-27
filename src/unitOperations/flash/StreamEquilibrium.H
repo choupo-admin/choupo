@@ -360,6 +360,9 @@ inline FlashSolution flashDiscardingSupercriticalSplit(const FlashInput&    in,
 {
     FlashSolution fs = IsothermalFlash::solveCore(in, thermo, opts);
     takeSupercriticalAsSinglePhase(fs, in.T, in.P, in.z, thermo, discarded);
+    //  C1013: on a package that declares two liquids, the liquid of this
+    //  answer may be two layers with another vapour beside them.
+    if (opts.phaseSet == PhaseSet::VL) resolveTwoLiquids(fs, in, thermo);
     return fs;
 }
 
@@ -515,6 +518,12 @@ inline std::optional<FlashSolution> equilibriumAt(scalar               T,
         if (discardedOut) *discardedOut = true;
         return std::nullopt;
     }
+    //  C1013: a stream means its OWN equilibrium (R-E2), and on a package that
+    //  declares a vapour and two liquids that may be two layers.  Asked here,
+    //  where the units, the stream table and the energy report all resolve a
+    //  stream, so the three read one state.  A `recipe` is a VLLE search
+    //  already and answers it itself.
+    if (fopts.phaseSet == PhaseSet::VL) resolveTwoLiquids(fs, fin, thermo);
     return fs;
 }
 
@@ -1159,11 +1168,15 @@ inline std::string contradictedStreamsMessage(
 //  which for a feed to a unit that admits a vapour and two liquids is the
 //  three-phase one.  A PRODUCED stream is different: it keeps its PRODUCER's
 //  answer (CLAUDE.md §3), and a heater or a mixer resolved and priced its
-//  outlet vapour-liquid.  Re-reading that outlet with the consumer's
+//  outlet through the default door.  Re-reading that outlet with the consumer's
 //  three-phase search priced ONE stream two ways -- the producer's row and
 //  the report parted by the whole difference (193.92 kW on the witness
 //  `vlle05_produced_feed`, the heater's outlet two-phase vapour-liquid at
-//  352.3 K and three-phase under the decanter's search).  The exception is a
+//  352.3 K and three-phase under the decanter's search).  Since C1013 the
+//  default door itself gives two layers on a package that declares two
+//  liquids, so that heater now ends at 343.46 K in the state the decanter
+//  would find; the rule stays, because the consumer's search carries the
+//  consumer's own tolerances and seeds.  The exception is a
 //  stream a three-phase search itself published
 //  (`ProcessStream::fromThreePhaseSearch`): its producer's search IS that
 //  rich, so reading it with the consumer's does not overrule the producer.
@@ -1207,7 +1220,7 @@ inline std::optional<FlashOptions> consumerRecipe(const ProcessStream& s,
 //  asks these two -- never `V_over_F` alone.
 inline bool isSplit(const FlashSolution& fs)
 {
-    if (fs.threePhase || fs.liquidLiquid) return true;
+    if (fs.threePhase || fs.liquidLiquid || fs.twoLiquids) return true;
     return fs.V_over_F > 1.0e-9 && fs.V_over_F < 1.0 - 1.0e-9;
 }
 inline scalar vapourFractionOf(const FlashSolution& fs)
@@ -1247,6 +1260,15 @@ inline scalar hOfState(const FlashSolution& fs,
         for (const VllePhase* ph : { &ports.vapour, &ports.alpha, &ports.beta })
             if (ph->beta > 0.0)
                 h += ph->beta * thermo.H_stream_formation(T, P, ph->vf, ph->z);
+    }
+    else if (fs.twoLiquids)
+    {
+        //  C1013: the vapour, and each liquid layer at its own composition.
+        const auto& l = *fs.twoLiquids;
+        h = l.alpha * thermo.H_stream_formation(T, P, 0.0, l.xAlpha)
+          + l.beta  * thermo.H_stream_formation(T, P, 0.0, l.xBeta);
+        if (bV > 1.0e-9) h += bV * thermo.H_stream_formation(T, P, 1.0, fs.y);
+        return h;
     }
     else if (bV <= 1.0e-9)       h = thermo.H_stream_formation(T, P, 0.0, z);
     else if (bV >= 1.0 - 1.0e-9) h = thermo.H_stream_formation(T, P, 1.0, z);
@@ -1323,6 +1345,14 @@ inline scalar sOfState(const FlashSolution& fs,
         for (const VllePhase* ph : { &ports.vapour, &ports.alpha, &ports.beta })
             if (ph->beta > 0.0)
                 s += ph->beta * thermo.S_stream_formation(T, P, ph->vf, ph->z);
+        return s;
+    }
+    if (fs.twoLiquids)
+    {
+        const auto& l = *fs.twoLiquids;
+        scalar s = l.alpha * thermo.S_stream_formation(T, P, 0.0, l.xAlpha)
+                 + l.beta  * thermo.S_stream_formation(T, P, 0.0, l.xBeta);
+        if (bV > 1.0e-9) s += bV * thermo.S_stream_formation(T, P, 1.0, fs.y);
         return s;
     }
     if (bV <= 1.0e-9)       return thermo.S_stream_formation(T, P, 0.0, z);

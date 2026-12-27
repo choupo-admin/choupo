@@ -1506,8 +1506,9 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
             kpis_["filmConsumedShare_" + nm] = (filmTot + bulkTot > 0.0) ? filmTot / (filmTot + bulkTot) : 0.0;
             kpis_["cells_bulkFeedsFilm"] = feeds;
             const scalar brought = absorbed + lIn[sA] - bed.L[static_cast<std::size_t>(M - 1) * ns + sA];
-            kpis_["reactantClosure_" + nm] = std::fabs(brought - filmTot - bulkTot)
-                                           / std::max(std::fabs(absorbed) + lIn[sA], 1.0e-300);
+            const scalar fed  = std::fabs(absorbed) + lIn[sA];
+            const scalar gap  = std::fabs(brought - filmTot - bulkTot);
+            kpis_["reactantClosure_" + nm] = (fed > 0.0) ? gap / fed : gap;   // nothing fed: the gap itself
             if (kpis_["reactantClosure_" + nm] > 1.0e-9)
                 throw std::runtime_error(who + "what the film and the bulk consume of " + nm + " is not what the bed took: relative gap "
                     + std::to_string(kpis_["reactantClosure_" + nm]) + " (tolerance 1e-9).");

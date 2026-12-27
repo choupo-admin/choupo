@@ -501,7 +501,8 @@ void ColumnSize::billTheDesignedUtility(
                     " its sizing `designRules { " + port + " { utility ...; } }` declares"
                     " '" + u.name + "'.  One exchanger buys one utility: give the two the"
                     " same name, or delete the flowsheet's.");
-            const scalar Qw = std::abs(r.duty_kW) * 1000.0;
+            const scalar Q_kW = r.duty_kW;
+            const scalar Qw = std::abs(Q_kW) * 1000.0;
             char b[300];
             std::snprintf(b, sizeof(b), "%s: billed on '%s' (%.4g EUR/h), the utility its"
                 " exchanger is designed on; the pick by temperature was '%s' (%.4g EUR/h).",

@@ -146,8 +146,8 @@ export const HEN_STEPS: readonly LessonStep[] = [
       + "becomes smaller, uses more steam, and its approach grows. "
       + `From a charge of ${g3(1000 * OPT.prices.find((p) => atBound(p).length > 0)!.areaPrice)} EUR/m² the exchanger of H1 and C2 stops at the smallest area allowed, ${g3(OPT.areaMin)} m². `
       + "The search says that this exchanger is not worth its area. It cannot take the unit out: which units exist was decided before.",
-    note: "The last column solves the same problem a second way: constant heat capacities, the log-mean temperature "
-      + "difference, and a direct search in a script beside the page. It does not use Choupo.",
+    note: "The last column solves the same problem a second way: constant heat capacities, the {@log-mean-difference|log-mean temperature "
+      + "difference}, and a direct search in a script beside the page. It does not use Choupo.",
   },
   {
     n: 8,
