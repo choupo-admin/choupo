@@ -115,7 +115,8 @@ export const FILM_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "Thinning the film costs pressure",
-    body: "Blowing on hot soup cools it faster than leaving it alone.  Faster flow brings stronger eddies closer to the surface, and the still layer gets thinner.  This works in every exchanger.  It is the main way to raise a film coefficient.\n\n"
+    body: "Blowing on hot soup cools it faster than leaving it alone.  Faster flow brings stronger eddies closer to the surface, and the still layer gets thinner.  Where the flow is turbulent this is the main way to raise a film coefficient.\n\n"
+      + "It needs the eddies.  In a long tube with laminar flow nothing stirs the fluid across, and the still layer is the tube itself.  With a wall at one temperature the Nusselt number settles at 3.66, whatever the speed.  Faster flow then leaves the coefficient where it was and only costs pressure.\n\n"
       + "It is not free.  The eddies that carry heat to the wall also carry fast fluid to the wall, and the wall slows it down.  That is friction, and a pump or a fan has to pay for it.  The two effects are one mechanism seen twice.\n\n"
       + "They do not grow alike.  The figure follows both exchangers as the flow in the tubes changes, each quantity divided by its value in the shipped case.  The scales are logarithmic, so a steeper line is a higher power.  The film coefficient has a slope a little below 1.  The pressure drop has a slope near 2.  The power is pressure drop times flow, and its slope is close to 3.  Twice the flow buys less than twice the coefficient and costs about seven times the power.\n\n"
       + "A part of the pressure is not even spent on the wall.  At the end of each pass the flow turns around, and the turn costs pressure without helping the heat much.  In the short gas cooler this is the larger part.",

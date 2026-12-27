@@ -102,7 +102,7 @@ function DishesCard(): JSX.Element {
   return (
     <Card id="dishes" title="Example 2. Three dishes share their water"
       marks={<>{runMark(`water activity of the three salts at the start and at the end; the end is where the activities agree within ${small(AW_RESIDUAL)}`)}{pageMark("salt per dish fixed, total water fixed")}</>}>
-      <Box w={320} maw="100%"><KnobSlider knob={START_KNOB} value={raw} onChange={setM} showWhy /></Box>
+      <Box w={320} maw="100%"><KnobSlider knob={START_KNOB} value={raw} used={start} onChange={setM} showWhy /></Box>
       <DishesFigure start={start} />
       <Text size="sm">All three dishes start at {f(start, 1)} mol/kg, and still their water activities differ.  The CaCl₂ solution holds water most firmly.  It takes water from the other two until it has {f(d.water.CaCl2, 2)} times what it had; NaCl keeps {f(d.water.NaCl, 2)} and
         KCl {f(d.water.KCl, 2)}.  The common water activity at the end is {f(d.aw, 4)}.  A balance finds the three molalities from the weights.</Text>

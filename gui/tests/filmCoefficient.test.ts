@@ -129,7 +129,7 @@ describe("the room, by hand", () => {
 
 describe("what is typed, and what is said about it", () => {
   it("the numbers in the running text are declared by the chapter or elementary", () => {
-    const typed = new Set(FILM_STEPS.map((s) => s.body).join(" ").match(/\d+(\.\d+)?/g)); expect([...typed].sort()).toEqual(["0", "0.1", "0.9", "1", "2", "3", "90"].sort());
+    const typed = new Set(FILM_STEPS.map((s) => s.body).join(" ").match(/\d+(\.\d+)?/g)); expect([...typed].sort()).toEqual(["0", "0.1", "0.9", "1", "2", "3", "3.66", "90"].sort());   // 3.66: developed laminar flow, wall at one temperature
   });
   it("the equivalent still layer is not a thing in the fluid; the room is a hand calculation; no measurement of an exchanger", () => {
     expect(step(2)).toMatch(/equivalent still layer/); expect(step(2)).toMatch(/Nobody finds a sharp edge/); expect(FILM_STEPS[7]!.note).toMatch(/hand calculation/); expect(FILM_LIMITS[0]!.body).toMatch(/No exchanger of this chapter is held to a measurement/);

@@ -64,6 +64,22 @@ export function meanSaltRejection(run: UfRun = RUN): number {
 
 export const defaultInputs = (run: UfRun = RUN): PlantInputs => ({ ...PROTOCOL, Rs: meanSaltRejection(run), extraN: 0 });
 
+/** Diavolumes when the same observed rejection also held salt back while the batch was concentrated: the washing then
+ *  starts from c_s0 (C_D/C_0)^R_s, by the salt balance d(c_s V) = (1 - R_s) c_s dV with the polymer fully retained. */
+export const carriedDiavolumes = (i: PlantInputs, CD: number): number =>
+  (Math.log(i.cs0_ppm / i.csf_ppm) + i.Rs * Math.log(CD / i.C0_gL)) / (1 - i.Rs) + i.extraN;
+
+/** The smallest area for the time budget with that salt balance, and the C_D that gives it (golden section). */
+export function carriedOptimum(i: PlantInputs, run: UfRun = RUN): { CD: number; N: number; A_m2: number; cs_ppm: number } {
+  const cg = declaredCg(run), scale = (i.C0_gL * i.V0_L) / (declaredK(run) * i.budget_h);
+  const A = (CD: number): number => scale * totalTimeFactor(cg, carriedDiavolumes(i, CD), i.C0_gL, CD);
+  const g = (Math.sqrt(5) - 1) / 2;
+  let lo = i.C0_gL, hi = 0.9 * cg;
+  while (hi - lo > 1e-6 * cg) { const a = hi - g * (hi - lo), b = lo + g * (hi - lo); if (A(a) < A(b)) hi = b; else lo = a; }
+  const CD = (lo + hi) / 2;
+  return { CD, N: carriedDiavolumes(i, CD), A_m2: A(CD), cs_ppm: i.cs0_ppm * (CD / i.C0_gL) ** i.Rs };
+}
+
 /** Diavolumes from the two salt concentrations and the observed rejection (protocol Eq. 19). */
 export const plantDiavolumes = (i: PlantInputs): number => Math.log(i.cs0_ppm / i.csf_ppm) / (1 - i.Rs) + i.extraN;
 

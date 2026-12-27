@@ -166,7 +166,7 @@ function SlopeCard(): JSX.Element {
   return (
     <Card id="slope" title="Example 5. What one tenth of a pH unit costs"
       marks={<>{runMark(LADDERS, "doses solved for targets 0.1 pH apart, hydrochloric and phosphoric water")}{runMark(ACETIC, "the same for the acetic water")}{pageMark(`differences of neighboring doses; ${DAVIES}; the ionized part of a weak acid at two pH`)}{declared(`a permit from pH ${PERMIT.lo} to pH ${PERMIT.hi}`)}</>}>
-      <Box w={320} maw="100%"><KnobSlider knob={TARGET_KNOB} value={raw} onChange={setT} showWhy /></Box>
+      <Box w={320} maw="100%"><KnobSlider knob={TARGET_KNOB} value={raw} used={pH} onChange={setT} showWhy /></Box>
       <SlopeFigure pH={pH} />
       <Grid id="slope" head={["water", `dose for pH ${f(pH, 1)}, mol/kg`, `from pH ${f(pH - 0.1, 1)} to ${f(pH, 1)}, mol/kg`, "buffer capacity, mol/kg for one pH unit"]}
         rows={WATERS.map((w) => { const r = target(w.id, pH); return [w.acid, p4(r.dose), sci(r.tenth!), sci(r.beta!)]; })} />

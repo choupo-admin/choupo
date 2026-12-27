@@ -100,8 +100,8 @@ export const UF_STEPS: readonly LessonStep[] = [
       { sym: "F", means: "Throughput, the product of concentration and flux.", unit: "g/(m2 h)" },
       { sym: "C^*_\\mathrm{parab}", means: "Vertex of the parabola through three points of F.", unit: "g/L" },
       { sym: "C^*_{c_g/e}", means: "Maximum of F under the gel law.", unit: "g/L" },
-      { sym: "a", means: "Quadratic coefficient of the parabola.", unit: "g/(m2 h L2)" },
-      { sym: "b", means: "Linear coefficient of the parabola.", unit: "g/(m2 h L)" },
+      { sym: "a", means: "Quadratic coefficient of the parabola.", unit: "L2/(g m2 h)" },
+      { sym: "b", means: "Linear coefficient of the parabola.", unit: "L/(m2 h)" },
       { sym: "c", means: "Constant of the parabola.", unit: "g/(m2 h)" },
       { sym: "t_\\mathrm{DF}", means: "Time of the diafiltration at constant volume.", unit: "h" },
       { sym: "N", means: "Number of diavolumes of washing." },
@@ -158,7 +158,8 @@ export const UF_STEPS: readonly LessonStep[] = [
       + "of the gel flux over the rising concentration, and the washing at constant volume takes \\(N\\) times the "
       + "retained volume at the flux of \\(C_D\\).  Given the time allowed, the area follows; a margin is then "
       + "added.  During the washing the salt falls as \\(\\exp[-(1-R_s)n]\\) with the diavolumes \\(n\\) already "
-      + "used.  The polymer that passes the membrane, if its rejection is below one, is lost in both stages.",
+      + "used.  The washing is counted from the salt of the feed, which is right when the membrane lets the salt pass.  A "
+      + "membrane that holds salt back also concentrates it in the first stage, and Problem 8 shows what that costs.  The polymer that passes the membrane, if its rejection is below one, is lost in both stages.",
     formula: String.raw`A = \frac{m}{k\,t}\left[\int_{C_0}^{C_D}\frac{dC}{C^2\ln(c_g/C)} + \frac{N}{C_D\ln(c_g/C_D)}\right]`,
     derivation: [
       { step: "The volume is \\(V = m/C\\) and leaves at the flux times the area, with the gel flux at the bulk concentration.",
@@ -182,7 +183,7 @@ export const UF_STEPS: readonly LessonStep[] = [
       { sym: "t_\\mathrm{DF}", means: "Time of the washing stage.", unit: "h" },
       { sym: "V_r", means: "Volume of the retentate at the end of the concentration.", unit: "L" },
       { sym: "R", means: "Rejection of the polymer by the membrane." },
-      { sym: "\\mathrm{VCF}", means: "Volume concentration factor, the ratio of the final concentration to the initial one." },
+      { sym: "\\mathrm{VCF}", means: "Volume concentration factor, the initial volume over the final one.  It equals the ratio of the concentrations only for a solute that is fully retained." },
     ],
     note: "The engine runs the two stages below; the page's own integral of the gel law stands beside it as a hand check.  Nothing here is a measurement.",
   },

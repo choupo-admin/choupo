@@ -31,7 +31,7 @@ import { useUfBenchRun } from "./useUfBenchRun.js";
 import {
   RUN, cgOverE, isOnPlateau, checkTable3Row, checkTable5Row, declaredCg, declaredK, diafiltrationTimeFactor, diavolumes, fitGel,
   fluxLMH, gelFlux, measuredPoints, optimumTotalTime, parabolaOptimum, parabolaThrough, permeanceThroughOrigin,
-  permeateMLs, plateauPoints, readings, rejectionNaClPct, totalTimeFactor, type RowVerdict, type UfRun,
+  permeateMLs, plateauPoints, readings, rejectionNaClPct, totalTimeFactor, type RowVerdict, type Table3Row, type Table5Row, type UfRun,
 } from "./ufBenchModel.js";
 
 const UfBench3D = lazy(() => import("./ufBench3d/UfBench3D.js"));
@@ -297,6 +297,7 @@ const T5F = ["Pf", "Pr", "rate", "cT", "cP", "Rs"] as const;
 
 function VerdictLine({ v }: { v: RowVerdict | null }): JSX.Element | null {
   if (!v) return null;
+  if (v.missing > 0) return <Text size="xs" c="dimmed" data-uf-verdict="incomplete">{`not complete: ${v.missing} ${v.missing === 1 ? "number" : "numbers"} to type`}</Text>;
   return v.ok
     ? <Text size="xs" c="teal" data-uf-verdict="ok">consistent with the bench</Text>
     : <Stack gap={0} data-uf-verdict="wrong">{v.messages.map((m) => <Text key={m} size="xs" c="red">{m}</Text>)}</Stack>;
@@ -313,17 +314,37 @@ function TablesSection({ run }: { run: UfRun }): JSX.Element {
       style={{ width: 62, font: "inherit", padding: "1px 3px", background: "transparent", color: "inherit",
         border: "1px solid var(--mantine-color-default-border)", borderRadius: 3 }} />
   );
-  const v3 = (t: number): RowVerdict | null => !checked ? null : checkTable3Row(t, {
-    Pf: num(f3[`${t}|Pf`]), Pr: num(f3[`${t}|Pr`]), dV_mL: num(f3[`${t}|dV`]), dt_s: num(f3[`${t}|dt`]), J: num(f3[`${t}|J`]) }, run);
-  const v5 = (id: string, t: number): RowVerdict | null => !checked ? null : checkTable5Row(id, t, {
+  const row3 = (t: number): Table3Row => ({
+    Pf: num(f3[`${t}|Pf`]), Pr: num(f3[`${t}|Pr`]), dV_mL: num(f3[`${t}|dV`]), dt_s: num(f3[`${t}|dt`]), J: num(f3[`${t}|J`]) });
+  const v3 = (t: number): RowVerdict | null => !checked ? null : checkTable3Row(t, row3(t), run);
+  const row5 = (id: string, t: number): Table5Row => ({
     Pf: num(f5[`${id}|${t}|Pf`]), Pr: num(f5[`${id}|${t}|Pr`]), rate_mLs: num(f5[`${id}|${t}|rate`]),
-    cTank: num(f5[`${id}|${t}|cT`]), cPerm: num(f5[`${id}|${t}|cP`]), Rs_pct: num(f5[`${id}|${t}|Rs`]) }, run);
+    cTank: num(f5[`${id}|${t}|cT`]), cPerm: num(f5[`${id}|${t}|cP`]), Rs_pct: num(f5[`${id}|${t}|Rs`]) });
+  const v5 = (id: string, t: number): RowVerdict | null => !checked ? null : checkTable5Row(id, t, row5(id, t), run);
+  //  The first row of each table is read by hand.  Once it is right the instruments may fill the readings of the
+  //  others; the flux and the rejection stay for the student to compute.
+  const t0 = tmps[0]!, s0 = peg[0]!, first = checkTable3Row(t0, row3(t0), run).ok && checkTable5Row(s0.id, t0, row5(s0.id, t0), run).ok;
+  const record = (): void => {
+    const a = { ...f3 }, b = { ...f5 }, put = (o: Fields, key: string, v: string): void => { if ((o[key] ?? "").trim() === "") o[key] = v; };
+    for (const t of tmps) {
+      const r = readings("water", t, run);
+      put(a, `${t}|Pf`, String(r.Pf_bar)); put(a, `${t}|Pr`, String(r.Pr_bar)); put(a, `${t}|dV`, String(r.dV_mL)); put(a, `${t}|dt`, String(r.dt_s));
+      for (const s of peg) {
+        const k = `${s.id}|${t}`, R = (rejectionNaClPct(s.id, t, run) ?? 0) / 100;
+        put(b, `${k}|Pf`, String(t)); put(b, `${k}|Pr`, String(t)); put(b, `${k}|rate`, permeateMLs(s.id, t, run).toPrecision(4));
+        put(b, `${k}|cT`, String(run.c_NaCl_gL)); put(b, `${k}|cP`, (run.c_NaCl_gL * (1 - R)).toFixed(4));
+      }
+    }
+    setF3(a); setF5(b);
+  };
+  const verdicts = [...tmps.map((t) => v3(t)), ...peg.flatMap((s) => tmps.map((t) => v5(s.id, t)))].filter((v): v is RowVerdict => v !== null);
   return (
     <Stack gap="sm" data-uf-tables="">
       <Text size="sm">
         Set the bench to each state of the protocol, read the gauges, the cylinder, the stopwatch and the two salt meters, and type
         what is read into the tables as the protocol prints them.  J_v and R_s are computed by the student: the page checks the numbers against the
-        bench within the protocol's 5 % and says where they go wrong.
+        bench within the protocol's 5 % and says where they go wrong.  Read the first row of each table by hand.  Once both are right, the
+        button below records the instruments for the other rows, and only J_v and R_s are left to compute.
       </Text>
       <Title order={5}>Table 3: clean membrane, distilled water</Title>
       <Box style={SCROLL}>
@@ -362,9 +383,11 @@ function TablesSection({ run }: { run: UfRun }): JSX.Element {
       </Box>
       <Group gap="sm">
         <Button size="xs" onClick={() => setChecked(true)} data-uf-check="">Check my tables</Button>
+        <Button size="xs" variant="light" disabled={!first} onClick={record} data-uf-record="">Record the readings of the other rows</Button>
         <Button size="xs" variant="default" onClick={() => { setChecked(false); setF3({}); setF5({}); }}>Clear</Button>
         <OriginMark of="page" arithmetic="the checks compare the typed numbers with the engine's recorded point, within 5 % for fluxes and the gauge division for pressures" />
       </Group>
+      {verdicts.length > 0 ? <Text size="sm" data-uf-count="">{`${verdicts.filter((v) => v.ok).length} of ${verdicts.length} rows agree with the bench, ${verdicts.filter((v) => !v.ok && v.missing === 0).length} need another look, ${verdicts.filter((v) => v.missing > 0).length} are not complete.`}</Text> : null}
     </Stack>
   );
 }
@@ -515,7 +538,7 @@ function OptimumSection({ run }: { run: UfRun }): JSX.Element {
       </Text>
       {valid && (
         <Plot id="total-time" xlabel="C_D, concentration at which the washing begins, g/L"
-          ylabel="total time, in units of m/(A k)" xr={[0, Math.ceil(d.cg)]} yr={[0, Number(ymax.toPrecision(2))]}
+          ylabel="total time as t A k/m, L/g" xr={[0, Math.ceil(d.cg)]} yr={[0, Number(ymax.toPrecision(2))]}
           series={[{ key: "T", label: `total time T(C_D) for N = ${g3(N)}`, color: PALETTE[0]!, line: true, pts: curve.filter((p) => p.y <= ymax) }]}
           vlines={[{ x: cTot, label: `minimum of the total time ${g3(cTot)} g/L`, color: PALETTE[4]!, dash: true },
             { x: cgE, label: `c_g/e ${g3(cgE)} g/L`, color: PALETTE[5]! }]} />
@@ -546,7 +569,7 @@ function OptimumSection({ run }: { run: UfRun }): JSX.Element {
         The rows use the gel law with the case's declared k and c_g at each set of concentrations, to show how the vertex moves with the points chosen;
         the three-point parabola of the engine's own fluxes is the first reading above.  The total time of this page is the sum of the two stages
         at the gel flux with total retention of the PEG; the washing time alone is N/(C_D ln(c_g/C_D)) = {g3(diafiltrationTimeFactor(d.cg, 3.9, cgE))} at c_g/e for N = 3.9
-        (units of m/(A k)).
+        L/g, to be multiplied by m/(A k) for hours.
       </Text>
       <OriginMark of={["page", "assumption"]} run={undefined}
         assumed="total retention of the PEG, constant salt rejection, the gel law at every concentration, k and c_g of the case"

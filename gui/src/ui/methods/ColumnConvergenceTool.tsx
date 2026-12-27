@@ -157,7 +157,7 @@ function StallCard(): JSX.Element {
   return (
     <Card id="stall" title={`Example 5. ${LAST} iterations of a stall`}
       marks={<>{runMark("the first attempt of the column as shipped, all its iterates, and the second attempt")}{pageMark("largest change of a stage temperature between two iterates; pace of the front")}</>}>
-      <Box w={320} maw="100%"><KnobSlider knob={ITERATE_KNOB} value={raw} onChange={setK} showWhy /></Box>
+      <Box w={320} maw="100%"><KnobSlider knob={ITERATE_KNOB} value={raw} used={k} onChange={setK} showWhy /></Box>
       <StallFigure k={k} />
       <Text size="sm" data-chosen-iterate={k}>Iteration {k}: norm {e(STALL.norm[k]!)}.  The front {at === null || at === undefined ? "has not formed yet; no stage has reached 470 K" : `stands at stage ${f(at)}, ${f(at - ANSWER.front!)} stages from its place in the answer`}.  {k < LAST ? `The next iteration moves the temperature of stage ${step.stage} by ${f(step.dT)} K, more than that of any other stage.` : "Here the attempt is given up."}</Text>
       <Text size="sm">How long would it have taken?  From iteration 20 to {LAST} the front climbs from stage {f(CRAWL.a, 2)} to {f(CRAWL.b, 2)}, that is {f(CRAWL.moved, 2)} stages in {LAST - 20} iterations.  Another {f(CRAWL.left)} stages are left.  At this pace they would take about {g(CRAWL.more, 2)} iterations more, and an attempt is allowed {BUDGET}.</Text>

@@ -192,7 +192,7 @@ function ProposalsCard(): JSX.Element {
     <Card id="proposals" title="Example 7. Four proposals, the same luck"
       marks={<>{runMark(`four sets of ${N} lots with the same random numbers, and two of ${k} lots with twice the scatter in the steam`)}{declared(`${SCATTERS}; so are the four proposals`)}{pageMark("counts, indices, and the test of the lots on which two sets differ")}</>}>
       <Choice label="proposal" value={set} onChange={(v) => setSet(v as SetId)} data={PROPOSALS.map((q) => ({ value: q.id, label: q.name }))} />
-      <Box w={320} maw="100%"><KnobSlider knob={LIMIT_KNOB} value={raw} onChange={setLimit} showWhy /></Box>
+      <Box w={320} maw="100%"><KnobSlider knob={LIMIT_KNOB} value={raw} used={limit} onChange={setLimit} showWhy /></Box>
       <ProposalsFigure set={set} limit={limit} />
       <Text size="sm">{PROPOSALS.find((q) => q.id === set)!.name[0]!.toUpperCase() + PROPOSALS.find((q) => q.id === set)!.name.slice(1)}, limit {f(limit, 2)} %: {lots(above(y, limit))} of {N} fail, and the index is {f(c, 2)}.</Text>
       <Grid id="proposals" head={["proposal", "index", `bad lots in ${N}`, "bad lots if Gaussian", "mean, % CO", "s, % CO", "what it asks of the plant"]}

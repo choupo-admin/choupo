@@ -38,7 +38,7 @@ import { PALETTE, Plot, CARD, type Problem, type Series } from "./UfBench.js";
 import { RUN, cgOverE, declaredCg, declaredK, plateauPoints, totalTimeFactor, type UfRun } from "./ufBenchModel.js";
 import {
   BLANK_COST, PROTOCOL, WHAT_IF_RS, chooseCD, costSheet, defaultInputs, meanFluxConcentrationTime, meanSaltRejection,
-  plantDiavolumes, plantPlan, plantProfile, polymerLoss, saltAfter, sensitivityToRs, timesAtArea, totalTimeAtArea,
+  carriedOptimum, plantDiavolumes, plantPlan, plantProfile, polymerLoss, saltAfter, sensitivityToRs, timesAtArea, totalTimeAtArea,
   type CdReading, type CostInputs, type CostPart, type PlantInputs,
 } from "./ufPlantModel.js";
 
@@ -362,6 +362,7 @@ export function ufPlantProblems(run: UfRun = RUN): Problem[] {
   const I = totalTimeFactor(cg, 0, report.C0_gL, CdE);
   const shortcut = meanFluxConcentrationTime(report, CdE, pE.A_req_m2, run);
   const sens = sensitivityToRs(report, WHAT_IF_RS, run);
+  const carried = sens.filter((r) => r.Rs > 0).map((r) => ({ Rs: r.Rs, A: r.A_total_m2, o: carriedOptimum({ ...report, Rs: r.Rs }, run) }));
   const lossN = polymerLoss(0.99, pE.VCF, N0);
   const tested = plateauPoints(run).map((p) => p.C);
   return [
@@ -391,12 +392,15 @@ export function ufPlantProblems(run: UfRun = RUN): Problem[] {
       ],
       error: "Adding the stage times at two different areas." },
     { n: 8, title: "Sensitivity of the area to the salt rejection",
-      statement: "Repeat Problem 6 for R_s = 0.2, 0.3 and 0.6 and say how much of the change is the washing and how much the optimum moving.",
+      statement: `Repeat Problem 6 for R_s = 0.2, 0.3 and 0.6, with ${PROTOCOL.cs0_ppm} ppm of salt when the washing begins, as the protocol assumes.  Say how much of the change is the washing and how much the optimum moving.  Then drop the assumption: a membrane that holds salt back also concentrates it in the first stage.  What does that do to the area?`,
       lines: [
         ...sens.map((r) => `R_s = ${g3(r.Rs)}: N = ${g3(r.N)}, C* = ${g3(r.Cstar)} g/L, area ${g3(r.A_total_m2)} m² at C*, ${g3(r.A_cgE_m2)} m² at c_g/e.`),
         "The washing term of the area grows with N because each diavolume adds time to the same area (at a fixed C_D it is M N / (C_D J t_b), whatever the duration of the concentration; the washing is the shorter stage in the base case); C* rises with N toward c_g/e, which is the second effect: split the change as [A(N2, C1) - A(N1, C1)] + [A(N2, C2) - A(N2, C1)], the first term at the old transition concentration and the second the effect of re-optimizing (not positive if C1 stays admissible and the optimum is global).  At a high N the two columns converge.  These are hypothetical membranes of the protocol's Fig. 2.",
+        "Without the assumption: the salt balance of the first stage is d(c_s V) = (1 - R_s) c_s dV, so the washing begins at c_s0 (C_D/C_0)^R_s and N = [ln(c_s0/c_sf) + R_s ln(C_D/C_0)]/(1 - R_s).  N now grows with C_D, and the optimum moves back to a lower concentration.",
+        ...carried.map((r) => `R_s = ${g3(r.Rs)}: the washing begins at ${g3(r.o.cs_ppm)} ppm, N = ${g3(r.o.N)}, C* = ${g3(r.o.CD)} g/L, area ${g3(r.o.A_m2)} m², ${g3((r.o.A_m2 / r.A - 1) * 100)} % more than with the assumption.`),
+        `The assumption is good for the membrane of the case, whose rejection is ${g3(meanSaltRejection(run) * 100)} %: there the same correction is ${g3((carriedOptimum(base, run).A_m2 / plantPlan(base, chooseCD("total", base, 0, run), run).A_req_m2 - 1) * 100)} % of the area.  The engine's run makes no such assumption, because it follows the salt through both stages.`,
       ],
-      error: "Holding C_D fixed while R_s changes: the optimum is a function of N." },
+      error: "Holding C_D fixed while R_s changes, or counting the washing from the salt of the feed when the membrane has already concentrated it." },
     { n: 9, title: "Polymer lost if its rejection were 0.99",
       statement: "The protocol assumes the polymer is fully retained.  What fraction of it passes to the permeate over the whole operation if R were 0.99?",
       lines: [

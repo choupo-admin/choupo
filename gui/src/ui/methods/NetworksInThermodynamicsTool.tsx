@@ -129,7 +129,7 @@ function FifteenPercentCard(): JSX.Element {
     <Card id="fifteen-percent" title="Example 3. What 15 % cost"
       marks={<>{refMark(SOLUBILITY)}{runMark(`the water layer of the run at 298.15 K (${ESTER_RUN})`)}{pageMark(`a water layer of ${flow} kg/h chosen for the example; mass of ester = flow × mass fraction`)}</>}>
       <Text size="sm">A decanter sends {flow} kg/h of water layer to a stripper that recovers the ester.  With the recommended {W298.measured} mass % the layer carries {f(real, 0)} kg/h of ester.  {RULER.percent} % of that are {f(real * RULER.percent / 100, 0)} kg/h: product lost, or load on the stripper.</Text>
-      <Text size="sm">The predicted pair says {f(W298.run, 2)} mass %, which is {f(run, 0)} kg/h.  A stripper sized on it is {f(100 * (run / real - 1), 0)} % too large.  Had the error gone the other way, the stripper would be too small, and ester would leave with the water.</Text>
+      <Text size="sm">The predicted pair says {f(W298.run, 2)} mass %, which is {f(run, 0)} kg/h.  The stripper that cleans this water would be designed for {f(100 * (run / real - 1), 0)} % more ester than arrives.  How much larger that makes the column is another calculation: its diameter follows the flows of vapor and water more than the ester.  Had the error gone the other way, the design would expect too little ester, and some would leave with the water.</Text>
       <Text size="sm">As an activity coefficient.  The content of a dilute layer is inversely proportional to the activity coefficient of the dilute liquid there.  So {RULER.percent} % in the content are ln {f(1 + RULER.percent / 100, 2)} = {f(RULER_AS.lnGammaFromPercent, 2)} in ln γ.  The two halves of the tolerance are not equally strict: {RULER.kelvin} K ask for {f(RULER_AS.lnGammaFromKelvin, 2)} in ln γ and {RULER.percent} % ask for {f(RULER_AS.lnGammaFromPercent, 2)}.</Text>
     </Card>
   );
@@ -198,10 +198,11 @@ function InsideCard(): JSX.Element {
         (ln γ₂)′ = 2 × {x1} × {f(e.N - x2 * b, 2)} + {f(x1 * x1, 2)} × {f(2 * b, 1)} = {f(2 * x1 * (e.N - x2 * b), 3)} + {f(x1 * x1 * 2 * b, 3)} = {f(e.slope2, 3)}.</Text>
       <Text size="sm">The Gibbs-Duhem sum: {x1} × ({f(e.slope1, 3)}) + {f(x2, 1)} × {f(e.slope2, 3)} = {f(x1 * e.slope1, 4)} + {f(x2 * e.slope2, 4)} = {f(e.duhem, 4)}.  The first activity coefficient falls, the second climbs, and the weights x₁ and x₂ make the two changes cancel.</Text>
       <Text size="sm">Now the other way.  Two separate formulas, ln γ₁ = x₂² (p + q x₁) and ln γ₂ = x₁² (r + s x₁), have four free numbers.  The line above is the case p = a = {f(d.p, 1)}, q = 2b = {f(d.q, 1)}, r = a − b = {f(d.r, 1)} and s = 2b = {f(d.s, 1)}.  The area of the test is p/3 + q/12 − r/3 − s/4, which is {f(d.p / 3, 4)} + {f(d.q / 12, 4)} − {f(d.r / 3, 4)} − {f(d.s / 4, 4)} = {f(area(d), 4)} for these four.</Text>
-      <Box w={320} maw="100%"><KnobSlider knob={S_KNOB} value={raw} onChange={setS} showWhy /></Box>
+      <Box w={320} maw="100%"><KnobSlider knob={S_KNOB} value={raw} used={s} onChange={setS} showWhy /></Box>
       <ConsistencyFigure s={s} />
       <Text size="sm" data-readout="areas">Slider at {f(s, 1)}.  Left: N = {a} + {f(s / 2, 1)} x₁, and the two areas add up to {f(aIn, 3)}.  Right: p, q and r stay, s = {f(s, 1)}, and the two areas add up to {sg(aOut, 3)}; the sum over 2000 strips gives {sg(areaBySum(m.direct), 3)}.
         {same ? "  Here the two models are the same, and the dashed line lies on the full one." : `  At x₁ = ${x1} the formula of the right model says ln γ₁ = ${f(direct, 4)}, and its own excess Gibbs energy gives back ${f(back, 4)}: two answers for one liquid.`}</Text>
+      <Text size="sm" data-readout="areas-not-enough">Equal areas do not prove a model right.  Take ln γ₁ = x₂² and ln γ₂ = (4/3) x₁³.  Each area is 1/3, so the two cancel.  At x₁ = 0.25 the Gibbs-Duhem sum is 0.25 × (−1.5) + 0.75 × 0.25 = −0.1875, and it should be 0.  The area adds up errors of both signs; the sum has to vanish at every composition.</Text>
       <Text size="sm">With the numbers of P2 the same recipe gives {f(fromGE(0.6, 2.0, -0.5).ln1, 3)} and {f(fromGE(0.6, 2.0, -0.5).ln2, 3)}; the working is in the problems.</Text>
     </Card>
   );

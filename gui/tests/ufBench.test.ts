@@ -122,6 +122,9 @@ describe("the record tables are checked, and the slip is named", () => {
     const t = 4, r = readings("water", t);
     const J = (r.dV_mL / 1000) / (RUN.area_m2 * (r.dt_s / 3600));
     const base = { Pf: r.Pf_bar, Pr: r.Pr_bar, dV_mL: r.dV_mL, dt_s: r.dt_s };
+    const blank = checkTable3Row(t, { ...base, J, dt_s: NaN });
+    expect(blank).toMatchObject({ ok: false, missing: 1 });
+    expect(checkTable5Row("PEG20", 4, { Pf: 4, Pr: 4, rate_mLs: 0.3, cTank: 2, cPerm: 2, Rs_pct: NaN })).toMatchObject({ ok: false, missing: 1 });
     expect(checkTable3Row(t, { ...base, J: J * RUN.area_m2 }).messages.join(" ")).toMatch(/area was forgotten/);
     expect(checkTable3Row(t, { ...base, J: J * 1000 }).messages.join(" ")).toMatch(/milliliters/);
     expect(checkTable3Row(t, { ...base, J: J * 3600 }).messages.join(" ")).toMatch(/3600/);

@@ -54,8 +54,8 @@ export const CHILLER_STEPS: readonly LessonStep[] = [
     body: "Put a dish of water and a dish of concentrated lithium bromide solution under one glass cover.  The water slowly leaves the first dish and appears in the second.  The salt holds its water firmly, so the "
       + "{@vapour-pressure|vapor pressure} of the solution is far below that of pure water at the same temperature.\n\nThe effect is so strong that it survives a large difference in temperature.  A solution at 40 °C can have a lower vapor "
       + "pressure than water at 5 °C.  Vapor then flows from the cold water to the warm solution.  To evaporate, the water needs its {@latent-heat|latent heat}, and it takes it from whatever surrounds it.  That is the cold that an "
-      + "{@absorption-refrigeration|absorption chiller} sells.\n\nThe figure shows the comparison.  Follow the level line from the water curve at 5 °C to the right: the curve of the solution crosses it only at about 40 °C.  Everything below "
-      + "that crossing can absorb.  The price comes later, because a solution that drinks water becomes dilute and has to be made strong again.",
+      + "{@absorption-refrigeration|absorption chiller} sells.\n\nThe figure shows the comparison.  Follow the level line from the water curve at 5 °C to the right: the curve of the solution crosses it only at about 40 °C.  On the solution's curve, every temperature "
+      + "below that crossing gives a vapor pressure below the water's, and there the solution can absorb.  The price comes later, because a solution that drinks water becomes dilute and has to be made strong again.",
     formula: String.raw`p\left(T_\mathrm{a},\, w\right) < p^\mathrm{sat}\left(T_\mathrm{e}\right)`,
     where: [
       { sym: "p", means: "Vapor pressure of the solution.", unit: "Pa" },
@@ -210,10 +210,10 @@ export function chillerQuiz(): QuizQuestion[] {
     { id: "chiller-circulation", steps: [3], origins: ["engine", "page"],
       q: `The weak solution holds 0.579 of its mass as salt, the strong one ${f(hot.wStrong, 3)} (generator at 98 °C). How many kilograms of weak solution are pumped for each kilogram of vapor?`,
       options: [g(1 / hot.wStrong), g(hot.wStrong / 0.579), g(circulation(hot)), g(circulation(b))], correct: 2,
-      feedback: `The salt balance gives ${f(hot.wStrong, 3)}/(${f(hot.wStrong, 3)} − 0.579) = ${g(circulation(hot))}.  At 90 °C the gap is narrower and the ratio is ${g(circulation(b))}.`,
+      feedback: `The salt balance gives ${f(hot.wStrong, 4)}/(${f(hot.wStrong, 4)} − 0.579) = ${g(circulation(hot))}.  At 90 °C the gap is narrower and the ratio is ${g(circulation(b))}.`,
       hint: "Divide the strong mass fraction by the difference of the two.", hintStep: 3 },
     { id: "chiller-exchanger", steps: [5], origins: ["engine"],
-      q: "A larger solution exchanger is installed and the generator stays at 90 °C. What happens to the cold and to the heat paid?",
+      q: "A larger solution exchanger is installed.  The generator stays at 90 °C and the pump still sends 1 kg/s of weak solution round. What happens to the cold and to the heat paid?",
       options: ["both grow", "the cold grows, the heat paid stays", "both fall", "the cold stays, the heat paid falls"], correct: 3,
       feedback: `The vapor flow is fixed by the two strengths, so the cold stays at ${g(b.Qe)} kW.  From an effectiveness of ${first.eff} to ${e8.eff} the generator heat falls from ${g(first.Qg)} to ${g(e8.Qg)} kW.`,
       hint: "Ask what fixes the vapor flow.", hintStep: 5 },

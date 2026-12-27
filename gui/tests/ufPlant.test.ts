@@ -35,7 +35,7 @@ import { ENGINE_PLANT, engineTimes } from "../src/ui/methods/experiments/ufPlant
 import { RUN, cgOverE, declaredCg, declaredK, optimumTotalTime } from "../src/ui/methods/experiments/ufBenchModel.js";
 import {
   BLANK_COST, PROTOCOL, WHAT_IF_RS, chooseCD, costSheet, defaultInputs, meanFluxConcentrationTime, meanSaltRejection,
-  plantDiavolumes, plantPlan, timesAtArea, plantProfile, polymerLoss, saltAfter, sensitivityToRs, totalTimeAtArea,
+  plantDiavolumes, plantPlan, timesAtArea, plantProfile, polymerLoss, saltAfter, sensitivityToRs, totalTimeAtArea, carriedDiavolumes, carriedOptimum,
 } from "../src/ui/methods/experiments/ufPlantModel.js";
 
 const wrap = (n: JSX.Element): string =>
@@ -250,5 +250,19 @@ describe("engine run of the plant room against the hand check", () => {
     for (let i = 1; i < e.points.length; i++) expect(e.points[i]!.t_h).toBeGreaterThanOrEqual(e.points[i - 1]!.t_h);
     expect(e.points[0]!.stage).toBe("conc");
     expect(e.points[e.points.length - 1]!.stage).toBe("DF");
+  });
+});
+
+describe("the salt a membrane holds back during the concentration", () => {
+  it("starts the washing above the feed's salt and moves the optimum back (hand numbers at R_s = 0.6)", () => {
+    const j = { ...REPORT, Rs: 0.6 }, o = carriedOptimum(j);
+    expect(carriedDiavolumes(j, 98.5)).toBeCloseTo((Math.log(50) + 0.6 * Math.log(98.5 / 5)) / 0.4, 9);
+    expect(o.CD).toBeCloseTo(89.0, 0);
+    expect(o.A_m2).toBeCloseTo(9.83, 1);
+    expect(o.CD).toBeLessThan(sensitivityToRs(j, [0.6])[0]!.Cstar);
+  });
+  it("changes nothing when the salt passes freely", () => {
+    const j = { ...REPORT, Rs: 0 };
+    expect(carriedOptimum(j).A_m2).toBeCloseTo(sensitivityToRs(j, [0])[0]!.A_total_m2, 6);
   });
 });

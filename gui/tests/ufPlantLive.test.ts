@@ -210,7 +210,7 @@ describe("no physical number of the plant room comes from ufPlantModel.ts except
     const m = /import\s*\{([^}]*)\}\s*from\s*"\.\/ufPlantModel\.js"/.exec(src(file));
     return m![1]!.split(",").map((s) => s.replace(/\btype\b/g, "").trim()).filter(Boolean);
   };
-  const HAND = ["plantProfile", "timesAtArea", "totalTimeAtArea", "saltAfter", "polymerLoss", "meanFluxConcentrationTime", "sensitivityToRs", "meanSaltRejection", "plantPlan"];
+  const HAND = ["plantProfile", "timesAtArea", "totalTimeAtArea", "saltAfter", "polymerLoss", "meanFluxConcentrationTime", "sensitivityToRs", "meanSaltRejection", "plantPlan", "carriedOptimum"];
   const DECLARED = ["PROTOCOL", "WHAT_IF_RS", "BLANK_COST", "chooseCD", "costSheet", "defaultInputs", "plantDiavolumes", "CdReading", "CostInputs", "CostPart", "PlantInputs"];
   it("the page imports only hand-check functions and declared arithmetic", () => {
     for (const n of imports("UfPlant.tsx")) expect([...HAND, ...DECLARED]).toContain(n);
