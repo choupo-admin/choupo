@@ -54,8 +54,8 @@ export const CHILLER_STEPS: readonly LessonStep[] = [
     body: "Put a dish of water and a dish of concentrated lithium bromide solution under one glass cover.  The water slowly leaves the first dish and appears in the second.  The salt holds its water firmly, so the "
       + "{@vapour-pressure|vapor pressure} of the solution is far below that of pure water at the same temperature.\n\nThe effect is so strong that it survives a large difference in temperature.  A solution at 40 °C can have a lower vapor "
       + "pressure than water at 5 °C.  Vapor then flows from the cold water to the warm solution.  To evaporate, the water needs its {@latent-heat|latent heat}, and it takes it from whatever surrounds it.  That is the cold that an "
-      + "{@absorption-refrigeration|absorption chiller} sells.\n\nThe figure shows the comparison.  Follow the level line from the water curve at 5 °C to the right: the curve of the solution crosses it only at about 40 °C.  On the solution's curve, every temperature "
-      + "below that crossing gives a vapor pressure below the water's, and there the solution can absorb.  The price comes later, because a solution that drinks water becomes dilute and has to be made strong again.",
+      + "{@absorption-refrigeration|absorption chiller} sells.\n\nThe figure shows the comparison.  The arrow starts on the water curve at 5 °C and keeps its pressure.  It meets the curve of the solution only at about 40 °C.  At any lower temperature the solution has "
+      + "a vapor pressure below that of the cold water, and there it can absorb.  The second plot enlarges the meeting point.  The price comes later, because a solution that drinks water becomes dilute and has to be made strong again.",
     formula: String.raw`p\left(T_\mathrm{a},\, w\right) < p^\mathrm{sat}\left(T_\mathrm{e}\right)`,
     where: [
       { sym: "p", means: "Vapor pressure of the solution.", unit: "Pa" },
@@ -72,9 +72,8 @@ export const CHILLER_STEPS: readonly LessonStep[] = [
     title: "Once around the loop",
     body: "The machine is two loops that share two vessels.  Water is the {@refrigerant|refrigerant}.  It boils out of the solution in the generator, condenses, passes the {@throttling|expansion valve}, evaporates in the cold and is "
       + "swallowed in the absorber.  The salt never leaves the liquid.  It goes round between absorber and generator and carries the water back.\n\nTwo words need care.  The strong solution is strong in salt; it leaves the generator.  The weak "
-      + "solution has just absorbed vapor; it leaves the absorber and is pumped up.\n\nThere are only two pressures, and water fixes both.  The upper one is the vapor pressure of water at 40 °C, where the condenser meets the cooling water.  The lower one is "
-      + "the vapor pressure of water at 5 °C, in the evaporator.  Both are a small part of an atmosphere, so the whole machine is a vacuum vessel.\n\nIn the drawing the numbers follow the solution first, from 1 to 6, and then the refrigerant, from 7 to 10.  "
-      + "The green lines carry solution and the blue ones water.  Look at the exchanger between the two green lines: the hot strong solution comes down through it and warms the weak solution on its way up.",
+      + "solution has just absorbed vapor; it leaves the absorber and is pumped up.\n\nThere are only two pressures, and water fixes both: its vapor pressure at 40 °C in the condenser, and at 5 °C in the evaporator.  Both are a small part of an atmosphere, so the whole machine is a vacuum vessel.\n\n"
+      + "The drawing grows in four steps, and each step adds what the one before lacked.  The numbers follow the solution first, from 1 to 6, and then the refrigerant, from 7 to 10.",
     note: "In the engine: the machine is one closed flowsheet of nine units (tutorials/steady/power/libr04_single_effect_chiller).  The exchanger is two units, a mixer at a declared temperature and a heater, joined by the heat that passes between them.",
   },
   {
@@ -106,7 +105,7 @@ export const CHILLER_STEPS: readonly LessonStep[] = [
     body: "The machine meets its surroundings through four heats.  Two go in: the heat of the hot water at the generator and the heat of the chilled stream at the evaporator.  Two come out, both into the cooling water: at the condenser and at the absorber.  The pump adds "
       + "so little work that it cannot be drawn on the same scale.\n\nThe {@heat-ratio|heat ratio} compares what is sold with what is paid.  In a single-effect machine it stays below one, for a simple reason.  One kilogram of vapor is made once in the generator and "
       + "used once in the evaporator.  Making it from the solution costs more than its evaporation gives back, because the salt must let go of the water and the solution must be heated as well.\n\nThe second law sets a higher limit.  A reversible machine between the same three "
-      + "temperatures would give more than one unit of cold per unit of heat.  Example 4 puts the two side by side.  The figure shows the balance: the two bars have the same length, and the cooling water receives more than twice the cold.",
+      + "temperatures would give more than one unit of cold per unit of heat.  Example 4 puts the two side by side and adds up the four heats: the cooling water receives more than twice the cold.",
     formula: String.raw`\zeta = \frac{\dot Q_\mathrm{e}}{\dot Q_\mathrm{g}} \;\le\; \left(1 - \frac{T_0}{T_\mathrm{g}}\right)\frac{T_\mathrm{e}}{T_0 - T_\mathrm{e}}`,
     where: [
       { sym: "\\zeta", means: "Heat ratio of the machine.", unit: "-" },
@@ -179,7 +178,7 @@ export const CHILLER_STEPS: readonly LessonStep[] = [
     n: 8,
     title: "What to choose",
     body: "Back to the hot water at 95 °C.  The generator has to stay a few kelvin below it, or no heat would pass.  That alone keeps the machine away from the hot wall.\n\nWithin the room that is left, the cold grows almost along a straight line with the generator temperature, while the heat ratio soon levels off.  "
-      + "If the heat is free, the machine is bought for its cold, so the generator should run as hot as the water allows.  The heat ratio still matters, because all the heat that enters goes on to the cooling tower.\n\nThe exchanger follows from the surface.  From 0.6 to 0.7 the heat ratio gains at "
+      + "If the heat is free, the machine is bought for its cold, so the generator should run as hot as the water allows.  This holds while hot water is plentiful; the last problem takes a small stream.  The heat ratio still matters, because all the heat that enters goes on to the cooling tower.\n\nThe exchanger follows from the surface.  From 0.6 to 0.7 the heat ratio gains at "
       + "a moderate price.  From 0.7 to 0.8 the surface doubles for a similar gain.  A generator at 90 °C with an exchanger between 0.6 and 0.7 is a sound answer, some ten kelvin away from the first wall and well clear of the crystals.\n\nA real machine adds what the balances leave out.  The surfaces of the absorber "
       + "need their own temperature differences, so the cooling water must be colder than 40 °C.  Air that leaks into the vacuum has to be pumped away.  And when the machine stops everything cools to room temperature.  The strong solution would crystallize in its pipes, so the pump first runs on without heat until the solution has taken back enough water.",
   },
