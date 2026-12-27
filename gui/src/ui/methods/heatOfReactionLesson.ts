@@ -84,7 +84,7 @@ export const HEAT_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "\\Delta H", means: "Heat of reaction at 298.15 K, per mole of reaction.", unit: "J/mol" },
       { sym: "|\\nu_i|", means: "Moles of the substance i in the reaction as it is written." },
-      { sym: "h_{\\mathrm{f},i}", means: "Enthalpy of formation of the substance i, in the phase in which it takes part.", unit: "J/mol" },
+      { sym: "h_{\\mathrm{f},i}", means: "Molar enthalpy of formation of the substance i, in the phase in which it takes part.", unit: "J/mol" },
       { sym: "i", means: "Index over the substances: the first sum runs over the products, the second over the reactants." },
     ],
     leadsTo: { tool: "standard-state", toolLabel: "Enthalpy, standard state and equilibrium", stepTitle: "Zero of enthalpy",

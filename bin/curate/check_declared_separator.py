@@ -25,6 +25,8 @@ two-phase inlet, a recycle through the unit.
 """
 import json, os, re, shutil, subprocess, sys, tempfile
 
+import case_records   # noqa: E402 -- the script's own folder is on the path
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 NAME = "check_declared_separator"
 CASE = "tutorials/steady/separation/declaredSep01_used_water"
@@ -42,7 +44,8 @@ def sub1(path, pat, new):
 def run(tmp, name, edits=(), organics=False):
     d = os.path.join(tmp, name)
     shutil.copytree(os.path.join(ROOT, CASE), d,
-                    ignore=shutil.ignore_patterns("converged", "reports", "expected", "*.csv", "propertyManifest"))
+                    ignore=shutil.ignore_patterns("converged", "reports", "expected", "*.csv"))
+    case_records.unpin(d)
     for pat, new in edits:
         sub1(d + "/system/flowsheetDict", pat, new)
     if any(new == "( treated )" for _, new in edits):

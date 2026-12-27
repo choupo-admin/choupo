@@ -25,6 +25,8 @@ refuses in its own words), a recycle seeded at zero flow.
 """
 import os, re, shutil, subprocess, sys, tempfile
 
+import case_records   # noqa: E402 -- the script's own folder is on the path
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 NAME = "check_empty_merge"
 CASE = "tutorials/steady/optimisation/optim18_pooling_two_optima"
@@ -51,6 +53,7 @@ def run(tmp, name, split, feeds=(), outer=None):
     d = os.path.join(tmp, name)
     shutil.copytree(os.path.join(ROOT, CASE), d,
                     ignore=shutil.ignore_patterns("converged", "reports", "expected", "*.csv", "KX", "KY", "outerDict"))
+    case_records.unpin(d)
     sub1(d + "/system/flowsheetDict",
          [(r" KX \)", " )"), (r" KY \)", " )")]
          + [(r"(?m)^(\s+%s\s+)[\d.]+;" % k, r"\g<1>%g;" % v)
