@@ -18,27 +18,30 @@
       "type": "string",
       "description": "Record type word (`binaryInteractionParameters`). Tells tools which kind of file this is; the record reader does not ask for it.",
       "x-whenMissing": "ignore",
-      "x-status": "unread"
+      "x-status": "metadata",
+      "x-readBy": "bin/curate/check_regressed_pairs.py"
     },
     "schemaVersion": {
       "type": "number",
       "description": "Record format version (1). Not read by the record reader.",
       "x-whenMissing": "ignore",
-      "x-status": "unread"
+      "x-status": "metadata",
+      "x-readBy": "people and tools: the record format version (no gate asks for it)"
     },
     "pair": {
       "type": "object",
       "description": "Pair identity `{ i; j; }`; not read.",
       "x-whenMissing": "ignore",
-      "x-status": "unread",
+      "x-status": "metadata",
       "x-duplicateOf": "parameters.i",
-      "x-open": true
+      "x-open": true,
+      "x-readBy": "bin/curate/check_regressed_pairs.py (a promoted pair must carry `pair {}`); the engine reads parameters.i/j"
     },
     "components": {
       "type": "array",
       "description": "The two components as a list; not read.",
       "x-whenMissing": "ignore",
-      "x-status": "unread",
+      "x-status": "dead",
       "x-duplicateOf": "parameters.i"
     },
     "model": {
@@ -127,15 +130,17 @@
       "type": "object",
       "description": "Fit statistics and acceptance of the regression; not read.",
       "x-whenMissing": "ignore",
-      "x-status": "unread",
-      "x-open": true
+      "x-status": "metadata",
+      "x-open": true,
+      "x-readBy": "bin/curate/check_regressed_pairs.py"
     },
     "validation": {
       "type": "object",
       "description": "Held-out verdict of the regression. Not read for activity pairs (a `validation` block is read for cubic kij pairs, ThermoPackageBuilder.cpp:3906).",
       "x-whenMissing": "ignore",
-      "x-status": "unread",
-      "x-open": true
+      "x-status": "metadata",
+      "x-open": true,
+      "x-readBy": "bin/curate/check_regressed_pairs.py"
     },
     "overlayOf": {
       "type": "string",

@@ -277,8 +277,9 @@
           "type": "object",
           "description": "Citation of the class; not read.",
           "x-whenMissing": "ignore",
-          "x-status": "unread",
-          "x-open": true
+          "x-status": "metadata",
+          "x-open": true,
+          "x-readBy": "people (a citation or note read by the curator)"
         }
       },
       "additionalProperties": false
@@ -470,19 +471,22 @@
                     "type": "string",
                     "description": "Unit as written; not read.",
                     "x-whenMissing": "ignore",
-                    "x-status": "unread"
+                    "x-status": "guard",
+                    "x-guardValue": "J/mol"
                   },
                   "basis": {
                     "type": "string",
                     "description": "The reaction written out; not read.",
                     "x-whenMissing": "ignore",
-                    "x-status": "unread"
+                    "x-status": "metadata",
+                    "x-readBy": "people (a citation or note read by the curator)"
                   },
                   "origin": {
                     "type": "string",
                     "description": "Where the number came from; not read.",
                     "x-whenMissing": "ignore",
-                    "x-status": "unread"
+                    "x-status": "metadata",
+                    "x-readBy": "bin/curate/check_origin_vocabulary.py"
                   }
                 },
                 "additionalProperties": false
@@ -491,8 +495,9 @@
                 "type": "object",
                 "description": "A solubility point (value, unit, T, source); no engine reader.",
                 "x-whenMissing": "ignore",
-                "x-status": "unread",
-                "x-open": true
+                "x-status": "dead",
+                "x-open": true,
+                "x-note": "No engine reader, gate or GUI view reads it."
               }
             },
             "additionalProperties": false
@@ -523,14 +528,16 @@
                 "type": "string",
                 "description": "Crystal habit word; not read.",
                 "x-whenMissing": "ignore",
-                "x-status": "unread"
+                "x-status": "dead",
+                "x-note": "No engine reader, gate or GUI view reads it."
               },
               "provenance": {
                 "type": "object",
                 "description": "Sources of rho_p and k_v.",
                 "x-whenMissing": "ignore",
-                "x-status": "unread",
-                "x-open": true
+                "x-status": "metadata",
+                "x-open": true,
+                "x-readBy": "people (a citation or note read by the curator)"
               }
             },
             "additionalProperties": false
@@ -554,7 +561,7 @@
             "type": "object",
             "description": "Formation data of this phase (Hf298, S298, Cp298, source). No reader of this record reads it.",
             "x-whenMissing": "ignore",
-            "x-status": "unread",
+            "x-status": "dead",
             "x-duplicateOf": "standardThermochemistry",
             "x-open": true
           }
@@ -591,14 +598,14 @@
       "description": "Solid density at the top level. Not read: the engine reads solid.rho_p or solidPhases.*.crystal.rho_p.",
       "unit": "kg/m3",
       "x-whenMissing": "ignore",
-      "x-status": "unread",
+      "x-status": "dead",
       "x-duplicateOf": "solid.rho_p"
     },
     "k_v": {
       "type": "number",
       "description": "Shape factor at the top level. Not read.",
       "x-whenMissing": "ignore",
-      "x-status": "unread",
+      "x-status": "dead",
       "x-duplicateOf": "solid.k_v"
     },
     "triplePoint": {
@@ -693,13 +700,15 @@
           "description": "Gibbs energy of formation: a check value, read by curation gates only.",
           "unit": "J/mol",
           "x-whenMissing": "ignore",
-          "x-status": "unread"
+          "x-status": "metadata",
+          "x-readBy": "bin/curate/check_record_primitives.py (a check value: dHf - T dSf)"
         },
         "source": {
           "type": "string",
           "description": "Citation.",
           "x-whenMissing": "ignore",
-          "x-status": "unread"
+          "x-status": "metadata",
+          "x-readBy": "people (a citation or note read by the curator)"
         }
       },
       "additionalProperties": {
@@ -716,7 +725,7 @@
       "description": "Formation enthalpy at the top level; not read.",
       "unit": "J/mol",
       "x-whenMissing": "ignore",
-      "x-status": "unread",
+      "x-status": "dead",
       "x-duplicateOf": "standardThermochemistry.dHf_298"
     },
     "S_298": {
@@ -724,7 +733,7 @@
       "description": "Entropy at the top level; not read.",
       "unit": "J/mol/K",
       "x-whenMissing": "ignore",
-      "x-status": "unread",
+      "x-status": "dead",
       "x-duplicateOf": "standardThermochemistry.s_298"
     },
     "elementalComposition": {
@@ -822,27 +831,31 @@
       "type": "object",
       "description": "Import metadata of the record (authors, database, licence, review, sourceFile, ...). No engine reader.",
       "x-whenMissing": "ignore",
-      "x-status": "unread",
-      "x-open": true
+      "x-status": "metadata",
+      "x-open": true,
+      "x-readBy": "bin/curate/check_provenance_home.py"
     },
     "polymer": {
       "type": "object",
       "description": "Polymer properties (Tg, Tm, Cp_solid, ...). The component reader does not read it; an estimate operation reads its own `polymer` block.",
       "x-whenMissing": "ignore",
-      "x-status": "unread",
-      "x-open": true
+      "x-status": "dead",
+      "x-open": true,
+      "x-note": "No engine reader, gate or GUI view reads it."
     },
     "InChIKey": {
       "type": "string",
       "description": "InChIKey identifier.",
       "x-whenMissing": "ignore",
-      "x-status": "unread"
+      "x-status": "metadata",
+      "x-readBy": "gui/src/case/componentRecord.ts; bin/curate/check_thermoml_index.py"
     },
     "tags": {
       "type": "array",
       "description": "Free tags.",
       "x-whenMissing": "ignore",
-      "x-status": "unread"
+      "x-status": "dead",
+      "x-note": "No engine reader, gate or GUI view reads it."
     },
     "overlayOf": {
       "type": "string",

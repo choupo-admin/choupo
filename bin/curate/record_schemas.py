@@ -28,7 +28,17 @@ Schema extensions (beside the JSON-Schema words):
   x-whenMissing   "refuse" | "default" | "ignore" | "announce" | "derived"
                   | "skip" (the whole file is passed over without a message)
   x-default       the value assumed when x-whenMissing is "default"
-  x-status        "read" (absent = read) | "unread"
+  x-status        "read" (absent = read) | "metadata" | "guard" | "dead":
+                    metadata  the engine does not read it BY DESIGN (source,
+                              curation, review, validation, recordType,
+                              schemaVersion); x-readBy names the gate, the GUI
+                              file, or "people" that read it
+                    guard     declares a convention or a unit the engine
+                              ASSUMES without checking; x-guardValue is the one
+                              value the engine implements (a list: the values
+                              allowed), x-guardNote when it is not one word
+                    dead      no reader, gate or GUI view reads it, or it
+                              repeats a quantity that has another home
   x-duplicateOf   "<path>": the same quantity has another spelling or home
                   there (the key is kept in the records; it is only marked)
   x-open          true: a block whose inner keys are not listed (laws,
@@ -254,11 +264,16 @@ def _sub_schema(node, key):
     return None, False
 
 
+CLASSES = ("metadata", "guard", "dead")
+LISTS = ("unknown", "missing") + CLASSES + ("duplicate",)
+
+
 def compare(rec, schema):
     """Findings for one parsed record: dict of lists of key paths:
-    unknown, missing, unread, duplicate ("path -> canonical").  A block
-    named by the author (a solid phase, a provenance entry) shows as `*`."""
-    out = {"unknown": [], "missing": [], "unread": [], "duplicate": []}
+    unknown, missing, metadata, guard, dead (the three classes of a key the
+    engine does not read), duplicate ("path -> canonical").  A block named by
+    the author (a solid phase, a provenance entry) shows as `*`."""
+    out = {l: [] for l in LISTS}
     present = set()
     #  A case-local overlay is a delta over the catalogue record: it carries
     #  only the keys it changes, so nothing is "missing" from it.
@@ -280,8 +295,11 @@ def compare(rec, schema):
                 if k not in node.get("properties", {}):
                     p = f"{path}*"         # a block named by the author
                 present.add(p)
-                if sub.get("x-status", "read") == "unread":
-                    out["unread"].append(p)
+                status = sub.get("x-status", "read")
+                if status in CLASSES:
+                    out[status].append(p)
+                elif status != "read":
+                    raise ValueError(f"x-status {status!r} at {p}: not a class")
                 if sub.get("x-duplicateOf"):
                     out["duplicate"].append(f"{p} -> {sub['x-duplicateOf']}")
                 walk(v, sub, p + ".")
@@ -290,8 +308,4 @@ def compare(rec, schema):
                 walk(item, node["items"], f"{path[:-1]}[].")
 
     walk(rec, schema, "")
-    out["unknown"] = sorted(set(out["unknown"]))
-    out["unread"] = sorted(set(out["unread"]))
-    out["duplicate"] = sorted(set(out["duplicate"]))
-    out["missing"] = sorted(set(out["missing"]))
-    return out
+    return {l: sorted(set(v)) for l, v in out.items()}

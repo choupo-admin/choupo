@@ -88,39 +88,45 @@
       "type": "string",
       "description": "Gas-phase species name; not read.",
       "x-whenMissing": "ignore",
-      "x-status": "unread"
+      "x-status": "metadata",
+      "x-readBy": "bin/curate/check_henry_records.py (must equal the file's gas)"
     },
     "dissolvedSpecies": {
       "type": "string",
       "description": "Dissolved species name; not read.",
       "x-whenMissing": "ignore",
-      "x-status": "unread"
+      "x-status": "metadata",
+      "x-readBy": "bin/curate/check_henry_records.py (must equal the file's gas)"
     },
     "convention": {
       "type": "string",
       "description": "Form of the constant (e.g. Sander-Hxp-v1); not read: the engine assumes H = p/x.",
       "x-whenMissing": "ignore",
-      "x-status": "unread"
+      "x-status": "guard",
+      "x-guardValue": "Sander-Hxp-v1"
     },
     "provenance": {
       "type": "object",
       "description": "Source and fit record; not read.",
       "x-whenMissing": "ignore",
-      "x-status": "unread",
-      "x-open": true
+      "x-status": "metadata",
+      "x-open": true,
+      "x-readBy": "bin/curate/check_henry_records.py"
     },
     "review": {
       "type": "object",
       "description": "Review block; not read for Henry pairs.",
       "x-whenMissing": "ignore",
-      "x-status": "unread",
-      "x-open": true
+      "x-status": "metadata",
+      "x-open": true,
+      "x-readBy": "bin/curate/check_henry_records.py"
     },
     "reviewStatus": {
       "type": "string",
       "description": "Review state; not read for Henry pairs.",
       "x-whenMissing": "ignore",
-      "x-status": "unread"
+      "x-status": "metadata",
+      "x-readBy": "bin/curate/check_henry_records.py"
     },
     "overlayOf": {
       "type": "string",

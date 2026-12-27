@@ -20,13 +20,15 @@
       "type": "string",
       "description": "Record type word (`electrolytePairParameters`). Tells tools which kind of file this is; the record reader does not ask for it.",
       "x-whenMissing": "ignore",
-      "x-status": "unread"
+      "x-status": "metadata",
+      "x-readBy": "bin/curate/check_electrolyte_records.py"
     },
     "schemaVersion": {
       "type": "number",
       "description": "Record format version (1). Not read by the record reader.",
       "x-whenMissing": "ignore",
-      "x-status": "unread"
+      "x-status": "metadata",
+      "x-readBy": "bin/curate/check_electrolyte_records.py (`schemaVersion 1`)"
     },
     "model": {
       "type": "string",
@@ -455,14 +457,16 @@
               "type": "object",
               "description": "Molality span; not read (the engine has no molality limit for pairs).",
               "x-whenMissing": "ignore",
-              "x-status": "unread",
-              "x-open": true
+              "x-status": "metadata",
+              "x-open": true,
+              "x-readBy": "people (a citation or note read by the curator)"
             },
             "note": {
               "type": "string",
               "description": "Free note; not read.",
               "x-whenMissing": "ignore",
-              "x-status": "unread"
+              "x-status": "metadata",
+              "x-readBy": "people (a citation or note read by the curator)"
             }
           },
           "additionalProperties": false
@@ -483,27 +487,31 @@
           "type": "object",
           "description": "The source's printed form and coefficients; read by the curation gate only.",
           "x-whenMissing": "ignore",
-          "x-status": "unread",
-          "x-open": true
+          "x-status": "metadata",
+          "x-open": true,
+          "x-readBy": "bin/curate/check_electrolyte_records.py"
         }
       },
       "additionalProperties": {
         "x-open": true,
-        "x-status": "unread",
-        "description": "other provenance keys (origin, method, source, evidence, fit statistics); not read"
+        "x-status": "metadata",
+        "description": "other provenance keys (origin, method, source, evidence, fit statistics); not read",
+        "x-readBy": "bin/curate/check_electrolyte_records.py"
       }
     },
     "source": {
       "type": "string",
       "description": "Citation of the pair; not read.",
       "x-whenMissing": "ignore",
-      "x-status": "unread"
+      "x-status": "metadata",
+      "x-readBy": "bin/curate/check_electrolyte_records.py"
     },
     "convention": {
       "type": "string",
       "description": "Parameter set convention (e.g. toner2017); not read from the pair: the set reads its own (PitzerSet.cpp:141).",
       "x-whenMissing": "ignore",
-      "x-status": "unread"
+      "x-status": "guard",
+      "x-guardNote": "must equal the convention of the set that lists the pair; the engine reads the set's (PitzerSet.cpp:141), never the pair's"
     },
     "overlayOf": {
       "type": "string",

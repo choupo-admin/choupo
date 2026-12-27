@@ -29,7 +29,8 @@
       "type": "number",
       "description": "Record format version (1). Not read by the record reader.",
       "x-whenMissing": "ignore",
-      "x-status": "unread"
+      "x-status": "metadata",
+      "x-readBy": "people and tools: the record format version (no gate asks for it)"
     },
     "species": {
       "type": "string",
@@ -74,9 +75,10 @@
           },
           "site": {
             "type": "string",
-            "description": "Exchange-site label (ion exchange); not read by this reader.",
+            "description": "Exchange-site leg (ion exchange): its `nu` is read by the exchange reader.",
             "x-whenMissing": "ignore",
-            "x-status": "unread"
+            "x-status": "read",
+            "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:1556"
           }
         },
         "additionalProperties": false,
@@ -161,8 +163,9 @@
           "type": "object",
           "description": "Provenance of logK25 (inputs, cross-check, review, uncertainty, validity); not read.",
           "x-whenMissing": "ignore",
-          "x-status": "unread",
-          "x-open": true
+          "x-status": "metadata",
+          "x-open": true,
+          "x-readBy": "bin/curate/check_logk_crosscheck.py"
         }
       },
       "additionalProperties": false
@@ -179,26 +182,29 @@
       "type": "string",
       "description": "Citation (second spelling).",
       "x-whenMissing": "ignore",
-      "x-status": "unread",
+      "x-status": "dead",
       "x-duplicateOf": "source"
     },
     "reviewOwner": {
       "type": "string",
       "description": "Reviewer; not read.",
       "x-whenMissing": "ignore",
-      "x-status": "unread"
+      "x-status": "metadata",
+      "x-readBy": "bin/curate/check_provenance_home.py"
     },
     "reviewStatus": {
       "type": "string",
       "description": "Review state; not read.",
       "x-whenMissing": "ignore",
-      "x-status": "unread"
+      "x-status": "metadata",
+      "x-readBy": "bin/curate/check_origin_vocabulary.py"
     },
     "reviewReason": {
       "type": "string",
       "description": "Review reason; not read.",
       "x-whenMissing": "ignore",
-      "x-status": "unread"
+      "x-status": "metadata",
+      "x-readBy": "bin/curate/check_provenance_home.py"
     },
     "overlayOf": {
       "type": "string",

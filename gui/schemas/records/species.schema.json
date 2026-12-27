@@ -19,19 +19,22 @@
       "type": "string",
       "description": "Record type word (`modelSpecies`). Tells tools which kind of file this is; the record reader does not ask for it.",
       "x-whenMissing": "ignore",
-      "x-status": "unread"
+      "x-status": "metadata",
+      "x-readBy": "bin/curate/check_chemistry_graph.py"
     },
     "schemaVersion": {
       "type": "number",
       "description": "Record format version (1). Not read by the record reader.",
       "x-whenMissing": "ignore",
-      "x-status": "unread"
+      "x-status": "metadata",
+      "x-readBy": "people and tools: the record format version (no gate asks for it)"
     },
     "name": {
       "type": "string",
       "description": "Species name; the file name is what the engine uses.",
       "x-whenMissing": "ignore",
-      "x-status": "unread"
+      "x-status": "dead",
+      "x-note": "No engine reader, gate or GUI view reads it."
     },
     "formula": {
       "type": "string",
@@ -63,7 +66,8 @@
           "type": "string",
           "description": "The unit as written. Not read: the engine assumes g/mol; another unit here is taken as g/mol.",
           "x-whenMissing": "ignore",
-          "x-status": "unread"
+          "x-status": "guard",
+          "x-guardValue": "g/mol"
         }
       },
       "additionalProperties": false,
@@ -96,7 +100,8 @@
               "type": "string",
               "description": "The unit as written. Not read: the engine assumes J/mol; another unit here is taken as J/mol.",
               "x-whenMissing": "ignore",
-              "x-status": "unread"
+              "x-status": "guard",
+              "x-guardValue": "J/mol"
             }
           },
           "additionalProperties": false,
@@ -123,7 +128,8 @@
               "type": "string",
               "description": "The unit as written. Not read: the engine assumes J/mol/K; another unit here is taken as J/mol/K.",
               "x-whenMissing": "ignore",
-              "x-status": "unread"
+              "x-status": "guard",
+              "x-guardValue": "J/mol/K"
             }
           },
           "additionalProperties": false,
@@ -150,7 +156,8 @@
               "type": "string",
               "description": "The unit as written. Not read: the engine assumes J/mol/K; another unit here is taken as J/mol/K.",
               "x-whenMissing": "ignore",
-              "x-status": "unread"
+              "x-status": "guard",
+              "x-guardValue": "J/mol/K"
             }
           },
           "additionalProperties": false,
@@ -181,7 +188,14 @@
                     "description": "Upper temperature of the mean. Not read: the published grid 333.15, 373.15, 423.15, 473.15 K is assumed.",
                     "unit": "K",
                     "x-whenMissing": "ignore",
-                    "x-status": "unread"
+                    "x-status": "guard",
+                    "x-guardValue": [
+                      "298.15",
+                      "333.15",
+                      "373.15",
+                      "423.15",
+                      "473.15"
+                    ]
                   },
                   "value": {
                     "type": "number",
@@ -198,31 +212,36 @@
               "type": "string",
               "description": "Unit as written; not read (4.184 J/cal applied in code).",
               "x-whenMissing": "ignore",
-              "x-status": "unread"
+              "x-status": "guard",
+              "x-guardValue": "cal/mol/K"
             },
             "model": {
               "type": "string",
               "description": "Correlation name; not read.",
               "x-whenMissing": "ignore",
-              "x-status": "unread"
+              "x-status": "guard",
+              "x-guardValue": "crissCobble1964"
             },
             "scale": {
               "type": "string",
               "description": "Entropy scale word; not read.",
               "x-whenMissing": "ignore",
-              "x-status": "unread"
+              "x-status": "guard",
+              "x-guardValue": "crissCobbleAbsolute"
             },
             "potentiometric": {
               "type": "boolean",
               "description": "Data class flag; not read.",
               "x-whenMissing": "ignore",
-              "x-status": "unread"
+              "x-status": "metadata",
+              "x-readBy": "people (a citation or note read by the curator)"
             },
             "source": {
               "type": "string",
               "description": "Citation; not read.",
               "x-whenMissing": "ignore",
-              "x-status": "unread"
+              "x-status": "metadata",
+              "x-readBy": "bin/curate/check_estimated_species_announced.py"
             }
           },
           "additionalProperties": false
@@ -231,7 +250,8 @@
           "type": "string",
           "description": "Citation of hfAq/sAq; not read.",
           "x-whenMissing": "ignore",
-          "x-status": "unread"
+          "x-status": "metadata",
+          "x-readBy": "people (a citation or note read by the curator)"
         },
         "provenance": {
           "type": "object",
@@ -338,7 +358,8 @@
               "type": "string",
               "description": "The unit as written. Not read: the engine assumes m2/s; another unit here is taken as m2/s.",
               "x-whenMissing": "ignore",
-              "x-status": "unread"
+              "x-status": "guard",
+              "x-guardValue": "m2/s"
             }
           },
           "additionalProperties": false,
@@ -365,7 +386,8 @@
               "type": "string",
               "description": "The unit as written. Not read: the engine assumes m; another unit here is taken as m.",
               "x-whenMissing": "ignore",
-              "x-status": "unread"
+              "x-status": "guard",
+              "x-guardValue": "m"
             }
           },
           "additionalProperties": false,
@@ -378,8 +400,9 @@
           "type": "object",
           "description": "Sources of D0 and radius.",
           "x-whenMissing": "ignore",
-          "x-status": "unread",
-          "x-open": true
+          "x-status": "metadata",
+          "x-open": true,
+          "x-readBy": "people (a citation or note read by the curator)"
         }
       },
       "additionalProperties": false
@@ -408,7 +431,8 @@
               "type": "string",
               "description": "The unit as written. Not read: the engine assumes cm3/mol; another unit here is taken as cm3/mol.",
               "x-whenMissing": "ignore",
-              "x-status": "unread"
+              "x-status": "guard",
+              "x-guardValue": "cm3/mol"
             }
           },
           "additionalProperties": false,
@@ -427,13 +451,15 @@
           "description": "Temperature span; not read.",
           "unit": "K",
           "x-whenMissing": "ignore",
-          "x-status": "unread"
+          "x-status": "metadata",
+          "x-readBy": "people (a citation or note read by the curator)"
         },
         "source": {
           "type": "string",
           "description": "Citation; not read.",
           "x-whenMissing": "ignore",
-          "x-status": "unread"
+          "x-status": "metadata",
+          "x-readBy": "people (a citation or note read by the curator)"
         }
       },
       "additionalProperties": false

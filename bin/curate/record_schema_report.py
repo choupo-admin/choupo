@@ -23,10 +23,14 @@ and LIST what differs.  A report, not a gate: it always exits 0.
   options: --kind K (only one kind), --files (name the files per finding),
            --top N (findings shown per list, default 15)
 
-For each kind: records read, then four lists with counts --
+For each kind: records read, then six lists with counts --
   unknown    keys the schema does not have (the engine ignores them silently)
   missing    keys the schema marks required and the record lacks
-  unread     keys present that no engine reader reads
+  metadata   keys the engine does not read by design; a gate, the GUI or
+             people do (source, curation, review, recordType, ...)
+  guard      keys that declare a unit or convention the engine assumes
+             without checking (the schema holds the one value it implements)
+  dead       keys nobody reads, or a second home of a quantity
   duplicate  keys present that are a second spelling or home of a quantity
 """
 import argparse
@@ -37,7 +41,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import record_schemas as R  # noqa: E402
 
-LISTS = ("unknown", "missing", "unread", "duplicate")
+LISTS = R.LISTS
 
 
 def collect(items, only=None):
