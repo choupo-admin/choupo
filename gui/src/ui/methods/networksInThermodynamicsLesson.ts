@@ -43,7 +43,7 @@ License
 
 import {
   BUTANOL, CURVE, DORTMUND_ROWS, ESTER, GRAPH_ONE, GRAPH_START, HINGE_COUNTS, PAIR_ROWS, PAPERS, PREDICTED, PREDICTED_ROWS, RULER, RULER_AS, TIE_298, TIE_LINES, TRAIN_PATH, TRAIN_SLOPE,
-  TWO_HINGES, UNIFAC_ROWS, X_MEASURED_298, X_RUN_298, area, at298, boilErrors, butanolPair, f, g, hingeFit, layersAt, pairLayers, pairScore, score, sg, sliderModels,
+  LN_ERROR_298, TWO_HINGES, UNIFAC_ROWS, X_MEASURED_298, X_RUN_298, area, at298, boilErrors, butanolPair, f, g, hingeFit, layersAt, pairLayers, pairScore, score, sg, sliderModels,
 } from "./networksInThermodynamicsFacts.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 import type { LessonLimit, LessonStep } from "./lessonStep.js";
@@ -58,8 +58,8 @@ const fall = (rows: readonly { T: number; run: number; measured: number }[], key
 const GAPS = HINGE_COUNTS.map((n) => hingeFit(CURVE, n).gap);
 const [T0, T1] = TRAIN_PATH;
 
-export const NETWORKS_OPENING = "A decanter must separate ethyl acetate from water at 25 °C, and the still above it boils the two layers at one atmosphere.  The engine holds no measured pair for these two liquids.  By default it runs on a predicted pair from a table of its own, and says so; a case that forbids predictions, and offers nothing else, stops.  "
-  + "A second prediction, made by a neural network, is offered in place of a measurement.  How wrong is it, counted in what the design needs: the boiling temperature and the mass per cent of each layer?  "
+export const NETWORKS_OPENING = "A decanter must separate ethyl acetate from water at 25 °C, and the still above it boils the two layers at one atmosphere.  The equation that gives the layers needs a pair: two or more numbers that belong to these two liquids together, normally fitted to measurements on them.  The engine holds no fitted pair for ethyl acetate and water.  By default it runs on a predicted pair from a table of its own, and says so; a case that forbids predictions, and offers nothing else, stops.  "
+  + "A second prediction, made by a neural network, is offered in its place.  How wrong is it, counted in what the design needs: the boiling temperature and the mass per cent of each layer?  "
   + "And what is a neural network, for a reader who knows activity coefficients well and has never seen one?";
 
 export const NETWORKS_STEPS: readonly LessonStep[] = [
@@ -67,9 +67,12 @@ export const NETWORKS_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "A decanter without a pair",
     body: "Ethyl acetate and water do not mix fully.  Shaken together and left alone, they settle into two layers: a water layer with a little ester, and an ester layer with a little water.  A decanter needs the composition of each layer.  The still above it needs the temperature at which the two layers boil.\n\n"
-      + "Both follow from the {@activity-coefficient|activity coefficients} of the two liquids, and those follow from the {@pair-parameter|pair parameters} of a model.  For this mixture the catalogue of the engine holds no pair fitted to measurements.  It holds a predicted one, made by a group-contribution method, and a run that uses it says so.  Section 9 puts that run beside the others.  For the designer there are three ways out.\n\n"
+      + "Both follow from the {@activity-coefficient|activity coefficients} of the two liquids.  An activity coefficient equation is a formula for the excess {@gibbs-energy|Gibbs energy} of the mixture, and its slopes with composition are the activity coefficients.  "
+      + "{@uniquac|UNIQUAC} is such an equation: it takes the size and the surface of each molecule, and an energy for each kind of neighbor.  Those energies are the {@pair-parameter|pair parameters}, also called interaction parameters.  They say how much a molecule prefers its own kind to the other as a neighbor.  "
+      + "No instrument reads them.  They are fitted to measurements, or predicted.  The numbers for one couple of liquids are what this chapter calls a pair.\n\n"
+      + "For this mixture the catalogue of the engine holds no fitted pair.  It holds a predicted one, made by a group-contribution method, and a run that uses it says so.  Section 9 puts that run beside the others.  For the designer there are three ways out.\n\n"
       + "The first is to pretend that the liquids are ideal.  Then there is one liquid and no decanter at all.  The second is to go to the laboratory or to the library.  For this mixture the measurements exist, and a critical evaluation has sorted them.  "
-      + "The third is a prediction.  The one tested here was made by a published {@neural-network|neural network}.  Its answer for this mixture was rewritten as six numbers of the {@uniquac|UNIQUAC} equation, a form that the engine has, and those six numbers are typed in the case.\n\n"
+      + "The third is a prediction.  The one tested here was made by a published {@neural-network|neural network}.  That network answers with the excess Gibbs energy itself, which is route B of the map.  Its answer for this mixture was then rewritten as six numbers of UNIQUAC, a form that the engine has, and those six numbers are typed in the case.\n\n"
       + "The figure puts that prediction beside the measurements.  Each panel is one layer.  The points are the evaluated measurements, each with its own uncertainty as a bar.  The dark band is 15 % on either side of the points and the light band is 30 %.  Section 2 says where these two widths come from.  The red line is the run.\n\n"
       + `In the panel of the ester layer the line stays inside the light band at every temperature, and inside the dark band up to 323 K.  In the panel of the water layer the line is never inside the dark band.  It touches the light band only at the cold end and then leaves it.  `
       + `The measured solubility loses ${f(fall(PAIR_ROWS.water, "measured"), 0)} % of its value between 273 and 333 K.  The predicted one loses ${f(fall(PAIR_ROWS.water, "run"), 0)} %.\n\n`
@@ -87,6 +90,7 @@ export const NETWORKS_STEPS: readonly LessonStep[] = [
       + `No single point may be off by more than twice that: ${RULER.factor * RULER.kelvin} K, or ${RULER.factor * RULER.percent} %.\n\n`
       + "These numbers are a choice of this project.  They are written down so that they can be argued with.  They are no standard of the literature, and the papers of section 8 measure their errors in other units.\n\n"
       + "A tolerance is a price.  Example 2 shows what 2 K cost in a reboiler.  Example 3 shows what 15 % cost in a decanter.\n\n"
+      + `The papers of section 8 count in logarithms, and a design counts in per cent.  An error of e in \\(\\ln\\gamma\\) multiplies \\(\\gamma\\) by exp(e).  A small one reads the same in both: ${f(RULER_AS.lnGammaFromKelvin, 2)} is ${f(100 * (Math.exp(RULER_AS.lnGammaFromKelvin) - 1), 0)} %.  A large one does not: the water layer of section 1 is off by ${f(LN_ERROR_298, 2)} in the logarithm, and that is ${sg(W298.error)} %.\n\n`
       + "Why each mass fraction, and why relative?  In a layer the small number is the one that matters.  It is the product lost with the water, or the water that the next column must remove.  One mass per cent is nothing in 97 and a great deal in 3.\n\n"
       + "Why a largest error beside the mean?  A plant runs at one temperature.  A mean over nine temperatures can hide the one that was needed.\n\n"
       + "Water and steam, ammonia with water, lithium bromide with water are bought by the ton and metered closely.  Each deserves an equation of its own, with dozens of fitted numbers, and a much tighter tolerance.  The tolerance of this section is for all the other mixtures.",
@@ -103,7 +107,7 @@ export const NETWORKS_STEPS: readonly LessonStep[] = [
     title: "What two fitted numbers can hold",
     body: "Before any network, a simpler question.  When a pair is fitted to measurements, how much can it hold?  The answer sets the level against which a prediction is compared.\n\n"
       + `1-Butanol and water also form two layers, and for this mixture the measurements are in the engine's own files: a series of ${BUTANOL.series.length} boiling points at one atmosphere, the temperature at which the two layers boil together, and ${TIE_LINES.length} {@tie-line|tie lines} from ${BUTANOL.files} sources between 288 and 366 K.  `
-      + "A tie line is one measurement of the two layers at one temperature.  The {@nrtl|NRTL} equation is fitted to these data four times.\n\n"
+      + "A tie line is one measurement of the two layers at one temperature.  The {@nrtl|NRTL} equation is a second activity coefficient equation.  It holds that a molecule gathers more of the neighbors it prefers than the average composition has, and its pair is one energy for each of the two directions.  Here it is fitted to these data four times.\n\n"
       + "Pair A has two adjustable numbers and sees only the boiling series.  Pair B has two numbers and sees 14 of the tie lines, with the boiling temperature of the two layers.  Pair C has two numbers and sees everything that A and B saw.  The fourth is the record of the engine's catalogue.  It has five numbers and saw what B saw.\n\n"
       + `The control chooses the pair.  Start with pair A.  In the left panel its line passes through the boiling points: the mean distance is ${f(SA.seriesMean, 2)} K.  In the right panel the same pair lies far below the points.  `
       + `It puts ${f(layersAt(A, 298.15).aq, 1)} mass % of butanol in the water layer at 298 K, where ${TIE_298.length} measurements put ${f(Math.min(...TIE_298.map((m) => m.aq)), 1)} to ${f(Math.max(...TIE_298.map((m) => m.aq)), 1)}.\n\n`
@@ -120,8 +124,9 @@ export const NETWORKS_STEPS: readonly LessonStep[] = [
     n: 4,
     title: "From a straight line to a bent line",
     defines: [{ id: "neural-network", name: "Neural network", terms: ["neural network", "neural networks"] }],
-    body: "Every engineer has put a straight line through points.  The line has two adjustable numbers, an intercept and a slope.  Least squares chooses them so that the sum of the squared distances to the points is as small as it can be.\n\n"
-      + "A straight line cannot follow a curve.  The usual remedy is to choose a shape in advance: a parabola, an exponential, an equation for the excess {@gibbs-energy|Gibbs energy}.  That works when the right shape is known.\n\n"
+    body: "The six numbers of the decanter did not come from the network built in this section.  They came from a published network, trained on very many measurements.  The one built here has five numbers, chosen for the page, and has never heard of ethyl acetate.  It is here to show what is inside the box.\n\n"
+      + "Every engineer has put a straight line through points.  The line has two adjustable numbers, an intercept and a slope.  Least squares chooses them so that the sum of the squared distances to the points is as small as it can be.\n\n"
+      + "A straight line cannot follow a curve.  The usual remedy is to choose a shape in advance: a parabola, an exponential, an equation for the excess Gibbs energy.  That works when the right shape is known.\n\n"
       + "A neural network is a correlation with adjustable numbers whose shape is not chosen in advance.  It is built from many copies of one simple bent piece, and the fit decides where each piece bends and how strongly.\n\n"
       + `The simplest bent piece is a hinge.  A hinge is zero up to a chosen point and a straight ramp of slope one after it.  Example 5 adds two of them.  The first starts at ${TWO_HINGES.c[0]} and is multiplied by ${TWO_HINGES.w[0].toFixed(1)}: it lifts the line.  `
       + `The second starts at ${TWO_HINGES.c[1]} and is multiplied by ${f(TWO_HINGES.w[1], 1)}: it pulls the line down.  In the first figure the blue and the violet lines are the two hinges, and the black line is their sum with ${TWO_HINGES.bias} added.  It is a line with two bends.\n\n`
@@ -215,17 +220,14 @@ export const NETWORKS_STEPS: readonly LessonStep[] = [
   {
     n: 7,
     title: "A molecule as numbers",
-    body: "A function reads numbers.  A molecule is a drawing.  Before a network can say anything about ethyl acetate, the drawing has to become a list of numbers.  There are three ways, and the first is familiar.\n\n"
+    body: "A function reads numbers.  A molecule is a drawing.  Before a network can say anything about ethyl acetate, the drawing has to become a list of numbers.  Two ways are drawn here, and the first is familiar.\n\n"
       + "Groups.  {@unifac|UNIFAC} cuts the molecule into groups and counts them.  Ethyl acetate is one CH₃, one CH₂ and one CH₃COO.  The numbers are the counts.  The method then needs a table with one entry for each pair of groups.  Where an entry of the table is empty, the method gives nothing.\n\n"
       + "A graph.  The atoms are points and the bonds are lines between them.  Each atom starts with a short list of numbers about itself: which element it is, how many hydrogens it carries, whether it sits in a ring.  Then every atom looks at its neighbors and mixes their numbers into its own.  "
       + "After one round an atom knows what sits beside it.  After two rounds it knows what sits two bonds away.\n\n"
       + `Example 8 does one round by hand, with a single number per atom: its count of hydrogens.  Before the round the two CH₃ groups of ethyl acetate carry the same number, ${GRAPH_START[0]}.  After it they carry ${g(GRAPH_ONE[0]!)} and ${g(GRAPH_ONE[5]!)}.  `
       + "One sits beside a CH₂.  The other sits beside a carbon without hydrogen.  The round has told them apart, and nobody had to define a new group for it.\n\n"
-      + "In a published method the mixing has adjustable numbers of its own: how much of each neighbor is taken is fitted, like the weights of section 4.  At the end the numbers of all atoms are added up.  The sum is one list for the whole molecule, as long for a small molecule as for a large one, and a function like that of section 4 can read it.  "
-      + `One published method goes this way to predict the {@vapour-pressure|vapor pressure} of a pure liquid.  It starts with ${PAPERS.vapor.perAtom} numbers for each atom and ${PAPERS.vapor.perBond} for each bond (page ${PAPERS.vapor.pages.numbers} of its preprint), and its last step returns the three constants of the {@antoine-equation|Antoine equation}.\n\n`
-      + `A line of text.  Chemists can spell a structure as a string of characters.  Ethyl acetate is CCOC(C)=O.  A function that was trained beforehand on ${g(PAPERS.first.strings / 1e6, 2)} million such strings reads the string and returns ${PAPERS.first.inputNumbers} numbers (page ${PAPERS.first.pages.input} of the preprint).  `
-      + "A list of numbers that stands for a molecule is called an embedding.  The network for activity coefficients of section 8 enters this way.\n\n"
-      + "The first way fails when the table lacks a group.  The other two accept any structure.  They are only as good as the molecules they were trained on, and they do not say when a new molecule is unlike all of those.",
+      + "In a published method the mixing has adjustable numbers of its own: how much of each neighbor is taken is fitted, like the weights of section 4.  At the end the numbers of all atoms are added up.  The sum is one list for the whole molecule, as long for a small molecule as for a large one, and a function like that of section 4 can read it.\n\n"
+      + "The first way fails when the table lacks a group.  The second accepts any structure.  It is only as good as the molecules it was trained on, and it does not say when a new molecule is unlike all of those.  How two published methods write a molecule is under the example, as further reading.",
     formula: String.raw`h_i^\mathrm{new} = h_i + \frac{1}{n_i}\sum_{j} h_j`,
     where: [
       { sym: "h_i", means: "The number carried by atom i before the round; in Example 8, its count of hydrogens.", unit: "-" },
@@ -242,7 +244,7 @@ export const NETWORKS_STEPS: readonly LessonStep[] = [
     body: "Sections 4 to 7 hold the whole idea.  The published methods add size: many more bends, and very many measurements.\n\n"
       + `Three papers with authors in common describe the published methods.  The network behind the prediction of section 1 is that of the first two.  The first, of 2024, is a network for the activity coefficients of binary liquids.  It was trained on ${PAPERS.first.points.toLocaleString("en-US")} measured points for ${PAPERS.first.systems.toLocaleString("en-US")} pairs of liquids (page ${PAPERS.first.pages.data} of its preprint), taken from a large collection of published measurements, `
       + `and a tenth of the pairs were kept aside as a test set (page ${PAPERS.first.pages.split}).  Its excess Gibbs energy has the form of section 5 (page ${PAPERS.first.pages.form}): the output of the network, times \\(x_1 (1 - x_1)\\), times one more factor that is zero when the two molecules are the same.  `
-      + "The second, of 2026, goes beyond binary liquids and is also trained on heats of mixing and on the compositions of liquid layers.  The third predicts the vapor pressure of a pure liquid from the graph of its molecule.  Example 9 lists their figures, each with its page.\n\n"
+      + "The second, of 2026, goes beyond binary liquids and is also trained on heats of mixing and on the compositions of liquid layers.  The third predicts the {@vapour-pressure|vapor pressure} of a pure liquid from the graph of its molecule.  Example 9 lists their figures, each with its page.\n\n"
       + `The papers report their errors in their own units: the mean error of \\(\\ln\\gamma\\), or of a mole fraction.  For binary liquid layers the second paper reports a mean error of ${PAPERS.general.lleMean} in mole fraction and a median of ${PAPERS.general.lleMedian} (page ${PAPERS.general.pages.scores} of its preprint).  That sounds small.  `
       + `The water layer of section 1 holds a mole fraction of ${f(X_MEASURED_298, 3)} of ester by the recommended value.  An error of ${PAPERS.general.lleMedian} is ${f(PAPERS.general.lleMedian / X_MEASURED_298, 1)} times the whole content.\n\n`
       + `And the pair of this chapter?  Its water layer holds ${f(X_RUN_298, 3)}.  The error is ${f(X_RUN_298 - X_MEASURED_298, 3)} in mole fraction, five times smaller than that median.  In the units of a design the same error is ${sg(W298.error)} %.  Both statements are true.  `
@@ -276,6 +278,15 @@ export const NETWORKS_STEPS: readonly LessonStep[] = [
       body: "That section sorts every property value by where it came from: a measurement, a correlation of measurements, or an estimate." },
   },
 ];
+
+/** The end of each section that leaves the decanter: what it means for the decanter. */
+export const BACK_TO_DECANTER: Readonly<Record<number, string>> = {
+  3: "ethyl acetate and water would need measured layers in the fit of their pair.  Their boiling points alone would not fix what leaves with the water.",
+  4: "nothing yet.  The hinges only show how a network can take the shape that the excess Gibbs energy of ethyl acetate and water happens to have.",
+  5: `the six numbers of section 1 pass the same test, because UNIQUAC too starts from one excess Gibbs energy.  The water layer they give is still ${sg(W298.error)} % off the measured one.`,
+  6: "ask which measurements were in the loss.  A network that was never corrected on the composition of a layer was never asked for what a decanter needs.",
+  7: "the structures of ethyl acetate and of water, and 298 K, are all that such a network reads.  Nobody has to shake the two liquids together, so the answer arrives without a check.",
+};
 
 export const NETWORKS_LIMITS: readonly LessonLimit[] = [
   { id: "one-pair", title: "One pair, in a converted form",
