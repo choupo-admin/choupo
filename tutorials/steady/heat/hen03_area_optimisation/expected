@@ -96,7 +96,7 @@ kpi     pinch                  violation_heat_below_pinch_kW 0                1e
 kpi     recH1C1                C_cold           2500             1e-4
 kpi     recH1C1                C_hot            2000             1e-4
 kpi     recH1C1                C_r              0.8              1e-4
-kpi     recH1C1                H_closure_gap_kW 2.09752215596e-11 abs:1.529e-06
+kpi     recH1C1                H_closure_gap_kW 2.09752215596e-11 abs:1.459e-06
 kpi     recH1C1                LMTD             22.6780124891    1e-4
 kpi     recH1C1                NTU              3.21518857494    1e-4
 kpi     recH1C1                Q                145884.268314    1e-4
@@ -116,7 +116,7 @@ kpi     recH1C1                profile_segmentwise 1                1e-4
 kpi     recH1C2                C_cold           3000             1e-4
 kpi     recH1C2                C_hot            2000             1e-4
 kpi     recH1C2                C_r              0.666666666667   1e-4
-kpi     recH1C2                H_closure_gap_kW 6.98463509252e-12 abs:7.064e-08
+kpi     recH1C2                H_closure_gap_kW 6.98463509252e-12 abs:2.101e-07
 kpi     recH1C2                LMTD             43.2675575547    1e-4
 kpi     recH1C2                NTU              0.24284469705    1e-4
 kpi     recH1C2                Q                21014.9654277    1e-4
@@ -136,7 +136,7 @@ kpi     recH1C2                profile_segmentwise 1                1e-4
 kpi     recH2C1                C_cold           2500             1e-4
 kpi     recH2C1                C_hot            2812.49437915    1e-4
 kpi     recH2C1                C_r              0.888890665358   1e-4
-kpi     recH2C1                H_closure_gap_kW 2.40305553234e-11 abs:8.655e-07
+kpi     recH2C1                H_closure_gap_kW 2.40305553234e-11 abs:1.022e-06
 kpi     recH2C1                LMTD             31.3274109152    1e-4
 kpi     recH2C1                NTU              1.30497193604    1e-4
 kpi     recH2C1                Q                102214.408729    1e-4
@@ -156,7 +156,7 @@ kpi     recH2C1                profile_segmentwise 1                1e-4
 kpi     recH2C2                C_cold           3000             1e-4
 kpi     recH2C2                C_hot            5187.50562085    1e-4
 kpi     recH2C2                C_r              0.578312626389   1e-4
-kpi     recH2C2                H_closure_gap_kW -3.21165316564e-11 abs:1.534e-06
+kpi     recH2C2                H_closure_gap_kW -3.21165316564e-11 abs:1.378e-06
 kpi     recH2C2                LMTD             20.2310316526    1e-4
 kpi     recH2C2                NTU              2.26938388155    1e-4
 kpi     recH2C2                Q                137761.745943    1e-4
