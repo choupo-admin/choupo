@@ -38,7 +38,7 @@
   "imcd": { "Kc": 9.67831, "Ti": 251.768, "Td": 12.2983, "KcK": 1.0, "KcRaw": 80652.6 }
  },
  "fine": { "du": 5.0, "K": 0.10333, "tau": 239.11, "theta": 25.646, "tau2": 232.94, "theta2": 32.743, "misfit": 0.0028, "R2": 0.9998, "atZero": false, "zn": 81.2088 },
- "ruler": { "Kc": 61.9649, "Ti": 109.083, "Td": 0 },
+ "ruler": { "Kc": 67.9012, "Ti": 100.26, "Td": 0 },
  "feedStep": { "at": 1500, "from": 320, "to": 315.0 },
  "loops": {
   "zn": {
@@ -60,7 +60,7 @@
    "stats": { "overshoot": 34.81, "settles": 224.0, "decay": 0.03983, "period": 229.0, "iae": 27.6, "iaeAfter": 0.3838, "low": 316.6, "high": 375.69, "Tmax": 344.34 }
   },
   "ruler": {
-   "stats": { "overshoot": 28.74, "settles": 226.0, "decay": null, "period": null, "iae": 28.89, "iaeAfter": 1.056, "low": 317.98, "high": 353.39, "Tmax": 341.31 }
+   "stats": { "overshoot": 32.94, "settles": 230.0, "decay": 0.03471, "period": 226.0, "iae": 29.29, "iaeAfter": 0.8859, "low": 315.89, "high": 356.68, "Tmax": 342.72 }
   },
   "fifth": {
    "stats": { "overshoot": 20.84, "settles": 436.0, "decay": null, "period": null, "iae": 69.21, "iaeAfter": 4.225, "low": 320.0, "high": 331.05, "Tmax": 330.69 }
