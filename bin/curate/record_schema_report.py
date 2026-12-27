@@ -36,6 +36,10 @@ For each kind: records read, then six lists with counts --
              schema's type
   badGuard   guard keys whose value is not the one the engine assumes (a
              unit written differently is NOT converted)
+  lawType, lawMissing, lawUnknown
+             (component, salt, mineral) a property-law block whose type no
+             engine registry has, a key its type needs, a key its type does
+             not read -- against gui/schemas/records/lawTypes.json
 """
 import argparse
 import collections
@@ -50,6 +54,8 @@ LISTS = R.LISTS
 
 def collect(items, only=None):
     schemas = R.load_schemas()
+    import record_law_types
+    laws = record_law_types.load()
     n = collections.Counter()
     found = {k: {l: collections.defaultdict(list) for l in LISTS} for k in R.KINDS}
     skipped = collections.Counter()
@@ -67,6 +73,8 @@ def collect(items, only=None):
             continue
         n[kind] += 1
         res = R.compare(rec, schemas[kind])
+        if kind in R.LAW_KINDS:
+            res.update(R.compare_laws(rec, laws))
         for l in LISTS:
             for key in res[l]:
                 found[kind][l][key].append(str(path))

@@ -265,7 +265,9 @@ def _sub_schema(node, key):
 
 
 CLASSES = ("metadata", "guard", "dead")
-LISTS = ("unknown", "missing") + CLASSES + ("duplicate", "badType", "badGuard")
+LAW_LISTS = ("lawType", "lawMissing", "lawUnknown")
+LISTS = ("unknown", "missing") + CLASSES + ("duplicate", "badType", "badGuard") + LAW_LISTS
+LAW_KINDS = ("component", "salt", "mineral")
 
 _NUM = re.compile(r"[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?")
 _BOOL = ("true", "false", "yes", "no", "on", "off")
@@ -328,6 +330,22 @@ def guard_ok(v, want):
     if isinstance(v, (dict, list)):
         return False
     return any(_same(v, w) for w in (want if isinstance(want, list) else [want]))
+
+
+def compare_laws(rec, law_table):
+    """Findings on the property-law blocks of a component record, checked
+    against gui/schemas/records/lawTypes.json (bin/curate/record_law_types.py):
+    lawType (a type no registry has), lawMissing (a key the type's reader
+    looks up without a fallback), lawUnknown (a key the type does not read)."""
+    import record_law_types as L
+    out = {l: [] for l in LAW_LISTS}
+    names = {"unknownType": "lawType", "missingKey": "lawMissing",
+             "unknownKey": "lawUnknown"}
+    for prop in law_table["properties"]:
+        if prop in rec:
+            for kind, text in L.check_block(rec[prop], prop, law_table):
+                out[names[kind]].append(text)
+    return out
 
 
 def compare(rec, schema):
