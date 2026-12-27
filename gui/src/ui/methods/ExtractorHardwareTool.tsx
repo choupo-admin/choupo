@@ -42,15 +42,16 @@ import { useState } from "react";
 import { Box, SegmentedControl, Stack, Table, Text, Title } from "@mantine/core";
 
 import {
-  AT_180, CURVE_VK, DECLARED_HETS, DESIGN, DROPS, EFFICIENCY, HETS_HIGH, HETS_RUN, MEAN_VK, OWN_HIGH, OWN_LOW, PAIR, PARTS, RISE, RUNS, RUN_SECTION, STOP, STREAMS, TENSION, TESTS, TEST_D_HIGH, TEST_D_LOW, TOLUENE, TOTAL_M3, VKS,
+  AT_180, BASE, CURVE_VK, DECLARED_HETS, DESIGN, DOUBLED, DROPS, EFFICIENCY, HEIGHT, HETS_RUN, MEAN_VK, NEAREST, OWN_HIGH, OWN_LOW, PAIR, PARTS, RISE, RUNS, RUN_SECTION, STOP, STREAMS, TENSION, TESTS, TEST_D_HIGH, TEST_D_LOW, TOLUENE, TOTAL_M3, VKS,
   areaOf, cascade, curve, design, drop, f, g, holdupOff, pct, pick, ratio, run, settler, slip, t, units, CASCADE, type CurveId,
 } from "./extractorHardwareFacts.js";
-import { ColumnsFigure, DiameterFigure, DropFigure, FloodFigure, HetsFigure, HoldupFigure, SettleFigure, StagesFigure, TradeFigure } from "./ExtractorHardwareFigures.js";
+import { ColumnsFigure, DesignFigure, DiameterFigure, DropFigure, FloodFigure, HetsFigure, HoldupFigure, IdealStageFigure, SettleFigure, StagesFigure, TradeFigure, type Known } from "./ExtractorHardwareFigures.js";
 import { EXTRACTOR_LIMITS, EXTRACTOR_OPENING, EXTRACTOR_QUIZ, EXTRACTOR_STEPS, EXTRACTOR_TITLE } from "./extractorHardwareLesson.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
 
 const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 } as const;
+const FINGER = { label: { minHeight: 40, display: "flex", alignItems: "center", justifyContent: "center" } } as const, FOLD = { cursor: "pointer", minHeight: 40, lineHeight: "40px" } as const;
 const CASE = "steady/absorption/extract03_acetic_acid_mibk_perry";
 const runMark = (note: string): JSX.Element => <OriginMark of="engine" run={{ mode: "recorded", case: CASE, commit: "stored results" }} note={note} />;
 const pageMark = (arithmetic: string): JSX.Element => <OriginMark of="page" arithmetic={arithmetic} />;
@@ -79,20 +80,20 @@ function Grid({ id, head, rows, mark }: { id: string; head: readonly string[]; r
   );
 }
 const Choice = ({ label, value, data, onChange }: { label: string; value: string; data: { value: string; label: string }[]; onChange: (v: string) => void }): JSX.Element =>
-  <Box style={{ overflowX: "auto", maxWidth: "100%" }}><SegmentedControl size="xs" aria-label={label} value={value} data={data} onChange={onChange} /></Box>;
+  <Box style={{ overflowX: "auto", maxWidth: "100%" }}><SegmentedControl size="xs" styles={FINGER} aria-label={label} value={value} data={data} onChange={onChange} /></Box>;
 
 // ---- section 1 ------------------------------------------------------------------------------------------
 
 function StagesCard(): JSX.Element {
   const acid = STREAMS.feed.kg * STREAMS.feed.w.aceticAcid + STREAMS.solvent.kg * STREAMS.solvent.w.aceticAcid, left = (c: (typeof CASCADE)[number]): number => acid * (1 - c.recovery);
-  const rows = [...CASCADE.map((c): [number, string[]] => [c.N, [String(c.N), pct(c.recovery, 2), f(left(c), 1), String(c.sweeps)]]), [STOP.N, [String(STOP.N), "no result", "no result", `stopped after ${STOP.sweeps}`]] as [number, string[]]].sort((a, b) => a[0] - b[0]).map((r) => r[1]);
+  const rows = [...CASCADE.map((c): [number, string[]] => [c.N, [String(c.N), pct(c.recovery, 2), f(left(c), 1)]]), [STOP.N, [String(STOP.N), "no result", "no result"]] as [number, string[]]].sort((a, b) => a[0] - b[0]).map((r) => r[1]);
   return (
     <Card id="stages" title="Example 1. What the fifth stage is worth"
       marks={<>{runMark("eight cascades with 2 to 10 ideal stages, and the one that stopped")}{pageMark("kilograms of acid from the recovery")}</>}>
+      <Text size="sm">The unknown is the number of ideal stages.</Text>
       <StagesFigure />
-      <Grid id="stages" head={["ideal stages", "acid recovered, %", "acid left in the water, kg/h", "sweeps of the calculation"]} rows={rows} mark="5" />
-      <Text size="sm">The feed brings 10 000 × 0.2 = 2000 kg of acid in an hour, and the solvent another {f(STREAMS.solvent.kg * STREAMS.solvent.w.aceticAcid, 0)} kg.  With four stages {f(left(cascade(4)), 0)} kg stay in the water, with five {f(left(cascade(5)), 0)} and with six {f(left(cascade(6)), 0)}.  The fifth stage saves {f(left(cascade(4)) - left(cascade(5)), 0)} kg/h.  Three more stages after the seventh save only {f(left(cascade(7)) - left(cascade(10)), 1)} kg/h together.</Text>
-      <Text size="sm">The rest of the chapter works with five stages.</Text>
+      <Grid id="stages" head={["ideal stages", "acid recovered, %", "acid left in the water, kg/h"]} rows={rows} mark="5" />
+      <Text size="sm">The feed brings 10 000 × 0.2 = 2000 kg of acid in an hour, and the solvent another {f(STREAMS.solvent.kg * STREAMS.solvent.w.aceticAcid, 0)} kg.  With four stages {f(left(cascade(4)), 0)} kg stay in the water, with five {f(left(cascade(5)), 0)} and with six {f(left(cascade(6)), 0)}.  The fifth stage saves {f(left(cascade(4)) - left(cascade(5)), 0)} kg/h.  The rest of the chapter works with five stages, because three more after the seventh save only {f(left(cascade(7)) - left(cascade(10)), 1)} kg/h together.</Text>
     </Card>
   );
 }
@@ -104,6 +105,7 @@ function ColumnsCard(): JSX.Element {
   return (
     <Card id="columns" title="Example 2. From tonnes to cubic meters, and which liquid to disperse"
       marks={<>{runMark(LIQUIDS)}{declared("drops of 2 mm for both choices")}{pageMark(`volume flows, holdup and surface: ${NOT_ENGINE}`)}</>}>
+      <Text size="sm">The unknown is the liquid that should form the drops.</Text>
       <ColumnsFigure />
       <Grid id="flows" head={["stream", "mass flow, t/h", "density, kg/m³", "volume flow, m³/h", "end of the column"]} rows={[
         ["feed", t(s.feed.kg), f(s.feed.rho, 0), f(s.feed.m3, 1), "feed end, enters"], ["extract", t(s.extract.kg), f(s.extract.rho, 0), f(s.extract.m3, 1), "feed end, leaves"],
@@ -121,6 +123,7 @@ function DropCard(): JSX.Element {
   return (
     <Card id="drop" title="Example 3. A drop of 0.1 mm by hand, and one of 2 mm"
       marks={<>{runMark("densities and viscosity at the feed end")}{pageMark(`the balance of one drop: ${NOT_ENGINE}`)}</>}>
+      <Text size="sm">The unknown is the speed of one drop alone.</Text>
       <DropFigure />
       <Text size="sm">At the feed end the water phase has {f(PAIR.rho, 0)} kg/m³ and {f(1000 * PAIR.mu, 3)} mPa s, and the solvent phase is {f(PAIR.drho, 0)} kg/m³ lighter.  For a drop of 0.1 mm Stokes' law gives {f(PAIR.drho, 0)} × 9.81 × (10⁻⁴)²/(18 × {f(1000 * PAIR.mu, 3)} × 10⁻³) = {g((PAIR.drho * G * 1e-8) / (18 * PAIR.mu) * 1e3, 2)} × 10⁻³ m/s.  Its Reynolds number is {g(small.Re, 1)}, so the law may be used.</Text>
       <Text size="sm">For 2 mm the same formula gives {f(two.stokes, 0)} mm/s.  With that speed the Reynolds number would be {f((PAIR.rho * two.stokes * 1e-3 * 2e-3) / PAIR.mu, 0)}, far outside Stokes' range.  So a speed is tried, Re and the drag coefficient follow, and the balance gives a better speed.  The trials end at {f(two.u, 1)} mm/s: Re = {f(two.Re, 0)}, C<sub>D</sub> = 24/{f(two.Re, 0)} × (1 + 0.15 × {f(two.Re, 0)}<sup>0.687</sup>) = {f(cd(two.Re), 2)}.</Text>
@@ -136,6 +139,7 @@ function HoldupCard(): JSX.Element {
   return (
     <Card id="holdup" title="Example 4. One measured run by hand"
       marks={<>{read(RUN_NOTE)}{pageMark("slip, characteristic velocity and the holdup it gives back")}</>}>
+      <Text size="sm">The unknown is the speed of the drops in a crowd, given by one number, the characteristic velocity.</Text>
       <HoldupFigure />
       <Text size="sm">Run 3 sends {r.Qc} L/h of each liquid through a column with a cross-section of {f(1e4 * RUN_SECTION, 1)} cm².  Each superficial velocity is {f(r.Vd, 3)} mm/s, about the speed of the tip of a wristwatch's second hand.  The drops fill {f(r.phi, 3)} of the volume.</Text>
       <Text size="sm">So the drops really move at {f(r.Vd, 3)}/{f(r.phi, 3)} = {f(r.Vd / r.phi, 2)} mm/s, and the water at {f(r.Vc, 3)}/{f(1 - r.phi, 3)} = {f(r.Vc / (1 - r.phi), 2)} mm/s the other way.  The slip is their sum, {f(slip(r.Vd, r.Vc, r.phi), 2)} mm/s.  Divided by the free share, {f(1 - r.phi, 3)}, it gives {VK} = {f(r.VK, 2)} mm/s.</Text>
@@ -155,6 +159,7 @@ function FloodCard(): JSX.Element {
   return (
     <Card id="flood" title="Example 5. The top of the curve"
       marks={<>{runMark("the two volume flows of the example")}{declared(`${VK_NOTE}, ${CURVE_VK} mm/s`)}{pageMark("the slip relation and its top, derived in this section")}</>}>
+      <Text size="sm">The unknown is the largest velocity of the drops that the column still passes.</Text>
       <Text size="sm">Flow of the continuous phase over flow of the drops:</Text>
       <Choice label="ratio of the flows" value={id} onChange={(v) => setId(v as CurveId)} data={FLOW_RATIOS.map((q) => ({ ...q }))} />
       <FloodFigure on={id} />
@@ -171,6 +176,7 @@ function DiameterCard(): JSX.Element {
   return (
     <Card id="diameter" title="Example 6. Three velocities, three diameters"
       marks={<>{runMark("volume flows at the feed end")}{declared(`${VK_NOTE} (three values) and the part of flooding`)}{read("Geier and Browne (1977), Table 42: loads of seven test columns")}{pageMark(NOT_ENGINE)}</>}>
+      <Text size="sm">The unknown is the diameter.</Text>
       <Text size="sm">Part of the flooding flow:</Text>
       <Choice label="part of flooding" value={String(part)} onChange={(v) => setPart(Number(v))} data={PARTS.map((p) => ({ value: String(p), label: `${f(100 * p, 0)} %` }))} />
       <DiameterFigure part={part} />
@@ -191,6 +197,7 @@ function TradeCard(): JSX.Element {
   return (
     <Card id="trade" title="Example 7. Where the surface comes from, and what it costs"
       marks={<>{read(RUN_NOTE)}{pageMark("surface, characteristic velocity and the two ratios")}</>}>
+      <Text size="sm">The unknown is what stirring does to the diameter and to the surface.</Text>
       <TradeFigure />
       <Grid id="speeds" head={["turns per minute", "drop size, mm", "holdup", "surface, m²/m³", "characteristic velocity, mm/s", "metal extracted, %"]} rows={[1, 2, 3, 4].map((n) => { const r = run(n); return [String(r.rpm), f(r.d32, 2), f(r.phi, 3), f(r.area, 0), f(r.VK, 1), f(r.extracted, 0)]; })} />
       <Text size="sm">At 140 turns per minute a = 6 × {f(a.phi, 3)}/(2.44 × 10⁻³) = {f(a.area, 0)} m²/m³, at 200 it is {f(b.area, 0)}.  Smaller drops give a factor of {f(a.d32, 2)}/{f(b.d32, 2)} = {f(a.d32 / b.d32, 2)}, and the larger holdup gives {f(b.phi, 3)}/{f(a.phi, 3)} = {f(b.phi / a.phi, 2)}.  The product is {f((a.d32 / b.d32) * (b.phi / a.phi), 1)}.  Most of the new surface comes from drops that stay longer.</Text>
@@ -206,9 +213,11 @@ function HeightCard(): JSX.Element {
   return (
     <Card id="height" title="Example 8. Five stages in meters"
       marks={<>{read("Geier and Browne (1977): HETS, Table 42 for these liquids, and stage efficiencies; Ravandeh and Khooshechin (2025): interfacial tensions")}{declared("three values of HETS")}{runMark("one cascade with a declared HETS, and two surface tensions")}{pageMark("numbers of units, heights and lengths")}</>}>
-      <HetsFigure />
+      <Text size="sm">The unknown is the height.</Text>
+      <HetsFigure own />
+      <details data-fold="hets-other"><summary style={FOLD}><Text span size="sm">Three separations with other liquids</Text></summary><HetsFigure own={false} /></details>
       <Grid id="heights" head={["height of one stage", "five stages, m", "where the value comes from"]} rows={[
-        ...DECLARED_HETS.map((h) => [`${f(h, 1)} m`, f(5 * h, 1), "declared here"]), [`${g(OWN_LOW, 2)} m`, g(5 * OWN_LOW, 2), "lowest value read for these liquids, column 25 mm wide"], [`${g(OWN_HIGH, 2)} m`, g(5 * OWN_HIGH, 2), "highest value read for these liquids, packed column 90 mm wide"], [`${g(HETS_HIGH, 2)} m`, f(5 * HETS_HIGH, 0), "highest value read, very dilute uranium"]]} />
+        ...DECLARED_HETS.map((h) => [`${f(h, 1)} m`, f(5 * h, 1), "declared here"]), [`${g(OWN_LOW, 2)} m`, g(5 * OWN_LOW, 2), "lowest value read for these liquids, column 25 mm wide"], [`${g(OWN_HIGH, 2)} m`, g(5 * OWN_HIGH, 2), "highest value read for these liquids, packed column 90 mm wide"]]} />
       <Text size="sm">One run of the simulator had a declared HETS of {f(HETS_RUN.value, 3)} m, the value of the widest test column.  It printed a height of {f(HETS_RUN.height, 2)} m, which is 5 × {f(HETS_RUN.value, 3)}, and nothing more is behind that number.</Text>
       <Text size="sm">Mixer-settlers: 5/{f(lo, 2)} = {f(5 / lo, 1)}, so {units(5, lo)} units, or {units(5, hi)} at {pct(hi)} %.  Plain perforated plates: 5/{f(ph, 2)} = {f(5 / ph, 1)}, so {units(5, ph)} plates at best, and {units(5, pl)} at {pct(pl)} %.</Text>
       <Grid id="tensions" head={["pair at 20 °C", "density difference, kg/m³", "interfacial tension, mN/m", "length L, mm"]} rows={TENSION.map((q) => [q.name, f(q.heavy - q.light, 0), f(q.sigma, 1), f(q.length, 1)])} />
@@ -237,6 +246,7 @@ function ChoiceCard(): JSX.Element {
   return (
     <Card id="choice" title="Example 9. A row of boxes beside a column"
       marks={<>{runMark("volume flows and densities")}{declared(`settlers for drops of 0.1 mm and ${f(RISE, 1)} m deep, HETS of 0.5 m, and the rules of the first table`)}{read("Burkhart (1979) and Geier and Browne (1977) for the exceptions")}{pageMark(NOT_ENGINE)}</>}>
+      <Text size="sm">The unknown is the size of a row of mixer-settlers for the same five stages.</Text>
       <SettleFigure />
       <Text size="sm">A drop of 0.1 mm rises at {g(drop(0.1).u, 3)} mm/s and needs {f(1000 * RISE, 0)}/{g(drop(0.1).u, 3)} = {f(drop(0.1).seconds, 0)} s, or {f(s.minutes, 1)} minutes.  Both liquids wait that long, so a settler holds {f(TOTAL_M3, 1)} × {f(s.minutes, 1)}/60 = {f(s.volume, 1)} m³ on a floor of {f(s.floor, 0)} m².  The {n} settlers hold {f(n * s.volume, 0)} m³ on {f(n * s.floor, 0)} m², without the mixers.</Text>
       <Text size="sm">The stirred column has {f(wide.area, 2)} m² × 2.5 m = {f(wide.area * 2.5, 0)} m³ and stands on {f(wide.area, 0)} m² of floor.  If the settlers had to wait for drops of 0.05 mm, each would hold {f(settler(0.05).volume / s.volume, 1)} times more.</Text>
@@ -261,13 +271,16 @@ function Problems(): JSX.Element {
       a: <>Water as drops: R = {f(DESIGN.water.R, 3)}, {phif} = {f(DESIGN.water.phif, 3)}, {Vdf} = {f(wt.Vdf, 2)} mm/s, so the cross-section is {f(DESIGN.water.Qd, 2)}/3600/(0.5 × {f(wt.Vdf, 2)} × 10⁻³) = {f(wt.area, 2)} m² and the diameter {f(wt.D, 2)} m, against {f(base.D, 2)} m.  One meter of height holds {f(areaOf(wt.phi, 2), 0)} × {f(wt.area, 2)} = {f(areaOf(wt.phi, 2) * wt.area, 0)} m² of surface.  With solvent as drops it is {f(areaOf(base.phi, 2), 0)} × {f(base.area, 2)} = {f(areaOf(base.phi, 2) * base.area, 0)} m², {f((areaOf(base.phi, 2) * base.area) / (areaOf(wt.phi, 2) * wt.area), 1)} times more.  If one square meter of drop surface passed the same acid per second in both columns, the narrow one would have to be {f((areaOf(base.phi, 2) * base.area) / (areaOf(wt.phi, 2) * wt.area), 1)} times as tall.  That is an assumption: with the phases exchanged the resistance inside and outside the drops changes, and so does the mixing along the column.  Solvent as drops is the better start, unless it wets the plates.</> },
     { id: "p4", q: `Toluene takes acetone out of water at 20 °C: 10 t/h of water with 5 % of acetone, 10 t/h of toluene, five ideal stages, ${pct(TOLUENE.recovery["5"], 1)} % recovered.  At the feed end the toluene phase flows at ${f(TOLUENE.design.Qd, 1)} m³/h and the water at ${f(TOLUENE.design.Qc, 1)}.  The densities differ by ${f(TOLUENE.pair.drho, 0)} kg/m³ and the water phase has ${f(1000 * TOLUENE.pair.mu, 2)} mPa s.  How fast is a free drop of 2 mm?  Size a column with toluene as drops for 50 mm/s, half of flooding and a declared HETS of 0.5 m.`,
       a: <>The drag law gives {f(td.u, 0)} mm/s at Re = {f(td.Re, 0)}, where Stokes' law would say {f(td.stokes, 0)}.  R = {f(TOLUENE.design.R, 3)}, so {phif} = {f(TOLUENE.design.phif, 3)} and {Vdf} = {f(tol.Vdf, 2)} mm/s.  The cross-section is {f(TOLUENE.design.Qd, 2)}/3600/(0.5 × {f(tol.Vdf, 2)} × 10⁻³) = {f(tol.area, 2)} m², the diameter {f(tol.D, 2)} m and the height 5 × 0.5 = {f(H, 1)} m.  {Vd} at work is {f(0.5 * tol.Vdf, 1)} mm/s, and the declared 50 mm/s is close to a free drop.  A stirred column would be wider.</> },
+    { id: "p5", q: `The plant doubles.  It now has to clean 20 t/h of the same water with 40 t/h of solvent.  The column of the chapter, ${f(base.D, 2)} m wide and ${f(HEIGHT, 1)} m high in its middle case, is to be replaced by one larger column.  What are its diameter and its height?`,
+      a: <><b>What can be computed.</b>  The ratio of the two flows is the same, so the holdup at flooding is the same.  With the same drops and the same part of flooding the drops may move as fast as before, {f(base.part * base.Vdf, 2)} mm/s.  Twice the flow at the same velocity needs twice the cross-section, 2 × {f(base.area, 2)} = {f(DOUBLED.area, 2)} m², and √2 times the diameter: {f(base.D, 2)} × 1.414 = {f(DOUBLED.D, 2)} m.<br /><b>What needs assumptions.</b>  The first is that the larger machine makes the same drops with the same characteristic velocity, {BASE.VK} mm/s, which was declared and not measured.  The second is about the height.  The stages are still five, so the height stays {f(HEIGHT, 1)} m only if one stage still takes {f(BASE.HETS, 1)} m.  Nothing computed here says so, and the test columns suggest the opposite: one type took {f(OWN_LOW, 2)} m in a width of {f(TESTS.find((q) => q.hets === OWN_LOW)!.width, 0)} mm and {f(NEAREST.hets, 2)} m in {f(NEAREST.width, 0)} mm.  A wider column is likely to need more height.<br /><b>What is still needed.</b>  The characteristic velocity and the HETS of this pair of liquids at two widths, and the time that the drops need to join, for the settling zones.  Two columns of the old size, side by side, avoid the question of the width.</> },
   ];
   return (
-    <Card id="problems" title="Four problems, each with its solution" marks={<>{runMark("cascades with acetic acid and with acetone, and their liquids")}{declared("characteristic velocity, part of flooding and HETS")}{read("the measured run of the second problem")}{pageMark("each solution shows its working")}</>}>
+    <Card id="problems" title="Five problems, each with its solution" marks={<>{runMark("cascades with acetic acid and with acetone, and their liquids")}{declared("characteristic velocity, part of flooding and HETS")}{read("the measured run of the second problem")}{pageMark("each solution shows its working")}</>}>
       {list.map((q, i) => (
         <Box key={q.id} data-problem={q.id}>
+          {q.id === "p5" && <Title order={6} mt="xs">A last problem, with no formula given</Title>}
           <Text size="sm"><b>{i + 1}.</b> {q.q}</Text>
-          <details><summary style={{ cursor: "pointer" }}><Text span size="sm">Worked solution</Text></summary><Text size="sm" mt={4}>{q.a}</Text></details>
+          <details><summary style={FOLD}><Text span size="sm">Worked solution</Text></summary><Text size="sm" mt={4}>{q.a}</Text></details>
         </Box>
       ))}
     </Card>
@@ -279,6 +292,13 @@ function Problems(): JSX.Element {
 const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
 const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
   ({ id, title: EXTRACTOR_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
+
+/** The design so far, after a group of examples: the same drawing and table each time, filled as far as the chapter has come. */
+const soFar = (known: Known): Piece => bench(
+  <Box p="xs" style={CARD} data-design-stage={known}>
+    <Title order={5}>{known === 5 ? "The design of the column" : "The design so far"}</Title>
+    <DesignFigure known={known} mark={<Box>{runMark("five ideal stages and the recovery")}{known >= 3 && <>{declared(`half of flooding, three characteristic velocities${known >= 5 ? " and the HETS" : ""}`)}{pageMark(NOT_ENGINE)}</>}</Box>} />
+  </Box>);
 
 export function ExtractorHardwareTool(): JSX.Element {
   const doc: LessonDoc = {
@@ -292,15 +312,15 @@ export function ExtractorHardwareTool(): JSX.Element {
     ),
     steps: EXTRACTOR_STEPS, quiz: EXTRACTOR_QUIZ, limits: EXTRACTOR_LIMITS, predictions: [],
     blocks: [
-      section("stages", 1, bench(<StagesCard />)),
-      section("which-drops", 2, bench(<ColumnsCard />)),
+      { id: "stages", title: EXTRACTOR_STEPS[0]!.title, pieces: [bench(<IdealStageFigure />), { kind: "step", n: 1 }, bench(<StagesCard />), soFar(1)] },
+      section("which-drops", 2, bench(<ColumnsCard />), soFar(2)),
       section("one-drop", 3, bench(<DropCard />)),
       section("many-drops", 4, bench(<HoldupCard />)),
-      section("flooding", 5, bench(<FloodCard />)),
+      section("flooding", 5, bench(<FloodCard />), soFar(3)),
       section("diameter", 6, bench(<DiameterCard />)),
-      section("stirring", 7, bench(<TradeCard />)),
+      section("stirring", 7, bench(<TradeCard />), soFar(4)),
       section("height", 8, bench(<HeightCard />)),
-      section("choice", 9, bench(<ChoiceCard />)),
+      section("choice", 9, bench(<ChoiceCard />), soFar(5)),
       { id: "worked-problems", title: "Worked problems", pieces: [bench(<Problems />)] },
     ],
   };
