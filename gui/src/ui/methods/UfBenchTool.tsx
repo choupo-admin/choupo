@@ -27,6 +27,7 @@ import { UF_LIMITS, UF_OPENING, UF_STEPS } from "./ufBenchLesson.js";
 import { Group, Text } from "@mantine/core";
 import { OriginMark } from "./origin.js";
 import { UfParts, ufBlocks } from "./experiments/UfBench.js";
+import { UfKneeParts } from "./experiments/UfKnee.js";
 import { UfPlantParts } from "./experiments/UfPlant.js";
 import { useUfBenchRun } from "./experiments/useUfBenchRun.js";
 import { declaredCg, declaredK, permeanceThroughOrigin } from "./experiments/ufBenchModel.js";
@@ -64,7 +65,7 @@ export function UfBenchTool(): JSX.Element {
     steps: UF_STEPS,
     quiz: [],
     limits: UF_LIMITS,
-    blocks: ufBlocks({ ...UfParts(), ...UfPlantParts() }),
+    blocks: ufBlocks({ ...UfParts(), ...UfKneeParts(), ...UfPlantParts() }),
   };
   return <LessonDocument tool="uf-virtual-lab" doc={doc} />;
 }

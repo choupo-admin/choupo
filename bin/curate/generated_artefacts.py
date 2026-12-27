@@ -510,6 +510,11 @@ ENTRIES = [
        note="C629: three acid waters of 0.10 eq/kg titrated with caustic soda on the bench (pH solved and dose solved), the charge at a held pH, "
             "phosphoric and citric ladders, weak reagents, heats of neutralization from mixers and a dosing unit with strong and weak reagents "
             "with the runs it refuses, read by the chapter titration-curve; needs the built engine"),
+    _e("ufKneeTable", ["gui/src/ui/methods/experiments/ufKneeTable.json"],
+       [PY, "bin/curate/c1092_uf_knee_rows.py"],
+       [PY, "bin/curate/c1092_uf_knee_rows.py", "--check"], "build",
+       note="C1092: the ultrafiltration bench at seven pressures from below the knee to the plateau (membrane31_labstak_below_the_knee), the flux "
+            "of water and of three polymer solutions and the polymer at the wall, read by the chapter uf-virtual-lab; needs the built engine"),
     _e("ufOptimalControlTable", ["gui/src/ui/methods/ufOptimalControlTable.json"],
        [PY, "bin/curate/c1009_uf_rows.py"],
        [PY, "bin/curate/c1009_uf_rows.py", "--check"], "build",

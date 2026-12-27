@@ -193,10 +193,10 @@ describe("the cost sheet is arithmetic on the student's factors", () => {
   });
 });
 
-describe("problems 5 to 11 and the mounted page", () => {
+describe("problems 5 to 12 and the mounted page", () => {
   const ps = ufPlantProblems();
-  it("seven open problems, numbered 5 to 11, each with a worked solution and a typical error", () => {
-    expect(ps.map((p) => p.n)).toEqual([5, 6, 7, 8, 9, 10, 11]);
+  it("eight open problems, numbered 5 to 12, each with a worked solution and a typical error", () => {
+    expect(ps.map((p) => p.n)).toEqual([5, 6, 7, 8, 9, 10, 11, 12]);
     for (const p of ps) { expect(p.statement.length).toBeGreaterThan(40); expect(p.lines.length).toBeGreaterThan(1); expect(p.error.length).toBeGreaterThan(20); }
   });
   it("P5 quotes the 3.91 and 4.89 diavolumes, P7 the total of the plan", () => {
@@ -218,7 +218,7 @@ describe("problems 5 to 11 and the mounted page", () => {
     const html = wrap(createElement(UfBenchTool));
     expect(html).toContain("data-uf-plant");
     expect(html).toContain("data-uf-cost");
-    expect(html).toContain("data-problem=\"11\"");
+    expect(html).toContain("data-problem=\"12\"");
     expect(html).toMatch(/not the engine/);
   });
   it("the sources of the page hold no k and no c_g literal for the plant", () => {

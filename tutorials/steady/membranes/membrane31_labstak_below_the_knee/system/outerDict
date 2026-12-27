@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  Seven transmembrane pressures: 0.25, 0.5, 1, 1.5, 2, 4 and 6 bar.  The feed
+  is at 701325 Pa absolute; the list is the permeate-side pressure, in Pa (the
+  parser applies no unit to a list).
+\*---------------------------------------------------------------------------*/
+
+type        sweep;
+
+parameter
+{
+    target         units[0].operation.P_permeate;
+    linkedTargets  ( units[1].operation.P_permeate  units[2].operation.P_permeate  units[3].operation.P_permeate );
+    values         ( 676325  651325  601325  551325  501325  301325  101325 );
+}
+
+responses
+(
+    modWater.J_w_avg
+    modPEG5.J_w_avg
+    modPEG20.J_w_avg
+    modPEG80.J_w_avg
+    modPEG5.Gamma_PEG20000_avg
+    modPEG20.Gamma_PEG20000_avg
+    modPEG80.Gamma_PEG20000_avg
+);
+
+report
+{
+    format    csv;
+    file      sweep_TMP.csv;
+}

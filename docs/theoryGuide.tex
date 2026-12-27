@@ -38428,6 +38428,11 @@ pressure and $k$ the mass-transfer coefficient of the film, declared in the case
 pressure is neglected and its rejection is the declared sieving coefficient;
 the validity is that of the film model of the previous subsection,
 within the limits stated there, and $J_v=0$ at $C\ge c_g$.
+Below the knee the polymer at the wall stands at $C\,\mathrm{e}^{J_v/k}$, which grows with
+the pressure; the knee is the pressure at which it reaches $c_g$.  The case
+\code{membrane31\_labstak\_below\_the\_knee} runs both sides of it: at
+$20$\,g/L the wall is at $56$, $155$ and $300$\,g/L for $0.5$, $1$ and
+$1.5$\,bar, and the flux stops at $33.0$\,L/(m$^2$\,h).
 
 \paragraph{The concentration to stop at.}  A batch of polymer mass $m$ is
 concentrated at the gel flux from $C_0$ to $C_D$ and then washed at constant

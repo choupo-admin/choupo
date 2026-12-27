@@ -27,6 +27,7 @@ import { Box, Button, Group, NumberInput, SegmentedControl, Stack, Switch, Table
 import type { LessonBlock, Piece } from "../lessonDocument.js";
 import { OriginMark } from "../origin.js";
 import { UF_STEPS } from "../ufBenchLesson.js";
+import { useNarrowViewport } from "../methodsChrome.js";
 import { useUfBenchRun } from "./useUfBenchRun.js";
 import {
   RUN, cgOverE, isOnPlateau, checkTable3Row, checkTable5Row, declaredCg, declaredK, diafiltrationTimeFactor, diavolumes, fitGel,
@@ -53,7 +54,9 @@ const num = (s: string | undefined): number => (s === undefined || s.trim() === 
 
 export interface Series {
   key: string; label: string; color: string; pts: { x: number; y: number }[];
-  line?: boolean; dash?: boolean; marker?: "circle" | "square" | "triangle"; open?: boolean;
+  line?: boolean; dash?: boolean; marker?: "circle" | "square" | "triangle" | "diamond"; open?: boolean;
+  /** drawn but not named in the legend: another entry speaks for it */
+  quiet?: boolean;
 }
 export interface VLine { x: number; label: string; color: string; dash?: boolean }
 
@@ -68,19 +71,22 @@ function ticks(lo: number, hi: number): number[] {
 /** The mark of a series beside its name in the legend, as it is drawn in the figure. */
 const swatch = (s: Series): string =>
   s.marker === "square" ? (s.open ? "□" : "■") : s.marker === "triangle" ? (s.open ? "△" : "▲")
-    : s.marker === "circle" ? (s.open ? "○" : "●") : s.dash ? "- -" : "—";
+    : s.marker === "diamond" ? (s.open ? "◇" : "◆") : s.marker === "circle" ? (s.open ? "○" : "●") : s.dash ? "- -" : "—";
 
 export function Plot({ id, xlabel, ylabel, xr, yr, series, vlines = [], xtickFmt }: {
   id: string; xlabel: string; ylabel: string; xr: [number, number]; yr: [number, number];
   series: Series[]; vlines?: VLine[]; xtickFmt?: (v: number) => string;
 }): JSX.Element {
-  const W = 520, H = 320, L = 58, R = 14, T = 14, B = 46;
+  // on a phone the figure keeps its letters: a narrower drawing, not a smaller one
+  const narrow = useNarrowViewport();
+  const W = narrow ? 370 : 520, H = narrow ? 290 : 320, L = narrow ? 50 : 58, R = 14, T = 14, B = 46;
   const X = (x: number) => L + ((x - xr[0]) / (xr[1] - xr[0])) * (W - L - R);
   const Y = (y: number) => H - B - ((y - yr[0]) / (yr[1] - yr[0])) * (H - T - B);
   const mk = (s: Series, x: number, y: number, i: number): JSX.Element => {
     const fill = s.open ? "none" : s.color, common = { stroke: s.color, strokeWidth: 1.6, fill };
     if (s.marker === "square") return <rect key={i} x={x - 4} y={y - 4} width={8} height={8} {...common} />;
     if (s.marker === "triangle") return <polygon key={i} points={`${x},${y - 5} ${x - 5},${y + 4} ${x + 5},${y + 4}`} {...common} />;
+    if (s.marker === "diamond") return <polygon key={i} points={`${x},${y - 6} ${x + 6},${y} ${x},${y + 6} ${x - 6},${y}`} {...common} />;
     return <circle key={i} cx={x} cy={y} r={4} {...common} />;
   };
   return (
@@ -125,7 +131,7 @@ export function Plot({ id, xlabel, ylabel, xr, yr, series, vlines = [], xtickFmt
         <text transform={`translate(14 ${(T + H - B) / 2}) rotate(-90)`} fontSize={12} textAnchor="middle" fill={INK}>{ylabel}</text>
       </svg>
       <Stack gap={0} mt={2}>
-        {[...series, ...vlines.map((v): Series => ({ key: v.label, label: v.label, color: v.color, line: true, dash: v.dash, pts: [] }))].map((s) => (
+        {[...series.filter((s) => !s.quiet), ...vlines.map((v): Series => ({ key: v.label, label: v.label, color: v.color, line: true, dash: v.dash, pts: [] }))].map((s) => (
           <Text key={s.key} size="xs"><Text span fw={700} style={{ color: s.color }}>{swatch(s)}</Text> {s.label}</Text>
         ))}
       </Stack>
@@ -135,11 +141,14 @@ export function Plot({ id, xlabel, ylabel, xr, yr, series, vlines = [], xtickFmt
 
 // ---- the page's data ---------------------------------------------------------------
 
+/** Every concentration of the chapter, run or measured; a concentration keeps one color in all the figures. */
+const concentrationsOf = (run: UfRun): number[] =>
+  [...new Set([...run.solutions.map((s) => s.c_PEG_gL), ...[...run.groups.A.rows, ...run.groups.B.rows].map((r) => r[0] as number)])].sort((a, b) => a - b);
+export const concentrationColour = (c: number, run: UfRun = RUN): string => PALETTE[Math.max(concentrationsOf(run).indexOf(c), 0) % PALETTE.length]!;
+
 function useBenchData(run: UfRun) {
   return useMemo(() => {
-    const concs = [...new Set([...run.solutions.map((s) => s.c_PEG_gL), ...run.groups.A.rows.map((r) => r[0] as number),
-      ...run.groups.B.rows.map((r) => r[0] as number)])].sort((a, b) => a - b);
-    const colourOf = (c: number): string => PALETTE[concs.indexOf(c) % PALETTE.length]!;
+    const concs = concentrationsOf(run), colourOf = (c: number): string => concentrationColour(c, run);
     const top = Math.max(...run.tmp_bar);
     const plateau = plateauPoints(run);
     const measured = measuredPoints(run);
@@ -272,7 +281,7 @@ function BenchSection({ run }: { run: ReturnType<typeof useUfBenchRun> }): JSX.E
             <Table.Tr><Table.Th>Permeate flow</Table.Th><Table.Td>{g3(permeateMLs(id, T, run.run))} mL/s</Table.Td>
               <Table.Td>area {g3(run.run.area_m2)} m²</Table.Td></Table.Tr>
             <Table.Tr><Table.Th>Rejection of NaCl</Table.Th><Table.Td data-uf-rs="">{Rs === null ? "—" : `${g3(Rs)} %`}</Table.Td>
-              <Table.Td>{Rs === null ? "no salt in the tank" : "from the declared sieving of the case: the same sign at every point, the size differing slightly with the wall and bulk concentrations"}</Table.Td></Table.Tr>
+              <Table.Td>{Rs === null ? "no salt in the tank" : "observed: one minus the permeate concentration over that of the tank, with the sieving that the case declares"}</Table.Td></Table.Tr>
             <Table.Tr><Table.Th>Rejection of PEG</Table.Th>
               <Table.Td>{sol.c_PEG_gL > 0 ? `${g3((1 - run.run.sieving.PEG20000) * 100)} %` : "—"}</Table.Td>
               <Table.Td>{sol.c_PEG_gL > 0 ? "declared (the protocol assumes it); the engine does not compute it" : "no PEG in the tank"}</Table.Td></Table.Tr>
@@ -297,7 +306,7 @@ const T5F = ["Pf", "Pr", "rate", "cT", "cP", "Rs"] as const;
 
 function VerdictLine({ v }: { v: RowVerdict | null }): JSX.Element | null {
   if (!v) return null;
-  if (v.missing > 0) return <Text size="xs" c="dimmed" data-uf-verdict="incomplete">{`not complete: ${v.missing} ${v.missing === 1 ? "number" : "numbers"} to type`}</Text>;
+  if (v.blanks > 0) return <Text size="xs" c="dimmed" data-uf-verdict="incomplete">{`not complete: ${v.blanks} ${v.blanks === 1 ? "number" : "numbers"} to type`}</Text>;
   return v.ok
     ? <Text size="xs" c="teal" data-uf-verdict="ok">consistent with the bench</Text>
     : <Stack gap={0} data-uf-verdict="wrong">{v.messages.map((m) => <Text key={m} size="xs" c="red">{m}</Text>)}</Stack>;
@@ -387,7 +396,7 @@ function TablesSection({ run }: { run: UfRun }): JSX.Element {
         <Button size="xs" variant="default" onClick={() => { setChecked(false); setF3({}); setF5({}); }}>Clear</Button>
         <OriginMark of="page" arithmetic="the checks compare the typed numbers with the engine's recorded point, within 5 % for fluxes and the gauge division for pressures" />
       </Group>
-      {verdicts.length > 0 ? <Text size="sm" data-uf-count="">{`${verdicts.filter((v) => v.ok).length} of ${verdicts.length} rows agree with the bench, ${verdicts.filter((v) => !v.ok && v.missing === 0).length} need another look, ${verdicts.filter((v) => v.missing > 0).length} are not complete.`}</Text> : null}
+      {verdicts.length > 0 ? <Text size="sm" data-uf-count="">{`${verdicts.filter((v) => v.ok).length} of ${verdicts.length} rows agree with the bench, ${verdicts.filter((v) => !v.ok && v.blanks === 0).length} need another look, ${verdicts.filter((v) => v.blanks > 0).length} are not complete.`}</Text> : null}
     </Stack>
   );
 }
@@ -698,12 +707,13 @@ function Problems({ run }: { run: UfRun }): JSX.Element {
 
 export function ufBlocks(parts: { bench: React.ReactNode; tables: React.ReactNode; figures: React.ReactNode;
   optimum: React.ReactNode; measured: React.ReactNode; problems: React.ReactNode;
-  plant?: React.ReactNode; cost?: React.ReactNode; plantProblems?: React.ReactNode }): LessonBlock[] {
+  explore?: React.ReactNode; walls?: React.ReactNode; plant?: React.ReactNode; decision?: React.ReactNode; cost?: React.ReactNode; plantProblems?: React.ReactNode }): LessonBlock[] {
   const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
   const step = (id: string, n: number, ...after: Piece[]): LessonBlock =>
     ({ id, title: UF_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
   return [
-    step("bench", 1, bench(parts.bench)),
+    ...(parts.explore ? [{ id: "explore", title: "Flux against pressure, one point at a time", pieces: [bench(parts.explore)] }] : []),
+    step("bench", 1, ...(parts.walls ? [bench(parts.walls)] : []), bench(parts.bench)),
     { id: "tables", title: "The record tables of the protocol", pieces: [bench(parts.tables)] },
     step("rejection", 2),
     { id: "figures", title: "The three figures of the report", pieces: [bench(parts.figures)] },
@@ -712,8 +722,9 @@ export function ufBlocks(parts: { bench: React.ReactNode; tables: React.ReactNod
     { id: "measured", title: "Two student groups' measured data", pieces: [bench(parts.measured)] },
     { id: "problems", title: "Problems", pieces: [bench(parts.problems)] },
     ...(parts.plant ? [step("plant", 5, bench(parts.plant))] : []),
+    ...(parts.decision ? [{ id: "plant-decision", title: "The decision: less area or less water", pieces: [bench(parts.decision)] }] : []),
     ...(parts.cost ? [{ id: "plant-cost", title: "The cost sheet", pieces: [bench(parts.cost)] }] : []),
-    ...(parts.plantProblems ? [{ id: "plant-problems", title: "Problems 5 to 11: the plant room", pieces: [bench(parts.plantProblems)] }] : []),
+    ...(parts.plantProblems ? [{ id: "plant-problems", title: "Problems 5 to 12: the plant room", pieces: [bench(parts.plantProblems)] }] : []),
   ];
 }
 

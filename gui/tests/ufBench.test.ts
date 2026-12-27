@@ -123,8 +123,8 @@ describe("the record tables are checked, and the slip is named", () => {
     const J = (r.dV_mL / 1000) / (RUN.area_m2 * (r.dt_s / 3600));
     const base = { Pf: r.Pf_bar, Pr: r.Pr_bar, dV_mL: r.dV_mL, dt_s: r.dt_s };
     const blank = checkTable3Row(t, { ...base, J, dt_s: NaN });
-    expect(blank).toMatchObject({ ok: false, missing: 1 });
-    expect(checkTable5Row("PEG20", 4, { Pf: 4, Pr: 4, rate_mLs: 0.3, cTank: 2, cPerm: 2, Rs_pct: NaN })).toMatchObject({ ok: false, missing: 1 });
+    expect(blank).toMatchObject({ ok: false, blanks: 1 });
+    expect(checkTable5Row("PEG20", 4, { Pf: 4, Pr: 4, rate_mLs: 0.3, cTank: 2, cPerm: 2, Rs_pct: NaN })).toMatchObject({ ok: false, blanks: 1 });
     expect(checkTable3Row(t, { ...base, J: J * RUN.area_m2 }).messages.join(" ")).toMatch(/area was forgotten/);
     expect(checkTable3Row(t, { ...base, J: J * 1000 }).messages.join(" ")).toMatch(/milliliters/);
     expect(checkTable3Row(t, { ...base, J: J * 3600 }).messages.join(" ")).toMatch(/3600/);
@@ -153,7 +153,7 @@ describe("the page", () => {
   it("draws the schematic, both tables, three figures, the readings and four problems with their solutions, and says it is recorded", () => {
     for (const k of ["data-uf-schematic", 'data-uf-table="3"', 'data-uf-table="5"', 'data-uf-plot="flux-pressure"', 'data-uf-plot="plateau-lnC"',
       'data-uf-plot="F-C"', "data-uf-readings", "data-uf-fits"]) expect(html).toContain(k);
-    expect((html.match(/data-problem-solution/g) ?? []).length).toBe(4 + 7)  // P1-P4 of the bench, P5-P11 of the plant room;
+    expect((html.match(/data-problem-solution/g) ?? []).length).toBe(4 + 8);  // P1-P4 of the bench, P5-P12 of the plant room
     expect(html).toMatch(/recorded/);
 
   });
@@ -170,7 +170,7 @@ describe("the page", () => {
   });
   it("carries no flux, k or c_g literal: the source reads them from the case", () => {
     const strip = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
-    for (const f of ["experiments/UfBench.tsx", "experiments/ufBenchModel.ts", "ufBenchLesson.ts", "UfBenchTool.tsx"]) {
+    for (const f of ["experiments/UfBench.tsx", "experiments/UfKnee.tsx", "experiments/ufKneeModel.ts", "experiments/UfDecision.tsx", "experiments/ufBenchModel.ts", "ufBenchLesson.ts", "UfBenchTool.tsx"]) {
       const src = strip(readFileSync(join(DIR, f), "utf8"));
       expect(src, f).not.toMatch(/\b(12\.2|3\.3889|300)\b/);
       expect(src, f).not.toMatch(/\b(c_g|k)\s*=\s*\d/);

@@ -184,9 +184,9 @@ export function readings(id: string, tmp: number, run: UfRun = RUN): Readings {
   };
 }
 
-/** `missing`: how many numbers of the row are not typed yet; a row with any is neither right nor wrong. */
-export interface RowVerdict { ok: boolean; messages: string[]; missing: number; }
-const missingIn = (row: object): number => Object.values(row).filter((v) => !Number.isFinite(v)).length;
+/** `blanks`: how many cells of the row are still blank; a row with any is neither right nor wrong. */
+export interface RowVerdict { ok: boolean; messages: string[]; blanks: number; }
+const blanksIn = (row: object): number => Object.values(row).filter((v) => !Number.isFinite(v)).length;
 
 const rel = (a: number, b: number): number => Math.abs(a - b) / Math.abs(b);
 const FACTORS: readonly [number, string][] = [
@@ -218,8 +218,8 @@ export interface Table3Row { Pf: number; Pr: number; dV_mL: number; dt_s: number
 
 /** Table 3 of the protocol (pure water): one row per recorded TMP. */
 export function checkTable3Row(tmp: number, row: Table3Row, run: UfRun = RUN): RowVerdict {
-  const missing = missingIn(row);
-  if (missing > 0) return { ok: false, messages: [], missing };
+  const blanks = blanksIn(row);
+  if (blanks > 0) return { ok: false, messages: [], blanks };
   const r = readings("water", tmp, run);
   const msgs: string[] = [];
   if (Math.abs(row.Pf - r.Pf_bar) > 0.15) msgs.push(`P_f: the inlet gauge reads ${r.Pf_bar} bar.`);
@@ -227,15 +227,15 @@ export function checkTable3Row(tmp: number, row: Table3Row, run: UfRun = RUN): R
   if (rel(row.dV_mL, r.dV_mL) > 0.05) msgs.push(`dV_p: the cylinder holds ${r.dV_mL} mL when the stopwatch stops.`);
   if (Math.abs(row.dt_s - r.dt_s) > 0.1 * r.dt_s * 0.5 + 0.2) msgs.push(`dt: the stopwatch shows ${r.dt_s} s.`);
   msgs.push(...diagnoseFlux(row.J, { dV_mL: row.dV_mL, dt_s: row.dt_s }, fluxLMH("water", tmp, run), run.area_m2));
-  return { ok: msgs.length === 0, messages: msgs, missing: 0 };
+  return { ok: msgs.length === 0, messages: msgs, blanks: 0 };
 }
 
 export interface Table5Row { Pf: number; Pr: number; rate_mLs: number; cTank: number; cPerm: number; Rs_pct: number; }
 
 /** Table 5 (PEG + NaCl): nine rows (three solutions x three TMP). */
 export function checkTable5Row(id: string, tmp: number, row: Table5Row, run: UfRun = RUN): RowVerdict {
-  const missing = missingIn(row);
-  if (missing > 0) return { ok: false, messages: [], missing };
+  const blanks = blanksIn(row);
+  if (blanks > 0) return { ok: false, messages: [], blanks };
   const msgs: string[] = [];
   const q = permeateMLs(id, tmp, run), R = rejectionNaClPct(id, tmp, run) ?? 0;
   const cT = run.c_NaCl_gL, cP = cT * (1 - R / 100);
@@ -246,7 +246,7 @@ export function checkTable5Row(id: string, tmp: number, row: Table5Row, run: UfR
   const own = (1 - row.cPerm / row.cTank) * 100;
   if (Math.abs(row.Rs_pct - own) > 0.1) msgs.push(`R_s does not follow from the two typed readings: 1 - ${row.cPerm}/${row.cTank} = ${own.toFixed(3)} %.`);
   else if (Math.abs(row.Rs_pct - R) > 0.5) msgs.push(`R_s is ${R.toFixed(3)} % at this point (the sieving of NaCl is declared, PEG is retained).`);
-  return { ok: msgs.length === 0, messages: msgs, missing: 0 };
+  return { ok: msgs.length === 0, messages: msgs, blanks: 0 };
 }
 
 // ---- the students' measured data ------------------------------------------------

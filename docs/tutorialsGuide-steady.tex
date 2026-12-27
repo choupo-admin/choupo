@@ -16408,6 +16408,65 @@ The group-A table has no pure-water point and two pressure columns the report do
 \goldmore{3}
 \end{tutgolden}
 
+\clearpage
+\tutentry{membrane31\_labstak\_below\_the\_knee}{tutorials/steady/membranes/membrane31\_labstak\_below\_the\_knee}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (modWater) at (0.0,-0.0) {\textbf{modWater}\\[-1pt]{\tiny spiralWoundModule}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (modPEG5) at (0.0,-1.7) {\textbf{modPEG5}\\[-1pt]{\tiny spiralWoundModule}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (modPEG20) at (0.0,-3.4) {\textbf{modPEG20}\\[-1pt]{\tiny spiralWoundModule}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (modPEG80) at (0.0,-5.1) {\textbf{modPEG80}\\[-1pt]{\tiny spiralWoundModule}};
+  \draw[->] ($(modWater.west)+(-1.05,0.00)$) -- ($(modWater.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feedWater};
+  \draw[->] ($(modPEG5.west)+(-1.05,0.00)$) -- ($(modPEG5.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feedPEG5};
+  \draw[->] ($(modPEG20.west)+(-1.05,0.00)$) -- ($(modPEG20.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feedPEG20};
+  \draw[->] ($(modPEG80.west)+(-1.05,0.00)$) -- ($(modPEG80.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feedPEG80};
+  \draw[->] ($(modWater.east)+(0,-0.17)$) -- ($(modWater.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {retentate\_water};
+  \draw[->] ($(modWater.east)+(0,0.17)$) -- ($(modWater.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {permeate\_water};
+  \draw[->] ($(modPEG5.east)+(0,-0.17)$) -- ($(modPEG5.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {retentate\_PEG5};
+  \draw[->] ($(modPEG5.east)+(0,0.17)$) -- ($(modPEG5.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {permeate\_PEG5};
+  \draw[->] ($(modPEG20.east)+(0,-0.17)$) -- ($(modPEG20.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {retentate\_PEG20};
+  \draw[->] ($(modPEG20.east)+(0,0.17)$) -- ($(modPEG20.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {permeate\_PEG20};
+  \draw[->] ($(modPEG80.east)+(0,-0.17)$) -- ($(modPEG80.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {retentate\_PEG80};
+  \draw[->] ($(modPEG80.east)+(0,0.17)$) -- ($(modPEG80.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {permeate\_PEG80};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{LabStak M20 bench, seven pressures from below the knee to the plateau: PEG 20 000 + NaCl at three concentrations, and water}
+\begin{tutnarrative}
+the bench of membrane29 at pressures low enough to see the membrane decide the flux, and then the film.
+
+FOUR MODULES, ONE PER SOLUTION: distilled water, and PEG 20 000 at 5, 20 and 80 g/L each with 1 g/L NaCl. The tank is recirculated in total at 5 L/min, so each module sees the tank composition at every pass.
+
+THE PRESSURE SWEEP (system/outerDict). The feed stays at 1.01325 + 6 bar absolute and the PERMEATE side of the four modules moves together, so the transmembrane pressure is 0.25, 0.5, 1, 1.5, 2, 4 and 6 bar with no pressure drop along the channel (`dP\_feed\_total 0`, declared).
+
+THE LAW (`transport gelPolarisation`): J = A\_w TMP until the polymer at the wall reaches c\_g; then J = k ln(c\_g/C) whatever the pressure. The README gives the pressure at which each of the three solutions gets there.
+
+EVERY MEMBRANE AND FILM NUMBER IS DECLARED and is the one of membrane29, whose README says where each comes from: A\_w = 25.0 L/(m2 h bar), k\_film = 12.2 L/(m2 h), c\_gel = 300 g/L, sieving 0 for the polymer and 0.99 for the salt, 0.036 m2. Nothing here is a measurement.
+
+\end{tutnarrative}
+\tutreadme{The bench of membrane29\_labstak\_m20\_peg\_nacl with one thing changed: the pressures. The protocol of that session measures at 2, 4 and 6 bar, where every polymer solution is already on its plateau, so its points cannot show where the plateau begins. Here the same module, the same declared membrane and the same four solutions (distilled water; PEG 20 000 at 5, 20 and 80 g/L with NaCl at 1 g/L) are run at 0.25, 0.5, 1, 1.5, 2, 4 and 6 bar.}
+\tutreadme{Run: choupoSolve tutorials/steady/membranes/membrane31\_labstak\_below\_the\_knee (28 points, under a second; the table is sweep\_TMP.csv).}
+\tutreadme{At 0.25 and 0.5 bar the four solutions give one flux: the membrane alone decides it, and the polymer is not seen. Each solution then leaves that line at its own pressure, the most concentrated first.}
+\tutreadme{The polymer at the wall is the bulk concentration times (1 + Gamma), both in the profile of each module. Where the solution enters, at 20 g/L, it is 33.4 g/L at 0.25 bar, 55.7 at 0.5 bar, 155 at 1 bar, and 300 g/L, the declared gel concentration, from 1.5 bar on.}
+\tutreadme{The membrane gives 33.04 L/(m2 h) at 33.04/25 = 1.32 bar: the knee lies between the points at 1 and at 1.5 bar. The same line gives 2.00 bar at 5 g/L and 0.65 bar at 80 g/L. The run prints 33.01 and not 33.04 because it is the mean over the module, and the solution leaves 0.4 \% more concentrated than it enters. At 5 g/L the point at 2 bar stands on the knee itself: 49.91 against 50.00 of the membrane's line.}
+\tutreadme{Below the knee the wall follows from the film: at 20 g/L and 1 bar, 20 exp(25/12.2) = 155 g/L.}
+\begin{tutgolden}
+\goldrow{stream}{feedPEG20}{F}{0.004536537075}
+\goldrow{stream}{feedPEG20}{T}{298.15}
+\goldrow{stream}{feedPEG5}{F}{0.00459414124167}
+\goldrow{stream}{feedPEG5}{T}{298.15}
+\goldrow{stream}{feedPEG80}{F}{0.00430620374167}
+\goldrow{stream}{feedPEG80}{T}{298.15}
+\goldrow{stream}{feedWater}{F}{0.00461188888889}
+\goldrow{stream}{feedWater}{T}{298.15}
+\goldrow{stream}{permeate\_PEG20}{F}{1.83424699139e-05}
+\goldrow{stream}{permeate\_PEG20}{T}{298.15}
+\goldrow{stream}{permeate\_PEG5}{F}{2.07840367393e-05}
+\goldrow{stream}{permeate\_PEG5}{T}{298.15}
+\goldrow{stream}{permeate\_PEG80}{F}{9.04236702327e-06}
+\goldrow{stream}{permeate\_PEG80}{T}{298.15}
+\goldmore{63}
+\end{tutgolden}
+
 \subsection{optimisation}
 \grouptheory{optimisation}
 \clearpage
