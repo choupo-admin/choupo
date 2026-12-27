@@ -77,7 +77,7 @@
   lessonTex.ts for why `throwOnError: false` is the wrong shape here.
 \*---------------------------------------------------------------------------*/
 
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { Anchor, Box, Text, Title } from "@mantine/core";
 
 import { displayPieces, renderTex, splitInlineTex } from "./lessonTex.js";
@@ -186,12 +186,15 @@ export const LEAST_FIT = 0.65;
 export const fitScale = (needs: number, has: number): number =>
   (has <= 0 || needs <= has ? 1 : Math.max(LEAST_FIT, Math.floor((100 * has) / needs) / 100));
 
+/** Before the paint in a browser; a test that renders to text has no layout. */
+const useFit = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 /** A displayed equation.  On a page too narrow for it, equations written side
  *  by side go one below the other, and one still too wide is made smaller
  *  (C1097). */
 function DisplayTex({ src }: { src: string }): JSX.Element {
   const ref = useRef<HTMLElement>(null);
-  useLayoutEffect(() => {
+  useFit(() => {
     const el = ref.current;
     if (el === null) return undefined;
     let width = -1;

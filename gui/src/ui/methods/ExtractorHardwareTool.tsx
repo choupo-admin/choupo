@@ -293,10 +293,15 @@ const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
 const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
   ({ id, title: EXTRACTOR_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
 
+const SO_FAR: Record<Known, string> = {
+  1: "The design so far: the stages", 2: "The design so far: which liquid makes drops", 3: "The design so far: how fast the drops may move",
+  4: "The design so far: the diameter", 5: "The design of the column",
+};
+
 /** The design so far, after a group of examples: the same drawing and table each time, filled as far as the chapter has come. */
 const soFar = (known: Known): Piece => bench(
   <Box p="xs" style={CARD} data-design-stage={known}>
-    <Title order={5}>{known === 5 ? "The design of the column" : "The design so far"}</Title>
+    <Title order={5}>{SO_FAR[known]}</Title>
     <DesignFigure known={known} mark={<Box>{runMark("five ideal stages and the recovery")}{known >= 3 && <>{declared(`half of flooding, three characteristic velocities${known >= 5 ? " and the HETS" : ""}`)}{pageMark(NOT_ENGINE)}</>}</Box>} />
   </Box>);
 
