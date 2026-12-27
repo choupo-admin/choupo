@@ -286,7 +286,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "which is why the condenser duty every Choupo column case publishes "
       + "is a relief number as well as a utility number.  The vapor relieved is the "
       + "column's overhead: it has the composition of the distillate and is at its "
-      + "dew point at the relieving pressure.  Its latent heat is smaller there than at "
+      + "{@dew-point|dew point} at the relieving pressure.  Its latent heat is smaller there than at "
       + "the operating pressure, so the same heat makes more vapor than the "
       + "condenser receives in normal operation.",
     formula: String.raw`W = \frac{\dot Q_\mathrm{c}}{\lambda(p_1)}`,

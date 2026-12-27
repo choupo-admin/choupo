@@ -222,7 +222,7 @@ export const CASE_STUDY_STEPS: readonly LessonStep[] = [
       + "relief device is sized for the vapor the overhead line carries.  The card gives that flow as the page's "
       + "arithmetic on the distillate and the reflux ratio, the heat the condenser removes, the top pressure of the "
       + "plant, and the reflux drum with the time it is sized for.  The engine's relief sizing "
-      + "computes this cause from the condenser duty and the latent heat at the relieving pressure, which gives a larger "
+      + "computes this cause from the condenser duty and the {@latent-heat|latent heat} at the relieving pressure, which gives a larger "
       + "flow than the card's and is an upper bound.  These cases declare no relief valve, so the chapter sizes no device.",
     leadsTo: {
       tool: "overpressure",
