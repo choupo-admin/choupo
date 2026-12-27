@@ -952,7 +952,7 @@ def arm_f():
 # ---------------------------------------------------------------------------
 REG = ROOT / "tutorials/steady/hydraulics/letdown02_regulator_fails_open"
 CREDO = ROOT / "tutorials/steady/flowsheets/credo01_valve_heater_drum"
-DRUM = '''        { unitName %(u)s;  type vessel;  material carbonSteel;
+FED_VESSEL = '''        { unitName %(u)s;  type vessel;  material carbonSteel;
           designRules { pressureDesign %(pd)s;  volume 2.0 m3; } }
         { unitName %(u)s;  type reliefValve;  material carbonSteel;
           designRules { scenarios ( { scenario controlValveFailure; %(keys)s } ); } }
@@ -993,7 +993,7 @@ def arm_g():
         ideal = Ideal("benzene", "toluene")
         z = {"benzene": 0.4, "toluene": 0.6}
         for pd, chokes in ((3.0, False), (0.3, True)):
-            f, o, rc = fixture(td, "liq%g" % pd, DRUM % {"u": "D1", "pd": pd, "keys": keys}, CREDO)
+            f, o, rc = fixture(td, "liq%g" % pd, FED_VESSEL % {"u": "D1", "pd": pd, "keys": keys}, CREDO)
             n += 1
             its = equipment(o)
             if "D1/psv" not in its:
@@ -1025,7 +1025,7 @@ def arm_g():
                                  ("small", "valve V1; Cv 2; FL 0.90;", "This is not the Cv"),
                                  ("gasFactor", "valve V1; Cv 12; xT 0.70;", "is a liquid"),
                                  ("notAValve", "valve H1; Cv 12; FL 0.90;", "whose outlet enters it")):
-            f, o, rc = fixture(td, name, DRUM % {"u": "D1", "pd": 3.0, "keys": keys}, CREDO)
+            f, o, rc = fixture(td, name, FED_VESSEL % {"u": "D1", "pd": 3.0, "keys": keys}, CREDO)
             n += 1
             if must not in o or "D1/psv" in equipment(o):
                 fails.append("(g) %s: not refused naming %r:\n%s"
