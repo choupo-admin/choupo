@@ -2278,7 +2278,10 @@ Theory Guide: sec:packedAbsorber (equations, validity, refusals, evidence: ident
 <!-- END GENERATED unit-acceptance packedAbsorber -->
 
 ### `stripper`
-Mirror of absorber.
+Mirror of absorber.  The solvent does NOT evaporate: the run says so and prints
+the mole fraction the leaving gas could hold and its share of the solvent fed
+(9.7 % on `stripper01_NH3_water`).  KPIs `K_<c>` at the feed's temperature,
+`K_top_<c>` and `K_bottom_<c>` at the two ends of the solved profile.
 ```
 inputs  (liquidIn  strippingGas );
 outputs (strippedLiquid  richGas );
@@ -2525,7 +2528,9 @@ a 0.23, b 0.567, c 0.33 — Bowen et al. 1997, as used by Geraldes & Afonso
 2007).  Both are evaluated per solute on the solute's own D.
 
 Inputs (`feed`), outputs (`retentate permeate`).  KPIs: `J_w_avg`,
-`R_obs_<solute>`, `water_recovery`, `dP_feed`, etc.
+`R_obs_<solute>`, `recovery_volume` (permeate volume over feed volume, both at the
+feed's density; also published under its older name `water_recovery`),
+`recovery_water` (water in the permeate over water in the feed), `dP_feed`, etc.
 
 **Transport laws** (`transport <word>;`, the local J_w–c_m–c_p problem at
 each channel node):
@@ -5230,10 +5235,12 @@ operation { stages 5;  solvent benzene;  temperature 298.15 K; }
 Example: `extract01_ethanol_water_benzene`.
 
 Beside the rigorous count the unit prints and publishes a Kremser-Souders-Brown
-CHECK (Perry's 9th ed. Eq. 15-43, case A): KPIs `N_shortcut`, `E_shortcut`,
+ESTIMATE of the stage number (Perry's 9th ed. Eq. 15-43, case A, straight line,
+immiscible solvents, molar solute-free ratios; the printed solvent/feed is
+kmol/kmol with the kg/kg beside it): KPIs `N_shortcut`, `E_shortcut`,
 `Kp_feedEnd`, `Kp_raffinateEnd`, with K' = Y/X read from the two end stages the
-cascade solved (solute-free mole ratios).  A check on a straight line, not a
-design; not published when a stage did not split.  An optional declared HETS
+cascade solved.  It can differ from the declared count by two or three stages
+and is not a design; not published when a stage did not split.  An optional declared HETS
 turns stages into a height, a rating on the case's own number (none ships):
 ```
 operation { stages 5;  solvent methylIsobutylKetone;

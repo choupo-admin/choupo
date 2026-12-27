@@ -49,6 +49,16 @@ answer is reached another way than the code it judges:
             point and published a liquid at 450 K and 1 bar, at exit 0
             (C1052).  Its outlet must be the state the isothermal flash finds
             at the same T and P.
+  recoveries  `water_recovery` of a membrane module is a ratio of VOLUMES (at
+            the feed's density) and read as a ratio of water: 15.6 % where
+            16.1 % of the water fed permeates (C1043).  Each named recovery
+            is recomputed from the stream table, and the old key equals the
+            first.
+  shortcuts  the extractor printed solvent over feed without its basis and a
+            shortcut stage number as a CHECK of the declared count; the
+            stripper let a dry gas leave a wet column in silence (C1043).
+            The gate reads the sentence and recomputes the vapour the gas
+            could hold from the K published at the top.
 
 NOT COVERED: that a simplex which passes the driver's one-variable check is at
 the optimum (a ridge at 45 degrees to the axes passes it), the shell-side drop,
@@ -78,7 +88,8 @@ SCAN_ROOTS = ("src", "bin/curate/c523_temperature_rows.py", "tutorials/steady/op
               "tutorials/steady/reactors/equil02_methanol_declared_pathways", "tutorials/batch/reactor/batch26_cooling_failure",
               "tutorials/steady/flash/flash01_benzene_toluene", "tutorials/steady/reactors/cstr03_series_selectivity",
               "tutorials/props/curation/curate13_synthetic_lle_butanol_water", "tutorials/steady/flash/vlle04_two_liquids_decanter", "tutorials/steady/flash/vlle05_produced_feed",
-              "tutorials/steady/thermo/euniquac03_nacl_kcl_heater")
+              "tutorials/steady/thermo/euniquac03_nacl_kcl_heater", "tutorials/steady/membranes/membrane01_RO_NaCl_seawater",
+              "tutorials/steady/absorption/stripper01_NH3_water", "tutorials/steady/absorption/extract03_acetic_acid_mibk_perry")
 failures = []
 
 
@@ -362,13 +373,55 @@ def arm_boilingbrine(tmp):
              % (T, vf, r["kpis"]["f"]["V_over_F"]))
 
 
+def flows(case, stream):
+    s = (case / "converged" / stream).read_text()
+    return {k: float(v) for k, v in re.findall(r"^\s*(\w+)\s+([0-9.eE+-]+) kmol/h;", s, re.M)}
+
+
+def arm_recoveries(tmp):
+    c = copy(tmp, "ro", "steady/membranes/membrane01_RO_NaCl_seawater")
+    rc, out = run("choupoSolve", c)
+    r = result(out) if rc == 0 else None
+    if r is None:
+        fail("recoveries: membrane01: exit %d" % rc)
+        return
+    k, f, p = r["kpis"]["ROunit"], flows(c, "feed"), flows(c, "permeate")
+    M = r["componentMolarMass"]
+    mass = sum(p[x] * M[x] for x in p) / sum(f[x] * M[x] for x in f)     # one density: the ratio of volumes is that of masses
+    for name, want in (("recovery_volume", mass), ("water_recovery", mass), ("recovery_water", p["water"] / f["water"])):
+        got = k.get(name)
+        if got is None or abs(got - want) > 1e-6:
+            fail("recoveries: `%s` of membrane01 is %s; the stream table gives %.5f" % (name, "not published" if got is None else "%.5f" % got, want))
+
+
+def arm_shortcuts(tmp):
+    rc, out = run("choupoSolve", copy(tmp, "ext", "steady/absorption/extract03_acetic_acid_mibk_perry"))
+    m = re.search(r"Solvent / feed\s*=\s*([0-9.]+) kmol/kmol \(molar basis; ([0-9.]+) kg/kg\)", out)
+    if rc != 0 or not m or abs(float(m.group(2)) - 2.0) > 0.02:
+        fail("shortcuts: extract03 is fed 200 kg/h of solvent on 100 kg/h; its report %s"
+             % ("says %s kg/kg" % m.group(2) if m else "gives the ratio with no basis"))
+    if "Shortcut ESTIMATE of the stage number" not in out:
+        fail("shortcuts: extract03 prints its shortcut stage number without saying that it is an estimate")
+    c = copy(tmp, "str", "steady/absorption/stripper01_NH3_water")
+    rc, out = run("choupoSolve", c)
+    m = re.search(r"does not evaporate in this unit.*?mole fraction of ([0-9.]+), that is ([0-9.]+) % of the solvent fed", out)
+    if rc != 0 or not m:
+        fail("shortcuts: stripper01's gas leaves the wet column dry and the run does not say it (exit %d)" % rc)
+        return
+    k, feed, gas = result(out)["kpis"]["stripper"], flows(c, "liquidFeed"), flows(c, "richGas")
+    top = feed["water"] / sum(feed.values())
+    y = k["K_top_water"] * top                      # the feed's own water fraction, 5 % NH3: the top stage's is within 4 % of it
+    if abs(float(m.group(1)) / y - 1.0) > 0.05 or abs(float(m.group(2)) / (100 * sum(gas.values()) * y / (1 - y) / feed["water"]) - 1.0) > 0.08:
+        fail("shortcuts: stripper01 says %s of water in the gas and %s %% of the solvent; K at the top gives %.4f" % (m.group(1), m.group(2), y))
+
+
 def main():
     if not (ROOT / "build/linux64Gcc/choupoSolve").exists():
         print("check_exit_zero_answers: the engine is not built -- build first")
         return 1
     with tempfile.TemporaryDirectory() as td:
         for arm in (arm_counts, arm_scan, arm_drop, arm_mode, arm_boiling, arm_mixer, arm_cstr, arm_simplex, arm_twolayers, arm_twoliquids,
-                    arm_boilingbrine):
+                    arm_boilingbrine, arm_recoveries, arm_shortcuts):
             arm(Path(td))
     if failures:
         for x in failures:
@@ -381,7 +434,9 @@ def main():
           " flash's phase state with a duty the stream table closes; Monod growth with decay has its steady state (three balances by"
           " hand); three temperatures searched by Nelder-Mead give no less than one; a mixture inside a liquid-liquid gap boils at the one"
           " temperature at which each of its two liquids boils; a heater and a phase changer on a package of two liquids leave in the"
-          " state a drum at the same T and P finds, at no cost to it; a brine heated past its boiling point leaves boiling.  NOT checked: that a simplex passing the"
+          " state a drum at the same T and P finds, at no cost to it; a brine heated past its boiling point leaves boiling;"
+          " a membrane module's two recoveries are those of the stream table; the extractor names the basis of its solvent ratio and"
+          " calls its shortcut an estimate; the stripper says its solvent does not evaporate.  NOT checked: that a simplex passing the"
           " one-variable check is at the optimum.")
     return 0
 

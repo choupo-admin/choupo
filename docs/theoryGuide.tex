@@ -36539,6 +36539,17 @@ desorption is endothermic, so the liquid \emph{cools} as it is
 stripped (the NH$_3$ case drops $\sim$16.5\,K, the mirror of the
 absorber's $+17$\,K).  $S_i>1$ strips, $S_i<1$ retains.
 
+\paragraph{What the shortcut leaves out.}\label{sec:stripper-dry-gas}
+$K_i$ follows the temperature, so the unit prints it at the solved top and
+bottom temperatures beside the value at the feed's: $2.07$, $1.88$ and $3.63$
+for NH$_3$ on this case; the $S_i$ of the table is the feed's.  The
+\emph{solvent does not evaporate}: the gas leaves dry and the liquid is not
+cooled by evaporation.  At equilibrium with the liquid at the top the gas would
+hold $y_w=K_w x_w$, and carry $V\,y_w/(1-y_w)$ of solvent.  The unit prints that
+estimate on every run: $y_w=0.081$ here, 9.7\,\% of the water fed.  A
+\code{distillationColumn} solves the solvent as any other component
+(\file{stripper01\_sour\_water}).
+
 \begin{tutoriallink}
 \file{tutorials/steady/absorption/absorber01\_NH3\_water} --- 6-stage NH$_3$
 scrubber, the exothermic temperature bulge. \\
@@ -38631,11 +38642,24 @@ index as \code{Gamma\_<$s$>\_elem<$k$>}: a solute is named by its species, never
 by its position in the component list (the KPI was the \emph{first} solute's,
 so reversing the list changed it).
 
+\paragraph{Two recoveries.}\label{sec:membrane-two-recoveries}
+The march counts volumes, all at the density of the feed, and its recovery is
+\begin{equation}
+r_V=\frac{Q_P}{Q_F}\;(=\dot m_P/\dot m_F\text{ with one density}),\qquad
+r_w=\frac{F_P\,x_{w,P}}{F_F\,x_{w,F}},
+\end{equation}
+where $r_w$ is the share of the \emph{water} fed that permeates, read from the
+stream table.  They are two numbers: on \file{membrane01\_RO\_NaCl\_seawater}
+$r_V=15.58\,\%$ and $r_w=91.677/569.02=16.11\,\%$, because the salt stays in the
+feed's mass and not in the permeate's.  The unit prints both and publishes
+\code{recovery\_volume} and \code{recovery\_water}; \code{water\_recovery} is the
+older key of $r_V$, kept for the cases that read it.
+
 \begin{example}[Seawater RO, \file{membrane01\_RO\_NaCl\_seawater}]
 35\,g/L NaCl at 55\,bar through an SW30HR-style element ($A_w$, $B_s$
 for NaCl, $k=50\,\mu$m/s): the inner Newton balances $J_w$ against the
 $\sim$28\,bar osmotic back-pressure, giving $J_{w,\text{avg}}\approx
-13\,\mu$m/s, $\sim$15.6\,\% water recovery and \textbf{99.78\,\%
+13\,\mu$m/s, 15.6\,\% volume recovery (16.1\,\% of the water fed) and \textbf{99.78\,\%
 observed NaCl rejection}; the NaCl mass balance closes to $<0.04\,\%$.
 Switching the osmotic block to Pitzer (\file{membrane06\_pitzer})
 lowers $\Delta\pi$ by $\sim$8\,\% and lifts recovery to 17.2\,\%.
