@@ -2183,7 +2183,7 @@
         },
         {
           "tool": "networks-in-thermodynamics",
-          "why": "A predicted pair where none was measured: what a neural network is, and how far one prediction holds."
+          "why": "A predicted pair where none was fitted to measurements: what a neural network is, and how far one prediction holds."
         },
         {
           "tool": "model-fitting",

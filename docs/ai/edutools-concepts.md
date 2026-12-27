@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 479 concepts, each with one home section, and 1973 links to them from the prose of 206 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 479 concepts, each with one home section, and 1972 links to them from the prose of 206 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -81,7 +81,7 @@ There are 479 concepts, each with one home section, and 1973 links to them from 
 | Exergy (`exergy`) | - | `what-is-exergy`: Physical exergy of a stream (`step=physical-exergy-of-a-stream`) | 10 chapters |
 | Exergy destruction (`exergy-destruction`) | exergy destroyed, exergy is destroyed, destroyed exergy, lost work | `what-is-exergy`: Exergy destruction (`step=exergy-destruction`) | 3 chapters |
 | Compressibility factor (`compressibility-factor`) | compressibility factors | `thermometer-trust`: Gas thermometer and compressibility factor (`step=gas-thermometer-and-compressibility-factor`) | 10 chapters |
-| Antoine equation (`antoine-equation`) | Antoine | `property-origins`: Correlated values: vapor pressure and the acentric factor (`step=correlated-values-vapor-pressure-and-the-acentric-factor`) | 5 chapters |
+| Antoine equation (`antoine-equation`) | Antoine | `property-origins`: Correlated values: vapor pressure and the acentric factor (`step=correlated-values-vapor-pressure-and-the-acentric-factor`) | 4 chapters |
 | Activity coefficient from measured equilibrium (`activity-coefficient-from-data`) | activity coefficients from measured equilibrium | `property-trust`: Activity coefficients from measured equilibrium (`step=activity-coefficients-from-measured-equilibrium`) | 1 chapters |
 | Herington's area test (`herington-area-test`) | area test of Herington, area test | `property-trust`: Area test of Herington (`step=area-test-of-herington`) | 3 chapters |
 | Residual of a fitted point (`fit-residual`) | residual of point k | `database-to-parameters`: Objective function (`step=objective-function`) | 1 chapters |
