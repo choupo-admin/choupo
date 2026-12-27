@@ -470,6 +470,9 @@ ENTRIES = [
        note="C1075: ethyl acetate + water on a typed UNIQUAC pair, without a pair, ideal and on the two group methods, beside the "
             "recommended solubilities typed from their pages; four NRTL pairs of 1-butanol + water scored on the measured files of "
             "curate14, read by the chapter networks-in-thermodynamics; needs the built engine"),
+    _e("kineticTheorySim", ["gui/src/ui/methods/kineticTheorySim.json", "gui/src/ui/methods/kineticTheory/*.json"],
+       [PY, "bin/curate/c1088_kinetic_discs.py", "--record"], [PY, "bin/curate/c1088_kinetic_discs.py", "--check"], "pre",
+       note="C1088: recorded hard-disc, hard-sphere and Lennard-Jones simulations of kinetic-theory; not the engine; --record takes nine minutes, --check four seconds"),
     _e("modelFittingTable", ["gui/src/ui/methods/modelFittingTable.json"],
        [PY, "bin/curate/c1081_fitting_rows.py"],
        [PY, "bin/curate/c1081_fitting_rows.py", "--check"], "build",
