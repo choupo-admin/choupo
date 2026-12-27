@@ -41,7 +41,7 @@ export const g = (v: number, n = 3): string => String(Number(v.toPrecision(n))).
 /** Fixed decimals, true minus sign. */
 export const f = (v: number, d = 1): string => (Math.abs(v) < 0.5 * 10 ** -d ? 0 : v).toFixed(d).replace("-", "−");
 /** A whole number of n significant digits with a thin space between the thousands. */
-export const k = (v: number, n = 3): string => String(Math.round(Number(v.toPrecision(n)))).replace(/\B(?=(\d{3})+$)/g, "\u2009");
+export const k = (v: number, n = 3): string => String(Math.round(Number(v.toPrecision(n)))).replace(/\B(?=(\d{3})+$)/g, "\u202f");
 const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
 /** a × 10ⁿ. */
 export const sci = (v: number, n = 2): string => { const [m, e] = v.toExponential(n - 1).split("e"); return `${m} × 10${Number(e) < 0 ? "⁻" : ""}${[...String(Math.abs(Number(e)))].map((c) => SUP[Number(c)]).join("")}`; };
