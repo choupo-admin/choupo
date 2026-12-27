@@ -17,6 +17,7 @@
 #include "DesignDefaults.H"
 #include "ReliefArithmetic.H"
 #include "ReliefScenarios.H"
+#include "ReliefTable.H"
 #include "core/RegistryRefusal.H"
 #include "thermo/ThermoPackage.H"
 
@@ -163,6 +164,9 @@ std::vector<EquipmentSizing> ReliefValveSize::size(const std::string& unitName,
             }
         for (const auto& s : produced)
             if (!consumed.count(s)) sectorAsUnit.outs.push_back(s);
+        for (const auto& s : consumed)
+            if (std::find(produced.begin(), produced.end(), s) == produced.end())
+                sectorAsUnit.ins.push_back(s);
         if (produced.empty())
             throw std::runtime_error(who + ": neither a unit nor a sector of the"
                 " solved topology, so its outlets are unknown.");
@@ -203,6 +207,7 @@ std::vector<EquipmentSizing> ReliefValveSize::size(const std::string& unitName,
     d.equipmentType = "reliefValve";
     d.material      = material.name;
     d.relief.protects = item->itemId();
+    d.relief.Pset_g   = Pset_g;
     d.notCostedBecause = "a pressure-relief valve: this engine carries no cost"
         " correlation for a relief device and none is invented, so the capital"
         " total does not include it";
@@ -250,11 +255,13 @@ std::vector<EquipmentSizing> ReliefValveSize::size(const std::string& unitName,
         else if (w == "fire")           reliefScenario::fire(c, sd, rs);
         else                            reliefScenario::coolingFailure(c, sd, rs);
 
-        if (rs.lowerBound) bounds += (bounds.empty() ? "" : ", ") + rs.prefix;
+        if (rs.bound == "lower") bounds += (bounds.empty() ? "" : ", ") + rs.prefix;
         if (rs.A_mm2 > Agov) { Agov = rs.A_mm2; d.relief.governing = rs.prefix; }
         d.relief.scenarios.push_back(rs);
     }
 
+    for (auto& rs : d.relief.scenarios)
+        rs.status = rs.prefix == d.relief.governing ? "GOVERNS" : "sized";
     //  THE GOVERNING CAUSE IS THE LARGEST AREA COMPUTED, and a lower bound is
     //  not a size: said on the sheet and in the basis, never left bare.
     if (!bounds.empty())
@@ -263,9 +270,9 @@ std::vector<EquipmentSizing> ReliefValveSize::size(const std::string& unitName,
             + bounds + "): the liquid leaves the valve as two phases and needs"
               " more area than printed, so the governing cause is the largest"
               " of the areas COMPUTED";
-        std::cout << "  [relief] reliefValve '" << unitName << "': "
-                  << d.relief.caveat << "\n";
     }
+    reliefTable::complete(c, d.relief);
+    reliefTable::print(d, unitName);
 
     d.set("A_relief", Agov, "mm2");
     d.basis = "ONE relief valve set at the protected item's design pressure"

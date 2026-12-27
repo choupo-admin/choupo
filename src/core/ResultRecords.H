@@ -206,9 +206,10 @@ struct ReliefScenario
     //  One sentence a number cannot carry: the hypothesis of the row, or what
     //  its number is not.  Empty when there is nothing to add.
     std::string note;
-    //  The liquid equation on a liquid that FLASHES in the valve: the area
-    //  printed is smaller than the one needed (C645).
-    bool        lowerBound = false;
+    //  What the row's area is when it is not THE area (C645): `lower` -- the
+    //  liquid equation on a liquid that flashes in the valve; `upper` -- a load
+    //  whose credits are printed and not taken; empty otherwise.
+    std::string bound;
     //  The row's four numbers, as `values` publishes them under `prefix`.
     scalar      W_kg_h = 0.0, P1_Pa = 0.0, T1_K = 0.0, A_mm2 = 0.0;
 };
@@ -227,6 +228,8 @@ struct ReliefAbsence
 struct ReliefService
 {
     std::string                 protects;    // the protected item's id
+    std::string                 side;        // tube | shell, on an exchanger with two design pressures
+    scalar                      Pset_g = 0.0;// [Pa] gauge
     std::vector<ReliefScenario> scenarios;
     std::vector<ReliefAbsence>  absent;
     std::string                 governing;   // the governing scenario's prefix

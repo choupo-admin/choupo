@@ -63,6 +63,16 @@ them:
 So the real load is smaller and nobody knows it without a dynamic calculation.
 A valve is sized on the bound, and the facts say how much is margin.
 
+## The causes nobody computed
+
+A valve fails on the cause left off its list, so the run prints a row for
+every cause of the family and writes the table in
+`reports/equipment/reliefScenarios.csv`. Here a failed feed valve is **not
+credible**, for the reason the case gives (the feed is pumped from a tank at
+1 bar). A fire, a broken tube and a liquid shut in are **not declared**: nobody
+has judged them yet. Try adding a fire to `notCredible` with your own reason,
+and ask whether you would sign it.
+
 ## What is not here
 
 No measured column stands behind these numbers. The vapour pressure curves

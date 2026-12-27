@@ -499,6 +499,9 @@ std::size_t write(const std::string&                       caseRoot,
                 o << "        {\n";
                 o << "            prefix      " << s.prefix << ";\n";
                 o << "            scenario    " << s.scenario << ";\n";
+                o << "            status      " << s.status << ";\n";
+                if (!s.bound.empty())
+                    o << "            bound       " << s.bound << ";\n";
                 o << "            stream      \"" << s.stream << "\";\n";
                 o << "            phase       " << s.phase << ";\n";
                 o << "            regime      " << s.regime << ";\n";
@@ -506,6 +509,13 @@ std::size_t write(const std::string&                       caseRoot,
                     o << "            note        \"" << s.note << "\";\n";
                 o << "        }\n";
             }
+            o << "    );\n";
+            o << "    //  The other causes of the family: ruled out by the case,"
+                 " declared by nobody,\n    //  or without a load equation for"
+                 " this unit.\n    notComputed\n    (\n";
+            for (const auto& a : r.absent)
+                o << "        { scenario " << a.scenario << "; status \""
+                  << a.status << "\"; reason \"" << a.reason << "\"; }\n";
             o << "    );\n}\n";
         }
 

@@ -1034,6 +1034,7 @@ DECLARED credible scenarios of an item already sized above it:
             { scenario fire;  environmentFactor 1.0;  drainage adequate; }   // both REQUIRED
             // { scenario coolingFailure; }                      // a COLUMN: no key, everything is read
         );
+        // notCredible ( { scenario fire;  reason "..."; } );        // a cause ruled out; the reason is REQUIRED
         // KdVapour 0.975; KdLiquid 0.65; Kb 1; Kc 1; Kw 1; Kv 1;   else each ANNOUNCED
         // backPressure 0.5 bar;                                    // GAUGE; else 0, announced
     }
@@ -1068,7 +1069,15 @@ the run (`cooling_W_overhead`), what the reboiler's duty boils at P1 and the
 bottoms' boiling point against the utility (`cooling_W_reboiler`,
 `cooling_T_bottoms`, `cooling_T_utility`), and each feed's vapour fraction and
 bubble point at P1.  A partial condenser, a decanter and a unit with no
-condenser duty are refused.  Governing = the largest area, published as
+condenser duty are refused.  EVERY CAUSE OF THE FAMILY GETS A ROW in the
+table of the log, in the sheet's `relief {}` and in
+`reports/equipment/reliefScenarios.csv`: `GOVERNS` or `sized` (with `lower` or
+`upper` bound beside it), `notCredible` with the case's reason (`outlet <s>;`
+narrows it to one line of a blockedOutlet), `NOT DECLARED` with the facts of
+the run that bear on it (an inlet above the design pressure), or `does not
+apply` when the load equation cannot be written (no condenser duty, no
+exchanger, no reaction in the run).  A cause both declared and ruled out is
+refused; an undeclared one is no advisory.  Governing = the largest area, published as
 the REQUIRED effective area; NO API 526 orifice letter is selected (its
 area table is a no-grant standard's, not reproduced -- `check_source_licence`
 refuses it).  Named and refused: `tubeRupture`,

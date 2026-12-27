@@ -22,6 +22,10 @@
                      pressure are all in the run.
     blockedOutlet    the line that closes, because the shell has two.
 
+  `notCredible` rules a cause out, with the reason.  A cause that is neither
+  declared nor ruled out is listed as NOT DECLARED in the table of the run and
+  in reports/equipment/reliefScenarios.csv: here, a fire around the shell.
+
   The source of the exchangers' surface and fouling constants is in the header
   of column17_exchanger_design's postDict; they are the same numbers.
 \*---------------------------------------------------------------------------*/
@@ -106,6 +110,11 @@ sizing
                     { scenario coolingFailure; }
                     { scenario blockedOutlet;  outlet distillate; }
                     { scenario blockedOutlet;  outlet bottoms; }
+                );
+                notCredible
+                (
+                    { scenario controlValveFailure;
+                      reason "the feed is pumped from a tank at 1 bar; the pump cannot reach the design pressure"; }
                 );
             }
         }

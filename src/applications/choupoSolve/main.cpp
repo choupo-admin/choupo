@@ -79,6 +79,7 @@ Description
 #include "outerDriver/EvaluationPool.H"
 #include "io/DesignSheetWriter.H"
 #include "io/EquipmentListWriter.H"
+#include "io/ReliefScenarioWriter.H"
 #include "postProcessing/layout/PlantLayout.H"
 #include "postProcessing/layout/BuildingLayout.H"
 #include "postProcessing/layout/LineSheets.H"
@@ -1448,6 +1449,8 @@ try
             //  the costs a later pass adds, so it is written here too.
             EquipmentListWriter::write(fs::current_path().string(), result,
                                        verbosity);
+            ReliefScenarioWriter::write(fs::current_path().string(), result,
+                                        verbosity);
         } catch (const std::exception& e) {
             //  A sheet that cannot be written must SAY so and must not kill
             //  the run: the answer is already computed and the reports are

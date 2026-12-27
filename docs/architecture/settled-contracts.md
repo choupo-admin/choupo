@@ -2028,7 +2028,10 @@ larger of its run temperature and its dew point at P1; a liquid that flashes
 in the valve keeps the liquid equation's area as a LOWER BOUND, said on the row
 and in the basis; a failed condenser's load is its whole duty over the latent
 heat of the overhead at its dew point at P1, called an UPPER BOUND, the credits
-printed and never taken; the item is `psv`, or `psv_<tag>` when the entry names
+printed and never taken; every cause of the family has a row (`NOT DECLARED`,
+`notCredible` with a reason, `does not apply` by a fact of the run and never by
+the item's name), in the log, on the sheet and in `reliefScenarios.csv`, and no
+advisory; the item is `psv`, or `psv_<tag>` when the entry names
 what it `protects` (C645, 2026-12-26).  Gate:
 `check_relief_valve`.  Record:
 [`docs/design/a-relief-valve-is-a-sized-item.md`](docs/design/a-relief-valve-is-a-sized-item.md).

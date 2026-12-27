@@ -166,7 +166,7 @@ void passLiquid(Context& c, ReliefScenario& row, const sVector& x, scalar rho)
     if (f.known) c.d.set(p + "_P_bubble", f.P * 1e-5, "bar");
     if (f.yes)
     {
-        row.lowerBound = true;
+        row.bound = "lower";
         say = flashingWords;
         row.note += (row.note.empty() ? "" : "; ") + say;
         say = "; its bubble pressure at " + fmt(row.T1_K) + " K is "
@@ -674,6 +674,7 @@ void coolingFailure(Context& c, const DictPtr&, ReliefScenario& row)
     c.d.set(p + "_W",      row.W_kg_h,       "kg/h");
     c.d.set(p + "_P1_abs", row.P1_Pa * 1e-5, "bar");
     c.d.set(p + "_T1",     row.T1_K,         "K");
+    row.bound = "upper";
     row.note = "upper bound: the whole condenser duty as latent heat at P1, no"
                " credit for the reboiler or the feed";
     passVapour(c, row, y);

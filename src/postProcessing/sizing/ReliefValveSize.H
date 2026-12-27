@@ -124,6 +124,9 @@ Description
         scenarios         list   REQUIRED, at least one { scenario <word>; ... }
             blockedOutlet:  outlet <stream>   (required when the unit has several outlets)
             fire:           environmentFactor <->, drainage adequate|inadequate  (both REQUIRED)
+        notCredible       list   { scenario <word>; reason "..."; } a cause the designer
+                                 rules out; every other word of the family is listed
+                                 NOT DECLARED or `does not apply` (ReliefTable.H)
         backPressure      Pa     GAUGE, with its unit (`0.5 bar`); else 0, announced
         KdVapour KdLiquid Kb Kc Kw Kv   -   else the announced defaults
 \*---------------------------------------------------------------------------*/

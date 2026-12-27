@@ -102,6 +102,7 @@ WHAT THIS DOES NOT CHECK, said plainly:
   * THE FLUID PROPERTIES.  Z, k and the bubble point are the package's; this
     gate recomputes the ARITHMETIC on them, not them.
 """
+import csv
 import math
 import os
 import re
@@ -271,6 +272,44 @@ def flashing_rows(case_dir, item_id, it, where):
     if (n > 0) != ("caveat" in sheet):
         fails.append("%s %s: a flashing row and the caveat on the governing claim do not go together" % (where, item_id))
     return n
+
+
+FAMILY = ("blockedOutlet", "fire", "coolingFailure", "tubeRupture", "thermalExpansion",
+          "controlValveFailure", "runawayReaction")
+STATUS = ("GOVERNS", "sized", "notCause", "opens", "notSized", "notCredible", "NOT DECLARED", "does not apply")
+
+
+def table_rows(case_dir, item_id, it, where):
+    """reports/equipment/reliefScenarios.csv: every word of the family is on
+    paper, each number is the item's, and GOVERNS marks the largest area."""
+    f = Path(case_dir) / "reports" / "equipment" / "reliefScenarios.csv"
+    if not f.is_file():
+        fails.append("%s: no reports/equipment/reliefScenarios.csv" % where)
+        return []
+    with f.open(newline="") as fh:
+        rows = [r for r in csv.DictReader(fh) if r["valve"] == item_id]
+    v = it["values"]
+    for w in FAMILY:
+        if not any(r["scenario"] == w for r in rows):
+            fails.append("%s %s: the table has no row for %s -- a cause nobody declared leaves no trace"
+                         % (where, item_id, w))
+    area = -1.0
+    for r in rows:
+        if r["status"] not in STATUS:
+            fails.append("%s %s: unknown status %r in the table" % (where, item_id, r["status"]))
+        if r["status"] in ("GOVERNS", "sized"):
+            for col, key in (("W_kg_h", "_W"), ("P1_bar_abs", "_P1_abs"), ("T1_K", "_T1"), ("A_mm2", "_A")):
+                if rel(float(r[col] or "nan"), v.get(r["prefix"] + key, float("nan"))) > 1e-7:
+                    fails.append("%s %s %s: the table's %s is not the item's" % (where, item_id, r["prefix"], col))
+            area = max(area, float(r["A_mm2"]))
+        elif r["A_mm2"]:
+            fails.append("%s %s: a row that is %r carries an area" % (where, item_id, r["status"]))
+        if r["status"] in STATUS[5:] and not r["note"]:
+            fails.append("%s %s: %s is %r and no reason is given" % (where, item_id, r["scenario"], r["status"]))
+    gov = [r for r in rows if r["status"] == "GOVERNS"]
+    if area >= 0 and (len(gov) != 1 or float(gov[0]["A_mm2"]) != area):
+        fails.append("%s %s: GOVERNS is not on the one row with the largest area" % (where, item_id))
+    return rows
 
 
 # ---------------------------------------------------------------------------
@@ -608,6 +647,7 @@ def arm_c():
         items = equipment(out)
         if "flash01/psv" in items:
             check_valve("flash01/psv", items["flash01/psv"], items, "(c)")
+            table_rows(d, "flash01/psv", items["flash01/psv"], "(c)")
         else:
             fails.append("(c) the good fixture publishes no flash01/psv item")
         if "TOTALS (EUR) -- INCOMPLETE" in out or "flash01/psv  --" not in out:
@@ -626,6 +666,10 @@ def arm_c():
              "unverified"),
             ("coolingNoCondenser", vessel + PSV % {"extra": "", "scen": "{ scenario coolingFailure; }"},
              "no condensing to lose"),
+            ("ruledOutTwice", vessel + PSV % {"extra": 'notCredible ( { scenario fire; reason "x"; } );',
+                                              "scen": GOOD_SCEN}, "both declared and ruled out"),
+            ("noReason", vessel + PSV % {"extra": "notCredible ( { scenario tubeRupture; } );",
+                                         "scen": GOOD_SCEN}, "no `reason"),
             ("unnamedOutlet", vessel + PSV % {"extra": "", "scen": "{ scenario blockedOutlet; }"},
              "name the one that closes"),
             ("supercriticalFire", VESSEL % {"pd": "60", "inv": INV}
@@ -763,6 +807,17 @@ def arm_e():
         if "upper bound" not in sheet or "colder than that: it cannot boil the bottoms" not in out:
             fails.append("(e) the load of a failed condenser is not called an upper bound, or the reboiler's "
                          "utility is not compared with the bottoms' boiling point at P1")
+        rows = {(r["scenario"], r["stream"]): r for r in
+                table_rows(d, "column17/psv_shell", items["column17/psv_shell"], "(e)")}
+        for w, st, words in (("controlValveFailure", "notCredible", "pumped from a tank"),
+                             ("fire", "NOT DECLARED", ""),
+                             ("tubeRupture", "NOT DECLARED", "condenser, reboiler"),
+                             ("runawayReaction", "does not apply", "")):
+            r = rows.get((w, ""), {"status": "absent", "note": ""})
+            if r["status"] != st or words not in r["note"]:
+                fails.append("(e) the table says %s is %r (%s), expected %r" % (w, r["status"], r["note"], st))
+        if rows.get(("coolingFailure", "distillate"), {}).get("bound") != "upper":
+            fails.append("(e) the table does not mark the failed condenser's load as an upper bound")
         d, out, rc = fixture(td, "partial", COLUMN_SHELL, COL,
                              edit=("system/flowsheetDict", "P              1.01325 bar;",
                                    "P              1.01325 bar;  condenser { type partial; }"))
@@ -801,12 +856,14 @@ def main():
           "the governing area the largest, no API 526 letter selected and the "
           "basis saying why), none is costed and the capital total stays complete; %d fixture "
           "runs: the sheet's relief {} block, a declared coefficient silent and an "
-          "undeclared one announced, and 6 refusals by name (order, tubeRupture, "
+          "undeclared one announced, and 8 refusals by name (order, tubeRupture, "
+          "a cause both declared and ruled out, one ruled out with no reason, "
           "a cooling failure where nothing condenses, an unnamed outlet, a supercritical fire case, a fire case with no "
           "inventory); %d fixture runs on the item itself: the fire area of a drum as it "
           "lies and as it stands, and a set pressure below an outlet's own pressure "
           "refused; %d fixture runs on a column whose condenser fails: load, dew point and "
-          "latent heat recomputed from the records, a partial condenser refused.  NOT CHECKED: API 520/521 and ASME VIII themselves (none "
+          "latent heat recomputed from the records, a partial condenser refused, and every cause of "
+          "the family in the table with its status.  NOT CHECKED: API 520/521 and ASME VIII themselves (none "
           "was read), whether a scenario is credible, and the fluid properties "
           "(the package's)." % (nb, CASE.name, nc, nd, ne))
     return 0
