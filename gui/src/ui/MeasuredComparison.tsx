@@ -50,10 +50,11 @@ import {
   type MeasuredComparison as Comparison, type MeasuredPoint,
 } from "../case/measuredComparison.js";
 import { downloadTextFile } from "../case/saveCase.js";
-import { Plot, PLOT_CONFIG, darkLayout } from "./plotting/plotly.js";
+import { Plot, PLOT_COLORS, PLOT_CONFIG, darkLayout } from "./plotting/plotly.js";
 import { VIEW_COLOURS } from "./plotting/ViewFigure.js";
 
-const OTHER = "#868e96";
+/** Lines and marks that are no series: the grey of the axes, which reads on both backgrounds. */
+const OTHER = PLOT_COLORS.axis;
 const SHAPES = ["circle", "square", "diamond", "triangle-up", "cross", "x"] as const;
 const ALL = "all quantities";
 /** The bands of the parity drawing, in per cent. */
@@ -124,7 +125,7 @@ function tracesOf(points: readonly MeasuredPoint[], colours: Map<string, string>
       type: "scatter", mode: "markers", name: g[0]!.model, showlegend: false,
       x: shown.map(x), y: shown.map(y),
       marker: { color: colour, size: 8, symbol: shown.map(() => shapes.get(g[0]!.source) ?? "circle"),
-                line: { color: g[0]!.heldOut ? colour : "rgba(255,255,255,0.7)", width: g[0]!.heldOut ? 1.6 : 0.8 } },
+                line: { color: g[0]!.heldOut ? colour : PLOT_COLORS.text, width: g[0]!.heldOut ? 1.6 : 0.8 } },
       text: shown.map((p) => {
         const d = deviationOf(p);
         return `<b>${quantityKey(p)}</b> · ${p.by}<br>measured ${short(p.measured, 6)}<br>predicted ${short(p.predicted, 6)}`
