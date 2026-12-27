@@ -37,7 +37,7 @@ tutorials/batch/electrodialysis/edbatch03_multiionic_split	15
 tutorials/batch/membrane/diafilter01_nf_desalting	4
 tutorials/batch/membrane/diafilter02_fouling_decline	4
 tutorials/batch/reactor/batch01_first_order	5
-tutorials/batch/reactor/batch02_adiabatic	7
+tutorials/batch/reactor/batch02_adiabatic	6
 tutorials/batch/reactor/batch03_consecutive	2
 tutorials/batch/reactor/batch04_transient_dirs	8
 tutorials/batch/reactor/batch05_crystalliser	5

@@ -102,8 +102,8 @@ Kinetic `order` on a reactant is REQUIRED for Arrhenius/LHHW laws; if missing:
 - `operation.V_R` (m3, required).  `pfr`: `nSteps` (RK4, default 100).
   Isothermal pfr runs at the FEED's T (no `T` key).  `cstr` isothermal accepts
   `operation.T` (the reactor T, else feed T); it is refused under adiabatic/heatExchange.
-- Two paths: `reaction <name>;` (single, isothermal, `Arrhenius` only; any other
-  law there is refused and points you to the list form) and `reactions ( .. );` (any
+- Two paths: `reaction <name>;` (single; isothermal: `Arrhenius` only, any other
+  law is refused; another `thermalMode` goes through the list path) and `reactions ( .. );` (any
   law, any thermalMode, selectivity networks).  PREFER THE LIST FORM.
 - `thermalMode`: `isothermal` (default; duty `Q_kW` is a result) | `adiabatic`
   (T_out is a result, `Q_kW` = 0; KPIs `T_out`, `T_max`, `dT_rise`) |

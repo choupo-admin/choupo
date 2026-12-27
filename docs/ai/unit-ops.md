@@ -303,7 +303,7 @@ resin, activity basis on UNIQUAC, kinetically limited at 49 % against the 76 %
 activity-based equilibrium the same rate law converges to as `V_R` grows.
 (`batchReactor`/`dynamicCSTR` remain power-law only.)
 
-**Non-isothermal** (multi-reaction path).  `thermalMode isothermal` (default) ·
+**Non-isothermal** (`reactions ( ... );`, or one `reaction <name>;`, which then takes the same path).  `thermalMode isothermal` (default) ·
 `adiabatic` · `heatExchange` (with flat `UA;` and `T_coolant;` keys beside it in
 `operation`), plus `T_guess` (K).
 ```
@@ -385,7 +385,7 @@ the feed at the feed's own T, P and composition -- no longer the sum of each com
 25 C `Vliq`.  The run's liquid-properties table names the unit and the method.  The bed's gas
 side (Ergun) was never on the liquid basis.  A property typed in `operation` is not read.
 
-**Non-isothermal** (multi-reaction path).  `thermalMode isothermal` (default — T imposed,
+**Non-isothermal** (`reactions ( ... );`, or one `reaction <name>;`, which then takes the same path).  `thermalMode isothermal` (default — T imposed,
 duty a result) · `adiabatic` · `heatExchange` (with flat `U;`, `areaPerVolume;` and
 `T_coolant;` keys beside it in `operation`).
 ```
@@ -523,7 +523,8 @@ Wire `V_R` to a DesignSpec on `approach_K` to SIZE the bed.  Example: the Dyson 
 of 4 of the ammonia reactor-model ladder: the engine SOLVES the bed volume),
 `ammoniaPEQ03_basicDesign`, and with Eq 39 in the props bench
 `tutorials/props/kinetics/ammoniaRate01_dyson_simon` (`rateLawBench`).
-The single-reaction paths (`reaction <name>;`) of `cstr` and `pfr` read `Arrhenius` only.
+An ISOTHERMAL `cstr` or `pfr` written with one `reaction <name>;` reads `Arrhenius` only; with another
+`thermalMode` it goes through the `reactions ( )` path and reads any law.  The key `mode` is refused on both.
 
 **CHEMKIN laws in the MULTI path (C-CHEMKIN slice 3).**  `kinetics { type modifiedArrhenius | thirdBody | falloff; ... }`
 (`ElementaryRate`) is read here with the SAME grammar as `batchReactor` (`A`, `b`, `Ea`, `units { A "cm3/mol/s"; Ea "kcal/mol"; }`,

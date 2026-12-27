@@ -5340,7 +5340,7 @@ with $\dot\xi$ the extent of reaction per unit time.  The heat of mixing of the 
 unit & with a declared heat \\
 \midrule
 \code{cstr}, \code{pfr}, \code{conversionReactor}, isothermal & compared, reported, not applied; the duty is unchanged \\
-\code{cstr}, \code{pfr}, any other \code{thermalMode} & refused: the heat decides the temperature, and the balance would not use the declared value \\
+\code{cstr}, \code{pfr}, any other \code{thermalMode}, with one \code{reaction} or a list & refused: the heat decides the temperature, and the balance would not use the declared value \\
 \code{batchReactor}, \code{dynamicCSTR} & compared, reported, not applied; used as the heat of the reaction only when a species has no formation datum \\
 \code{gibbsReactor}, \code{equilibriumReactor} & refused: the equilibrium is computed from the same formation data \\
 \code{distillationColumn} with a \code{reaction} & announced as not applied \\

@@ -39,7 +39,7 @@ dT = 1289 kW / (sum F cp) = 127.1 K for 1210 kmol/h: the implied mean cp is
 ## What the run announces and why it stays
 
 * `[pellet] ... NO pellet is resolved ... eta = 1`: the engine applies no
-  effectiveness factor of its own (PFR.cpp:1069-1073); the correction is the
+  effectiveness factor of its own (PFR.cpp:1078-1083); the correction is the
   formula's, in `definitions`.  Left standing deliberately.
 * T 698.0 K is above the law's 548-698 K window (outlet 700.27 K, 2 K above):
   extrapolated and ANNOUNCED.  300 kPa is also outside the fitted pressures.

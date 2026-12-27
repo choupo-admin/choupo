@@ -11,7 +11,7 @@
   5 mm sphere effectiveness factor in its `definitions`, and the same law at
   eta = 1 for the one comparison number.
       C6H5NO2 + 3 H2 -> C6H5NH2 + 2 H2O    (C 6=6, H 5+6=11=7+4, N 1=1, O 2=2)
-  The engine applies no effectiveness factor of its own (PFR.cpp:1069-1073;
+  The engine applies no effectiveness factor of its own (PFR.cpp:1078-1083;
   announced on every run): the correction is the formula's, written here.
   eta = (1/phi)(coth 3 phi - 1/(3 phi)), coth x = (e^{2x}+1)/(e^{2x}-1).
 \*---------------------------------------------------------------------------*/

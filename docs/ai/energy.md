@@ -276,7 +276,8 @@ formation route ... difference ...`, adds a `substitution` to the
 `dHrxnFormation_<r>_kJ_per_mol`, `dHrxnDifference_<r>_kJ_per_mol`
 (`dynamicCSTR` prints the comparison only).  The duty stays on the formation
 route; the corrected isothermal duty is `Q + extent x difference`, by hand.
-Refused by name: `cstr` / `pfr` with a `thermalMode` other than isothermal,
+Refused by name: `cstr` / `pfr` with a `thermalMode` other than isothermal
+(written with `reaction <name>;` or with `reactions ( ... );` alike),
 `gibbsReactor`, `equilibriumReactor`, and a reaction with both the block and
 `dH_rxn`.  With no formation datum for a species, `batchReactor` and
 `dynamicCSTR` use the declared value as the heat.  With neither, the heat is
