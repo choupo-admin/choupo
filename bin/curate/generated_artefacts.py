@@ -433,6 +433,11 @@ ENTRIES = [
        [PY, "bin/curate/c1040_calorimetry_rows.py", "--check"], "build",
        note="C1040: heat capacities, reaction enthalpies, heats of vaporization, activity coefficients and heats of neutralization "
             "read by the chapter calorimetry; needs the built engine"),
+    _e("heatOfReactionTable", ["gui/src/ui/methods/heatOfReactionTable.json"],
+       [PY, "bin/curate/c288_reaction_heat_rows.py"],
+       [PY, "bin/curate/c288_reaction_heat_rows.py", "--check"], "build",
+       note="C288: heats of three liquid reactions as gas and as liquid, a moved formation enthalpy, declared heats, a batch at one temperature, "
+            "an adiabatic batch and a cooling failure, read by the chapter heat-of-reaction; needs the built engine"),
     _e("excessPropertiesTable", ["gui/src/ui/methods/excessPropertiesTable.json"],
        [PY, "bin/curate/c1050_excess_rows.py"],
        [PY, "bin/curate/c1050_excess_rows.py", "--check"], "build",
