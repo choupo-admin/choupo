@@ -117,6 +117,10 @@ export function boilsAt(pressure: "low" | "high", w: number): number {
   const p = SOLUTION.boil[pressure], k = p.findIndex((q) => q.w >= w), i = k < 0 ? p.length - 1 : Math.max(k, 1), a = p[i - 1]!, b = p[i]!;
   return a.t + (b.t - a.t) * (w - a.w) / (b.w - a.w);
 }
+/** page: heat that boils one kilogram of water at the evaporator's temperature, kJ: the cold per kilogram of vapor over the part that arrives behind the valve as liquid. */
+export const LATENT_COLD = perKg(BASE.Qe) / (1 - stream("twoPhaseLP").vf);
+/** page: enthalpy balance of the refrigerant valve, kJ per kilogram of water: what the flashed part takes, and so what the liquid gives by cooling. */
+export const FLASH_HEAT = stream("twoPhaseLP").vf * LATENT_COLD;
 /** The weak solution begins to boil at the generator's pressure. */
 export const T_FIRST_VAPOR = boilsAt("high", W_WEAK);
 /** page: the crystallization temperature (degC) for w, linear between Boryta's points, as the engine reads it. */
@@ -166,3 +170,13 @@ export const CHOICES: readonly { id: string; tGen: number; eff: number; r: Machi
 ];
 /** The hot water of the opening question, degC. */
 export const T_HOT_WATER = 95;
+
+/** page: the last problem, a stream of hot water said to carry `heat` kW.  Assumed and stated there: heat capacity cp, kJ/(kg K); generator liquid well mixed;
+ *  exit temperature; coefficient U, kW/(m2 K); temperature `counted` down to which the heat was counted, degC. */
+export const LAST = (() => {
+  const heat = 500, cp = 4.2, exit = 92, U = 1, counted = 25, drop = T_HOT_WATER - T_GEN, scale = heat / BASE.Qg, near = exit - T_GEN, mean = (drop - near) / Math.log(drop / near);
+  const usable = heat * drop / (T_HOT_WATER - counted), cooler = 85;
+  return { heat, cp, exit, U, counted, drop, near, mean, scale, cooler, cold: heat * heatRatio(BASE), leastFlow: heat / (cp * drop), flow: heat / (cp * (T_HOT_WATER - exit)), UA: heat / mean,
+    exchangerUA: scale * exchangerEnds(BASE, T_GEN).UA, smallFlow: heat / (cp * (T_HOT_WATER - counted)), usable, usableCold: usable * heatRatio(BASE),
+    coolerGain: (T_HOT_WATER - cooler) * heatRatio(atGen(cooler)) / (drop * heatRatio(BASE)) };
+})();
