@@ -39,11 +39,11 @@ import type { LessonLimit, LessonStep } from "./lessonStep.js";
 
 /** The engine lines this chapter speaks about; tests/heatOfReaction.test.ts reads each one back. */
 export const HEAT_ENGINE_SOURCES = [
-  { file: "src/unitOperations/reactor/ReactionHeat.cpp", line: 324, contains: "(compared, NOT applied: ",
+  { file: "src/unitOperations/reactor/ReactionHeat.cpp", line: 332, contains: "(compared, NOT applied: ",
     claim: "a declared heat is compared with the formation route at its own temperature and phase, and it is not applied" },
-  { file: "src/unitOperations/reactor/ReactionHeat.cpp", line: 370, contains: "formation route and would not use the declared value",
+  { file: "src/unitOperations/reactor/ReactionHeat.cpp", line: 378, contains: "formation route and would not use the declared value",
     claim: "a steady reactor whose temperature depends on the heat refuses a declared value" },
-  { file: "src/unitOperations/reactor/ReactionHeat.cpp", line: 240, contains: "All six of value, T,",
+  { file: "src/unitOperations/reactor/ReactionHeat.cpp", line: 248, contains: "All six of value, T,",
     claim: "value, temperature, phase, method, source and reason are all required" },
   { file: "src/unitOperations/batch/BatchReactor.cpp", line: 520, contains: "temperature from this heat and cannot run without it.",
     claim: "an adiabatic batch refuses to run when the heat of reaction is unknown" },
