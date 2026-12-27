@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Component: L-Tryptophan (2-amino-3-(indol-3-yl)propanoic acid), crystal (C11H12N2O2).  MW 204.229 g/mol (the engine's atomic weights).
+
+  A NON-VOLATILE crystalline organic solid: never enters the vapour (K = 0), no Antoine block.  Built on the pattern of
+  components/glycine.dat.
+
+  WHAT THIS RECORD CARRIES, AND WHAT IT DELIBERATELY DOES NOT.
+
+    carries   the crystal formation enthalpy dHf = -414.1 +/- 1.3 kJ/mol (Zaitsau et al., J. Chem. Eng. Data 71 (2026)
+              321, doi 10.1021/acs.jced.5c00366, Table 3, p. 327, and Table 7, p. 330 (their ref. 79, Tsuzuki, Harper
+              & Hunt, J. Phys. Chem. 62 (1958) 1594 and ref. 105, Lukyanova et al., J. Chem. Thermodyn. 105 (2017) 44;
+              the original was not read); read from page images).  Status in that work: the mean the authors keep in
+              Table 7, of the two values bold in Table 3.  The two are -414.0 +/- 1.7 and -414.2 +/- 2.0.
+              the crystal heat capacity from 260 to 430 K, a cubic through the smoothed values of Pokorny et al.,
+              Molecules 26 (2021) 4298, Table S10 (Supplementary Materials; crystal VIXQOK): within 0.02 % of that
+              table, 0.24 % rms and 0.6 % at most from their 44 measured points in that range; the authors state 1 %
+              (260 to 350 K) and 2 % above.
+              the crystal entropy s_298 = 250.9 J/(mol K), same table; the low-temperature part rests on the adiabatic
+              data of Cole, Hutchens & Stout (their ref. 30) from 12 K; the part below is extrapolated; the authors
+              state 1 % at this temperature.
+              the heat of solution of the pair file parameters/solution/tryptophan-water.dat.
+    does NOT  a density; a critical temperature, a critical pressure, an acentric factor or a boiling point: this
+              solid decomposes on heating before it boils, no measured value was found in a work read for this record,
+              and no estimated value was put in its place.  The melting that Do et al., RSC Adv. 10 (2020) 44205,
+              Table 1, measured by ultra-fast heating (620 K, 60 kJ/mol) is not entered: at ordinary heating rates the
+              solid decomposes, and the record has no field for such a value.  The solubility in water is data of the
+              pair, not of this record.
+
+    The dissociation ladder in water is NOT built for this compound.
+\*---------------------------------------------------------------------------*/
+
+name        tryptophan;
+formula     C11H12N2O2;
+MW          204.229;            // kg/kmol
+
+reviewStatus interim;          // transcribed; not yet read back by a curator
+
+role        nonvolatile;               // crystalline amino acid; never to the vapour (K = 0)
+dissociation 1;                 // molecular (any ions are species/, see the header)
+
+standardThermochemistry
+{
+    dHf_298   -414100;        // J/mol  crystalline [-414.1 +/- 1.3 kJ/mol, Zaitsau et al. 2026, Table 3]
+    s_298     250.9;           // J/(mol K)  crystalline, third law [Pokorny et al. 2021, Table S10]
+    referenceState     pureSolid;
+}
+
+solidHeatCapacity
+{
+    model         polynomial;
+    coefficients  ( 86.47287  -0.03306942  0.00276363  -3.196229e-06 );   // J/(mol K), T in K; 237.6 at 298.15 K
+    Trange        ( 260  430 );        // [fit to Pokorny et al. 2021, Table S10]
+    check         { T 298.15 K; value 237.6 J/mol/K; tolerance 0.00021; }   // printed there
+}
+
+provenance
+{
+    dHf_298
+    {
+        origin        literature;
+        method        "enthalpy of formation of the crystal from combustion (-414.1 +/- 1.3 kJ/mol)";
+        citation      "Zaitsau et al., J. Chem. Eng. Data 71 (2026) 321, doi 10.1021/acs.jced.5c00366, Table 3, p. 327, and Table 7, p. 330 (their ref. 79, Tsuzuki, Harper & Hunt, J. Phys. Chem. 62 (1958) 1594 and ref. 105, Lukyanova et al., J. Chem. Thermodyn. 105 (2017) 44; the original was not read); read from page images";
+    }
+    s_298
+    {
+        origin        literature;
+        method        "third-law entropy at 298.15 K and 0.1 MPa, integral of the measured heat capacity; low-temperature part: the adiabatic data of Cole, Hutchens & Stout (their ref. 30) from 12 K; the part below is extrapolated";
+        citation      "Pokorny et al., Molecules 26 (2021) 4298, Supplementary Materials, Table S10; read from a page image";
+    }
+    solidHeatCapacity
+    {
+        origin        fitted;
+        method        "cubic least squares on the smoothed heat capacities of the source, 260 to 430 K; largest deviation 0.02 %";
+        citation      "Pokorny et al., Molecules 26 (2021) 4298, Supplementary Materials, Table S10; read from a page image";
+    }
+}

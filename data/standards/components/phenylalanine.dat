@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Component: L-Phenylalanine (2-amino-3-phenylpropanoic acid), crystal (C9H11NO2).  MW 165.192 g/mol (the engine's atomic weights).
+
+  A NON-VOLATILE crystalline organic solid: never enters the vapour (K = 0), no Antoine block.  Built on the pattern of
+  components/glycine.dat.
+
+  WHAT THIS RECORD CARRIES, AND WHAT IT DELIBERATELY DOES NOT.
+
+    carries   the crystal formation enthalpy dHf = -467.3 +/- 1.5 kJ/mol (Zaitsau et al., J. Chem. Eng. Data 71 (2026)
+              321, doi 10.1021/acs.jced.5c00366, Table 3, p. 327, and Table 7, p. 330 (their ref. 79, Tsuzuki, Harper
+              & Hunt, J. Phys. Chem. 62 (1958) 1594; the original was not read); read from page images).  Status in
+              that work: the authors recommend NO value for this compound (nothing bold in Table 3, blank in Table 7).
+              It is the only value printed there, so it is taken, as not confirmed.
+              the crystal heat capacity from 260 to 420 K, a cubic through the smoothed values of Pokorny et al.,
+              Molecules 26 (2021) 4298, Table S8 (Supplementary Materials; crystal QQQAUJ05, form I): within 0.03 % of
+              that table, 0.18 % rms and 0.7 % at most from their 44 measured points in that range; the authors state
+              1 % (260 to 350 K) and 2 % above.
+              the crystal entropy s_298 = 213.6 J/(mol K), same table; the low-temperature part rests on the adiabatic
+              data of Cole, Hutchens & Stout (their ref. 30) from 11 K; the part below is extrapolated; the authors
+              state 1 % at this temperature.
+              the heat of solution of the pair file parameters/solution/phenylalanine-water.dat.
+    does NOT  a density; a critical temperature, a critical pressure, an acentric factor or a boiling point: this
+              solid decomposes on heating before it boils, no measured value was found in a work read for this record,
+              and no estimated value was put in its place.  The melting that Do et al., RSC Adv. 10 (2020) 44205,
+              Table 1, measured by ultra-fast heating (579 K, 58 kJ/mol) is not entered: at ordinary heating rates the
+              solid decomposes, and the record has no field for such a value.  The solubility in water is data of the
+              pair, not of this record.
+
+    The dissociation ladder in water is NOT built for this compound.
+\*---------------------------------------------------------------------------*/
+
+name        phenylalanine;
+formula     C9H11NO2;
+MW          165.192;            // kg/kmol
+
+reviewStatus interim;          // transcribed; not yet read back by a curator
+
+role        nonvolatile;               // crystalline amino acid; never to the vapour (K = 0)
+dissociation 1;                 // molecular (any ions are species/, see the header)
+
+standardThermochemistry
+{
+    dHf_298   -467300;        // J/mol  crystalline [-467.3 +/- 1.5 kJ/mol, Zaitsau et al. 2026, Table 3]
+    s_298     213.6;           // J/(mol K)  crystalline, third law [Pokorny et al. 2021, Table S8]
+    referenceState     pureSolid;
+}
+
+solidHeatCapacity
+{
+    model         polynomial;
+    coefficients  ( 57.7718  0.1997731  0.001369537  -1.409469e-06 );   // J/(mol K), T in K; 201.7 at 298.15 K
+    Trange        ( 260  420 );        // [fit to Pokorny et al. 2021, Table S8]
+    check         { T 298.15 K; value 201.7 J/mol/K; tolerance 0.00025; }   // printed there
+}
+
+provenance
+{
+    dHf_298
+    {
+        origin        literature;
+        method        "enthalpy of formation of the crystal from combustion (-467.3 +/- 1.5 kJ/mol)";
+        citation      "Zaitsau et al., J. Chem. Eng. Data 71 (2026) 321, doi 10.1021/acs.jced.5c00366, Table 3, p. 327, and Table 7, p. 330 (their ref. 79, Tsuzuki, Harper & Hunt, J. Phys. Chem. 62 (1958) 1594; the original was not read); read from page images";
+    }
+    s_298
+    {
+        origin        literature;
+        method        "third-law entropy at 298.15 K and 0.1 MPa, integral of the measured heat capacity; low-temperature part: the adiabatic data of Cole, Hutchens & Stout (their ref. 30) from 11 K; the part below is extrapolated";
+        citation      "Pokorny et al., Molecules 26 (2021) 4298, Supplementary Materials, Table S8; read from a page image";
+    }
+    solidHeatCapacity
+    {
+        origin        fitted;
+        method        "cubic least squares on the smoothed heat capacities of the source, 260 to 420 K; largest deviation 0.03 %";
+        citation      "Pokorny et al., Molecules 26 (2021) 4298, Supplementary Materials, Table S8; read from a page image";
+    }
+}
