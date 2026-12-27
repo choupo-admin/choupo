@@ -63,16 +63,22 @@ with the engine code that reads it.  Columns:
   says so; `derived` = computed from other keys; `nothing` = the feature
   that needs it is off; `file skipped` = the whole file is passed over
   without a message.
-- **status**: `read`, or `not read` (no engine reader asks for it; the key
-  is kept in the records), and `same as K` when the quantity has another
-  spelling or home K.
+- **status**: `read` (an engine reader asks for it), or one of three classes
+  of a key the engine does not read:
+  `metadata` (source, curation, review, validation, recordType,
+  schemaVersion: not read by design; a gate, the GUI or people read it),
+  `guard = X` (declares a unit or convention the engine ASSUMES without
+  checking: X is the one value it implements; write X or leave the key out),
+  `dead` (nobody reads it, or it repeats another home).  `same as K` when
+  the quantity has another spelling or home K.
 
 Rules that hold for every kind:
 
 - No unread-key audit runs on records.  A misspelt key in a record is
   ignored without a message.  Check a record with
   `bin/curate/record_schema_report.py FILE.dat` (it lists unknown, missing,
-  unread and duplicated keys and always exits 0).
+  metadata, guard, dead and duplicated keys, wrong value types and guard
+  values that differ from the schema, and always exits 0).
 - A case-local copy (`constant/<kind>/...`) uses the same keys.  It may add
   `overlayOf`, `variationOf` or `distinctFrom`, each with `variationReason`.
   An `overlayOf` record is a delta: it carries only the keys it changes.
@@ -110,7 +116,7 @@ def _rows(node, path, required, out):
     ap = node.get("additionalProperties")
     if isinstance(ap, dict) and ("properties" in ap or ap.get("x-status")):
         p = f"{path}<name>"
-        if ap.get("x-status") == "unread" and "properties" not in ap:
+        if ap.get("x-status") in R.CLASSES and "properties" not in ap:
             _row(f"{path}(other keys)", ap, False, out)
         else:
             _descend(ap, p, out)
@@ -125,13 +131,23 @@ def _descend(sub, p, out):
         _rows(sub["items"], p + "[].", set(sub["items"].get("required", [])), out)
 
 
+def _status(s):
+    st = s.get("x-status", "read")
+    if st == "guard":
+        g = s.get("x-guardValue")
+        if isinstance(g, list):
+            return "guard = one of " + ", ".join(f"`{x}`" for x in g)
+        return f"guard = `{g}`" if g is not None else "guard (" + s.get("x-guardNote", "") + ")"
+    return st
+
+
 def _row(path, s, req, out):
     miss = s.get("x-whenMissing", "ignore")
     absent = (f"assumed `{_fmt_default(s.get('x-default'))}`" if miss == "default"
               else _MISS.get(miss, miss))
     if miss == "announce" and "x-default" in s:
         absent += f" (`{_fmt_default(s['x-default'])}`)"
-    status = "not read" if s.get("x-status") == "unread" else "read"
+    status = _status(s)
     if s.get("x-duplicateOf"):
         status += f"; same as `{s['x-duplicateOf']}`"
     t = s.get("type", "")
@@ -176,7 +192,7 @@ def _read_keys(rec, schema):
             if not known:
                 continue
             p = path + (k if k in node.get("properties", {}) else "*")
-            if sub.get("x-status", "read") != "unread":
+            if sub.get("x-status", "read") == "read":
                 seen.add(p)
             walk(x, sub, p + ".")
     walk(rec, schema, "")

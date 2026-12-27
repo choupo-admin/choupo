@@ -13,16 +13,22 @@ with the engine code that reads it.  Columns:
   says so; `derived` = computed from other keys; `nothing` = the feature
   that needs it is off; `file skipped` = the whole file is passed over
   without a message.
-- **status**: `read`, or `not read` (no engine reader asks for it; the key
-  is kept in the records), and `same as K` when the quantity has another
-  spelling or home K.
+- **status**: `read` (an engine reader asks for it), or one of three classes
+  of a key the engine does not read:
+  `metadata` (source, curation, review, validation, recordType,
+  schemaVersion: not read by design; a gate, the GUI or people read it),
+  `guard = X` (declares a unit or convention the engine ASSUMES without
+  checking: X is the one value it implements; write X or leave the key out),
+  `dead` (nobody reads it, or it repeats another home).  `same as K` when
+  the quantity has another spelling or home K.
 
 Rules that hold for every kind:
 
 - No unread-key audit runs on records.  A misspelt key in a record is
   ignored without a message.  Check a record with
   `bin/curate/record_schema_report.py FILE.dat` (it lists unknown, missing,
-  unread and duplicated keys and always exits 0).
+  metadata, guard, dead and duplicated keys, wrong value types and guard
+  values that differ from the schema, and always exits 0).
 - A case-local copy (`constant/<kind>/...`) uses the same keys.  It may add
   `overlayOf`, `variationOf` or `distinctFrom`, each with `variationReason`.
   An `overlayOf` record is a delta: it carries only the keys it changes.
@@ -92,7 +98,7 @@ A pure-component record: identity, constants, property laws, formation data. Rea
 | `role` |  | string |  | volatile \| solute \| nonvolatile \| gasOnly \| gasData. Note: an unknown word is refused. | nothing | read | thermo/Component.cpp:473 |
 | `volatility` |  | object |  | `class` word; Tb inside is refused. | nothing | read | thermo/Component.cpp:505 |
 | `volatility.class` |  | string |  | Volatility class. | refused | read | thermo/Component.cpp:508 |
-| `volatility.provenance` |  | object (open) |  | Citation of the class; not read. | nothing | not read |  |
+| `volatility.provenance` |  | object (open) |  | Citation of the class; not read. | nothing | metadata |  |
 | `noncondensable` |  | boolean |  | true: the component never condenses. | assumed `false` | read | thermo/Component.cpp:538 |
 | `ebulioscopic` |  | object (open) | K kg/mol | K_b and K_f. | assumed `0.0` | read | thermo/Component.cpp:578 |
 | `anchors` |  | object (open) | K kg/mol | K_b and K_f (second spelling). Note: both blocks together are refused. | nothing | read; same as `ebulioscopic` | thermo/Component.cpp:583 |
@@ -116,23 +122,23 @@ A pure-component record: identity, constants, property laws, formation data. Rea
 | `solidPhases.<name>.calorimetric` |  | object |  | Calorimetric data of the solid. | nothing | read | thermo/Component.cpp:2334 |
 | `solidPhases.<name>.calorimetric.dissolutionEnthalpy` |  | object |  | Enthalpy of dissolution, checked against the reaction. | nothing | read | thermo/Component.cpp:2336 |
 | `solidPhases.<name>.calorimetric.dissolutionEnthalpy.value` |  | number | J/mol | The enthalpy. | refused | read | thermo/Component.cpp:2336 |
-| `solidPhases.<name>.calorimetric.dissolutionEnthalpy.unit` |  | string |  | Unit as written; not read. | nothing | not read |  |
-| `solidPhases.<name>.calorimetric.dissolutionEnthalpy.basis` |  | string |  | The reaction written out; not read. | nothing | not read |  |
-| `solidPhases.<name>.calorimetric.dissolutionEnthalpy.origin` |  | string |  | Where the number came from; not read. | nothing | not read |  |
-| `solidPhases.<name>.calorimetric.solubility` |  | object (open) |  | A solubility point (value, unit, T, source); no engine reader. | nothing | not read |  |
+| `solidPhases.<name>.calorimetric.dissolutionEnthalpy.unit` |  | string |  | Unit as written; not read. | nothing | guard = `J/mol` |  |
+| `solidPhases.<name>.calorimetric.dissolutionEnthalpy.basis` |  | string |  | The reaction written out; not read. | nothing | metadata |  |
+| `solidPhases.<name>.calorimetric.dissolutionEnthalpy.origin` |  | string |  | Where the number came from; not read. | nothing | metadata |  |
+| `solidPhases.<name>.calorimetric.solubility` |  | object (open) |  | A solubility point (value, unit, T, source); no engine reader. Note: No engine reader, gate or GUI view reads it. | nothing | dead |  |
 | `solidPhases.<name>.crystal` |  | object |  | Crystal properties for crystallisers. | nothing | read | thermo/Component.cpp:671 |
 | `solidPhases.<name>.crystal.rho_p` |  | number | kg/m3 | Crystal density. | assumed `0.0` | read | thermo/Component.cpp:675 |
 | `solidPhases.<name>.crystal.k_v` |  | number |  | Volume shape factor (V = k_v L^3). Note: pi/6, a sphere; the engine notes whether it was declared. | assumed `0.523599` | read | thermo/Component.cpp:676 |
-| `solidPhases.<name>.crystal.habit` |  | string |  | Crystal habit word; not read. | nothing | not read |  |
-| `solidPhases.<name>.crystal.provenance` |  | object (open) |  | Sources of rho_p and k_v. | nothing | not read |  |
+| `solidPhases.<name>.crystal.habit` |  | string |  | Crystal habit word; not read. Note: No engine reader, gate or GUI view reads it. | nothing | dead |  |
+| `solidPhases.<name>.crystal.provenance` |  | object (open) |  | Sources of rho_p and k_v. | nothing | metadata |  |
 | `solidPhases.<name>.fusion` |  | object (open) |  | Melting curve of the solid (model murphyKoop2005 only). Note: another model is refused. | nothing | read | thermo/Component.cpp:737 |
 | `solidPhases.<name>.molarVolume` |  | object (open) |  | Molar volume of the solid (`value`). | nothing | read | thermo/Component.cpp:750 |
-| `solidPhases.<name>.thermochemistry` |  | object (open) |  | Formation data of this phase (Hf298, S298, Cp298, source). No reader of this record reads it. | nothing | not read; same as `standardThermochemistry` |  |
+| `solidPhases.<name>.thermochemistry` |  | object (open) |  | Formation data of this phase (Hf298, S298, Cp298, source). No reader of this record reads it. | nothing | dead; same as `standardThermochemistry` |  |
 | `solid` |  | object |  | Physical solid: rho_p, k_v (used when no solidPhases.*.crystal). | nothing | read | thermo/Component.cpp:681 |
 | `solid.rho_p` |  | number | kg/m3 | Solid density. | assumed `0.0` | read | thermo/Component.cpp:685 |
 | `solid.k_v` |  | number |  | Volume shape factor. | assumed `0.523599` | read | thermo/Component.cpp:686 |
-| `rho_p` |  | number | kg/m3 | Solid density at the top level. Not read: the engine reads solid.rho_p or solidPhases.*.crystal.rho_p. | nothing | not read; same as `solid.rho_p` |  |
-| `k_v` |  | number |  | Shape factor at the top level. Not read. | nothing | not read; same as `solid.k_v` |  |
+| `rho_p` |  | number | kg/m3 | Solid density at the top level. Not read: the engine reads solid.rho_p or solidPhases.*.crystal.rho_p. | nothing | dead; same as `solid.rho_p` |  |
+| `k_v` |  | number |  | Shape factor at the top level. Not read. | nothing | dead; same as `solid.k_v` |  |
 | `triplePoint` |  | object (open) |  | Triple point T (K) and P (Pa). | assumed `0.0` | read | thermo/Component.cpp:696 |
 | `sublimation` |  | object (open) |  | Hfus and Hsub (J/mol). | assumed `0.0` | read | thermo/Component.cpp:712 |
 | `sorption` |  | object (open) |  | GAB sorption isotherm Xm, C, K. Note: a partial block is refused. | nothing | read | thermo/Component.cpp:776 |
@@ -145,10 +151,10 @@ A pure-component record: identity, constants, property laws, formation data. Rea
 | `standardThermochemistry.pureLiquid` |  | object (open) |  | Formation data of the pure liquid. | nothing | read | thermo/Component.cpp:909 |
 | `standardThermochemistry.pureSolid` |  | object (open) |  | Formation data of the pure solid. | nothing | read | thermo/Component.cpp:909 |
 | `standardThermochemistry.vaporisation` |  | object (open) |  | dH_298 and its `checks`. Needs a vaporPressure law. | nothing | read | thermo/Component.cpp:921 |
-| `standardThermochemistry.dGf_298` |  | number | J/mol | Gibbs energy of formation: a check value, read by curation gates only. | nothing | not read |  |
-| `standardThermochemistry.source` |  | string |  | Citation. | nothing | not read |  |
-| `Hf_298` |  | number | J/mol | Formation enthalpy at the top level; not read. | nothing | not read; same as `standardThermochemistry.dHf_298` |  |
-| `S_298` |  | number | J/mol/K | Entropy at the top level; not read. | nothing | not read; same as `standardThermochemistry.s_298` |  |
+| `standardThermochemistry.dGf_298` |  | number | J/mol | Gibbs energy of formation: a check value, read by curation gates only. | nothing | metadata |  |
+| `standardThermochemistry.source` |  | string |  | Citation. | nothing | metadata |  |
+| `Hf_298` |  | number | J/mol | Formation enthalpy at the top level; not read. | nothing | dead; same as `standardThermochemistry.dHf_298` |  |
+| `S_298` |  | number | J/mol/K | Entropy at the top level; not read. | nothing | dead; same as `standardThermochemistry.s_298` |  |
 | `elementalComposition` |  | object (open) |  | Elements by `basis` (atomCounts or massFractions). | nothing | read | thermo/Component.cpp:937 |
 | `groups` |  | object (open) |  | Group counts by method: `<method> ( { group <g>; count <n>; } )`. Note: count absent -> 1; a malformed block is skipped without a message. | nothing | read | thermo/Component.cpp:1143 |
 | `unifacDortmund` |  | object (open) |  | Dortmund groups at the top level. | nothing | read; same as `groups` | thermo/activityCoefficient/UNIFAC.cpp:497 |
@@ -161,10 +167,10 @@ A pure-component record: identity, constants, property laws, formation data. Rea
 | `relativePermittivity` |  | number |  | Static relative permittivity. | assumed `0.0` | read | thermo/Component.cpp:1247 |
 | `assumedEnthalpyDatum` |  | object (open) |  | An enthalpy datum the case assumes (pureLiquid). | nothing | read | thermo/Component.cpp:2584 |
 | `provenance` |  | object (open) |  | Sources, by property and law: `provenance { <property> { [<law> {] origin; method; methodVersion; notes; uncertainty; validity (lo hi); [}] } }`. Note: `origin` absent -> `unattributed` without a message; a `validity` with other than 2 values is ignored. | nothing | read | thermo/Component.cpp:1043 |
-| `source` |  | object (open) |  | Import metadata of the record (authors, database, licence, review, sourceFile, ...). No engine reader. | nothing | not read |  |
-| `polymer` |  | object (open) |  | Polymer properties (Tg, Tm, Cp_solid, ...). The component reader does not read it; an estimate operation reads its own `polymer` block. | nothing | not read |  |
-| `InChIKey` |  | string |  | InChIKey identifier. | nothing | not read |  |
-| `tags` |  | array |  | Free tags. | nothing | not read |  |
+| `source` |  | object (open) |  | Import metadata of the record (authors, database, licence, review, sourceFile, ...). No engine reader. | nothing | metadata |  |
+| `polymer` |  | object (open) |  | Polymer properties (Tg, Tm, Cp_solid, ...). The component reader does not read it; an estimate operation reads its own `polymer` block. Note: No engine reader, gate or GUI view reads it. | nothing | dead |  |
+| `InChIKey` |  | string |  | InChIKey identifier. | nothing | metadata |  |
+| `tags` |  | array |  | Free tags. Note: No engine reader, gate or GUI view reads it. | nothing | dead |  |
 | `overlayOf` |  | string |  | (case only) Case-local record only: a delta over the catalogue record of this name; only the keys written are changed. | nothing | read | thermo/PinCheck.cpp:420 |
 | `variationOf` |  | string |  | (case only) Case-local record only: a full record, read alone, that differs on purpose from the catalogue record of this name. | nothing | read | thermo/PinCheck.cpp:420 |
 | `distinctFrom` |  | string |  | (case only) Case-local record only: a record that shares a name with a catalogue record but is a different substance or pair. | nothing | read | thermo/PinCheck.cpp:420 |
@@ -375,34 +381,34 @@ One aqueous species (ion or neutral) of the speciation model. Read by bridgeTrue
 
 | key | req | type | unit | what it is | if absent | status | reader |
 |---|---|---|---|---|---|---|---|
-| `recordType` |  | string |  | Record type word (`modelSpecies`). Tells tools which kind of file this is; the record reader does not ask for it. | nothing | not read |  |
-| `schemaVersion` |  | number |  | Record format version (1). Not read by the record reader. | nothing | not read |  |
-| `name` |  | string |  | Species name; the file name is what the engine uses. | nothing | not read |  |
+| `recordType` |  | string |  | Record type word (`modelSpecies`). Tells tools which kind of file this is; the record reader does not ask for it. | nothing | metadata |  |
+| `schemaVersion` |  | number |  | Record format version (1). Not read by the record reader. | nothing | metadata |  |
+| `name` |  | string |  | Species name; the file name is what the engine uses. Note: No engine reader, gate or GUI view reads it. | nothing | dead |  |
 | `formula` |  | string |  | Formula with charge, e.g. "HCO3-". | nothing | read | thermo/electrolyte/SaltFromCatalogue.H:164 |
 | `charge` | yes | number |  | Charge number z. | refused | read | thermo/electrolyte/SaltFromCatalogue.H:165 |
 | `MW` |  | object | g/mol | Molar mass. Note: 4 species have none; the species then has no MW. | nothing | read | thermo/electrolyte/SaltFromCatalogue.H:166 |
 | `MW.value` | yes | number | g/mol | The number, in the unit the engine assumes: g/mol. | refused | read | thermo/electrolyte/SaltFromCatalogue.H:166 |
-| `MW.unit` |  | string |  | The unit as written. Not read: the engine assumes g/mol; another unit here is taken as g/mol. | nothing | not read |  |
+| `MW.unit` |  | string |  | The unit as written. Not read: the engine assumes g/mol; another unit here is taken as g/mol. | nothing | guard = `g/mol` |  |
 | `aqueousThermo` |  | object |  | Standard partial molar properties in water at 298.15 K. | nothing | read | thermo/electrolyte/SaltFromCatalogue.H:167 |
 | `aqueousThermo.hfAq` |  | object | J/mol | Standard enthalpy of formation. Note: absent: the species is marked missing for enthalpy balances. | announced | read | thermo/electrolyte/SaltFromCatalogue.H:170 |
 | `aqueousThermo.hfAq.value` | yes | number | J/mol | The number, in the unit the engine assumes: J/mol. | refused | read | thermo/electrolyte/SaltFromCatalogue.H:170 |
-| `aqueousThermo.hfAq.unit` |  | string |  | The unit as written. Not read: the engine assumes J/mol; another unit here is taken as J/mol. | nothing | not read |  |
+| `aqueousThermo.hfAq.unit` |  | string |  | The unit as written. Not read: the engine assumes J/mol; another unit here is taken as J/mol. | nothing | guard = `J/mol` |  |
 | `aqueousThermo.sAq` |  | object | J/mol/K | Standard partial molar entropy. | announced | read | thermo/electrolyte/SaltFromCatalogue.H:171 |
 | `aqueousThermo.sAq.value` | yes | number | J/mol/K | The number, in the unit the engine assumes: J/mol/K. | refused | read | thermo/electrolyte/SaltFromCatalogue.H:171 |
-| `aqueousThermo.sAq.unit` |  | string |  | The unit as written. Not read: the engine assumes J/mol/K; another unit here is taken as J/mol/K. | nothing | not read |  |
+| `aqueousThermo.sAq.unit` |  | string |  | The unit as written. Not read: the engine assumes J/mol/K; another unit here is taken as J/mol/K. | nothing | guard = `J/mol/K` |  |
 | `aqueousThermo.cpAq` |  | object | J/mol/K | Standard partial molar heat capacity. Note: 0 = flat in T; announced on one path (ThermoPackage.cpp:300). | assumed `0.0` | read | thermo/electrolyte/SaltFromCatalogue.H:172 |
 | `aqueousThermo.cpAq.value` | yes | number | J/mol/K | The number, in the unit the engine assumes: J/mol/K. | refused | read | thermo/electrolyte/SaltFromCatalogue.H:172 |
-| `aqueousThermo.cpAq.unit` |  | string |  | The unit as written. Not read: the engine assumes J/mol/K; another unit here is taken as J/mol/K. | nothing | not read |  |
+| `aqueousThermo.cpAq.unit` |  | string |  | The unit as written. Not read: the engine assumes J/mol/K; another unit here is taken as J/mol/K. | nothing | guard = `J/mol/K` |  |
 | `aqueousThermo.cpAvg298` |  | object |  | Mean heat capacities from 298.15 K to five temperatures (Criss-Cobble). | nothing | read; same as `aqueousThermo.cpAq` | thermo/electrolyte/SaltFromCatalogue.H:905 |
 | `aqueousThermo.cpAvg298.averageFrom298` |  | array |  | Five nodes `{ T; value; }`. | refused | read | thermo/electrolyte/SaltFromCatalogue.H:907 |
-| `aqueousThermo.cpAvg298.averageFrom298[].T` |  | number | K | Upper temperature of the mean. Not read: the published grid 333.15, 373.15, 423.15, 473.15 K is assumed. | nothing | not read |  |
+| `aqueousThermo.cpAvg298.averageFrom298[].T` |  | number | K | Upper temperature of the mean. Not read: the published grid 333.15, 373.15, 423.15, 473.15 K is assumed. | nothing | guard = one of `298.15`, `333.15`, `373.15`, `423.15`, `473.15` |  |
 | `aqueousThermo.cpAvg298.averageFrom298[].value` |  | number | cal/mol/K | Mean heat capacity. | refused | read | thermo/electrolyte/SaltFromCatalogue.H:912 |
-| `aqueousThermo.cpAvg298.units` |  | string |  | Unit as written; not read (4.184 J/cal applied in code). | nothing | not read |  |
-| `aqueousThermo.cpAvg298.model` |  | string |  | Correlation name; not read. | nothing | not read |  |
-| `aqueousThermo.cpAvg298.scale` |  | string |  | Entropy scale word; not read. | nothing | not read |  |
-| `aqueousThermo.cpAvg298.potentiometric` |  | boolean |  | Data class flag; not read. | nothing | not read |  |
-| `aqueousThermo.cpAvg298.source` |  | string |  | Citation; not read. | nothing | not read |  |
-| `aqueousThermo.source` |  | string |  | Citation of hfAq/sAq; not read. | nothing | not read |  |
+| `aqueousThermo.cpAvg298.units` |  | string |  | Unit as written; not read (4.184 J/cal applied in code). | nothing | guard = `cal/mol/K` |  |
+| `aqueousThermo.cpAvg298.model` |  | string |  | Correlation name; not read. | nothing | guard = `crissCobble1964` |  |
+| `aqueousThermo.cpAvg298.scale` |  | string |  | Entropy scale word; not read. | nothing | guard = `crissCobbleAbsolute` |  |
+| `aqueousThermo.cpAvg298.potentiometric` |  | boolean |  | Data class flag; not read. | nothing | metadata |  |
+| `aqueousThermo.cpAvg298.source` |  | string |  | Citation; not read. | nothing | metadata |  |
+| `aqueousThermo.source` |  | string |  | Citation of hfAq/sAq; not read. | nothing | metadata |  |
 | `aqueousThermo.provenance` |  | object |  | Per-datum origin and method of hfAq, sAq, cpAq. | nothing | read | thermo/electrolyte/SaltFromCatalogue.H:177 |
 | `aqueousThermo.provenance.hfAq` |  | object |  | Origin and method of hfAq. | nothing | read | thermo/electrolyte/SaltFromCatalogue.H:181 |
 | `aqueousThermo.provenance.hfAq.origin` |  | string |  | literature \| estimated \| ... | nothing | read | thermo/electrolyte/SaltFromCatalogue.H:184 |
@@ -416,18 +422,18 @@ One aqueous species (ion or neutral) of the speciation model. Read by bridgeTrue
 | `transport` |  | object |  | Transport data of the ion. | nothing | read | thermo/electrolyte/SaltFromCatalogue.H:195 |
 | `transport.D0` |  | object | m2/s | Diffusion coefficient at infinite dilution, 25 C. Note: refused by the consumer (IonTransport.H) when it needs it. | refused | read | thermo/electrolyte/SaltFromCatalogue.H:199 |
 | `transport.D0.value` | yes | number | m2/s | The number, in the unit the engine assumes: m2/s. | refused | read | thermo/electrolyte/SaltFromCatalogue.H:199 |
-| `transport.D0.unit` |  | string |  | The unit as written. Not read: the engine assumes m2/s; another unit here is taken as m2/s. | nothing | not read |  |
+| `transport.D0.unit` |  | string |  | The unit as written. Not read: the engine assumes m2/s; another unit here is taken as m2/s. | nothing | guard = `m2/s` |  |
 | `transport.radius` |  | object | m | Ion radius. Note: refused by the consumer when it needs it. | refused | read | thermo/electrolyte/SaltFromCatalogue.H:198 |
 | `transport.radius.value` | yes | number | m | The number, in the unit the engine assumes: m. | refused | read | thermo/electrolyte/SaltFromCatalogue.H:198 |
-| `transport.radius.unit` |  | string |  | The unit as written. Not read: the engine assumes m; another unit here is taken as m. | nothing | not read |  |
-| `transport.provenance` |  | object (open) |  | Sources of D0 and radius. | nothing | not read |  |
+| `transport.radius.unit` |  | string |  | The unit as written. Not read: the engine assumes m; another unit here is taken as m. | nothing | guard = `m` |  |
+| `transport.provenance` |  | object (open) |  | Sources of D0 and radius. | nothing | metadata |  |
 | `volumetric` |  | object |  | Partial molar volume at infinite dilution. | nothing | read | thermo/electrolyte/SaltFromCatalogue.H:231 |
 | `volumetric.V0` |  | object | cm3/mol | Partial molar volume. | refused | read | thermo/electrolyte/SaltFromCatalogue.H:234 |
 | `volumetric.V0.value` | yes | number | cm3/mol | The number, in the unit the engine assumes: cm3/mol. | refused | read | thermo/electrolyte/SaltFromCatalogue.H:234 |
-| `volumetric.V0.unit` |  | string |  | The unit as written. Not read: the engine assumes cm3/mol; another unit here is taken as cm3/mol. | nothing | not read |  |
+| `volumetric.V0.unit` |  | string |  | The unit as written. Not read: the engine assumes cm3/mol; another unit here is taken as cm3/mol. | nothing | guard = `cm3/mol` |  |
 | `volumetric.convention` |  | string |  | Volume convention word. | refused | read | thermo/electrolyte/SaltFromCatalogue.H:236 |
-| `volumetric.Trange` |  | array | K | Temperature span; not read. | nothing | not read |  |
-| `volumetric.source` |  | string |  | Citation; not read. | nothing | not read |  |
+| `volumetric.Trange` |  | array | K | Temperature span; not read. | nothing | metadata |  |
+| `volumetric.source` |  | string |  | Citation; not read. | nothing | metadata |  |
 | `overlayOf` |  | string |  | (case only) Case-local record only: a delta over the catalogue record of this name; only the keys written are changed. | nothing | read | thermo/PinCheck.cpp:420 |
 | `variationOf` |  | string |  | (case only) Case-local record only: a full record, read alone, that differs on purpose from the catalogue record of this name. | nothing | read | thermo/PinCheck.cpp:420 |
 | `distinctFrom` |  | string |  | (case only) Case-local record only: a record that shares a name with a catalogue record but is a different substance or pair. | nothing | read | thermo/PinCheck.cpp:420 |
@@ -519,14 +525,14 @@ One formation reaction of an aqueous species from master species, with log K at 
 | key | req | type | unit | what it is | if absent | status | reader |
 |---|---|---|---|---|---|---|---|
 | `recordType` | yes | string |  | Must be `aqueousSpeciation`: the speciation solver reads a chemistry file only when it says so. Note: absent or another word: the file is skipped without a message. | file skipped, no message | read | thermo/electrolyte/SpeciationSolver.cpp:927 |
-| `schemaVersion` |  | number |  | Record format version (1). Not read by the record reader. | nothing | not read |  |
+| `schemaVersion` |  | number |  | Record format version (1). Not read by the record reader. | nothing | metadata |  |
 | `species` | yes | string |  | The species this reaction forms (a file in species/). | refused | read | thermo/electrolyte/SpeciationSolver.cpp:960 |
 | `ion` |  | string |  | Formula label of the formed species. | nothing | read | thermo/electrolyte/SpeciationSolver.cpp:1203 |
 | `z` |  | number |  | Charge of the formed species; checked against species/<s>.dat charge. Note: absent: read from the species record; a different value is refused. | derived | read | thermo/electrolyte/SpeciationSolver.cpp:975 |
 | `masters` | yes | array |  | Master species and coefficients: formed species = sum nu * master. | refused | read | thermo/electrolyte/SpeciationSolver.cpp:82 |
 | `masters[].ion` | yes | string |  | Master species name. | refused | read | thermo/electrolyte/SpeciationSolver.cpp:82 |
 | `masters[].nu` | yes | number |  | Coefficient. | refused | read | thermo/electrolyte/SpeciationSolver.cpp:83 |
-| `masters[].site` |  | string |  | Exchange-site label (ion exchange); not read by this reader. | nothing | not read |  |
+| `masters[].site` |  | string |  | Exchange-site leg (ion exchange): its `nu` is read by the exchange reader. | nothing | read | thermo/electrolyte/SpeciationSolver.cpp:1556 |
 | `logK25` | yes | number |  | log10 K of formation at 298.15 K. | refused | read | thermo/electrolyte/SpeciationSolver.cpp:1001 |
 | `dH` |  | number | J/mol | Reaction enthalpy (van 't Hoff). Note: absent and no analytic: K flat in T, listed in the run report. | announced | read | thermo/electrolyte/SpeciationSolver.cpp:1002 |
 | `analytic` |  | array |  | Analytic log K(T) coefficients (1 to 6). Note: another length is refused. | nothing | read | thermo/electrolyte/SpeciationSolver.cpp:284 |
@@ -537,12 +543,12 @@ One formation reaction of an aqueous species from master species, with log K at 
 | `provenance.dH` |  | object |  | Origin and method of dH. | nothing | read | thermo/electrolyte/SpeciationSolver.cpp:269 |
 | `provenance.dH.origin` |  | string |  | Origin word. | assumed `""` | read | thermo/electrolyte/SpeciationSolver.cpp:272 |
 | `provenance.dH.method` |  | string |  | Method. | assumed `""` | read | thermo/electrolyte/SpeciationSolver.cpp:273 |
-| `provenance.logK25` |  | object (open) |  | Provenance of logK25 (inputs, cross-check, review, uncertainty, validity); not read. | nothing | not read |  |
+| `provenance.logK25` |  | object (open) |  | Provenance of logK25 (inputs, cross-check, review, uncertainty, validity); not read. | nothing | metadata |  |
 | `solvent` |  | object (open) |  | Solvent declaration of the reaction set (component, species, lyonium, lyate). One record of the set carries it. Note: refused when no record of the set declares it. | nothing | read | thermo/electrolyte/SpeciationSolver.cpp:150 |
-| `reference` |  | string |  | Citation (second spelling). | nothing | not read; same as `source` |  |
-| `reviewOwner` |  | string |  | Reviewer; not read. | nothing | not read |  |
-| `reviewStatus` |  | string |  | Review state; not read. | nothing | not read |  |
-| `reviewReason` |  | string |  | Review reason; not read. | nothing | not read |  |
+| `reference` |  | string |  | Citation (second spelling). | nothing | dead; same as `source` |  |
+| `reviewOwner` |  | string |  | Reviewer; not read. | nothing | metadata |  |
+| `reviewStatus` |  | string |  | Review state; not read. | nothing | metadata |  |
+| `reviewReason` |  | string |  | Review reason; not read. | nothing | metadata |  |
 | `overlayOf` |  | string |  | (case only) Case-local record only: a delta over the catalogue record of this name; only the keys written are changed. | nothing | read | thermo/PinCheck.cpp:420 |
 | `variationOf` |  | string |  | (case only) Case-local record only: a full record, read alone, that differs on purpose from the catalogue record of this name. | nothing | read | thermo/PinCheck.cpp:420 |
 | `distinctFrom` |  | string |  | (case only) Case-local record only: a record that shares a name with a catalogue record but is a different substance or pair. | nothing | read | thermo/PinCheck.cpp:420 |
@@ -592,8 +598,8 @@ Properties of one solute in one solvent at infinite dilution or as a solution la
 | `Trange` |  | array | K | Validity span (2 values). Note: another count is ignored without a message. | nothing | read | thermo/solution/SolutionPair.cpp:57 |
 | `dHsoln_provenance` |  | object |  | Provenance of dHsoln. | nothing | read | thermo/solution/SolutionPair.cpp:64 |
 | `dHsoln_provenance.method` |  | string |  | Method. | assumed `""` | read | thermo/solution/SolutionPair.cpp:65 |
-| `dHsoln_provenance.origin` |  | string |  | Origin word; not read. | nothing | not read |  |
-| `Cp_provenance` |  | object (open) |  | Provenance of Cp; not read. | nothing | not read |  |
+| `dHsoln_provenance.origin` |  | string |  | Origin word; not read. | nothing | metadata |  |
+| `Cp_provenance` |  | object (open) |  | Provenance of Cp; not read. | nothing | metadata |  |
 | `liquidDensity` |  | object (open) |  | Solution density law (returns, form, variable, coefficients, domain, provenance). | nothing | read | thermo/liquidProperty/SolutionLaw.cpp:138 |
 | `dedicatedFormulation` |  | object (open) |  | A named formulation for this pair (`model <name>`). | nothing | read | thermo/solution/DedicatedFormulation.cpp:127 |
 | `overlayOf` |  | string |  | (case only) Case-local record only: a delta over the catalogue record of this name; only the keys written are changed. | nothing | read | thermo/PinCheck.cpp:420 |
@@ -652,12 +658,12 @@ Henry constant of one gas in one solvent and its temperature dependence. Read by
 | `v_inf` |  | number | m3/mol | Partial molar volume at infinite dilution (pressure correction). Note: 0 = correction off. | assumed `0.0` | read | thermo/henrysLaw/HenrysLaw.cpp:55 |
 | `margulesA` |  | number | J/mol | Two-suffix Margules term for the solute activity. Note: 0 = correction off. | assumed `0.0` | read | thermo/henrysLaw/HenrysLaw.cpp:56 |
 | `Trange` |  | array | K | Soft validity span (2 values); leaving it is announced. Note: another count is ignored without a message. | nothing | read | thermo/henrysLaw/HenrysLaw.cpp:58 |
-| `gasSpecies` |  | string |  | Gas-phase species name; not read. | nothing | not read |  |
-| `dissolvedSpecies` |  | string |  | Dissolved species name; not read. | nothing | not read |  |
-| `convention` |  | string |  | Form of the constant (e.g. Sander-Hxp-v1); not read: the engine assumes H = p/x. | nothing | not read |  |
-| `provenance` |  | object (open) |  | Source and fit record; not read. | nothing | not read |  |
-| `review` |  | object (open) |  | Review block; not read for Henry pairs. | nothing | not read |  |
-| `reviewStatus` |  | string |  | Review state; not read for Henry pairs. | nothing | not read |  |
+| `gasSpecies` |  | string |  | Gas-phase species name; not read. | nothing | metadata |  |
+| `dissolvedSpecies` |  | string |  | Dissolved species name; not read. | nothing | metadata |  |
+| `convention` |  | string |  | Form of the constant (e.g. Sander-Hxp-v1); not read: the engine assumes H = p/x. | nothing | guard = `Sander-Hxp-v1` |  |
+| `provenance` |  | object (open) |  | Source and fit record; not read. | nothing | metadata |  |
+| `review` |  | object (open) |  | Review block; not read for Henry pairs. | nothing | metadata |  |
+| `reviewStatus` |  | string |  | Review state; not read for Henry pairs. | nothing | metadata |  |
 | `overlayOf` |  | string |  | (case only) Case-local record only: a delta over the catalogue record of this name; only the keys written are changed. | nothing | read | thermo/PinCheck.cpp:420 |
 | `variationOf` |  | string |  | (case only) Case-local record only: a full record, read alone, that differs on purpose from the catalogue record of this name. | nothing | read | thermo/PinCheck.cpp:420 |
 | `distinctFrom` |  | string |  | (case only) Case-local record only: a record that shares a name with a catalogue record but is a different substance or pair. | nothing | read | thermo/PinCheck.cpp:420 |
@@ -706,10 +712,10 @@ NRTL binary interaction parameters of one pair. Read by NRTL.cpp.
 
 | key | req | type | unit | what it is | if absent | status | reader |
 |---|---|---|---|---|---|---|---|
-| `recordType` |  | string |  | Record type word (`binaryInteractionParameters`). Tells tools which kind of file this is; the record reader does not ask for it. | nothing | not read |  |
-| `schemaVersion` |  | number |  | Record format version (1). Not read by the record reader. | nothing | not read |  |
-| `pair` |  | object (open) |  | Pair identity `{ i; j; }`; not read. | nothing | not read; same as `parameters.i` |  |
-| `components` |  | array |  | The two components as a list; not read. | nothing | not read; same as `parameters.i` |  |
+| `recordType` |  | string |  | Record type word (`binaryInteractionParameters`). Tells tools which kind of file this is; the record reader does not ask for it. | nothing | metadata |  |
+| `schemaVersion` |  | number |  | Record format version (1). Not read by the record reader. | nothing | metadata |  |
+| `pair` |  | object (open) |  | Pair identity `{ i; j; }`; not read. | nothing | metadata; same as `parameters.i` |  |
+| `components` |  | array |  | The two components as a list; not read. | nothing | dead; same as `parameters.i` |  |
 | `model` |  | string |  | Model word (NRTL). | nothing | read | thermo/activityCoefficient/NRTL.cpp:315 |
 | `parameters` | yes | object |  | The interaction parameters. | refused | read | thermo/activityCoefficient/NRTL.cpp:326 |
 | `parameters.i` | yes | string |  | First component. | refused | read | thermo/activityCoefficient/NRTL.cpp:142 |
@@ -721,8 +727,8 @@ NRTL binary interaction parameters of one pair. Read by NRTL.cpp.
 | `parameters.alpha` | yes | number |  | Non-randomness parameter. | refused | read | thermo/activityCoefficient/NRTL.cpp:158 |
 | `parameters.calorimetricFit` |  | boolean |  | true: fitted with excess enthalpy data as well. | assumed `false` | read | thermo/activityCoefficient/NRTL.cpp:172 |
 | `provenance` |  | object (open) |  | Source, fit and review of the pair. Read by the pair audit; `source` is asked for. | nothing | read | thermo/activityCoefficient/NRTL.cpp:336 |
-| `curation` |  | object (open) |  | Fit statistics and acceptance of the regression; not read. | nothing | not read |  |
-| `validation` |  | object (open) |  | Held-out verdict of the regression. Not read for activity pairs (a `validation` block is read for cubic kij pairs, ThermoPackageBuilder.cpp:3906). | nothing | not read |  |
+| `curation` |  | object (open) |  | Fit statistics and acceptance of the regression; not read. | nothing | metadata |  |
+| `validation` |  | object (open) |  | Held-out verdict of the regression. Not read for activity pairs (a `validation` block is read for cubic kij pairs, ThermoPackageBuilder.cpp:3906). | nothing | metadata |  |
 | `overlayOf` |  | string |  | (case only) Case-local record only: a delta over the catalogue record of this name; only the keys written are changed. | nothing | read | thermo/PinCheck.cpp:420 |
 | `variationOf` |  | string |  | (case only) Case-local record only: a full record, read alone, that differs on purpose from the catalogue record of this name. | nothing | read | thermo/PinCheck.cpp:420 |
 | `distinctFrom` |  | string |  | (case only) Case-local record only: a record that shares a name with a catalogue record but is a different substance or pair. | nothing | read | thermo/PinCheck.cpp:420 |
@@ -769,10 +775,10 @@ UNIQUAC binary interaction parameters of one pair. r and q come from the compone
 
 | key | req | type | unit | what it is | if absent | status | reader |
 |---|---|---|---|---|---|---|---|
-| `recordType` |  | string |  | Record type word (`binaryInteractionParameters`). Tells tools which kind of file this is; the record reader does not ask for it. | nothing | not read |  |
-| `schemaVersion` |  | number |  | Record format version (1). Not read by the record reader. | nothing | not read |  |
-| `pair` |  | object (open) |  | Pair identity `{ i; j; }`; not read. | nothing | not read; same as `parameters.i` |  |
-| `components` |  | array |  | The two components as a list; not read. | nothing | not read; same as `parameters.i` |  |
+| `recordType` |  | string |  | Record type word (`binaryInteractionParameters`). Tells tools which kind of file this is; the record reader does not ask for it. | nothing | metadata |  |
+| `schemaVersion` |  | number |  | Record format version (1). Not read by the record reader. | nothing | metadata |  |
+| `pair` |  | object (open) |  | Pair identity `{ i; j; }`; not read. | nothing | metadata; same as `parameters.i` |  |
+| `components` |  | array |  | The two components as a list; not read. | nothing | dead; same as `parameters.i` |  |
 | `model` |  | string |  | Model word (UNIQUAC). | nothing | read | thermo/activityCoefficient/UNIQUAC.cpp:285 |
 | `parameters` | yes | object |  | The interaction parameters. | refused | read | thermo/activityCoefficient/UNIQUAC.cpp:292 |
 | `parameters.i` | yes | string |  | First component. | refused | read | thermo/activityCoefficient/UNIQUAC.cpp:149 |
@@ -785,8 +791,8 @@ UNIQUAC binary interaction parameters of one pair. r and q come from the compone
 | `parameters.c_ji` |  | number | 1/K | tau_ji = exp(-(a + b T + c T^2)/T): c term. | assumed `0.0` | read | thermo/activityCoefficient/UNIQUAC.cpp:165 |
 | `parameters.calorimetricFit` |  | boolean |  | true: fitted with excess enthalpy data as well. | assumed `false` | read | thermo/activityCoefficient/UNIQUAC.cpp:170 |
 | `provenance` |  | object (open) |  | Source, fit and review of the pair. Read by the pair audit; `source` is asked for. | nothing | read | thermo/activityCoefficient/UNIQUAC.cpp:301 |
-| `curation` |  | object (open) |  | Fit statistics and acceptance of the regression; not read. | nothing | not read |  |
-| `validation` |  | object (open) |  | Held-out verdict of the regression. Not read for activity pairs (a `validation` block is read for cubic kij pairs, ThermoPackageBuilder.cpp:3906). | nothing | not read |  |
+| `curation` |  | object (open) |  | Fit statistics and acceptance of the regression; not read. | nothing | metadata |  |
+| `validation` |  | object (open) |  | Held-out verdict of the regression. Not read for activity pairs (a `validation` block is read for cubic kij pairs, ThermoPackageBuilder.cpp:3906). | nothing | metadata |  |
 | `overlayOf` |  | string |  | (case only) Case-local record only: a delta over the catalogue record of this name; only the keys written are changed. | nothing | read | thermo/PinCheck.cpp:420 |
 | `variationOf` |  | string |  | (case only) Case-local record only: a full record, read alone, that differs on purpose from the catalogue record of this name. | nothing | read | thermo/PinCheck.cpp:420 |
 | `distinctFrom` |  | string |  | (case only) Case-local record only: a record that shares a name with a catalogue record but is a different substance or pair. | nothing | read | thermo/PinCheck.cpp:420 |
@@ -895,8 +901,8 @@ Pitzer cation-anion parameters (beta0, beta1, beta2, Cphi) and their temperature
 
 | key | req | type | unit | what it is | if absent | status | reader |
 |---|---|---|---|---|---|---|---|
-| `recordType` |  | string |  | Record type word (`electrolytePairParameters`). Tells tools which kind of file this is; the record reader does not ask for it. | nothing | not read |  |
-| `schemaVersion` |  | number |  | Record format version (1). Not read by the record reader. | nothing | not read |  |
+| `recordType` |  | string |  | Record type word (`electrolytePairParameters`). Tells tools which kind of file this is; the record reader does not ask for it. | nothing | metadata |  |
+| `schemaVersion` |  | number |  | Record format version (1). Not read by the record reader. | nothing | metadata |  |
 | `model` |  | string |  | pitzer. | nothing | read |  |
 | `pair` | yes | object |  | The cation and the anion. | refused | read | thermo/electrolyte/SaltFromCatalogue.H:139 |
 | `pair.cation` | yes | string |  | Cation species. | refused | read | thermo/electrolyte/SaltFromCatalogue.H:139 |
@@ -953,14 +959,14 @@ Pitzer cation-anion parameters (beta0, beta1, beta2, Cphi) and their temperature
 | `provenance.validity.temperature` |  | object |  | Temperature span. | nothing | read | thermo/electrolyte/SaltFromCatalogue.H:329 |
 | `provenance.validity.temperature.min` |  | number | K | Lower end. | nothing | read | thermo/electrolyte/SaltFromCatalogue.H:331 |
 | `provenance.validity.temperature.max` |  | number | K | Upper end. | nothing | read | thermo/electrolyte/SaltFromCatalogue.H:331 |
-| `provenance.validity.molality` |  | object (open) |  | Molality span; not read (the engine has no molality limit for pairs). | nothing | not read |  |
-| `provenance.validity.note` |  | string |  | Free note; not read. | nothing | not read |  |
+| `provenance.validity.molality` |  | object (open) |  | Molality span; not read (the engine has no molality limit for pairs). | nothing | metadata |  |
+| `provenance.validity.note` |  | string |  | Free note; not read. | nothing | metadata |  |
 | `provenance.reviewStatus` |  | string |  | Review state. | nothing | read | thermo/electrolyte/PitzerHMW.cpp:303 |
 | `provenance.reviewReason` |  | string |  | Review reason. | nothing | read | thermo/electrolyte/PitzerHMW.cpp:304 |
-| `provenance.printed` |  | object (open) |  | The source's printed form and coefficients; read by the curation gate only. | nothing | not read |  |
-| `provenance.(other keys)` |  |  (open) |  | other provenance keys (origin, method, source, evidence, fit statistics); not read | nothing | not read |  |
-| `source` |  | string |  | Citation of the pair; not read. | nothing | not read |  |
-| `convention` |  | string |  | Parameter set convention (e.g. toner2017); not read from the pair: the set reads its own (PitzerSet.cpp:141). | nothing | not read |  |
+| `provenance.printed` |  | object (open) |  | The source's printed form and coefficients; read by the curation gate only. | nothing | metadata |  |
+| `provenance.(other keys)` |  |  (open) |  | other provenance keys (origin, method, source, evidence, fit statistics); not read | nothing | metadata |  |
+| `source` |  | string |  | Citation of the pair; not read. | nothing | metadata |  |
+| `convention` |  | string |  | Parameter set convention (e.g. toner2017); not read from the pair: the set reads its own (PitzerSet.cpp:141). | nothing | guard (must equal the convention of the set that lists the pair; the engine reads the set's (PitzerSet.cpp:141), never the pair's) |  |
 | `overlayOf` |  | string |  | (case only) Case-local record only: a delta over the catalogue record of this name; only the keys written are changed. | nothing | read | thermo/PinCheck.cpp:420 |
 | `variationOf` |  | string |  | (case only) Case-local record only: a full record, read alone, that differs on purpose from the catalogue record of this name. | nothing | read | thermo/PinCheck.cpp:420 |
 | `distinctFrom` |  | string |  | (case only) Case-local record only: a record that shares a name with a catalogue record but is a different substance or pair. | nothing | read | thermo/PinCheck.cpp:420 |
