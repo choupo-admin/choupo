@@ -1,0 +1,334 @@
+{
+ "note": "written by bin/curate/c645_relief_rows.py; do not edit",
+ "items": {
+  "column": [
+   {
+    "valve": "column17/psv_shell",
+    "cause": "coolingFailure",
+    "status": "GOVERNS",
+    "bound": "upper",
+    "stream": "distillate",
+    "phase": "vapour",
+    "set": 2.0,
+    "W": 13197.73152,
+    "P1": 3.220092719,
+    "T1": 398.7063879,
+    "A": 3840.014371
+   },
+   {
+    "valve": "column17/psv_shell",
+    "cause": "blockedOutlet",
+    "status": "sized",
+    "stream": "distillate",
+    "phase": "liquid",
+    "set": 2.0,
+    "W": 3940.054007,
+    "P1": 3.220092719,
+    "T1": 354.2478994,
+    "A": 88.80013728
+   },
+   {
+    "valve": "column17/psv_shell",
+    "cause": "blockedOutlet",
+    "status": "sized",
+    "stream": "bottoms",
+    "phase": "liquid",
+    "set": 2.0,
+    "W": 4572.695994,
+    "P1": 3.220092719,
+    "T1": 381.5141003,
+    "A": 105.2321433
+   },
+   {
+    "valve": "column17/psv_shell",
+    "cause": "controlValveFailure",
+    "status": "notCredible",
+    "set": 2.0
+   },
+   {
+    "valve": "column17/psv_shell",
+    "cause": "fire",
+    "status": "NOT DECLARED",
+    "set": 2.0
+   },
+   {
+    "valve": "column17/psv_shell",
+    "cause": "tubeRupture",
+    "status": "NOT DECLARED",
+    "set": 2.0
+   },
+   {
+    "valve": "column17/psv_shell",
+    "cause": "thermalExpansion",
+    "status": "NOT DECLARED",
+    "set": 2.0
+   },
+   {
+    "valve": "column17/psv_shell",
+    "cause": "runawayReaction",
+    "status": "does not apply",
+    "set": 2.0
+   }
+  ],
+  "exchanger": [
+   {
+    "valve": "hx/psv_shell",
+    "cause": "thermalExpansion",
+    "status": "GOVERNS",
+    "stream": "coldShell",
+    "phase": "liquid",
+    "set": 3.0,
+    "W": 20.53782804,
+    "P1": 4.31325,
+    "T1": 300.0,
+    "A": 0.3422336083
+   },
+   {
+    "valve": "hx/psv_shell",
+    "cause": "tubeRupture",
+    "status": "notCause",
+    "stream": "hotTube",
+    "set": 3.0,
+    "P1": 4.31325
+   },
+   {
+    "valve": "hx/psv_shell",
+    "cause": "blockedOutlet",
+    "status": "notCredible",
+    "set": 3.0
+   },
+   {
+    "valve": "hx/psv_shell",
+    "cause": "fire",
+    "status": "NOT DECLARED",
+    "set": 3.0
+   },
+   {
+    "valve": "hx/psv_shell",
+    "cause": "coolingFailure",
+    "status": "does not apply",
+    "set": 3.0
+   },
+   {
+    "valve": "hx/psv_shell",
+    "cause": "controlValveFailure",
+    "status": "NOT DECLARED",
+    "set": 3.0
+   },
+   {
+    "valve": "hx/psv_shell",
+    "cause": "runawayReaction",
+    "status": "does not apply",
+    "set": 3.0
+   },
+   {
+    "valve": "hx/psv_tube",
+    "cause": "tubeRupture",
+    "status": "sized",
+    "stream": "coldShell",
+    "phase": "liquid",
+    "set": 1.0,
+    "W": 18036.49473,
+    "P1": 2.220092719,
+    "T1": 300.0,
+    "A": 496.9948801
+   },
+   {
+    "valve": "hx/psv_tube",
+    "cause": "blockedOutlet",
+    "status": "GOVERNS",
+    "stream": "hotOut",
+    "phase": "vapour",
+    "set": 1.0,
+    "W": 2801.3,
+    "P1": 2.220092719,
+    "T1": 313.1463479,
+    "A": 1601.116368
+   },
+   {
+    "valve": "hx/psv_tube",
+    "cause": "fire",
+    "status": "NOT DECLARED",
+    "set": 1.0
+   },
+   {
+    "valve": "hx/psv_tube",
+    "cause": "coolingFailure",
+    "status": "does not apply",
+    "set": 1.0
+   },
+   {
+    "valve": "hx/psv_tube",
+    "cause": "thermalExpansion",
+    "status": "NOT DECLARED",
+    "set": 1.0
+   },
+   {
+    "valve": "hx/psv_tube",
+    "cause": "controlValveFailure",
+    "status": "NOT DECLARED",
+    "set": 1.0
+   },
+   {
+    "valve": "hx/psv_tube",
+    "cause": "runawayReaction",
+    "status": "does not apply",
+    "set": 1.0
+   }
+  ],
+  "drum": [
+   {
+    "valve": "FuelDrum/psv",
+    "cause": "controlValveFailure",
+    "status": "GOVERNS",
+    "stream": "Purge",
+    "phase": "vapour",
+    "set": 5.0,
+    "W": 217.81987,
+    "P1": 6.51325,
+    "T1": 253.15,
+    "A": 72.76624476
+   },
+   {
+    "valve": "FuelDrum/psv",
+    "cause": "blockedOutlet",
+    "status": "sized",
+    "stream": "FuelGas",
+    "phase": "vapour",
+    "set": 5.0,
+    "W": 95.02484539,
+    "P1": 6.51325,
+    "T1": 248.2489925,
+    "A": 31.43179343
+   },
+   {
+    "valve": "FuelDrum/psv",
+    "cause": "fire",
+    "status": "notCredible",
+    "set": 5.0
+   },
+   {
+    "valve": "FuelDrum/psv",
+    "cause": "blockedOutlet",
+    "status": "NOT DECLARED",
+    "set": 5.0
+   },
+   {
+    "valve": "FuelDrum/psv",
+    "cause": "coolingFailure",
+    "status": "does not apply",
+    "set": 5.0
+   },
+   {
+    "valve": "FuelDrum/psv",
+    "cause": "tubeRupture",
+    "status": "does not apply",
+    "set": 5.0
+   },
+   {
+    "valve": "FuelDrum/psv",
+    "cause": "thermalExpansion",
+    "status": "does not apply",
+    "set": 5.0
+   },
+   {
+    "valve": "FuelDrum/psv",
+    "cause": "runawayReaction",
+    "status": "does not apply",
+    "set": 5.0
+   }
+  ]
+ },
+ "sweep": [
+  {
+   "valve": "column17/psv_shell",
+   "cause": "coolingFailure",
+   "status": "GOVERNS",
+   "bound": "upper",
+   "stream": "distillate",
+   "phase": "vapour",
+   "set": 1.0,
+   "W": 12764.70985,
+   "P1": 2.220092719,
+   "T1": 383.5871063,
+   "A": 5278.165913,
+   "design": 1.0,
+   "lambda": 29148.6018843,
+   "overhead": 11820.1620199,
+   "bottomsT": 411.574457314,
+   "steamT": 400.3
+  },
+  {
+   "valve": "column17/psv_shell",
+   "cause": "coolingFailure",
+   "status": "GOVERNS",
+   "bound": "upper",
+   "stream": "distillate",
+   "phase": "vapour",
+   "set": 2.0,
+   "W": 13197.73152,
+   "P1": 3.220092719,
+   "T1": 398.7063879,
+   "A": 3840.014371,
+   "design": 2.0,
+   "lambda": 28192.2272033,
+   "overhead": 11820.1620199,
+   "bottomsT": 427.828951209,
+   "steamT": 400.3
+  },
+  {
+   "valve": "column17/psv_shell",
+   "cause": "coolingFailure",
+   "status": "GOVERNS",
+   "bound": "upper",
+   "stream": "distillate",
+   "phase": "vapour",
+   "set": 3.0,
+   "W": 13612.93137,
+   "P1": 4.31325,
+   "T1": 411.6036889,
+   "A": 3006.934196,
+   "design": 3.0,
+   "lambda": 27332.3529978,
+   "overhead": 11820.1620199,
+   "bottomsT": 441.67486263,
+   "steamT": 400.3
+  },
+  {
+   "valve": "column17/psv_shell",
+   "cause": "coolingFailure",
+   "status": "GOVERNS",
+   "bound": "upper",
+   "stream": "distillate",
+   "phase": "vapour",
+   "set": 5.0,
+   "W": 14360.30606,
+   "P1": 6.51325,
+   "T1": 431.5270859,
+   "A": 2153.342557,
+   "design": 5.0,
+   "lambda": 25909.8548443,
+   "overhead": 11820.1620199,
+   "bottomsT": 463.028620764,
+   "steamT": 400.3
+  },
+  {
+   "valve": "column17/psv_shell",
+   "cause": "coolingFailure",
+   "status": "GOVERNS",
+   "bound": "upper",
+   "stream": "distillate",
+   "phase": "vapour",
+   "set": 8.0,
+   "W": 15399.52533,
+   "P1": 9.81325,
+   "T1": 453.6794231,
+   "A": 1573.293702,
+   "design": 8.0,
+   "lambda": 24161.3580714,
+   "overhead": 11820.1620199,
+   "bottomsT": 486.722409517,
+   "steamT": 400.3
+  }
+ ]
+}

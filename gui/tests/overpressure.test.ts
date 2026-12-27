@@ -54,6 +54,7 @@ import {
   loopRelievingPressure, maxAccumulatedGauge, opComposition, preliminaryLadder,
   readPoint, recordScalar, relievingPressureAbs, subcriticalCoefficient,
   ventMassFlow, type ReliefScenario,
+  RELIEF_ROWS, RELIEF_SWEEP, sizedRows,
 } from "../src/ui/methods/overpressure.js";
 import {
   LETDOWN_PROPS, LETDOWN_WITNESS, chokedLiquidOutletPressure, liquidRegime,
@@ -632,10 +633,35 @@ describe("overpressure (C112 points 10, 11): disposal, and the compressor's flow
 describe("overpressure: the handbook chapter", () => {
   const tool = tree("gui/src/ui/methods/OverpressureTool.tsx");
   const lesson = tree("gui/src/ui/methods/overpressureLesson.ts");
-  it("is a handbook chapter with six worked examples, numbered in page order", () => {
+  it("Example 7 keeps the claims its prose makes about the recorded rows", () => {
+    for (const v of ["column17/psv_shell", "hx/psv_tube", "hx/psv_shell", "FuelDrum/psv"]) {
+      const rows = sizedRows(v);
+      expect(rows[0]!.status, v).toBe("GOVERNS");
+      expect(rows.slice(1).every((r) => r.status === "sized"), v).toBe(true);
+    }
+    expect(RELIEF_ROWS.filter((r) => r.A !== undefined)).toHaveLength(8);
+    const at = (v: string, c: string) => sizedRows(v).find((r) => r.cause === c)!;
+    const rup = at("hx/psv_tube", "tubeRupture"), gas = at("hx/psv_tube", "blockedOutlet");
+    expect(rup.W! / gas.W!).toBeGreaterThan(6);
+    expect(rup.A! / gas.A!).toBeLessThan(0.34);
+    //  Bernoulli by hand: two ends of a 16 mm tube, water of 996.6 kg/m3.
+    const dP = (4.31325 - rup.P1!) * 1e5;
+    expect(rup.W! / (0.61 * 2 * Math.PI / 4 * 0.016 ** 2 * Math.sqrt(2 * 996.646 * dP) * 3600)).toBeCloseTo(1, 3);
+    expect(at("hx/psv_shell", "thermalExpansion").A!).toBeLessThan(0.4);
+    expect(at("FuelDrum/psv", "controlValveFailure").W! / at("FuelDrum/psv", "blockedOutlet").W!).toBeGreaterThan(2);
+    for (let i = 1; i < RELIEF_SWEEP.length; ++i) {
+      expect(RELIEF_SWEEP[i]!.W).toBeGreaterThan(RELIEF_SWEEP[i - 1]!.W);
+      expect(RELIEF_SWEEP[i]!.A).toBeLessThan(RELIEF_SWEEP[i - 1]!.A);
+    }
+    for (const r of RELIEF_SWEEP) expect(r.bottomsT).toBeGreaterThan(r.steamT);
+    const lo = RELIEF_SWEEP[0]!, hi = RELIEF_SWEEP.at(-1)!;
+    expect(hi.W / lo.W).toBeCloseTo(1.2, 1);
+    expect(hi.A / lo.A).toBeLessThan(1 / 3);
+  });
+  it("is a handbook chapter with seven worked examples, numbered in page order", () => {
     expect(tool).toContain('form: "handbook"');
     const heads = [...tool.matchAll(/<Example n=\{(\d+)\}/g)].map((m) => Number(m[1]));
-    expect(heads).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(heads).toEqual([1, 2, 3, 4, 5, 6, 7]);
     expect(tool).not.toMatch(/gate\(|data-waits-for-prediction|lead:/);
   });
   it("addresses nobody: no second person, no coaching imperative in the user-visible text", () => {

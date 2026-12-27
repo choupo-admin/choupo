@@ -776,6 +776,28 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "of the reaction; the vent must handle the largest value \\(\\dot Q_\\mathrm{r}\\) takes "
       + "while it is open, which the integral does not fix.",
   },
+  {
+    n: 15,
+    title: "Every cause of three items",
+    body: "The causes above are now worked on equipment taken from converged flowsheets: a benzene and "
+      + "toluene column with a failed condenser and two blocked outlets; a gas cooler with a relief valve on each "
+      + "side, one for a broken tube and one for water shut in and heated; and a small fuel drum behind a regulator "
+      + "that holds back a gas at 140 bar.  The engine computes each load at its own relieving state and compares the areas.  Before reading Example 7: "
+      + "a liquid row that carries six times the mass of a gas row on the same exchanger, does it need the larger valve?  "
+      + "A leak that asks for a third of a square millimeter, may it be left without one?  The formula is the load of the drum: "
+      + "a control valve that fails open passes its full capacity, and the outlets still take the normal flow.",
+    formula: String.raw`W = W_\mathrm{open} - W_\mathrm{normal}`,
+    where: [
+      { sym: "W", means: "the relieving rate of the failed control valve", unit: "kg/h" },
+      { sym: "W_\\mathrm{open}", means: "what the valve passes fully open, from its upstream pressure to the relieving "
+        + "pressure of the vessel; it follows from the size of the valve that was bought", unit: "kg/h" },
+      { sym: "W_\\mathrm{normal}", means: "what the valve passes in normal operation, which still leaves by the "
+        + "outlets", unit: "kg/h" },
+    ],
+    note: "The engine lists every cause of the family for each valve, declared or not.  A cause ruled out carries its "
+      + "reason, and a cause nobody has judged is written as not declared, because the cause left off the list is the one "
+      + "that fails.",
+  },
 ];
 
 export const OVERPRESSURE_LIMITS: readonly LessonLimit[] = [
@@ -887,5 +909,17 @@ export const OVERPRESSURE_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 3,
     feedback: "Only the vapor carries latent heat, so to remove the same power the vent must pass 1/x times the mass.  That is why a two-phase vent is sized by a different method from the single-phase equations (two-phase venting).",
+  },
+  {
+    id: "stronger-shell", steps: [4, 15],
+    q: "The shell of a column is rebuilt for a higher design pressure.  Its condenser fails.  What happens to the relief load and to the valve?",
+    options: [
+      "Both fall: a stronger shell needs less protection",
+      "The load rises a little and the valve becomes much smaller",
+      "Both rise, because the pressure is higher",
+      "Neither changes: the condenser duty is the same",
+    ],
+    correct: 1,
+    feedback: "The latent heat falls as the pressure rises, so the same heat makes more vapor; and a denser vapor behind a higher pressure passes a much smaller opening.  From 1 to 8 bar gauge the recorded column relieves about a fifth more mass through less than a third of the area (every cause of three items).",
   },
 ];

@@ -1381,7 +1381,7 @@ LESSON_KNOBS_UNDECLARED = {
     "gui/src/ui/methods/MerkelTool.tsx": 5,
     "gui/src/ui/methods/OneFluxManyUnitsTool.tsx": 6,
     "gui/src/ui/methods/OperatorPanelsTool.tsx": 2,
-    "gui/src/ui/methods/OverpressureTool.tsx": 10,
+    "gui/src/ui/methods/OverpressureTool.tsx": 8,
     "gui/src/ui/methods/PlantLayoutTool.tsx": 1,
     "gui/src/ui/methods/PonchonSavaritTool.tsx": 1,
     "gui/src/ui/methods/PoolFireTool.tsx": 5,
