@@ -27086,14 +27086,16 @@ number of steps proportional to time \cite{Einstein1905},
 \begin{equation}\label{eq:diffusion-walk}
 \overline{x^2}=n\,\ell^2=2\,D\,t, \qquad L\equiv\sqrt{D\,t}, \qquad t=\frac{L^2}{D}.
 \end{equation}
-The chapter drops the factor $\sqrt2$.  In a porous solid whose pores hold the fluid the distance follows from $D/\tau$, with $\tau$ the
+The chapter drops the factor $\sqrt2$.  It draws the cloud after 1, 4, 16 and 100 steps from the exact number of walks that end at each
+place.  In a porous solid whose pores hold the fluid the distance follows from $D/\tau$, with $\tau$ the
 tortuosity.  The porosity $\varepsilon$ lowers the flux per area of solid, $D_{\mathrm{eff}}=\varepsilon D/\tau$, and also the amount held per
 volume, so it cancels in the distance of a species that does not adsorb.
 
 \paragraph{The size of $D$.}  Fuller's correlation, equation~\eqref{eq:fuller}, is evaluated with the harmonic mean
 $M_{AB}=2/(1/M_A+1/M_B)$, which turns the constant into $1.43\times10^{-7}$ (\code{Fuller.cpp:46}).  At fixed temperature $D\propto1/P$ and the
 concentration $c=P/RT\propto P$, so $c\,D$ and the dilute flux $N_A=c\,D\,\Delta y_A/\delta$ do not depend on the pressure as long as
-$\delta$ and $\Delta y_A$ do not.  The engine keeps the $1/P$ at any pressure; the correlation was made for low pressure.  In a liquid the relation of a sphere in a viscous
+$\delta$ and $\Delta y_A$ do not.  Through a gas that stands still the flux from $y_1$ to $y_2$ is $(c\,D/\delta)\ln[(1-y_2)/(1-y_1)]$; for
+$y_1=0.3$ and $y_2=0$ that is 19\,\% above the dilute form.  The engine keeps the $1/P$ at any pressure; the correlation was made for low pressure.  In a liquid the relation of a sphere in a viscous
 fluid, $D^{0}=k_BT/(6\pi\mu r)$ \cite{Einstein1905}, gives the group $D^{0}\mu/T$ that Wilke and Chang \cite{WilkeChang1955} keep in
 equation~\eqref{eq:wilke-chang}; it is constant for one solute in one solvent.
 
@@ -27143,7 +27145,8 @@ cell have three thicknesses: 24, 37 and 43~\textmu m for a dye, the sodium ion a
 
 \paragraph{Validity.}  Binary and dilute; an ideal gas at low pressure; $D$ of a gas pair independent of composition.  A liquid mixture needs
 the rules of Section~\ref{sec:liquid-diffusivity-multicomponent}.  At a wall crossed by a volume flux $J_v$ the film picture gives
-$c_m/c_b=\exp(J_v/k)$ for a solute held back completely, and the engine solves the interface balance of Section~\ref{sec:polarisation-multiionic} in its place.
+$(c_m-c_p)/(c_b-c_p)=\exp(J_v/k)$ with $c_p$ the concentration of the liquid that passes, hence $c_m/c_b=\exp(J_v/k)$ for a solute held back
+completely, and the engine solves the interface balance of Section~\ref{sec:polarisation-multiionic} in its place.
 Engine: \file{src/thermo/transport/Fuller.cpp}, \file{src/thermo/transport/WilkeChang.cpp}, the property key \code{diffusivity} of \file{src/propertyOps/PropertyEvaluator.cpp} (components 0 and 1 of
 the package) and the operation \code{packingCorrelation}.  Rows: \file{bin/curate/c1062\_diffusion\_rows.py}.
 Chapter: \code{tool=diffusion-and-films} of the EduTools Guide.
