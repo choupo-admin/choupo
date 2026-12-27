@@ -34,8 +34,8 @@ License
 \*---------------------------------------------------------------------------*/
 
 import {
-  BUTANOL, CURVE, GRAPH, GRAPH_ONE, GRAPH_START, HINGE_COUNTS, HINGE_POINTS, MEASURED_MEAN, PAIR_NAME, PAIR_ROWS, PAPERS, RULER, RULER_AS, TIE_LINES, TRAIN, TRAIN_BEST, TRAIN_PATH,
-  TWO_HINGES, area, boilErrors, butanolPair, directLn1, directLn2, ESTER, f, g, hinge, hingeFit, ln1Back, lossOf, pairLayers, pairScore, pressureError, score, sliderModels, twoHinges, type Direct, type PairId, type Row,
+  BUTANOL, CURVE, GRAPH, GRAPH_ONE, GRAPH_START, HINGE_COUNTS, HINGE_POINTS, LAST_DRAWN, MEASURED_MEAN, PAIR_NAME, PAIR_ROWS, RULER, RULER_AS, TIE_LINES, TRAIN, TRAIN_BEST, TRAIN_PATH,
+  TWO_HINGES, area, boilErrors, butanolPair, directLn1, directLn2, ESTER, f, g, hinge, hingeFit, layerOf, ln1Back, lossOf, mixing, pairLayers, pairScore, pressureError, score, sliderModels, twoHinges, type BoxId, type Direct, type PairId, type Route, type Row,
 } from "./networksInThermodynamicsFacts.js";
 import { Axes, COLD, DIM, FLOW, Frame, HEAT, INK, Key, LOSS, PAPER, Panels, T, Thin, WORK, wide, type Pt } from "./figureMarks.js";
 
@@ -46,6 +46,78 @@ const HALO = { stroke: PAPER, strokeWidth: 4, paintOrder: "stroke" } as const;
 const L = ({ x, y, children, fill = INK, anchor = "start" as "start" | "middle" | "end", size = 11, bold = false }: { x: number; y: number; children: React.ReactNode; fill?: string; anchor?: "start" | "middle" | "end"; size?: number; bold?: boolean }): JSX.Element =>
   <text x={x} y={y} fontSize={size} fill={fill} textAnchor={anchor} fontWeight={bold ? 700 : undefined} style={HALO}>{children}</text>;
 const grid = (n: number, a = 0, b = 1): number[] => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n);
+
+// ---- 0. the map of the chain ---------------------------------------------------------------------------------
+
+type MarkKind = "measured" | "fitted" | "predicted";
+/** One shape and one color for each origin of a number: a disk, a square, a triangle. */
+export function OriginShape({ kind, x, y, r = 5.5 }: { kind: MarkKind; x: number; y: number; r?: number }): JSX.Element {
+  if (kind === "measured") return <circle cx={x} cy={y} r={r} fill={INK} data-kind={kind} />;
+  if (kind === "fitted") return <rect x={x - r} y={y - r} width={2 * r} height={2 * r} fill={FLOW} data-kind={kind} />;
+  return <polygon points={`${x},${y - r - 1} ${x + r + 1},${y + r} ${x - r - 1},${y + r}`} fill={LOSS} data-kind={kind} />;
+}
+
+interface MapBox { id: BoxId; x: number; y: number; w: number; h: number; title: string; lines: readonly string[]; color: string; marks: readonly MarkKind[] }
+export const MAP_BOXES: readonly MapBox[] = [
+  { id: "measured", x: 8, y: 8, w: 172, h: 56, title: "Measurements", lines: ["temperature, pressure, layers"], color: INK, marks: ["measured"] },
+  { id: "molecules", x: 250, y: 8, w: 172, h: 56, title: "Two molecules", lines: ["and the temperature"], color: INK, marks: [] },
+  { id: "network", x: 250, y: 104, w: 172, h: 56, title: "Network", lines: ["many adjustable numbers"], color: INK, marks: ["fitted"] },
+  { id: "routeA", x: 8, y: 204, w: 172, h: 70, title: "Route A", lines: ["numbers for a known", "equation: UNIQUAC, NRTL"], color: COLD, marks: ["fitted", "predicted"] },
+  { id: "routeB", x: 250, y: 204, w: 172, h: 70, title: "Route B", lines: ["the excess Gibbs", "energy itself"], color: HEAT, marks: ["predicted"] },
+  { id: "gamma", x: 8, y: 318, w: 126, h: 56, title: "Activity", lines: ["coefficients"], color: INK, marks: [] },
+  { id: "phases", x: 152, y: 318, w: 126, h: 56, title: "Phases", lines: ["one liquid or two"], color: INK, marks: [] },
+  { id: "decanter", x: 296, y: 318, w: 126, h: 56, title: "Decanter", lines: ["what leaves it"], color: INK, marks: [] },
+];
+
+function MapArrows(): JSX.Element {
+  return (
+    <g>
+      <Thin from={[336, 64]} to={[336, 104]} /><Thin from={[150, 64]} to={[250, 122]} color={FLOW} /><Thin from={[44, 64]} to={[44, 204]} color={FLOW} />
+      <Thin from={[250, 144]} to={[136, 204]} color={COLD} width={1.8} /><Thin from={[336, 160]} to={[336, 204]} color={HEAT} width={1.8} />
+      <line x1={250} x2={188} y1={240} y2={240} stroke={LOSS} strokeWidth={1.6} strokeDasharray="5 3" /><Thin from={[190, 240]} to={[180, 240]} color={LOSS} width={1.6} />
+      <Thin from={[71, 274]} to={[71, 318]} color={COLD} width={1.8} /><Thin from={[262, 274]} to={[112, 318]} color={HEAT} width={1.8} />
+      <Thin from={[134, 346]} to={[152, 346]} /><Thin from={[278, 346]} to={[296, 346]} />
+    </g>
+  );
+}
+
+/** The whole chain; the chosen box is drawn with a thick border. */
+export function ChainMap({ chosen, onChoose }: { chosen: BoxId; onChoose: (id: BoxId) => void }): JSX.Element {
+  return (
+    <svg viewBox="0 0 430 382" style={wide(500)} role="group" data-map={chosen} aria-label="The chain from the molecules to the decanter: a network, then route A, numbers for a known equation, or route B, the excess Gibbs energy itself; then activity coefficients, phases, and what leaves the decanter">
+      <MapArrows />
+      <L x={50} y={138} fill={DIM}>fitted directly</L><L x={172} y={112} fill={DIM} anchor="middle">training</L><L x={215} y={232} fill={DIM} anchor="middle">rewritten</L>
+      {MAP_BOXES.map((b) => {
+        const on = b.id === chosen, pick = (): void => onChoose(b.id);
+        return (
+          <g key={b.id} role="button" tabIndex={0} aria-pressed={on} aria-label={`${b.title}: ${b.lines.join(" ")}`} data-box={b.id} style={{ cursor: "pointer" }}
+            onClick={pick} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } }}>
+            <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={6} fill={PAPER} stroke={b.color} strokeWidth={on ? 3.6 : 1.4} />
+            <T x={b.x + 10} y={b.y + 22} anchor="start" bold size={13} fill={b.color}>{b.title}</T>
+            {b.lines.map((t, i) => <T key={t} x={b.x + 10} y={b.y + 41 + 16 * i} anchor="start">{t}</T>)}
+            {b.marks.map((m, i) => <OriginShape key={m} kind={m} x={b.x + b.w - 14 - 18 * (b.marks.length - 1 - i)} y={b.y + 17} />)}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+/** The map without words, with the boxes of one section filled. */
+export function SmallMap({ lit }: { lit: readonly BoxId[] }): JSX.Element {
+  return (
+    <svg viewBox="0 0 430 382" width={118} height={105} style={{ display: "block", flex: "none" }} role="img" aria-label={`On the map of the chain: ${lit.map((id) => MAP_BOXES.find((b) => b.id === id)!.title.toLowerCase()).join(", ")}`} data-small-map={lit.join(" ")}>
+      <g opacity={0.55}><MapArrows /></g>
+      {MAP_BOXES.map((b) => <rect key={b.id} x={b.x} y={b.y} width={b.w} height={b.h} rx={8} fill={lit.includes(b.id) ? b.color : PAPER} stroke={b.color} strokeOpacity={lit.includes(b.id) ? 1 : 0.5} strokeWidth={5} />)}
+    </svg>
+  );
+}
+
+/** The mark of a route: one or two squares in the colors of the map. */
+export function RouteSquares({ route }: { route: Route }): JSX.Element {
+  const c = route === "A" ? [COLD] : route === "B" ? [HEAT] : [COLD, HEAT];
+  return <svg width={c.length * 13} height={11} aria-hidden="true" style={{ flex: "none" }}>{c.map((q, i) => <rect key={q} x={i * 13} y={0} width={11} height={11} rx={2} fill={q} />)}</svg>;
+}
 
 // ---- 1. the first picture: one predicted pair against the recommended solubilities -------------------------
 
@@ -248,19 +320,14 @@ function GraphRow({ y, values, label, round }: { y: number; values: readonly num
 export function MoleculeFigure(): JSX.Element {
   const groups = [{ name: "CH₃", x: 40, w: 70 }, { name: "CH₂", x: 116, w: 70 }, { name: "CH₃COO", x: 192, w: 132 }];
   return (
-    <Frame id="molecule" caption={`Ethyl acetate three times.  Top: cut into the three groups of the group-contribution table.  Middle: as a graph, with the count of hydrogens in each atom, before and after the round of Example 8; the two CH₃ groups start equal and end different.  Bottom: as a line of text that spells the structure, which a function trained beforehand turns into ${PAPERS.first.inputNumbers} numbers; their values are not shown, because they were not computed here.`}>
-      <svg viewBox="0 0 430 480" style={wide(560)} role="img" aria-label="Ethyl acetate as three groups, as a graph of six atoms with one number each before and after one round, and as a string of characters">
+    <Frame id="molecule" caption={`Ethyl acetate twice.  Top: cut into the three groups of the group-contribution table.  Below: as a graph, with the count of hydrogens in each atom, before and after the round of Example 8; the two CH₃ groups start equal and end different.`}>
+      <svg viewBox="0 0 430 384" style={wide(560)} role="img" aria-label="Ethyl acetate as three groups, and as a graph of six atoms with one number each before and after one round">
         <T x={12} y={16} anchor="start" bold>1. Groups</T>
         {groups.map((q) => <g key={q.name} data-group={q.name}><rect x={q.x} y={28} width={q.w} height={34} rx={6} fill={PAPER} stroke={INK} strokeWidth={1.6} /><T x={q.x + q.w / 2} y={50} bold size={13}>{q.name}</T></g>)}
         <T x={340} y={50} anchor="start" fill={DIM}>3 groups</T>
         <GraphRow y={186} values={GRAPH_START} label="2. Graph: hydrogens on each atom" round={0} />
         <GraphRow y={342} values={GRAPH_ONE} label="After one round: each atom has added the mean of its neighbors" round={1} />
         <T x={372} y={190} anchor="start" fill={DIM}>sum {g(GRAPH_START.reduce((s, v) => s + v, 0))}</T><T x={372} y={346} anchor="start" fill={DIM}>sum {g(GRAPH_ONE.reduce((s, v) => s + v, 0))}</T>
-        <T x={12} y={408} anchor="start" bold>3. A line of text</T>
-        <rect x={40} y={422} width={120} height={34} rx={6} fill={PAPER} stroke={INK} strokeWidth={1.6} /><T x={100} y={444} bold size={13}>CCOC(C)=O</T>
-        <Thin from={[166, 439]} to={[206, 439]} />
-        {Array.from({ length: 24 }, (_, i) => <rect key={i} x={212 + i * 7} y={426} width={6} height={26} fill={DIM} opacity={0.25 + 0.03 * (i % 5)} />)}
-        <T x={296} y={470} fill={DIM}>{PAPERS.first.inputNumbers} numbers</T>
       </svg>
     </Frame>
   );
@@ -299,3 +366,18 @@ export function VerdictFigure(): JSX.Element {
   );
 }
 
+// ---- 8. the last problem: when does a constant N split the liquid? ----------------------------------------------
+
+export function MixingFigure(): JSX.Element {
+  const X = scale(0, 1, 46, 416), Y = scale(-0.36, 0.02, 214, 26), xs = grid(120), colors = [COLD, INK, LOSS], x = layerOf(LAST_DRAWN[2])!;
+  return (
+    <Frame id="mixing" caption={`Gibbs energy of mixing over RT for three constant values of N.  At N = ${LAST_DRAWN[0]} the curve is a bowl everywhere: one liquid.  At N = ${LAST_DRAWN[1]} it is level in the middle, neither up nor down: the limit.  At N = ${LAST_DRAWN[2]} it has a hump: a liquid of the middle lowers its Gibbs energy by parting into the two layers at the open points, ${f(x, 2)} and ${f(1 - x, 2)}.`}>
+      <svg viewBox="0 0 430 258" style={wide(520)} role="img" aria-label="Gibbs energy of mixing against composition for N below, at and above two">
+        <Axes x0={46} x1={416} y0={214} y1={26} X={X} Y={Y} xt={[0, 0.25, 0.5, 0.75, 1]} yt={[-0.3, -0.2, -0.1, 0]} xname="mole fraction x₁" yname="Gibbs energy of mixing over RT" />
+        {LAST_DRAWN.map((N, i) => <g key={N} data-mixing={N}><path d={line(xs.map((v): Pt => [X(v), Y(mixing(v, N))]))} fill="none" stroke={colors[i]} strokeWidth={2.4} /><L x={X(0.5)} y={Y(mixing(0.5, N)) + (i === 2 ? -9 : 17)} anchor="middle" fill={colors[i]} bold>N = {N}</L></g>)}
+        <line x1={X(x)} x2={X(1 - x)} y1={Y(mixing(x, LAST_DRAWN[2]))} y2={Y(mixing(x, LAST_DRAWN[2]))} stroke={LOSS} strokeDasharray="5 4" strokeWidth={1.6} />
+        {[x, 1 - x].map((v) => <circle key={v} cx={X(v)} cy={Y(mixing(v, LAST_DRAWN[2]))} r={4.5} fill={PAPER} stroke={LOSS} strokeWidth={2} data-layer-at={v.toFixed(3)} />)}
+      </svg>
+    </Frame>
+  );
+}

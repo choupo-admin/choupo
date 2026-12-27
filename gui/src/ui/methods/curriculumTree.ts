@@ -226,7 +226,7 @@ export const CURRICULUM_TREE: TreeNode =
               ],
               seeAlso: [
                 { tool: "open-molecular-tools", why: "Open programs that compute properties from molecular structure, with licenses." },
-                { tool: "networks-in-thermodynamics", why: "A predicted pair where none was measured: what a neural network is, and how far one prediction holds." },
+                { tool: "networks-in-thermodynamics", why: "A predicted pair where none was fitted to measurements: what a neural network is, and how far one prediction holds." },
                 { tool: "model-fitting", why: "How such a set is fitted to activities, heats and solubilities together, and how it is tested on a salt it never saw." },
               ],
             },

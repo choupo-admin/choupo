@@ -279,3 +279,47 @@ export function hingeFit(curve: (x: number) => number, n: number): { knots: { x:
 /** The curve of Figure 3: the gE/RT of Example 6. */
 export const CURVE = (x: number): number => gEform(x, MINI.a, MINI.b);
 export const HINGE_COUNTS = [2, 4, 8] as const;
+
+// ---- the map of the chain, and where each section stands on it ---------------------------------------------
+
+/** Route A: numbers for a known equation.  Route B: the excess Gibbs energy itself. */
+export type Route = "A" | "B" | "both";
+export type BoxId = "measured" | "molecules" | "network" | "routeA" | "routeB" | "gamma" | "phases" | "decanter";
+export const ROUTE_NAME: Record<Route, string> = { A: "route A", B: "route B", both: "both routes" };
+/** For each section: its route, the boxes of the map that it opens, and one sentence. */
+export const PLACE: Readonly<Record<number, { route: Route; lit: readonly BoxId[]; says: string }>> = {
+  1: { route: "both", lit: ["routeB", "routeA", "gamma", "phases", "decanter"], says: "The network answered by route B.  Its answer was rewritten as numbers of route A, and the run starts from those." },
+  2: { route: "both", lit: ["measured", "decanter"], says: "How far may the last box be from a measurement?" },
+  3: { route: "A", lit: ["measured", "routeA", "gamma", "phases"], says: "Numbers fitted to measurements on the two liquids.  No network takes part." },
+  4: { route: "both", lit: ["network"], says: "Inside the box called network, which is the same on both routes." },
+  5: { route: "B", lit: ["routeB", "gamma"], says: "The network gives the excess Gibbs energy, and its slopes give the activity coefficients." },
+  6: { route: "both", lit: ["measured", "network"], says: "From a measurement back to the numbers inside the network.  The way is the same on both routes; Example 7 takes route B." },
+  7: { route: "both", lit: ["molecules"], says: "What goes into the network, on either route." },
+  8: { route: "both", lit: ["network", "routeB", "routeA", "decanter"], says: "Published networks of route B, and the answer of one of them rewritten for route A." },
+  9: { route: "A", lit: ["routeA", "gamma", "phases", "decanter"], says: "The engine takes the numbers of a known equation, wherever they come from." },
+};
+/** For each example, its route. */
+export const EXAMPLE_ROUTE: Readonly<Record<number, Route>> = { 1: "both", 2: "both", 3: "both", 4: "A", 5: "both", 6: "B", 7: "B", 8: "both", 9: "both", 10: "A" };
+
+/** page: the error of the predicted water layer at 298.15 K as a difference of logarithms. */
+export const LN_ERROR_298 = Math.log(at298(PAIR_ROWS.water).run / at298(PAIR_ROWS.water).measured);
+
+// ---- the last problem: gE/RT = x1 x2 N with a constant N ---------------------------------------------------
+
+export const LAST = { N: 2, x1: 0.25 } as const;
+/** page: Gibbs energy of mixing over RT for a constant N. */
+export const mixing = (x1: number, N: number): number => (x1 <= 0 || x1 >= 1 ? 0 : x1 * Math.log(x1) + (1 - x1) * Math.log(1 - x1) + x1 * (1 - x1) * N);
+/** page: its second derivative with x1. */
+export const curvature = (x1: number, N: number): number => 1 / (x1 * (1 - x1)) - 2 * N;
+/** page: the smaller mole fraction of the two layers for N above 2: ln(x2/x1) = N (1 - 2 x1), by halving between zero and the point of no curvature. */
+export function layerOf(N: number): number | null {
+  if (N <= 2) return null;
+  const h = (x: number): number => Math.log((1 - x) / x) - N * (1 - 2 * x);
+  let lo = 1e-12, hi = (1 - Math.sqrt(1 - 2 / N)) / 2;
+  for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if (h(m) > 0) lo = m; else hi = m; }
+  return (lo + hi) / 2;
+}
+/** page: the range of N that the percentage of the tolerance leaves open, since ln gamma at infinite dilution is N itself. */
+export const LAST_RANGE = { low: LAST.N - RULER_AS.lnGammaFromPercent, high: LAST.N + RULER_AS.lnGammaFromPercent };
+/** The three values of N that the figure of the last problem draws. */
+export const LAST_DRAWN = [1.6, 2, 2.6] as const;

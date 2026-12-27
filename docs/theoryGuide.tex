@@ -7873,7 +7873,7 @@ model gives $-512$~J/mol where $-770$ was measured.  The rows are recorded by \f
 $h^E$ by less than 0.1~J/mol.
 
 \subsection{A network inside the Gibbs--Duhem relation, and one predicted pair judged}\label{sec:networks-inside-thermodynamics}
-The EduTool \emph{Networks inside thermodynamics} (C1075) answers two questions for a mixture with no measured pair: how a flexible fitted
+The EduTool \emph{Networks inside thermodynamics} (C1075) answers two questions for a mixture with no pair fitted to measurements: how a flexible fitted
 function can be placed so that it cannot break the Gibbs--Duhem relation, and what one published prediction is worth in the units of a design.  The
 engine holds no neural network and none was run; the chapter's miniature is arithmetic of the page, and its runs are native runs stored by
 \file{bin/curate/c1075\_network\_rows.py}.
@@ -7896,6 +7896,20 @@ The relation holds by construction, at constant temperature and pressure; it say
 their agreement with a measurement.  The first published network of this kind\cite{Specht2024} writes $g^E/\Rgas T$ as the output of the
 network times $x_1(1-x_1)$ times a factor that vanishes when the two molecules are the same; its successor\cite{Hoffmann2026} extends the form to
 any number of components and trains it also on heats of mixing and on liquid-liquid compositions.
+
+\paragraph{Two routes to the activity coefficients.}  The chapter's map separates measured numbers (temperatures, pressures, compositions), fitted
+numbers (chosen so that an equation passes near measurements) and predicted ones.  On route~A a network, or a group-contribution method, returns the
+parameters of a known equation, such as UNIQUAC or NRTL; on route~B it returns $g^E$ itself, as in Eq.~\eqref{eq:network-ge}.  Both give the activity
+coefficients, and the phases follow in the same way.  The six numbers judged below came by route~B and were rewritten for route~A.
+
+\paragraph{When a constant $N$ splits the liquid.}  With $N$ constant the Gibbs energy of mixing over $\Rgas T$ is
+$x_1\ln x_1+x_2\ln x_2+x_1x_2N$, with the second derivative
+\begin{equation}
+  \frac{1}{x_1x_2}-2N , \label{eq:network-curvature}
+\end{equation}
+smallest at $x_1=0.5$, where it is $4-2N$.  $N=2$ is the limit: up to it one liquid at every composition, above it two, with compositions that obey
+$\ln(x_2/x_1)=N(1-2x_1)$.  Since $N=\ln\gamma_i^\infty$, the 0.14 in $\ln\gamma$ of the declared tolerance leaves $N=2\pm0.14$ undecided; at $N=2.14$ the
+layers are at $x_1=0.28$ and $0.72$.
 
 \paragraph{The other way, and its area.}  Two separate functions, $\ln\gamma_1=x_2^{2}(p+qx_1)$ and $\ln\gamma_2=x_1^{2}(r+sx_1)$, have four free
 numbers.  Eq.~\eqref{eq:network-gammas} with $N=a+bx_1$ gives $p=a$, $q=s=2b$, $r=a-b$, so the relation leaves two.  The area test of

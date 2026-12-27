@@ -45,14 +45,14 @@ import { MantineProvider } from "@mantine/core";
 import { describe, expect, it } from "vitest";
 
 import * as F from "../src/ui/methods/networksInThermodynamicsFacts.js";
-import { CeilingFigure, ConsistencyFigure, FirstPictureFigure, HingesFigure, MoleculeFigure, MoreHingesFigure, TrainingFigure, VerdictFigure } from "../src/ui/methods/NetworksInThermodynamicsFigures.js";
-import { NETWORKS_LIMITS, NETWORKS_OPENING, NETWORKS_QUIZ, NETWORKS_STEPS } from "../src/ui/methods/networksInThermodynamicsLesson.js";
+import { CeilingFigure, ChainMap, ConsistencyFigure, FirstPictureFigure, HingesFigure, MAP_BOXES, MixingFigure, MoleculeFigure, MoreHingesFigure, TrainingFigure, VerdictFigure } from "../src/ui/methods/NetworksInThermodynamicsFigures.js";
+import { BACK_TO_DECANTER, NETWORKS_LIMITS, NETWORKS_OPENING, NETWORKS_QUIZ, NETWORKS_STEPS } from "../src/ui/methods/networksInThermodynamicsLesson.js";
 import { NetworksInThermodynamicsTool } from "../src/ui/methods/NetworksInThermodynamicsTool.js";
 
 const html = (node: React.ReactElement): string => renderToStaticMarkup(createElement(MantineProvider, null, node));
 const step = (n: number): string => { const s = NETWORKS_STEPS.find((q) => q.n === n)!; return `${s.body} ${s.note ?? ""}`; };
 const page = html(createElement(NetworksInThermodynamicsTool));
-const prose = [NETWORKS_OPENING, ...NETWORKS_STEPS.map((s) => `${s.title} ${s.body} ${s.note ?? ""} ${s.leadsTo?.body ?? ""}`), ...NETWORKS_LIMITS.map((l) => `${l.title} ${l.body}`), ...NETWORKS_QUIZ.map((q) => `${q.q} ${q.options.join(" ")} ${q.feedback} ${q.hint ?? ""}`)].join(" ");
+const prose = [NETWORKS_OPENING, ...NETWORKS_STEPS.map((s) => `${s.title} ${s.body} ${s.note ?? ""} ${s.leadsTo?.body ?? ""}`), ...Object.values(BACK_TO_DECANTER), ...NETWORKS_LIMITS.map((l) => `${l.title} ${l.body}`), ...NETWORKS_QUIZ.map((q) => `${q.q} ${q.options.join(" ")} ${q.feedback} ${q.hint ?? ""}`)].join(" ");
 const text = page.replace(/<[^>]+>/g, " ");
 const PAIRS: readonly F.PairId[] = ["A", "B", "C", "record"];
 
@@ -115,6 +115,29 @@ describe("the hand examples, as a pocket calculator gives them", () => {
   it("Problem 2: 0.224 and 0.684, slopes -1.28 and 1.92, sum zero", () => {
     const p = F.fromGE(0.6, 2.0, -0.5);
     expect(p.ln1).toBeCloseTo(0.224, 10); expect(p.ln2).toBeCloseTo(0.684, 10); expect(p.slope1).toBeCloseTo(-1.28, 10); expect(p.slope2).toBeCloseTo(1.92, 10); expect(Math.abs(p.duhem)).toBeLessThan(1e-12);
+  });
+  it("Example 6 does not give the answers of Problem 2 away", () => {
+    const card = page.slice(page.indexOf('data-card="inside"'), page.indexOf('data-card="training"'));
+    expect(card.length).toBeGreaterThan(1000); expect(card).not.toMatch(/0\.224|0\.684|P2/);
+  });
+  it("the last problem: 1.125 and 0.125, curvature 1.333 at the feed and 0 in the middle, and N = 2 is the limit", () => {
+    const p = F.fromGE(F.LAST.x1, F.LAST.N, 0);
+    expect(p.ln1).toBeCloseTo(1.125, 12); expect(p.ln2).toBeCloseTo(0.125, 12); expect(F.curvature(0.25, 2)).toBeCloseTo(4 / 3, 12); expect(F.curvature(0.5, 2)).toBe(0);
+    for (let x = 0.02; x < 0.99; x += 0.02) { expect(F.curvature(x, 1.99)).toBeGreaterThan(0); if (Math.abs(x - 0.5) > 1e-6) expect(F.curvature(x, 2)).toBeGreaterThan(0); }
+    expect(F.curvature(0.5, 2.01)).toBeLessThan(0); expect(F.layerOf(2)).toBeNull(); expect(F.layerOf(1.6)).toBeNull();
+    const h = 1e-4, second = (F.mixing(0.3 + h, 2.6) - 2 * F.mixing(0.3, 2.6) + F.mixing(0.3 - h, 2.6)) / (h * h); expect(second).toBeCloseTo(F.curvature(0.3, 2.6), 4);
+  });
+  it("the last problem: above 2 the two layers have equal activities, and the tolerance leaves both answers open", () => {
+    for (const N of [2.05, F.LAST_RANGE.high, 2.6]) {
+      const x = F.layerOf(N)!, a = F.fromGE(x, N, 0), b = F.fromGE(1 - x, N, 0);
+      expect(x).toBeLessThan(0.5); expect(Math.log(x) + a.ln1).toBeCloseTo(Math.log(1 - x) + b.ln1, 9); expect(F.mixing(x, N)).toBeLessThan(F.mixing(0.5, N));
+    }
+    expect(F.LAST_RANGE.low.toFixed(2)).toBe("1.86"); expect(F.LAST_RANGE.high.toFixed(2)).toBe("2.14"); expect(F.LAST.x1).toBeLessThan(F.layerOf(F.LAST_RANGE.high)!);
+    expect(text).toMatch(/lies outside them and is still one liquid/);
+  });
+  it("section 2: a small error reads the same as a logarithm and as a percentage, a large one does not", () => {
+    expect(F.LN_ERROR_298.toFixed(2)).toBe("0.37"); expect(100 * (Math.exp(F.LN_ERROR_298) - 1)).toBeCloseTo(F.at298(F.PAIR_ROWS.water).error, 9);
+    expect(step(2)).toContain("0.07 is 7 %"); expect(step(2)).toContain("0.37 in the logarithm, and that is +45 %");
   });
   it("more hinges, a smaller gap: about a quarter each time the count doubles", () => {
     const gaps = F.HINGE_COUNTS.map((n) => F.hingeFit(F.CURVE, n).gap);
@@ -234,10 +257,12 @@ describe("the promises made to the reader", () => {
   });
   it("the tolerance is declared as a choice of this project, never as a standard", () => { expect(step(2)).toMatch(/a choice of this project/); expect(step(2)).toMatch(/no standard of the literature/); });
   it("a figure of a paper stands beside its page", () => {
-    for (const [n, figure] of [[4, "96 such bends"], [7, "384 numbers"], [7, "77 million"], [8, "317,421"], [8, "35,012"], [8, "a tenth of the pairs"], [8, "a median of 0.04"]] as const) {
+    for (const [n, figure] of [[4, "96 such bends"], [8, "317,421"], [8, "35,012"], [8, "a tenth of the pairs"], [8, "a median of 0.04"]] as const) {
       const at = step(n).indexOf(figure); expect(at, figure).toBeGreaterThan(0); expect(step(n).slice(at, at + 130), figure).toMatch(/\(page \d+/);
     }
-    expect(step(7)).toMatch(/24 numbers for each atom and 9 for each bond \(page 9/);
+    const fold = page.slice(page.indexOf("data-further-reading"), page.indexOf('data-card="published"')).replace(/<[^>]+>/g, "");
+    expect(fold).toMatch(/24 numbers for each atom and 9 for each bond \(page 9/); expect(fold).toMatch(/77 million such strings.{0,60}384 numbers \(page \d+/);
+    expect(step(7)).not.toMatch(/384|embedding/);
   });
   it("section 9 says only what the engine does", () => {
     expect(step(9)).toMatch(/takes a prediction by itself only when no record exists/); expect(step(9)).toMatch(/a case can forbid it/); expect(step(9)).not.toMatch(/typical error of \d/);
@@ -247,9 +272,28 @@ describe("the promises made to the reader", () => {
 });
 
 describe("the page and its figures", () => {
-  it("nine sections, ten examples, four problems, nothing undefined", () => {
+  it("nine sections, ten examples, five problems, nothing undefined", () => {
     expect(NETWORKS_STEPS.length).toBe(9); expect([...page.matchAll(/<h5[^>]*>Example (\d+)\./g)].map((m) => Number(m[1]))).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-    expect((page.match(/data-problem=/g) ?? []).length).toBe(4); expect(page).not.toMatch(/NaN|undefined|Infinity/); expect(text).not.toMatch(/\d\.\d{9,}/);
+    expect((page.match(/data-problem=/g) ?? []).length).toBe(5); expect(page).not.toMatch(/NaN|undefined|Infinity/); expect(text).not.toMatch(/\d\.\d{9,}/);
+  });
+  it("the map: every box can be chosen and says one thing, with a different mark for measured, fitted and predicted", () => {
+    expect(MAP_BOXES.length).toBe(8);
+    for (const b of MAP_BOXES) { const h = html(createElement(ChainMap, { chosen: b.id, onChoose: () => undefined })); expect(h).not.toMatch(/NaN|undefined/); expect((h.match(/role="button"/g) ?? []).length).toBe(8); expect((h.match(/aria-pressed="true"/g) ?? []).length).toBe(1); expect(b.h * 340 / 430).toBeGreaterThan(40); }
+    const h = html(createElement(ChainMap, { chosen: "measured", onChoose: () => undefined })); expect(new Set([...h.matchAll(/data-kind="(\w+)"/g)].map((m) => m[1]))).toEqual(new Set(["measured", "fitted", "predicted"]));
+    expect([...page.matchAll(/data-kind-row="(\w+)"/g)].map((m) => m[1])).toEqual(["measured", "fitted", "predicted"]);
+  });
+  it("every section and every example says on which route it stands", () => {
+    expect([...page.matchAll(/data-place="(\d)"/g)].map((m) => Number(m[1]))).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]); expect((page.match(/data-route-tag=/g) ?? []).length).toBe(9 + 10);
+    for (const s of NETWORKS_STEPS) expect(F.PLACE[s.n]!.lit.length).toBeGreaterThan(0);
+    expect(F.PLACE[3]!.route).toBe("A"); expect(F.PLACE[3]!.lit).not.toContain("network"); expect(F.PLACE[5]!.route).toBe("B");
+  });
+  it("the sections that leave the decanter come back to it, and section 4 says at once that its network made none of the decanter's numbers", () => {
+    expect([...page.matchAll(/data-back-to-decanter="(\d)"/g)].map((m) => Number(m[1]))).toEqual([3, 4, 5, 6, 7]);
+    expect(step(4).startsWith("The six numbers of the decanter did not come from the network built in this section.")).toBe(true); expect(F.TWO_HINGES.w.length + F.TWO_HINGES.c.length + 1).toBe(5);
+    expect(step(1)).toMatch(/route B of the map/); expect(NETWORKS_OPENING).toMatch(/needs a pair: two or more numbers/); expect(text).not.toMatch(/measured pair/);
+  });
+  it("the curve of the last problem is drawn for three N, with two layers only above the limit", () => {
+    const h = html(createElement(MixingFigure)); expect(h).not.toMatch(/NaN/); expect((h.match(/data-mixing=/g) ?? []).length).toBe(3); expect((h.match(/data-layer-at=/g) ?? []).length).toBe(2);
   });
   it("the first picture draws nine points and one line per layer", () => {
     const h = html(createElement(FirstPictureFigure));
