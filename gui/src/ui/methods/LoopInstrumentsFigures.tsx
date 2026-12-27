@@ -111,7 +111,7 @@ export function PocketFigure({ tau }: { tau: Lag }): JSX.Element {
         <Curve p={record(c.T, c.dt, X, Y)} color={REACTOR} width={2.6} id="T" />{tau ? <Curve p={record(c.pv, c.dt, X, Y)} color={READING} width={2.6} id="pv" /> : null}
         {tau ? ([[top.reactor, BASE.setpoint + p.stats.peak, REACTOR, "reactor"], [top.reading, BASE.setpoint + p.stats.peakSeen, READING, "reading"]] as const).map(([t, v, color, name]) => (
           <g key={name} data-top={name}><line x1={X(t)} x2={X(t)} y1={Y(v)} y2={256} stroke={color} strokeWidth={1.2} strokeDasharray="3 3" /><circle cx={X(t)} cy={Y(v)} r={4.5} fill={color} stroke={PAPER} /></g>)) : null}
-        {tau ? <><L x={X(top.reactor) + 12} y={Y(BASE.setpoint + p.stats.peak) + 2} fill={REACTOR}>{`reactor highest: ${top.reactor} s`}</L><L x={284} y={Y(312)} anchor="end" fill={READING}>{`reading highest: ${top.reading} s`}</L></> : null}
+        {tau ? <><L x={X(top.reactor) + 12} y={Y(BASE.setpoint + p.stats.peak) + 2} fill={REACTOR}>{`reactor highest: ${top.reactor} s`}</L><L x={X(top.reading) + 6} y={Y(310) - 5} fill={READING}>{`reading highest: ${top.reading} s`}</L></> : null}
         <Axes x0={46} x1={286} y0={404} y1={300} X={X} Y={U} xt={range(0, 600, 100)} yt={range(300, 350, 10)} xname="time, s" yname="jacket, K" />
         <Curve p={[[X(0), U(BASE.feedFrom)], [X(0), U(BASE.feedFrom + PUSH)], ...record(c.u.slice(1), c.dt, X, U, c.dt)]} color={FLOW} id="u" />
       </svg>
