@@ -8323,6 +8323,79 @@
         }
       ]
     },
+    "kinetic-theory": {
+      "references": [
+        {
+          "text": "Berg, R. F.; Moldover, M. R. (2012). Recommended Viscosities of 11 Dilute Gases at 25 °C. Journal of Physical and Chemical Reference Data 41, 043104.",
+          "doi": "10.1063/1.4765368",
+          "note": "The reference viscosities of section 9 at 25 °C, with the value of helium calculated from first principles, the exponents of section 7 and the density coefficient of section 5.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "Table 1 (page 043104-2) read in the PDF of the article; api.crossref.org/works/10.1063/1.4765368: authors, title, journal, volume, article number and year matched",
+            "date": "2026-12-27"
+          }
+        },
+        {
+          "text": "Kestin, J.; Knierim, K.; Mason, E. A.; Najafi, B.; Ro, S. T.; Waldman, M. (1984). Equilibrium and Transport Properties of the Noble Gases and Their Mixtures at Low Density. Journal of Physical and Chemical Reference Data 13(1), 229–303.",
+          "doi": "10.1063/1.555703",
+          "note": "The reference values of helium, argon and their mixtures in sections 5, 8 and 9.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "Tables 1, 3, 9, 10 and 11 (pages 238 to 241) and Table a (page 237) read in the PDF of the article; api.crossref.org/works/10.1063/1.555703: authors, title, journal, volume, pages and year matched",
+            "date": "2026-12-27"
+          }
+        },
+        {
+          "text": "Svehla, R. A. (1962). Estimated viscosities and thermal conductivities of gases at high temperatures. NASA Technical Report R-132.",
+          "note": "The size and the depth of each molecule, fitted to viscosities measured before 1962, and the modified Eucken form.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "ntrs.nasa.gov/api/citations/19630012982: title, author, report number and year; equations 1 and 2 and the table of constants are cited page by page in the engine's records",
+            "date": "2026-12-27"
+          }
+        },
+        {
+          "text": "Neufeld, P. D.; Janzen, A. R.; Aziz, R. A. (1972). Empirical Equations to Calculate 16 of the Transport Collision Integrals Ω(l,s)* for the Lennard-Jones (12–6) Potential. The Journal of Chemical Physics 57(3), 1100–1102.",
+          "doi": "10.1063/1.1678363",
+          "note": "The fit of the collision integral in section 7.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works?query.bibliographic=...: the record 10.1063/1.1678363 matched in authors, title, volume and pages; the text was not read",
+            "date": "2026-12-27"
+          }
+        },
+        {
+          "text": "Wilke, C. R. (1950). A Viscosity Equation for Gas Mixtures. The Journal of Chemical Physics 18(4), 517–519.",
+          "doi": "10.1063/1.1747673",
+          "note": "The mixture rule of section 9.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1063/1.1747673: authors, title, journal, volume, pages and year matched; the text was not read",
+            "date": "2026-12-27"
+          }
+        },
+        {
+          "text": "Fuller, E. N.; Schettler, P. D.; Giddings, J. C. (1966). New method for prediction of binary gas-phase diffusion coefficients. Ind. Eng. Chem. 58(5), 18–27.",
+          "doi": "10.1021/ie50677a007",
+          "note": "The correlation for the diffusivity of a gas pair, used in section 8 and in Problem 4.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie50677a007: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "García-Rojo, R.; Luding, S.; Brey, J. J. (2006). Transport coefficients for dense hard-disk systems. Physical Review E 74, 061305.",
+          "doi": "10.1103/PhysRevE.74.061305",
+          "note": "The theory of hard discs beside the checks of the moving drawings.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "the authors' text at arxiv.org/abs/cond-mat/0511671, whose equations 5, 6, 15, 16, 30 and 31 bin/curate/c1088_kinetic_discs.py uses; api.crossref.org/works/10.1103/PhysRevE.74.061305: authors, title, journal, volume, article number and year matched",
+            "date": "2026-12-27"
+          }
+        }
+      ]
+    },
     "diffusion-and-films": {
       "references": [
         {

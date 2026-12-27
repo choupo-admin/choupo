@@ -77,7 +77,7 @@ describe("sections 2 and 3: gases", () => {
     expect((hi / lo).toFixed(0)).toBe("11"); expect((F.RECORDS.toluene.M / F.RECORDS.H2.M).toFixed(0)).toBe("46"); expect(step(2)).toContain("a factor of eleven"); expect(step(2)).toContain("forty-six");
   });
   it("speed and free path: some hundreds of meters per second, a ten-thousandth of a millimeter, a few millimeters in a second", () => {
-    const v = F.meanSpeed(T0, F.RECORDS.N2.M); expect(v).toBeGreaterThan(400); expect(v).toBeLessThan(500); near(F.freePath(F.gasD("O2-N2"), v), 1e-7, 0.4); near(F.reach(F.gasD("O2-N2"), 1), 4.5e-3, 0.1);
+    const v = F.meanSpeed(T0, F.RECORDS.N2.M); expect(v).toBeGreaterThan(400); expect(v).toBeLessThan(500); near(F.freePathFromD(F.gasD("O2-N2"), v), 1e-7, 0.4); near(F.reach(F.gasD("O2-N2"), 1), 4.5e-3, 0.1);
   });
   it("c D is the same at every recorded pressure", () => { const v = F.GAS.P.map((P) => F.density(P) * F.gasDp("water-air", P)); for (const q of v) near(q, v[0]!, 1e-3); });
 });

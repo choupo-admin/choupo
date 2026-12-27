@@ -34,6 +34,7 @@ License
 \*---------------------------------------------------------------------------*/
 
 import table from "./diffusionFilmsTable.json";
+import { KB, R, meanSpeed } from "./kineticTheoryGas.js";
 
 /** Fixed decimals, true minus sign. */
 export const f = (v: number, d = 1): string => (Math.abs(v) < 0.5 * 10 ** -d ? 0 : v).toFixed(d).replace("-", "−");
@@ -121,11 +122,10 @@ export function duration(s: number): string {
 
 // ---- a gas by kinetic theory ----------------------------------------------------------------------------
 
-export const R = 8.314462618, KB = 1.380649e-23;
-/** page: mean speed of the molecules of a gas, m/s; M in g/mol. */
-export const meanSpeed = (T: number, M: number): number => Math.sqrt((8 * R * T) / (Math.PI * M * 1e-3));
-/** page: free path that the simple picture D = v lambda / 3 gives, m. */
-export const freePath = (D: number, v: number): number => (3 * D) / v;
+//  The mean speed and the free path of a gas have one home, the chapter `kinetic-theory`.
+export { KB, R, meanSpeed };
+/** page: the free path that a diffusivity implies in the simple picture D = v lambda / 3, m.  It is not the path from a collision diameter. */
+export const freePathFromD = (D: number, v: number): number => (3 * D) / v;
 /** page: Fuller's mean molar mass, g/mol. */
 export const meanMass = (a: number, b: number): number => 2 / (1 / a + 1 / b);
 

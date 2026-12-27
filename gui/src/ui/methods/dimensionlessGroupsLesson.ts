@@ -146,6 +146,8 @@ export const DIMENSIONLESS_STEPS: readonly LessonStep[] = [
       { id: "schmidt-number", name: "Schmidt number", terms: ["Schmidt number"] },
       { id: "lewis-number", name: "Lewis number", terms: ["Lewis number"] },
     ],
+    leadsTo: { tool: "kinetic-theory", toolLabel: "Kinetic theory of gases", stepTitle: "Heat inside the molecule, and the diffusivity of a pair",
+      body: "Why the Prandtl number of a gas is near 0.7: one kind of flight carries momentum, heat and molecules." },
     note: "A group of properties changes with the state: the Prandtl number of a liquid follows the viscosity, "
       + "which falls steeply on heating, so one value describes one temperature.  The symbol Pr is also used "
       + "for a reduced pressure in boiling correlations; in this chapter it is always the Prandtl number.",

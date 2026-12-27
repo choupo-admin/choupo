@@ -78,7 +78,7 @@ export const DIFFUSION_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Why 10⁻⁵ in a gas",
-    body: "A molecule of air flies at some hundreds of meters per second.  After about a ten-thousandth of a millimeter it hits another one.  The diffusivity of a gas is made of these two numbers: roughly a third of the speed times the free path.  In one second the molecule travels a path as long as several football fields, and it ends a few millimeters from where it began.\n\n"
+    body: "A molecule of air flies at some hundreds of meters per second.  Then it hits another one and turns.  The diffusivity of a gas is made of these two numbers: roughly a third of the speed times the {@mean-free-path|free path}.  A diffusivity of 10⁻⁵ m²/s asks for flights of about a ten-thousandth of a millimeter.  The path worked out from the size of the molecules is about half of that, and the chapter on the kinetic theory of gases says why.  In one second the molecule travels a path as long as several football fields, and it ends a few millimeters from where it began.\n\n"
       + "The picture says what moves \\(D\\), before any correlation does.  A light molecule is fast, so hydrogen leads.  A large molecule is hit more often, so toluene comes last.  In a hotter gas the molecules are faster, and at the same pressure they are also farther apart.  Speed gives half a power of the temperature and distance gives one, and measured gases add a little more.  Pressure crowds the molecules and shortens the path, so \\(D\\) falls as \\(1/P\\).\n\n"
       + "The correlation of Fuller, Schettler and Giddings writes the same four effects with a number for the size of each molecule, its diffusion volume.  Its exponent of the temperature, 1.75, is one compromise for all gases.\n\n"
       + "The figure shows twelve pairs between 0 and 200 °C.  Two things are worth reading.  The curves are parallel, because the exponent is the same for all.  And they all fit in little more than one decade: from the slowest to the fastest pair is a factor of eleven, while the molar masses differ by a factor of forty-six.  Without any table, 10⁻⁵ m²/s is a fair first guess for a gas at 1 atm.",
@@ -94,6 +94,8 @@ export const DIFFUSION_STEPS: readonly LessonStep[] = [
       { sym: "M_\\mathrm{A}, M_\\mathrm{B}", means: "Molar masses of the two gases.", unit: "g/mol" },
       { sym: "V_\\mathrm{A}, V_\\mathrm{B}", means: "Diffusion volumes of the two molecules, tabulated with the correlation." },
     ],
+    leadsTo: { tool: "kinetic-theory", toolLabel: "Kinetic theory of gases", stepTitle: "One picture, three fluxes",
+      body: "The same product of speed and path gives the viscosity and the conductivity of the gas too, with a moving drawing of each." },
     note: "In the engine: each pair is one run of an ideal gas with the model Fuller for the diffusivity, on copies of tutorials/props/heat/psychro02_air_water with the two components replaced.",
   },
   {

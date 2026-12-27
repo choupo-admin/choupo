@@ -43,7 +43,7 @@ import { Box, SegmentedControl, Stack, Table, Text, Title } from "@mantine/core"
 
 import {
   CELL, D_GAS, D_LIQUID, D_PORE, FILMS, HELD, IONS, ION_NAME, LIQ, MEASURED, MIX, NAME, PICTURES, RECOMMENDED, RECORDS, STOPS, SOLUTES, THICKNESSES, TIMES, TORTUOSITY,
-  cellFilm, contactTime, density, deviation, duration, e, exponentOf, f, film, freePath, g, gasD, gasDp, heldAt, length, liqD, meanMass, meanSpeed, meanSquare, muWater, pairName, reach, sphereRadius, timeOver, walks, type PictureId, type TimeId,
+  cellFilm, contactTime, density, deviation, duration, e, exponentOf, f, film, freePathFromD, g, gasD, gasDp, heldAt, length, liqD, meanMass, meanSpeed, meanSquare, muWater, pairName, reach, sphereRadius, timeOver, walks, type PictureId, type TimeId,
 } from "./diffusionFilmsFacts.js";
 import { GasFigure, HeldFigure, LiquidFigure, MixtureFigure, PicturesFigure, PressureFigure, REACH_LINES, ReachFigure, ScaleFigure } from "./DiffusionFilmsFigures.js";
 import { DIFFUSION_LIMITS, DIFFUSION_OPENING, DIFFUSION_QUIZ, DIFFUSION_STEPS, DIFFUSION_TITLE } from "./diffusionFilmsLesson.js";
@@ -110,13 +110,13 @@ function ReachCard(): JSX.Element {
 // ---- section 2 ------------------------------------------------------------------------------------------
 
 function GasCard(): JSX.Element {
-  const N2 = RECORDS.N2.M, v = meanSpeed(C25, N2), D = gasD("O2-N2"), lambda = freePath(D, v), a = RECORDS.water, b = RECORDS.air;
+  const N2 = RECORDS.N2.M, v = meanSpeed(C25, N2), D = gasD("O2-N2"), lambda = freePathFromD(D, v), a = RECORDS.water, b = RECORDS.air;
   const M = meanMass(a.M, b.M), sum = Math.cbrt(a.volume) + Math.cbrt(b.volume), power = C25 ** 1.75, byHand = (1.43e-7 * power) / (1.01325 * Math.sqrt(M) * sum ** 2);
   return (
     <Card id="gas" title="Example 3. Speed times path, and then the correlation"
       marks={<>{runMark("twelve pairs at 1 atm between 0 and 200 °C", GAS_CASE)}{pageMark("mean speed and free path; the correlation worked by hand for one pair")}</>}>
       <GasFigure />
-      <Text size="sm">The mean speed of a nitrogen molecule at 25 °C is √(8 R T/(π M)) = {f(v, 0)} m/s.  Oxygen in nitrogen has D = {e(D)} m²/s.  The free path that goes with it is 3 D/v = {f(lambda * 1e6, 2)} µm.  In one second the molecule flies {f(v, 0)} m and gets √(D t) = {length(reach(D, 1))} away.</Text>
+      <Text size="sm">The mean speed of a nitrogen molecule at 25 °C is √(8 R T/(π M)) = {f(v, 0)} m/s.  Oxygen in nitrogen has D = {e(D)} m²/s.  The free path that this diffusivity implies is 3 D/v = {f(lambda * 1e6, 2)} µm.  In one second the molecule flies {f(v, 0)} m and gets √(D t) = {length(reach(D, 1))} away.</Text>
       <Text size="sm">Now water vapor in air by the correlation, at 25 °C and 1 atm = 1.013 bar.  The diffusion volumes are {g(a.volume)} for water and {g(b.volume)} for air, and their cube roots add to {f(sum, 3)}.  The mean molar mass is 2/(1/{f(a.M, 2)} + 1/{f(b.M, 2)}) = {f(M, 2)} g/mol.  T to the power 1.75 is {e(power, 3)}.  So D = 1.43 × 10⁻⁷ × {e(power, 3)}/(1.013 × √{f(M, 2)} × {f(sum, 3)}²) = {e(byHand)} m²/s.  The recorded run gives {e(D_GAS)}.</Text>
       <Text size="sm">From 0 to 200 °C every curve rises by the same factor, (473.15/273.15)<sup>1.75</sup> = {f((473.15 / 273.15) ** 1.75, 2)}.</Text>
     </Card>

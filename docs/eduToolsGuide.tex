@@ -60,8 +60,8 @@ Most tools draw a construction a student has met on paper on numbers a
 real solver produced, and put the method's answer beside the engine's;
 some work a closed form on the page, quote a cited source or a recorded
 run, or start from values the reader sets.  Every result on a page says
-which: it carries one of four origin marks --- \emph{engine},
-\emph{page}, \emph{reference} or \emph{assumption} --- explained in a
+which: it carries one of five origin marks --- \emph{engine},
+\emph{page}, \emph{reference}, \emph{assumption} or \emph{simulation} --- explained in a
 legend above the tool.  On the Drying pages the mark
 speaks in plain words instead: \emph{computed now by Choupo} (a value a
 control updates), \emph{stored result of case} (a recorded run that does
@@ -617,6 +617,14 @@ at the centre, the temperature rise, the flux at the surface, the conductance an
 numbers by a test.  The limits say that momentum is stated and not run, that the flux is read at the surface, and that the pellet is a teaching case.  Three open problems close the
 chapter, each with its worked solution folded apart.  Theory: Theory Guide, \emph{Local balances and fluxes: the balance on a differential volume, the three flux laws and the flux at a wall} (\theorydest{sec:local-balance}).
 \declaredanchor{sec:local-balance}
+\subsection*{Kinetic theory of gases \quad(\code{tool=kinetic-theory})}\label{sec:edu-kinetic-theory}
+The second chapter of the branch \emph{Transport phenomena} (C1088), a handbook chapter, live.  Why does a gas have the viscosity, the conductivity and the diffusivity it has?  Ten sections: pressure as impacts, the spread of the speeds, the free path, one picture for the three fluxes,
+the two surprises of pressure and temperature, the Knudsen number, Chapman and Enskog's theory, the energy inside a molecule, the engine held against reference values, and where the theory stops.
+Five moving drawings carry the first four sections and the seventh.  Each has a heading that says what to watch, a Play button, one or two controls and a line that compares the whole simulation with theory: impacts on a fixed wall with a gauge; one speed that spreads to Maxwell's curve, then a light and a heavy gas;
+one marked molecule and its flights at three pressures; molecules that cross a line and bring their identity, their momentum or their energy; five paths past one molecule at three temperatures.  They replay recordings (\file{bin/curate/c1088\_kinetic\_discs.py}) and are marked \emph{simulation}, the fifth origin: a model gas, not the engine.
+Eight still figures, four problems with worked solutions, a quiz of seven and the limits.  The engine's rows come from \file{bin/curate/c1088\_kinetic\_rows.py} and the case \code{transport03\_dilute\_gases\_25C}.  No control starts a run.
+Theory: Theory Guide, \emph{The kinetic theory of gases: what the transport coefficients of a gas are made of} (\theorydest{sec:kinetic-theory-gases}).
+\declaredanchor{sec:kinetic-theory-gases}
 \subsection*{Diffusion and films \quad(\code{tool=diffusion-and-films})}\label{sec:edu-diffusion-and-films}
 The chapter of the node \emph{Mass transfer} (C1062), a handbook chapter, live.  How far does a molecule get in a second by diffusion alone, and how thin is the layer that a flow leaves at a surface?
 Nine sections with ten worked examples: a random walk counted on four steps and the distance $\sqrt{Dt}$; the size of the diffusivity of a gas from speed and free path, with Fuller's correlation worked by hand; a pressure that changes $D$ and not the

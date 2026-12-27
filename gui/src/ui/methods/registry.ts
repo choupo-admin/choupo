@@ -65,7 +65,7 @@ export type MethodToolId =
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
   | "thermometer-trust" | "property-trust" | "property-data-sources" | "networks-in-thermodynamics" | "model-fitting"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
-  | "sentence-to-decision" | "optimizers" | "minlp" | "quasi-newton" | "dryer-diagnosis" | "equilibrium-moisture" | "drying-balance" | "column-system" | "process-formulation" | "recycle-and-purge" | "economics-from-zero" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "column-exergy-heat-pump" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions" | "unit-operation-principle" | "local-balance" | "reaction-equilibrium" | "equations-to-result"
+  | "sentence-to-decision" | "optimizers" | "minlp" | "quasi-newton" | "dryer-diagnosis" | "equilibrium-moisture" | "drying-balance" | "column-system" | "process-formulation" | "recycle-and-purge" | "economics-from-zero" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "column-exergy-heat-pump" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions" | "unit-operation-principle" | "local-balance" | "kinetic-theory" | "reaction-equilibrium" | "equations-to-result"
   | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "steam-cycle-equipment" | "global-optimisation" | "heat-exchanger-network" | "water-network" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat" | "absorption-chiller" | "effluent-treatment" | "gas-emissions" | "vacuum-system" | "operating-window"
   | "what-is-entropy" | "chemical-network" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "steam-cycle-equipment" | "global-optimisation" | "heat-exchanger-network" | "water-network" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat" | "absorption-chiller" | "operating-window"
   | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "steam-cycle-equipment" | "global-optimisation" | "heat-exchanger-network" | "water-network" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat" | "absorption-chiller" | "effluent-treatment" | "operating-window"
@@ -429,7 +429,7 @@ export interface MethodTool {
   /** Planned entries: the engine output that will feed the tool. */
   fedBy?: string;
   /** WHERE THIS PAGE'S NUMBERS COME FROM (DEV.md 4c C112, points 15 and 18):
-   *  the set of origins -- engine, page, reference, assumption (the four
+   *  the set of origins -- engine, page, reference, assumption, simulation (the five
    *  words and their meanings: originKinds.ts) -- that the page's result
    *  panels carry.  Every result panel draws its own OriginMark; this list
    *  is their union, and tests/methodOrigins.test.ts holds the two equal in
@@ -1369,6 +1369,17 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "The balance on a differential volume, the three molecular flux laws of momentum, heat and a species with their coefficients at one state, the species and heat balances of a catalyst sphere as the engine solves them, the boundary conditions, and the flux at a surface read as a transfer coefficient and a layer thickness; three open problems with worked solutions.",
     theory: "sec:local-balance",
+  },
+  //  C1088 (2026-12-27): where the coefficients of the three flux laws come from in a gas.  Five moving drawings replay recorded
+  //  simulations (bin/curate/c1088_kinetic_discs.py); the engine's rows and the reference values by bin/curate/c1088_kinetic_rows.py.
+  {
+    id: "kinetic-theory", level: "core",
+    blurb: "Why a gas has the viscosity, conductivity and diffusivity it has.",
+    label: "Kinetic theory of gases",
+    discipline: "Heat transfer & energy", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference", "assumption", "simulation"],
+    teaches: "Pressure as impacts and temperature as kinetic energy, the spread of molecular speeds, the mean free path, and the one picture that gives the viscosity, the conductivity and the self-diffusivity of a gas, shown by five moving recordings of a model gas; why the viscosity of a gas ignores the pressure and rises with temperature; the Knudsen number; Chapman and Enskog's theory with its collision integral, the two Eucken forms and Wilke's mixture rule as the engine applies them, held against reference values for eight gases and for helium with argon; four worked problems.",
+    theory: "sec:kinetic-theory-gases",
   },
   //  C1062 (2026-12-24): the chapter of the node "Mass transfer".  Distance and time of diffusion, the size of D in gases and
   //  liquids, its estimates held to measurements, and the film thickness D/k; rows by bin/curate/c1062_diffusion_rows.py.
@@ -3412,7 +3423,7 @@ export const EDUTOOLS_BLURB =
   + "the split criterion: method-construction → EduTools, property-surface → "
   + "Explore.";
 
-/** The four origin words and their meanings, re-exported so the homepage's
+/** The five origin words and their meanings, re-exported so the homepage's
  *  tool list (bin/curate/method_tools.mjs imports this module) can print the
  *  legend from the same home the app's legend reads. */
 export { ORIGIN_KINDS, ORIGIN_MEANING } from "./originKinds.js";

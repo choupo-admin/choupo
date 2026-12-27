@@ -6,10 +6,10 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2245,
+  "cases": 2246,
   "witnesses": 16,
   "validationOp": 13,
-  "anchored": 55
+  "anchored": 56
  },
  "cases": {
   "data/curation/batches/henry_sander": {
@@ -27645,6 +27645,23 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/transport/transport03_dilute_gases_25C": {
+   "application": "choupoProps",
+   "ops": [
+    "propertyPoint",
+    "transportBench"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [
+    "anchored"
+   ],
+   "hasGolden": true
+  },
   "tutorials/steady/absorption/absorber01_NH3_water": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -38286,6 +38303,7 @@
     "tutorials/props/transport/table01_water_viscosity_points",
     "tutorials/props/transport/transport01_gas_bench",
     "tutorials/props/transport/transport02_chapman_enskog",
+    "tutorials/props/transport/transport03_dilute_gases_25C",
     "tutorials/steady/optimisation/fitNRTL01_ethanol_water",
     "tutorials/steady/optimisation/fitNRTL02_thermoml_isobars"
    ],
@@ -42710,6 +42728,7 @@
     "tutorials/props/transport/table01_water_viscosity_points",
     "tutorials/props/transport/transport01_gas_bench",
     "tutorials/props/transport/transport02_chapman_enskog",
+    "tutorials/props/transport/transport03_dilute_gases_25C",
     "tutorials/steady/crystallisation/crystalliser01_sugar",
     "tutorials/steady/crystallisation/crystalliser02_msmpr",
     "tutorials/steady/crystallisation/crystalliser03_pbe_size_independent",
@@ -44582,6 +44601,7 @@
     "tutorials/props/transport/purelaws01_methanol_isopropanol_water",
     "tutorials/props/transport/surfacetension01_stored_vs_brockbird",
     "tutorials/props/transport/table01_water_viscosity_points",
+    "tutorials/props/transport/transport03_dilute_gases_25C",
     "tutorials/steady/thermo/variants01_ethanol_water_line"
    ],
    "propertyScan1D": [
@@ -45639,7 +45659,8 @@
    ],
    "transportBench": [
     "tutorials/props/transport/transport01_gas_bench",
-    "tutorials/props/transport/transport02_chapman_enskog"
+    "tutorials/props/transport/transport02_chapman_enskog",
+    "tutorials/props/transport/transport03_dilute_gases_25C"
    ],
    "vaporPressureFit": [
     "data/curation/components/1122Tetrachloroethane",

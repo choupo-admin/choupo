@@ -25928,6 +25928,61 @@ Engine: \file{src/propertyOps/ThielePellet.cpp} (the \code{thielePellet} propert
 Cases: \code{thiele01\_sphere\_first\_order}, \code{thiele02\_prater\_temperature}, \code{headNumbers01\_water\_nitrogen\_20C}.
 Chapter: \code{tool=local-balance} of the EduTools Guide.
 
+% ---------------------------------------------------------------------
+\subsection{The kinetic theory of gases: what the transport coefficients of a gas are made of}\label{sec:kinetic-theory-gases}
+
+The three coefficients of equation~\eqref{eq:local-balance-flux-laws} have one cause in a dilute gas.  Let $n$ be the number of molecules
+per unit volume, $m$ the mass of one of them and $\langle v^2\rangle$ the mean of the square of their speeds.  Impacts on a wall and the ideal-gas law give
+\begin{equation}\label{eq:kinetic-pressure}
+P = \tfrac{1}{3}\,n\,m\,\langle v^2\rangle = n\,k_B\,T, \qquad \bar v = \sqrt{\frac{8\,k_B\,T}{\pi\,m}}, \qquad \lambda = \frac{1}{\sqrt{2}\,\pi\,d^2\,n},
+\end{equation}
+with $\bar v$ the mean speed of Maxwell's distribution and $\lambda$ the mean free path of spheres of diameter $d$.  A molecule that crosses a surface
+brings the momentum, the energy or the identity of the place of its last collision, a distance of the order of $\lambda$ away.  Counting the crossings both ways gives the elementary picture
+\begin{equation}\label{eq:kinetic-elementary}
+\mu = \tfrac{1}{3}\,n\,m\,\bar v\,\lambda, \qquad k = \tfrac{1}{3}\,n\,\bar v\,\lambda\,\frac{C_v}{N_A}, \qquad D = \tfrac{1}{3}\,\bar v\,\lambda .
+\end{equation}
+Since $n\lambda$ does not depend on $n$, the viscosity and the conductivity do not depend on the pressure, and with a constant $d$ they grow as $\sqrt{T}$.
+The complete treatment of hard spheres in its first approximation multiplies the three by $15\pi/32 = 1.47$, $75\pi/64 = 3.68$ (translation only) and $9\pi/16 = 1.77$.
+For nitrogen at 300~K and 1~bar ($d = 3.798\times10^{-10}$~m) the free path is 65~nm and the elementary viscosity is $1.15\times10^{-5}$~Pa\,s, 65~\% of the value of
+equation~\eqref{eq:chapman-enskog}, $1.770\times10^{-5}$~Pa\,s.  The picture holds while the Knudsen number $\mathrm{Kn} = \lambda/L$ of a channel of width $L$ is below about 0.01.
+
+\paragraph{What the engine applies.}  The attraction between molecules enters by the collision integral of equation~\eqref{eq:chapman-enskog}~\cite{Neufeld1972}, with the constants of Svehla~\cite{Svehla1962}, fitted to viscosities measured
+before 1962.  The conductivity follows from the viscosity by equation~\eqref{eq:eucken} or~\eqref{eq:modified-eucken}, the viscosity of a mixture by equation~\eqref{eq:wilke-rule}~\cite{Wilke1950}, and the diffusivity of a
+pair by equation~\eqref{eq:fuller}.  Those sections carry the forms as implemented; this one does not repeat them.
+
+\paragraph{Held to reference values.}  At 25~$^\circ$C and vanishing density, against Berg and Moldover~\cite{BergMoldover2012} (helium calculated from first principles, the others measured as ratios to helium), and at 300 and 973.15~K against the
+correlation of Kestin et al.~\cite{Kestin1984}:
+\begin{center}
+\begin{tabular}{lrrr}
+\hline
+quantity & reference value & engine & deviation \\
+\hline
+viscosity of He, 298.15~K, $\mu$Pa\,s & 19.825 & 20.15 & $+1.6$~\% \\
+viscosity of H$_2$, 298.15~K, $\mu$Pa\,s & 8.900 & 8.85 & $-0.6$~\% \\
+viscosity of CH$_4$, 298.15~K, $\mu$Pa\,s & 11.063 & 11.13 & $+0.6$~\% \\
+viscosity of N$_2$, 298.15~K, $\mu$Pa\,s & 17.749 & 17.62 & $-0.7$~\% \\
+viscosity of Ar, 298.15~K, $\mu$Pa\,s & 22.567 & 22.71 & $+0.6$~\% \\
+viscosity of He, 973.15~K, $\mu$Pa\,s & 45.41 & 43.41 & $-4.4$~\% \\
+conductivity of He, 300~K, mW/(m\,K) & 156.66 & 157.61 & $+0.6$~\% \\
+viscosity of Ar, 973.15~K, $\mu$Pa\,s & 54.65 & 51.18 & $-6.3$~\% \\
+conductivity of Ar, 300~K, mW/(m\,K) & 17.83 & 17.81 & $-0.1$~\% \\
+viscosity of He + Ar (0.5), 300~K, $\mu$Pa\,s & 23.67 & 23.87 & $+0.8$~\% \\
+conductivity of He + Ar (0.5), 300~K, mW/(m\,K) & 54.36 & 60.23 & $+10.8$~\% \\
+\hline
+\end{tabular}
+\end{center}
+The agreement of the pure viscosities near room temperature is a fit-consistency, since the constants were fitted to that property.  The conductivities of helium and argon and the mixture are predictions.  The deviations above 600~K are those of old constants
+inside a sound form.  The conductivity of the mixture, 8 to 11~\% high at 300~K, is an open finding.  No reference conductivity of a polyatomic gas was read; the two Eucken forms differ by up to 11~\% among the gases of the case.
+
+\paragraph{The recorded simulations.}  The moving drawings of the chapter are not runs of the engine.  They are recordings of hard discs in a plane, of hard spheres in a box and of the paths of two Lennard-Jones molecules, computed once by
+\file{bin/curate/c1088\_kinetic\_discs.py} and replayed as straight flights.  Each carries a check with its standard error: the force on a wall, the mean speed, the equality of the mean kinetic energies of two masses, the free path at three densities, the viscosity, the conductivity and
+the self-diffusivity of discs against the theory of hard discs~\cite{GarciaRojo2006}, and the collision integral by quadrature against equation~\eqref{eq:chapman-enskog}'s fit.
+The viscosity of the discs at half the density is $0.975 \pm 0.021$ of the first one.
+
+\paragraph{Validity.}  A dilute gas of nearly round, non-polar molecules, in channels much wider than the free path.  The gas viscosity and conductivity of the engine do not depend on the pressure; at 100~bar the run prints the value of 1~bar without a warning.
+Case: \code{transport03\_dilute\_gases\_25C}.  Chapter: \code{tool=kinetic-theory} of the EduTools Guide.
+
+
 
 \section{Viscosity}\label{ch:viscosity}
 
@@ -57995,13 +58050,6 @@ measurements in experimental catalysis'', \emph{Advances in Catalysis}
 which removes the intrinsic rate constant that a diffusion-limited experiment
 cannot measure.
 
-\bibitem{ChemSep} Kooijman, H. A. \& Taylor, R., the ChemSep
-pure-component database.  Distributed under the Artistic License 2.0
-(an accepted source under \code{bin/curate/check\_source\_licence.py}).
-Equation form 101 is Choupo's \code{chemsepEq101} liquid viscosity and
-form 16 its \code{chemsepEq16} liquid conductivity; the per-component
-coefficients live in each record.
-
 \bibitem{Neufeld1972} Neufeld, P. D., Janzen, A. R. \& Aziz, R. A.,
 \emph{J. Chem. Phys.}\ \textbf{57}(3), 1100--1102, 1972.  The
 $\Omega^{(2,2)*}$ collision-integral fit, stated by its authors for
@@ -58016,6 +58064,24 @@ Thermal Conductivities of Gases at High Temperatures}, NASA TR R-132,
 appendix B) the modified Eucken conductivity of \code{modifiedEucken};
 Table~I(a) the Lennard-Jones $\sigma$ and $\epsilon/k$ with their
 per-value method codes.  US-government work, public domain.
+
+\bibitem{Wilke1950} Wilke, C. R., \emph{J. Chem. Phys.}\ \textbf{18},
+517--519, 1950.  The interaction factor $\phi_{ij}$ of
+eq.~\eqref{eq:wilke-rule} and the gas-viscosity mixing rule built on it;
+ONE home in \file{src/thermo/transport/GasMixingRules.H}.
+
+\bibitem{BergMoldover2012} Berg, R. F. \& Moldover, M. R., ``Recommended Viscosities of 11 Dilute Gases at 25~$^\circ$C'', \emph{J. Phys. Chem. Ref. Data}\ \textbf{41}, 043104 (2012). doi:10.1063/1.4765368. Table 1 read.
+
+\bibitem{Kestin1984} Kestin, J., Knierim, K., Mason, E. A., Najafi, B., Ro, S. T. \& Waldman, M., ``Equilibrium and Transport Properties of the Noble Gases and Their Mixtures at Low Density'', \emph{J. Phys. Chem. Ref. Data}\ \textbf{13}, 229--303 (1984). doi:10.1063/1.555703. Tables 1, 3 and 9 to 11 read.
+
+\bibitem{GarciaRojo2006} Garc\'ia-Rojo, R., Luding, S. \& Brey, J. J., ``Transport coefficients for dense hard-disk systems'', \emph{Phys.\ Rev.\ E}\ \textbf{74}, 061305 (2006). Read as arXiv:cond-mat/0511671.
+
+\bibitem{ChemSep} Kooijman, H. A. \& Taylor, R., the ChemSep
+pure-component database.  Distributed under the Artistic License 2.0
+(an accepted source under \code{bin/curate/check\_source\_licence.py}).
+Equation form 101 is Choupo's \code{chemsepEq101} liquid viscosity and
+form 16 its \code{chemsepEq16} liquid conductivity; the per-component
+coefficients live in each record.
 
 \bibitem{Hirschfelder1954} Hirschfelder, J. O., Curtiss, C. F. \& Bird,
 R. B., \emph{Molecular Theory of Gases and Liquids}, Wiley, 1954,
@@ -58068,11 +58134,6 @@ doi:10.1021/ie50180a002.
 \bibitem{Danckwerts1951} Danckwerts, P. V., ``Significance of liquid-film
 coefficients in gas absorption,'' \emph{Ind.\ Eng.\ Chem.}\ \textbf{43}(6),
 1460--1467 (1951), doi:10.1021/ie50498a055.
-
-\bibitem{Wilke1950} Wilke, C. R., \emph{J. Chem. Phys.}\ \textbf{18},
-517--519, 1950.  The interaction factor $\phi_{ij}$ of
-eq.~\eqref{eq:wilke-rule} and the gas-viscosity mixing rule built on it;
-ONE home in \file{src/thermo/transport/GasMixingRules.H}.
 
 \bibitem{GrunbergNissan1949} Grunberg, L. \& Nissan, A. H., \emph{Nature}
 \textbf{164}, 799--800, 1949.  The one-parameter liquid-mixture viscosity

@@ -384,7 +384,7 @@ async function main()
         //  the registry's own, so no page spells "Introductory" itself.
         levels: (mod.METHOD_LEVELS ?? []).map((k) => ({
             id: k, label: mod.METHOD_LEVEL_LABEL?.[k] ?? k })),
-        //  The four origin words, in order, with what each means -- the same
+        //  The five origin words, in order, with what each means -- the same
         //  home (originKinds.ts) the app's legend reads.
         origins: (mod.ORIGIN_KINDS ?? []).map((k) => ({
             word: k, meaning: mod.ORIGIN_MEANING?.[k] ?? null })),

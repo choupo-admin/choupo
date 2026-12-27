@@ -27,14 +27,14 @@ License
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  originKinds -- WHERE A NUMBER ON AN EDUTOOL CAME FROM, the four words and
+  originKinds -- WHERE A NUMBER ON AN EDUTOOL CAME FROM, the five words and
   what each one means (DEV.md 4c C112, points 15 and 18).
 
   An external review asked that every result an EduTool shows say whether
   the C++ engine or the page computed it.  The commander's ruling on the
   scope: a visible ORIGIN mark per value, or per panel where every value
   shares one -- NOT a per-value provenance sheet across sixty pages.  So
-  there are exactly four origins, and a panel names the ones its numbers
+  there are exactly five origins, and a panel names the ones its numbers
   have:
 
     engine      computed by Choupo's C++ engine.  On these pages that is
@@ -49,9 +49,16 @@ License
                 sheet, a book -- and not computed anywhere in Choupo.
     assumption  an INPUT: a value the reader sets (a slider, a field) or
                 the example's author declared.  Not a result.
+    simulation  a RECORDED simulation of a model gas (discs, spheres or a
+                pair of molecules), checked against theory.  It is not the
+                engine and not a closed form: a program run once, whose
+                positions and counts the page replays.
 
-  The words are deliberately plain, and the list is CLOSED: a fifth origin
-  is a decision about what a student is told, not a refactor.
+  The words are deliberately plain, and the list is CLOSED: another origin
+  is a decision about what a student is told, not a refactor.  The fifth was
+  such a decision (BACKLOG C1088, 2026-12-27): a moving drawing of colliding
+  discs is a result, no formula on the page gives it, and calling it
+  "engine" would be false.
 
   This module is pure (no JSX, no React) because the registry imports it,
   and the registry is transpiled and imported by bin/curate/method_tools.mjs
@@ -60,7 +67,7 @@ License
   derived from the same declarations the pages draw.
 \*---------------------------------------------------------------------------*/
 
-export const ORIGIN_KINDS = ["engine", "page", "reference", "assumption"] as const;
+export const ORIGIN_KINDS = ["engine", "page", "reference", "assumption", "simulation"] as const;
 
 export type OriginKind = typeof ORIGIN_KINDS[number];
 
@@ -77,6 +84,8 @@ export const ORIGIN_MEANING: Readonly<Record<OriginKind, string>> = {
     + "not computed in Choupo",
   assumption: "an input -- a value set with a control, or one the "
     + "example's author declared -- not a result",
+  simulation: "a recorded simulation of a model gas (discs, spheres or a pair "
+    + "of molecules), checked against theory; not the engine",
 };
 
 /** The mark's colour per origin (Mantine palette names).  Distinct hues, and
@@ -87,11 +96,12 @@ export const ORIGIN_COLOR: Readonly<Record<OriginKind, string>> = {
   page: "violet",
   reference: "orange",
   assumption: "gray",
+  simulation: "pink",
 };
 
 /** THE STUDENT'S WORDS (DEV.md 4c C535, S3).  What the visible badge reads
  *  where the family is switched on (see STUDENT_WORDS_FAMILIES).  Display
- *  only: `data-origin`, the registry's `origins` and the four kinds above do
+ *  only: `data-origin`, the registry's `origins` and the five kinds above do
  *  not change.  An engine mark WITHOUT a `run` reads this neutral phrase;
  *  with one it reads "computed now by Choupo" or "stored result of case". */
 export const ORIGIN_WORDS: Readonly<Record<OriginKind, string>> = {
@@ -99,6 +109,7 @@ export const ORIGIN_WORDS: Readonly<Record<OriginKind, string>> = {
   page: "see the arithmetic",
   reference: "reference value",
   assumption: "assumed",
+  simulation: "recorded simulation",
 };
 
 /** The families whose pages speak the student's words: the pilot (Drying),

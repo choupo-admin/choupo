@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 207,
+      "chapterCount": 208,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -363,6 +363,12 @@
           "label": "Local balances and fluxes",
           "why": "The balance on a small volume, the three flux laws, boundary conditions and the flux at a wall, read on a catalyst pellet the engine solves.",
           "href": "/app/?workspace=methods&tool=local-balance"
+        },
+        {
+          "tool": "kinetic-theory",
+          "label": "Kinetic theory of gases",
+          "why": "Where the coefficients of the three laws come from in a gas: speed, size and free path of its molecules, in five moving drawings.",
+          "href": "/app/?workspace=methods&tool=kinetic-theory"
         },
         {
           "tool": "dimensionless-groups",
@@ -2468,13 +2474,19 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 9,
+      "chapterCount": 10,
       "chapters": [
         {
           "tool": "local-balance",
           "label": "Local balances and fluxes",
           "why": "The balance on a small volume, the three flux laws, boundary conditions and the flux at a wall, read on a catalyst pellet the engine solves.",
           "href": "/app/?workspace=methods&tool=local-balance"
+        },
+        {
+          "tool": "kinetic-theory",
+          "label": "Kinetic theory of gases",
+          "why": "Where the coefficients of the three laws come from in a gas: speed, size and free path of its molecules, in five moving drawings.",
+          "href": "/app/?workspace=methods&tool=kinetic-theory"
         },
         {
           "tool": "dimensionless-groups",
@@ -2594,6 +2606,10 @@
         {
           "tool": "merkel",
           "why": "Heat and mass at once in a cooling tower: the enthalpy driving force."
+        },
+        {
+          "tool": "kinetic-theory",
+          "why": "Why the Prandtl, Schmidt and Lewis numbers of a gas are close to one."
         }
       ]
     },
@@ -2637,6 +2653,10 @@
         {
           "tool": "gas-line",
           "why": "A gas whose density changes along the pipe."
+        },
+        {
+          "tool": "kinetic-theory",
+          "why": "Why the viscosity of a gas rises with temperature and ignores the pressure."
         }
       ]
     },
@@ -2731,6 +2751,10 @@
         {
           "tool": "membrane-separation",
           "why": "The layer in front of a membrane and what it costs."
+        },
+        {
+          "tool": "kinetic-theory",
+          "why": "Why the diffusivity of a gas is a speed times a free path, and when a pore is too narrow for it."
         }
       ]
     },
@@ -5827,6 +5851,10 @@
         {
           "tool": "open-molecular-tools",
           "why": "Open programs that compute properties from molecular structure, with licenses."
+        },
+        {
+          "tool": "kinetic-theory",
+          "why": "Transport properties of a gas from the size and the pull of its molecules, held against reference values."
         }
       ]
     },
@@ -6532,8 +6560,19 @@
     {
       "id": "local-balance",
       "home": "transport",
-      "family": null,
+      "family": "transport",
       "referencedFrom": []
+    },
+    {
+      "id": "kinetic-theory",
+      "home": "transport",
+      "family": "transport",
+      "referencedFrom": [
+        "modelling",
+        "momentum-transport",
+        "mass-transfer",
+        "property-estimation"
+      ]
     },
     {
       "id": "diffusion-and-films",

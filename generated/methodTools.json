@@ -103,6 +103,10 @@
     {
       "word": "assumption",
       "meaning": "an input -- a value set with a control, or one the example's author declared -- not a result"
+    },
+    {
+      "word": "simulation",
+      "meaning": "a recorded simulation of a model gas (discs, spheres or a pair of molecules), checked against theory; not the engine"
     }
   ],
   "paths": [
@@ -669,6 +673,7 @@
       "dark": "#ff9d5c",
       "tools": [
         "local-balance",
+        "kinetic-theory",
         "dimensionless-groups",
         "correlation-simplicity",
         "fast-and-slow",
@@ -685,6 +690,14 @@
           "entry": "local-balance",
           "tools": [
             "local-balance"
+          ]
+        },
+        {
+          "id": "kinetic-theory",
+          "title": "Kinetic theory of gases",
+          "entry": "kinetic-theory",
+          "tools": [
+            "kinetic-theory"
           ]
         },
         {
@@ -1806,6 +1819,26 @@
       ]
     },
     {
+      "id": "transport",
+      "title": "3. Transport phenomena",
+      "intro": "The balance on a small volume and the three flux laws, then the dimensionless groups and time scales that carry a laboratory result to the plant.",
+      "href": "/app/?workspace=methods&family=transport",
+      "steps": [
+        {
+          "tool": "local-balance",
+          "label": "Local balances and fluxes",
+          "why": "The balance on a small volume, the three flux laws, boundary conditions and the flux at a wall, read on a catalyst pellet the engine solves.",
+          "href": "/app/?workspace=methods&tool=local-balance"
+        },
+        {
+          "tool": "kinetic-theory",
+          "label": "Kinetic theory of gases",
+          "why": "Where the coefficients of the three laws come from in a gas: speed, size and free path of its molecules, in five moving drawings.",
+          "href": "/app/?workspace=methods&tool=kinetic-theory"
+        }
+      ]
+    },
+    {
       "id": "modelling",
       "title": "Dimensional analysis and scales",
       "intro": "How a result carries from the laboratory to the plant: the dimensionless groups that fix the form of a correlation, and the separation of the time scales that decides which part of a model matters.",
@@ -2802,8 +2835,8 @@
       ]
     }
   ],
-  "liveTools": 207,
-  "registryTools": 207,
+  "liveTools": 208,
+  "registryTools": 208,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -3809,6 +3842,23 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=local-balance"
+    },
+    {
+      "id": "kinetic-theory",
+      "label": "Kinetic theory of gases",
+      "blurb": "Why a gas has the viscosity, conductivity and diffusivity it has.",
+      "level": "core",
+      "discipline": "Heat transfer & energy",
+      "teaches": "Pressure as impacts and temperature as kinetic energy, the spread of molecular speeds, the mean free path, and the one picture that gives the viscosity, the conductivity and the self-diffusivity of a gas, shown by five moving recordings of a model gas; why the viscosity of a gas ignores the pressure and rises with temperature; the Knudsen number; Chapman and Enskog's theory with its collision integral, the two Eucken forms and Wilke's mixture rule as the engine applies them, held against reference values for eight gases and for helium with argon; four worked problems.",
+      "origins": [
+        "engine",
+        "page",
+        "reference",
+        "assumption",
+        "simulation"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=kinetic-theory"
     },
     {
       "id": "diffusion-and-films",
