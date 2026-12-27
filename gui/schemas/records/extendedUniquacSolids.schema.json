@@ -1,0 +1,294 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://choupo.org/schemas/records/extendedUniquacSolids.schema.json",
+  "title": "Extended UNIQUAC solids (solids.dat)",
+  "description": "Formation properties of the set's species and solids (`form formationProperties`): the solubility products follow from them.",
+  "x-choupo": {
+    "home": "data/standards/parameters/ExtendedUNIQUAC/<Set>/solids.dat",
+    "caseHome": "constant/parameters/ExtendedUNIQUAC/<Set>/solids.dat",
+    "reader": "src/thermo/electrolyte/SetSolids.cpp (readSetSolids)",
+    "select": "a file under parameters/ExtendedUNIQUAC/ named solids.dat",
+    "audit": "No unread-key audit runs on records: a key the reader does not ask for is ignored without a message. `additionalProperties: false` here means 'not in the grammar', not 'refused by the engine'."
+  },
+  "type": "object",
+  "required": [
+    "recordType",
+    "convention",
+    "solids"
+  ],
+  "properties": {
+    "recordType": {
+      "type": "string",
+      "description": "`extendedUNIQUACSolids`.",
+      "x-reader": "src/thermo/electrolyte/SetSolids.cpp:128",
+      "x-whenMissing": "refuse"
+    },
+    "schemaVersion": {
+      "type": "number",
+      "description": "Record format version (1).",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "people and tools: the record format version (no gate asks for it)"
+    },
+    "set": {
+      "type": "string",
+      "description": "The set's name: repeats the directory.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "people (a citation or note read by the curator)"
+    },
+    "convention": {
+      "type": "string",
+      "description": "Must equal the set's.",
+      "x-reader": "src/thermo/electrolyte/SetSolids.cpp:130",
+      "x-whenMissing": "refuse"
+    },
+    "form": {
+      "type": "string",
+      "description": "`formationProperties`.",
+      "x-reader": "src/thermo/electrolyte/SetSolids.cpp:137",
+      "x-whenMissing": "default",
+      "x-default": ""
+    },
+    "Tref": {
+      "type": "number",
+      "description": "Reference temperature.",
+      "unit": "K",
+      "x-reader": "src/thermo/electrolyte/SetSolids.cpp:145",
+      "x-whenMissing": "refuse"
+    },
+    "Theta": {
+      "type": "number",
+      "description": "Theta of the heat-capacity function.",
+      "unit": "K",
+      "x-reader": "src/thermo/electrolyte/SetSolids.cpp:146",
+      "x-whenMissing": "refuse"
+    },
+    "solvent": {
+      "type": "string",
+      "description": "Solvent species.",
+      "x-reader": "src/thermo/electrolyte/SetSolids.cpp:147",
+      "x-whenMissing": "default",
+      "x-default": "H2O"
+    },
+    "windows": {
+      "type": "object",
+      "description": "`{ Trange ( lo hi ); }`.",
+      "x-reader": "src/thermo/electrolyte/SetSolids.cpp:148",
+      "x-whenMissing": "refuse",
+      "properties": {
+        "Trange": {
+          "type": "array",
+          "description": "Window.",
+          "unit": "K",
+          "x-reader": "src/thermo/electrolyte/SetSolids.cpp:148",
+          "x-whenMissing": "refuse"
+        }
+      },
+      "additionalProperties": false
+    },
+    "units": {
+      "type": "object",
+      "description": "Units of the tables, as written.",
+      "x-whenMissing": "ignore",
+      "x-status": "guard",
+      "x-guardNote": "the reader takes kJ/mol and J/(mol K); a unit written here is not converted",
+      "properties": {
+        "DfG": {
+          "type": "string",
+          "description": "Unit of DfG.",
+          "x-whenMissing": "ignore",
+          "x-status": "guard",
+          "x-guardValue": "kJ/mol"
+        },
+        "DfH": {
+          "type": "string",
+          "description": "Unit of DfH.",
+          "x-whenMissing": "ignore",
+          "x-status": "guard",
+          "x-guardValue": "kJ/mol"
+        },
+        "Cp25": {
+          "type": "string",
+          "description": "Unit of Cp25.",
+          "x-whenMissing": "ignore",
+          "x-status": "guard",
+          "x-guardValue": "J/(mol K)"
+        },
+        "Cp": {
+          "type": "string",
+          "description": "Unit of Cp.",
+          "x-whenMissing": "ignore",
+          "x-status": "guard",
+          "x-guardValue": "J/(mol K)"
+        }
+      },
+      "additionalProperties": false
+    },
+    "table": {
+      "type": "string",
+      "description": "Where the tables are printed.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "people (a citation or note read by the curator)"
+    },
+    "standardStates": {
+      "type": "object",
+      "description": "Standard states of the species, by name.",
+      "x-reader": "src/thermo/electrolyte/SetSolids.cpp:151",
+      "x-whenMissing": "refuse",
+      "additionalProperties": {
+        "type": "object",
+        "description": "One species.",
+        "x-whenMissing": "ignore",
+        "properties": {
+          "DfG": {
+            "type": "number",
+            "description": "Gibbs energy of formation.",
+            "unit": "kJ/mol",
+            "x-reader": "src/thermo/electrolyte/SetSolids.cpp:101",
+            "x-whenMissing": "refuse"
+          },
+          "DfH": {
+            "type": "number",
+            "description": "Enthalpy of formation.",
+            "unit": "kJ/mol",
+            "x-reader": "src/thermo/electrolyte/SetSolids.cpp:102",
+            "x-whenMissing": "refuse"
+          },
+          "Cp25": {
+            "type": "number",
+            "description": "Heat capacity at 25 C.",
+            "unit": "J/(mol K)",
+            "x-reader": "src/thermo/electrolyte/SetSolids.cpp:108",
+            "x-whenMissing": "refuse"
+          },
+          "Cp": {
+            "type": "array",
+            "description": "`( a b c )` of the heat-capacity function.",
+            "unit": "J/(mol K)",
+            "x-reader": "src/thermo/electrolyte/SetSolids.cpp:103",
+            "x-whenMissing": "refuse"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "solids": {
+      "type": "object",
+      "description": "Solids by name.",
+      "x-reader": "src/thermo/electrolyte/SetSolids.cpp:158",
+      "x-whenMissing": "refuse",
+      "additionalProperties": {
+        "type": "object",
+        "description": "One solid of the set, by catalogue name.",
+        "x-whenMissing": "ignore",
+        "properties": {
+          "DfG": {
+            "type": "number",
+            "description": "Gibbs energy of formation.",
+            "unit": "kJ/mol",
+            "x-reader": "src/thermo/electrolyte/SetSolids.cpp:101",
+            "x-whenMissing": "refuse"
+          },
+          "DfH": {
+            "type": "number",
+            "description": "Enthalpy of formation.",
+            "unit": "kJ/mol",
+            "x-reader": "src/thermo/electrolyte/SetSolids.cpp:102",
+            "x-whenMissing": "refuse"
+          },
+          "Cp25": {
+            "type": "number",
+            "description": "Heat capacity at 25 C.",
+            "unit": "J/(mol K)",
+            "x-reader": "src/thermo/electrolyte/SetSolids.cpp:108",
+            "x-whenMissing": "refuse"
+          },
+          "Cp": {
+            "type": "array",
+            "description": "`( a b c )` of the heat-capacity function.",
+            "unit": "J/(mol K)",
+            "x-reader": "src/thermo/electrolyte/SetSolids.cpp:103",
+            "x-whenMissing": "refuse"
+          },
+          "aliases": {
+            "type": "array",
+            "description": "Other names.",
+            "x-reader": "src/thermo/electrolyte/SetSolids.cpp:164",
+            "x-whenMissing": "ignore"
+          },
+          "alpha": {
+            "type": "number",
+            "description": "Pressure-term alpha.",
+            "x-reader": "src/thermo/electrolyte/SetSolids.cpp:169",
+            "x-whenMissing": "default",
+            "x-default": 0.0
+          },
+          "beta": {
+            "type": "number",
+            "description": "Pressure-term beta.",
+            "x-reader": "src/thermo/electrolyte/SetSolids.cpp:170",
+            "x-whenMissing": "default",
+            "x-default": 0.0
+          },
+          "table": {
+            "type": "string",
+            "description": "Where the solid is printed.",
+            "x-reader": "src/thermo/electrolyte/SetSolids.cpp:171",
+            "x-whenMissing": "refuse"
+          },
+          "check": {
+            "type": "object",
+            "description": "`{ logK25; tolerance; }`: the record checks itself against a printed log K.",
+            "x-reader": "src/thermo/electrolyte/SetSolids.cpp:172",
+            "x-whenMissing": "refuse",
+            "properties": {
+              "logK25": {
+                "type": "number",
+                "description": "Printed log10 K at 25 C.",
+                "x-reader": "src/thermo/electrolyte/SetSolids.cpp:174",
+                "x-whenMissing": "refuse"
+              },
+              "tolerance": {
+                "type": "number",
+                "description": "Allowed difference.",
+                "x-reader": "src/thermo/electrolyte/SetSolids.cpp:175",
+                "x-whenMissing": "refuse"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "withheld": {
+      "type": "array",
+      "description": "Groups `{ reason; solids ( ... ); }` the set declines.",
+      "x-reader": "src/thermo/electrolyte/SetSolids.cpp:188",
+      "x-whenMissing": "ignore",
+      "items": {
+        "type": "object",
+        "description": "One group.",
+        "x-whenMissing": "ignore",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "description": "Why.",
+            "x-reader": "src/thermo/electrolyte/SetSolids.cpp:191",
+            "x-whenMissing": "refuse"
+          },
+          "solids": {
+            "type": "array",
+            "description": "Names.",
+            "x-reader": "src/thermo/electrolyte/SetSolids.cpp:192",
+            "x-whenMissing": "refuse"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

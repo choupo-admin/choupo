@@ -1,0 +1,221 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://choupo.org/schemas/records/gasDissolution.schema.json",
+  "title": "gas dissolution record",
+  "description": "A gas-liquid equilibrium: gas(g) = dissolved species, with K in the molal/atm convention, and its temperature dependence.",
+  "x-choupo": {
+    "home": "data/standards/chemistry/<gas>-dissolution.dat",
+    "caseHome": "constant/chemistry/<file>.dat",
+    "reader": "src/thermo/electrolyte/SpeciationSolver.cpp (gas records, ~1160-1235)",
+    "select": "a file in chemistry/ with recordType gasLiquidEquilibrium",
+    "audit": "No unread-key audit runs on records: a key the reader does not ask for is ignored without a message. `additionalProperties: false` here means 'not in the grammar', not 'refused by the engine'."
+  },
+  "type": "object",
+  "required": [
+    "recordType",
+    "gasSpecies",
+    "dissolvedSpecies",
+    "logK25"
+  ],
+  "properties": {
+    "recordType": {
+      "type": "string",
+      "description": "`gasLiquidEquilibrium`.",
+      "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:1168",
+      "x-whenMissing": "skip"
+    },
+    "schemaVersion": {
+      "type": "number",
+      "description": "Record format version (1).",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "people and tools: the record format version (no gate asks for it)"
+    },
+    "gasSpecies": {
+      "type": "string",
+      "description": "The gas (a component name).",
+      "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:549",
+      "x-whenMissing": "refuse"
+    },
+    "dissolvedSpecies": {
+      "type": "string",
+      "description": "The dissolved species.",
+      "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:550",
+      "x-whenMissing": "refuse"
+    },
+    "solvent": {
+      "type": "string",
+      "description": "The solvent.",
+      "x-whenMissing": "ignore",
+      "x-status": "guard",
+      "x-guardValue": "water"
+    },
+    "convention": {
+      "type": "string",
+      "description": "Form of K: a(dissolved) = K p[atm].",
+      "x-whenMissing": "ignore",
+      "x-status": "guard",
+      "x-guardValue": "PHREEQC-gasMolal-v1"
+    },
+    "reaction": {
+      "type": "string",
+      "description": "The reaction written out.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "people (a citation or note read by the curator)"
+    },
+    "logK25": {
+      "type": "number",
+      "description": "log10 K at 25 C.",
+      "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:1227",
+      "x-whenMissing": "refuse"
+    },
+    "dH": {
+      "type": "number",
+      "description": "Reaction enthalpy (van't Hoff).",
+      "unit": "J/mol",
+      "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:1228",
+      "x-whenMissing": "ignore"
+    },
+    "analytic": {
+      "type": "array",
+      "description": "Analytic log K(T) coefficients (1 to 6).",
+      "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:284",
+      "x-whenMissing": "ignore",
+      "x-note": "another length is refused."
+    },
+    "vapourDimerisation": {
+      "type": "object",
+      "description": "Dimerisation of the vapour (carboxylic acids): `{ logK25; dH; source; CAS; }`.",
+      "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:1187",
+      "x-whenMissing": "ignore",
+      "properties": {
+        "logK25": {
+          "type": "number",
+          "description": "log10 K of 2A = A2 at 25 C.",
+          "x-reader": "src/thermo/VapourAssociation.H:66",
+          "x-whenMissing": "refuse"
+        },
+        "dH": {
+          "type": "number",
+          "description": "Dimerisation enthalpy.",
+          "unit": "J/mol",
+          "x-reader": "src/thermo/VapourAssociation.H:67",
+          "x-whenMissing": "default",
+          "x-default": 0.0
+        },
+        "source": {
+          "type": "string",
+          "description": "Citation.",
+          "x-reader": "src/thermo/VapourAssociation.H:68",
+          "x-whenMissing": "ignore"
+        },
+        "CAS": {
+          "type": "string",
+          "description": "CAS of the dimer.",
+          "x-whenMissing": "ignore",
+          "x-status": "metadata",
+          "x-readBy": "people (a citation or note read by the curator)"
+        }
+      },
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "string",
+      "description": "Citation, printed in the run.",
+      "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:1232",
+      "x-whenMissing": "default",
+      "x-default": "undeclared"
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Per-datum provenance.",
+      "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:269",
+      "x-whenMissing": "ignore",
+      "properties": {
+        "dH": {
+          "type": "object",
+          "description": "Origin and method of dH.",
+          "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:269",
+          "x-whenMissing": "ignore",
+          "properties": {
+            "origin": {
+              "type": "string",
+              "description": "Origin word.",
+              "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:272",
+              "x-whenMissing": "default",
+              "x-default": ""
+            },
+            "method": {
+              "type": "string",
+              "description": "Method.",
+              "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:273",
+              "x-whenMissing": "default",
+              "x-default": ""
+            }
+          },
+          "additionalProperties": false
+        },
+        "logK25": {
+          "type": "object",
+          "description": "Provenance of logK25 (inputs, cross-check, review, uncertainty, validity); not read.",
+          "x-whenMissing": "ignore",
+          "x-status": "metadata",
+          "x-open": true,
+          "x-readBy": "bin/curate/check_logk_crosscheck.py"
+        }
+      },
+      "additionalProperties": false
+    },
+    "reviewOwner": {
+      "type": "string",
+      "description": "Reviewer; not read.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "bin/curate/check_provenance_home.py"
+    },
+    "reviewStatus": {
+      "type": "string",
+      "description": "Review state; not read.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "bin/curate/check_origin_vocabulary.py"
+    },
+    "reviewReason": {
+      "type": "string",
+      "description": "Review reason; not read.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "bin/curate/check_provenance_home.py"
+    },
+    "overlayOf": {
+      "type": "string",
+      "description": "Case-local record only: a delta over the catalogue record of this name; only the keys written are changed.",
+      "x-reader": "src/thermo/PinCheck.cpp:420",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    },
+    "variationOf": {
+      "type": "string",
+      "description": "Case-local record only: a full record, read alone, that differs on purpose from the catalogue record of this name.",
+      "x-reader": "src/thermo/PinCheck.cpp:420",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    },
+    "distinctFrom": {
+      "type": "string",
+      "description": "Case-local record only: a record that shares a name with a catalogue record but is a different substance or pair.",
+      "x-reader": "src/thermo/PinCheck.cpp:420",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    },
+    "variationReason": {
+      "type": "string",
+      "description": "Why the case-local record differs. Required with overlayOf, variationOf or distinctFrom.",
+      "x-reader": "src/thermo/PinCheck.cpp:429",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    }
+  },
+  "additionalProperties": false
+}

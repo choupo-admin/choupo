@@ -55,7 +55,26 @@ SCHEMA_DIR = ROOT / "gui" / "schemas" / "records"
 
 # Order matters: the first kind whose schema claims a file wins.
 KINDS = ("component", "salt", "mineral", "species", "equilibriumReaction",
-         "solutionPair", "henryPair", "nrtlPair", "uniquacPair", "pitzerPair")
+         "gasDissolution", "ionExchange",
+         "solutionPair", "henryPair", "nrtlPair", "nrtlPairSets", "uniquacPair",
+         "wilsonPair", "pitzerPair", "pitzerMixing", "pitzerSet", "pitzerSetSolids",
+         "extendedUniquacSet", "extendedUniquacSpecies", "extendedUniquacInteractions",
+         "extendedUniquacSolids", "enrtlPair", "enrtlSet", "enrtlSetPairs")
+
+#  recordType -> kind, for the record types whose directory holds several.
+_BY_TYPE = {
+    "parameters/Pitzer": {"electrolytePairParameters": "pitzerPair",
+                          "electrolyteMixingParameter": "pitzerMixing",
+                          "pitzerSet": "pitzerSet",
+                          "pitzerSetSolids": "pitzerSetSolids"},
+    "parameters/ExtendedUNIQUAC": {"extendedUNIQUACSet": "extendedUniquacSet",
+                                   "extendedUNIQUACSpecies": "extendedUniquacSpecies",
+                                   "extendedUNIQUACInteractions": "extendedUniquacInteractions",
+                                   "extendedUNIQUACSolids": "extendedUniquacSolids"},
+    "parameters/eNRTL": {"electrolyteNRTLParameters": "enrtlPair",
+                         "eNRTLSet": "enrtlSet",
+                         "eNRTLSetPairs": "enrtlSetPairs"},
+}
 
 # ------------------------------------------------------------------ parser
 _TOKEN = re.compile(r'"(?:[^"\\]|\\.)*"|[{}();]|[^\s{}();"]+')
@@ -211,6 +230,10 @@ def classify(rec, rel):
     if top == "chemistry":
         if rt in (None, "aqueousSpeciation") and "species" in rec:
             return "equilibriumReaction"
+        if rt == "gasLiquidEquilibrium":
+            return "gasDissolution"
+        if rt == "ionExchangeEquilibrium":
+            return "ionExchange"
         return None
     if top == "parameters" and len(parts) > 1:
         model = parts[1]
@@ -218,12 +241,15 @@ def classify(rec, rel):
             return "solutionPair"
         if model == "Henry":
             return "henryPair"
+        if model == "NRTL" and "sets" in rec:
+            return "nrtlPairSets"
         if model == "NRTL" and "parameters" in rec:
             return "nrtlPair"
         if model == "UNIQUAC" and "parameters" in rec:
             return "uniquacPair"
-        if model == "Pitzer" and rt == "electrolytePairParameters":
-            return "pitzerPair"
+        if model == "Wilson" and "parameters" in rec:
+            return "wilsonPair"
+        return _BY_TYPE.get(f"parameters/{model}", {}).get(rt)
     return None
 
 
@@ -231,7 +257,8 @@ def catalogue_files():
     """(path, standards-relative path) of every file a schema may cover."""
     for sub in ("components", "species", "chemistry", "parameters/solution",
                 "parameters/Henry", "parameters/NRTL", "parameters/UNIQUAC",
-                "parameters/Pitzer"):
+                "parameters/Wilson", "parameters/Pitzer",
+                "parameters/ExtendedUNIQUAC", "parameters/eNRTL"):
         for p in sorted((STD / sub).rglob("*.dat")):
             yield p, p.relative_to(STD).as_posix()
 

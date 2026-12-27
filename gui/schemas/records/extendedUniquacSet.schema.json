@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://choupo.org/schemas/records/extendedUniquacSet.schema.json",
+  "title": "Extended UNIQUAC set (set.dat)",
+  "description": "The head record of an Extended UNIQUAC parameter set: its fixed constants, its windows and its ions. Its species, interactions and solids are the set's other three files.",
+  "x-choupo": {
+    "home": "data/standards/parameters/ExtendedUNIQUAC/<Set>/set.dat",
+    "caseHome": "constant/parameters/ExtendedUNIQUAC/<Set>/set.dat",
+    "reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp (ExtendedUNIQUAC constructor)",
+    "select": "a file under parameters/ExtendedUNIQUAC/ named set.dat",
+    "audit": "No unread-key audit runs on records: a key the reader does not ask for is ignored without a message. `additionalProperties: false` here means 'not in the grammar', not 'refused by the engine'."
+  },
+  "type": "object",
+  "required": [
+    "recordType",
+    "name",
+    "model",
+    "citation",
+    "solvent",
+    "fixed",
+    "windows",
+    "ions"
+  ],
+  "properties": {
+    "recordType": {
+      "type": "string",
+      "description": "`extendedUNIQUACSet`.",
+      "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:113",
+      "x-whenMissing": "refuse"
+    },
+    "schemaVersion": {
+      "type": "number",
+      "description": "Record format version (1).",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "people and tools: the record format version (no gate asks for it)"
+    },
+    "name": {
+      "type": "string",
+      "description": "The set's name; must equal its directory.",
+      "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:114",
+      "x-whenMissing": "refuse"
+    },
+    "model": {
+      "type": "string",
+      "description": "`extendedUNIQUAC`.",
+      "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:114",
+      "x-whenMissing": "refuse"
+    },
+    "convention": {
+      "type": "string",
+      "description": "The convention the set's files carry.",
+      "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:64",
+      "x-whenMissing": "ignore"
+    },
+    "citation": {
+      "type": "string",
+      "description": "Short citation printed with the set.",
+      "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:117",
+      "x-whenMissing": "refuse"
+    },
+    "source": {
+      "type": "string",
+      "description": "Full citation.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "people (a citation or note read by the curator)"
+    },
+    "solvent": {
+      "type": "string",
+      "description": "The solvent species.",
+      "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:118",
+      "x-whenMissing": "refuse"
+    },
+    "fixed": {
+      "type": "object",
+      "description": "Constants of the model.",
+      "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:119",
+      "x-whenMissing": "refuse",
+      "properties": {
+        "z": {
+          "type": "number",
+          "description": "Coordination number.",
+          "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:120",
+          "x-whenMissing": "refuse"
+        },
+        "b": {
+          "type": "number",
+          "description": "Debye-Hueckel b.",
+          "unit": "(kg/mol)^0.5",
+          "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:121",
+          "x-whenMissing": "refuse"
+        },
+        "Tref": {
+          "type": "number",
+          "description": "Reference temperature.",
+          "unit": "K",
+          "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:122",
+          "x-whenMissing": "refuse"
+        },
+        "debyeHuckelA": {
+          "type": "object",
+          "description": "A(T) = a0 + a1 (T - T0) + a2 (T - T0)^2.",
+          "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:123",
+          "x-whenMissing": "refuse",
+          "properties": {
+            "a0": {
+              "type": "number",
+              "description": "a0.",
+              "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:124",
+              "x-whenMissing": "refuse"
+            },
+            "a1": {
+              "type": "number",
+              "description": "a1.",
+              "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:125",
+              "x-whenMissing": "refuse"
+            },
+            "a2": {
+              "type": "number",
+              "description": "a2.",
+              "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:126",
+              "x-whenMissing": "refuse"
+            },
+            "T0": {
+              "type": "number",
+              "description": "T0.",
+              "unit": "K",
+              "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:127",
+              "x-whenMissing": "refuse"
+            },
+            "Trange": {
+              "type": "array",
+              "description": "Window of A(T).",
+              "unit": "K",
+              "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:128",
+              "x-whenMissing": "refuse"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "windows": {
+      "type": "object",
+      "description": "Where the set is valid.",
+      "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:131",
+      "x-whenMissing": "refuse",
+      "properties": {
+        "Trange": {
+          "type": "array",
+          "description": "Temperature window.",
+          "unit": "K",
+          "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:132",
+          "x-whenMissing": "refuse"
+        },
+        "TrangeSource": {
+          "type": "string",
+          "description": "Where the window comes from.",
+          "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:135",
+          "x-whenMissing": "refuse"
+        },
+        "maxMolality": {
+          "type": "object",
+          "description": "Highest molality per electrolyte, by name.",
+          "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:136",
+          "x-whenMissing": "ignore",
+          "additionalProperties": {
+            "type": "number",
+            "description": "Molality limit.",
+            "unit": "mol/kg",
+            "x-whenMissing": "ignore"
+          }
+        },
+        "maxMolalitySource": {
+          "type": "string",
+          "description": "Where the limits come from.",
+          "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:140",
+          "x-whenMissing": "ignore"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ions": {
+      "type": "array",
+      "description": "The ions of the set.",
+      "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:142",
+      "x-whenMissing": "refuse"
+    },
+    "withheld": {
+      "type": "array",
+      "description": "Species the set declines.",
+      "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:143",
+      "x-whenMissing": "ignore"
+    },
+    "complexes": {
+      "type": "array",
+      "description": "Complexes the set keeps (declared, even empty).",
+      "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:144",
+      "x-whenMissing": "ignore"
+    },
+    "placeholderPairs": {
+      "type": "array",
+      "description": "`{ species ( a b ); reason; }`: interactions that are placeholders.",
+      "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:189",
+      "x-whenMissing": "ignore"
+    }
+  },
+  "additionalProperties": false
+}
