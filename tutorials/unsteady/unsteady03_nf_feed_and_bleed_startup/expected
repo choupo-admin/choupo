@@ -38,7 +38,7 @@ kpi     balance                mass_kg_final    1003.74007005    1e-4
 kpi     balance                mass_kg_in_cum   579502.302218    1e-4
 kpi     balance                mass_kg_initial  1000.7139824     1e-4
 kpi     balance                mass_kg_out_cum  579499.275942    1e-4
-kpi     balance                mass_residual_kg -0.000188107611393 abs:4.441e-08
+kpi     balance                mass_residual_kg -0.000188107611393 abs:1.881e-08
 kpi     balance                material_available 1                1e-4
 source  NF                     liquidDensity    idealMixing[referenceEquation.IAPWS95+flatVliq] exact
 kpi     MIX                    kpi_Q_kW_final   2.91038304567e-11 1e-4
