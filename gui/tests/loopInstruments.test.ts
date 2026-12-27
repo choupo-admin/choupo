@@ -44,7 +44,7 @@ import { describe, expect, it } from "vitest";
 
 import * as F from "../src/ui/methods/loopInstrumentsFacts.js";
 import { FIT_T, SETPOINT, statsOf } from "../src/ui/methods/plantTestFacts.js";
-import { FilterFigure, LimitFigure, LineFigure, LoopDrawing, NoiseFigure, PocketFigure, RemedyFigure, SamplingFigure, WrongFigure } from "../src/ui/methods/LoopInstrumentsFigures.js";
+import { FilterFigure, LimitFigure, LineFigure, LoopDrawing, NoiseFigure, PocketFigure, RemedyFigure, SamplingFigure, SpeedFigure, WrongFigure } from "../src/ui/methods/LoopInstrumentsFigures.js";
 import { LOOP_INSTRUMENTS_LIMITS, LOOP_INSTRUMENTS_OPENING, LOOP_INSTRUMENTS_QUIZ, LOOP_INSTRUMENTS_STEPS } from "../src/ui/methods/loopInstrumentsLesson.js";
 import { LoopInstrumentsTool } from "../src/ui/methods/LoopInstrumentsTool.js";
 import { PLANT_TEST_LIMITS } from "../src/ui/methods/plantTestLesson.js";
@@ -61,6 +61,13 @@ describe("the perfect loop and the pocket", () => {
     near(F.BASE.tight, F.BASE.tau / (F.BASE.K * (F.BASE.tau / 4)), 1e-3); near(F.BASE.tight, 4 * F.BASE.gentle, 1e-4); near(F.PUSH, 20, 0.001); near(F.BASE.feedFrom + F.PUSH, F.pocket(0).stats.high, 1e-4);
   });
   it("without a pocket nothing overshoots and three response times are enough", () => { const s = F.pocket(0).stats; expect(s.overshoot).toBeLessThan(0.5); near(s.settles!, 0.75 * F.BASE.tau, 0.15); });
+  it("the rule makes the loop one exponential, and the engine's run lies on it", () => {
+    for (const k of F.SPEEDS) { const { Kc, lambda } = F.speedOf(k); near(F.rate(Kc) * lambda, 1, 1e-3); } near(F.speedOf(4).Kc, F.BASE.tight, 1e-3);
+    const c = F.pocket(0).curve; c.T.slice(0, 31).forEach((v, i) => expect(Math.abs((v - F.BASE.T) / F.STEP - (1 - Math.exp(-(i * c.dt) / F.speedOf(4).lambda)))).toBeLessThan(0.04));
+  });
+  it("the two maxima come at different instants, and at the second one reactor and reading are equal", () => {
+    for (const t of F.LAGS.slice(1)) { const q = F.tops(t); expect(q.reading).toBeGreaterThan(q.reactor); expect(Math.abs(q.then - Math.max(...F.pocket(t).curve.pv))).toBeLessThan(0.2); }
+  });
   it("a slower pocket makes the reactor swing more and hides a larger part of it, and the reactor passes the setpoint before 10 s", () => {
     const p = F.LAGS.slice(1).map((t) => F.pocket(t)); p.forEach((q, i) => {
       expect(q.stats.overshoot).toBeGreaterThan(q.stats.seen); expect(q.passes!).toBeLessThan(10); near(q.stats.seen, F.linearSeen(q.tau), 0.65); expect(Math.abs(q.stats.seen - F.linearSeen(q.tau))).toBeLessThan(8);   // the linear loop without sampling
@@ -88,6 +95,9 @@ describe("the wrong reading, the noise and the filter", () => {
   it("the reading rests on the setpoint and the reactor carries the error of the heat balance", () => {
     for (const r of F.WRONG.rows) { expect(r.reading).toBeCloseTo(F.BASE.setpoint, 2); if (r.loss) near(r.T - r.reading, F.readingError(r.loss), 0.002); else expect(r.T).toBeCloseTo(r.reading, 2); }
     near(F.resolution(200), 0.0488, 0.002); expect(F.resolution(1000)).toBeGreaterThan(-F.pocket(0).stats.dip!);
+  });
+  it("the jacket gives away the error that the reading hides (Problem 5)", () => {
+    for (const r of F.WRONG.rows.slice(1)) near(F.hiddenBy(r.u, F.wrongAt(0).u), r.T - r.reading, 0.015); expect(F.wrongAt(0).u).toBeLessThan(F.wrongAt(0).T);   // the reactor heats its jacket
   });
   it("only the loop moves the reactor; derivative action shakes the jacket and helps nobody; less gain halves the scatter", () => {
     const { off, tight, gentle, derivative } = F.NOISE.rows; expect(off.T.sd).toBe(0); expect(off.pv.sd).toBeGreaterThan(0.3);
@@ -128,15 +138,17 @@ describe("the words, the page and its figures", () => {
     for (const n of [createElement(PocketFigure, { tau: 30 }), createElement(RemedyFigure), createElement(WrongFigure), createElement(NoiseFigure)]) expect(caption(n)).toMatch(/a small vessel placed after the reactor/);
     expect(caption(createElement(LineFigure))).toMatch(/all placed after the reactor/); expect(caption(createElement(FilterFigure, { tau: 15 }))).toMatch(/second small vessel/);
   });
-  it("nine sections, nine examples, four problems, seven questions of four options", () => {
+  it("nine sections, nine examples, five problems, seven questions of four options", () => {
     expect(LOOP_INSTRUMENTS_STEPS.length).toBe(9); expect([...page.matchAll(/Example (\d+)\. [A-Z]/g)].map((m) => Number(m[1]))).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
-    expect(count(page, /data-problem=/g)).toBe(4); expect(page).not.toMatch(/NaN|undefined|Infinity/); expect(LOOP_INSTRUMENTS_QUIZ.length).toBe(7);
+    expect(count(page, /data-problem=/g)).toBe(5); expect(page).not.toMatch(/NaN|undefined|Infinity/); expect(LOOP_INSTRUMENTS_QUIZ.length).toBe(7);
     for (const q of LOOP_INSTRUMENTS_QUIZ) { expect(new Set(q.options).size).toBe(4); expect(q.options[q.correct]).toBeTruthy(); }
   });
   it("the figures draw every recorded curve, every heat loss and every section number", () => {
-    for (const t of F.LAGS) { const h = html(createElement(PocketFigure, { tau: t })); expect(count(h, /data-curve=/g)).toBe(t ? 4 : 2); expect(h).not.toMatch(/NaN/); }
+    for (const t of F.LAGS) { const h = html(createElement(PocketFigure, { tau: t })); expect(count(h, /data-curve=/g)).toBe(t ? 4 : 2); expect(count(h, /data-top=/g)).toBe(t ? 2 : 0); expect(h).not.toMatch(/NaN/); }
     for (const t of F.FILTER_LAGS) { const h = html(createElement(FilterFigure, { tau: t })); expect(count(h, /data-curve=/g)).toBe(6); expect(h).not.toMatch(/NaN/); }
     expect(count(html(createElement(NoiseFigure)), /data-curve=/g)).toBe(9); expect(count(html(createElement(WrongFigure)), /data-loss=/g)).toBe(4); expect(count(html(createElement(LoopDrawing)), /data-mark=/g)).toBe(8);
+    for (const k of F.SPEEDS) { const h = html(createElement(SpeedFigure, { speed: k })); expect(count(h, /data-curve=/g)).toBe(2); expect(count(h, /data-run=/g)).toBe(k === 4 ? 31 : 0); expect(h).not.toMatch(/NaN|undefined/); }
+    expect([...page.matchAll(/viewBox="0 0 (\d+)/g)].filter((m) => Number(m[1]) > 300)).toEqual([]);      // letters of 11 units stay at 12 px on a page of 390
     for (const c of [LineFigure, RemedyFigure, SamplingFigure, LimitFigure]) expect(html(createElement(c))).not.toMatch(/NaN/);
   });
 });
