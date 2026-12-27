@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+
+/*---------------------------------------------------------------------------*\
+  Water, air, a glycol and an oil, each a pure fluid; O2 is here only as the
+  solute whose diffusivity in water is asked.
+
+  Water's transport and heat capacity are the IAPWS formulations (IF97 route).
+  AIR is the one pseudo-component of psychro02_air_water, declared in this
+  case, with the same three gas models: Chung, MODIFIED Eucken and Fuller.  So
+  the Lewis number of water vapour in air has one value in the two cases.
+  The catalogue's `air` is a mixture of N2, O2 and Ar, and Fuller has no
+  diffusion volume for argon.  Glycol and n-hexadecane take the laws of their
+  own records, both of review status interim.
+\*---------------------------------------------------------------------------*/
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components ( water air ethyleneGlycol nHexadecane O2 );
+
+equilibrium
+{
+    formulation gammaPhi;
+    liquid
+    {
+        activityModel ideal;
+        standardState pureLiquid;
+    }
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}
+
+pureFluids
+{
+    water { method IF97; }
+}
+
+transport
+{
+    vapour
+    {
+        viscosity           { model Chung; }
+        thermalConductivity { model modifiedEucken; }
+        diffusivity         { model Fuller; }
+    }
+    liquid
+    {
+        viscosity           { }
+        thermalConductivity { }
+        diffusivity
+        {
+            returns infiniteDilution;
+            infiniteDilution { default { model WilkeChang; } }
+        }
+    }
+}

@@ -35,23 +35,25 @@ License
   of packedAbsorber).  The film coefficient, the concentrations at the surface
   and of hydroxide and the limit E_i are worked back from printed columns by the
   recorder; ratios, ceilings and heights are page arithmetic in
-  reactiveAbsorptionFacts.ts.  The two controls choose a stored run.
+  reactiveAbsorptionFacts.ts.  Section 9 (BACKLOG C677) reads recorded copies of
+  packedAbsorber08_liquid_reaction, whose rate constant is illustrative.  The
+  controls choose a stored run.
 \*---------------------------------------------------------------------------*/
 
 import { useState } from "react";
 import { Box, Button, Group, Stack, Table, Text, Title } from "@mantine/core";
 
 import {
-  AMINE, AREA_T, BASE, BENCH, C0, CLOUD, CN, FACTORED, GAS_NTU, K_INF, LAW, LEDGER, MEAN_DEVIATION, RICH, SCATTER, STRENGTHS, STRONGER, T1_BAND, T7, T7_END, T7_TOP, TAGS, TOP, TOWER, WASHES, WITHOUT, WITH_NUMBER, crossingTime, depth, deviation,
-  e, f, factorFor, g, gasFilmCeiling, heightFor, kPrime, paper, recovery, run, short, solved, stopWords, thickness, unitsFor, waterCeiling, type Cell, type Tag,
+  AMINE, AREA_T, BASE, BENCH, BY_HAND, C0, CLOUD, CN, FACTORED, GAS_NTU, HALFWAY, KX, KX_SHIPPED, K_INF, LAW, LEDGER, MEAN_DEVIATION, MIDDLE, NO_REACTION, RICH, SCATTER, STRENGTHS, STRONGER, T1_BAND, T7, T7_END, T7_TOP, TAGS, TOP, TOWER, WASHES, WITHOUT, WITH_NUMBER, crossingTime, depth, deviation,
+  e, emptyBulk, f, factorFor, filmPart, g, gasFilmCeiling, heightFor, kPrime, liquidRun, paper, recovery, regime, run, short, solved, stopWords, thickness, unitsFor, waterCeiling, type Cell, type Tag,
 } from "./reactiveAbsorptionFacts.js";
-import { ColumnFigure, DepletionFigure, FilmFigure, HattaFigure, HeightFigure, LadderFigure, ParityFigure, ShareFigure } from "./ReactiveAbsorptionFigures.js";
+import { ColumnFigure, DepletionFigure, FilmFigure, HattaFigure, HeightFigure, LadderFigure, ParityFigure, ShareFigure, WhereFigure } from "./ReactiveAbsorptionFigures.js";
 import { REACTIVE_LIMITS, REACTIVE_OPENING, REACTIVE_QUIZ, REACTIVE_STEPS, REACTIVE_TITLE } from "./reactiveAbsorptionLesson.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
 
 const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 } as const;
-const CASE = "steady/absorption/packedAbsorber05_CO2_NaOH_reactive", LAB = "steady/absorption/packedAbsorber06_tontiwachwuthikul_T01";
+const CASE = "steady/absorption/packedAbsorber05_CO2_NaOH_reactive", LAB = "steady/absorption/packedAbsorber06_tontiwachwuthikul_T01", SLOW = "steady/absorption/packedAbsorber08_liquid_reaction";
 const runMark = (note: string, where = CASE): JSX.Element => <OriginMark of="engine" run={{ mode: "recorded", case: where, commit: "stored results" }} note={note} />;
 /** A card whose control picks a recorded run: the shared "does not change with the controls" would be false there. */
 const chosenMark = (note: string): JSX.Element => <OriginMark of="engine" note={note} />;
@@ -230,10 +232,32 @@ const labHeight = (c: readonly Cell[]): number => c[0]!.z + c[c.length - 1]!.z;
 
 // ---- section 9 --------------------------------------------------------------------------------------------
 
+function WhereCard(): JSX.Element {
+  const [kx, setKx] = useState(KX_SHIPPED), r = liquidRun(kx), c = HALFWAY, h = BY_HAND, only = [6, 600, 6000].map((k) => [k, regime(`bulk-${k}`).recovery] as const);
+  const bulkOnly = (k: number): string => { const v = only.find(([q]) => q === k); return f(v ? v[1] : regime(`bulk-${k}`).recovery); };
+  return (
+    <Card id="where" title="Example 9. Film and bulk, one cell by hand"
+      marks={<>{chosenMark(`recorded copies of ${SLOW}, and the control chooses one: ${KX.length} rate constants, the same with the reaction in the bulk only, and one tower without reaction`)}{declared("the rate constant is illustrative: chosen for the example and never measured")}{pageMark("the two fluxes of the film from its coefficient and its ends; shares")}</>}>
+      <Choice label="Hatta number, set by the rate constant" value={String(kx)} onChange={(v) => setKx(Number(v))} data={KX.map((k) => ({ value: String(k), label: g(liquidRun(k).Ha, 2) }))} />
+      <WhereFigure kx={kx} />
+      <Text size="sm" data-where="">Ha of {g(r.Ha, 2)}: the tower catches {f(r.recovery)} % of the gas.  The film does {f(filmPart(r))} % of the reaction and the bulk {f(100 - filmPart(r))} %.  Without any reaction the tower would catch {f(NO_REACTION)} %.</Text>
+      <Text size="sm">Now the cell halfway down the bed at Ha of 1, by hand.  The film coefficient is {e(c.kL)} m/s, the diffusivity {e(c.D)} m²/s and the rate constant {f(c.kPrime, 2)} 1/s.  The film is {e(c.D)}/{e(c.kL)} = {e(h.thickness)} m thick, and the reaction depth is √({e(c.D)}/{f(c.kPrime, 2)}) = {e(h.depth)} m.  So Ha = {f(h.Ha, 3)}.</Text>
+      <Text size="sm">Two factors carry the reaction in the film: Ha/tanh Ha = {f(h.a, 4)} and Ha/sinh Ha = {f(h.b, 4)}.  The dissolved gas is {e(c.xI, 5)} in mole fraction at the surface and {e(c.x, 4)} in the bulk.  The coefficient times the {f(c.cL)} kmol of liquid in a cubic meter is {f(h.k, 0)} mmol/(m² s).</Text>
+      <Text size="sm">Into the film go {f(h.k, 0)} × ({f(h.a, 4)} × {e(c.xI, 5)} − {f(h.b, 4)} × {e(c.x, 4)}) = {f(h.N0, 3)} mmol/(m² s).  Out of it, into the bulk, go {f(h.k, 0)} × ({f(h.b, 4)} × {e(c.xI, 5)} − {f(h.a, 4)} × {e(c.x, 4)}) = {f(h.Nd, 3)}.  The difference has reacted in the film: ({f(h.N0, 3)} − {f(h.Nd, 3)})/{f(h.N0, 3)} = {f(h.share)} %.  The simulator prints {f(h.printed)} % for this cell.  With an empty bulk it would be 1 − 1/cosh {f(h.Ha, 3)} = {f(emptyBulk(h.Ha))} %.</Text>
+      <Text size="sm">Compare that with the volume.  The film covers {f(c.ae)} m² in each cubic meter of bed, so it fills {f(c.ae)} × {e(h.thickness)} = {e(c.ae * h.thickness)} of it.  The bed holds {f(c.holdup, 4)} of liquid.  The film is {f(h.volume)} % of the liquid.</Text>
+      <Grid id="where" mark={g(liquidRun(kx).Ha, 2)} head={["Ha", "gas caught, %", "reacts in the film, %", "the film with an empty bulk, by hand, %", "gas caught if only the bulk reacts, %"]}
+        rows={[6, 60, 600, 6000, 60000].map((k) => { const q = liquidRun(k); return [g(q.Ha, 2), f(q.recovery), f(filmPart(q)), f(emptyBulk(q.Ha)), bulkOnly(k)]; })} />
+      <Text size="sm">At the top of the table the hand value is too small, because the bulk is far from empty there and it feeds the film.  From Ha of 1 on the two agree within a few points.</Text>
+    </Card>
+  );
+}
+
+// ---- section 10 -------------------------------------------------------------------------------------------
+
 function EndsCard(): JSX.Element {
   const slow = run("m-0.001"), rich = run("rich-20-0.5"), need = 2 * 10 * 0.2, fed = 0.9, a = AMINE.cells, last = a[a.length - 1]!;
   return (
-    <Card id="ends" title="Example 9. Three signs, and another reagent"
+    <Card id="ends" title="Example 10. Three signs, and another reagent"
       marks={<>{runMark("the shipped tower with 0.001 mol/kg, and with 20 % CO₂ in the gas; both runs stop")}{pageMark("transfer units of the gas film; moles of hydroxide against moles of CO₂")}{declared("the amine tower was put together for this page: its amine diffusivity of 10⁻⁹ m²/s is declared")}</>}>
       <Grid id="ends" head={["what ends it", "example", "the sign"]} rows={[
         ["the gas film", `top of laboratory column T7: ${f(100 * T7_TOP.share, 0)} % of the resistance is in the gas`, "the share of the gas film is large, and E is large too"],
@@ -252,7 +276,7 @@ function EndsCard(): JSX.Element {
 // ---- the problems ------------------------------------------------------------------------------------------
 
 function Problems(): JSX.Element {
-  const two = solved("m-2"), half = solved("wash-0.5"), h = half.cells[0]!, b = T7_END, ratio = (2 * (b.Ei - 1) * b.cI) / b.cOH, k = Number(kPrime(C0).toPrecision(3)), kL = Number(C0.kL.toPrecision(3));
+  const two = solved("m-2"), half = solved("wash-0.5"), h = half.cells[0]!, b = T7_END, ratio = (2 * (b.Ei - 1) * b.cI) / b.cOH, k = Number(kPrime(C0).toPrecision(3)), kL = Number(C0.kL.toPrecision(3)), haTen = Number(MIDDLE.Ha.toFixed(2)) * Math.sqrt(10);
   const list: { id: string; q: string; a: React.ReactNode }[] = [
     { id: "p1", q: `The film coefficient of a cell is ${e(kL)} m/s, the diffusivity of CO₂ ${e(BASE.D, 4)} m²/s and the rate constant times the hydroxide ${g(k)} 1/s.  The gas holds ${f(1000 * TOP.y, 3)} × 10⁻³ of CO₂ and the surface ${f(1000 * TOP.yI, 3)} × 10⁻³.  Find Ha, the film thickness and the share of the gas film.  What would be gained by doubling the coefficient of the gas film?`,
       a: <>Ha = √({g(k)} × {e(BASE.D, 4)})/{e(kL)} = {f(Math.sqrt(k * BASE.D) / kL, 1)}.  The film is {f((1e6 * BASE.D) / kL)} µm thick.  The share of the gas is {f(100 * C0.share)} %.  Doubling its coefficient halves that share, so the whole resistance falls by about {f(50 * C0.share)} %.  It is the wrong turnstile.</> },
@@ -262,9 +286,11 @@ function Problems(): JSX.Element {
       a: <>E times the coefficient is {e(C0.E * C0.kL)} m/s before and {e(h.E * h.kL)} m/s after, a change of {f(100 * Math.abs((h.E * h.kL) / (C0.E * C0.kL) - 1), 1)} %.  A square meter takes up the same.  There are fewer of them: the effective area falls from {f(BASE.ae, 0)} to {f(half.ae, 0)} m²/m³, by {f(100 * (1 - half.ae / BASE.ae), 0)} %.  The number of transfer units falls from {f(BASE.Nog, 3)} to {f(half.Nog, 3)}, by {f(100 * (1 - half.Nog / BASE.Nog), 0)} %, which is about the same.</> },
     { id: "p4", q: `At the bottom of a column Ha is ${f(b.Ha)}.  The liquid holds ${f(b.cOH)} mol/m³ of hydroxide, and at the surface there are ${f(b.cI, 2)} mol/m³ of CO₂.  Hydroxide diffuses ${f(ratio, 2)} times as fast as CO₂.  Which limit rules, and what would twice the hydroxide do?`,
       a: <>The supply allows 1 + {f(ratio, 2)} × {f(b.cOH)}/(2 × {f(b.cI, 2)}) = {f(1 + (ratio * b.cOH) / (2 * b.cI))}, less than Ha.  The supply rules, and the run gives E = {f(b.E)}.  With twice the hydroxide, and the same CO₂ at the surface, the supply would allow {f(1 + (ratio * b.cOH) / b.cI)}, while Ha would grow only by √2 to {f(b.Ha * Math.SQRT2)}.  The two limits would then be close to each other.</> },
+    { id: "p5", q: `In the tower of section 9 Ha is ${f(MIDDLE.Ha, 2)}.  Suppose the reaction were ten times as fast.  What would Ha be, and what share would react in the film if the bulk stayed empty?  Would the recovery grow ten times as well?`,
+      a: <>Ha grows with the square root of the rate constant: {f(MIDDLE.Ha, 2)} × √10 = {f(haTen, 2)}.  The film would do 1 − 1/cosh {f(haTen, 2)} = {f(emptyBulk(haTen), 0)} % of the reaction.  The recorded run gives {f(filmPart(liquidRun(6000)), 0)} %.  The recovery goes from {f(MIDDLE.recovery)} to {f(liquidRun(6000).recovery)} %.  It cannot grow ten times, because only {f(100 - MIDDLE.recovery)} % of the gas was left to catch.</> },
   ];
   return (
-    <Card id="problems" title="Four problems, each with its solution" marks={<>{runMark("cells, heights and recoveries of recorded towers")}{pageMark("each solution shows its working")}</>}>
+    <Card id="problems" title="Five problems, each with its solution" marks={<>{runMark("cells, heights and recoveries of recorded towers")}{pageMark("each solution shows its working")}</>}>
       {list.map((p, i) => (
         <Box key={p.id} data-problem={p.id}>
           <Text size="sm"><b>{i + 1}.</b> {p.q}</Text>
@@ -301,7 +327,8 @@ export function ReactiveAbsorptionTool(): JSX.Element {
       section("column", 6, bench(<ColumnCard />)),
       section("cost", 7, bench(<CostCard />)),
       section("measured", 8, bench(<MeasuredCard />)),
-      section("ends", 9, bench(<EndsCard />)),
+      section("between", 9, bench(<WhereCard />)),
+      section("ends", 10, bench(<EndsCard />)),
       { id: "worked-problems", title: "Worked problems", pieces: [bench(<Problems />)] },
     ],
   };

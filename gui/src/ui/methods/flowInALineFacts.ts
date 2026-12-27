@@ -97,7 +97,7 @@ export function lineFacts(r: RunResult | null | undefined): LineFacts {
   const st = (n: string) => r?.streams.find((x) => x.name === n);
   const g = (key: string): number | null => fin(k?.[key]);
   const P_in = g("P_in"), P_out = g("P_out"), rho = g("density"), mu = g("viscosity");
-  const v = g("velocity"), f = g("frictionFactor");
+  const v = g("velocity"), f = g("frictionFactorDarcy");
   const dP_friction = g("dP_friction"), dP_fittings = g("dP_fittings"), dP_elevation = g("dP_elevation");
   const C = LINE_CASE;
   const ok = rho !== null && v !== null;

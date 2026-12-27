@@ -139,7 +139,17 @@ def lists_of(binary, u):
                "is handed enters its equations or is refused."]
     refuses = []
     acc = u["phases"]["accepted"]
-    if acc != ["liquid", "vapour"]:
+    wet = u["phases"].get("wetDownTo")
+    if wet:
+        #  A vapour-only unit whose case may admit a WET inlet down to a
+        #  declared quality (C1004 E1): the sentence names the key.
+        refuses.append("A feed that is neither " + " nor ".join(
+                           ["a " + p for p in acc]
+                           + ["wet down to `" + wet["key"] + "`"])
+                       + f" (default {wet['default']}: vapour only) -- "
+                       + _end(u["phases"].get("why", ""))
+                       + "  " + _end(wet["why"]))
+    elif acc != ["liquid", "vapour"]:
         refuses.append("A feed that is not "
                        + (" or ".join("a " + p for p in acc) if acc else
                           "of any phase")
@@ -305,8 +315,11 @@ def render_tex(units):
         L = lists_of(binary, u)
         names = []
         if u["phases"]["accepted"] != ["liquid", "vapour"]:
+            wet = u["phases"].get("wetDownTo")
             names.append("phase: " + " or ".join(u["phases"]["accepted"])
-                         + " only")
+                         + " only"
+                         + (", or wet down to `" + wet["key"] + "`"
+                            if wet else ""))
         for port in u.get("ports", []):
             if port["accepted"] != ["liquid", "vapour"]:
                 names.append("phase of the " + port["name"] + ": "

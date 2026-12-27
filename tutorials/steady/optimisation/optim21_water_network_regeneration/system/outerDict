@@ -1,0 +1,66 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  Minimise the water bill: every kmol of fresh water counts 1, every kmol
+  sent to regeneration counts 0.2 (what it costs to treat it, in units of
+  fresh water; a figure of this case, no plant's).
+
+  EACH LIMIT IS A BALANCE, NOT A QUOTIENT.  "At most 100 parts per million of
+  phenol in oA" is written
+
+      (phenol, kg/h)  -  100e-6 x 94.11124 kg/kmol x (flow, kmol/h)  <=  0
+
+  so that a stream of zero flow satisfies it: the optimiser may send nothing
+  through a branch, and a mole fraction does not exist there.  The weight is
+  the limit times the molar mass of phenol in data/standards/components.
+
+  Three splits, three unknowns: `complement` writes the other fraction.
+\*---------------------------------------------------------------------------*/
+
+type    optimization;
+method  sqp;
+
+variables
+(
+    { path streams.WA.F;  min 0 kmol/h; max 100 kmol/h; initial 25 kmol/h; }
+    { path streams.WB.F;  min 0 kmol/h; max 100 kmol/h; initial 20 kmol/h; }
+    { path streams.WC.F;  min 0 kmol/h; max 100 kmol/h; initial 5 kmol/h; }
+    { path variables.sAB; complement variables.sAX; min 0; max 1; initial 0.5; }
+    { path variables.sXC; complement variables.sXR; min 0; max 1; initial 0.5; }
+    { path variables.sBC; complement variables.sBD; min 0; max 1; initial 0.5; }
+);
+
+objective
+{
+    kind   weightedSum;
+    terms  ( { kpi WA.F; weight 1 h/kmol; }
+             { kpi WB.F; weight 1 h/kmol; }
+             { kpi WC.F; weight 1 h/kmol; }
+             { kpi aR.F; weight 0.2 h/kmol; } );
+    sense  minimise;
+}
+
+constraints
+(
+    { terms ( { kpi oA.m_phenol; weight 1 h/kg; } { kpi oA.F; weight -0.009411124 h/kmol; } ); atMost 0; }   // outlet of A, 100 ppm
+    { terms ( { kpi iB.m_phenol; weight 1 h/kg; } { kpi iB.F; weight -0.004705562 h/kmol; } ); atMost 0; }   // inlet of B, 50 ppm
+    { terms ( { kpi oB.m_phenol; weight 1 h/kg; } { kpi oB.F; weight -0.014116686 h/kmol; } ); atMost 0; }   // outlet of B, 150 ppm
+    { terms ( { kpi iC.m_phenol; weight 1 h/kg; } { kpi iC.F; weight -0.009411124 h/kmol; } ); atMost 0; }   // inlet of C, 100 ppm
+    { terms ( { kpi oC.m_phenol; weight 1 h/kg; } { kpi oC.F; weight -0.037644496 h/kmol; } ); atMost 0; }   // outlet of C, 400 ppm
+);
+
+options
+{
+    maxIter   120;
+}
+
+report
+{
+    file        optimization_history.csv;
+}

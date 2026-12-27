@@ -611,8 +611,8 @@ int DistillationColumn::solveForRecovery(const DictPtr& dict,
     //  solves run on a deepCopy) and a misspelt name is refused up front.
     for (const char* kw : {"lightKey", "heavyKey"})
         if (operDict->found(kw)) (void)thermo.indexOf(operDict->lookupWord(kw));
-    const int nSt = static_cast<int>(operDict->lookupScalar("nStages"));
-    const int nFd = static_cast<int>(operDict->lookupScalar("feedStage"));
+    const int nSt = operDict->lookupCount("nStages");
+    const int nFd = operDict->lookupCount("feedStage");
     const scalar RR =operDict->lookupScalar("refluxRatio");
     const scalar Pc = operDict->lookupScalarOrDefault("P", 0.0, Dims::pressure);
     //  The condenser type too: read (and refused, if misspelled) here on the
@@ -2254,6 +2254,31 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         auto nrm = [&](const sVector& u) { scalar a = 0.0; for (scalar v : residual(u)) a += v*v; return std::sqrt(a); };
         bool startFromSeed = false;
         try { startFromSeed = !(pr.residual <= nrm(uStart)); } catch (const std::exception&) {}
+        //  A MARCH THAT TOOK NO STEP LEAVES THE START (C1068).  A seed already under the hand-off
+        //  is handed over as it came, and this rung follows a Newton that failed from that same
+        //  seed: repeating it repeats its iterations and its failure, digit for digit.
+        if (!explicitAsk && pr.steps == 0)
+        {
+            scalar moved = startFromSeed ? 0.0 : std::numeric_limits<scalar>::infinity();
+            if (!startFromSeed && pr.x.size() == uStart.size())
+            {
+                moved = 0.0;
+                for (std::size_t i = 0; i < uStart.size(); ++i)
+                    moved = std::max(moved, std::fabs(pr.x[i] - uStart[i])/std::max(1.0, std::fabs(uStart[i])));
+            }
+            if (moved < 1.0e-9)
+            {
+                const std::string same = "column '" + dict->name() + "' (" + rung + "): the seed is already under"
+                    " the march's hand-off (|F| " + sciStr(pr.residual) + " <= " + sciStr(ptOpt.handOffTol)
+                    + "), so the march takes no step and the Newton that failed from this seed is NOT repeated";
+                AdvisoryLog::instance().add("solver", "info", "distillationColumn", same);
+                std::cerr << "  [solver] " << same << "\n";
+                solver::NDResult none;
+                none.x = uStart;  none.converged = false;  none.iterations = 0;
+                none.residual = pr.residual;  none.stopReason = "the march took no step";
+                return none;
+            }
+        }
         solver::NDResult polish = cmoPhases(startFromSeed ? uStart : pr.x);
         std::ostringstream m;
         m << std::scientific << std::setprecision(3);
@@ -4522,7 +4547,7 @@ UnitAcceptance DistillationColumn::acceptance() const
         "package's K-values under constant molar overflow (a nonvolatile, K "
         "= 0, goes to the bottoms); the stage energy balance is NOT solved "
         "by the CMO method (the full MESH route solves it), and a Murphree "
-        "efficiency only where declared (`model rateBased;`: a binary packed bed at total reflux, as non-equilibrium segments)";
+        "efficiency only where declared (`model rateBased;`: a binary packed bed, at total reflux or with one feed and two products, as non-equilibrium segments)";
     return a;
 }
 

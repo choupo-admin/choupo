@@ -170,11 +170,11 @@ describe("what the chapter declines to claim", () => {
     expect(limit("ideal-gas-kernel")).toContain("fugacityModel idealGas");
   });
 
-  it("names the one-condensable branch and the counted second branch", () => {
+  it("names the one-condensable branch and the liquid of several species", () => {
     const l = limit("gas-phase-metric");
     expect(l).toContain("one condensable species is supersaturated");
-    expect(l).toContain("n_supersaturated_not_condensed");
-    expect(l).toContain("which is not the equilibrium");
+    expect(l).toContain("n_mixed_liquid");
+    expect(l).toContain("gas-only solution is not the equilibrium");
   });
 
   it("says the sugar route is asked at the datum by the witness's choice, glucose carrying a Cp", () => {

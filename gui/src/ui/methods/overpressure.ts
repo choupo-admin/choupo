@@ -58,6 +58,7 @@
 import { caseComponentScalar } from "../../case/caseRecordRead.js";
 import type { RunResult } from "../../adapters/SolverAdapter.js";
 import type { DictOverride } from "../../case/methodRun.js";
+import reliefTable from "./overpressureReliefTable.json";
 
 // ---- The witnesses ----------------------------------------------------------
 
@@ -525,3 +526,16 @@ export function fireOverrides(P1_Pa: number, T_K: number): DictOverride[] {
     { file: PROPS, key: "T", value: T_K, unit: "K" },
   ];
 }
+
+// ---- Example 7: every cause of three items, recorded -------------------------
+//  Written by bin/curate/c645_relief_rows.py from the engine's own tables.
+
+export interface ReliefRow {
+  valve: string; cause: string; status: string; bound?: string; stream?: string; phase?: string;
+  set?: number; W?: number; P1?: number; T1?: number; A?: number;
+}
+export const RELIEF_ROWS = Object.values(reliefTable.items).flat() as ReliefRow[];
+export const RELIEF_SWEEP = reliefTable.sweep;
+/** The sized rows of one valve, the largest area first. */
+export const sizedRows = (valve: string): ReliefRow[] =>
+  RELIEF_ROWS.filter((r) => r.valve === valve && r.A !== undefined).sort((a, b) => b.A! - a.A!);

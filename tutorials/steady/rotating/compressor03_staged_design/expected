@@ -97,3 +97,10 @@ utility compressor1            power.electricity.duty_kW 1583.49323584    1e-4
 utility compressor1            power.electricity.T -1               1e-4
 utility compressor1            power.electricity.kg_s 0                1e-4
 utility compressor1            power.electricity.eur_h 158.476003043    1e-4
+kpi     compressor1            Q_in             3.13312624569    1e-4
+kpi     compressor1            Q_out            0.608429833718   1e-4
+kpi     compressor1            massFlow         3.64571805556    1e-4
+kpi     compressor1            rho_in           1.16360394369    1e-4
+kpi     compressor1            rho_out          5.99201066996    1e-4
+kpi     compressor1            volumeRatio      0.194192568702   1e-4
+kpi     compressor1            vf_out_isen      1                1e-4

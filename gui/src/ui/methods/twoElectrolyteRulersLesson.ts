@@ -138,7 +138,7 @@ export const TER_STEPS: readonly LessonStep[] = [
     body: "Two questions remain that no temperature or concentration covers.\n\nThe first is a second solvent.  Alcohol screens the charges less than water does, the ions pull each other harder, and salt comes out of solution.  Pitzer records and the three sets of extended UNIQUAC were fitted in water.  A set stops when a second solvent is declared.  Pitzer goes on and keeps the "
       + "solubility of pure water, and the run says that it did.  The model for this work is eNRTL.  Its long-range term reads the permittivity of the mixed solvent, and with a named set it also serves the amine solutions that absorb carbon dioxide.\n\n"
       + "The second is a salt that nobody measured.  No model invents it.  Extended UNIQUAC stops and lists its ions, and eNRTL stops and names the file it looked for.  Pitzer stops as well when the salt is alone.  In a water of many ions it does something more dangerous: the pair without a record counts as zero, and the run goes on in silence.  "
-      + "The remedy is the same everywhere: a measurement of the salt, by weighing or by cell, and a fit inside the case.\n\nThe map below puts the tasks of these sections beside the models.",
+      + "The remedy is the same everywhere: a measurement of the salt, by weighing or by cell, and a fit inside the case.  What such a fit is worth for a salt that was not in it, only a {@sealed-test|sealed test} can say.\n\nThe map below puts the tasks of these sections beside the models.",
     leadsTo: { tool: "isopiestic-method", toolLabel: "The isopiestic method", stepTitle: "From the tables to the parameters of a model",
       body: "How a salt is measured and how its parameters come out of the weighings." },
   },

@@ -36,7 +36,7 @@ describe("useful-model: the engine and the page agree", () => {
   it("the line at the shipped flow is the golden of pipe01", () => {
     const text = readFileSync(`../tutorials/${F.PIPE_CASE}/expected`, "utf8");
     for (const k of ["dP_elevation", "dP_friction", "dP_fittings", "deltaP", "velocity", "reynolds", "frictionFactor"] as const)
-      near(F.SHIPPED.pipe[k], Number(new RegExp(`^kpi\\s+P1\\s+${k}\\s+(\\S+)`, "m").exec(text)![1]));
+      near(F.SHIPPED.pipe[k], Number(new RegExp(`^kpi\\s+P1\\s+${k === "frictionFactor" ? "frictionFactorDarcy" : k}\\s+(\\S+)`, "m").exec(text)![1]));
   });
   it("the central power of the page is the shaft power of the engine, and the terms add up", () => {
     for (const p of F.POINTS) {

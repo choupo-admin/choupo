@@ -1,0 +1,30 @@
+# platform cpu=Intel(R) Xeon(R) Processor @ 2.10GHz; arch=x86_64; libc=glibc 2.39; cxx=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; simd=sse4_1,avx,avx2,fma,avx512f
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+diag    fit_gel_bracket        c_gelOverE_PEG20000 113.899153781      1e-4
+diag    fit_gel_bracket        c_gelOverE_ci95_PEG20000 5.5109570363       1e-4
+diag    fit_gel_bracket        chi2             0.0140903940365    1e-4
+diag    fit_gel_bracket        chi2_reduced     0.00108387646435   1e-4
+diag    fit_gel_bracket        cond_scaled      4.92816050727      1e-4
+diag    fit_gel_bracket        converged        1                  1e-4
+diag    fit_gel_bracket        dof              13                 1e-4
+diag    fit_gel_bracket        evidence_cMax_PEG20000 153.6436           1e-4
+diag    fit_gel_bracket        evidence_cMin_PEG20000 20.034             1e-4
+diag    fit_gel_bracket        feedC_mean_molm3 22.038122          1e-4
+diag    fit_gel_bracket        heldOut_AAD_pct  2.6379178222       1e-4
+diag    fit_gel_bracket        identifiable     1                  1e-4
+diag    fit_gel_bracket        inSample_AAD_pct 2.7222111663       1e-4
+diag    fit_gel_bracket        iter             6                  1e-4
+diag    fit_gel_bracket        maxAbsCorr       0.920848342942     1e-4
+diag    fit_gel_bracket        n_fit            15                 1e-4
+diag    fit_gel_bracket        n_heldOut        9                  1e-4
+diag    fit_gel_bracket        n_params         2                  1e-4
+diag    fit_gel_bracket        n_points         24                 1e-4
+diag    fit_gel_bracket        n_pressureControlled 0                  1e-4
+diag    fit_gel_bracket        rms              0.0306489739214    1e-4
+verdict fit_gel_bracket        verdict          validated          exact
+diag    fit_gel_bracket        fit.0.value      3.2639e-06       1e-5
+diag    fit_gel_bracket        fit.0.ci95       1.53758748238e-07 1e-3
+diag    fit_gel_bracket        fit.1.value      309.61           1e-5
+diag    fit_gel_bracket        fit.1.ci95       14.9803343692    1e-3

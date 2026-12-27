@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  stages04_steam_turbine_chain
+  ============================
+
+  One condensing steam turbine drawn as four stages: four `turbine` units in
+  series on 1 mol/s of water (IAPWS-IF97), 80 bar and 773.15 K in, 0.1 bar
+  out, an equal pressure ratio in every stage, isentropic efficiency 0.85 in
+  every stage.  Each stage is fixed by its outlet pressure P_out; its work and
+  its outlet state are RESULTS.
+
+  The steam crosses its saturation line inside the second stage, so stages 3
+  and 4 are fed with WET steam.  They declare how wet it may be with
+  `minInletQuality`; stages 1 and 2 are fed with a vapor and declare nothing.
+
+  `whole` is the REFERENCE machine: one turbine over the same overall pressure
+  ratio at eta 1, fed by `steamTwin` (the same state as `steam`).  Its
+  isentropic work is the denominator of the overall efficiency, so that
+  efficiency is a quotient of two rows of THIS run.
+
+  The expansion is an equilibrium one: no supersaturation and no moisture loss
+  are modeled.  The stage-by-stage numbers and the hand check are in the
+  README, marked to the golden rows.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    { name stage1; type turbine; in steam; outputs ( s1 ); operation { P_out 1504241.237 Pa; eta 0.85; } }
+    { name stage2; type turbine; in s1; outputs ( s2 ); operation { P_out 282842.7125 Pa; eta 0.85; } }
+    { name stage3; type turbine; in s2; outputs ( s3 ); operation { P_out 53182.95897 Pa; eta 0.85; minInletQuality 0.90; } }
+    { name stage4; type turbine; in s3; outputs ( exhaust ); operation { P_out 10000 Pa; eta 0.85; minInletQuality 0.90; } }
+    { name whole; type turbine; in steamTwin; outputs ( wholeOut ); operation { P_out 10000 Pa; eta 1.0; } }
+);

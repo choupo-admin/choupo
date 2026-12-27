@@ -1,0 +1,9 @@
+componentMolarFlows
+{
+    CH4    1.0 kmol/h;
+    O2     4.0 kmol/h;
+    N2     15.0476 kmol/h;
+}
+
+T               298.15 K;
+P               101325 Pa;

@@ -3,7 +3,8 @@
  "cases": {
   "compressor": "stages01_air_compressor_chain",
   "compressorIntercooled": "stages02_air_compressor_intercooled",
-  "turbine": "stages03_air_turbine_chain"
+  "turbine": "stages03_air_turbine_chain",
+  "steamTurbine": "stages04_steam_turbine_chain"
  },
  "constants": {
   "overall_ratio": 16.0,
@@ -36,7 +37,20 @@
    5,
    6,
    8
-  ]
+  ],
+  "steam": {
+   "P_in_Pa": 8000000.0,
+   "P_out_Pa": 10000.0,
+   "T_in_K": 773.15,
+   "overall_ratio": 800.0,
+   "T_in_sweep_K": [
+    673.15,
+    773.15,
+    873.15,
+    973.15
+   ],
+   "min_inlet_quality": 0.85
+  }
  },
  "derivation": {
   "engine rows": "P_in, P_out, ratio, T_in, T_out, T_out_isen, W_shaft_kW (unit KPIs, signed: negative for a turbine); T, P, vf, H_kW, F_mass (stream rows); S_in/S_out/S_gen_W_per_K (the second-law ledger, one home of entropy made); residual, residual_pct (globalEnergyBoundary: this boundary counts `whole` too, so it is the engine's own row beside the chain total, never a second value of it)",
@@ -45,7 +59,10 @@
   "overall": "null on an intercooled chain (it rejects heat the adiabatic `whole` does not)",
   "overall.eta": "compressor: whole.W_shaft_kW / chain.W_shaft_kW; turbine: chain.W_shaft_kW / whole.W_shaft_kW (a quotient of two rows of the SAME run)",
   "overall.factor": "chain.sum_stage_isentropic_kW / whole.W_isen_kW (the sum of the stage isentropic works over the machine's own)",
-  "stations": "h = H_kW / F_mass and s = S_W_per_K / F_mass / 1000, kJ/kg and kJ/(kg K); enthalpy datum: the elements (the engine's H)",
+  "stations": "h = H_kW / F_mass and s = S_W_per_K / F_mass / 1000, kJ/kg and kJ/(kg K); enthalpy datum: the elements (the engine's H); water on IF97 is measured from the saturated liquid at the triple point",
+  "vf_out_isen": "vapor fraction of the outlet of the chain cut after stage k with eta 1 in stage k alone (an engine run)",
+  "moisture_advised": "the engine printed its exhaust-moisture line for the stage (its default limit)",
+  "saturatedVapor": "h_g, s_g, T, psat of the operation `dome` of props/steam/steam04_rankine_dome",
   "molar_mass_kg_per_mol": "F_mass / (1000 F) of the feed stream: the engine's own rows",
   "P_out_spec_Pa": "equal_ratio_pressures: P_k = P_in (P_out/P_in)^(k/N), the last exactly P_out"
  },
@@ -58,6 +75,8 @@
     "P_out_spec_Pa": [
      1600000.0
     ],
+    "fluid": "air",
+    "flow_kg_per_s": 100,
     "molar_mass_kg_per_mol": 0.028850059747361132,
     "stages": [
      {
@@ -130,6 +149,8 @@
      400000.0,
      1600000.0
     ],
+    "fluid": "air",
+    "flow_kg_per_s": 100,
     "molar_mass_kg_per_mol": 0.028850059747361132,
     "stages": [
      {
@@ -226,6 +247,8 @@
      634960.420787,
      1600000.0
     ],
+    "fluid": "air",
+    "flow_kg_per_s": 100,
     "molar_mass_kg_per_mol": 0.028850059747361132,
     "stages": [
      {
@@ -346,6 +369,8 @@
      800000.0,
      1600000.0
     ],
+    "fluid": "air",
+    "flow_kg_per_s": 100,
     "molar_mass_kg_per_mol": 0.028850059747361132,
     "stages": [
      {
@@ -491,6 +516,8 @@
      1007936.839916,
      1600000.0
     ],
+    "fluid": "air",
+    "flow_kg_per_s": 100,
     "molar_mass_kg_per_mol": 0.028850059747361132,
     "stages": [
      {
@@ -684,6 +711,8 @@
      1131370.849898,
      1600000.0
     ],
+    "fluid": "air",
+    "flow_kg_per_s": 100,
     "molar_mass_kg_per_mol": 0.028850059747361132,
     "stages": [
      {
@@ -927,6 +956,8 @@
      1269920.841575,
      1600000.0
     ],
+    "fluid": "air",
+    "flow_kg_per_s": 100,
     "molar_mass_kg_per_mol": 0.028850059747361132,
     "stages": [
      {
@@ -1253,6 +1284,8 @@
     "P_out_spec_Pa": [
      1600000.0
     ],
+    "fluid": "air",
+    "flow_kg_per_s": 100,
     "molar_mass_kg_per_mol": 0.028850059747361132,
     "stages": [
      {
@@ -1322,6 +1355,8 @@
      400000.0,
      1600000.0
     ],
+    "fluid": "air",
+    "flow_kg_per_s": 100,
     "molar_mass_kg_per_mol": 0.028850059747361132,
     "stages": [
      {
@@ -1429,6 +1464,8 @@
      634960.420787,
      1600000.0
     ],
+    "fluid": "air",
+    "flow_kg_per_s": 100,
     "molar_mass_kg_per_mol": 0.028850059747361132,
     "stages": [
      {
@@ -1573,6 +1610,8 @@
      800000.0,
      1600000.0
     ],
+    "fluid": "air",
+    "flow_kg_per_s": 100,
     "molar_mass_kg_per_mol": 0.028850059747361132,
     "stages": [
      {
@@ -1755,6 +1794,8 @@
      1007936.839916,
      1600000.0
     ],
+    "fluid": "air",
+    "flow_kg_per_s": 100,
     "molar_mass_kg_per_mol": 0.028850059747361132,
     "stages": [
      {
@@ -2011,6 +2052,8 @@
      1131370.849898,
      1600000.0
     ],
+    "fluid": "air",
+    "flow_kg_per_s": 100,
     "molar_mass_kg_per_mol": 0.028850059747361132,
     "stages": [
      {
@@ -2343,6 +2386,8 @@
      1269920.841575,
      1600000.0
     ],
+    "fluid": "air",
+    "flow_kg_per_s": 100,
     "molar_mass_kg_per_mol": 0.028850059747361132,
     "stages": [
      {
@@ -2810,6 +2855,8 @@
     "P_out_spec_Pa": [
      100000.0
     ],
+    "fluid": "air",
+    "flow_kg_per_s": 100,
     "molar_mass_kg_per_mol": 0.028850059747361132,
     "stages": [
      {
@@ -2882,6 +2929,8 @@
      400000.0,
      100000.0
     ],
+    "fluid": "air",
+    "flow_kg_per_s": 100,
     "molar_mass_kg_per_mol": 0.028850059747361132,
     "stages": [
      {
@@ -2978,6 +3027,8 @@
      251984.209979,
      100000.0
     ],
+    "fluid": "air",
+    "flow_kg_per_s": 100,
     "molar_mass_kg_per_mol": 0.028850059747361132,
     "stages": [
      {
@@ -3098,6 +3149,8 @@
      200000.0,
      100000.0
     ],
+    "fluid": "air",
+    "flow_kg_per_s": 100,
     "molar_mass_kg_per_mol": 0.028850059747361132,
     "stages": [
      {
@@ -3243,6 +3296,8 @@
      158740.105197,
      100000.0
     ],
+    "fluid": "air",
+    "flow_kg_per_s": 100,
     "molar_mass_kg_per_mol": 0.028850059747361132,
     "stages": [
      {
@@ -3436,6 +3491,8 @@
      141421.356237,
      100000.0
     ],
+    "fluid": "air",
+    "flow_kg_per_s": 100,
     "molar_mass_kg_per_mol": 0.028850059747361132,
     "stages": [
      {
@@ -3679,6 +3736,8 @@
      125992.104989,
      100000.0
     ],
+    "fluid": "air",
+    "flow_kg_per_s": 100,
     "molar_mass_kg_per_mol": 0.028850059747361132,
     "stages": [
      {
@@ -3996,6 +4055,1343 @@
      "exergy": "HOLDS"
     }
    }
+  },
+  "steamTurbine": {
+   "1": {
+    "n": 1,
+    "eta_stage": 0.85,
+    "intercooled": false,
+    "P_out_spec_Pa": [
+     10000.0
+    ],
+    "fluid": "water",
+    "flow_kg_per_s": 0.018015,
+    "molar_mass_kg_per_mol": 0.018015,
+    "stages": [
+     {
+      "stage": 1,
+      "P_in": 8000000,
+      "P_out": 10000,
+      "ratio": 800,
+      "T_in": 773.15,
+      "T_out": 318.957548207,
+      "T_out_isen": 318.957548207,
+      "W_shaft_kW": -19.4350442968,
+      "W_isen_kW": 22.864757996235294,
+      "S_in_W_per_K": 121.1757,
+      "S_out_W_per_K": 131.9286,
+      "S_gen_W_per_K": 10.7529,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.810323225193,
+      "moisture_advised": false
+     }
+    ],
+    "coolers": [],
+    "whole": {
+     "P_out": 10000,
+     "T_out": 318.957548207,
+     "W_shaft_kW": -22.8647579963,
+     "W_isen_kW": 22.8647579963,
+     "S_gen_W_per_K": -2.775558e-14,
+     "station": {
+      "stream": "wholeOut",
+      "T": 318.957548207,
+      "P": 10000,
+      "vf": 0.810323225193,
+      "h_kJ_per_kg": 2130.165933988343,
+      "s_kJ_per_kgK": 6.726378018318069
+     }
+    },
+    "stations": [
+     {
+      "stream": "feed",
+      "T": 773.15,
+      "P": 8000000,
+      "vf": 1,
+      "h_kJ_per_kg": 3399.3725948986958,
+      "s_kJ_per_kgK": 6.726378018318069
+     },
+     {
+      "stream": "s1",
+      "T": 318.957548207,
+      "P": 10000,
+      "vf": 0.889911460358,
+      "h_kJ_per_kg": 2320.546933122398,
+      "s_kJ_per_kgK": 7.323263946711074
+     }
+    ],
+    "chain": {
+     "W_shaft_kW": -19.4350442968,
+     "cooler_Q_kW": 0,
+     "sum_stage_isentropic_kW": 22.864757996235294,
+     "engine_energy_residual_kW": 0.0,
+     "engine_energy_residual_pct": 0.0,
+     "engine_energy_residual_basis_kW": 42.2998
+    },
+    "overall": {
+     "eta": 0.8499999999975946,
+     "factor": 0.99999999999717
+    },
+    "laws": {
+     "mass": "HOLDS",
+     "elements": "HOLDS",
+     "energy": "HOLDS",
+     "secondLaw": "HOLDS",
+     "exergy": "HOLDS"
+    }
+   },
+   "2": {
+    "n": 2,
+    "eta_stage": 0.85,
+    "intercooled": false,
+    "P_out_spec_Pa": [
+     282842.712475,
+     10000.0
+    ],
+    "fluid": "water",
+    "flow_kg_per_s": 0.018015,
+    "molar_mass_kg_per_mol": 0.018015,
+    "stages": [
+     {
+      "stage": 1,
+      "P_in": 8000000,
+      "P_out": 282842.712475,
+      "ratio": 28.2842712474,
+      "T_in": 773.15,
+      "T_out": 406.284671537,
+      "T_out_isen": 404.678142597,
+      "W_shaft_kW": -12.134742297,
+      "W_isen_kW": 14.276167408235295,
+      "S_in_W_per_K": 121.1757,
+      "S_out_W_per_K": 126.4671,
+      "S_gen_W_per_K": 5.291347,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.946862237033,
+      "moisture_advised": false
+     },
+     {
+      "stage": 2,
+      "P_in": 282842.712475,
+      "P_out": 10000,
+      "ratio": 28.2842712475,
+      "T_in": 406.284671537,
+      "T_out": 318.957548207,
+      "T_out_isen": 318.957548207,
+      "W_shaft_kW": -7.68595768274,
+      "W_isen_kW": 9.042303156164706,
+      "S_in_W_per_K": 126.4671,
+      "S_out_W_per_K": 130.7195,
+      "S_gen_W_per_K": 4.252439,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.849487445457,
+      "moisture_advised": false
+     }
+    ],
+    "coolers": [],
+    "whole": {
+     "P_out": 10000,
+     "T_out": 318.957548207,
+     "W_shaft_kW": -22.8647579963,
+     "W_isen_kW": 22.8647579963,
+     "S_gen_W_per_K": -2.775558e-14,
+     "station": {
+      "stream": "wholeOut",
+      "T": 318.957548207,
+      "P": 10000,
+      "vf": 0.810323225193,
+      "h_kJ_per_kg": 2130.165933988343,
+      "s_kJ_per_kgK": 6.726378018318069
+     }
+    },
+    "stations": [
+     {
+      "stream": "feed",
+      "T": 773.15,
+      "P": 8000000,
+      "vf": 1,
+      "h_kJ_per_kg": 3399.3725948986958,
+      "s_kJ_per_kgK": 6.726378018318069
+     },
+     {
+      "stream": "s1",
+      "T": 406.284671537,
+      "P": 282842.712475,
+      "vf": 1,
+      "h_kJ_per_kg": 2725.781570913128,
+      "s_kJ_per_kgK": 7.020099916736053
+     },
+     {
+      "stream": "s2",
+      "T": 318.957548207,
+      "P": 10000,
+      "vf": 0.880962125843,
+      "h_kJ_per_kg": 2299.139456969192,
+      "s_kJ_per_kgK": 7.256147654732168
+     }
+    ],
+    "chain": {
+     "W_shaft_kW": -19.82069997974,
+     "cooler_Q_kW": 0,
+     "sum_stage_isentropic_kW": 23.318470564400002,
+     "engine_energy_residual_kW": 0.0,
+     "engine_energy_residual_pct": 0.0,
+     "engine_energy_residual_basis_kW": 42.6855
+    },
+    "overall": {
+     "eta": 0.8668668167381175,
+     "factor": 1.0198433138095502
+    },
+    "laws": {
+     "mass": "HOLDS",
+     "elements": "HOLDS",
+     "energy": "HOLDS",
+     "secondLaw": "HOLDS",
+     "exergy": "HOLDS"
+    }
+   },
+   "3": {
+    "n": 3,
+    "eta_stage": 0.85,
+    "intercooled": false,
+    "P_out_spec_Pa": [
+     861773.876013,
+     92831.776672,
+     10000.0
+    ],
+    "fluid": "water",
+    "flow_kg_per_s": 0.018015,
+    "molar_mass_kg_per_mol": 0.018015,
+    "stages": [
+     {
+      "stage": 1,
+      "P_in": 8000000,
+      "P_out": 861773.876013,
+      "ratio": 9.28317766722,
+      "T_in": 773.15,
+      "T_out": 501.335933348,
+      "T_out_isen": 463.063257548,
+      "W_shaft_kW": -8.98886036781,
+      "W_isen_kW": 10.575129844482353,
+      "S_in_W_per_K": 121.1757,
+      "S_out_W_per_K": 124.4688,
+      "S_gen_W_per_K": 3.2931,
+      "second_law": "HOLDS",
+      "vf_out_isen": 1,
+      "moisture_advised": false
+     },
+     {
+      "stage": 2,
+      "P_in": 861773.876013,
+      "P_out": 92831.776672,
+      "ratio": 9.28317766725,
+      "T_in": 501.335933348,
+      "T_out": 370.689833758,
+      "T_out_isen": 370.689833758,
+      "W_shaft_kW": -6.19670315073,
+      "W_isen_kW": 7.290239000858824,
+      "S_in_W_per_K": 124.4688,
+      "S_out_W_per_K": 127.4188,
+      "S_gen_W_per_K": 2.949987,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.922251199081,
+      "moisture_advised": false
+     },
+     {
+      "stage": 3,
+      "P_in": 92831.776672,
+      "P_out": 10000,
+      "ratio": 9.2831776672,
+      "T_in": 370.689833758,
+      "T_out": 318.957548207,
+      "T_out_isen": 318.957548207,
+      "W_shaft_kW": -4.83472989799,
+      "W_isen_kW": 5.687917527047059,
+      "S_in_W_per_K": 127.4188,
+      "S_out_W_per_K": 130.0937,
+      "S_gen_W_per_K": 2.674929,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.85653181055,
+      "moisture_advised": true
+     }
+    ],
+    "coolers": [],
+    "whole": {
+     "P_out": 10000,
+     "T_out": 318.957548207,
+     "W_shaft_kW": -22.8647579963,
+     "W_isen_kW": 22.8647579963,
+     "S_gen_W_per_K": -2.775558e-14,
+     "station": {
+      "stream": "wholeOut",
+      "T": 318.957548207,
+      "P": 10000,
+      "vf": 0.810323225193,
+      "h_kJ_per_kg": 2130.165933988343,
+      "s_kJ_per_kgK": 6.726378018318069
+     }
+    },
+    "stations": [
+     {
+      "stream": "feed",
+      "T": 773.15,
+      "P": 8000000,
+      "vf": 1,
+      "h_kJ_per_kg": 3399.3725948986958,
+      "s_kJ_per_kgK": 6.726378018318069
+     },
+     {
+      "stream": "s1",
+      "T": 501.335933348,
+      "P": 861773.876013,
+      "vf": 1,
+      "h_kJ_per_kg": 2900.4072677935055,
+      "s_kJ_per_kgK": 6.9091756869275605
+     },
+     {
+      "stream": "s2",
+      "T": 370.689833758,
+      "P": 92831.776672,
+      "vf": 0.949075214268,
+      "h_kJ_per_kg": 2556.4326271718014,
+      "s_kJ_per_kgK": 7.07292811545934
+     },
+     {
+      "stream": "s3",
+      "T": 318.957548207,
+      "P": 10000,
+      "vf": 0.876330459536,
+      "h_kJ_per_kg": 2288.060165445462,
+      "s_kJ_per_kgK": 7.221409936164308
+     }
+    ],
+    "chain": {
+     "W_shaft_kW": -20.020293416530002,
+     "cooler_Q_kW": 0,
+     "sum_stage_isentropic_kW": 23.553286372388236,
+     "engine_energy_residual_kW": 0.0,
+     "engine_energy_residual_pct": 0.0,
+     "engine_energy_residual_basis_kW": 42.8851
+    },
+    "overall": {
+     "eta": 0.8755961213221547,
+     "factor": 1.0301130839084172
+    },
+    "laws": {
+     "mass": "HOLDS",
+     "elements": "HOLDS",
+     "energy": "HOLDS",
+     "secondLaw": "HOLDS",
+     "exergy": "HOLDS"
+    }
+   },
+   "4": {
+    "n": 4,
+    "eta_stage": 0.85,
+    "intercooled": false,
+    "P_out_spec_Pa": [
+     1504241.237235,
+     282842.712475,
+     53182.958969,
+     10000.0
+    ],
+    "fluid": "water",
+    "flow_kg_per_s": 0.018015,
+    "molar_mass_kg_per_mol": 0.018015,
+    "stages": [
+     {
+      "stage": 1,
+      "P_in": 8000000,
+      "P_out": 1504241.23723,
+      "ratio": 5.31829589694,
+      "T_in": 773.15,
+      "T_out": 557.302446364,
+      "T_out_isen": 526.885514356,
+      "W_shaft_kW": -7.14726074164,
+      "W_isen_kW": 8.408542048988236,
+      "S_in_W_per_K": 121.1757,
+      "S_out_W_per_K": 123.5035,
+      "S_gen_W_per_K": 2.327755,
+      "second_law": "HOLDS",
+      "vf_out_isen": 1,
+      "moisture_advised": false
+     },
+     {
+      "stage": 2,
+      "P_in": 1504241.23723,
+      "P_out": 282842.712475,
+      "ratio": 5.31829589694,
+      "T_in": 557.302446364,
+      "T_out": 404.678142597,
+      "T_out_isen": 404.678142597,
+      "W_shaft_kW": -5.25887601096,
+      "W_isen_kW": 6.186912954070588,
+      "S_in_W_per_K": 123.5035,
+      "S_out_W_per_K": 125.7967,
+      "S_gen_W_per_K": 2.293267,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.970966885791,
+      "moisture_advised": false
+     },
+     {
+      "stage": 3,
+      "P_in": 282842.712475,
+      "P_out": 53182.958969,
+      "ratio": 5.318295897,
+      "T_in": 404.678142597,
+      "T_out": 356.011618396,
+      "T_out_isen": 356.011618396,
+      "W_shaft_kW": -4.17522855441,
+      "W_isen_kW": 4.91203359342353,
+      "S_in_W_per_K": 125.7967,
+      "S_out_W_per_K": 127.8663,
+      "S_gen_W_per_K": 2.0696,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.908845171105,
+      "moisture_advised": false
+     },
+     {
+      "stage": 4,
+      "P_in": 53182.958969,
+      "P_out": 10000,
+      "ratio": 5.3182958969,
+      "T_in": 356.011618396,
+      "T_out": 318.957548207,
+      "T_out_isen": 318.957548207,
+      "W_shaft_kW": -3.5269655806,
+      "W_isen_kW": 4.149371271294118,
+      "S_in_W_per_K": 127.8663,
+      "S_out_W_per_K": 129.8177,
+      "S_gen_W_per_K": 1.951377,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.859844267842,
+      "moisture_advised": true
+     }
+    ],
+    "coolers": [],
+    "whole": {
+     "P_out": 10000,
+     "T_out": 318.957548207,
+     "W_shaft_kW": -22.8647579963,
+     "W_isen_kW": 22.8647579963,
+     "S_gen_W_per_K": -2.775558e-14,
+     "station": {
+      "stream": "wholeOut",
+      "T": 318.957548207,
+      "P": 10000,
+      "vf": 0.810323225193,
+      "h_kJ_per_kg": 2130.165933988343,
+      "s_kJ_per_kgK": 6.726378018318069
+     }
+    },
+    "stations": [
+     {
+      "stream": "feed",
+      "T": 773.15,
+      "P": 8000000,
+      "vf": 1,
+      "h_kJ_per_kg": 3399.3725948986958,
+      "s_kJ_per_kgK": 6.726378018318069
+     },
+     {
+      "stream": "s1",
+      "T": 557.302446364,
+      "P": 1504241.23723,
+      "vf": 1,
+      "h_kJ_per_kg": 3002.6331698306967,
+      "s_kJ_per_kgK": 6.8555925617540945
+     },
+     {
+      "stream": "s2",
+      "T": 404.678142597,
+      "P": 282842.712475,
+      "vf": 0.994714395219,
+      "h_kJ_per_kg": 2710.7166552039967,
+      "s_kJ_per_kgK": 6.982886483485984
+     },
+     {
+      "stream": "s3",
+      "T": 356.011618396,
+      "P": 53182.958969,
+      "vf": 0.926621230614,
+      "h_kJ_per_kg": 2478.9526499639187,
+      "s_kJ_per_kgK": 7.097768526228143
+     },
+     {
+      "stream": "s4",
+      "T": 318.957548207,
+      "P": 10000,
+      "vf": 0.874287505622,
+      "h_kJ_per_kg": 2283.173267194005,
+      "s_kJ_per_kgK": 7.20608936996947
+     }
+    ],
+    "chain": {
+     "W_shaft_kW": -20.108330887610002,
+     "cooler_Q_kW": 0,
+     "sum_stage_isentropic_kW": 23.656859867776472,
+     "engine_energy_residual_kW": 0.0,
+     "engine_energy_residual_pct": 0.0,
+     "engine_energy_residual_basis_kW": 42.9731
+    },
+    "overall": {
+     "eta": 0.8794464778881086,
+     "factor": 1.0346429151624807
+    },
+    "laws": {
+     "mass": "HOLDS",
+     "elements": "HOLDS",
+     "energy": "HOLDS",
+     "secondLaw": "HOLDS",
+     "exergy": "HOLDS"
+    }
+   },
+   "6": {
+    "n": 6,
+    "eta_stage": 0.85,
+    "intercooled": false,
+    "P_out_spec_Pa": [
+     2625679.151782,
+     861773.876013,
+     282842.712475,
+     92831.776672,
+     30468.307579,
+     10000.0
+    ],
+    "fluid": "water",
+    "flow_kg_per_s": 0.018015,
+    "molar_mass_kg_per_mol": 0.018015,
+    "stages": [
+     {
+      "stage": 1,
+      "P_in": 8000000,
+      "P_out": 2625679.15178,
+      "ratio": 3.04683075789,
+      "T_in": 773.15,
+      "T_out": 620.759878123,
+      "T_out_isen": 599.531869848,
+      "W_shaft_kW": -5.05533297449,
+      "W_isen_kW": 5.9474505582235295,
+      "S_in_W_per_K": 121.1757,
+      "S_out_W_per_K": 122.6381,
+      "S_gen_W_per_K": 1.462375,
+      "second_law": "HOLDS",
+      "vf_out_isen": 1,
+      "moisture_advised": false
+     },
+     {
+      "stage": 2,
+      "P_in": 2625679.15178,
+      "P_out": 861773.876013,
+      "ratio": 3.04683075789,
+      "T_in": 620.759878123,
+      "T_out": 497.035586108,
+      "T_out_isen": 479.310048697,
+      "W_shaft_kW": -4.1062643423,
+      "W_isen_kW": 4.830899226235294,
+      "S_in_W_per_K": 122.6381,
+      "S_out_W_per_K": 124.1228,
+      "S_gen_W_per_K": 1.484684,
+      "second_law": "HOLDS",
+      "vf_out_isen": 1,
+      "moisture_advised": false
+     },
+     {
+      "stage": 3,
+      "P_in": 861773.876013,
+      "P_out": 282842.712475,
+      "ratio": 3.04683075789,
+      "T_in": 497.035586108,
+      "T_out": 404.678142597,
+      "T_out_isen": 404.678142597,
+      "W_shaft_kW": -3.33366358778,
+      "W_isen_kW": 3.9219571620941176,
+      "S_in_W_per_K": 124.1228,
+      "S_out_W_per_K": 125.5765,
+      "S_gen_W_per_K": 1.453729,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.977379973418,
+      "moisture_advised": false
+     },
+     {
+      "stage": 4,
+      "P_in": 282842.712475,
+      "P_out": 92831.776672,
+      "ratio": 3.0468307579,
+      "T_in": 404.678142597,
+      "T_out": 370.689833758,
+      "T_out_isen": 370.689833758,
+      "W_shaft_kW": -2.86724361048,
+      "W_isen_kW": 3.3732277770352943,
+      "S_in_W_per_K": 125.5765,
+      "S_out_W_per_K": 126.9415,
+      "S_gen_W_per_K": 1.364973,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.932323321824,
+      "moisture_advised": false
+     },
+     {
+      "stage": 5,
+      "P_in": 92831.776672,
+      "P_out": 30468.307579,
+      "ratio": 3.04683075787,
+      "T_in": 370.689833758,
+      "T_out": 342.601839059,
+      "T_out_isen": 342.601839059,
+      "W_shaft_kW": -2.5518896181,
+      "W_isen_kW": 3.0022230801176475,
+      "S_in_W_per_K": 126.9415,
+      "S_out_W_per_K": 128.2559,
+      "S_gen_W_per_K": 1.314448,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.894963314897,
+      "moisture_advised": false
+     },
+     {
+      "stage": 6,
+      "P_in": 30468.307579,
+      "P_out": 10000,
+      "ratio": 3.0468307579,
+      "T_in": 342.601839059,
+      "T_out": 318.957548207,
+      "T_out_isen": 318.957548207,
+      "W_shaft_kW": -2.28826896361,
+      "W_isen_kW": 2.692081133658824,
+      "S_in_W_per_K": 128.2559,
+      "S_out_W_per_K": 129.522,
+      "S_gen_W_per_K": 1.266039,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.862727814232,
+      "moisture_advised": true
+     }
+    ],
+    "coolers": [],
+    "whole": {
+     "P_out": 10000,
+     "T_out": 318.957548207,
+     "W_shaft_kW": -22.8647579963,
+     "W_isen_kW": 22.8647579963,
+     "S_gen_W_per_K": -2.775558e-14,
+     "station": {
+      "stream": "wholeOut",
+      "T": 318.957548207,
+      "P": 10000,
+      "vf": 0.810323225193,
+      "h_kJ_per_kg": 2130.165933988343,
+      "s_kJ_per_kgK": 6.726378018318069
+     }
+    },
+    "stations": [
+     {
+      "stream": "feed",
+      "T": 773.15,
+      "P": 8000000,
+      "vf": 1,
+      "h_kJ_per_kg": 3399.3725948986958,
+      "s_kJ_per_kgK": 6.726378018318069
+     },
+     {
+      "stream": "s1",
+      "T": 620.759878123,
+      "P": 2625679.15178,
+      "vf": 1,
+      "h_kJ_per_kg": 3118.754611301693,
+      "s_kJ_per_kgK": 6.807554815431585
+     },
+     {
+      "stream": "s2",
+      "T": 497.035586108,
+      "P": 861773.876013,
+      "vf": 1,
+      "h_kJ_per_kg": 2890.818761049126,
+      "s_kJ_per_kgK": 6.889969469886206
+     },
+     {
+      "stream": "s3",
+      "T": 404.678142597,
+      "P": 282842.712475,
+      "vf": 0.992433799999,
+      "h_kJ_per_kg": 2705.7694361643075,
+      "s_kJ_per_kgK": 6.970663336108798
+     },
+     {
+      "stream": "s4",
+      "T": 370.689833758,
+      "P": 92831.776672,
+      "vf": 0.944734919456,
+      "h_kJ_per_kg": 2546.610756702748,
+      "s_kJ_per_kgK": 7.046433527615877
+     },
+     {
+      "stream": "s5",
+      "T": 342.601839059,
+      "P": 30468.307579,
+      "vf": 0.905671535202,
+      "h_kJ_per_kg": 2404.9571559200667,
+      "s_kJ_per_kgK": 7.119394948653899
+     },
+     {
+      "stream": "s6",
+      "T": 318.957548207,
+      "P": 10000,
+      "vf": 0.872098479182,
+      "h_kJ_per_kg": 2277.9369525562033,
+      "s_kJ_per_kgK": 7.189675270607827
+     }
+    ],
+    "chain": {
+     "W_shaft_kW": -20.20266309676,
+     "cooler_Q_kW": 0,
+     "sum_stage_isentropic_kW": 23.767838937364708,
+     "engine_energy_residual_kW": 0.0,
+     "engine_energy_residual_pct": 0.0,
+     "engine_energy_residual_basis_kW": 43.0674
+    },
+    "overall": {
+     "eta": 0.8835721375240103,
+     "factor": 1.0394966323811887
+    },
+    "laws": {
+     "mass": "HOLDS",
+     "elements": "HOLDS",
+     "energy": "HOLDS",
+     "secondLaw": "HOLDS",
+     "exergy": "HOLDS"
+    }
+   },
+   "8": {
+    "n": 8,
+    "eta_stage": 0.85,
+    "intercooled": false,
+    "P_out_spec_Pa": [
+     3468995.517131,
+     1504241.237235,
+     652275.763581,
+     282842.712475,
+     122647.512703,
+     53182.958969,
+     23061.430782,
+     10000.0
+    ],
+    "fluid": "water",
+    "flow_kg_per_s": 0.018015,
+    "molar_mass_kg_per_mol": 0.018015,
+    "stages": [
+     {
+      "stage": 1,
+      "P_in": 8000000,
+      "P_out": 3468995.51713,
+      "ratio": 2.30614307816,
+      "T_in": 773.15,
+      "T_out": 655.534750516,
+      "T_out_isen": 639.312102389,
+      "W_shaft_kW": -3.90629657414,
+      "W_isen_kW": 4.5956430284000005,
+      "S_in_W_per_K": 121.1757,
+      "S_out_W_per_K": 122.2406,
+      "S_gen_W_per_K": 1.06484,
+      "second_law": "HOLDS",
+      "vf_out_isen": 1,
+      "moisture_advised": false
+     },
+     {
+      "stage": 2,
+      "P_in": 3468995.51713,
+      "P_out": 1504241.23723,
+      "ratio": 2.30614307816,
+      "T_in": 655.534750516,
+      "T_out": 554.774147859,
+      "T_out_isen": 540.427913234,
+      "W_shaft_kW": -3.34393688148,
+      "W_isen_kW": 3.9340433899764706,
+      "S_in_W_per_K": 122.2406,
+      "S_out_W_per_K": 123.3183,
+      "S_gen_W_per_K": 1.077725,
+      "second_law": "HOLDS",
+      "vf_out_isen": 1,
+      "moisture_advised": false
+     },
+     {
+      "stage": 3,
+      "P_in": 1504241.23723,
+      "P_out": 652275.763581,
+      "ratio": 2.30614307816,
+      "T_in": 554.774147859,
+      "T_out": 469.017451863,
+      "T_out_isen": 456.682709419,
+      "W_shaft_kW": -2.85099155962,
+      "W_isen_kW": 3.3541077172000002,
+      "S_in_W_per_K": 123.3183,
+      "S_out_W_per_K": 124.4054,
+      "S_gen_W_per_K": 1.087122,
+      "second_law": "HOLDS",
+      "vf_out_isen": 1,
+      "moisture_advised": false
+     },
+     {
+      "stage": 4,
+      "P_in": 652275.763581,
+      "P_out": 282842.712475,
+      "ratio": 2.30614307816,
+      "T_in": 469.017451863,
+      "T_out": 404.678142597,
+      "T_out_isen": 404.678142597,
+      "W_shaft_kW": -2.43776248649,
+      "W_isen_kW": 2.8679558664588236,
+      "S_in_W_per_K": 124.4054,
+      "S_out_W_per_K": 125.4685,
+      "S_gen_W_per_K": 1.063048,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.980306675957,
+      "moisture_advised": false
+     },
+     {
+      "stage": 5,
+      "P_in": 282842.712475,
+      "P_out": 122647.512703,
+      "ratio": 2.30614307817,
+      "T_in": 404.678142597,
+      "T_out": 378.564618419,
+      "T_out_isen": 378.564618419,
+      "W_shaft_kW": -2.18342587121,
+      "W_isen_kW": 2.568736319070588,
+      "S_in_W_per_K": 125.4685,
+      "S_out_W_per_K": 126.4863,
+      "S_gen_W_per_K": 1.017815,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.945014230077,
+      "moisture_advised": false
+     },
+     {
+      "stage": 6,
+      "P_in": 122647.512703,
+      "P_out": 53182.958969,
+      "ratio": 2.30614307817,
+      "T_in": 378.564618419,
+      "T_out": 356.011618396,
+      "T_out_isen": 356.011618396,
+      "W_shaft_kW": -1.99773457013,
+      "W_isen_kW": 2.3502759648588234,
+      "S_in_W_per_K": 126.4863,
+      "S_out_W_per_K": 127.4765,
+      "S_gen_W_per_K": 0.9902481,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.914767612995,
+      "moisture_advised": false
+     },
+     {
+      "stage": 7,
+      "P_in": 53182.958969,
+      "P_out": 23061.430782,
+      "ratio": 2.3061430781,
+      "T_in": 356.011618396,
+      "T_out": 336.320206312,
+      "T_out_isen": 336.320206312,
+      "W_shaft_kW": -1.83537978084,
+      "W_isen_kW": 2.1592703304,
+      "S_in_W_per_K": 127.4765,
+      "S_out_W_per_K": 128.4396,
+      "S_gen_W_per_K": 0.9630407,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.88809922323,
+      "moisture_advised": false
+     },
+     {
+      "stage": 8,
+      "P_in": 23061.430782,
+      "P_out": 10000,
+      "ratio": 2.3061430782,
+      "T_in": 336.320206312,
+      "T_out": 318.957548207,
+      "T_out_isen": 318.957548207,
+      "W_shaft_kW": -1.69352084511,
+      "W_isen_kW": 1.992377464835294,
+      "S_in_W_per_K": 128.4396,
+      "S_out_W_per_K": 129.3765,
+      "S_gen_W_per_K": 0.9369806,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.864086962416,
+      "moisture_advised": true
+     }
+    ],
+    "coolers": [],
+    "whole": {
+     "P_out": 10000,
+     "T_out": 318.957548207,
+     "W_shaft_kW": -22.8647579963,
+     "W_isen_kW": 22.8647579963,
+     "S_gen_W_per_K": -2.775558e-14,
+     "station": {
+      "stream": "wholeOut",
+      "T": 318.957548207,
+      "P": 10000,
+      "vf": 0.810323225193,
+      "h_kJ_per_kg": 2130.165933988343,
+      "s_kJ_per_kgK": 6.726378018318069
+     }
+    },
+    "stations": [
+     {
+      "stream": "feed",
+      "T": 773.15,
+      "P": 8000000,
+      "vf": 1,
+      "h_kJ_per_kg": 3399.3725948986958,
+      "s_kJ_per_kgK": 6.726378018318069
+     },
+     {
+      "stream": "s1",
+      "T": 655.534750516,
+      "P": 3468995.51713,
+      "vf": 1,
+      "h_kJ_per_kg": 3182.536815037469,
+      "s_kJ_per_kgK": 6.7854898695531505
+     },
+     {
+      "stream": "s2",
+      "T": 554.774147859,
+      "P": 1504241.23723,
+      "vf": 1,
+      "h_kJ_per_kg": 2996.9172268387456,
+      "s_kJ_per_kgK": 6.845312239800166
+     },
+     {
+      "stream": "s3",
+      "T": 469.017451863,
+      "P": 652275.763581,
+      "vf": 1,
+      "h_kJ_per_kg": 2838.6606873050237,
+      "s_kJ_per_kgK": 6.905656397446572
+     },
+     {
+      "stream": "s4",
+      "T": 404.678142597,
+      "P": 282842.712475,
+      "vf": 0.991314881419,
+      "h_kJ_per_kg": 2703.3422034582295,
+      "s_kJ_per_kgK": 6.964668331945601
+     },
+     {
+      "stream": "s5",
+      "T": 378.564618419,
+      "P": 122647.512703,
+      "vf": 0.954553769006,
+      "h_kJ_per_kg": 2582.1417665334443,
+      "s_kJ_per_kgK": 7.021165695253955
+     },
+     {
+      "stream": "s6",
+      "T": 356.011618396,
+      "P": 53182.958969,
+      "vf": 0.923272979381,
+      "h_kJ_per_kg": 2471.2489233416595,
+      "s_kJ_per_kgK": 7.076131001942826
+     },
+     {
+      "stream": "s7",
+      "T": 336.320206312,
+      "P": 23061.430782,
+      "vf": 0.895750068877,
+      "h_kJ_per_kg": 2369.3682804995838,
+      "s_kJ_per_kgK": 7.129592006661116
+     },
+     {
+      "stream": "s8",
+      "T": 318.957548207,
+      "P": 10000,
+      "vf": 0.871022080917,
+      "h_kJ_per_kg": 2275.362127565917,
+      "s_kJ_per_kgK": 7.181598667776853
+     }
+    ],
+    "chain": {
+     "W_shaft_kW": -20.24904856902,
+     "cooler_Q_kW": 0,
+     "sum_stage_isentropic_kW": 23.8224100812,
+     "engine_energy_residual_kW": 0.0,
+     "engine_energy_residual_pct": 0.0,
+     "engine_energy_residual_basis_kW": 43.1138
+    },
+    "overall": {
+     "eta": 0.8856008260527719,
+     "factor": 1.0418833247679669
+    },
+    "laws": {
+     "mass": "HOLDS",
+     "elements": "HOLDS",
+     "energy": "HOLDS",
+     "secondLaw": "HOLDS",
+     "exergy": "HOLDS"
+    }
+   },
+   "12": {
+    "n": 12,
+    "eta_stage": 0.85,
+    "intercooled": false,
+    "P_out_spec_Pa": [
+     4583168.468893,
+     2625679.151782,
+     1504241.237235,
+     861773.876013,
+     493706.856982,
+     282842.712475,
+     162039.475184,
+     92831.776672,
+     53182.958969,
+     30468.307579,
+     17455.173325,
+     10000.0
+    ],
+    "fluid": "water",
+    "flow_kg_per_s": 0.018015,
+    "molar_mass_kg_per_mol": 0.018015,
+    "stages": [
+     {
+      "stage": 1,
+      "P_in": 8000000,
+      "P_out": 4583168.46889,
+      "ratio": 1.74551733245,
+      "T_in": 773.15,
+      "T_out": 692.463620534,
+      "T_out_isen": 681.472252395,
+      "W_shaft_kW": -2.68342164821,
+      "W_isen_kW": 3.156966644952941,
+      "S_in_W_per_K": 121.1757,
+      "S_out_W_per_K": 121.8651,
+      "S_gen_W_per_K": 0.6893483,
+      "second_law": "HOLDS",
+      "vf_out_isen": 1,
+      "moisture_advised": false
+     },
+     {
+      "stage": 2,
+      "P_in": 4583168.46889,
+      "P_out": 2625679.15178,
+      "ratio": 1.74551733245,
+      "T_in": 692.463620534,
+      "T_out": 619.598654182,
+      "T_out_isen": 609.390944794,
+      "W_shaft_kW": -2.42025583429,
+      "W_isen_kW": 2.8473598050470588,
+      "S_in_W_per_K": 121.8651,
+      "S_out_W_per_K": 122.5601,
+      "S_gen_W_per_K": 0.6950739,
+      "second_law": "HOLDS",
+      "vf_out_isen": 1,
+      "moisture_advised": false
+     },
+     {
+      "stage": 3,
+      "P_in": 2625679.15178,
+      "P_out": 1504241.23723,
+      "ratio": 1.74551733245,
+      "T_in": 619.598654182,
+      "T_out": 553.984086096,
+      "T_out_isen": 544.615968293,
+      "W_shaft_kW": -2.1787909782,
+      "W_isen_kW": 2.5632835037647057,
+      "S_in_W_per_K": 122.5601,
+      "S_out_W_per_K": 123.2601,
+      "S_gen_W_per_K": 0.6999963,
+      "second_law": "HOLDS",
+      "vf_out_isen": 1,
+      "moisture_advised": false
+     },
+     {
+      "stage": 4,
+      "P_in": 1504241.23723,
+      "P_out": 861773.876013,
+      "ratio": 1.74551733245,
+      "T_in": 553.984086096,
+      "T_out": 495.084361512,
+      "T_out_isen": 486.591197452,
+      "W_shaft_kW": -1.95785458215,
+      "W_isen_kW": 2.3033583319411766,
+      "S_in_W_per_K": 123.2601,
+      "S_out_W_per_K": 123.9641,
+      "S_gen_W_per_K": 0.7039379,
+      "second_law": "HOLDS",
+      "vf_out_isen": 1,
+      "moisture_advised": false
+     },
+     {
+      "stage": 5,
+      "P_in": 861773.876013,
+      "P_out": 493706.856982,
+      "ratio": 1.74551733245,
+      "T_in": 495.084361512,
+      "T_out": 442.399450878,
+      "T_out_isen": 434.823886125,
+      "W_shaft_kW": -1.75652480644,
+      "W_isen_kW": 2.066499772282353,
+      "S_in_W_per_K": 123.9641,
+      "S_out_W_per_K": 124.6708,
+      "S_gen_W_per_K": 0.7067575,
+      "second_law": "HOLDS",
+      "vf_out_isen": 1,
+      "moisture_advised": false
+     },
+     {
+      "stage": 6,
+      "P_in": 493706.856982,
+      "P_out": 282842.712475,
+      "ratio": 1.74551733245,
+      "T_in": 442.399450878,
+      "T_out": 404.678142597,
+      "T_out_isen": 404.678142597,
+      "W_shaft_kW": -1.58518217836,
+      "W_isen_kW": 1.8649202098352942,
+      "S_in_W_per_K": 124.6708,
+      "S_out_W_per_K": 125.3621,
+      "S_gen_W_per_K": 0.691259,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.983055259423,
+      "moisture_advised": false
+     },
+     {
+      "stage": 7,
+      "P_in": 282842.712475,
+      "P_out": 162039.475184,
+      "ratio": 1.74551733245,
+      "T_in": 404.678142597,
+      "T_out": 386.833192809,
+      "T_out_isen": 386.833192809,
+      "W_shaft_kW": -1.47835226604,
+      "W_isen_kW": 1.7392379600470587,
+      "S_in_W_per_K": 125.3621,
+      "S_out_W_per_K": 126.0365,
+      "S_gen_W_per_K": 0.674411,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.958456639444,
+      "moisture_advised": false
+     },
+     {
+      "stage": 8,
+      "P_in": 162039.475184,
+      "P_out": 92831.776672,
+      "ratio": 1.74551733246,
+      "T_in": 386.833192809,
+      "T_out": 370.689833758,
+      "T_out_isen": 370.689833758,
+      "W_shaft_kW": -1.39195111607,
+      "W_isen_kW": 1.637589548317647,
+      "S_in_W_per_K": 126.0365,
+      "S_out_W_per_K": 126.6992,
+      "S_gen_W_per_K": 0.6626488,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.936506034511,
+      "moisture_advised": false
+     },
+     {
+      "stage": 9,
+      "P_in": 92831.776672,
+      "P_out": 53182.958969,
+      "ratio": 1.74551733246,
+      "T_in": 370.689833758,
+      "T_out": 356.011618396,
+      "T_out_isen": 356.011618396,
+      "W_shaft_kW": -1.31288169702,
+      "W_isen_kW": 1.5445667023764704,
+      "S_in_W_per_K": 126.6992,
+      "S_out_W_per_K": 127.3499,
+      "S_gen_W_per_K": 0.6507764,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.916596093665,
+      "moisture_advised": false
+     },
+     {
+      "stage": 10,
+      "P_in": 53182.958969,
+      "P_out": 30468.307579,
+      "ratio": 1.74551733243,
+      "T_in": 356.011618396,
+      "T_out": 342.601839059,
+      "T_out_isen": 342.601839059,
+      "W_shaft_kW": -1.24064031547,
+      "W_isen_kW": 1.459576841729412,
+      "S_in_W_per_K": 127.3499,
+      "S_out_W_per_K": 127.989,
+      "S_gen_W_per_K": 0.639039,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.898290764112,
+      "moisture_advised": false
+     },
+     {
+      "stage": 11,
+      "P_in": 30468.307579,
+      "P_out": 17455.173325,
+      "ratio": 1.74551733241,
+      "T_in": 342.601839059,
+      "T_out": 330.296321548,
+      "T_out_isen": 330.296321548,
+      "W_shaft_kW": -1.17464680423,
+      "W_isen_kW": 1.3819374167411764,
+      "S_in_W_per_K": 127.989,
+      "S_out_W_per_K": 128.6166,
+      "S_gen_W_per_K": 0.6275895,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.881294071017,
+      "moisture_advised": false
+     },
+     {
+      "stage": 12,
+      "P_in": 17455.173325,
+      "P_out": 10000,
+      "ratio": 1.7455173325,
+      "T_in": 330.296321548,
+      "T_out": 318.957548207,
+      "T_out_isen": 318.957548207,
+      "W_shaft_kW": -1.1143055832,
+      "W_isen_kW": 1.3109477449411764,
+      "S_in_W_per_K": 128.6166,
+      "S_out_W_per_K": 129.2331,
+      "S_gen_W_per_K": 0.616516,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.865397034173,
+      "moisture_advised": true
+     }
+    ],
+    "coolers": [],
+    "whole": {
+     "P_out": 10000,
+     "T_out": 318.957548207,
+     "W_shaft_kW": -22.8647579963,
+     "W_isen_kW": 22.8647579963,
+     "S_gen_W_per_K": -2.775558e-14,
+     "station": {
+      "stream": "wholeOut",
+      "T": 318.957548207,
+      "P": 10000,
+      "vf": 0.810323225193,
+      "h_kJ_per_kg": 2130.165933988343,
+      "s_kJ_per_kgK": 6.726378018318069
+     }
+    },
+    "stations": [
+     {
+      "stream": "feed",
+      "T": 773.15,
+      "P": 8000000,
+      "vf": 1,
+      "h_kJ_per_kg": 3399.3725948986958,
+      "s_kJ_per_kgK": 6.726378018318069
+     },
+     {
+      "stream": "s1",
+      "T": 692.463620534,
+      "P": 4583168.46889,
+      "vf": 1,
+      "h_kJ_per_kg": 3250.4177434582293,
+      "s_kJ_per_kgK": 6.764646128226478
+     },
+     {
+      "stream": "s2",
+      "T": 619.598654182,
+      "P": 2625679.15178,
+      "vf": 1,
+      "h_kJ_per_kg": 3116.0710415820154,
+      "s_kJ_per_kgK": 6.803225090202609
+     },
+     {
+      "stream": "s3",
+      "T": 553.984086096,
+      "P": 1504241.23723,
+      "vf": 1,
+      "h_kJ_per_kg": 2995.12788429642,
+      "s_kJ_per_kgK": 6.842081598667776
+     },
+     {
+      "stream": "s4",
+      "T": 495.084361512,
+      "P": 861773.876013,
+      "vf": 1,
+      "h_kJ_per_kg": 2886.448751235082,
+      "s_kJ_per_kgK": 6.881160144324174
+     },
+     {
+      "stream": "s5",
+      "T": 442.399450878,
+      "P": 493706.856982,
+      "vf": 1,
+      "h_kJ_per_kg": 2788.945292645018,
+      "s_kJ_per_kgK": 6.920388565084651
+     },
+     {
+      "stream": "s6",
+      "T": 404.678142597,
+      "P": 282842.712475,
+      "vf": 0.990213467498,
+      "h_kJ_per_kg": 2700.952943030808,
+      "s_kJ_per_kgK": 6.9587621426588955
+     },
+     {
+      "stream": "s7",
+      "T": 386.833192809,
+      "P": 162039.475184,
+      "vf": 0.964980895561,
+      "h_kJ_per_kg": 2618.8906468276436,
+      "s_kJ_per_kgK": 6.996197613100195
+     },
+     {
+      "stream": "s8",
+      "T": 370.689833758,
+      "P": 92831.776672,
+      "vf": 0.942531451086,
+      "h_kJ_per_kg": 2541.62441779073,
+      "s_kJ_per_kgK": 7.032983624757147
+     },
+     {
+      "stream": "s9",
+      "T": 356.011618396,
+      "P": 53182.958969,
+      "vf": 0.922185695018,
+      "h_kJ_per_kg": 2468.747276686095,
+      "s_kJ_per_kgK": 7.069103524840411
+     },
+     {
+      "stream": "s10",
+      "T": 342.601839059,
+      "P": 30468.307579,
+      "vf": 0.90349672981,
+      "h_kJ_per_kg": 2399.8802039467114,
+      "s_kJ_per_kgK": 7.104579517069109
+     },
+     {
+      "stream": "s11",
+      "T": 330.296321548,
+      "P": 17455.173325,
+      "vf": 0.886160141179,
+      "h_kJ_per_kg": 2334.676384668332,
+      "s_kJ_per_kgK": 7.1394171523730225
+     },
+     {
+      "stream": "s12",
+      "T": 318.957548207,
+      "P": 10000,
+      "vf": 0.869960214655,
+      "h_kJ_per_kg": 2272.8220642020538,
+      "s_kJ_per_kgK": 7.173638634471275
+     }
+    ],
+    "chain": {
+     "W_shaft_kW": -20.294807809679998,
+     "cooler_Q_kW": 0,
+     "sum_stage_isentropic_kW": 23.87624448197647,
+     "engine_energy_residual_kW": 0.0,
+     "engine_energy_residual_pct": 0.0,
+     "engine_energy_residual_basis_kW": 43.1596
+    },
+    "overall": {
+     "eta": 0.8876021260738525,
+     "factor": 1.044237795381003
+    },
+    "laws": {
+     "mass": "HOLDS",
+     "elements": "HOLDS",
+     "energy": "HOLDS",
+     "secondLaw": "HOLDS",
+     "exergy": "HOLDS"
+    }
+   }
   }
  },
  "etaSweepN4": {
@@ -4010,6 +5406,8 @@
      800000.0,
      1600000.0
     ],
+    "fluid": "air",
+    "flow_kg_per_s": 100,
     "molar_mass_kg_per_mol": 0.028850059747361132,
     "stages": [
      {
@@ -4153,6 +5551,8 @@
      800000.0,
      1600000.0
     ],
+    "fluid": "air",
+    "flow_kg_per_s": 100,
     "molar_mass_kg_per_mol": 0.028850059747361132,
     "stages": [
      {
@@ -4296,6 +5696,8 @@
      800000.0,
      1600000.0
     ],
+    "fluid": "air",
+    "flow_kg_per_s": 100,
     "molar_mass_kg_per_mol": 0.028850059747361132,
     "stages": [
      {
@@ -4439,6 +5841,8 @@
      800000.0,
      1600000.0
     ],
+    "fluid": "air",
+    "flow_kg_per_s": 100,
     "molar_mass_kg_per_mol": 0.028850059747361132,
     "stages": [
      {
@@ -4582,6 +5986,8 @@
      800000.0,
      1600000.0
     ],
+    "fluid": "air",
+    "flow_kg_per_s": 100,
     "molar_mass_kg_per_mol": 0.028850059747361132,
     "stages": [
      {
@@ -4725,6 +6131,8 @@
      800000.0,
      1600000.0
     ],
+    "fluid": "air",
+    "flow_kg_per_s": 100,
     "molar_mass_kg_per_mol": 0.028850059747361132,
     "stages": [
      {
@@ -4868,6 +6276,8 @@
      800000.0,
      1600000.0
     ],
+    "fluid": "air",
+    "flow_kg_per_s": 100,
     "molar_mass_kg_per_mol": 0.028850059747361132,
     "stages": [
      {
@@ -5013,6 +6423,8 @@
      200000.0,
      100000.0
     ],
+    "fluid": "air",
+    "flow_kg_per_s": 100,
     "molar_mass_kg_per_mol": 0.028850059747361132,
     "stages": [
      {
@@ -5156,6 +6568,8 @@
      200000.0,
      100000.0
     ],
+    "fluid": "air",
+    "flow_kg_per_s": 100,
     "molar_mass_kg_per_mol": 0.028850059747361132,
     "stages": [
      {
@@ -5299,6 +6713,8 @@
      200000.0,
      100000.0
     ],
+    "fluid": "air",
+    "flow_kg_per_s": 100,
     "molar_mass_kg_per_mol": 0.028850059747361132,
     "stages": [
      {
@@ -5442,6 +6858,8 @@
      200000.0,
      100000.0
     ],
+    "fluid": "air",
+    "flow_kg_per_s": 100,
     "molar_mass_kg_per_mol": 0.028850059747361132,
     "stages": [
      {
@@ -5585,6 +7003,8 @@
      200000.0,
      100000.0
     ],
+    "fluid": "air",
+    "flow_kg_per_s": 100,
     "molar_mass_kg_per_mol": 0.028850059747361132,
     "stages": [
      {
@@ -5728,6 +7148,8 @@
      200000.0,
      100000.0
     ],
+    "fluid": "air",
+    "flow_kg_per_s": 100,
     "molar_mass_kg_per_mol": 0.028850059747361132,
     "stages": [
      {
@@ -5871,6 +7293,8 @@
      200000.0,
      100000.0
     ],
+    "fluid": "air",
+    "flow_kg_per_s": 100,
     "molar_mass_kg_per_mol": 0.028850059747361132,
     "stages": [
      {
@@ -6004,8 +7428,2433 @@
      "exergy": "HOLDS"
     }
    }
+  },
+  "steamTurbine": {
+   "0.70": {
+    "n": 4,
+    "eta_stage": 0.7,
+    "intercooled": false,
+    "P_out_spec_Pa": [
+     1504241.237235,
+     282842.712475,
+     53182.958969,
+     10000.0
+    ],
+    "fluid": "water",
+    "flow_kg_per_s": 0.018015,
+    "molar_mass_kg_per_mol": 0.018015,
+    "stages": [
+     {
+      "stage": 1,
+      "P_in": 8000000,
+      "P_out": 1504241.23723,
+      "ratio": 5.31829589694,
+      "T_in": 773.15,
+      "T_out": 588.728552471,
+      "T_out_isen": 526.885514356,
+      "W_shaft_kW": -5.88597943429,
+      "W_isen_kW": 8.408542048985716,
+      "S_in_W_per_K": 121.1757,
+      "S_out_W_per_K": 125.7054,
+      "S_gen_W_per_K": 4.529679,
+      "second_law": "HOLDS",
+      "vf_out_isen": 1,
+      "moisture_advised": false
+     },
+     {
+      "stage": 2,
+      "P_in": 1504241.23723,
+      "P_out": 282842.712475,
+      "ratio": 5.31829589694,
+      "T_in": 588.728552471,
+      "T_out": 449.406343995,
+      "T_out_isen": 404.678142597,
+      "W_shaft_kW": -4.58998516685,
+      "W_isen_kW": 6.5571216669285715,
+      "S_in_W_per_K": 125.7054,
+      "S_out_W_per_K": 130.3496,
+      "S_gen_W_per_K": 4.644233,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.993768515638,
+      "moisture_advised": false
+     },
+     {
+      "stage": 3,
+      "P_in": 282842.712475,
+      "P_out": 53182.958969,
+      "ratio": 5.318295897,
+      "T_in": 449.406343995,
+      "T_out": 356.011618396,
+      "T_out_isen": 356.011618396,
+      "W_shaft_kW": -3.65492157392,
+      "W_isen_kW": 5.221316534171429,
+      "S_in_W_per_K": 130.3496,
+      "S_out_W_per_K": 134.7495,
+      "S_gen_W_per_K": 4.399823,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.947950526741,
+      "moisture_advised": false
+     },
+     {
+      "stage": 4,
+      "P_in": 53182.958969,
+      "P_out": 10000,
+      "ratio": 5.3182958969,
+      "T_in": 356.011618396,
+      "T_out": 318.957548207,
+      "T_out_isen": 318.957548207,
+      "W_shaft_kW": -3.08310284201,
+      "W_isen_kW": 4.404432631442858,
+      "S_in_W_per_K": 134.7495,
+      "S_out_W_per_K": 138.8921,
+      "S_gen_W_per_K": 4.142657,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.910790043873,
+      "moisture_advised": false
+     }
+    ],
+    "coolers": [],
+    "whole": {
+     "P_out": 10000,
+     "T_out": 318.957548207,
+     "W_shaft_kW": -22.8647579963,
+     "W_isen_kW": 22.8647579963,
+     "S_gen_W_per_K": -2.775558e-14,
+     "station": {
+      "stream": "wholeOut",
+      "T": 318.957548207,
+      "P": 10000,
+      "vf": 0.810323225193,
+      "h_kJ_per_kg": 2130.165933988343,
+      "s_kJ_per_kgK": 6.726378018318069
+     }
+    },
+    "stations": [
+     {
+      "stream": "feed",
+      "T": 773.15,
+      "P": 8000000,
+      "vf": 1,
+      "h_kJ_per_kg": 3399.3725948986958,
+      "s_kJ_per_kgK": 6.726378018318069
+     },
+     {
+      "stream": "s1",
+      "T": 588.728552471,
+      "P": 1504241.23723,
+      "vf": 1,
+      "h_kJ_per_kg": 3072.646009592007,
+      "s_kJ_per_kgK": 6.9778184845961695
+     },
+     {
+      "stream": "s2",
+      "T": 449.406343995,
+      "P": 282842.712475,
+      "vf": 1,
+      "h_kJ_per_kg": 2817.8591560310856,
+      "s_kJ_per_kgK": 7.235614765473217
+     },
+     {
+      "stream": "s3",
+      "T": 356.011618396,
+      "P": 53182.958969,
+      "vf": 0.985741161379,
+      "h_kJ_per_kg": 2614.977025922842,
+      "s_kJ_per_kgK": 7.479850124895921
+     },
+     {
+      "stream": "s4",
+      "T": 318.957548207,
+      "P": 10000,
+      "vf": 0.941452167661,
+      "h_kJ_per_kg": 2443.8361520954763,
+      "s_kJ_per_kgK": 7.709802941992783
+     }
+    ],
+    "chain": {
+     "W_shaft_kW": -17.21398901707,
+     "cooler_Q_kW": 0,
+     "sum_stage_isentropic_kW": 24.591412881528573,
+     "engine_energy_residual_kW": 0.0,
+     "engine_energy_residual_pct": 0.0,
+     "engine_energy_residual_basis_kW": 40.0787
+    },
+    "overall": {
+     "eta": 0.7528611945009689,
+     "factor": 1.0755159921442414
+    },
+    "laws": {
+     "mass": "HOLDS",
+     "elements": "HOLDS",
+     "energy": "HOLDS",
+     "secondLaw": "HOLDS",
+     "exergy": "HOLDS"
+    }
+   },
+   "0.75": {
+    "n": 4,
+    "eta_stage": 0.75,
+    "intercooled": false,
+    "P_out_spec_Pa": [
+     1504241.237235,
+     282842.712475,
+     53182.958969,
+     10000.0
+    ],
+    "fluid": "water",
+    "flow_kg_per_s": 0.018015,
+    "molar_mass_kg_per_mol": 0.018015,
+    "stages": [
+     {
+      "stage": 1,
+      "P_in": 8000000,
+      "P_out": 1504241.23723,
+      "ratio": 5.31829589694,
+      "T_in": 773.15,
+      "T_out": 578.171771226,
+      "T_out_isen": 526.885514356,
+      "W_shaft_kW": -6.30640653674,
+      "W_isen_kW": 8.408542048986666,
+      "S_in_W_per_K": 121.1757,
+      "S_out_W_per_K": 124.9848,
+      "S_gen_W_per_K": 3.809065,
+      "second_law": "HOLDS",
+      "vf_out_isen": 1,
+      "moisture_advised": false
+     },
+     {
+      "stage": 2,
+      "P_in": 1504241.23723,
+      "P_out": 282842.712475,
+      "ratio": 5.31829589694,
+      "T_in": 578.171771226,
+      "T_out": 432.134253301,
+      "T_out_isen": 404.678142597,
+      "W_shaft_kW": -4.8212341335,
+      "W_isen_kW": 6.428312178,
+      "S_in_W_per_K": 124.9848,
+      "S_out_W_per_K": 128.8709,
+      "S_gen_W_per_K": 3.88608,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.986306321296,
+      "moisture_advised": false
+     },
+     {
+      "stage": 3,
+      "P_in": 282842.712475,
+      "P_out": 53182.958969,
+      "ratio": 5.318295897,
+      "T_in": 432.134253301,
+      "T_out": 356.011618396,
+      "T_out_isen": 356.011618396,
+      "W_shaft_kW": -3.82207609708,
+      "W_isen_kW": 5.096101462773333,
+      "S_in_W_per_K": 128.8709,
+      "S_out_W_per_K": 132.4495,
+      "S_gen_W_per_K": 3.57859,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.935249199349,
+      "moisture_advised": false
+     },
+     {
+      "stage": 4,
+      "P_in": 53182.958969,
+      "P_out": 10000,
+      "ratio": 5.3182958969,
+      "T_in": 356.011618396,
+      "T_out": 318.957548207,
+      "T_out_isen": 318.957548207,
+      "W_shaft_kW": -3.23940267505,
+      "W_isen_kW": 4.319203566733333,
+      "S_in_W_per_K": 132.4495,
+      "S_out_W_per_K": 135.8349,
+      "S_gen_W_per_K": 3.385411,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.89376645065,
+      "moisture_advised": false
+     }
+    ],
+    "coolers": [],
+    "whole": {
+     "P_out": 10000,
+     "T_out": 318.957548207,
+     "W_shaft_kW": -22.8647579963,
+     "W_isen_kW": 22.8647579963,
+     "S_gen_W_per_K": -2.775558e-14,
+     "station": {
+      "stream": "wholeOut",
+      "T": 318.957548207,
+      "P": 10000,
+      "vf": 0.810323225193,
+      "h_kJ_per_kg": 2130.165933988343,
+      "s_kJ_per_kgK": 6.726378018318069
+     }
+    },
+    "stations": [
+     {
+      "stream": "feed",
+      "T": 773.15,
+      "P": 8000000,
+      "vf": 1,
+      "h_kJ_per_kg": 3399.3725948986958,
+      "s_kJ_per_kgK": 6.726378018318069
+     },
+     {
+      "stream": "s1",
+      "T": 578.171771226,
+      "P": 1504241.23723,
+      "vf": 1,
+      "h_kJ_per_kg": 3049.308396353039,
+      "s_kJ_per_kgK": 6.93781848459617
+     },
+     {
+      "stream": "s2",
+      "T": 432.134253301,
+      "P": 282842.712475,
+      "vf": 1,
+      "h_kJ_per_kg": 2781.685075037469,
+      "s_kJ_per_kgK": 7.15353316680544
+     },
+     {
+      "stream": "s3",
+      "T": 356.011618396,
+      "P": 53182.958969,
+      "vf": 0.965986164377,
+      "h_kJ_per_kg": 2569.5243147266165,
+      "s_kJ_per_kgK": 7.35217873993894
+     },
+     {
+      "stream": "s4",
+      "T": 318.957548207,
+      "P": 10000,
+      "vf": 0.918823774622,
+      "h_kJ_per_kg": 2389.707346916459,
+      "s_kJ_per_kgK": 7.540099916736053
+     }
+    ],
+    "chain": {
+     "W_shaft_kW": -18.18911944237,
+     "cooler_Q_kW": 0,
+     "sum_stage_isentropic_kW": 24.252159256493332,
+     "engine_energy_residual_kW": 0.0,
+     "engine_energy_residual_pct": 0.0,
+     "engine_energy_residual_basis_kW": 41.0539
+    },
+    "overall": {
+     "eta": 0.7955089419845766,
+     "factor": 1.0606785893127688
+    },
+    "laws": {
+     "mass": "HOLDS",
+     "elements": "HOLDS",
+     "energy": "HOLDS",
+     "secondLaw": "HOLDS",
+     "exergy": "HOLDS"
+    }
+   },
+   "0.80": {
+    "n": 4,
+    "eta_stage": 0.8,
+    "intercooled": false,
+    "P_out_spec_Pa": [
+     1504241.237235,
+     282842.712475,
+     53182.958969,
+     10000.0
+    ],
+    "fluid": "water",
+    "flow_kg_per_s": 0.018015,
+    "molar_mass_kg_per_mol": 0.018015,
+    "stages": [
+     {
+      "stage": 1,
+      "P_in": 8000000,
+      "P_out": 1504241.23723,
+      "ratio": 5.31829589694,
+      "T_in": 773.15,
+      "T_out": 567.691000618,
+      "T_out_isen": 526.885514356,
+      "W_shaft_kW": -6.72683363919,
+      "W_isen_kW": 8.4085420489875,
+      "S_in_W_per_K": 121.1757,
+      "S_out_W_per_K": 124.2509,
+      "S_gen_W_per_K": 3.075218,
+      "second_law": "HOLDS",
+      "vf_out_isen": 1,
+      "moisture_advised": false
+     },
+     {
+      "stage": 2,
+      "P_in": 1504241.23723,
+      "P_out": 282842.712475,
+      "ratio": 5.31829589694,
+      "T_in": 567.691000618,
+      "T_out": 415.464663041,
+      "T_out_isen": 404.678142597,
+      "W_shaft_kW": -5.04388604157,
+      "W_isen_kW": 6.3048575519625,
+      "S_in_W_per_K": 124.2509,
+      "S_out_W_per_K": 127.3531,
+      "S_gen_W_per_K": 3.102179,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.978707101528,
+      "moisture_advised": false
+     },
+     {
+      "stage": 3,
+      "P_in": 282842.712475,
+      "P_out": 53182.958969,
+      "ratio": 5.318295897,
+      "T_in": 415.464663041,
+      "T_out": 356.011618396,
+      "T_out_isen": 356.011618396,
+      "W_shaft_kW": -3.99468842321,
+      "W_isen_kW": 4.9933605290125,
+      "S_in_W_per_K": 127.3531,
+      "S_out_W_per_K": 130.1583,
+      "S_gen_W_per_K": 2.805155,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.922213075409,
+      "moisture_advised": false
+     },
+     {
+      "stage": 4,
+      "P_in": 53182.958969,
+      "P_out": 10000,
+      "ratio": 5.3182958969,
+      "T_in": 356.011618396,
+      "T_out": 318.957548207,
+      "T_out_isen": 318.957548207,
+      "W_shaft_kW": -3.38744100447,
+      "W_isen_kW": 4.2343012555875,
+      "S_in_W_per_K": 130.1583,
+      "S_out_W_per_K": 132.8134,
+      "S_gen_W_per_K": 2.655091,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.876808122954,
+      "moisture_advised": false
+     }
+    ],
+    "coolers": [],
+    "whole": {
+     "P_out": 10000,
+     "T_out": 318.957548207,
+     "W_shaft_kW": -22.8647579963,
+     "W_isen_kW": 22.8647579963,
+     "S_gen_W_per_K": -2.775558e-14,
+     "station": {
+      "stream": "wholeOut",
+      "T": 318.957548207,
+      "P": 10000,
+      "vf": 0.810323225193,
+      "h_kJ_per_kg": 2130.165933988343,
+      "s_kJ_per_kgK": 6.726378018318069
+     }
+    },
+    "stations": [
+     {
+      "stream": "feed",
+      "T": 773.15,
+      "P": 8000000,
+      "vf": 1,
+      "h_kJ_per_kg": 3399.3725948986958,
+      "s_kJ_per_kgK": 6.726378018318069
+     },
+     {
+      "stream": "s1",
+      "T": 567.691000618,
+      "P": 1504241.23723,
+      "vf": 1,
+      "h_kJ_per_kg": 3025.9707831196224,
+      "s_kJ_per_kgK": 6.897080210935331
+     },
+     {
+      "stream": "s2",
+      "T": 415.464663041,
+      "P": 282842.712475,
+      "vf": 1,
+      "h_kJ_per_kg": 2745.9882107299472,
+      "s_kJ_per_kgK": 7.069281154593394
+     },
+     {
+      "stream": "s3",
+      "T": 356.011618396,
+      "P": 53182.958969,
+      "vf": 0.946306904636,
+      "h_kJ_per_kg": 2524.245861398834,
+      "s_kJ_per_kgK": 7.224995836802664
+     },
+     {
+      "stream": "s4",
+      "T": 318.957548207,
+      "P": 10000,
+      "vf": 0.896459941946,
+      "h_kJ_per_kg": 2336.211389875104,
+      "s_kJ_per_kgK": 7.372378573411046
+     }
+    ],
+    "chain": {
+     "W_shaft_kW": -19.15284910844,
+     "cooler_Q_kW": 0,
+     "sum_stage_isentropic_kW": 23.94106138555,
+     "engine_energy_residual_kW": 0.0,
+     "engine_energy_residual_pct": 0.0,
+     "engine_energy_residual_basis_kW": 42.0176
+    },
+    "overall": {
+     "eta": 0.8376580723723093,
+     "factor": 1.0470725904653864
+    },
+    "laws": {
+     "mass": "HOLDS",
+     "elements": "HOLDS",
+     "energy": "HOLDS",
+     "secondLaw": "HOLDS",
+     "exergy": "HOLDS"
+    }
+   },
+   "0.85": {
+    "n": 4,
+    "eta_stage": 0.85,
+    "intercooled": false,
+    "P_out_spec_Pa": [
+     1504241.237235,
+     282842.712475,
+     53182.958969,
+     10000.0
+    ],
+    "fluid": "water",
+    "flow_kg_per_s": 0.018015,
+    "molar_mass_kg_per_mol": 0.018015,
+    "stages": [
+     {
+      "stage": 1,
+      "P_in": 8000000,
+      "P_out": 1504241.23723,
+      "ratio": 5.31829589694,
+      "T_in": 773.15,
+      "T_out": 557.302446364,
+      "T_out_isen": 526.885514356,
+      "W_shaft_kW": -7.14726074164,
+      "W_isen_kW": 8.408542048988236,
+      "S_in_W_per_K": 121.1757,
+      "S_out_W_per_K": 123.5035,
+      "S_gen_W_per_K": 2.327755,
+      "second_law": "HOLDS",
+      "vf_out_isen": 1,
+      "moisture_advised": false
+     },
+     {
+      "stage": 2,
+      "P_in": 1504241.23723,
+      "P_out": 282842.712475,
+      "ratio": 5.31829589694,
+      "T_in": 557.302446364,
+      "T_out": 404.678142597,
+      "T_out_isen": 404.678142597,
+      "W_shaft_kW": -5.25887601096,
+      "W_isen_kW": 6.186912954070588,
+      "S_in_W_per_K": 123.5035,
+      "S_out_W_per_K": 125.7967,
+      "S_gen_W_per_K": 2.293267,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.970966885791,
+      "moisture_advised": false
+     },
+     {
+      "stage": 3,
+      "P_in": 282842.712475,
+      "P_out": 53182.958969,
+      "ratio": 5.318295897,
+      "T_in": 404.678142597,
+      "T_out": 356.011618396,
+      "T_out_isen": 356.011618396,
+      "W_shaft_kW": -4.17522855441,
+      "W_isen_kW": 4.91203359342353,
+      "S_in_W_per_K": 125.7967,
+      "S_out_W_per_K": 127.8663,
+      "S_gen_W_per_K": 2.0696,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.908845171105,
+      "moisture_advised": false
+     },
+     {
+      "stage": 4,
+      "P_in": 53182.958969,
+      "P_out": 10000,
+      "ratio": 5.3182958969,
+      "T_in": 356.011618396,
+      "T_out": 318.957548207,
+      "T_out_isen": 318.957548207,
+      "W_shaft_kW": -3.5269655806,
+      "W_isen_kW": 4.149371271294118,
+      "S_in_W_per_K": 127.8663,
+      "S_out_W_per_K": 129.8177,
+      "S_gen_W_per_K": 1.951377,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.859844267842,
+      "moisture_advised": true
+     }
+    ],
+    "coolers": [],
+    "whole": {
+     "P_out": 10000,
+     "T_out": 318.957548207,
+     "W_shaft_kW": -22.8647579963,
+     "W_isen_kW": 22.8647579963,
+     "S_gen_W_per_K": -2.775558e-14,
+     "station": {
+      "stream": "wholeOut",
+      "T": 318.957548207,
+      "P": 10000,
+      "vf": 0.810323225193,
+      "h_kJ_per_kg": 2130.165933988343,
+      "s_kJ_per_kgK": 6.726378018318069
+     }
+    },
+    "stations": [
+     {
+      "stream": "feed",
+      "T": 773.15,
+      "P": 8000000,
+      "vf": 1,
+      "h_kJ_per_kg": 3399.3725948986958,
+      "s_kJ_per_kgK": 6.726378018318069
+     },
+     {
+      "stream": "s1",
+      "T": 557.302446364,
+      "P": 1504241.23723,
+      "vf": 1,
+      "h_kJ_per_kg": 3002.6331698306967,
+      "s_kJ_per_kgK": 6.8555925617540945
+     },
+     {
+      "stream": "s2",
+      "T": 404.678142597,
+      "P": 282842.712475,
+      "vf": 0.994714395219,
+      "h_kJ_per_kg": 2710.7166552039967,
+      "s_kJ_per_kgK": 6.982886483485984
+     },
+     {
+      "stream": "s3",
+      "T": 356.011618396,
+      "P": 53182.958969,
+      "vf": 0.926621230614,
+      "h_kJ_per_kg": 2478.9526499639187,
+      "s_kJ_per_kgK": 7.097768526228143
+     },
+     {
+      "stream": "s4",
+      "T": 318.957548207,
+      "P": 10000,
+      "vf": 0.874287505622,
+      "h_kJ_per_kg": 2283.173267194005,
+      "s_kJ_per_kgK": 7.20608936996947
+     }
+    ],
+    "chain": {
+     "W_shaft_kW": -20.108330887610002,
+     "cooler_Q_kW": 0,
+     "sum_stage_isentropic_kW": 23.656859867776472,
+     "engine_energy_residual_kW": 0.0,
+     "engine_energy_residual_pct": 0.0,
+     "engine_energy_residual_basis_kW": 42.9731
+    },
+    "overall": {
+     "eta": 0.8794464778881086,
+     "factor": 1.0346429151624807
+    },
+    "laws": {
+     "mass": "HOLDS",
+     "elements": "HOLDS",
+     "energy": "HOLDS",
+     "secondLaw": "HOLDS",
+     "exergy": "HOLDS"
+    }
+   },
+   "0.90": {
+    "n": 4,
+    "eta_stage": 0.9,
+    "intercooled": false,
+    "P_out_spec_Pa": [
+     1504241.237235,
+     282842.712475,
+     53182.958969,
+     10000.0
+    ],
+    "fluid": "water",
+    "flow_kg_per_s": 0.018015,
+    "molar_mass_kg_per_mol": 0.018015,
+    "stages": [
+     {
+      "stage": 1,
+      "P_in": 8000000,
+      "P_out": 1504241.23723,
+      "ratio": 5.31829589694,
+      "T_in": 773.15,
+      "T_out": 547.024500037,
+      "T_out_isen": 526.885514356,
+      "W_shaft_kW": -7.56768784409,
+      "W_isen_kW": 8.408542048988888,
+      "S_in_W_per_K": 121.1757,
+      "S_out_W_per_K": 122.742,
+      "S_gen_W_per_K": 1.566301,
+      "second_law": "HOLDS",
+      "vf_out_isen": 1,
+      "moisture_advised": false
+     },
+     {
+      "stage": 2,
+      "P_in": 1504241.23723,
+      "P_out": 282842.712475,
+      "ratio": 5.31829589694,
+      "T_in": 547.024500037,
+      "T_out": 404.678142597,
+      "T_out_isen": 404.678142597,
+      "W_shaft_kW": -5.46716716335,
+      "W_isen_kW": 6.0746301815,
+      "S_in_W_per_K": 122.742,
+      "S_out_W_per_K": 124.2431,
+      "S_gen_W_per_K": 1.501098,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.963081789825,
+      "moisture_advised": false
+     },
+     {
+      "stage": 3,
+      "P_in": 282842.712475,
+      "P_out": 53182.958969,
+      "ratio": 5.318295897,
+      "T_in": 404.678142597,
+      "T_out": 356.011618396,
+      "T_out_isen": 356.011618396,
+      "W_shaft_kW": -4.35278275445,
+      "W_isen_kW": 4.836425282722222,
+      "S_in_W_per_K": 124.2431,
+      "S_out_W_per_K": 125.6016,
+      "S_gen_W_per_K": 1.358496,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.89550091483,
+      "moisture_advised": false
+     },
+     {
+      "stage": 4,
+      "P_in": 53182.958969,
+      "P_out": 10000,
+      "ratio": 5.3182958969,
+      "T_in": 356.011618396,
+      "T_out": 318.957548207,
+      "T_out_isen": 318.957548207,
+      "W_shaft_kW": -3.65890440332,
+      "W_isen_kW": 4.065449337022223,
+      "S_in_W_per_K": 125.6016,
+      "S_out_W_per_K": 126.8762,
+      "S_gen_W_per_K": 1.274607,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.843081759928,
+      "moisture_advised": true
+     }
+    ],
+    "coolers": [],
+    "whole": {
+     "P_out": 10000,
+     "T_out": 318.957548207,
+     "W_shaft_kW": -22.8647579963,
+     "W_isen_kW": 22.8647579963,
+     "S_gen_W_per_K": -2.775558e-14,
+     "station": {
+      "stream": "wholeOut",
+      "T": 318.957548207,
+      "P": 10000,
+      "vf": 0.810323225193,
+      "h_kJ_per_kg": 2130.165933988343,
+      "s_kJ_per_kgK": 6.726378018318069
+     }
+    },
+    "stations": [
+     {
+      "stream": "feed",
+      "T": 773.15,
+      "P": 8000000,
+      "vf": 1,
+      "h_kJ_per_kg": 3399.3725948986958,
+      "s_kJ_per_kgK": 6.726378018318069
+     },
+     {
+      "stream": "s1",
+      "T": 547.024500037,
+      "P": 1504241.23723,
+      "vf": 1,
+      "h_kJ_per_kg": 2979.2955566472383,
+      "s_kJ_per_kgK": 6.813322231473772
+     },
+     {
+      "stream": "s2",
+      "T": 404.678142597,
+      "P": 282842.712475,
+      "vf": 0.978626142728,
+      "h_kJ_per_kg": 2675.816946411324,
+      "s_kJ_per_kgK": 6.896647238412434
+     },
+     {
+      "stream": "s3",
+      "T": 356.011618396,
+      "P": 53182.958969,
+      "vf": 0.907169209574,
+      "h_kJ_per_kg": 2434.1970322064944,
+      "s_kJ_per_kgK": 6.972056619483764
+     },
+     {
+      "stream": "s4",
+      "T": 318.957548207,
+      "P": 10000,
+      "vf": 0.852515840036,
+      "h_kJ_per_kg": 2231.093818034971,
+      "s_kJ_per_kgK": 7.042808770469053
+     }
+    ],
+    "chain": {
+     "W_shaft_kW": -21.04654216521,
+     "cooler_Q_kW": 0,
+     "sum_stage_isentropic_kW": 23.385046850233334,
+     "engine_energy_residual_kW": 0.0,
+     "engine_energy_residual_pct": 0.0,
+     "engine_energy_residual_basis_kW": 43.9113
+    },
+    "overall": {
+     "eta": 0.9204795506086605,
+     "factor": 1.022755056231845
+    },
+    "laws": {
+     "mass": "HOLDS",
+     "elements": "HOLDS",
+     "energy": "HOLDS",
+     "secondLaw": "HOLDS",
+     "exergy": "HOLDS"
+    }
+   },
+   "0.95": {
+    "n": 4,
+    "eta_stage": 0.95,
+    "intercooled": false,
+    "P_out_spec_Pa": [
+     1504241.237235,
+     282842.712475,
+     53182.958969,
+     10000.0
+    ],
+    "fluid": "water",
+    "flow_kg_per_s": 0.018015,
+    "molar_mass_kg_per_mol": 0.018015,
+    "stages": [
+     {
+      "stage": 1,
+      "P_in": 8000000,
+      "P_out": 1504241.23723,
+      "ratio": 5.31829589694,
+      "T_in": 773.15,
+      "T_out": 536.877843035,
+      "T_out_isen": 526.885514356,
+      "W_shaft_kW": -7.98811494654,
+      "W_isen_kW": 8.408542048989474,
+      "S_in_W_per_K": 121.1757,
+      "S_out_W_per_K": 121.9662,
+      "S_gen_W_per_K": 0.7904962,
+      "second_law": "HOLDS",
+      "vf_out_isen": 1,
+      "moisture_advised": false
+     },
+     {
+      "stage": 2,
+      "P_in": 1504241.23723,
+      "P_out": 282842.712475,
+      "ratio": 5.31829589694,
+      "T_in": 536.877843035,
+      "T_out": 404.678142597,
+      "T_out_isen": 404.678142597,
+      "W_shaft_kW": -5.66974745929,
+      "W_isen_kW": 5.968155220305263,
+      "S_in_W_per_K": 121.9662,
+      "S_out_W_per_K": 122.7036,
+      "S_gen_W_per_K": 0.7373937,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.955048077924,
+      "moisture_advised": false
+     },
+     {
+      "stage": 3,
+      "P_in": 282842.712475,
+      "P_out": 53182.958969,
+      "ratio": 5.318295897,
+      "T_in": 404.678142597,
+      "T_out": 356.011618396,
+      "T_out_isen": 356.011618396,
+      "W_shaft_kW": -4.52342855991,
+      "W_isen_kW": 4.761503747273685,
+      "S_in_W_per_K": 122.7036,
+      "S_out_W_per_K": 123.3723,
+      "S_gen_W_per_K": 0.6687257,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.882277868841,
+      "moisture_advised": false
+     },
+     {
+      "stage": 4,
+      "P_in": 53182.958969,
+      "P_out": 10000,
+      "ratio": 5.3182958969,
+      "T_in": 356.011618396,
+      "T_out": 318.957548207,
+      "T_out_isen": 318.957548207,
+      "W_shaft_kW": -3.78369884937,
+      "W_isen_kW": 3.9828408940736844,
+      "S_in_W_per_K": 123.3723,
+      "S_out_W_per_K": 123.9967,
+      "S_gen_W_per_K": 0.6243537,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.826581607845,
+      "moisture_advised": true
+     }
+    ],
+    "coolers": [],
+    "whole": {
+     "P_out": 10000,
+     "T_out": 318.957548207,
+     "W_shaft_kW": -22.8647579963,
+     "W_isen_kW": 22.8647579963,
+     "S_gen_W_per_K": -2.775558e-14,
+     "station": {
+      "stream": "wholeOut",
+      "T": 318.957548207,
+      "P": 10000,
+      "vf": 0.810323225193,
+      "h_kJ_per_kg": 2130.165933988343,
+      "s_kJ_per_kgK": 6.726378018318069
+     }
+    },
+    "stations": [
+     {
+      "stream": "feed",
+      "T": 773.15,
+      "P": 8000000,
+      "vf": 1,
+      "h_kJ_per_kg": 3399.3725948986958,
+      "s_kJ_per_kgK": 6.726378018318069
+     },
+     {
+      "stream": "s1",
+      "T": 536.877843035,
+      "P": 1504241.23723,
+      "vf": 1,
+      "h_kJ_per_kg": 2955.957943408271,
+      "s_kJ_per_kgK": 6.770258118234805
+     },
+     {
+      "stream": "s2",
+      "T": 404.678142597,
+      "P": 282842.712475,
+      "vf": 0.962684025147,
+      "h_kJ_per_kg": 2641.2342431973357,
+      "s_kJ_per_kgK": 6.811190674437968
+     },
+     {
+      "stream": "s3",
+      "T": 356.011618396,
+      "P": 53182.958969,
+      "vf": 0.888021638867,
+      "h_kJ_per_kg": 2390.141900155426,
+      "s_kJ_per_kgK": 6.848309741881765
+     },
+     {
+      "stream": "s4",
+      "T": 318.957548207,
+      "P": 10000,
+      "vf": 0.831202799371,
+      "h_kJ_per_kg": 2180.111433916181,
+      "s_kJ_per_kgK": 6.8829697474326945
+     }
+    ],
+    "chain": {
+     "W_shaft_kW": -21.96498981511,
+     "cooler_Q_kW": 0,
+     "sum_stage_isentropic_kW": 23.121041910642106,
+     "engine_energy_residual_kW": 0.0,
+     "engine_energy_residual_pct": 0.0,
+     "engine_energy_residual_basis_kW": 44.8297
+    },
+    "overall": {
+     "eta": 0.9606482525931128,
+     "factor": 1.011208686940119
+    },
+    "laws": {
+     "mass": "HOLDS",
+     "elements": "HOLDS",
+     "energy": "HOLDS",
+     "secondLaw": "HOLDS",
+     "exergy": "HOLDS"
+    }
+   },
+   "1.00": {
+    "n": 4,
+    "eta_stage": 1.0,
+    "intercooled": false,
+    "P_out_spec_Pa": [
+     1504241.237235,
+     282842.712475,
+     53182.958969,
+     10000.0
+    ],
+    "fluid": "water",
+    "flow_kg_per_s": 0.018015,
+    "molar_mass_kg_per_mol": 0.018015,
+    "stages": [
+     {
+      "stage": 1,
+      "P_in": 8000000,
+      "P_out": 1504241.23723,
+      "ratio": 5.31829589694,
+      "T_in": 773.15,
+      "T_out": 526.885514356,
+      "T_out_isen": 526.885514356,
+      "W_shaft_kW": -8.40854204898,
+      "W_isen_kW": 8.40854204898,
+      "S_in_W_per_K": 121.1757,
+      "S_out_W_per_K": 121.1757,
+      "S_gen_W_per_K": -4.718448e-13,
+      "second_law": "HOLDS",
+      "vf_out_isen": 1,
+      "moisture_advised": false
+     },
+     {
+      "stage": 2,
+      "P_in": 1504241.23723,
+      "P_out": 282842.712475,
+      "ratio": 5.31829589694,
+      "T_in": 526.885514356,
+      "T_out": 404.678142597,
+      "T_out_isen": 404.678142597,
+      "W_shaft_kW": -5.8676253593,
+      "W_isen_kW": 5.8676253593,
+      "S_in_W_per_K": 121.1757,
+      "S_out_W_per_K": 121.1757,
+      "S_gen_W_per_K": 4.163336e-14,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.946862237033,
+      "moisture_advised": false
+     },
+     {
+      "stage": 3,
+      "P_in": 282842.712475,
+      "P_out": 53182.958969,
+      "ratio": 5.318295897,
+      "T_in": 404.678142597,
+      "T_out": 356.011618396,
+      "T_out_isen": 356.011618396,
+      "W_shaft_kW": -4.68714771188,
+      "W_isen_kW": 4.68714771188,
+      "S_in_W_per_K": 121.1757,
+      "S_out_W_per_K": 121.1757,
+      "S_gen_W_per_K": -4.163336e-14,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.869154629046,
+      "moisture_advised": true
+     },
+     {
+      "stage": 4,
+      "P_in": 53182.958969,
+      "P_out": 10000,
+      "ratio": 5.3182958969,
+      "T_in": 356.011618396,
+      "T_out": 318.957548207,
+      "T_out_isen": 318.957548207,
+      "W_shaft_kW": -3.9014428761,
+      "W_isen_kW": 3.9014428761,
+      "S_in_W_per_K": 121.1757,
+      "S_out_W_per_K": 121.1757,
+      "S_gen_W_per_K": -1.387779e-14,
+      "second_law": "HOLDS",
+      "vf_out_isen": 0.810323225193,
+      "moisture_advised": true
+     }
+    ],
+    "coolers": [],
+    "whole": {
+     "P_out": 10000,
+     "T_out": 318.957548207,
+     "W_shaft_kW": -22.8647579963,
+     "W_isen_kW": 22.8647579963,
+     "S_gen_W_per_K": -2.775558e-14,
+     "station": {
+      "stream": "wholeOut",
+      "T": 318.957548207,
+      "P": 10000,
+      "vf": 0.810323225193,
+      "h_kJ_per_kg": 2130.165933988343,
+      "s_kJ_per_kgK": 6.726378018318069
+     }
+    },
+    "stations": [
+     {
+      "stream": "feed",
+      "T": 773.15,
+      "P": 8000000,
+      "vf": 1,
+      "h_kJ_per_kg": 3399.3725948986958,
+      "s_kJ_per_kgK": 6.726378018318069
+     },
+     {
+      "stream": "s1",
+      "T": 526.885514356,
+      "P": 1504241.23723,
+      "vf": 1,
+      "h_kJ_per_kg": 2932.6203301748546,
+      "s_kJ_per_kgK": 6.726378018318069
+     },
+     {
+      "stream": "s2",
+      "T": 404.678142597,
+      "P": 282842.712475,
+      "vf": 0.946862237033,
+      "h_kJ_per_kg": 2606.9125666833193,
+      "s_kJ_per_kgK": 6.726378018318069
+     },
+     {
+      "stream": "s3",
+      "T": 356.011618396,
+      "P": 53182.958969,
+      "vf": 0.869154629046,
+      "h_kJ_per_kg": 2346.73228847627,
+      "s_kJ_per_kgK": 6.726378018318069
+     },
+     {
+      "stream": "s4",
+      "T": 318.957548207,
+      "P": 10000,
+      "vf": 0.810323225193,
+      "h_kJ_per_kg": 2130.165933988343,
+      "s_kJ_per_kgK": 6.726378018318069
+     }
+    ],
+    "chain": {
+     "W_shaft_kW": -22.86475799626,
+     "cooler_Q_kW": 0,
+     "sum_stage_isentropic_kW": 22.86475799626,
+     "engine_energy_residual_kW": 0.0,
+     "engine_energy_residual_pct": 0.0,
+     "engine_energy_residual_basis_kW": 45.7295
+    },
+    "overall": {
+     "eta": 0.9999999999982506,
+     "factor": 0.9999999999982506
+    },
+    "laws": {
+     "mass": "HOLDS",
+     "elements": "HOLDS",
+     "energy": "HOLDS",
+     "secondLaw": "HOLDS",
+     "exergy": "HOLDS"
+    }
+   }
   }
  },
+ "steamInletSweepN4": {
+  "673.15": {
+   "n": 4,
+   "eta_stage": 0.85,
+   "intercooled": false,
+   "P_out_spec_Pa": [
+    1504241.237235,
+    282842.712475,
+    53182.958969,
+    10000.0
+   ],
+   "fluid": "water",
+   "flow_kg_per_s": 0.018015,
+   "molar_mass_kg_per_mol": 0.018015,
+   "stages": [
+    {
+     "stage": 1,
+     "P_in": 8000000,
+     "P_out": 1504241.23723,
+     "ratio": 5.31829589694,
+     "T_in": 673.15,
+     "T_out": 479.14535296,
+     "T_out_isen": 471.57921035,
+     "W_shaft_kW": -5.88366288161,
+     "W_isen_kW": 6.921956331305883,
+     "S_in_W_per_K": 114.6776,
+     "S_out_W_per_K": 116.8729,
+     "S_gen_W_per_K": 2.195263,
+     "second_law": "HOLDS",
+     "vf_out_isen": 0.981489669287,
+     "moisture_advised": false
+    },
+    {
+     "stage": 2,
+     "P_in": 1504241.23723,
+     "P_out": 282842.712475,
+     "ratio": 5.31829589694,
+     "T_in": 479.14535296,
+     "T_out": 404.678142597,
+     "T_out_isen": 404.678142597,
+     "W_shaft_kW": -4.63144042006,
+     "W_isen_kW": 5.448753435364706,
+     "S_in_W_per_K": 116.8729,
+     "S_out_W_per_K": 118.8925,
+     "S_gen_W_per_K": 2.019657,
+     "second_law": "HOLDS",
+     "vf_out_isen": 0.902305062022,
+     "moisture_advised": false
+    },
+    {
+     "stage": 3,
+     "P_in": 282842.712475,
+     "P_out": 53182.958969,
+     "ratio": 5.318295897,
+     "T_in": 404.678142597,
+     "T_out": 356.011618396,
+     "T_out_isen": 356.011618396,
+     "W_shaft_kW": -3.88962995208,
+     "W_isen_kW": 4.576035237741176,
+     "S_in_W_per_K": 118.8925,
+     "S_out_W_per_K": 120.8206,
+     "S_gen_W_per_K": 1.928033,
+     "second_law": "HOLDS",
+     "vf_out_isen": 0.849544174632,
+     "moisture_advised": true
+    },
+    {
+     "stage": 4,
+     "P_in": 53182.958969,
+     "P_out": 10000,
+     "ratio": 5.3182958969,
+     "T_in": 356.011618396,
+     "T_out": 318.957548207,
+     "T_out_isen": 318.957548207,
+     "W_shaft_kW": -3.30504039162,
+     "W_isen_kW": 3.8882828136705885,
+     "S_in_W_per_K": 120.8206,
+     "S_out_W_per_K": 122.6492,
+     "S_gen_W_per_K": 1.828592,
+     "second_law": "HOLDS",
+     "vf_out_isen": 0.807694643613,
+     "moisture_advised": true
+    }
+   ],
+   "coolers": [],
+   "whole": {
+    "P_out": 10000,
+    "T_out": 318.957548207,
+    "W_shaft_kW": -20.2523547685,
+    "W_isen_kW": 20.2523547685,
+    "S_gen_W_per_K": -1.387779e-14,
+    "station": {
+     "stream": "wholeOut",
+     "T": 318.957548207,
+     "P": 10000,
+     "vf": 0.762227201436,
+     "h_kJ_per_kg": 2015.116655181793,
+     "s_kJ_per_kgK": 6.365673050235914
+    }
+   },
+   "stations": [
+    {
+     "stream": "feed",
+     "T": 673.15,
+     "P": 8000000,
+     "vf": 1,
+     "h_kJ_per_kg": 3139.3106473272273,
+     "s_kJ_per_kgK": 6.365673050235914
+    },
+    {
+     "stream": "s1",
+     "T": 479.14535296,
+     "P": 1504241.23723,
+     "vf": 1,
+     "h_kJ_per_kg": 2812.712652234249,
+     "s_kJ_per_kgK": 6.487532611712462
+    },
+    {
+     "stream": "s2",
+     "T": 404.678142597,
+     "P": 282842.712475,
+     "vf": 0.923219260191,
+     "h_kJ_per_kg": 2555.6246466777684,
+     "s_kJ_per_kgK": 6.599639189564252
+    },
+    {
+     "stream": "s3",
+     "T": 356.011618396,
+     "P": 53182.958969,
+     "vf": 0.866104296454,
+     "h_kJ_per_kg": 2339.714019306134,
+     "s_kJ_per_kgK": 6.706666666666667
+    },
+    {
+     "stream": "s4",
+     "T": 318.957548207,
+     "P": 10000,
+     "vf": 0.821229078004,
+     "h_kJ_per_kg": 2156.2535479433805,
+     "s_kJ_per_kgK": 6.808170968637246
+    }
+   ],
+   "chain": {
+    "W_shaft_kW": -17.70977364537,
+    "cooler_Q_kW": 0,
+    "sum_stage_isentropic_kW": 20.835027818082352,
+    "engine_energy_residual_kW": 0.0,
+    "engine_energy_residual_pct": 0.0,
+    "engine_energy_residual_basis_kW": 37.9621
+   },
+   "overall": {
+    "eta": 0.8744550373428839,
+    "factor": 1.0287706321680987
+   },
+   "laws": {
+    "mass": "HOLDS",
+    "elements": "HOLDS",
+    "energy": "HOLDS",
+    "secondLaw": "HOLDS",
+    "exergy": "HOLDS"
+   }
+  },
+  "773.15": {
+   "n": 4,
+   "eta_stage": 0.85,
+   "intercooled": false,
+   "P_out_spec_Pa": [
+    1504241.237235,
+    282842.712475,
+    53182.958969,
+    10000.0
+   ],
+   "fluid": "water",
+   "flow_kg_per_s": 0.018015,
+   "molar_mass_kg_per_mol": 0.018015,
+   "stages": [
+    {
+     "stage": 1,
+     "P_in": 8000000,
+     "P_out": 1504241.23723,
+     "ratio": 5.31829589694,
+     "T_in": 773.15,
+     "T_out": 557.302446364,
+     "T_out_isen": 526.885514356,
+     "W_shaft_kW": -7.14726074164,
+     "W_isen_kW": 8.408542048988236,
+     "S_in_W_per_K": 121.1757,
+     "S_out_W_per_K": 123.5035,
+     "S_gen_W_per_K": 2.327755,
+     "second_law": "HOLDS",
+     "vf_out_isen": 1,
+     "moisture_advised": false
+    },
+    {
+     "stage": 2,
+     "P_in": 1504241.23723,
+     "P_out": 282842.712475,
+     "ratio": 5.31829589694,
+     "T_in": 557.302446364,
+     "T_out": 404.678142597,
+     "T_out_isen": 404.678142597,
+     "W_shaft_kW": -5.25887601096,
+     "W_isen_kW": 6.186912954070588,
+     "S_in_W_per_K": 123.5035,
+     "S_out_W_per_K": 125.7967,
+     "S_gen_W_per_K": 2.293267,
+     "second_law": "HOLDS",
+     "vf_out_isen": 0.970966885791,
+     "moisture_advised": false
+    },
+    {
+     "stage": 3,
+     "P_in": 282842.712475,
+     "P_out": 53182.958969,
+     "ratio": 5.318295897,
+     "T_in": 404.678142597,
+     "T_out": 356.011618396,
+     "T_out_isen": 356.011618396,
+     "W_shaft_kW": -4.17522855441,
+     "W_isen_kW": 4.91203359342353,
+     "S_in_W_per_K": 125.7967,
+     "S_out_W_per_K": 127.8663,
+     "S_gen_W_per_K": 2.0696,
+     "second_law": "HOLDS",
+     "vf_out_isen": 0.908845171105,
+     "moisture_advised": false
+    },
+    {
+     "stage": 4,
+     "P_in": 53182.958969,
+     "P_out": 10000,
+     "ratio": 5.3182958969,
+     "T_in": 356.011618396,
+     "T_out": 318.957548207,
+     "T_out_isen": 318.957548207,
+     "W_shaft_kW": -3.5269655806,
+     "W_isen_kW": 4.149371271294118,
+     "S_in_W_per_K": 127.8663,
+     "S_out_W_per_K": 129.8177,
+     "S_gen_W_per_K": 1.951377,
+     "second_law": "HOLDS",
+     "vf_out_isen": 0.859844267842,
+     "moisture_advised": true
+    }
+   ],
+   "coolers": [],
+   "whole": {
+    "P_out": 10000,
+    "T_out": 318.957548207,
+    "W_shaft_kW": -22.8647579963,
+    "W_isen_kW": 22.8647579963,
+    "S_gen_W_per_K": -2.775558e-14,
+    "station": {
+     "stream": "wholeOut",
+     "T": 318.957548207,
+     "P": 10000,
+     "vf": 0.810323225193,
+     "h_kJ_per_kg": 2130.165933988343,
+     "s_kJ_per_kgK": 6.726378018318069
+    }
+   },
+   "stations": [
+    {
+     "stream": "feed",
+     "T": 773.15,
+     "P": 8000000,
+     "vf": 1,
+     "h_kJ_per_kg": 3399.3725948986958,
+     "s_kJ_per_kgK": 6.726378018318069
+    },
+    {
+     "stream": "s1",
+     "T": 557.302446364,
+     "P": 1504241.23723,
+     "vf": 1,
+     "h_kJ_per_kg": 3002.6331698306967,
+     "s_kJ_per_kgK": 6.8555925617540945
+    },
+    {
+     "stream": "s2",
+     "T": 404.678142597,
+     "P": 282842.712475,
+     "vf": 0.994714395219,
+     "h_kJ_per_kg": 2710.7166552039967,
+     "s_kJ_per_kgK": 6.982886483485984
+    },
+    {
+     "stream": "s3",
+     "T": 356.011618396,
+     "P": 53182.958969,
+     "vf": 0.926621230614,
+     "h_kJ_per_kg": 2478.9526499639187,
+     "s_kJ_per_kgK": 7.097768526228143
+    },
+    {
+     "stream": "s4",
+     "T": 318.957548207,
+     "P": 10000,
+     "vf": 0.874287505622,
+     "h_kJ_per_kg": 2283.173267194005,
+     "s_kJ_per_kgK": 7.20608936996947
+    }
+   ],
+   "chain": {
+    "W_shaft_kW": -20.108330887610002,
+    "cooler_Q_kW": 0,
+    "sum_stage_isentropic_kW": 23.656859867776472,
+    "engine_energy_residual_kW": 0.0,
+    "engine_energy_residual_pct": 0.0,
+    "engine_energy_residual_basis_kW": 42.9731
+   },
+   "overall": {
+    "eta": 0.8794464778881086,
+    "factor": 1.0346429151624807
+   },
+   "laws": {
+    "mass": "HOLDS",
+    "elements": "HOLDS",
+    "energy": "HOLDS",
+    "secondLaw": "HOLDS",
+    "exergy": "HOLDS"
+   }
+  },
+  "873.15": {
+   "n": 4,
+   "eta_stage": 0.85,
+   "intercooled": false,
+   "P_out_spec_Pa": [
+    1504241.237235,
+    282842.712475,
+    53182.958969,
+    10000.0
+   ],
+   "fluid": "water",
+   "flow_kg_per_s": 0.018015,
+   "molar_mass_kg_per_mol": 0.018015,
+   "stages": [
+    {
+     "stage": 1,
+     "P_in": 8000000,
+     "P_out": 1504241.23723,
+     "ratio": 5.31829589694,
+     "T_in": 873.15,
+     "T_out": 638.140977785,
+     "T_out_isen": 600.714038992,
+     "W_shaft_kW": -8.32161232889,
+     "W_isen_kW": 9.790132151635294,
+     "S_in_W_per_K": 126.5031,
+     "S_out_W_per_K": 128.8747,
+     "S_gen_W_per_K": 2.371612,
+     "second_law": "HOLDS",
+     "vf_out_isen": 1,
+     "moisture_advised": false
+    },
+    {
+     "stage": 2,
+     "P_in": 1504241.23723,
+     "P_out": 282842.712475,
+     "ratio": 5.31829589694,
+     "T_in": 638.140977785,
+     "T_out": 460.876990765,
+     "T_out_isen": 432.178016568,
+     "W_shaft_kW": -6.10547226468,
+     "W_isen_kW": 7.182908546682354,
+     "S_in_W_per_K": 128.8747,
+     "S_out_W_per_K": 131.2888,
+     "S_gen_W_per_K": 2.414085,
+     "second_law": "HOLDS",
+     "vf_out_isen": 1,
+     "moisture_advised": false
+    },
+    {
+     "stage": 3,
+     "P_in": 282842.712475,
+     "P_out": 53182.958969,
+     "ratio": 5.318295897,
+     "T_in": 460.876990765,
+     "T_out": 356.011618396,
+     "T_out_isen": 356.011618396,
+     "W_shaft_kW": -4.51722765689,
+     "W_isen_kW": 5.314385478694118,
+     "S_in_W_per_K": 131.2888,
+     "S_out_W_per_K": 133.5279,
+     "S_gen_W_per_K": 2.239124,
+     "second_law": "HOLDS",
+     "vf_out_isen": 0.956017207372,
+     "moisture_advised": false
+    },
+    {
+     "stage": 4,
+     "P_in": 53182.958969,
+     "P_out": 10000,
+     "ratio": 5.3182958969,
+     "T_in": 356.011618396,
+     "T_out": 318.957548207,
+     "T_out_isen": 318.957548207,
+     "W_shaft_kW": -3.70529252827,
+     "W_isen_kW": 4.359167680317648,
+     "S_in_W_per_K": 133.5279,
+     "S_out_W_per_K": 135.578,
+     "S_gen_W_per_K": 2.050041,
+     "second_law": "HOLDS",
+     "vf_out_isen": 0.901748854488,
+     "moisture_advised": false
+    }
+   ],
+   "coolers": [],
+   "whole": {
+    "P_out": 10000,
+    "T_out": 318.957548207,
+    "W_shaft_kW": -25.5440964697,
+    "W_isen_kW": 25.5440964697,
+    "S_gen_W_per_K": -2.775558e-14,
+    "station": {
+     "stream": "wholeOut",
+     "T": 318.957548207,
+     "P": 10000,
+     "vf": 0.849754218336,
+     "h_kJ_per_kg": 2224.487812794893,
+     "s_kJ_per_kgK": 7.02209825145712
+    }
+   },
+   "stations": [
+    {
+     "stream": "feed",
+     "T": 873.15,
+     "P": 8000000,
+     "vf": 1,
+     "h_kJ_per_kg": 3642.422670951985,
+     "s_kJ_per_kgK": 7.02209825145712
+    },
+    {
+     "stream": "s1",
+     "T": 638.140977785,
+     "P": 1504241.23723,
+     "vf": 1,
+     "h_kJ_per_kg": 3180.495813921732,
+     "s_kJ_per_kgK": 7.153744102137108
+    },
+    {
+     "stream": "s2",
+     "T": 460.876990765,
+     "P": 282842.712475,
+     "vf": 1,
+     "h_kJ_per_kg": 2841.585335681377,
+     "s_kJ_per_kgK": 7.2877490979739115
+    },
+    {
+     "stream": "s3",
+     "T": 356.011618396,
+     "P": 53182.958969,
+     "vf": 0.975249330021,
+     "h_kJ_per_kg": 2590.8372004107687,
+     "s_kJ_per_kgK": 7.412039966694421
+    },
+    {
+     "stream": "s4",
+     "T": 318.957548207,
+     "P": 10000,
+     "vf": 0.916922356981,
+     "h_kJ_per_kg": 2385.159013993894,
+     "s_kJ_per_kgK": 7.525839578129337
+    }
+   ],
+   "chain": {
+    "W_shaft_kW": -22.64960477873,
+    "cooler_Q_kW": 0,
+    "sum_stage_isentropic_kW": 26.646593857329414,
+    "engine_energy_residual_kW": 0.0,
+    "engine_energy_residual_pct": 0.0,
+    "engine_energy_residual_basis_kW": 48.1937
+   },
+   "overall": {
+    "eta": 0.8866864719837165,
+    "factor": 1.0431605552749605
+   },
+   "laws": {
+    "mass": "HOLDS",
+    "elements": "HOLDS",
+    "energy": "HOLDS",
+    "secondLaw": "HOLDS",
+    "exergy": "HOLDS"
+   }
+  },
+  "973.15": {
+   "n": 4,
+   "eta_stage": 0.85,
+   "intercooled": false,
+   "P_out_spec_Pa": [
+    1504241.237235,
+    282842.712475,
+    53182.958969,
+    10000.0
+   ],
+   "fluid": "water",
+   "flow_kg_per_s": 0.018015,
+   "molar_mass_kg_per_mol": 0.018015,
+   "stages": [
+    {
+     "stage": 1,
+     "P_in": 8000000,
+     "P_out": 1504241.23723,
+     "ratio": 5.31829589694,
+     "T_in": 973.15,
+     "T_out": 719.947189633,
+     "T_out_isen": 677.189840446,
+     "W_shaft_kW": -9.45386174163,
+     "W_isen_kW": 11.122190284270589,
+     "S_in_W_per_K": 131.1912,
+     "S_out_W_per_K": 133.5801,
+     "S_gen_W_per_K": 2.388921,
+     "second_law": "HOLDS",
+     "vf_out_isen": 1,
+     "moisture_advised": false
+    },
+    {
+     "stage": 2,
+     "P_in": 1504241.23723,
+     "P_out": 282842.712475,
+     "ratio": 5.31829589694,
+     "T_in": 719.947189633,
+     "T_out": 524.082699637,
+     "T_out_isen": 490.429729552,
+     "W_shaft_kW": -6.9762506356,
+     "W_isen_kW": 8.207353688941176,
+     "S_in_W_per_K": 133.5801,
+     "S_out_W_per_K": 136.0081,
+     "S_gen_W_per_K": 2.427927,
+     "second_law": "HOLDS",
+     "vf_out_isen": 1,
+     "moisture_advised": false
+    },
+    {
+     "stage": 3,
+     "P_in": 282842.712475,
+     "P_out": 53182.958969,
+     "ratio": 5.318295897,
+     "T_in": 524.082699637,
+     "T_out": 376.916721269,
+     "T_out_isen": 356.011618396,
+     "W_shaft_kW": -5.06160765893,
+     "W_isen_kW": 5.954832539917647,
+     "S_in_W_per_K": 136.0081,
+     "S_out_W_per_K": 138.4577,
+     "S_gen_W_per_K": 2.449634,
+     "second_law": "HOLDS",
+     "vf_out_isen": 0.996551571439,
+     "moisture_advised": false
+    },
+    {
+     "stage": 4,
+     "P_in": 53182.958969,
+     "P_out": 10000,
+     "ratio": 5.3182958969,
+     "T_in": 376.916721269,
+     "T_out": 318.957548207,
+     "T_out_isen": 318.957548207,
+     "W_shaft_kW": -3.87852350695,
+     "W_isen_kW": 4.5629688317058825,
+     "S_in_W_per_K": 138.4577,
+     "S_out_W_per_K": 140.6036,
+     "S_gen_W_per_K": 2.145885,
+     "second_law": "HOLDS",
+     "vf_out_isen": 0.93823687588,
+     "moisture_advised": false
+    }
+   ],
+   "coolers": [],
+   "whole": {
+    "P_out": 10000,
+    "T_out": 318.957548207,
+    "W_shaft_kW": -28.3723847665,
+    "W_isen_kW": 28.3723847665,
+    "S_gen_W_per_K": -2.775558e-14,
+    "station": {
+     "stream": "wholeOut",
+     "T": 318.957548207,
+     "P": 10000,
+     "vf": 0.884453574281,
+     "h_kJ_per_kg": 2307.4912622425754,
+     "s_kJ_per_kgK": 7.282331390507911
+    }
+   },
+   "stations": [
+    {
+     "stream": "feed",
+     "T": 973.15,
+     "P": 8000000,
+     "vf": 1,
+     "h_kJ_per_kg": 3882.4224177518736,
+     "s_kJ_per_kgK": 7.282331390507911
+    },
+    {
+     "stream": "s1",
+     "T": 719.947189633,
+     "P": 1504241.23723,
+     "vf": 1,
+     "h_kJ_per_kg": 3357.6451909575353,
+     "s_kJ_per_kgK": 7.414937552039966
+    },
+    {
+     "stream": "s2",
+     "T": 524.082699637,
+     "P": 282842.712475,
+     "vf": 1,
+     "h_kJ_per_kg": 2970.398416847072,
+     "s_kJ_per_kgK": 7.549714127116292
+    },
+    {
+     "stream": "s3",
+     "T": 376.916721269,
+     "P": 53182.958969,
+     "vf": 1,
+     "h_kJ_per_kg": 2689.4321299250623,
+     "s_kJ_per_kgK": 7.685689703025256
+    },
+    {
+     "stream": "s4",
+     "T": 318.957548207,
+     "P": 10000,
+     "vf": 0.95411977464,
+     "h_kJ_per_kg": 2474.1380135220647,
+     "s_kJ_per_kgK": 7.80480710519012
+    }
+   ],
+   "chain": {
+    "W_shaft_kW": -25.37024354311,
+    "cooler_Q_kW": 0,
+    "sum_stage_isentropic_kW": 29.847345344835293,
+    "engine_energy_residual_kW": 0.0,
+    "engine_energy_residual_pct": 0.0,
+    "engine_energy_residual_basis_kW": 53.7426
+   },
+   "overall": {
+    "eta": 0.8941879137725953,
+    "factor": 1.0519857809089357
+   },
+   "laws": {
+    "mass": "HOLDS",
+    "elements": "HOLDS",
+    "energy": "HOLDS",
+    "secondLaw": "HOLDS",
+    "exergy": "HOLDS"
+   }
+  }
+ },
+ "saturatedVapor": [
+  {
+   "T": 301.437395,
+   "P": 3846.62772,
+   "h_kJ_per_kg": 2552.4916200000002,
+   "s_kJ_per_kgK": 8.487463422000001
+  },
+  {
+   "T": 304.5793277,
+   "P": 4607.792381,
+   "h_kJ_per_kg": 2558.160901,
+   "s_kJ_per_kgK": 8.423006385999999
+  },
+  {
+   "T": 307.7212605,
+   "P": 5496.518843,
+   "h_kJ_per_kg": 2563.814402,
+   "s_kJ_per_kgK": 8.360253363
+  },
+  {
+   "T": 310.8631933,
+   "P": 6530.149815,
+   "h_kJ_per_kg": 2569.451071,
+   "s_kJ_per_kgK": 8.299144732
+  },
+  {
+   "T": 314.0051261,
+   "P": 7727.789735,
+   "h_kJ_per_kg": 2575.069798,
+   "s_kJ_per_kgK": 8.239623222
+  },
+  {
+   "T": 317.1470588,
+   "P": 9110.412149,
+   "h_kJ_per_kg": 2580.669411,
+   "s_kJ_per_kgK": 8.181633771
+  },
+  {
+   "T": 320.2889916,
+   "P": 10700.967,
+   "h_kJ_per_kg": 2586.248667,
+   "s_kJ_per_kgK": 8.125123388
+  },
+  {
+   "T": 323.4309244,
+   "P": 12524.48733,
+   "h_kJ_per_kg": 2591.806258,
+   "s_kJ_per_kgK": 8.070041041
+  },
+  {
+   "T": 326.5728571,
+   "P": 14608.19491,
+   "h_kJ_per_kg": 2597.3408050000003,
+   "s_kJ_per_kgK": 8.016337539
+  },
+  {
+   "T": 329.7147899,
+   "P": 16981.60434,
+   "h_kJ_per_kg": 2602.850856,
+   "s_kJ_per_kgK": 7.96396544
+  },
+  {
+   "T": 332.8567227,
+   "P": 19676.62515,
+   "h_kJ_per_kg": 2608.334892,
+   "s_kJ_per_kgK": 7.912878958
+  },
+  {
+   "T": 335.9986555,
+   "P": 22727.66148,
+   "h_kJ_per_kg": 2613.791322,
+   "s_kJ_per_kgK": 7.863033878
+  },
+  {
+   "T": 339.1405882,
+   "P": 26171.70892,
+   "h_kJ_per_kg": 2619.218485,
+   "s_kJ_per_kgK": 7.814387484
+  },
+  {
+   "T": 342.282521,
+   "P": 30048.44821,
+   "h_kJ_per_kg": 2624.614653,
+   "s_kJ_per_kgK": 7.76689848
+  },
+  {
+   "T": 345.4244538,
+   "P": 34400.33532,
+   "h_kJ_per_kg": 2629.978026,
+   "s_kJ_per_kgK": 7.72052693
+  },
+  {
+   "T": 348.5663866,
+   "P": 39272.68776,
+   "h_kJ_per_kg": 2635.3067370000003,
+   "s_kJ_per_kgK": 7.675234187
+  },
+  {
+   "T": 351.7083193,
+   "P": 44713.76673,
+   "h_kJ_per_kg": 2640.5988509999997,
+   "s_kJ_per_kgK": 7.63098284
+  },
+  {
+   "T": 354.8502521,
+   "P": 50774.85496,
+   "h_kJ_per_kg": 2645.852365,
+   "s_kJ_per_kgK": 7.587736654
+  },
+  {
+   "T": 357.9921849,
+   "P": 57510.3299,
+   "h_kJ_per_kg": 2651.0652059999998,
+   "s_kJ_per_kgK": 7.545460518
+  },
+  {
+   "T": 361.1341176,
+   "P": 64977.73232,
+   "h_kJ_per_kg": 2656.235234,
+   "s_kJ_per_kgK": 7.5041204
+  },
+  {
+   "T": 364.2760504,
+   "P": 73237.82994,
+   "h_kJ_per_kg": 2661.3602450000003,
+   "s_kJ_per_kgK": 7.463683298
+  },
+  {
+   "T": 367.4179832,
+   "P": 82354.67622,
+   "h_kJ_per_kg": 2666.4379670000003,
+   "s_kJ_per_kgK": 7.424117205
+  },
+  {
+   "T": 370.559916,
+   "P": 92395.66399,
+   "h_kJ_per_kg": 2671.466068,
+   "s_kJ_per_kgK": 7.385391069000001
+  },
+  {
+   "T": 373.7018487,
+   "P": 103431.5742,
+   "h_kJ_per_kg": 2676.442156,
+   "s_kJ_per_kgK": 7.347474765
+  },
+  {
+   "T": 376.8437815,
+   "P": 115536.6195,
+   "h_kJ_per_kg": 2681.363788,
+   "s_kJ_per_kgK": 7.310339068
+  },
+  {
+   "T": 379.9857143,
+   "P": 128788.483,
+   "h_kJ_per_kg": 2686.22847,
+   "s_kJ_per_kgK": 7.2739556290000005
+  },
+  {
+   "T": 383.1276471,
+   "P": 143268.3515,
+   "h_kJ_per_kg": 2691.0336669999997,
+   "s_kJ_per_kgK": 7.238296955
+  },
+  {
+   "T": 386.2695798,
+   "P": 159060.9448,
+   "h_kJ_per_kg": 2695.77681,
+   "s_kJ_per_kgK": 7.203336394
+  },
+  {
+   "T": 389.4115126,
+   "P": 176254.5392,
+   "h_kJ_per_kg": 2700.4553029999997,
+   "s_kJ_per_kgK": 7.169048120999999
+  },
+  {
+   "T": 392.5534454,
+   "P": 194940.987,
+   "h_kJ_per_kg": 2705.066534,
+   "s_kJ_per_kgK": 7.135407123
+  },
+  {
+   "T": 395.6953782,
+   "P": 215215.7315,
+   "h_kJ_per_kg": 2709.607876,
+   "s_kJ_per_kgK": 7.102389185
+  },
+  {
+   "T": 398.8373109,
+   "P": 237177.8169,
+   "h_kJ_per_kg": 2714.076701,
+   "s_kJ_per_kgK": 7.069970879
+  },
+  {
+   "T": 401.9792437,
+   "P": 260929.895,
+   "h_kJ_per_kg": 2718.4703849999996,
+   "s_kJ_per_kgK": 7.038129544999999
+  },
+  {
+   "T": 405.1211765,
+   "P": 286578.227,
+   "h_kJ_per_kg": 2722.786308,
+   "s_kJ_per_kgK": 7.006843273
+  },
+  {
+   "T": 408.2631092,
+   "P": 314232.6824,
+   "h_kJ_per_kg": 2727.021866,
+   "s_kJ_per_kgK": 6.976090886
+  },
+  {
+   "T": 411.405042,
+   "P": 344006.7336,
+   "h_kJ_per_kg": 2731.174465,
+   "s_kJ_per_kgK": 6.945851909
+  },
+  {
+   "T": 414.5469748,
+   "P": 376017.4472,
+   "h_kJ_per_kg": 2735.241525,
+   "s_kJ_per_kgK": 6.916106545
+  },
+  {
+   "T": 417.6889076,
+   "P": 410385.4726,
+   "h_kJ_per_kg": 2739.2204739999997,
+   "s_kJ_per_kgK": 6.886835643
+  },
+  {
+   "T": 420.8308403,
+   "P": 447235.0274,
+   "h_kJ_per_kg": 2743.10875,
+   "s_kJ_per_kgK": 6.8580206619999995
+  },
+  {
+   "T": 423.9727731,
+   "P": 486693.8802,
+   "h_kJ_per_kg": 2746.903789,
+   "s_kJ_per_kgK": 6.829643634
+  },
+  {
+   "T": 427.1147059,
+   "P": 528893.3309,
+   "h_kJ_per_kg": 2750.6030180000002,
+   "s_kJ_per_kgK": 6.801687127
+  },
+  {
+   "T": 430.2566387,
+   "P": 573968.1891,
+   "h_kJ_per_kg": 2754.203852,
+   "s_kJ_per_kgK": 6.774134199
+  },
+  {
+   "T": 433.3985714,
+   "P": 622056.7503,
+   "h_kJ_per_kg": 2757.703676,
+   "s_kJ_per_kgK": 6.746968366
+  },
+  {
+   "T": 436.5405042,
+   "P": 673300.7708,
+   "h_kJ_per_kg": 2761.099841,
+   "s_kJ_per_kgK": 6.720173555000001
+  },
+  {
+   "T": 439.682437,
+   "P": 727845.4412,
+   "h_kJ_per_kg": 2764.3896529999997,
+   "s_kJ_per_kgK": 6.693734067
+  },
+  {
+   "T": 442.8243697,
+   "P": 785839.3586,
+   "h_kJ_per_kg": 2767.5703590000003,
+   "s_kJ_per_kgK": 6.667634543999999
+  },
+  {
+   "T": 445.9663025,
+   "P": 847434.4981,
+   "h_kJ_per_kg": 2770.63914,
+   "s_kJ_per_kgK": 6.641859932
+  },
+  {
+   "T": 449.1082353,
+   "P": 912786.1842,
+   "h_kJ_per_kg": 2773.593104,
+   "s_kJ_per_kgK": 6.61639545
+  },
+  {
+   "T": 452.2501681,
+   "P": 982053.0614,
+   "h_kJ_per_kg": 2776.429274,
+   "s_kJ_per_kgK": 6.591226563
+  },
+  {
+   "T": 455.3921008,
+   "P": 1055397.065,
+   "h_kJ_per_kg": 2779.1445830000002,
+   "s_kJ_per_kgK": 6.566338958999999
+  },
+  {
+   "T": 458.5340336,
+   "P": 1132983.393,
+   "h_kJ_per_kg": 2781.735864,
+   "s_kJ_per_kgK": 6.541718524
+  },
+  {
+   "T": 461.6759664,
+   "P": 1214980.477,
+   "h_kJ_per_kg": 2784.19985,
+   "s_kJ_per_kgK": 6.517351323
+  },
+  {
+   "T": 464.8178992,
+   "P": 1301559.958,
+   "h_kJ_per_kg": 2786.533164,
+   "s_kJ_per_kgK": 6.493223583
+  },
+  {
+   "T": 467.9598319,
+   "P": 1392896.656,
+   "h_kJ_per_kg": 2788.732316,
+   "s_kJ_per_kgK": 6.469321677
+  },
+  {
+   "T": 471.1017647,
+   "P": 1489168.551,
+   "h_kJ_per_kg": 2790.793697,
+   "s_kJ_per_kgK": 6.445632111
+  },
+  {
+   "T": 474.2436975,
+   "P": 1590556.758,
+   "h_kJ_per_kg": 2792.713574,
+   "s_kJ_per_kgK": 6.422141504
+  },
+  {
+   "T": 477.3856303,
+   "P": 1697245.51,
+   "h_kJ_per_kg": 2794.488088,
+   "s_kJ_per_kgK": 6.398836578
+  },
+  {
+   "T": 480.527563,
+   "P": 1809422.139,
+   "h_kJ_per_kg": 2796.113244,
+   "s_kJ_per_kgK": 6.375704141
+  },
+  {
+   "T": 483.6694958,
+   "P": 1927277.064,
+   "h_kJ_per_kg": 2797.584908,
+   "s_kJ_per_kgK": 6.352731071999999
+  },
+  {
+   "T": 486.8114286,
+   "P": 2051003.782,
+   "h_kJ_per_kg": 2798.898799,
+   "s_kJ_per_kgK": 6.329904303999999
+  },
+  {
+   "T": 489.9533613,
+   "P": 2180798.861,
+   "h_kJ_per_kg": 2800.0504819999996,
+   "s_kJ_per_kgK": 6.307210807000001
+  },
+  {
+   "T": 493.0952941,
+   "P": 2316861.939,
+   "h_kJ_per_kg": 2801.035358,
+   "s_kJ_per_kgK": 6.284637568
+  },
+  {
+   "T": 496.2372269,
+   "P": 2459395.732,
+   "h_kJ_per_kg": 2801.848654,
+   "s_kJ_per_kgK": 6.262171572000001
+  },
+  {
+   "T": 499.3791597,
+   "P": 2608606.037,
+   "h_kJ_per_kg": 2802.485417,
+   "s_kJ_per_kgK": 6.23979978
+  },
+  {
+   "T": 502.5210924,
+   "P": 2764701.756,
+   "h_kJ_per_kg": 2802.9404959999997,
+   "s_kJ_per_kgK": 6.2175091060000005
+  },
+  {
+   "T": 505.6630252,
+   "P": 2927894.916,
+   "h_kJ_per_kg": 2803.208532,
+   "s_kJ_per_kgK": 6.195286388
+  },
+  {
+   "T": 508.804958,
+   "P": 3098400.7,
+   "h_kJ_per_kg": 2803.283942,
+   "s_kJ_per_kgK": 6.173118367
+  },
+  {
+   "T": 511.9468908,
+   "P": 3276437.487,
+   "h_kJ_per_kg": 2803.1609019999996,
+   "s_kJ_per_kgK": 6.150991645
+  },
+  {
+   "T": 515.0888235,
+   "P": 3462226.906,
+   "h_kJ_per_kg": 2802.833326,
+   "s_kJ_per_kgK": 6.128892659
+  },
+  {
+   "T": 518.2307563,
+   "P": 3655993.888,
+   "h_kJ_per_kg": 2802.2948420000002,
+   "s_kJ_per_kgK": 6.106807633000001
+  },
+  {
+   "T": 521.3726891,
+   "P": 3857966.747,
+   "h_kJ_per_kg": 2801.538767,
+   "s_kJ_per_kgK": 6.084722531000001
+  },
+  {
+   "T": 524.5146218,
+   "P": 4068377.258,
+   "h_kJ_per_kg": 2800.558069,
+   "s_kJ_per_kgK": 6.062623005000001
+  },
+  {
+   "T": 527.6565546,
+   "P": 4287460.758,
+   "h_kJ_per_kg": 2799.3453360000003,
+   "s_kJ_per_kgK": 6.040494329
+  },
+  {
+   "T": 530.7984874,
+   "P": 4515456.263,
+   "h_kJ_per_kg": 2797.8927259999996,
+   "s_kJ_per_kgK": 6.018321329
+  },
+  {
+   "T": 533.9404202,
+   "P": 4752606.598,
+   "h_kJ_per_kg": 2796.191921,
+   "s_kJ_per_kgK": 5.996088293
+  },
+  {
+   "T": 537.0823529,
+   "P": 4999158.548,
+   "h_kJ_per_kg": 2794.234063,
+   "s_kJ_per_kgK": 5.973778886
+  },
+  {
+   "T": 540.2242857,
+   "P": 5255363.037,
+   "h_kJ_per_kg": 2792.00969,
+   "s_kJ_per_kgK": 5.951376037
+  },
+  {
+   "T": 543.3662185,
+   "P": 5521475.316,
+   "h_kJ_per_kg": 2789.508663,
+   "s_kJ_per_kgK": 5.928861823
+  },
+  {
+   "T": 546.5081513,
+   "P": 5797755.197,
+   "h_kJ_per_kg": 2786.7200789999997,
+   "s_kJ_per_kgK": 5.906217342
+  },
+  {
+   "T": 549.650084,
+   "P": 6084467.302,
+   "h_kJ_per_kg": 2783.632179,
+   "s_kJ_per_kgK": 5.883422573
+  },
+  {
+   "T": 552.7920168,
+   "P": 6381881.354,
+   "h_kJ_per_kg": 2780.2322480000003,
+   "s_kJ_per_kgK": 5.860456222
+  },
+  {
+   "T": 555.9339496,
+   "P": 6690272.5,
+   "h_kJ_per_kg": 2776.5065019999997,
+   "s_kJ_per_kgK": 5.8372955609999995
+  },
+  {
+   "T": 559.0758824,
+   "P": 7009921.685,
+   "h_kJ_per_kg": 2772.439971,
+   "s_kJ_per_kgK": 5.813916248000001
+  },
+  {
+   "T": 562.2178151,
+   "P": 7341116.065,
+   "h_kJ_per_kg": 2768.016358,
+   "s_kJ_per_kgK": 5.790292137000001
+  },
+  {
+   "T": 565.3597479,
+   "P": 7684149.478,
+   "h_kJ_per_kg": 2763.2178900000004,
+   "s_kJ_per_kgK": 5.766395055
+  },
+  {
+   "T": 568.5016807,
+   "P": 8039322.985,
+   "h_kJ_per_kg": 2758.025138,
+   "s_kJ_per_kgK": 5.742194542999999
+  },
+  {
+   "T": 571.6436134,
+   "P": 8406945.463,
+   "h_kJ_per_kg": 2752.416804,
+   "s_kJ_per_kgK": 5.71765755
+  },
+  {
+   "T": 574.7855462,
+   "P": 8787334.301,
+   "h_kJ_per_kg": 2746.369451,
+   "s_kJ_per_kgK": 5.692748032000001
+  },
+  {
+   "T": 577.927479,
+   "P": 9180816.169,
+   "h_kJ_per_kg": 2739.857168,
+   "s_kJ_per_kgK": 5.667426451
+  },
+  {
+   "T": 581.0694118,
+   "P": 9587727.904,
+   "h_kJ_per_kg": 2732.8511200000003,
+   "s_kJ_per_kgK": 5.641649103
+  },
+  {
+   "T": 584.2113445,
+   "P": 10008417.52,
+   "h_kJ_per_kg": 2725.3189759999996,
+   "s_kJ_per_kgK": 5.615367245000001
+  },
+  {
+   "T": 587.3532773,
+   "P": 10443245.35,
+   "h_kJ_per_kg": 2717.224152,
+   "s_kJ_per_kgK": 5.588525943
+  },
+  {
+   "T": 590.4952101,
+   "P": 10892585.37,
+   "h_kJ_per_kg": 2708.524841,
+   "s_kJ_per_kgK": 5.561062594
+  },
+  {
+   "T": 593.6371429,
+   "P": 11356826.69,
+   "h_kJ_per_kg": 2699.172769,
+   "s_kJ_per_kgK": 5.5329050429999995
+  },
+  {
+   "T": 596.7790756,
+   "P": 11836375.31,
+   "h_kJ_per_kg": 2689.1116519999996,
+   "s_kJ_per_kgK": 5.503969237000001
+  },
+  {
+   "T": 599.9210084,
+   "P": 12331656.12,
+   "h_kJ_per_kg": 2678.275283,
+   "s_kJ_per_kgK": 5.474156366
+  },
+  {
+   "T": 603.0629412,
+   "P": 12843115.22,
+   "h_kJ_per_kg": 2666.5852480000003,
+   "s_kJ_per_kgK": 5.4433494499999995
+  },
+  {
+   "T": 606.2048739,
+   "P": 13371222.67,
+   "h_kJ_per_kg": 2653.948215,
+   "s_kJ_per_kgK": 5.411409346
+  },
+  {
+   "T": 609.3468067,
+   "P": 13916475.68,
+   "h_kJ_per_kg": 2640.2527999999998,
+   "s_kJ_per_kgK": 5.37817018
+  },
+  {
+   "T": 612.4887395,
+   "P": 14479402.39,
+   "h_kJ_per_kg": 2625.365992,
+   "s_kJ_per_kgK": 5.34343419
+  },
+  {
+   "T": 615.6306723,
+   "P": 15060566.45,
+   "h_kJ_per_kg": 2609.129122,
+   "s_kJ_per_kgK": 5.30696599
+  },
+  {
+   "T": 618.772605,
+   "P": 15660572.5,
+   "h_kJ_per_kg": 2591.353332,
+   "s_kJ_per_kgK": 5.268486199
+  },
+  {
+   "T": 621.9145378,
+   "P": 16280073.13,
+   "h_kJ_per_kg": 2571.814454,
+   "s_kJ_per_kgK": 5.227664287
+  },
+  {
+   "T": 625.0564706,
+   "P": 16919777.59,
+   "h_kJ_per_kg": 2550.241826,
+   "s_kJ_per_kgK": 5.184103245999999
+  },
+  {
+   "T": 628.1984034,
+   "P": 17580463.71,
+   "h_kJ_per_kg": 2526.05473,
+   "s_kJ_per_kgK": 5.136916104
+  },
+  {
+   "T": 631.3403361,
+   "P": 18262995.12,
+   "h_kJ_per_kg": 2498.632287,
+   "s_kJ_per_kgK": 5.085175001
+  },
+  {
+   "T": 634.4822689,
+   "P": 18968349.46,
+   "h_kJ_per_kg": 2466.929892,
+   "s_kJ_per_kgK": 5.027301298
+  },
+  {
+   "T": 637.6242017,
+   "P": 19697673.82,
+   "h_kJ_per_kg": 2429.134708,
+   "s_kJ_per_kgK": 4.960543297
+  }
+ ],
  "intercoolingSweep": {
   "note": "two compressor stages 1 to 16 bar, eta 0.85, coolers to 298.15 K; work = sum of the two stage W_shaft_kW",
   "rows": {

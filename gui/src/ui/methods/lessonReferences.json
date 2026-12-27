@@ -407,6 +407,59 @@
         }
       ]
     },
+    "heat-of-reaction": {
+      "references": [
+        {
+          "text": "Pöpken, T.; Götze, L.; Gmehling, J. (2000). Reaction Kinetics and Chemical Equilibrium of Homogeneously and Heterogeneously Catalyzed Acetic Acid Esterification with Methanol and Methyl Acetate Hydrolysis. Ind. Eng. Chem. Res. 39(7), 2601–2611.",
+          "doi": "10.1021/ie000063q",
+          "note": "The equilibrium constant at 298.15 K with the heat of reaction of its slope, and the activation energies of the adsorption-based rate law, as the shipped cases quote them.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie000063q: authors, title, journal, volume, issue, pages and year matched; the numbers are those of column05_reactive_methylacetate (README) and cstr07_lhhw_methylAcetate (constant/reactions, Table 11); the paper was not reopened",
+            "date": "2026-12-27"
+          }
+        },
+        {
+          "text": "Hall, H. K., Jr.; Baldt, J. H. (1971). Thermochemistry of strained-ring bridgehead nitriles and esters. J. Am. Chem. Soc. 93(1), 140–145.",
+          "doi": "10.1021/ja00730a025",
+          "note": "The second value of the enthalpy of formation of liquid methyl acetate, with its uncertainty, in Example 5.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ja00730a025: authors, title, journal, volume, issue, pages and year matched; the value is the check written on the record methylAcetate.dat, which names the authors; the paper was not opened",
+            "date": "2026-12-27"
+          }
+        },
+        {
+          "text": "Parker, V. B. (1965). Thermal Properties of Aqueous Uni-univalent Electrolytes. NSRDS-NBS 2. National Bureau of Standards, Washington.",
+          "note": "Page 1: heat of ionization of water at 25 °C and infinite dilution, 13 345 cal/mol, the measured heat of neutralization of Example 6.",
+          "verified": {
+            "method": "web",
+            "evidence": "the reference of the chapter calorimetry, verified there on 2026-12-23; the value is read here from calorimetryFacts.ts",
+            "date": "2026-12-27"
+          }
+        },
+        {
+          "text": "Furusawa, T.; Nishimura, H.; Miyauchi, T. (1969). Experimental study of a bistable continuous stirred-tank reactor. J. Chem. Eng. Japan 2(1), 95–100.",
+          "doi": "10.1252/jcej.2.95",
+          "note": "The temperature rise of the hydration of propylene oxide, measured in an insulated vessel and in the running reactor (Example 9).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1252/jcej.2.95: authors, title, journal, volume, issue, pages and year matched; the two rises are those stated in cstr08_furusawa_bistable (flowsheetDict); the paper was not reopened",
+            "date": "2026-12-27"
+          }
+        },
+        {
+          "text": "Stoessel, F. (2020). Thermal Safety of Chemical Processes, 2nd ed. Wiley-VCH.",
+          "doi": "10.1002/9783527696918",
+          "note": "Cooling failure of an exothermic batch and the technical limit to which its final temperature is compared; heats of reaction measured in a reaction calorimeter.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/9783527696918: authors, title, container, volume, pages and year matched (C259 safety-and-layout audit)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
+    },
     "syngas": {
       "references": [
         {
@@ -7139,6 +7192,16 @@
     "machine-stages": {
       "references": [
         {
+          "text": "IAPWS (2012). R7-97(2012): Revised Release on the IAPWS Industrial Formulation 1997 for the Thermodynamic Properties of Water and Steam. International Association for the Properties of Water and Steam.",
+          "url": "https://iapws.org/technical-guidance/release/IF97-Rev",
+          "note": "The release behind the steam properties of the steam turbine: temperature, enthalpy, entropy and the line of saturated vapor; the release itself was not opened.",
+          "verified": {
+            "method": "official",
+            "evidence": "iapws.org/technical-guidance/release/IF97-Rev read (canonical page of the release): designation R7-97(2012), title, filename IF97-Rev.pdf and the description of the range of validity matched; the PDF itself was not opened (C675 R4)",
+            "date": "2026-12-14"
+          }
+        },
+        {
           "text": "Brown, R. N. (2005). Compressors: Selection and Sizing, 3rd ed. Gulf Professional Publishing (Elsevier). ISBN 0-7506-7545-4.",
           "note": "Compressor stages and intercooling as machine practice, the context of the chapter's compressor chain; the chapter's numbers are engine runs, none taken from the book.",
           "verified": {
@@ -9129,6 +9192,189 @@
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1021/je700411p: authors, title, journal, volume, issue and pages matched; the points are those of the file of the shipped case that names this DOI",
             "date": "2026-12-25"
+          }
+        }
+      ]
+    },
+    "model-fitting": {
+      "references": [
+        {
+          "text": "Thomsen, K.; Rasmussen, P.; Gani, R. (1996). Correlation and prediction of thermal properties and phase behaviour for a class of aqueous electrolyte systems. Chemical Engineering Science 51(14), 3675–3683.",
+          "doi": "10.1016/0009-2509(95)00418-1",
+          "note": "The set of 1996, whose numbers for NaCl stand in Example 2 and whose sodium-chloride energy is moved in Example 3.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0009-2509(95)00418-1: authors, title, journal, volume, issue, pages and year matched (two-electrolyte-rulers EduTool) (record carried from two-electrolyte-rulers; not re-read)",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Leal, A. M. M.; Tambach, T.; Volpatto, D.; Liang, X.; Fosbøl, P. L.; Thomsen, K. (2025). Using Reaktoro for mineral and gas solubility calculations with the Extended UNIQUAC model. Applied Geochemistry 180, 106274.",
+          "doi": "10.1016/j.apgeochem.2024.106274",
+          "note": "The set with the constants of the crystals, used for the solubility of table salt in Example 4.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.apgeochem.2024.106274: authors, title, journal, volume, pages and year matched; the tables are read in the catalogue record data/standards/parameters/ExtendedUNIQUAC/Leal2025 (record carried from electrolyte-parameter-sets; not re-read)",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Thomsen, K. (2009). Electrolyte Solutions: Thermodynamics, Crystallization, Separation methods. Technical University of Denmark.",
+          "doi": "10.11581/dtu:00000073",
+          "note": "Table 5.3: activity and osmotic coefficients of NaCl at 25 °C, two of the families of Example 3.",
+          "verified": {
+            "method": "web",
+            "evidence": "doi.org record of 10.11581/dtu:00000073: author, title, year and publisher matched; the rows are those of the dataset thomsen2009_table5_3.dat of euniquac01_nacl_thomsen1996 (record carried from electrolyte-property-ledger; not re-read)",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Parker, V. B. (1965). Thermal Properties of Aqueous Uni-univalent Electrolytes. NSRDS-NBS 2. National Bureau of Standards, Washington.",
+          "note": "Heats of dilution of NaCl at 25 °C, the third family of Example 3.",
+          "verified": {
+            "method": "web",
+            "evidence": "the rows shipped with the cases euniquac01_nacl_thomsen1996 and euniquac02_naoh_ions_thomsen1996, which name the table; the edition is that of the chapter calorimetry (record carried from two-electrolyte-rulers; not re-read)",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Hamer, W. J.; Wu, Y.-C. (1972). Osmotic Coefficients and Mean Activity Coefficients of Uni-univalent Electrolytes in Water at 25°C. J. Phys. Chem. Ref. Data 1(4), 1047–1100.",
+          "doi": "10.1063/1.3253108",
+          "note": "The activity coefficients at 1 mol/kg of the 25 salts of Examples 7, 8 and 10 and of the hydroxides of Problem 5, one table for each salt; Table 16, page 1067, is the first source of Example 9 and states the scatter of its fit.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1063/1.3253108: authors, title, container, volume, pages and year matched (electrolyte-models EduTool); the PDF at srd.nist.gov was opened for this chapter and Table 16 with its standard deviation read on the page image; the values of the other salts are those transcribed in data/curation/electrolytes, each with its table and page",
+            "date": "2026-12-26"
+          }
+        },
+        {
+          "text": "Archer, D. G. (1992). Thermodynamic Properties of the NaCl+H₂O System. II. Thermodynamic Properties of NaCl(aq), NaCl⋅2H₂O(cr), and Phase Equilibria. J. Phys. Chem. Ref. Data 21(4), 793–829.",
+          "doi": "10.1063/1.555915",
+          "note": "Tables 9 and 10: NaCl at 50 and 100 °C in Example 3, and the row of 298 K, the second source of Example 9; page 811 says which measurements its author set aside.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1063/1.555915: authors, title, journal, volume, pages and year matched (isopiestic-method EduTool); the PDF at srd.nist.gov was opened for this chapter, and the row of 298 K of Tables 9 and 10 and page 811 were read",
+            "date": "2026-12-26"
+          }
+        },
+        {
+          "text": "Esteso, M. A.; Gonzalez-Diaz, O. M.; Hernandez-Luis, F. F.; Fernandez-Merida, L. (1989). Activity coefficients for NaCl in ethanol-water mixtures at 25 °C. Journal of Solution Chemistry 18(3), 277–288.",
+          "doi": "10.1007/bf00652989",
+          "note": "Tables I and II: activity coefficients of NaCl in ethanol and water and the Debye-Hückel coefficient of each mixture, as typed in the case of Example 11.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1007/bf00652989: authors, title, journal, volume, issue, pages and year matched (two-electrolyte-rulers EduTool) (record carried from two-electrolyte-rulers; not re-read)",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Wagner, W.; Pruß, A. (2002). The IAPWS Formulation 1995 for the Thermodynamic Properties of Ordinary Water Substance for General and Scientific Use. J. Phys. Chem. Ref. Data 31(2), 387–535.",
+          "doi": "10.1063/1.1461829",
+          "note": "The equation of water behind the density at the end of section 8.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1063/1.1461829: authors, title, container, volume, pages and year matched (utilities-heat-quality lesson) (record carried to pump-system, C1028) (record carried from pump-system; not re-read)",
+            "date": "2026-12-03"
+          }
+        }
+      ]
+    },
+    "uf-optimal-control": {
+      "references": [
+        {
+          "text": "Blatt, W. F.; Dravid, A.; Michaels, A. S.; Nelsen, L. (1970). Solute Polarization and Cake Formation in Membrane Ultrafiltration: Causes, Consequences, and Control Techniques. In: Membrane Science and Technology, pp. 47–97.",
+          "doi": "10.1007/978-1-4684-1851-4_4",
+          "note": "The film with a gel at the wall, the flux law of every run of the chapter.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1007/978-1-4684-1851-4_4: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Ng, P.; Lundblad, J.; Mitra, G. (1976). Optimization of Solute Separation by Diafiltration. Separation Science 11(5), 499–502.",
+          "doi": "10.1080/01496397608085339",
+          "note": "The wash of a batch at the concentration where the product of concentration and flux is largest: the rule of section 4.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1080/01496397608085339: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Paulen, R.; Fikar, M.; Foley, G.; Kovács, Z.; Czermak, P. (2012). Optimal feeding strategy of diafiltration buffer in batch membrane processes. Journal of Membrane Science 411–412, 160–172.",
+          "doi": "10.1016/j.memsci.2012.04.028",
+          "note": "Recipes whose wash rate changes in time, which this chapter leaves out.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.memsci.2012.04.028: authors, title, journal, volume, pages and year matched; the article was not read",
+            "date": "2026-12-26"
+          }
+        }
+      ]
+    },
+    "titration-curve": {
+      "references": [
+        {
+          "text": "Goldberg, R. N.; Kishore, N.; Lennen, R. M. (2002). Thermodynamic Quantities for the Ionization Reactions of Buffers. Journal of Physical and Chemical Reference Data 31(2), 231–370.",
+          "doi": "10.1063/1.1416902",
+          "note": "The evaluated pK and heats of ionization of acetic, phosphoric and citric acid that the records of the bench cases cite, table by table.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1063/1.1416902: authors, title, journal, volume, issue, pages and year matched; the values are those the records of titrate01_acetic_to_pH, inorganicLadders01_goldberg and citricAcid01_speciation quote with their tables and pages; the article itself was not read for the chapter",
+            "date": "2026-12-26"
+          }
+        },
+        {
+          "text": "Parker, V. B. (1965). Thermal Properties of Aqueous Uni-univalent Electrolytes. NSRDS-NBS 2. National Bureau of Standards, Washington.",
+          "note": "Page 1: the heat of ionization of water at 25 °C and infinite dilution, the one measured number the chapter is held to.",
+          "verified": {
+            "method": "web",
+            "evidence": "the anchor of the case neutralisation01_hcl_naoh_heat, which quotes the value and the page",
+            "date": "2026-12-26"
+          }
+        },
+        {
+          "text": "Parkhurst, D. L.; Appelo, C. A. J. (2013). Description of Input and Examples for PHREEQC Version 3. U.S. Geological Survey Techniques and Methods 6-A43.",
+          "doi": "10.3133/tm6A43",
+          "note": "The description of the open database from which the records take the constants of ammonium, of the carbonate system and of water, and the convention of the pH scale.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.3133/tm6A43: authors, title, container, volume, pages and year matched (the record carried from the chapter bjerrum; the pages were not read for this chapter)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Davies, C. W. (1938). The extent of dissociation of salts in water. Part VIII. An equation for the mean ionic activity coefficient of an electrolyte in water, and a revision of the dissociation constants of some sulphates. J. Chem. Soc., 2093–2098.",
+          "doi": "10.1039/JR9380002093",
+          "note": "The equation of the activity coefficient behind every run and every hand route of the chapter.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1039/JR9380002093: authors, title, container, pages and year matched (the record carried from the chapter bjerrum; the 1938 paper was not read)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
+    },
+    "vacuum-system": {
+      "references": [
+        {
+          "text": "Green, D. W.; Southard, M. Z. (eds.) (2019). Perry's Chemical Engineers' Handbook, 9th ed. McGraw-Hill. ISBN 978-0-07-183408-7.",
+          "note": "Section 10, ejectors and vacuum systems, pp. 10-50 to 10-53: measured entrainment and compression ratios at about 90 percent of the calculated ones, final selection with a manufacturer, and the constant-area mixing model useful for compression ratios up to 10.  The figures of ranges of vacuum equipment were not used.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/perry-chemical-engineers-handbook-9ed.pdf, pp. 10-50 to 10-53 read by the project from the PDF text; the builder of this chapter relied on that reading and did not open the file",
+            "date": "2026-12-26"
+          }
+        },
+        {
+          "text": "Bell, C., and contributors (2016-2026). fluids.jet_pump: jet pump (ejector) sizing and rating. Documentation of the fluids library, version 1.3.1.",
+          "url": "https://fluids.readthedocs.io/fluids.jet_pump.html",
+          "note": "Four published estimates of the air that leaks into a vessel under vacuum, with one worked example.  It is a secondary source, cited for the spread of the estimates and for no value of the chapter.",
+          "verified": {
+            "method": "web",
+            "evidence": "page opened 2026-12-26: the examples of the four vacuum_air_leakage functions at 10 000 Pa (10 m3 where a volume is asked) print 0.001186, 0.0004512, 0.005040 and 0.001878 kg/s, a factor of 11 between the least and the largest; the originals were not read",
+            "date": "2026-12-26"
           }
         }
       ]

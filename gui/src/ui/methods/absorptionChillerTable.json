@@ -59,7 +59,7 @@
   { "eff": 0.7, "Qg": 215.8162, "Qe": 160.0084, "Qc": 170.911, "Qa": 204.919, "Qx": 69.11957, "W": 5.214342, "vapor": 0.0683023, "wStrong": 0.6214462, "tWarm": 75.0, "tCool": 50.18961, "tValve": 48.99038, "wValve": 0.6219257, "boils": 0.0, "marginCool": 18.73149, "marginValve": 17.30534 },
   { "eff": 0.8, "Qg": 205.7556, "Qe": 160.0084, "Qc": 170.911, "Qa": 194.8586, "Qx": 79.18017, "W": 5.214342, "vapor": 0.0683023, "wStrong": 0.6214462, "tWarm": 80.0, "tCool": 44.29178, "tValve": 44.29178, "wValve": 0.6214462, "boils": 0.0, "marginCool": 12.83366, "marginValve": 12.83366 }
  ],
- "crossed": { "eff": 0.82, "Qg": 195.3532, "Qe": 160.0084, "Qc": 170.911, "Qa": 184.4558, "Qx": 89.5826, "W": 5.214342, "vapor": 0.0683023, "wStrong": 0.6214462, "tWarm": 81.0, "tCool": 38.14434, "tValve": 38.14455, "wValve": 0.6214462, "boils": 0.0, "marginCool": 6.686221, "marginValve": 6.686429 },
+ "crossed": { "eff": 0.82, "Qg": 195.3532, "Qe": 160.0084, "Qc": 170.911, "Qa": 184.4558, "Qx": 89.5826, "W": 5.214342, "vapor": 0.0683023, "wStrong": 0.6214462, "tWarm": 81.0, "tCool": 38.14434, "tValve": 38.14455, "wValve": 0.6214462, "boils": 0.005784551, "marginCool": 6.686221, "marginValve": 6.686429 },
  "stops": {
   "cold": { "tGen": 80, "words": "phaseChanger: feed composition is empty" },
   "hot": {

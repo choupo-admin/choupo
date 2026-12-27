@@ -20,8 +20,8 @@ constant/reactions and its system/propsDict rewritten:
   formulas    species without a formation record: the formula only
   maps        `gibbsMap` on the atoms of one glucose and W water (feed CO 6, H2 6,
               water W), 400 to 1400 K at 1 bar, with solid carbon allowed and not
-              allowed, and W = 6 at 30 bar from 700 K (a colder map with solid carbon
-              stops the engine, and water condenses there); moles per mole of glucose
+              allowed, and W = 6 at 30 bar from 700 K (colder cells with solid carbon
+              do not converge, and water condenses there); moles per mole of glucose
               from the mole fractions by the oxygen balance, held to the carbon and
               hydrogen balances
 

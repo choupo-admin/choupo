@@ -549,15 +549,27 @@ const OperatingWindowTool = lazy(() =>
 const ColumnConvergenceTool = lazy(() =>
   import("./methods/ColumnConvergenceTool.js")
     .then((m) => ({ default: m.ColumnConvergenceTool })));
+const VacuumSystemTool = lazy(() =>
+  import("./methods/VacuumSystemTool.js")
+    .then((m) => ({ default: m.VacuumSystemTool })));
 const GasEmissionsTool = lazy(() =>
   import("./methods/GasEmissionsTool.js")
     .then((m) => ({ default: m.GasEmissionsTool })));
 const EffluentTreatmentTool = lazy(() =>
   import("./methods/EffluentTreatmentTool.js")
     .then((m) => ({ default: m.EffluentTreatmentTool })));
+const ModelFittingTool = lazy(() =>
+  import("./methods/ModelFittingTool.js")
+    .then((m) => ({ default: m.ModelFittingTool })));
 const NetworksInThermodynamicsTool = lazy(() =>
   import("./methods/NetworksInThermodynamicsTool.js")
     .then((m) => ({ default: m.NetworksInThermodynamicsTool })));
+const UfOptimalControlTool = lazy(() =>
+  import("./methods/UfOptimalControlTool.js")
+    .then((m) => ({ default: m.UfOptimalControlTool })));
+const TitrationCurveTool = lazy(() =>
+  import("./methods/TitrationCurveTool.js")
+    .then((m) => ({ default: m.TitrationCurveTool })));
 const AbsorptionChillerTool = lazy(() =>
   import("./methods/AbsorptionChillerTool.js")
     .then((m) => ({ default: m.AbsorptionChillerTool })));
@@ -573,6 +585,9 @@ const ExcessPropertiesTool = lazy(() =>
 const TwoElectrolyteRulersTool = lazy(() =>
   import("./methods/TwoElectrolyteRulersTool.js")
     .then((m) => ({ default: m.TwoElectrolyteRulersTool })));
+const HeatOfReactionTool = lazy(() =>
+  import("./methods/HeatOfReactionTool.js")
+    .then((m) => ({ default: m.HeatOfReactionTool })));
 const CalorimetryTool = lazy(() =>
   import("./methods/CalorimetryTool.js")
     .then((m) => ({ default: m.CalorimetryTool })));
@@ -986,6 +1001,7 @@ export function MethodsWorkspace() {
               : tool === "machine-stages" ? <MachineStagesTool />
               : tool === "steam-cycle-equipment" ? <SteamCycleEquipmentTool />
               : tool === "calorimetry" ? <CalorimetryTool />
+              : tool === "heat-of-reaction" ? <HeatOfReactionTool />
               : tool === "excess-properties" ? <ExcessPropertiesTool />
               : tool === "electrolyte-property-ledger" ? <ElectrolytePropertyLedgerTool />
               : tool === "two-electrolyte-rulers" ? <TwoElectrolyteRulersTool />
@@ -1033,7 +1049,11 @@ export function MethodsWorkspace() {
               : tool === "operating-window" ? <OperatingWindowTool />
               : tool === "effluent-treatment" ? <EffluentTreatmentTool />
               : tool === "gas-emissions" ? <GasEmissionsTool />
+              : tool === "vacuum-system" ? <VacuumSystemTool />
               : tool === "absorption-chiller" ? <AbsorptionChillerTool />
+              : tool === "titration-curve" ? <TitrationCurveTool />
+              : tool === "uf-optimal-control" ? <UfOptimalControlTool />
+              : tool === "model-fitting" ? <ModelFittingTool />
               : tool === "networks-in-thermodynamics" ? <NetworksInThermodynamicsTool />
               : tool === "steam-distillation" ? <SteamDistillationTool />
               : tool === "dimensionless-groups" ? <DimensionlessGroupsTool />

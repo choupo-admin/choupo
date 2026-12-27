@@ -147,7 +147,7 @@ export const DEFECTS = [
     text: "the coil's -92.8 kW (-311 W/K) is the package's entropy of condensing this mixture at 11 bar being 1.4 % larger than its enthalpy allows at the coil's cold end (the same value with a `heater` in the coil's place: the phase changer is not the cause).  It was -46.9 kW on the Watson estimate of the latent heats that the sourced data of 2026-12 replaced, so that estimate was not the cause either.  Open engine finding, not hidden.",
     means: "The ledger of the loop contains one impossible value, so its sum is not a physical total; the other three units are lower bounds that may carry the same bias, and the by-hand loss of the coil is shown beside it." },
   { id: "blind-ledger", file: "README.md", n: 3,
-    text: "The PLANT row of THIS run also prints eta_II = 0.250: that is W_sep_min over the SHAFT work only, blind to the steam trim; the 14.1 % above counts both.",
+    text: "The PLANT row of THIS run also prints eta_II = 0.249: that is W_sep_min over the SHAFT work only, blind to the steam trim; the 14.1 % above counts both.",
     means: "The engine's own summary efficiency of the twin cannot be used for the before-and-after; the page forms the efficiency from the exergy bought, steam and work.  The same blindness hides the steam's drop into the reboiler: the steam is a utility, not a unit, which the engine's ledger does not see." },
 ] as const;
 

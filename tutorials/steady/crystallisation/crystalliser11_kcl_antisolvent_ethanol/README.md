@@ -24,9 +24,9 @@ ethanol → salt-free x_ethanol ≈ 0.39:
 | quantity | value |
 |---|---|
 | ethanol fraction (salt-free) | 0.394 |
-| m_sat | **4.76 → 0.615 mol/kg** |
-| γ± at saturation | 6.63 |
-| **yield** | **65.5 %** |
+| m_sat | **4.76 → 0.417 mol/kg**<!--golden: kpi cryst m_sat--> |
+| γ± at saturation | 6.65<!--golden: kpi cryst gamma_pm_sat--> |
+| **yield** | **76.6 %**<!--golden: kpi cryst yield *100--> |
 
 ## Experimental anchor — the Farelo paper
 

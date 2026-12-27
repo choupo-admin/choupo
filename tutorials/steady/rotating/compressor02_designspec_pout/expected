@@ -27,3 +27,10 @@ boundary global                 H_feeds_kW       0                1e-4
 boundary global                 Q_boundary_kW    9.35640696301    1e-4
 boundary global                 H_products_kW    9.35640827785    1e-4
 boundary global                 W_shaft_kW       9.35640696301    1e-4
+kpi     compressor             Q_in             0.0247895702956  1e-4
+kpi     compressor             Q_out            0.00636479209122 1e-4
+kpi     compressor             massFlow         0.02885006       1e-4
+kpi     compressor             rho_in           1.16379830937    1e-4
+kpi     compressor             rho_out          4.53275764338    1e-4
+kpi     compressor             volumeRatio      0.256752820453   1e-4
+kpi     compressor             vf_out_isen      1                1e-4

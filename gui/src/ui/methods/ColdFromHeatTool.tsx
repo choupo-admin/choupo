@@ -16,7 +16,8 @@
   ColdFromHeatTool -- the chapter "Cold from heat" (tool id `cold-from-heat`;
   BACKLOG C776, slice B1, reduced form), in the handbook form (lessonDocument.tsx).
   LIVE: one engine run of steady/power/heatPump02_water_vacuum_cycle feeds every
-  engine row; the steam jet reads the Laval chapter's own ejector function.
+  engine row; the steam jet reads the Laval chapter's own ejector function and, beside it,
+  the stored results of the engine's ejector unit on the same duty (ejectorUnit.ts, C777).
 
   WHAT IS THE ENGINE'S AND WHAT IS THE PAGE'S.  Rows marked "engine" are rows of the
   live run; rows marked "reference" are utility records or the quoted records of the
@@ -36,12 +37,14 @@ import type { RunResult } from "../../adapters/SolverAdapter.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./originKinds.js";
-import { COLD_LIMITS, COLD_OPENING, COLD_PROBLEMS, COLD_QUIZ, COLD_STEPS } from "./coldFromHeatLesson.js";
+import { COLD_LIMITS, COLD_OPENING, COLD_PROBLEMS, COLD_QUIZ, COLD_STEPS, JET_NUMBERS } from "./coldFromHeatLesson.js";
 import {
   ABSORPTION_QUOTE, ABSORPTION_RECORDS, BOILER, COLD_WITNESS, COMPRESSOR, CONDENSER, EVAPORATOR, VALVE, boilerPerKg, boundFactors,
   boundTemperatures, boundaryResidual, coldPerKg, compressionPerKg, compressorCop, energy, jetEntrainment, jetHeatRatio,
   jetInput, kpi, liftCostRatio, loopSum, pressureRatio, pumpWork_W, reversibleHeatRatio, sig, specificVolumes, state,
+  unitEntrainment, unitJetHeatRatio,
 } from "./coldFromHeatFacts.js";
+import { EJECTOR_TABLE, coldJetRow } from "./ejectorUnit.js";
 
 import {
   AbsorptionFigure, BoundPlot, CarnotPairFigure, EjectorFigure, LiftFigure, RejectedHeatFigure, ThreeMachinesFigure,
@@ -183,10 +186,12 @@ function HeatRatioCard({ r, busy }: { r: RunResult | null; busy: boolean }): JSX
 function JetCard({ r, busy }: { r: RunResult | null; busy: boolean }): JSX.Element {
   const e = jetInput(r), w = jetEntrainment(r), m = state(r, BOILER.outlet);
   return (
-    <Frame id="jet" title="Example 4. The steam jet through the ejector model of the Laval chapter"
+    <Frame id="jet" title="Example 4. The steam jet, by hand and on the engine's ejector unit"
       marks={<><OriginMark of="engine" run={live(busy, "jet")} note="the motive steam, the cold vapor and the pressures of the run, and the boiler line" />
         <OriginMark of="assumption" assumed="the three efficiencies of the Laval chapter's ejector (nozzle, mixing, diffuser); steam as a dry perfect gas" />
-        {pageMark("the entrainment ratio returned by ejectorEntrainment of the Laval chapter, and the heat ratio built on it")}</>}>
+        {pageMark("the entrainment ratio returned by ejectorEntrainment of the Laval chapter, and the heat ratios")}
+        <OriginMark of="engine" run={{ mode: "recorded", case: "the ejector unit on the streams, the pressures and the steam tables of this run, with the same three efficiencies", commit: "stored results" }}
+          note="the rows of the engine's ejector unit" /></>}>
       <Row what="motive steam pressure (the Laval chapter's motive state)" value={g5(m.P)} unit="Pa" by="engine" />
       <Row what="motive steam temperature" value={g5(m.T)} unit="K" by="engine" />
       <Row what="suction (cold vapor) pressure" value={g5(state(r, EVAPORATOR.outlet).P)} unit="Pa" by="engine" />
@@ -194,11 +199,17 @@ function JetCard({ r, busy }: { r: RunResult | null; busy: boolean }): JSX.Eleme
       <Row what="discharge-to-suction pressure ratio the jet must reach" value={g4(pressureRatio(r))} unit="-" by="page" />
       <Row what="heat-capacity ratio of steam of the model, from its recorded heat capacity" value={g4(e?.k)} unit="-" by="page" />
       <Row what="nozzle, mixing and diffuser efficiencies of the model" value={e ? `${e.etaN}, ${e.etaM}, ${e.etaD}` : "—"} unit="-" by="assumption" />
-      <Row what="entrainment ratio: kg of cold vapor per kg of motive steam" value={g4(w)} unit="-" by="page" />
-      <Row what="motive steam per kg of cold vapor lifted" value={g4(w !== null && w > 0 ? 1 / w : null)} unit="kg/kg" by="page" />
+      <Row what="enthalpy drop of the motive steam without loss, perfect gas by hand" value={g3(coldJetRow("drop").page)} unit="kJ/kg" by="page" />
+      <Row what="the same on the engine's ejector unit, real steam" value={g3(coldJetRow("drop").unit)} unit="kJ/kg" by="engine" />
+      <Row what="jet velocity, perfect gas by hand" value={g4(coldJetRow("jet").page)} unit="m/s" by="page" />
+      <Row what={`jet velocity, engine's ejector unit (${g3(100 * EJECTOR_TABLE.cold.wetExit)} % of the jet is liquid)`} value={g4(coldJetRow("jet").unit)} unit="m/s" by="engine" />
+      <Row what="entrainment ratio: kg of cold vapor per kg of motive steam, by hand" value={g4(w)} unit="-" by="page" />
+      <Row what="the same on the engine's ejector unit" value={g4(unitEntrainment())} unit="-" by="engine" />
+      <Row what="motive steam per kg of cold vapor lifted, by hand" value={g4(w !== null && w > 0 ? 1 / w : null)} unit="kg/kg" by="page" />
       <Row what="cold per kg of cold vapor" value={g5(coldPerKg(r))} unit="kJ/kg" by="page" />
       <Row what="boiler heat per kg of motive steam" value={g5(boilerPerKg(r))} unit="kJ/kg" by="page" />
       <Row what="heat ratio of the jet, engine rows times the model's entrainment ratio (mixed origin)" value={g3(jetHeatRatio(r))} unit="-" by="page" />
+      <Row what="heat ratio of the jet with the entrainment ratio of the engine's ejector unit" value={g3(unitJetHeatRatio(r))} unit="-" by="page" />
     </Frame>
   );
 }
@@ -221,7 +232,7 @@ function CompareCard({ r, busy }: { r: RunResult | null; busy: boolean }): JSX.E
           <Table.Tbody>
             <Table.Tr data-machine="compressor">{cell("compressor")}{cell("shaft work")}{cell("coefficient of performance")}{cell(g4(compressorCop(r)))}{cell("the loop, live")}</Table.Tr>
             <Table.Tr data-machine="absorption">{cell("absorption")}{cell("heat, with watts at the pump")}{cell("heat ratio, quoted")}{cell(g3(ABSORPTION_QUOTE.heatRatio))}{cell(`the refrigerant half and the pump's watts; the ratio is a typical value of ${QUOTE}`)}</Table.Tr>
-            <Table.Tr data-machine="jet">{cell("steam jet")}{cell("motive steam")}{cell("heat ratio (mixed origin)")}{cell(g3(jetHeatRatio(r)))}{cell("the water half and the boiler line; the ejector on the Laval chapter's model")}</Table.Tr>
+            <Table.Tr data-machine="jet">{cell("steam jet")}{cell("motive steam")}{cell("heat ratio (mixed origin)")}{cell(`${g3(jetHeatRatio(r))} by hand; ${g3(unitJetHeatRatio(r))} on the ejector unit`)}{cell("the water half and the boiler line; the ejector as a unit of its own, stored results")}</Table.Tr>
           </Table.Tbody>
         </Table>
       </Box>
@@ -257,8 +268,9 @@ export function problemSolutions(r: RunResult | null): Record<number, { lines: s
         `Entrainment ratio of the model: ${g4(w)} kg of cold vapor per kg of motive steam (the Laval chapter's function).`,
         `Motive steam for the cold vapor of the run: ${g4(mCold !== null && w !== null && w > 0 ? mCold / w : null)} kg/s.`,
         `Heat ratio of the jet: ${g3(jetHeatRatio(r))} (mixed origin: two engine ratios and the model's entrainment ratio).  The motive steam flow and the heat ratio rest on the model; the cold per kg and the boiler heat per kg are engine rows.`,
+        `Direction of the error: the model is low.  On the engine's ejector unit, with the same efficiencies, the entrainment ratio is ${g4(unitEntrainment())} and the heat ratio ${g3(unitJetHeatRatio(r))}, because the steam that condenses in the nozzle speeds the jet.`,
       ],
-      error: "Reading the model's heat ratio as a design value: the model treats steam as a dry perfect gas, which overstates the energy of a jet whose steam condenses in the nozzle.",
+      error: "Reading the model's heat ratio as a design value: the model treats steam as a dry perfect gas, which understates the energy of a jet whose steam condenses in the nozzle.  Here " + JET_NUMBERS + ".",
     },
   };
 }

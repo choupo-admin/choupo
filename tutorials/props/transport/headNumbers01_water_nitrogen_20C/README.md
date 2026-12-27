@@ -4,8 +4,9 @@ Water and nitrogen at 20 C and 1 atm, every number an engine row.  Water is
 read from the reference equation IAPWS-95 and nitrogen from Span et al. 2000
 (`referenceEoS`, mass basis); the transport rows (viscosity, conductivity,
 diffusivity) come from `propertyPoint` on the package's transport block.
-Nitrogen stands for air ("four fifths of it"): air as a mixture needs a molar
-mass the property route does not print, and the chapter says so.
+Nitrogen stands for air ("four fifths of it"), because one reference equation
+gives its density and heat capacity; air itself, with its molar mass and density,
+is a point of `headNumbers02_fluid_map_20C`, 3 % denser.
 
 Read by the chapter `orders-of-magnitude` (step "Water and air at 20 C and
 1 atm"), whose ratios are the arithmetic of the rows below, never typed.

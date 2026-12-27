@@ -226,6 +226,8 @@ export const FD_STEPS: readonly LessonStep[] = [
       { sym: "\\dot n_\\mathrm{sub}", means: "Vapor from the ice of the product; it falls to zero as the pressure reaches the vapor pressure of the ice.", unit: "mol/s" },
       { sym: "\\dot n_\\mathrm{leak}", means: "Air that leaks in; constant, since the atmosphere outside is constant.", unit: "mol/s" },
     ],
+    leadsTo: { tool: "vacuum-system", toolLabel: "The vacuum system of a column", stepTitle: "How much air gets in",
+      body: "The same test on a distillation column, with the size of the hole that a leak stands for." },
     note: "Moisture held by the dried solid also comes off slowly after the last ice; its flow falls with time, that of a leak stays.",
   },
   {

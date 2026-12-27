@@ -26,6 +26,9 @@
     coolingSaving     1 - W_intercooled / W_plain, two rows of the same count;
     geometricMeanBar  sqrt(P_in P_out), the pressure the optimum is read against.
   The hs line and the stations are rows of the table read as they are.
+  S4 adds the steam turbine: `firstDrops` (the stage where the outlet turns wet and
+  the two pressures around it), `steamWork` (the ideal work of a stage beside the
+  mean of x T) and `steamProblem`, one function each.
   S2b adds `problemRows` (the quotients of the three worked problems, one function).
 \*---------------------------------------------------------------------------*/
 
@@ -33,8 +36,14 @@ import {
   CONSTANTS, STAGE_COUNTS, chainWorkKW, etaSweepRun, intercoolingMinimum, intercoolingRows, recordedRun, type MachineKey, type RunRow, type Station,
 } from "./machineStagesFacts.js";
 
-export type Machine = "compressor" | "turbine";
-export const MACHINES: readonly Machine[] = ["compressor", "turbine"];
+export type Machine = "compressor" | "turbine" | "steamTurbine";
+export const MACHINES: readonly Machine[] = ["compressor", "turbine", "steamTurbine"];
+/** What each machine is called on the page. */
+export const MACHINE_LABEL: Readonly<Record<Machine, string>> = { compressor: "compressor", turbine: "gas turbine", steamTurbine: "steam turbine" };
+/** True where the fluid expands. */
+export const expands = (m: Machine): boolean => m !== "compressor";
+/** True for a run on steam. */
+export const isSteam = (run: RunRow): boolean => run.fluid === "water";
 export const COUNTS: readonly number[] = STAGE_COUNTS;
 export const ETA_SWEEP: readonly number[] = CONSTANTS.eta_sweep;
 export const BASE_ETA = CONSTANTS.eta_stage;
@@ -50,13 +59,13 @@ export function etaIsFree(n: number, intercooled: boolean): boolean {
 export function selectedRun(machine: Machine, n: number, eta: number, intercooled: boolean): RunRow | null {
   const cooled = machine === "compressor" && intercooled;
   if (!cooled && etaIsFree(n, false) && Math.abs(eta - BASE_ETA) > 1e-9) return etaSweepRun(machine, eta);
-  const key: MachineKey = machine === "turbine" ? "turbine" : cooled ? "compressorIntercooled" : "compressor";
+  const key: MachineKey = machine !== "compressor" ? machine : cooled ? "compressorIntercooled" : "compressor";
   return recordedRun(key, n);
 }
 
 /** The case the run came from (for the origin mark). */
 export function caseOf(machine: Machine, intercooled: boolean): string {
-  return machine === "turbine" ? "stages03_air_turbine_chain"
+  return machine === "steamTurbine" ? "stages04_steam_turbine_chain" : machine === "turbine" ? "stages03_air_turbine_chain"
     : intercooled ? "stages02_air_compressor_intercooled" : "stages01_air_compressor_chain";
 }
 
@@ -188,4 +197,64 @@ export function problemRows(): ProblemRows {
       compressorStep: c1 - c2, turbineStep: t2 - t1,
     },
   };
+}
+
+// ---- the steam turbine (slice S4) ----------------------------------------------------------------
+
+/** An outlet is wet when the engine gives it a vapor fraction below one (a comparison, no property). */
+export const isWet = (vf: number): boolean => vf < 1;
+
+/** Where the first drops appear in a run: the stage whose inlet is dry and whose outlet is wet, with the last
+ *  dry and the first wet pressure around the crossing (bar).  Null when the whole path stays dry. */
+export function firstDrops(run: RunRow): { stage: number; dryBar: number; wetBar: number } | null {
+  const i = run.stations.findIndex((s) => isWet(s.vf));
+  if (i < 1) return null;
+  return { stage: i, dryBar: barOf(run.stations[i - 1]!.P), wetBar: barOf(run.stations[i]!.P) };
+}
+
+/** `page`: the liquid fraction of a station, 1 - x, as a percentage. */
+export const liquidPercent = (vf: number): number => 100 * (1 - vf);
+
+/** The gas constant, J/(mol K) (exact since the 2019 revision of the SI; the engine's Constants.H carries the same). */
+const R_GAS = 8.314462618;
+
+export interface SteamWorkRow { stage: number; workKW: number; idealKW: number; xIn: number; xOut: number; meanXT: number; perMolK: number }
+/** `page`: each steam stage's work and ideal work beside the mean of x T over its two ends (K), and the ideal work
+ *  per mole over that mean (J/(mol K)), to be read against R ln r (`steamLimit`).  An estimate, never a state. */
+export function steamWork(run: RunRow): SteamWorkRow[] {
+  const mol = run.flow_kg_per_s / run.molar_mass_kg_per_mol;
+  return run.stages.map((s, i) => {
+    const a = run.stations[i]!, b = run.stations[i + 1]!, meanXT = (a.vf * a.T + b.vf * b.T) / 2;
+    return { stage: s.stage, workKW: -s.W_shaft_kW, idealKW: s.W_isen_kW, xIn: a.vf, xOut: b.vf, meanXT, perMolK: 1000 * s.W_isen_kW / mol / meanXT };
+  });
+}
+/** `page`: R ln r of one stage of the run, J/(mol K). */
+export const steamLimit = (run: RunRow): number => R_GAS * Math.log(run.stages[0]!.ratio);
+
+/** Experiment 5: the index (0-based) of the stage of the four-stage steam turbine where the first drops appear;
+ *  the option after the last stage stands for a machine that stays dry. */
+export function firstDropsAnswer(): number {
+  const run = recordedRun("steamTurbine", SWEEP_COUNT)!, f = firstDrops(run);
+  return f ? f.stage - 1 : run.stages.length;
+}
+/** Experiment 6: how the stage works of the steam turbine run along the machine: 0 falling, 1 all the same, 2 rising, 3 neither. */
+export function steamWorkOrder(): number {
+  const w = steamWork(recordedRun("steamTurbine", SWEEP_COUNT)!).map((r) => r.workKW), d = w.slice(1).map((x, i) => x / w[i]! - 1);
+  if (d.every((x) => Math.abs(x) < 1e-6)) return 1;
+  return d.every((x) => x < 0) ? 0 : d.every((x) => x > 0) ? 2 : 3;
+}
+
+/** The power the fourth problem asks for, MW: a figure of the problem. */
+export const PROBLEM_POWER_MW = 50;
+/** `page`: the numbers of the fourth problem: the reheat factor from the four works, the overall efficiency by its two
+ *  routes, and the steam and the water of a machine of `PROBLEM_POWER_MW`. */
+export function steamProblem(): { works: number[]; ideals: number[]; sumIdeal: number; sumWork: number; wholeKW: number; reheat: number;
+  etaByFactor: number; etaByWork: number; kJPerKg: number; steamKgS: number; liquidPct: number; waterKgS: number } {
+  const run = recordedRun("steamTurbine", SWEEP_COUNT)!, rows = steamWork(run);
+  const sumWork = -chainWorkKW(run.stages), works = rows.map((r) => r.workKW), ideals = works.map((w) => w / BASE_ETA);
+  const sumIdeal = ideals.reduce((a, b) => a + b, 0), wholeKW = -run.whole.W_shaft_kW, reheat = sumIdeal / wholeKW;
+  const kJPerKg = sumWork / run.flow_kg_per_s, steamKgS = 1000 * PROBLEM_POWER_MW / kJPerKg;
+  const liquidPct = liquidPercent(run.stations[run.stations.length - 1]!.vf);
+  return { works, ideals, sumIdeal, sumWork, wholeKW, reheat, etaByFactor: BASE_ETA * reheat, etaByWork: sumWork / wholeKW,
+    kJPerKg, steamKgS, liquidPct, waterKgS: steamKgS * liquidPct / 100 };
 }

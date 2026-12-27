@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # Copyright (C) 2026 Vítor Geraldes
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Gate: the Marcilla LLS anchor contact -- brine + halite reproduced, and
-the water/1-butanol MISCIBILITY verdict of the corpus UNIFAC table pinned
-in BOTH directions.
+"""Gate: the Marcilla LLS anchor contact -- brine + halite reproduced, one
+liquid where the paper measures two, and the water/1-butanol GAP of the corpus
+UNIFAC table pinned.
 
     bin/curate/check_marcilla_lls.py
 
@@ -11,10 +11,13 @@ WHY THIS EXISTS.  `marcilla01_lls_tie_triangle` charges a published
 experimental mixture (Marcilla, Ruiz & Olaya 1995, Table 10A row 4) whose
 measured answer is THREE phases at once: an aqueous brine, a butanol-rich
 organic liquid, and solid NaCl (Table 10B row 4).  The engine's answer
-under the corpus models is brine + solid halite and ONE fluid liquid,
-because the corpus UNIFAC is the VLE parameterisation (Hansen 1991) and
-under it water/1-butanol is fully miscible at 25 C -- the binary g_mix
-curve stays convex, so the Gibbs decision correctly refuses the split.
+under the corpus models is brine + solid halite and ONE fluid liquid.
+CORRECTED 2026-12-27: this gate used to say why, "the corpus UNIFAC keeps
+water/1-butanol fully miscible, g_mix stays convex".  FALSE: the table splits
+the pair (51.8 and 98.0 mol % water at 25 C); the probe had asked one feed,
+x = 0.5, which lies just outside the gap, and propertyScanBinary called that
+miscibility (C1067 fixed it, and arm A4 fired).  The charge without its salt
+splits too, weakly (tm -0.0064); whether the ions close that gap is open.
 That disagreement is the case's finding, recorded and never tuned; the
 named remedies (UNIQUAC on the reactive backbone -- vlle01's fitted pair
 is already in-tree -- or a UNIFAC-LLE set per Magnussen 1981, or fitted
@@ -36,19 +39,18 @@ executably, in both directions:
        the declared organic phase (the machinery built against this
        case); the resolver must announce the wet-organic contract (ionic
        a_w factor in the equality, molality on the aqueous water alone).
-  (A4) THE STALE-PIN, the arm that fires on PROGRESS: a scratch
-       propertyScanBinary sweep of water/1-butanol under the SAME corpus
-       UNIFAC table must still report MISCIBILITY (split = 0).  The day a
-       curated UNIFAC-LLE set or an NRTL pair opens the gap, this arm
-       fails ON PURPOSE with the instruction to upgrade marcilla01 from a
-       finding witness to a full tie-triangle witness.
+  (A4) THE BINARY GAP: a scratch propertyScanBinary of water/1-butanol under
+       the SAME corpus UNIFAC table, asked at x = 0.5 (outside the gap), must
+       publish the two liquids, 0.518 and 0.980 water within 0.005.  A
+       miscibility verdict there is the old wrong answer; another gap means
+       the table moved, and the case's README quotes it.
 
 WHAT THIS GATE DOES **NOT** COVER, stated so the green line cannot imply
 it: it does not validate one number of the brine against Marcilla (Davies
 out of band makes that comparison indicative only), and it cannot see a
 wet-organic split that is merely WRONG -- no corpus case exercises a
-PRESENT wet organic yet (that witness is blocked on the same curation
-gap A4 watches).
+PRESENT wet organic here (marcilla02 does), nor that ONE liquid is the right
+answer of this charge with its salt (backlog C1087).
 
 SABOTAGE-VERIFIED 2026-08-10, twice; OBSERVED output recorded (not the
 output that was hoped for):
@@ -60,27 +62,16 @@ Sabotage 1 -- halite removed from the case's chemistryDict
       A1: no solid NaCl on the liquid stream (solids absent or zero) --
       the brine+halite half of the anchor stopped reproducing
 
-Sabotage 2 -- the A4 probe pointed at water/benzene (a pair the same
-UNIFAC table DOES split), standing in for the day a curated set opens
-water/1-butanol:
+Sabotage 2 (2026-12-27) -- the A4 probe pointed at water/ethanol
+(CHOUPO_MARCILLA_PROBE=ethanol), a pair this table keeps in one liquid:
 
     check_marcilla_lls: FAILED
-      A4: the corpus activity surface now SPLITS the probe binary
-      (split = 1) -- the model-side gap this witness records has been
-      closed by curation.  Upgrade marcilla01_lls_tie_triangle to
-      witness the full Table 10B tie-triangle (organic vertex included)
-      and re-record its golden; this gate's pin must then move with it.
+      A4: asked outside the gap, the scan reports no two liquids for
+      water/ethanol, which this UNIFAC table splits: the false miscibility
+      verdict is back
 
-Both restored; the gate passed again after restoration.
-
-The sabotage protocol also caught THIS GATE's first draft: A4's probe
-declared a single-liquid gammaPhi package, and propertyScanBinary's
-`split` diagnostic comes from the LL flash -- which cannot split anything
-over one declared liquid.  The benzene sabotage came back GREEN (split = 0
-for a pair the table demonstrably splits): a permanently-green arm, the
-check_true_ions shape, found before it shipped because the sabotage was
-actually run rather than assumed.  The probe now declares two liquid
-phases (gammaGamma), and the benzene sabotage fires as recorded above.
+The probe declares TWO liquid phases (gammaGamma): over a package of one
+declared liquid the scan can split nothing, and the arm could not fire.
 """
 
 import json
@@ -187,16 +178,20 @@ try:
         fails.append(f"A4: the miscibility probe did not run (exit {rc})")
     else:
         m = re.search(r'"name": "probe".*?"split": ([0-9.]+)', out, re.S)
+        g = re.search(r"two liquid phases at .*?x1 = ([0-9.]+) \| ([0-9.]+)", out)
         if not m:
             fails.append("A4: the probe emitted no split diagnostic")
-        elif float(m.group(1)) != 0.0:
-            fails.append("A4: the corpus activity surface now SPLITS the"
-                         " probe binary (split = 1) -- the model-side gap"
-                         " this witness records has been closed by curation."
-                         "  Upgrade marcilla01_lls_tie_triangle to witness"
-                         " the full Table 10B tie-triangle (organic vertex"
-                         " included) and re-record its golden; this gate's"
-                         " pin must then move with it.")
+        elif float(m.group(1)) != 1.0 or not g:
+            fails.append("A4: asked outside the gap, the scan reports no two"
+                         " liquids for water/%s, which this UNIFAC table"
+                         " splits: the false miscibility verdict is back"
+                         % PROBE_SOLUTE)
+        else:
+            lo, hi = sorted(float(v) for v in g.groups())
+            if abs(lo - 0.518) > 0.005 or abs(hi - 0.980) > 0.005:
+                fails.append("A4: the gap is %.4f to %.4f water, not 0.518 to"
+                             " 0.980: the table moved; re-read marcilla01 and"
+                             " its README, which quote it" % (lo, hi))
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 
@@ -208,8 +203,7 @@ if fails:
 
 print("check_marcilla_lls: OK -- brine + solid halite reproduced (one fluid"
       " liquid, V/F = 0), Davies extrapolation announced, wet-organic"
-      " contract announced, and the water/1-butanol MISCIBILITY verdict of"
-      " the corpus UNIFAC table still stands (the stale-pin arm fires the"
-      " day curation opens the gap).  NOT covered: quantitative brine"
-      " agreement (Davies out of band), and any PRESENT wet-organic split"
-      " (no corpus case can exercise one until the same curation lands).")
+      " contract announced, and the water/1-butanol gap of the corpus UNIFAC"
+      " table found from a feed outside it (0.518 to 0.980 water).  NOT"
+      " covered: quantitative brine agreement (Davies out of band), and"
+      " whether one liquid is right for this charge with its salt.")

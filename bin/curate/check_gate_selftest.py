@@ -639,9 +639,9 @@ SOURCE_SABOTAGES = [
     },    {
         "gate": "check_ratebased_segment.py",
         "kind": "source/interface-energy-dropped",
-        "file": "src/unitOperations/distillation/RateBasedSegment.cpp",
-        "find": "                R[r++] = (eV - eL) / lamRef;",
-        "replace": "                R[r++] = wt;   /* SELFTEST */",
+        "file": "src/unitOperations/distillation/RateBasedKernel.cpp",
+        "find": "            R[r++] = (eV - eL) / ph_.lamRef;",
+        "replace": "            R[r++] = wt;   /* SELFTEST */",
         "why": "C329 B1: the interface energy balance is what fixes the two "
                "fluxes of a binary (the bootstrap) and what makes the bed's "
                "first law a CHECK and not an identity.  Replaced by equimolar "
@@ -649,6 +649,21 @@ SOURCE_SABOTAGES = [
                "e_L part, and the reboiler's own envelope no longer meets "
                "-Q_condenser: arm (2) must see the closure published "
                "notVerified (measured by hand: a 3.85 kW gap on ratebased01).",
+    },
+    {
+        "gate": "check_ratebased_segment.py",
+        "kind": "source/feed-priced-at-the-bed",
+        "file": "src/unitOperations/distillation/RateBasedKernel.cpp",
+        "find": "s.PLin) + f.l * f.hl;",
+        "replace": "s.PLin) + f.l * ph_.hL(f.x, s.TLin, s.PLin);   /* SELFTEST */",
+        "why": "C677 D1: a feed enters the bed at the enthalpy of its own "
+               "temperature.  Priced at the temperature of the liquid it "
+               "joins, the column still converges and its material still "
+               "closes; the reboiler's own envelope no longer meets the "
+               "column's first law, so arm (5) must see the closure "
+               "published notVerified, and arm (0) the liquid leaving the "
+               "bed away from the mixing temperature (by hand: a "
+               "1.75 kW gap on ratebased07; 340.0 K against 326.67 K).",
     },
     {
         "gate": "check_packing_record.py",
@@ -735,6 +750,26 @@ SOURCE_SABOTAGES = [
                "l = 1) enters sum x_j r_j and sum x_j l_j again and moves the OTHER components' "
                "gamma with its mole fraction.  The `inert` witness arm and the Gibbs-Duhem and "
                "symmetry arms of the unifac groupless system must fail.",
+    },
+    {
+        "gate": "check_ejector.py",
+        "kind": "source/omega-on-moles",
+        "file": "src/unitOperations/ejector/Ejector.cpp",
+        "find": 'const scalar omega = m_s / m_m;',
+        "replace": 'const scalar omega = load.F / motive.F;',
+        "why": "C777: the entrainment ratio taken on moles.  P_out moves by +31 % on ejector01 "
+               "while mass, energy and the second law all hold; only the stream table's own "
+               "masses, row (a), can refuse it.",
+    },
+    {
+        "gate": "check_ejector.py",
+        "kind": "source/first-law-half-percent",
+        "file": "src/unitOperations/ejector/Ejector.cpp",
+        "find": 'states.at(SpecPair::PH, P_d, H_0, z_x,',
+        "replace": 'states.at(SpecPair::PH, P_d, 1.005 * H_0, z_x,',
+        "why": "C777: a discharge enthalpy wrong by 0.5 %.  The unit declares no duty, so its "
+               "energy verdict is NOT_JUDGED, and 0.81 kW is under the 1 kW that "
+               "check_energy_closure allows a plant without a scale: row (j) must fail.",
     },
 ]
 

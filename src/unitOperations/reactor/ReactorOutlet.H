@@ -86,9 +86,11 @@ Description
 #ifndef CHOUPO_REACTOR_OUTLET_H
 #define CHOUPO_REACTOR_OUTLET_H
 
+#include "core/Dictionary.H"
 #include "core/Types.H"
 
 #include <string>
+#include <vector>
 
 namespace Choupo {
 
@@ -103,6 +105,30 @@ struct OutletState
     bool        resolved = false;   //  `vf` IS the outlet's own equilibrium
                                     //  (not carried, not a discarded root)
 };
+
+//  AN ISOTHERMAL-ONLY REACTOR REFUSES THE WORD THAT ASKS FOR SOMETHING ELSE
+//  (C1067).  `equilibriumReactor` and `conversionReactor` hold the outlet at
+//  `operation { T }` (or the feed's T) and publish the duty; the thermal words
+//  of their neighbors (`mode adiabatic;` of gibbsReactor, `thermalMode ...;`
+//  of cstr and pfr) were read by nobody, so an "adiabatic" bed ran isothermal
+//  at exit 0.  `isothermal` is accepted, anything else is refused by name.
+void refuseNonIsothermal(const Dictionary&  operation,
+                         const std::string& unitType,
+                         const std::string& unitName);
+
+//  THE THERMAL MODE OF A KINETIC REACTOR, cstr and pfr (C288): the word of
+//  `operation { thermalMode ...; }`, `isothermal` when absent.  It decides the
+//  path: a reactor written with one `reaction <name>;` and any other mode goes
+//  through the energy balance of the `reactions ( ... )` path (it used to run
+//  isothermal at exit 0, the word read by nobody).  The neighbors' key `mode`
+//  is refused with the word to write.
+std::string kineticThermalMode(const Dictionary&  operation,
+                               const std::string& unitType,
+                               const std::string& unitName);
+
+//  The reactions of a unit as a list, whichever form declared them:
+//  `reactions ( r1 r2 );`, or `reaction r1;` as a list of one named r1.
+std::vector<DictPtr> reactionList(const DictPtr& unit);
 
 //  The outlet's phase state at (T, P, zout), in the unit's own thermo world.
 //  `pinned_in` / `vf_in` are the INLET's: carried only when the outlet's own

@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  ejector04_reversible_limit
+  ==========================
+
+  A CHECK case: ejector01 with its three efficiencies at 1.
+
+      motiveSteam, load -> stage1 (ejector) -> discharge
+
+  With no loss in any part and no load, the jet must return exactly to the
+  pressure it came from.  With a load, a fast stream and one at rest still
+  become one stream of a single speed, and that alone destroys work.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        stage1;
+        type        ejector;
+        inputs      ( motiveSteam  load );   // order is the contract: motive first, suction second
+        outputs     ( discharge );
+
+        operation
+        {
+            eta_nozzle     1.0;    // DECLARED: kinetic energy of the jet over the isentropic enthalpy drop
+            eta_mixing     1.0;    // DECLARED: kinetic energy kept over that of momentum-conserving mixing
+            eta_diffuser   1.0;    // DECLARED: isentropic enthalpy rise over the kinetic energy entering
+        }
+    }
+);

@@ -79,6 +79,7 @@ Description
 #include "outerDriver/EvaluationPool.H"
 #include "io/DesignSheetWriter.H"
 #include "io/EquipmentListWriter.H"
+#include "io/ReliefScenarioWriter.H"
 #include "postProcessing/layout/PlantLayout.H"
 #include "postProcessing/layout/BuildingLayout.H"
 #include "postProcessing/layout/LineSheets.H"
@@ -415,7 +416,8 @@ static SimulationResult runSimulation(const DictPtr&     flowsheetDict,
           // pass-5: a hydraulics/solids case has no business drawing a
           // distillation diagram -- the txy sweep on pipe02 was pure noise.
           "pipe", "pneumaticConveyor", "cyclone", "bagFilter",
-          "gasSolidSplitter", "solidDryer", "sprayDryer", "electricLoad" };
+          "gasSolidSplitter", "declaredSeparator", "solidDryer", "sprayDryer",
+          "electricLoad" };
     bool equilibriumPhysics = !r.topology.empty();
     for (const auto& u : r.topology)
         if (kNonEquilibrium.count(u.type)) equilibriumPhysics = false;
@@ -1448,6 +1450,8 @@ try
             //  the costs a later pass adds, so it is written here too.
             EquipmentListWriter::write(fs::current_path().string(), result,
                                        verbosity);
+            ReliefScenarioWriter::write(fs::current_path().string(), result,
+                                        verbosity);
         } catch (const std::exception& e) {
             //  A sheet that cannot be written must SAY so and must not kill
             //  the run: the answer is already computed and the reports are

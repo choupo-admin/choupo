@@ -27,6 +27,7 @@ License
 \*---------------------------------------------------------------------------*/
 
 #include "PneumaticConveyor.H"
+#include "unitOperations/hydraulics/friction/FrictionFactorCorrelation.H"
 #include "thermo/ThermoPackage.H"
 #include "thermo/SolidMixture.H"
 #include "core/RegistryRefusal.H"
@@ -272,7 +273,7 @@ int PneumaticConveyor::solve(const DictPtr& dict,
 
     // ---- Friction factors ----------------------------------------------
     const scalar Re_g = rho_g * u_g * D / mu;
-    const scalar f_g  = (Re_g > 2100.0) ? 0.079 * std::pow(Re_g, -0.25)
+    const scalar f_g  = (Re_g >= pipeLaminarBelowRe) ? 0.079 * std::pow(Re_g, -0.25)
                                         : 16.0 / std::max(Re_g, 1.0);     // Fanning
     // Solids friction: Yang (1974), AIChE J. 20(3):605 -- the modified friction
     // factor f_p (his eq 4: dP_s = f_p rho_susp u_p^2 L /(2D)) correlated on the

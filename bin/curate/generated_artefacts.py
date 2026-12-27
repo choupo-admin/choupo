@@ -186,6 +186,12 @@ ENTRIES = [
        note="C1012 S3: native SQP runs of scratch copies of optim18/optim19 (the pooling problem from two starts, "
             "the carrier stream at three sizes, two starts that end in the QP's refusal; a stopped run keeps no "
             "objective); needs the built engine (CHOUPO_BIN or CHOUPO_SOLVE in a worktree)"),
+    _e("poolingFlowRuns", ["gui/src/case/poolingFlowRuns.json"],
+       [PY, "bin/curate/c1012_pooling_flow_runs.py"],
+       [PY, "bin/curate/c1012_pooling_flow_runs.py", "--check"], "build",
+       note="C1012 E2/E2b/E7: native SQP runs of scratch copies of optim22_pooling_limits_in_flows (nine starts; an order that must "
+            "be delivered, its printed price beside two problems solved again) and the hand arithmetic on the declared prices and "
+            "qualities, read by the chapters global-optimisation and optimizers; needs the built engine (CHOUPO_BIN or CHOUPO_SOLVE)"),
     _e("poolingRelaxation", ["gui/src/case/poolingRelaxation.json"],
        [PY, "bin/curate/c1012_pooling_relaxation.py"],
        [PY, "bin/curate/c1012_pooling_relaxation.py", "--check"], "build",
@@ -198,6 +204,11 @@ ENTRIES = [
        note="C1012 S5: rows of the `expected` goldens of hen01_four_stream_mer and hen02_cross_pinch (duties, terminal "
             "temperatures and areas the design specification solved, the pinch pass's own KPIs); no engine is run, the "
             "goldens are what a run printed"),
+    _e("henOptimumTable", ["gui/src/case/henOptimumTable.json"],
+       [PY, "bin/curate/c1012_hen_optimum.py"],
+       [PY, "bin/curate/c1012_hen_optimum.py", "--check"], "build",
+       note="C1012 S5b: native runs of hen03_area_optimisation (four charges on area, two other starts, two outlet temperatures "
+            "moved by a degree) and, beside each charge, the same problem in closed form with a direct search; needs the built engine"),
     _e("usefulModelTable", ["gui/src/case/usefulModelTable.json"],
        [PY, "bin/curate/c1031_useful_model_runs.py"],
        [PY, "bin/curate/c1031_useful_model_runs.py", "--check"], "build",
@@ -231,6 +242,12 @@ ENTRIES = [
        note="C1012 S6: ARITHMETIC OF THE TARGET, not an engine run: concentration intervals and the least fresh water of "
             "the three operations of optim20_water_network_reuse, from the numbers the case declares, plus the golden "
             "flows of its `expected` (settled-contracts: RELAXATION ARITHMETIC); no engine needed"),
+    _e("waterRegeneration", ["gui/src/case/waterRegeneration.json"],
+       [PY, "bin/curate/c1012_regeneration_runs.py"],
+       [PY, "bin/curate/c1012_regeneration_runs.py", "--check"], "build",
+       note="C1012 E10: native SQP runs of scratch copies of optim21_water_network_regeneration (five starts, five treatment "
+            "costs, six declared removal fractions) and the hand arithmetic on the declared loads and limits, read by the "
+            "chapter water-network; needs the built engine (CHOUPO_BIN or CHOUPO_SOLVE)"),
     _e("uf-synthetic-bench-datasets", ["tutorials/steady/membranes/membrane30_uf_bench_fit/constant/experimental/synthetic_*.dat"],
        [PY, "bin/curate/c1009_synthetic_bench.py"],
        [PY, "bin/curate/c1009_synthetic_bench.py", "--check"], "build",
@@ -367,7 +384,7 @@ ENTRIES = [
     _e("machineStagesTable", ["gui/src/case/machineStagesTable.json"],
        [PY, "bin/curate/c1004_stage_runs.py"],
        [PY, "bin/curate/c1004_stage_runs.py", "--check"], "build",
-       note="C1004 S1b: recorded native runs of the three stages0N cases (N stages, stage efficiency sweep, "
+       note="C1004 S1b: recorded native runs of the four stages0N cases (N stages, stage efficiency sweep, "
             "intercooling sweep) the chapter machine-stages reads; needs the built engine"),
     _e("steamCycleEquipmentTable", ["gui/src/case/steamCycleEquipmentTable.json"],
        [PY, "bin/curate/c1005_steam_equipment_runs.py"],
@@ -405,11 +422,22 @@ ENTRIES = [
        [PY, "bin/curate/c1030_figure_rows.py", "--check"], "build",
        note="C1030: recorded native runs behind the figures of five chapters: the glass column with six packings (glass-adsorber), the held-out differences of curate02 (property-data-sources), the pipe of dimensionless-groups at six flows, two temperatures and two diameters; ammonia01_synthesis_loop at three purge fractions (recycle-and-purge) "
             "and H_ig, S_ig along the shift reaction (reaction-equilibrium); needs the built engine"),
+    _e("glassZoneRecorded", ["gui/src/ui/methods/glassZoneRecorded.json",
+                             "gui/tests/fixtures/c705_profiles_beads13X_4mm.json", "gui/tests/fixtures/c705_profiles_beads13X_1mm.json"],
+       [PY, "bin/curate/c705_profile_rows.py"],
+       [PY, "bin/curate/c705_profile_rows.py", "--check"], "build",
+       note="C705 A4: the profile along the glass bed at each kept instant (4 mm and 1 mm beads) and the two edges of the mass-transfer zone, "
+            "read by glass-adsorber; needs the built engine"),
     _e("calorimetryTable", ["gui/src/ui/methods/calorimetryTable.json"],
        [PY, "bin/curate/c1040_calorimetry_rows.py"],
        [PY, "bin/curate/c1040_calorimetry_rows.py", "--check"], "build",
        note="C1040: heat capacities, reaction enthalpies, heats of vaporization, activity coefficients and heats of neutralization "
             "read by the chapter calorimetry; needs the built engine"),
+    _e("heatOfReactionTable", ["gui/src/ui/methods/heatOfReactionTable.json"],
+       [PY, "bin/curate/c288_reaction_heat_rows.py"],
+       [PY, "bin/curate/c288_reaction_heat_rows.py", "--check"], "build",
+       note="C288: heats of three liquid reactions as gas and as liquid, a moved formation enthalpy, declared heats, a batch at one temperature, "
+            "an adiabatic batch and a cooling failure, read by the chapter heat-of-reaction; needs the built engine"),
     _e("excessPropertiesTable", ["gui/src/ui/methods/excessPropertiesTable.json"],
        [PY, "bin/curate/c1050_excess_rows.py"],
        [PY, "bin/curate/c1050_excess_rows.py", "--check"], "build",
@@ -442,6 +470,24 @@ ENTRIES = [
        note="C1075: ethyl acetate + water on a typed UNIQUAC pair, without a pair, ideal and on the two group methods, beside the "
             "recommended solubilities typed from their pages; four NRTL pairs of 1-butanol + water scored on the measured files of "
             "curate14, read by the chapter networks-in-thermodynamics; needs the built engine"),
+    _e("modelFittingTable", ["gui/src/ui/methods/modelFittingTable.json"],
+       [PY, "bin/curate/c1081_fitting_rows.py"],
+       [PY, "bin/curate/c1081_fitting_rows.py", "--check"], "build",
+       note="C1081: NaCl on extended UNIQUAC with one energy of the set moved by hand, halite with the same energy moved, one salt fitted and "
+            "judged on points left out and on a second source, NaCl in ethanol and water, a synthetic liquid of two numbers and 25 salts held "
+            "out one by one, read by the chapter model-fitting; needs the built engine"),
+    _e("ejectorPageVsUnit", ["gui/src/ui/methods/ejectorPageVsUnit.json"],
+       [PY, "bin/curate/c777_ejector_rows.py"],
+       [PY, "bin/curate/c777_ejector_rows.py", "--check"], "build",
+       note="C777: the perfect-gas formula of the chapter laval-nozzle beside the ejector unit on the same streams and efficiencies, and what one "
+            "normal shock in the mixed stream is worth; it also writes two marked blocks of the README of ejector01 (that file is not listed as an "
+            "output: the rest of it is written by hand); needs the built engine"),
+    _e("vacuumSystemTable", ["gui/src/ui/methods/vacuumSystemTable.json"],
+       [PY, "bin/curate/c777_vacuum_rows.py"],
+       [PY, "bin/curate/c777_vacuum_rows.py", "--check"], "build",
+       note="C777: the vacuum set of vacuum01, its vent condenser at six temperatures, stages and condensers, the pressure between stages, 20 mbar, another "
+            "leak with the steam frozen, a compressor on the same load and the energy cost of each, read by the chapter vacuum-system; the check re-runs one row "
+            "of each family; needs the built engine"),
     _e("gasEmissionsTable", ["gui/src/ui/methods/gasEmissionsTable.json"],
        [PY, "bin/curate/c206_gas_rows.py"],
        [PY, "bin/curate/c206_gas_rows.py", "--check"], "build",
@@ -452,6 +498,29 @@ ENTRIES = [
        [PY, "bin/curate/c1061_chiller_rows.py", "--check"], "build",
        note="C1061: the single-effect water and lithium bromide chiller libr04, its states, heats and entropies, and its families over the "
             "generator temperature and the solution exchanger with the runs that stop, read by the chapter absorption-chiller; needs the built engine"),
+    _e("titrationCurveTable", ["gui/src/ui/methods/titrationCurveTable.json"],
+       [PY, "bin/curate/c629_titration_rows.py"],
+       [PY, "bin/curate/c629_titration_rows.py", "--check"], "build",
+       note="C629: three acid waters of 0.10 eq/kg titrated with caustic soda on the bench (pH solved and dose solved), the charge at a held pH, "
+            "phosphoric and citric ladders, weak reagents, heats of neutralization from mixers and a dosing unit with strong and weak reagents "
+            "with the runs it refuses, read by the chapter titration-curve; needs the built engine"),
+    _e("ufOptimalControlTable", ["gui/src/ui/methods/ufOptimalControlTable.json"],
+       [PY, "bin/curate/c1009_uf_rows.py"],
+       [PY, "bin/curate/c1009_uf_rows.py", "--check"], "build",
+       note="C1009: the ultrafiltration bench at twelve pressures, two synthetic sets of readings with their fits, and the batch of 1000 L "
+            "run for twenty-seven switch concentrations with the wash last and with a last concentration, with the fitted models on the plant, "
+            "read by the chapter uf-optimal-control; needs the built engine"),
+    _e("utilitiesHeatLevelsTable", ["gui/src/ui/methods/utilitiesHeatLevelsTable.json"],
+       [PY, "bin/curate/c604_heat_levels.py"],
+       [PY, "bin/curate/c604_heat_levels.py", "--check"], "build",
+       note="C604: the ends, duty and entropy of a furnace gas and of a hot oil from one run of utility04_heat_of_oil_and_furnace, read by "
+            "Example 5 of the chapter utilities-heat-quality; needs the built engine"),
+    _e("dimensionlessGroupsTable", ["gui/src/ui/methods/dimensionlessGroupsTable.json"],
+       [PY, "bin/curate/c721_groups_rows.py"],
+       [PY, "bin/curate/c721_groups_rows.py", "--check"], "build",
+       note="C721: the points and scans of groups01_water_air_oil, two tube correlations of the heat-transfer bench at the Prandtl numbers of "
+            "its four fluids, and the Nusselt, Sherwood, Damkohler and Hatta rows of nine shipped cases, read by the chapter "
+            "dimensionless-groups; needs the built engine"),
     _e("operatingWindowTable", ["gui/src/ui/methods/operatingWindowTable.json"],
        [PY, "bin/curate/c417_window_rows.py"],
        [PY, "bin/curate/c417_window_rows.py", "--check"], "build",
@@ -492,8 +561,19 @@ ENTRIES = [
        [PY, "bin/curate/c1065_reactive_rows.py"],
        [PY, "bin/curate/c1065_reactive_rows.py", "--check"], "build",
        note="C1065: CO2 into caustic soda in a packed tower over height, strength, liquid and gas, the twelve measured runs as shipped with "
-            "bounds on four of them, and one amine tower, read by the chapter reactive-absorption; the check re-runs ten of the 57 runs; "
-            "needs the built engine"),
+            "bounds on four of them, one amine tower, and (C677) 27 beds of packedAbsorber08 over the rate constant, read by the chapter "
+            "reactive-absorption; the check re-runs ten of the 57 runs and five of the 27 beds; needs the built engine"),
+    _e("overpressureReliefTable", ["gui/src/ui/methods/overpressureReliefTable.json"],
+       [PY, "bin/curate/c645_relief_rows.py"],
+       [PY, "bin/curate/c645_relief_rows.py", "--check"], "build",
+       note="C645: every row of the relief table of column17b_relief_scenarios, heatExchanger06b_relief_scenarios and "
+            "letdown02_regulator_fails_open, and the column at five design pressures, read by the chapter overpressure; the check "
+            "re-runs all eight runs; needs the built engine"),
+    _e("feedColumnTable", ["gui/src/ui/methods/feedColumnTable.json"],
+       [PY, "bin/curate/c677_feed_column_rows.py"],
+       [PY, "bin/curate/c677_feed_column_rows.py", "--check"], "build",
+       note="C677: ratebased07 at five reflux ratios, the same feed on equilibrium stages, the count of transfer units and one run with "
+            "another packing law, read by the chapter equilibrium-or-rate-based; the check re-runs everything; needs the built engine"),
     _e("plantHistorianTable", ["gui/src/ui/methods/plantHistorianTable.json"],
        [PY, "bin/curate/c132_historian_rows.py"],
        [PY, "bin/curate/c132_historian_rows.py", "--check"], "build",
@@ -562,6 +642,13 @@ ENTRIES = [
        [PY, "bin/curate/c535_two_rooms_decision.py"],
        [PY, "bin/curate/c535_two_rooms_decision.py", "--check"], "build",
        note="C535: the recorded run of dryer04_two_rooms behind Example 2 of equilibrium-moisture; needs the built engine"),
+    _e("familyFiguresRecorded", ["gui/src/ui/methods/familyFiguresRecorded.json"],
+       [PY, "bin/curate/c535_family_figures.py"],
+       [PY, "bin/curate/c535_family_figures.py", "--check"], "build",
+       note="C535 D3: the figures of four family cards of the EduTools entry page (drying, pressure-and-flow, energy-integration, "
+            "adsorption), each a recorded run of a shipped case drawn as inline SVG text; --check ignores the engine commit and "
+            "compares numbers within 1e-6; generated/methodTools.json carries the drawings, so method_tools.mjs runs after it; "
+            "needs the built engine"),
     _e("aiEduTools", ["docs/ai/edutools.md"],
        [PY, "bin/curate/gen_ai_edutools.py"],
        [PY, "bin/curate/gen_ai_edutools.py", "--check"], "pre",

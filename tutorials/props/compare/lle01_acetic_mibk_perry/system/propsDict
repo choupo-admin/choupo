@@ -41,9 +41,8 @@
   the measured water in the dilute extract (0.088 against 0.054 at 0.117),
   and keeps the two liquids apart up to a raffinate acid fraction of about
   0.395, past the last measured tie line (0.346, where the measured extract
-  is still 0.31 water).  This is the corpus UNIFAC, the VLE parameter table
-  (CLAUDE.md sec. 6: the same table keeps water / 1-butanol miscible); a
-  curated LLE parameter set, or NRTL pairs fitted on a held-out design, is
+  is still 0.31 water).  This is the corpus UNIFAC, the VLE parameter table;
+  a curated LLE parameter set, or NRTL pairs fitted on a held-out design, is
   the remedy and is NOT done here.  Consequence for a student: a countercurrent
   cascade on this package (tutorials/steady/absorption/extract03_acetic_acid_mibk_perry) takes
   more acid out per stage than the real system does.

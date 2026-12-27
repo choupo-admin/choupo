@@ -132,7 +132,7 @@ export const CONTACT_VARIANTS = [
     phases: "gas into a liquid in which the solute reacts",
     equilibrium: "the dissolved solute is held as a product; Y* lies far below that of physical dissolution; the rate is raised by an enhancement factor",
     treated: "Coefficients (enhancement factor), Height",
-    engine: "the enhancement factor appears in the rate-based packed bed" },
+    engine: "packedAbsorber, with the enhancement factor along the bed; case packedAbsorber05_CO2_NaOH_reactive" },
   { id: "stripping", variant: "Stripping, desorption",
     phases: "feed phase a liquid, solvent phase a gas or steam; the solute leaves the liquid",
     equilibrium: "the same Henry's law; the operating line lies on the other side of the equilibrium line",

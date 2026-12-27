@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  turbine08_wet_inlet_stage
+  =========================
+
+  One late stage of a steam turbine: its feed is already wet.  A turbine
+  accepts a vapor and nothing else unless the case says how wet its steam may
+  be: `minInletQuality` is the smallest vapor fraction this stage admits.
+  Without the key the same stage is refused by name.
+
+  The admitted inlet is priced on its equilibrium state (the lever rule
+  between saturated liquid and saturated vapor), the isentropic outlet is the
+  state at P_out with the inlet's entropy, and eta multiplies the drop.  The
+  stage is fixed by its outlet pressure; the work and the exhaust quality are
+  RESULTS.  No supersaturation and no moisture loss are modeled.
+
+  The numbers and the hand check are in the README, marked to the golden rows.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        stage;
+        type        turbine;
+        in          wetSteam;
+        outputs     ( exhaust );
+
+        operation
+        {
+            P_out             1 bar;
+            eta               0.85;
+            minInletQuality   0.90;    // a statement about this machine; absent = a vapor only
+        }
+    }
+);

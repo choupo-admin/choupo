@@ -147,7 +147,7 @@ export const PROGRAM_STEPS: readonly LessonStep[] = [
       { sym: "d", means: "A number of pieces that divides n.", unit: "-" },
       { sym: "n", means: "Number of pieces of the finer program.", unit: "-" },
     ],
-    note: "In the engine: Nelder-Mead moves a trial that leaves the allowed range back to the nearest bound, and it stops when its trials are close together or when their yields are.  Several trials pushed onto the same bound become equal in that temperature, and the search can no longer move it.",
+    note: "In the engine: Nelder-Mead moves a trial that leaves the allowed range back to the nearest bound, and it stops when its trials are close together or when their yields are.  Several trials pushed onto the same bound become equal in that temperature, and the search can no longer move it.  Since 26 December 2026 the engine then tries one temperature at a time from its answer, and starts again where a step pays.",
     leadsTo: { tool: "global-optimisation", toolLabel: "Local optima and a bound", stepTitle: "Two starts, two certified answers",
       body: "That section treats the harder case, where two different answers are both true {@local-optimum|local optima}." },
   },

@@ -112,22 +112,21 @@ export function LatticeFigure(): JSX.Element {
 
 // ---- 2. between two counts there is nothing --------------------------------------------------------------------------------
 
-export function StaircaseFigure({ written, simulated }: { written: number; simulated: number }): JSX.Element {
-  const X = scale(11, 15, 54, 384), Y = scale(70, 105, 252, 30), eq = (n: number): number => stageBlock(n).unknowns, counts = [11, 12, 13, 14];
+export function StaircaseFigure({ written }: { written: number }): JSX.Element {
+  const X = scale(11, 15, 54, 384), Y = scale(70, 105, 252, 30), eq = (n: number): number => stageBlock(n).unknowns, counts = [11, 12, 13, 14], mid = (eq(12) + eq(13)) / 2;
   return (
-    <Frame id="staircase" caption={`A column has ${eq(12)} equations or ${eq(13)}, never a number between.  Written ${written} stages, the count stands on the step of ${simulated}, and ${simulated} stages is what was simulated.`}>
-      <svg viewBox="0 0 400 296" style={wide(520)} role="img" aria-label="Number of equations of a column against the number of stages written in the case: a staircase with one step per whole stage">
+    <Frame id="staircase" caption={`A column has ${eq(12)} equations or ${eq(13)}, never a number between.  Written ${written} stages, the count falls between two columns, and the run is refused.`}>
+      <svg viewBox="0 0 400 296" style={wide(520)} role="img" aria-label="Number of equations of a column against the number of stages written in the case: one point per whole stage and nothing between">
         <Axes x0={54} x1={384} y0={252} y1={30} X={X} Y={Y} xt={counts} yt={counts.map(eq)} xname="number of stages, as written" yname="equations of the column" />
         {counts.map((n) => (
           <g key={n} data-tread={eq(n)}>
-            <line x1={X(n)} x2={X(n + 1)} y1={Y(eq(n))} y2={Y(eq(n))} stroke={INK} strokeWidth={2.6} />
-            <circle cx={X(n)} cy={Y(eq(n))} r={4.5} fill={INK} /><circle cx={X(n + 1)} cy={Y(eq(n))} r={4.5} fill={PAPER} stroke={INK} strokeWidth={1.8} />
+            <circle cx={X(n)} cy={Y(eq(n))} r={5.5} fill={INK} />
           </g>
         ))}
-        <line x1={X(written)} x2={X(written)} y1={252} y2={Y(eq(simulated)) + 7} stroke={HEAT} strokeWidth={1.6} strokeDasharray="4 3" />
-        <circle cx={X(written)} cy={Y(eq(simulated))} r={6.5} fill={PAPER} stroke={HEAT} strokeWidth={2.6} data-written={written} />
+        <line x1={X(written)} x2={X(written)} y1={252} y2={Y(mid) + 7} stroke={HEAT} strokeWidth={1.6} strokeDasharray="4 3" />
+        <circle cx={X(written)} cy={Y(mid)} r={6.5} fill={PAPER} stroke={HEAT} strokeWidth={2.6} data-written={written} />
         <T x={X(written)} y={268} fill={HEAT} bold>{written}</T>
-        <L x={X(written) + 11} y={Y(eq(simulated)) + 21} fill={HEAT} bold>{eq(simulated)} equations: {simulated} stages</L>
+        <L x={X(written) + 11} y={Y(mid) + 21} fill={HEAT} bold>no column here: refused</L>
       </svg>
     </Frame>
   );

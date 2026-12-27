@@ -31,7 +31,7 @@
   the Donnan exclusion, and a growing share of retained divalent ions
   changes what must cross to keep the permeate neutral -- and this run
   does not separate them.  The flux falls with the osmotic
-  pressure (244 -> 116 LMH) and the volume reduction reaches 3.9.  Read
+  pressure (244 -> 115 LMH) and the volume reduction reaches 3.9.  Read
   `R_obs_<salt>` in the trajectory against `V_m3`.
 
   THE REJECTION OF THE CAMPAIGN.  A batch rig is usually judged by the
@@ -48,7 +48,7 @@
 
   R_avgVsInitialFeed = 1 - c_permPooled / c_bInitial compares the pooled
   permeate with the CHARGE and, because the retentate only concentrates,
-  lies below R_avg (NaCl 0.467) -- the number a laboratory gets by
+  lies below R_avg (NaCl 0.466) -- the number a laboratory gets by
   analysing its collected permeate against the feed it started from, and a
   reminder that it is not the membrane's rejection.
   The steady spiral module states the SPATIAL counterpart: its R_obs is

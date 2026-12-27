@@ -91,7 +91,15 @@
     "kpi evaporator Q_sensible_kW": 7.1054273576e-15,
     "boundary global Q_boundary_kW": 1.00186525742e-12
    },
-   "newRows": []
+   "newRows": [
+    "kpi compressor Q_in",
+    "kpi compressor Q_out",
+    "kpi compressor massFlow",
+    "kpi compressor rho_in",
+    "kpi compressor rho_out",
+    "kpi compressor volumeRatio",
+    "kpi compressor vf_out_isen"
+   ]
   },
   "heatPump02_water_vacuum_cycle": {
    "oldMassFlowKgPerS": 0.018015,
@@ -221,6 +229,13 @@
     "kpi evaporator Q_sensible_kW": -1.42108547152e-14
    },
    "newRows": [
+    "kpi compressor Q_in",
+    "kpi compressor Q_out",
+    "kpi compressor massFlow",
+    "kpi compressor rho_in",
+    "kpi compressor rho_out",
+    "kpi compressor volumeRatio",
+    "kpi compressor vf_out_isen",
     "utility liquidPump power.electricity.duty_kW",
     "utility liquidPump power.electricity.T",
     "utility liquidPump power.electricity.kg_s",

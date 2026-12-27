@@ -63,7 +63,7 @@ Actions: `transfer` (optional `fraction`), `setParameter` (`unit`, `key T_setpoi
 { when { unit reactor; quantity x_ethanol; op lt; value 0.30; }
   action transfer; from reactor; to still; fraction 0.5; }     // quantity: T | total | n_<comp> | x_<comp>; op: gt ge lt le
 ```
-Events fire at the next step boundary. Cooling failure of a jacketed vessel: `setParameter ... key adiabatic; value 1;` (`tutorials/batch/reactor/batch26_cooling_failure`); dosing: `batch27_semibatch_dosing`; a setpoint ramp: `tutorials/batch/recipes/recipe02_setpoint_ramp`; condition-triggered: `recipe03_conditional_partial`. The campaign keeps a material and an energy LEDGER (mass closes by construction). Other batch units, keys in `docs/ai/unit-ops.md`: `tutorials/batch/still/`, `tutorials/batch/crystallisation/`, `tutorials/batch/drying/`, `tutorials/batch/membrane/`, `tutorials/batch/electrodialysis/`, `tutorials/batch/adsorber/`. A tablet plant with lots is a different layer: pack `batch-plant`.
+Events fire at the next step boundary. Cooling failure of a jacketed vessel: `setParameter ... key adiabatic; value 1;` (`tutorials/batch/reactor/batch26_cooling_failure`); a membrane batch that concentrates and then washes: `setParameter ... key diafiltrateRatio; value 1;` (`tutorials/batch/membrane/diafilter05_peg_nacl_one_run`); dosing: `batch27_semibatch_dosing`; a setpoint ramp: `tutorials/batch/recipes/recipe02_setpoint_ramp`; condition-triggered: `recipe03_conditional_partial`. The campaign keeps a material and an energy LEDGER (mass closes by construction). Other batch units, keys in `docs/ai/unit-ops.md`: `tutorials/batch/still/`, `tutorials/batch/crystallisation/`, `tutorials/batch/drying/`, `tutorials/batch/membrane/`, `tutorials/batch/electrodialysis/`, `tutorials/batch/adsorber/`. A tablet plant with lots is a different layer: pack `batch-plant`.
 
 ## 6. Start-up and disturbance, no controller: `choupoSemiContinuous`
 
@@ -82,7 +82,7 @@ holdup { T 293.15; P 101325.0; level 1.0; molarComposition { water 1.0; } }
 - `outflow` is REQUIRED (the student decides it): `mode flow; F <kmol/s>;` integrates the level; `mode valve; opening; valve { Cv; downstreamPressure; }` self-regulates (`Cv` is an area in m2, not the US gpm coefficient). A tank that runs dry or overflows is REFUSED at that instant, never clamped. No reaction in a `dynamicTank`.
 - A reacting vessel with a level: `dynamicCSTR` with `operation { volumeMode variable; geometry {...} outflow {...} }` (`tutorials/unsteady/unsteady06_reactor_fill_and_react`); constant volume: `tutorials/ctrl/ctrl01_cstr_temp_control`.
 - A steady unit inside a transient (a membrane module, a mixer): wrap it, `{ name NF; type quasiSteady; in ModuleIn; outputs ( Retentate Permeate ); unit { type spiralWoundModule; operation {...} } }` (topology on the wrapper, none inside): `tutorials/unsteady/unsteady03_nf_feed_and_bleed_startup`. A loop must be fed from outside or hold a vessel with an outflow law, else it is refused by name (who sets the flow).
-- `dynamicCSTR` with `Sum nu != 0` and constant volume never reaches a steady state: announced; use the steady `cstr` for that answer.
+- A constant-volume `dynamicCSTR` holds its liquid VOLUME (package density), so `Sum nu != 0` reaches a steady state; only a package with no liquid density falls back on `F_out = F_in` in moles, announced.
 
 ## 7. Control: `choupoCtrl`, `controllers` in `flowsheetDict`
 

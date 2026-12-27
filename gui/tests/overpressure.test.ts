@@ -54,6 +54,7 @@ import {
   loopRelievingPressure, maxAccumulatedGauge, opComposition, preliminaryLadder,
   readPoint, recordScalar, relievingPressureAbs, subcriticalCoefficient,
   ventMassFlow, type ReliefScenario,
+  RELIEF_ROWS, RELIEF_SWEEP, sizedRows,
 } from "../src/ui/methods/overpressure.js";
 import {
   LETDOWN_PROPS, LETDOWN_WITNESS, chokedLiquidOutletPressure, liquidRegime,
@@ -345,9 +346,9 @@ describe("overpressure: the lesson text", () => {
     const th = tree("src/thermo/ThermoPackage.H");
     expect(all).toContain("ThermoPackage::latentHeat (src/thermo/ThermoPackage.H)");
     expect(th).toContain("scalar latentHeat(std::size_t i, scalar T_K, scalar P_Pa,");
-    const rv = tree("src/postProcessing/sizing/ReliefValveSize.cpp");
-    expect(rv).toContain("lambda += bp.y[i] * tp.latentHeat(i, Tb, P1, bp.y);");
-    expect(rv).toContain("lambda += bp.y[i] * ci.Hvap_latent(Tb);");
+    const rv = tree("src/postProcessing/sizing/ReliefScenarios.cpp");
+    expect(rv).toContain("lambda += y[i] * c.tp.latentHeat(i, T, P, y);");
+    expect(rv).toContain("lambda += y[i] * ci.Hvap_latent(T);");
     const pp = tree("src/propertyOps/PropertyPoint.cpp");
     expect(all).toContain("src/propertyOps/PropertyPoint.cpp");
     expect(pp).toContain("Cp_ig / (Cp_ig - constant::R)");
@@ -370,12 +371,6 @@ const stepText = (n: number) => {
   return prose(`${s.title} ${s.body} ${s.note ?? ""} `
     + `${(s.where ?? []).map((w) => w.means).join(" ")}`);
 };
-/** The text on the line a lesson citation of `file:<n>` names. */
-function citedLine(text: string, file: string): string {
-  const m = new RegExp(`${file.replace(/\./g, "\\.")}:(\\d+)`).exec(text);
-  if (!m) throw new Error(`no citation of ${file}`);
-  return tree(`src/postProcessing/sizing/${file}`).split("\n")[Number(m[1]) - 1]!;
-}
 const BASIC = "tutorials/plant/ammoniaPEQ03_basicDesign";
 
 describe("overpressure (C112 point 1): the governing scenario is the largest AREA", () => {
@@ -413,9 +408,10 @@ describe("overpressure (C112 point 1): the governing scenario is the largest ARE
       { id: "y", W_kg_h: 2, A_mm2: 5, method: "liquid" },
     ]).byArea).toBe("x");
   });
-  it("the engine's sizer decides the same way, on the line the lesson cites", () => {
-    expect(citedLine(stepText(1), "ReliefValveSize.cpp"))
-      .toMatch(/if \(A > Agov\) \{ Agov = A; d\.relief\.governing = rs\.prefix; \}/);
+  it("the engine's sizer decides the same way, by the test the lesson names", () => {
+    expect(stepText(1)).toContain("the test rs.A_mm2 > Agov in src/postProcessing/sizing/ReliefValveSize.cpp");
+    expect(tree("src/postProcessing/sizing/ReliefValveSize.cpp"))
+      .toMatch(/if \(rs\.A_mm2 > Agov\) \{ Agov = rs\.A_mm2; d\.relief\.governing = rs\.prefix; \}/);
   });
   it("on the basic design's goldens, the page's rule names the engine's governing scenario", () => {
     const exp = tree(`${BASIC}/expected`);
@@ -528,11 +524,29 @@ describe("overpressure (C112 point 3): a liquid chokes at the vena contracta, as
   });
   it("the engine finding is cited by the functions it names", () => {
     const text = stepText(10);
-    const src = tree("src/postProcessing/sizing/ReliefValveSize.cpp");
-    expect(text).toContain("reliefMath::liquidArea in src/postProcessing/sizing/ReliefValveSize.cpp");
+    const src = tree("src/postProcessing/sizing/ReliefScenarios.cpp");
+    expect(text).toContain("reliefMath::liquidArea in src/postProcessing/sizing/ReliefScenarios.cpp");
     expect(src).toContain("reliefMath::liquidArea");
-    expect(text).toContain("the TWO-PHASE refusal in ReliefValveSize.cpp");
+    expect(text).toContain("flashingOf in the same file");
+    expect(src).toContain("Flashing flashingOf(");
     expect(src).toContain("TWO-PHASE");
+  });
+  it("the governing liquid of LetdownHP is a lower bound on its golden, StorageFlash's is not", () => {
+    const exp = tree(`${BASIC}/expected`);
+    expect(exp).toMatch(/LetdownHP\/psv\s+basis\s+\S*LOWER_BOUND\S*\(blocked_LetdownLiquid\)/);
+    expect(exp).not.toMatch(/StorageFlash\/psv\s+basis\s+\S*LOWER_BOUND/);
+  });
+  it("section 4's numbers are the column witness's goldens (C645)", () => {
+    const COL = "tutorials/steady/distillation/column17b_relief_scenarios";
+    const g = (k: string) => goldenRow(COL, "equipment", "column17\\/psv_shell", `values\\.${k}`);
+    const t = stepText(4);
+    expect(t).toContain(`${Math.round(g("cooling_W")).toString().replace(/(\d)(\d{3})$/, "$1 $2")} kg/h`);
+    expect(t).toContain(`${Math.round(g("cooling_W_overhead")).toString().replace(/(\d)(\d{3})$/, "$1 $2")} kg/h`);
+    expect(t).toContain(`${Math.round(g("cooling_A"))} mm2`);
+    expect(t).toContain(`${Math.round(Math.max(g("blocked_bottoms_A"), g("blocked_distillate_A")))} mm2`);
+    expect(t).toContain(`${g("cooling_T_utility").toFixed(1)} K`);
+    expect(t).toContain(`${g("cooling_T_bottoms").toFixed(1)} K`);
+    expect(g("P_set_gauge")).toBe(2);
   });
   it("the basic design's liquid scenarios come from drums at or above the sizer's back pressure", () => {
     for (const drum of ["Separator", "LetdownHP", "StorageFlash"]) {
@@ -619,10 +633,35 @@ describe("overpressure (C112 points 10, 11): disposal, and the compressor's flow
 describe("overpressure: the handbook chapter", () => {
   const tool = tree("gui/src/ui/methods/OverpressureTool.tsx");
   const lesson = tree("gui/src/ui/methods/overpressureLesson.ts");
-  it("is a handbook chapter with six worked examples, numbered in page order", () => {
+  it("Example 7 keeps the claims its prose makes about the recorded rows", () => {
+    for (const v of ["column17/psv_shell", "hx/psv_tube", "hx/psv_shell", "FuelDrum/psv"]) {
+      const rows = sizedRows(v);
+      expect(rows[0]!.status, v).toBe("GOVERNS");
+      expect(rows.slice(1).every((r) => r.status === "sized"), v).toBe(true);
+    }
+    expect(RELIEF_ROWS.filter((r) => r.A !== undefined)).toHaveLength(8);
+    const at = (v: string, c: string) => sizedRows(v).find((r) => r.cause === c)!;
+    const rup = at("hx/psv_tube", "tubeRupture"), gas = at("hx/psv_tube", "blockedOutlet");
+    expect(rup.W! / gas.W!).toBeGreaterThan(6);
+    expect(rup.A! / gas.A!).toBeLessThan(0.34);
+    //  Bernoulli by hand: two ends of a 16 mm tube, water of 996.6 kg/m3.
+    const dP = (4.31325 - rup.P1!) * 1e5;
+    expect(rup.W! / (0.61 * 2 * Math.PI / 4 * 0.016 ** 2 * Math.sqrt(2 * 996.646 * dP) * 3600)).toBeCloseTo(1, 3);
+    expect(at("hx/psv_shell", "thermalExpansion").A!).toBeLessThan(0.4);
+    expect(at("FuelDrum/psv", "controlValveFailure").W! / at("FuelDrum/psv", "blockedOutlet").W!).toBeGreaterThan(2);
+    for (let i = 1; i < RELIEF_SWEEP.length; ++i) {
+      expect(RELIEF_SWEEP[i]!.W).toBeGreaterThan(RELIEF_SWEEP[i - 1]!.W);
+      expect(RELIEF_SWEEP[i]!.A).toBeLessThan(RELIEF_SWEEP[i - 1]!.A);
+    }
+    for (const r of RELIEF_SWEEP) expect(r.bottomsT).toBeGreaterThan(r.steamT);
+    const lo = RELIEF_SWEEP[0]!, hi = RELIEF_SWEEP.at(-1)!;
+    expect(hi.W / lo.W).toBeCloseTo(1.2, 1);
+    expect(hi.A / lo.A).toBeLessThan(1 / 3);
+  });
+  it("is a handbook chapter with seven worked examples, numbered in page order", () => {
     expect(tool).toContain('form: "handbook"');
     const heads = [...tool.matchAll(/<Example n=\{(\d+)\}/g)].map((m) => Number(m[1]));
-    expect(heads).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(heads).toEqual([1, 2, 3, 4, 5, 6, 7]);
     expect(tool).not.toMatch(/gate\(|data-waits-for-prediction|lead:/);
   });
   it("addresses nobody: no second person, no coaching imperative in the user-visible text", () => {

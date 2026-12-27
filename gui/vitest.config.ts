@@ -4,12 +4,13 @@ import { defineConfig } from "vitest/config";
 import { localCataloguePlugin } from "./scripts/localCataloguePlugin.js";
 import { layoutViewerPlugin } from "./scripts/layoutViewerPlugin.js";
 import { eduToolLessonsPlugin } from "./scripts/eduToolLessonsPlugin.js";
+import { anchorRowsPlugin } from "./scripts/anchorRowsPlugin.js";
 import { tutorialBundlePlugin } from "./scripts/tutorialBundlePlugin.js";
 
 export default defineConfig({
   // C607 S11: tutorialBundlePlugin reads the eager tutorial glob ONCE per run,
   // not once per isolated test file.  Tests only; the build keeps Vite's glob.
-  plugins: [localCataloguePlugin(), layoutViewerPlugin(), eduToolLessonsPlugin(),
+  plugins: [localCataloguePlugin(), layoutViewerPlugin(), eduToolLessonsPlugin(), anchorRowsPlugin(),
     tutorialBundlePlugin()],
   test: {
     include: ["tests/**/*.test.ts"],

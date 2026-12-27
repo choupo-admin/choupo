@@ -167,6 +167,7 @@ int PropertyScan1D::run(const DictPtr& dict,
 
     // -- state block -------------------------------------------------------
     auto stateDict = dict->subDict("state");
+    const propertyOps::Asked asked = propertyOps::readAsked(dict);
     auto compDict  = stateDict->subDict("composition");
 
     const std::size_t n = thermo.n();
@@ -291,7 +292,7 @@ int PropertyScan1D::run(const DictPtr& dict,
             // of aborting the whole scan and killing every other curve.
             try
             {
-                const scalar v = propertyOps::evaluateProperty(p, thermo, T, P_Pa, x);
+                const scalar v = propertyOps::evaluateProperty(p, thermo, T, P_Pa, x, asked);
                 csv << "," << std::scientific << std::setprecision(8) << v;
                 scanRow.push_back(v);
             }
@@ -381,8 +382,12 @@ int PropertyScan1D::run(const DictPtr& dict,
             std::cout << "  [note] " << partial << " property evaluation(s) "
                       << "were undefined at some points of the range (written "
                       << "as nan; the plotter drops them).\n";
-        for (const auto& r : reasons)
-            std::cout << "         - " << r << "\n";
+        //  A refusal that quotes the state is one message per point: five say it.
+        constexpr std::size_t shown = 5;
+        for (std::size_t k = 0; k < std::min(shown, reasons.size()); ++k)
+            std::cout << "         - " << reasons[k] << "\n";
+        if (reasons.size() > shown)
+            std::cout << "         - (" << reasons.size() - shown << " more, of the same kinds)\n";
     }
 
     //  The empty curves ride the ADVISORY LOG, not a bare cout: that is what

@@ -33,6 +33,7 @@ License
 #include "MembraneTypedProperties.H"
 #include "AqueousSplit.H"
 #include "RatedTestInversion.H"
+#include "RecordedGelFilm.H"
 
 #include "core/Advisory.H"
 #include "core/Constants.H"
@@ -149,6 +150,10 @@ int SpiralWoundModule::solve(const DictPtr& dict,
     //  NAME with the line to write in the property dictionary.
     unitTypedProperties::refuse(opDict, "spiralWoundModule '" + unitLabel + "': ",
                                 "membrane module", membrane::typedPropertyWords(), membrane::spiralOperationKeys());
+    if (opDict->found("massTransfer") && opDict->found("filmTransfer"))
+        throw std::runtime_error("spiralWoundModule '" + unitLabel + "': `massTransfer {}` computes"
+            " the film from a correlation and `filmTransfer` says why a bench's film holds here:"
+            " one film, two homes.  Keep one.");
 
     // ---- Module RECORD (2026-09-15): `module <name>;` names a commercial
     //      element or a laboratory cell in assets/ (kind membraneModule) and
@@ -481,8 +486,6 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
         else
             mtModel->readParameters(mt);
     }
-    else
-        k_film_const = opDict->lookupScalar("k_film", Dims::massTransferCoeff);
 
     // Pressure-drop model (axial friction).
     std::unique_ptr<PressureDropModel> pdModel;
@@ -605,8 +608,15 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
     //  had, so one declaration serves both binaries (gelPolarisation's
     //  `gel {}` lives there).  Absent, nothing is read and every law that
     //  predates it is untouched.
-    if (opDict->found("transportParameters"))
-        transportModel->readParameters(opDict->subDict("transportParameters"));
+    //  A gel or a film the membrane RECORD carries is read when the operation
+    //  writes none (membrane/RecordedGelFilm.H).
+    membrane::readLawParameters(*transportModel, opDict, membraneName,
+                                "spiralWoundModule '" + unitLabel + "'", verbosity);
+    if (!opDict->found("massTransfer"))
+        k_film_const = membrane::filmCoefficient(*transportModel, opDict, membraneName, A_membrane,
+                                                 T_in, "spiralWoundModule '" + unitLabel + "'", verbosity);
+    if (std::isnan(k_film_const))
+        k_film_const = opDict->lookupScalar("k_film", Dims::massTransferCoeff);     // refuses
 
     //  A FUNCTIONAL CLASS (DEV.md 4c C189 slice 3, thermo/membrane/
     //  MembraneModule.H).  It states OBSERVED salt rejections at its own
@@ -2189,7 +2199,19 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
                       << ex.what() << "\n";
         }
     }
-    kpis_["water_recovery"] = recovery;
+    //  TWO RECOVERIES, NAMED (C1043).  The march counts volumes, all at the
+    //  feed's density: permeate volume over feed volume, which with one density
+    //  is also the ratio of the masses.  The stream table gives the share of
+    //  the WATER fed that permeates.  On a seawater the two differ by the salt
+    //  (15.6 % and 16.1 % on membrane01).  `water_recovery` is the older key of
+    //  the FIRST, kept because the goldens, the optimiser cases and the lessons
+    //  read it.
+    const scalar waterFed = F_in * z_in[iWater];
+    const scalar waterRecovered = (waterFed > 0.0 && !dry)
+                                ? out_.back().F * out_.back().z[iWater] / waterFed : 0.0;
+    kpis_["recovery_volume"] = recovery;
+    kpis_["recovery_water"]  = waterRecovered;
+    kpis_["water_recovery"]  = recovery;
     kpis_["J_w_avg"]        = (A_total > 0) ? Q_perm / A_total : 0.0;  // m/s
     kpis_["dP_feed"]        = P_in - P_b;
     //  The rated-test inversion (C189), when declared: the derived R_int, the
@@ -2503,8 +2525,12 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
                 static_cast<double>(nVessels * nModulesReal * A_membrane), nVessels);
             std::cout << b;
         }
-        std::cout << "  Water recovery:  " << std::fixed << std::setprecision(3)
-                  << 100.0 * recovery << " %\n"
+        std::cout << "  Volume recovery: " << std::fixed << std::setprecision(3)
+                  << 100.0 * recovery << " %   (permeate volume / feed volume,"
+                     " both at the feed's density; KPI recovery_volume, also under its older name water_recovery)\n"
+                  << "  Water recovery:  " << 100.0 * waterRecovered
+                  << " %   (water in the permeate / water in the feed;"
+                     " KPI recovery_water)\n"
                   << "  Average flux:    " << std::scientific << std::setprecision(3)
                   << kpis_["J_w_avg"] << " m/s   ("
                   << std::fixed << std::setprecision(2)

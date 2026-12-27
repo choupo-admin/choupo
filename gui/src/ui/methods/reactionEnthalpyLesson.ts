@@ -87,6 +87,8 @@ export const ENTHALPY_STEPS: readonly LessonStep[] = [
         unit: "J/mol" },
       { sym: "i", means: "the species index", unit: "-" },
     ],
+    leadsTo: { tool: "heat-of-reaction", toolLabel: "Heat of reaction", stepTitle: "A small difference between large numbers",
+      body: "This chapter prices gases, whose reaction enthalpies are often large.  That one takes the same sum to reactions in a liquid and asks how well the result is known." },
   },
   {
     n: 2,
@@ -242,7 +244,7 @@ K(T)`,
       + "its own temperature through reactionHeat (called in PFR.cpp, BatchReactor.cpp and DynamicCSTR.cpp), "
       + "and never at 298.15 K; the adiabatic liquid mode of BatchReactor.cpp re-evaluates the heat at the "
       + "running temperature (liquidHeatAt_).  When a species carries no formation datum, reactionHeat uses a "
-      + "declared dictionary value and announces it; with neither, it announces a heat of zero.",
+      + "declared dictionary value and announces it; with neither, the heat is unknown, and a balance that needs it is refused.",
     formula: String.raw`\dot{Q} = \sum_i \dot{n}_i^\mathrm{out}\, h_i(T_\mathrm{out})
 - \sum_i \dot{n}_i^\mathrm{in}\, h_i(T_\mathrm{in})`,
     where: [

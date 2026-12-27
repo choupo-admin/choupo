@@ -18,8 +18,8 @@
   viscosity 15 the other way, conductivity ~24, cp per kg ~4) are
   arithmetic on these rows; nothing is typed from memory.
 
-  Nitrogen stands for air ("four fifths of it"): air as a mixture needs a
-  molar mass the property route does not print yet, and the page says so.
+  Nitrogen stands for air ("four fifths of it"): the molar
+  mass and the density of air are a point of headNumbers02_fluid_map_20C.
 
   water20       the liquid: transport rows of the package
   n2gas20       the gas: transport rows of the package (ChapmanEnskog,

@@ -99,6 +99,9 @@ import type { ExperimentalOverlay } from "./plotting/CsvAutoPlot.js";
 import type { OperationResult, PairResolution, RunResult, ValidationBlock } from "../adapters/SolverAdapter.js";
 import { downloadComponentProposal } from "../case/saveCase.js";
 import { useStore } from "../state/store.js";
+import { ANCHOR_ROWS } from "virtual:anchor-rows";
+import { measuredComparison } from "../case/measuredComparison.js";
+import { MeasuredComparison } from "./MeasuredComparison.js";
 import { kToDisplay, paToDisplay, pressureLabel, temperatureLabel } from "../state/displayUnits.js";
 import type { JsonDict } from "../dict/index.js";
 import { DecisionLedger, buildLedger } from "./DecisionLedger.js";
@@ -578,6 +581,11 @@ export function PropsView({ view = "workflow" }: { view?: PropsViewKind }) {
     [result],
   );
   const panels = usePropsPanels(result, showLab);
+  //  C718: predicted against measured, from the rows the run and the case publish
+  const measured = useMemo(() => measuredComparison(result,
+    { propsDict, flowsheet: caseFiles.flowsheet, anchors: ANCHOR_ROWS[tutorialName] }),
+    [result, propsDict, caseFiles.flowsheet, tutorialName]);
+  const edited = useMemo(() => useStore.getState().hasEdits(), [caseFiles]);
   const ran = result?.status === "done";
   const nUnjustified = panels.ledgerRows.filter((r) => r.flag === "bad").length;
   const failed = result !== undefined && !ran;
@@ -775,7 +783,9 @@ export function PropsView({ view = "workflow" }: { view?: PropsViewKind }) {
           ) : (
             <PropsReports model={model} ledger={panels.ledger} readiness={readiness}
               validation={result?.validation && result.validation.length > 0
-                ? <ValidationTable blocks={result.validation} inline /> : null} />
+                ? <ValidationTable blocks={result.validation} inline /> : null}
+              comparison={measured
+                ? <MeasuredComparison comparison={measured} caseName={tutorialName} edited={edited} /> : null} />
           )}
         </Box>
       )}

@@ -49,14 +49,15 @@
     price: their hydrogen is lost, which the H2 price already charges, and
     no credit is taken for them as fuel.
 
-  AT THESE PRICES THE PLANT DOES NOT PAY, and that is the finding, not a
-  defect: hydrogen at 2.0 EUR/kg (conventional, from natural gas) costs
-  0.1803 x 2.0 = 0.36 EUR per kg of ammonia made, and the plant's NPV is
-  slightly negative; it pays only below the break-even hydrogen price the
-  run prints (about 1.69 EUR/kg).  That is why ammonia plants make their
-  own hydrogen from natural gas, inside the battery limit, instead of
-  buying it.  At 8 EUR/kg, the cost of electrolytic hydrogen, the hydrogen
-  alone costs 1.44 EUR per kg of ammonia against a market price of 0.53.
+  WHAT TO READ, AND WHERE.  Hydrogen is most of the raw-material bill, so
+  read three lines of the run together: the NPV, the bills per kg of product
+  (`bills per kg`, `economics.directVariableCostPerKg`) and the highest
+  hydrogen price the plant can bear (`breakEven_price_H2Feed`).  Compare the
+  last with the price declared below: while it is the lower of the two the
+  plant does not pay at these prices, which is a finding and not a defect,
+  and one reason why ammonia plants make their own hydrogen inside the
+  battery limit.  The high end of the sensitivity prices the same plant on
+  electrolytic hydrogen.
   The labour rate below is the one figure in this file that is an
   assumption (see it).
 \*---------------------------------------------------------------------------*/

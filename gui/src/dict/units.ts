@@ -120,6 +120,8 @@ const TABLE: Record<string, UnitSpec> = {
   // inverse molar flow → s/kmol (C587 S-B4a: a weightedSum term's weight) -- mirrors src/core/Units.cpp
   "s/kmol": { factor: 1.0, affine: false },
   "h/kmol": { factor: 3600.0, affine: false },
+  "s/kg": { factor: 1.0, affine: false },
+  "h/kg": { factor: 3600.0, affine: false },
 
   // length → m
   m: { factor: 1.0, affine: false },
@@ -314,6 +316,8 @@ const TABLE: Record<string, UnitSpec> = {
   "kg/t": { factor: 1.0e-3, affine: false },
   // the degree of arc -> radians (a layoutDict's wind bearing; DEV.md 4c C75)
   deg: { factor: Math.PI / 180.0, affine: false },
+  // the radian itself (a sizing sheet that publishes an angle names the unit)
+  rad: { factor: 1.0, affine: false },
 };
 
 export function lookupUnit(suffix: string): UnitSpec | null {

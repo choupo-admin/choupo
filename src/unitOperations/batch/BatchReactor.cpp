@@ -33,11 +33,13 @@ License
 #include "core/Constants.H"
 #include "streams/Composition.H"
 #include "thermo/ThermoPackage.H"
+#include "thermo/LiquidPropertyDoor.H"
 #include "thermo/Component.H"
 #include "thermo/ElementComposition.H"
 #include "thermo/reaction/Reaction.H"
 #include "unitOperations/reactor/ReactionHeat.H"
 #include "unitOperations/reactor/CatalystPellet.H"
+#include "unitOperations/saturation/BubblePoint.H"
 #include "thermo/ThermoAnnounce.H"
 #include "solver/ODE/ODEIntegrator.H"
 #include "solver/SparseLU.H"
@@ -485,7 +487,11 @@ void BatchReactor::initialise(const DictPtr&       unitDict,
         // isothermal pins T, so its heat of reaction is inert and we skip the
         // resolve/announce to keep those cases byte-identical and quiet.
         const std::string heatCtx = "BatchReactor '" + name_ + "' reaction '" + rxnName + "'";
-        const std::optional<scalar> dictDH = resolveDeclaredHeat(thermo, r.comps, r.nu, parseDeclaredHeat(*rxn, heatCtx), heatCtx, verbosity_).overrideForResolver;
+        const HeatCorrection declaredHeat = resolveDeclaredHeat(thermo, r.comps, r.nu, parseDeclaredHeat(*rxn, heatCtx), heatCtx, verbosity_);
+        const std::optional<scalar> dictDH = declaredHeat.overrideForResolver;
+        announceNotApplied(declaredHeat, heatCtx, mode_ == Mode::Adiabatic
+            ? "the vessel temperature" : "the jacket duty");
+        publishDeclaredHeat(declaredHeat, rxnName, declaredHeatKpis_);
         {
             // Resolved in BOTH modes since the energy ledger (phase (a)):
             // the isothermal jacket duty IS this heat of reaction -- the old
@@ -495,15 +501,33 @@ void BatchReactor::initialise(const DictPtr&       unitDict,
             // throw: it POISONS the duty record, named below.
             const std::string phase =
                 isGas_() ? "gas" : "liquid";
-            std::string heatSource;
+            std::string heatSource, whyUnpriced;
             r.dH = reactionHeat(thermo, r.comps, r.nu, state_.T, phase, dictDH,
                                 "BatchReactor '" + name_ + "' reaction '"
                                     + rxnName + "'",
-                                verbosity_, heatSource);
+                                verbosity_, heatSource, &whyUnpriced);
             r.dHFormation = (heatSource == "formation");
             if (heatSource == "none")
                 dutyMissing_.push_back("reaction '" + rxnName
                     + "': no formation data and no dH_rxn override");
+            const bool unknown = (heatSource == "none" || heatSource == "unpriced");
+            //  An adiabatic liquid vessel finds its temperature from this heat:
+            //  unknown is a refusal, never a reaction that gives off nothing.
+            //  (The gas routes balance u_i or h_i and never read it.)
+            if (unknown && mode_ == Mode::Adiabatic && energy_ == Energy::LiquidDH)
+                throw std::runtime_error(heatCtx + ": " + unknownReactionHeat(thermo,
+                    r.comps, r.nu, phase, whyUnpriced) + ".  `mode adiabatic;` finds the"
+                    " temperature from this heat and cannot run without it.");
+            if (heatSource == "unpriced")
+            {
+                dutyMissing_.push_back("reaction '" + rxnName + "': the formation route"
+                    " cannot be priced in the " + phase + " phase (" + whyUnpriced
+                    + ") and the reaction declares no heat");
+                ProblemDivergence::instance().add("substitution", heatCtx,
+                    "an isothermal vessel with the duty of its jacket",
+                    "the composition only: the heat of reaction is unknown ("
+                        + whyUnpriced + ") and no duty is computed", "");
+            }
         }
 
         // Optional reversible flag: k_rev derived from k_fwd / K_eq
@@ -979,6 +1003,7 @@ std::map<std::string, scalar> BatchReactor::kpis() const
     std::map<std::string, scalar> k;
     for (const auto& [name, v] : trajectoryExtras())
         k[name + "_final"] = v;                      // route integrals, when declared
+    k.insert(declaredHeatKpis_.begin(), declaredHeatKpis_.end());   // a declared heat, when there is one
     if (!sensOn_) return k;
     k["sens_tau0"] = sensTau0_;
     for (std::size_t i = 0; i < sensResults_.size() && i < sensTop_; ++i)
@@ -1918,9 +1943,66 @@ void BatchReactor::setOperationParameter(const std::string& key, scalar value)
 
 // ---- Energy ledger (phase (a)): exact per-segment duty --------------------
 
+void BatchReactor::noteBoiling_(scalar t)
+{
+    if (boilDone_ || isGas_() || !(state_.P > 0.0) || !(state_.V > 0.0)) return;
+    const std::size_t n = state_.n.size();
+    scalar nTot = 0.0;
+    for (scalar v : state_.n) nTot += std::max<scalar>(v, 0.0);
+    if (!(nTot > 0.0)) return;
+    sVector x(n, 0.0);
+    scalar moved = 0.0;
+    for (std::size_t i = 0; i < n; ++i)
+    {
+        x[i] = std::max<scalar>(state_.n[i], 0.0) / nTot;
+        moved = std::max(moved, i < boilX_.size() ? std::abs(x[i] - boilX_[i]) : 1.0);
+    }
+    if (std::abs(state_.T - boilT_) < 0.25 && moved < 0.005) return;
+    boilT_ = state_.T;
+    boilX_ = x;
+
+    //  Only where the declared contents ARE the liquid that fills the vessel:
+    //  a gas at constant T, or solutes whose solvent the case does not list,
+    //  has no bubble point this unit could know.
+    scalar mass = 0.0;      // kg
+    for (std::size_t i = 0; i < n; ++i) mass += x[i] * nTot * thermo_->comp(i).MW();
+    scalar rho = 0.0;
+    try { rho = liquidProperty::evaluate(*thermo_, liquidProperty::Property::density, state_.T, state_.P, x).value; }
+    catch (const std::exception&)
+    {
+        boilDone_ = true;       // no liquid density: what fills the vessel is not known
+        return;
+    }
+    if (!(rho > 0.0)) return;
+    const scalar filled = mass / rho / state_.V;
+    if (!(filled > 0.5 && filled < 2.0)) return;
+
+    BubblePoint::PressureResult b;
+    try { b = BubblePoint::pressure(*thermo_, x, state_.T, state_.P); }
+    catch (const std::exception&)
+    {
+        boilDone_ = true;       // the package cannot price it: no claim is made
+        return;
+    }
+    if (!b.converged || b.belowFloor || b.P <= state_.P) return;
+    boilDone_ = true;
+    std::ostringstream m;
+    m << std::setprecision(5) << "batchReactor '" << name_ << "' is ABOVE ITS BUBBLE"
+         " POINT from t = " << t << " s: at " << state_.T << " K its liquid boils at "
+      << b.P / 1000.0 << " kPa and the vessel is at " << state_.P / 1000.0
+      << " kPa.  This model has no vapour: a closed vessel would rise in pressure,"
+         " an open one would boil and hold its temperature.  What follows this"
+         " time holds only for a vessel kept at that pressure or more (declare"
+         " that pressure as the vessel's P)";
+    if (AdvisoryLog::instance().addAnnouncedOnce("batchReactorBoils:" + name_,
+            "validity", "warning", "batchReactor '" + name_ + "'", m.str()))
+        std::cerr << "[boiling] " << m.str() << ".\n";
+}
+
 void BatchReactor::noteTimeAdvanced(scalar t)
 {
     lastTime_ = t;
+    noteBoiling_(t);
     while (ropNext_ < ropTimes_.size()
            && t >= ropTimes_[ropNext_] * (1.0 - 1.0e-9) - 1.0e-18)
         reportRatesOfProduction_(ropTimes_[ropNext_++], t);

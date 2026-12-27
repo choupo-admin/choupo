@@ -248,10 +248,13 @@ export const RANKINE_LIMITS: readonly { id: string; title: string; body: string 
   {
     id: "wet-inlet",
     title: "A wet turbine inlet",
-    body: "The turbine accepts a vapor and nothing else (Turbine.cpp:64).  A boiler outlet on the liquid side of "
+    body: "The turbine accepts a vapor, and wet steam only where the case states how wet it may be (Turbine.cpp:64); "
+      + "the case of this chapter states nothing.  A boiler outlet on the liquid side of "
       + "the saturation line stops the run with the engine's sentence, which is why a source of saturated steam "
       + "sits a tenth of a kelvin above its saturation temperature in the table of sources.  The inlet of a "
-      + "wet-steam turbine, as in some nuclear plants, is therefore outside the chapter.",
+      + "wet-steam turbine, as in some nuclear plants, is therefore outside the chapter.  The stage that takes wet "
+      + "steam is worked by hand in the Theory Guide, 'A turbine stage fed with wet steam', and the chapter 'Turbine and "
+      + "compressor, stage by stage' follows a steam turbine through its wet stages.",
   },
   {
     id: "no-supercritical",
@@ -264,7 +267,7 @@ export const RANKINE_LIMITS: readonly { id: string; title: string; body: string 
     id: "no-pressure-drop",
     title: "No pressure drop tied to the flow",
     body: "The boiler and the condenser hold the pressure of their inlet unless the case states another "
-      + "(PhaseChanger.cpp:224): the tubes lose no pressure, and a pressure drop that grows with the flow is not "
+      + "(PhaseChanger.cpp:240): the tubes lose no pressure, and a pressure drop that grows with the flow is not "
       + "computed.",
   },
   {

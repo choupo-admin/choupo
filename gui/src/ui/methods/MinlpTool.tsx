@@ -112,8 +112,8 @@ function KindsCard(): JSX.Element {
     <Card id="staircase" title={`Example 2. A column written with ${h.written} stages`}
       marks={<><OriginMark of="page" arithmetic="equations = stages x (2c + 3), with c = 2 components" />
         <OriginMark of="engine" run={{ mode: "recorded", case: `steady/optimisation/${TABLE.halfTray.case}`, commit: MINLP_RECORD_COMMIT }} note={`recorded native run of a copy of ${TABLE.halfTray.case} (${TABLE.halfTray.edit}), by ${MINLP_GENERATOR}`} /></>}>
-      <StaircaseFigure written={h.written} simulated={h.nStages} />
-      <Text size="sm">Follow the dashed line up from {h.written}.  It meets a step, the one that starts at {h.nStages}.  A reflux ratio would meet a sloping line instead, and a small move would give a small change.  Here a small move gives no change at all, until the next whole number changes the problem.</Text>
+      <StaircaseFigure written={h.written} />
+      <Text size="sm">Follow the dashed line up from {h.written}.  It passes between two columns, the one of {Math.trunc(h.written)} stages and the one of {Math.trunc(h.written) + 1}, and meets neither.  A reflux ratio would meet a sloping line instead, and a small move would give a small change.  Here only a move of one whole stage gives another column to solve.</Text>
       <Cites ids={["stageCountRead", "enumeration"]} />
     </Card>
   );

@@ -148,6 +148,8 @@ a_i &= \gamma_i\,m_i & \mathrm{p}K &= -\log_{10} K
     ],
     note: "The textbook mean 1/2 (pK_1 + pK_2) is the pH of sodium bicarbonate when the carbonate and the dissolved "
       + "CO2 are present in equal activity, which the proton balance of the pure salt approaches but does not reach.",
+    leadsTo: { tool: "titration-curve", toolLabel: "Titration and dosing", stepTitle: "Three waters, one dose",
+      body: "That chapter follows the pH along such a coordinate for three acids and asks how much reagent a target pH costs." },
   },
   {
     n: 4,

@@ -95,7 +95,10 @@ exactly as it did in `CLAUDE.md`.
   the case from t -- EXCEPT for a vessel whose state is more than its holdup
   (a crystal population, an adsorbed loading, a bed profile, the Williams-Otto
   objective integrals), which writes `notRestored "<what>";` and whose
-  restart is REFUSED rather than re-invented.  A controller's memory is not
+  restart is REFUSED rather than re-invented.  A bed's `<t>/<unit>.profile` is
+  a RESULT beside that record, not restart state: ONE writer publishes the
+  whole `<t>/`, a unit hands it its own files (`instantFiles`) and never opens
+  one under a published `<t>/` (C706).  A controller's memory is not
   a unit's interior and is in no record (said at run start).  Gate:
   `check_time_state_layout`.  Record:
   [`docs/design/a-state-directory-is-a-restartable-snapshot.md`](docs/design/a-state-directory-is-a-restartable-snapshot.md)
@@ -752,7 +755,7 @@ belong there at all: both sides price on `H_stream_formation`.  The family is:
 **THE STATE A UNIT COMPUTES WITH IS NOT THE STATE ITS STREAMS CARRY** — and the
 second home may be a dict key, a fixed correction applied to the stream and not
 to the duty, or an internal re-flash that ignores the carried label
-(`HeatExchanger.cpp:743` passes `pinned = false` always) — **or there may be NO
+(`HeatExchanger.cpp:778` passes `pinned = false` always) — **or there may be NO
 home at all, and a DEFAULT supplies the answer** (the evaporator paragraph
 below; that shape is the hardest of the four to see, because a contradiction
 gives you two numbers to compare and an absence gives you none).
@@ -878,7 +881,9 @@ through `priceState` + `priceSolids`, T_out the temperature at which the
 outlet, resolved at its own equilibrium, carries that enthalpy -- cavett01's
 plant residual -549 319 -> +0.002 kW; `adiabaticFlash`'s inlet priced the
 same way; its DECLARED-T form had closed 2026-10-17 by DEV.md 4c C74,
-`Q_kW = H(out) - SUM H(in)` through `priceState`), (and `evaporator`,
+`Q_kW = H(out) - SUM H(in)` through `priceState`; since C1067 (2026-12-26) a
+declared-T outlet whose inlets are all of ONE phase is published at its own
+equilibrium, and only inlets of UNLIKE phases keep the dominant label), (and `evaporator`,
 taken off the list 2026-10-05;
 and `valve`, which this list had MISSED -- found by C64's letdown witness,
 38.66 kW, and closed 2026-10-11 by DEV.md 4c C65 item d, which is why an
@@ -2003,8 +2008,8 @@ number is printed, not asserted).
 4c C62, on a stated default).**  `type reliefValve` in the sizing pass: one
 more item (`psv`) of the PROTECTED unit, declared AFTER that unit's entry,
 its set pressure READ from the protected item's `pressureDesign` (one home,
-gauge), sized by API 520 Part I on DECLARED `blockedOutlet` / `fire`
-scenarios with the case's own Z, k and bubble point; the coefficients are
+gauge), sized by API 520 Part I on DECLARED `blockedOutlet` / `fire` /
+`coolingFailure` / `tubeRupture` / `thermalExpansion` / `controlValveFailure` scenarios with the case's own Z, k and bubble point; the coefficients are
 `designDefault`s, announced when taken.  The REQUIRED area is published and
 NO API 526 letter is selected: the letter areas are a no-grant standard's
 table, not freed by the MIT library that carries them (C16's rule), and
@@ -2016,7 +2021,24 @@ input for still refuses (the tray rule).  The C++ arithmetic
 TypeScript are ONE procedure in two homes, so a gate holds each to the
 other's pinned examples.  Trap: a
 design-sheet key as long as the pad ran into its value -- `setw` is a
-minimum.  Gate: `check_relief_valve`.  Record:
+minimum.  A set pressure below one of the unit's OUTLET pressures is refused
+(an inlet is never compared: let-down drums), and a lying drum's fire area is
+the wetted surface of the cylinder as it lies; a vapour is relieved at the
+larger of its run temperature and its dew point at P1; a liquid that flashes
+in the valve keeps the liquid equation's area as a LOWER BOUND, said on the row
+and in the basis; a failed condenser's load is its whole duty over the latent
+heat of the overhead at its dew point at P1, called an UPPER BOUND, the credits
+printed and never taken; every cause of the family has a row (`NOT DECLARED`,
+`notCredible` with a reason, `does not apply` by a fact of the run and never by
+the item's name), in the log, on the sheet and in `reliefScenarios.csv`, and no
+advisory; the item is `psv`, or `psv_<tag>` when the entry names
+what it `protects`; an exchanger that declares `pressureDesignTube` and
+`pressureDesignShell` has ONE VALVE PER SIDE (`psv_tube`, `psv_shell`), a broken
+tube is loaded from the strong side's accumulated design pressure with a
+DECLARED discharge coefficient, and the standard's exemption rule, unread, is
+not applied; a failed control valve passes its DECLARED Cv wide open less the
+run's own flow (C645, 2026-12-26).  Gate:
+`check_relief_valve`.  Record:
 [`docs/design/a-relief-valve-is-a-sized-item.md`](docs/design/a-relief-valve-is-a-sized-item.md).
 
 ### A CONVERTER IS ONE SHELL, AND ITS BEDS SHARE ONE DIAMETER (2026-10-12, DEV.md 4c C69, on stated defaults)
@@ -2567,8 +2589,8 @@ at every instant and, in constant-volume mode, `washoutActual_` beside
 `washoutIdeal_` **evaluated from THIS RUN's own initial R** -- an idealisation
 computed from the run, never declared, so the gap cannot have been arranged.
 Witness `diafilter01_nf_desalting` (5.44 diavolumes: NaCl to 50.2 %, MgSO4 held
-at 99.2 %, flux 233 -> 256 LMH, R 0.8714 -> 0.8748, actual 0.5015 vs ideal
-0.4970).  **Three things this slice paid for.**  (1) A vessel OPEN IN BOTH
+at 99.2 %, flux 233 -> 256 LMH, R 0.8714 -> 0.8748, actual 0.5019 vs ideal
+0.4966).  **Three things this slice paid for.**  (1) A vessel OPEN IN BOTH
 DIRECTIONS needs its intake declared: the first run reported 4996 kg
 unaccounted, and *the balance was right and the unit was wrong* -- hence
 `BatchUnitOperation::takeContinuousIntake`, the mirror of the discharge, drained
@@ -2598,6 +2620,67 @@ behaviour, and the pump work (`energyLedgerGap` names it; the campaign energy
 balance is UNAVAILABLE rather than closed with a term quietly zero).  Gate:
 `check_diafiltration` (5 sabotages, two of which attack the driver and the unit
 separately because the declaration can be lost on either side of the hook).
+
+### ONE MEMBRANE BATCH, SEVERAL ARCS: the make-up ratio is a number the recipe changes (settled 2026-12-26, C709; amends C1009 R1)
+`batchDiafilter` takes one run-time key, `diafiltrateRatio` = `Q_d/Q_p` by
+volume, 0 to 1; `mode concentration` and `mode constantVolume` are its initial 0
+and 1.  A `mode` word in a recipe and an arc list inside `operation {}` were
+rejected: the first is not a number, the second is a second home for the recipe.
+Diavolumes are the state `N = integral Q_d/V dt`.  **Amendment to C1009 R1(b):**
+that decision published `washoutIdeal` as `VCF^R exp[-(1-R)N]`, which is the ratio
+of CONCENTRATIONS; `washoutActual_<s>` is the ratio of AMOUNTS `n/n0`, and beside
+it the two would differ by VCF (22 in `diafilter05`: 0.0196 against an actual
+9.05e-4).  The ideal is therefore the amount ratio, `exp[-(1-R)(N + ln(V0/V))]`,
+and it is published for a run that made up solvent, not on every run, so a run
+that only concentrates keeps its KPI set.  The make-up has ONE running total,
+banked at each change of ratio; every ledger record is a difference of it, so no
+interval is priced at a later ratio.  A recipe transfer re-bases the ledger for
+every component and is never permeate; a continuous feed is refused.  Gate:
+`check_diafiltration` arms (o) to (r).  Record: `docs/design/c1009-uf-optimal-control.md`.
+
+### A RECIPE CONDITION IS LOCATED, ONE MECHANISM (settled 2026-12-26, C1009 E2)
+A recipe `when` reads the holdup (`T`, `total`, `n_`, `x_`) or any column the
+unit writes to `trajectory.csv`, by its name and in its unit; the grammar gained
+no second list of quantities.  Under `timeStepping adaptive` it acts at the
+instant the condition starts to hold: `solver/ODE/EventLocation.H` watches the
+margin at every accepted step and closes the bracket by integrating again with
+the run's own integrator, to `tolerance` (1e-6 of `writeInterval` if not
+declared).  It is the only event location of the batch driver; a second one
+(interpolated states, a dense output) was rejected, because a unit's columns are
+functions of an integrated state only.  A fixed step keeps acting at the end of
+its step, so no shipped fixed-step case moved, and refuses `tolerance`; a run
+that holds a vessel with no ODE form acts at the write point and says so.
+`action end` stops the campaign, takes no other key, is refused if it already
+holds at the start, and publishes `campaign.ended_by_recipe`; a target that never
+came is 0 and a WARNING, never a time to the target.  Gate:
+`check_diafiltration` arms (s) and (u).
+
+### THE GEL SOLUTE'S c J: the maximum is the law's, and it says if it was passed (settled 2026-12-26, C1009 E5, E6)
+With a law that has a gel concentration, `batchDiafilter` publishes the column
+`cJ_<gel>` and `c_gelOverE_`, `cJ_max_`, `c_atCJmax_`, `cJ_max_passed_`.  The
+maximum is searched on the flux law between the best row and its neighbors, so it
+does not move with `writeInterval`.  `passed` is 0 when the run only stopped at
+its largest value (`diafilter04` to `06`): publishing the number without the flag,
+or withholding it, were both rejected, because the first calls an end a maximum
+and the second leaves the reader without the run's own number.  A transfer cuts
+the path.  `c_gel/e` is arithmetic on an input: it is the best washing
+concentration only for S = 0, at the gel limit, with a last concentration after
+the wash.  Gate: `check_diafiltration` arm (v).
+
+### THE GEL AND THE FILM OF A FITTED MEMBRANE: one home, two blocks (settled 2026-12-26, C1009 E4)
+`fitParameters` with `model gelPolarisation` frees `k_film`, `c_gel` and `A_w`;
+sieving is declared, because the law's observed rejection is never negative and
+a salt's lies within the reading's noise.  The record keeps `gel {}` (of the
+solute) and `film {}` (of a bench: area, temperature, conditions in words)
+apart, and `membrane/RecordedGelFilm` is the one reader, for the steady module
+and for the batch.  `membrane <name>;` is the only selection: no `from` word,
+which would have had one value.  A unit of another area or temperature writes
+`filmTransfer "...";`, required and printed as an assumption; a gel in two homes
+is refused; a typed `k_film` wins and the run says the record's was not read.
+A case that reads a fitted record carries its own copy of the fit, as
+`membrane24` does: the fingerprints are checked inside one case, and
+`c1009_synthetic_bench.py --check` holds the copies of the datasets equal.
+Gate: `check_fit_then_simulate` arm (g).
 
 ### FOULING FOLLOWED THE SAME DAY, and the "largest gap" sentence above is now PARTLY PAID
 
@@ -3167,7 +3250,7 @@ check_element_composition / check_element_balance / check_ctrl_balance.
 **Ctrl FIRST LAW — three probed routes; the ledger CLAIMS (2026-08-01).**
 The dynamicCSTR's energy equation is chosen by PROBING the enthalpy surface
 (never by name): canonical per-species (stored H = Σnᵢhᵢ(T), the ODE its
-exact derivative — witness `ctrl11`, closure 1.4e-7, second-order in deltaT
+exact derivative — witness `ctrl11`, closure 7.4e-7, second-order in deltaT
 = the ledger's trapezoid, not the physics); **mixture-H** when the
 per-species leg cannot serve (the electrolyte salt is mixture-level,
 `aqueousSaltEnthalpy(m,T)` — the vessel stores TOTAL H as a STATE,

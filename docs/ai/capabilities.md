@@ -35,7 +35,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - Kettle reboiler boiling side (nucleate pool boiling without a surface ...)
 - Vertical thermosiphon reboiler (thermosyphon, flow boiling in tubes, in-tube boiling ...)
 - A gas in a pipe (compressible gas line, natural gas ...)
-- A nozzle or an ejector (converging-diverging / Laval nozzle, supersonic ...)
+- A steam ejector, or a nozzle (steam jet ejector, vacuum ...)
 - A non-Newtonian liquid in a pipe (laminar pressure drop of ...)
 - Agitation power of a stirred vessel (impeller power, power number ...)
 - A heat-exchanger network that meets the pinch targets, and one ...
@@ -43,6 +43,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - Cooling tower (evaporative water cooling, Merkel number, approach to the ...)
 - Pumps, compressors, pipes (pressure drop, hydraulics)
 - Turbine on its outlet pressure (a condensing Rankine cycle; steam ...)
+- A turbine stage fed with wet steam (wet-steam turbine, low-pressure ...)
 - A machine as a chain of stages (four compressor or ...)
 - A boiler as three sections against a gas (heat recovery ...)
 - A surface condenser that condenses almost all of its steam ...
@@ -55,6 +56,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - From the calculated to the bought, as a lesson (margin ...)
 - Why utilities far from ambient cost more, why hot heat ...
 - Which working fluid a heat pump should use: coefficient of ...
+- A pressure-relief valve and the causes of overpressure (PSV, safety ...)
 
 ## Solvers, optimisation, dynamics, control and diagnosis
 
@@ -118,6 +120,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - Labour (operators per shift, crew)
 - Profitability: NPV, IRR, payback, sensitivity (cash flow, tornado)
 - Effluent (wastewater, cleaning effluent, waste)
+- A separation whose equipment is not chosen yet (declared removal ...)
 
 ## Phase diagrams (ternary maps, envelopes), mixture models and fits (the `props` bench)
 
@@ -154,6 +157,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilities/properties.md
 
 - A packed-bed correlation at a list of points, held against ...
+- Dimensionless groups of a fluid, and its molar mass (Prandtl ...)
 - Where a pure phase's enthalpy, entropy, Gibbs energy, heat capacity ...
 - Where a unit's liquid properties come from (liquid density source ...)
 - A case that references the catalogue instead of carrying copies ...
@@ -217,7 +221,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - Solid-liquid separation of a slurry (cake filtration, rotary vacuum drum ...)
 - Membranes (RO, NF, UF, diafiltration)
 - Characterising a membrane from a laboratory record (an uncharged solute ...)
-- Water permeability of an ultrafiltration membrane from pure-water fluxes (generated ...)
+- An ultrafiltration bench fitted: water permeability from pure-water fluxes, film ...
 - Electrodialysis (ED stack, limiting current)
 - Adsorption, PSA, ion exchange (fixed-bed breakthrough, numerical dispersion, convection scheme)
 - Fixed-bed transport correlations (axial dispersion, film coefficient, LDF constant from ...)

@@ -1,7 +1,10 @@
-Native recordings of the two chained engine cases for the plant room (C702 live run), made with
-choupoBatch on the case files that gui/src/ui/methods/experiments/ufPlantLive.ts writes
-(stage1Files / stage2Files; a throw-away vite-node script, see tests/ufPlantLive.test.ts):
-  r60:  C_D 60 g/L,    area 5.035 m2 (declaredArea(60, 20, 8)), R_s 0.01, polymer sieving 0, salt target 20 ppm
-  r110: C_D 110.3 g/L, area 5.072 m2 (declaredArea(110.3, 20, 8))
-stageN.csv is trajectory.csv of the run; stage 2 started from the interpolated state of stage 1 at C_D.
-Recorded at the commit of this slice; regenerate by the same recipe if the engine's batchDiafilter changes.
+Native recordings of the plant room's run (C702, one run since C709), made with choupoBatch on the case files that
+`plantFiles` of gui/src/ui/methods/experiments/ufPlantLive.ts writes from
+tutorials/batch/membrane/diafilter05_peg_nacl_one_run (a throw-away vitest file that writes the files and runs the binary):
+
+  shipped   the inputs of the case as shipped (C_D = c_g/e, 5.072 m2, R_s 0.01, polymer sieving 0, 20 ppm)
+  cd60      C_D 60 g/L, area 5.035 m2 (declaredArea(60, 20, 8)), the rest as shipped
+  sieve     as cd60 with a polymer sieving of 0.01
+
+`<name>.csv` is the run's trajectory.csv; `<name>.kpis.json` is the `retentate` block of the result it printed.
+Regenerate by the same recipe if the engine's batchDiafilter changes.

@@ -47,6 +47,7 @@ License
 #include <limits>
 #include <filesystem>
 #include <fstream>
+#include <functional>
 #include <iomanip>
 #include <iostream>
 #include <map>
@@ -113,7 +114,81 @@ struct PricedStream
     scalar      price = 0.0; // €/kg (canonical: per kg)
     scalar      massFlow = 0.0; // kg/s  (filled at run time)
     std::string provenance;
+    //  A PRICE THAT FOLLOWS ANOTHER (C1000 E3): price = base + coefficient x
+    //  the price of `index`.  Empty `index`: the plain number above.
+    std::string index;
+    scalar      indexBase = 0.0, indexCoefficient = 0.0;
 };
+
+//  `price <EUR/kg>;` or `price { base <EUR/kg>; coefficient <->; stream <name>; }`
+//  (ammonia against natural gas, a by-product against the crude it is cut from).
+//  The value of the second is set by `resolveIndexedPrices`, once every entry
+//  is read.
+void readStreamPrice(const DictPtr& entry, PricedStream& ps)
+{
+    if (!std::holds_alternative<DictPtr>(entry->entryValue("price")))
+    {
+        ps.price = entry->lookupScalar("price");             // EUR/kg
+        return;
+    }
+    const std::string where = "economics: the price of `" + ps.stream + "`, `price { base;"
+                              " coefficient; stream; }`";
+    const DictPtr d = entry->subDict("price");
+    for (const auto& k : d->keys())
+        if (k != "base" && k != "coefficient" && k != "stream")
+            throw std::runtime_error(where + ": unknown key `" + k + "`.");
+    for (const char* k : { "base", "coefficient", "stream" })
+        if (!d->found(k))
+            throw std::runtime_error(where + ": `" + k + "` is missing.  The price is base"
+                " (EUR/kg) + coefficient x the price of `stream`; none of the three has a"
+                " default.");
+    ps.indexBase        = d->lookupScalar("base");
+    ps.indexCoefficient = d->lookupScalar("coefficient");
+    ps.index            = d->lookupWord("stream");
+    if (ps.index == ps.stream)
+        throw std::runtime_error(where + ": a price cannot follow itself.");
+}
+
+//  Sets every following price from the price it follows, wherever that one now
+//  stands (the base run, or an end of a sensitivity that moved it).
+void resolveIndexedPrices(std::vector<PricedStream>& rawMats, std::vector<PricedStream>& products)
+{
+    auto each = [&](const std::function<void(PricedStream&)>& f)
+    {
+        for (auto& p : rawMats)  f(p);
+        for (auto& p : products) f(p);
+    };
+    each([&](PricedStream& p)
+    {
+        if (p.index.empty()) return;
+        const PricedStream* of = nullptr;
+        each([&](PricedStream& q) { if (q.stream == p.index) of = &q; });
+        const std::string where = "economics: the price of `" + p.stream + "` follows the price"
+                                  " of `" + p.index + "`";
+        if (!of)
+            throw std::runtime_error(where + ", and constant/economics prices no such stream.");
+        if (!of->index.empty())
+            throw std::runtime_error(where + ", which itself follows `" + of->index
+                + "`.  Follow the plain price directly.");
+        p.price = p.indexBase + p.indexCoefficient * of->price;
+        if (!(p.price >= 0.0))
+        {
+            std::ostringstream m;
+            m << where << " and evaluates to " << p.indexBase << " + " << p.indexCoefficient
+              << " x " << of->price << " = " << p.price << " EUR/kg: a price cannot be negative.";
+            throw std::runtime_error(m.str());
+        }
+    });
+}
+
+//  THE ANNUAL PRODUCT MASS (kg/yr): every PRICED product, on the hours the plant
+//  runs.  The one divisor of every cost per kg this pass prints (C1000 E1).
+scalar annualProductMass(const std::vector<PricedStream>& products, scalar H)
+{
+    scalar m = 0.0;
+    for (const auto& p : products) m += p.massFlow * 3600.0 * H;
+    return m;
+}
 
 //  WHERE A PRICE CAME FROM (C389, PR-07).  The origin of one entry of
 //  constant/economics, read from its `provenance { origin "..."; kind ...; }`
@@ -315,8 +390,7 @@ WorkingCapitalBuildUp buildWorkingCapital(const DictPtr& model,
     };
 
     //  ---- the unit cost of each component held -------------------------
-    scalar productMass = 0.0;                                  // kg/yr
-    for (const auto& p : products) productMass += p.massFlow * 3600.0 * H;
+    const scalar productMass = annualProductMass(products, H);   // kg/yr
     if (!(productMass > 0.0))
         throw std::runtime_error("economics: the `workingCapital { ... }` model"
             " values what the plant holds at its cost of manufacture per kg of"
@@ -1765,6 +1839,9 @@ struct AppraisalInputs
     //  `utility.<name>`); absent, a row is summed as published.
     std::vector<std::pair<std::string, scalar>> utilityEurH;
     std::map<std::string, scalar>               utilityScale;
+    //  The price every row of a utility was billed at (its record's `cost`,
+    //  EUR/GJ): what an `absolute` end of `utility.<name>` is a value of.
+    std::map<std::string, scalar>               utilityPrice;
     //  THE LAND (C82): absent unless the case declares a land price.  A
     //  sensitivity may move `landPrice` (`land.price`); the area is the
     //  layout's (or the declared) and is never moved here.
@@ -2370,6 +2447,7 @@ AppraisalOutcome appraise(const AppraisalInputs& in,
 //              price.ProductNH3    { relative ( -0.20 0.20 ); }    // a fraction of the base price
 //              discountRate        { absolute ( 0.08 0.12 ); }     // the input's own value
 //              utility.electricity { relative ( -0.20 0.20 ); }    // scales that utility's bill
+//              utility.electricity { absolute ( 13.9 41.7 ); }     // or its price, in the record's EUR/GJ (0.05, 0.15 EUR/kWh)
 //          }
 //      }
 //
@@ -2389,9 +2467,12 @@ AppraisalOutcome appraise(const AppraisalInputs& in,
 //                                    stocks valued at COM_d per kg)
 //    price.<stream>   rel. / abs.    the EUR/kg of a stream constant/economics
 //                                    prices (a raw material or a product)
-//    utility.<name>   relative       the bill of one allocated utility --
-//                                    every row it serves, credits included
-//                                    (a steam CREDIT is the same price)
+//    utility.<name>   rel. / abs.    relative: the bill of one allocated
+//                                    utility -- every row it serves, credits
+//                                    included (a steam CREDIT is the same
+//                                    price); absolute (C1000 E4): the price
+//                                    itself, in EUR/GJ, the unit of the
+//                                    catalogue record's `cost`
 //    labourRate       rel. / abs.    EUR/h of operating labour
 //    discountRate     rel. / abs.
 //    taxRate          rel. / abs.
@@ -2418,6 +2499,7 @@ struct SensitivityInput
     scalar      declLo = 0.0, declHi = 0.0;   // as declared
     std::string unit;                // of the input's VALUE
     scalar      base = 0.0, lo = 0.0, hi = 0.0;   // the input's value
+    scalar      scale = 1.0;         // value = scale x what `appraise` is given
     AppraisalOutcome atLo, atHi;
 };
 
@@ -2465,9 +2547,13 @@ AppraisalInputs withSensitivityValue(AppraisalInputs in, const std::string& key,
     else if (key == "financing.debtFraction") in.fin.debtFraction = v;
     else if (key.rfind("price.", 0) == 0)
     {
+        //  Moving a price moves the prices that follow it (C1000 E3); moving
+        //  a following price ITSELF sets it, its formula left aside.
         const std::string s = key.substr(6);
-        for (auto& p : in.rawMats)  if (p.stream == s) p.price = v;
-        for (auto& p : in.products) if (p.stream == s) p.price = v;
+        for (auto* list : { &in.rawMats, &in.products })
+            for (auto& p : *list)
+                if (p.stream == s) { p.price = v; p.index.clear(); }
+        resolveIndexedPrices(in.rawMats, in.products);
     }
     else if (key.rfind("utility.", 0) == 0) in.utilityScale[key.substr(8)] = v;
     else
@@ -2588,16 +2674,20 @@ std::vector<SensitivityInput> readSensitivity(const DictPtr& block,
                 + std::string(rel ? " -- it declares both." : " -- it declares neither."));
         s.mode = rel ? "relative" : "absolute";
 
-        const bool relOnly = (key == "FCI") || isUtility;
-        if (!rel && relOnly)
+        if (!rel && key == "FCI")
             throw std::runtime_error(where + ": `" + key + "` takes `relative`"
-                " only -- " + (isUtility
-                    ? std::string("a utility's bill is many rows at many prices,"
-                                  " so only a factor on it has one meaning")
-                    : std::string("the capital is the costing's answer, and its"
-                                  " ends are fractions of it (or the declared"
-                                  " `accuracyBand`, `relative accuracyBand;`)"))
-                + ".");
+                " only -- the capital is the costing's answer, and its ends are"
+                " fractions of it (or the declared `accuracyBand`, `relative"
+                " accuracyBand;`).");
+        if (!rel && isUtility)
+        {
+            const auto it = base.utilityPrice.find(key.substr(8));
+            if (it == base.utilityPrice.end() || !(it->second > 0.0))
+                throw std::runtime_error(where + ": `" + key + "` takes `relative`"
+                    " only here -- its catalogue record declares no positive"
+                    " `cost`, so an absolute price has no base to be compared"
+                    " with.");
+        }
 
         const EntryValue& form = e->entryValue(s.mode);
         if (std::holds_alternative<std::string>(form))
@@ -2634,9 +2724,12 @@ std::vector<SensitivityInput> readSensitivity(const DictPtr& block,
         if      (key == "FCI" || isPrice) s.unit = isPrice ? "EUR/kg" : "EUR";
         else if (key == "labourRate")     s.unit = "EUR/h";
         else if (key == "land.price")     s.unit = "EUR/m2";
-        else if (isUtility)               s.unit = "x bill";
+        else if (isUtility)               s.unit = rel ? "x bill" : "EUR/GJ";
         else                              s.unit = "-";
-        s.base = sensitivityValue(base, key);
+        //  The value a bar is labelled with: a utility's `absolute` ends are
+        //  prices, applied as the factor price / base price.
+        s.scale = (isUtility && !rel) ? base.utilityPrice.at(key.substr(8)) : 1.0;
+        s.base = s.scale * sensitivityValue(base, key);
         //  Declared ends are checked HERE, before a number is printed; the
         //  band's ends wait for the band (resolved after it is read).
         if (!s.fromBand) resolveSensitivityEnds(s, 0.0, 0.0);
@@ -3140,7 +3233,11 @@ int EconomicsPass::run(SimulationResult& result)
     for (const auto& a : result.utilityAllocation)
     {
         if (a.allocated)
+        {
             baseIn.utilityEurH.emplace_back(a.utility, a.eur_h);  // €/h
+            if (UtilityCatalogue::has(a.utility))
+                baseIn.utilityPrice[a.utility] = UtilityCatalogue::byName(a.utility).cost;
+        }
         else if (!a.carried) ++unpricedDuties;  // a real duty nobody could price
     }
     if (unpricedDuties)
@@ -3489,7 +3586,7 @@ int EconomicsPass::run(SimulationResult& result)
         {
             PricedStream ps;
             ps.stream = rm->lookupWord("stream");
-            ps.price  = rm->lookupScalar("price");           // €/kg
+            readStreamPrice(rm, ps);                         // €/kg
             ps.massFlow = streamMassFlow(result, ps.stream); // kg/s
             ps.provenance = rm->found("provenance")
                 ? rm->subDict("provenance")->lookupWordOrDefault("origin", "")
@@ -3534,7 +3631,7 @@ int EconomicsPass::run(SimulationResult& result)
         {
             PricedStream ps;
             ps.stream   = pr->lookupWord("stream");
-            ps.price    = pr->lookupScalar("price");           // €/kg
+            readStreamPrice(pr, ps);                           // €/kg
             ps.massFlow = streamMassFlow(result, ps.stream);   // kg/s
             ps.provenance = pr->found("provenance")
                 ? pr->subDict("provenance")->lookupWordOrDefault("origin", "")
@@ -3545,6 +3642,12 @@ int EconomicsPass::run(SimulationResult& result)
             baseIn.products.push_back(std::move(ps));
         }
     }
+    //  THE PRICES THAT FOLLOW ANOTHER (C1000 E3), now that every entry is read.
+    resolveIndexedPrices(baseIn.rawMats, baseIn.products);
+    for (auto& row : priceRows)
+        for (const auto* list : { &baseIn.rawMats, &baseIn.products })
+            for (const auto& p : *list)
+                if (!p.index.empty() && p.stream == row.name) row.price = p.price;
     //  (5.0) EVERY PRICE NAMES ITS ORIGIN (C389, PR-07): a price nobody can
     //  trace is refused by name, and one with no declared kind is announced.
     //  THE UTILITIES the run allocated (C389): each catalogue utility priced in
@@ -3886,6 +3989,22 @@ int EconomicsPass::run(SimulationResult& result)
               << 1.23 * (C_RM + C_UT + C_WT) << " EUR/yr\n";
     std::cout << "    COM_d (total)                = " << std::setw(14) << COM_d
               << " EUR/yr   [depreciation NOT included]\n";
+    //  PER KG OF PRODUCT (C1000 E1): the full cost, the part that moves with
+    //  production (1.23 x the bills, the factor COM_d applies to them) and the
+    //  bills themselves.  A price above the second and below the first keeps a
+    //  built plant running and does not pay for a new one.
+    const scalar productMass = annualProductMass(products, H);     // kg/yr
+    if (productMass > 0.0)
+        std::cout << "    annual product mass          = " << std::setw(14) << productMass
+                  << " kg/yr   (every priced product)\n" << std::setprecision(6)
+                  << "      COM_d per kg               = " << std::setw(14) << COM_d / productMass
+                  << " EUR/kg\n"
+                  << "      variable cost per kg       = " << std::setw(14)
+                  << 1.23 * (C_RM + C_UT + C_WT) / productMass
+                  << " EUR/kg  (the 1.23 x line)\n"
+                  << "      bills per kg               = " << std::setw(14)
+                  << (C_RM + C_UT + C_WT) / productMass
+                  << " EUR/kg  (C_RM + C_UT + C_WT as invoiced)\n" << std::setprecision(0);
 
     std::cout << "\n  -- Revenue ---------------------------------------------------\n";
     for (const auto& p : products)
@@ -3927,6 +4046,13 @@ int EconomicsPass::run(SimulationResult& result)
                 while (pos < org.size() && org[pos] == ' ') ++pos;
             }
         }
+        for (const auto* list : { &baseIn.rawMats, &baseIn.products })
+            for (const auto& p : *list)
+                if (!p.index.empty())
+                    std::cout << "    " << p.stream << " FOLLOWS " << p.index << ": "
+                              << std::setprecision(4) << p.indexBase << " + " << p.indexCoefficient
+                              << " x the price of " << p.index << " = " << p.price
+                              << " EUR/kg; a sensitivity on price." << p.index << " moves both\n";
         std::cout << std::setprecision(0);
         writePricesCsv(priceRows);
     }
@@ -4223,8 +4349,8 @@ int EconomicsPass::run(SimulationResult& result)
     for (auto& s : sensitivity)
     {
         if (s.fromBand) resolveSensitivityEnds(s, acc_lo, acc_hi);
-        s.atLo = appraise(withSensitivityValue(baseIn, s.key, s.lo), result, false);
-        s.atHi = appraise(withSensitivityValue(baseIn, s.key, s.hi), result, false);
+        s.atLo = appraise(withSensitivityValue(baseIn, s.key, s.lo / s.scale), result, false);
+        s.atHi = appraise(withSensitivityValue(baseIn, s.key, s.hi / s.scale), result, false);
     }
     if (!sensitivity.empty()) printSensitivity(sensitivity, base, sensCurrency, fin.present);
 
@@ -4413,9 +4539,14 @@ int EconomicsPass::run(SimulationResult& result)
                         + (pricedList.empty() ? std::string("(none)") : pricedList));
                 const std::string key = "price." + name;
                 const scalar declared = sensitivityValue(baseIn, key);
+                //  EVERY OTHER PRICE HELD, a price that follows this one
+                //  included (C1000 E3): the definition of the break-even.
+                AppraisalInputs held = baseIn;
+                for (auto* list : { &held.rawMats, &held.products })
+                    for (auto& p : *list) p.index.clear();
                 auto npvAtPrice = [&](scalar pr)
                 {
-                    return appraise(withSensitivityValue(baseIn, key, pr), result, false).NPV;
+                    return appraise(withSensitivityValue(held, key, pr), result, false).NPV;
                 };
                 //  NPV rises with a product's price and falls with a raw
                 //  material's; the bracket opens at price 0 and doubles from
@@ -4693,6 +4824,16 @@ int EconomicsPass::run(SimulationResult& result)
         econ["operatorsPerShift_correlation"] = N_OL_per_shift;
         econ["C_OL_correlation"]              = C_OL_correlation;
     }
+    //  THE COST PER KG AND ITS VARIABLE PART (C1000 E1); absent when no priced
+    //  product carries mass.  `productionCostPerKg` is the value the built-up
+    //  working capital prices its stocks at.
+    if (productMass > 0.0)
+    {
+        econ["annualProductMass"]        = productMass;
+        econ["productionCostPerKg"]      = COM_d / productMass;
+        econ["variableCostPerKg"]        = 1.23 * (C_RM + C_UT + C_WT) / productMass;
+        econ["directVariableCostPerKg"]  = (C_RM + C_UT + C_WT) / productMass;
+    }
     econ["grossMargin_RM"]    = grossMargin_RM;
     econ["grossMargin_RM_UT"] = grossMargin_RM_UT;
     econ["NPV"]          = NPV;
@@ -4734,7 +4875,6 @@ int EconomicsPass::run(SimulationResult& result)
         econ["WC_gross"]            = wcb.gross;
         econ["WC_net"]              = wcb.net;
         econ["WC_fractionRule"]     = wcb.fractionRule;
-        econ["productionCostPerKg"] = wcb.productionCostPerKg;
     }
     //  THE SENSITIVITY, two ends per declared input (C68) -- published only
     //  when declared, so every other case publishes exactly what it did.

@@ -40,7 +40,7 @@
       "type": "number",
       "exclusiveMinimum": 0,
       "title": "Reflux temperature",
-      "description": "Temperature at which the reflux returns to the top stage, when it is SUBCOOLED below the distillate's bubble point (a total condenser followed by an accumulator at ambient). The cold reflux condenses vapour on the top stage, so the internal reflux exceeds `refluxRatio` and the reboiler duty rises with it. Read by the Wang-Henke model with a total condenser only; the other models refuse it by name. Absent: the reflux returns at its bubble point.",
+      "description": "Temperature at which the reflux returns to the top stage, when it is SUBCOOLED below the distillate's bubble point (a total condenser followed by an accumulator at ambient). The cold reflux condenses vapour on the top stage, so the internal reflux exceeds `refluxRatio` and the reboiler duty rises with it. Read by the Wang-Henke model, by the full MESH and by `model rateBased;` with a feed; the condenser is total. Absent: the reflux returns at its bubble point.",
       "unit": "K"
     },
     "distillateRate": {
@@ -55,15 +55,21 @@
       "type": "number",
       "exclusiveMinimum": 0,
       "title": "Bottoms flow",
-      "description": "Bottom product molar flow rate. Specifies the column TOGETHER with `boilupRatio` (the pair replaces `refluxRatio` + `distillateRate`): the distillate is then an unknown closed by the top balance, D = F + Sum(nu) Sum(xi) - B. Needs `model fullMESH` and a PARTIAL condenser; the form a reactive column with a mole-changing reaction is usually specified in.",
+      "description": "Bottom product molar flow rate. Specifies the column TOGETHER with `boilupRatio` (the pair replaces `refluxRatio` + `distillateRate`): the distillate is then an unknown closed by the top balance, D = F + Sum(nu) Sum(xi) - B. Needs `model fullMESH` and a PARTIAL condenser (`model rateBased;` takes it with `refluxRatio` under a total one); the form a reactive column with a mole-changing reaction is usually specified in.",
       "unit": "kmol/s"
     },
     "boilupRatio": {
       "type": "number",
       "exclusiveMinimum": 0,
       "title": "Boil-up ratio",
-      "description": "V/B, vapour leaving the reboiler over the bottoms withdrawn. Pairs with `bottomsRate` (see there).",
+      "description": "V/B, vapour leaving the reboiler over the bottoms withdrawn. Pairs with `bottomsRate` (see there); under `model rateBased;` with `refluxRatio` or `distillateRate`.",
       "default": 5.0
+    },
+    "fFactor": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "title": "F-factor of the reboiler's vapour",
+      "description": "Under `model rateBased;` with a feed: the boil-up as u (rho)^0.5 on the tower area, in (m/s)(kg/m3)^0.5, beside `refluxRatio` or `distillateRate`."
     },
     "distillateRecovery": {
       "type": "object",
@@ -183,6 +189,13 @@
             "title": "Stage it enters",
             "unit": "-"
           },
+          "height": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "title": "Height it enters",
+            "description": "Under `model rateBased;` only: the feed's distance from the TOP of the packing, inside the bed. Used instead of a stage (Theory Guide sec:rateBasedProducts).",
+            "unit": "m"
+          },
           "quality": {
             "type": "number",
             "title": "Feed quality q of this feed",
@@ -228,6 +241,11 @@
           {
             "required": [
               "stages"
+            ]
+          },
+          {
+            "required": [
+              "height"
             ]
           }
         ]

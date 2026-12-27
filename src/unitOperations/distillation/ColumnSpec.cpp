@@ -123,7 +123,7 @@ ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int 
         return zz;
     };
 
-    const std::size_t N  = static_cast<std::size_t>(operDict->lookupScalar("nStages"));
+    const std::size_t N  = static_cast<std::size_t>(operDict->lookupCount("nStages"));
     //  THE COLUMN'S TWO DEGREES OF FREEDOM (C231).  Either (refluxRatio,
     //  distillateRate) -- the form every column here has always taken -- or
     //  (bottomsRate, boilupRatio), the form a reactive column is usually
@@ -418,7 +418,7 @@ ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int 
             const std::string sName = fe->lookupWord("stream");
             const Split split = readFeedSplit(fe, "feed '" + sName + "'");
             const std::size_t st = split.empty()
-                ? static_cast<std::size_t>(fe->lookupScalar("stage")) : split.front().first + 1;
+                ? static_cast<std::size_t>(fe->lookupCount("stage")) : split.front().first + 1;
             if (st < 1 || st > N)
                 throw std::runtime_error("DistillationColumn: a feed `stage` is out of range.");
             if (st == 1)
@@ -455,7 +455,7 @@ ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int 
     else             // ---- legacy single feed{} block + feedStage ----------------
     {
         Tf = feedDict->lookupScalar("T", Dims::temperature);
-        NF = static_cast<std::size_t>(operDict->lookupScalar("feedStage"));
+        NF = static_cast<std::size_t>(operDict->lookupCount("feedStage"));
         if (NF < 1 || NF > N)
             throw std::runtime_error("DistillationColumn(simultaneous): feedStage "
                 "must be 2..nStages");
@@ -482,7 +482,7 @@ ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int 
             {
                 const Split split = readFeedSplit(fe, "an inline `feeds` entry");
                 const std::size_t st = split.empty()
-                    ? static_cast<std::size_t>(fe->lookupScalar("stage")) : split.front().first + 1;
+                    ? static_cast<std::size_t>(fe->lookupCount("stage")) : split.front().first + 1;
                 if (st < 1 || st > N)
                     throw std::runtime_error("DistillationColumn: a feed `stage` is out of range.");
                 if (st == 1)
@@ -506,7 +506,7 @@ ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int 
     if (operDict->found("sideDraws"))
         for (const auto& dr : operDict->lookupDictList("sideDraws"))
         {
-            const std::size_t st = static_cast<std::size_t>(dr->lookupScalar("stage"));
+            const std::size_t st = static_cast<std::size_t>(dr->lookupCount("stage"));
             if (st < 1 || st > N)
                 throw std::runtime_error("DistillationColumn: a sideDraw `stage` is out of range.");
             if (st == 1)
@@ -649,23 +649,27 @@ static ColumnReaction readReactionImpl(const DictPtr& dict, const ThermoPackage&
         {
             if (!rx->found("locus"))
                 throw std::runtime_error(who0 + ": a packed-bed reaction declares WHERE it acts:"
-                    " `locus bulk;` (the liquid between the film and the bulk), `locus catalyst;`"
-                    " (a solid, with the bed's `catalyst { mass <kg>; }`) or `locus film;`."
+                    " `locus liquid;` (a homogeneous law: the liquid film and the bulk liquid),"
+                    " `locus bulk;` (the same liquid with the film taken as inert, exact as Ha -> 0)"
+                    " or `locus catalyst;` (a solid, with the bed's `catalyst { mass <kg>; }`)."
                     "  There is no default.");
-            //  ONE locus per reaction record (C715 7b.3): a list, or a second key, is two bookkeepings.
+            //  ONE site per reaction record (C715 7b.3): a list, or a second key, is two bookkeepings.
+            //  The liquid is one site; `film` and `bulk` are its two parts, joined by the film's fluxes.
             bool locusIsList = false;
             try { rx->lookupWordList("locus"); locusIsList = true; } catch (const std::exception&) {}
             if (rx->found("loci") || locusIsList)
-                throw std::runtime_error(who0 + ": a reaction record has ONE `locus` (bulk, catalyst"
-                    " or film); a reaction acting in two places is two records, each with its own"
-                    " law, never an excess-over-bulk form.");
+                throw std::runtime_error(who0 + ": a reaction record has ONE `locus`: `liquid` (a"
+                    " homogeneous law, resolved as film and bulk), `bulk` (the same with an inert film)"
+                    " or `catalyst` (a solid); a reaction acting in the liquid and on a solid is two"
+                    " records, each with its own law, never an excess-over-bulk form.");
             const std::string lw = rx->lookupWord("locus");
             if (lw == "bulk") locus = ReactionLocus::bulk;
             else if (lw == "catalyst") locus = ReactionLocus::catalyst;
             else if (lw == "film") locus = ReactionLocus::film;
+            else if (lw == "liquid") locus = ReactionLocus::liquid;
             else
                 throw std::runtime_error(who0 + ": " + registryRefusal::message("reaction locus",
-                    lw, {"bulk", "catalyst", "film"}, "Accepted"));
+                    lw, {"liquid", "bulk", "catalyst"}, "Accepted"));
             if (rx->found("kinetics") && rx->found("equilibrium"))
                 throw std::runtime_error(who0 + ": the reaction declares BOTH `kinetics` (a rate)"
                     " and `equilibrium` (K_a): one transformation has one law.  Keep the rate"
@@ -763,7 +767,7 @@ static ColumnReaction readReactionImpl(const DictPtr& dict, const ThermoPackage&
                             + exprLaw->declaredBasis() + ";`)"
                             + (locus == ReactionLocus::catalyst
                                ? ": a rate per reactor volume has no catalyst mass to multiply;"
-                                 " declare the volume law with `locus bulk;`."
+                                 " declare the volume law with `locus liquid;`."
                                : ": a rate per catalyst mass acts on the bed's catalyst, which is"
                                  " `locus catalyst;`."));
                 }

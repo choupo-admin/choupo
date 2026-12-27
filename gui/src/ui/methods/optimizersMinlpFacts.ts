@@ -206,11 +206,10 @@ export function stageBlock(nStages: number): { components: number; perStage: num
   return { components, perStage, unknowns: perStage * nStages };
 }
 
-/** The recorded run of step 21: a stage count written with a fraction, and what the result carries. */
-export function halfTray(): { written: number; nStages: number; feedStage: number; exitCode: number; linesNamingTheCount: number; wholePart: boolean } {
+/** The recorded run of step 21: a stage count written with a fraction, and the sentence it is refused with. */
+export function halfTray(): { written: number; exitCode: number; refusal: string } {
   const h = table.halfTray;
-  return { written: h.written, nStages: h.nStages, feedStage: h.feedStage, exitCode: h.exitCode,
-    linesNamingTheCount: h.linesNamingTheCount, wholePart: h.nStages === Math.trunc(h.written) };
+  return { written: h.written, exitCode: h.exitCode, refusal: h.refusal };
 }
 
 /** Problem P2: a new two-feed column, the page's inputs (declared), solved by the balance of H2. */

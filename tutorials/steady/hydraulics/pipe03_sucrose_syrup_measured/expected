@@ -13,7 +13,7 @@ kpi     L1                     dP_fittings      7295.31578085    1e-4
 kpi     L1                     dP_friction      35133.2310837    1e-4
 kpi     L1                     deltaP           42428.5468645    1e-4
 kpi     L1                     density          1046.61284245    1e-4
-kpi     L1                     frictionFactor   0.0216713771721  1e-4
+kpi     L1                     frictionFactorDarcy 0.0216713771721  1e-4
 kpi     L1                     head_loss_m      4.13381867449    1e-4
 kpi     L1                     regime           2                1e-4
 kpi     L1                     reynolds         121171.225978    1e-4

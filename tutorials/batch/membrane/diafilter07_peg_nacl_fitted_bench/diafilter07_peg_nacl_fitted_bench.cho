@@ -1,0 +1,4 @@
+application   choupoBatch;
+description   "The bench fit taken to 5 m2: 1000 L of PEG 20 000 + NaCl concentrated to the fitted C* and washed to 20 mg/L of salt, the film coefficient and the gel concentration read from the fitted membrane record";
+
+verbosity     3;

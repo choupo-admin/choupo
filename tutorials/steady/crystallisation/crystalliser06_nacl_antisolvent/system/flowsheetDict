@@ -25,7 +25,7 @@
   The physics: ethanol's low dielectric (24.3 vs water's 78.5) lowers the
   mixture permittivity, which RAISES the mean ionic activity gamma_pm (eNRTL
   mixed-solvent + Born), so the saturation molality m_sat COLLAPSES (6.14 ->
-  ~1.3 mol/kg) and NaCl precipitates with NO cooling and NO boil-off.  The
+  0.885 mol/kg) and NaCl precipitates with NO cooling and NO boil-off.  The
   saturation is the SAME ion-activity product Ksp = (gamma_pm * m_sat)^2
   anchored in pure water, solved with the mixed-solvent gamma_pm at the feed's
   salt-free ethanol fraction -- the physics the aqueous Pitzer model cannot

@@ -24,7 +24,8 @@
     scaled      new / old equals the mass factor (1 / old massFlow in kg/s) to 1e-6;
     roundOff    rows that were zero within round-off: new and old both below 1e-9
                 in magnitude (no ratio is meaningful);
-  plus the rows that are NEW (the water case's pump electricity utility rows)
+  plus the rows that are NEW (the water case's pump electricity utility rows,
+  the compressor's volume, density and vf_out_isen rows of C1011)
   and the mass flow row, which reads 1 kg/s.
 \*---------------------------------------------------------------------------*/
 

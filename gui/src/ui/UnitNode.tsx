@@ -47,7 +47,7 @@ import { UNIT_LABEL, unitIconFor } from "./unitIcons.js";
 import { symbolOf } from "../case/unitFamily";
 import { symbolSizeFor, nodeMinHeight } from "../case/nodeDetail.js";
 import { operationSchemaFor, type OperationSchema } from "../case/operationSchemas.js";
-import { COLUMN_TYPES, HEAT_DUTY_TYPES, PHASE_SPLIT_TYPES } from "../case/dutyTypes.js";
+import { COLUMN_TYPES, PHASE_SPLIT_TYPES } from "../case/dutyTypes.js";
 import { DUTY_TIER_COLOUR, type DutyTier } from "../case/dutySign.js";
 import { useStore } from "../state/store.js";
 import { dutyText } from "../case/resultUnits.js";
@@ -83,6 +83,12 @@ interface UnitNodeData {
   /** This unit gets a ⚡ power stub (grid-drawing pump/compressor or a
    *  generator) -> render its bottom-centre docking handle. */
   powerStub?: boolean;
+  /** Shaft work leaves this unit with no partner (toGraph
+   *  `unpairedEnergyPorts`) -> render the `energy-out` handle even when the
+   *  dictionary declares no port. */
+  energyOut?: boolean;
+  /** The named heat duties and the side each docks on (dutyTypes.ts). */
+  namedDuties?: { port: string; tier: "heating" | "cooling"; left: number }[];
   [key: string]: unknown;
 }
 
@@ -263,7 +269,7 @@ export function UnitNode({ id, data, selected }: NodeProps) {
           {...hProps("recipe-out", "bottom", 0.5)}
         />
       )}
-      {unit.energyOutputs && unit.energyOutputs.length > 0 && (
+      {((unit.energyOutputs?.length ?? 0) > 0 || (data as UnitNodeData).energyOut) && (
         <DraggableHandle
           type="source"
           color="#fab005"
@@ -297,7 +303,7 @@ export function UnitNode({ id, data, selected }: NodeProps) {
       {/* A heater / cooler's single intrinsic heat duty: one anchor for the
           dashed duty stub, so its edge docks HERE (bottom if heating, top if
           cooling) instead of bunching onto the material-stream handle. */}
-      {HEAT_DUTY_TYPES.has(unit.type) && (() => {
+      {(data as UnitNodeData).dutyQTier !== undefined && (() => {
         //  The side and the sign are toGraph's ONE evaluation
         //  (case/dutySign.ts + toGraph `dutyQSide`), so the anchor sits
         //  exactly where the stub docks.
@@ -310,6 +316,14 @@ export function UnitNode({ id, data, selected }: NodeProps) {
                      width: 8, height: 8, pointerEvents: "none" }} />
         );
       })()}
+      {/* The named duties beside the generic one (C716): one anchor each, to
+          the left of centre, where their stubs dock. */}
+      {((data as UnitNodeData).namedDuties ?? []).map((d) => (
+        <Handle key={d.port} id={d.port} type="target" isConnectable={false}
+          position={d.tier === "cooling" ? Position.Top : Position.Bottom}
+          style={{ left: `${d.left}%`, background: DUTY_TIER_COLOUR[d.tier],
+                   width: 8, height: 8, pointerEvents: "none" }} />
+      ))}
       {/* The ⚡ power stub's anchor: a pump/compressor MOTOR (or a generator)
           docks its electricity stub HERE (bottom-centre), so the dashed edge
           lands on a dedicated point instead of grabbing the outlet stream. */}

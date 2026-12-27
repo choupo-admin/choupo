@@ -69,6 +69,9 @@ THE TOLERANCES, one home each.
     above every honest campaign and below every defect this was built for.
   * energy closure: the steady energy gate's BAND, READ FROM ITS SOURCE below
     (never copied), because the first-law closure is one rule.
+  * the ejector's energy identity (`energyIdentity_W`, C777): 1e-6 of the enthalpy
+    flow that enters the unit.  The one steady row judged here, because no other
+    gate can: the unit has no duty, so its plant has no exchanged-energy scale.
 
 WHAT THIS DOES NOT CHECK, said plainly: that a closing balance is RIGHT (a
 stream that carries exactly the missing mass closes any balance -- the stream
@@ -104,6 +107,14 @@ MASS_ELEMENT_KEY = re.compile(
     r"|kpi_(mass|solute)_closure_rel_final)$")
 ENERGY_KEY = "energy_closure_rel"
 ENERGY_AVAILABLE = "energy_balance_available"
+#  THE EJECTOR'S FIRST LAW (C777), in W: the discharge's enthalpy flow less that of
+#  the two inlets.  Such a unit declares no duty, so its per-unit energy verdict is
+#  NOT_JUDGED and its plant has no scale: check_energy_closure then allows 1 kW, and a
+#  0.5 % error on ejector01 is 0.81 kW.  Measured 2026-12-26 with that error compiled
+#  in: the closure gates passed, a FRESH `--record` accepted the case.  Judged here
+#  against the enthalpy flow that enters, from the same unit's rows.
+IDENTITY_KEY = "energyIdentity_W"
+IDENTITY_TOL = 1.0e-6
 
 
 def energy_tol():
@@ -135,6 +146,11 @@ def judge(unit_kpis, case=None):
                     continue          # the engine REFUSED the claim: no number
                 if abs(v) > ENERGY_TOL:
                     bad.append((unit, key, v, ENERGY_TOL))
+            elif key == IDENTITY_KEY:
+                enters = sum(abs(kv.get(m, 0.0) * kv.get(h, 0.0)) for m, h in
+                             (("m_motive", "h_motive"), ("m_suction", "h_suction")))
+                if not abs(v) <= IDENTITY_TOL * enters:
+                    bad.append((unit, key, v, IDENTITY_TOL * enters))
     return bad
 
 

@@ -18,8 +18,8 @@
   PRIMARY: A. Marcilla, F. Ruiz, M. M. Olaya, Fluid Phase Equilibria 105
   (1995) 71-91, DOI 10.1016/0378-3812(94)02595-R.
 
-  This is the state marcilla01 could not reach: there the UNIFAC (VLE)
-  backbone kept water/1-butanol miscible.  Here the backbone is UNIQUAC on
+  This is the state marcilla01 does not reach: there the UNIFAC (VLE)
+  backbone opens only a shallow gap and the run ends with one liquid.  Here the backbone is UNIQUAC on
   the CITED Winkelman 2009 water/1-butanol set -- the same values vlle01
   consumes inline, where they demonstrably open the gap -- so the wet
   organic (water a declared member) is PRESENT, and all three phases

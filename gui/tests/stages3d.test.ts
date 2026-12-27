@@ -12,6 +12,7 @@ import { ETA_SWEEP } from "../src/ui/methods/machineStagesChapterFacts.js";
 import { STAGE_COUNTS, etaSweepRun, recordedRun, type MachineKey, type RunRow } from "../src/ui/methods/machineStagesFacts.js";
 import {
   BANNER, RAMP_STOPS, secondLawWords, stationTag, casingSections, exchangerPlacement, lightness, rampRgb, runRange, GAUGE_ARC, MAX_STAGES, P_MAX_BAR, STAGES_DRAW, T_SCALE, casingRadius, chooseView, gaugeAngle, layout, outletStation, sceneState,
+  DROPS, P_LOG_BAR, P_LOG_TICKS, bannerOf, dropCount, dropStretch, firstWetStage, gaugeAngleLog, vaporWord, type SceneMachine,
   slotKey, stageCard, stationOf, stationsShown, thermoFraction, tintPosition,
 } from "../src/ui/methods/experiments/stages3d/stagesScene.js";
 import { renderToString } from "react-dom/server";
@@ -21,14 +22,14 @@ import Stages3D from "../src/ui/methods/experiments/stages3d/Stages3D.js";
 import { probeWebGL2 } from "../src/ui/glassLab/webglProbe.js";
 import { visibleBoxes } from "../src/ui/methods/experiments/glass3dParts.js";
 
-const KEYS: MachineKey[] = ["compressor", "compressorIntercooled", "turbine"];
+const KEYS: MachineKey[] = ["compressor", "compressorIntercooled", "turbine", "steamTurbine"];
 const allRuns = (): { key: MachineKey; run: RunRow }[] => {
   const out: { key: MachineKey; run: RunRow }[] = [];
   for (const key of KEYS) for (const n of STAGE_COUNTS) { const r = recordedRun(key, n); if (r) out.push({ key, run: r }); }
-  for (const m of ["compressor", "turbine"] as const) for (const e of ETA_SWEEP) { const r = etaSweepRun(m, e); if (r) out.push({ key: m, run: r }); }
+  for (const m of ["compressor", "turbine", "steamTurbine"] as const) for (const e of ETA_SWEEP) { const r = etaSweepRun(m, e); if (r) out.push({ key: m, run: r }); }
   return out;
 };
-const kind = (k: MachineKey) => (k === "turbine" ? "turbine" : "compressor") as "turbine" | "compressor";
+const kind = (k: MachineKey): SceneMachine => (k === "compressorIntercooled" ? "compressor" : k);
 
 describe("the scene state is the table's", () => {
   it("every recorded run: each stage slot, dial and thermometer equals a stage row", () => {
@@ -37,7 +38,8 @@ describe("the scene state is the table's", () => {
     for (const { key, run } of runs) {
       const s = sceneState(run, kind(key), 1), n = run.stages.length;
       expect(s.n).toBe(n);
-      expect(s.down).toBe(key === "turbine" ? 1 : 0);
+      expect(s.down).toBe(key === "turbine" || key === "steamTurbine" ? 1 : 0);
+      expect(s.steam).toBe(key === "steamTurbine" ? 1 : 0);
       expect(s.cooled).toBe(run.intercooled ? 1 : 0);
       run.stages.forEach((st, i) => {
         expect([s[slotKey("Ti", i + 1)], s[slotKey("To", i + 1)], s[slotKey("Pi", i + 1)], s[slotKey("Po", i + 1)]]).toEqual([st.T_in, st.T_out, st.P_in, st.P_out]);
@@ -49,6 +51,7 @@ describe("the scene state is the table's", () => {
         const st = stationOf(s, i), ref = i === 0 ? run.stations[0]! : outletStation(run, i)!;
         expect(st.P).toBeCloseTo(ref.P, 6);
         expect(st.T).toBeCloseTo(ref.T, 6);
+        expect(st.x).toBe(ref.vf);
       }
     }
   });
@@ -56,7 +59,10 @@ describe("the scene state is the table's", () => {
     for (const { run } of allRuns()) {
       for (const st of run.stages) {
         for (const T of [st.T_in, st.T_out]) { expect(T).toBeGreaterThanOrEqual(T_SCALE.lo); expect(T).toBeLessThanOrEqual(T_SCALE.hi); }
-        for (const P of [st.P_in, st.P_out]) { expect(P / 1e5).toBeGreaterThan(0); expect(P / 1e5).toBeLessThanOrEqual(P_MAX_BAR); }
+        for (const P of [st.P_in, st.P_out]) {
+          const [lo, hi] = run.fluid === "water" ? [P_LOG_BAR.lo, P_LOG_BAR.hi] : [0, P_MAX_BAR];
+          expect(P / 1e5).toBeGreaterThanOrEqual(lo); expect(P / 1e5).toBeLessThanOrEqual(hi);
+        }
       }
     }
   });
@@ -118,7 +124,7 @@ describe("the stage card prints rows of the run", () => {
         expect(by["P in, P out"]).toBe(`${Number((st.P_in / 1e5).toPrecision(4))} bar, ${Number((st.P_out / 1e5).toPrecision(4))} bar`);
         expect(by["T in, T out"]).toBe(`${Number(st.T_in.toPrecision(5))} K, ${Number(st.T_out.toPrecision(5))} K`);
         expect(by["shaft work, isentropic"]).toBe(`${Number(Math.abs(st.W_shaft_kW).toPrecision(4))} kW ${st.W_shaft_kW < 0 ? "out" : "in"}, ${Number(Math.abs(st.W_isen_kW).toPrecision(4))} kW`);
-        expect(by["entropy made"]).toBe(`${Number((st.S_gen_W_per_K / 1000).toPrecision(3))} kW/K (${secondLawWords(st.second_law)})`);
+        expect(by["entropy made"]).toBe(`${run.fluid === "water" ? `${Number(st.S_gen_W_per_K.toPrecision(3))} W/K` : `${Number((st.S_gen_W_per_K / 1000).toPrecision(3))} kW/K`} (${secondLawWords(st.second_law)})`);
         expect(by["entropy made"]).not.toContain("HOLDS");
         expect(rows.length).toBeLessThanOrEqual(7);
         expect("cooler after it" in by).toBe(run.coolers.some((c) => c.cooler === i + 1));
@@ -135,9 +141,51 @@ describe("the labels over the stations", () => {
       const s = sceneState(run, kind(key), 1);
       for (let i = 0; i <= run.stages.length; i++) {
         const ref = i === 0 ? run.stations[0]! : outletStation(run, i)!;
-        expect(stationTag(s, i)).toBe(`${Number((ref.P / 1e5).toPrecision(3))} bar\n${Number(ref.T.toPrecision(4))} K`);
+        expect(stationTag(s, i)).toBe(`${Number((ref.P / 1e5).toPrecision(3))} bar\n${Number(ref.T.toPrecision(5))} K${s.steam ? `\n${vaporWord(ref.vf)}` : ""}`);
       }
     }
+  });
+});
+
+describe("the steam turbine: drops, dials and card", () => {
+  it("drops stand in the wet stages only, more of them where the computed liquid fraction is larger, and within the pool", () => {
+    for (const n of STAGE_COUNTS) {
+      const run = recordedRun("steamTurbine", n)!, s = sceneState(run, "steamTurbine", 1);
+      const counts = run.stages.map((_, i) => dropCount(s, i + 1));
+      counts.forEach((c, i) => { if (run.stations[i + 1]!.vf < 1) expect(c).toBeGreaterThan(0); else expect(c).toBe(0); });
+      for (let i = 1; i < n; i++) expect(counts[i]!).toBeGreaterThanOrEqual(counts[i - 1]!);
+      expect(counts.reduce((a, b) => a + b, 0)).toBeLessThanOrEqual(DROPS.max);
+      expect(firstWetStage(s)).toBe(run.stations.findIndex((x) => x.vf < 1));
+    }
+    const air = sceneState(recordedRun("turbine", 4)!, "turbine", 1);
+    expect(firstWetStage(air)).toBe(0);
+    expect(dropCount(air, 4)).toBe(0);
+  });
+  it("a stage fed dry shows its drops behind the moving blades; a stage fed wet shows them from its inlet", () => {
+    const s = sceneState(recordedRun("steamTurbine", 4)!, "steamTurbine", 1);
+    expect(dropStretch(s, 2)).toEqual([DROPS.dryUntil, 1]);
+    expect(dropStretch(s, 3)).toEqual([0, 1]);
+  });
+  it("the logarithmic dial ends at its two ends and moves the same angle at every stage of equal ratio", () => {
+    expect(gaugeAngleLog(P_LOG_BAR.lo)).toBeCloseTo(GAUGE_ARC.from, 12);
+    expect(gaugeAngleLog(P_LOG_BAR.hi)).toBeCloseTo(GAUGE_ARC.to, 12);
+    const s = sceneState(recordedRun("steamTurbine", 4)!, "steamTurbine", 1);
+    const a = [0, 1, 2, 3, 4].map((i) => gaugeAngleLog(stationOf(s, i).P / 1e5));
+    for (let i = 2; i < 5; i++) expect(a[i]! - a[i - 1]!).toBeCloseTo(a[1]! - a[0]!, 6);
+    expect(P_LOG_TICKS.filter((t) => t.major).map((t) => t.v)).toEqual([0.1, 1, 10, 100]);
+  });
+  it("the banner of the steam machine says what of the drops is computed and what is drawn; air keeps its own", () => {
+    const s = sceneState(recordedRun("steamTurbine", 4)!, "steamTurbine", 1);
+    expect(bannerOf(s)).toContain("only where the computed steam is wet");
+    expect(bannerOf(s)).toContain("number, size and motion are a drawing");
+    expect(bannerOf(sceneState(recordedRun("turbine", 4)!, "turbine", 1))).toBe(BANNER);
+  });
+  it("the card names the stage of the first drops and gives the ideal stage beside the real one", () => {
+    const run = recordedRun("steamTurbine", 4)!, text = (k: number) => stageCard(run, k).map((r) => r.value).join(" | ");
+    expect(text(1)).toContain("the steam is dry");
+    expect(text(2)).toContain("the first drops appear in this stage");
+    expect(text(3)).toContain("wet from inlet to outlet");
+    expect(text(3)).toContain(`ideal stage ${vaporWord(run.stages[2]!.vf_out_isen!)}`);
   });
 });
 
@@ -207,8 +255,8 @@ describe("the banner, the colour bar and the fallback", () => {
     const run = recordedRun("compressor", 4)!, { lo, hi } = runRange(run);
     const html = renderToString(createElement(MantineProvider, null, createElement(Stages3D, { state: sceneState(run, "compressor", 1), card: stageCard(run, 1), title: "t", fallback: null }))).replace(/<!-- -->/g, "");
     expect(html).toContain("stages-scale");
-    expect(html).toContain(`${Number(lo.toPrecision(4))} K`);
-    expect(html).toContain(`${Number(hi.toPrecision(4))} K`);
+    expect(html).toContain(`${Number(lo.toPrecision(5))} K`);
+    expect(html).toContain(`${Number(hi.toPrecision(5))} K`);
     expect(html).toContain("linear-gradient");
   });
   it("the drawing is chosen without WebGL2, the glass with it", () => {

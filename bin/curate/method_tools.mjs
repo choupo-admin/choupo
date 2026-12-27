@@ -90,6 +90,10 @@ const TSLIB = path.join(GUI, "node_modules", "typescript", "lib", "typescript.js
 const OUT = path.join(ROOT, "generated", "methodTools.json");
 const OUT_TREE = path.join(ROOT, "generated", "eduToolsTree.json");
 const ACCENTS = path.join(GUI, "src", "ui", "methods", "sectionAccents.ts");
+//  The families' card figures (C535 D3): the recording and the one home of
+//  its closed grammar, which is transpiled beside the registry and applied here.
+const FIGURES = path.join(GUI, "src", "ui", "methods", "familyFiguresRecorded.json");
+const GRAMMAR = path.join(GUI, "src", "ui", "methods", "familyFigureGrammar.ts");
 
 /** The discipline colours, READ from their one home (sectionAccents.ts) by
  *  parsing its table -- never retyped here.  Returned in the order of
@@ -157,7 +161,7 @@ function transpileClosure(ts)
 {
     fs.rmSync(WORK, { recursive: true, force: true });
 
-    const queue = [REGISTRY];
+    const queue = [REGISTRY, GRAMMAR];
     const seen = new Set();
     while (queue.length)
     {
@@ -211,6 +215,8 @@ async function main()
     const ts = (await import(url.pathToFileURL(TSLIB).href)).default;
     const entry = transpileClosure(ts);
     const mod = await import(url.pathToFileURL(entry).href);
+    const grammar = await import(url.pathToFileURL(
+        path.join(path.dirname(entry), "familyFigureGrammar.js")).href);
     fs.rmSync(WORK, { recursive: true, force: true });
 
     const all = mod.METHOD_TOOLS;
@@ -288,11 +294,45 @@ async function main()
                 + "in curriculumTree.ts (a node shown as a family needs one).");
             return 1;
         }
+    //  THE FIGURE OF A FAMILY'S CARD (C535 D3): a recorded engine run of one of
+    //  the family's chapters, drawn once by bin/curate/c535_family_figures.py
+    //  as inline SVG text.  The artefact carries the text so that every page
+    //  that shows a family prints the SAME drawing.  REFUSED here: a figure of
+    //  a family the registry does not have, a figure whose chapter is not a
+    //  chapter of that family, and a drawing outside the closed grammar
+    //  (familyFigureGrammar.ts) -- that text is printed as markup.
+    const recorded = fs.existsSync(FIGURES)
+        ? JSON.parse(fs.readFileSync(FIGURES, "utf8")) : { figures: {} };
+    const familyIds = new Map((mod.METHOD_FAMILIES ?? []).map((f) => [f.id, f]));
+    for (const [fid, fig] of Object.entries(recorded.figures ?? {}))
+    {
+        const fam = familyIds.get(fid);
+        const fault = !fam ? "the registry has no family of that id"
+            : (fig.chapters ?? []).length === 0 ? "it names no chapter"
+            : (fig.chapters ?? []).find((c) => !fam.steps.some((s) => s.tool === c))
+                ? `its chapter "${fig.chapters.find((c) => !fam.steps.some((s) => s.tool === c))}" is not a chapter of the family`
+            : grammar.familyFigureFault(fig.svg);
+        if (fault)
+        {
+            console.error(`method_tools: FAILED -- the figure of the family "${fid}" in `
+                + `${path.relative(ROOT, FIGURES)} is refused: ${fault}.`);
+            return 1;
+        }
+    }
+    const figureOf = (fid) =>
+    {
+        const fig = (recorded.figures ?? {})[fid];
+        return fig ? { figure: {
+            caption: fig.caption, x: fig.x, y: fig.y, case: fig.case, binary: fig.binary,
+            engineCommit: recorded.engineCommit, svg: fig.svg } } : {};
+    };
     const families = (mod.METHOD_FAMILIES ?? []).map((f) => ({
         id: f.id,
         title: f.title,
         intro: f.intro,
         href: `/app/?workspace=methods&family=${f.id}`,
+        //  Present only on a family that has a figure (C535 D3).
+        ...figureOf(f.id),
         steps: f.steps.map((s) => ({
             tool: s.tool,
             label: s.label,

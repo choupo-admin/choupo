@@ -33,7 +33,7 @@ import type { MethodRunState } from "../../case/methodRun.js";
 import {
   BASE_ID, CC_CASE_PATH, CC_WITNESS, DEMAND1_KNOB, DEMAND2_KNOB, DUTY_KNOB, FREIGHT_KNOB, H2_PER_KG, HYDROGEN_KNOB, INDEXED_HYDROGENS, INDEXED_SHARES, LUMP_ID,
   MIN_PAID_KNOB, PRODUCERS, RATE_BASE_HYDROGEN, RATE_KNOB, RATE_PRICES, REGION_NAME, REGION_OF, ROYALTY, SCALE_PAIRS, SCALE_RUNS,
-  breakEvenFreight, cashFall, cashSlope, costShares, deliveredCost, entryCapital, freightShare, goldenRow, hydrogenRecorded, indexedPrice, indexedRecorded,
+  ELECTRICITY, powerRows, breakEvenFreight, cashFall, cashSlope, costShares, deliveredCost, electricityPerKg, entryCapital, formulaOf, freightShare, goldenRow, hydrogenRecorded, indexedPrice, indexedRecorded,
   industry, lumpCapitalOverBase, marginal, producerById, rateRecorded, regionOrder, royaltyOverCash, royaltyPerYear, scaleExponent, serving,
   shareToHoldNpv, takeOrPay, tradeEquilibrium, volumeExposure, type Region,
 } from "./chemicalCompetitionFacts.js";
@@ -68,7 +68,7 @@ const liveText = (run: MethodRunState, v: string): string => (run.busy ? "runnin
 
 // ---- step 7 -------------------------------------------------------------------------------------------------------------
 export function Step7({ ctx }: { ctx: CardsCtx }): JSX.Element {
-  const rec = hydrogenRecorded(ctx.hydrogen);
+  const rec = hydrogenRecorded(ctx.hydrogen), power = electricityPerKg();
   const lc = live(ctx.runH, "productionCostPerKg"), lf = live(ctx.runH, "breakEven_price_ProductNH3"), lb = live(ctx.runH, "breakEven_price_H2Feed");
   return (
     <Frame id="step7" title="Feedstock, then scale">
@@ -93,6 +93,20 @@ export function Step7({ ctx }: { ctx: CardsCtx }): JSX.Element {
         <Text size="sm" data-slope={sig(cashSlope())}>
           Slope of the cash cost with the hydrogen price over the recorded grid: {sig(cashSlope(), 4)} EUR/kg per EUR/kg (page); hydrogen bought per kilogram of product (engine ratio): {sig(H2_PER_KG, 4)} kg/kg.
         </Text>
+      </Box>
+      <Box mt="xs" data-card="electricity">
+        <Text size="sm" fw={600}>The price of electricity, beside the price of hydrogen</Text>
+        <Text size="sm">The compressors buy {sig(power.kWh, 3)} kWh for each kilogram of ammonia.  At the {sig(3.6 * ELECTRICITY.baseEurPerGJ, 3)} EUR/MWh of the case that is {eur(power.eur)} EUR/kg.
+          The hydrogen of a kilogram costs {eur(H2_PER_KG * producerById(BASE_ID).hydrogen)}.</Text>
+        <Box style={SCROLL}>
+          <Table withTableBorder withColumnBorders fz="xs" data-table="electricity">
+            <Table.Thead><Table.Tr><Table.Th>electricity, EUR/MWh</Table.Th><Table.Th>the same, EUR/GJ</Table.Th><Table.Th>net present value of producer {BASE_ID}, M EUR</Table.Th></Table.Tr></Table.Thead>
+            <Table.Tbody>{powerRows().map((r) => (
+              <Table.Tr key={r.eurPerMWh} data-power={r.eurPerMWh}><Table.Td>{sig(r.eurPerMWh, 3)}</Table.Td><Table.Td>{sig(r.eurPerGJ, 4)}</Table.Td><Table.Td>{mEur(r.NPV)}</Table.Td></Table.Tr>
+            ))}</Table.Tbody>
+          </Table>
+        </Box>
+        <Text size="sm">Even free electricity leaves this plant at a loss.  One gigajoule is 1000/3.6 kWh, so a price in EUR/MWh is 3.6 times the price in EUR/GJ, the unit in which Choupo keeps the prices of utilities.</Text>
       </Box>
       <Box style={SCROLL} mt="xs">
         <Table withTableBorder withColumnBorders fz="xs" data-table="scales">
@@ -164,11 +178,11 @@ export function Step10({ ctx }: { ctx: CardsCtx }): JSX.Element {
   const recHi = rateRecorded(ctx.rate, hi), recLo = rateRecorded(ctx.rate, lo);
   const top = takeOrPay(ctx.rate, ctx.minPaid);
   const idxRec = indexedRecorded(ctx.idxH, ctx.share), fixedRec = indexedRecorded(ctx.idxH, 0);
-  const quoted = indexedPrice(ctx.idxH, ctx.share);
+  const quoted = indexedPrice(ctx.idxH, ctx.share), f = formulaOf(ctx.share);
   const exp = volumeExposure(hi);
   return (
     <Frame id="step10" title="Contracts: volume, feed and price">
-      {recMark("operating-rate family and formula-price family, native runs at the hydrogen cost of producer A")}{pageMark("take-or-pay cost on the raw-material bill; the quoted formula price")}
+      {recMark("operating-rate family and formula-price family, native runs at the hydrogen cost of producer A")}{pageMark("take-or-pay cost on the raw-material bill; the formula price by hand")}
       <Box mt="xs" data-card="volume">
         <Text size="sm" fw={600}>Volume: the operating rate of the plant</Text>
         <Text size="sm">Operating rate (the engine's stream factor): {ctx.rate}</Text>
@@ -190,7 +204,8 @@ export function Step10({ ctx }: { ctx: CardsCtx }): JSX.Element {
         <Text size="sm" fw={600}>Take-or-pay on the hydrogen and nitrogen bought over the fence</Text>
         <Text size="sm">Minimum paid share of the feed bill at the declared stream factor: {ctx.minPaid}</Text>
         <Slider min={MIN_PAID_KNOB.min} max={MIN_PAID_KNOB.max} step={MIN_PAID_KNOB.step} value={ctx.minPaid} onChange={ctx.setMinPaid} data-knob={MIN_PAID_KNOB.id} />
-        {assumeMark("the clause's minimum is the reader's input; the engine runs no clause")}
+        {assumeMark("the clause's minimum is the reader's input")}
+        <Text size="sm">Choupo runs no clause of this kind.  This table is an argument by hand on the feed bill of the run.</Text>
         <Box style={SCROLL}>
           <Table withTableBorder withColumnBorders fz="xs" data-table="take-or-pay">
             <Table.Thead><Table.Tr><Table.Th>quantity</Table.Th><Table.Th>value</Table.Th></Table.Tr></Table.Thead>
@@ -212,11 +227,13 @@ export function Step10({ ctx }: { ctx: CardsCtx }): JSX.Element {
         <Text size="sm">Share of the hydrogen cost passed through to the price</Text>
         <SegmentedControl size="xs" data={INDEXED_SHARES.map((s) => ({ value: String(s), label: String(s) }))} value={String(ctx.share)}
           onChange={(v) => ctx.setShare(Number(v))} data-knob="indexedShare" />
-        {assumeMark("the hydrogen cost and the share are the reader's inputs; the quoted price is computed by the page and run by the engine")}
-        {liveMark(ctx.runIdx, ["indexedHydrogen", "indexedShare"], "the case with the hydrogen cost and the quoted product price replaced")}
+        {assumeMark("the hydrogen cost and the share are the reader's inputs")}
+        <Text size="sm" data-formula-text="">A copy of the case declares the price of ammonia as {f.base.toFixed(4)} + {f.coefficient.toFixed(4)} x the price of hydrogen.  One sensitivity on the hydrogen then moves both prices, and the last column
+          reads its result.  The live run is an independent check: it receives the two prices as plain numbers.</Text>
+        {liveMark(ctx.runIdx, ["indexedHydrogen", "indexedShare"], "the case with both prices written as numbers")}
         <Box style={SCROLL}>
           <Table withTableBorder withColumnBorders fz="xs" data-table="formula">
-            <Table.Thead><Table.Tr><Table.Th>price</Table.Th><Table.Th>quoted price, EUR/kg</Table.Th><Table.Th>NPV, live run, M EUR</Table.Th><Table.Th>NPV, recorded run, M EUR</Table.Th></Table.Tr></Table.Thead>
+            <Table.Thead><Table.Tr><Table.Th>price</Table.Th><Table.Th>price by hand, EUR/kg</Table.Th><Table.Th>NPV, live run, M EUR</Table.Th><Table.Th>NPV, formula moved by the sensitivity, M EUR</Table.Th></Table.Tr></Table.Thead>
             <Table.Tbody>
               <Table.Tr data-formula="indexed"><Table.Td>formula (share {ctx.share})</Table.Td><Table.Td>{eur(quoted)}</Table.Td><Table.Td>{liveText(ctx.runIdx, mEur(ctx.runIdx.result?.economics?.NPV))}</Table.Td><Table.Td>{mEur(idxRec?.NPV)}</Table.Td></Table.Tr>
               <Table.Tr data-formula="fixed"><Table.Td>fixed price</Table.Td><Table.Td>{eur(indexedPrice(ctx.idxH, 0))}</Table.Td><Table.Td>{"\u2014"}</Table.Td><Table.Td>{mEur(fixedRec?.NPV)}</Table.Td></Table.Tr>

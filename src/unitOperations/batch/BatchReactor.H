@@ -436,6 +436,14 @@ private:
     //  no external material change.  segN0_ snapshots the mole numbers at
     //  the segment opening; closing prices E from the committed difference.
     scalar  lastTime_  = 0.0;    // latest committed time (noteTimeAdvanced)
+
+    //  A LIQUID VESSEL THAT PASSES ITS BUBBLE POINT SAYS SO (C1067): once per
+    //  run, at the first accepted step whose mass would boil at the vessel's
+    //  declared P.  The model has no vapour space, so nothing else changes.
+    void noteBoiling_(scalar t);
+    bool    boilDone_ = false;   // announced, or the bubble pressure is not available
+    scalar  boilT_    = 0.0;     // state of the last check
+    sVector boilX_;
     bool    timeSeen_  = false;  // false until the driver's first clock call
     scalar  segStart_  = 0.0;
     sVector segN0_;
@@ -464,6 +472,7 @@ private:
     //                              squares, pivot-checked) and E = Sum
     //                              dH_j*xi_j with the announced overrides.
     std::vector<std::string> dutyMissing_;
+    std::map<std::string, scalar> declaredHeatKpis_;   // of `heatOfReaction {}` blocks; empty without one
     bool                     dutyByStateDiff_ = false;
 
     // ---- Rates of production (the glass box of a mechanism, opt-in) --------

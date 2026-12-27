@@ -112,7 +112,7 @@ Declarations read(const DictPtr& dict, const std::string& method)
     if (!operDict->hasDictList("stageHeat"))
         throw std::runtime_error(who + " is a list of blocks: `stageHeat ( { name intercooler;"
             " stage 3; duty -58.6 kW; } );`.");
-    const std::size_t N = static_cast<std::size_t>(operDict->lookupScalar("nStages"));
+    const std::size_t N = static_cast<std::size_t>(operDict->lookupCount("nStages"));
     std::set<std::string> seen;
     for (const auto& e : operDict->lookupDictList("stageHeat"))
     {

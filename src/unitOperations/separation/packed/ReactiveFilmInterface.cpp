@@ -443,6 +443,8 @@ ReactiveCell ReactiveFilmInterface::evaluate(const CellInput& in, const Reactive
     for (const auto& r : c.bulk.rows)
         if (r.name == dissolved_) { c.mFree = r.molality; aFree = r.activity; }
     c.pStar_Pa = kAtm * aFree / K;
+    c.kgwPerM3 = kgwPerM3;
+    c.pStarPerActivity = kAtm / K;
 
     ElectrolyteFilmProblem pb;
     if (kin_.termolecular())
@@ -502,6 +504,7 @@ ReactiveCell ReactiveFilmInterface::evaluate(const CellInput& in, const Reactive
         }
         pb.D[r.name] = D0 * fac.value;
     }
+    c.D = pb.D;
     pb.gasHeld = 0;
     pb.kG = in.kG;
     pb.CGb = in.ybar * in.cG * 1.0e3;                                  // mol/m3

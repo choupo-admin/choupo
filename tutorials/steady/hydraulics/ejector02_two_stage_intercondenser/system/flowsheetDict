@@ -1,0 +1,75 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  ejector02_two_stage_intercondenser
+  ==================================
+
+  The load of ejector01 taken from 0.1 bar to the atmosphere in two stages,
+  with a condenser between them.
+
+      motive1, load   -> stage1 (ejector)                -> d1
+      d1              -> interCondenser (outlet 313 K)   -> d1cold
+      d1cold          -> knockOut (flash at its inlet T, P) -> condensate
+                                                         -> vent
+      motive2, vent   -> stage2 (ejector)                -> d2
+
+  The condenser takes out most of the first stage's steam as water, so the
+  second stage does not have to compress it.  system/outerDict finds the two
+  motive flows that put stage1 at 0.30 bar and stage2 at 1 atm.  The pressure
+  between the stages is a choice, not an optimum.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        stage1;
+        type        ejector;
+        inputs      ( motive1  load );   // order is the contract: motive first, suction second
+        outputs     ( d1 );
+
+        operation
+        {
+            eta_nozzle     0.95;    // DECLARED: kinetic energy of the jet over the isentropic enthalpy drop
+            eta_mixing     0.85;    // DECLARED: kinetic energy kept over that of momentum-conserving mixing
+            eta_diffuser   0.75;    // DECLARED: isentropic enthalpy rise over the kinetic energy entering
+        }
+    }
+    {
+        name        interCondenser;
+        type        condenser;
+        in          d1;
+        outputs     ( d1cold );
+
+        operation
+        {
+            outletT        313 K;
+        }
+    }
+    {
+        name        knockOut;
+        type        isothermalFlash;
+        in          d1cold;
+        outputs     ( condensate  vent );
+
+        operation   { }             // at the temperature and pressure of its inlet
+    }
+    {
+        name        stage2;
+        type        ejector;
+        inputs      ( motive2  vent );   // order is the contract: motive first, suction second
+        outputs     ( d2 );
+
+        operation
+        {
+            eta_nozzle     0.95;    // DECLARED: kinetic energy of the jet over the isentropic enthalpy drop
+            eta_mixing     0.85;    // DECLARED: kinetic energy kept over that of momentum-conserving mixing
+            eta_diffuser   0.75;    // DECLARED: isentropic enthalpy rise over the kinetic energy entering
+        }
+    }
+);

@@ -368,9 +368,9 @@ export const HEATPUMP_STEPS: readonly LessonStep[] = [
       + "saturated vapor climbs steeply above the condensing temperature leaves very hot: the oil and the materials limit it, "
       + "and the condenser must first cool the gas.  A fluid whose isentrope stays near the saturation line, or enters the "
       + "two-phase region, would compress wet, and such machines run with a {@superheat|superheat} at the suction.  The table sets "
-      + "the isentropic outlet beside the real outlet and marks the rows whose isentropic end lies below the condensing "
-      + "temperature.",
-    note: "A marked row is a reading to keep with care: the isentropic end is inside the dome and the run prices it on the vapor branch.",
+      + "the isentropic outlet beside the real outlet and gives the vapor fraction of the isentropic end: below 1, it lies inside "
+      + "the two-phase region, at the condensing temperature.",
+    note: "In every run of the table the real outlet is dry: the losses of the compressor heat the vapor past the saturation line.",
   },
   {
     n: 16,

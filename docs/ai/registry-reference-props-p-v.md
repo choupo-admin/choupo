@@ -69,7 +69,11 @@ state* o
 state.T* n [K] >0
 state.P* n [Pa] >0
 state.composition* o
+state.liquidAt s {saturation}
 properties a<s>
+scales o
+scales.velocity* n [m/s] >0
+scales.length* n [m] >0
 ```
 
 
@@ -83,9 +87,13 @@ vary.to n
 vary.n i >=2
 vary.points a<n>
 state o
+state.liquidAt s {saturation}
 properties* a<s>
 output* o
 output.file* s
+scales o
+scales.velocity* n [m/s] >0
+scales.length* n [m] >0
 ```
 
 
@@ -103,7 +111,11 @@ varyY.from* n
 varyY.to* n
 varyY.n* i >=2
 state o
+state.liquidAt s {saturation}
 properties* a<s>
+scales o
+scales.velocity* n [m/s] >0
+scales.length* n [m] >0
 output* o
 output.file* s
 ```

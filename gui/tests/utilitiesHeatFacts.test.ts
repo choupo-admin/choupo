@@ -23,6 +23,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+  FURNACE_LEVEL, HEAT_LEVEL_WITNESS, OIL_LEVEL, meanHeatTemperature,
   APPROACH_OPS, NEUTRAL_PH, STEAM_LEVELS, SUBCRITICAL_OPS, SUPERCRITICAL_OPS, latentHeat, relGap, steamRow,
   tsatAtRecordPressure,
 } from "../src/ui/methods/utilitiesHeatFacts.js";
@@ -80,6 +81,33 @@ describe("the boiling temperature at a steam record's pressure (C633 criterion 6
     const card = tool.slice(tool.indexOf("function SteamRecordsCard"), tool.indexOf("function LadderCard"));
     expect(card).toContain("tsatAtRecordPressure(u.name)");
     expect(card).not.toContain("tsatWater(");
+  });
+});
+
+describe("Example 5: the oil and the furnace come from a run (C604)", () => {
+  const CASE = "tutorials/steady/utilities/utility04_heat_of_oil_and_furnace";
+  const kpi = (unit: string, key: string): number => {
+    const row = readFileSync(resolve(ROOT, CASE, "expected"), "utf8").split("\n").map((l) => l.trim().split(/\s+/)).find((r) => r[0] === "kpi" && r[1] === unit && r[2] === key);
+    return Number(row![3]);
+  };
+  it("temperatures and duties are the golden rows of the case", () => {
+    expect(`tutorials/${HEAT_LEVEL_WITNESS}`).toBe(CASE);
+    expect(FURNACE_LEVEL.T_in).toBeCloseTo(kpi("burner", "T"), 3); expect(FURNACE_LEVEL.T_out).toBeCloseTo(kpi("furnace", "T_out"), 3); expect(FURNACE_LEVEL.Q_kW).toBe(kpi("furnace", "Q_kW"));
+    expect(OIL_LEVEL.T_out).toBeCloseTo(kpi("oilUser", "T_out"), 3); expect(OIL_LEVEL.Q_kW).toBe(kpi("oilUser", "Q_kW"));
+  });
+  it("the temperature of the heat, by hand: 200000/229.55 = 871 K; the oil within 0.2 % of the logarithmic mean of its ends", () => {
+    expect(meanHeatTemperature(FURNACE_LEVEL)).toBeCloseTo(871.3, 0);
+    const o = OIL_LEVEL, lm = (o.T_in - o.T_out) / Math.log(o.T_in / o.T_out);
+    expect(Math.abs(meanHeatTemperature(o) / lm - 1)).toBeLessThan(2e-3);
+    for (const l of [OIL_LEVEL, FURNACE_LEVEL]) { expect(meanHeatTemperature(l)).toBeLessThan(l.T_in); expect(meanHeatTemperature(l)).toBeGreaterThan(l.T_out); }
+  });
+  it("the oil is supplied at the temperature of the catalogue's record", () => {
+    const rec = readFileSync(resolve(ROOT, "data/standards/utilities/dowthermA.dat"), "utf8");
+    expect(OIL_LEVEL.T_in).toBe(Number(/^T_in\s+([0-9.]+)/m.exec(rec)![1]));
+  });
+  it("the card types no temperature for them", () => {
+    const tool = readFileSync(resolve(ROOT, "gui/src/ui/methods/UtilitiesHeatQualityTool.tsx"), "utf8");
+    expect(tool).not.toMatch(/setOilC|setFireC/);
   });
 });
 

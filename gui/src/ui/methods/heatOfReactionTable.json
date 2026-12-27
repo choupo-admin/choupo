@@ -1,0 +1,632 @@
+{
+ "_comment": "RECORDED native runs by bin/curate/c288_reaction_heat_rows.py; --check re-runs. Do not edit.",
+ "heats": {
+  "T": [298.15, 303.15, 313.15, 320.0, 323.15, 333.15, 343.15, 353.15],
+  "cp": {
+   "ethanol": 121.709,
+   "aceticAcid": 123.1,
+   "ethylAcetate": 170.7,
+   "water": 75.3133
+  },
+  "gas": {
+   "methylAcetate": [-17.436, -17.3755, -17.2565, -17.1765, -17.1402, -17.0263, -16.9148, -16.8055],
+   "ethylAcetate": [-17.546, -17.484, -17.3624, -17.2808, -17.2437, -17.1279, -17.0149, -16.9046],
+   "glycol": [-97.744, -97.7685, -97.8156, -97.8465, -97.8603, -97.9024, -97.9419, -97.9789]
+  },
+  "liquid": {
+   "methylAcetate": [-4.30294, -4.2344, -4.08247, -3.96592, -3.90867, -3.71064, -3.48615, -3.23296],
+   "ethylAcetate": [-2.97294, -2.92399, -2.85798, -2.83873, -2.83732, -2.86535, -2.94525, -3.08],
+   "glycol": [-94.52, -94.5943, -94.7325, -94.8195, -94.8576, -94.9708, -95.0728, -95.1647]
+  },
+  "formation": [
+   {
+    "species": "methanol",
+    "gas": -200.94,
+    "liquid": -238.77,
+    "check": -239.5,
+    "tolerance": 1.1
+   },
+   {
+    "species": "aceticAcid",
+    "gas": -432.25,
+    "liquid": -484.057,
+    "check": null,
+    "tolerance": null
+   },
+   {
+    "species": "methylAcetate",
+    "gas": -408.8,
+    "liquid": -441.3,
+    "check": -445.89,
+    "tolerance": 4.7
+   },
+   {
+    "species": "water",
+    "gas": -241.826,
+    "liquid": -285.83,
+    "check": -285.83,
+    "tolerance": 0.04
+   },
+   {
+    "species": "ethanol",
+    "gas": -234.95,
+    "liquid": -277.41,
+    "check": -277.6,
+    "tolerance": 0.42
+   },
+   {
+    "species": "ethylAcetate",
+    "gas": -442.92,
+    "liquid": -478.61,
+    "check": -478.82,
+    "tolerance": 0.73
+   },
+   {
+    "species": "ethyleneOxide",
+    "gas": -52.63,
+    "liquid": -77.69,
+    "check": -77.942,
+    "tolerance": 0.752
+   },
+   {
+    "species": "ethyleneGlycol",
+    "gas": -392.2,
+    "liquid": -458.04,
+    "check": -457.203,
+    "tolerance": 1.975
+   }
+  ]
+ },
+ "shifted": [
+  {
+   "shift": -5,
+   "dH": -9.30294,
+   "extent": 0.0645674,
+   "Q": -0.562451
+  },
+  {
+   "shift": -4,
+   "dH": -8.30294,
+   "extent": 0.0645674,
+   "Q": -0.497883
+  },
+  {
+   "shift": -3,
+   "dH": -7.30294,
+   "extent": 0.0645674,
+   "Q": -0.433316
+  },
+  {
+   "shift": -2,
+   "dH": -6.30294,
+   "extent": 0.0645674,
+   "Q": -0.368749
+  },
+  {
+   "shift": -1,
+   "dH": -5.30294,
+   "extent": 0.0645674,
+   "Q": -0.304181
+  },
+  {
+   "shift": 0,
+   "dH": -4.30294,
+   "extent": 0.0645674,
+   "Q": -0.239614
+  },
+  {
+   "shift": 1,
+   "dH": -3.30294,
+   "extent": 0.0645674,
+   "Q": -0.175046
+  },
+  {
+   "shift": 2,
+   "dH": -2.30294,
+   "extent": 0.0645674,
+   "Q": -0.110479
+  },
+  {
+   "shift": 3,
+   "dH": -1.30294,
+   "extent": 0.0645674,
+   "Q": -0.0459115
+  },
+  {
+   "shift": 4,
+   "dH": -0.302942,
+   "extent": 0.0645674,
+   "Q": 0.018656
+  },
+  {
+   "shift": 5,
+   "dH": 0.697058,
+   "extent": 0.0645674,
+   "Q": 0.0832234
+  }
+ ],
+ "tank": {
+  "case": "steady/reactors/cstr07_lhhw_methylAcetate",
+  "shipped": {
+   "extent": 0.0645674,
+   "Q": -0.239614
+  },
+  "grid": [
+   {
+    "extent": 0.0645674,
+    "Q": -0.239614,
+    "declared": -4.0,
+    "formation": -4.30294,
+    "difference": 0.302942,
+    "T": 298.15,
+    "divergences": 1
+   },
+   {
+    "extent": 0.0645674,
+    "Q": -0.239614,
+    "declared": -5.0,
+    "formation": -4.30294,
+    "difference": -0.697058,
+    "T": 298.15,
+    "divergences": 1
+   },
+   {
+    "extent": 0.0645674,
+    "Q": -0.239614,
+    "declared": -6.0,
+    "formation": -4.30294,
+    "difference": -1.69706,
+    "T": 298.15,
+    "divergences": 1
+   },
+   {
+    "extent": 0.0645674,
+    "Q": -0.239614,
+    "declared": -7.0,
+    "formation": -4.30294,
+    "difference": -2.69706,
+    "T": 298.15,
+    "divergences": 1
+   },
+   {
+    "extent": 0.0645674,
+    "Q": -0.239614,
+    "declared": -8.0,
+    "formation": -4.30294,
+    "difference": -3.69706,
+    "T": 298.15,
+    "divergences": 1
+   }
+  ],
+  "stated": {
+   "extent": 0.0645674,
+   "Q": -0.239614,
+   "declared": -5.67,
+   "formation": -4.30294,
+   "difference": -1.36706,
+   "T": 298.15,
+   "divergences": 1
+  },
+  "stated318": {
+   "extent": 0.0645674,
+   "Q": -0.239614,
+   "declared": -5.67,
+   "formation": -4.00106,
+   "difference": -1.66894,
+   "T": 318.0,
+   "divergences": 1
+  },
+  "adiabatic": {
+   "exit": 2,
+   "says": "cstr 'reactor' reaction 'esterification_meoac': the reaction declares `heatOfReaction {}` and this unit runs `thermalMode adiabatic`, where the heat of reaction decides the temperature. That balance is written on the formation route and would not use the declared value (declared -5.67 kJ/mol at T = 298.15 K, liquid (vantHoff, column05_reactive_methylacetate) against -4.30294 kJ/mol on the formation route at the same T and phase: difference -1.36706 kJ/mol of extent). Remove the block to run on the formation route, or run the reactor isothermal, where the two values are compared and reported."
+  }
+ },
+ "batch": {
+  "case": "batch/reactor/batch07_lhhw_methylAcetate",
+  "heat": -24.2228,
+  "moles": 6.52719,
+  "curve": [
+   {
+    "t": 0,
+    "heat": 0.0,
+    "moles": 0.0
+   },
+   {
+    "t": 60.0,
+    "heat": 12.9958,
+    "moles": 3.5019
+   },
+   {
+    "t": 120.0,
+    "heat": 16.571,
+    "moles": 4.46529
+   },
+   {
+    "t": 180.0,
+    "heat": 18.5377,
+    "moles": 4.99527
+   },
+   {
+    "t": 240.0,
+    "heat": 19.8197,
+    "moles": 5.3407
+   },
+   {
+    "t": 300.0,
+    "heat": 20.7271,
+    "moles": 5.58522
+   },
+   {
+    "t": 360.0,
+    "heat": 21.4016,
+    "moles": 5.76698
+   },
+   {
+    "t": 420.0,
+    "heat": 21.9195,
+    "moles": 5.90653
+   },
+   {
+    "t": 480.0,
+    "heat": 22.3261,
+    "moles": 6.01611
+   },
+   {
+    "t": 540.0,
+    "heat": 22.6508,
+    "moles": 6.10359
+   },
+   {
+    "t": 600.0,
+    "heat": 22.9133,
+    "moles": 6.17432
+   },
+   {
+    "t": 660.0,
+    "heat": 23.1275,
+    "moles": 6.23206
+   },
+   {
+    "t": 720.0,
+    "heat": 23.3038,
+    "moles": 6.27955
+   },
+   {
+    "t": 780.0,
+    "heat": 23.4497,
+    "moles": 6.31886
+   },
+   {
+    "t": 840.0,
+    "heat": 23.571,
+    "moles": 6.35156
+   },
+   {
+    "t": 900.0,
+    "heat": 23.6724,
+    "moles": 6.37887
+   },
+   {
+    "t": 960.0,
+    "heat": 23.7573,
+    "moles": 6.40175
+   },
+   {
+    "t": 1020.0,
+    "heat": 23.8286,
+    "moles": 6.42097
+   },
+   {
+    "t": 1080.0,
+    "heat": 23.8887,
+    "moles": 6.43716
+   },
+   {
+    "t": 1140.0,
+    "heat": 23.9394,
+    "moles": 6.45082
+   },
+   {
+    "t": 1200.0,
+    "heat": 23.9822,
+    "moles": 6.46236
+   },
+   {
+    "t": 1260.0,
+    "heat": 24.0185,
+    "moles": 6.47213
+   },
+   {
+    "t": 1320.0,
+    "heat": 24.0492,
+    "moles": 6.48041
+   },
+   {
+    "t": 1380.0,
+    "heat": 24.0752,
+    "moles": 6.48742
+   },
+   {
+    "t": 1440.0,
+    "heat": 24.0973,
+    "moles": 6.49338
+   },
+   {
+    "t": 1500.0,
+    "heat": 24.1161,
+    "moles": 6.49843
+   },
+   {
+    "t": 1560.0,
+    "heat": 24.132,
+    "moles": 6.50273
+   },
+   {
+    "t": 1620.0,
+    "heat": 24.1456,
+    "moles": 6.50638
+   },
+   {
+    "t": 1680.0,
+    "heat": 24.1571,
+    "moles": 6.50949
+   },
+   {
+    "t": 1740.0,
+    "heat": 24.1669,
+    "moles": 6.51213
+   },
+   {
+    "t": 1800.0,
+    "heat": 24.1753,
+    "moles": 6.51438
+   },
+   {
+    "t": 1860.0,
+    "heat": 24.1824,
+    "moles": 6.51629
+   },
+   {
+    "t": 1920.0,
+    "heat": 24.1884,
+    "moles": 6.51792
+   },
+   {
+    "t": 1980.0,
+    "heat": 24.1936,
+    "moles": 6.51931
+   },
+   {
+    "t": 2040.0,
+    "heat": 24.1979,
+    "moles": 6.52049
+   },
+   {
+    "t": 2100.0,
+    "heat": 24.2017,
+    "moles": 6.5215
+   },
+   {
+    "t": 2160.0,
+    "heat": 24.2049,
+    "moles": 6.52236
+   },
+   {
+    "t": 2220.0,
+    "heat": 24.2076,
+    "moles": 6.52309
+   },
+   {
+    "t": 2280.0,
+    "heat": 24.2099,
+    "moles": 6.52371
+   },
+   {
+    "t": 2340.0,
+    "heat": 24.2119,
+    "moles": 6.52424
+   },
+   {
+    "t": 2400.0,
+    "heat": 24.2135,
+    "moles": 6.52469
+   },
+   {
+    "t": 2460.0,
+    "heat": 24.215,
+    "moles": 6.52508
+   },
+   {
+    "t": 2520.0,
+    "heat": 24.2162,
+    "moles": 6.5254
+   },
+   {
+    "t": 2580.0,
+    "heat": 24.2172,
+    "moles": 6.52568
+   },
+   {
+    "t": 2640.0,
+    "heat": 24.2181,
+    "moles": 6.52592
+   },
+   {
+    "t": 2700.0,
+    "heat": 24.2189,
+    "moles": 6.52613
+   },
+   {
+    "t": 2760.0,
+    "heat": 24.2195,
+    "moles": 6.5263
+   },
+   {
+    "t": 2820.0,
+    "heat": 24.22,
+    "moles": 6.52645
+   },
+   {
+    "t": 2880.0,
+    "heat": 24.2205,
+    "moles": 6.52657
+   },
+   {
+    "t": 2940.0,
+    "heat": 24.2209,
+    "moles": 6.52668
+   },
+   {
+    "t": 3000.0,
+    "heat": 24.2213,
+    "moles": 6.52677
+   },
+   {
+    "t": 3060.0,
+    "heat": 24.2215,
+    "moles": 6.52685
+   },
+   {
+    "t": 3120.0,
+    "heat": 24.2218,
+    "moles": 6.52692
+   },
+   {
+    "t": 3180.0,
+    "heat": 24.222,
+    "moles": 6.52697
+   },
+   {
+    "t": 3240.0,
+    "heat": 24.2222,
+    "moles": 6.52702
+   },
+   {
+    "t": 3300.0,
+    "heat": 24.2223,
+    "moles": 6.52706
+   },
+   {
+    "t": 3360.0,
+    "heat": 24.2225,
+    "moles": 6.5271
+   },
+   {
+    "t": 3420.0,
+    "heat": 24.2226,
+    "moles": 6.52713
+   },
+   {
+    "t": 3480.0,
+    "heat": 24.2227,
+    "moles": 6.52715
+   },
+   {
+    "t": 3540.0,
+    "heat": 24.2227,
+    "moles": 6.52717
+   },
+   {
+    "t": 3600.0,
+    "heat": 24.2228,
+    "moles": 6.52719
+   }
+  ],
+  "declared": {
+   "heat": -24.2228,
+   "difference": -1.36706,
+   "divergences": 1
+  },
+  "adiabatic": {
+   "case": "batch/reactor/batch02_adiabatic",
+   "T0": 320.0,
+   "T": 322.561,
+   "moles": 2.04911,
+   "total": 18.5,
+   "t": 600.0
+  }
+ },
+ "missing": {
+  "exit": 2,
+  "says": "BatchReactor 'reactor' reaction 'esterification_etac_exo': the heat of reaction is UNKNOWN: every species has a formation datum, but its enthalpy cannot be priced in the liquid phase (Component '12Propanediol': Watson ΔHvap requires Tc, Tb and HvapTb) and the reaction declares no heat. Add the missing data to the species record, or declare `heatOfReaction {}` on the reaction. `mode adiabatic;` finds the temperature from this heat and cannot run without it."
+ },
+ "oxide": {
+  "case": "steady/reactors/cstr08_furusawa_bistable",
+  "feed": 284.3,
+  "ceiling": 342.219
+ },
+ "failure": {
+  "case": "batch/reactor/batch26_cooling_failure",
+  "rows": [
+   {
+    "factor": 0.8,
+    "heat": -48.0,
+    "removed": 94.3104,
+    "T": 365.971
+   },
+   {
+    "factor": 0.85,
+    "heat": -51.0,
+    "removed": 100.205,
+    "T": 368.219
+   },
+   {
+    "factor": 0.9,
+    "heat": -54.0,
+    "removed": 106.1,
+    "T": 370.467
+   },
+   {
+    "factor": 0.95,
+    "heat": -57.0,
+    "removed": 111.995,
+    "T": 372.715
+   },
+   {
+    "factor": 1.0,
+    "heat": -60.0,
+    "removed": 117.89,
+    "T": 374.963
+   },
+   {
+    "factor": 1.05,
+    "heat": -63.0,
+    "removed": 123.785,
+    "T": 377.211
+   },
+   {
+    "factor": 1.1,
+    "heat": -66.0,
+    "removed": 129.68,
+    "T": 379.46
+   },
+   {
+    "factor": 1.15,
+    "heat": -69.0,
+    "removed": 135.575,
+    "T": 381.708
+   },
+   {
+    "factor": 1.2,
+    "heat": -72.0,
+    "removed": 141.47,
+    "T": 383.956
+   }
+  ],
+  "charge": [
+   {
+    "moles": 5.0,
+    "cp": 160.0
+   },
+   {
+    "moles": 5.0,
+    "cp": 140.0
+   },
+   {
+    "moles": 15.0,
+    "cp": 170.0
+   }
+  ],
+  "boiling": 376.001
+ }
+}

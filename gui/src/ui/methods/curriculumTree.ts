@@ -166,6 +166,9 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "calorimetry", label: "Calorimetry", why: "Shape, disorder, strain, ions and equilibrium of molecules, each read from one kind of measured heat." },
             { tool: "gibbs-chemical-potential", label: "Gibbs energy", why: "The Gibbs energy as the potential at fixed T and P, the chemical potential, and what equal potentials mean, on water on its saturation line, a reacting gas and a liquid pair." },
           ],
+          seeAlso: [
+            { tool: "heat-of-reaction", why: "How well the heat of a reaction in the liquid is known, how it is measured, and what an error does to the cooling." },
+          ],
         },
         {
           id: "pure-fluids-cycles", title: "Pure substances and cycles",
@@ -173,10 +176,10 @@ export const CURRICULUM_TREE: TreeNode =
           children: [
             { tool: "pure-fluid-states", label: "Pure fluid states", why: "The pressure-temperature plane of one substance, the saturation line from the triple point to the critical point, quality and the lever rule, latent heat and the Clapeyron slope, and the pairs of variables that fix a state, on water." },
             { tool: "rankine-cycle", label: "Steam cycle", why: "Electricity from heat: the four devices of a steam power plant, the balances of the cycle, why heat is rejected, and the cycle on the T-s and h-s diagrams." },
-            { tool: "machine-stages", label: "Stages", why: "A compressor and a turbine split into stages: the pressure and temperature at every station, the efficiency of the machine against the efficiency of its stage, and cooling between stages." },
+            { tool: "machine-stages", label: "Stages", why: "A compressor, a gas turbine and a steam turbine split into stages: the pressure and temperature at every station, the efficiency of the machine against the efficiency of its stage, cooling between stages, and the stage where steam starts to condense." },
             { tool: "steam-cycle-equipment", label: "Boiler, condenser, deaerator", why: "Three machines of the steam cycle as flowsheets: the sections of a heat-recovery boiler, the resistances of a surface condenser and the air in it, and the steam that strips oxygen from the feedwater." },
             { tool: "heat-pump-cycle", label: "Heat pump", why: "Heat uphill: why a change of pressure moves heat from cold to hot, the four devices, the coefficient of performance and its Carnot bound, the cycle on the T-s and log P-h diagrams, and where the work goes." },
-            { tool: "cold-from-heat", label: "Cold from heat", why: "Can steam make cold: the reversible bound of a heat-driven refrigerator, water at vacuum on the engine with a compressor against a pump, the absorption machine drawn, and the steam jet through the Laval chapter's ejector model." },
+            { tool: "cold-from-heat", label: "Cold from heat", why: "Can steam make cold: the reversible bound of a heat-driven refrigerator, water at vacuum on the engine with a compressor against a pump, the absorption machine drawn, and the steam jet by a hand estimate beside the engine's ejector unit." },
             { tool: "absorption-chiller", label: "Absorption chiller", why: "One water and lithium bromide machine closed state by state: its four heats, its solution exchanger, and the two temperatures between which the generator can run." },
           ],
         },
@@ -224,6 +227,7 @@ export const CURRICULUM_TREE: TreeNode =
               seeAlso: [
                 { tool: "open-molecular-tools", why: "Open programs that compute properties from molecular structure, with licenses." },
                 { tool: "networks-in-thermodynamics", why: "A predicted pair where none was measured: what a neural network is, and how far one prediction holds." },
+                { tool: "model-fitting", why: "How such a set is fitted to activities, heats and solubilities together, and how it is tested on a salt it never saw." },
               ],
             },
           ],
@@ -246,6 +250,7 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "syngas", label: "Synthesis gas", why: "Synthesis gas" },
           ],
           seeAlso: [
+            { tool: "heat-of-reaction", why: "How well the heat of a reaction in the liquid is known, how it is measured, and what an error does to the cooling." },
             { tool: "approach-to-equilibrium", why: "The Gibbs reactor, the temperature approach and its sign." },
             { tool: "biorefinery-reactions", why: "The atoms of sugar and water at equilibrium: charcoal, methane or hydrogen, and why yeast stops at ethanol." },
             { tool: "route-screening", why: "Screening routes to a product, cheapest filter first." },
@@ -255,10 +260,11 @@ export const CURRICULUM_TREE: TreeNode =
         {
           id: "electrolyte-solutions", title: "Electrolyte solutions",
           entry: "ionic-solutions",
-          intro: "The entry chapter on ionic solutions, then speciation against pH, the activity models of aqueous electrolytes, the mixing parameters of a salt mixture from ternary solubility, and the volatile weak electrolytes of a sour-water stripper.",
+          intro: "The entry chapter on ionic solutions, then speciation against pH, the dose that reaches a pH, the activity models of aqueous electrolytes, the mixing parameters of a salt mixture from ternary solubility, and the volatile weak electrolytes of a sour-water stripper.",
           children: [
             { tool: "ionic-solutions", label: "Ionic solutions", why: "The charge balance, the molality, the ionic strength, the mean activity coefficient and the pH of one dilute salt, read on a run of the engine." },
             { tool: "bjerrum", label: "Speciation", why: "Carbonate speciation against pH from 44 engine equilibrium calculations." },
+            { tool: "titration-curve", label: "Titration and dosing", why: "How much reagent takes a water to a pH: three acids on one dose, the slope that makes the last tenth hard, the heat, and a dosing unit with a strong and a weak reagent." },
             {
               id: "electrolyte-model-choice", title: "Electrolyte activity models",
               intro: "Where the measured activities come from, which model a solution needs, where each one holds, and how wrong it is outside: the experiment, the equations, two models side by side, parameter sets, temperature, what an equipment reads from one model, and last the choice for a given task.",
@@ -366,6 +372,7 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "freeze-drying", why: "Vapor that leaves ice through a thin gas." },
             { tool: "steam-cycle-equipment", why: "The condenser of a turbine and its air-cooling zone." },
             { tool: "laval-nozzle", why: "The ejector that pumps the air out." },
+            { tool: "vacuum-system", why: "How much gas the vent of a condenser gives, and the set that pumps it." },
           ],
           children: [
             { tool: "condensing-through-air", label: "Condensing through air", why: "Why a little air spoils a condenser, how thick the gas film must be for it, and why the wet bulb is the same balance." },
@@ -396,6 +403,7 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "approach-to-equilibrium", label: "Equilibrium limit", why: "The composition no reactor exceeds, and the temperature approach of a converter in service." },
             { tool: "optimal-temperature", label: "Temperature program", why: "Hot first, then cool: why the best temperature falls along a tube, and how an optimizer's answer is tested." },
             { tool: "limiting-reactant", label: "Feed ratio", why: "Fresh-feed and reactor-inlet ratios of a recycle loop, and which reactant to limit." },
+            { tool: "heat-of-reaction", label: "Heat of reaction", why: "How well the heat of a reaction in the liquid is known, how it is measured, and what an error does to the cooling." },
             { tool: "vanheerden", label: "Stability", why: "Heat generated against heat removed in a stirred tank: steady states, ignition and extinction." },
             { tool: "operating-window", label: "Operating windows", why: "Why six routes run at such different temperatures and pressures: equilibrium, rate, rivals and heat, then a card for each." },
           ],
@@ -403,6 +411,7 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "reaction-enthalpy", why: "Standard reaction enthalpy at any temperature: Kirchhoff and the engine." },
             { tool: "equilibrium-landscapes", why: "Equilibrium composition against T and P, and the approach temperature." },
             { tool: "process-safety", why: "Removal of the hazard before protective layers are added." },
+            { tool: "calorimetry", why: "Shape, disorder, strain, ions and equilibrium of molecules, each read from one kind of measured heat." },
           ],
         },
         {
@@ -451,6 +460,9 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "compression", label: "Compression", why: "Work, head and discharge temperature of a gas compressor; sections and intercooling." },
             { tool: "compressor-choice", label: "Selection", why: "The compressor type from inlet volume flow and pressure ratio, its sections, its limits and its datasheet." },
           ],
+          seeAlso: [
+            { tool: "vacuum-system", why: "Ejectors in series with condensers, or a pump, on the gas of a vacuum column." },
+          ],
         },
         {
           id: "heat", title: "Heating and cooling",
@@ -484,6 +496,7 @@ export const CURRICULUM_TREE: TreeNode =
                 { tool: "fug", label: "Shortcut", why: "Minimum stages, minimum reflux, stage count and feed stage before a stage-by-stage column." },
                 { tool: "column-design", label: "Design", why: "Reflux, stages, diameter, height and cost of one column." },
                 { tool: "reboiler-condenser-choice", label: "Reboiler and condenser", why: "A kettle and a vertical thermosiphon on one duty, and the condenser variants, with the engine's numbers." },
+                { tool: "vacuum-system", label: "Vacuum system", why: "What a condenser cannot hold: the air that leaks in and its vapor, and the ejectors, condensers or pump that take them to the atmosphere." },
                 { tool: "feed-stage", label: "Feed", why: "Optimum feed stage, and the penalty of a misplaced feed." },
                 { tool: "rayleigh", label: "Batch", why: "Batch distillation: the still composition against the amount distilled, and the average distillate (Rayleigh equation)." },
                 { tool: "steam-distillation", label: "Steam", why: "The batch still with a second liquid: water and an immiscible organic boil where their vapor pressures add up, and the steam that costs." },
@@ -513,7 +526,7 @@ export const CURRICULUM_TREE: TreeNode =
                 { tool: "transfer-unit", label: "Height", why: "Height of a packed column: Z = H_OG N_OG, film heights, HETP." },
                 { tool: "one-flux-many-units", label: "Coefficients", why: "Film and overall coefficients, Henry's-law forms and the enhancement factor behind H_OG." },
                 { tool: "packing-correlations", label: "Packings", why: "The packing correlations against measured points: effective area, the two films, pressure drop, holdup and flood, and what the choice costs in bed height." },
-                { tool: "reactive-absorption", label: "Reactive absorption", why: "A gas that reacts in the liquid film: capacity and rate, the Hatta number of a tower by hand, the bed or the hydroxide that 90 % costs, and twelve measured runs beside the model." },
+                { tool: "reactive-absorption", label: "Reactive absorption", why: "A gas that reacts in the liquid film: capacity and rate, the Hatta number of a tower by hand, the bed or the hydroxide that 90 % costs, twelve measured runs beside the model, and a slower reaction shared between film and bulk." },
                 { tool: "hunter-nash", label: "Extraction", why: "Three components on a triangular diagram: tie lines, the difference point and the minimum solvent ratio." },
                 { tool: "extractor-hardware", label: "Extractor", why: "From ideal extraction stages to a machine: drops, flooding, diameter, height, mixer-settlers." },
               ],
@@ -561,6 +574,7 @@ export const CURRICULUM_TREE: TreeNode =
                 { tool: "membrane-separation", label: "Separator", why: "One feed split in two by a selective barrier: balances, recovery, rejection, driving force and flux of every variant, and concentration polarization." },
                 { tool: "uf-virtual-lab", label: "Ultrafiltration bench", why: "The IST session on a plate-and-frame module: PEG and salt, the protocol's tables and figures, and the concentration to stop at before washing." },
                 { tool: "batch-membrane", label: "Batch filtration", why: "Concentration and diafiltration of a UF or NF batch: the solute balance under two volume balances." },
+                { tool: "uf-optimal-control", label: "When to wash", why: "Fit the flux of the bench, choose the moment to open the wash water, and compare a run at the bench with the model." },
               ],
               seeAlso: [
                 { tool: "one-flux-many-units", why: "Film coefficients, Henry constants, overall coefficients and reaction in the film." },
@@ -660,6 +674,7 @@ export const CURRICULUM_TREE: TreeNode =
           ],
           seeAlso: [
             { tool: "water-network", why: "Water that is never taken in never has to be cleaned." },
+            { tool: "titration-curve", why: "The neutralization step in full: the curve, the stages and the reagent." },
             { tool: "sour-water", why: "A stripper in which ammonia and acid gases hold one another as ions." },
             { tool: "solid-liquid-separation", why: "The settler and the thickener behind every step that makes a solid." },
             { tool: "cyclones", why: "Dust taken out of a gas before it leaves." },
@@ -753,6 +768,7 @@ export const CURRICULUM_TREE: TreeNode =
           ],
           seeAlso: [
             { tool: "control-valve", why: "The other end of the loop: a valve's characteristic, authority, gain and fail position." },
+            { tool: "titration-curve", why: "A process whose gain changes a hundred thousand times along its own curve." },
           ],
         },
         {
@@ -805,6 +821,7 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "process-safety", label: "Inherent safety", why: "Removal of the hazard before protective layers are added." },
           ],
           seeAlso: [
+            { tool: "heat-of-reaction", why: "How well the heat of a reaction in the liquid is known, how it is measured, and what an error does to the cooling." },
             { tool: "vanheerden", why: "Heat generated against heat removed: steady states, ignition, extinction." },
           ],
         },
@@ -864,6 +881,7 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "property-data-sources", label: "Sources", why: "Where property data come from, their licenses, and a held-out fit." },
             { tool: "property-trust", label: "Consistency", why: "Consistency tests of property records and measured equilibrium data." },
             { tool: "networks-in-thermodynamics", label: "Networks", why: "A neural network built by hand and placed inside the Gibbs-Duhem relation, and one predicted pair judged in mass per cent and kelvin." },
+            { tool: "model-fitting", label: "Fitting", why: "One table of numbers fitted to every kind of measurement: the way back, the balance, and the honest test." },
           ],
           seeAlso: [
             { tool: "open-molecular-tools", why: "Open programs that compute properties from molecular structure, with licenses." },

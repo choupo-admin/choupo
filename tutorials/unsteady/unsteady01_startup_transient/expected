@@ -16,3 +16,4 @@ kpi     balance                material_available 1                1e-4
 kpi     reactor                F_in_final       5e-05            1e-4
 kpi     reactor                z_in_compA_final 1                1e-4
 kpi     reactor                z_in_compB_final 0                1e-4
+source  reactor                liquidDensity    idealMixing[flatVliq] exact

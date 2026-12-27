@@ -129,7 +129,7 @@ describe("the page equals the engine's recorded run of pipe09 (golden)", () => {
     ["P_choke", line.Pch, "P_choke"],
     ["Ma_T in", line.M1, "machIsothermal_in"],
     ["Ma_T out", line.M2, "machIsothermal_out"],
-    ["f", line.f, "frictionFactor"],
+    ["f", line.f, "frictionFactorDarcy"],
     ["Re", line.Re, "reynolds"],
     ["G", line.G, "massFlux"],
     ["shortcut error in P_out", line.errP2, "meanDensityError_P_out"],
@@ -424,7 +424,7 @@ describe("the page", () => {
     //  Example 1 at the case's own flow and length prints the golden's outlet pressure and friction factor
     const e1 = h.slice(exAt(1), sec("friction-factor"));
     expect(e1).toContain(`P_2 = ${g4(golden("P_out") * 1e-5)} bar`);
-    expect(e1).toContain(`f = ${g4(golden("frictionFactor"))}`);
+    expect(e1).toContain(`f = ${g4(golden("frictionFactorDarcy"))}`);
     expect(e1).toContain("These are the values of the recorded engine run of the case.");
     //  Example 6 prints the page's adiabatic line
     const a = adiabaticLine(PIPE09, PIPE09_FLOW_KMOLH, PIPE09_L_M, GAMMA_ASSUMED);

@@ -83,6 +83,8 @@ const std::map<std::string, std::vector<Row>>& table()
         { "dynamicTank",       { { "liquidDensity",     { "kernel" } } } },
         { "dynamicCSTR",       { { "liquidDensity",     { "kernel" } } } },
         { "williamsOttoPlant", { { "liquidDensity",     { "kernel" } } } },   // C421: the door, over the case's Vliq records
+        { "ejector",           { { "liquidDensity",     { "kernel" } },   // C777: the nozzle's throat and exit, when wet
+                                 { "vapourVolume",      { "kernel" } } } },
         { "hydrocyclone",      { { "liquidDensity",     { "kernel" } } } },
         { "cakeFilter",        { { "liquidDensity",     { "kernel" } },
                                  { "liquidViscosity",   { "kernel" } } } },

@@ -63,15 +63,17 @@ export type MethodToolId =
   | "pump-system" | "breakthrough" | "merkel" | "rayleigh" | "steam-distillation" | "levenspiel"
   | "vanheerden" | "drying" | "hunter-nash" | "column-control" | "thiele"
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
-  | "thermometer-trust" | "property-trust" | "property-data-sources" | "networks-in-thermodynamics"
+  | "thermometer-trust" | "property-trust" | "property-data-sources" | "networks-in-thermodynamics" | "model-fitting"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
   | "sentence-to-decision" | "optimizers" | "minlp" | "quasi-newton" | "dryer-diagnosis" | "equilibrium-moisture" | "drying-balance" | "column-system" | "process-formulation" | "recycle-and-purge" | "economics-from-zero" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "column-exergy-heat-pump" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions" | "unit-operation-principle" | "local-balance" | "reaction-equilibrium" | "equations-to-result"
-  | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "steam-cycle-equipment" | "global-optimisation" | "heat-exchanger-network" | "water-network" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat" | "absorption-chiller" | "effluent-treatment" | "gas-emissions" | "operating-window"
+  | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "steam-cycle-equipment" | "global-optimisation" | "heat-exchanger-network" | "water-network" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat" | "absorption-chiller" | "effluent-treatment" | "gas-emissions" | "vacuum-system" | "operating-window"
   | "what-is-entropy" | "chemical-network" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "steam-cycle-equipment" | "global-optimisation" | "heat-exchanger-network" | "water-network" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat" | "absorption-chiller" | "operating-window"
   | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "steam-cycle-equipment" | "global-optimisation" | "heat-exchanger-network" | "water-network" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat" | "absorption-chiller" | "effluent-treatment" | "operating-window"
   | "quality-control" | "layers-of-protection"
   | "plant-test"
   | "plant-historian"
+  | "titration-curve"
+  | "uf-optimal-control"
   | "loop-instruments"
   | "diffusion-and-films"
   | "velocity-profile"
@@ -105,7 +107,7 @@ export type MethodToolId =
   | "column-design" | "column-network" | "feed-stage"
   | "fitted-model-limits"
   | "control-valve" | "compressor-choice" | "calculated-to-bought"
-  | "filter-press-cycle" | "crystallization" | "freeze-drying" | "calorimetry"
+  | "filter-press-cycle" | "crystallization" | "freeze-drying" | "calorimetry" | "heat-of-reaction"
   | "particle-size-milling"
   | "solid-liquid-separation"
   | "cyclones"
@@ -516,13 +518,13 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  Live 2026-12-21, in the tree beside the steam cycle.
   {
     id: "machine-stages", level: "core",
-    blurb: "Compressor and turbine split into stages, with and without cooling.",
+    blurb: "Compressor, gas turbine and steam turbine, stage by stage.",
     label: "Stages",
     discipline: "Thermodynamics", kind: "construction", status: "live",
     origins: ["engine", "page"],
-    teaches: "One compressor and one turbine split into stages of equal pressure ratio: the pressure and temperature at every station on a schematic strip, the path of the gas on the enthalpy-entropy plane, the overall efficiency of the machine against the efficiency of its stage at several stage counts and stage efficiencies, the work of each stage with and without cooling between the stages, and the interstage pressure of least work, each read from a recorded engine run after a prediction; a quiz of seven and three problems with worked solutions.",
+    teaches: "A compressor, a gas turbine and a steam turbine split into stages of equal pressure ratio: the pressure and temperature at every station on a schematic strip, the path of the gas on the enthalpy-entropy plane, the overall efficiency of the machine against the efficiency of its stage at several stage counts and stage efficiencies, the work of each stage with and without cooling between the stages, the interstage pressure of least work, the stage of a steam turbine where the first drops of water appear, why each steam stage gives less work than the one before, and the reheat factor, each read from a recorded engine run after a prediction; a quiz of seven and four problems with worked solutions.",
     theory: "sec:machine-stages",
-    fedBy: "gui/src/case/machineStagesTable.json (bin/curate/c1004_stage_runs.py, native runs of stages01_air_compressor_chain, stages02_air_compressor_intercooled and stages03_air_turbine_chain)",
+    fedBy: "gui/src/case/machineStagesTable.json (bin/curate/c1004_stage_runs.py, native runs of stages01_air_compressor_chain, stages02_air_compressor_intercooled, stages03_air_turbine_chain and stages04_steam_turbine_chain)",
   },
   //  C1005 S2 (2026-12-21): the boiler, the surface condenser and the deaerator as flowsheets of the engine's own units,
   //  on recorded runs, with the glass scenes of S3 and S4.  Live 2026-12-21, in the
@@ -545,9 +547,9 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "Fresh water and reuse",
     discipline: "Flowsheeting & numerics", kind: "construction", status: "live",
     origins: ["engine", "page"],
-    teaches: "Water-using operations with a fixed contaminant load, each a mixer with a named load stream: the limiting flow of an operation, the concentration intervals and the running load, the least fresh water as the largest ratio at an interval boundary (the pinch), and the network of three operations that the engine's optimizer finds with its mass closure gated, against that target (reuse only, no regeneration); a quiz of three.",
+    teaches: "Water-using operations with a fixed contaminant load, each a mixer with a named load stream: the limiting flow of an operation, the concentration intervals and the running load, the least fresh water as the largest ratio at an interval boundary (the pinch), and the network of three operations that the engine's optimizer finds with its mass closure gated, against that target; then a declared cleaning step (regeneration of water) by hand and by the optimizer, when it pays, and five starts of which one ends at a point where the optimality conditions hold and the bill is higher; a quiz of six.",
     theory: "sec:water-network",
-    fedBy: "gui/src/case/waterTarget.json (bin/curate/c1012_water_target.py: arithmetic of the target on the declared numbers of optim20_water_network_reuse, and its golden rows)",
+    fedBy: "gui/src/case/waterTarget.json (bin/curate/c1012_water_target.py: arithmetic of the target on the declared numbers of optim20_water_network_reuse, and its golden rows) and gui/src/case/waterRegeneration.json (bin/curate/c1012_regeneration_runs.py: recorded runs of optim21_water_network_regeneration)",
   },
   //  C1012 S4 (2026-12-21; docs/design/c1012-optimisation-kkt-global-networks.md section 2): several local optima of a blend with
   //  bilinear quality limits, two certified engine runs, and a bound computed on the page by branch and bound.
@@ -558,9 +560,9 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "Local optima and a bound",
     discipline: "Flowsheeting & numerics", kind: "construction", status: "live",
     origins: ["engine", "page"],
-    teaches: "A pooling problem on two real hydrocarbons whose quality limits are products of two unknowns: why it has several local optima, the two answers the engine certifies as KKT points from two starts side by side (each certificate local), the starts that end in the active-set program's own sentence and the best of the converged runs, the carrier stream that keeps every product defined and its measured effect, the McCormick envelope of one product on a box, the relaxation of the whole instance as an upper bound of the profit, branch and bound on the pool quality until the bound meets the better engine run, and what each author (the engine, the page's arithmetic of the relaxation) does and does not state; a quiz of six and three problems with worked solutions.",
+    teaches: "A pooling problem on two real hydrocarbons whose quality limits are products of two unknowns: why it has several local optima, the two answers the engine certifies as KKT points from two starts side by side (each certificate local), the starts that end in the active-set program's own sentence and the best of the converged runs, the carrier stream that keeps every product defined and its measured effect, the same limits written in flows with no carrier and the third answer that makes nothing, the McCormick envelope of one product on a box, the relaxation of the whole instance as an upper bound of the profit, branch and bound on the pool quality until the bound meets the better engine run, and what each author (the engine, the page's arithmetic of the relaxation) does and does not state; a quiz of seven and three problems with worked solutions.",
     theory: "sec:pooling-bilinear",
-    fedBy: "gui/src/case/poolingRuns.json (bin/curate/c1012_pooling_runs.py, native runs of optim18_pooling_two_optima and optim19_pooling_two_optima_start2) and gui/src/case/poolingRelaxation.json (bin/curate/c1012_pooling_relaxation.py, exact arithmetic of the relaxation on the case's declared numbers)",
+    fedBy: "gui/src/case/poolingRuns.json (bin/curate/c1012_pooling_runs.py, native runs of optim18_pooling_two_optima and optim19_pooling_two_optima_start2), gui/src/case/poolingFlowRuns.json (bin/curate/c1012_pooling_flow_runs.py, native runs of optim22_pooling_limits_in_flows) and gui/src/case/poolingRelaxation.json (bin/curate/c1012_pooling_relaxation.py, exact arithmetic of the relaxation on the case's declared numbers)",
   },
   //  C1012 S5 (2026-12-21; docs/design/c1012-optimisation-kkt-global-networks.md section 3.3): the four-stream pinch
   //  problem wired as a network, the pinch pass's current against target on it, one match across the pinch.
@@ -571,9 +573,9 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "From targets to a network",
     discipline: "Heat transfer & energy", kind: "construction", status: "live",
     origins: ["engine", "page"],
-    teaches: "The four-stream pinch problem wired as a network of exchangers, heaters and a cooler that the engine solves: the three numbers a network is judged against (minimum heating and cooling, the pinch, the smallest number of units as a page count), design above and below the pinch with the CP rule and a split of the second hot stream, the network as a case whose areas and utility duties a design specification solves, the pinch pass's current utilities equal to its targets, and a second network with one match across the pinch whose excess utility equals the heat that crossed; a quiz of five and two problems with worked solutions.",
+    teaches: "The four-stream pinch problem wired as a network of exchangers, heaters and a cooler that the engine solves: the three numbers a network is judged against (minimum heating and cooling, the pinch, the smallest number of units as a page count), design above and below the pinch with the CP rule and a split of the second hot stream, the network as a case whose areas and utility duties a design specification solves, the pinch pass's current utilities equal to its targets, and a second network with one match across the pinch whose excess utility equals the heat that crossed; then the areas, the split and the utility duties of the first network chosen at the least yearly cost, for four charges on area, beside a closed form with a direct search, and the price of one degree at each outlet; a quiz of six and three problems with worked solutions.",
     theory: "sec:hen-sequential",
-    fedBy: "gui/src/case/henNetworkTable.json (bin/curate/c1012_hen_table.py, the goldens of hen01_four_stream_mer and hen02_cross_pinch)",
+    fedBy: "gui/src/case/henNetworkTable.json (bin/curate/c1012_hen_table.py, the goldens of hen01_four_stream_mer and hen02_cross_pinch); gui/src/case/henOptimumTable.json (bin/curate/c1012_hen_optimum.py, runs of hen03_area_optimisation)",
   },
   //  C776 A1-A3 (2026-12-19; docs/design/c776-heat-pumps-and-cold-from-steam.md): "How a heat pump works",
   //  live: five knobs over two chained runs (the properties case at the two temperatures, then the cycle),
@@ -590,14 +592,14 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  C776 B1 (2026-12-20; docs/design/c776-heat-pumps-and-cold-from-steam.md, chapter B, reduced form):
   //  "Cold from heat", live: the bound of a heat-driven refrigerator, the water half of the machine on the engine
   //  (the compressor against the pump), absorption drawn with the box that says why it carries no number, and the
-  //  steam jet through the Laval chapter's own ejector function.
+  //  steam jet through the Laval chapter's own ejector function, beside the engine's ejector unit (C777).
   {
     id: "cold-from-heat", level: "intro",
     blurb: "Cold from steam, and why water vapor needs a huge compressor.",
     label: "Cold from heat",
     discipline: "Thermodynamics", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "Whether spare steam can chill water: yes, by an absorption machine or a steam jet; the reversible bound of a heat-driven refrigerator from three temperatures; water as the refrigerant at vacuum on the engine, with the compressor's kilowatts against the watts of a pump lifting the same mass of liquid; that machine in glass with two temperatures to move, and the volume of vapor it takes in beside an ammonia machine of the same cold, at one scale after a prediction; the absorption machine drawn, with its heat ratio quoted from a reference and the records of its two working pairs; the steam jet priced through the ejector model of the Laval chapter with its stated bias; which machine suits which site; a quiz of four and three problems with worked solutions.",
+    teaches: "Whether spare steam can chill water: yes, by an absorption machine or a steam jet; the reversible bound of a heat-driven refrigerator from three temperatures; water as the refrigerant at vacuum on the engine, with the compressor's kilowatts against the watts of a pump lifting the same mass of liquid; that machine in glass with two temperatures to move, and the volume of vapor it takes in beside an ammonia machine of the same cold, at one scale after a prediction; the absorption machine drawn, with its heat ratio quoted from a reference and the records of its two working pairs; the steam jet priced by hand with the perfect-gas ejector of the Laval chapter, and beside it the engine's ejector unit, whose condensing steam entrains nearly twice as much; which machine suits which site; a quiz of four and three problems with worked solutions.",
     theory: "sec:cold-from-heat",
   },
   //  C1061 (2026-12-24): the machine that cold-from-heat draws, closed state by state on libr04_single_effect_chiller; rows
@@ -627,6 +629,20 @@ export const METHOD_TOOLS: MethodTool[] = [
     fedBy: "gui/src/ui/methods/networksInThermodynamicsTable.json (bin/curate/c1075_network_rows.py: runs of copies of props/compare/aniline01_water_lle and props/curation/curate14_nrtl_butanol_water; literature rows with their pages)",
   },
   {
+    //  ONE TABLE, MANY MEASUREMENTS (2026-12-26, BACKLOG C1081): how the
+    //  numbers of one model are fitted to every kind of measurement at once,
+    //  and how far they can be trusted where nothing was measured.  Fifth
+    //  chapter of "Properties and estimation".
+    id: "model-fitting", level: "core",
+    blurb: "How one table of numbers is fitted to every kind of measurement.",
+    label: "One table, many measurements",
+    discipline: "Property data & parameters", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    teaches: "How the numbers of a physical model are found when one table has to serve every kind of measurement: a formula with blanks, done by hand for a liquid of two numbers; one energy of a published set for table salt in water moved by hand while activity, osmotic coefficient, heat of dilution and the solubility of the crystal are read again; the error of each measurement sent back to the table by the chain rule, eight rows by hand; a scale and a balance, so that six thousand activities do not drown two heats; a number for each pair against a short list for each species, on 25 measured salts; when a small network is needed; what an honest test is, from a point left out to a whole ion never seen; and what a crystallizer with an antisolvent asks of such a table.",
+    theory: "sec:fitting-one-table",
+    fedBy: "gui/src/ui/methods/modelFittingTable.json (bin/curate/c1081_fitting_rows.py: runs of copies of props/electrolyte/euniquac01_nacl_thomsen1996, euniquac05_halite_gypsum_leal2025, electrolyteFit01_nacl, enrtl_mixed_nacl_ethanol_esteso and steady/thermo/euniquac03_nacl_kcl_heater; literature rows of data/curation/electrolytes; declared arithmetic)",
+  },
+  {
     id: "gas-emissions", level: "core",
     blurb: "Which step takes a waste gas to its limit, and what remains.",
     label: "Gas emissions",
@@ -645,6 +661,16 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "How a single-effect absorption chiller on water and lithium bromide works, state by state: why a warm salt solution takes vapor from cold water; the ten states of the loop; the salt balance and the circulation ratio; the four heats and the heat ratio beside its reversible bound; what the solution heat exchanger saves and the surface it needs; the lowest generator temperature, where no vapor leaves, and the highest, where the strong solution crystallizes; the entropy made in each device as cold lost; and the choice of generator temperature and exchanger.  Eight worked examples, four problems with solutions and a quiz of seven.",
     theory: "sec:absorption-chiller-single-effect",
     fedBy: "gui/src/ui/methods/absorptionChillerTable.json (bin/curate/c1061_chiller_rows.py: runs of steady/power/libr04_single_effect_chiller and saltSolutionTables)",
+  },
+  {
+    id: "titration-curve", level: "core",
+    blurb: "Dose against pH for three acids; why the last tenth is hard.",
+    label: "Titration and dosing",
+    discipline: "Thermodynamics", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "How much reagent takes a water to a pH: three acid waters with the same equivalents on one dose; the logarithmic law of a strong acid; the buffer of a weak acid and its basic equivalence point; steps and ramps of acids with several protons; the buffer capacity and what one tenth of a pH unit costs; where a wrong dose lands and why neutralization is staged; the dose as the root of a charge that is linear in the reagent; the heat of neutralization from its steps; and a dosing unit with a strong and a weak reagent.",
+    theory: "sec:titration-curve-read",
+    fedBy: "gui/src/ui/methods/titrationCurveTable.json (bin/curate/c629_titration_rows.py: runs of props/electrolyte/titrate01_acetic_to_pH, inorganicLadders01_goldberg, citricAcid01_speciation, bjerrum01_carbonate_pH and of steady/flowsheets/neutralisation01_hcl_naoh_heat, doser01_acetic_ammonia_pH, doser02_acetic_koh)",
   },
   {
     id: "operating-window", level: "core",
@@ -1240,6 +1266,18 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "One column and one duty, the reboiler designed two ways by the engine: a kettle (a pool around a bundle) and a vertical thermosiphon (a loop driven by a density difference), with the coefficients, the critical flux and the circulation read from the engine's rows, the areas side by side, the effect of a hotter or colder steam and of the column pressure, the condenser variants (total or partial, the orientation of the tubes, the coolant) and the sentences the engine prints where it does not size an item; the engine rows of the decision tables; three open problems with worked solutions.",
     theory: "sec:reboiler-condenser-choice",
   },
+  //  C777 (2026-12-26): the vacuum system of a column, third piece of equipment at the column head.  Its rows are
+  //  runs of vacuum01, vacuum02 and copies; the leak and every efficiency are declared, and no capital is counted.
+  {
+    id: "vacuum-system", level: "core",
+    blurb: "What a condenser cannot hold, and what pumping it out costs.",
+    label: "Vacuum system",
+    discipline: "Process design & economics", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "Why a column under vacuum needs ejectors or a pump although its condenser turns the vapor into liquid, on one column head at 0.10 bar: the gas that does not condense; a declared air leak, the choked hole that explains it and the pressure rise test that measures it; the vapor that saturated air carries, against temperature; a vent condenser and what it saves; the entrainment and compression ratios of one steam ejector stage and its limit; two and three stages with and without condensers between them; the pressure between the stages, its lower limit and its flat best value; 20 mbar in three stages; the column pressure when the leak doubles and the steam stays; ejectors against a liquid ring and a dry pump by the energy of a year.  Ten figures, ten worked examples, three controls on recorded runs, six problems with their solutions and a quiz of seven.  The leak and the efficiencies are declared; nothing is held to a measured ejector and no machine is priced.",
+    theory: "sec:vacuum-system-column",
+    fedBy: "gui/src/ui/methods/vacuumSystemTable.json (bin/curate/c777_vacuum_rows.py: vacuum01, vacuum02 and copies with other condenser temperatures, stages, pressures, leaks and steam; a compressor on the same load; the utilities records)",
+  },
   //  C733 (2026-12-19): the packing-correlations chapter, a child of Absorption and extraction (seeAlso in
   //  Distillation): what a packed bed asks of a correlation, the packing as a record, two models on one bed, the
   //  effective area, the two films, the pressure drop, the holdup and the flood point against measured points,
@@ -1256,15 +1294,16 @@ export const METHOD_TOOLS: MethodTool[] = [
   },
   //  C1065 (2026-12-24): CO2 absorbed by caustic soda in a packed tower, from the film to the height of the bed; rows by
   //  bin/curate/c1065_reactive_rows.py on copies of packedAbsorber05 and on the twelve cases of packedAbsorber06.
+  //  C677 (2026-12-26): section 9, the reaction shared between film and bulk, on copies of packedAbsorber08.
   {
     id: "reactive-absorption", level: "advanced",
     blurb: "A gas that reacts in the liquid film, and its tower.",
     label: "Reactive absorption",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "Absorption with chemical reaction in a packed column, solved along the bed: why water ends saturated and caustic soda does not (capacity) and why the reaction in the film speeds up the transfer (rate); where the resistance sits; the film thickness, the reaction depth and the two clocks of the film; the Hatta number from four numbers and the enhancement factor on every recorded cell; the limit set by the supply of hydroxide; gas, hydroxide and enhancement along the bed with the balance closed; the height or the hydroxide that 90 % costs; twelve measured runs of a laboratory column beside the model, as a bound and not a validation; and the three situations in which the reaction does not help.  Nine worked examples, four problems with solutions and a quiz of seven.",
+    teaches: "Absorption with chemical reaction in a packed column, solved along the bed: why water ends saturated and caustic soda does not (capacity) and why the reaction in the film speeds up the transfer (rate); where the resistance sits; the film thickness, the reaction depth and the two clocks of the film; the Hatta number from four numbers and the enhancement factor on every recorded cell; the limit set by the supply of hydroxide; gas, hydroxide and enhancement along the bed with the balance closed; the height or the hydroxide that 90 % costs; twelve measured runs of a laboratory column beside the model, as a bound and not a validation; a slower reaction shared between the film and the bulk, from almost no reaction to one that ends in the film, with an illustrative constant; and the three situations in which the reaction does not help.  Ten worked examples, five problems with solutions and a quiz of eight.",
     theory: "sec:reactive-absorption-read",
-    fedBy: "gui/src/ui/methods/reactiveAbsorptionTable.json (bin/curate/c1065_reactive_rows.py: runs of packedAbsorber05_CO2_NaOH_reactive, packedAbsorber06_tontiwachwuthikul_T01 to T12 and the props operation reactiveFilm)",
+    fedBy: "gui/src/ui/methods/reactiveAbsorptionTable.json (bin/curate/c1065_reactive_rows.py: runs of packedAbsorber05_CO2_NaOH_reactive, packedAbsorber06_tontiwachwuthikul_T01 to T12, packedAbsorber08_liquid_reaction and the props operation reactiveFilm)",
   },
   //  C747 P6 (2026-12-19): the entry chapter of the sub-branch "Electrolyte solutions" of Thermodynamics.
   //  C747 P5 (2026-12-19): the entry chapter of the node "Chemical equilibrium" of Thermodynamics.
@@ -1441,7 +1480,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "The glass adsorption column",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "A fixed bed of adsorbent in a 50 mm glass column at true scale, from the engine's run of the bed in time with one of seven packings (13X beads of 1, 2 and 4 mm, extrudates, powder, 5A beads, activated-carbon granules): the pressure drop of the Ergun equation read on a differential gauge, the breakthrough time and the stoichiometric time, the capacity used and the length of unused bed; a time cursor that replays the engine's instants, two beds on one clock with their comparison table and both curves on one chart, a prediction asked before the run, three open problems with the worked solution apart, and an optional synthesized sound; what each packing changes (pressure drop, width of the front, capacity) and what it does not; what the engine computed, what the page divides, what is assumed sample data and what is drawn for the eye.",
+    teaches: "A fixed bed of adsorbent in a 50 mm glass column at true scale, from the engine's run of the bed in time with one of seven packings (13X beads of 1, 2 and 4 mm, extrudates, powder, 5A beads, activated-carbon granules): the pressure drop of the Ergun equation read on a differential gauge, the breakthrough time and the stoichiometric time, the capacity used and the length of unused bed; a time cursor that replays the engine's instants, two beds on one clock with their comparison table and both curves on one chart, a prediction asked before the run, four open problems with the worked solution apart, and an optional synthesized sound; an augmented mode that colors each particle by its loading and marks the mass-transfer zone, a schematic mode with the gas and the solid against height, the values at one height picked by click, tap or slider, and the length and velocity of the zone against the stoichiometric front; what each packing changes (pressure drop, width of the front, capacity) and what it does not; what the engine computed, what the page divides, what is assumed sample data and what is drawn for the eye.",
     theory: "sec:packing-of-a-fixed-bed",
   },
   //  C551 (2026-11-30): the LIMITS of a fitted activity model, chapter Limits of
@@ -1632,14 +1671,15 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  trace column; the three trayEfficiency witnesses at total reflux beside
   //  the tree's measured points), findings read in four published
   //  comparisons, and a decision table in which every row names its origin.
-  //  Record: docs/design/equilibrium-or-rate-based.md.
+  //  Record: docs/design/equilibrium-or-rate-based.md.  C677 (2026-12-26): section 7, the column with a feed.
   {
     id: "equilibrium-or-rate-based", level: "advanced", blurb: "Tray efficiency, HETP and the rate-based model of a column.",
     label: "Equilibrium-stage and rate-based column models",
     discipline: "Separations & phase equilibria", kind: "selection", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "The Murphree and overall efficiencies of a tray column, the point efficiency from the two film resistances, the HETP of packing and its relation to H_OG through the stripping factor, and the rate-based model of a packed segment, each as the engine evaluates it; where one efficiency or one HETP fails (a trace specification, lambda crossing 1 along a bed, components that transfer at different rates) and which model to choose.",
+    teaches: "The Murphree and overall efficiencies of a tray column, the point efficiency from the two film resistances, the HETP of packing and its relation to H_OG through the stripping factor, and the rate-based model of a packed segment, each as the engine evaluates it; where one efficiency or one HETP fails (a trace specification, lambda crossing 1 along a bed, components that transfer at different rates); a packed column with a feed and two products, the same separation by stages and by transfer units, with the count of transfer units by hand and the HETP of each section over five reflux ratios; and which model to choose.",
     theory: "ch:ratebased",
+    fedBy: "gui/src/ui/methods/feedColumnTable.json (bin/curate/c677_feed_column_rows.py: runs of ratebased07_feed_products_benzene_toluene and of the same feed on equilibrium stages), for section 7; the rest runs on the page",
   },
   //  C546 (2026-12-24): how the Newton of a rigorous column converges and why it stalls, on recorded
   //  iterates of shipped columns (column02, 22, 25, 29).  Record: docs/design/c546-column-convergence.md.
@@ -2223,6 +2263,18 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "That the standard reaction enthalpy is a function of temperature, the degree sign fixing the state and not the temperature; Kirchhoff's relation, and how the engine evaluates it by integrating each species' heat-capacity polynomial from its formation enthalpy at 298.15 K; the engine's values for ammonia synthesis from 298.15 K to 800 K; the isothermal balance by two paths, the inlet temperature of an adiabatic bed, and the energy balance on the elements datum that needs no reaction enthalpy.",
     theory: "sec:elements-reference",
   },
+  {
+    //  C288 (2026-12-27): how well the heat of a reaction is known and what that does to the cooling;
+    //  rows recorded by bin/curate/c288_reaction_heat_rows.py.  Kirchhoff and the elements datum stay above.
+    id: "heat-of-reaction", level: "core",
+    blurb: "How well a reaction's heat is known, and what its error costs.",
+    label: "Heat of reaction: computed, measured, and the cooling it sets",
+    discipline: "Reaction engineering", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    teaches: "Where the heat of a reaction in the liquid comes from and how far it can be trusted: four values for one esterification; the sum of enthalpies of formation on a level diagram; the step from gases to liquids and the pairs of acetic acid vapor; the small effect of temperature; the heat as a small difference of large numbers, with an error placed on one record as a control over eleven recorded runs; the reaction calorimeter, the slope of the equilibrium constant and the heat of neutralization beside its measured value; the duty of a tank at one temperature and the rise of an insulated batch, by hand beside the runs; a measured heat declared in a case, compared by the engine and not applied, with the corrected duty worked out on the page over five recorded runs; the final temperature of a batch that loses its cooling against its boiling point. Nine worked examples, four problems with solutions and a quiz of seven.",
+    theory: "sec:heat-of-reaction-measured",
+    fedBy: "gui/src/ui/methods/heatOfReactionTable.json (bin/curate/c288_reaction_heat_rows.py: props runs on the catalogue, copies of cstr07_lhhw_methylAcetate, batch07_lhhw_methylAcetate, batch02_adiabatic and batch26_cooling_failure) and two rows of calorimetryTable.json",
+  },
   //  COMMISSIONED 2026-10-03 (DEV.md 4c, C32), out of a long conversation
   //  that began on the page above and kept introducing symbols before the
   //  physical need for them.  Behaviour first (how much h of real hydrogen
@@ -2476,7 +2528,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     id: "uf-virtual-lab", level: "core", blurb: "Ultrafiltration bench: tables, plateau and optimum concentration.", label: "Ultrafiltration bench: PEG and salt on a plate-and-frame module",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "The gel-polarization flux of an ultrafiltration module against pressure and concentration, as the laboratory protocol records it (two tables and three figures) on a recorded run of the engine's bench case; the salt rejection; and the concentration to stop at before washing, by three readings: the parabola of the protocol, c_g/e, and the minimum of the total time, C* = c_g exp(-N/(N-1)); the plant room runs the engine's two chained batch cases live (concentration, then wash) for the C_D, salt target, R_s and polymer sieving the reader sets, with the page's quadrature kept as a marked hand check.",
+    teaches: "The gel-polarization flux of an ultrafiltration module against pressure and concentration, as the laboratory protocol records it (two tables and three figures) on a recorded run of the engine's bench case; the salt rejection; and the concentration to stop at before washing, by three readings: the parabola of the protocol, c_g/e, and the minimum of the total time, C* = c_g exp(-N/(N-1)); the plant room runs live one batch in one vessel (it concentrates, then its recipe turns the wash water on) for the C_D, salt target, R_s and polymer sieving the reader sets, with the page's quadrature kept as a marked hand check.",
     theory: "sec:uf-batch-plant",
   },
   {
@@ -2487,8 +2539,18 @@ export const METHOD_TOOLS: MethodTool[] = [
     curator: { name: "Mónica Faria",
                affiliation: "Departamento de Engenharia Química, "
                           + "Instituto Superior Técnico" },
-    teaches: "Batch membrane filtration as a handbook chapter: concentration and constant-volume diafiltration as one solute balance under two volume balances (Q_d = 0 or Q_d = Q_p), the clocks VCF and N, the closed forms at constant rejection against the engine's observed-rejection trajectory, Hermia fouling declared by the case, the flux-concentration optimum read from the engine's own flux, and product loss as a function of ln VCF + N.",
+    teaches: "Batch membrane filtration as a handbook chapter: concentration and constant-volume diafiltration as one solute balance under two volume balances (Q_d = 0 or Q_d = Q_p) and a make-up ratio between them, the clocks VCF and N, the closed forms at constant rejection against the engine's observed-rejection trajectory, Hermia fouling declared by the case, the flux-concentration optimum read from the engine's own flux, and product loss as a function of ln VCF + N.",
     theory: "ch:membrane",
+  },
+  {
+    id: "uf-optimal-control", level: "core",
+    blurb: "When to start washing a batch, from the bench to the plant.",
+    label: "When to turn the wash water on",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "Measure, fit, optimize and validate the ultrafiltration of a polymer and a salt: what the bench measures and the gel law by hand from two points; two synthetic sets of readings and what a poor one costs in the interval of the gel concentration; the product of concentration and flux and its summit at c_g/e; the switch that ends the batch first, for a product of fixed concentration and for a wash that comes last, on grids of engine runs; what a wrong model costs in the recipe and in the promised time; wash water against time and the area for a time budget; and what to compare with a run of one's own.  Eight worked examples, six problems with solutions and a quiz of seven.",
+    theory: "sec:uf-optimum-switch",
+    fedBy: "gui/src/ui/methods/ufOptimalControlTable.json (bin/curate/c1009_uf_rows.py: runs of steady/membranes/membrane29_labstak_m20_peg_nacl, membrane30_uf_bench_fit and batch/membrane/diafilter06_peg_nacl_to_targets, diafilter07_peg_nacl_fitted_bench)",
   },
   //  MOUNTED 2026-08-19.  This entry arrived deliberately `planned` with the
   //  mount written out below it, because the host's dispatch was a hand-written
@@ -3265,9 +3327,10 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  COMMISSIONED 2026-12-09 (BACKLOG C673, Vítor: "nunca percebi nada disso"): the
   //  nozzle and the ejector, in the order he set (three ideas, the derivation, worked
   //  examples, problems on paper, then the interactive part and the practical notes).
-  //  The engine has no nozzle unit and no ejector: it supplies the ideal-gas heat
-  //  capacity of the gas (a live propertyScan1D, a recorded propertyPoint as fallback),
-  //  and every flow relation is the page's arithmetic (lavalNozzle.ts).
+  //  The engine supplies the ideal-gas heat capacity of the gas (a live propertyScan1D, a
+  //  recorded propertyPoint as fallback) and every flow relation is the page's arithmetic
+  //  (lavalNozzle.ts).  The engine has no nozzle unit; its ejector unit (C777) stands beside
+  //  the page's perfect-gas ejector in one table of stored results (ejectorUnit.ts).
   //  C674 (2026-12-12): the DOOR of Pressure and flow.  The family opened on the centrifugal pump
   //  (a machine and a graphical intersection); this chapter starts at the line: the
   //  mechanical-energy balance between two sections, Darcy-Weisbach, the friction factor the
@@ -3287,7 +3350,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "Compressible flow in a nozzle and the steam ejector",
     discipline: "Hydraulics & control", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "Compressible flow of a gas through a passage of varying area: the stagnation enthalpy, the continuity equation and the speed of sound, the area-velocity relation derived line by line, isentropic flow of a perfect gas and the choked throat, the normal shock, the converging-diverging nozzle at a varying back pressure (subsonic throughout, choked, a normal shock inside the diverging part, over- and under-expanded jets), the steam ejector on a one-dimensional model with constant-pressure mixing (entrainment ratio, critical discharge pressure), staged ejectors with and without condensers against a dry vacuum pump, and practical notes.  The heat-capacity ratio of air, steam and a flue gas is the engine's (its ideal-gas heat capacity); every flow relation is the page's arithmetic, since neither a nozzle nor an ejector is a unit of the engine.",
+    teaches: "Compressible flow of a gas through a passage of varying area: the stagnation enthalpy, the continuity equation and the speed of sound, the area-velocity relation derived line by line, isentropic flow of a perfect gas and the choked throat, the normal shock, the converging-diverging nozzle at a varying back pressure (subsonic throughout, choked, a normal shock inside the diverging part, over- and under-expanded jets), the steam ejector on a one-dimensional model with constant-pressure mixing (entrainment ratio, critical discharge pressure), staged ejectors with and without condensers against a dry vacuum pump, and practical notes.  The heat-capacity ratio of air, steam and a flue gas is the engine's (its ideal-gas heat capacity); every flow relation is the page's arithmetic on a perfect gas.  A table sets the engine's ejector unit, whose steam condenses in the nozzle, beside the page's estimate on the same duty, and says why the unit's jet is faster.",
     theory: "sec:laval-nozzle",
   },
   //  COMMISSIONED 2026-11-25 (SESSIONS.md, the how-many-phases EduTool): at

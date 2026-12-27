@@ -46,7 +46,7 @@ import {
   Mt1Card, ParallelCard, PollBlocksFigure, RelaxationCard, RelaxationFigure, SearchCard, SearchFigure, TrickCards,
 } from "./OptimizersRelaxationFigures.js";
 import { MinlpPointer } from "./MinlpPointer.js";
-import { KktCertificateCard, KktComplementarityCard, KktLocalCard, KktPriceCard, KktProblemCard, KktStationarityCard } from "./OptimizersKktCards.js";
+import { KktCertificateCard, KktComplementarityCard, KktEqualityCard, KktLocalCard, KktPriceCard, KktProblemCard, KktStationarityCard } from "./OptimizersKktCards.js";
 import { KKT_GROUP_TITLE } from "./optimizersKktLesson.js";
 import {
   OPT_LIMITS_ALL, OPT_QUIZ_ALL, OPT_STEPS_ALL,
@@ -773,7 +773,7 @@ export function OptimizersTool(): JSX.Element {
       pieces: [{ kind: "heading", title: KKT_GROUP_TITLE }, { kind: "step", n: 21 }, bench(<KktCertificateCard />)] },
     section("kkt-complementarity", 22, bench(<KktComplementarityCard />)),
     section("kkt-stationarity", 23, bench(<KktStationarityCard />)),
-    section("kkt-price", 24, bench(<KktPriceCard />)),
+    section("kkt-price", 24, bench(<KktPriceCard />), bench(<KktEqualityCard />)),
     section("kkt-local", 25, bench(<KktLocalCard />)),
     section("kkt-certifies", 26, bench(<KktProblemCard />),
       { kind: "check", ids: ["q-kkt-slack", "q-kkt-predict", "q-kkt-backward", "q-kkt-bound", "q-kkt-certifies"] }),

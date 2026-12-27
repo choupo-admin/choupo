@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  Ethyl acetate + water at 1 atm.  The liquid is UNIFAC, a group-contribution
+  estimate: the catalogue has no fitted pair for this mixture.  At 25 C it
+  puts 6.2 mass % of the ester in the water layer.  The vapour is ideal.
+  Each liquid property takes the law its component record prefers.
+\*---------------------------------------------------------------------------*/
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components       ( water  ethylAcetate );
+
+equilibrium
+{
+    formulation gammaGamma;         // two named liquids (the decanter's) + vapour
+    liquid
+    {
+        activityModel { model UNIFAC; }
+    }
+
+    liquidPhases
+    (
+        { name waterRich; }
+        { name esterRich; }
+    );
+
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}
+
+transport
+{
+    liquid
+    {
+        viscosity           { }     // the condensate film and the cooled liquid
+        thermalConductivity { }
+    }
+    interface
+    {
+        surfaceTension { }          // the flooding correlation of the trays
+    }
+}

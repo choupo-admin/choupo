@@ -126,6 +126,14 @@ public:
         const std::string& unitName, const SimulationResult& result,
         const DictPtr& designRules);
 
+    //  THE UTILITY AN EXCHANGER IS DESIGNED ON IS THE ONE IT BUYS (C588 E1):
+    //  the reboiler's and the (unzoned) condenser's allocation rows move to
+    //  the utility `designRules {}` names when the temperature pick chose
+    //  another; a flowsheet that DECLARES another one is refused by name.
+    static void billTheDesignedUtility(
+        std::vector<UtilityAllocation>& rows, const std::string& unitName,
+        const std::vector<EquipmentSizing>& items, const DictPtr& designRules);
+
 private:
     inline static const std::string type_ = "distillationColumn";
 };

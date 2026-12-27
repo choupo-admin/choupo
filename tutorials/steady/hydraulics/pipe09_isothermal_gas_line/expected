@@ -16,7 +16,7 @@ kpi     P1                     compressibilityZ 1                  1e-4
 kpi     P1                     deltaP           253989.81698       1e-4
 kpi     P1                     deltaP_meanDensity 252012.288555      1e-4
 kpi     P1                     density          8.984505285        1e-4
-kpi     P1                     frictionFactor   0.019993143999     1e-4
+kpi     P1                     frictionFactorDarcy 0.019993143999     1e-4
 kpi     P1                     gasLine          1                  1e-4
 kpi     P1                     machIsothermal_in 0.0665192994064    1e-4
 kpi     P1                     machIsothermal_out 0.0974623572601    1e-4

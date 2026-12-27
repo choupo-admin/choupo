@@ -181,9 +181,9 @@ describe("the model object", () => {
     expect(ref.instants[120]!.t_s).toBeCloseTo(4260, 6);
   });
 
-  it("the profile is the explicit null of every instant, with its reason", () => {
+  it("a run without profile files says absent, and every instant has the explicit null", () => {
     expect(ref.instants.every((i) => i.profile === null)).toBe(true);
-    expect(ref.profileStatus).toMatch(/C706/);
+    expect(ref.profileStatus).toBe("absent");
     expect(instantAt(ref, 1234.5).profile).toBeNull();
   });
 

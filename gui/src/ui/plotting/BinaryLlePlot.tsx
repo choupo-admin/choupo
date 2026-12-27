@@ -108,7 +108,7 @@ export function BinaryLlePlot(
 
   const title = binodal.length === 2
     ? `${compA}/${compB} — two liquid phases: x(${compA}) = ${binodal[0]!.x.toFixed(4)} ⇄ ${binodal[1]!.x.toFixed(4)}`
-    : `${compA}/${compB} — single liquid (miscible: g_mix stays convex)`;
+    : `${compA}/${compB} — one liquid (the run published no pair of coexisting liquids)`;
 
   return (
     <Plot

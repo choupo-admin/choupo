@@ -27,11 +27,10 @@ License
 \*---------------------------------------------------------------------------*/
 
 #include "Valve.H"
-#include "thermo/LiquidPropertyDoor.H"
+#include "unitOperations/HomogeneousVolume.H"
 #include "unitOperations/flash/IsothermalFlash.H"
 #include "unitOperations/flash/SpecifiedFlash.H"
 #include "unitOperations/flash/StreamEquilibrium.H"
-#include "thermo/PricedDensity.H"
 #include "solver/NewtonRaphson.H"
 
 #include <cmath>
@@ -227,70 +226,24 @@ int Valve::solve(const DictPtr& dict,
     //  and not only a temperature one.  The page that teaches it must not
     //  type a density into TypeScript, so the valve publishes the volumetric
     //  flow it already has every number for: the phase split (the flash at
-    //  each end) and the package's own phase densities
+    //  each end) and the phase densities of `homogeneousVolume::of`
     //  (`ThermoPackage::density`, the ONE home -- the liquid by the record's
     //  Vliq anchored on Rackett, the vapour by the EoS).
     //
     //  HOMOGENEOUS, NO SLIP: Q = m_L/rho_L + m_V/rho_V, the phases moving
     //  together.  A liquid carrying dissolved gases above their critical
     //  temperature (H2 and N2 in liquid ammonia) is priced over the
-    //  components that HAVE a liquid density (`pricedDensity`, the same
-    //  choice the storage tank makes), said once per run.  When a density
+    //  components that HAVE a liquid density (the storage tank's choice);
+    //  their mass is carried at the density of the rest, said once per run.  When a density
     //  cannot be had the volumetric KPIs are NOT published and the reason is
     //  printed -- a missing number, never a guessed one.  Nothing above this
     //  block reads it, so T_out and vf are untouched.
     try
     {
-        auto molarMass = [&](const sVector& c)                  // kg/kmol
-        {
-            scalar m = 0.0, s = 0.0;
-            for (std::size_t i = 0; i < n; ++i)
-                if (i < c.size() && c[i] > 0.0)
-                { m += c[i] * thermo.comp(i).MW(); s += c[i]; }
-            return s > 0.0 ? m / s : 0.0;
-        };
-        auto liquidRho = [&](scalar T, scalar P, const sVector& x)
-        {
-            const auto sel = pricedDensity::select(thermo, T, P, x,
-                                                   DensityPhase::Liquid);
-            if (!(sel.keptFraction > 0.0))
-                throw std::runtime_error("no component of the liquid has a"
-                                         " liquid density");
-            static bool announced = false;
-            if (sel.droppedFraction > 0.0 && !announced)
-            {
-                std::cout << "[valve] liquid density priced without "
-                          << sel.dropped << " (mole fraction "
-                          << std::scientific << std::setprecision(3)
-                          << sel.droppedFraction << std::fixed
-                          << "): no liquid density exists for them at "
-                          << T << " K; their mass is carried at the density"
-                             " of the rest\n";
-                announced = true;
-            }
-            return liquidProperty::evaluate(thermo, liquidProperty::Property::density, T, P, sel.zPriced, nullptr, sel.dropped).value;
-        };
-        //  One end of the valve: mass flow [kg/s] and volumetric flow
-        //  [m3/s], with the phase densities it was built from.
-        struct End { scalar m = 0, Q = 0, rhoL = 0, rhoV = 0, xMass = 0; };
+        using homogeneousVolume::End;
         auto endOf = [&](scalar T, scalar P, scalar beta,
                          const sVector& x, const sVector& y)
-        {
-            End e;
-            const scalar mV = beta > 0.0 ? beta * F * molarMass(y) : 0.0;
-            const scalar mL = beta < 1.0 ? (1.0 - beta) * F * molarMass(x) : 0.0;
-            e.m = mL + mV;
-            if (mL > 0.0) { e.rhoL = liquidRho(T, P, x);  e.Q += mL / e.rhoL; }
-            if (mV > 0.0)
-            {
-                e.rhoV = thermo.density(T, P, y, DensityPhase::Vapour);
-                e.Q += mV / e.rhoV;
-            }
-            e.xMass = e.m > 0.0 ? mV / e.m : 0.0;
-            if (!(e.Q > 0.0) || !std::isfinite(e.Q))
-                throw std::runtime_error("non-physical volumetric flow");
-            return e;
-        };
+        { return homogeneousVolume::of("valve", thermo, F, T, P, beta, x, y); };
         constexpr scalar edge = 1.0e-12;
         End in;
         if (vfFeed <= edge)          in = endOf(Tfeed, Pfeed, 0.0, z, z);

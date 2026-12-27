@@ -44,7 +44,7 @@ outcome; nothing is read from a stored result.
   (b) TI-02  AN UNDETERMINED LOOP FLOW IS REFUSED BEFORE INTEGRATING.
       unsteady03 with its mixer and splitter removed is a closed loop
       TANK -> NF -> TANK in which the permeate LEAVES: no feed, no unit that
-      sets the flow (the vessel passes F_out = F_in), so the circulating flow
+      sets the flow (the vessel spills what it is fed), so the circulating flow
       would shrink at every step and the answer depend on the time step.  It
       must exit non-zero and the message must name the loop's units and
       streams.  The POSITIVES must still run: unsteady03 and unsteady04 (a

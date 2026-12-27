@@ -2659,7 +2659,7 @@ int Flowsheet::solve(const DictPtr& dict,
     // synthesised leaf, and the flattened composite all land in `units`.
     for (const auto& u : units)
     {
-        FlatUnit fu;
+        FlatUnit fu;  refuseInletKeys(u);        // C1085
         fu.name = u->lookupWordOrDefault("name", "?");
         fu.type = u->lookupWordOrDefault("type", "");
         fu.sector = u->lookupWordOrDefault("sector", "");
@@ -5103,7 +5103,10 @@ int Flowsheet::solve(const DictPtr& dict,
                     sp = it->second;
             }
             else if ((s.vf > 1.0e-9 && s.vf < 1.0 - 1.0e-9)
-                     || s.equilibriumConsumer)
+                     || s.equilibriumConsumer
+                     //  C1013: a liquid may be two layers on such a package.
+                     || (s.vf <= 1.0e-9 && s.F > 0.0
+                         && flashState::declaresTwoLiquids(thermo)))
             {
                 //  A stream fed to a VLLE unit is resolved with that unit's
                 //  search whatever its carried vf, as the energy report

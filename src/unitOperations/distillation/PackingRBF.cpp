@@ -27,6 +27,7 @@ License
 \*---------------------------------------------------------------------------*/
 
 #include "PackingRBF.H"
+#include "TransferUnits.H"
 
 #include "core/Constants.H"
 
@@ -157,10 +158,9 @@ PackingRBF::Result PackingRBF::evaluate(const Geometry& g, const State& s)
     r.ae = beta * g.ap;
     r.HG = s.UGs / (r.kG * r.ae);
     r.HL = s.ULs / (r.kL * r.ae);
-    r.HOG = r.HG + s.lambda * r.HL;
-    const scalar lam = s.lambda;
-    r.HETP = (std::abs(lam - 1.0) < 1.0e-9) ? r.HOG
-           : r.HOG * std::log(lam) / (lam - 1.0);
+    const transferUnits::Heights tu = transferUnits::heights(r.HG, r.HL, s.lambda);
+    r.HOG = tu.HOG;
+    r.HETP = tu.HETP;
     return r;
 }
 

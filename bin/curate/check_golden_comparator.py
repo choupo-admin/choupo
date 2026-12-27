@@ -164,6 +164,7 @@ SAMPLES = [
     ("residual_charge", "diag", "t", "chargeResidual", "3e-13", []),
     ("residual_pore", "diag", "t", "poreResidual_p1", "1e-12", []),
     ("residual_newton", "kpi", "t", "newtonResidual", "1e-13", []),
+    ("residual_ejector_energy", "kpi", "t", "energyIdentity_W", "-2.9e-11", []),
     ("residual_identity", "diag", "t", "worst_rel_err", "1e-12", []),
     ("residual_identity_books", "kpi", "books", "balanceError", "1e-16", []),
     ("residual_saturation", "diag", "t", "SI_calcite", "1e-12", []),

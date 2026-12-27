@@ -1,0 +1,41 @@
+/*---------------------------------------------------------------------------*\
+  thermoPhysPropDict (v2) -- water and nitrogen, ideal gamma-phi.
+  Nitrogen is the case-local record of transport02 (it carries the
+  Lennard-Jones pair Chapman-Enskog needs), so the gas viscosity is kinetic
+  theory over Svehla's fit and the gas conductivity the modified Eucken.
+  Water takes its records' laws (density on IAPWS-95): ONE source for water
+  in this chapter, the same one case headNumbers01 prints.
+\*---------------------------------------------------------------------------*/
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components ( water N2 );
+
+equilibrium
+{
+    formulation gammaPhi;
+    liquid
+    {
+        activityModel ideal;
+        standardState pureLiquid;
+    }
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}
+
+transport
+{
+    liquid
+    {
+        viscosity           { }
+        thermalConductivity { }
+    }
+    vapour
+    {
+        viscosity           { model ChapmanEnskog; }
+        thermalConductivity { model modifiedEucken; }
+    }
+}

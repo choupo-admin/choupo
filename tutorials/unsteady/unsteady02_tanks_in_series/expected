@@ -63,3 +63,6 @@ kpi     rtd                    tbar_s           240              0.01     anchor
 kpi     rtd                    sigma2_s2        19200            0.005    anchor
 kpi     rtd                    area_kmol        2.0e-4           0.01     anchor
 kpi     rtd                    variance_ratio   0.329177897779   1e-4
+source  tank1                  liquidDensity    idealMixing[flatVliq] exact
+source  tank2                  liquidDensity    idealMixing[flatVliq] exact
+source  tank3                  liquidDensity    idealMixing[flatVliq] exact

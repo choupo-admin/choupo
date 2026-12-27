@@ -86,7 +86,7 @@
         },
         "model": {
           "type": "string",
-          "title": "Model being fitted, e.g. langmuir; for kind membrane the transport law: DSPM-DE, SDEM, solutionDiffusion, constantRejection"
+          "title": "Model being fitted, e.g. langmuir; for kind membrane the transport law: DSPM-DE, SDEM, solutionDiffusion, constantRejection, gelPolarisation"
         },
         "tRef": {
           "type": "number",
@@ -109,7 +109,7 @@
         "membrane": {
           "type": "string",
           "title": "Base membrane record (kind membrane)",
-          "description": "The record whose values the free parameters replace and the rest hold fixed (data/standards/assets/ or the case's constant/assets/). A parameter `path` points into it (poreModel.poreRadius, poreModel.chargeDensity, poreModel.porosityOverThickness, poreModel.poreDielectric, A_w, permeabilities.<solute>) or into `transportParameters` (transportParameters.<path>)."
+          "description": "The record whose values the free parameters replace and the rest hold fixed (data/standards/assets/ or the case's constant/assets/). A parameter `path` points into it (poreModel.poreRadius, poreModel.chargeDensity, poreModel.porosityOverThickness, poreModel.poreDielectric, A_w, permeabilities.<solute>) or into `transportParameters` (transportParameters.<path>); with `model gelPolarisation` the free paths are k_film, transportParameters.gel.c_gel and A_w."
         },
         "rejection": {
           "type": "string",
@@ -118,7 +118,7 @@
             "observed"
           ],
           "title": "Which rejection the data are (kind membrane)",
-          "description": "intrinsic: R = 1 - c_p/c_wall (the data were corrected for concentration polarisation); observed: R = 1 - c_p/c_bulk. REQUIRED for kind membrane -- there is no default."
+          "description": "intrinsic: R = 1 - c_p/c_wall (the data were corrected for concentration polarisation); observed: R = 1 - c_p/c_bulk. REQUIRED for kind membrane -- there is no default (a gelPolarisation fit of fluxes alone needs none)."
         },
         "blocks": {
           "type": "array",
@@ -187,7 +187,28 @@
           "type": "number",
           "title": "Film mass-transfer coefficient (kind membrane)",
           "unit": "m/s",
-          "description": "A constant film; a large value (10 m/s) for intrinsic data. Exclusive with massTransfer {}."
+          "description": "A constant film; a large value (10 m/s) for intrinsic data. Exclusive with massTransfer {}.  Not typed when it is a free parameter (`path k_film`, model gelPolarisation)."
+        },
+        "film": {
+          "type": "object",
+          "title": "The bench of a fitted film (kind membrane, model gelPolarisation)",
+          "description": "What the film coefficient was measured on, copied into the record the fit writes; REQUIRED when `output { record ...; }` is asked.",
+          "properties": {
+            "area": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "title": "Membrane area of the bench",
+              "unit": "m2"
+            },
+            "conditions": {
+              "type": "string",
+              "title": "Channel and flow of the bench, in words"
+            }
+          },
+          "required": [
+            "area",
+            "conditions"
+          ]
         },
         "massTransfer": {
           "type": "object",

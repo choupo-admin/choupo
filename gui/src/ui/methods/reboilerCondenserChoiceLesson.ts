@@ -169,6 +169,12 @@ export const RC_STEPS: readonly LessonStep[] = [
       + "and both reboilers are sized with different margins.  A recorded run at reduced pressure gives the kettle a larger shell against its bundle, and the "
       + "thermosiphon a higher exit vapor fraction, a higher fraction of its critical flux and of its mist bound.  Both are sized; what moved is the margin, and "
       + "the card lists the margins at the two pressures.",
+    leadsTo: {
+      tool: "vacuum-system",
+      toolLabel: "The vacuum system of a column",
+      stepTitle: "What is left to pump",
+      body: "Air leaks into such a column and no condenser can hold it.  That chapter shows what takes it out.",
+    },
   },
   {
     n: 8,
@@ -181,8 +187,9 @@ export const RC_STEPS: readonly LessonStep[] = [
       + "The engine takes Nusselt's laminar film, on the outside of horizontal tubes in the shipped case, and ties its coefficient to the temperature drop across the film.  A {@total-condenser|total condenser} delivers all the distillate as a liquid; "
       + "a {@partial-condenser|partial condenser} leaves it as vapor and condenses only the reflux, so its duty and its area are smaller by about the {@latent-heat|latent heat} of the distillate; at the same reflux and distillate the reboiler duty is nearly unchanged, and the difference leaves the column with the vapor product.  The orientation of the tubes changes the film: "
       + "vertical tubes give a longer path for the condensate and a lower coefficient, and the film Reynolds number there rises above the bound at which the laminar film holds, a warning the engine prints with the result.  "
-      + "Condensation inside horizontal tubes is a two-phase flow of another kind and the engine stops by name.  A colder coolant widens the temperature difference and shrinks the area; the coolant flow and the tube pressure drop rise.  "
-      + "The overhead is a mixture, and the engine says that its vapor-side resistance is not credited, so the design is not on the safe side.  The decanter is a third condenser type of the column, a split of the condensate into two liquids, taught with the {@azeotrope|azeotropic} chapters.",
+      + "Condensation inside horizontal tubes is a two-phase flow of another kind and the engine stops by name.  A colder coolant widens the temperature difference and shrinks the area; the coolant flow, the tube pressure drop and the bill rise.  A colder coolant is dearer for each unit of heat, and here the bill rises ten times for a smaller exchanger.  "
+      + "The overhead is a mixture, and the engine says that its vapor-side resistance is not credited, so the design is not on the safe side.  The decanter is a third condenser type of the column, a split of the condensate into two liquids, taught with the {@azeotrope|azeotropic} chapters.  "
+      + "It needs a cold liquid, and the last card shows what that asks of the condenser: a second exchanger, the subcooler, on a colder coolant.",
     leadsTo: {
       tool: "heat-between-two-streams",
       toolLabel: "Heat between two streams",
@@ -194,7 +201,7 @@ export const RC_STEPS: readonly LessonStep[] = [
     n: 9,
     title: "The decision, and what the engine leaves to the designer",
     body: "The tables of the card put the two reboilers and the condenser variants side by side with the engine's numbers, each row with the run it comes from.  A row of the table is an engine number; "
-      + "a rule of practice appears only with a source that was read, and none is typed here.  Four types or duties are outside the engine's design route: a horizontal thermosiphon, a pumped loop, a subcooler of the reflux and "
+      + "a rule of practice appears only with a source that was read, and none is typed here.  Three types or duties are outside the engine's design route: a horizontal thermosiphon, a pumped loop and "
       + "a condensing film above the bound of the laminar film.  The Theory Guide lists the first two among the cases outside the engine's models and the engine's warning marks the last.  The choice for a given plant also rests on what the tables cannot hold: "
       + "the fouling of the stream, the height available, the control of the duty.  The page shows what the engine computes and leaves those to the designer.",
   },

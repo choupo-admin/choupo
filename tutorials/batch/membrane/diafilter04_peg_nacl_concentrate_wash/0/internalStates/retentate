@@ -14,7 +14,9 @@
   The feed of the industrial problem of the UF laboratory (C702): 1 m3 of
   water carrying PEG 20 000 at 5 g/L and NaCl at 1000 ppm, at 298.15 K, to
   be concentrated to C* and then washed (case diafilter04b).  The totals and
-  mole fractions below are that feed in the engine's molar basis (README).
+  mole fractions below are that feed in the engine's molar basis (README).  V is
+  what these moles occupy at the density the package gives them; the unit
+  computes it and does not read it.
 \*---------------------------------------------------------------------------*/
 
 recordType  internalState;
@@ -26,7 +28,7 @@ holdup
 {
     T            298.15 K;
     P            6.01325 bar;
-    V            1.0;
+    V            0.999730292;
     totalMoles   55.1296949;
     molarComposition
     {

@@ -7,7 +7,7 @@ A gate (`bin/curate/check_doc_references.py`) holds each `file:line` to the tree
 ```
   absorber ports ....... src/unitOperations/separation/Absorber.cpp:70,99,282-289
   shortcut KPIs ........ src/unitOperations/distillation/ShortcutColumn.cpp:344-355
-  turbine keys ......... src/unitOperations/rotating/Turbine.cpp:78-86 (as read by the pressure-pack general)
+  turbine keys ......... src/unitOperations/rotating/Turbine.cpp:86-121 (minInletQuality: :64-78, :301-351)
   tearStreams .......... src/unitOperations/flowsheet/Flowsheet.cpp:342
   ports in/inputs/outputs src/unitOperations/flowsheet/Flowsheet.cpp:835,1075
   -init0 ............... src/applications/choupoSolve/main.cpp:158,211,542
@@ -19,7 +19,7 @@ A gate (`bin/curate/check_doc_references.py`) holds each `file:line` to the tree
   flashSpec ............ src/propertyOps/PropertyOperation.cpp:214
   ionic inlet forms .... src/streams/StreamStateIO.cpp:68-69,295-298; src/streams/AnalysisReconciler.H
   computed, not typed .. src/unitOperations/distillation/TrayHydraulics.H:43-49; src/postProcessing/sizing/ShellTubeHX.cpp:438-445,451-462
-  units incl. degC ..... src/core/Units.cpp:62,107,132,189
+  units incl. degC ..... src/core/Units.cpp:62,107,134,191
   SRK / PengRobinson ... src/thermo/equationOfState/EquationOfState.cpp:72-81
   unit operation keys .. each unit's own .cpp under src/unitOperations/ (unit-ops.md is NOT authoritative)
   phaseChanger mixture . src/unitOperations/heatTransfer/PhaseChanger.cpp (C202 item 1)

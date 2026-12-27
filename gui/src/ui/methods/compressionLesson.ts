@@ -51,10 +51,10 @@ export const COMPRESSION_CITES: Readonly<Record<string, CompressionCite>> = {
   vapourRoot: { file: UNIT, contains: "const scalar s_in    = thermo.S_real(T_in, P_in, y, DensityPhase::Vapour);" },
   oneOfTwoSpecs: { file: UNIT, contains: "if (hasW == hasP)" },
   seed: { file: UNIT, contains: "const scalar T_seed = T_in * std::pow(P_out / P_in, 0.3 / 1.3);" },
-  isentropicT: { file: UNIT, contains: "T_out_isen = rotating::solveT_for_S(thermo, s_in, P_out, y, T_seed);" },
+  isentropicT: { file: UNIT, contains: "isen = rotating::isentropicEnd(thermo, s_in, P_out, y, T_seed);" },
   isentropicWork: { file: UNIT, contains: "const scalar w_isen_per_mol = h_isen - h_in;" },
   actualWork: { file: UNIT, contains: "const scalar w_real_per_mol = w_isen_per_mol / eta;" },
-  dischargeByEnthalpy: { file: UNIT, contains: "T_out   = rotating::solveT_for_H(thermo, h_in + w_real_per_mol, P_out," },
+  dischargeByEnthalpy: { file: UNIT, contains: "real    = rotating::realEnd(thermo, h_in + w_real_per_mol, P_out, y," },
   entropyGenerated: { file: UNIT, contains: "const scalar dS_gen     = s_out_real - s_in;" },
   liquidSuction: { file: UNIT, contains: "a.phases.liquid = false;" },
   // ---- the staged design: polytropic sections ---------------------------------

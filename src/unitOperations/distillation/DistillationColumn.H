@@ -272,8 +272,8 @@ private:
                                int verbosity);
 
     //  THE RATE-BASED PACKED BED (`model rateBased;`, DEV.md 4c C329 part 2,
-    //  slice B1): a binary packed bed at total reflux as non-equilibrium
-    //  segments -- two films, interface equilibrium, fluxes, the interface
+    //  slice B1; a feed and two products, C677 D1): a binary packed bed as
+    //  non-equilibrium segments -- two films, interface equilibrium, fluxes, the interface
     //  energy balance -- solved block-tridiagonal.  Defined in
     //  RateBasedSegment.cpp; the model is RateBasedSegment.H.
     int solveRateBased(const DictPtr& dict,

@@ -1,6 +1,8 @@
 # C1065: absorption with chemical reaction in a packed column, solved in space
 
 Status: design, 2026-12-24, measured on the built engine of the tree (branch claude/choupo-simulator-new-session-s494v2).
+Amended 2026-12-26 (C677): the unit now writes filmProfile.csv, so section 3 draws the concentration (finding 3 below is history), and a section on Ha about 1
+(packedAbsorber08_liquid_reaction, illustrative constant) stands before the last one.
 EduTools only; no engine change, no shipped case change. About 70 engine runs made, all in scratch copies
 (/tmp/claude-0/s/399902235431/scratchpad/c1065.rciG/, scripts `var.py`, `tvar.py`, `an.py`, `runT.sh` there).
 Tool id `reactive-absorption`, title "Reactive absorption", node `absorption-extraction`, after `packing-correlations`.

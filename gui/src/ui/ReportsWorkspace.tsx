@@ -108,6 +108,9 @@ import {
   designSheetTree, reportSections, sectionDomId,
   type ReportFacts, type ReportSectionId,
 } from "../case/reportSections.js";
+import { ANCHOR_ROWS } from "virtual:anchor-rows";
+import { measuredComparison } from "../case/measuredComparison.js";
+import { MeasuredComparison } from "./MeasuredComparison.js";
 import { FileTree, type LookOf, type OrderOf } from "./FileTree.js";
 import { sortedChildren } from "./caseTree.js";
 import { useMeasuredBoxWidth } from "./methods/methodsChrome.js";
@@ -176,7 +179,14 @@ function ReportsBody({ runResult }: { runResult: RunResult }) {
   //  THE FACTS, ONCE.  Everything below that decides whether a section exists
   //  reads `sections`; nothing gates inline.
   const secondLaw = useMemo(() => secondLawSurface(runResult.csvFiles), [runResult.csvFiles]);
+  const caseFiles = useStore((s) => s.caseFiles);
+  const caseName = useStore((s) => s.tutorialName);
+  //  C718: predicted against measured, from the rows the run and the case publish
+  const measured = useMemo(() => measuredComparison(runResult,
+    { propsDict: caseFiles.propsDict, flowsheet: caseFiles.flowsheet, anchors: ANCHOR_ROWS[caseName] }),
+    [runResult, caseFiles, caseName]);
   const facts: ReportFacts = {
+    comparison: measured !== null,
     equipment: (runResult.equipment?.length ?? 0) > 0,
     sheets: tree.files.length > 0,
     columns: columnUnits.length > 0,
@@ -193,7 +203,6 @@ function ReportsBody({ runResult }: { runResult: RunResult }) {
     secondLaw: secondLaw.present || !!runResult.globalEnergyBoundary,
   };
   const sections = reportSections(facts);
-  const caseName = useStore((s) => s.tutorialName);
 
   const railHost = useMeasuredBoxWidth<HTMLDivElement>();
   const rail = usePanel(REPORTS_NAV_PANEL, { availablePx: railHost.width });
@@ -217,6 +226,8 @@ function ReportsBody({ runResult }: { runResult: RunResult }) {
     mass:       () => <MassBody runResult={runResult} />,
     energy:     () => <EnergyBody gb={runResult.globalEnergyBoundary} />,
     secondLaw:  () => <><SecondLawBody surface={secondLaw} /><StabilityCertificateBlock kpis={runResult.kpis} /></>,
+    comparison: () => (measured ? <MeasuredComparison comparison={measured} caseName={caseName}
+                         edited={useStore.getState().hasEdits()} /> : null),
     liquidProperties: () => (runResult.propertySources
       ? <LiquidPropertiesReport report={runResult.propertySources} /> : null),
     pfd:        () => <PfdBody runResult={runResult} />,

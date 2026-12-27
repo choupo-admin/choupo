@@ -13,7 +13,10 @@ temperature profile and the heat of absorption that the isothermal unit only pri
 | quantity | value |
 |---|---|
 | NH3 recovery | 99.970 % (y 0.0500 -> 1.55e-5) |
-| N_OG / H_OG | 10.64 / 0.376 m |
+| N_OG / H_OG | 10.60 / 0.377 m |
+| absorption factor A = L/(m G) | 3.755 (mean; 4.14 at the top, 2.91 at the bottom, where the liquid is hot) |
+| theoretical stages / equivalent HETP | 5.87 / 0.681 m |
+| liquid film, part of the resistance | 17.5 % |
 | liquid leaves at | 305.40 K, equal to the liquid maximum (at z = 4.0 m, the gas inlet end) |
 | gas temperature maximum | 303.38 K at z = 3.4 m from the top; the gas leaves at 298.19 K |
 | heat of absorption, solutes | 18.717 kW |
@@ -44,7 +47,7 @@ temperature profile and the heat of absorption that the isothermal unit only pri
   The Properties of Gases and Liquids, 5th ed., Table 11-1 (p. 11.11), read on the page image;
   carried by the case's overlay `constant/components/NH3.dat` because the frozen catalogue
   record has none.  (An earlier draft used 14.9 from memory: wrong; the recovery moved from
-  99.982 % to 99.970 %, N_OG 11.32 -> 10.64.)
+  99.982 % to 99.970 %.)
 * Liquid diffusivity of NH3 in water: the engine's Wilke-Chang route is REFUSED for NH3 (a
   Henry solute has no pure-liquid density at its normal boiling point in this package), so the
   case declares a measured datum: Treybal, Mass-Transfer Operations, 3rd ed., Table 2.4, NH3

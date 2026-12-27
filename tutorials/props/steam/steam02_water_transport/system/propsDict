@@ -54,7 +54,9 @@ operations
     {
         name        pin_100C;
         type        propertyPoint;
-        state       { T 373.15 K;  P 1 bar;  composition { water 1.0; } }
+        //  At 1 bar water boils at 372.76 K, so this state is a VAPOUR: the
+        //  liquid keys are read on the saturated liquid at 373.15 K, declared.
+        state       { T 373.15 K;  P 1 bar;  liquidAt saturation;  composition { water 1.0; } }
         properties  ( viscosity_liquid  thermal_conductivity_liquid  surface_tension );
     }
 

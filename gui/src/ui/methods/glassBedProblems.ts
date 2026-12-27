@@ -1,14 +1,17 @@
 // Copyright (C) 2026 Vítor Geraldes
 // SPDX-License-Identifier: GPL-3.0-or-later
-/*  The worked solutions of the three problems of the glass adsorption column
+/*  The worked solutions of the four problems of the glass adsorption column
  *  (glassAdsorberLesson.ts, GLASS_ADSORBER_PROBLEMS).  Every number is read
  *  from the engine's run of the packing (case/glassBed.ts, the one home) or is
  *  a division or a product of two of them, marked "page" by the tool.  No
- *  physics is evaluated here.
+ *  physics is evaluated here.  Problem 4 reads the recorded positions of the zone
+ *  (glassZoneFigures.tsx), so it needs no run.
  */
 import {
-  GLASS_BED_LENGTH_M, fmtMillimetres, fmtPa, fmtPercent, fmtSeconds, predictionAnswer, type GlassBedRun,
+  GLASS_BED_LENGTH_M, fmtFrontSpeed, fmtMillimetres, fmtPa, fmtPercent, fmtSeconds, predictionAnswer, type GlassBedRun,
 } from "../../case/glassBed.js";
+
+import { ZONE_T, zoneBed, zoneTravel } from "./glassZoneFigures.js";
 
 export interface ProblemSolution { lines: string[]; error: string }
 
@@ -16,7 +19,25 @@ const r3 = (v: number): string => v.toFixed(3);
 const r2 = (v: number): string => v.toFixed(2);
 const r1 = (v: number): string => v.toFixed(1);
 
-/** The runs of the three problems: the 4 mm beads, the 1 mm beads, the 0.2 mm powder. */
+/** Problem 4, from the recorded positions of the two zones. */
+export function zoneProblemSolution(): ProblemSolution {
+  const b = zoneTravel(zoneBed("beads13X_1mm")), a = zoneTravel(zoneBed("beads13X_4mm")), bed = zoneBed("beads13X_1mm");
+  const m1 = (v: number): string => (1000 * v).toFixed(1), dt = ZONE_T[1] - ZONE_T[0];
+  const speed = (v: number): string => `${m1(v * dt)} mm / ${dt} s = ${fmtFrontSpeed(v)}`;
+  return {
+    lines: [
+      `Length of the zone, leading edge less trailing edge: ${m1(b.at[0].leading)} - ${m1(b.at[0].trailing)} = ${m1(b.at[0].length)} mm at ${ZONE_T[0]} s, and ${m1(b.at[1].leading)} - ${m1(b.at[1].trailing)} = ${m1(b.at[1].length)} mm at ${ZONE_T[1]} s.`,
+      `Velocity of the trailing edge: ${speed(b.vTrailing)}.  Of the leading edge: ${speed(b.vLeading)}.`,
+      `Velocity of the stoichiometric front: 500 mm / ${fmtSeconds(bed.tst)} = ${fmtFrontSpeed(b.vFront)}.  Both edges are within ${fmtPercent(1 - Math.min(b.vTrailing, b.vLeading) / b.vFront)} of it.`,
+      `Length from the outlet: ${fmtFrontSpeed(b.vFront)} x (${bed.t95.toFixed(0)} - ${bed.t5.toFixed(0)}) s = ${m1(b.lengthFromOutlet)} mm, ${fmtPercent(b.lengthFromOutlet / b.at[1].length - 1)} more than the length read inside the bed; about five cells carry this zone, and that is what the reading is worth.`,
+      `The zone of the 1 mm beads has settled: in ${dt} s it grew by ${m1(b.at[1].length - b.at[0].length)} mm.  That of the 4 mm beads grew by ${m1(a.at[1].length - a.at[0].length)} mm in the same time, its leading edge running ahead of the stoichiometric front and its trailing edge behind it: it was still opening, slowly.`,
+    ],
+    error: "Taking the velocity of the gas for the velocity of the zone.  The gas crosses the bed in a few seconds; the zone takes "
+      + "the better part of an hour, because it moves only as fast as the solid is loaded.",
+  };
+}
+
+/** The runs of the first three problems: the 4 mm beads, the 1 mm beads, the 0.2 mm powder. */
 export interface ProblemRuns { b4: GlassBedRun; b1: GlassBedRun; powder: GlassBedRun }
 
 export function glassProblemSolutions(runs: ProblemRuns): Readonly<Record<number, ProblemSolution>> {

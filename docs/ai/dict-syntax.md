@@ -383,7 +383,11 @@ not from the dict.  An optional `dH_rxn <J/mol>;` (negative = exothermic) is an
 **announced override**, honoured only when a reacting species lacks
 `standardThermochemistry` (toy / lumped components); the steady reactors ignore it and
 cross-check it against the formation value when both are present (see
-`energy.md`).
+`energy.md`).  A measured heat goes in `heatOfReaction { value <kJ/mol>; T <K>;
+phase liquid|gas; method calorimetry|vantHoff; source "..."; reason "..."; }`
+(all six required, never together with `dH_rxn`): compared with the computed one
+and reported, not applied; refused where the heat decides the temperature of a
+steady reactor (`energy.md`).
 
 This is the language `Dictionary::setScalarAtPath(path, v)` reads.
 End-users don't write this in dict files; outer drivers do, on their
@@ -421,6 +425,8 @@ single most common source of "why is my product mislabelled?" — learn it once.
   the tubes; a `distillationColumn` reads a `feeds ( { stream feed1; stage 10; }
   ... )` block to place each named feed at a stage) or, for a two-inlet unit with a
   symmetric role, positional.  The point: an input is wired by the name you gave it.
+  `feed F1;`, `composition { }` and `inputStreams ( );` inside a unit's block are not wires: the run refuses
+  them by name and prints the spelling to use.
 
 * **Outputs — by POSITION.**  `outputs ( a b c )` does NOT match by name.  Every
   unit produces its streams in a **FIXED internal order** (its `producedStreams()`),
@@ -1013,7 +1019,8 @@ REQUIRED; `L_over_D` else announced default; `catalystBulkDensity` and
 refused by name at cost time when absent), and `vessel`, whose
 `spaceVelocity` REQUIRES `spaceVelocityBasis normal|actual;` since 2026-10-05;
 and, since 2026-10-11, `reliefValve` (one more item of a unit already sized:
-`scenarios ( { scenario blockedOutlet|fire; ... } )` REQUIRED, the set
+`scenarios ( { scenario blockedOutlet|fire|coolingFailure|tubeRupture|thermalExpansion|controlValveFailure; ... } )` REQUIRED,
+`notCredible ( { scenario <word>; reason "..."; } )` for a cause ruled out, the set
 pressure READ from the protected item, the coefficients announced when
 defaulted, NOT costed).
 
@@ -1078,6 +1085,7 @@ variables
 (
     { path variables.P_feed;  min 10 bar;  max 30 bar;  initial 14 bar; }
     { path variables.nMods;   min 3;       max 9;       initial 5;      }
+    //  the two fractions of a split as one unknown: complement <path>; gets 1 - x
 );
 
 objective
@@ -1093,6 +1101,7 @@ constraints
     { kpi vessel.maxSI_calcite_wall;  atMost  0.0;            }
     { kpi column.recovery;            atLeast 0.99;           }
     { kpi column.purity;              equals  0.75;  tol 1e-4; }
+    { terms ( { kpi X.F; weight 1 h/kmol; } { kpi Y.F; weight 1 h/kmol; } ); atMost 200; }   // a weighted sum: `terms` in place of `kpi`
 );
 
 options
@@ -1108,7 +1117,10 @@ options
   constraint carries exactly one of the three.
 * The RHS is **unit-aware** (canonical SI, same as a DesignSpec target — e.g.
   `atMost 1.5 bar;`).  `equals` takes an optional `tol` (default `1e-4`) that
-  scales the equality residual.
+  scales the equality residual.  With `sqp` or `interiorPoint` the run prints
+  under the multipliers what an equality's sign means, L = F + SUM lambda
+  (response - rhs), and `d(objective)/d(<response> = <rhs>)` for each equality,
+  per SI unit of the response (-lambda for `minimise`, +lambda for `maximise`).
 * `kpi <path>` is the same dotted resolver used everywhere — `unit.kpi` or
   `stream.{F|F_mass|T|P|vf}`.
 * **Variable scaling is automatic and announced** (`xs = x / s`): variables

@@ -50,9 +50,11 @@ KEYS = {
     "absorption/absorber01_NH3_water": {"scrubber": ["recovery_NH3"]},
     # A2b (steps 11-12): the same packing at two liquid loads, carbon dioxide in water and ammonia in water
     "absorption/packedAbsorber01_CO2_N2_water_isothermal": {"scrubber": [
-        "height_m", "H_OG_CO2_m", "N_OG_CO2", "L_over_V", "recovery_CO2"]},
+        "height_m", "H_OG_CO2_m", "N_OG_CO2", "L_over_V", "recovery_CO2",
+        "absorptionFactor_CO2", "HETP_equivalent_CO2_m", "liquidResistanceShare_CO2"]},
     "absorption/packedAbsorber02_NH3_air_water_adiabatic": {"scrubber": [
-        "height_m", "H_OG_NH3_m", "N_OG_NH3", "L_over_V", "recovery_NH3"]},
+        "height_m", "H_OG_NH3_m", "N_OG_NH3", "L_over_V", "recovery_NH3",
+        "absorptionFactor_NH3", "HETP_equivalent_NH3_m", "liquidResistanceShare_NH3"]},
 }
 
 

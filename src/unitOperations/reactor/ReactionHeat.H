@@ -49,9 +49,10 @@ Function
       (b) any species lacks standardThermochemistry      -> fall back to `dictOverride`
           and LOUDLY announce "dict OVERRIDE -- no formation datum"
           (sourceOut = "dict-override");
-      (c) neither formation data nor a dict value -> WARN aloud and return 0
-          (sourceOut = "none"); we never throw (backwards-compat / numerical
-          honesty: no silent thermally-neutral crutch).
+      (c) neither -> the heat is UNKNOWN: WARN aloud, return 0, and say why in
+          sourceOut ("none": a species has no formation datum; "unpriced": all
+          have one and a leg of this phase cannot be evaluated).  The 0 is not a
+          heat: a caller whose energy balance needs one refuses by name.
 
     This is the single source of truth.  Called ONCE per reaction at set-up
     (never in the integration hot loop), so its announcements are cheap.
@@ -64,6 +65,7 @@ Function
 #include "core/ProblemDivergence.H"
 
 #include <cstddef>
+#include <map>
 #include <optional>
 #include <stdexcept>
 #include <string>
@@ -78,7 +80,7 @@ class ThermoPackage;
 // `comps`/`nu` are the parallel stoichiometry vectors; `phase` is "gas" or
 // "liquid"; `context` labels the announcements; `verbosity` gates the
 // informational source line (warnings always print).  `sourceOut` reports
-// which branch was taken ("formation" / "dict-override" / "none").
+// which branch was taken ("formation" / "dict-override" / "none" / "unpriced").
 scalar reactionHeat(const ThermoPackage&            thermo,
                     const std::vector<std::size_t>& comps,
                     const std::vector<scalar>&      nu,
@@ -87,7 +89,16 @@ scalar reactionHeat(const ThermoPackage&            thermo,
                     std::optional<scalar>           dictOverride,
                     const std::string&              context,
                     int                             verbosity,
-                    std::string&                    sourceOut);
+                    std::string&                    sourceOut,
+                    std::string*                    whyUnpriced = nullptr);
+
+// The sentence that names an unknown heat of reaction: which datum is missing and
+// the two ways to supply it.  `why` is the pricing failure, when there was one.
+std::string unknownReactionHeat(const ThermoPackage&            thermo,
+                                const std::vector<std::size_t>& comps,
+                                const std::vector<scalar>&      nu,
+                                const std::string&              phase,
+                                const std::string&              why = "");
 
 //  ---- C288: a MEASURED heat of reaction, declared by the case -------------
 //  `heatOfReaction { value; T; phase; method; source; reason; }` on a reaction
@@ -124,14 +135,43 @@ struct HeatCorrection
 std::optional<DeclaredHeat> parseDeclaredHeat(const Dictionary& rxn,
                                               const std::string& context);
 
-// delta = declared - formation at the declared T and phase.  Computed and
-// announced only; NO reactor applies it yet (C288 slices 2-4).
+// delta = declared - formation at the declared T and phase.  Compared and
+// reported; no reactor applies it to a duty or a temperature.  When the
+// formation route cannot be evaluated the declared value is the heat itself.
 HeatCorrection resolveDeclaredHeat(const ThermoPackage&            thermo,
                                    const std::vector<std::size_t>& comps,
                                    const std::vector<scalar>&      nu,
                                    const std::optional<DeclaredHeat>& decl,
                                    const std::string&              context,
                                    int                             verbosity);
+
+// "declared ... against ... on the formation route ...: difference ...", no newline.
+std::string declaredHeatComparison(const HeatCorrection& hc);
+
+// An active block that a unit compares and does not apply: one console line and one
+// entry on the result's divergence list, once per run.  `what` names what stays on
+// the formation route ("the duty", "the vessel temperature").
+void announceNotApplied(const HeatCorrection& hc, const std::string& context,
+                        const std::string& what);
+
+// The published numbers of a declared block: dHrxnDeclared_<r>_kJ_per_mol and its
+// temperature T_dHrxnDeclared_<r>_K, and, when there is a formation value to compare
+// with, dHrxnFormation_<r>_kJ_per_mol (same T, same phase) and
+// dHrxnDifference_<r>_kJ_per_mol = declared - formation.  Nothing without a block.
+void publishDeclaredHeat(const HeatCorrection& hc, const std::string& reaction,
+                         std::map<std::string, scalar>& kpis);
+
+// cstr / pfr / conversionReactor: every declared block of the unit, read before the
+// solve.  `nu[j]` is the full-length stoichiometric row of reaction j.  Isothermal:
+// compared, announced, and returned as the KPIs above.  Any other thermal mode
+// refuses by name, since there the heat decides the temperature.
+std::map<std::string, scalar> steadyDeclaredHeats(const ThermoPackage&            thermo,
+                                                  const std::vector<DictPtr>&     rxns,
+                                                  const std::vector<std::string>& names,
+                                                  const std::vector<sVector>&     nu,
+                                                  const std::string&              unitType,
+                                                  const std::string&              unitName,
+                                                  const std::string&              thermalMode);
 
 // equilibriumReactor / gibbsReactor: throws if `rxn` declares `heatOfReaction`.
 void refuseDeclaredHeat(const Dictionary& rxn, const std::string& unitType,

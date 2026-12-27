@@ -190,9 +190,12 @@ Description
     ledgers the adsorption duty and prices the vessel at the held T.
 
     Outputs: trajectory extras c_out/y_out/qbar/closure per component;
-    axial profiles `<t>/<unit>.profile` (columns z, c_i..., q_i...) written
-    OpenFOAM-style every writeInterval, unless controlDict declares
-    `solutionControl { write false; }` (no <t>/ directories at all); KPIs t_breakthrough_5pct / t_50 /
+    axial profiles `<t>/<unit>.profile` (columns z, P with ergun, c_i...,
+    q_i..., T in thermal mode; a result, never read back), one in every
+    `<t>/` the run publishes (the cadence of `solutionControl`), handed to
+    the snapshot writer through instantFiles(), and `0/<unit>.profile` at the
+    start; none under `solutionControl { write false; }` (no <t>/
+    directories at all); KPIs t_breakthrough_5pct / t_50 /
     t_breakthrough_95pct / integral_anchor (trapezoid of (1 - c_out/c_in)
     over the internal <= samplingInterval samples, gate G5) /
     t_stoichiometric (analytic) / mass_closure per component in play
@@ -276,7 +279,8 @@ public:
     std::vector<DatumAmendment> takeDatumAmendments() override;
 
     void noteTimeAdvanced(scalar t) override;
-    void setDirectoryDue(bool due) override { dirDue_ = due; }
+    std::vector<std::pair<std::string, std::string>>
+        instantFiles(scalar t) const override;
 
     //  A6: the bed's cyclic state is its FIELDS -- concentrations,
     //  loadings and (thermal) temperatures.  The ledger rows M_in/M_out
@@ -437,9 +441,7 @@ private:
     void buildOdeStructure_();
     scalar startTime_       = 0.0;
     scalar endTime_         = 0.0;
-    scalar writeInterval_   = 0.0;
-    scalar nextProfile_     = 0.0;
-    bool   dirDue_          = true;   // the driver's word: this instant gets a <t>/ (C471)
+    bool   startProfileDone_ = false; // 0/<name>.profile, written once
     scalar tNow_            = 0.0;
     int    verbosity_       = 1;
 
@@ -502,7 +504,9 @@ private:
     scalar      numericalDispersion_() const;
     scalar      nCellsForTenth_() const;
     std::string convectionSchemeSentence_() const;
-    void    writeProfile_(scalar t) const;   // <t>/<name>.profile
+    std::string profileLeaf_() const;           // <name>.profile, as one file name
+    std::string profileText_(scalar t) const;   // its text at the instant t
+    void    writeStartProfile_(scalar t) const; // 0/<name>.profile
     scalar  gershgorin_(scalar& adv, scalar& disp, scalar& ldf) const;
     scalar  carrierCell_(std::size_t j) const;   // c_carrier in cell j [mol/m3]
     scalar  carrierFabricated_() const;          // net uptake [mol] -- the

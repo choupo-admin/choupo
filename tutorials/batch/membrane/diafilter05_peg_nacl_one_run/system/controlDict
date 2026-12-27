@@ -1,0 +1,20 @@
+/*---------------------------------------------------------------------------*\
+  diafilter05_peg_nacl_one_run / system/controlDict -- see the case README for the clock.
+\*---------------------------------------------------------------------------*/
+
+application   choupoBatch;
+description   "1000 L of PEG 20 000 + NaCl (5 g/L, 1000 ppm) in one vessel and one run: concentration to C*, then a constant-volume wash to 20 ppm of salt";
+
+verbosity     3;
+
+startTime       0;
+endTime         28850;     // s   (18487 of concentration + 10363 of wash)
+deltaT          1;         // s   (the adaptive sweep's STARTING step)
+writeInterval   60;        // s
+
+timeStepping    adaptive;  // Rosenbrock23, error-controlled
+timeSteppingControl
+{
+    rtol        1.0e-9;    // integration error below 2e-6 on every number printed
+    atol        1.0e-14;   // kmol, small beside the 1.5e-5 kmol of salt left at the end
+}

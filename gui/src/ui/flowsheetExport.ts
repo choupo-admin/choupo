@@ -108,6 +108,7 @@ export function collectFigure(req: ExportRequest): { nodes: SvgNode[]; edges: Sv
       dash,
       opacity: effectiveOpacity(p, req.wrapper),
       arrow: !!p.getAttribute("marker-end"),
+      arrowStart: !!p.getAttribute("marker-start"),
     });
   }
   return { nodes, edges };

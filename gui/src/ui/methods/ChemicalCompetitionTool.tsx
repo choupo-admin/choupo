@@ -40,7 +40,7 @@ import {
   recordedRun, runPrice, shortRunFloor, standing, sourceOf, sweepRate, totalCapacity, verdictCounts, verdict,
   type Placed,
   DUTY_KNOB, DEMAND1_KNOB, DEMAND2_KNOB, FREIGHT_KNOB, HYDROGEN_KNOB, MIN_PAID_KNOB, RATE_KNOB, RATE_BASE_HYDROGEN, RATE_PRICES, INDEXED_HYDROGENS, INDEXED_SHARES,
-  economicsOverrides, rateOverride, indexedPrice,
+  costBuild, economicsOverrides, rateOverride, indexedPrice,
 } from "./chemicalCompetitionFacts.js";
 import { Problems, Step7, Step8, Step9, Step10, Step11, Step12, Step13, Step14, type CardsCtx } from "./ChemicalCompetitionCards.js";
 
@@ -159,20 +159,34 @@ function Step1(): JSX.Element {
 
 // ---- step 2 ----------------------------------------------------------------------------------
 function Step2(): JSX.Element {
-  const c = producerById(BASE_ID);
+  const c = producerById(BASE_ID), b = costBuild(c);
   return (
     <Frame id="step2" title={`Three costs of producer ${BASE_ID}`}>
-      {recMark(`producer ${BASE_ID}: the stored results of the case`)}{pageMark("the direct variable cost: (C_RM + C_UT + C_WT) over the annual production")}
+      {recMark(`producer ${BASE_ID}: the stored results of the case`)}{pageMark("the sum of the bills and the factors of the costing method, beside the rows of the run")}
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="three-costs">
           <Table.Thead><Table.Tr><Table.Th>cost</Table.Th><Table.Th>EUR/kg</Table.Th><Table.Th>question it answers</Table.Th><Table.Th>row</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>
             <Table.Tr data-cost="variable"><Table.Td>direct variable cost (short-run floor)</Table.Td><Table.Td>{eur(c.variable)}</Table.Td>
-              <Table.Td>below it the plant is better closed</Table.Td><Table.Td>page: (C_RM + C_UT + C_WT) / production</Table.Td></Table.Tr>
+              <Table.Td>below it the plant is better closed</Table.Td><Table.Td>engine: directVariableCostPerKg</Table.Td></Table.Tr>
             <Table.Tr data-cost="cash"><Table.Td>cash cost</Table.Td><Table.Td>{eur(c.cash)}</Table.Td>
               <Table.Td>below it the plant loses cash every year (the medium-term price)</Table.Td><Table.Td>engine: productionCostPerKg</Table.Td></Table.Tr>
             <Table.Tr data-cost="full"><Table.Td>full cost</Table.Td><Table.Td>{eur(c.full)}</Table.Td>
               <Table.Td>below it nobody builds the plant</Table.Td><Table.Td>engine: breakEven_price_ProductNH3</Table.Td></Table.Tr>
+          </Table.Tbody>
+        </Table>
+      </Box>
+      <Text size="sm" mt="xs">From the bills to the cash cost.  The run prints the three totals; the other column adds them up by hand from its yearly bills and its production of {sig(c.run.annualProductMass / 1e6, 4)} kt per year.</Text>
+      <Box style={SCROLL}>
+        <Table withTableBorder withColumnBorders fz="xs" data-table="cost-build">
+          <Table.Thead><Table.Tr><Table.Th>per kilogram of ammonia</Table.Th><Table.Th>by hand, EUR/kg</Table.Th><Table.Th>printed by the run, EUR/kg</Table.Th></Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {b.bills.map((x) => <Table.Tr key={x.label}><Table.Td>{x.label}</Table.Td><Table.Td>{eur(x.perKg)}</Table.Td><Table.Td /></Table.Tr>)}
+            <Table.Tr data-build="bills"><Table.Td>the bills together</Table.Td><Table.Td>{eur(b.billsByHand)}</Table.Td><Table.Td>{eur(b.bills_run)}</Table.Td></Table.Tr>
+            <Table.Tr data-build="variable"><Table.Td>the bills with the general expenses, x 1.23</Table.Td><Table.Td>{eur(b.variableByHand)}</Table.Td><Table.Td>{eur(b.variable_run)}</Table.Td></Table.Tr>
+            <Table.Tr><Table.Td>labor and its overheads, 2.73 x labor</Table.Td><Table.Td>{eur(b.labor)}</Table.Td><Table.Td /></Table.Tr>
+            <Table.Tr><Table.Td>maintenance, insurance and the like, 0.18 x fixed capital</Table.Td><Table.Td>{eur(b.capitalShare)}</Table.Td><Table.Td /></Table.Tr>
+            <Table.Tr data-build="cash"><Table.Td>cash cost</Table.Td><Table.Td>{eur(b.cashByHand)}</Table.Td><Table.Td>{eur(b.cash_run)}</Table.Td></Table.Tr>
           </Table.Tbody>
         </Table>
       </Box>

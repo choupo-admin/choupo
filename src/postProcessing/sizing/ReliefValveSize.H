@@ -36,17 +36,26 @@ Description
     must therefore be sized FIRST: its entry comes before this one in
     `sizing { units ( ... ); }`, and the refusal says so.
 
+    THE SET PRESSURE IS NOT BELOW THE PRESSURE THE UNIT RUNS AT (C645): an
+    OUTLET of the unit above it is refused by name, because the valve would be
+    open in normal operation.  An inlet is never compared: a let-down drum
+    takes its feed far above its own design pressure.
+
     THE SCENARIOS ARE DECLARED, because which causes of overpressure are
     CREDIBLE for an item is the designer's judgement and no converged state
-    can decide it.  Two are implemented:
+    can decide it.  Six are implemented:
 
       blockedOutlet   the outlet named (`outlet <stream>;`, or the unit's only
                       outlet) closes while everything upstream keeps coming:
                       the device passes that stream's own mass flow -- for a
-                      one-outlet unit the unit's whole throughput -- at its own
-                      temperature and composition, at the relieving pressure
+                      one-outlet unit the unit's whole throughput -- with its own
+                      composition, at the relieving pressure
                       P1 = MAWP x 1.10 (or + 3 psi, whichever is larger)
-                      + 1 atm.  Vapour: API 520 gas equation, critical or
+                      + 1 atm.  A vapour is taken at the larger of its run
+                      temperature and its dew point at P1 (`relievedAt`,
+                      ReliefScenarios.H); a liquid whose bubble pressure is
+                      above the back pressure flashes in the valve, and its
+                      area is a LOWER BOUND, said on the row.  Vapour: API 520 gas equation, critical or
                       subcritical against the back pressure.  Liquid: API 520
                       liquid equation, the density the case's package prices
                       at the stream's own state (`phaseDensity`, one home).  A
@@ -54,7 +63,8 @@ Description
                       is implemented; the omega method is named, not built).
       fire            a pool fire under the item: Q = C F A^0.82 (API 521, as
                       the DIERS fire document quotes it), A the WETTED area of
-                      the protected vessel -- its own D and H, and the liquid
+                      the protected vessel -- lying or standing as the item
+                      publishes `horizontal`, flat heads, its own D and H, and the liquid
                       level and liquid its own declared `inventory {}` holds
                       (one home for "how full is it") -- with F and the
                       drainage DECLARED; P1 = MAWP x 1.21 + 1 atm; the liquid
@@ -74,10 +84,32 @@ Description
                       latent heat to divide by: REFUSED by name (a supercritical
                       fire case is a different, transient calculation).
 
-    NAMED AND REFUSED: tubeRupture (the 2/3 versus 10/13 rule is unverified,
-    DEV.md 4c C61), controlValveFailure (needs the valve's capacity, which no
-    case declares), coolingFailure / refluxFailure, runawayReaction (two-phase
-    venting), thermalExpansion.
+      coolingFailure  a column's condenser stops: every kilowatt it removed
+                      leaves as latent heat of the overhead, the
+                      distillate's composition at its dew point at P1.  An
+                      UPPER BOUND, and called one; the overhead of the run,
+                      what the reboiler can boil at P1 and the feed's state
+                      there are printed as facts.  A partial condenser is
+                      refused.
+
+      tubeRupture     on one side of an exchanger: the other side's fluid
+                      through the two ends of one broken tube, from that
+                      side's accumulated design pressure.  The standard's
+                      exemption rule (2/3, later 10/13) was not read and is
+                      not applied.  Behind a utility only the pressures are
+                      compared.
+      thermalExpansion  a liquid shut in and heated by the unit's own duty.
+      controlValveFailure  the valve that feeds the item, wide open, less what
+                      it passes in the run; its flow coefficient and its
+                      factor (xT or FL) are declared.
+
+    NAMED AND REFUSED: gasBlowby (the gas of the vessel upstream, once its
+    liquid is gone), refluxFailure, runawayReaction (two-phase venting).
+
+    ONE SIDE OF AN EXCHANGER is an item of its own for its valve: the entry
+    says `side tube|shell;`, the set pressure is that side's own
+    (`pressureDesignTube` / `pressureDesignShell`), and only the stream that
+    enters and the one that leaves that side are its inlet and its outlet.
 
     THE FLUID PROPERTIES ARE THE CASE'S.  Z is the package's EoS vapour root
     at (T, P1, y); k = Cp_ig/(Cp_ig - R) from the package's ideal-gas heat
@@ -103,9 +135,16 @@ Description
 
     designRules:
         protects          word   the protected item's tag (several-item units only)
+        side              word   tube | shell, on an exchanger with two design pressures
         scenarios         list   REQUIRED, at least one { scenario <word>; ... }
             blockedOutlet:  outlet <stream>   (required when the unit has several outlets)
+            tubeRupture:    highPressureStream <stream>, dischargeCoefficient <-> (REQUIRED)
+            thermalExpansion: blockedStream <stream>
+            controlValveFailure: valve <unit>, Cv <->, xT <-> (gas) or FL <-> (liquid)
             fire:           environmentFactor <->, drainage adequate|inadequate  (both REQUIRED)
+        notCredible       list   { scenario <word>; reason "..."; } a cause the designer
+                                 rules out; every other word of the family is listed
+                                 NOT DECLARED or `does not apply` (ReliefTable.H)
         backPressure      Pa     GAUGE, with its unit (`0.5 bar`); else 0, announced
         KdVapour KdLiquid Kb Kc Kw Kv   -   else the announced defaults
 \*---------------------------------------------------------------------------*/

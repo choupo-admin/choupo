@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2360,
+  "cases": 2387,
   "witnesses": 16,
   "validationOp": 13,
   "anchored": 58
@@ -25212,6 +25212,56 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/batch/membrane/diafilter05_peg_nacl_one_run": {
+   "application": "choupoBatch",
+   "unitTypes": [
+    "batchDiafilter"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/batch/membrane/diafilter06_peg_nacl_to_targets": {
+   "application": "choupoBatch",
+   "unitTypes": [
+    "batchDiafilter"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/batch/membrane/diafilter07_peg_nacl_fitted_bench": {
+   "application": "choupoBatch",
+   "modes": [
+    "process",
+    "props"
+   ],
+   "defaultMode": "process",
+   "unitTypes": [
+    "batchDiafilter"
+   ],
+   "ops": [
+    "fitParameters"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/batch/plant/apalutamide01_tablets": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -29423,6 +29473,17 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/thermo/flashSpec05_ejector01_chain": {
+   "application": "choupoProps",
+   "ops": [
+    "flashSpec"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/props/thermo/headNumbers03_boiling_and_vapour_pressure": {
    "application": "choupoProps",
    "ops": [
@@ -29696,6 +29757,22 @@
     "scalingScan",
     "speciate"
    ],
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/props/transport/groups01_water_air_oil": {
+   "application": "choupoProps",
+   "ops": [
+    "propertyPoint",
+    "propertyScan1D",
+    "table"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
    "roles": [],
    "hasGolden": true
   },
@@ -30375,6 +30452,21 @@
    "hasGolden": true
   },
   "tutorials/steady/absorption/packedAbsorber07_catalytic": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "packedAbsorber"
+   ],
+   "unitModels": [
+    "BilletSchultes",
+    "expression"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/absorption/packedAbsorber08_liquid_reaction": {
    "application": "choupoSolve",
    "unitTypes": [
     "packedAbsorber"
@@ -31166,6 +31258,20 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/distillation/column17b_relief_scenarios": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/distillation/column18_partial_condenser": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -31728,6 +31834,24 @@
    ],
    "hasGolden": true
   },
+  "tutorials/steady/distillation/column47_decanter_subcooler": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "decanter",
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "UNIFAC"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/distillation/packing01_schulz_0p10bar": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -31926,6 +32050,25 @@
    ],
    "unitModels": [
     "Onda",
+    "rateBased"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/distillation/ratebased07_feed_products_benzene_toluene": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn",
+    "total"
+   ],
+   "unitModels": [
+    "BilletSchultes",
     "rateBased"
    ],
    "thermo": {
@@ -34883,6 +35026,25 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/heat/heatExchanger06b_relief_scenarios": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "heatExchanger"
+   ],
+   "unitModels": [
+    "Gnielinski",
+    "Kern",
+    "geometry"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/heat/heater02_wet_inlet_off_saturation_refusal": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -34962,6 +35124,23 @@
    "hasGolden": true
   },
   "tutorials/steady/heat/hen02_cross_pinch": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "heatExchanger",
+    "heater",
+    "mixer",
+    "splitter"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/heat/hen03_area_optimisation": {
    "application": "choupoSolve",
    "unitTypes": [
     "heatExchanger",
@@ -35213,7 +35392,101 @@
    ],
    "hasGolden": false
   },
+  "tutorials/steady/hydraulics/ejector01_steam_jet_air_load": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "ejector"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/hydraulics/ejector02_two_stage_intercondenser": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "condenser",
+    "ejector",
+    "isothermalFlash"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/hydraulics/ejector03_single_stage_to_atmosphere": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "ejector"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/hydraulics/ejector04_reversible_limit": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "ejector"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/hydraulics/ejector05_low_ratio_converging_nozzle": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "ejector"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/hydraulics/ejector06_argon_perfect_gas": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "ejector"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/hydraulics/ejector07_suction_below_triple_point_refused": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "ejector"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
+   },
+   "roles": [],
+   "hasGolden": false
+  },
   "tutorials/steady/hydraulics/letdown01_ammonia_flashing": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "isothermalFlash",
+    "valve"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/hydraulics/letdown02_regulator_fails_open": {
    "application": "choupoSolve",
    "unitTypes": [
     "isothermalFlash",
@@ -35414,6 +35687,32 @@
     "activityModels": [
      "ideal"
     ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/hydraulics/vacuum01_column_head_two_stage": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "condenser",
+    "ejector",
+    "isothermalFlash"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/hydraulics/vacuum02_deep_vacuum_three_stage": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "condenser",
+    "ejector",
+    "isothermalFlash"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
    },
    "roles": [],
    "hasGolden": true
@@ -35926,7 +36225,15 @@
    "hasGolden": true
   },
   "tutorials/steady/membranes/membrane30_uf_bench_fit": {
-   "application": "choupoProps",
+   "application": "choupoSolve",
+   "modes": [
+    "process",
+    "props"
+   ],
+   "defaultMode": "process",
+   "unitTypes": [
+    "spiralWoundModule"
+   ],
    "ops": [
     "fitParameters"
    ],
@@ -36253,6 +36560,37 @@
    "hasGolden": true
   },
   "tutorials/steady/optimisation/optim20_water_network_reuse": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "mixer",
+    "splitter"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/optimisation/optim21_water_network_regeneration": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "declaredSeparator",
+    "mixer",
+    "splitter"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/optimisation/optim22_pooling_limits_in_flows": {
    "application": "choupoSolve",
    "unitTypes": [
     "mixer",
@@ -37666,6 +38004,20 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/rotating/stages04_steam_turbine_chain": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "turbine"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/rotating/turbine01_air": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -37762,6 +38114,34 @@
     "formulation": "gammaPhi",
     "activityModels": [
      "NRTL",
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/rotating/turbine08_wet_inlet_stage": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "turbine"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/separation/declaredSep01_used_water": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "declaredSeparator"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
      "ideal"
     ]
    },
@@ -38523,6 +38903,21 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/utilities/utility04_heat_of_oil_and_furnace": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "gibbsReactor",
+    "heater"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/unsteady/unsteady01_startup_transient": {
    "application": "choupoSemiContinuous",
    "unitTypes": [
@@ -38711,6 +39106,9 @@
     "tutorials/batch/membrane/diafilter03_dspmde_batch",
     "tutorials/batch/membrane/diafilter04_peg_nacl_concentrate_wash",
     "tutorials/batch/membrane/diafilter04b_peg_nacl_wash",
+    "tutorials/batch/membrane/diafilter05_peg_nacl_one_run",
+    "tutorials/batch/membrane/diafilter06_peg_nacl_to_targets",
+    "tutorials/batch/membrane/diafilter07_peg_nacl_fitted_bench",
     "tutorials/batch/reactor/batch01_first_order",
     "tutorials/batch/reactor/batch01b_first_order_eulersi",
     "tutorials/batch/reactor/batch02_adiabatic",
@@ -40405,6 +40803,7 @@
     "tutorials/props/thermo/flashSpec02_window_edges",
     "tutorials/props/thermo/flashSpec03_vapour_fraction_edges",
     "tutorials/props/thermo/flashSpec04_benzene_toluene_bubble_dew",
+    "tutorials/props/thermo/flashSpec05_ejector01_chain",
     "tutorials/props/thermo/headNumbers03_boiling_and_vapour_pressure",
     "tutorials/props/thermo/heavyWater01_isotope_effect",
     "tutorials/props/thermo/phaseSplit01_freeze_water_ethanol",
@@ -40425,6 +40824,7 @@
     "tutorials/props/thermoTest/atoms01_formula_parser",
     "tutorials/props/thermoTest/h_surface_identity",
     "tutorials/props/thermoTest/model4_speciation_scaling",
+    "tutorials/props/transport/groups01_water_air_oil",
     "tutorials/props/transport/headNumbers01_water_nitrogen_20C",
     "tutorials/props/transport/headNumbers02_fluid_map_20C",
     "tutorials/props/transport/liquidDiffusivity01_pelkonen_ternary",
@@ -40443,7 +40843,6 @@
     "tutorials/props/transport/table01_water_viscosity_points",
     "tutorials/props/transport/transport01_gas_bench",
     "tutorials/props/transport/transport02_chapman_enskog",
-    "tutorials/steady/membranes/membrane30_uf_bench_fit",
     "tutorials/steady/optimisation/fitNRTL01_ethanol_water",
     "tutorials/steady/optimisation/fitNRTL02_thermoml_isobars"
    ],
@@ -40504,6 +40903,7 @@
     "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T11",
     "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T12",
     "tutorials/steady/absorption/packedAbsorber07_catalytic",
+    "tutorials/steady/absorption/packedAbsorber08_liquid_reaction",
     "tutorials/steady/absorption/packedAbsorber90_refusal_concentrated_liquid",
     "tutorials/steady/absorption/packedAbsorber91_refusal_transferring_fraction_gas",
     "tutorials/steady/absorption/packedAbsorber92_refusal_packing_constants_missing",
@@ -40552,6 +40952,7 @@
     "tutorials/steady/distillation/column15_klemola_ideal_trays",
     "tutorials/steady/distillation/column16_declared_interior",
     "tutorials/steady/distillation/column17_exchanger_design",
+    "tutorials/steady/distillation/column17b_relief_scenarios",
     "tutorials/steady/distillation/column18_partial_condenser",
     "tutorials/steady/distillation/column19_mtbe_reactive_mesh",
     "tutorials/steady/distillation/column20_mtbe_kinetic_mesh",
@@ -40584,6 +40985,7 @@
     "tutorials/steady/distillation/column44_klemola_mvr",
     "tutorials/steady/distillation/column45_side_reboiler_intercooler",
     "tutorials/steady/distillation/column46_jakobsson_dehexaniser",
+    "tutorials/steady/distillation/column47_decanter_subcooler",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -40595,6 +40997,7 @@
     "tutorials/steady/distillation/ratebased04_schulz_delft_0p02bar",
     "tutorials/steady/distillation/ratebased05_billetSchultes_pall25_c6c7",
     "tutorials/steady/distillation/ratebased06_onda_pall25_c6c7",
+    "tutorials/steady/distillation/ratebased07_feed_products_benzene_toluene",
     "tutorials/steady/distillation/shortcut01_benzene_toluene",
     "tutorials/steady/distillation/shortcut02_klemola_c4_splitter",
     "tutorials/steady/distillation/shortcut02b_klemola_without_butenes",
@@ -40790,12 +41193,14 @@
     "tutorials/steady/heat/heatExchanger04_bell_delaware_rating",
     "tutorials/steady/heat/heatExchanger05_bell_delaware_auto",
     "tutorials/steady/heat/heatExchanger06_gas_cooler_in_tubes",
+    "tutorials/steady/heat/heatExchanger06b_relief_scenarios",
     "tutorials/steady/heat/heater02_wet_inlet_off_saturation_refusal",
     "tutorials/steady/heat/heater03_wet_water_1atm_overspecified",
     "tutorials/steady/heat/heatlink01_condenser_to_heater",
     "tutorials/steady/heat/heatlink02_condenser_feed_preheat",
     "tutorials/steady/heat/hen01_four_stream_mer",
     "tutorials/steady/heat/hen02_cross_pinch",
+    "tutorials/steady/heat/hen03_area_optimisation",
     "tutorials/steady/heat/hx01_heater",
     "tutorials/steady/heat/hx02_condensing_steam",
     "tutorials/steady/heat/hxBought01_margin_and_stock",
@@ -40811,7 +41216,15 @@
     "tutorials/steady/hydraulics/agitation01_helical_ribbon_polymer_melt",
     "tutorials/steady/hydraulics/agitation02_yield_stress_refused",
     "tutorials/steady/hydraulics/agitation03_shear_thickening_refused",
+    "tutorials/steady/hydraulics/ejector01_steam_jet_air_load",
+    "tutorials/steady/hydraulics/ejector02_two_stage_intercondenser",
+    "tutorials/steady/hydraulics/ejector03_single_stage_to_atmosphere",
+    "tutorials/steady/hydraulics/ejector04_reversible_limit",
+    "tutorials/steady/hydraulics/ejector05_low_ratio_converging_nozzle",
+    "tutorials/steady/hydraulics/ejector06_argon_perfect_gas",
+    "tutorials/steady/hydraulics/ejector07_suction_below_triple_point_refused",
     "tutorials/steady/hydraulics/letdown01_ammonia_flashing",
+    "tutorials/steady/hydraulics/letdown02_regulator_fails_open",
     "tutorials/steady/hydraulics/pipe01_water_line",
     "tutorials/steady/hydraulics/pipe02_airwater_twophase",
     "tutorials/steady/hydraulics/pipe03_sucrose_syrup_measured",
@@ -40824,6 +41237,8 @@
     "tutorials/steady/hydraulics/pipe10_wet_steam_refusal",
     "tutorials/steady/hydraulics/pump10_supercritical_outlet",
     "tutorials/steady/hydraulics/pumpSystem01_operating_point",
+    "tutorials/steady/hydraulics/vacuum01_column_head_two_stage",
+    "tutorials/steady/hydraulics/vacuum02_deep_vacuum_three_stage",
     "tutorials/steady/membranes/membrane01_RO_NaCl_seawater",
     "tutorials/steady/membranes/membrane02_NF_sugar",
     "tutorials/steady/membranes/membrane03_concentration_polarization",
@@ -40854,6 +41269,7 @@
     "tutorials/steady/membranes/membrane28_water_permeance_from_sheets",
     "tutorials/steady/membranes/membrane29_labstak_m20_peg_nacl",
     "tutorials/steady/membranes/membrane30_ro_ion_basis_pitzer",
+    "tutorials/steady/membranes/membrane30_uf_bench_fit",
     "tutorials/steady/optimisation/designSpec01_triple_equal_areas",
     "tutorials/steady/optimisation/optim01_column_reflux",
     "tutorials/steady/optimisation/optim02_process_cost",
@@ -40874,6 +41290,8 @@
     "tutorials/steady/optimisation/optim18_pooling_two_optima",
     "tutorials/steady/optimisation/optim19_pooling_two_optima_start2",
     "tutorials/steady/optimisation/optim20_water_network_reuse",
+    "tutorials/steady/optimisation/optim21_water_network_regeneration",
+    "tutorials/steady/optimisation/optim22_pooling_limits_in_flows",
     "tutorials/steady/optimisation/pareto01_purity_energy",
     "tutorials/steady/optimisation/sensitivity01_column_reflux",
     "tutorials/steady/optimisation/sensitivity02_feasibility_map",
@@ -40969,6 +41387,7 @@
     "tutorials/steady/rotating/stages01_air_compressor_chain",
     "tutorials/steady/rotating/stages02_air_compressor_intercooled",
     "tutorials/steady/rotating/stages03_air_turbine_chain",
+    "tutorials/steady/rotating/stages04_steam_turbine_chain",
     "tutorials/steady/rotating/turbine01_air",
     "tutorials/steady/rotating/turbine02_n2_isentropic_state",
     "tutorials/steady/rotating/turbine03_wet_expansion_gammaphi",
@@ -40976,6 +41395,8 @@
     "tutorials/steady/rotating/turbine05_exhaust_moisture_advisory",
     "tutorials/steady/rotating/turbine06_mixture_near_dew",
     "tutorials/steady/rotating/turbine07_mixture_near_dew_low_p",
+    "tutorials/steady/rotating/turbine08_wet_inlet_stage",
+    "tutorials/steady/separation/declaredSep01_used_water",
     "tutorials/steady/separation/psa01_h2_psa",
     "tutorials/steady/separation/tsa01_co2_twin_bed",
     "tutorials/steady/separation/tsa02_refused_capacity",
@@ -41021,7 +41442,8 @@
     "tutorials/steady/userops/userOp03_case_rate_law",
     "tutorials/steady/utilities/utility01_dowtherm_preheat",
     "tutorials/steady/utilities/utility02_hitec_csp_heater",
-    "tutorials/steady/utilities/utility03_glycol_brine_chiller"
+    "tutorials/steady/utilities/utility03_glycol_brine_chiller",
+    "tutorials/steady/utilities/utility04_heat_of_oil_and_furnace"
    ]
   },
   "byUnitType": {
@@ -41116,7 +41538,10 @@
     "tutorials/batch/membrane/diafilter02_fouling_decline",
     "tutorials/batch/membrane/diafilter03_dspmde_batch",
     "tutorials/batch/membrane/diafilter04_peg_nacl_concentrate_wash",
-    "tutorials/batch/membrane/diafilter04b_peg_nacl_wash"
+    "tutorials/batch/membrane/diafilter04b_peg_nacl_wash",
+    "tutorials/batch/membrane/diafilter05_peg_nacl_one_run",
+    "tutorials/batch/membrane/diafilter06_peg_nacl_to_targets",
+    "tutorials/batch/membrane/diafilter07_peg_nacl_fitted_bench"
    ],
    "batchDryer": [
     "tutorials/batch/drying/dryer01_sucrose_tray",
@@ -41245,6 +41670,9 @@
     "tutorials/steady/heat/condenser02_surface_vacuum",
     "tutorials/steady/heat/condenser03_air_in_steam",
     "tutorials/steady/heat/phasechange01_partial_condenser",
+    "tutorials/steady/hydraulics/ejector02_two_stage_intercondenser",
+    "tutorials/steady/hydraulics/vacuum01_column_head_two_stage",
+    "tutorials/steady/hydraulics/vacuum02_deep_vacuum_three_stage",
     "tutorials/steady/power/rankine02_water",
     "tutorials/steady/power/rankine05_condensing_cycle"
    ],
@@ -41332,7 +41760,12 @@
     "tutorials/steady/distillation/column26_butanol_water_decanter",
     "tutorials/steady/distillation/column26b_butanol_water_decanter_split",
     "tutorials/steady/distillation/column26c_butanol_water_decanter_thermo",
-    "tutorials/steady/distillation/column28_young_benzene_dehydration"
+    "tutorials/steady/distillation/column28_young_benzene_dehydration",
+    "tutorials/steady/distillation/column47_decanter_subcooler"
+   ],
+   "declaredSeparator": [
+    "tutorials/steady/optimisation/optim21_water_network_regeneration",
+    "tutorials/steady/separation/declaredSep01_used_water"
    ],
    "dewT": [
     "tutorials/steady/flash/bubbleT03_ch4_ethane_near_critical",
@@ -41368,6 +41801,7 @@
     "tutorials/steady/distillation/column15_klemola_ideal_trays",
     "tutorials/steady/distillation/column16_declared_interior",
     "tutorials/steady/distillation/column17_exchanger_design",
+    "tutorials/steady/distillation/column17b_relief_scenarios",
     "tutorials/steady/distillation/column18_partial_condenser",
     "tutorials/steady/distillation/column19_mtbe_reactive_mesh",
     "tutorials/steady/distillation/column20_mtbe_kinetic_mesh",
@@ -41400,6 +41834,7 @@
     "tutorials/steady/distillation/column44_klemola_mvr",
     "tutorials/steady/distillation/column45_side_reboiler_intercooler",
     "tutorials/steady/distillation/column46_jakobsson_dehexaniser",
+    "tutorials/steady/distillation/column47_decanter_subcooler",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -41411,6 +41846,7 @@
     "tutorials/steady/distillation/ratebased04_schulz_delft_0p02bar",
     "tutorials/steady/distillation/ratebased05_billetSchultes_pall25_c6c7",
     "tutorials/steady/distillation/ratebased06_onda_pall25_c6c7",
+    "tutorials/steady/distillation/ratebased07_feed_products_benzene_toluene",
     "tutorials/steady/distillation/stripper01_sour_water",
     "tutorials/steady/distillation/stripper02_sour_water_h2s",
     "tutorials/steady/distillation/totalReflux01_c6c7_yanagiRun628",
@@ -41474,6 +41910,17 @@
     "tutorials/ctrl/ctrl24_tank_two_feeds_step",
     "tutorials/ctrl/ctrl25_tank_imposed_outflow_step",
     "tutorials/unsteady/unsteady05_tank_valve_drain"
+   ],
+   "ejector": [
+    "tutorials/steady/hydraulics/ejector01_steam_jet_air_load",
+    "tutorials/steady/hydraulics/ejector02_two_stage_intercondenser",
+    "tutorials/steady/hydraulics/ejector03_single_stage_to_atmosphere",
+    "tutorials/steady/hydraulics/ejector04_reversible_limit",
+    "tutorials/steady/hydraulics/ejector05_low_ratio_converging_nozzle",
+    "tutorials/steady/hydraulics/ejector06_argon_perfect_gas",
+    "tutorials/steady/hydraulics/ejector07_suction_below_triple_point_refused",
+    "tutorials/steady/hydraulics/vacuum01_column_head_two_stage",
+    "tutorials/steady/hydraulics/vacuum02_deep_vacuum_three_stage"
    ],
    "electricLoad": [
     "tutorials/steady/electrodialysis/ed01_nacl_desalination",
@@ -41604,7 +42051,8 @@
     "tutorials/steady/reactors/equil03_ammonia_oxidation_declared_pathways",
     "tutorials/steady/reactors/equil04_reforming_carbon_declared_pathways",
     "tutorials/steady/reactors/ladder01_wgs_three_rungs",
-    "tutorials/steady/reactors/screen01_methanol_routes"
+    "tutorials/steady/reactors/screen01_methanol_routes",
+    "tutorials/steady/utilities/utility04_heat_of_oil_and_furnace"
    ],
    "heatExchanger": [
     "tutorials/plant/ammonia02_full_plant",
@@ -41616,8 +42064,10 @@
     "tutorials/steady/heat/heatExchanger04_bell_delaware_rating",
     "tutorials/steady/heat/heatExchanger05_bell_delaware_auto",
     "tutorials/steady/heat/heatExchanger06_gas_cooler_in_tubes",
+    "tutorials/steady/heat/heatExchanger06b_relief_scenarios",
     "tutorials/steady/heat/hen01_four_stream_mer",
     "tutorials/steady/heat/hen02_cross_pinch",
+    "tutorials/steady/heat/hen03_area_optimisation",
     "tutorials/steady/heat/hx02_condensing_steam",
     "tutorials/steady/heat/hxWorkflow1_design_from_duty",
     "tutorials/steady/heat/hxWorkflow2_rate_designed",
@@ -41646,6 +42096,7 @@
     "tutorials/steady/heat/heatlink02_condenser_feed_preheat",
     "tutorials/steady/heat/hen01_four_stream_mer",
     "tutorials/steady/heat/hen02_cross_pinch",
+    "tutorials/steady/heat/hen03_area_optimisation",
     "tutorials/steady/heat/hx01_heater",
     "tutorials/steady/heat/pinch01_four_stream_classic",
     "tutorials/steady/heat/pinch02_two_pinches_mer",
@@ -41661,7 +42112,8 @@
     "tutorials/steady/thermo/air01_heater_expand",
     "tutorials/steady/thermo/basis01_two_unit_chain",
     "tutorials/steady/thermo/euniquac03_nacl_kcl_heater",
-    "tutorials/steady/thermo/ionicLiquid01_nonvolatile_heater_flash"
+    "tutorials/steady/thermo/ionicLiquid01_nonvolatile_heater_flash",
+    "tutorials/steady/utilities/utility04_heat_of_oil_and_furnace"
    ],
    "hydrocyclone": [
     "tutorials/steady/solids/hydrocyclone01_quartz_willsTable91"
@@ -41749,7 +42201,11 @@
     "tutorials/steady/flowsheets/proxy01_gas_loop",
     "tutorials/steady/flowsheets/recycle_autoinit_tear",
     "tutorials/steady/heat/condenser03_air_in_steam",
+    "tutorials/steady/hydraulics/ejector02_two_stage_intercondenser",
     "tutorials/steady/hydraulics/letdown01_ammonia_flashing",
+    "tutorials/steady/hydraulics/letdown02_regulator_fails_open",
+    "tutorials/steady/hydraulics/vacuum01_column_head_two_stage",
+    "tutorials/steady/hydraulics/vacuum02_deep_vacuum_three_stage",
     "tutorials/steady/optimisation/optim02_process_cost",
     "tutorials/steady/optimisation/optim05_reactor_npv",
     "tutorials/steady/optimisation/optim09_sqp_fdmode_auto",
@@ -41812,11 +42268,14 @@
     "tutorials/steady/gibbs/claus01_thermal_stage",
     "tutorials/steady/heat/hen01_four_stream_mer",
     "tutorials/steady/heat/hen02_cross_pinch",
+    "tutorials/steady/heat/hen03_area_optimisation",
     "tutorials/steady/membranes/membrane18_nf_feed_and_bleed",
     "tutorials/steady/membranes/membrane27_swro_energy_recovery",
     "tutorials/steady/optimisation/optim18_pooling_two_optima",
     "tutorials/steady/optimisation/optim19_pooling_two_optima_start2",
     "tutorials/steady/optimisation/optim20_water_network_reuse",
+    "tutorials/steady/optimisation/optim21_water_network_regeneration",
+    "tutorials/steady/optimisation/optim22_pooling_limits_in_flows",
     "tutorials/steady/power/libr04_single_effect_chiller",
     "tutorials/steady/reactors/ammonia03_quench_converter",
     "tutorials/steady/reactors/ammoniaReactor01_fixedConversion",
@@ -41851,6 +42310,7 @@
     "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T11",
     "tutorials/steady/absorption/packedAbsorber06_tontiwachwuthikul_T12",
     "tutorials/steady/absorption/packedAbsorber07_catalytic",
+    "tutorials/steady/absorption/packedAbsorber08_liquid_reaction",
     "tutorials/steady/absorption/packedAbsorber90_refusal_concentrated_liquid",
     "tutorials/steady/absorption/packedAbsorber91_refusal_transferring_fraction_gas",
     "tutorials/steady/absorption/packedAbsorber92_refusal_packing_constants_missing",
@@ -42070,6 +42530,7 @@
     "tutorials/steady/membranes/membrane28_water_permeance_from_sheets",
     "tutorials/steady/membranes/membrane29_labstak_m20_peg_nacl",
     "tutorials/steady/membranes/membrane30_ro_ion_basis_pitzer",
+    "tutorials/steady/membranes/membrane30_uf_bench_fit",
     "tutorials/steady/optimisation/optim04_membrane_recovery_scaling",
     "tutorials/steady/optimisation/optim08_bayesian_membrane",
     "tutorials/steady/optimisation/optim10_interior_point_membrane",
@@ -42099,11 +42560,14 @@
     "tutorials/steady/flowsheets/recycle_autoinit_tear",
     "tutorials/steady/heat/hen01_four_stream_mer",
     "tutorials/steady/heat/hen02_cross_pinch",
+    "tutorials/steady/heat/hen03_area_optimisation",
     "tutorials/steady/membranes/membrane18_nf_feed_and_bleed",
     "tutorials/steady/membranes/membrane27_swro_energy_recovery",
     "tutorials/steady/optimisation/optim18_pooling_two_optima",
     "tutorials/steady/optimisation/optim19_pooling_two_optima_start2",
     "tutorials/steady/optimisation/optim20_water_network_reuse",
+    "tutorials/steady/optimisation/optim21_water_network_regeneration",
+    "tutorials/steady/optimisation/optim22_pooling_limits_in_flows",
     "tutorials/steady/reactors/ammonia03_quench_converter",
     "tutorials/steady/reactors/ammoniaReactor01_fixedConversion",
     "tutorials/steady/reactors/ammoniaReactor02_equilibrium",
@@ -42176,6 +42640,7 @@
     "tutorials/steady/distillation/ratebased04_schulz_delft_0p02bar",
     "tutorials/steady/distillation/ratebased05_billetSchultes_pall25_c6c7",
     "tutorials/steady/distillation/ratebased06_onda_pall25_c6c7",
+    "tutorials/steady/distillation/ratebased07_feed_products_benzene_toluene",
     "tutorials/steady/distillation/totalReflux01_c6c7_yanagiRun628",
     "tutorials/steady/distillation/totalReflux02_c6c7_yanagiRun625",
     "tutorials/steady/distillation/totalReflux03_glass_pilot",
@@ -42203,6 +42668,7 @@
     "tutorials/steady/power/rankine05_condensing_cycle",
     "tutorials/steady/rotating/compressorTurbine01_turbo_booster",
     "tutorials/steady/rotating/stages03_air_turbine_chain",
+    "tutorials/steady/rotating/stages04_steam_turbine_chain",
     "tutorials/steady/rotating/turbine01_air",
     "tutorials/steady/rotating/turbine02_n2_isentropic_state",
     "tutorials/steady/rotating/turbine03_wet_expansion_gammaphi",
@@ -42210,6 +42676,7 @@
     "tutorials/steady/rotating/turbine05_exhaust_moisture_advisory",
     "tutorials/steady/rotating/turbine06_mixture_near_dew",
     "tutorials/steady/rotating/turbine07_mixture_near_dew_low_p",
+    "tutorials/steady/rotating/turbine08_wet_inlet_stage",
     "tutorials/steady/thermo/perUnitThermo01_srk_nrtl"
    ],
    "valve": [
@@ -42222,6 +42689,7 @@
     "tutorials/steady/flowsheets/inletState01_undeclared_vapour",
     "tutorials/steady/flowsheets/valve_refusal_pressure_raise",
     "tutorials/steady/hydraulics/letdown01_ammonia_flashing",
+    "tutorials/steady/hydraulics/letdown02_regulator_fails_open",
     "tutorials/steady/power/heatPump01_ammonia_cycle",
     "tutorials/steady/power/heatPump02_water_vacuum_cycle",
     "tutorials/steady/power/libr04_single_effect_chiller",
@@ -43370,6 +43838,7 @@
     "tutorials/steady/distillation/column19_mtbe_reactive_mesh",
     "tutorials/steady/distillation/column38_klemola_computed_efficiency",
     "tutorials/steady/distillation/column44_klemola_mvr",
+    "tutorials/steady/distillation/column47_decanter_subcooler",
     "tutorials/steady/distillation/shortcut02_klemola_c4_splitter",
     "tutorials/steady/distillation/shortcut02b_klemola_without_butenes",
     "tutorials/steady/flash/flash17_two_liquids_reactive",
@@ -44741,6 +45210,9 @@
     "tutorials/batch/membrane/diafilter03_dspmde_batch",
     "tutorials/batch/membrane/diafilter04_peg_nacl_concentrate_wash",
     "tutorials/batch/membrane/diafilter04b_peg_nacl_wash",
+    "tutorials/batch/membrane/diafilter05_peg_nacl_one_run",
+    "tutorials/batch/membrane/diafilter06_peg_nacl_to_targets",
+    "tutorials/batch/membrane/diafilter07_peg_nacl_fitted_bench",
     "tutorials/batch/plant/apalutamide01_tablets",
     "tutorials/batch/plant/donepezil01_tablets",
     "tutorials/batch/plant/donepezil02_two_strengths",
@@ -44933,6 +45405,7 @@
     "tutorials/props/thermo/temperature02_engineers_ladder",
     "tutorials/props/thermoTest/atoms01_formula_parser",
     "tutorials/props/thermoTest/h_surface_identity",
+    "tutorials/props/transport/groups01_water_air_oil",
     "tutorials/props/transport/headNumbers01_water_nitrogen_20C",
     "tutorials/props/transport/headNumbers02_fluid_map_20C",
     "tutorials/props/transport/liquidDiffusivity01_pelkonen_ternary",
@@ -44964,6 +45437,7 @@
     "tutorials/steady/distillation/column12_stage_is_a_flash",
     "tutorials/steady/distillation/column16_declared_interior",
     "tutorials/steady/distillation/column17_exchanger_design",
+    "tutorials/steady/distillation/column17b_relief_scenarios",
     "tutorials/steady/distillation/column18_partial_condenser",
     "tutorials/steady/distillation/column22_wide_boiling_retry",
     "tutorials/steady/distillation/column25_near_singular_spec_refusal",
@@ -44992,6 +45466,7 @@
     "tutorials/steady/distillation/ratebased04_schulz_delft_0p02bar",
     "tutorials/steady/distillation/ratebased05_billetSchultes_pall25_c6c7",
     "tutorials/steady/distillation/ratebased06_onda_pall25_c6c7",
+    "tutorials/steady/distillation/ratebased07_feed_products_benzene_toluene",
     "tutorials/steady/distillation/shortcut01_benzene_toluene",
     "tutorials/steady/distillation/shortcut03_c6c7_34kPa",
     "tutorials/steady/distillation/totalReflux01_c6c7_yanagiRun628",
@@ -45109,12 +45584,14 @@
     "tutorials/steady/heat/heatExchanger04_bell_delaware_rating",
     "tutorials/steady/heat/heatExchanger05_bell_delaware_auto",
     "tutorials/steady/heat/heatExchanger06_gas_cooler_in_tubes",
+    "tutorials/steady/heat/heatExchanger06b_relief_scenarios",
     "tutorials/steady/heat/heater02_wet_inlet_off_saturation_refusal",
     "tutorials/steady/heat/heater03_wet_water_1atm_overspecified",
     "tutorials/steady/heat/heatlink01_condenser_to_heater",
     "tutorials/steady/heat/heatlink02_condenser_feed_preheat",
     "tutorials/steady/heat/hen01_four_stream_mer",
     "tutorials/steady/heat/hen02_cross_pinch",
+    "tutorials/steady/heat/hen03_area_optimisation",
     "tutorials/steady/heat/hx01_heater",
     "tutorials/steady/heat/hx02_condensing_steam",
     "tutorials/steady/heat/hxBought01_margin_and_stock",
@@ -45130,6 +45607,7 @@
     "tutorials/steady/hydraulics/agitation01_helical_ribbon_polymer_melt",
     "tutorials/steady/hydraulics/agitation02_yield_stress_refused",
     "tutorials/steady/hydraulics/agitation03_shear_thickening_refused",
+    "tutorials/steady/hydraulics/ejector06_argon_perfect_gas",
     "tutorials/steady/hydraulics/pipe01_water_line",
     "tutorials/steady/hydraulics/pipe03_sucrose_syrup_measured",
     "tutorials/steady/hydraulics/pipe04_powerlaw_polymer_solution",
@@ -45190,6 +45668,8 @@
     "tutorials/steady/optimisation/optim18_pooling_two_optima",
     "tutorials/steady/optimisation/optim19_pooling_two_optima_start2",
     "tutorials/steady/optimisation/optim20_water_network_reuse",
+    "tutorials/steady/optimisation/optim21_water_network_regeneration",
+    "tutorials/steady/optimisation/optim22_pooling_limits_in_flows",
     "tutorials/steady/optimisation/pareto01_purity_energy",
     "tutorials/steady/optimisation/sensitivity01_column_reflux",
     "tutorials/steady/optimisation/sensitivity02_feasibility_map",
@@ -45265,10 +45745,13 @@
     "tutorials/steady/rotating/stages01_air_compressor_chain",
     "tutorials/steady/rotating/stages02_air_compressor_intercooled",
     "tutorials/steady/rotating/stages03_air_turbine_chain",
+    "tutorials/steady/rotating/stages04_steam_turbine_chain",
     "tutorials/steady/rotating/turbine01_air",
     "tutorials/steady/rotating/turbine02_n2_isentropic_state",
     "tutorials/steady/rotating/turbine06_mixture_near_dew",
     "tutorials/steady/rotating/turbine07_mixture_near_dew_low_p",
+    "tutorials/steady/rotating/turbine08_wet_inlet_stage",
+    "tutorials/steady/separation/declaredSep01_used_water",
     "tutorials/steady/separation/psa01_h2_psa",
     "tutorials/steady/separation/tsa01_co2_twin_bed",
     "tutorials/steady/separation/tsa02_refused_capacity",
@@ -45306,6 +45789,7 @@
     "tutorials/steady/utilities/utility01_dowtherm_preheat",
     "tutorials/steady/utilities/utility02_hitec_csp_heater",
     "tutorials/steady/utilities/utility03_glycol_brine_chiller",
+    "tutorials/steady/utilities/utility04_heat_of_oil_and_furnace",
     "tutorials/unsteady/unsteady01_startup_transient",
     "tutorials/unsteady/unsteady02_tanks_in_series",
     "tutorials/unsteady/unsteady03_nf_feed_and_bleed_startup",
@@ -46479,6 +46963,7 @@
     "data/curation/pairs/thiophene-toluene",
     "data/curation/pairs/triethyleneGlycol-water",
     "data/curation/pairs/vinylAcetate-vinylPropionate",
+    "tutorials/batch/membrane/diafilter07_peg_nacl_fitted_bench",
     "tutorials/props/adsorption/isotherm02_fit_jaschik",
     "tutorials/props/adsorption/isotherm03_fit_refusals",
     "tutorials/props/compare/aniline01_water_lle",
@@ -46520,6 +47005,7 @@
     "tutorials/props/thermo/flashSpec02_window_edges",
     "tutorials/props/thermo/flashSpec03_vapour_fraction_edges",
     "tutorials/props/thermo/flashSpec04_benzene_toluene_bubble_dew",
+    "tutorials/props/thermo/flashSpec05_ejector01_chain",
     "tutorials/props/thermo/piston01_adiabatic_n2",
     "tutorials/props/thermo/throttle01_gas_inversion"
    ],
@@ -46931,6 +47417,7 @@
     "tutorials/props/thermo/temperature01_gas_thermometer",
     "tutorials/props/thermo/temperature02_engineers_ladder",
     "tutorials/props/thermo/throttle01_gas_inversion",
+    "tutorials/props/transport/groups01_water_air_oil",
     "tutorials/props/transport/headNumbers01_water_nitrogen_20C",
     "tutorials/props/transport/headNumbers02_fluid_map_20C",
     "tutorials/props/transport/liquidDiffusivity01_pelkonen_ternary",
@@ -47987,6 +48474,7 @@
     "tutorials/props/thermo/heavyWater01_isotope_effect",
     "tutorials/props/thermo/steamDistillation01_benzene_water",
     "tutorials/props/thermo/temperature01_gas_thermometer",
+    "tutorials/props/transport/groups01_water_air_oil",
     "tutorials/props/transport/measured01_methanol_glycol_viscosity_grid",
     "tutorials/props/transport/measured02_ethanol_water_surface_tension_grid",
     "tutorials/props/transport/table01_water_viscosity_points"
@@ -48133,6 +48621,7 @@
     "tutorials/props/membrane/nanofiltran_geraldesAlves2008",
     "tutorials/props/steam/steam01_if97_verification",
     "tutorials/props/thermo/headNumbers03_boiling_and_vapour_pressure",
+    "tutorials/props/transport/groups01_water_air_oil",
     "tutorials/props/transport/headNumbers01_water_nitrogen_20C",
     "tutorials/props/transport/headNumbers02_fluid_map_20C"
    ],

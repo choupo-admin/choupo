@@ -1,0 +1,128 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  vacuum02_deep_vacuum_three_stage
+  ================================
+
+  Dry air taken from 20 mbar to the atmosphere in three ejector stages, with a
+  condenser after each one.
+
+      motive1, load   -> stage1 -> d1 -> interCondenser1 (313 K) -> knockOut1 -> condensate1
+                                                                              -> vent1
+      motive2, vent1  -> stage2 -> d2 -> interCondenser2 (313 K) -> knockOut2 -> condensate2
+                                                                              -> vent2
+      motive3, vent2  -> stage3 -> d3 -> afterCondenser  (313 K) -> afterDrum -> condensate3
+                                                                              -> exhaust
+
+  The load is DRY: the column is taken to have a heavy overhead whose vapor in
+  the vent is neglected (DECLARED).  The air is that of vacuum01, 10.04 kg/h.
+  The first stage delivers at 0.20 bar, well above the vapor pressure of
+  water at 313 K, so that the condenser after it has something to condense.
+  system/outerDict finds the three motive flows.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        stage1;
+        type        ejector;
+        inputs      ( motive1  load );   // order is the contract: motive first, suction second
+        outputs     ( d1 );
+
+        operation
+        {
+            eta_nozzle     0.95;    // DECLARED: kinetic energy of the jet over the isentropic enthalpy drop
+            eta_mixing     0.85;    // DECLARED: kinetic energy kept over that of momentum-conserving mixing
+            eta_diffuser   0.75;    // DECLARED: isentropic enthalpy rise over the kinetic energy entering
+        }
+    }
+    {
+        name        interCondenser1;
+        type        condenser;
+        in          d1;
+        outputs     ( d1cold );
+
+        operation
+        {
+            outletT        313 K;
+        }
+    }
+    {
+        name        knockOut1;
+        type        isothermalFlash;
+        in          d1cold;
+        outputs     ( condensate1  vent1 );
+
+        operation   { }             // at the temperature and pressure of its inlet
+    }
+    {
+        name        stage2;
+        type        ejector;
+        inputs      ( motive2  vent1 );   // order is the contract: motive first, suction second
+        outputs     ( d2 );
+
+        operation
+        {
+            eta_nozzle     0.95;    // DECLARED: kinetic energy of the jet over the isentropic enthalpy drop
+            eta_mixing     0.85;    // DECLARED: kinetic energy kept over that of momentum-conserving mixing
+            eta_diffuser   0.75;    // DECLARED: isentropic enthalpy rise over the kinetic energy entering
+        }
+    }
+    {
+        name        interCondenser2;
+        type        condenser;
+        in          d2;
+        outputs     ( d2cold );
+
+        operation
+        {
+            outletT        313 K;
+        }
+    }
+    {
+        name        knockOut2;
+        type        isothermalFlash;
+        in          d2cold;
+        outputs     ( condensate2  vent2 );
+
+        operation   { }             // at the temperature and pressure of its inlet
+    }
+    {
+        name        stage3;
+        type        ejector;
+        inputs      ( motive3  vent2 );   // order is the contract: motive first, suction second
+        outputs     ( d3 );
+
+        operation
+        {
+            eta_nozzle     0.95;    // DECLARED: kinetic energy of the jet over the isentropic enthalpy drop
+            eta_mixing     0.85;    // DECLARED: kinetic energy kept over that of momentum-conserving mixing
+            eta_diffuser   0.75;    // DECLARED: isentropic enthalpy rise over the kinetic energy entering
+        }
+    }
+    {
+        name        afterCondenser;
+        type        condenser;
+        in          d3;
+        outputs     ( d3cold );
+
+        operation
+        {
+            outletT        313 K;
+        }
+    }
+    {
+        name        afterDrum;
+        type        isothermalFlash;
+        in          d3cold;
+        outputs     ( condensate3  exhaust );
+
+        operation   { }             // at the temperature and pressure of its inlet
+    }
+);

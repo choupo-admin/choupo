@@ -28,7 +28,7 @@ License
 
 #include "Turbine.H"
 #include "IsentropicCore.H"
-
+#include "unitOperations/flash/PureSaturationPlateau.H"   // soleComponent
 #include "core/Advisory.H"
 
 #include <cmath>
@@ -61,21 +61,21 @@ int Turbine::solve(const DictPtr& dict,
     }
     for (auto& v : y) v /= zsum;
 
-    // ---- THE INLET MUST BE A VAPOUR (DEV.md 4c C188 item 5, slice D) ------
-    //  The expansion below prices the inlet with `H_real` / `S_real`, which are
-    //  the VAPOUR root at the overall composition (the OUTLET is priced on its
-    //  equilibrium state, C493).  A liquid or two-phase inlet was therefore
-    //  expanded as if it were all vapour, in silence -- the compressor's
-    //  wet-suction defect (2026-10-21) one machine along.  The rule is this
+    // ---- THE INLET MUST BE A VAPOUR, OR WET AS THE CASE DECLARES ----------
+    //  A dry inlet is priced below with `H_real` / `S_real`, the VAPOUR root at
+    //  the overall composition; a liquid priced that way would be expanded as
+    //  if it were all vapour, in silence.  A wet inlet is therefore refused
+    //  unless `operation { minInletQuality q; }` admits it (C1004 E1) and it is
+    //  one pure fluid on its saturation line: it is then priced on its own
+    //  equilibrium state, the lever rule the reports use.  The rule is this
     //  unit's DECLARED acceptance (`Turbine::acceptance()` below), read on the
-    //  inlet as it MEANS; an authored inlet was already judged before the
-    //  first unit ran.
-    {
-        const std::string unitName = dict->name().empty() ? type() : dict->name();
-        checkAcceptance(*this, acceptanceInletOf(feedDict, y, thermo,
-                        "turbine '" + unitName + "' inlet", acceptance()),
-                        thermo, "turbine '" + unitName + "'");
-    }
+    //  inlet as it MEANS; an authored inlet was judged before any unit ran.
+    const std::string unitName = dict->name().empty() ? type() : dict->name();
+    const AcceptanceInlet inlet = acceptanceInletOf(feedDict, y, thermo,
+        "turbine '" + unitName + "' inlet", acceptance(), -1, dict);
+    checkAcceptance(*this, inlet, thermo, "turbine '" + unitName + "'");
+    //  A wet inlet that is not one pure fluid was refused on the line above.
+    const bool wet_inlet = inlet.vf < 1.0 && isOnePureFluid(inlet.z, thermo);
 
     // ---- Hardware --------------------------------------------------------
     //  EXACTLY ONE of W_shaft | P_out (the pump's grammar): W_shaft -> the
@@ -122,12 +122,12 @@ int Turbine::solve(const DictPtr& dict,
 
     // ---- Inlet thermo state ---------------------------------------------
     const scalar F_mol_s = F * 1000.0;                  // mol/s
-    const scalar h_in    = thermo.H_real(T_in, P_in, y, DensityPhase::Vapour);
-    const scalar s_in    = thermo.S_real(T_in, P_in, y, DensityPhase::Vapour);
-
+    const scalar h_in = wet_inlet ? thermo.H_stream_formation(T_in, P_in, inlet.vf, y)
+                                  : thermo.H_real(T_in, P_in, y, DensityPhase::Vapour);
+    const scalar s_in = wet_inlet ? thermo.S_stream_formation(T_in, P_in, inlet.vf, y)
+                                  : thermo.S_real(T_in, P_in, y, DensityPhase::Vapour);
     const scalar w_real_per_mol = hasP ? 0.0 : W_shaft / F_mol_s;  // J/mol (negative)
-    // Turbine convention: eta = w_real / w_isen  =>  w_isen = w_real / eta.
-    // Both negative; |w_isen| > |w_real|.
+    // eta = w_real / w_isen  =>  w_isen = w_real / eta (both < 0, |w_isen| > |w_real|).
     const scalar w_isen_per_mol = w_real_per_mol / eta;
 
     // ---- Discharge solve (shared core, expansion branch) ----------------
@@ -239,6 +239,21 @@ int Turbine::solve(const DictPtr& dict,
                           << ".\n";
         }
     }
+    //  A WET INLET is announced: the fact, the declared limit and what the
+    //  model leaves out.  No state number: the stream table is their home.
+    if (wet_inlet)
+    {
+        const UnitAcceptance acc = acceptance();
+        std::ostringstream m;
+        m << "the inlet is WET, admitted because the case declares `"
+          << acc.phases.wetDownToKey << " " << inlet.minVapourFraction
+          << "`.  " << acc.phases.wetWhy;
+        if (AdvisoryLog::instance().addAnnouncedOnce(
+                "turbineWetInlet:" + unitName, "model", "info",
+                "turbine '" + unitName + "'", m.str()))
+            std::cout << "  [turbine] '" << unitName << "': " << m.str()
+                      << "\n";
+    }
     produced_.push_back(out);
 
     // ---- KPIs -----------------------------------------------------------
@@ -271,24 +286,67 @@ int Turbine::solve(const DictPtr& dict,
     return 0;
 }
 
-//  WHAT THE TURBINE ACCEPTS (DEV.md 4c C188 item 5, slice D): a vapour, and
-//  nothing else; every component is expanded as one mixture priced by the
-//  package.
+//  The fluid whose quality IS its state on the saturation line: one component
+//  present (the test the stream's own quality is read with) on a pure-fluid
+//  method.  The wet price and the refusal of a wet mixture both ask it here.
+bool Turbine::isOnePureFluid(const sVector& z, const ThermoPackage& thermo)
+{
+    const auto sole = flashState::soleComponent(z);
+    return sole && thermo.hasPureFluid(*sole);
+}
+
+//  WHAT THE TURBINE ACCEPTS (DEV.md 4c C188 item 5, slice D; C1004 E1): a
+//  vapour of any composition, and one pure fluid wet down to the quality the
+//  case declares.
 UnitAcceptance Turbine::acceptance() const
 {
     UnitAcceptance a;
     a.declared = true;
     a.phases.liquid = false;
     a.phases.vapour = true;
-    a.phases.why = "The turbine prices its inlet and its isentropic path with"
+    a.phases.why = "The turbine prices a dry inlet and its isentropic path with"
         " the VAPOUR root of the package at the overall composition;"
-        " a liquid or two-phase inlet would be expanded"
+        " a liquid or two-phase inlet priced that way would be expanded"
         " as if it were all vapour, hiding the latent heat of its liquid.";
     a.phases.remedy = "superheat the stream (a `heater`) so it arrives as"
         " vapour, or separate the liquid first with a `flash` and expand only"
-        " its vapour; a liquid that must lose pressure goes through a `valve`.";
-    a.models.sentence = "every component of the inlet, as one vapour mixture"
-        " priced by the package's enthalpy and entropy";
+        " its vapour; a liquid that must lose pressure goes through a `valve`;"
+        " wet steam (one fluid with a `pureFluids` method) is admitted down to"
+        " a declared quality by `operation { minInletQuality <q>; }`.";
+    a.phases.wetDownToKey = "minInletQuality";
+    a.phases.wetWhy = "An admitted wet inlet is priced on its equilibrium state"
+        " (the lever rule between saturated liquid and saturated vapour), and"
+        " the expansion is an equilibrium one at the declared eta: no"
+        " supersaturation and no moisture loss are modelled.";
+    a.models.sentence = "every component of the inlet: a dry inlet as one"
+        " vapour mixture priced by the package's enthalpy and entropy, an"
+        " admitted wet inlet as one pure fluid on its saturation line";
+
+    //  A quality is a STATE only for one fluid on its saturation line; a wet
+    //  mixture would need its split.  Silent unless the case typed the key.
+    UnitAcceptance::Condition onePure;
+    onePure.id = "wetInletNeedsPureFluid";
+    onePure.sentence = "The wet-inlet expansion is written for ONE fluid on its"
+        " saturation line, on a `pureFluids` method, where the vapour fraction"
+        " and the pressure name the state.";
+    onePure.remedy = "separate the liquid with a `flash` and expand only its"
+        " vapour; a single fluid that has a pure-fluid method (water: IF97) may"
+        " declare it in `pureFluids { <fluid> { method <name>; } }`.";
+    onePure.test = [](const AcceptanceInlet& in, const ThermoPackage& thermo)
+        -> std::optional<std::string>
+    {
+        const bool wet = in.vf > 0.0 && in.vf < 1.0;
+        if (!wet || !(in.minVapourFraction < 1.0)
+            || isOnePureFluid(in.z, thermo)) return std::nullopt;
+        std::ostringstream d;
+        d << "carries liquid (vapour fraction " << in.vf << ") in ";
+        if (const auto sole = flashState::soleComponent(in.z))
+            d << "'" << thermo.comp(*sole).name()
+              << "', which has no `pureFluids` method in this case";
+        else d << "a mixture";
+        return d.str();
+    };
+    a.refusesAlso.push_back(std::move(onePure));
     return a;
 }
 

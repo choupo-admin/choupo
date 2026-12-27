@@ -28,7 +28,11 @@
   REFERENCE.  The Laval chapter's ejector function `ejectorEntrainment` and its
   recorded steam heat capacity are IMPORTED, never copied; the motive state is that
   chapter's own (JET_MOTIVE_P, MOTIVE_T_K).  That function is a dry perfect-gas
-  model with assumed efficiencies: a number it returns is a number of THAT model.
+  model with assumed efficiencies: a number it returns is a number of THAT model,
+  a hand estimate.  It leaves out the latent heat of the steam that condenses in
+  the nozzle, so its jet is too slow and its entrainment ratio too low for steam
+  at equilibrium.  The engine's ejector unit on the same duty and efficiencies
+  is read from its stored results (ejectorUnit.ts, C777) and set beside it.
 
   PAGE.  Specific energies (a kW over a kg/s), the ratio of the compressor's work to
   the pump's, the reversible bound of a heat-driven refrigerator (the two Carnot
@@ -42,6 +46,7 @@
 import type { RunResult } from "../../adapters/SolverAdapter.js";
 import { COMPRESSOR, CONDENSER, EVAPORATOR, VALVE, boundaryResidual, energy, kpi, loopSum, state } from "./heatPumpCycleFacts.js";
 import { JET_MOTIVE_P, MOTIVE_T_K } from "./LavalNozzleTool.js";
+import { coldJetRow } from "./ejectorUnit.js";
 import {
   EJECTOR_ETA, ENGINE_GAS, cpAt, ejectorEntrainment, gammaOfCp, recordedCp, type EjectorInput,
 } from "./lavalNozzle.js";
@@ -158,10 +163,19 @@ export function jetEntrainment(r: RunResult | null | undefined): number | null {
 }
 
 /** PAGE (mixed origin): the heat ratio of the steam jet, w * (kJ of cold per kg of cold vapour) / (kJ of boiler heat per kg of motive steam). */
-export function jetHeatRatio(r: RunResult | null | undefined): number | null {
-  const w = jetEntrainment(r), c = coldPerKg(r), b = boilerPerKg(r);
+export const jetHeatRatio = (r: RunResult | null | undefined): number | null => heatRatioAt(jetEntrainment(r), r);
+
+/** The same product for a given entrainment ratio. */
+function heatRatioAt(w: number | null, r: RunResult | null | undefined): number | null {
+  const c = coldPerKg(r), b = boilerPerKg(r);
   return w !== null && all(c, b) && b! > 0 ? (w * c!) / b! : null;
 }
+
+/** ENGINE (recorded): kg of cold vapour per kg of motive steam of the engine's ejector unit on this duty. */
+export const unitEntrainment = (): number => coldJetRow("omega").unit;
+
+/** PAGE: the heat ratio of the steam jet with the unit's entrainment ratio, all three factors from the engine. */
+export const unitJetHeatRatio = (r: RunResult | null | undefined): number | null => heatRatioAt(unitEntrainment(), r);
 
 /** PAGE: the compressor machine's COP of cooling on the same run (heat picked up over shaft work), by the one function. */
 export function compressorCop(r: RunResult | null | undefined): number | null {

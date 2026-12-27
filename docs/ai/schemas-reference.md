@@ -17,7 +17,7 @@ person.  For prose, groupings and worked examples instead of an
 alphabetical dump, read [`unit-ops.md`](unit-ops.md) beside it; to be
 taught rather than to look something up, read the User Guide.
 
-*138 of 138 registered operations carry a schema and are documented below.*
+*140 of 140 registered operations carry a schema and are documented below.*
 
 ## `FUG`  (FUG operation)
 
@@ -108,7 +108,7 @@ A passive holdup of choupoBatch: a vessel that only collects what the recipe tra
 
 ## `batchDiafilter`  (batchDiafilter operation)
 
-A stirred RETENTATE vessel behind a membrane (choupoBatch): the batch half of the pressure-driven separation the steady spiralWoundModule solves. It adds no architecture — the same TransportModel::localFluxes (solutionDiffusion or DSPM-DE), the same membrane asset record and osmotic block, asked once per instant instead of once per channel node. Well mixed, so one bulk composition; the permeate's solvent is closed on the declared solution density the concentrations were built from, so the vessel conserves mass to machine precision. Two modes: `concentration` (no make-up, the vessel shrinks) and `constantVolume` (diafiltrate added at the permeate rate, solutes wash out; the make-up is ledgered under its own kind word externalIntake). The unit publishes the OBSERVED rejection R_obs_<solute> at every instant and, in constantVolume mode, washoutActual_<solute> beside washoutIdeal_<solute> — the ideal evaluated from this run's own initial R, computed and never declared, so the gap between the hand derivation c/c0 = exp(-(1-R)N) and the run cannot have been arranged. Initial holdup comes from 0/internalStates/<unit>, a `holdup {}` block (an inline initial{} is refused). The pump work is NOT ledgered: energyLedgerGap names it and the campaign energy balance stays UNAVAILABLE.
+A stirred RETENTATE vessel behind a membrane (choupoBatch): the batch half of the pressure-driven separation the steady spiralWoundModule solves. It adds no architecture — the same TransportModel::localFluxes (solutionDiffusion or DSPM-DE), the same membrane asset record and osmotic block, asked once per instant instead of once per channel node. Well mixed, so one bulk composition; the retentate, the permeate and the make-up each have the density of their own composition, asked of the property package at P_feed, and the solvent that left is make-up minus what the vessel gained, so the vessel conserves mass to machine precision. Two modes: `concentration` (no make-up, the vessel shrinks) and `constantVolume` (diafiltrate added at the permeate's volumetric rate, solutes wash out; the make-up is ledgered under its own kind word externalIntake). The mode is where the run starts: a recipe event `setParameter` with `key diafiltrateRatio` changes the make-up over the permeate, 0 to 1, so one run concentrates and then washes. The unit publishes the OBSERVED rejection R_obs_<solute> at every instant and, for a run that made up solvent, washoutActual_<solute> beside washoutIdeal_<solute> — the ideal evaluated from this run's own initial R, computed and never declared, so the gap between the hand derivation c/c0 = exp(-(1-R)N) and the run cannot have been arranged. Initial holdup comes from 0/internalStates/<unit>, a `holdup {}` block (an inline initial{} is refused). The pump work is NOT ledgered: energyLedgerGap names it and the campaign energy balance stays UNAVAILABLE.
 
 | Field | Required | Type | Unit | Description |
 |---|:-:|---|---|---|
@@ -119,7 +119,8 @@ A stirred RETENTATE vessel behind a membrane (choupoBatch): the batch half of th
 | `area` | ✓ | number | m2 |  |
 | `P_feed` | ✓ | number | Pa | Retentate-side pressure; the transmembrane pressure is P_feed - P_permeate. |
 | `P_permeate` | ✓ | number | Pa |  |
-| `k_film` | ✓ | number | m/s | Concentration-polarisation coefficient, DECLARED by the case: the unit refuses without it rather than inventing a correlation for a stirr… |
+| `k_film` |   | number | m/s | Concentration-polarisation coefficient, DECLARED by the case, or read from a fitted membrane record that carries a `film {}` (`transport … |
+| `filmTransfer` |   | string | — | With `transport gelPolarisation` and a fitted membrane record that carries a `film {}`: the assumption, in words, under which the film co… |
 | `osmotic` |   | object | — | The same block the steady module reads: `model vanHoff;` or `model pitzer;`. |
 | `fouling` |   | object | — | OPTIONAL. Resistance in series on the permeance handed to the transport law, 1/A_eff = 1/A_w + r_f(v), v = V_permeated/A, applied where t… |
 
@@ -230,7 +231,8 @@ Multistage distillation column with constant molar overflow. Solved by the seque
 | `refluxTemperature` |   | number | K | Temperature at which the reflux returns to the top stage, when it is SUBCOOLED below the distillate's bubble point (a total condenser fol… |
 | `distillateRate` |   | number | kmol/s | Top product molar flow rate. XOR with `distillateRecovery`: a rate is the right specification for a fixed-duty column, a recovery for one… |
 | `bottomsRate` |   | number | kmol/s | Bottom product molar flow rate. Specifies the column TOGETHER with `boilupRatio` (the pair replaces `refluxRatio` + `distillateRate`): th… |
-| `boilupRatio` |   | number | — | V/B, vapour leaving the reboiler over the bottoms withdrawn. Pairs with `bottomsRate` (see there). |
+| `boilupRatio` |   | number | — | V/B, vapour leaving the reboiler over the bottoms withdrawn. Pairs with `bottomsRate` (see there); under `model rateBased;` with `refluxR… |
+| `fFactor` |   | number | — | Under `model rateBased;` with a feed: the boil-up as u (rho)^0.5 on the tower area, in (m/s)(kg/m3)^0.5, beside `refluxRatio` or `distill… |
 | `distillateRecovery` |   | object | — | Send this fraction of the named component's FEED overhead, instead of a fixed rate. Solved as an announced outer secant on the rate, so i… |
 | `P` |   | number | Pa | Column pressure, constant across all stages. Falls back to the feed-stream pressure if omitted. |
 | `newton` |   | string | — | Which Newton the simultaneous MESH runs: `bounded` (default; Armijo line search, bounds on x and T, infeasible trials refused -- DEV.md 4… |
@@ -276,7 +278,7 @@ ONE TOOL CALL, ONE EVIDENCE CARD for a compound: whether the installation catalo
 
 ## `compressor`  (compressor operation)
 
-Gas-phase compressor. Given the isentropic efficiency and EITHER the shaft power (the discharge pressure is then the result) OR the discharge pressure (the shaft power is then the result, from the isentropic path to that pressure divided by eta -- one inner solve, nothing searched for; since 2026-10-21, DEV.md 4c C123), the discharge temperature and compression ratio follow from the isentropic-then-efficiency energy balance. Exactly one of W_shaft and P_out is accepted.
+Gas-phase compressor. Given the isentropic efficiency and EITHER the shaft power (the discharge pressure is then the result) OR the discharge pressure (the shaft power is then the result, from the isentropic path to that pressure divided by eta -- one inner solve, nothing searched for; since 2026-10-21, DEV.md 4c C123), the discharge temperature and compression ratio follow from the isentropic-then-efficiency energy balance. Exactly one of W_shaft and P_out is accepted. Published beside the work and the temperatures: massFlow, Q_in and Q_out (m3/s), rho_in, rho_out and volumeRatio, the names of the valve, and vf_out_isen: the vapour fraction of the isentropic outlet, below 1 when one fluid enters its dome at the entropy of the suction (announced).
 
 | Field | Required | Type | Unit | Description |
 |---|:-:|---|---|---|
@@ -394,6 +396,14 @@ Steady-state data reconciliation of a flow network. Mass-flow readings, each wit
 | `syntheticDrift` |   | object | — | Optional, for an invented exercise plant only: adds a declared offset to ONE reading before anything else, announced on every run. A real… |
 | `output` |   | object | — | Optional. The three tables the operation can write in the case directory; a path into data/standards/ is refused. |
 
+## `declaredSeparator`  (declaredSeparator operation)
+
+A separation stated by its result: for each component, the fraction that leaves with the second outlet. The fractions are DECLARED by the case and not predicted: no equipment, size or energy use follows, and the run says so. `outputs ( <treated> <removed> );`: both outlets keep the inlet's temperature and pressure, what is removed always leaves in a named stream, and the heat that holds the outlets there is published as Q (zero for an ideal liquid, the latent heat for a removed vapour).
+
+| Field | Required | Type | Unit | Description |
+|---|:-:|---|---|---|
+| `removal` | ✓ | object | - | Fraction of each component of the inlet that leaves with the removed stream (0 to 1, not a percentage). A component left out stays with t… |
+
 ## `dewT`  (dewT operation)
 
 Dew point of a vapour. With P given: the dew temperature, solved by Newton-1D in T on Sum_i y_i / K_i(T) = 1. With T given instead (phi-phi package only): the dew pressure, read on the traced phase envelope, with both roots between the critical temperature and the cricondentherm.
@@ -417,7 +427,8 @@ Multistage distillation column with constant molar overflow. Solved by the seque
 | `refluxTemperature` |   | number | K | Temperature at which the reflux returns to the top stage, when it is SUBCOOLED below the distillate's bubble point (a total condenser fol… |
 | `distillateRate` |   | number | kmol/s | Top product molar flow rate. XOR with `distillateRecovery`: a rate is the right specification for a fixed-duty column, a recovery for one… |
 | `bottomsRate` |   | number | kmol/s | Bottom product molar flow rate. Specifies the column TOGETHER with `boilupRatio` (the pair replaces `refluxRatio` + `distillateRate`): th… |
-| `boilupRatio` |   | number | — | V/B, vapour leaving the reboiler over the bottoms withdrawn. Pairs with `bottomsRate` (see there). |
+| `boilupRatio` |   | number | — | V/B, vapour leaving the reboiler over the bottoms withdrawn. Pairs with `bottomsRate` (see there); under `model rateBased;` with `refluxR… |
+| `fFactor` |   | number | — | Under `model rateBased;` with a feed: the boil-up as u (rho)^0.5 on the tower area, in (m/s)(kg/m3)^0.5, beside `refluxRatio` or `distill… |
 | `distillateRecovery` |   | object | — | Send this fraction of the named component's FEED overhead, instead of a fixed rate. Solved as an announced outer secant on the rate, so i… |
 | `P` |   | number | Pa | Column pressure, constant across all stages. Falls back to the feed-stream pressure if omitted. |
 | `newton` |   | string | — | Which Newton the simultaneous MESH runs: `bounded` (default; Armijo line search, bounds on x and T, infeasible trials refused -- DEV.md 4… |
@@ -463,6 +474,16 @@ A level-bearing storage tank of choupoCtrl / choupoSemiContinuous: a liquid hold
 | `outflow` | ✓ | object | — | The declared outflow (DynamicTank.cpp:80-107): `mode flow` (a manipulated molar flow F; the level integrates) or `mode valve` (a valve on… |
 | `UA` |   | number | W/K | U*A in W/K (raw SI). Heat to the holdup is UA (T_jacket - T). Defaults to 0: no jacket, adiabatic (DynamicTank.cpp:73). |
 | `T_jacket` |   | number | K | Jacket fluid temperature. Defaults to the initial temperature of the holdup (no heat flows) (DynamicTank.cpp:74). A controller's actuator… |
+
+## `ejector`  (ejector operation)
+
+Steam-jet ejector, one stage, adiabatic, no shaft: inputs ( motive suction ), in that order, both all vapour; outputs ( discharge ). Three DECLARED efficiencies (nozzle, constant-pressure mixing at the suction pressure, diffuser) and no geometry. The discharge pressure is a RESULT: to ask for one, manipulate the motive flow with a designSpec. No efficiency has a default; the unit is a balance held to no measured ejector.
+
+| Field | Required | Type | Unit | Description |
+|---|:-:|---|---|---|
+| `eta_nozzle` | ✓ | number | - | Kinetic energy of the motive jet over the isentropic enthalpy drop from the motive state to the suction pressure (0 < eta <= 1). |
+| `eta_mixing` | ✓ | number | - | Kinetic energy of the mixed stream over what momentum-conserving mixing with the load at rest would keep (0 < eta <= 1). |
+| `eta_diffuser` | ✓ | number | - | Isentropic enthalpy rise from the suction pressure to the discharge pressure over the kinetic energy entering the diffuser (0 < eta <= 1). |
 
 ## `electricLoad`  (electricLoad operation)
 
@@ -1011,7 +1032,8 @@ Spiral-wound membrane module — the SAME unit as `spiralWoundModule` under its 
 | `P_permeate` | ✓ | number | Pa |  |
 | `dP_feed_total` |   | number | Pa | Total friction drop along the feed channel, applied linearly. The `pressureDrop { model SchockMiquel; }` block computes it from the space… |
 | `interElementDP` |   | number | Pa | Extra drop between elements of a multi-element vessel (interconnectors). |
-| `k_film` |   | number | m/s | Constant concentration-polarisation film coefficient. The `massTransfer {}` block computes it from a correlation instead. |
+| `k_film` |   | number | m/s | Constant concentration-polarisation film coefficient. The `massTransfer {}` block computes it from a correlation instead; with `transport… |
+| `filmTransfer` |   | string | — | With `transport gelPolarisation` and a fitted membrane record that carries a `film {}`: the assumption, in words, under which the film co… |
 | `nNodes` |   | integer | - | Discretisation along the module; defaults to 100. |
 | `transport` |   | string | — | The inner J_w–c_m–c_p problem: `solutionDiffusion` (default), `DSPM-DE` (the pore-flow model for NF, with its announced internal Davies),… |
 | `transportParameters` |   | object | — | Parameters a transport law reads for itself (the block batchDiafilter hands its law too).  `gelPolarisation` reads `gel { solute <gel-for… |
@@ -1101,7 +1123,7 @@ Packed gas absorber solved in space by the two-film packed-section kernel (box s
 | `solutes` |   | array[string] | — | With `interface speciatedBulk`: the declared volatile(s) that cross the films, by component name (one in this slice). Ignored by `molecul… |
 | `kinetics` |   | object | — | The rate constant of the film reaction CO2aq + OH- -> HCO3-: `model PohoreckiMoniuk1988; A; B (K); b { <ion> <m3/kmol>; }` with log10 k =… |
 | `catalyst` |   | object | — | The solid held in the packing, dry mass spread evenly over the cells (m_cat dz/Z per cell). Needed by, and only read with, `reaction { lo… |
-| `reaction` |   | object | — | One reaction record: `locus bulk \| catalyst \| film;` (ONE word; a list is refused), `stoichiometry ( { component <name>; nu <n>; } ... … |
+| `reaction` |   | object | — | One reaction record: `locus liquid \| bulk \| catalyst;` (ONE word; a list is refused: `liquid` is a first-order law of one dissolved rea… |
 | `filmCells` |   | number | — | Number of cells of the graded film grid of the electrolyte film (default 40). |
 | `filmGrading` |   | number | — | Exponential grading beta of the film grid, s = delta (e^(beta xi) - 1)/(e^beta - 1), refined towards the gas-liquid interface (default 4). |
 | `energy` |   | string | — | `isothermal` (default): the bed is held at the mean of the inlet temperatures and the heat removed is reported. `adiabatic`: the bed solv… |
@@ -1310,12 +1332,13 @@ Rotary pressure exchanger of seawater RO (DEV.md 4c C192): inputs ( highPressure
 
 ## `propertyPoint`  (propertyPoint operation)
 
-Single-point property evaluation: at a given (T, P, composition) the thermo package reports every property the chosen models can compute (Psat, gamma_i, K_i, Cp_ig, H, S, Z, v, ...). Results print to the run log.
+Single-point property evaluation: at a given (T, P, composition) the thermo package reports every property the chosen models can compute (Psat, gamma_i, K_i, Cp_ig, H, S, Z, v, ...). Results print to the run log. A transport property belongs to one phase: `viscosity` and `thermal_conductivity` are the vapour's and are refused, or left out of the default set, where the package places the state in the liquid; the `_liquid` keys are refused in the vapour unless `state` declares `liquidAt saturation;`.
 
 | Field | Required | Type | Unit | Description |
 |---|:-:|---|---|---|
 | `state` | ✓ | object | — | The (T, P, composition) at which properties are evaluated. |
 | `properties` |   | array[string] | — | What to compute at the declared state. Fixed names (Z, Z_vapour, Z_liquid, molarVolume, v_molar, T_bubble, P_bubble, viscosity, surface_t… |
+| `scales` |   | object | — | The velocity and the length the Reynolds and Peclet keys compare the fluid with (a pipe: the mean velocity and the inside diameter). Refu… |
 
 ## `propertyScan1D`  (propertyScan1D operation)
 
@@ -1327,6 +1350,7 @@ One-dimensional property sweep: varies one state variable (T, P or a mole fracti
 | `state` |   | object | — | The (T, P, composition) values held fixed (all but the swept variable). |
 | `properties` | ✓ | array[string] | — | Properties to compute at each point and write to the CSV (e.g. Psat_<comp>, T_bubble, gamma_<comp>, Cp_ig, Z, v_molar, H_real, S_real, rh… |
 | `output` | ✓ | object | — |  |
+| `scales` |   | object | — | The velocity and the length the Reynolds and Peclet keys compare the fluid with (a pipe: the mean velocity and the inside diameter). Refu… |
 
 ## `propertyScan2D`  (propertyScan2D operation)
 
@@ -1337,7 +1361,8 @@ Two-dimensional property sweep: varies two state variables on a regular grid and
 | `varyX` | ✓ | object | — |  |
 | `varyY` | ✓ | object | — |  |
 | `state` |   | object | — | State values held fixed across the grid, typically the composition. |
-| `properties` | ✓ | array[string] | — |  |
+| `properties` | ✓ | array[string] | — | Transport groups, each from the inputs the run prints with their sources: kinematic_viscosity_liquid (nu_L), thermal_diffusivity_liquid (… |
+| `scales` |   | object | — | The velocity and the length the Reynolds and Peclet keys compare the fluid with (a pipe: the mean velocity and the inside diameter). Refu… |
 | `output` | ✓ | object | — |  |
 
 ## `propertyScanBinary`  (propertyScanBinary operation)
@@ -1660,7 +1685,8 @@ Spiral-wound membrane module (RO/NF), solved node by node along the feed channel
 | `P_permeate` | ✓ | number | Pa |  |
 | `dP_feed_total` |   | number | Pa | Total friction drop along the feed channel, applied linearly. The `pressureDrop { model SchockMiquel; }` block computes it from the space… |
 | `interElementDP` |   | number | Pa | Extra drop between elements of a multi-element vessel (interconnectors). |
-| `k_film` |   | number | m/s | Constant concentration-polarisation film coefficient. The `massTransfer {}` block computes it from a correlation instead. |
+| `k_film` |   | number | m/s | Constant concentration-polarisation film coefficient. The `massTransfer {}` block computes it from a correlation instead; with `transport… |
+| `filmTransfer` |   | string | — | With `transport gelPolarisation` and a fitted membrane record that carries a `film {}`: the assumption, in words, under which the film co… |
 | `nNodes` |   | integer | - | Discretisation along the module; defaults to 100. |
 | `transport` |   | string | — | The inner J_w–c_m–c_p problem: `solutionDiffusion` (default), `DSPM-DE` (the pore-flow model for NF, with its announced internal Davies),… |
 | `transportParameters` |   | object | — | Parameters a transport law reads for itself (the block batchDiafilter hands its law too).  `gelPolarisation` reads `gel { solute <gel-for… |
@@ -1788,13 +1814,14 @@ Temperature-swing adsorption twin-bed pair, cycle-averaged: one column adsorbs a
 
 ## `turbine`  (turbine operation)
 
-Gas-phase turbine (expander). Isentropic efficiency plus EXACTLY ONE of W_shaft (the discharge pressure is the result) or P_out (the shaft power is the result, a closed-form inversion).
+Turbine (expander) for a vapor, or for wet steam down to a declared quality. Isentropic efficiency plus EXACTLY ONE of W_shaft (the discharge pressure is the result) or P_out (the shaft power is the result, a closed-form inversion).
 
 | Field | Required | Type | Unit | Description |
 |---|:-:|---|---|---|
 | `W_shaft` |   | number | W | Mechanical power extracted from the gas (negative). One of W_shaft / P_out fixes the machine; with W_shaft the discharge pressure is the … |
 | `eta` | ✓ | number | - | Isentropic efficiency w_real / w_isentropic (0 < eta <= 1). Lower eta captures less expansion work, leaving more heat in the exhaust. |
 | `P_out` |   | number | Pa | Specify the outlet pressure instead of the power (below the inlet pressure); the shaft work follows from the isentropic state at (P_out, … |
+| `minInletQuality` |   | number | - | The smallest vapor fraction of the inlet this stage admits (default 1: a vapor only). A wetter inlet is refused. Only for one fluid with … |
 | `maxExhaustMoisture` |   | number | - | Liquid mass fraction (1 - quality) of a wet discharge above which the run prints an erosion ADVISORY (default 0.12, typical steam-turbine… |
 
 ## `valve`  (valve operation)

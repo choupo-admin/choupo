@@ -144,7 +144,7 @@ export const LETDOWN_CITES: Readonly<Record<string, LetdownCite>> = {
   priceState: { file: "src/unitOperations/flash/StreamEquilibrium.H", contains: "inline scalar priceState(" },
   gamma: { file: "src/propertyOps/PropertyPoint.cpp", contains: "Cp_ig / (Cp_ig - constant::R)" },
   psat: { file: "src/propertyOps/PropertyEvaluator.cpp", contains: "thermo.Psat(i, T)" },
-  turbine: { file: "src/unitOperations/rotating/Turbine.H", contains: "Credo-pure gas-phase turbine (expander)." },
+  turbine: { file: "src/unitOperations/rotating/Turbine.H", contains: "Turbine (expander).  The mirror of the compressor" },
 };
 
 /** The chapter's first paragraph: its summary (the one number follows it on the page, live). */
@@ -629,7 +629,7 @@ P_{2,\mathrm{ch}} &= P_1 - \Delta P_\mathrm{max}
     ],
     note: "The liquid relation is the incompressible limit: gas coming out of solution in the "
       + "machine lowers what it delivers, a matter for its maker.  Engine: "
-      + "src/unitOperations/rotating/Turbine.H describes the gas turbine unit.",
+      + "src/unitOperations/rotating/Turbine.H describes the turbine unit.",
   },
 
   // ---- noise, blow-by ------------------------------------------------------------------

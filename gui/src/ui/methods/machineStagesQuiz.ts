@@ -44,7 +44,7 @@ export function machineQuiz(): QuizQuestion[] {
     options: ["the compressor is below the stage and the turbine above", "the compressor is above the stage and the turbine below", "both are below", "both are above", "both equal the stage"],
     correct: sv,
   };
-  const turbineSum = vsOne(isentropicSumRatio(recordedRun("turbine", SWEEP_COUNT)!)!);
+  const turbineSum = vsOne(isentropicSumRatio(recordedRun("steamTurbine", SWEEP_COUNT)!)!);
   const q2 = { options: ["above one", "equal to one", "below one"], correct: turbineSum };
   const cooled = recordedRun("compressorIntercooled", SWEEP_COUNT)!;
   const q3order = vsOne(lastOverFirst(cooled));
@@ -60,9 +60,10 @@ export function machineQuiz(): QuizQuestion[] {
       feedback: "Each overall efficiency compares the chain with one isentropic machine. In a compressor the heat of "
         + "one stage makes the next stage work on hotter gas, so the machine is worse than its stage. In a "
         + "turbine the next stage recovers part of that heat, so the machine is better." },
-    { id: "ms-isentropic-sum", steps: [3], q: "For the four-stage turbine, how does the sum of the stage isentropic works compare with the work of the single isentropic machine over the same overall ratio?", ...q2,
-      feedback: "The stages expand from states that earlier stages have left warmer. The ideal works of the stages "
-        + "therefore add to more than the ideal work of the whole machine. This ratio is the reheat factor." },
+    { id: "ms-isentropic-sum", steps: [3], q: "In the four-stage steam turbine every stage loses some work to friction.  How does the sum of the ideal works of the stages compare with the work of one ideal machine between the same two pressures?", ...q2,
+      feedback: "The work lost to friction stays in the steam. It leaves dry steam hotter and wet steam with fewer "
+        + "drops, so the next stage has a larger ideal work than in the ideal machine. The sum is therefore the "
+        + "larger of the two. Their ratio is the reheat factor." },
     { id: "ms-cooled-stage-work", steps: [4], q: "In a compressor whose gas is cooled to the feed temperature between the stages, how does the work of the last stage compare with the work of the first?", ...q3,
       feedback: "With cooling, every stage takes the same pressure ratio of the same gas at the same inlet "
         + "temperature, so every stage does the same work. Without cooling, each stage starts hotter and the "

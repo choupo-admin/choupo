@@ -70,3 +70,10 @@ declare module "virtual:edutool-lessons" {
   export const TOOL_LESSONS: Record<string, string[]>;
   export const TOOL_HEADINGS: Record<string, string[]>;
 }
+
+//  The rows of each case's `expected` file that hold an INDEPENDENT published
+//  value (its `anchor` rows), read at build time by scripts/anchorRowsPlugin.ts
+//  (C718): [kind, name, key, value].
+declare module "virtual:anchor-rows" {
+  export const ANCHOR_ROWS: Record<string, [string, string, string, number][]>;
+}

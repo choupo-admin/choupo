@@ -58,7 +58,7 @@ Kinetic `order` on a reactant is REQUIRED for Arrhenius/LHHW laws; if missing:
   operation { conversion 0.60; T 1100 K; } }
 ```
 - `conversion` 0..1 of `limitingReactant` (required; else refused,
-  ConversionReactor.cpp:215-218).  `T` optional: outlet T, default = feed T.
+  ConversionReactor.cpp:216-219).  `T` optional: outlet T, default = feed T.
 - MANY reactions: `operation { T ..; conversions ( { reaction r1; conversion 0.6; }
   { reaction r2; extent 0.04; } ); }` plus `reactions ( r1 r2 );`.  `extent` is kmol/s.
   Each conversion is of the FEED's limiting reactant (parallel network); selectivity is the case's spec.
@@ -85,7 +85,7 @@ Kinetic `order` on a reactant is REQUIRED for Arrhenius/LHHW laws; if missing:
 - `temperatureApproach` (K, a MAGNITUDE >= 0, global or per reaction):
   evaluates Kp at T +/- dT while the reactor stays at T; the engine picks the sign
   (exothermic: T+dT, endothermic: T-dT) and announces it.  Negative: refused
-  ("must be a MAGNITUDE (>= 0 K)", EquilibriumReactor.cpp:148).  Empirical; not
+  ("must be a MAGNITUDE (>= 0 K)", EquilibriumReactor.cpp:149).  Empirical; not
   use it to repair a missing fugacity correction.
 - KPIs: `Kp_<name>`, `extent_<name>_kmol_h`, `conversion_<name>`, `Q_kW`,
   `newtonResidual`.  No adiabatic mode and no liquid phase: a condensing outlet is
@@ -102,8 +102,8 @@ Kinetic `order` on a reactant is REQUIRED for Arrhenius/LHHW laws; if missing:
 - `operation.V_R` (m3, required).  `pfr`: `nSteps` (RK4, default 100).
   Isothermal pfr runs at the FEED's T (no `T` key).  `cstr` isothermal accepts
   `operation.T` (the reactor T, else feed T); it is refused under adiabatic/heatExchange.
-- Two paths: `reaction <name>;` (single, isothermal, `Arrhenius` only; any other
-  law there is refused and points you to the list form) and `reactions ( .. );` (any
+- Two paths: `reaction <name>;` (single; isothermal: `Arrhenius` only, any other
+  law is refused; another `thermalMode` goes through the list path) and `reactions ( .. );` (any
   law, any thermalMode, selectivity networks).  PREFER THE LIST FORM.
 - `thermalMode`: `isothermal` (default; duty `Q_kW` is a result) | `adiabatic`
   (T_out is a result, `Q_kW` = 0; KPIs `T_out`, `T_max`, `dT_rise`) |
@@ -358,9 +358,9 @@ kinetic 52 % is below it; the irreversible law has no knowledge of this ceiling,
      cases in scratch: crack_conv (A), crack_pfr (B), crack_adi (C), crack_eq (D); all exit 0, mass 100.000 %, element 0.0000 %,
      global energy residual 0.0000 kW.  Binary of the primary checkout (predates unit `1/s` and `J/mol/K`: example avoids both).
      SOURCES (src file:line READ at):
- conversionReactor: feed/operation keys src/unitOperations/reactor/ConversionReactor.cpp:171-215 (conversion 215-218, limitingReactant 209-213,
+ conversionReactor: feed/operation keys src/unitOperations/reactor/ConversionReactor.cpp:171-216 (conversion 215-218, limitingReactant 209-213,
    T 180, multi: conversions list 402-433, extent 417, reactions 384-396), KPIs 314-324.
- equilibriumReactor: EquilibriumReactor.cpp:59-62 (T default feed), 103-117 (reactions), 159-173 (temperatureApproach global/per reaction), 145-150 (negative refused).
+ equilibriumReactor: EquilibriumReactor.cpp:60-63 (T default feed), 103-117 (reactions), 159-173 (temperatureApproach global/per reaction), 145-150 (negative refused).
  gibbsReactor: GibbsReactor.cpp:173-185 (T,P required; mode isothermal|adiabatic; Q), 197 (approachTemperature retired),
    221 (model default elementPotential), 225-253 (elements, species, atoms, standardThermochemistry required), 227-232 (empty/more species), 337 (temperatureApproach),
    655-676 (condensate output), KPIs 691-760.
@@ -371,6 +371,6 @@ kinetic 52 % is below it; the irreversible law has no knowledge of this ceiling,
  rate laws: thermo/reaction/RateLaw.cpp:40-130 (Arrhenius/LHHW keys, basis concentration|activity, A_rev, reversible, adsorption), 135-170 (net rate);
    Reaction.cpp:45 (A exp(-Ea/RT)), 444-482 (order required), 381-442 (detailed balance refusal);
    ExpressionRate.cpp:112-166 (no order/reversible; source, basis, rateOf required), 202-215 (parameters), 287-293 (definitions), 374-385 (rate/forward/reverse), 431 (rateConstant), 460 (validity).
- expression symbols/units: docs/ai/unit-ops.md section "A RATE LAW WRITTEN IN THE CASE" cross-checked by the run; unit table src/core/Units.cpp:265-287.
+ expression symbols/units: docs/ai/unit-ops.md section "A RATE LAW WRITTEN IN THE CASE" cross-checked by the run; unit table src/core/Units.cpp:267-289.
  ports/in/outputs: the brief; flowsheet usage in the four run cases.
 -->

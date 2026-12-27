@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  packedAbsorber08_liquid_reaction
+
+  THE RATE CONSTANT IS ILLUSTRATIVE: declared, not measured, and wrong for this
+  ester by many orders of magnitude.  The case shows a method.
+
+  WHAT IT IS.  The tower, the gas and the water of packedAbsorber07_catalytic
+  (0.6 m, 4 m of 50 mm metal Pall rings, adiabatic; 1 kmol/h of methyl acetate
+  in 36 kmol/h of N2 with 3.5 kmol/h of water vapour, washed with 120 kmol/h of
+  water) without the resin.  The liquid itself reacts:
+
+      methylAcetate + water  ->  methanol + aceticAcid,   r = kx x_MeOAc
+
+  THE QUESTION.  Where does the ester react: in the thin liquid film beside the
+  gas, before it reaches the bulk, or in the bulk?  The Hatta number answers,
+  Ha = sqrt(k' D)/k_L: far below 1 the film is inert, far above it the ester
+  never leaves the film.  kx is chosen so that Ha is about 1, where both count.
+
+  HOW.  `reaction { locus liquid; }`: one law, resolved as the film (solved in
+  closed form in every cell) and the bulk (the holdup less the film), joined by
+  the flux that leaves the film.  Theory Guide sec:packedAbsorberLiquidReaction.
+
+  WHAT TO TRY.  kx 6 (Ha 0.1) and kx 60000 (Ha 10); `locus bulk;`, which takes
+  the film as inert and says when it is not.  See README.md.
+
+  THE REST is case 07's: Henry pairs of the catalogue, liquid diffusivities
+  declared in constant/thermoPhysPropDict (methanol and acetic acid measured,
+  methyl acetate an announced estimate), ideal liquid.
+\*---------------------------------------------------------------------------*/
+application   choupoSolve;
+description   "Packed bed whose liquid reacts: methyl acetate from N2 absorbed into water and hydrolysed by an ILLUSTRATIVE first-order law, in the liquid film and in the bulk (Ha 1), adiabatic (C677 S1)";
+verbosity     3;

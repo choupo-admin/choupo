@@ -128,6 +128,8 @@ const std::map<std::string, UnitSpec>& table()
         //  molar-flow term in a `weightedSum` objective, `weight 1 h/kmol;`)
         { "s/kmol",  UnitSpec{ 1.0,         Dimensions{ 0, 0, 1, 0, -1 } } },
         { "h/kmol",  UnitSpec{ 3600.0,      Dimensions{ 0, 0, 1, 0, -1 } } },
+        { "s/kg",    UnitSpec{ 1.0,         Dimensions{ -1, 0, 1, 0, 0 } } },   // C1012 E5: a mass flow's weight
+        { "h/kg",    UnitSpec{ 3600.0,      Dimensions{ -1, 0, 1, 0, 0 } } },
 
         // ----- area → m² ------------------------------------------------
         { "m2",      UnitSpec{ 1.0,         Dims::area } },
@@ -379,6 +381,9 @@ const std::map<std::string, UnitSpec>& table()
         //  a wind rose, and a reader that left the unit off would otherwise be
         //  read in radians -- which is why the layout REQUIRES the unit.
         { "deg",     UnitSpec{ 3.14159265358979323846 / 180.0, Dims::dimensionless } },
+        //  THE RADIAN, the canonical form itself: a sizing sheet that publishes an
+        //  angle in radians names the unit, and the sheet reader must accept the word.
+        { "rad",     UnitSpec{ 1.0,         Dims::dimensionless } },
     };
     return t;
 }

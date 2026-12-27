@@ -92,6 +92,55 @@ M = "gui/src/ui/methods/"
 
 #  file, needle, what is claimed absent, probes
 CLAIMS = [
+    #  C288 (2026-12-27): an unknown heat of reaction stops the balance that needs it; a declared one is refused where it decides T.
+    (M + "heatOfReactionLesson.ts", "whose temperature depends on the heat refuses a declared value",
+     "a steady reactor that solves its temperature with a declared heat",
+     [("present", "src/unitOperations/reactor/ReactionHeat.cpp", r"formation route and would not use the declared value")]),
+    (M + "heatOfReactionLesson.ts", "an adiabatic batch refuses to run when",
+     "an adiabatic batch run with an unknown heat of reaction",
+     [("present", "src/unitOperations/batch/BatchReactor.cpp", r"temperature from this heat and cannot run without it")]),
+    (M + "heatOfReactionLesson.ts", "the record of 1,2-propanediol lacks the data",
+     "an enthalpy of vaporization in the record of 1,2-propanediol",
+     [("present", "src/unitOperations/batch/BatchReactor.cpp", r"temperature from this heat and cannot run without it"),
+      ("absent", "data/standards/components/12Propanediol.dat", r"^\s*HvapTb\s")]),
+    (M + "heatOfReactionLesson.ts", "and the engine refuses to invent it",
+     "the same record, and the balance that needs it",
+     [("present", "src/unitOperations/batch/BatchReactor.cpp", r"temperature from this heat and cannot run without it"),
+      ("absent", "data/standards/components/12Propanediol.dat", r"^\s*HvapTb\s")]),
+    (M + "HeatOfReactionTool.tsx", "\"the engine refuses\"",
+     "the same record, in the table of section 9",
+     [("present", "src/unitOperations/batch/BatchReactor.cpp", r"temperature from this heat and cannot run without it"),
+      ("absent", "data/standards/components/12Propanediol.dat", r"^\s*HvapTb\s")]),
+    (M + "heatOfReactionFacts.ts", "MISSING = table.missing",
+     "the recorded words of that stop",
+     [("present", "src/unitOperations/batch/BatchReactor.cpp", r"temperature from this heat and cannot run without it")]),
+    (M + "reactionEnthalpyLesson.ts", "and a balance that needs it is refused",
+     "a balance run with an unknown heat of reaction",
+     [("present", "src/unitOperations/batch/BatchReactor.cpp", r"temperature from this heat and cannot run without it")]),
+    #  C1067 (2026-12-26): a count written with a fraction is refused by the dictionary's own reader, for every unit.
+    (M + "MinlpFigures.tsx", "and the run is refused.",
+     "a stage count with a fraction, refused before anything is solved", [("present", "src/core/Dictionary.cpp", r"a count is a positive integer")]),
+    (M + "MinlpFigures.tsx", "no column here: refused",
+     "a stage count with a fraction, refused before anything is solved", [("present", "src/core/Dictionary.cpp", r"a count is a positive integer")]),
+    (M + "minlpLesson.ts", "Choupo refused it before solving anything",
+     "a stage count with a fraction, refused before anything is solved", [("present", "src/core/Dictionary.cpp", r"a count is a positive integer")]),
+    (M + "minlpLesson.ts", "Choupo refuses a stage count with a fraction",
+     "a stage count with a fraction, refused before anything is solved", [("present", "src/core/Dictionary.cpp", r"a count is a positive integer")]),
+    (M + "optimizersLesson.ts", "one with a fraction is refused",
+     "a stage count with a fraction, refused before anything is solved", [("present", "src/core/Dictionary.cpp", r"a count is a positive integer")]),
+    (M + "optimizersMinlpFacts.ts", "exitCode: number; refusal: string }",
+     "a stage count with a fraction, refused before anything is solved", [("present", "src/core/Dictionary.cpp", r"a count is a positive integer")]),
+    (M + "optimizersMinlpFacts.ts", "refusal: h.refusal",
+     "a stage count with a fraction, refused before anything is solved", [("present", "src/core/Dictionary.cpp", r"a count is a positive integer")]),
+    #  C1081 (2026-12-26): the engine fits molecular pairs and one salt at a time; nothing fits a set of extended UNIQUAC.
+    (M + "modelFittingLesson.ts", "The engine has no fitter for extended UNIQUAC",
+     "an operation that fits the energies of an extended UNIQUAC set",
+     [("absent", "src/propertyOps/*Fit*.*", r"[Ee]xtendedUNIQUAC"),
+      ("present", "src/propertyOps/ElectrolyteFit.H", r"model\s+pitzer;\s+// pitzer \| eNRTL")]),
+    #  C777 (2026-12-26): the ejector unit stops where the expanding steam would be ice (witness ejector07).
+    (M + "vacuumSystemLesson.ts", "The engine's ejector refuses to go there",
+     "an ejector whose motive steam expands below the triple point of water",
+     [("present", "src/unitOperations/ejector/Ejector.cpp", r": liquid below the triple point of ")]),
     #  C1075 (2026-12-25, rewritten 2026-12-26 for the predicted tier): with no fitted record of ethyl acetate with water, a run takes the
     #  table's predicted pair by default, announces it, and stops when the case forbids predictions.
     (M + "networksInThermodynamicsLesson.ts", "The engine takes a prediction by itself only when no record exists",
@@ -232,15 +281,22 @@ CLAIMS = [
      "a converging-diverging (Laval) nozzle unit in the engine (C673: the page's nozzle is its own arithmetic)",
      [("absent", "src/**/*.cpp", r"[Ll]aval|[Cc]onverging-diverging"),
       ("absent", "src/**/*.H", r"[Ll]aval|[Cc]onverging-diverging")]),
-    (M + "LavalNozzleTool.tsx", "The engine has no ejector",
-     "an ejector unit in the engine (C673: the page's ejector is a one-dimensional model of its own)",
-     [("absent", "src/**/*.cpp", r"[Ee]jector"),
-      ("absent", "src/**/*.H", r"[Ee]jector")]),
+    #  C777 (2026-12-26): "The engine has no ejector" stopped being true and left the page; what the page
+    #  now says of the ejector unit is held by gui/tests/ejectorPageVsUnit.test.ts.
+    (M + "lavalNozzleLesson.ts", "The engine has no nozzle unit",
+     "a converging-diverging (Laval) nozzle unit in the engine; the second probe is the ejector unit the same limit names",
+     [("absent", "src/**/*.cpp", r"[Ll]aval|[Cc]onverging-diverging"),
+      ("absent", "src/**/*.H", r"[Ll]aval|[Cc]onverging-diverging"),
+      ("present", "src/unitOperations/ejector/Ejector.H", r'type_ = "ejector"')]),
     #  2026-12-19: two sentences that say what the ENGINE does where a relation or a datum is absent.
     (M + "pumpSystemLesson.ts", "where that relation has no value, the vapor-pressure curve is used",
      "the pump's fallback from the package's saturation relation to the record's vapour-pressure curve",
      [("present", "src/unitOperations/rotating/Pump.cpp", r"saturationPressureOrCurve\(thermo, i, T_in\)"),
       ("present", "src/thermo/PureSaturation.cpp", r"scalar saturationPressureOrCurve\(")]),
+    #  C604 (2026-12-26): why the run behind Example 5 circulates biphenyl and not the oil of the catalogue.
+    (M + "UtilitiesHeatQualityTool.tsx", "the record of the commercial oil has no heat of formation",
+     "a formation block in the component record of the commercial hot oil",
+     [("absent", "data/standards/components/dowthermA.dat", r"^\s*(formation|standardFormation|dHf_298|dGf_298)\b")]),
 ]
 
 #  file, needle, why it is false today (the work list of the lesson's fixer)

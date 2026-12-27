@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  letdown02_regulator_fails_open
+
+  The purge gas of letdown01_ammonia_flashing (140 bar, mostly hydrogen and
+  nitrogen) goes down to a fuel header at 2 bar through a regulating valve, and
+  a small drum behind the valve catches any liquid before the burners.  The
+  drum is built for 5 bar gauge and stands behind a gas at 140 bar: one valve
+  is all that keeps them apart.  The question of the case: the regulator fails
+  wide open.  What must the relief valve of the drum pass?
+
+  WHERE THE STATES COME FROM.  Purge (0/Purge) is letdown01's own, copied to the
+  digit.  The 2 bar header is that case's, set by the author.  The size of the
+  drum and of the valve are the author's too (system/postDict).
+
+  THE DRUM HAS NO KNOBS: it takes T and P from the valve, whose outlet
+  temperature is a result (an isenthalpic throttle).
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        Regulator;
+        type        valve;
+        in          Purge;
+        outputs     ( LetdownGas );
+        operation
+        {
+            P       2 bar;
+        }
+    }
+    {
+        name        FuelDrum;
+        type        isothermalFlash;
+        in          LetdownGas;
+        outputs     ( Condensate  FuelGas );
+        operation   { }             // NO knobs: T and P from LetdownGas
+    }
+);

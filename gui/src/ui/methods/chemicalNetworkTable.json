@@ -39,7 +39,7 @@
   "feed_kW": 38354.8415125,
   "feed_sensible_kW": 35540.2601661,
   "feed_T": [ 321.825676238, 573.15 ],
-  "cooler_kW": 20500.7168749,
+  "cooler_kW": 21851.7498723,
   "compressor_kW": 600.0,
   "columns_kW": 8234.393,
   "columns_T": [ 379.0, 455.481811427 ]
@@ -48,7 +48,7 @@
  "acetone": { "acetone_kg_h": 1547.736, "made_kg_h": 1974.801, "isopropanol_kg_h": 2092.134, "gas_hydrogen_kg_h": 68.27928, "gas_acetone_kg_h": 416.1938, "gas_kg_h": 522.5242, "steam_kW": 1880.5, "steam_T": 389.0, "reactor_kW": 828.6168, "closure": 100.0 },
  "cell": { "chlorine": 70.906, "caustic": 79.994, "hydrogen": 2.016, "salt": 116.88, "water": 36.03, "closure": 100.0013 },
  "cracking": { "ethane_in": 108.252, "ethane_out": 44.2742, "ethylene": 53.8234, "propylene": 0.467 },
- "ammonia": { "hydrogenPerKg": 0.1802542045227515, "hydrogenCost": 2.0, "hydrogenSays": "in 2025 (January to October), the average cost of conventional hydrogen produced via SMR was a bit higher than 2 EUR/kg, following the price trend of natural gas" },
+ "ammonia": { "hydrogenPerKg": 0.18025420452274274, "hydrogenCost": 2.0, "hydrogenSays": "in 2025 (January to October), the average cost of conventional hydrogen produced via SMR was a bit higher than 2 EUR/kg, following the price trend of natural gas" },
  "publicSha256": "a338e3f69aec0d2ac5723b0e05fb98a7724be14cba7870b577f55f5f50e75643",
  "public": {
   "fetched": "2026-12-25",

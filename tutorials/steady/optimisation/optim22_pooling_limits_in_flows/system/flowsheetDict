@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  The pooling problem of optim18_pooling_two_optima (same feeds, same prices,
+  same limits) WITHOUT its carrier streams.
+
+      A (4 % toluene) --\
+                         [pool] --[splitP]--> pX --[blendX]--> X
+      B (1 % toluene) --/                 \-> pY --[blendY]--> Y
+      C (2.5 %)  bypass --[splitC]--> cX --> blendX
+                                  \-> cY --> blendY
+
+  optim18 limits a mole fraction, which an empty product does not have, so
+  it keeps a trickle of benzene on each blender.  Here each limit is a
+  balance in flows (system/outerDict): a product of zero flow satisfies it,
+  and a blender whose inlets are all empty gives an empty product.
+\*---------------------------------------------------------------------------*/
+
+variables
+{
+    sPX   0.1;     // share of the pool sent to X
+    sPY   0.9;     // share of the pool sent to Y
+    sCX   0.1;     // share of the bypass sent to X
+    sCY   0.9;     // share of the bypass sent to Y
+}
+
+units
+(
+    { name pool;    type mixer;    inputs ( A B );        outputs ( P ); }
+    { name splitP;  type splitter; in P; outputs ( pX pY );
+      operation { fractions ( $sPX $sPY ); } }
+    { name splitC;  type splitter; in C; outputs ( cX cY );
+      operation { fractions ( $sCX $sCY ); } }
+    { name blendX;  type mixer;    inputs ( pX cX );      outputs ( X ); }
+    { name blendY;  type mixer;    inputs ( pY cY );      outputs ( Y ); }
+);

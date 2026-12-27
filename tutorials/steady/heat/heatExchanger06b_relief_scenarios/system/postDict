@@ -1,0 +1,86 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  heatExchanger06b_relief_scenarios -- the gas cooler of
+  heatExchanger06_gas_cooler_in_tubes and one RELIEF VALVE ON EACH SIDE of it.
+
+  TWO SIDES, TWO DESIGN PRESSURES.  Nitrogen at 1 atm runs in the tubes, water
+  at 3 bar abs in the shell.  `pressureDesign` is the pressure the exchanger is
+  rated and costed on, so it is the larger of the two sides.  A valve on an
+  exchanger with two design pressures says which `side` it is on, and is set at
+  that side's own.
+
+  THE DISCHARGE COEFFICIENT of a broken tube has no default.  0.61 is the
+  coefficient of a sharp-edged opening, the author's choice for a tube torn
+  across.
+
+  WHAT EACH SIDE FEARS.  The weak side, the tubes, fears the strong one: a tube
+  breaks and the water crosses.  It also fears its own outlet shutting, and the
+  two are worth comparing: the water is six times the mass of the nitrogen and
+  needs a third of the area, because a gas takes far more room.  The shell fears its own water: both its valves
+  are shut while hot nitrogen keeps flowing in the tubes, and a liquid that
+  cannot expand breaks what holds it.
+\*---------------------------------------------------------------------------*/
+
+sizing
+{
+    units
+    (
+        {
+            unitName    hx;
+            type        shellTubeHX;
+            material    carbonSteel;
+            designRules
+            {
+                pressureDesign       3.0;       // bar gauge, the larger of:
+                pressureDesignTube   1.0;       // bar gauge, the nitrogen side
+                pressureDesignShell  3.0;       // bar gauge, the water side
+            }
+        }
+
+        {
+            unitName    hx;
+            type        reliefValve;
+            material    carbonSteel;
+            designRules
+            {
+                side    tube;
+                scenarios
+                (
+                    { scenario tubeRupture;
+                      highPressureStream    coldShell;
+                      dischargeCoefficient  0.61; }
+                    { scenario blockedOutlet; }
+                );
+            }
+        }
+
+        {
+            unitName    hx;
+            type        reliefValve;
+            material    carbonSteel;
+            designRules
+            {
+                side    shell;
+                scenarios
+                (
+                    { scenario thermalExpansion;  blockedStream  coldShell; }
+                    { scenario tubeRupture;
+                      highPressureStream    hotTube;
+                      dischargeCoefficient  0.61; }
+                );
+                notCredible
+                (
+                    { scenario blockedOutlet;
+                      reason "the water comes from a pump that stops at 2.5 bar gauge, below the design pressure of the shell"; }
+                );
+            }
+        }
+    );
+}

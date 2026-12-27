@@ -27,7 +27,9 @@ What the user must bring (ask for what is missing, ONE question at a time):
    <w>; } ... );` (every method; a dimensional response needs a weight of the
    inverse dimensions, bracket form; see `outer-drivers.md`).
 5. The constraints: purity, capacity, temperature or pressure limits, a
-   recovery.  A constraint nobody states is violated by the optimum.
+   recovery.  A constraint nobody states is violated by the optimum.  A limit
+   on several responses together takes `terms ( { kpi <r>; weight <w>; } ... );`
+   in place of `kpi`.
 
 The order, one stop after each (the user reads and decides):
 
@@ -69,8 +71,12 @@ The order, one stop after each (the user reads and decides):
 
 A NON-CONVEX problem (a pooling blend: the quality of a pool times the flow
 it sends on is a bilinear term) has several KKT points; `method sqp;` certifies
-whichever one a start reaches and nothing about the others.  Keep a named
-carrier stream on a blender whose product can be empty, run from more than one
+whichever one a start reaches and nothing about the others.  Write a quality
+limit as a balance (`terms ( { kpi X.m_c; weight 1 h/kg; } { kpi X.F; weight
+-limit*MW h/kmol; } ); atMost 0;`), so that a product may be empty, and a split as
+one unknown (`complement`): `optim22_pooling_limits_in_flows`.  Beware of the answer
+"make nothing": it is stationary where every product gets the same blend.  With a
+limit on a mole fraction instead, keep a named carrier stream on the blender.  Run from more than one
 start (`optim18_pooling_two_optima`, `optim19_pooling_two_optima_start2`:
 266.69 and 40.04 money per hour, both CONVERGED), report each start's status,
 and take "the best of N" over CONVERGED runs only: a stopped run prints a
@@ -98,6 +104,7 @@ exists, and what does not:
 | pure-component vapour pressure, heat capacity | `vaporPressureFit`, `heatCapacityFit` | `fit/psat01_antoine_recovery`, `fit/cp01_polynomial_recovery` |
 | adsorption equilibrium points | `fitParameters`, `kind isotherm` | `adsorption/isotherm02_fit_jaschik` |
 | membrane rejection or flux against pressure | `fitParameters`, `kind membrane` | `membrane/labban2017_dspmde_validation`, `membrane/dspmde02_lab_characterisation_template` |
+| ultrafiltration flux on the plateau, at several concentrations (film coefficient and gel concentration) | `fitParameters`, `kind membrane`, `model gelPolarisation` | `../steady/membranes/membrane30_uf_bench_fit` |
 | batch concentration against time (one or several isotherms), nth order | `kinetics1D`: several isotherms `fit ( k0 Ea )`; one isotherm, write NO `k` and the op regresses it from the points (a declared `k` is the forward model, not a fit) | `kinetics/rate01_arrhenius_recovery`, `compare/compare_kinetics_order` |
 | plant flow meters that do not close a balance | `dataReconciliation` | `reconciliation/reconcile01_recycle_loop` |
 

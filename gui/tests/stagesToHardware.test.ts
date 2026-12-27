@@ -46,7 +46,7 @@ import { ABSORBER_ROWS, COLUMN_TYPE_ROWS } from "../src/ui/methods/stagesToHardw
 import { STAGES_QUIZ } from "../src/ui/methods/stagesToHardwareQuiz.js";
 import { STAGES_LIMITS, STAGES_OPENING, STAGES_STEPS } from "../src/ui/methods/stagesToHardwareLesson.js";
 import {
-  R9_SLOTS, packedPair, type PackedPair,
+  packedPair, type PackedPair,
   CASE_NAMES, caseText, deviceRows, diameterMargin, fastReaction, efficiencySpread, findBlock, golden, loopFacts, removeBlock, splitterCopy,
 } from "../src/ui/methods/stagesToHardwareFacts.js";
 
@@ -189,7 +189,7 @@ describe("(e) one quantity, one value, and the page renders", () => {
   });
 });
 
-describe("(e2) steps 11 and 12: goldens and named slots", () => {
+describe("(e2) steps 11 and 12: every number a golden's", () => {
   it("every row is the case's golden and the bed height equals the product the page forms", () => {
     const [c, n] = packedPair() as [PackedPair, PackedPair];
     expect(c.hog).toBe(expectedRow("co2Water", "H_OG_CO2_m"));
@@ -197,16 +197,24 @@ describe("(e2) steps 11 and 12: goldens and named slots", () => {
     expect(c.lOverV).toBe(expectedRow("co2Water", "L_over_V"));
     for (const r of [c, n]) expect(Math.abs(r.hog * r.nog - r.height) / r.height).toBeLessThan(1e-4);
   });
-  it("the engine prints no absorption factor, equivalent height or film share: the slots stay empty", () => {
-    const src = readFileSync(join(REPO, "src/unitOperations/separation/packed/PackedAbsorber.cpp"), "utf8");
-    expect(src).not.toMatch(/HETP_equivalent|"lambda_|absorptionFactor|liquidFilmShare|resistanceShare/);
-    expect(R9_SLOTS.map((x) => x.id)).toEqual(["lambda", "hetp", "liquid-share"]);
+  it("the absorption factor, the equivalent height and the liquid film's share are the goldens', and agree with each other", () => {
+    const [c, n] = packedPair() as [PackedPair, PackedPair];
+    expect(n.hetp).toBe(expectedRow("nh3Water", "HETP_equivalent_NH3_m"));
+    expect(c.liquidShare).toBe(expectedRow("co2Water", "liquidResistanceShare_CO2"));
+    // straight lines would give HETP = H_OG ln(lambda)/(lambda - 1); lambda varies along both beds, by little
+    for (const r of [c, n]) {
+      const lam = 1 / r.absorptionFactor;
+      expect(Math.abs((r.hog * Math.log(lam)) / (lam - 1) / r.hetp - 1)).toBeLessThan(0.02);
+    }
+    expect(c.liquidShare).toBeGreaterThan(0.5);
+    expect(n.liquidShare).toBeLessThan(0.5);
   });
-  it("the page shows the slots as slots, with no number", () => {
+  it("the page shows them, and no empty slot is left", () => {
     const out = html(null);
     expect(out).toContain('data-card="catalogue"');
     expect(out).toContain('data-card="film"');
-    expect(out.split('data-slot="').length - 1).toBe(3);
+    expect(out).not.toContain("data-slot=");
+    for (const r of packedPair()) expect(out).toContain(String(Number(r.absorptionFactor.toPrecision(4))));
   });
 });
 

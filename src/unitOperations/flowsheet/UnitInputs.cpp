@@ -132,6 +132,25 @@ static void refuseUnmodelledCarried(const std::string&               utype,
 //  Augment a unit's user dict with feed/composition (single-input) or
 //  inputStreams (multi-input), solver defaults, and resolved reaction ref.
 // ---------------------------------------------------------------------------
+//  THE THREE NAMES buildAugmentedDict WRITES ITSELF (C1085).  They carry the
+//  inlet to the unit and were dropped in silence when the case wrote them:
+//  `feed F1;` inside a rate-based column ran at exit 0 as if there were no
+//  feed.  An inlet is a wire, and a wire is written beside the unit's name.
+void refuseInletKeys(const DictPtr& udict)
+{
+    for (const char* key : { "feed", "composition", "inputStreams" })
+    {
+        if (!udict->found(key)) continue;
+        const bool word = std::holds_alternative<std::string>(udict->entryValue(key));
+        const std::string s = word ? udict->lookupWord(key) : "<stream>";
+        throw std::runtime_error("Flowsheet: unit '" + udict->lookupWordOrDefault("name", "?") + "' ("
+            + udict->lookupWordOrDefault("type", "?") + ") writes `" + key + (word ? " " + s + ";" : std::string(" ...;"))
+            + "` in its block, and no unit reads that key: an inlet is a wire.  Write `in " + s
+            + ";` for one inlet, or `inputs ( " + s + " ... );` for several, beside the unit's `name`,"
+              " with the stream's state in 0/" + s + ".");
+    }
+}
+
 DictPtr buildAugmentedDict(const DictPtr&                          udict,
     const std::string&                      utype,
     const std::map<std::string,ProcessStream>& streams,
@@ -146,6 +165,8 @@ DictPtr buildAugmentedDict(const DictPtr&                          udict,
     const DictPtr rxnLib = kineticsLibrary::materialise(reactionsDict, thermo);
     auto out = std::make_shared<Dictionary>(udict->lookupWord("name"));
     out->setSource("flowsheet-augmented");
+
+    refuseInletKeys(udict);
 
     // 1.  Copy user entries (skip meta and reserved names)
     for (const auto& key : udict->keys())

@@ -4,7 +4,7 @@ Ten litres of water hold NaCl and MgSO4, 0.02 kmol/m³ of each. They sit behind 
 nanofiltration membrane at 10 bar. Water is added as fast as it permeates, so the volume is
 constant. After 160 s, how much of each salt is left?
 
-**50.1 %**<!--golden: kpi retentate recovery_NaCl *100--> of the NaCl and **99.2 %**<!--golden: kpi retentate recovery_MgSO4 *100--> of the MgSO4 are still in the vessel, after 5.44<!--golden: kpi retentate diavolumes--> diavolumes of
+**50.2 %**<!--golden: kpi retentate recovery_NaCl *100--> of the NaCl and **99.2 %**<!--golden: kpi retentate recovery_MgSO4 *100--> of the MgSO4 are still in the vessel, after 5.44<!--golden: kpi retentate diavolumes--> diavolumes of
 wash water.
 
 ## What to look at
@@ -23,13 +23,13 @@ wash water.
 At constant volume and constant rejection the solute balance integrates to c/c0 = exp(−(1 − R) N).
 With the initial values for NaCl:
 
-    c/c0 = exp(−(1 − 0.8714) × 5.441) = exp(−0.700) = 0.497
+    c/c0 = exp(−(1 − 0.8714) × 5.442) = exp(−0.700) = 0.497
 
-The run prints 0.4967<!--golden: kpi retentate washoutIdeal_NaCl--> for this law and 0.5013<!--golden: kpi retentate washoutActual_NaCl--> for the vessel. The gap is the drift of the rejection.
+The run prints 0.4966<!--golden: kpi retentate washoutIdeal_NaCl--> for this law and 0.5019<!--golden: kpi retentate washoutActual_NaCl--> for the vessel. The gap is the drift of the rejection.
 
 ## What to try
 
-With `P_feed` changed to 20 bar the same 160 s pass 11.3 diavolumes and 23.8 % of the NaCl remains.
+With `P_feed` changed to 20 bar the same 160 s pass 11.3 diavolumes and 24.0 % of the NaCl remains.
 With `k_film` changed to 3×10^-5 m/s, salt piles up at the membrane: the initial NaCl rejection
 drops to 68 %, so each diavolume washes out more.
 

@@ -112,6 +112,11 @@ const kW = (): number => d(CASE_A, "water20", "thermal_conductivity_liquid");
 const kG = (): number => d(CASE_A, "n2gas20", "thermal_conductivity");
 const cpW = (): number => d(CASE_A, "refWater20", "cp");
 const cpG = (): number => d(CASE_A, "refN2_20", "cp");
+/** Air beside nitrogen (case B, the ideal-gas density of N2, O2 and Ar in the proportions of dry air). */
+export const air = (): { molarMass: number; rho: number; overNitrogen: number } => {
+  const rho = d(CASE_B, "G_air", "rho_vapour");
+  return { molarMass: d(CASE_B, "G_air", "MW"), rho, overNitrogen: 100 * (rho / rhoG() - 1) };
+};
 export const nuWater = (): number => muW() / rhoW();
 export const nuGas = (): number => muG() / rhoG();
 export const alphaWater = (): number => kW() / (rhoW() * cpW());
@@ -172,17 +177,17 @@ const LIQUIDS: readonly [string, string][] = [
   ["L_cyclohexane", "cyclohexane"], ["L_chloroform", "chloroform"], ["L_ethyleneGlycol", "ethylene glycol"],
   ["L_13Butanediol", "1,3-butanediol"],
 ];
-const GASES: readonly [string, string, string][] = [
-  ["G_N2", "R_N2", "nitrogen"], ["G_CO2", "R_CO2", "carbon dioxide"], ["G_CH4", "R_CH4", "methane"],
+/** Operation of the viscosity, operation and key of the density: a reference equation, or the ideal gas for hydrogen. */
+const GASES: readonly [string, string, string, string][] = [
+  ["G_N2", "R_N2", "rho", "nitrogen"], ["G_CO2", "R_CO2", "rho", "carbon dioxide"], ["G_CH4", "R_CH4", "rho", "methane"],
+  ["G_H2", "G_H2", "rho_vapour", "hydrogen"],
 ];
 export function fluidPoints(): FluidPoint[] {
   return [
     ...LIQUIDS.map(([id, label]): FluidPoint => ({ id, label, phase: "liquid", rho: d(CASE_B, id, "rho_liquid_kernel"), mu: d(CASE_B, id, "viscosity_liquid") })),
-    ...GASES.map(([g, r, label]): FluidPoint => ({ id: g, label, phase: "gas", rho: d(CASE_B, r, "rho"), mu: d(CASE_B, g, "viscosity") })),
+    ...GASES.map(([g, r, key, label]): FluidPoint => ({ id: g, label, phase: "gas", rho: d(CASE_B, r, key), mu: d(CASE_B, g, "viscosity") })),
   ];
 }
-/** Hydrogen: a viscosity row exists, a density row does not (no molar mass in the property route). */
-export const hydrogenViscosity = (): number => d(CASE_B, "G_H2", "viscosity");
 export interface SpanRow { id: string; what: string; low: string; high: string; factor: number; decades: number }
 export function spans(): SpanRow[] {
   const pts = fluidPoints();
@@ -191,12 +196,11 @@ export function spans(): SpanRow[] {
     return { id, what, low: lo.label, high: hi.label, factor: hi.v / lo.v, decades: Math.log10(hi.v / lo.v) };
   };
   const L = pts.filter((p) => p.phase === "liquid"), G = pts.filter((p) => p.phase === "gas");
-  const gasMu = [...G.map((p) => ({ label: p.label, v: p.mu })), { label: "hydrogen", v: hydrogenViscosity() }];
   return [
     span("liq-rho", "liquid density", L.map((p) => ({ label: p.label, v: p.rho }))),
     span("liq-mu", "liquid viscosity", L.map((p) => ({ label: p.label, v: p.mu }))),
-    span("gas-rho", "gas density (three gases with a reference equation)", G.map((p) => ({ label: p.label, v: p.rho }))),
-    span("gas-mu", "gas viscosity (four gases)", gasMu),
+    span("gas-rho", "gas density (four gases)", G.map((p) => ({ label: p.label, v: p.rho }))),
+    span("gas-mu", "gas viscosity (four gases)", G.map((p) => ({ label: p.label, v: p.mu }))),
   ];
 }
 /** The distance between the centres of the two clouds on each axis, in decades (page arithmetic on geometric means). */
@@ -257,13 +261,15 @@ export function seenTwice(): { what: string; a: number; b: number }[] {
 }
 
 // ---- step 7: latent heat, boiling point, vapour pressure (case C) -----------------------------
-export interface TroutonRow { id: string; label: string; Tb: number; hvap: number; entropy: number; head: number; hbonded: boolean }
+export interface TroutonRow { id: string; label: string; Tb: number; hvap: number; molarMass: number; perKg: number; entropy: number; head: number; hbonded: boolean }
 const LIQ3: readonly [string, string, boolean][] = [["toluene", "toluene", false], ["water", "water", true], ["ethanol", "ethanol", true]];
 /** Latent heat at the boiling point the package finds, over that temperature (the page's quotient). */
 export function troutonRows(): TroutonRow[] {
   return LIQ3.map(([id, label, hb]) => {
     const Tb = d(CASE_C, `tb_${id}`, "T_bubble"), hvap = d(CASE_C, `hv_${id}`, `Hvap_${id}`);
-    return { id, label, Tb, hvap, entropy: hvap / Tb, head: headNumber(hvap / Tb), hbonded: hb };
+    const molarMass = d(CASE_C, `hv_${id}`, "MW");
+    // J/mol over kg/kmol is kJ/kg
+    return { id, label, Tb, hvap, molarMass, perKg: hvap / molarMass, entropy: hvap / Tb, head: headNumber(hvap / Tb), hbonded: hb };
   });
 }
 /** The spread of the three entropies of vaporisation about the lowest (hydrogen-bonded over the non-bonded). */
@@ -324,8 +330,8 @@ export function areaFromGasFilm(): { estimate: number; engine: number } {
 
 // ---- step 10: two lines, a tank, the size of a plant -----------------------------------------
 export function lines(): { water: { f: number; rho: number; v: number; dPf: number }; gas: { f: number; rho: number; v: number }; waterRe: number; gasRe: number; densityRatio: number } {
-  const water = { f: k("P1", "frictionFactor"), rho: k("P1", "density"), v: k("P1", "velocity"), dPf: k("P1", "dP_friction") };
-  const gas = { f: k("P1", "frictionFactor", CASE_GAS_LINE), rho: k("P1", "density", CASE_GAS_LINE), v: k("P1", "velocity", CASE_GAS_LINE) };
+  const water = { f: k("P1", "frictionFactorDarcy"), rho: k("P1", "density"), v: k("P1", "velocity"), dPf: k("P1", "dP_friction") };
+  const gas = { f: k("P1", "frictionFactorDarcy", CASE_GAS_LINE), rho: k("P1", "density", CASE_GAS_LINE), v: k("P1", "velocity", CASE_GAS_LINE) };
   return { water, gas, waterRe: k("P1", "reynolds"), gasRe: k("P1", "reynolds", CASE_GAS_LINE), densityRatio: water.rho / gas.rho };
 }
 /** The exponent of the page's declared power law (the rule of the plant-cost chapter) and the sizes it is drawn between. */

@@ -117,7 +117,8 @@ public:
     {
         return { {"Q", "W"}, {"Q_kW", "kW"}, {"LMTD", "K"}, {"NTU", "-"},
                  {"effectiveness", "-"}, {"C_r", "-"}, {"T_hot_in", "K"},
-                 {"T_hot_out", "K"}, {"T_cold_in", "K"}, {"T_cold_out", "K"} };
+                 {"T_hot_out", "K"}, {"T_cold_in", "K"}, {"T_cold_out", "K"},
+                 {"tubeID", "m"}, {"tubeSideInput", "-"} };
     }
     std::optional<UnitProfile>    profile()         const override { return profile_; }
 

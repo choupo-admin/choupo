@@ -707,7 +707,6 @@ void FixedBedAdsorber::initialise(const DictPtr&       unitDict,
         startTime_     = cd->lookupScalarOrDefault("startTime", 0.0);
         endTime_       = cd->lookupScalar("endTime");
         deltaT_        = cd->lookupScalar("deltaT");
-        writeInterval_ = cd->lookupScalarOrDefault("writeInterval", deltaT_);
         adaptive_      =
             (cd->lookupWordOrDefault("timeStepping", "fixed") == "adaptive");
         //  The axial profiles are <t>/ files: they obey the declared
@@ -1250,7 +1249,7 @@ void FixedBedAdsorber::initialise(const DictPtr&       unitDict,
     tNow_  = startTime_;
     uIntegral_ = 0.0;
     uSegStart_ = startTime_;
-    nextProfile_ = startTime_;
+    startProfileDone_ = false;
     fPrev_.assign(nAds, 0.0);
     integral_.assign(nAds, 0.0);
     tCross5_.assign(nAds, -1.0);
@@ -1542,8 +1541,11 @@ void FixedBedAdsorber::initialise(const DictPtr&       unitDict,
         }
         if (writeProfiles_)
             std::cout << "  [fixedBedAdsorber '" << name_ << "'] axial profiles:"
-                         " <t>/" << name_ << ".profile every writeInterval = "
-                      << writeInterval_ << " s (columns z, c_i, q_i)\n";
+                         " <t>/" << profileLeaf_() << " in every <t>/ this run"
+                         " writes (solutionControl cadence), and 0/"
+                      << profileLeaf_() << " at the start (columns z, "
+                      << (ergun_ ? "P, " : "") << "c_i, q_i"
+                      << (thermal_ ? ", T" : "") << ")\n";
         else
             std::cout << "  [fixedBedAdsorber '" << name_ << "'] axial profiles:"
                          " NOT written -- solutionControl { write false; } is"
@@ -2694,18 +2696,43 @@ void FixedBedAdsorber::step(scalar t, scalar dt)
 }
 
 // -----------------------------------------------------------------------
-//  Profiles: <t>/<name>.profile, OpenFOAM-style physical-time directory.
+//  Profiles: <name>.profile, a RESULT of one instant (nothing reads it back).
+//  One text, two roads to the disk: the snapshot writer publishes it with
+//  every <t>/ (instantFiles); 0/ is the authored state, which the driver
+//  never publishes, so the start profile is the unit's one direct write.
 // -----------------------------------------------------------------------
-void FixedBedAdsorber::writeProfile_(scalar t) const
+std::string FixedBedAdsorber::profileLeaf_() const
 {
-    namespace fs = std::filesystem;
+    //  A unit may be named with a '/'; a file of the instant may not be.
+    std::string leaf = name_ + ".profile";
+    std::replace(leaf.begin(), leaf.end(), '/', '.');
+    return leaf;
+}
+
+std::vector<std::pair<std::string, std::string>>
+FixedBedAdsorber::instantFiles(scalar t) const
+{
+    if (!writeProfiles_) return {};
+    return {{profileLeaf_(), profileText_(t)}};
+}
+
+void FixedBedAdsorber::writeStartProfile_(scalar t) const
+{
     const std::string dir = SolutionWriter::formatTime(t);
     std::error_code ec;
-    fs::create_directories(dir, ec);
-    if (ec) return;   // profile IO must never kill the physics run
+    std::filesystem::create_directories(dir, ec);
+    std::ofstream f(dir + "/" + profileLeaf_());
+    f << profileText_(t);
+    f.close();
+    //  Profile IO never kills the physics run; it does not fail in silence.
+    if (!f)
+        std::cerr << "WARNING: fixedBedAdsorber '" << name_ << "': " << dir
+                  << "/" << profileLeaf_() << " could not be written.\n";
+}
 
-    std::ofstream f(dir + "/" + name_ + ".profile");
-    if (!f) return;
+std::string FixedBedAdsorber::profileText_(scalar t) const
+{
+    std::ostringstream f;
     const std::size_t nAds = adsIdx_.size();
     f << "# fixedBedAdsorber '" << name_ << "' axial profile at t = " << t
       << " s  (z [m]; c [mol/m3]; q [mol/kg])\n";
@@ -2741,6 +2768,7 @@ void FixedBedAdsorber::writeProfile_(scalar t) const
         if (thermal_) f << " " << cellT_(y_, j);
         f << "\n";
     }
+    return f.str();
 }
 
 sVector FixedBedAdsorber::cycleState() const
@@ -2758,14 +2786,11 @@ sVector FixedBedAdsorber::cycleState() const
 void FixedBedAdsorber::noteTimeAdvanced(scalar t)
 {
     tNow_ = t;
-    if (!writeProfiles_ || writeInterval_ <= 0.0) return;
-    while (t >= nextProfile_ - 1.0e-9)
+    //  The driver's own test for the instant it does not publish.
+    if (writeProfiles_ && !startProfileDone_ && std::abs(t) <= 1.0e-9)
     {
-        //  The profile is a file OF the <t>/ directory: written only at an
-        //  instant the driver gives a directory (cadence, C471), so a
-        //  directory never holds it alone.
-        if (dirDue_) writeProfile_(t);
-        nextProfile_ += writeInterval_;
+        startProfileDone_ = true;
+        writeStartProfile_(t);
     }
 }
 

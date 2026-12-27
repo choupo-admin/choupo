@@ -316,11 +316,12 @@ def basin(job):
             law % ("growth", nu({"substrateCOD": -1, "biomassCOD": y, "oxygenUsed": 1 - y}), "q %.12g 1/h; Ks %.12g kmol/m3;" % (KIN["muMax"] / y / 24, KIN["Ks"] / 1000),
                    "q * c[substrateCOD] / (Ks + c[substrateCOD]) * c[biomassCOD]")
             + law % ("decay", nu({"biomassCOD": -1, "oxygenUsed": 1}), "kd %.12g 1/h;" % (KIN["decay"] / 24), "kd * c[biomassCOD]"))
-        #  The constant-volume vessel keeps its MOLES constant and a pseudo-component counts one per kilogram, so the feed is made of
-        #  FLOW x WATER moles in all: then moles over flow is `age`, and the concentration n/V of the feed is `feed`, both exactly.
+        #  The constant-volume vessel keeps its LIQUID VOLUME and the pools carry none, so the feed brings the water of FLOW and the
+        #  charge the water of `volume`: then volume over flow is `age`, and the concentration n/V of the feed is `feed`, both exactly.
         volume, solute = FLOW * 24 * age, FLOW * feed / 1000
-        state(case / "0/feed", {"water": FLOW * WATER - solute, "substrateCOD": solute}, DECK["t"])
-        moles, seed = volume * WATER, volume * 0.02                        # the seed: 20 mg/L of organisms
+        state(case / "0/feed", {"water": FLOW * WATER, "substrateCOD": solute}, DECK["t"])
+        seed = volume * 0.02                        # the seed: 20 mg/L of organisms
+        moles = volume * WATER + seed
         (case / "0/internalStates/basin").write_text(
             'recordType internalState;\nunit "basin";\nequipment dynamicCSTR;\nholdup\n{\n T %.6g;\n P %g;\n V %.12g;\n totalMoles %.12g;\n molarComposition { water %.15g; substrateCOD 0; biomassCOD %.15g; oxygenUsed 0; }\n}\n'
             % (DECK["t"], ATM, volume, moles, 1 - seed / moles, seed / moles))

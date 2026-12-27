@@ -185,7 +185,7 @@ export const OFMU_STEPS: readonly LessonStep[] = [
       { sym: "x_\\mathrm{B,LM}", means: "log mean of the mole fraction of B across the liquid film" },
     ],
     note: "The engine differs from the textbook form here. Its rate-based segment "
-      + "(src/unitOperations/distillation/RateBasedSegment.cpp) uses the low-flux coefficient and writes the "
+      + "(src/unitOperations/distillation/RateBasedKernel.cpp) uses the low-flux coefficient and writes the "
       + "convective term explicitly, with the arithmetic mean of the compositions at the two faces of the "
       + "film, in the vapor film and in the liquid film: the split of the first line of the derivation. With "
       + "B stagnant that expression is the low-flux coefficient divided by the arithmetic mean of y_B, where "
@@ -278,7 +278,7 @@ export const OFMU_STEPS: readonly LessonStep[] = [
       + "pressures and a volatility (Missen, Eqs. 9.2-13, 9.2-14, p. 241), and with velocity coefficients and "
       + "the ratio of the two molar densities (Taylor and Kooijman, Eq. 3.68, p. 115). The engine differs "
       + "from this textbook practice: its rate-based segment "
-      + "(src/unitOperations/distillation/RateBasedSegment.cpp) forms no overall coefficient in its solution; "
+      + "(src/unitOperations/distillation/RateBasedKernel.cpp) forms no overall coefficient in its solution; "
       + "it solves both films with the interface compositions as unknowns and the interface in equilibrium. "
       + "The sum of resistances appears in that file as the first guess of the profile, 1/(1/β_V + m/β_L) on "
       + "the segment's own coefficients; in the limit mode kept for comparison with the {@transfer-unit|transfer-unit} bed, "
@@ -498,14 +498,14 @@ export const OFMU_STEPS: readonly LessonStep[] = [
       + "films with the interface as an unknown, in equilibrium at the K-values of the interface, so its "
       + "solution needs no overall coefficient and is not restricted to a straight equilibrium line; only its "
       + "limit mode linearizes the interface about the bulk liquid with one slope. It has no reaction in the "
-      + "film: the rate-based segment is a binary at total reflux, and the units absorber and stripper are {@equilibrium-stage|equilibrium "
-      + "stages}. The unit packedAbsorber solves the two films along the bed. The other units of the table keep the structure and change the driving "
+      + "film: the rate-based segment is a binary, at total reflux or with one feed, and the units absorber and stripper are {@equilibrium-stage|equilibrium "
+      + "stages}. The unit packedAbsorber solves the two films along the bed, with a reaction in the liquid when the case declares one. The other units of the table keep the structure and change the driving "
       + "force: numbers of transfer units on a tray, an enthalpy difference in the cooling tower, a pressure "
       + "difference less the osmotic pressure difference across a membrane, a difference of loading in an "
       + "adsorbent particle. The Theory Guide section on the rate-based segment writes its film equations in "
       + "full.",
     derivation: [
-      { step: "Rate-based packed segment (src/unitOperations/distillation/RateBasedSegment.cpp): the coefficient of "
+      { step: "Rate-based packed segment (src/unitOperations/distillation/RateBasedSegment.cpp and src/unitOperations/distillation/RateBasedKernel.cpp): the coefficient of "
           + "the vapor film, and the two film equations of the light key, each a diffusive term plus the total "
           + "transfer rate times the arithmetic mean of the film's two face compositions; the rates are in units "
           + "of V_ref:",
@@ -603,7 +603,7 @@ export const FLUX_HOMES: readonly FluxHome[] = [
     drivingForce: "mole-fraction difference across each film: y_i − y_b in the vapor, x_b − x_i in the liquid",
     coefficient: "β_V, β_L, dimensionless: c k a_e A_T Δz/V_ref, from k_G and k_L in m/s and a_e in m²/m³",
     relation: "w = β Δ + (arithmetic mean composition) w_t in each film; interface in equilibrium, y_i = K x_i",
-    file: "src/unitOperations/distillation/PackingRBF.cpp; src/unitOperations/distillation/RateBasedSegment.cpp",
+    file: "src/unitOperations/distillation/PackingRBF.cpp; src/unitOperations/distillation/RateBasedSegment.cpp; src/unitOperations/distillation/RateBasedKernel.cpp",
   },
   {
     unit: "tray, point efficiency",

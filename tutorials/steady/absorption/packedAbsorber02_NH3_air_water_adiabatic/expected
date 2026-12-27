@@ -11,10 +11,10 @@ stream  liquidOut              F                0.0338804808368  1e-4
 stream  liquidOut              T                305.401797517    1e-4
 kpi     scrubber               F_gasOut         0.0105639636077  1e-4
 kpi     scrubber               F_liquidOut      0.0338804808368  1e-4
-kpi     scrubber               H_OG_NH3_m       0.37595211956    1e-4
+kpi     scrubber               H_OG_NH3_m       0.377423140179   1e-4
 kpi     scrubber               L_in             0.0333333333333  1e-4
 kpi     scrubber               L_over_V         3                1e-4
-kpi     scrubber               N_OG_NH3         10.6396527427    1e-4
+kpi     scrubber               N_OG_NH3         10.5981843034    1e-4
 kpi     scrubber               P_gasIn_Pa       130000           1e-4
 kpi     scrubber               P_gasOut_Pa      129827.032537    1e-4
 kpi     scrubber               Q_henryLeg_kW    18.7167023631    1e-4
@@ -65,3 +65,6 @@ kpi     scrubber               gasOut_mistFraction 0                1e-4
 kpi     scrubber               gasOut_mistHeat_kW 0                1e-4
 kpi     scrubber               outerLastChange  1.67056774321e-12 1e-4
 kpi     scrubber               outerPassCapHit  0                1e-4
+kpi     scrubber               HETP_equivalent_NH3_m 0.681356556143   1e-4
+kpi     scrubber               absorptionFactor_NH3 3.75533603954    1e-4
+kpi     scrubber               liquidResistanceShare_NH3 0.174650704495   1e-4
