@@ -54,7 +54,8 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-import { inlineTexParses, renderTex, splitInlineTex } from "../src/ui/methods/lessonTex.js";
+import { displayPieces, inlineTexParses, renderTex, splitInlineTex } from "../src/ui/methods/lessonTex.js";
+import { fitScale, LEAST_FIT } from "../src/ui/methods/lessonStep.js";
 import type { LessonStep } from "../src/ui/methods/lessonStep.js";
 
 const MODULES = import.meta.glob("../src/ui/methods/*.{ts,tsx}");
@@ -247,3 +248,21 @@ describe("inline math in a line of text -- knob labels and tooltips", () => {
   });
 });
 
+
+describe("a displayed equation on a narrow page (C1097)", () => {
+  it("parts equations written side by side", () => {
+    expect(displayPieces(String.raw`a = b \qquad c = d`)).toEqual(["a = b", "c = d"]);
+    expect(displayPieces(String.raw`a = b,\quad c = d`)).toEqual(["a = b,", "c = d"]);
+    expect(displayPieces(String.raw`a = b \qquad \Rightarrow \qquad c = d`)).toEqual(["a = b", String.raw`\Rightarrow\quad c = d`]);
+    expect(displayPieces(String.raw`a \quad (T, P)`)).toHaveLength(1);
+  });
+  it("never parts what stands inside a brace, a pair or an environment", () => {
+    for (const s of [String.raw`\frac{a \qquad b}{c}`, String.raw`\left( a \qquad b \right)`,
+      String.raw`\begin{aligned} a &= b \qquad c = d \\ e &= f \end{aligned}`]) expect(displayPieces(s)).toEqual([s]);
+  });
+  it("shrinks no further than letters that can still be read", () => {
+    expect(fitScale(300, 331)).toBe(1);
+    expect(fitScale(400, 331)).toBeCloseTo(0.82, 6);
+    expect(fitScale(2000, 331)).toBe(LEAST_FIT);
+  });
+});

@@ -237,6 +237,9 @@ function drawBlock(doc: LessonDoc, b: LessonBlock, firstCheck = false): ReactNod
   );
 }
 
+/** The page of a lesson.  A long file path breaks at the edge of a phone and never widens the page. */
+const LESSON_PAGE = { flex: 1, minHeight: 0, overflowY: "auto", overflowWrap: "break-word" } as const;
+
 export function LessonDocument(
   { tool, doc, alerts }: { tool: MethodToolId; doc: LessonDoc; alerts?: ReactNode },
 ): JSX.Element {
@@ -247,7 +250,7 @@ export function LessonDocument(
   const firstCheckId = (doc.blocks ?? []).find((b) => b.anchor === "check")?.id;
   if (doc.form === "handbook") {
     return (
-      <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
+      <Box style={LESSON_PAGE} px="md" py="sm">
         <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
           <Box data-handbook-opening="">
             <Title order={3}>{doc.title}</Title>
@@ -273,7 +276,7 @@ export function LessonDocument(
     );
   }
   return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
+    <Box style={LESSON_PAGE} px="md" py="sm">
       <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
         <Box>
           <Title order={3}>{doc.title}</Title>

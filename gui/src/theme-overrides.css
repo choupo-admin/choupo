@@ -417,3 +417,9 @@ License
 /* The text face draws an `x` between digits as a multiplication sign (contextual
    alternates), so "2 x1" reads as "2 times 1": in these pages x is a variable. */
 body { font-feature-settings: "calt" 0; }
+
+/*  A lesson equation on a phone: less indent, so that more of it fits (C1097). */
+@media (max-width: 600px) {
+  [data-tex-display] .katex-display.fleqn > .katex { padding-left: 0.4em; }
+  [data-tex-display] .katex-display { margin: 0.6em 0; }
+}

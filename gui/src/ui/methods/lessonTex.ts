@@ -126,6 +126,38 @@ export function renderTex(source: string, mode: "display" | "inline"): TexRender
   }
 }
 
+/** The equations of one display, split where the source puts a wide space
+ *  (`\qquad`, or `\quad` after a comma) between them (C1097).  Two equations written side by side fit a
+ *  desk and not a phone; as separate pieces they stand side by side where
+ *  there is room and one below the other where there is not.  A space inside
+ *  braces, a `\left ... \right` pair or an environment joins what it stands
+ *  in, and a source with rows of its own is one piece. */
+export function displayPieces(source: string): string[] {
+  const out: string[] = [];
+  let depth = 0, from = 0;
+  for (const m of source.matchAll(/\\(begin|end|left|right|qquad|quad)(?![A-Za-z])|\\[^A-Za-z]|[{}]/g)) {
+    const t = m[0];
+    if (t === "{" || t === "\\begin" || t === "\\left") depth += 1;
+    else if (t === "}" || t === "\\end" || t === "\\right") depth -= 1;
+    else if (t === "\\\\" && depth === 0) return [source];
+    else if (depth === 0 && (t === "\\qquad" || (t === "\\quad" && /[,;]\s*$/.test(source.slice(from, m.index))))) {
+      out.push(source.slice(from, m.index));
+      from = m.index + t.length;
+    }
+  }
+  out.push(source.slice(from));
+  const pieces: string[] = [];
+  let lead = "";
+  for (const s of out.map((x) => x.trim()).filter((x) => x !== "")) {
+    // An arrow alone goes with the equation it leads to.
+    if (/^\\(?:Rightarrow|Longrightarrow|implies|iff|Leftrightarrow|Longleftrightarrow|rightarrow|to)$/.test(s)) { lead = `${s}\\quad `; continue; }
+    pieces.push(lead + s);
+    lead = "";
+  }
+  if (lead !== "") return [source];
+  return pieces.length > 1 && pieces.every(texParses) ? pieces : [source];
+}
+
 /** True when this LaTeX parses.  The whole point of exporting it separately
  *  is the test over the shipped corpus: every `formula`, every derivation
  *  `eq` and every `where` symbol in every lesson module is fed through this,
