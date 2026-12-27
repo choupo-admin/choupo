@@ -50455,8 +50455,9 @@ number from the plant's, $100\,(x_\mathrm{engine}/x_\mathrm{plant}-1)$.  The sum
 \dot Q_\mathrm{reb} + \dot Q_\mathrm{cond} = \dot Q_\mathrm{boundary},
 \end{equation}
 and the vapour sent to a total condenser, $\dot V_\mathrm{top} = D\,(1 + R)$ (the reflux $R\,D$ and the distillate $D$ leave the condenser
-together), which the chapter gives as the load of a failure of cooling.  The relief sizing of the engine evaluates a blocked outlet and a fire
-and refuses a failure of cooling by name (\file{src/postProcessing/sizing/ReliefValveSize.cpp}), so the chapter sizes no device.  The temperature
+together), which the chapter gives as the vapour a failure of cooling leaves without a condenser.  The relief sizing of the engine takes a larger flow
+for that cause, the same heat over the latent heat at the relieving pressure (\S\ref{sec:relief-cooling}); these cases declare no relief
+valve, so the chapter sizes no device.  The temperature
 profile of step~10 is a recorded run of the sibling case, held equal to the golden temperatures at its two ends.  \emph{Validity}: the rated tray
 is the plant's two-pass valve tray at the built diameter; the engine does not check valve weeping, and the case holds one pressure on every stage, so the
 pressure drop it reports is not fed back to the equilibrium.  The key compositions agree with the plant's within the rounding of its tables; the two minor
@@ -56386,6 +56387,246 @@ from the streams (planned for). The pressure-design wall
 thickness uses Eq.~\eqref{eq:asme-thickness} on the shell diameter.
 
 % ---------------------------------------------------------------------
+\section{Relief-valve sizing: the largest area among the declared causes}\label{sec:relief-valve-sizing}
+
+\begin{whatyoulllearn}
+How the \code{reliefValve} entry of the sizing pass sizes one pressure-relief valve for an item already
+sized: where the set pressure comes from, what each cause of overpressure asks the valve to pass, and the two
+equations that turn a flow into an area.
+\end{whatyoulllearn}
+
+A relief valve is sized for the worst thing that can credibly happen to the item it protects.  Nobody knows
+which cause that is before computing all of them, so the engine computes every cause the case DECLARES, each
+at its own relieving state, and keeps the largest \emph{area}, not the largest flow: a small vapour load can
+need a larger valve than a large liquid one.  The pass reads the converged run and changes no stream.
+
+\emph{What was read.}  The standards themselves (API STD 520 and 521, ASME BPVC Section~VIII) were not read.  The
+area equations and their constants are those of the open implementation~\cite{BellFluids}, which
+reproduces worked Examples~1, 2 and~5 of API~520 Part~I; the fire equation and its two coefficients are
+quoted by a DIERS document~\cite{DiersFire2018}.  Which causes are credible is the designer's judgement, and
+the case states it.
+
+\paragraph{Set pressure and relieving pressure.}  The set pressure $P_\mathrm{set}$ is the published
+\code{pressureDesign} of the protected item, a gauge pressure: the maximum allowable working pressure is taken
+equal to it, which is the smallest it can be.  While the valve passes its load the pressure is allowed to rise
+above it, and the absolute relieving pressure is
+\begin{equation}
+P_1 = P_\mathrm{atm} + \begin{cases}
+\max\!\left(1.10\,P_\mathrm{set},\; P_\mathrm{set} + 3\ \mathrm{psi}\right) & \text{every cause but fire}\\
+1.21\,P_\mathrm{set} & \text{fire,}\end{cases}
+\qquad P_\mathrm{atm} = 101\,325\ \mathrm{Pa}.
+\label{eq:relief-p1}
+\end{equation}
+A valve set below the pressure at which the unit runs would be open in normal operation.  The engine compares
+$P_\mathrm{set}$ with the gauge pressure of each \emph{outlet} of the unit and refuses by name when it is lower.
+Inlets are not compared: a let-down drum takes its feed far above its own design pressure and drops it at the
+inlet.
+
+\paragraph{Area for a gas or vapour.}  With $W$ in kg/h, $T_1$ in K, $M$ in kg/kmol, $P_1$ and the back pressure
+$P_2$ in kPa absolute, and $A$ in mm$^2$, critical flow holds while
+$P_2/P_1 \le \bigl(2/(k+1)\bigr)^{k/(k-1)}$ and
+\begin{align}
+A &= \frac{W}{C(k)\,K_d\,P_1\,K_b\,K_c}\sqrt{\frac{T_1 Z}{M}},\qquad
+C(k) = 0.03948\sqrt{k\left(\frac{2}{k+1}\right)^{\frac{k+1}{k-1}}}, \label{eq:relief-gas}\\
+A &= \frac{17.9\,W}{F_2\,K_d\,K_c}\sqrt{\frac{T_1 Z}{M\,P_1\,(P_1-P_2)}}\quad\text{(subcritical)},\qquad
+F_2 = \sqrt{\frac{k}{k-1}\,r^{2/k}\,\frac{1-r^{(k-1)/k}}{1-r}},\ \ r=\frac{P_2}{P_1}. \label{eq:relief-gas-sub}
+\end{align}
+$Z$ is the vapour root of the case's own package at $(T_1,P_1)$ and $k=c_p^\mathrm{ig}/(c_p^\mathrm{ig}-R)$ is the
+ideal-gas ratio, a stated limit near a critical point.  The constant $0.03948$ is not empirical: it is
+$3600\times10^{-3}\sqrt{10^{-3}/R}$, the isentropic choked nozzle in these units.
+
+\paragraph{Area for a liquid.}  With the volumetric flow $Q$ in L/min and $G$ the density over that of water
+(999.011 kg/m$^3$), Bernoulli's equation in the same units is
+\begin{equation}
+A = \frac{11.78\,Q}{K_d\,K_w\,K_c\,K_v}\sqrt{\frac{G}{P_1-P_2}}. \label{eq:relief-liquid}
+\end{equation}
+The coefficients $K_d$ (0.975 for a vapour, 0.65 for a liquid) and $K_b=K_c=K_w=K_v=1$ are preliminary-sizing
+values~\cite{BellFluids}; the run announces each one the case did not declare.
+
+\subsection{Blocked outlet}\label{sec:relief-blocked}
+The named outlet closes while everything upstream keeps coming, so the valve passes that stream's own mass flow at
+$P_1$: a vapour by \eqref{eq:relief-gas} or \eqref{eq:relief-gas-sub}, a liquid by \eqref{eq:relief-liquid} with the
+density of the stream.  A pump or a compressor that delivers less against a higher pressure is not modelled: the
+flow of the run is the hypothesis.  A two-phase outlet is refused; no two-phase method is implemented.
+
+\paragraph{A vapour is relieved at the temperature it has at $P_1$.}  The vapour outlet of a flash drum is at its dew
+point at the pressure of the run.  At the higher $P_1$ and the same temperature it would be a liquid, so what reaches
+the valve is the vapour the item holds at $P_1$:
+\begin{equation}
+T_1 = \max\bigl(T_\mathrm{run},\; T_\mathrm{dew}(P_1, y)\bigr). \label{eq:relief-t1}
+\end{equation}
+The hypothesis is \emph{the run's flow and composition, saturated at $P_1$}; the flow a flash at $P_1$ would give is
+not computed.  A superheated gas keeps its temperature.  When the package finds no dew point at $P_1$ the run's
+temperature is kept and the row says so.  For the benzene and toluene vapour of a drum at 370\,K relieved at
+4.31\,bar the dew point is 428\,K and the area grows by 8\,\%.
+
+\paragraph{A liquid that flashes in the valve.}  A liquid whose bubble pressure at $T_1$ is above the back pressure
+$P_2$ leaves the valve as two phases.  Equation~\eqref{eq:relief-liquid} is written for a liquid that stays liquid, and
+the vapour formed in the nozzle takes room the equation does not give it: the area is a \emph{lower bound}.  Every
+liquid outlet of a flash drum that runs above the back pressure is of this kind, because it is at its bubble point in the
+drum.  The engine
+keeps the number, prints the bubble pressure beside it and writes \emph{liquid equation on a flashing liquid: a lower
+bound} on the row and in the basis of the valve; the governing cause is then the largest of the areas computed, not
+of the areas needed.
+
+\subsection{Fire}\label{sec:relief-fire}
+A pool fire boils the liquid held in the item.  The heat absorbed is
+\begin{equation}
+\dot Q = C\,F\,A_\mathrm{wet}^{0.82},\qquad C = \begin{cases}43.19\ \mathrm{kW} & \text{adequate drainage and fire-fighting}\\
+70.96\ \mathrm{kW} & \text{otherwise}\end{cases}\quad(A_\mathrm{wet}\ \text{in m}^2),
+\label{eq:relief-fire}
+\end{equation}
+with the environment factor $F$ declared (1 for a bare wall).  The liquid boils at its bubble point $T_1$ at $P_1$ on
+the case's package and the flow is $W = \dot Q\,M_y/\lambda$, where $y$ is the first vapour, $M_y$ its molar mass and
+$\lambda=\sum_i y_i\lambda_i(T_1)$.  $\lambda_i$ is the package's vapour less liquid where its vapour carries a
+departure, and the record's Watson correlation where the vapour is an ideal gas; the run says which.  A liquid whose
+main component is above its critical pressure or temperature at $P_1$ has no latent heat and is refused.
+
+The wetted area is that of a cylinder with flat heads, of diameter $D$ and length $L$, filled to the fraction $f$ of
+its volume that the item's own \code{inventory} declares:
+\begin{align}
+\text{standing:}\quad & A_\mathrm{wet} = \pi D\,f L + \tfrac{\pi}{4}D^2, \label{eq:relief-wet-standing}\\
+\text{lying:}\quad & A_\mathrm{wet} = \tfrac{1}{2}\theta\,D L + 2f\,\tfrac{\pi}{4}D^2,\qquad
+\frac{\theta-\sin\theta}{2\pi} = f. \label{eq:relief-wet-lying}
+\end{align}
+$\theta$ is the central angle of the liquid's segment.  A drum sized by \code{drum \{\}} publishes whether it lies; an
+item that publishes no orientation is taken standing and the run says so.  The difference is small half full and is not
+small elsewhere: at 20\,\% full a lying shell is wetted over 34\,\% of its circumference, a standing one over 20\,\% of
+its wall.  The whole wetted area is taken, with no limit on the height the flames reach, which errs on the large side.
+
+\subsection{Cooling failure of a column}\label{sec:relief-cooling}
+The condenser of a column stops, and the heat $\dot Q_c$ it removed in the run has nowhere to go but the vapour.  All of it
+is taken as latent heat of the overhead at the relieving pressure:
+\begin{equation}
+W = \frac{\dot Q_c\,M_D}{\lambda(T_1)},\qquad T_1 = T_\mathrm{dew}(P_1, x_D),\qquad
+\lambda(T_1) = \sum_i x_{D,i}\,\lambda_i(T_1). \label{eq:relief-cooling}
+\end{equation}
+The vapour that reaches the valve is that of the top tray.  Below a total condenser it has the composition $x_D$ of the
+distillate, and it is at its dew point.  A partial condenser and a column with a decanter are refused: no stream of the
+run carries the composition of their overhead.  $\lambda_i$ is taken as in \S\ref{sec:relief-fire}.
+
+\paragraph{The load is an upper bound.}  The run prints three facts beside it and takes credit for none.  (1)~The
+overhead in normal operation, $V_\mathrm{top}M_D$ with $V_\mathrm{top}=D(1+R)$.  (2)~The vapour the reboiler's own duty
+would boil at $P_1$, and the temperature of the bottoms there: when the utility arrives colder than that, the
+reboiler cannot boil at all.  (3)~The vapour fraction of the feed in the run and its bubble point at $P_1$: a feed that
+brought heat as vapour may arrive as a liquid.
+
+\paragraph{Why it is larger than the overhead.}  On the column of
+\file{tutorials/steady/distillation/column17b\_relief\_scenarios} (benzene and toluene, 1\,atm, set pressure 2\,bar
+gauge) $\dot Q_c = 1311.58$\,kW, $T_1 = 398.7$\,K, $\lambda = 28\,192$\,kJ/kmol and $M_D = 78.80$\,kg/kmol give
+13\,198\,kg/h, against 11\,820\,kg/h of overhead: 12\,\% more.  The rise of pressure lowers $\lambda$ from 30\,871 to
+28\,192\,kJ/kmol, which is 9.5\,\%.  The other 2\,\% is not physics: the run condensed the overhead with the latent heat
+of an ideal-gas package, $\dot Q_c/V_\mathrm{top} = 31\,478$\,kJ/kmol (\code{cooling\_lambda\_run}), and
+\eqref{eq:relief-cooling} divides by the correlation of the substance records.  The valve needs 3840\,mm$^2$; the larger
+of the two blocked liquid outlets needs 105.
+
+\subsection{A broken tube}\label{sec:relief-rupture}
+An exchanger holds two pressures behind one thin wall.  One tube breaks clean across, and the fluid of the strong side
+crosses into the weak side through its two open ends,
+\begin{equation}
+A_o = 2\,\frac{\pi}{4}\,d_i^2 . \label{eq:relief-tube}
+\end{equation}
+The flow through them is that of the area equations solved for $W$: \eqref{eq:relief-liquid} gives Bernoulli,
+$W = C_d A_o\sqrt{2\rho\,(P_h-P_1)}$, and \eqref{eq:relief-gas} the choked nozzle.  No new constant enters.  The
+discharge coefficient $C_d$ is declared (about 0.6 for a sharp edge) and has no default, because the shape of a broken
+end is a judgement.
+
+$P_1$ is the relieving pressure of the weak side.  $P_h$ is the \emph{accumulated design pressure of the strong side},
+equation~\eqref{eq:relief-p1} with its own set pressure: the most that side may reach.  The flow from the pressure of the
+run is smaller and is printed beside it.  Three outcomes follow, and only the last one needs an area:
+\begin{itemize}
+\item $P_h$ does not reach the set pressure of the weak side: not a cause;
+\item $P_h$ lies between the set pressure and $P_1$: the valve opens and the pressure cannot build up;
+\item $P_h > P_1$: the valve must pass $W$.
+\end{itemize}
+A standard gives a rule that exempts a weak side built close enough to the strong one.  It was not read, and it is not
+applied.  Each side has its own valve, so the exchanger declares \code{pressureDesignTube} and
+\code{pressureDesignShell}, and the valve says which \code{side} it is on.  Behind the tubes of a column's condenser and
+reboiler runs a plant utility, whose fluid is not in the case's package: there only the pressures are compared, and
+a utility above the set pressure is reported as \code{notSized}.
+
+\subsection{A liquid shut in and heated}\label{sec:relief-expansion}
+A liquid trapped between two closed valves and heated has nowhere to expand.  From $dV=\beta V\,dT$ and
+$\Phi=\rho V c_p\,dT/dt$ the trapped volume cancels, and the valve must let out
+\begin{equation}
+\dot V = \frac{\beta\,\Phi}{\rho\,c_p},\qquad
+\beta = -\frac{1}{\rho}\left(\frac{\partial\rho}{\partial T}\right)_{\!P}. \label{eq:relief-expansion}
+\end{equation}
+$\Phi$ is the duty of the exchanger in the run, the largest heat the blocked side can receive while the other side keeps
+flowing.  $\beta$ is the slope of the package's own liquid density and $c_p$ that of its liquid enthalpy, both by a
+central difference of $\pm0.05$\,K at the inlet state.  A stream that \emph{loses} heat contracts and is refused, as is one
+that carries vapour.
+
+The tutorial \file{heatExchanger06b\_relief\_scenarios} does both on a gas cooler, with tubes of 16\,mm designed for 1\,bar gauge
+in a shell of 3.  One broken tube opens $402\,\mathrm{mm}^2$ and lets 18\,036 kg/h of water into the nitrogen side, two
+thirds of all the cooling water, which needs a valve of $497\,\mathrm{mm}^2$; the nitrogen itself, with its outlet shut,
+is 2801 kg/h and needs 1601.  Six times the mass needs a third of the area, because the liquid is some four
+hundred times denser.  On the shell side 86.7 kW into the trapped water ask for $0.34\,\mathrm{L/min}$ and
+$0.34\,\mathrm{mm}^2$, less than any valve that is made: the finding is that a valve must exist, not its size.  In both cases the
+fluid already in that side, and its own flow, are not added to the load.
+
+\subsection{A control valve fails open}\label{sec:relief-valve-open}
+The valve that feeds the item opens fully.  The load is what it passes then, less what it passes in the run, because the
+outlets still take the normal flow:
+\begin{equation}
+W = W_\text{open}(P_h\to P_1) - W_\text{normal} . \label{eq:relief-valve-open}
+\end{equation}
+$P_h$ is the pressure of the run upstream of the valve.  $W_\text{open}$ is the sizing equation of a control valve solved for the
+flow, with no attached fittings (Control Valve Handbook, 6th ed., pp.\ 111--117).  For a gas, in kg/h, bar and K,
+\begin{equation}
+W_\text{open} = 94.8\,C_v P_h Y\sqrt{\frac{x M}{T Z}},\qquad
+x=\min\!\left(\frac{P_h-P_1}{P_h},\,\frac{k}{1.4}\,x_T\right),\qquad Y = 1-\frac{x}{3\,(k/1.4)\,x_T},
+\label{eq:relief-valve-gas}
+\end{equation}
+and for a liquid, in $\mathrm{m}^3/\mathrm{h}$ and bar,
+\begin{equation}
+q_\text{open} = 0.865\,C_v\sqrt{\frac{\Delta P}{\rho/\rho_w}},\qquad
+\Delta P=\min\!\left(P_h-P_1,\;F_L^2\,(P_h-F_F P_v)\right),\qquad F_F = 0.96-0.28\sqrt{P_v/P_c} .
+\label{eq:relief-valve-liquid}
+\end{equation}
+$C_v$ and the factor of the valve ($x_T$ for a gas, $F_L$ for a liquid) are on its data sheet and not in the run, so both are
+required.  Wide open between the pressures of the run the valve must pass at least the run's own flow: a smaller $C_v$ is
+refused, because it is not the coefficient of that valve.  $P_v$ is the bubble pressure at the temperature of the liquid.  A mixture
+has no critical pressure in its records; the mole-fraction mean is used and the row says so.  A liquid that flashes, in the
+control valve or in the relief valve, keeps the liquid equation as a lower bound.  A feed that reaches the valve as two phases is
+refused.
+
+In the tutorial \file{letdown02\_regulator\_fails\_open} a gas at 140\,bar feeds a drum built for 5\,bar gauge through a valve of
+$C_v=0.25$.  Wide open it passes 313\,kg/h, choked; the run needs 95, and the relief valve takes 218.  A choked valve does not feel
+the pressure behind it, so the load follows from the valve that was bought and not from the process.
+
+What is not computed is the \emph{gas that follows a liquid}: a level valve that stays open empties the vessel upstream, and then
+passes its gas.  The word \code{gasBlowby} is refused by name, because the fluid of the run is not the one that arrives.
+
+\subsection{Every cause on paper}\label{sec:relief-table}
+The cause left off the list is the one that fails.  The run therefore prints a table with a row for every cause of the
+family, declared or not, writes it on the sheet of the valve and in \file{reports/equipment/reliefScenarios.csv}, and
+gives each row one of these states:
+\begin{description}
+\item[\code{GOVERNS}, \code{sized}] computed; the largest area governs.  A bound is written beside the word:
+  \code{lower} for a liquid that flashes in the valve, \code{upper} for a failed condenser.
+\item[\code{notCause}, \code{opens}, \code{notSized}] computed as far as the pressures: the strong side of an exchanger cannot
+  reach the set pressure, reaches it and cannot build it up, or carries a fluid the case does not describe.  When a row is
+  \code{notSized} the governing cause is the largest among the sized only, and the table says so.
+\item[\code{notCredible}] the case ruled the cause out in its \code{notCredible} list, which requires a reason.
+\item[\code{NOT DECLARED}] nobody said anything about it.  The facts of the run that bear on it are printed: an inlet above
+  the design pressure, a condenser duty, the exchangers of the unit.
+\item[\code{does not apply}] its load equation cannot be written for this unit: no condenser duty, no exchanger, no
+  component made or consumed in the run.
+\end{description}
+The last state is decided by the converged run and never by the name of the equipment.  A cause that is not declared is
+not an error and raises no warning: which causes are credible is the designer's judgement, and the table is where a
+second reader disputes it.
+
+\subsection{What the sizer does not do}\label{sec:relief-limits}
+The required area is published and no lettered orifice is chosen: the letter areas are a table of API~STD~526, a
+source that grants no reproduction.  The valve is not costed: the engine carries no cost correlation for a relief
+device.  Two-phase relief and runaway reactions are named and refused.  What follows
+the break of a tube in its first milliseconds, a pressure wave in the weak side, is not a steady flow and is not here.  The arithmetic is held to the \emph{Designing
+for overpressure} EduTool and to three published examples by the gate \code{check\_relief\_valve}; no number here has
+been compared with a valve in service.
+
+% ---------------------------------------------------------------------
 \section{Discounted cash flow: from a cost to a decision}\label{ch:economics}
 
 Costing (\S\ref{ch:cost-guthrie}) ends with a capital figure.  A capital
@@ -58915,6 +59156,15 @@ approach to falling-rate drying.
 
 \bibitem{vantLand2011} van~'t~Land, C.~M., \emph{Drying in the Process Industry},
 Wiley, 2011, Sec.~8.7 (p.~154): product recovery of a spray dryer.
+
+\bibitem{BellFluids} Bell, C., \emph{fluids: Fluid dynamics component of Chemical Engineering Design Library},
+open-source software (MIT licence), module \file{fluids/safety\_valve.py}.  The gas and liquid relief areas of
+API STD 520 Part~I and their constants, held there to the standard's worked Examples~1, 2 and~5; the standard itself
+was not read (Section~\ref{sec:relief-valve-sizing}).
+
+\bibitem{DiersFire2018} DIERS Users Group, \emph{Fire Exposure of Low Volatility Liquids}, Rev.~9, 2018.  Quotes the
+fire heat input of API STD 521, 6th ed.\ (2014), section 4.4.13.2.4.2, and its two coefficients; the standard itself
+was not read (Section~\ref{sec:relief-fire}).
 
 \bibitem{Rosen1977} Rosen, E. M., \& Pauls, A. C., ``Computer Aided
 Chemical Process Design: The FLOWTRAN System'', \emph{Computers \&

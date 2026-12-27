@@ -2421,7 +2421,9 @@ equations; the liquid equation; the standard orifice; disposal; two-phase ventin
 $Z$, $k$, the boiling temperature and the latent heat at the relieving state (an ammonia loop at 150 and 50\,bar, an acetone drum in a
 fire); the sizing arithmetic is the chapter's own, held to the published API~520 examples.  Where the engine is not the standard, both
 are named: $k$ is the ideal-gas ratio $c_p^\mathrm{ig}/(c_p^\mathrm{ig}-R)$, the engine's fire case takes the whole wetted area, and
-the engine's sizer applies the single-phase liquid equation to a saturated liquid that would flash.
+the engine's sizer marks the area of a saturated liquid that would flash as a lower bound.  A last example places eight causes of
+three shipped cases on one area axis, from recorded runs (a column whose condenser fails, the two sides of an exchanger, a drum
+behind a regulator that fails open), and the column at five design pressures: the load rises and the valve shrinks.
 
 \subsection*{Process safety: inherent safety and layers of protection \quad(\code{tool=process-safety})}\label{sec:edu-process-safety}
 A handbook chapter with a live engine.  The opening paragraph is the summary: a protective layer is a system with its own ways of
@@ -2997,8 +2999,7 @@ chapter that teaches the method: what the separation asks and what must close; t
 fixed; a first estimate by shortcut (the engine's stop on the full feed, verbatim, and the answer on the feed without the butenes); the
 stage-by-stage column against the plant's key purities; the utilities and the bare-module costs, the condenser's marked extrapolated; how real a
 tray is (the measured Murphree efficiency against an efficiency of one); the plant's valve tray rated at its built diameter; the two duties and their
-sum against the boundary heat; the temperature profile a controller starts from; the relief load of a failure of cooling, with the sizing that the engine
-refuses by name; and three live damaged copies of the case that the specification check refuses.  Four open problems on new states close the chapter, each
+sum against the boundary heat; the temperature profile a controller starts from; the vapour a failure of cooling leaves without a condenser; and three live damaged copies of the case that the specification check refuses.  Four open problems on new states close the chapter, each
 with its worked solution folded apart, and five multiple-choice questions.  The numbers are read from a table written from the cases' goldens
 (\code{bin/curate/c754\_case\_study\_table.py}) and held equal to them by a test; the page runs only the damaged copies.
 Two figures: the two loops of the column with every band as wide as its molar flow; and the temperature of the 75 stages beside its change from stage to stage.

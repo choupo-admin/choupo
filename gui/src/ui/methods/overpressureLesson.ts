@@ -171,7 +171,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "flow of the gas of API 520's Example 1, and needs the smaller area (two "
       + "different services, set side by side only for that).  In the acetone drum of Examples 3 and 4 a fire and a pump blocked into the drum are two causes, and Example 5 shows which one governs.  The engine's reliefValve sizer "
       + "takes the governing scenario the same way, by the largest area "
-      + "(src/postProcessing/sizing/ReliefValveSize.cpp:567).  A cause whose "
+      + "(the test rs.A_mm2 > Agov in src/postProcessing/sizing/ReliefValveSize.cpp).  A cause whose "
       + "discharge is two-phase -- a runaway that froths, a liquid that "
       + "flashes in the valve (the section on the liquid valve and the section on two-phase venting) -- cannot be sized by the "
       + "single-phase equations of the sizing sections.  It is marked as needing a "
@@ -284,16 +284,25 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "keeps coming with nowhere to go but the relief device.  The "
       + "relieving rate is the vapor the lost duty would have condensed, "
       + "which is why the condenser duty every Choupo column case publishes "
-      + "is a relief number as well as a utility number.  Two corrections a "
-      + "real study makes are named and not taken here: the vapor is at "
-      + "the relieving pressure, not the operating one, so its latent heat "
-      + "and composition shift; and a reboiler that loses its own heat "
-      + "medium at the same moment makes less vapor.",
-    formula: String.raw`W = \frac{\dot Q_\mathrm{c}}{\lambda}`,
+      + "is a relief number as well as a utility number.  The vapor relieved is the "
+      + "column's overhead: it has the composition of the distillate and is at its "
+      + "{@dew-point|dew point} at the relieving pressure.  Its latent heat is smaller there than at "
+      + "the operating pressure, so the same heat makes more vapor than the "
+      + "condenser receives in normal operation.",
+    formula: String.raw`W = \frac{\dot Q_\mathrm{c}}{\lambda(p_1)}`,
     where: [
       { sym: "\\dot Q_\\mathrm{c}", means: "the condenser duty that is lost",
         unit: "W" },
+      { sym: "\\lambda(p_1)", means: "the latent heat of the overhead vapor at its dew point at the relieving "
+        + "pressure", unit: "J/kg" },
     ],
+    note: "This flow is an upper bound.  As the pressure rises the bottoms boil hotter, so the reboiler "
+      + "sends in less heat and may stop boiling altogether; and a feed that arrived partly as vapor may arrive as liquid.  "
+      + "The engine's reliefValve sizer computes the cause (scenario coolingFailure) and prints those facts "
+      + "beside the load without taking credit for them.  On a benzene and toluene column designed for 2 bar "
+      + "gauge (the case column17b_relief_scenarios) it relieves 13 198 kg/h where the overhead in normal operation is "
+      + "11 820 kg/h, and needs 3840 mm2, against 105 mm2 for the larger of the two blocked liquid "
+      + "outlets.  Its steam arrives at 400.3 K and the bottoms would boil at 427.8 K, so the real load is smaller.",
   },
   {
     n: 5,
@@ -586,17 +595,17 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "delivering cold acetone, far below its boiling point) instead of "
       + "checking it.  The engine's reliefValve sizer applies the same "
       + "equation to a blocked liquid outlet "
-      + "(reliefMath::liquidArea in src/postProcessing/sizing/ReliefValveSize.cpp) and tests "
-      + "neither pressure: its two-phase refusal reads the stream's vapor "
-      + "fraction in the vessel (the TWO-PHASE refusal in ReliefValveSize.cpp), not what the "
-      + "liquid does in the valve.  In the green-ammonia basic design the "
+      + "(reliefMath::liquidArea in src/postProcessing/sizing/ReliefScenarios.cpp).  It compares the liquid's "
+      + "{@bubble-point|bubble pressure} with the back pressure, not with the vena contracta: where it is above, the liquid flashes, "
+      + "and the row says that its area is a lower bound (flashingOf in the same file).  A stream that is already "
+      + "two-phase in the vessel is refused.  In the green-ammonia basic design the "
       + "three liquid scenarios are drum liquids, saturated at their drums' "
       + "pressures, and the sizer relieves them to its default atmospheric "
       + "back pressure: the Separator's (140 bar) and LetdownHP's liquids "
-      + "flash, and StorageFlash's, saturated at 1 atm itself, leaves at its "
-      + "own vapor pressure with the vena contracta below it.  Their "
-      + "published areas -- the LetdownHP and StorageFlash valves' governing "
-      + "ones among them -- rest on the hypothesis this section names.",
+      + "flash, and are marked; StorageFlash's, saturated at 1 atm itself, leaves at its "
+      + "own vapor pressure with the vena contracta below it, which the comparison does not see.  The "
+      + "governing area of the LetdownHP valve is therefore a lower bound, and that of the StorageFlash valve "
+      + "rests on the hypothesis this section names.",
   },
   {
     n: 11,
@@ -767,6 +776,28 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "of the reaction; the vent must handle the largest value \\(\\dot Q_\\mathrm{r}\\) takes "
       + "while it is open, which the integral does not fix.",
   },
+  {
+    n: 15,
+    title: "Every cause of three items",
+    body: "The causes above are now worked on equipment taken from converged flowsheets: a benzene and "
+      + "toluene column with a failed condenser and two blocked outlets; a gas cooler with a relief valve on each "
+      + "side, one for a broken tube and one for water shut in and heated; and a small fuel drum behind a regulator "
+      + "that holds back a gas at 140 bar.  The engine computes each load at its own relieving state and compares the areas.  Before reading Example 7: "
+      + "a liquid row that carries six times the mass of a gas row on the same exchanger, does it need the larger valve?  "
+      + "A leak that asks for a third of a square millimeter, may it be left without one?  The formula is the load of the drum: "
+      + "a control valve that fails open passes its full capacity, and the outlets still take the normal flow.",
+    formula: String.raw`W = W_\mathrm{open} - W_\mathrm{normal}`,
+    where: [
+      { sym: "W", means: "the relieving rate of the failed control valve", unit: "kg/h" },
+      { sym: "W_\\mathrm{open}", means: "what the valve passes fully open, from its upstream pressure to the relieving "
+        + "pressure of the vessel; it follows from the size of the valve that was bought", unit: "kg/h" },
+      { sym: "W_\\mathrm{normal}", means: "what the valve passes in normal operation, which still leaves by the "
+        + "outlets", unit: "kg/h" },
+    ],
+    note: "The engine lists every cause of the family for each valve, declared or not.  A cause ruled out carries its "
+      + "reason, and a cause nobody has judged is written as not declared, because the cause left off the list is the one "
+      + "that fails.",
+  },
 ];
 
 export const OVERPRESSURE_LIMITS: readonly LessonLimit[] = [
@@ -810,12 +841,12 @@ export const OVERPRESSURE_LIMITS: readonly LessonLimit[] = [
       + "out of the comparison that picks the governing area." },
   { id: "liquid-flash",
     title: "Liquid equation and flashing",
-    body: "Neither this chapter's arithmetic nor the engine's reliefValve sizer tests "
+    body: "This chapter's arithmetic does not test "
       + "whether a relieved liquid reaches its vapor pressure in the valve "
       + "(the section on the liquid valve).  Example 4 declares the hypothesis on its one liquid "
-      + "case; the sizer applies the single-phase equation to saturated "
-      + "drum liquids that would flash, and its areas for them carry that "
-      + "hypothesis." },
+      + "case.  The engine's reliefValve sizer compares the bubble pressure with the back pressure and marks the area of "
+      + "a liquid that flashes as a lower bound; it has no two-phase equation, and it does not see a pressure "
+      + "below the back pressure inside the nozzle." },
   { id: "fire-scope",
     title: "Fire case",
     body: "The wetted-vessel case is the only fire case treated.  A vessel full of gas in a fire, whose wall overheats because "
@@ -878,5 +909,17 @@ export const OVERPRESSURE_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 3,
     feedback: "Only the vapor carries latent heat, so to remove the same power the vent must pass 1/x times the mass.  That is why a two-phase vent is sized by a different method from the single-phase equations (two-phase venting).",
+  },
+  {
+    id: "stronger-shell", steps: [4, 15],
+    q: "The shell of a column is rebuilt for a higher design pressure.  Its condenser fails.  What happens to the relief load and to the valve?",
+    options: [
+      "Both fall: a stronger shell needs less protection",
+      "The load rises a little and the valve becomes much smaller",
+      "Both rise, because the pressure is higher",
+      "Neither changes: the condenser duty is the same",
+    ],
+    correct: 1,
+    feedback: "The latent heat falls as the pressure rises, so the same heat makes more vapor; and a denser vapor behind a higher pressure passes a much smaller opening.  From 1 to 8 bar gauge the recorded column relieves about a fifth more mass through less than a third of the area (every cause of three items).",
   },
 ];

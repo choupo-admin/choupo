@@ -185,6 +185,64 @@ inline scalar liquidArea(scalar Q_L_min, scalar G, scalar dP_kPa,
     return api520Liquid * Q_L_min / (Kd * Kw * Kc * Kv) * std::sqrt(G / dP_kPa);
 }
 
+//  ---- the same two equations, solved for the flow -------------------------------
+//
+//  What an opening of area A passes with a discharge coefficient Cd: the area
+//  equations are linear in the flow, so the inverse is one division and holds
+//  the forward equation's constants by construction (C645: a broken tube).
+
+//  kg/h of a gas; pressures kPa ABSOLUTE.
+inline scalar gasFlow(scalar A_mm2, scalar T_K, scalar Z, scalar M, scalar k,
+                      scalar P1_kPa, scalar P2_kPa, scalar Cd)
+{
+    return A_mm2 / gasArea(1.0, T_K, Z, M, k, P1_kPa, P2_kPa, Cd, 1.0, 1.0).A_mm2;
+}
+
+//  L/min of a liquid.
+inline scalar liquidFlow(scalar A_mm2, scalar G, scalar dP_kPa, scalar Cd)
+{
+    return A_mm2 / liquidArea(1.0, G, dP_kPa, Cd, 1.0, 1.0, 1.0);
+}
+
+//  ---- a control valve, wide open ---------------------------------------------
+//
+//  The sizing equations of a control valve solved for the flow (C645), with no
+//  attached fittings (F_P = 1).  Control Valve Handbook, 6th ed.: N1 for m3/h
+//  and bar, N8 for kg/h, bar and K, the Equation Constants table, p. 111; the
+//  choked liquid drop and F_F, p. 113; F_gamma, x choked and Y, p. 117.
+
+constexpr scalar valveN1 = 0.865;       // N1_M3H_BAR of controlValveMath.ts
+constexpr scalar valveN8 = 94.8;
+
+struct ValveGasFlow { scalar W_kg_h = 0.0, x = 0.0, xChoked = 0.0, Y = 0.0; };
+
+//  kg/h of a gas; pressures bar ABSOLUTE, T and Z of the UPSTREAM state.
+inline ValveGasFlow valveGasFlow(scalar Cv, scalar xT, scalar T_K, scalar Z,
+                                 scalar M, scalar k, scalar Ph_bar, scalar P1_bar)
+{
+    ValveGasFlow f;
+    f.xChoked = k / 1.4 * xT;
+    f.x = std::min((Ph_bar - P1_bar) / Ph_bar, f.xChoked);
+    f.Y = 1.0 - f.x / (3.0 * f.xChoked);
+    f.W_kg_h = valveN8 * Cv * Ph_bar * f.Y * std::sqrt(f.x * M / (T_K * Z));
+    return f;
+}
+
+//  The liquid's critical pressure ratio factor F_F.
+inline scalar liquidFF(scalar Pv, scalar Pc) { return 0.96 - 0.28 * std::sqrt(Pv / Pc); }
+
+//  The pressure drop above which a liquid's flow no longer grows, bar.
+inline scalar valveLiquidChokedDrop(scalar FL, scalar Ph_bar, scalar Pv_bar, scalar Pc_bar)
+{
+    return FL * FL * (Ph_bar - liquidFF(Pv_bar, Pc_bar) * Pv_bar);
+}
+
+//  m3/h of a liquid of specific gravity G through a drop in bar.
+inline scalar valveLiquidFlow(scalar Cv, scalar dP_bar, scalar G)
+{
+    return valveN1 * Cv * std::sqrt(dP_bar / G);
+}
+
 //  ---- the fire case ---------------------------------------------------------
 
 //  The coefficient of Q = C F A^0.82 in W with A in m2.      fireCoefficientSI
@@ -192,6 +250,38 @@ inline scalar fireCoefficientSI(bool adequate)
 {
     const scalar c = adequate ? fireCAdequate : fireCInadequate;
     return c * btuPerHourW * std::pow(ft2PerM2, fireExponent);
+}
+
+//  THE WETTED SURFACE OF A CYLINDER WITH FLAT HEADS [m2], filled to the
+//  fraction f of its volume.  Standing: the wall up to the level f H and the
+//  bottom head.  Lying: the liquid's cross-section is the circular segment of
+//  central angle theta with (theta - sin theta)/(2 pi) = f, so the wetted arc
+//  is D theta/2 along the length, and f of each of the two heads.  The heads
+//  are taken flat in both, which is how the drum sizers publish D and H.
+inline scalar wettedAreaStanding(scalar D, scalar H, scalar f)
+{
+    const scalar pi = 3.14159265358979323846;
+    return pi * D * (f * H) + pi * D * D / 4.0;
+}
+
+//  The central angle [rad] of the liquid's segment in a lying cylinder.
+//  Monotone in theta: bisection on [0, 2 pi].
+inline scalar wettedAngle(scalar f)
+{
+    const scalar twoPi = 2.0 * 3.14159265358979323846;
+    scalar lo = 0.0, hi = twoPi;
+    for (int i = 0; i < 100; ++i)
+    {
+        const scalar mid = 0.5 * (lo + hi);
+        ((mid - std::sin(mid)) / twoPi < f ? lo : hi) = mid;
+    }
+    return 0.5 * (lo + hi);
+}
+
+inline scalar wettedAreaLying(scalar D, scalar L, scalar f)
+{
+    const scalar pi = 3.14159265358979323846;
+    return L * D * wettedAngle(f) / 2.0 + 2.0 * f * pi * D * D / 4.0;
 }
 
 //  The heat a pool fire puts into the wetted surface [W].       fireHeatInput

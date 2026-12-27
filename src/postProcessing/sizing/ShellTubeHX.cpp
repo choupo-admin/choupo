@@ -418,6 +418,47 @@ std::vector<EquipmentSizing> ShellTubeHX::size(const std::string& unitName,
     const Material&         material,
     const DictPtr&          designRules) const
 {
+    std::vector<EquipmentSizing> items =
+        sizeRoutes(unitName, result, material, designRules);
+    //  TWO SIDES, TWO DESIGN PRESSURES (C645).  Published only when declared,
+    //  so every other sheet is what it was; the relief valve of one side is
+    //  set at that side's own.
+    const bool tube  = designRules->found("pressureDesignTube");
+    const bool shell = designRules->found("pressureDesignShell");
+    if (!tube && !shell) return items;
+    const std::string who = "ShellTubeHX: unit '" + unitName + "'";
+    if (tube != shell)
+        throw std::runtime_error(who + " declares `pressureDesign"
+            + std::string(tube ? "Tube" : "Shell") + "` and not `pressureDesign"
+            + (tube ? "Shell" : "Tube") + "`.  The two sides are declared"
+              " together, or neither is and `pressureDesign` is the pressure of"
+              " both.");
+    const scalar Pt = designRules->lookupScalarIn("pressureDesignTube", Dims::pressure, "bar");
+    const scalar Ps = designRules->lookupScalarIn("pressureDesignShell", Dims::pressure, "bar");
+    const scalar P  = designRules->lookupScalarIn("pressureDesign", Dims::pressure, "bar");
+    if (!(Pt > 0.0) || !(Ps > 0.0)
+        || std::abs(std::max(Pt, Ps) - P) > 1.0e-9 * P)
+    {
+        std::ostringstream m;
+        m << who << ": `pressureDesign` " << P << " bar is not the larger of"
+          << " `pressureDesignTube` " << Pt << " bar and `pressureDesignShell` "
+          << Ps << " bar.  It is the pressure the exchanger is rated and costed"
+             " on, so it is the larger of its two sides.";
+        throw std::runtime_error(m.str());
+    }
+    for (auto& d : items)
+    {
+        d.set("pressureDesignTube",  Pt, "bar");
+        d.set("pressureDesignShell", Ps, "bar");
+    }
+    return items;
+}
+
+std::vector<EquipmentSizing> ShellTubeHX::sizeRoutes(const std::string& unitName,
+    const SimulationResult& result,
+    const Material&         material,
+    const DictPtr&          designRules) const
+{
     auto kpiIt = result.kpis.find(unitName);
     if (kpiIt == result.kpis.end())
         throw std::runtime_error("ShellTubeHX: unit '" + unitName

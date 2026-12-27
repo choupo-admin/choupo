@@ -605,6 +605,11 @@ int HeatExchanger::solve(const DictPtr& dict,
                       " inlet pressure.");
 
         // --- KPIs (geometry-mode) -----------------------------------------
+        //  The two facts of the bundle another item reads (C645: the relief
+        //  of a broken tube): the bore of one tube, and WHICH INPUT flows in
+        //  the tubes, 1 or 2 as the unit's `inputs` list them.
+        geomKpis["tubeID"]       = tubeID;
+        geomKpis["tubeSideInput"] = tubeIsS0 ? 1.0 : 2.0;
         geomKpis["dP_tube_kPa"]  = dP_tube  / 1000.0;
         if (shellDp)
         {

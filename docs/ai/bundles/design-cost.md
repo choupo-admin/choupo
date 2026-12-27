@@ -376,7 +376,7 @@ SIZER, not always the unit type.
 | `compressor` | compressor | `pressureDesign`; power only unless `design { }` is present: then machine, stages, intercoolers, driver (keys: unit-ops.md), sheet `design/<unit>/compressor` |
 | `pfr` | catalyst bed | passes the bed's `V_R`; catalyst charge costed from a DECLARED bulk density and unit price |
 | `ratedMachine` | a machine with a vendor rating | pack `batch-plant` (kinds `batchVolume massRate tabletPress packagingLine`); `kind volumeRate` rates a PUMP: `rating { maxFlowPerUnit 500 m3/h; origin literature|assumed; source; reason; [pressureRating] }`, `installed { count }`, `spare { count }`, `perTrain yes;` (no batch plan) |
-| `reliefValve` | protects a sized item | API 520 area for declared `blockedOutlet`/`fire` scenarios; NOT costed |
+| `reliefValve` | protects a sized item | relief area of each declared `scenario` (words and keys: case-layout.md); NOT costed |
 | `storage` list | atmospheric tanks | `{ stream <s>; material; storageTime 21 day; fillFraction 0.9; maxTankVolume 30000; }` or `{ unit <storageTank unit>; material; maxTankVolume; }`; a gas is refused |
 
 * Not sized: pumps (except `volumeRate`), valves, mixers, splitters, solid
@@ -385,8 +385,7 @@ SIZER, not always the unit type.
 * Hand estimate first: exchanger A = Q / (U x LMTD); vessel V = flow x
   residence time (+ 20-50 % margin); compare with the table printed.
 * Output: the Sizing table (size, wall, weight), `design/<unit>/<item>` (one
-  dictionary per physical item, regenerated each run: inlets, outlets, sizes with
-  units, `basis`, `assumed`), `sizing.csv`; each item's plant TAG (`P-101A`) and the equipment list (§2b).
+  dictionary per item: inlets, outlets, sizes with units, `basis`, `assumed`), `sizing.csv`; each item's plant TAG (`P-101A`) and the equipment list (§2b).
 
 ### 2b. The plant tag and the equipment list
 
@@ -410,8 +409,7 @@ costing
   (target-year CEPCI index) yourself and cite it.
 * A size OUTSIDE the correlation's range is costed anyway and ANNOUNCED
   `[validity] ... OUTSIDE the correlation range [10, 1000] -- cost
-  EXTRAPOLATED` (a 2.9 m2 exchanger is).  It is not hidden: the case is scaled or
-  the item is quoted.
+  EXTRAPOLATED` (a 2.9 m2 exchanger is): scale the case or quote the item.
 * Items with no correlation (rated machines, a building, a catalyst, trays
   without `trayMaterial`) are listed under `NOT COSTED` and the total says
   `-- INCOMPLETE` if one that SHOULD have cost failed.  A `quotes` entry

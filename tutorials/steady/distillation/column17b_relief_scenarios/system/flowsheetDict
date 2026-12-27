@@ -1,0 +1,59 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  column17b_relief_scenarios  --  the column of column17_exchanger_design,
+  unchanged, with a RELIEF VALVE on its shell.
+
+  The benzene/toluene column below is column17's to the last key.  What
+  changes is system/postDict: the last entry sizes one pressure-relief valve
+  for the shell, on three causes of overpressure the case declares:
+
+    * the cooling of the condenser fails;
+    * the distillate line is blocked;
+    * the bottoms line is blocked.
+
+  The question: which cause sets the size of the valve, and what does the
+  column really make when nothing condenses any more?  Read the README.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        column17;
+        type        distillationColumn;
+        in          feed;
+        outputs     ( distillate  bottoms );
+
+        operation
+        {
+            nStages        15;
+            feedStage      8;
+            refluxRatio    2.0;
+            distillateRate 50.0 kmol/h;
+            P              1.01325 bar;
+
+            hydraulics
+            {
+                trayType               sieve;
+                traySpacing            0.50;     // m
+                weirHeight             0.050;    // m
+                holeDiameter           5.0e-3;   // m
+                holeAreaFraction       0.10;     // A_holes / A_active
+                downcomerAreaFraction  0.12;     // A_downcomer / A_tower
+                weirLengthFraction     0.77;     // l_weir / D  (goes with 0.12)
+                orificeCoefficient     0.84;     // C_o -- read off the Liebson chart
+                floodFraction          0.80;     // design target
+                K2                     30.7;     // weep chart at h_w + h_ow ~ 60 mm
+            }
+        }
+
+        compositionTol   1e-7;
+        maxOuterIter     200;
+    }
+);

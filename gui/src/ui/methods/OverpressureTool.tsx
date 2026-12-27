@@ -30,7 +30,11 @@
        blocked into the drum;
     5  the comparison of Examples 3 and 4 on one drum: the largest area
        governs;
-    6  the same heat vented two-phase, a restricted energy estimate.
+    6  the same heat vented two-phase, a restricted energy estimate;
+    7  every cause of a column, an exchanger and a drum, recorded from the
+       engine's reliefValve sizer (overpressureReliefTable.json, written by
+       bin/curate/c645_relief_rows.py), and the column at five design
+       pressures.
 
   CHART COLOURS.  The ladder takes the semantic inks (inkVar): info for the
   MAWP and the accumulation band, warning for the relieving pressure.  Every
@@ -58,13 +62,13 @@ import {
 import {
   ACCUMULATION, DESIGN_GUIDE_RELIEF, FIRE_COMPONENT, FIRE_DEFAULT_MAWP_BARG,
   FIRE_OP, FIRE_SHIPPED_T_K, LOOP_OPERATING, LOOP_OPS, PSI_PA, P_ATM_PA,
-  RELIEF_WITNESS_FIRE, RELIEF_WITNESS_LOOP, SET_LIMITS, WATER_REF_DENSITY,
+  RELIEF_ROWS, RELIEF_SWEEP, RELIEF_WITNESS_FIRE, RELIEF_WITNESS_LOOP, SET_LIMITS, WATER_REF_DENSITY,
   fireCoefficientSI, fireHeatInput, fireOverrides,
   fireRunState, fireVapourRate, gasArea, governingScenario, liquidArea,
   liquidMassFlow, loopGas, loopOverrides, maxAccumulatedGauge,
   preliminaryLadder, readPoint, recordScalar, relievingPressureAbs,
-  specificGravity, ventMassFlow, type DeviceCase, type GasSizing, type LoopOp,
-  type ReliefScenario,
+  sizedRows, specificGravity, ventMassFlow, type DeviceCase, type GasSizing, type LoopOp,
+  type ReliefRow, type ReliefScenario,
 } from "./overpressure.js";
 import { setActiveMethodTool } from "./registry.js";
 import { OriginMark, type OriginKind } from "./origin.js";
@@ -266,7 +270,7 @@ function LoopExample(): JSX.Element {
   const [Kd, setKd] = useState(0.975);
   const [Kb, setKb] = useState(1);
   const [disc, setDisc] = useState(false);
-  const [P2bar, setP2bar] = useState(1.01325);
+  const [P2bar, setP2bar] = useState(P_ATM_PA / 1e5);
 
   const P1 = useMemo(() => {
     const out = {} as Record<LoopOp, number>;
@@ -322,7 +326,7 @@ function LoopExample(): JSX.Element {
                    { value: "disc", label: "disc (0.9)" }]}
             onChange={(v) => setDisc(v === "disc")} />
         </KnobField>
-        <KnobNumber label="back pressure P2 [bar abs]" value={P2bar} min={1.01325}
+        <KnobNumber label="back pressure P2 [bar abs]" value={P2bar} min={P_ATM_PA / 1e5}
           max={40} step={0.5} decimals={3} onChange={setP2bar} />
       </Box>
       <Waiting runs={[run]} what="the engine is evaluating the loop gas at both relieving pressures" />
@@ -399,7 +403,7 @@ function FireExample({ mawpBarg, setMawp, onOutcome }: {
   const [F, setF] = useState(1);
   const [adequate, setAdequate] = useState(true);
   const [Kd, setKd] = useState(0.975);
-  const [P2bar, setP2bar] = useState(1.01325);
+  const [P2bar, setP2bar] = useState(P_ATM_PA / 1e5);
   const P1 = relievingPressureAbs(mawpBarg * 1e5, "fire");
   //  The temperature the witness is evaluated at.  It starts at the one the
   //  witness ships (its own boiling temperature at the default MAWP) and is
@@ -455,7 +459,7 @@ function FireExample({ mawpBarg, setMawp, onOutcome }: {
         </KnobField>
         <KnobNumber label="Kd, discharge coefficient" value={Kd} min={0.3}
           max={1} step={0.005} decimals={3} onChange={setKd} />
-        <KnobNumber label="back pressure P2 [bar abs]" value={P2bar} min={1.01325}
+        <KnobNumber label="back pressure P2 [bar abs]" value={P2bar} min={P_ATM_PA / 1e5}
           max={30} step={0.25} decimals={3} onChange={setP2bar} />
       </Box>
       <Box>
@@ -668,6 +672,131 @@ function TwoPhaseExample({ fire }: { fire: FireOutcome | null }): JSX.Element {
   );
 }
 
+// ---- Example 7: every cause of three items, recorded ------------------------------
+
+const VALVES: readonly { id: string; name: string }[] = [
+  { id: "column17/psv_shell", name: "column shell, set at 2 barg" },
+  { id: "hx/psv_tube", name: "exchanger, tube side, set at 1 barg" },
+  { id: "hx/psv_shell", name: "exchanger, shell side, set at 3 barg" },
+  { id: "FuelDrum/psv", name: "fuel drum, set at 5 barg" },
+];
+const CAUSE: Record<string, string> = {
+  "coolingFailure/distillate": "condenser fails", "blockedOutlet/bottoms": "bottoms line blocked",
+  "blockedOutlet/distillate": "distillate line blocked", "blockedOutlet/hotOut": "nitrogen outlet blocked",
+  "tubeRupture/coldShell": "one tube broken", "thermalExpansion/coldShell": "water shut in and heated",
+  "controlValveFailure/Purge": "regulator fully open", "blockedOutlet/FuelGas": "gas outlet blocked",
+};
+const causeOf = (r: ReliefRow): string => CAUSE[`${r.cause}/${r.stream}`] ?? r.cause;
+/** Whole numbers from 1000 up, n significant digits below. */
+const sig = (v: number, n = 3): string =>
+  v >= 1000 ? Math.round(v).toLocaleString("en-US").replace(/,/g, "\u202f") : String(Number(v.toPrecision(n)));
+
+/** The required areas on a logarithmic axis, one line per cause, grouped by valve. */
+function AreaChart(): JSX.Element {
+  const x0 = 210, x1 = 500, rowH = 22, headH = 26;
+  const x = (A: number) => x0 + ((Math.log10(A) + 1) / 5) * (x1 - x0);
+  let y = 30;
+  const groups = VALVES.map((v) => {
+    const head = y + 14;
+    y += headH;
+    const rows = sizedRows(v.id).map((r) => { const at = y + rowH / 2; y += rowH; return { r, at }; });
+    y += 6;
+    return { v, head, rows };
+  });
+  const H = y + 22, W = 720;
+  return (
+    <Box data-pan-x="" style={{ width: "100%", overflowX: "auto" }}>
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ display: "block", minWidth: 600, maxWidth: 820 }}
+        role="img" aria-label={"Required relief area of each cause on a logarithmic axis: "
+          + VALVES.map((v) => `${v.name}: ${sizedRows(v.id).map((r) => `${causeOf(r)} ${sig(r.A!)} mm2`).join(", ")}`).join("; ")}>
+        {[0.1, 1, 10, 100, 1000, 10000].map((t) => (
+          <g key={t}>
+            <line x1={x(t)} x2={x(t)} y1={24} y2={H - 20} style={{ stroke: FRAME }} strokeWidth={1} />
+            <text x={x(t)} y={H - 6} textAnchor="middle" fontSize={11} style={{ fill: INK }}>{t.toLocaleString("en-US").replace(/,/g, "\u202f")}</text>
+          </g>
+        ))}
+        <text x={x0} y={14} fontSize={11} style={{ fill: INK }}>required area, mm² (each line is ten times the last)</text>
+        <text x={612} y={14} textAnchor="end" fontSize={11} style={{ fill: INK }}>flow, kg/h</text>
+        <text x={W - 6} y={14} textAnchor="end" fontSize={11} style={{ fill: INK }}>area, mm²</text>
+        {groups.map(({ v, head, rows }) => (
+          <g key={v.id}>
+            <text x={4} y={head} fontSize={12} fontWeight={600} style={{ fill: TEXT }}>{v.name}</text>
+            {rows.map(({ r, at }, i) => (
+              <g key={causeOf(r)}>
+                <text x={16} y={at + 4} fontSize={12} style={{ fill: TEXT }}>{causeOf(r)}</text>
+                <circle cx={x(r.A!)} cy={at} r={6} strokeWidth={2}
+                  style={{ stroke: r.phase === "liquid" ? HUE_MAWP : HUE_P1,
+                    fill: i === 0 ? (r.phase === "liquid" ? HUE_MAWP : HUE_P1) : "var(--mantine-color-body)" }} />
+                <text x={612} y={at + 4} textAnchor="end" fontSize={12} style={{ fill: TEXT }}>{sig(r.W!)}</text>
+                <text x={W - 6} y={at + 4} textAnchor="end" fontSize={12} fontWeight={i === 0 ? 700 : 400} style={{ fill: TEXT }}>{sig(r.A!)}</text>
+              </g>
+            ))}
+          </g>
+        ))}
+      </svg>
+      <Group gap="md" mt={4}>
+        <Text size="xs"><span style={{ color: HUE_P1 }}>●</span> gas or vapor</Text>
+        <Text size="xs"><span style={{ color: HUE_MAWP }}>●</span> liquid</Text>
+        <Text size="xs">filled: the cause that governs its valve</Text>
+      </Group>
+    </Box>
+  );
+}
+
+function RecordedExample(): JSX.Element {
+  const one = (valve: string, cause: string): ReliefRow =>
+    RELIEF_ROWS.find((r) => r.valve === valve && r.cause === cause && r.A !== undefined)!;
+  const rupture = one("hx/psv_tube", "tubeRupture"), gas = one("hx/psv_tube", "blockedOutlet");
+  const trapped = one("hx/psv_shell", "thermalExpansion"), open = one("FuelDrum/psv", "controlValveFailure");
+  const lo = RELIEF_SWEEP[0]!, hi = RELIEF_SWEEP[RELIEF_SWEEP.length - 1]!;
+  const not = RELIEF_ROWS.filter((r) => r.valve === "column17/psv_shell" && r.status === "NOT DECLARED").length;
+  return (
+    <Example n={7} title="Eight causes on four valves" origin={["engine"]}
+      originNote="recorded runs of the shipped cases column17b_relief_scenarios, heatExchanger06b_relief_scenarios and letdown02_regulator_fails_open; nothing runs in the browser">
+      <AreaChart />
+      <Text size="sm">
+        The order by flow is not the order by area.  On the tube side of the exchanger the water of one broken
+        tube is {fx(rupture.W! / gas.W!, 1)} times the mass of the nitrogen and needs {fx(100 * rupture.A! / gas.A!, 0)} % of the area.  The
+        broken tube is a hole of 4 cm²: water behind {fx(trapped.P1! - rupture.P1!, 1)} bar leaves it at about 20 m/s, less the
+        0.61 of a sharp edge, which is five liters in each second.
+      </Text>
+      <Text size="sm">
+        The water shut in the shell asks for {sig(trapped.A!, 2)} mm², less than any valve that is made.  The finding is
+        that the smallest valve must be there: a full, closed shell gains several bar for each degree.  Behind the
+        regulator the load is {sig(open.W!)} kg/h, more than twice the normal flow, and the process does not decide it: the valve
+        that was bought does.
+      </Text>
+      <Text size="sm">
+        The same column built for other design pressures, with the same failed condenser:
+      </Text>
+      <PanTable>
+        <Table.Thead>
+          <Table.Tr><Table.Th>design pressure [barg]</Table.Th><Table.Th>relieving pressure [bar abs]</Table.Th><Table.Th>latent heat [kJ/mol]</Table.Th><Table.Th>load [kg/h]</Table.Th><Table.Th>area [mm²]</Table.Th><Table.Th>the bottoms would boil at [K]</Table.Th></Table.Tr>
+        </Table.Thead>
+        <Table.Tbody>
+          {RELIEF_SWEEP.map((r) => (
+            <Table.Tr key={r.design}>
+              <Table.Td>{r.design}</Table.Td><Table.Td>{fx(r.P1, 2)}</Table.Td><Table.Td>{fx(r.lambda / 1000, 1)}</Table.Td>
+              <Table.Td>{sig(r.W)}</Table.Td><Table.Td>{sig(r.A)}</Table.Td><Table.Td>{fx(r.bottomsT, 0)}</Table.Td>
+            </Table.Tr>
+          ))}
+        </Table.Tbody>
+      </PanTable>
+      <Text size="sm">
+        From {lo.design} to {hi.design} barg the load rises by {fx(100 * (hi.W / lo.W - 1), 0)} %, because a kilogram of vapor needs less heat, and
+        the area falls to {fx(100 * hi.A / lo.A, 0)} % of what it was, because the vapor is denser and has more pressure behind it.  The
+        steam of the reboiler arrives at {fx(lo.steamT, 0)} K.  In every row the bottoms would have to be hotter than that to
+        boil, so the reboiler would stop before the relief valve reached its full flow: each load is an upper bound.
+      </Text>
+      <PanelNote>
+        The two blocked liquid outlets of the column are at their boiling point at 1 atm, the back pressure, so they do
+        not flash in the valve.  The column&apos;s table also rules out a failed feed valve, with its reason, and lists {not} causes as
+        not declared: a fire, a broken tube and a liquid shut in.  Nobody has judged them for this exercise, and a real study would have to.
+      </PanelNote>
+    </Example>
+  );
+}
+
 // ---- The chapter --------------------------------------------------------------------
 
 export function OverpressureTool(): JSX.Element {
@@ -728,6 +857,7 @@ export function OverpressureTool(): JSX.Element {
       pieces: [{ kind: "step", n: 13 }, bench(<TwoPhaseExample fire={fire} />)] },
     { id: "accumulation-and-vent", title: title(14),
       pieces: [{ kind: "step", n: 14 }, bench(crossReference)] },
+    { id: "every-cause", title: title(15), pieces: [{ kind: "step", n: 15 }, bench(<RecordedExample />)] },
     { id: "sources", title: "Sources and how each was reached", pieces: [bench(sourcesNode)] },
   ];
 

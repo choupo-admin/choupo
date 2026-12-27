@@ -93,6 +93,8 @@ TYPED = [
     (M + "dataReconciliationLesson.ts", "0.9", "reconcile01_recycle_loop", "diag yesterday sigmaReconciled_F2"),
     (M + "dataReconciliationLesson.ts", "4.0", "reconcile01_recycle_loop", "diag yesterday priorConflict"),
     (M + "dataReconciliationLesson.ts", "14.07", "reconcile01_recycle_loop", "diag yesterday priorConflictCritical"),
+    #  the atmospheric store of the plant: its product is saturated there, so its bubble pressure IS the store's
+    (M + "letdownLesson.ts", "1.01325", "ammoniaPEQ03_basicDesign", "equipment StorageFlash/psv values.blocked_ProductNH3_P_bubble"),
     (M + "processSafetyLesson.ts", "193", "ammoniaPEQ02_feasibility150bar", "equipment Converter inventory.HotEffluent.mass"),
     (M + "processSafetyLesson.ts", "115", "ammoniaPEQ02_feasibility50bar", "equipment Converter inventory.HotEffluent.mass"),
     (M + "processSafetyLesson.ts", "4.3", "ammoniaPEQ02_feasibility150bar", "equipment Separator inventory.RawLiquid.mass", 0.001),

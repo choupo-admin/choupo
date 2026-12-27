@@ -1026,13 +1026,19 @@ DECLARED credible scenarios of an item already sized above it:
     material    SS304;                  // the valve body
     designRules
     {
-        // protects  shell;             // only where the unit realises several items (a `pfr` bed)
+        // protects  shell;             // only where the unit realises several items (a column, a `pfr` bed)
         scenarios
         (
             { scenario blockedOutlet;  outlet LetdownGas; }      // `outlet` only if the unit has several
             { scenario blockedOutlet;  outlet LetdownLiquid; }
             { scenario fire;  environmentFactor 1.0;  drainage adequate; }   // both REQUIRED
+            // { scenario coolingFailure; }                      // a COLUMN: no key, everything is read
+            // { scenario controlValveFailure;  valve <a unit of type valve that feeds it>;  Cv 0.25;  xT 0.70; }   // a liquid: FL, not xT
+            // on ONE SIDE of an exchanger (`side tube;` or `side shell;` beside `scenarios`):
+            // { scenario tubeRupture;  highPressureStream <the other side's inlet>;  dischargeCoefficient 0.61; }
+            // { scenario thermalExpansion;  blockedStream <this side's inlet>; }
         );
+        // notCredible ( { scenario fire;  reason "..."; } );        // a cause ruled out; the reason is REQUIRED
         // KdVapour 0.975; KdLiquid 0.65; Kb 1; Kc 1; Kw 1; Kv 1;   else each ANNOUNCED
         // backPressure 0.5 bar;                                    // GAUGE; else 0, announced
     }
@@ -1041,27 +1047,80 @@ DECLARED credible scenarios of an item already sized above it:
 
 The entry must come AFTER the protected unit's own sizing entry: the SET
 PRESSURE is that item's published `pressureDesign` (gauge -- the MAWP, one
-valve set at it), read and never typed.  `blockedOutlet` relieves the named
-outlet's own flow at its own temperature and composition at P1 = MAWP x 1.10
-(or + 3 psi) + 1 atm -- a vapour by the API 520 gas equation (critical or
-subcritical against the back pressure), a liquid by the liquid one; a
-two-phase stream is refused.  `fire` reads the wetted area from the protected
+valve set at it), read and never typed.  A set pressure BELOW the pressure of
+one of the unit's OUTLETS is refused (the valve would be open in normal
+operation; an inlet above it is a let-down and is not compared).  `blockedOutlet` relieves the named
+outlet's own flow and composition at P1 = MAWP x 1.10 (or + 3 psi) + 1 atm --
+a vapour by the API 520 gas equation (critical or subcritical against the back
+pressure), at the LARGER of its run temperature and its dew point at P1 (a
+flash drum's vapour would be a liquid at P1 at the run's temperature); a
+liquid by the liquid equation.  A liquid whose bubble pressure (published,
+`_P_bubble`) is above the back pressure FLASHES in the valve: the area is kept
+and marked `liquid equation on a flashing liquid: a lower bound` on the row,
+in the sheet's `caveat` and in the basis.  A two-phase stream is refused.  `fire` reads the wetted area from the protected
 vessel's own D and H and the liquid level from its declared `inventory {}`
-(the held liquid's `fraction` and `stream`), Q = C F A^0.82 (API 521), P1 =
+(the held liquid's `fraction` and `stream`), a drum that publishes
+`horizontal 1` wetted as it lies and any other item standing (said), Q = C F A^0.82 (API 521), P1 =
 MAWP x 1.21 + 1 atm, the liquid's bubble point at P1 on the case's package,
 and the latent heat of the incipient vapour (the package's vapour less liquid
 where its vapour carries a departure, else the record's Watson correlation,
 named on the run); a liquid at or above its main
 component's critical point at P1 is refused.  Z and k = Cp_ig/(Cp_ig - R)
-come from the case's package.  Governing = the largest area, published as
+come from the case's package.  `coolingFailure` is a column's: W = |Q_condenser_kW| M /
+lambda, the distillate's composition at its DEW point at P1, an UPPER BOUND
+(the note says so); beside it, as facts and never as credits, the overhead of
+the run (`cooling_W_overhead`), what the reboiler's duty boils at P1 and the
+bottoms' boiling point against the utility (`cooling_W_reboiler`,
+`cooling_T_bottoms`, `cooling_T_utility`), and each feed's vapour fraction and
+bubble point at P1.  A partial condenser, a decanter and a unit with no
+condenser duty are refused.  AN EXCHANGER HAS TWO
+SIDES: its `shellTubeHX` entry declares `pressureDesignTube` and
+`pressureDesignShell` (both or neither; the larger EQUALS `pressureDesign`,
+the one it is rated and costed on), each valve says `side tube|shell;`
+(REQUIRED then, refused on any other item) and is set at that side's own; the
+item is `psv_tube` or `psv_shell`, and only that side's inlet and outlet are
+its own.  Which stream runs in the tubes is the unit's fact
+(`heatExchanger` with `model geometry;` publishes `tubeSideInput` and
+`tubeID`).  `tubeRupture`: two ends of one tube, A_o = 2 (pi/4) d_i^2, the area
+equations solved for the flow, from the OTHER side's accumulated design
+pressure (`rupture_P_high`) to this side's P1; `rupture_W_run` is the smaller
+load from the pressure of the run; `dischargeCoefficient` is REQUIRED (no
+default).  Below this side's set pressure the row is `notCause`, between it and
+P1 `opens`: neither has an area.  On a unit whose exchangers are served by a
+utility (a column) the word takes no key and only compares the utility's
+pressure (`notCause` or `notSized`).  `thermalExpansion`: q = beta Phi/(rho cp),
+Phi the unit's own `Q_kW`, beta and cp the slopes of the package's liquid
+density and enthalpy; a stream that loses heat or carries vapour is refused.
+`controlValveFailure`: the
+valve wide open from its run pressure to P1 (Control Valve Handbook equations),
+less the run's own flow through it (`valve_<unit>_W_open`, `_W_normal`, `_W`);
+`Cv` and `xT` (gas) or `FL` (liquid) are REQUIRED; a Cv that cannot pass the
+run's flow is refused; a mixture's critical pressure is the mole-fraction mean,
+said on the row; a liquid that flashes is a lower bound.
+A key a cause does not read is refused.
+EVERY CAUSE OF THE FAMILY GETS A ROW in the
+table of the log, in the sheet's `relief {}` and in
+`reports/equipment/reliefScenarios.csv`: `GOVERNS` or `sized` (with `lower` or
+`upper` bound beside it), `notCredible` with the case's reason (`outlet <s>;`
+narrows it to one line of a blockedOutlet), `NOT DECLARED` with the facts of
+the run that bear on it (an inlet above the design pressure), or `does not
+apply` when the load equation cannot be written (no condenser duty, no
+exchanger, no reaction in the run).  A cause both declared and ruled out is
+refused; an undeclared one is no advisory.  Governing = the largest area, published as
 the REQUIRED effective area; NO API 526 orifice letter is selected (its
 area table is a no-grant standard's, not reproduced -- `check_source_licence`
-refuses it).  Named and refused: `tubeRupture`,
-`controlValveFailure`, `coolingFailure`, `runawayReaction`,
-`thermalExpansion`.  NOT COSTED: the costing table lists the valve as NOT
+refuses it).  Named and refused:
+`gasBlowby`, `refluxFailure`, `runawayReaction`.  NOT COSTED: the costing table lists the valve as NOT
 COSTED and the capital total does not move.  Sheet: `design/<unit>/psv`,
+or `design/<unit>/psv_<tag>` when the entry names its item with `protects
+<tag>;` (one valve per protected item: a column may carry one on its shell and
+one on its drum),
 with a `relief {}` block naming each scenario's stream, phase and regime and
-the governing one.  Worked case: `tutorials/plant/ammoniaPEQ03_basicDesign`.
+the governing one.  Worked cases: `tutorials/plant/ammoniaPEQ03_basicDesign`
+and, for the column, `tutorials/steady/distillation/column17b_relief_scenarios`,
+for the two sides of an exchanger `tutorials/steady/heat/heatExchanger06b_relief_scenarios`,
+for a regulator that fails open `tutorials/steady/hydraulics/letdown02_regulator_fails_open`.
+Equations: Theory Guide `sec:relief-valve-sizing`.
 A valve may also protect a SECTOR's own item (`unitName CONVERTER;`, below):
 its `blockedOutlet` streams are the sector's outlets, read from the topology.
 

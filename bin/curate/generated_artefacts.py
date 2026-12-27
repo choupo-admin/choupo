@@ -563,6 +563,12 @@ ENTRIES = [
        note="C1065: CO2 into caustic soda in a packed tower over height, strength, liquid and gas, the twelve measured runs as shipped with "
             "bounds on four of them, one amine tower, and (C677) 27 beds of packedAbsorber08 over the rate constant, read by the chapter "
             "reactive-absorption; the check re-runs ten of the 57 runs and five of the 27 beds; needs the built engine"),
+    _e("overpressureReliefTable", ["gui/src/ui/methods/overpressureReliefTable.json"],
+       [PY, "bin/curate/c645_relief_rows.py"],
+       [PY, "bin/curate/c645_relief_rows.py", "--check"], "build",
+       note="C645: every row of the relief table of column17b_relief_scenarios, heatExchanger06b_relief_scenarios and "
+            "letdown02_regulator_fails_open, and the column at five design pressures, read by the chapter overpressure; the check "
+            "re-runs all eight runs; needs the built engine"),
     _e("feedColumnTable", ["gui/src/ui/methods/feedColumnTable.json"],
        [PY, "bin/curate/c677_feed_column_rows.py"],
        [PY, "bin/curate/c677_feed_column_rows.py", "--check"], "build",

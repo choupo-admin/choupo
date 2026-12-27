@@ -53,7 +53,7 @@ import { Tokenizer, type Token } from "../dict/tokenizer.js";
 import type { JsonDict } from "../dict/index.js";
 import { rawOperationSchema } from "./operationSchemas.js";
 import { locatePropsBlocks } from "./propsDictLocate.js";
-import { propsModelTheoryLink, propsOpHelpLink, reactionKeyTheoryLink, theoryLink, unitSlotTheoryLink } from "./modelDocs.js";
+import { SIZER_SECTIONS, propsModelTheoryLink, propsOpHelpLink, reactionKeyTheoryLink, theoryLink, unitSlotTheoryLink } from "./modelDocs.js";
 import controlDictSchema from "../../schemas/controlDict.schema.json";
 
 const RECORD_GLOB = import.meta.glob("../../schemas/records/*.schema.json", { eager: true }) as
@@ -228,6 +228,20 @@ export function keyHelp(file: string, text: string, line: number,
     if (schema)
       return fromSchema({ ...base, source: `the ${type} unit's schema (gui/schemas/operations/${type}.schema.json)`,
         guide }, schema, segs.slice(1), `unit ${type}`);
+  }
+  //  an entry of the postDict's sizing pass whose type has a section of its own
+  //  (C645): no schema documents the sizing grammar (its home is
+  //  docs/ai/case-layout.md), so the answer is that section, and it says so.
+  if (/(^|\/)system\/postDict$/.test(file) && at.chain[0] === "sizing" && at.chain[1] === "units") {
+    let type = "";
+    for (const m of text.matchAll(/\btype\s+([A-Za-z0-9_]+)\s*;/g))
+      if (text.slice(0, m.index).split("\n").length <= line) type = m[1]!;
+    const url = SIZER_SECTIONS.has(type) ? theoryLink(type) : null;
+    if (url)
+      return { ...base, scope: "block", subject: `sizing ${type}`, title: at.key ?? type, unit: "",
+        description: `No schema documents the keys of a sizing entry; this is the theory of the \`${type}\` sizer that reads the line.`,
+        source: "the Theory Guide section of the sizer (gui/src/case/modelDocs.ts)",
+        guide: { url, label: `the theory of ${type}` } };
   }
   //  the thermoPhysPropDict (C154): no schema documents its (v2) grammar, so
   //  the answer is the Theory Guide section of the model the line selects, or

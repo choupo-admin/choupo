@@ -652,6 +652,7 @@
   ],
   "Context": [
    "src/postProcessing/panel/PanelPass.H",
+   "src/postProcessing/sizing/ReliefScenarios.H",
    "src/thermo/equationOfState/CubicMixingRule.H",
    "src/unitOperations/reactor/wallHeatTransfer/BedWallHeatTransfer.H"
   ],
@@ -2753,6 +2754,9 @@
   ],
   "ReferenceFluid": [
    "src/thermo/equationOfState/ReferenceFluid.H"
+  ],
+  "ReliefAbsence": [
+   "src/core/ResultRecords.H"
   ],
   "ReliefScenario": [
    "src/core/ResultRecords.H"

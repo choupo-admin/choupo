@@ -1,0 +1,122 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  column17b_relief_scenarios -- the shell, the condenser and the reboiler as
+  column17_exchanger_design sizes them, and then the RELIEF VALVE of the shell.
+
+  ORDER MATTERS.  The valve is set at the design pressure of the shell, and
+  reads it from the shell's own item: its entry comes after the column's.
+  Nothing about the set pressure is typed twice.
+
+  WHAT THE VALVE DECLARES.  Only the causes.  Which of them are credible is
+  the designer's judgement; the engine computes each one from the converged
+  column and keeps the largest AREA.
+
+    coolingFailure   no key: the condenser duty, the overhead and the design
+                     pressure are all in the run.
+    blockedOutlet    the line that closes, because the shell has two.
+
+  `notCredible` rules a cause out, with the reason.  A cause that is neither
+  declared nor ruled out is listed as NOT DECLARED in the table of the run and
+  in reports/equipment/reliefScenarios.csv: here, a fire around the shell.
+
+  The source of the exchangers' surface and fouling constants is in the header
+  of column17_exchanger_design's postDict; they are the same numbers.
+\*---------------------------------------------------------------------------*/
+
+sizing
+{
+    units
+    (
+        {
+            unitName    column17;
+            type        distillationColumn;
+            material    carbonSteel;
+            designRules
+            {
+                traySpacing     0.50;       // m -- the hydraulics' own
+                pressureDesign  2.0;        // bar (atmospheric column, x2 margin)
+                corrosionAllow  0.003;      // m
+                jointEfficiency 1.0;
+                trayMaterial    carbonSteel;
+
+                condenser
+                {
+                    utility         coolingWater;   // 25 -> 35 C, its record
+                    pressureDesign  2.0;            // bar
+                    design
+                    {
+                        method          Kern;
+                        processSide     shell;              // the vapour condenses outside the tubes
+                        tubeOD          19.05 mm;           // 3/4 in
+                        tubeID          15.75 mm;           // 1.65 mm wall
+                        tubeLength      4.877 m;            // 16 ft
+                        tubePitch       23.81 mm;           // 1.25 x OD
+                        tubePattern     triangular;
+                        tubePasses      2;
+                        baffleSpacingRatio 1.0;             // tube supports: the shell film is a condensate film
+                        tubeSide        { model Gnielinski; }   // the cooling water
+                        condensation    { model NusseltFilm; orientation horizontalTube; }
+                        fouling         { tubeSide 0.00035 m2.K/W;     // treated tower water
+                                          shellSide 0.0001 m2.K/W; }   // a clean organic vapour
+                    }
+                }
+
+                reboiler
+                {
+                    utility         steamLP;        // 2.5 bar, 127 C, condensing
+                    pressureDesign  4.0;            // bar -- the steam side sets it
+                    design
+                    {
+                        method          Kern;
+                        processSide     shell;              // a kettle: the pool around the bundle
+                        tubeOD          25.4 mm;            // 1 in
+                        tubeID          21.18 mm;           // 2.11 mm wall
+                        tubeLength      4.877 m;            // 16 ft
+                        tubePitch       31.75 mm;           // 1.25 x OD
+                        tubePattern     square;             // lanes for the vapour to leave
+                        tubePasses      2;                  // U-tubes
+                        baffleSpacingRatio 1.0;             // tube supports only
+                        utilitySideFilm 8000 W/m2/K;        // condensing steam -- AUTHOR-SET, see header
+                        boiling
+                        {
+                            model    Rohsenow;
+                            Csf      0.0101;                // benzene-chromium, a surrogate -- see header
+                            s        1.7;                   // Rohsenow's exponent for fluids other than water
+                            citation "Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, Table 10.1, benzene-chromium (a surrogate for toluene on carbon steel; transcribed, not checked against the table)";
+                        }
+                        fouling         { tubeSide 0.0001 m2.K/W;      // steam condensate
+                                          shellSide 0.0002 m2.K/W; }   // an organic bottoms
+                    }
+                }
+            }
+        }
+
+        {
+            unitName    column17;
+            type        reliefValve;
+            material    carbonSteel;
+            designRules
+            {
+                protects    shell;
+                scenarios
+                (
+                    { scenario coolingFailure; }
+                    { scenario blockedOutlet;  outlet distillate; }
+                    { scenario blockedOutlet;  outlet bottoms; }
+                );
+                notCredible
+                (
+                    { scenario controlValveFailure;
+                      reason "the feed is pumped from a tank at 1 bar; the pump cannot reach the design pressure"; }
+                );
+            }
+        }
+    );
+}

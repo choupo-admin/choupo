@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 471,
-  "linkCount": 1963,
+  "linkCount": 1966,
   "chapterCount": 205,
   "concepts": [
     {
@@ -4979,6 +4979,10 @@
           "marks": 1
         },
         {
+          "tool": "column-case-study",
+          "marks": 1
+        },
+        {
           "tool": "reboiler-condenser-choice",
           "marks": 1
         },
@@ -5596,6 +5600,10 @@
         {
           "tool": "layers-of-protection",
           "marks": 1
+        },
+        {
+          "tool": "overpressure",
+          "marks": 1
         }
       ]
     },
@@ -5662,6 +5670,10 @@
         },
         {
           "tool": "equilibrium-landscapes",
+          "marks": 1
+        },
+        {
+          "tool": "overpressure",
           "marks": 1
         }
       ]
@@ -17457,6 +17469,10 @@
           "in": "The two duties, and what could supply them"
         },
         {
+          "concept": "latent-heat",
+          "in": "When the cooling fails: the relief load"
+        },
+        {
           "concept": "degrees-of-freedom",
           "in": "A column that does not converge"
         },
@@ -23150,6 +23166,10 @@
           "in": "External fire"
         },
         {
+          "concept": "dew-point",
+          "in": "Cooling or reflux failure"
+        },
+        {
           "concept": "non-condensable-gas",
           "in": "Runaway reaction, tube rupture and thermal expansion"
         },
@@ -23167,6 +23187,10 @@
         },
         {
           "concept": "vapour-pressure",
+          "in": "Liquid valve"
+        },
+        {
+          "concept": "bubble-point",
           "in": "Liquid valve"
         },
         {

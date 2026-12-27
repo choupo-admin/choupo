@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2242,
+  "cases": 2245,
   "witnesses": 16,
   "validationOp": 13,
   "anchored": 55
@@ -28863,6 +28863,20 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/distillation/column17b_relief_scenarios": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/distillation/column18_partial_condenser": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -32617,6 +32631,25 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/heat/heatExchanger06b_relief_scenarios": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "heatExchanger"
+   ],
+   "unitModels": [
+    "Gnielinski",
+    "Kern",
+    "geometry"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/heat/heater02_wet_inlet_off_saturation_refusal": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -33047,6 +33080,18 @@
    "hasGolden": false
   },
   "tutorials/steady/hydraulics/letdown01_ammonia_flashing": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "isothermalFlash",
+    "valve"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/hydraulics/letdown02_regulator_fails_open": {
    "application": "choupoSolve",
    "unitTypes": [
     "isothermalFlash",
@@ -38350,6 +38395,7 @@
     "tutorials/steady/distillation/column15_klemola_ideal_trays",
     "tutorials/steady/distillation/column16_declared_interior",
     "tutorials/steady/distillation/column17_exchanger_design",
+    "tutorials/steady/distillation/column17b_relief_scenarios",
     "tutorials/steady/distillation/column18_partial_condenser",
     "tutorials/steady/distillation/column19_mtbe_reactive_mesh",
     "tutorials/steady/distillation/column20_mtbe_kinetic_mesh",
@@ -38590,6 +38636,7 @@
     "tutorials/steady/heat/heatExchanger04_bell_delaware_rating",
     "tutorials/steady/heat/heatExchanger05_bell_delaware_auto",
     "tutorials/steady/heat/heatExchanger06_gas_cooler_in_tubes",
+    "tutorials/steady/heat/heatExchanger06b_relief_scenarios",
     "tutorials/steady/heat/heater02_wet_inlet_off_saturation_refusal",
     "tutorials/steady/heat/heater03_wet_water_1atm_overspecified",
     "tutorials/steady/heat/heatlink01_condenser_to_heater",
@@ -38620,6 +38667,7 @@
     "tutorials/steady/hydraulics/ejector06_argon_perfect_gas",
     "tutorials/steady/hydraulics/ejector07_suction_below_triple_point_refused",
     "tutorials/steady/hydraulics/letdown01_ammonia_flashing",
+    "tutorials/steady/hydraulics/letdown02_regulator_fails_open",
     "tutorials/steady/hydraulics/pipe01_water_line",
     "tutorials/steady/hydraulics/pipe02_airwater_twophase",
     "tutorials/steady/hydraulics/pipe03_sucrose_syrup_measured",
@@ -39195,6 +39243,7 @@
     "tutorials/steady/distillation/column15_klemola_ideal_trays",
     "tutorials/steady/distillation/column16_declared_interior",
     "tutorials/steady/distillation/column17_exchanger_design",
+    "tutorials/steady/distillation/column17b_relief_scenarios",
     "tutorials/steady/distillation/column18_partial_condenser",
     "tutorials/steady/distillation/column19_mtbe_reactive_mesh",
     "tutorials/steady/distillation/column20_mtbe_kinetic_mesh",
@@ -39457,6 +39506,7 @@
     "tutorials/steady/heat/heatExchanger04_bell_delaware_rating",
     "tutorials/steady/heat/heatExchanger05_bell_delaware_auto",
     "tutorials/steady/heat/heatExchanger06_gas_cooler_in_tubes",
+    "tutorials/steady/heat/heatExchanger06b_relief_scenarios",
     "tutorials/steady/heat/hen01_four_stream_mer",
     "tutorials/steady/heat/hen02_cross_pinch",
     "tutorials/steady/heat/hen03_area_optimisation",
@@ -39594,6 +39644,7 @@
     "tutorials/steady/heat/condenser03_air_in_steam",
     "tutorials/steady/hydraulics/ejector02_two_stage_intercondenser",
     "tutorials/steady/hydraulics/letdown01_ammonia_flashing",
+    "tutorials/steady/hydraulics/letdown02_regulator_fails_open",
     "tutorials/steady/hydraulics/vacuum01_column_head_two_stage",
     "tutorials/steady/hydraulics/vacuum02_deep_vacuum_three_stage",
     "tutorials/steady/optimisation/optim02_process_cost",
@@ -40077,6 +40128,7 @@
     "tutorials/steady/flowsheets/inletState01_undeclared_vapour",
     "tutorials/steady/flowsheets/valve_refusal_pressure_raise",
     "tutorials/steady/hydraulics/letdown01_ammonia_flashing",
+    "tutorials/steady/hydraulics/letdown02_regulator_fails_open",
     "tutorials/steady/power/heatPump01_ammonia_cycle",
     "tutorials/steady/power/heatPump02_water_vacuum_cycle",
     "tutorials/steady/power/libr04_single_effect_chiller",
@@ -42673,6 +42725,7 @@
     "tutorials/steady/distillation/column12_stage_is_a_flash",
     "tutorials/steady/distillation/column16_declared_interior",
     "tutorials/steady/distillation/column17_exchanger_design",
+    "tutorials/steady/distillation/column17b_relief_scenarios",
     "tutorials/steady/distillation/column18_partial_condenser",
     "tutorials/steady/distillation/column22_wide_boiling_retry",
     "tutorials/steady/distillation/column25_near_singular_spec_refusal",
@@ -42819,6 +42872,7 @@
     "tutorials/steady/heat/heatExchanger04_bell_delaware_rating",
     "tutorials/steady/heat/heatExchanger05_bell_delaware_auto",
     "tutorials/steady/heat/heatExchanger06_gas_cooler_in_tubes",
+    "tutorials/steady/heat/heatExchanger06b_relief_scenarios",
     "tutorials/steady/heat/heater02_wet_inlet_off_saturation_refusal",
     "tutorials/steady/heat/heater03_wet_water_1atm_overspecified",
     "tutorials/steady/heat/heatlink01_condenser_to_heater",

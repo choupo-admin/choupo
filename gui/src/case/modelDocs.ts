@@ -98,6 +98,8 @@ const THEORY_DEST: Record<string, string> = {
   pfr: "ch:pfr",
   // the post-processing sizer of a catalyst converter's ONE pressure shell (C440): the beds' kinetic rate, Eq 39/40 and its 150 atm clamp, the wall
   converterShell: "sec:converter-shell",
+  // the post-processing sizer of a relief valve on an item already sized: the declared causes, the area equations, the governing one (C645)
+  reliefValve: "sec:relief-valve-sizing",
   gibbsReactor: "ch:gibbs-reactor",
   // the declared-reaction equilibrium reactor is derived inside the Gibbs-reactor chapter (same minimisation over the extents; its start is sec:equil-start)
   equilibriumReactor: "ch:gibbs-reactor",
@@ -244,6 +246,11 @@ const THEORY_DEST: Record<string, string> = {
   speciate: "ch:speciation",
   scalingScan: "ch:speciation",
 };
+
+// The types above that name a SIZER of the postDict's sizing pass and no unit
+// of the flowsheet: on a postDict line the section answers for the sizer
+// (case/keyHelp).  A word both registries know (`compressor`) stays the unit's.
+export const SIZER_SECTIONS: ReadonlySet<string> = new Set(["converterShell", "reliefValve"]);
 
 // A link that opens the theory guide at the unit's section, or null.
 export function theoryLink(type: string): string {

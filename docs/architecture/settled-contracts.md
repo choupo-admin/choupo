@@ -2008,8 +2008,8 @@ number is printed, not asserted).
 4c C62, on a stated default).**  `type reliefValve` in the sizing pass: one
 more item (`psv`) of the PROTECTED unit, declared AFTER that unit's entry,
 its set pressure READ from the protected item's `pressureDesign` (one home,
-gauge), sized by API 520 Part I on DECLARED `blockedOutlet` / `fire`
-scenarios with the case's own Z, k and bubble point; the coefficients are
+gauge), sized by API 520 Part I on DECLARED `blockedOutlet` / `fire` /
+`coolingFailure` / `tubeRupture` / `thermalExpansion` / `controlValveFailure` scenarios with the case's own Z, k and bubble point; the coefficients are
 `designDefault`s, announced when taken.  The REQUIRED area is published and
 NO API 526 letter is selected: the letter areas are a no-grant standard's
 table, not freed by the MIT library that carries them (C16's rule), and
@@ -2021,7 +2021,24 @@ input for still refuses (the tray rule).  The C++ arithmetic
 TypeScript are ONE procedure in two homes, so a gate holds each to the
 other's pinned examples.  Trap: a
 design-sheet key as long as the pad ran into its value -- `setw` is a
-minimum.  Gate: `check_relief_valve`.  Record:
+minimum.  A set pressure below one of the unit's OUTLET pressures is refused
+(an inlet is never compared: let-down drums), and a lying drum's fire area is
+the wetted surface of the cylinder as it lies; a vapour is relieved at the
+larger of its run temperature and its dew point at P1; a liquid that flashes
+in the valve keeps the liquid equation's area as a LOWER BOUND, said on the row
+and in the basis; a failed condenser's load is its whole duty over the latent
+heat of the overhead at its dew point at P1, called an UPPER BOUND, the credits
+printed and never taken; every cause of the family has a row (`NOT DECLARED`,
+`notCredible` with a reason, `does not apply` by a fact of the run and never by
+the item's name), in the log, on the sheet and in `reliefScenarios.csv`, and no
+advisory; the item is `psv`, or `psv_<tag>` when the entry names
+what it `protects`; an exchanger that declares `pressureDesignTube` and
+`pressureDesignShell` has ONE VALVE PER SIDE (`psv_tube`, `psv_shell`), a broken
+tube is loaded from the strong side's accumulated design pressure with a
+DECLARED discharge coefficient, and the standard's exemption rule, unread, is
+not applied; a failed control valve passes its DECLARED Cv wide open less the
+run's own flow (C645, 2026-12-26).  Gate:
+`check_relief_valve`.  Record:
 [`docs/design/a-relief-valve-is-a-sized-item.md`](docs/design/a-relief-valve-is-a-sized-item.md).
 
 ### A CONVERTER IS ONE SHELL, AND ITS BEDS SHARE ONE DIAMETER (2026-10-12, DEV.md 4c C69, on stated defaults)
