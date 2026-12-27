@@ -255,6 +255,34 @@ present the engine cross-checks them and warns on a mismatch; it never silently
 overrides the curated formation value and never runs silently
 thermally-neutral.
 
+**A MEASURED heat of reaction is declared in a block** of the reaction
+(`constant/reactions`), and the engine compares it, reports the difference and
+does **not** apply it:
+```
+heatOfReaction
+{
+    value    -5.67 kJ/mol;    // per mole of reaction as written; < 0 = exothermic
+    T        298.15 K;        // where it was measured
+    phase    liquid;          // liquid | gas (every species in that state)
+    method   vantHoff;        // calorimetry | vantHoff
+    source   "...";           // all six keys are required
+    reason   "...";
+}
+```
+At the declared `T` and `phase` the run prints `declared ... against ... on the
+formation route ... difference ...`, adds a `substitution` to the
+`problemDivergence` list of the result, and publishes the KPIs
+`dHrxnDeclared_<r>_kJ_per_mol`, `T_dHrxnDeclared_<r>_K`,
+`dHrxnFormation_<r>_kJ_per_mol`, `dHrxnDifference_<r>_kJ_per_mol`
+(`dynamicCSTR` prints the comparison only).  The duty stays on the formation
+route; the corrected isothermal duty is `Q + extent x difference`, by hand.
+Refused by name: `cstr` / `pfr` with a `thermalMode` other than isothermal,
+`gibbsReactor`, `equilibriumReactor`, and a reaction with both the block and
+`dH_rxn`.  With no formation datum for a species, `batchReactor` and
+`dynamicCSTR` use the declared value as the heat.  With neither, the heat is
+UNKNOWN: an adiabatic liquid batch and a `dynamicCSTR` on the convective route
+stop and name what is missing.  Theory Guide `sec:heat-of-reaction-measured`.
+
 **A crystallising SALT's enthalpy is DERIVED from the ions, never stored
 (settled 2026-06-29, forum).**  A salt that dissolves / crystallises gets its
 **solid formation from the ions**, not a component block:

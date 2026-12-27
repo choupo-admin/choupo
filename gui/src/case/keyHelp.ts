@@ -53,7 +53,7 @@ import { Tokenizer, type Token } from "../dict/tokenizer.js";
 import type { JsonDict } from "../dict/index.js";
 import { rawOperationSchema } from "./operationSchemas.js";
 import { locatePropsBlocks } from "./propsDictLocate.js";
-import { propsModelTheoryLink, propsOpHelpLink, theoryLink, unitSlotTheoryLink } from "./modelDocs.js";
+import { propsModelTheoryLink, propsOpHelpLink, reactionKeyTheoryLink, theoryLink, unitSlotTheoryLink } from "./modelDocs.js";
 import controlDictSchema from "../../schemas/controlDict.schema.json";
 
 const RECORD_GLOB = import.meta.glob("../../schemas/records/*.schema.json", { eager: true }) as
@@ -244,6 +244,16 @@ export function keyHelp(file: string, text: string, line: number,
       } that the line selects.  The file's own comments say why each choice was made.`,
       source: "the Theory Guide section of the model or property family (gui/src/case/modelDocs.ts)",
       ...(url ? { guide: { url, label: `the theory of ${word && propsModelTheoryLink(word) ? word : fam}` } } : {}) };
+  }
+  //  a heat declared on a reaction (C288): the section that says what the engine does with it
+  if (/(^|\/)constant\/reactions$/.test(file)) {
+    const key = [...segs].reverse().find((s) => reactionKeyTheoryLink(s) !== null);
+    if (key)
+      return { ...base, scope: "block", subject: segs.join("."), title: key, unit: "",
+        description: "A heat of reaction given by the case.  The engine compares it with the one it computes from the enthalpies of formation, "
+          + "and uses it only for a reaction whose species have none.",
+        source: "the Theory Guide section on a measured heat of reaction (gui/src/case/modelDocs.ts)",
+        guide: { url: reactionKeyTheoryLink(key)!, label: "what the engine does with a declared heat" } };
   }
   if (/(^|\/)system\/controlDict$/.test(file))
     return fromSchema({ ...base, source: "the controlDict schema (gui/schemas/controlDict.schema.json)" },

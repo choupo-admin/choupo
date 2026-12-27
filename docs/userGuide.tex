@@ -1711,6 +1711,10 @@ $\Delta H_{\mathrm{rxn}}(T) = \sum_i \nu_i h_i(T)$, in every reactor,
 steady or dynamic.  There is no \code{dH\_rxn} input to a steady
 reactor --- a reactions-dict \code{dH\_rxn} key is an announced override
 honoured only for toy components that deliberately lack formation data.
+A measured heat is declared in a \code{heatOfReaction} block of the
+reaction (value, temperature, phase, method, source, reason): the engine
+compares it with the computed one, reports the difference and does not
+apply it.
 
 \subsubsection{\code{conversionReactor} --- the outcome is a spec}
 

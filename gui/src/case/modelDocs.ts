@@ -788,6 +788,19 @@ export function recycleKeyTheoryLink(key: string): string | null {
   return dest ? guideUrl("theoryGuide", dest) : null;
 }
 
+// The keys of a REACTION (constant/reactions) with a section of their own (C288): `heatOfReaction {}`
+// opens what the engine compares, what each reactor does with it and what it refuses.
+const REACTION_KEY_DEST: Record<string, string> = {
+  heatOfReaction: "sec:heat-of-reaction-measured",
+  dH_rxn: "sec:heat-of-reaction-measured",
+};
+
+// The Theory link of a reaction's key, or null for a key with no section of its own.
+export function reactionKeyTheoryLink(key: string): string | null {
+  const dest = REACTION_KEY_DEST[key];
+  return dest ? guideUrl("theoryGuide", dest) : null;
+}
+
 // The METHOD an outerDict's optimisation block names (`method sqp;`,
 // `method interiorPoint;`, ...): the Theory Guide section that derives it.
 // Real \labels of docs/theoryGuide.tex.

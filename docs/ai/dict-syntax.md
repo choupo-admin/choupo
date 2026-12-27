@@ -383,7 +383,11 @@ not from the dict.  An optional `dH_rxn <J/mol>;` (negative = exothermic) is an
 **announced override**, honoured only when a reacting species lacks
 `standardThermochemistry` (toy / lumped components); the steady reactors ignore it and
 cross-check it against the formation value when both are present (see
-`energy.md`).
+`energy.md`).  A measured heat goes in `heatOfReaction { value <kJ/mol>; T <K>;
+phase liquid|gas; method calorimetry|vantHoff; source "..."; reason "..."; }`
+(all six required, never together with `dH_rxn`): compared with the computed one
+and reported, not applied; refused where the heat decides the temperature of a
+steady reactor (`energy.md`).
 
 This is the language `Dictionary::setScalarAtPath(path, v)` reads.
 End-users don't write this in dict files; outer drivers do, on their

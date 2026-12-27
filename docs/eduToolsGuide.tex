@@ -1231,6 +1231,15 @@ same sum through \code{reactionHeat}), heat released in an isothermal reactor ba
 the elements datum, and the range of the tabulated value.  Six worked examples read their numbers from the run or from the catalogue
 records; four optional problems, the limits (standard pressure, one phase along the path, the span of the polynomials) and the references.
 
+\subsection*{Heat of reaction: computed, measured, and the cooling it sets \quad(\code{tool=heat-of-reaction})}\label{sec:edu-heat-of-reaction}
+A handbook chapter in nine sections on one question: how well is the heat of a reaction in a liquid known, and what does its error do to the cooling?  Methanol with acetic acid has four values, from tables as gas and as liquid, from the slope of the equilibrium constant and from the rate law.  A level diagram takes ethylene oxide
+and water down to the elements and up to the glycol; the heats of vaporization carry a sum over gases to the liquid; the temperature of the reactor turns out to matter less than the uncertainty of the level.  A control then moves the enthalpy of formation of one species over eleven recorded runs, and the
+sign of the heat changes.  The reaction calorimeter is shown on \code{batch07\_lhhw\_methylAcetate}, whose agreement is an identity and is called one; the heat of neutralization is the one value set beside a calorimeter.  The duty of \code{cstr07\_lhhw\_methylAcetate} and the temperature rise of \code{batch02\_adiabatic} are worked by hand beside the runs.
+Section 8 declares a measured heat in the case: the engine prints both values and their difference and does not apply it, and the page works out the corrected duty by hand over five recorded runs.  The last section sizes the error for three reactions, sets the computed rise of \code{cstr08\_furusawa\_bistable} beside the measured one, which is smaller, and follows
+\code{batch26\_cooling\_failure} with its heat moved by up to 20~\%: 2.3~\% more heat reaches the boiling point.  Ten figures, nine examples, four problems with solutions and a quiz of seven whose keys are computed.  The rows come from \file{bin/curate/c288\_reaction\_heat\_rows.py}.  Limits stated on the page: no calorimetric value for the esterification, tolerances taken from the records, no heat of
+mixing, and a cooling failure with invented substances.  Theory: Theory Guide, \emph{A measured heat of reaction beside the elements datum} (\theorydest{sec:heat-of-reaction-measured}).
+\declaredanchor{sec:heat-of-reaction-measured}
+
 \subsection*{Temperature program \quad(\code{tool=optimal-temperature})}\label{sec:edu-optimal-temperature}
 A handbook chapter (C523), live, placed after \emph{Gibbs reactor and approach to equilibrium}.  A turns into B, B turns into C, and the page asks which temperatures along a tube give the most B.  The prize is small, about 2~\% more B than the best single
 temperature, so the chapter is about two other things: the reason for the shape of the best program, and how an optimizer's answer is tested.  Nine sections: one temperature for the whole tube; fast or clean, with the part of the reacting A that is
