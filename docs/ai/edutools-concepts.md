@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 471 concepts, each with one home section, and 1966 links to them from the prose of 205 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 479 concepts, each with one home section, and 1973 links to them from the prose of 206 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -149,7 +149,7 @@ There are 471 concepts, each with one home section, and 1966 links to them from 
 | Vapor pressure (`vapour-pressure`) | - | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 47 chapters |
 | Saturation (`saturation`) | saturation line, saturation curve, saturation pressure, saturation temperature, saturated liquid, saturated vapor, saturated vapor, saturated steam | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 39 chapters |
 | Triple point (`triple-point`) | - | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 8 chapters |
-| Critical point (`critical-point`) | - | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 12 chapters |
+| Critical point (`critical-point`) | - | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 13 chapters |
 | Vapor quality (`vapour-quality`) | steam quality, dryness fraction | `pure-fluid-states`: Inside the dome: quality and the lever rule (`step=inside-the-dome-quality-and-the-lever-rule`) | 5 chapters |
 | Lever rule (`lever-rule`) | - | `pure-fluid-states`: Inside the dome: quality and the lever rule (`step=inside-the-dome-quality-and-the-lever-rule`) | 13 chapters |
 | Latent heat (`latent-heat`) | heat of vaporization, heat of vaporization, enthalpy of vaporization, enthalpy of vaporization | `pure-fluid-states`: Latent heat and the slope of the saturation line (`step=latent-heat-and-the-slope-of-the-saturation-line`) | 35 chapters |
@@ -220,6 +220,14 @@ There are 471 concepts, each with one home section, and 1966 links to them from 
 | Boundary condition (`boundary-condition`) | boundary conditions | `local-balance`: Boundary conditions and the heat balance of the same volume (`step=boundary-conditions-and-the-heat-balance-of-the-same-volume`) | 2 chapters |
 | Driving force (`driving-force`) | driving forces | `local-balance`: From the gradient at a wall to a transfer coefficient (`step=from-the-gradient-at-a-wall-to-a-transfer-coefficient`) | 23 chapters |
 | Boundary layer (`boundary-layer`) | boundary layers | `local-balance`: From the gradient at a wall to a transfer coefficient (`step=from-the-gradient-at-a-wall-to-a-transfer-coefficient`) | 7 chapters |
+| Temperature as kinetic energy (`kinetic-temperature`) | mean kinetic energy of the flight | `kinetic-theory`: Pressure is impacts, temperature is kinetic energy (`step=pressure-is-impacts-temperature-is-kinetic-energy`) | 0 chapters |
+| Mean molecular speed (`molecular-mean-speed`) | - | `kinetic-theory`: Molecules do not share one speed (`step=molecules-do-not-share-one-speed`) | 0 chapters |
+| Mean free path (`mean-free-path`) | free path | `kinetic-theory`: How far a molecule flies: collision diameter and free path (`step=how-far-a-molecule-flies-collision-diameter-and-free-path`) | 4 chapters |
+| Collision diameter (`collision-diameter`) | - | `kinetic-theory`: How far a molecule flies: collision diameter and free path (`step=how-far-a-molecule-flies-collision-diameter-and-free-path`) | 0 chapters |
+| Knudsen number (`knudsen-number`) | - | `kinetic-theory`: When the path is no longer short: the Knudsen number (`step=when-the-path-is-no-longer-short-the-knudsen-number`) | 1 chapters |
+| Collision integral (`collision-integral`) | - | `kinetic-theory`: What the simple picture misses: Chapman and Enskog (`step=what-the-simple-picture-misses-chapman-and-enskog`) | 0 chapters |
+| Chapman and Enskog's theory (`chapman-enskog`) | Chapman and Enskog | `kinetic-theory`: What the simple picture misses: Chapman and Enskog (`step=what-the-simple-picture-misses-chapman-and-enskog`) | 0 chapters |
+| Eucken correction (`eucken-correction`) | - | `kinetic-theory`: Heat inside the molecule, and the diffusivity of a pair (`step=heat-inside-the-molecule-and-the-diffusivity-of-a-pair`) | 0 chapters |
 | Random walk (`random-walk`) | random walks | `diffusion-and-films`: How far in a second (`step=how-far-in-a-second`) | 1 chapters |
 | Stokes-Einstein relation (`stokes-einstein-relation`) | - | `diffusion-and-films`: Why 10⁻⁹ in a liquid (`step=why-10-⁹-in-a-liquid`) | 0 chapters |
 | Film thickness (`film-thickness`) | film thicknesses | `diffusion-and-films`: How thin is the layer a flow leaves? (`step=how-thin-is-the-layer-a-flow-leaves`) | 4 chapters |
@@ -310,7 +318,7 @@ There are 471 concepts, each with one home section, and 1966 links to them from 
 | Kinematic viscosity (`kinematic-viscosity`) | momentum diffusivity | `dimensionless-groups`: Three diffusivities with one unit (`step=three-diffusivities-with-one-unit`) | 7 chapters |
 | Thermal diffusivity (`thermal-diffusivity`) | - | `dimensionless-groups`: Three diffusivities with one unit (`step=three-diffusivities-with-one-unit`) | 5 chapters |
 | Reynolds number (`reynolds-number`) | Reynolds numbers | `dimensionless-groups`: Reynolds number: inertia against viscous diffusion (`step=reynolds-number-inertia-against-viscous-diffusion`) | 18 chapters |
-| Prandtl number (`prandtl-number`) | - | `dimensionless-groups`: Prandtl, Schmidt and Lewis numbers: ratios of properties (`step=prandtl-schmidt-and-lewis-numbers-ratios-of-properties`) | 4 chapters |
+| Prandtl number (`prandtl-number`) | - | `dimensionless-groups`: Prandtl, Schmidt and Lewis numbers: ratios of properties (`step=prandtl-schmidt-and-lewis-numbers-ratios-of-properties`) | 5 chapters |
 | Schmidt number (`schmidt-number`) | - | `dimensionless-groups`: Prandtl, Schmidt and Lewis numbers: ratios of properties (`step=prandtl-schmidt-and-lewis-numbers-ratios-of-properties`) | 3 chapters |
 | Lewis number (`lewis-number`) | - | `dimensionless-groups`: Prandtl, Schmidt and Lewis numbers: ratios of properties (`step=prandtl-schmidt-and-lewis-numbers-ratios-of-properties`) | 9 chapters |
 | Péclet number (`peclet-number`) | Peclet number | `dimensionless-groups`: Péclet number: convection against diffusion (`step=peclet-number-convection-against-diffusion`) | 6 chapters |
