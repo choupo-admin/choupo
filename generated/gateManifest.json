@@ -2315,6 +2315,11 @@
       "exit": 0,
       "claim": "check_empty_merge: OK -- a merge of zero flows leaves an empty stream (through a splitter and two mixers too, mass balance held), a composition asked of it is refused by name and the row without a division is evaluated.  NOT CHECKED: every unit downstream of an empty stream, a recycle seeded at zero flow.",
       "seconds": 0.3
+    },
+    "check_declared_separator": {
+      "exit": 0,
+      "claim": "check_declared_separator: OK -- each component divided by its declared fraction and nothing lost, a removed vapour charged its latent heat as the energy report prices it, both ends run, six wrong declarations refused by name.  NOT CHECKED: that any equipment reaches the declared split, a pinned two-phase inlet, a recycle through the unit.",
+      "seconds": 1.3
     }
   }
 }
