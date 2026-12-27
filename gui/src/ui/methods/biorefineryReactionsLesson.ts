@@ -188,7 +188,7 @@ export const BIOREFINERY_STEPS: readonly LessonStep[] = [
       + "The figure is the map once more, now with a mark for the quality of the data.  Full circles have a measured or tabulated heat of formation.  The square, methyl oleate, has an estimate built from the groups of its molecule.  The rings have a formula and no more.  "
       + "Look at where the rings are: along the water line, from cellulose to HMF.  The sugar platform that dehydration opens is the part without heats.\n\nThe formula still gives a great deal.  The place on the map, the electron count, the carbon ceiling and the hydrogen bill need no measurement.  "
       + "Only the heat does, and the band of the electrons gives a first guess of it.  Example 8 tries that guess on two acids.",
-    note: "In the engine: lactic and succinic acid have a measured heat of formation for the crystal and no {@entropy|entropy}, and the engine does not load such a record.  Their heating values are sums by hand, with the CO₂ and the water of the engine.",
+    note: "In the engine: lactic and succinic acid have a measured heat of formation for the crystal and no {@entropy|entropy}, so the engine gives no Gibbs energy for them, and the reaction runs behind this page need one.  Their heating values are sums by hand, with the CO₂ and the water of the engine.",
   },
   {
     n: 9,

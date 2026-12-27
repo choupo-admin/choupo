@@ -710,6 +710,8 @@ void print(std::ostream& os, const std::string& title, const ThermoPackage& pkg,
                   " (origin assumed; valid while conserved, refused where created or consumed)"
                 : c.hasGibbsData()
                     ? c.name() + ": formation datum in its " + c.naturalPhase() + " phase"
+                        + (c.hasS298() ? "" : " (enthalpy only: the record states no s_298, so an entropy"
+                                              " or a Gibbs energy is refused)")
                     : c.name() + ": no formation datum";
             if (pkg.hasPureFluid(i)) r += "; pure-fluid method " + pkg.pureFluidMethod(i) + " when pure (its own datum)";
             d.push_back(r);

@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Component: L-Arginine (2-amino-5-guanidinopentanoic acid), crystal (C6H14N4O2).  MW 174.204 g/mol (the engine's atomic weights).
+
+  A NON-VOLATILE crystalline organic solid: never enters the vapour (K = 0), no Antoine block.  Built on the pattern of
+  components/glycine.dat.
+
+  WHAT THIS RECORD CARRIES, AND WHAT IT DELIBERATELY DOES NOT.
+
+    carries   the crystal formation enthalpy dHf = -621.2 +/- 1.7 kJ/mol (Zaitsau et al., J. Chem. Eng. Data 71 (2026)
+              321, doi 10.1021/acs.jced.5c00366, Table 3, p. 327, and Table 7, p. 330 (their ref. 88, Luk'yanova et
+              al., Moscow Univ. Chem. Bull. 66 (2011) 88; the original was not read); read from page images).  Status
+              in that work: the authors recommend NO value for this compound (nothing bold in Table 3, blank in Table
+              7).  The other values printed there are -637.7 +/- 3.2 and -635.5 +/- 2.9.  CHOICE: -621.2, the smallest
+              stated uncertainty and the closest to the aqueous value of Amend & Helgeson (1997), Table 1; the choice
+              is weak and the spread is 16 kJ/mol.
+              one crystal heat capacity, 235.4 J/(mol K) at 298.15 K (Zaitsau et al., J. Chem. Eng. Data 71 (2026)
+              321, Table 1, p. 324; their ref. 62, Pokorny et al., Int. J. Thermophys. 42 (2021) 160, not read).  It
+              is written as a constant with Trange 298 to 299 K, so any use at another temperature is announced; the
+              crystals measured over a range rise by about 0.3 % per K.
+              the heat of solution of the pair file parameters/solution/arginine-water.dat.
+    does NOT  a standard entropy s_298: the only value found (Hutchens, in Handbook of Biochemistry, 2nd ed. (Sober,
+              ed.), Chemical Rubber Co., 1970, pp. B60-B61, as reproduced in AAindex 9.2, entry HUTJ700102) is 286.3
+              J/(mol K), and it is not used: the heat capacity of the same table, 110.3 J/(mol K), is less than half
+              of the 235.4 above, so the row may not describe the free acid (it may be the hydrochloride; this was not
+              confirmed).  The entropy and the Gibbs energy of the crystal are therefore not available.  Also absent:
+              a density; a critical temperature, a critical pressure, an acentric factor or a boiling point: this
+              solid decomposes on heating before it boils, no measured value was found in a work read for this record,
+              and no estimated value was put in its place.  The melting that Do et al., RSC Adv. 10 (2020) 44205,
+              Table 1, measured by ultra-fast heating (558 K, 28 kJ/mol) is not entered: at ordinary heating rates the
+              solid decomposes, and the record has no field for such a value.  The solubility in water is data of the
+              pair, not of this record.
+
+    FORM: taken as the anhydrous crystal.  Arginine also forms hydrates in contact with water (Le et al., ACS Omega 10
+    (2025), doi 10.1021/acsomega.5c02584); the tables read do not state the form of the sample.
+
+    The dissociation ladder in water is NOT built for this compound.
+\*---------------------------------------------------------------------------*/
+
+name        arginine;
+formula     C6H14N4O2;
+MW          174.204;            // kg/kmol
+
+reviewStatus interim;          // transcribed; not yet read back by a curator
+
+role        nonvolatile;               // crystalline amino acid; never to the vapour (K = 0)
+dissociation 1;                 // molecular (any ions are species/, see the header)
+
+standardThermochemistry
+{
+    dHf_298   -621200;        // J/mol  crystalline [-621.2 +/- 1.7 kJ/mol, Zaitsau et al. 2026, Table 3]
+    referenceState     pureSolid;
+}
+
+solidHeatCapacity
+{
+    model         polynomial;
+    coefficients  ( 235.4 );             // J/(mol K) at 298.15 K, one value
+    Trange        ( 298  299 );        // [Zaitsau et al. 2026, Table 1]
+    check         { T 298.15 K; value 235.4 J/mol/K; tolerance 0.00021; }   // printed there
+}
+
+provenance
+{
+    dHf_298
+    {
+        origin        literature;
+        method        "enthalpy of formation of the crystal from combustion (-621.2 +/- 1.7 kJ/mol)";
+        citation      "Zaitsau et al., J. Chem. Eng. Data 71 (2026) 321, doi 10.1021/acs.jced.5c00366, Table 3, p. 327, and Table 7, p. 330 (their ref. 88, Luk'yanova et al., Moscow Univ. Chem. Bull. 66 (2011) 88; the original was not read); read from page images";
+    }
+    solidHeatCapacity
+    {
+        origin        literature;
+        method        "crystal heat capacity at 298.15 K, one value held constant";
+        citation      "Zaitsau et al., J. Chem. Eng. Data 71 (2026) 321, doi 10.1021/acs.jced.5c00366, Table 1, p. 324 (their ref. 62, Pokorny et al., Int. J. Thermophys. 42 (2021) 160; the original was not read); read from a page image";
+    }
+}

@@ -124,10 +124,17 @@ int PropertyPoint::run(const DictPtr& dict,
     {
         hasVap = false;
         noVapWhy = e.what();
+        bool noEntropy = false;      // a record with an enthalpy datum and no s_298
+        for (std::size_t i = 0; i < z.size(); ++i)
+            if (z[i] > 0.0 && thermo.comp(i).hasGibbsData() && !thermo.comp(i).hasS298())
+                noEntropy = true;
         announceOmitted("H_ig, S_ig, Cp_ig, gamma, Z, v_molar, H_R, S_R, H_real, S_real",
                         "ideal-gas mixture and vapour root of the state",
-                        "none needed for a liquid that never vaporises; ask for its"
-                        " liquid properties by name in `properties ( ... )`",
+                        noEntropy
+                          ? "add the missing `s_298`; the enthalpies need none, ask for"
+                            " them by name in `properties ( ... )`"
+                          : "none needed for a liquid that never vaporises; ask for its"
+                            " liquid properties by name in `properties ( ... )`",
                         noVapWhy);
     }
 

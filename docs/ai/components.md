@@ -170,7 +170,7 @@ level up.)
 <!-- AUTO-GENERATED below this line by bin/regen-llm-docs. -->
 <!-- Edit the .dat files in data/standards/components/, then re-run. -->
 
-## Components (690 entries)
+## Components (691 entries)
 
 ### Volatile (curated for VLE)
 
@@ -752,6 +752,7 @@ level up.)
 |---|---:|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|---|
 | `acetaldehyde` | 44.053 | nonvolatile | — | ✓ | — | ✓ | — | — | — | — |   |
 | `alanine` | 89.094 | nonvolatile | — | — | — | ✓ | — | — | — | — |   |
+| `arginine` | 174.204 | nonvolatile | — | — | — | ✓ | — | — | — | — |   |
 | `asparagine` | 132.119 | nonvolatile | — | — | — | ✓ | — | — | — | — |   |
 | `asparticAcid` | 133.103 | nonvolatile | — | — | — | ✓ | — | — | — | — |   |
 | `C4H2` | 50.06 | nonvolatile | — | ✓ | — | ✓ | — | — | — | — |   |

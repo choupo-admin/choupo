@@ -860,16 +860,22 @@ void Component::readFromDict(const DictPtr& d)
     //                                 // referenced to gas because the
     //                                 // compound never vaporises.
     // }
-    // dHf_298 (formation), s_298 (ABSOLUTE third-law entropy), dGf_298 (optional --
+    // dHf_298 (formation), s_298 (ABSOLUTE third-law entropy; a record without one
+    // loads and serves enthalpy, S298() refuses the rest), dGf_298 (optional --
     // formation Gibbs, used for validation; the engine derives G from dHf + s + the
     // elemental standard entropies).  The `referenceState` names the thermodynamic
     // STANDARD STATE the values are on (not merely the physical phase): idealGas
     // (298.15 K, 1 bar -- the default, at 1 bar), pureLiquid, pureSolid.
     if (d->found("standardThermochemistry"))
     {
+        const auto entropyIfStated = [](const DictPtr& b) -> std::optional<scalar>
+        {
+            if (!b->found("s_298")) return std::nullopt;
+            return b->lookupScalar("s_298");
+        };
         auto g = d->subDict("standardThermochemistry");
         Hf298_         = g->lookupScalar("dHf_298");
-        S298_          = g->lookupScalar("s_298");
+        S298_          = entropyIfStated(g);
         const std::string ref = g->lookupWordOrDefault("referenceState", "idealGas");
         refStateWord_ = ref;
         if      (ref == "idealGas")   naturalPhase_ = "gas";
@@ -916,7 +922,7 @@ void Component::readFromDict(const DictPtr& d)
                     " datum.  Put the values at the top level (they are the"
                     " declared rung) or change referenceState.");
             auto rd = g->subDict(r);
-            rungs_[r] = { rd->lookupScalar("dHf_298"), rd->lookupScalar("s_298") };
+            rungs_[r] = { rd->lookupScalar("dHf_298"), entropyIfStated(rd) };
         }
         if (g->found("vaporisation")) readVaporisationDatum_(g->subDict("vaporisation"));
     }
@@ -1300,7 +1306,7 @@ scalar Component::gasLegS_(scalar T) const
     if (!cpGas_)
         throw std::runtime_error("Component '" + name_ +
             "': s_formation gas leg needs idealGasHeatCapacity");
-    return S298_ + cpGas_->S(T, 298.15);
+    return S298() + cpGas_->S(T, 298.15);
 }
 
 scalar Component::h_formation(scalar T, const std::string& targetPhase) const
@@ -1509,13 +1515,13 @@ scalar Component::s_formation(scalar T_K, const std::string& targetPhase) const
     if (naturalPhase_ == targetPhase)
     {
         if (naturalPhase_ == "gas")    return gasLegS_(T_K);
-        if (naturalPhase_ == "liquid") return S298_ + sLiqIntegral(T_K);
-        if (naturalPhase_ == "solid")  return S298_ + sSolidIntegral(T_K);
+        if (naturalPhase_ == "liquid") return S298() + sLiqIntegral(T_K);
+        if (naturalPhase_ == "solid")  return S298() + sSolidIntegral(T_K);
     }
     if (naturalPhase_ == "gas" && targetPhase == "liquid")
-        return S298_ - sVap298() + sLiqIntegral(T_K);
+        return S298() - sVap298() + sLiqIntegral(T_K);
     if (naturalPhase_ == "liquid" && targetPhase == "gas")
-        return S298_ + sVap298() + sGasIntegral(T_K);
+        return S298() + sVap298() + sGasIntegral(T_K);
     //  Solid <-> liquid mirrors h_formation's DISSOLVED default: a solute
     //  goes into solution rather than melting, so no fusion entropy is
     //  released.  A record that opts in to real melting (a solid Cp AND a
@@ -1532,10 +1538,10 @@ scalar Component::s_formation(scalar T_K, const std::string& targetPhase) const
     if (naturalPhase_ == "solid" && targetPhase == "liquid")
     {
         const bool melting = (cpSolid_ != nullptr) && (subHfus_ > 0.0);
-        return S298_ + (melting ? subHfus_ / 298.15 : 0.0) + sLiqIntegral(T_K);
+        return S298() + (melting ? subHfus_ / 298.15 : 0.0) + sLiqIntegral(T_K);
     }
     if (naturalPhase_ == "liquid" && targetPhase == "solid")
-        return S298_ + sLiqIntegral(T_K);
+        return S298() + sLiqIntegral(T_K);
     if (naturalPhase_ == "solid" && targetPhase == "gas")
         throw std::runtime_error("Component '" + name_ +
             "': s_formation solid -> gas (sublimation) is not modelled, as in"
@@ -1832,6 +1838,23 @@ const Component::Rung& Component::rung(const std::string& r) const
               " change.");
     }
     return it->second;
+}
+
+//  THE ONE PLACE THAT HANDS OUT s_298, and the one refusal when there is none.
+//  Never 0, never NaN: either would price an equilibrium constant with a
+//  plausible wrong number.
+scalar Component::S298(const std::string& rungWord) const
+{
+    const bool own = (rungWord == refStateWord_);
+    const std::optional<scalar>& s = own ? S298_ : rung(rungWord).S298;
+    if (s) return *s;
+    throw std::runtime_error("Component '" + name_ + "': `s_298` is missing from"
+        " standardThermochemistry" + (own ? std::string() : "." + rungWord)
+        + " (the standard entropy at 298.15 K, " + rungWord + ").  Its enthalpy is"
+          " served; an entropy, a Gibbs energy, an equilibrium constant or an"
+          " exergy is not, and no value is assumed.  Add `s_298 <J/(mol K)>;`,"
+          " with its citation, to that block of the component record (or of the"
+          " case's constant/components/" + name_ + ".dat).");
 }
 
 std::vector<std::string> Component::declaredRungs() const

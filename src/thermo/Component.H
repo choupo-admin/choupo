@@ -223,7 +223,14 @@ public:
     // is detected by `hasGibbsData()` so that thermal unit ops without a
     // chemistry need can still load the component.
     scalar Hf298() const { return Hf298_; }
-    scalar S298()  const { return S298_;  }
+    //  THE ENTROPY MAY BE ABSENT.  A record may state a formation enthalpy and
+    //  no `s_298` (a crystal nobody measured to 0 K): it loads, and enthalpy
+    //  works.  Every reader of the entropy goes through S298(), which refuses
+    //  by the component's name and the field; hasS298() is for a reader that
+    //  reports what a record holds.
+    scalar S298()  const { return S298(refStateWord_); }
+    scalar S298(const std::string& rungWord) const;   // .cpp -- refuses by name
+    bool   hasS298() const { return S298_.has_value(); }
     bool   hasGibbsData() const { return hasGibbsData_; }
     // Phase in which Hf298_ is tabulated -- one of "gas" (default,
     // matches NIST/JANAF convention), "liquid" (some solvent
@@ -255,7 +262,7 @@ public:
     //  primitive (`ice-as-a-solid-phase-of-the-solvent.md` step 2): you
     //  cannot ask a species for mu0 on a phase until its record can answer
     //  for that phase.
-    struct Rung { scalar Hf298 = 0.0; scalar S298 = 0.0; };
+    struct Rung { scalar Hf298 = 0.0; std::optional<scalar> S298; };   // S298: read through S298(rung)
     bool hasRung(const std::string& r) const { return rungs_.count(r) != 0; }
     const Rung& rung(const std::string& r) const;   // .cpp -- throws by name
     std::vector<std::string> declaredRungs() const;  // .cpp
@@ -1009,7 +1016,7 @@ private:
     scalar gasLegH_(scalar T) const;
     scalar gasLegS_(scalar T) const;
     scalar      Hf298_   = 0.0;
-    scalar      S298_    = 0.0;
+    std::optional<scalar> S298_;          // the declared rung's s_298; empty = the record states none
     bool        hasGibbsData_ = false;
     std::string naturalPhase_ = "gas";   // gas | liquid | solid (default IG/NIST/JANAF)
     std::string refStateWord_ = "idealGas";   // the record's own word, verbatim
