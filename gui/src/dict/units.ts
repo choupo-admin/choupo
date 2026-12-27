@@ -316,6 +316,8 @@ const TABLE: Record<string, UnitSpec> = {
   "kg/t": { factor: 1.0e-3, affine: false },
   // the degree of arc -> radians (a layoutDict's wind bearing; DEV.md 4c C75)
   deg: { factor: Math.PI / 180.0, affine: false },
+  // the radian itself (a sizing sheet that publishes an angle names the unit)
+  rad: { factor: 1.0, affine: false },
 };
 
 export function lookupUnit(suffix: string): UnitSpec | null {

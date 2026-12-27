@@ -129,3 +129,4 @@ kpi     mvrCompressor          rho_in           16.52732282      1e-4
 kpi     mvrCompressor          rho_out          28.0821598811    1e-4
 kpi     mvrCompressor          volumeRatio      0.588534603105   1e-4
 kpi     mvrCompressor          vf_out_isen      0.97204123748    1e-4
+source  mvrCompressor          liquidDensity    idealMixing[anchoredRackett] exact

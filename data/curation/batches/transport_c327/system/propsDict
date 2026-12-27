@@ -19,7 +19,7 @@ operations
         name        visc_12Butanediol;
         type        propertyScan1D;
         vary        { variable T;  from 293.15 K;  to 338.15 K;  n 3; }
-        state       { P 1 bar;  composition { 12Butanediol 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { 12Butanediol 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_12Butanediol.csv; }
@@ -28,7 +28,7 @@ operations
         name        cond_12Propanediol;
         type        propertyScan1D;
         vary        { variable T;  from 283.15 K;  to 450.8 K;  n 3; }
-        state       { P 1 bar;  composition { 12Propanediol 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { 12Propanediol 1.0; } }
         thermo      { transport { liquid { thermalConductivity { model chemsepEq16; } } } }
         properties  ( thermal_conductivity_liquid );
         output      { file cond_12Propanediol.csv; }
@@ -37,7 +37,7 @@ operations
         name        visc_13Butanediol;
         type        propertyScan1D;
         vary        { variable T;  from 293.15 K;  to 338.15 K;  n 3; }
-        state       { P 1 bar;  composition { 13Butanediol 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { 13Butanediol 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_13Butanediol.csv; }
@@ -46,7 +46,7 @@ operations
         name        visc_13Propanediol;
         type        propertyScan1D;
         vary        { variable T;  from 253.15 K;  to 353.15 K;  n 3; }
-        state       { P 1 bar;  composition { 13Propanediol 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { 13Propanediol 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_13Propanediol.csv; }
@@ -55,7 +55,7 @@ operations
         name        visc_1Chlorobutane;
         type        propertyScan1D;
         vary        { variable T;  from 283.15 K;  to 318.15 K;  n 3; }
-        state       { P 1 bar;  composition { 1Chlorobutane 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { 1Chlorobutane 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_1Chlorobutane.csv; }
@@ -64,7 +64,7 @@ operations
         name        visc_1Decanol;
         type        propertyScan1D;
         vary        { variable T;  from 283.15 K;  to 363.15 K;  n 3; }
-        state       { P 1 bar;  composition { 1Decanol 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { 1Decanol 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_1Decanol.csv; }
@@ -73,7 +73,7 @@ operations
         name        visc_1Octanol;
         type        propertyScan1D;
         vary        { variable T;  from 283.15 K;  to 363.15 K;  n 3; }
-        state       { P 1 bar;  composition { 1Octanol 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { 1Octanol 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_1Octanol.csv; }
@@ -82,7 +82,7 @@ operations
         name        cond_1Octanol;
         type        propertyScan1D;
         vary        { variable T;  from 274.92 K;  to 374.96 K;  n 3; }
-        state       { P 1 bar;  composition { 1Octanol 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { 1Octanol 1.0; } }
         thermo      { transport { liquid { thermalConductivity { model chemsepEq16; } } } }
         properties  ( thermal_conductivity_liquid );
         output      { file cond_1Octanol.csv; }
@@ -91,7 +91,7 @@ operations
         name        visc_2Butoxyethanol;
         type        propertyScan1D;
         vary        { variable T;  from 283.15 K;  to 353.15 K;  n 3; }
-        state       { P 1 bar;  composition { 2Butoxyethanol 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { 2Butoxyethanol 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_2Butoxyethanol.csv; }
@@ -100,7 +100,7 @@ operations
         name        cond_2Butoxyethanol;
         type        propertyScan1D;
         vary        { variable T;  from 283.96 K;  to 373.84 K;  n 3; }
-        state       { P 1 bar;  composition { 2Butoxyethanol 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { 2Butoxyethanol 1.0; } }
         thermo      { transport { liquid { thermalConductivity { model chemsepEq16; } } } }
         properties  ( thermal_conductivity_liquid );
         output      { file cond_2Butoxyethanol.csv; }
@@ -109,7 +109,7 @@ operations
         name        visc_2Chlorobutane;
         type        propertyScan1D;
         vary        { variable T;  from 283.15 K;  to 313.15 K;  n 3; }
-        state       { P 1 bar;  composition { 2Chlorobutane 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { 2Chlorobutane 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_2Chlorobutane.csv; }
@@ -118,7 +118,7 @@ operations
         name        visc_2Ethoxyethanol;
         type        propertyScan1D;
         vary        { variable T;  from 288.15 K;  to 373.15 K;  n 3; }
-        state       { P 1 bar;  composition { 2Ethoxyethanol 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { 2Ethoxyethanol 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_2Ethoxyethanol.csv; }
@@ -127,7 +127,7 @@ operations
         name        visc_2Ethylthiophene;
         type        propertyScan1D;
         vary        { variable T;  from 278.15 K;  to 338.15 K;  n 3; }
-        state       { P 1 bar;  composition { 2Ethylthiophene 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { 2Ethylthiophene 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_2Ethylthiophene.csv; }
@@ -136,7 +136,7 @@ operations
         name        visc_33Oxydipropanol;
         type        propertyScan1D;
         vary        { variable T;  from 297.42 K;  to 428.3 K;  n 3; }
-        state       { P 1 bar;  composition { 33Oxydipropanol 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { 33Oxydipropanol 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_33Oxydipropanol.csv; }
@@ -145,7 +145,7 @@ operations
         name        cond_33Oxydipropanol;
         type        propertyScan1D;
         vary        { variable T;  from 298.2 K;  to 435.1 K;  n 3; }
-        state       { P 1 bar;  composition { 33Oxydipropanol 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { 33Oxydipropanol 1.0; } }
         thermo      { transport { liquid { thermalConductivity { model chemsepEq16; } } } }
         properties  ( thermal_conductivity_liquid );
         output      { file cond_33Oxydipropanol.csv; }
@@ -154,7 +154,7 @@ operations
         name        visc_3Methyl1Butanol;
         type        propertyScan1D;
         vary        { variable T;  from 288.15 K;  to 323.15 K;  n 3; }
-        state       { P 1 bar;  composition { 3Methyl1Butanol 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { 3Methyl1Butanol 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_3Methyl1Butanol.csv; }
@@ -163,7 +163,7 @@ operations
         name        visc_Dichloroethane;
         type        propertyScan1D;
         vary        { variable T;  from 288.15 K;  to 318.15 K;  n 3; }
-        state       { P 1 bar;  composition { Dichloroethane 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { Dichloroethane 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_Dichloroethane.csv; }
@@ -172,7 +172,7 @@ operations
         name        visc_NaNO3;
         type        propertyScan1D;
         vary        { variable T;  from 590.3 K;  to 752.1 K;  n 3; }
-        state       { P 1 bar;  composition { NaNO3 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { NaNO3 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_NaNO3.csv; }
@@ -181,7 +181,7 @@ operations
         name        cond_R245fa;
         type        propertyScan1D;
         vary        { variable T;  from 173.206 K;  to 415.54 K;  n 3; }
-        state       { P 1 bar;  composition { R245fa 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { R245fa 1.0; } }
         thermo      { transport { liquid { thermalConductivity { model chemsepEq16; } } } }
         properties  ( thermal_conductivity_liquid );
         output      { file cond_R245fa.csv; }
@@ -190,7 +190,7 @@ operations
         name        visc_aceticAcid;
         type        propertyScan1D;
         vary        { variable T;  from 293.15 K;  to 373.15 K;  n 3; }
-        state       { P 1 bar;  composition { aceticAcid 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { aceticAcid 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_aceticAcid.csv; }
@@ -199,7 +199,7 @@ operations
         name        visc_acetone;
         type        propertyScan1D;
         vary        { variable T;  from 278.15 K;  to 318.15 K;  n 3; }
-        state       { P 1 bar;  composition { acetone 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { acetone 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_acetone.csv; }
@@ -208,7 +208,7 @@ operations
         name        cond_benzene;
         type        propertyScan1D;
         vary        { variable T;  from 281.1774 K;  to 392.16 K;  n 3; }
-        state       { P 1 bar;  composition { benzene 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { benzene 1.0; } }
         thermo      { transport { liquid { thermalConductivity { model chemsepEq16; } } } }
         properties  ( thermal_conductivity_liquid );
         output      { file cond_benzene.csv; }
@@ -217,7 +217,7 @@ operations
         name        visc_cyclohexane;
         type        propertyScan1D;
         vary        { variable T;  from 283.15 K;  to 348.9 K;  n 3; }
-        state       { P 1 bar;  composition { cyclohexane 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { cyclohexane 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_cyclohexane.csv; }
@@ -226,7 +226,7 @@ operations
         name        cond_cyclohexane;
         type        propertyScan1D;
         vary        { variable T;  from 280.8347 K;  to 318.9483 K;  n 3; }
-        state       { P 1 bar;  composition { cyclohexane 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { cyclohexane 1.0; } }
         thermo      { transport { liquid { thermalConductivity { model chemsepEq16; } } } }
         properties  ( thermal_conductivity_liquid );
         output      { file cond_cyclohexane.csv; }
@@ -235,7 +235,7 @@ operations
         name        visc_cyclopentane;
         type        propertyScan1D;
         vary        { variable T;  from 253.15 K;  to 353.15 K;  n 3; }
-        state       { P 1 bar;  composition { cyclopentane 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { cyclopentane 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_cyclopentane.csv; }
@@ -244,7 +244,7 @@ operations
         name        cond_cyclopentane;
         type        propertyScan1D;
         vary        { variable T;  from 257.0779 K;  to 316.5421 K;  n 3; }
-        state       { P 1 bar;  composition { cyclopentane 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { cyclopentane 1.0; } }
         thermo      { transport { liquid { thermalConductivity { model chemsepEq16; } } } }
         properties  ( thermal_conductivity_liquid );
         output      { file cond_cyclopentane.csv; }
@@ -253,7 +253,7 @@ operations
         name        visc_cyclopentanol;
         type        propertyScan1D;
         vary        { variable T;  from 293.15 K;  to 373.15 K;  n 3; }
-        state       { P 1 bar;  composition { cyclopentanol 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { cyclopentanol 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_cyclopentanol.csv; }
@@ -262,7 +262,7 @@ operations
         name        visc_diethylEther;
         type        propertyScan1D;
         vary        { variable T;  from 243.15 K;  to 298.15 K;  n 3; }
-        state       { P 1 bar;  composition { diethylEther 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { diethylEther 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_diethylEther.csv; }
@@ -271,7 +271,7 @@ operations
         name        cond_diethylEther;
         type        propertyScan1D;
         vary        { variable T;  from 234.64 K;  to 336.08 K;  n 3; }
-        state       { P 1 bar;  composition { diethylEther 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { diethylEther 1.0; } }
         thermo      { transport { liquid { thermalConductivity { model chemsepEq16; } } } }
         properties  ( thermal_conductivity_liquid );
         output      { file cond_diethylEther.csv; }
@@ -280,7 +280,7 @@ operations
         name        visc_diethylSuccinate;
         type        propertyScan1D;
         vary        { variable T;  from 288.15 K;  to 323.15 K;  n 3; }
-        state       { P 1 bar;  composition { diethylSuccinate 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { diethylSuccinate 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_diethylSuccinate.csv; }
@@ -289,7 +289,7 @@ operations
         name        cond_diethylSuccinate;
         type        propertyScan1D;
         vary        { variable T;  from 265.06 K;  to 387.25 K;  n 3; }
-        state       { P 1 bar;  composition { diethylSuccinate 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { diethylSuccinate 1.0; } }
         thermo      { transport { liquid { thermalConductivity { model chemsepEq16; } } } }
         properties  ( thermal_conductivity_liquid );
         output      { file cond_diethylSuccinate.csv; }
@@ -298,7 +298,7 @@ operations
         name        visc_diethyleneGlycolDiethylEther;
         type        propertyScan1D;
         vary        { variable T;  from 288.15 K;  to 373.15 K;  n 3; }
-        state       { P 1 bar;  composition { diethyleneGlycolDiethylEther 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { diethyleneGlycolDiethylEther 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_diethyleneGlycolDiethylEther.csv; }
@@ -307,7 +307,7 @@ operations
         name        visc_dimethylCarbonate;
         type        propertyScan1D;
         vary        { variable T;  from 288.15 K;  to 343.15 K;  n 3; }
-        state       { P 1 bar;  composition { dimethylCarbonate 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { dimethylCarbonate 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_dimethylCarbonate.csv; }
@@ -316,7 +316,7 @@ operations
         name        visc_dimethylEther;
         type        propertyScan1D;
         vary        { variable T;  from 243.15 K;  to 373.129 K;  n 3; }
-        state       { P 1 bar;  composition { dimethylEther 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { dimethylEther 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_dimethylEther.csv; }
@@ -325,7 +325,7 @@ operations
         name        cond_dimethylEther;
         type        propertyScan1D;
         vary        { variable T;  from 229.67 K;  to 291.33 K;  n 3; }
-        state       { P 1 bar;  composition { dimethylEther 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { dimethylEther 1.0; } }
         thermo      { transport { liquid { thermalConductivity { model chemsepEq16; } } } }
         properties  ( thermal_conductivity_liquid );
         output      { file cond_dimethylEther.csv; }
@@ -334,7 +334,7 @@ operations
         name        cond_ethanol;
         type        propertyScan1D;
         vary        { variable T;  from 276.51 K;  to 342.82 K;  n 3; }
-        state       { P 1 bar;  composition { ethanol 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { ethanol 1.0; } }
         thermo      { transport { liquid { thermalConductivity { model chemsepEq16; } } } }
         properties  ( thermal_conductivity_liquid );
         output      { file cond_ethanol.csv; }
@@ -343,7 +343,7 @@ operations
         name        visc_ethylAcetate;
         type        propertyScan1D;
         vary        { variable T;  from 293.15 K;  to 343.15 K;  n 3; }
-        state       { P 1 bar;  composition { ethylAcetate 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { ethylAcetate 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_ethylAcetate.csv; }
@@ -352,7 +352,7 @@ operations
         name        cond_ethylAcetate;
         type        propertyScan1D;
         vary        { variable T;  from 249.13 K;  to 348.46 K;  n 3; }
-        state       { P 1 bar;  composition { ethylAcetate 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { ethylAcetate 1.0; } }
         thermo      { transport { liquid { thermalConductivity { model chemsepEq16; } } } }
         properties  ( thermal_conductivity_liquid );
         output      { file cond_ethylAcetate.csv; }
@@ -361,7 +361,7 @@ operations
         name        visc_ethylBenzene;
         type        propertyScan1D;
         vary        { variable T;  from 253.23 K;  to 373.15 K;  n 3; }
-        state       { P 1 bar;  composition { ethylBenzene 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { ethylBenzene 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_ethylBenzene.csv; }
@@ -370,7 +370,7 @@ operations
         name        cond_ethylBenzene;
         type        propertyScan1D;
         vary        { variable T;  from 257.9965 K;  to 329.6589 K;  n 3; }
-        state       { P 1 bar;  composition { ethylBenzene 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { ethylBenzene 1.0; } }
         thermo      { transport { liquid { thermalConductivity { model chemsepEq16; } } } }
         properties  ( thermal_conductivity_liquid );
         output      { file cond_ethylBenzene.csv; }
@@ -379,7 +379,7 @@ operations
         name        visc_ethylButanoate;
         type        propertyScan1D;
         vary        { variable T;  from 288.15 K;  to 343.15 K;  n 3; }
-        state       { P 1 bar;  composition { ethylButanoate 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { ethylButanoate 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_ethylButanoate.csv; }
@@ -388,7 +388,7 @@ operations
         name        cond_ethylButanoate;
         type        propertyScan1D;
         vary        { variable T;  from 268.57 K;  to 363.52 K;  n 3; }
-        state       { P 1 bar;  composition { ethylButanoate 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { ethylButanoate 1.0; } }
         thermo      { transport { liquid { thermalConductivity { model chemsepEq16; } } } }
         properties  ( thermal_conductivity_liquid );
         output      { file cond_ethylButanoate.csv; }
@@ -397,7 +397,7 @@ operations
         name        visc_ethylDecanoate;
         type        propertyScan1D;
         vary        { variable T;  from 283.15 K;  to 353.15 K;  n 3; }
-        state       { P 1 bar;  composition { ethylDecanoate 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { ethylDecanoate 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_ethylDecanoate.csv; }
@@ -406,7 +406,7 @@ operations
         name        cond_ethylDecanoate;
         type        propertyScan1D;
         vary        { variable T;  from 270 K;  to 400.44 K;  n 3; }
-        state       { P 1 bar;  composition { ethylDecanoate 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { ethylDecanoate 1.0; } }
         thermo      { transport { liquid { thermalConductivity { model chemsepEq16; } } } }
         properties  ( thermal_conductivity_liquid );
         output      { file cond_ethylDecanoate.csv; }
@@ -415,7 +415,7 @@ operations
         name        cond_ethylHexanoate;
         type        propertyScan1D;
         vary        { variable T;  from 254.29 K;  to 383.37 K;  n 3; }
-        state       { P 1 bar;  composition { ethylHexanoate 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { ethylHexanoate 1.0; } }
         thermo      { transport { liquid { thermalConductivity { model chemsepEq16; } } } }
         properties  ( thermal_conductivity_liquid );
         output      { file cond_ethylHexanoate.csv; }
@@ -424,7 +424,7 @@ operations
         name        visc_ethylLactate;
         type        propertyScan1D;
         vary        { variable T;  from 278.15 K;  to 338.15 K;  n 3; }
-        state       { P 1 bar;  composition { ethylLactate 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { ethylLactate 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_ethylLactate.csv; }
@@ -433,7 +433,7 @@ operations
         name        visc_ethylOctanoate;
         type        propertyScan1D;
         vary        { variable T;  from 288.15 K;  to 358.15 K;  n 3; }
-        state       { P 1 bar;  composition { ethylOctanoate 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { ethylOctanoate 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_ethylOctanoate.csv; }
@@ -442,7 +442,7 @@ operations
         name        cond_ethylOctanoate;
         type        propertyScan1D;
         vary        { variable T;  from 254.76 K;  to 400.37 K;  n 3; }
-        state       { P 1 bar;  composition { ethylOctanoate 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { ethylOctanoate 1.0; } }
         thermo      { transport { liquid { thermalConductivity { model chemsepEq16; } } } }
         properties  ( thermal_conductivity_liquid );
         output      { file cond_ethylOctanoate.csv; }
@@ -451,7 +451,7 @@ operations
         name        visc_ethylPropionate;
         type        propertyScan1D;
         vary        { variable T;  from 293.15 K;  to 343.15 K;  n 3; }
-        state       { P 1 bar;  composition { ethylPropionate 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { ethylPropionate 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_ethylPropionate.csv; }
@@ -460,7 +460,7 @@ operations
         name        cond_ethylPropionate;
         type        propertyScan1D;
         vary        { variable T;  from 263.55 K;  to 356.28 K;  n 3; }
-        state       { P 1 bar;  composition { ethylPropionate 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { ethylPropionate 1.0; } }
         thermo      { transport { liquid { thermalConductivity { model chemsepEq16; } } } }
         properties  ( thermal_conductivity_liquid );
         output      { file cond_ethylPropionate.csv; }
@@ -469,7 +469,7 @@ operations
         name        visc_fluoroethane;
         type        propertyScan1D;
         vary        { variable T;  from 243.17 K;  to 363.16 K;  n 3; }
-        state       { P 1 bar;  composition { fluoroethane 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { fluoroethane 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_fluoroethane.csv; }
@@ -478,7 +478,7 @@ operations
         name        cond_fluoroethane;
         type        propertyScan1D;
         vary        { variable T;  from 233.99 K;  to 375.21 K;  n 3; }
-        state       { P 1 bar;  composition { fluoroethane 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { fluoroethane 1.0; } }
         thermo      { transport { liquid { thermalConductivity { model chemsepEq16; } } } }
         properties  ( thermal_conductivity_liquid );
         output      { file cond_fluoroethane.csv; }
@@ -487,7 +487,7 @@ operations
         name        cond_isohexane;
         type        propertyScan1D;
         vary        { variable T;  from 256.5647 K;  to 329.1529 K;  n 3; }
-        state       { P 1 bar;  composition { isohexane 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { isohexane 1.0; } }
         thermo      { transport { liquid { thermalConductivity { model chemsepEq16; } } } }
         properties  ( thermal_conductivity_liquid );
         output      { file cond_isohexane.csv; }
@@ -496,7 +496,7 @@ operations
         name        visc_isopentane;
         type        propertyScan1D;
         vary        { variable T;  from 253.15 K;  to 353.15 K;  n 3; }
-        state       { P 1 bar;  composition { isopentane 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { isopentane 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_isopentane.csv; }
@@ -505,7 +505,7 @@ operations
         name        visc_isopentylAcetate;
         type        propertyScan1D;
         vary        { variable T;  from 288.15 K;  to 358.15 K;  n 3; }
-        state       { P 1 bar;  composition { isopentylAcetate 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { isopentylAcetate 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_isopentylAcetate.csv; }
@@ -514,7 +514,7 @@ operations
         name        visc_mXylene;
         type        propertyScan1D;
         vary        { variable T;  from 273.56 K;  to 398.15 K;  n 3; }
-        state       { P 1 bar;  composition { mXylene 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { mXylene 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_mXylene.csv; }
@@ -523,7 +523,7 @@ operations
         name        cond_mXylene;
         type        propertyScan1D;
         vary        { variable T;  from 258.1655 K;  to 329.224 K;  n 3; }
-        state       { P 1 bar;  composition { mXylene 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { mXylene 1.0; } }
         thermo      { transport { liquid { thermalConductivity { model chemsepEq16; } } } }
         properties  ( thermal_conductivity_liquid );
         output      { file cond_mXylene.csv; }
@@ -532,7 +532,7 @@ operations
         name        cond_methylButanoate;
         type        propertyScan1D;
         vary        { variable T;  from 283.34 K;  to 358.18 K;  n 3; }
-        state       { P 1 bar;  composition { methylButanoate 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { methylButanoate 1.0; } }
         thermo      { transport { liquid { thermalConductivity { model chemsepEq16; } } } }
         properties  ( thermal_conductivity_liquid );
         output      { file cond_methylButanoate.csv; }
@@ -541,7 +541,7 @@ operations
         name        visc_methylDecanoate;
         type        propertyScan1D;
         vary        { variable T;  from 278.15 K;  to 363.15 K;  n 3; }
-        state       { P 1 bar;  composition { methylDecanoate 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { methylDecanoate 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_methylDecanoate.csv; }
@@ -550,7 +550,7 @@ operations
         name        cond_methylDecanoate;
         type        propertyScan1D;
         vary        { variable T;  from 267.1 K;  to 399.95 K;  n 3; }
-        state       { P 1 bar;  composition { methylDecanoate 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { methylDecanoate 1.0; } }
         thermo      { transport { liquid { thermalConductivity { model chemsepEq16; } } } }
         properties  ( thermal_conductivity_liquid );
         output      { file cond_methylDecanoate.csv; }
@@ -559,7 +559,7 @@ operations
         name        visc_methylHeptanoate;
         type        propertyScan1D;
         vary        { variable T;  from 283.15 K;  to 341.67 K;  n 3; }
-        state       { P 1 bar;  composition { methylHeptanoate 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { methylHeptanoate 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_methylHeptanoate.csv; }
@@ -568,7 +568,7 @@ operations
         name        cond_methylHexanoate;
         type        propertyScan1D;
         vary        { variable T;  from 263.83 K;  to 368.5 K;  n 3; }
-        state       { P 1 bar;  composition { methylHexanoate 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { methylHexanoate 1.0; } }
         thermo      { transport { liquid { thermalConductivity { model chemsepEq16; } } } }
         properties  ( thermal_conductivity_liquid );
         output      { file cond_methylHexanoate.csv; }
@@ -577,7 +577,7 @@ operations
         name        visc_methylLactate;
         type        propertyScan1D;
         vary        { variable T;  from 278.15 K;  to 338.15 K;  n 3; }
-        state       { P 1 bar;  composition { methylLactate 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { methylLactate 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_methylLactate.csv; }
@@ -586,7 +586,7 @@ operations
         name        visc_methylLevulinate;
         type        propertyScan1D;
         vary        { variable T;  from 278.15 K;  to 338.15 K;  n 3; }
-        state       { P 1 bar;  composition { methylLevulinate 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { methylLevulinate 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_methylLevulinate.csv; }
@@ -595,7 +595,7 @@ operations
         name        visc_methylLinoleate;
         type        propertyScan1D;
         vary        { variable T;  from 278.15 K;  to 353.15 K;  n 3; }
-        state       { P 1 bar;  composition { methylLinoleate 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { methylLinoleate 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_methylLinoleate.csv; }
@@ -604,7 +604,7 @@ operations
         name        visc_methylLinolenate;
         type        propertyScan1D;
         vary        { variable T;  from 278.15 K;  to 373.15 K;  n 3; }
-        state       { P 1 bar;  composition { methylLinolenate 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { methylLinolenate 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_methylLinolenate.csv; }
@@ -613,7 +613,7 @@ operations
         name        visc_methylOctanoate;
         type        propertyScan1D;
         vary        { variable T;  from 283.15 K;  to 361.45 K;  n 3; }
-        state       { P 1 bar;  composition { methylOctanoate 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { methylOctanoate 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_methylOctanoate.csv; }
@@ -622,7 +622,7 @@ operations
         name        cond_methylOctanoate;
         type        propertyScan1D;
         vary        { variable T;  from 273.56 K;  to 393.54 K;  n 3; }
-        state       { P 1 bar;  composition { methylOctanoate 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { methylOctanoate 1.0; } }
         thermo      { transport { liquid { thermalConductivity { model chemsepEq16; } } } }
         properties  ( thermal_conductivity_liquid );
         output      { file cond_methylOctanoate.csv; }
@@ -631,7 +631,7 @@ operations
         name        visc_methylPalmitate;
         type        propertyScan1D;
         vary        { variable T;  from 308.15 K;  to 363.15 K;  n 3; }
-        state       { P 1 bar;  composition { methylPalmitate 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { methylPalmitate 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_methylPalmitate.csv; }
@@ -640,7 +640,7 @@ operations
         name        visc_methylPentanoate;
         type        propertyScan1D;
         vary        { variable T;  from 283.15 K;  to 313.15 K;  n 3; }
-        state       { P 1 bar;  composition { methylPentanoate 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { methylPentanoate 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_methylPentanoate.csv; }
@@ -649,7 +649,7 @@ operations
         name        cond_methylPentanoate;
         type        propertyScan1D;
         vary        { variable T;  from 285.55 K;  to 362.16 K;  n 3; }
-        state       { P 1 bar;  composition { methylPentanoate 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { methylPentanoate 1.0; } }
         thermo      { transport { liquid { thermalConductivity { model chemsepEq16; } } } }
         properties  ( thermal_conductivity_liquid );
         output      { file cond_methylPentanoate.csv; }
@@ -658,7 +658,7 @@ operations
         name        visc_methylStearate;
         type        propertyScan1D;
         vary        { variable T;  from 313.15 K;  to 363.15 K;  n 3; }
-        state       { P 1 bar;  composition { methylStearate 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { methylStearate 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_methylStearate.csv; }
@@ -667,7 +667,7 @@ operations
         name        visc_nButylButanoate;
         type        propertyScan1D;
         vary        { variable T;  from 293.15 K;  to 343.15 K;  n 3; }
-        state       { P 1 bar;  composition { nButylButanoate 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { nButylButanoate 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_nButylButanoate.csv; }
@@ -676,7 +676,7 @@ operations
         name        visc_nDecane;
         type        propertyScan1D;
         vary        { variable T;  from 283.15 K;  to 573.15 K;  n 3; }
-        state       { P 1 bar;  composition { nDecane 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { nDecane 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_nDecane.csv; }
@@ -685,7 +685,7 @@ operations
         name        cond_nDodecane;
         type        propertyScan1D;
         vary        { variable T;  from 318.2 K;  to 352.8 K;  n 3; }
-        state       { P 1 bar;  composition { nDodecane 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { nDodecane 1.0; } }
         thermo      { transport { liquid { thermalConductivity { model chemsepEq16; } } } }
         properties  ( thermal_conductivity_liquid );
         output      { file cond_nDodecane.csv; }
@@ -694,7 +694,7 @@ operations
         name        visc_nHeptane;
         type        propertyScan1D;
         vary        { variable T;  from 273.15 K;  to 503.2 K;  n 3; }
-        state       { P 1 bar;  composition { nHeptane 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { nHeptane 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_nHeptane.csv; }
@@ -703,7 +703,7 @@ operations
         name        visc_nHexane;
         type        propertyScan1D;
         vary        { variable T;  from 273.15 K;  to 473.15 K;  n 3; }
-        state       { P 1 bar;  composition { nHexane 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { nHexane 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_nHexane.csv; }
@@ -712,7 +712,7 @@ operations
         name        cond_nHexane;
         type        propertyScan1D;
         vary        { variable T;  from 301.73 K;  to 330.81 K;  n 3; }
-        state       { P 1 bar;  composition { nHexane 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { nHexane 1.0; } }
         thermo      { transport { liquid { thermalConductivity { model chemsepEq16; } } } }
         properties  ( thermal_conductivity_liquid );
         output      { file cond_nHexane.csv; }
@@ -721,7 +721,7 @@ operations
         name        visc_nNonane;
         type        propertyScan1D;
         vary        { variable T;  from 273.15 K;  to 358.15 K;  n 3; }
-        state       { P 1 bar;  composition { nNonane 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { nNonane 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_nNonane.csv; }
@@ -730,7 +730,7 @@ operations
         name        cond_nOctane;
         type        propertyScan1D;
         vary        { variable T;  from 255.43 K;  to 355.08 K;  n 3; }
-        state       { P 1 bar;  composition { nOctane 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { nOctane 1.0; } }
         thermo      { transport { liquid { thermalConductivity { model chemsepEq16; } } } }
         properties  ( thermal_conductivity_liquid );
         output      { file cond_nOctane.csv; }
@@ -739,7 +739,7 @@ operations
         name        visc_nUndecane;
         type        propertyScan1D;
         vary        { variable T;  from 283.15 K;  to 363.15 K;  n 3; }
-        state       { P 1 bar;  composition { nUndecane 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { nUndecane 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_nUndecane.csv; }
@@ -748,7 +748,7 @@ operations
         name        visc_oXylene;
         type        propertyScan1D;
         vary        { variable T;  from 273.48 K;  to 372.83 K;  n 3; }
-        state       { P 1 bar;  composition { oXylene 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { oXylene 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_oXylene.csv; }
@@ -757,7 +757,7 @@ operations
         name        cond_oXylene;
         type        propertyScan1D;
         vary        { variable T;  from 257.754 K;  to 329.0906 K;  n 3; }
-        state       { P 1 bar;  composition { oXylene 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { oXylene 1.0; } }
         thermo      { transport { liquid { thermalConductivity { model chemsepEq16; } } } }
         properties  ( thermal_conductivity_liquid );
         output      { file cond_oXylene.csv; }
@@ -766,7 +766,7 @@ operations
         name        visc_pXylene;
         type        propertyScan1D;
         vary        { variable T;  from 288.15 K;  to 373.15 K;  n 3; }
-        state       { P 1 bar;  composition { pXylene 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { pXylene 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_pXylene.csv; }
@@ -775,7 +775,7 @@ operations
         name        cond_pXylene;
         type        propertyScan1D;
         vary        { variable T;  from 287.3328 K;  to 329.1643 K;  n 3; }
-        state       { P 1 bar;  composition { pXylene 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { pXylene 1.0; } }
         thermo      { transport { liquid { thermalConductivity { model chemsepEq16; } } } }
         properties  ( thermal_conductivity_liquid );
         output      { file cond_pXylene.csv; }
@@ -784,7 +784,7 @@ operations
         name        visc_pentanoicAcid;
         type        propertyScan1D;
         vary        { variable T;  from 293.4 K;  to 428.2 K;  n 3; }
-        state       { P 1 bar;  composition { pentanoicAcid 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { pentanoicAcid 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_pentanoicAcid.csv; }
@@ -793,7 +793,7 @@ operations
         name        cond_pentanoicAcid;
         type        propertyScan1D;
         vary        { variable T;  from 296.1 K;  to 471.3 K;  n 3; }
-        state       { P 1 bar;  composition { pentanoicAcid 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { pentanoicAcid 1.0; } }
         thermo      { transport { liquid { thermalConductivity { model chemsepEq16; } } } }
         properties  ( thermal_conductivity_liquid );
         output      { file cond_pentanoicAcid.csv; }
@@ -802,7 +802,7 @@ operations
         name        visc_squalane;
         type        propertyScan1D;
         vary        { variable T;  from 273.15 K;  to 473.05 K;  n 3; }
-        state       { P 1 bar;  composition { squalane 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { squalane 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_squalane.csv; }
@@ -811,7 +811,7 @@ operations
         name        visc_tetradecanoicAcid;
         type        propertyScan1D;
         vary        { variable T;  from 332.1 K;  to 472.2 K;  n 3; }
-        state       { P 1 bar;  composition { tetradecanoicAcid 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { tetradecanoicAcid 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_tetradecanoicAcid.csv; }
@@ -820,7 +820,7 @@ operations
         name        cond_tetradecanoicAcid;
         type        propertyScan1D;
         vary        { variable T;  from 334.4 K;  to 471.9 K;  n 3; }
-        state       { P 1 bar;  composition { tetradecanoicAcid 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { tetradecanoicAcid 1.0; } }
         thermo      { transport { liquid { thermalConductivity { model chemsepEq16; } } } }
         properties  ( thermal_conductivity_liquid );
         output      { file cond_tetradecanoicAcid.csv; }
@@ -829,7 +829,7 @@ operations
         name        visc_tetrahydropyran;
         type        propertyScan1D;
         vary        { variable T;  from 283.15 K;  to 323.15 K;  n 3; }
-        state       { P 1 bar;  composition { tetrahydropyran 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { tetrahydropyran 1.0; } }
         thermo      { transport { liquid { viscosity { model chemsepEq101; } } } }
         properties  ( viscosity_liquid );
         output      { file visc_tetrahydropyran.csv; }
@@ -838,7 +838,7 @@ operations
         name        cond_toluene;
         type        propertyScan1D;
         vary        { variable T;  from 234.6 K;  to 375.71 K;  n 3; }
-        state       { P 1 bar;  composition { toluene 1.0; } }
+        state       { P 1 bar;  liquidAt saturation;  composition { toluene 1.0; } }
         thermo      { transport { liquid { thermalConductivity { model chemsepEq16; } } } }
         properties  ( thermal_conductivity_liquid );
         output      { file cond_toluene.csv; }
