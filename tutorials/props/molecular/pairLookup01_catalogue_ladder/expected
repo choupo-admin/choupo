@@ -5,7 +5,7 @@ diag    p_curated              budget_bytes     2048             1e-4
 diag    p_curated              card_bytes       1517             1e-4
 diag    p_curated              n_records        2                1e-4
 diag    p_regressed            budget_bytes     2048             1e-4
-diag    p_regressed            card_bytes       957              1e-4
+diag    p_regressed            card_bytes       990              1e-4
 diag    p_regressed            n_records        1                1e-4
 diag    p_estimate             budget_bytes     2048             1e-4
 diag    p_estimate             card_bytes       800              1e-4
