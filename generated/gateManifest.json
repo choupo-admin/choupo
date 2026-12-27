@@ -2290,6 +2290,51 @@
       "exit": 0,
       "claim": "check_usgs_pitzer_set: OK",
       "seconds": 2.8
+    },
+    "check_batch_rectifier": {
+      "exit": 0,
+      "claim": "check_batch_rectifier: OK -- the distillate of still04 at the start and the end of the batch is the one stepped from the condenser down, by stages/reflux: 3/3: 0.948600 (8e-08), 5/3: 0.984606 (5e-08), 6/3: 0.991801 (3e-08), 6/2: 0.982137 (6e-08), 10/5: 0.999808 (6e-09)",
+      "seconds": 1.1
+    },
+    "check_compressor_outlet": {
+      "exit": 0,
+      "claim": "check_compressor_outlet: OK -- on five shipped cases a compressor's rho and Q make its mass flow at both ends, air's densities are P M / (R T), and a cycle's suction density is the valve's saturated vapor's; isobutane's isentropic outlet is two-phase at the saturation temperature, a wet real outlet closes the first law, the entropy ledger and the plateau identity, a mixture's too, and ammonia's rows stand",
+      "seconds": 0.4
+    },
+    "check_declared_separator": {
+      "exit": 0,
+      "claim": "check_declared_separator: OK -- each component divided by its declared fraction and nothing lost, a removed vapour charged its latent heat as the energy report prices it, both ends run, six wrong declarations refused by name.  NOT CHECKED: that any equipment reaches the declared split, a pinned two-phase inlet, a recycle through the unit.",
+      "seconds": 0.4
+    },
+    "check_ejector": {
+      "exit": 0,
+      "claim": "check_ejector: OK -- 8 ejector case(s): omega and momentum on the stream table's masses, the discharge's enthalpy that of the inlets to 1e-07 of it, entropy production the ledger's within its own tolerance and its exergy, the reversible limit returns the motive pressure, argon on the closed perfect-gas formula, P_out of the witness closed again on five states of flashSpec; 238 comparisons.  NOT CHECKED: a measured ejector (the efficiencies are declared), the state door both routes share",
+      "seconds": 13.3
+    },
+    "check_empty_merge": {
+      "exit": 0,
+      "claim": "check_empty_merge: OK -- a merge of zero flows leaves an empty stream (through a splitter and two mixers too, mass balance held), a composition asked of it is refused by name and the row without a division is evaluated.  NOT CHECKED: every unit downstream of an empty stream, a recycle seeded at zero flow.",
+      "seconds": 0.2
+    },
+    "check_exit_zero_answers": {
+      "exit": 0,
+      "claim": "check_exit_zero_answers: OK -- a fractional stage count, a pressure drop above the inlet pressure and `mode adiabatic;` on an isothermal reactor are refused by name; a scan with its feed beside the gap returns the two liquids of a feed inside it; a batch reactor above its bubble point says so and one below does not; a mixer heated past its bubble point leaves in the flash's phase state with a duty the stream table closes; Monod growth with decay has its steady state (three balances by hand); three temperatures searched by Nelder-Mead give no less than one; an adiabatic cstr or pfr written with one `reaction` leaves with the enthalpy of its feed; a heater and a phase changer on a package of two liquids leave in the state a drum at the same T and P finds, at no cost to it; a brine heated past its boiling point leaves boiling; a membrane module's two recoveries are those of the stream table; the extractor names the basis of its solvent ratio and calls its shortcut an estimate; the stripper says its solvent does not evaporate; a full stirred tank keeps its liquid volume and a duty that holds its temperature equals the steady reactor's.  NOT checked: that a simplex passing the one-variable check is at the optimum.",
+      "seconds": 6.8
+    },
+    "check_one_meaning": {
+      "exit": 0,
+      "claim": "check_one_meaning: OK -- every name says its quantity and a key nobody reads is refused: pipe01 Darcy 0.01929; pipe04 effective viscosity 0.1634 Pa.s against 0.1308 for tau/rate at its wall; pipe04 Darcy 0.29576; pipe05 Darcy 0.62583; pipe06 Darcy 0.01836; Re 2200 laminar; Re_MR 2200 not laminar; hxBought01 at no margin buys 40.86 m2, needs 40.84, calculated 42.27 for the other tube length",
+      "seconds": 2.6
+    },
+    "check_transport_keys": {
+      "exit": 0,
+      "claim": "check_transport_keys: OK -- a vapour key asked of a liquid and a liquid key asked of a vapour are refused by name (pure and mixed), `liquidAt saturation` reads the saturated liquid, and propertyPoint adds no vapour property to a liquid point; every transport group is the quotient of the inputs the run publishes, water's cp on IF97 is the formulation's, and a refused input refuses the group by name",
+      "seconds": 1.5
+    },
+    "check_turbine_wet_inlet": {
+      "exit": 0,
+      "claim": "check_turbine_wet_inlet: OK -- 3 turbine stage(s) fed with wet steam in 2 of 2 turbine case(s) read: the published streams imply the declared isentropic efficiency on the saturation plateau within 1e-05 (worst 6.4e-07, 3 stage(s)), the unit's own entropy made equals the second-law ledger's, and each inlet is at or above the `minInletQuality` its unit declares; the sabotaged witness (inlet entropy on the vapour root) is reproved.  NOT judged on the plateau: 0 wet inlet(s) with a dry outlet; unread (stream names): 0; 19 turbine case(s) not run here.",
+      "seconds": 0.2
     }
   }
 }
