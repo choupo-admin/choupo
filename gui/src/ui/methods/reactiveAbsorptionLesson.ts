@@ -58,13 +58,13 @@ export const REACTIVE_STEPS: readonly LessonStep[] = [
     defines: [{ id: "reactive-absorption", name: "Reactive absorption", terms: ["reactive absorption"] }],
     body: "Hold a soaked sponge under a tap.  The water runs off, however long one waits.  The sponge is not slow.  It is full.\n\nThe water in the tower is in that state.  It enters at the top, meets the gas, and soon holds all the CO₂ that this gas can keep in it.  "
       + "The rest of the bed does nothing.  {@henry-law|Henry's law} fixes the ceiling, and a bed four times as high gives the same result.\n\nHydroxide ions turn dissolved CO₂ into carbonate.  The sponge now wrings itself out: the free CO₂ is gone from the liquid as soon as it arrives, and there is always room for more.  "
-      + `This is the first gift of the reaction, and its name is capacity.  It takes the {@recovery|recovery} from ${WATER} to ${BULK} %.\n\n`
+      + `This is the first gift of the reaction, and its name is capacity.  No real liquid brings it alone, so one of the runs is a thought experiment: the reaction works in the bulk and is switched off in the thin layer at the surface.  There the {@recovery|recovery} goes from ${WATER} to only ${BULK} %.\n\n`
       + "The second gift is of another kind.  A crowd leaves a hall through a long corridor.  Somebody opens a side door after the first few steps, and the hall empties much faster, although neither the hall nor the corridor has changed.  "
       + "Close to the surface of the liquid the hydroxide is such a side door.  The CO₂ no longer has to cross the whole layer of still liquid.  This is rate, and it takes the recovery "
       + `from ${BULK} to ${CAUSTIC} %.\n\nAbsorption that uses both gifts is called reactive absorption.  In the figure, read the gaps between the bars.  The first gap is capacity and the second is rate.  The last bar shows what the gas side alone would allow.  The scale grows by a factor of ten from line to line.`,
-    formula: String.raw`\varphi_\mathrm{max} = \frac{L}{m\,V}`,
+    formula: String.raw`\varphi_\mathrm{max} = \min\!\left(1,\ \frac{L}{m\,V}\right)`,
     where: [
-      { sym: "\\varphi_\\mathrm{max}", means: "Largest share of the CO₂ that a liquid without reaction can take; it leaves in equilibrium with the entering gas.", unit: "-" },
+      { sym: "\\varphi_\\mathrm{max}", means: "Largest share of the CO₂ that a liquid without reaction can take when it enters free of CO₂.  The flows hardly change along the bed, and the liquid leaves in equilibrium with the entering gas.  With more liquid than m V the ceiling is all of it.", unit: "-" },
       { sym: "L", means: "Molar flow of the liquid.", unit: "kmol/s" },
       { sym: "m", means: "Equilibrium ratio y/x from Henry's law: mole fraction in the gas over that in the liquid.", unit: "-" },
       { sym: "V", means: "Molar flow of the gas.", unit: "kmol/s" },
@@ -98,8 +98,8 @@ export const REACTIVE_STEPS: readonly LessonStep[] = [
     defines: [{ id: "reaction-depth", name: "Reaction depth", terms: ["reaction depth"] }],
     body: `How long is the corridor?  The {@mass-transfer-coefficient|coefficient} of the liquid film gives a {@film-thickness|film thickness} of ${um(thickness(C0))} µm, about a tenth of a hair.  By diffusion alone a molecule needs about ${f(1000 * crossingTime(C0), 0)} ms to cross it.\n\n`
       + `In the caustic its time is much shorter.  A dissolved molecule of CO₂ meets a hydroxide ion after ${f(1000 / kPrime(C0), 1)} ms on average.  In that time it gets ${um(depth(C0), 2)} µm far.  This is the reaction depth.  Most of the CO₂ is caught in the first tenth of the film and nearly all of it in the first third.  The rest of the film carries hydroxide in and carbonate out.\n\n`
-      + "Look at the figure.  The horizontal axis is the film, drawn to scale, with the gas on the left.  The solid curve is the free CO₂ that the simulator finds inside the film.  It starts at the dot, the concentration at the surface, and reaches the bulk at zero.  Two straight lines start at the same dot.  They are slopes, and a slope at the surface is a {@flux|flux}: the flat one belongs to a film without reaction, the steep one to this tower.  "
-      + `The steep line meets the axis at the reaction depth.\n\nThe steep line is a tangent and not the path of the CO₂.  The curve leaves the surface along it and then bends away, because fewer molecules are left to react.  At the reaction depth ${f(100 * freeAt(1 / C0.Ha) / freeAt(0), 0)} % of the CO₂ is still free.  At a third of the film it is ${f(100 * freeAt(1 / 3) / freeAt(0), 0)} %.`,
+      + "Look at the figure.  The horizontal axis is the film, drawn to scale, with the gas on the left.  The solid curve is the free CO₂ that the simulator finds inside the film.  It starts at the dot, the concentration at the surface, and reaches the bulk at zero.  Two straight lines start at the same dot.  They are slopes.  The diffusivity times the slope at the surface is the {@flux|flux}, so a line that is twelve times steeper means twelve times the flux.  The flat one belongs to a film without reaction, the steep one to this tower.  "
+      + `The steep line meets the axis at the reaction depth.\n\nThe steep line is a tangent and not the path of the CO₂.  The curve leaves the surface along it and then bends away, because fewer molecules are left to react.  At the reaction depth ${f(100 * freeAt(1 / C0.Ha) / freeAt(0), 0)} % of the CO₂ is still free.  At a third of the film it is ${f(100 * freeAt(1 / 3) / freeAt(0), 0)} %.\n\nThe last figure of this section puts three liquids side by side: the water, the thought experiment of section 1 and the real caustic.`,
     formula: String.raw`\delta = \frac{D}{k_\mathrm{L}} \qquad k' = k_\mathrm{f}\, c_\mathrm{OH} \qquad \ell = \sqrt{\frac{D}{k'}}`,
     where: [
       { sym: "\\delta", means: "Film thickness.", unit: "m" },
@@ -117,9 +117,9 @@ export const REACTIVE_STEPS: readonly LessonStep[] = [
     n: 4,
     title: "One number for the race",
     body: "Two clocks run in the film, that of diffusion and that of the reaction.  The {@hatta-number|Hatta number} Ha compares them.  It is the film thickness divided by the reaction depth, so Ha = 12 means that the CO₂ gets through a twelfth of the film before it reacts.\n\n"
-      + "As long as hydroxide is plentiful, the enhancement factor equals the Hatta number once Ha is above about 3.  The picture shows why: a way that is twelve times shorter lets twelve times more through.\n\n"
+      + "As long as hydroxide is plentiful, the enhancement factor is practically equal to the Hatta number once Ha is above about 3.  The picture shows why: a way that is twelve times shorter lets twelve times more through.\n\n"
       + "The figure plots \\(E\\) against Ha for every recorded cell, from almost pure water to strong caustic.  Most dots lie on the diagonal.  At the lower left they bend toward \\(E = 1\\), because a slow reaction adds little.  And some fall below the line at high Ha.  The next section is about those.\n\n"
-      + "Now multiply \\(E\\) by \\(k_\\mathrm{L}\\).  On the diagonal the film coefficient cancels, and what is left holds only the rate constant, the hydroxide and the diffusivity.  The liquid may run faster or slower over the rings, and a square meter of surface still takes up the same CO₂.  "
+      + "Now multiply \\(E\\) by \\(k_\\mathrm{L}\\).  On the diagonal the film coefficient cancels, and what is left holds only the rate constant, the hydroxide and the diffusivity.  The liquid may run faster or slower over the rings, and a square meter of surface still takes up the same CO₂, for the same concentration at the surface.  "
       + "A larger flow of liquid does help the tower, but through another door: it wets more of the packing, and the {@effective-interfacial-area|effective area} grows.",
     formula: String.raw`\mathrm{Ha} = \frac{\delta}{\ell} = \frac{\sqrt{k'\,D}}{k_\mathrm{L}} \qquad E\,k_\mathrm{L} \approx \sqrt{k'\,D}`,
     where: [
@@ -142,10 +142,9 @@ export const REACTIVE_STEPS: readonly LessonStep[] = [
       + "Then a second limit appears.  However fast the reaction, the enhancement cannot pass the value at which hydroxide arrives as fast as it can diffuse.  Its symbol is \\(E_\\mathrm{i}\\), with i for an instantaneous reaction.  It grows with the hydroxide in the bulk and falls with the CO₂ at the surface.\n\n"
       + "The figure follows one of the measured laboratory columns from top to bottom.  Look at the four lines.  The hydroxide falls, slowly at first and then steeply.  Ha falls with its square root.  \\(E\\) follows Ha down to about 3.5 m and then leaves it, "
       + "because \\(E_\\mathrm{i}\\) has come down from far above and now lies close by.  In the last cell the reaction is still fast enough for more, and the hydroxide is not.",
-    formula: String.raw`E \le E_\mathrm{i} = 1 + \frac{D_\mathrm{OH}\, c_\mathrm{OH}}{2\, D\, c_\mathrm{I}}`,
+    formula: String.raw`E_\mathrm{i} \approx 1 + \frac{D_\mathrm{OH}\, c_\mathrm{OH}}{2\, D\, c_\mathrm{I}}`,
     where: [
-      { sym: "E", means: "Enhancement factor.", unit: "-" },
-      { sym: "E_\\mathrm{i}", means: "Largest enhancement that the supply of hydroxide allows.", unit: "-" },
+      { sym: "E_\\mathrm{i}", means: "Largest enhancement that the supply of hydroxide allows, estimated with simple diffusion.", unit: "-" },
       { sym: "D_\\mathrm{OH}", means: "Diffusivity of the hydroxide ion.", unit: "m2/s" },
       { sym: "c_\\mathrm{OH}", means: "Concentration of hydroxide in the bulk liquid.", unit: "mol/m3" },
       { sym: "D", means: "Diffusivity of CO₂ in the liquid.", unit: "m2/s" },
@@ -156,8 +155,8 @@ export const REACTIVE_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "The column in space",
-    body: "The film decides what one square meter does.  The tower adds up the square meters, and every meter of bed meets another gas and another liquid.\n\nThe gas enters at the bottom and loses CO₂ on its way up.  The liquid enters at the top and loses hydroxide on its way down.  What one loses the other must show: every mole of CO₂ that leaves the gas is found in the liquid, almost all of it as carbonate, and twice that amount of hydroxide is gone.  Example 6 closes this account.\n\n"
-      + "The drawing stands like the tower, with the top at the top.  The first plot shows what is left of the CO₂ in the gas and of the hydroxide in the liquid, each as a part of what entered.  The second plot shows the enhancement factor.  With the control the liquid can be made weaker or stronger.\n\n"
+    body: "The film decides what one square meter does.  The tower adds up the square meters, and every meter of bed meets another gas and another liquid.\n\nThe gas enters at the bottom and loses CO₂ on its way up.  The liquid enters at the top and loses hydroxide on its way down.  What one loses the other must show: every mole of CO₂ that leaves the gas is found in the liquid, almost all of it as carbonate.  Carbonate costs two hydroxide ions and bicarbonate one, so here almost twice that amount of hydroxide is gone.  Example 6 closes this account.\n\n"
+      + "The drawing stands like the tower, with the top at the top.  The first plot shows what is left: the moles of CO₂ still in the gas over those that entered, and the hydroxide in the liquid over that at the top.  The second plot shows the enhancement factor.  With the control the liquid can be made weaker or stronger.\n\n"
       + "Begin with 0.5 mol/kg.  The gas line bends a little, the hydroxide line is almost upright and the enhancement hardly moves.  There is plenty of hydroxide, and the whole bed works alike.  Go down to 0.01.  Now the hydroxide line crosses the panel.  Most of the ions are used up before the liquid reaches the bottom, and the enhancement falls almost to 1.  "
       + "With the three weakest liquids the run stops, and section 10 says why.",
     formula: String.raw`\ce{CO2 + 2 OH- -> CO3^2- + H2O}`,
@@ -168,13 +167,13 @@ export const REACTIVE_STEPS: readonly LessonStep[] = [
     n: 7,
     title: "What 90 % costs",
     body: "Two remedies are on the table: more bed or more hydroxide.  Both work, and both pay less and less.\n\nThe height of a bed is the height of a {@transfer-unit|transfer unit} times the number of them.  The number follows from the task: 90 % needs about 2.3 units.  The height of one unit follows from the resistances and the area.  Without reaction in the film it is "
-      + `${f(run("bulk-3").Hog!, 0)} m.  With 0.5 mol/kg of hydroxide it is ${f(BASE.Hog)} m, and with 2 mol/kg ${f(solved("m-2").Hog)} m.\n\nWhy does four times the hydroxide not divide the height by four?  Three things happen together.  The reaction depth shrinks only with the square root of the concentration.  The salt makes the reaction itself faster, which helps.  `
-      + "And CO₂ dissolves still worse in the stronger liquid, which hurts.  Example 7 puts numbers on the three.\n\nThe figure gives the recovery against the height.  Choose the level of 90 % and read where each curve crosses it.  The curve without reaction in the film is far away, and the water never leaves the floor.  The dashed curve is the gas film alone.  No liquid can do better in this tower.",
+      + `${f(run("bulk-3").Hog!, 0)} m.  With 0.5 mol/kg of hydroxide it is ${f(BASE.Hog)} m, and with 2 mol/kg ${f(solved("m-2").Hog)} m.\n\nWhy does four times the hydroxide not divide the height by four?  Example 7 takes the answer apart.\n\n`
+      + "The figure gives the recovery against the height.  Choose the level of 90 % and read where each curve crosses it.  The curve without reaction in the film is far away, and the water never leaves the floor.  The dashed curve is the gas film alone.  No liquid can do better in this tower.",
     formula: String.raw`Z = H_\mathrm{OG}\, N_\mathrm{OG} \qquad N_\mathrm{OG} = \ln\frac{y_\mathrm{in}}{y_\mathrm{out}}`,
     where: [
       { sym: "Z", means: "Height of the bed.", unit: "m" },
       { sym: "H_\\mathrm{OG}", means: "Height of a transfer unit, on the gas side.", unit: "m" },
-      { sym: "N_\\mathrm{OG}", means: "Number of transfer units.  The logarithm holds when the liquid gives no CO₂ back.", unit: "-" },
+      { sym: "N_\\mathrm{OG}", means: "Number of transfer units.  The logarithm holds for a dilute gas and a liquid that gives no CO₂ back.", unit: "-" },
       { sym: "y_\\mathrm{in}, y_\\mathrm{out}", means: "Mole fraction of CO₂ in the entering and leaving gas.", unit: "-" },
     ],
     leadsTo: { tool: "packing-correlations", toolLabel: "Packing correlations", stepTitle: "What the choice of law costs in bed height",
@@ -184,7 +183,7 @@ export const REACTIVE_STEPS: readonly LessonStep[] = [
     n: 8,
     title: "Beside twelve measured runs",
     body: "How does the model stand beside a real tower?  Twelve laboratory runs with CO₂ and caustic soda were published in 1992, in a column 0.1 m wide filled with ceramic saddles.  Each of them is a shipped case.  The measured values used here come through those cases.  The paper itself was not read for this chapter.\n\n"
-      + `In the figure each dot is one run, measured below and calculated at the side.  On the diagonal the two agree.  Eight runs give a number.  Two of them caught all the CO₂, and so does the model.  In the other six the model catches more than the column did, by 4 to 14 points.  Four runs end without a number.  They stand as marks on the lower axis, and their messages are listed under the figure.\n\n`
+      + `In the figure each dot is one run, measured below and calculated at the side.  On the diagonal the two agree.  Eight runs give a number.  Two of them caught all the CO₂ that could be measured, and the model leaves less than 0.1 % of it.  In the other six the model catches more than the column did, by 4 to 14 points.  Four runs end without a number.  They stand as marks on the lower axis, and their messages are listed under the figure.\n\n`
       + `What can be learned from such a comparison?  Only the two ends of the tower are compared, and many things act on them together.  Two bounds can be drawn for run T1, which is the farthest off.  If the rate constant is moved by the largest scatter of its own measurements, the result moves along the gray bar, and the bar does not reach the diagonal.  For four of the runs a second bound was sought: one factor on the flux of the whole bed that would bring the model to the measured value.  The four factors lie close together, between ${f(factorFor("T10"), 2)} and ${f(factorFor("T09"), 2)}.\n\n`
       + "Such a factor names no cause.  The wetted area, the gas film, the temperature along the bed and the strength of the entering liquid would all show up in it, and the end values cannot tell them apart.  This comparison does not validate the model.  It says how large the open question is.",
     formula: String.raw`\Delta = \varphi_\mathrm{model} - \varphi_\mathrm{measured}`,
@@ -220,7 +219,7 @@ export const REACTIVE_STEPS: readonly LessonStep[] = [
     title: "When the reaction does not help",
     body: `Hydroxide is no cure for every tower.  Three situations end the story, and each has its own sign.\n\nThe gas film can hold the resistance.  Then the liquid is no longer the stiff turnstile, and stronger caustic is money spent on the wrong one.  In the tower of this chapter the gas film alone would let ${f(GAS_NTU, 0)} transfer units through, so this end is far away.  In the laboratory column it is near.\n\n`
       + "The reaction can be too slow for the film.  With very little hydroxide the CO₂ crosses the film unharmed and reacts, if at all, in the bulk.  The bulk then holds free CO₂, and how much depends on how long the liquid stays in the bed.\n\n"
-      + "The hydroxide can run out inside the bed.  From that point down the liquid is little better than water, and the lower part of the tower is wasted.  This is a matter of the balance.  Count the moles before anything else: two of hydroxide for each of CO₂.\n\n"
+      + "The hydroxide can run out inside the bed.  From that point down the liquid is little better than water, and the lower part of the tower is wasted.  This is a matter of the balance.  Count the moles before anything else: two of hydroxide for each CO₂ that ends as carbonate.\n\n"
       + "In the last two situations the simulator stops with a message.  Its model of the film takes the bulk liquid to be at equilibrium, and it checks in every cell whether the reaction is fast enough for that.  The check needs only one of two things: a fast film, measured by Ha, or enough time in the bulk, measured by the {@damkohler-number|Damköhler number} Da.  When both fail, the run ends without a result.  The bed of section 9 needs no such check, because it follows one dissolved substance in the film and in the bulk together.",
     formula: String.raw`\mathrm{Ha} \ge 3 \quad\text{or}\quad \mathrm{Da} = \frac{k'\, h_\mathrm{L}}{k_\mathrm{L}\, a_\mathrm{e}} \ge 10`,
     where: [
@@ -266,7 +265,7 @@ export function reactiveQuiz(): QuizQuestion[] {
     { id: "reactive-kl", steps: [4], origins: ["engine", "page"],
       q: "Ha is 12 and hydroxide is plentiful. A better distributor doubles the coefficient of the liquid film and leaves the area as it is. What happens to the uptake per square meter?",
       options: ["it doubles", "it hardly changes", "it falls to one half", "it grows by the square root of two"], correct: 1,
-      feedback: "Ha and with it E are halved while the coefficient doubles, and the product stays.  Only the rate constant, the hydroxide and the diffusivity count.",
+      feedback: "Ha and with it E are halved while the coefficient doubles, and the product hardly moves.  Only the rate constant, the hydroxide and the diffusivity count.",
       hint: "Write E times the film coefficient on the diagonal of the figure.", hintStep: 4 },
     { id: "reactive-depleted", steps: [5], origins: ["engine", "page"],
       q: `At the bottom of a column Ha is ${f(T7_END.Ha)} and E is ${f(T7_END.E)}. What holds the enhancement down?`,

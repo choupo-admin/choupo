@@ -27086,14 +27086,16 @@ number of steps proportional to time \cite{Einstein1905},
 \begin{equation}\label{eq:diffusion-walk}
 \overline{x^2}=n\,\ell^2=2\,D\,t, \qquad L\equiv\sqrt{D\,t}, \qquad t=\frac{L^2}{D}.
 \end{equation}
-The chapter drops the factor $\sqrt2$.  In a porous solid whose pores hold the fluid the distance follows from $D/\tau$, with $\tau$ the
+The chapter drops the factor $\sqrt2$.  It draws the cloud after 1, 4, 16 and 100 steps from the exact number of walks that end at each
+place.  In a porous solid whose pores hold the fluid the distance follows from $D/\tau$, with $\tau$ the
 tortuosity.  The porosity $\varepsilon$ lowers the flux per area of solid, $D_{\mathrm{eff}}=\varepsilon D/\tau$, and also the amount held per
 volume, so it cancels in the distance of a species that does not adsorb.
 
 \paragraph{The size of $D$.}  Fuller's correlation, equation~\eqref{eq:fuller}, is evaluated with the harmonic mean
 $M_{AB}=2/(1/M_A+1/M_B)$, which turns the constant into $1.43\times10^{-7}$ (\code{Fuller.cpp:46}).  At fixed temperature $D\propto1/P$ and the
 concentration $c=P/RT\propto P$, so $c\,D$ and the dilute flux $N_A=c\,D\,\Delta y_A/\delta$ do not depend on the pressure as long as
-$\delta$ and $\Delta y_A$ do not.  The engine keeps the $1/P$ at any pressure; the correlation was made for low pressure.  In a liquid the relation of a sphere in a viscous
+$\delta$ and $\Delta y_A$ do not.  Through a gas that stands still the flux from $y_1$ to $y_2$ is $(c\,D/\delta)\ln[(1-y_2)/(1-y_1)]$; for
+$y_1=0.3$ and $y_2=0$ that is 19\,\% above the dilute form.  The engine keeps the $1/P$ at any pressure; the correlation was made for low pressure.  In a liquid the relation of a sphere in a viscous
 fluid, $D^{0}=k_BT/(6\pi\mu r)$ \cite{Einstein1905}, gives the group $D^{0}\mu/T$ that Wilke and Chang \cite{WilkeChang1955} keep in
 equation~\eqref{eq:wilke-chang}; it is constant for one solute in one solvent.
 
@@ -27143,7 +27145,8 @@ cell have three thicknesses: 24, 37 and 43~\textmu m for a dye, the sodium ion a
 
 \paragraph{Validity.}  Binary and dilute; an ideal gas at low pressure; $D$ of a gas pair independent of composition.  A liquid mixture needs
 the rules of Section~\ref{sec:liquid-diffusivity-multicomponent}.  At a wall crossed by a volume flux $J_v$ the film picture gives
-$c_m/c_b=\exp(J_v/k)$ for a solute held back completely, and the engine solves the interface balance of Section~\ref{sec:polarisation-multiionic} in its place.
+$(c_m-c_p)/(c_b-c_p)=\exp(J_v/k)$ with $c_p$ the concentration of the liquid that passes, hence $c_m/c_b=\exp(J_v/k)$ for a solute held back
+completely, and the engine solves the interface balance of Section~\ref{sec:polarisation-multiionic} in its place.
 Engine: \file{src/thermo/transport/Fuller.cpp}, \file{src/thermo/transport/WilkeChang.cpp}, the property key \code{diffusivity} of \file{src/propertyOps/PropertyEvaluator.cpp} (components 0 and 1 of
 the package) and the operation \code{packingCorrelation}.  Rows: \file{bin/curate/c1062\_diffusion\_rows.py}.
 Chapter: \code{tool=diffusion-and-films} of the EduTools Guide.
@@ -54427,7 +54430,7 @@ Sec.~\ref{sec:reactiveFilmColumn}: \code{packedAbsorber05\_CO2\_NaOH\_reactive} 
 cases \code{packedAbsorber06\_tontiwachwuthikul\_T01..T12}.
 
 \paragraph{Capacity and rate.}  Water without alkali can take at most the share
-$\varphi_{\max}=L/(mV)$ of the CO$_2$, the liquid leaving in equilibrium with the entering gas.  Here $L=27.76$ and $V=2.778$~mol/s and $m=1619$, so
+$\varphi_{\max}=\min[1,\,L/(mV)]$ of the CO$_2$, for a liquid that enters free of CO$_2$, flows that hardly change and a liquid that leaves in equilibrium with the entering gas.  Here $L=27.76$ and $V=2.778$~mol/s and $m=1619$, so
 $\varphi_{\max}=0.617\,\%$; the run gives 0.617\,\% in 3~m and in 12~m.  With 0.5~mol/kg of NaOH the bulk holds no free CO$_2$ and this ceiling is gone, although
 the Henry constant of free CO$_2$ is about 9\,\% higher there.  The same bed gives 5.18\,\% with the reaction in the bulk only (\code{interface speciatedBulk;}) and 44.80\,\% with
 the reacting film.  The gas film alone allows $1-e^{-N_G}$ with $N_G=k_y a_e A_T Z/V=12.42$ (coefficients and gas flow of the top cell), that is 99.9996\,\%.
@@ -54442,9 +54445,14 @@ The relation for $c_I$ takes the bulk free of CO$_2$.  $\ell$ is the distance CO
 hydroxide is plentiful $E\simeq Ha$, so $E\,k_L\simeq\sqrt{k_f c_{\mathrm{OH}}D}$ and the film coefficient cancels: with one quarter to twice the liquid flow $E\,k_L$ stays within
 0.6\,\% while $a_e$ goes from 52 to 119~m$^2$/m$^3$.  The share of the gas film in the resistance is $(\bar y-y_I)/\bar y$, because $p^*=0$.
 For the top, middle and bottom cells \file{filmProfile.csv} (Sec.~\ref{sec:reactiveFilmProfile}) prints the concentrations inside the film.  The chapter draws that of the
-top cell, and its end values agree with $c_I$, $c_{\mathrm{OH}}$ and $\delta$ of \eqref{eq:reactive-derived} within 1\,\%.
+top cell, and its end values agree with $c_I$, $c_{\mathrm{OH}}$ and $\delta$ of \eqref{eq:reactive-derived} within 1\,\%.  A second figure puts three liquid films of the bottom cell
+on the same axes: the printed profile at 0.1, 0.5 or 2~mol/kg, and the straight lines $c_I\to c_b$ of an inert film for the water ($c=x\,k_x/k_L$ at both ends) and for the
+reaction in the bulk only ($c_I=J/k_L$, $c_b=0$).  The three fluxes are $6\times10^{-8}$, $7.8\times10^{-5}$ and, at 0.5~mol/kg, $8.3\times10^{-4}$~mol/(m$^2$\,s).
 
-\paragraph{The supply of hydroxide.}  The film theory of van Krevelen and Hoftijzer \cite{vanKrevelenHoftijzer1948} bounds the enhancement by
+Along the bed the chapter plots the moles of CO$_2$ left, $[y/(1-y)]\,/\,[y_{in}/(1-y_{in})]$, the nitrogen passing unchanged; at the top this is one minus the recovery.  The $y$ of a
+cell is that of the gas leaving it, at its upper face.  For 10\,\% CO$_2$ and 0.5~mol/kg it is 0.645, where $y/y_{in}$ is 0.669.
+
+\paragraph{The supply of hydroxide.}  The film theory of van Krevelen and Hoftijzer \cite{vanKrevelenHoftijzer1948} estimates the largest enhancement that the supply allows as
 \begin{equation}\label{eq:reactive-supply}
 E_i=1+\frac{D_{\mathrm{OH}}\,c_{\mathrm{OH}}}{2\,D\,c_I}.
 \end{equation}

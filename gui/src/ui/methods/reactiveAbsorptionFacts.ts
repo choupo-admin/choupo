@@ -89,6 +89,12 @@ export const kPrime = (c: Required<Cell>): number => c.kf * c.cOH;
 /** page: how far CO2 gets before it reacts, m. */
 export const depth = (c: Required<Cell>, D = BASE.D): number => Math.sqrt(D / kPrime(c));
 export const crossingTime = (c: Required<Cell>, D = BASE.D): number => thickness(c, D) ** 2 / D;
+/** page: moles of CO2 still in the gas over the moles that entered; the nitrogen passes unchanged, so y/(1 - y) is moles of CO2 per mole of it.
+ *  The mole fraction of a cell is that of the gas LEAVING it at its upper face, half a cell above its center: at the top it is the outlet. */
+export const gasLeft = (y: number, yIn: number): number => (y / (1 - y)) * ((1 - yIn) / yIn);
+export const upperFace = (cells: readonly Cell[], c: Cell): number => c.z - cells[0]!.z;
+/** page: flux through a gas film whose nitrogen stands still, mol/(m2 s), from the coefficient on mole fractions. */
+export const stagnantFlux = (ky: number, y: number, yI: number): number => ky * Math.log((1 - yI) / (1 - y));
 /** page: the law of the kinetics record without salts, m3/(kmol s). */
 export const K_INF = 10 ** (LAW.A - LAW.B / T_TOWER);
 /** page: height for a recovery in per cent, from the height of a transfer unit; N = ln(y_in/y_out). */
@@ -184,6 +190,21 @@ export const emptyBulk = (Ha: number): number => 100 * (1 - 1 / Math.cosh(Ha));
 
 /** The concentrations inside the film of the top cell of the shipped tower, as the run prints them: depth over thickness, mol/m3. */
 export const PROFILE = table.runs.base.film as readonly { s: number; CO2: number; OH: number }[], PRINTED_THICKNESS = table.runs.base.filmThickness;
+// ---- three films at the bottom of the tower, where the gas enters (BACKLOG C1096) -------------------------------------------------
+
+/** The concentration of free CO2 across one liquid film: cI at the surface, cB in the bulk, mol/m3; J into the liquid, mol/(m2 s).
+ *  `profile` is what the run prints inside the film.  Without it the film is inert, and the page joins the two ends by a straight line. */
+export interface OneFilm { id: string; cI: number; cB: number; J: number; profile?: readonly { s: number; CO2: number }[] }
+export const FILM_STRENGTHS: readonly { m: number; id: string }[] = [{ m: 0.1, id: "m-0.1" }, { m: 0.5, id: "base" }, { m: 2, id: "m-2" }];
+/** page: the three towers share the packing and the flows, so the film coefficient of the shipped tower serves the two that print none. */
+export const threeFilms = (id: string): { water: OneFilm; bulk: OneFilm; film: OneFilm; E: number; thickness: number } => {
+  const kL = CN.kL, w = table.runs["water-3"].bottom, b = table.runs["bulk-3"].bottom, r = solved(id), c = r.cells[r.cells.length - 1] as Required<Cell>;
+  return {
+    water: { id: "water", cI: (w.xI * w.kx) / kL, cB: (w.x * w.kx) / kL, J: w.J }, bulk: { id: "bulk", cI: b.J / kL, cB: 0, J: b.J },
+    film: { id: "film", cI: c.cI, cB: 0, J: c.J, profile: (RUNS[id] as unknown as { filmBottom: { s: number; CO2: number }[] }).filmBottom }, E: c.E, thickness: BASE.D / kL,
+  };
+};
+
 /** page: the printed curve read between its points. */
 export function freeAt(s: number): number {
   const i = Math.max(1, PROFILE.findIndex((p) => p.s >= s)), a = PROFILE[i - 1]!, b = PROFILE[i]!;

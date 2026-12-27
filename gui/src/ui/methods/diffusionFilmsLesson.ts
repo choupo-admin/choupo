@@ -36,7 +36,7 @@ License
 \*---------------------------------------------------------------------------*/
 
 import {
-  FILMS, MEASURED, cellFilm, deviation, e, exponentOf, f, film, g, length, liqD, muWater,
+  FILMS, MEASURED, STOPS, cellFilm, deviation, e, exponentOf, f, film, filmLength, g, liqD, muWater,
 } from "./diffusionFilmsFacts.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 import type { LessonLimit, LessonStep } from "./lessonStep.js";
@@ -54,9 +54,9 @@ export const DIFFUSION_STEPS: readonly LessonStep[] = [
     body: "Let a drop of dye fall into a glass of water that nobody stirs.  After an hour the edge is blurred, and it is still a drop.  Now think of a stadium after the match.  The crowd is out in no time, because everybody knows the way.\n\n"
       + "A molecule knows no way.  It takes a step, hits a neighbor and forgets where it came from.  The next step goes anywhere, often straight back.  This is a random walk.\n\n"
       + "A small example shows what comes of it.  A walker on a line goes one step to the left or to the right, as a coin decides.  After one step the distance from the start is 1, and so is its square.  After two steps there are four possible walks.  They end at −2, 0, 0 and 2, so the mean of the squares is (4 + 0 + 0 + 4)/4 = 2.  After three steps the mean is 3, and after four steps it is 4.  "
-      + "The mean square grows by one with every step.  The distance itself grows with the square root: a hundred steps lead about ten steps away.\n\n"
-      + "Steps take time, so the distance grows with the square root of time.  The constant between the two is the diffusivity \\(D\\), the same \\(D\\) that stands in {@ficks-law|Fick's law}.  Its unit, m²/s, says it already: an area per time.  Ten times farther takes a hundred times longer.  This {@diffusion-time|diffusion time}, the square of the length over the diffusivity, is the one number to compute before any other.\n\n"
-      + "The figure draws the distance against time for a vapor in air, for a solute in water, and for the same solute in the pores of a solid.  Follow the level of 1 mm to the right.  The vapor is there in a small part of a second, the solute after some twelve minutes, and in the pores it takes three times as long, because the pores wind.  Nothing in the figure flows.  A smell crosses a room in minutes because the air of a room is never still.",
+      + "The mean square grows by one with every step.  The distance itself grows with the square root: a hundred steps lead about ten steps away.  The first figure shows it for a whole cloud of walkers.  Its middle stays where it was, and the cloud grows wider.\n\n"
+      + "Steps take time, so the square of the distance grows in proportion to time.  What sets the pace is the diffusivity \\(D\\), the same \\(D\\) that stands in {@ficks-law|Fick's law}.  Its unit, m²/s, says it already: an area per time.  Ten times farther takes a hundred times longer.  This {@diffusion-time|diffusion time}, the square of the length over the diffusivity, is the one number to compute before any other.\n\n"
+      + "The second figure draws the distance against time for a vapor in air, for a solute in water, and for the same solute in the pores of a solid.  Follow the level of 1 mm to the right.  The vapor is there in a small part of a second, the solute after some twelve minutes, and in the pores it takes three times as long, because the pores wind.  Nothing in the figure flows.  A smell crosses a room in minutes because the air of a room is never still.",
     derivation: [
       { step: "One more step of length \\(\\ell\\) leads from \\(x\\) to \\(x + \\ell\\) or \\(x - \\ell\\).  The mean of the two squares is", eq: String.raw`\tfrac{1}{2}(x + \ell)^2 + \tfrac{1}{2}(x - \ell)^2 = x^2 + \ell^2` },
       { step: "Every step therefore adds \\(\\ell^2\\), wherever the walker stands.  After \\(n\\) steps", eq: String.raw`\overline{x^2} = n\,\ell^2` },
@@ -82,7 +82,7 @@ export const DIFFUSION_STEPS: readonly LessonStep[] = [
       + "The picture says what moves \\(D\\), before any correlation does.  A light molecule is fast, so hydrogen leads.  A large molecule is hit more often, so toluene comes last.  In a hotter gas the molecules are faster, and at the same pressure they are also farther apart.  Speed gives half a power of the temperature and distance gives one, and measured gases add a little more.  Pressure crowds the molecules and shortens the path, so \\(D\\) falls as \\(1/P\\).\n\n"
       + "The correlation of Fuller, Schettler and Giddings writes the same four effects with a number for the size of each molecule, its diffusion volume.  Its exponent of the temperature, 1.75, is one compromise for all gases.\n\n"
       + "The figure shows twelve pairs between 0 and 200 °C.  Two things are worth reading.  The curves are parallel, because the exponent is the same for all.  And they all fit in little more than one decade: from the slowest to the fastest pair is a factor of eleven, while the molar masses differ by a factor of forty-six.  Without any table, 10⁻⁵ m²/s is a fair first guess for a gas at 1 atm.",
-    formula: String.raw`D \approx \tfrac{1}{3}\,v\,\lambda \qquad D_\mathrm{AB} = \frac{1.43\times 10^{-7}\,T^{1.75}}{P\,M_\mathrm{AB}^{1/2}\,\left(V_\mathrm{A}^{1/3} + V_\mathrm{B}^{1/3}\right)^2} \qquad M_\mathrm{AB} = \frac{2}{1/M_\mathrm{A} + 1/M_\mathrm{B}}`,
+    formula: String.raw`\begin{gathered} D \approx \tfrac{1}{3}\,v\,\lambda \\ D_\mathrm{AB} = \frac{1.43\times 10^{-7}\,T^{1.75}}{P\,M_\mathrm{AB}^{1/2}\,\left(V_\mathrm{A}^{1/3} + V_\mathrm{B}^{1/3}\right)^2} \\ M_\mathrm{AB} = \frac{2}{1/M_\mathrm{A} + 1/M_\mathrm{B}} \end{gathered}`,
     where: [
       { sym: "D", means: "Diffusivity of the gas.", unit: "m2/s" },
       { sym: "v", means: "Mean speed of the molecules.", unit: "m/s" },
@@ -102,11 +102,11 @@ export const DIFFUSION_STEPS: readonly LessonStep[] = [
     n: 3,
     title: "Pressure changes D and not the flux",
     body: "Take a vessel to a tenth of an atmosphere and the diffusivity becomes ten times larger.  Does ten times more vapor get through a layer of gas?\n\n"
-      + "No.  Each molecule crosses ten times more easily, and there are ten times fewer of them in every liter.  The {@flux|flux} is the product of both, \\(c\\,D\\), and in the product the pressure cancels.\n\n"
+      + "No.  Each molecule crosses ten times more easily, and there are ten times fewer of them in every liter.  The {@flux|flux} contains the two as a product, \\(c\\,D\\), and in the product the pressure cancels.\n\n"
       + "The figure sets the three quantities side by side, each divided by its value at 1 bar.  The concentration climbs, the diffusivity falls, and the product stays on the line at 1 over the whole range.\n\n"
       + "The statement needs its conditions.  The layer keeps its thickness, and the mole fractions at its two sides stay the same.  If it is the {@partial-pressure|partial pressures} that stay the same, a tenth of the total pressure makes the mole fractions ten times larger and the flux with them.  That is why a vacuum helps a wet solid to dry.  "
       + "And the point at 100 bar, drawn hollow, is only the formula.  The correlation was made for gases at low pressure, and the engine extends the 1/P without a warning for the state.",
-    formula: String.raw`N_\mathrm{A} = \frac{c\,D_\mathrm{AB}}{\delta}\,(y_{\mathrm{A}1} - y_{\mathrm{A}2}) \qquad c = \frac{P}{R\,T}`,
+    formula: String.raw`\begin{gathered} N_\mathrm{A} = \frac{c\,D_\mathrm{AB}}{\delta}\,(y_{\mathrm{A}1} - y_{\mathrm{A}2}) \\ c = \frac{P}{R\,T} \end{gathered}`,
     where: [
       { sym: "N_\\mathrm{A}", means: "Molar flux of a dilute species A through the layer.", unit: "mol/(m2 s)" },
       { sym: "c", means: "Moles of gas in a cubic meter.", unit: "mol/m3" },
@@ -118,7 +118,7 @@ export const DIFFUSION_STEPS: readonly LessonStep[] = [
       { sym: "T", means: "Absolute temperature.", unit: "K" },
     ],
     leadsTo: { tool: "one-flux-many-units", toolLabel: "Mass-transfer coefficients", stepTitle: "Diffusion through a stagnant component",
-      body: "Where the species is not dilute, a logarithm takes the place of the difference; that section derives it." },
+      body: "Where the species is not dilute and the gas beside it stands still, a logarithm takes the place of the difference; that section derives it." },
   },
   {
     n: 4,
@@ -128,13 +128,13 @@ export const DIFFUSION_STEPS: readonly LessonStep[] = [
       + "Take the solute for a small sphere pulled through a viscous fluid.  Heat shakes it, friction holds it back, and the diffusivity is the ratio of the two.  This is the Stokes-Einstein relation.  It leaves two levers only: the size of the solute, and the temperature over the viscosity, \\(T/\\mu\\).\n\n"
       + "The correlation of Wilke and Chang keeps the \\(T/\\mu\\) and replaces the sphere by the molar volume of the solute as a liquid at its boiling point.  A number for the solvent corrects for molecules that hold on to each other, as water does.\n\n"
       + "In the figure \\(T/\\mu\\) is the horizontal axis, and each solute gives a straight line through the origin.  The five solutes differ by less than a factor of two.  Heating water from 5 to 80 °C multiplies \\(D\\) by more than five, and most of that is the viscosity.\n\n"
-      + "The simulator refuses two questions here.  Water as the solute: the handbook that reprints the method says that it should not be used for it.  And carbon dioxide in water: the method asks for the volume of the liquid at its boiling point, and carbon dioxide at 1 atm goes from solid to gas and has none.  Such a stop is an answer.  It says that a measured value is needed.",
-    formula: String.raw`D^{0}_\mathrm{AB} = \frac{k_\mathrm{B} T}{6 \pi \mu\, r} \qquad D^{0}_\mathrm{AB} = \frac{7.4\times 10^{-12}\,(\varphi M_\mathrm{B})^{1/2}\,T}{\mu\,V_\mathrm{A}^{0.6}}`,
+      + "The simulator refuses two questions here.  Water as the solute: the handbook that reprints the method says that it should not be used for it.  And carbon dioxide in water: the method asks for the volume of the liquid at its boiling point, and carbon dioxide at 1 atm goes from solid to gas, at " + f(STOPS.CO2boils, 0) + " K, and has none.  Such a stop is an answer.  It says that a measured value is needed.",
+    formula: String.raw`\begin{gathered} D^{0}_\mathrm{AB} = \frac{k_\mathrm{B} T}{6 \pi \mu\, r} \\ D^{0}_\mathrm{AB} = \frac{7.4\times 10^{-12}\,(\varphi M_\mathrm{B})^{1/2}\,T}{\mu\,V_\mathrm{A}^{0.6}} \end{gathered}`,
     where: [
       { sym: "D^{0}_\\mathrm{AB}", means: "Diffusivity of a trace of solute A in the solvent B.", unit: "m2/s" },
       { sym: "k_\\mathrm{B}", means: "Boltzmann constant, 1.381 × 10⁻²³ J/K.", unit: "J/K" },
       { sym: "T", means: "Absolute temperature.", unit: "K" },
-      { sym: "\\mu", means: "Viscosity of the solvent: in Pa s in the first formula, in mPa s in the second.", unit: "Pa s" },
+      { sym: "\\mu", means: "Viscosity of the solvent: in Pa s in the first formula, in mPa s in the second.", unit: "Pa s, mPa s" },
       { sym: "r", means: "Radius of the solute as a sphere.", unit: "m" },
       { sym: "\\pi", means: "Ratio of a circle's circumference to its diameter, 3.142." },
       { sym: "\\varphi", means: "Association factor of the solvent; 2.6 for water, 1 for a liquid whose molecules do not hold on to each other." },
@@ -146,7 +146,7 @@ export const DIFFUSION_STEPS: readonly LessonStep[] = [
   {
     n: 5,
     title: "Estimate against measurement",
-    body: "A correlation always gives a number.  How good is it?  Only a measurement can tell.\n\n"
+    body: "A correlation gives a number wherever its inputs are known, also where nobody has tested it.  How good is the number?  Only a measurement can tell.\n\n"
       + "A gas pair is measured, for example, with two bulbs joined by a narrow tube.  Each bulb starts with its own gas, and the diffusivity follows from how fast the two compositions approach each other.  Or a liquid evaporates at the bottom of a narrow tube, and its vapor has to diffuse up through a gas that stands still.  "
       + "Marrero and Mason collected the measurements published before 1970, judged them and recommended a value for each pair, with its uncertainty.  They warn that a value picked at random from the literature can easily be wrong by 5 %, although its authors promise less.\n\n"
       + "The figure shows how far each estimate lies from the measured value.  For the gases the short gray bar is the uncertainty of the recommendation.  At 25 °C all nine pairs lie within 6 %, and four of them inside the bar.  At 175 °C the pairs with carbon dioxide and with water have dropped to 7 to 12 % below.  "
@@ -173,7 +173,7 @@ export const DIFFUSION_STEPS: readonly LessonStep[] = [
     n: 7,
     title: "How thin is the layer a flow leaves?",
     defines: [{ id: "film-thickness", name: "Film thickness", terms: ["film thickness", "film thicknesses"] }],
-    body: "The blades of a fan collect dust.  They cut through the air all day, and yet the air that touches them does not move.  At every surface a flow leaves a layer that is almost still, and a molecule has to cross it by diffusion.\n\n"
+    body: "The blades of a fan collect dust.  They cut through the air all day, and yet the air that touches them travels with them and sweeps nothing off.  Close to a solid wall a flow is always slow, seen from the wall.  Where a gas meets a liquid the surface itself may move, but no eddy carries a molecule across it.  In both cases the last part of the way is made by diffusion.\n\n"
       + "Nobody measures this layer.  What is measured is a flux and a difference of concentration, and their ratio is the {@mass-transfer-coefficient|mass-transfer coefficient} \\(k\\).  Its unit is that of a speed, m/s.  Divide \\(D\\) by \\(k\\) and a length comes out: the thickness that a still layer would need to let the same flux through.  This is the film thickness.\n\n"
       + "The figure places seven of them on one scale.  In the liquid that runs down a packing the film is about ten micrometers thick, much thinner than a hair.  On the gas side it is a fraction of a millimeter.  Section 1 now explains why an absorber works.  Diffusion crosses either film in less than a tenth of a second.  A flow does not make the molecules faster.  It makes the way short.\n\n"
       + "Now read the three bars of the stirred cell.  One vessel, one liquid, one speed of the stirrer, and three solutes.  Each has its own film, and the slowest solute has the thinnest.  A real layer of still water would have one thickness for all three.  So the film is not a thing in the vessel that could be photographed.  It is a way of writing \\(k\\).",
@@ -201,7 +201,7 @@ export const DIFFUSION_STEPS: readonly LessonStep[] = [
       { step: "In the penetration picture the profile is as deep as \\(\\sqrt{D t'}\\) after the time \\(t'\\).  The exact solution for a deep liquid gives the flux at the surface:", eq: String.raw`N(t') = \Delta c\,\sqrt{\frac{D}{\pi\,t'}}` },
       { step: "Its mean over the time \\(t\\) that the liquid stays at the surface is twice the last value.", eq: String.raw`k = \frac{1}{t}\int_0^t \sqrt{\frac{D}{\pi\,t'}}\;\mathrm{d}t' = 2\,\sqrt{\frac{D}{\pi\,t}}` },
     ],
-    formula: String.raw`k = \frac{D}{\delta} \qquad k = 2\,\sqrt{\frac{D}{\pi\,t}} \qquad \frac{k\,L}{D} \propto \mathrm{Re}^{a}\,\mathrm{Sc}^{1/3}\ \Rightarrow\ k \propto D^{2/3}`,
+    formula: String.raw`\begin{gathered} k = \frac{D}{\delta} \\ k = 2\,\sqrt{\frac{D}{\pi\,t}} \\ \frac{k\,L}{D} \propto \mathrm{Re}^{a}\,\mathrm{Sc}^{1/3}\ \Rightarrow\ k \propto D^{2/3} \end{gathered}`,
     where: [
       { sym: "k", means: "Mass-transfer coefficient.", unit: "m/s" },
       { sym: "D", means: "Diffusivity of the solute.", unit: "m2/s" },
@@ -223,11 +223,12 @@ export const DIFFUSION_STEPS: readonly LessonStep[] = [
     n: 9,
     title: "When the fluid itself moves to the wall",
     body: "So far the solute crossed a layer at rest.  Sometimes the fluid itself moves toward the wall and leaves the solute behind.  Water goes through a membrane and salt stays.  Leaves pile up at a grating in the same way.  The solute can only go back by diffusion, against the flow, and its concentration at the wall rises above that of the bulk.  "
-      + "The ratio of the two speeds decides: the flow toward the wall over \\(k\\).  For a solute that is held back completely, the wall holds \\(e^{J_v/k}\\) times the bulk.  This is {@concentration-polarisation|concentration polarization}, and its derivation stands in the chapter on membranes.",
-    formula: String.raw`\frac{c_\mathrm{m}}{c_\mathrm{b}} = \exp\!\left(\frac{J_v}{k}\right)`,
+      + "The ratio of the two speeds decides: the flow toward the wall over \\(k\\).  What grows by the factor \\(e^{J_v/k}\\) is the excess over the liquid that passes.  If the solute is held back completely, nothing passes, \\(c_\\mathrm{p} = 0\\), and the wall holds \\(e^{J_v/k}\\) times the bulk.  This is {@concentration-polarisation|concentration polarization}, and its derivation stands in the chapter on membranes.",
+    formula: String.raw`\frac{c_\mathrm{m} - c_\mathrm{p}}{c_\mathrm{b} - c_\mathrm{p}} = \exp\!\left(\frac{J_v}{k}\right)`,
     where: [
       { sym: "c_\\mathrm{m}", means: "Concentration of the solute at the wall.", unit: "mol/m3" },
       { sym: "c_\\mathrm{b}", means: "Concentration of the solute in the bulk.", unit: "mol/m3" },
+      { sym: "c_\\mathrm{p}", means: "Concentration of the solute in the liquid that passes.", unit: "mol/m3" },
       { sym: "J_v", means: "Volume of liquid that crosses a square meter of the wall in a second.", unit: "m/s" },
       { sym: "k", means: "Mass-transfer coefficient of the solute.", unit: "m/s" },
     ],
@@ -278,7 +279,7 @@ export function diffusionQuiz(): QuizQuestion[] {
     { id: "diffusion-three-films", steps: [7], origins: ["engine", "page"],
       q: "Three solutes diffuse to the wall of one stirred cell. Which one has the thinnest film?",
       options: ["the slowest solute", "the fastest solute", "none, one stirrer makes one film", "the most concentrated one"], correct: 0,
-      feedback: `The dye has ${length(cellFilm("dye"))}, the sodium ion ${length(cellFilm("Na"))} and the chloride ion ${length(cellFilm("Cl"))}.  The film is D/k, and k does not grow as fast as D.`,
+      feedback: `The dye has ${filmLength(cellFilm("dye"))}, the sodium ion ${filmLength(cellFilm("Na"))} and the chloride ion ${filmLength(cellFilm("Cl"))}.  The film is D/k, and k does not grow as fast as D.`,
       hint: "Compute D/k for the dye and for the chloride ion.", hintStep: 7 },
     { id: "diffusion-exponent", steps: [8], origins: ["engine", "page"],
       q: "A law for k of a liquid contains the square root of D. Which picture did its authors have in mind?",
@@ -288,7 +289,7 @@ export function diffusionQuiz(): QuizQuestion[] {
     { id: "diffusion-two-sides", steps: [2, 4, 7], origins: ["engine", "page"],
       q: `The recorded packing has D = ${e(M.DG[1]!, 0)} m²/s in the gas and ${e(M.DL[1]!, 0)} m²/s in the liquid, a ratio of ten thousand. Yet the two coefficients differ only by a factor of ${g(kG / kL, 3)}. Why?`,
       options: ["the liquid flows faster than the gas", "the gas is at a low pressure", `the gas film is ${g(dg / dl, 2)} times thicker`, "coefficients do not depend on D"], correct: 2,
-      feedback: `The gas film is ${length(dg)} thick and the liquid film ${length(dl)}.  A long way takes back much of what a large D gives.  Which side governs an absorber also depends on the solubility.`,
+      feedback: `The gas film is ${filmLength(dg)} thick and the liquid film ${filmLength(dl)}.  A long way takes back much of what a large D gives.  Which side governs an absorber also depends on the solubility.`,
       hint: "Compute D/k on both sides.", hintStep: 7 },
   ];
 }
