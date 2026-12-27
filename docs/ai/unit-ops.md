@@ -4833,11 +4833,9 @@ control layer (`controllers (...)`).  The class boundary is refused one way
 
 ### `dynamicCSTR`
 Constant-volume continuous CSTR, optional jacket (UA·(T_j-T)).  RK4 on packed
-`(nᵢ, T)`.  MV/CV string-keyed registry so controllers bind by name.  Its outflow is
-molar and equal to the inflow, so a reaction that changes the number of moles
-(Σν ≠ 0) drains or swells the holdup at a fixed V and never reaches a steady state --
-ANNOUNCED at its site and in the caveat block (for a long-time answer use the steady
-`cstr`).  `reversible true;` or `A_rev`/`Ea_rev` on its `Arrhenius` word is read by
+`(nᵢ, T)`.  MV/CV string-keyed registry so controllers bind by name.  Its outflow
+keeps the liquid volume (below), so a reaction that changes the number of moles
+(Σν ≠ 0) reaches a steady state.  `reversible true;` or `A_rev`/`Ea_rev` on its `Arrhenius` word is read by
 the shared `RateLaw` (both legs; before 2026-10-25 the reverse leg was dropped).
 `kinetics { type Arrhenius; }` or **`type LHHW;`** (the shared `RateLaw`; same
 `catalystLoading` key as the batch reactor).  Example: `ctrl07_lhhw_inhibition` — the
@@ -4899,9 +4897,17 @@ a `Signal` `staircase` on `inletField F` for the exponential feed, and a publish
 the volume is the water's) with a named `lostMass` component for the mass its efficiencies < 1 take out, so the mass balance
 closes (1.6e-14).  The paper's V(t) is its own; Theory Guide `sec:fedbatch-mazzoleni` says which equations and tables were read.
 A `batchReactor` cannot carry a fed-batch: it has no continuous feed and its volume does not follow a recipe `transfer`.
-`operation { energy isothermal; }` holds T and solves no energy equation
-(announced; the first law is withheld) -- for a vessel with NO reaction and NO
-jacket (both refused), e.g. the recirculation tank of a feed-and-bleed loop
+**Constant volume (the default):** the outflow keeps the LIQUID volume of the
+charge, `F_out = (dV/dt with the outlet shut) / (V/n)`, on the package's liquid
+density; it equals the molar inflow only when nothing (reaction, temperature,
+composition) changes the volume.  A package with no liquid density gives
+`F_out = F_in`, announced.  A declared `V` that differs from the volume of the
+charge by more than 2 % is announced: the rate laws divide by the declared V.
+`operation { energy isothermal; }` holds T (no jacket: `UA` is refused).  With
+a reaction the duty that does it is computed and published at every instant as
+`Q_hold_kW` (needs per-species enthalpies, refused by name otherwise) and the
+first law is claimed.  Without one no energy equation is solved (announced; the
+first law is withheld), e.g. the recirculation tank of a feed-and-bleed loop
 whose solute carries no heat capacity (`unsteady04_uf_feed_and_bleed_startup`).
 Absent, the energy equation is chosen by probing, as before.
 
@@ -4968,7 +4974,7 @@ is `unsteady07_fast_tank_full` with its small tank reduced that way (the
 pass-through: it reads `inputStreams`, which a single inlet does not supply.
 
 **WHO SETS THE FLOW OF A LOOP (refused before integrating since 2026-11-12,
-review row TI-02).**  A constant-volume `dynamicCSTR` passes `F_out = F_in`
+review row TI-02).**  A constant-volume `dynamicCSTR` follows what it is fed
 and a quasi-steady unit's outflow follows its inflow, so on a loop made only
 of such units nothing says how much circulates.  The flow is determined when
 (i) the loop is FED from outside -- a domain inlet or a stream from another

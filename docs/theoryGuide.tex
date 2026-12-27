@@ -60399,7 +60399,7 @@ in Section~\ref{ch:batch-adiabatic}):
      node[midway, above, lbl, align=center]{$F_{\mathrm{in}},T_{\mathrm{in}}$\\ $\zv_{\mathrm{in}}$};
 % outlet
 \draw[stream] (v.east)++(0,-0.6) -- ++(2.0,0)
-     node[midway, above, lbl, align=center]{$F_{\mathrm{out}}\!=\!F_{\mathrm{in}}$\\ $x_i\!=\!n_i/\!\sum n_j$};
+     node[midway, above, lbl, align=center]{$F_{\mathrm{out}}$ (volume held)\\ $x_i\!=\!n_i/\!\sum n_j$};
 % jacket heat exchange
 \draw[qheat] (jk.south) -- (v.south)
      node[midway, right, lbl]{$Q_j=UA(T_{\mathrm{jacket}}-T)$};
@@ -60417,18 +60417,50 @@ each component balance --- convective inflow $F_{\mathrm{in}}z_{\mathrm{in},i}$,
 convective outflow $F_{\mathrm{out}}x_i$ at the \emph{tank} composition
 (perfect mixing), and chemical generation $V\sum_r\nu_{i,r}r_r$ --- and
 the jacket adds a heat current $Q_j=UA(T_{\mathrm{jacket}}-T)$ to the
-energy balance.  Constant liquid volume forces
-$F_{\mathrm{out}}=F_{\mathrm{in}}$, so total mass does not accumulate,
-yet \emph{composition} does because $x_i$ tracks $n_i$.  The manipulated
+energy balance.  A constant liquid volume fixes $F_{\mathrm{out}}$ by
+eq.~\eqref{eq:dynCSTR-held-volume}: the vessel is full and spills what no
+longer fits.  The manipulated
 variables a controller may write ($T_{\mathrm{jacket}},T_{\mathrm{in}},
 F_{\mathrm{in}}$) are exactly the labelled inlet and jacket quantities.}
 \label{fig:dyncstr-cell}
 \end{figure}
 
-With constant volume (incompressible liquid) the overall mass
-balance fixes $F_{\mathrm{out}} = F_{\mathrm{in}}$ --- there is no
-accumulation of mass --- but the \emph{component} balance does
-accumulate because composition $x_i$ tracks $n_i$.
+\paragraph{The outflow of a full vessel.}\label{sec:dynCSTR-held-volume}
+A vessel of constant volume spills volume, not moles.  With $v_i$ the molar
+volume of each species in the liquid ($\mathrm{m^3/kmol}$), $V=\sum_i n_i v_i(T)$,
+and $\dot s_i=F_{\mathrm{in}}z_{\mathrm{in},i}+V\sum_r\nu_{i,r}r_r$ what the
+holdup would gain with the outlet shut, $dV/dt=0$ gives
+\begin{equation}\label{eq:dynCSTR-held-volume}
+F_{\mathrm{out}}=\frac{\sum_i n_i}{V}\Bigl(\sum_i \dot s_i\,v_i
+ +\frac{dT}{dt}\sum_i n_i\frac{dv_i}{dT}\Bigr).
+\end{equation}
+The three causes of an outflow are what is fed, what the reaction adds to the
+volume and what the temperature expands.  The volumes come from the case's
+package (the liquid density every unit reads); where the package does not mix
+volumes ideally the same derivative is taken by differences of
+$V(T,\mathbf n)$.  The usual $F_{\mathrm{out}}=F_{\mathrm{in}}$ is the case of
+equal molar volumes, no change of moles and constant temperature; the engine
+falls back on it, and says so, only when the package has no liquid density.  The
+two synthetic species of the control cases carry one constant molar volume, so
+there it is exact and $\tau=n/F$.  In \file{ctrl/ctrl11\_esterification\_jacket},
+heated from $340$ to $365$~K, the vessel ends with $3.887$~kg of the $4.033$~kg
+it was charged with: the warmer liquid fills the same volume.  A reaction
+$\mathrm{A}\to 2\mathrm{B}$ reaches a steady state.  If the liquid shrinks faster than it is fed the outlet closes
+($F_{\mathrm{out}}=0$) and the level falls.
+
+\paragraph{Temperature held by a duty.}\label{sec:dynCSTR-holding-duty}
+\code{operation \{ energy isothermal; \}} fixes $T$.  With a reaction the heat
+that does it is, from the first law with $dT/dt=0$,
+\begin{equation}\label{eq:dynCSTR-holding-duty}
+Q_{\mathrm{hold}}=\sum_r r_r\,V\,\Delta H_r(T)
+ -F_{\mathrm{in}}\sum_i z_{\mathrm{in},i}\,\bigl[h_i(T_{\mathrm{in}})-h_i(T)\bigr],
+\end{equation}
+published at every instant as \code{Q\_hold\_kW} (positive into the vessel) and
+counted in the energy ledger.  \emph{Checked by a second route:} the esterification of
+\file{ctrl/ctrl11\_esterification\_jacket} held at $340$~K settles at
+$-0.13493$~kW; the steady \code{cstr} of the same volume, feed and rate law
+gives $-0.13487$~kW.  (The steady unit counts its residence time on the volume
+of the inlet, the vessel on that of its contents.)
 
 The state is again packed as $Y = (n_1, \ldots, n_N, T)$ and RK4
 \eqref{eq:rk4-packed} integrates it directly.  Choupo's

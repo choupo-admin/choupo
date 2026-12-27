@@ -4112,9 +4112,9 @@ PYEOF
     #                          eps-NTU DUTY; U.A.LMTD says what it checks (R14)
     #   sequential-plan        MISSING TEAR / INVALID ORDER / FORWARD TEAR
     #                          refuse through the binary (R27)
-    #   exit-zero-answers      C1067 (2026-12-26): eight wrong answers that
-    #                          ended at exit 0 or under a false sentence, one
-    #                          arm each (fractional counts, a false
+    #   exit-zero-answers      C1067, C1078, C1013, C1052, C1043: wrong answers
+    #                          that ended at exit 0 or under a false sentence,
+    #                          one arm each, listed in the gate's docstring (fractional counts, a false
     #                          miscibility, a drop above the inlet pressure,
     #                          a dead `mode`, a liquid past its boiling
     #                          point, a hot mixer called liquid, a steady

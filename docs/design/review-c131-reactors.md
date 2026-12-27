@@ -307,6 +307,9 @@ announcement good practice expects).
   F_out = [F_in v_in + V Σ_r r_r Δv_r]/v_mix -- it also moves Σν = 0 cases
   whose species' Vliq differ (unsteady01's compA/compB), so it goes to Vitor
   with those rows.
+  LANDED 2026-12-26 (C1078), with the thermal expansion term: Theory Guide
+  `sec:dynCSTR-held-volume`; the synthetic pair carries one constant molar
+  volume in the cases, so only real mixtures moved.
 
 ### W9. The dynamicCSTR dropped a declared reverse leg
 

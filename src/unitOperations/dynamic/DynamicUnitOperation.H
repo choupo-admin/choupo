@@ -170,7 +170,7 @@ public:
     //  before the seam: inventory, one inlet face, one outlet.
     virtual bool hasInventory() const { return true; }
     //- Does this unit SET the flow that leaves it, rather than pass the flow
-    //  that enters it?  A constant-volume vessel passes F_out = F_in and a
+    //  that enters it?  A constant-volume vessel spills what is fed to it and a
     //  quasi-steady unit's outflow is a function of its inflow, so the
     //  default is no.  A vessel with an outflow law (a valve, a manipulated
     //  flow) sets it.  The driver reads this to refuse a closed loop in which

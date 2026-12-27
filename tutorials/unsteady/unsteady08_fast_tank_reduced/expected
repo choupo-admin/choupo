@@ -3,15 +3,15 @@
 # kind   name      key         expected        reltol
 kpi     FAST                   F_product_final  0.001            1e-4
 kpi     FAST                   kpi_densityPricedFraction_final 1                1e-4
-kpi     FAST                   kpi_density_kg_m3_final 288.800250979    1e-4
+kpi     FAST                   kpi_density_kg_m3_final 375              1e-4
 kpi     FAST                   kpi_fillFraction_final 0.8              1e-4
 kpi     FAST                   kpi_holdupMass_compA_kg_final 0.0101069204986  1e-4
 kpi     FAST                   kpi_holdupMass_kg_final 1.5              1e-4
-kpi     FAST                   kpi_holdupVolume_m3_final 0.00519390130347 1e-4
+kpi     FAST                   kpi_holdupVolume_m3_final 0.004            1e-4
 kpi     FAST                   kpi_massFlow_kg_s_final 0.03             1e-4
 kpi     FAST                   kpi_residenceTime_s_final 50               1e-4
-kpi     FAST                   kpi_vesselVolume_m3_final 0.00649237662933 1e-4
-kpi     FAST                   kpi_volumetricFlow_m3_s_final 0.000103878026069 1e-4
+kpi     FAST                   kpi_vesselVolume_m3_final 0.005            1e-4
+kpi     FAST                   kpi_volumetricFlow_m3_s_final 8e-05            1e-4
 kpi     FAST                   t_end            5000             1e-4
 kpi     SLOW                   F_in_final       0.001            1e-4
 kpi     SLOW                   T_final          330              1e-4
@@ -21,11 +21,12 @@ kpi     SLOW                   t_end            5000             1e-4
 kpi     SLOW                   z_in_compA_final 0                1e-4
 kpi     SLOW                   z_in_compB_final 1                1e-4
 kpi     balance                energy_balance_available 0                1e-4
-kpi     balance                mass_closure_rel 3.77771887846e-15 abs:1e-09
+kpi     balance                mass_closure_rel 3.76587649953e-15 abs:1e-09
 kpi     balance                mass_kg_final    30               1e-4
 kpi     balance                mass_kg_in_cum   300              1e-4
 kpi     balance                mass_kg_initial  30               1e-4
 kpi     balance                mass_kg_out_cum  300              1e-4
-kpi     balance                mass_residual_kg -1.13331566354e-12 abs:1e-09
+kpi     balance                mass_residual_kg -1.12976294986e-12 abs:1e-09
 kpi     balance                material_available 1                1e-4
-source  FAST                   liquidDensity    idealMixing[anchoredRackett] exact
+source  FAST                   liquidDensity    idealMixing[flatVliq] exact
+source  SLOW                   liquidDensity    idealMixing[flatVliq] exact

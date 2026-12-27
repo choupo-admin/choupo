@@ -56,9 +56,17 @@ answer is reached another way than the code it judges:
             first.
   shortcuts  the extractor printed solvent over feed without its basis and a
             shortcut stage number as a CHECK of the declared count; the
-            stripper let a dry gas leave a wet column in silence (C1043).
+            stripper let a dry gas leave a wet column in silence (C1078).
             The gate reads the sentence and recomputes the vapour the gas
             could hold from the K published at the top.
+  fullvessel  a dynamicCSTR of constant volume let F_out = F_in in MOLES
+            (C1078): a tracer of another molar volume filled it to 101 % of
+            its charge, and A -> 2B never reached a steady state.  The liquid
+            volume is summed here from the molar volumes of the two species,
+            the second is held to its closed form n_A = n0/(1 + k tau), and
+            the duty that holds the esterification of ctrl11 at 340 K to the
+            steady cstr of the same volume (0.2 %: the two units take the
+            volumetric flow at the outlet and at the inlet).
 
 NOT COVERED: that a simplex which passes the driver's one-variable check is at
 the optimum (a ridge at 45 degrees to the axes passes it), the shell-side drop,
@@ -89,7 +97,9 @@ SCAN_ROOTS = ("src", "bin/curate/c523_temperature_rows.py", "tutorials/steady/op
               "tutorials/steady/flash/flash01_benzene_toluene", "tutorials/steady/reactors/cstr03_series_selectivity",
               "tutorials/props/curation/curate13_synthetic_lle_butanol_water", "tutorials/steady/flash/vlle04_two_liquids_decanter", "tutorials/steady/flash/vlle05_produced_feed",
               "tutorials/steady/thermo/euniquac03_nacl_kcl_heater", "tutorials/steady/membranes/membrane01_RO_NaCl_seawater",
-              "tutorials/steady/absorption/stripper01_NH3_water", "tutorials/steady/absorption/extract03_acetic_acid_mibk_perry")
+              "tutorials/steady/absorption/stripper01_NH3_water", "tutorials/steady/absorption/extract03_acetic_acid_mibk_perry",
+              "tutorials/ctrl/ctrl26_tank_tracer_step", "tutorials/ctrl/ctrl11_esterification_jacket",
+              "tutorials/unsteady/unsteady01_startup_transient")
 failures = []
 
 
@@ -415,13 +425,72 @@ def arm_shortcuts(tmp):
         fail("shortcuts: stripper01 says %s of water in the gas and %s %% of the solvent; K at the top gives %.4f" % (m.group(1), m.group(2), y))
 
 
+def arm_fullvessel(tmp):
+    comp = "constant/components/compB.dat"
+    #  (a) ctrl26's tracer with 1.25 times the carrier's molar volume: the volume of the charge must still be there at the end.
+    d = copy(tmp, "fvT", "ctrl/ctrl26_tank_tracer_step", [(comp, r"^Vliq +8\.0e-5;", "Vliq 1.0e-4;", 1)])
+    rc, out = run("choupoCtrl", d)
+    r = result(out) if rc == 0 else None
+    if r is None:
+        return fail("fullvessel: ctrl26 with another tracer: exit %d" % rc)
+    k = r["kpis"]["reactor"]
+    fill = (0.8 * k["n_compA_final"] + 1.0 * k["n_compB_final"]) / (0.8 * 0.01104 + 1.0 * 0.00096)
+    if abs(fill - 1.0) > 1e-5:
+        fail("fullvessel: a constant-volume vessel ends with %.3f %% of the liquid volume it was charged with" % (100 * fill))
+    #  (b) A -> 2B at one temperature, B half of A in mass and in volume, so V / Q stays at 240 s.
+    d = copy(tmp, "fvN", "unsteady/unsteady01_startup_transient",
+             [(comp, r"^Vliq +8\.0e-5;", "Vliq 4.0e-5;", 1), (comp, r"^MW +30\.0;", "MW 15.0;", 1),
+              ("constant/reactions", r"component +compB; +nu +1;", "component compB; nu 2;", 1),
+              ("constant/reactions", r"\bA +1\.0e4;", "A 5.0e5;", 1), ("constant/reactions", r"dH_rxn +-5\.0e4;", "dH_rxn 0.0;", 1),
+              ("system/controlDict", r"^endTime +\d+;", "endTime 6000;", 1)])
+    rc, out = run("choupoSemiContinuous", d)
+    r = result(out) if rc == 0 else None
+    if r is None:
+        return fail("fullvessel: A -> 2B: exit %d" % rc)
+    k = r["kpis"]["reactor"]
+    tau = 0.012 / 5e-5
+    want = 0.012 / (1.0 + 5e5 * math.exp(-5e4 / 8.314462618 / 320.0) * tau)
+    got = k["n_compA_final"], k["n_compB_final"]
+    if abs(got[0] / want - 1.0) > 1e-4 or abs(got[1] / (2.0 * (0.012 - want)) - 1.0) > 1e-4:
+        fail("fullvessel: A -> 2B in a constant-volume tank ends at %.6f and %.6f kmol; its steady state is %.6f and %.6f"
+             % (got[0], got[1], want, 2.0 * (0.012 - want)))
+    #  (c) the duty of ctrl11 held at 340 K, on the volume of its charge, against the steady reactor.
+    V = "4.67182e-3"
+    law = "in feed; outputs ( product ); reaction esterification_etac;"
+    d = copy(tmp, "fvQ", "ctrl/ctrl11_esterification_jacket",
+             [("0/internalStates/reactor", r"V +0\.005;", "V %s;" % V, 1), ("system/controlDict", r"^endTime +\d+;", "endTime 3000;", 1),
+              ("system/controlDict", r"^writeInterval +\d+;", "writeInterval 1000;", 1)])
+    (d / "system/postDict").unlink()
+    (d / "system/flowsheetDict").write_text("units ( { name reactor; type dynamicCSTR; %s operation { energy isothermal; } } );\n" % law)
+    rc, out = run("choupoCtrl", d)
+    r = result(out) if rc == 0 else None
+    if r is None:
+        return fail("fullvessel: a reacting vessel held isothermal has no answer (exit %d)" % rc)
+    held = r["kpis"]["reactor"]["Q_hold_kW_final"]
+    s = copy(tmp, "fvS", "ctrl/ctrl11_esterification_jacket")
+    (s / "system/postDict").unlink()
+    shutil.rmtree(s / "0/internalStates")
+    shutil.copy(s / "0/feed", s / "0/product")
+    (s / "system/controlDict").write_text('application choupoSolve; description "the steady reactor"; verbosity 3;\n')
+    (s / "system/flowsheetDict").write_text("units ( { name reactor; type cstr; %s operation { V_R %s; } } );\n" % (law, V))
+    rc, out = run("choupoSolve", s)
+    r2 = result(out) if rc == 0 else None
+    if r2 is None:
+        return fail("fullvessel: the steady cstr of ctrl11: exit %d" % rc)
+    q = r2["kpis"]["reactor"]["Q_kW"]
+    if abs(held / q - 1.0) > 2e-3:
+        fail("fullvessel: %.5f kW hold ctrl11's reaction at 340 K; the steady reactor asks %.5f" % (held, q))
+    if r["kpis"]["balance"].get("energy_closure_rel", 1.0) > 1e-6:
+        fail("fullvessel: the energy ledger of the held vessel does not close on its duty")
+
+
 def main():
     if not (ROOT / "build/linux64Gcc/choupoSolve").exists():
         print("check_exit_zero_answers: the engine is not built -- build first")
         return 1
     with tempfile.TemporaryDirectory() as td:
         for arm in (arm_counts, arm_scan, arm_drop, arm_mode, arm_boiling, arm_mixer, arm_cstr, arm_simplex, arm_twolayers, arm_twoliquids,
-                    arm_boilingbrine, arm_recoveries, arm_shortcuts):
+                    arm_boilingbrine, arm_recoveries, arm_shortcuts, arm_fullvessel):
             arm(Path(td))
     if failures:
         for x in failures:
@@ -436,7 +505,8 @@ def main():
           " temperature at which each of its two liquids boils; a heater and a phase changer on a package of two liquids leave in the"
           " state a drum at the same T and P finds, at no cost to it; a brine heated past its boiling point leaves boiling;"
           " a membrane module's two recoveries are those of the stream table; the extractor names the basis of its solvent ratio and"
-          " calls its shortcut an estimate; the stripper says its solvent does not evaporate.  NOT checked: that a simplex passing the"
+          " calls its shortcut an estimate; the stripper says its solvent does not evaporate; a full stirred tank keeps its liquid volume"
+          " and a duty that holds its temperature equals the steady reactor's.  NOT checked: that a simplex passing the"
           " one-variable check is at the optimum.")
     return 0
 
