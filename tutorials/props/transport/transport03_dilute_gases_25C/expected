@@ -1,0 +1,161 @@
+# platform cpu=Intel(R) Xeon(R) Processor @ 2.80GHz; arch=x86_64; libc=glibc 2.39; cxx=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; simd=sse4_1,avx,avx2,fma,avx512f
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+diag    bench                  allPass          1                  1e-4
+diag    bench                  dev_Andrade      5.35123586857e-08  abs:1e-08
+diag    bench                  dev_ChapmanEnskog 0.00400952242196   abs:4.01e-07
+diag    bench                  dev_Chung        2.53636147631e-07  abs:1e-08
+diag    bench                  dev_Eucken       0                  1e-4
+diag    bench                  dev_Fuller       5.617814941e-08    abs:1e-08
+diag    bench                  dev_SatoRiedel   3.4111766641e-06   abs:1e-08
+diag    bench                  dev_Vogel        0                  1e-4
+diag    bench                  dev_chemsepEq101 0                  1e-4
+diag    bench                  dev_chemsepEq16  0                  1e-4
+diag    bench                  dev_modifiedEucken 0                  1e-4
+diag    bench                  dev_table        9.02243745198e-16  abs:1e-08
+diag    bench                  dev_wilkePhi     0                  1e-4
+diag    bench                  k_Eucken_Ar      0.0177286092685    1e-4
+diag    bench                  k_Eucken_CH4     0.0318732597427    1e-4
+diag    bench                  k_Eucken_H2      0.172378638379     1e-4
+diag    bench                  k_Eucken_He      0.156979504883     1e-4
+diag    bench                  k_Eucken_N2      0.0248869253674    1e-4
+diag    bench                  k_Eucken_Xe      0.00545168440414   1e-4
+diag    bench                  k_Eucken_krypton 0.00933875571087   1e-4
+diag    bench                  k_Eucken_neon    0.04806907437      1e-4
+diag    bench                  k_mix_Wassiljewa 0.0405230944545    1e-4
+diag    bench                  k_modifiedEucken_Ar 0.0177293085104    1e-4
+diag    bench                  k_modifiedEucken_CH4 0.0351518518288    1e-4
+diag    bench                  k_modifiedEucken_H2 0.183746929539     1e-4
+diag    bench                  k_modifiedEucken_He 0.156985696381     1e-4
+diag    bench                  k_modifiedEucken_N2 0.0265756362548    1e-4
+diag    bench                  k_modifiedEucken_Xe 0.00545168683553   1e-4
+diag    bench                  k_modifiedEucken_krypton 0.00933875987584   1e-4
+diag    bench                  k_modifiedEucken_neon 0.0480690464738    1e-4
+diag    bench                  mu_ChapmanEnskog_Ar 2.27117565774e-05  1e-4
+diag    bench                  mu_ChapmanEnskog_CH4 1.11283212357e-05  1e-4
+diag    bench                  mu_ChapmanEnskog_H2 8.84868093386e-06  1e-4
+diag    bench                  mu_ChapmanEnskog_He 2.01495875664e-05  1e-4
+diag    bench                  mu_ChapmanEnskog_N2 1.76183487826e-05  1e-4
+diag    bench                  mu_ChapmanEnskog_Xe 2.29565288272e-05  1e-4
+diag    bench                  mu_ChapmanEnskog_krypton 2.50990110874e-05  1e-4
+diag    bench                  mu_ChapmanEnskog_neon 3.11100518184e-05  1e-4
+diag    bench                  mu_Chung_Ar      2.28998667356e-05  1e-4
+diag    bench                  mu_Chung_CH4     1.10292406663e-05  1e-4
+diag    bench                  mu_Chung_H2      8.05298674674e-06  1e-4
+diag    bench                  mu_Chung_He      1.61528585188e-05  1e-4
+diag    bench                  mu_Chung_N2      1.7758892471e-05   1e-4
+diag    bench                  mu_Chung_Xe      2.36097954419e-05  1e-4
+diag    bench                  mu_Chung_krypton 2.58600597529e-05  1e-4
+diag    bench                  mu_Chung_neon    3.17865628574e-05  1e-4
+diag    bench                  mu_mix_Wilke     2.29576775225e-05  1e-4
+diag    bench                  n_arithmetic_anchors 9                  1e-4
+diag    bench                  n_evaluated_k    2                  1e-4
+diag    bench                  n_evaluated_mu   2                  1e-4
+diag    bench                  n_models_k       2                  1e-4
+diag    bench                  n_models_mu      2                  1e-4
+diag    bench                  n_theory_anchors 3                  1e-4
+diag    bench                  spread_k_pct     10.28634069        1e-4
+diag    bench                  spread_mu_pct    24.7431687895      1e-4
+diag    bench                  tol_ChapmanEnskog 0.01               1e-4
+diag    He_300K                Cp_ig            20.79              1e-4
+diag    He_300K                H_R              0                  1e-4
+diag    He_300K                H_ig             38.4615            1e-4
+diag    He_300K                H_real           38.4615            1e-4
+diag    He_300K                P                100000             1e-4
+diag    He_300K                S_R              0                  1e-4
+diag    He_300K                S_ig             126.278601931      1e-4
+diag    He_300K                S_real           126.278601931      1e-4
+diag    He_300K                T                300                1e-4
+diag    He_300K                Z                1                  1e-4
+diag    He_300K                gamma            1.66646128046      1e-4
+diag    He_300K                thermal_conductivity 0.157616937754     1e-4
+diag    He_300K                v_molar          0.024943387854     1e-4
+diag    He_300K                viscosity        2.02306093004e-05  1e-4
+diag    Ar_300K                Cp_ig            20.79              1e-4
+diag    Ar_300K                H_R              0                  1e-4
+diag    Ar_300K                H_ig             38.4615            1e-4
+diag    Ar_300K                H_real           38.4615            1e-4
+diag    Ar_300K                P                100000             1e-4
+diag    Ar_300K                S_R              0                  1e-4
+diag    Ar_300K                S_ig             154.968601931      1e-4
+diag    Ar_300K                S_real           154.968601931      1e-4
+diag    Ar_300K                T                300                1e-4
+diag    Ar_300K                Z                1                  1e-4
+diag    Ar_300K                gamma            1.66646128046      1e-4
+diag    Ar_300K                thermal_conductivity 0.0178123775049    1e-4
+diag    Ar_300K                v_molar          0.024943387854     1e-4
+diag    Ar_300K                viscosity        2.28181703599e-05  1e-4
+diag    HeAr_300K              Cp_ig            20.79              1e-4
+diag    HeAr_300K              H_R              0                  1e-4
+diag    HeAr_300K              H_ig             38.4615            1e-4
+diag    HeAr_300K              H_real           38.4615            1e-4
+diag    HeAr_300K              P                100000             1e-4
+diag    HeAr_300K              S_R              0                  1e-4
+diag    HeAr_300K              S_ig             146.386748253      1e-4
+diag    HeAr_300K              S_real           146.386748253      1e-4
+diag    HeAr_300K              T                300                1e-4
+diag    HeAr_300K              Z                1                  1e-4
+diag    HeAr_300K              gamma            1.66646128046      1e-4
+diag    HeAr_300K              thermal_conductivity 0.0602299870984    1e-4
+diag    HeAr_300K              v_molar          0.024943387854     1e-4
+diag    HeAr_300K              viscosity        2.38684419719e-05  1e-4
+diag    He_973K                Cp_ig            20.79              1e-4
+diag    He_973K                H_R              0                  1e-4
+diag    He_973K                H_ig             14033.25           1e-4
+diag    He_973K                H_real           14033.25           1e-4
+diag    He_973K                P                100000             1e-4
+diag    He_973K                S_R              0                  1e-4
+diag    He_973K                S_ig             150.743354141      1e-4
+diag    He_973K                S_real           150.743354141      1e-4
+diag    He_973K                T                973.15             1e-4
+diag    He_973K                Z                1                  1e-4
+diag    He_973K                gamma            1.66646128046      1e-4
+diag    He_973K                thermal_conductivity 0.338179282101     1e-4
+diag    He_973K                v_molar          0.0809121929671    1e-4
+diag    He_973K                viscosity        4.34063307356e-05  1e-4
+diag    Ar_973K                Cp_ig            20.79              1e-4
+diag    Ar_973K                H_R              0                  1e-4
+diag    Ar_973K                H_ig             14033.25           1e-4
+diag    Ar_973K                H_real           14033.25           1e-4
+diag    Ar_973K                P                100000             1e-4
+diag    Ar_973K                S_R              0                  1e-4
+diag    Ar_973K                S_ig             179.433354141      1e-4
+diag    Ar_973K                S_real           179.433354141      1e-4
+diag    Ar_973K                T                973.15             1e-4
+diag    Ar_973K                Z                1                  1e-4
+diag    Ar_973K                gamma            1.66646128046      1e-4
+diag    Ar_973K                thermal_conductivity 0.0399532811924    1e-4
+diag    Ar_973K                v_molar          0.0809121929671    1e-4
+diag    Ar_973K                viscosity        5.11813078539e-05  1e-4
+#
+# THE REFERENCE VALUES, AUTHORED anchors, never re-recorded, one band of 2 % on all.
+#
+# (1) FIT-CONSISTENCY, NOT VALIDATION: Berg & Moldover, J. Phys. Chem. Ref. Data 41
+# (2012) 043104, Table 1 (p. 043104-2), viscosity at 25 C and zero density, in Pa s, on
+# the Chapman-Enskog value of each gas (constant/experiments/
+# bergMoldover2012ViscosityAt25C.dat).  Svehla's constants were fitted to viscosities,
+# so these rows say that the old constants still return a viscosity at 25 C.  Helium's
+# reference value is calculated from first principles; the other seven are measured
+# ratios to it.  The band was declared before Ne, Kr and Xe were computed.  Observed
+# when authored (2026-12-27):
+#     He +1.64 %  H2 -0.57 %  CH4 +0.59 %  N2 -0.74 %
+#     Ar +0.64 %  Ne -1.89 %  Kr -0.82 %  Xe -0.27 %
+# Neon sits near the edge; the band was not set from it.  Chung has no anchor.
+diag    bench                  mu_ChapmanEnskog_He 19.8253e-06      2e-2     anchor
+diag    bench                  mu_ChapmanEnskog_H2 8.8997e-06       2e-2     anchor
+diag    bench                  mu_ChapmanEnskog_CH4 11.0631e-06      2e-2     anchor
+diag    bench                  mu_ChapmanEnskog_N2 17.7494e-06      2e-2     anchor
+diag    bench                  mu_ChapmanEnskog_Ar 22.5666e-06      2e-2     anchor
+diag    bench                  mu_ChapmanEnskog_neon 31.7088e-06      2e-2     anchor
+diag    bench                  mu_ChapmanEnskog_krypton 25.3062e-06      2e-2     anchor
+diag    bench                  mu_ChapmanEnskog_Xe 23.0183e-06      2e-2     anchor
+# (2) NOTHING WAS FITTED TO THESE: Kestin et al., J. Phys. Chem. Ref. Data 13 (1984) 229,
+# Tables 1, 3 and 10, at 300 K (constant/experiments/kestin1984HeliumArgon.dat): the
+# conductivity of He and Ar from their viscosity, and the viscosity of the equimolar
+# mixture by Wilke's rule.  Observed: +0.61 %, -0.10 %, +0.84 %.
+# NOT anchored, because they do not hold, and pinned above as self-recorded rows: the
+# conductivity of the mixture and the two gases at 973.15 K.  The README has the numbers.
+diag    He_300K                thermal_conductivity 0.15666          2e-2     anchor
+diag    Ar_300K                thermal_conductivity 0.01783          2e-2     anchor
+diag    HeAr_300K              viscosity        23.67e-06        2e-2     anchor

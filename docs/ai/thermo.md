@@ -1404,7 +1404,14 @@ block), and plain Eucken is an approximation for any polyatomic gas.  Every
 `estimated`) and the report page they were read from.  With two models per gas
 family the bench's spread column is a real disagreement (tutorial
 `props/transport/transport02_chapman_enskog`: water's Chung and Chapman-Enskog
-viscosities differ by a third at 300 K).  NOT available, and not to be
+viscosities differ by a third at 300 K).  Beside REFERENCE values:
+`props/transport/transport03_dilute_gases_25C`.  Viscosity of eight gases at
+25 C: Chapman-Enskog within 2 %, which is fit-consistency (the constants were
+fitted to viscosities), Chung within 3 % except hydrogen (-9.5 %) and helium
+(-18.5 %), not announced.  Not fitted: the conductivity of He and Ar (within
+1 %), the viscosity of equimolar He + Ar (within 1 %) and its conductivity by
+Wassiljewa (10.8 % high).  At 973 K the viscosity of argon is 6.3 % low.  The bench takes no
+reference value; the comparison is `anchor` rows of the golden.  NOT available, and not to be
 declared: `Sutherland` — no record carries a Sutherland constant; and a
 Chapman-Enskog binary DIFFUSIVITY — the Ω(1,1)* collision-integral fit is not
 citable from any source in the tree (record:

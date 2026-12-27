@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+
+application   choupoProps;
+description   "Eight dilute gases at 25 C beside reference viscosities: Chapman-Enskog on constants that were FITTED to viscosities before 1962 (a fit-consistency check, not a prediction) and Chung from the critical point; then what was not fitted, the conductivity of He and Ar and their mixture, and argon at 700 C, where the fit is 6 % low";
+verbosity     2;

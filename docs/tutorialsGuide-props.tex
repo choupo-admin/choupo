@@ -10104,3 +10104,54 @@ WHAT THIS CASE DOES NOT DO. It does not say which viscosity is right for water o
 \goldmore{38}
 \end{tutgolden}
 
+\clearpage
+\tutentry{transport03\_dilute\_gases\_25C}{tutorials/props/transport/transport03\_dilute\_gases\_25C}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{bench}\\[-1pt]{\tiny transportBench}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{He\_300K}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{Ar\_300K}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{HeAr\_300K}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{He\_973K}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{Ar\_973K}\\[-1pt]{\tiny propertyPoint}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Eight dilute gases at 25 C beside reference viscosities: Chapman-Enskog on constants that were FITTED to viscosities before 1962 (a fit-consistency check, not a prediction) and Chung from the critical point; then what was not fitted, the conductivity of He and Ar and their mixture, and argon at 700 C, where the fit is 6 \% low}
+\begin{tutnarrative}
+transport03 -- THE TRANSPORT PROPERTIES OF DILUTE GASES BESIDE REFERENCE VALUES.
+
+bench: eight gases at 298.15 K and 1 bar, each by two models of the gas viscosity. Chapman-Enskog reads Svehla's force constants (NASA TR R-132, one row per gas, cited by page in each record of constant/components/); Chung reads only Tc, Pc and omega. transport02 compares the same models with each other and with nothing outside.
+
+THE CHAPMAN-ENSKOG ROWS ARE A FIT-CONSISTENCY CHECK, NOT A PREDICTION. sigma and eps/k were fitted to VISCOSITIES, measured before 1962. Giving a viscosity back shows that the form and the old constants still hold at 25 C, and nothing about what the theory would say of a gas nobody had measured.
+
+THE REFERENCE AT 25 C. constant/experiments/ bergMoldover2012ViscosityAt25C.dat: J. Phys. Chem. Ref. Data 41 (2012) 043104, Table 1, zero density. Seven values are measured ratios to helium; helium's own value is CALCULATED from first principles. The bench takes no reference value, so the comparison is eight `anchor` rows of the golden, one band of 2 \% for all. Chung has none.
+
+He\_300K ... Ar\_973K: helium, argon and their equimolar mixture at 300 K, and the two gases at 700 C, beside constant/experiments/kestin1984HeliumArgon.dat (J. Phys. Chem. Ref. Data 13 (1984) 229, a correlation of measurements). Here are the numbers that nothing was fitted to: the conductivity of a monatomic gas from its viscosity: it holds; the viscosity of the mixture by Wilke's rule: it holds at 300 K, with the maximum above both pure gases that the reference also has; the conductivity of the mixture (Wassiljewa, Mason and Saxena): about a tenth too high. And at 700 C the fitted viscosity leaves the reference: argon is too low. Only the ones that hold have an `anchor`; the others are self-recorded and the README prints their deviations.
+
+THE STATE. The dilute-gas laws have no pressure in them; the references are at zero or low density. At 25 C and 1 bar the density term of the reference table is below 0.15 \% for every gas.
+
+\end{tutnarrative}
+\tutreadme{Eight gases at 25 C, then helium, argon and their mixture at 300 K and 700 C. The case separates what a model gives back because it was fitted to it from what it predicts.}
+\tutreadme{Run: runCase tutorials/props/transport/transport03\_dilute\_gases\_25C.}
+\tutreadme{Reference: Berg and Moldover, $\ast$J. Phys. Chem. Ref. Data$\ast$ 41 (2012) 043104, doi:10.1063/1.4765368, Table 1, at zero density. Helium's value is calculated from first principles, not measured; the other seven are measured ratios to it (235 ratios, 18 instruments, eleven gases). The uncertainty is one standard deviation.}
+\tutreadme{The Chapman-Enskog column is a fit-consistency check, not a prediction. The theory needs a diameter sigma and a depth eps/k per molecule. Those used here are Svehla's (1962, NASA TR R-132, Table I(a); each record in constant/components/ cites the page), and they were fitted to $\ast$viscosities$\ast$ measured before 1962. The column shows that the old constants still return the viscosity at 25 C within 2 \%. It does not show that the theory can predict a viscosity nobody has measured. For helium, eps/k came from quantum mechanics and sigma from a graph of measured viscosities.}
+\tutreadme{Chung reads only the critical temperature, the critical pressure and the acentric factor. Six gases are within 3 \%. Helium and hydrogen are far too low: their critical points are those of quantum fluids, and the size and the attraction deduced from them are wrong. The run does not announce this.}
+\tutreadme{Reference: Kestin, Knierim, Mason, Najafi, Ro and Waldman, $\ast$J. Phys. Chem. Ref. Data$\ast$ 13 (1984) 229, doi:10.1063/1.555703, Tables 1, 3 and 10. The tables are the authors' correlation of measurements, with an estimated accuracy of 0.3 to 0.4 \% in viscosity and 0.7 \% in conductivity from 50 to 1000 K.}
+\begin{tutgolden}
+\goldrow{diag}{bench}{allPass}{1}
+\goldrow{diag}{bench}{dev\_Andrade}{5.35123586857e-08}
+\goldrow{diag}{bench}{dev\_ChapmanEnskog}{0.00400952242196}
+\goldrow{diag}{bench}{dev\_Chung}{2.53636147631e-07}
+\goldrow{diag}{bench}{dev\_Eucken}{0}
+\goldrow{diag}{bench}{dev\_Fuller}{5.617814941e-08}
+\goldrow{diag}{bench}{dev\_SatoRiedel}{3.4111766641e-06}
+\goldrow{diag}{bench}{dev\_Vogel}{0}
+\goldrow{diag}{bench}{dev\_chemsepEq101}{0}
+\goldrow{diag}{bench}{dev\_chemsepEq16}{0}
+\goldrow{diag}{bench}{dev\_modifiedEucken}{0}
+\goldrow{diag}{bench}{dev\_table}{9.02243745198e-16}
+\goldrow{diag}{bench}{dev\_wilkePhi}{0}
+\goldrow{diag}{bench}{k\_Eucken\_Ar}{0.0177286092685}
+\goldmore{123}
+\end{tutgolden}
+

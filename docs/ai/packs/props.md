@@ -92,7 +92,7 @@ vapour, the boiling envelope and tie lines published).  Grammar and how to read 
 | mixing rules, exergy, solubility parameter, Hansen | `mixingRules`, `exergy`, `solubilityParameter`, `hansenMixture`, `solventScreen` | `molecular/mixrules01_natural_gas`, `molecular/exergy01_air_dead_state`, `molecular/solubility01_hildebrand_ladder`, `solvents/solvent01_synthetic_mixture`, `solvents/solvent04_screen_polystyrene` |
 | psychrometrics (`state { T 30; RH 50; }` = one point's dew point) | `psychrometricChart` | `heat/psychro02_air_water` |
 | friction factor, Nusselt, Bell-Delaware | `frictionBench`, `heatTransferBench`, `bellDelawareBench` | `hydraulics/moody02_correlation_sweeps`, `heat/bellDelaware01_hewitt_example62` |
-| transport properties | `transportBench` | `transport/transport02_chapman_enskog` |
+| transport properties | `transportBench` | `transport/transport02_chapman_enskog`, `transport/transport03_dilute_gases_25C` |
 | a rate law, a Thiele modulus, a reaction curve | `rateLawBench`, `thielePellet`, `reactionCurve`, `kinetics1D` | `kinetics/ammoniaRate01_dyson_simon`, `reactor/thiele01_sphere_first_order`, `compare/compare_kinetics_order` |
 | a reactive liquid film, Hatta number, enhancement factor | `reactiveFilm` | `reactor/reactiveFilm01_testB` |
 | adsorption isotherm | `isothermEval` | `adsorption/isotherm01_eval_13x_co2` |

@@ -85,6 +85,7 @@ path = [
   "gui/src/ui/methods/utilitiesHeatLevelsTable.json",
   "gui/src/ui/methods/networksInThermodynamicsTable.json",
   "gui/src/ui/methods/modelFittingTable.json",
+  "gui/src/ui/methods/kineticTheoryTable.json",
   "gui/src/ui/methods/kineticTheorySim.json",
   "gui/src/ui/methods/kineticTheory/*.json",
   "gui/src/ui/methods/effluentTreatmentTable.json",
