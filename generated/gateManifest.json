@@ -1294,7 +1294,7 @@
     "check_positivity_mask": {
       "exit": 0,
       "claim": "check_positivity_mask: OK -- the adaptive integrator's positivity guard is a per-row mask over every packed unit: a zeroth-order A -> B beside an idle second vessel (choupoSemiContinuous) and beside an idle second batchReactor (choupoBatch) REFUSES at the zero crossing naming the cause, the unit and the row, as the one-unit case does; stopped before the crossing it publishes n_compA = 0.200, n_compB = 0.800, total 1.000; no prefix logic, no clip in the two setOdeState bodies.  Scope: the Rosenbrock23 path under `timeStepping adaptive`; NOT checked: the fixed-step own-RK4 paths (announced clips), EulerSI through advance(), the RK4 class",
-      "seconds": 0.2
+      "seconds": 0.3
     },
     "check_postdict_audit": {
       "exit": 0,
@@ -1388,8 +1388,8 @@
     },
     "check_quasi_steady": {
       "exit": 0,
-      "claim": "check_quasi_steady: OK -- the NF feed-and-bleed start-up ends on membrane18's steady answer (flux, rejection, permeate, bleed; worst 4.8e-08 relative, band 2e-5); the loop converges with the step (mass residual ratio 0.257 on halving deltaT, measured order 1.96); 4 refusals fired through the reader (a loop with no vessel, a vessel with two inputs, topology inside the wrapped unit, an inlet with no state file); `energy isothermal;` on the tank reproduces the probed route where nothing moves T and refuses an unknown word, a jacket and a reaction.  NOT CHECKED: the first law (withheld by the run), any measured start-up, a pump.",
-      "seconds": 12.3
+      "claim": "check_quasi_steady: OK -- the NF feed-and-bleed start-up ends on membrane18's steady answer (flux, rejection, permeate, bleed; worst 4.4e-08 relative, band 2e-5); the loop converges with the step (mass residual ratio 0.257 on halving deltaT, measured order 1.96); 4 refusals fired through the reader (a loop with no vessel, a vessel with two inputs, topology inside the wrapped unit, an inlet with no state file); `energy isothermal;` on the tank reproduces the probed route where nothing moves T and refuses an unknown word, a jacket and a reaction it cannot price.  NOT CHECKED: the first law (withheld by the run), any measured start-up, a pump.",
+      "seconds": 30.5
     },
     "check_rate_expression": {
       "exit": 0,
@@ -1428,8 +1428,8 @@
     },
     "check_reactor_limits": {
       "exit": 0,
-      "claim": "check_reactor_limits: OK -- R1 sum(nu) != 0 detailed balance refused on 4 paths, an expression law keeps its own refusal; WGS (sum 0) runs; R2 autocatalytic cstr announces 2 roots (washout UNSTABLE, REPORTED), cubic 3; monotone cases silent; R3 a gibbs condensate with one outlet refused; gibbs09 runs; R4 SRK: equilibriumReactor y_NH3 0.3239 = gibbsReactor 0.3239; R5 equil01 fed at 700 K: Q = 80.43 kW = report dH; R6 supersaturated gas-phase equilibrium refused, by component and at the mixture's dew point; equil01 runs; R7 dynamicCSTR announces sum(nu) != 0; reverse leg moves n_ethanol 7.88203903e-03 -> 8.77230310e-03; R8 cstr05 announces 0 failed scan points and keeps its one steady state; adiabaticFlash01 reports both flags and maxOuterIter 3 reports NOT converged; gibbs05 seeded at 5000 / 250 K converges with no penalty; R9 cstr08 with the glycol on its pureLiquid rung RUNS; with no liquid Cp it is refused naming pureLiquid and the missing liquid Cp; with no block the old message still stands; R10 the same case retyped pfr: gas-rung and pureLiquid glycol RUN; with no liquid Cp it is refused naming pureLiquid and the missing liquid Cp; with no block the old message stands (NOT checked: several-reaction extent multiplicity, a liquid standard state for reversible liquid reactions)",
-      "seconds": 2.9
+      "claim": "check_reactor_limits: OK -- R1 sum(nu) != 0 detailed balance refused on 4 paths, an expression law keeps its own refusal; WGS (sum 0) runs; R2 autocatalytic cstr announces 2 roots (washout UNSTABLE, REPORTED), cubic 3; monotone cases silent; R3 a gibbs condensate with one outlet refused; gibbs09 runs; R4 SRK: equilibriumReactor y_NH3 0.3239 = gibbsReactor 0.3239; R5 equil01 fed at 700 K: Q = 80.43 kW = report dH; R6 supersaturated gas-phase equilibrium refused, by component and at the mixture's dew point; equil01 runs; R7 dynamicCSTR holds its volume at sum(nu) != 0; reverse leg moves n_ethanol 7.84814188e-03 -> 8.66613242e-03; R8 cstr05 announces 0 failed scan points and keeps its one steady state; adiabaticFlash01 reports both flags and maxOuterIter 3 reports NOT converged; gibbs05 seeded at 5000 / 250 K converges with no penalty; R9 cstr08 with the glycol on its pureLiquid rung RUNS; with no liquid Cp it is refused naming pureLiquid and the missing liquid Cp; with no block the old message still stands; R10 the same case retyped pfr: gas-rung and pureLiquid glycol RUN; with no liquid Cp it is refused naming pureLiquid and the missing liquid Cp; with no block the old message stands (NOT checked: several-reaction extent multiplicity, a liquid standard state for reversible liquid reactions)",
+      "seconds": 9.5
     },
     "check_readme_capabilities": {
       "exit": 0,
@@ -1814,7 +1814,7 @@
     "check_time_integrated_layout": {
       "exit": 0,
       "claim": "check_time_integrated_layout: OK -- [time_integrated] TI-01 fixture: 34-field header held on every row; TI-02: the closed leaking loop is refused; unsteady03, unsteady04, unsteady05 still run; TI-03: a `recipe` is refused by name under choupoSemiContinuous and choupoCtrl || [time_state_layout] the time-integrated cases read and write the ratified layout (0/<stream>, 0/internalStates/<unit>), refuse the retired one, and write restartable <t>/ directories by default (not checked: a closed-loop or clock-driven restart)",
-      "seconds": 10.6
+      "seconds": 23.4
     },
     "check_transport_correlations": {
       "exit": 0,
@@ -1953,8 +1953,8 @@
     },
     "check_vlle_fallback": {
       "exit": 0,
-      "claim": "check_vlle_fallback: OK -- a phaseSet VLLE flash whose search finds no vapour publishes TWO LIQUIDS (witness vlle04: vapour port F = 0, both liquid ports nonzero at vf = 0, LL vocabulary, plant first law within 0.05 kW), and the split's kind is read off the typed `liquidLiquid` field, never parsed from the regime string, in IsothermalFlash.cpp and the three propertyOps readers; and a THREE-PHASE answer (witness vlle03) publishes each phase flow equal to its port, the ports summing to the feed, V_over_F as the vapour's share, K ratios named by pair, and a duty the energy report closes to within 0.0001 kW (datum fixture), and an unpinned feed at the drum's own state means its THREE-phase equilibrium in the unit, the report and the stream table alike (Q = 0 and plant residual within 0.0001 kW, feed vf = the unit's beta_vapor); and a feed ANOTHER unit produced keeps its producer's answer (witness vlle05: a heater's vapour-liquid outlet read the heater's way by the report and the decanter, both rows and the plant within 0.0001 kW; the rule `consumerSearchApplies` in one home, called by the stamp and the unit, the three VLLE ports marked as published by a three-phase search).  AND (C467): a dropped phase is RE-SOLVED, not renormalised (vlle04 closes every component to 1e-9 of F), an ideal binary is never published as two liquids, and vlle03 still finds its three phases.  NOT checked: whether the split is right (a structural witness), the VL fallback beyond the ideal-binary fixture, a VLLE port fed to a second VLLE unit (source only), and the ternary scan's VL / one-phase classification (still the string).  AND (C553 b): a second liquid of 3.6e-5 of the feed is solved by the equal-activity Newton on the MINOR liquid (witness vlle09), not refused.  AND (C173): a feed with an ABSENT component splits on the present ones (vlle03 z_C = 0: two liquids, x_A 0.99889), a TRACE one is decided by the stability tests and solved by the LL branch, announced (z_C = 1e-8), a stable feed stays one converged liquid, two liquidPhases on different activity models are refused by name, and phaseSet auto on a liquid-only package publishes one liquid.  NOT checked: a VLLE feed for which BOTH stability tests fire and the three-phase search still fails (it is refused, not solved; no witness).",
-      "seconds": 1.1
+      "claim": "check_vlle_fallback: OK -- a phaseSet VLLE flash whose search finds no vapour publishes TWO LIQUIDS (witness vlle04: vapour port F = 0, both liquid ports nonzero at vf = 0, LL vocabulary, plant first law within 0.05 kW), and the split's kind is read off the typed `liquidLiquid` field, never parsed from the regime string, in IsothermalFlash.cpp and the three propertyOps readers; and a THREE-PHASE answer (witness vlle03) publishes each phase flow equal to its port, the ports summing to the feed, V_over_F as the vapour's share, K ratios named by pair, and a duty the energy report closes to within 0.0001 kW (datum fixture), and an unpinned feed at the drum's own state means its THREE-phase equilibrium in the unit, the report and the stream table alike (Q = 0 and plant residual within 0.0001 kW, feed vf = the unit's beta_vapor); and a feed ANOTHER unit produced keeps its producer's answer (witness vlle05: a heater's outlet read the heater's way by the report and the decanter, both rows and the plant within 0.0001 kW; the rule `consumerSearchApplies` in one home, called by the stamp and the unit, the three VLLE ports marked as published by a three-phase search).  AND (C467): a dropped phase is RE-SOLVED, not renormalised (vlle04 closes every component to 1e-9 of F), an ideal binary is never published as two liquids, and vlle03 still finds its three phases.  NOT checked: whether the split is right (a structural witness), the VL fallback beyond the ideal-binary fixture, a VLLE port fed to a second VLLE unit (source only), and the ternary scan's VL / one-phase classification (still the string).  AND (C553 b): a second liquid of 3.6e-5 of the feed is solved by the equal-activity Newton on the MINOR liquid (witness vlle09), not refused.  AND (C173): a feed with an ABSENT component splits on the present ones (vlle03 z_C = 0: two liquids, x_A 0.99889), a TRACE one is decided by the stability tests and solved by the LL branch, announced (z_C = 1e-8), a stable feed stays one converged liquid, two liquidPhases on different activity models are refused by name, and phaseSet auto on a liquid-only package publishes one liquid.  NOT checked: a VLLE feed for which BOTH stability tests fire and the three-phase search still fails (it is refused, not solved; no witness).",
+      "seconds": 4.7
     },
     "check_volatility_declaration": {
       "exit": 0,
@@ -2305,6 +2305,11 @@
       "exit": 0,
       "claim": "check_one_meaning: OK -- every name says its quantity and a key nobody reads is refused: pipe01 Darcy 0.01929; pipe04 effective viscosity 0.1634 Pa.s against 0.1308 for tau/rate at its wall; pipe04 Darcy 0.29576; pipe05 Darcy 0.62583; pipe06 Darcy 0.01836; Re 2200 laminar; Re_MR 2200 not laminar; hxBought01 at no margin buys 40.86 m2, needs 40.84, calculated 42.27 for the other tube length",
       "seconds": 13.2
+    },
+    "check_exit_zero_answers": {
+      "exit": 0,
+      "claim": "check_exit_zero_answers: OK -- a fractional stage count, a pressure drop above the inlet pressure and `mode adiabatic;` on an isothermal reactor are refused by name; a scan with its feed beside the gap returns the two liquids of a feed inside it; a batch reactor above its bubble point says so and one below does not; a mixer heated past its bubble point leaves in the flash's phase state with a duty the stream table closes; Monod growth with decay has its steady state (three balances by hand); three temperatures searched by Nelder-Mead give no less than one; a mixture inside a liquid-liquid gap boils at the one temperature at which each of its two liquids boils; a heater and a phase changer on a package of two liquids leave in the state a drum at the same T and P finds, at no cost to it; a brine heated past its boiling point leaves boiling; a membrane module's two recoveries are those of the stream table; the extractor names the basis of its solvent ratio and calls its shortcut an estimate; the stripper says its solvent does not evaporate; a full stirred tank keeps its liquid volume and a duty that holds its temperature equals the steady reactor's.  NOT checked: that a simplex passing the one-variable check is at the optimum.",
+      "seconds": 11.9
     }
   }
 }
