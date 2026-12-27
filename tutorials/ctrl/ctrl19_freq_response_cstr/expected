@@ -32,3 +32,4 @@ kpi     reactor                z_in_compB_final 0.117976154432     1e-4
 # The phase band covers the stated omega*dt/2 half-sample bias (0.27%).
 kpi     frequencyResponse      out_amplitude_kmol_s 1.4142136e-6  1e-4  anchor
 kpi     frequencyResponse      out_phase_rad    -0.7853982       5e-3  anchor
+source  reactor                liquidDensity    idealMixing[flatVliq] exact
