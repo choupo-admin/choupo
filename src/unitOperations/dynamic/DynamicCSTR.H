@@ -30,8 +30,9 @@ Class
 
 Description
     Continuous-flow Stirred Tank Reactor as a dynamic unit op.
-    CONSTANT volume by default (incompressible liquid; F_out = F_in by overall
-    mass balance); `operation { volumeMode variable; }` (DEV.md 4c C205, slice
+    CONSTANT volume by default (the outflow is what keeps the liquid volume of
+    the charge; F_out = F_in in moles where the package has no liquid density,
+    said in the run); `operation { volumeMode variable; }` (DEV.md 4c C205, slice
     2) makes the liquid inventory a state with a LEVEL -- see the VARIABLE
     VOLUME section below.  State variables:
 
@@ -91,6 +92,7 @@ Description
 
 #include "thermo/reaction/ReactionRate.H"
 
+#include <map>
 #include <memory>
 
 #include "DynamicUnitOperation.H"
@@ -166,7 +168,7 @@ public:
     //- A constant-volume vessel prices no liquid property: only the
     //  variable-volume one declares its density (review DX-06).
     void   declarePropertySources() const override
-    { if (variableVolume_) DynamicUnitOperation::declarePropertySources(); }
+    { if (variableVolume_ || volumeHeld_) DynamicUnitOperation::declarePropertySources(); }
     bool   setsOutletFlow() const override { return variableVolume_; }  // outflow law
     scalar T_in()       const { return T_in_; }
     scalar F_in()       const { return F_in_; }
@@ -270,6 +272,36 @@ private:
 
     //- Recover T from the stored H for holdup n: solve n_tot*hMix(n,T) = H.
     scalar TfromH_(const sVector& n, scalar H, scalar Tguess) const;
+
+    // ---- CONSTANT VOLUME, CLOSED ON VOLUME (C1013 round) -----------
+    //  The outflow [kmol/s] that keeps the LIQUID volume of the holdup where
+    //  the charge put it: what enters and what the reaction and the
+    //  temperature do to the volume leaves, as liquid of the vessel,
+    //
+    //      F_out = (dV/dt with the outlet shut) / (V / n_total),
+    //
+    //  V = sum n_i MW_i / rho(T, P, x) on the case's package (the volume of
+    //  `VariableVolumeHoldup`, homogeneous of degree one in n).  `packed` is
+    //  the state of derivatives_.  F_in where the package has no liquid
+    //  density (volumeHeld_ false, announced once).
+    scalar heldVolumeOutflow_(const sVector& packed) const;
+    sVector packedState_() const;
+    bool   volumeHeld_ = false;
+    //  Where the package mixes volumes ideally, V = sum n_i v_i(T) and dV/dt is
+    //  analytic.  The v_i [m3/kmol] are read from the package at nodes 0.5 K
+    //  apart, once each, and interpolated by a cubic (1e-9 relative): a
+    //  reference equation of state is not solved at every stage, and the
+    //  integrator's numerical Jacobian differentiates no round-off.
+    void molarVolumes_(const sVector& n, scalar T, sVector& v, sVector& dvdT) const;
+    bool reacts_(std::size_t i) const;
+    bool   idealVolumes_ = false;
+    mutable std::map<long, sVector> volumeNodes_;    // node -> m3/kmol
+
+    //- The heat [kW] that holds T in a vessel declared isothermal WITH a
+    //  reaction, priced on the same per-species enthalpy as the stored H.
+    //  Computed only then (holdsDuty_).
+    scalar holdingDuty_() const;
+    bool   holdsDuty_ = false;
 
     // ---- VARIABLE VOLUME (C205 slice 2) -------------------------------------
     //  Everything below is inert while `volumeMode constant` (the default).

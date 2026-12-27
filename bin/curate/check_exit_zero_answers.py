@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Copyright (C) 2026 Vítor Geraldes
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""check_exit_zero_answers -- eight runs that used to end at exit 0 (or with a
+"""check_exit_zero_answers -- runs that used to end at exit 0 (or with a
 false sentence) on a wrong answer, held to the right one (BACKLOG C1067, C1078,
 found by the lesson builders of the EduTools, 2026-12-23 to 26).
 
@@ -33,6 +33,40 @@ answer is reached another way than the code it judges:
             converged: three temperatures in series gave less than ONE
             (0.510 against 0.546).  A feasible point of the problem (the three
             equal, at the single optimum) is a floor no optimum may miss.
+  twolayers a boiling temperature inside a liquid-liquid gap was scored by
+            fitParameters against the metastable single liquid, 0.45 to 0.65 K
+            off on a water + 1-butanol model.  Every x inside the gap boils at
+            ONE temperature, and each of the two coexisting liquids, solved
+            here from the NRTL equation, boils there by itself.
+  twoliquids  the outlet of a heater, cooler, valve or mixer on a package that
+            declares two liquids was resolved and priced with ONE liquid
+            (C1013): vlle05's heater ended at 352.32 K where 50 kW end at
+            343.46, and the next drum paid 194 kW at the same T and P.  A
+            drum at the outlet's own T and P must cost nothing, whether the
+            outlet comes from the duty or from a target temperature, and the
+            state is held to a three-phase flash solved outside the engine.
+  boilingbrine  a heater on pitzerHMW took a chloride brine past its boiling
+            point and published a liquid at 450 K and 1 bar, at exit 0
+            (C1052).  Its outlet must be the state the isothermal flash finds
+            at the same T and P.
+  recoveries  `water_recovery` of a membrane module is a ratio of VOLUMES (at
+            the feed's density) and read as a ratio of water: 15.6 % where
+            16.1 % of the water fed permeates (C1043).  Each named recovery
+            is recomputed from the stream table, and the old key equals the
+            first.
+  shortcuts  the extractor printed solvent over feed without its basis and a
+            shortcut stage number as a CHECK of the declared count; the
+            stripper let a dry gas leave a wet column in silence (C1078).
+            The gate reads the sentence and recomputes the vapour the gas
+            could hold from the K published at the top.
+  fullvessel  a dynamicCSTR of constant volume let F_out = F_in in MOLES
+            (C1078): a tracer of another molar volume filled it to 101 % of
+            its charge, and A -> 2B never reached a steady state.  The liquid
+            volume is summed here from the molar volumes of the two species,
+            the second is held to its closed form n_A = n0/(1 + k tau), and
+            the duty that holds the esterification of ctrl11 at 340 K to the
+            steady cstr of the same volume (0.2 %: the two units take the
+            volumetric flow at the outlet and at the inlet).
 
 NOT COVERED: that a simplex which passes the driver's one-variable check is at
 the optimum (a ridge at 45 degrees to the axes passes it), the shell-side drop,
@@ -42,6 +76,7 @@ is made there, by the unit or here).
 Exit 1 listing failures."""
 import csv
 import json
+import math
 import os
 import re
 import shutil
@@ -59,7 +94,12 @@ T = ROOT / "tutorials"
 SCAN_ROOTS = ("src", "bin/curate/c523_temperature_rows.py", "tutorials/steady/optimisation/optim06_integer_stages",
               "tutorials/props/scan/binary01_lle_water_nbutanol", "tutorials/steady/heat/heatExchanger06_gas_cooler_in_tubes",
               "tutorials/steady/reactors/equil02_methanol_declared_pathways", "tutorials/batch/reactor/batch26_cooling_failure",
-              "tutorials/steady/flash/flash01_benzene_toluene", "tutorials/steady/reactors/cstr03_series_selectivity")
+              "tutorials/steady/flash/flash01_benzene_toluene", "tutorials/steady/reactors/cstr03_series_selectivity",
+              "tutorials/props/curation/curate13_synthetic_lle_butanol_water", "tutorials/steady/flash/vlle04_two_liquids_decanter", "tutorials/steady/flash/vlle05_produced_feed",
+              "tutorials/steady/thermo/euniquac03_nacl_kcl_heater", "tutorials/steady/membranes/membrane01_RO_NaCl_seawater",
+              "tutorials/steady/absorption/stripper01_NH3_water", "tutorials/steady/absorption/extract03_acetic_acid_mibk_perry",
+              "tutorials/ctrl/ctrl26_tank_tracer_step", "tutorials/ctrl/ctrl11_esterification_jacket",
+              "tutorials/unsteady/unsteady01_startup_transient")
 failures = []
 
 
@@ -227,12 +267,230 @@ def arm_simplex(tmp):
         fail("simplex: three temperatures from 399 K: %s" % three["word"])
 
 
+def nrtl_layers(temp, b12, b21, alpha, x):
+    """The two liquids of an NRTL binary at `temp`, by Newton on equal activities from the pair of x1 `x`."""
+    def ln_a(x1):
+        x2, t12, t21 = 1.0 - x1, b12 / temp, b21 / temp
+        g12, g21 = math.exp(-alpha * t12), math.exp(-alpha * t21)
+        l1 = x2 * x2 * (t21 * (g21 / (x1 + x2 * g21)) ** 2 + t12 * g12 / (x2 + x1 * g12) ** 2)
+        l2 = x1 * x1 * (t12 * (g12 / (x2 + x1 * g12)) ** 2 + t21 * g21 / (x1 + x2 * g21) ** 2)
+        return math.log(x1) + l1, math.log(x2) + l2
+    for _ in range(60):
+        a, b = ln_a(x[0]), ln_a(x[1])
+        f = [a[0] - b[0], a[1] - b[1]]
+        h = 1e-7
+        da, db = [(p - q) / h for p, q in zip(ln_a(x[0] + h), a)], [(p - q) / h for p, q in zip(ln_a(x[1] + h), b)]
+        det = -da[0] * db[1] + db[0] * da[1]
+        x = [x[0] - (-f[0] * db[1] + f[1] * db[0]) / det, x[1] - (da[0] * f[1] - da[1] * f[0]) / det]
+    return x
+
+
+def arm_twolayers(tmp):
+    case = "props/curation/curate13_synthetic_lle_butanol_water"
+    pair = "b_ij 150; a_ji 0; b_ji 1050;"
+
+    def boil(tag, xs):
+        c = copy(tmp, tag, case, [("constant/thermoPhysPropDict", r"b_ij 0;\s*a_ji 0;\s*b_ji 1000;", pair, 1)])
+        s = (c / "system/propsDict").read_text()
+        (c / "system/propsDict").write_text(s[:re.search(r"^operations", s, re.M).start()]
+            + "operations ( { name e; type fitParameters; mode evaluate; residual { kind T_bubble; components ( nButanol water );"
+              " P 101325 Pa; data ( %s ); } output { parity e.csv; } } );\n" % " ".join("%.12g 365" % v for v in xs))
+        rc, out = run("choupoProps", c)
+        if rc != 0:
+            fail("twolayers: %s: exit %d" % (tag, rc))
+            return None, out
+        return [float(r["T_model"]) for r in csv.DictReader((c / "e.csv").open())], out
+    inside, out = boil("layin", (0.10, 0.20, 0.30, 0.40))
+    if not inside:
+        return
+    if max(inside) - min(inside) > 1e-5:
+        fail("twolayers: water + 1-butanol at x = 0.1 to 0.4, all inside the gap, is said to boil at %s K; two liquids boil at one"
+             " temperature" % ", ".join("%.3f" % t for t in inside))
+        return
+    if "TWO LIQUIDS: 4 of 4" not in out:
+        fail("twolayers: four points inside the gap are scored as two liquids and the run does not say it")
+    edges = nrtl_layers(inside[0], 150.0, 1050.0, 0.30, [0.03, 0.55])
+    each, _ = boil("layedge", (edges[0] * (1 - 1e-6), edges[1] * (1 + 1e-6)))
+    if each and max(abs(t - inside[0]) for t in each) > 1e-3:
+        fail("twolayers: the two liquids of %.4f K, x = %.5f and %.5f by hand, boil alone at %.4f and %.4f K" % (inside[0], *edges, *each))
+
+
+def arm_twoliquids(tmp):
+    case = "steady/flash/vlle05_produced_feed"
+    heater = r"type        heater;"
+    duty = r"operation   \{ Q  50 kW; \}"
+
+    def drum(tag, T, edits=()):
+        rc, out = run("choupoSolve", copy(tmp, tag, case, [("system/flowsheetDict", r"T +350\.0 K;", "T %.10g K;" % T, 1), *edits]))
+        r = result(out) if rc == 0 else None
+        if r is None:
+            fail("twoliquids: %s: exit %d" % (tag, rc))
+        return r
+    first = drum("tl0", 350.0)
+    if first is None:
+        return
+    T, vf = first["kpis"]["preheater"]["T_out"], first["kpis"]["preheater"]["vf_out"]
+    #  By hand (fsolve on the NRTL and Antoine equations of the case's records, liquid enthalpy from cp 120 below the ideal gas
+    #  at 298.15 K): the 50 kW end at 343.460 K with 0.12856 of the stream as vapour beside two liquids.
+    if abs(T - 343.460) > 0.01 or abs(vf - 0.12856) > 1e-4:
+        fail("twoliquids: 50 kW take vlle05's feed to %.3f K with a vapour fraction of %.4f; with its two liquids they end at"
+             " 343.460 K with 0.1286" % (T, vf))
+    for tag, t, edits in (("tlQ", T, ()), ("tlT", 345.0, [("system/flowsheetDict", heater, "type phaseChanger;", 1),
+                                                         ("system/flowsheetDict", duty, "operation { outletT 345 K; }", 1)])):
+        r = drum(tag, t, edits)
+        if r is None:
+            continue
+        q = r["kpis"]["decanter01"]["Q_kW"]
+        if abs(q) > 0.01:
+            fail("twoliquids: a drum at the T and P of the %s's outlet (%.2f K) still costs %.1f kW: the outlet was priced with one"
+                 " liquid" % ("heater" if tag == "tlQ" else "phaseChanger", t, q))
+    #  Two components: the vapour over two liquids has ONE temperature, and a stream there does not say how much of it boils.
+    d = copy(tmp, "tlL", "steady/flash/vlle04_two_liquids_decanter")
+    (d / "system/flowsheetDict").write_text("units ( { name boiler; type phaseChanger; in feed; outputs ( vapour );"
+                                            " operation { outletState saturatedLiquid; P 1 bar; } } );\n")
+    for name in ("liquidAlpha", "liquidBeta"):
+        (d / "0" / name).unlink()
+    rc, out = run("choupoSolve", d)
+    r = result(out) if rc == 0 else None
+    if r is None or r["streams"]["vapour"]["vf"] != 0.0:
+        fail("twoliquids: the outlet asked as saturated liquid of ethanol + cyclohexane, two liquids, is published with a vapour"
+             " fraction of %s (exit %d)" % ("none" if r is None else "%.4f" % r["streams"]["vapour"]["vf"], rc))
+
+
+def arm_boilingbrine(tmp):
+    case = "steady/thermo/euniquac03_nacl_kcl_heater"
+    model = ("constant/thermoPhysPropDict", r"ionic extendedUNIQUAC;\s*set Thomsen1996;", "ionic pitzerHMW;", 1)
+    c = copy(tmp, "brineH", case, [model, ("system/flowsheetDict", r"Q 102\.6 kW;", "Q 300 kW;", 1)])
+    rc, out = run("choupoSolve", c)
+    r = result(out) if rc == 0 else None
+    if r is None:
+        fail("boilingbrine: 300 kW into the brine: exit %d" % rc)
+        return
+    T, vf = (r["streams"]["hotBrine"][k] for k in ("T", "vf"))
+    c = copy(tmp, "brineF", case, [model])
+    (c / "system/flowsheetDict").write_text("units ( { name f; type isothermalFlash; in feed; outputs ( liquid steam );"
+                                            " operation { T %.12g K; P 1 bar; } } );\n" % T)
+    for s in ("liquid", "steam"):
+        shutil.copy(c / "0/hotBrine", c / "0" / s)
+    (c / "0/hotBrine").unlink()
+    rc, out = run("choupoSolve", c)
+    r = result(out) if rc == 0 else None
+    if r is None:
+        fail("boilingbrine: a heater leaves the brine at %.2f K and 1 bar with a vapour fraction of %.4f, and the isothermal flash has"
+             " no answer there (exit %d)" % (T, vf, rc))
+    elif abs(r["kpis"]["f"]["V_over_F"] - vf) > 1e-5 or not 0.05 < vf < 0.2:
+        fail("boilingbrine: a heater leaves the brine at %.2f K and 1 bar with a vapour fraction of %.4f; the isothermal flash says %.4f"
+             % (T, vf, r["kpis"]["f"]["V_over_F"]))
+
+
+def flows(case, stream):
+    s = (case / "converged" / stream).read_text()
+    return {k: float(v) for k, v in re.findall(r"^\s*(\w+)\s+([0-9.eE+-]+) kmol/h;", s, re.M)}
+
+
+def arm_recoveries(tmp):
+    c = copy(tmp, "ro", "steady/membranes/membrane01_RO_NaCl_seawater")
+    rc, out = run("choupoSolve", c)
+    r = result(out) if rc == 0 else None
+    if r is None:
+        fail("recoveries: membrane01: exit %d" % rc)
+        return
+    k, f, p = r["kpis"]["ROunit"], flows(c, "feed"), flows(c, "permeate")
+    M = r["componentMolarMass"]
+    mass = sum(p[x] * M[x] for x in p) / sum(f[x] * M[x] for x in f)     # one density: the ratio of volumes is that of masses
+    for name, want in (("recovery_volume", mass), ("water_recovery", mass), ("recovery_water", p["water"] / f["water"])):
+        got = k.get(name)
+        if got is None or abs(got - want) > 1e-6:
+            fail("recoveries: `%s` of membrane01 is %s; the stream table gives %.5f" % (name, "not published" if got is None else "%.5f" % got, want))
+
+
+def arm_shortcuts(tmp):
+    rc, out = run("choupoSolve", copy(tmp, "ext", "steady/absorption/extract03_acetic_acid_mibk_perry"))
+    m = re.search(r"Solvent / feed\s*=\s*([0-9.]+) kmol/kmol \(molar basis; ([0-9.]+) kg/kg\)", out)
+    if rc != 0 or not m or abs(float(m.group(2)) - 2.0) > 0.02:
+        fail("shortcuts: extract03 is fed 200 kg/h of solvent on 100 kg/h; its report %s"
+             % ("says %s kg/kg" % m.group(2) if m else "gives the ratio with no basis"))
+    if "Shortcut ESTIMATE of the stage number" not in out:
+        fail("shortcuts: extract03 prints its shortcut stage number without saying that it is an estimate")
+    c = copy(tmp, "str", "steady/absorption/stripper01_NH3_water")
+    rc, out = run("choupoSolve", c)
+    m = re.search(r"does not evaporate in this unit.*?mole fraction of ([0-9.]+), that is ([0-9.]+) % of the solvent fed", out)
+    if rc != 0 or not m:
+        fail("shortcuts: stripper01's gas leaves the wet column dry and the run does not say it (exit %d)" % rc)
+        return
+    k, feed, gas = result(out)["kpis"]["stripper"], flows(c, "liquidFeed"), flows(c, "richGas")
+    top = feed["water"] / sum(feed.values())
+    y = k["K_top_water"] * top                      # the feed's own water fraction, 5 % NH3: the top stage's is within 4 % of it
+    if abs(float(m.group(1)) / y - 1.0) > 0.05 or abs(float(m.group(2)) / (100 * sum(gas.values()) * y / (1 - y) / feed["water"]) - 1.0) > 0.08:
+        fail("shortcuts: stripper01 says %s of water in the gas and %s %% of the solvent; K at the top gives %.4f" % (m.group(1), m.group(2), y))
+
+
+def arm_fullvessel(tmp):
+    comp = "constant/components/compB.dat"
+    #  (a) ctrl26's tracer with 1.25 times the carrier's molar volume: the volume of the charge must still be there at the end.
+    d = copy(tmp, "fvT", "ctrl/ctrl26_tank_tracer_step", [(comp, r"^Vliq +8\.0e-5;", "Vliq 1.0e-4;", 1)])
+    rc, out = run("choupoCtrl", d)
+    r = result(out) if rc == 0 else None
+    if r is None:
+        return fail("fullvessel: ctrl26 with another tracer: exit %d" % rc)
+    k = r["kpis"]["reactor"]
+    fill = (0.8 * k["n_compA_final"] + 1.0 * k["n_compB_final"]) / (0.8 * 0.01104 + 1.0 * 0.00096)
+    if abs(fill - 1.0) > 1e-5:
+        fail("fullvessel: a constant-volume vessel ends with %.3f %% of the liquid volume it was charged with" % (100 * fill))
+    #  (b) A -> 2B at one temperature, B half of A in mass and in volume, so V / Q stays at 240 s.
+    d = copy(tmp, "fvN", "unsteady/unsteady01_startup_transient",
+             [(comp, r"^Vliq +8\.0e-5;", "Vliq 4.0e-5;", 1), (comp, r"^MW +30\.0;", "MW 15.0;", 1),
+              ("constant/reactions", r"component +compB; +nu +1;", "component compB; nu 2;", 1),
+              ("constant/reactions", r"\bA +1\.0e4;", "A 5.0e5;", 1), ("constant/reactions", r"dH_rxn +-5\.0e4;", "dH_rxn 0.0;", 1),
+              ("system/controlDict", r"^endTime +\d+;", "endTime 6000;", 1)])
+    rc, out = run("choupoSemiContinuous", d)
+    r = result(out) if rc == 0 else None
+    if r is None:
+        return fail("fullvessel: A -> 2B: exit %d" % rc)
+    k = r["kpis"]["reactor"]
+    tau = 0.012 / 5e-5
+    want = 0.012 / (1.0 + 5e5 * math.exp(-5e4 / 8.314462618 / 320.0) * tau)
+    got = k["n_compA_final"], k["n_compB_final"]
+    if abs(got[0] / want - 1.0) > 1e-4 or abs(got[1] / (2.0 * (0.012 - want)) - 1.0) > 1e-4:
+        fail("fullvessel: A -> 2B in a constant-volume tank ends at %.6f and %.6f kmol; its steady state is %.6f and %.6f"
+             % (got[0], got[1], want, 2.0 * (0.012 - want)))
+    #  (c) the duty of ctrl11 held at 340 K, on the volume of its charge, against the steady reactor.
+    V = "4.67182e-3"
+    law = "in feed; outputs ( product ); reaction esterification_etac;"
+    d = copy(tmp, "fvQ", "ctrl/ctrl11_esterification_jacket",
+             [("0/internalStates/reactor", r"V +0\.005;", "V %s;" % V, 1), ("system/controlDict", r"^endTime +\d+;", "endTime 3000;", 1),
+              ("system/controlDict", r"^writeInterval +\d+;", "writeInterval 1000;", 1)])
+    (d / "system/postDict").unlink()
+    (d / "system/flowsheetDict").write_text("units ( { name reactor; type dynamicCSTR; %s operation { energy isothermal; } } );\n" % law)
+    rc, out = run("choupoCtrl", d)
+    r = result(out) if rc == 0 else None
+    if r is None:
+        return fail("fullvessel: a reacting vessel held isothermal has no answer (exit %d)" % rc)
+    held = r["kpis"]["reactor"]["Q_hold_kW_final"]
+    s = copy(tmp, "fvS", "ctrl/ctrl11_esterification_jacket")
+    (s / "system/postDict").unlink()
+    shutil.rmtree(s / "0/internalStates")
+    shutil.copy(s / "0/feed", s / "0/product")
+    (s / "system/controlDict").write_text('application choupoSolve; description "the steady reactor"; verbosity 3;\n')
+    (s / "system/flowsheetDict").write_text("units ( { name reactor; type cstr; %s operation { V_R %s; } } );\n" % (law, V))
+    rc, out = run("choupoSolve", s)
+    r2 = result(out) if rc == 0 else None
+    if r2 is None:
+        return fail("fullvessel: the steady cstr of ctrl11: exit %d" % rc)
+    q = r2["kpis"]["reactor"]["Q_kW"]
+    if abs(held / q - 1.0) > 2e-3:
+        fail("fullvessel: %.5f kW hold ctrl11's reaction at 340 K; the steady reactor asks %.5f" % (held, q))
+    if r["kpis"]["balance"].get("energy_closure_rel", 1.0) > 1e-6:
+        fail("fullvessel: the energy ledger of the held vessel does not close on its duty")
+
+
 def main():
     if not (ROOT / "build/linux64Gcc/choupoSolve").exists():
         print("check_exit_zero_answers: the engine is not built -- build first")
         return 1
     with tempfile.TemporaryDirectory() as td:
-        for arm in (arm_counts, arm_scan, arm_drop, arm_mode, arm_boiling, arm_mixer, arm_cstr, arm_simplex):
+        for arm in (arm_counts, arm_scan, arm_drop, arm_mode, arm_boiling, arm_mixer, arm_cstr, arm_simplex, arm_twolayers, arm_twoliquids,
+                    arm_boilingbrine, arm_recoveries, arm_shortcuts, arm_fullvessel):
             arm(Path(td))
     if failures:
         for x in failures:
@@ -243,7 +501,12 @@ def main():
           " isothermal reactor are refused by name; a scan with its feed beside the gap returns the two liquids of a feed inside it; a"
           " batch reactor above its bubble point says so and one below does not; a mixer heated past its bubble point leaves in the"
           " flash's phase state with a duty the stream table closes; Monod growth with decay has its steady state (three balances by"
-          " hand); three temperatures searched by Nelder-Mead give no less than one.  NOT checked: that a simplex passing the"
+          " hand); three temperatures searched by Nelder-Mead give no less than one; a mixture inside a liquid-liquid gap boils at the one"
+          " temperature at which each of its two liquids boils; a heater and a phase changer on a package of two liquids leave in the"
+          " state a drum at the same T and P finds, at no cost to it; a brine heated past its boiling point leaves boiling;"
+          " a membrane module's two recoveries are those of the stream table; the extractor names the basis of its solvent ratio and"
+          " calls its shortcut an estimate; the stripper says its solvent does not evaporate; a full stirred tank keeps its liquid volume"
+          " and a duty that holds its temperature equals the steady reactor's.  NOT checked: that a simplex passing the"
           " one-variable check is at the optimum.")
     return 0
 

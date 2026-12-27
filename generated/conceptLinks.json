@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 470,
-  "linkCount": 1954,
+  "linkCount": 1955,
   "chapterCount": 204,
   "concepts": [
     {
@@ -10154,6 +10154,10 @@
       "title": "Log-mean temperature difference",
       "linkedFrom": [
         {
+          "tool": "heat-exchanger-network",
+          "marks": 1
+        },
+        {
           "tool": "reboiler-condenser-choice",
           "marks": 1
         },
@@ -14810,6 +14814,10 @@
         {
           "concept": "kkt-conditions",
           "in": "Sizes chosen by cost"
+        },
+        {
+          "concept": "log-mean-difference",
+          "in": "The approach follows the prices"
         },
         {
           "concept": "lagrange-multiplier",

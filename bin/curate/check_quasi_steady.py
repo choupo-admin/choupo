@@ -29,7 +29,9 @@ membrane18_nf_feed_and_bleed.  This gate holds, from the runs themselves:
       species with no heat capacity needs: on the witness, where nothing
       moves T, every KPI over the first hour equals the probed (canonical)
       route's to 1e-9; and it refuses by name an unknown energy word, a
-      jacket (UA != 0) and a reaction (on a copy of unsteady01).
+      jacket (UA != 0) and a reaction whose heat cannot be priced (unsteady01's
+      species carry no formation data; with them the duty is computed:
+      check_exit_zero_answers, arm fullvessel).
 
 NOT CHECKED: the first law (the adapter claims no stored energy functional
 and the run withholds the rung, which this gate does not re-verify); any
@@ -222,10 +224,11 @@ def main():
         case_records.copytree(REACTING, rx)
         sub(rx / "system/flowsheetDict", "            T_jacket     320.0 K;",
             "            T_jacket     320.0 K;\n            energy       isothermal;")
+        sub(rx / "system/flowsheetDict", "UA           50.0;", "UA           0.0;")
         rc, o = run(rx)
-        if rc == 0 or "with a reaction" not in o:
-            fail(f"(d) a reaction: expected a refusal naming \"with a"
-                 f" reaction\", got exit {rc}:\n{o[-600:]}")
+        if rc == 0 or "it cannot be priced" not in o:
+            fail(f"(d) a reaction without formation data: expected a refusal"
+                 f" naming \"it cannot be priced\", got exit {rc}:\n{o[-600:]}")
 
     print(f"check_quasi_steady: OK -- the NF feed-and-bleed start-up ends on"
           f" membrane18's steady answer (flux, rejection, permeate, bleed;"
@@ -235,7 +238,7 @@ def main():
           f" (a loop with no vessel, a vessel with two inputs, topology inside"
           f" the wrapped unit, an inlet with no state file); `energy isothermal;` on the"
           f" tank reproduces the probed route where nothing moves T and refuses"
-          f" an unknown word, a jacket and a reaction.  NOT CHECKED: the first"
+          f" an unknown word, a jacket and a reaction it cannot price.  NOT CHECKED: the first"
           f" law (withheld by the run), any measured start-up, a pump.")
 
 

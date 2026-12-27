@@ -1,0 +1,53 @@
+/*---------------------------------------------------------------------------*\
+  Component: compA of this case -- the catalogue's synthetic pseudo-component
+  (NOT A REAL SUBSTANCE) with a constant liquid molar volume: see Vliq.
+\*---------------------------------------------------------------------------*/
+
+name        compA;
+formula     A;
+CAS         00-00-0;
+
+MW          30.0;
+Tb          320.0;
+HvapTb      28000;
+Vliq        8.0e-5;   // of compA and compB alike, and no Tc, Pc or omega:
+                     //   the vessel is FULL of an incompressible liquid of one molar
+                     //   volume, the assumption under which F_out = F_in is exact:
+                     //   without Tc and Pc the engine holds Vliq constant.
+
+vaporPressure
+{
+    model         Antoine;
+    coefficients  (4.0   1700.0   -30.0);   // log10 P_bar = A - B/(T + C); Psat(350) ≈ 5 bar
+    Trange        (300  400);
+}
+
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (80.0   0.0   0.0   0.0);
+    Trange        (200  500);
+}
+
+liquidHeatCapacity
+{
+    model         polynomial;
+    coefficients  (120.0);
+    Trange        (300  400);
+}
+
+//  DECLARED, not left to a comment.  The header above has always said "NOT A
+//  REAL SUBSTANCE"; the parser discards comments, so nothing downstream could
+//  know it.  A student browsing the catalogue met 'compA' between two real
+//  compounds with no way to tell.  `source synthetic` is the value the
+//  ThermoML fixture already uses -- no new vocabulary, and it sits on the axis
+//  that answers "where did the data come from" (five-axis contract,
+//  docs/design/provenance-semantics-five-axes.md).
+provenance
+{
+    source      synthetic;
+    reason      "numerical stand-in for an algorithm audit; no physical primary exists";
+}
+
+variationOf compA;
+variationReason "a liquid of constant molar volume (no critical constants), so that a full vessel spills the moles it is fed and the textbook lag n/F is exact.";

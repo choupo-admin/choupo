@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 470 concepts, each with one home section, and 1954 links to them from the prose of 204 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 470 concepts, each with one home section, and 1955 links to them from the prose of 204 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -288,7 +288,7 @@ There are 470 concepts, each with one home section, and 1954 links to them from 
 | Pinch (heat integration) (`heat-pinch`) | pinch analysis, pinch temperature, heat pinch | `pinch-composite`: The pinch (`step=the-pinch`) | 3 chapters |
 | Overall heat-transfer coefficient (`overall-heat-transfer-coefficient`) | overall heat-transfer coefficients | `heat-between-two-streams`: Overall coefficient: resistances in series (`step=overall-coefficient-resistances-in-series`) | 17 chapters |
 | Number of transfer units (NTU) of an exchanger (`number-of-transfer-units`) | NTU | `entu`: Number of transfer units (`step=number-of-transfer-units`) | 1 chapters |
-| Log-mean temperature difference (`log-mean-difference`) | LMTD, log-mean difference | `entu`: Log-mean temperature difference (`step=log-mean-temperature-difference`) | 7 chapters |
+| Log-mean temperature difference (`log-mean-difference`) | LMTD, log-mean difference | `entu`: Log-mean temperature difference (`step=log-mean-temperature-difference`) | 8 chapters |
 | Isentropic temperature exponent (`isentropic-temperature-exponent`) | - | `compression`: Isentropic work and head (`step=isentropic-work-and-head`) | 1 chapters |
 | Pressure at the sublimation front (`sublimation-front-pressure`) | sublimation front | `freeze-drying`: Vapor pressure of ice at two temperatures (`step=vapor-pressure-of-ice-at-two-temperatures`) | 1 chapters |
 | Isolation valve (`isolation-valve`) | - | `freeze-drying`: Rate of pressure rise with the valve shut (`step=rate-of-pressure-rise-with-the-valve-shut`) | 1 chapters |

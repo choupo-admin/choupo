@@ -891,7 +891,7 @@ try
         }
     }
     //  A CLOSED LOOP MUST HAVE A UNIT THAT SETS ITS FLOW (TI-02, 2026-11-12).
-    //  A constant-volume vessel passes F_out = F_in and every quasi-steady
+    //  A constant-volume vessel spills what it is fed and every quasi-steady
     //  unit's outflow is a function of its inflow, so on a loop made only of
     //  such units nothing says how much circulates.  When the loop is fed
     //  from outside (a domain inlet or a stream from another part of the
@@ -969,7 +969,7 @@ try
                 " units [" + join(names) + "] (streams " + join(loopStreams)
                 + ") has NO unit that sets its circulating flow, no feed"
                 " entering it, and material LEAVING it (" + join(leaks) + ").  Every"
-                " vessel on it passes F_out = F_in and every quasi-steady unit's"
+                " vessel on it spills what it is fed and every quasi-steady unit's"
                 " outflow follows its inflow, so the circulating flow would shrink"
                 " by what leaves at every accepted step and the answer would"
                 " depend on the time step.  Fix the case so something sets the"

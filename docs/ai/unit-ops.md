@@ -892,6 +892,20 @@ unit that **takes** a Q (its hardware knob); a flash **gives** one.  That makes
 "impose 500 kW then separate" a `heater → flash` chain — see [`energy.md`](energy.md)
 → "the flash/heater rule".
 
+On a speciating electrolyte package a duty that passes the boiling point ends in
+the two-phase state the isothermal flash finds; one that passes every state the
+package can resolve is refused with the last state and the duty it takes
+(Theory Guide `sec:heater-refused-state`).
+
+**A package that declares two liquids** (`liquidPhases ( … … )` beside a
+`vapour`): the outlet of a heater, `phaseChanger`, valve, exchanger, mixer
+or `adiabaticFlash` is resolved with its two liquids when the liquid splits, and
+the duty is that of the vapour plus each layer; the log says `the liquid
+leaving is TWO liquids`.  The stream still carries only T, P, composition and
+vapour fraction.  A BINARY that ends exactly on its three-phase line (one
+temperature at one pressure, any vapour fraction) is refused by name: ask for a
+temperature or a duty off the line.  Theory Guide `sec:two-liquid-outlet`.
+
 ### `phaseChanger`  (aliases `boiler`, `condenser`)
 The dome-crossing phase-change unit: one stream in, one (two-phase-aware) stream
 out, the heat duty Q a **result**.  Where a `heater` takes a duty and returns the
@@ -2264,7 +2278,10 @@ Theory Guide: sec:packedAbsorber (equations, validity, refusals, evidence: ident
 <!-- END GENERATED unit-acceptance packedAbsorber -->
 
 ### `stripper`
-Mirror of absorber.
+Mirror of absorber.  The solvent does NOT evaporate: the run says so and prints
+the mole fraction the leaving gas could hold and its share of the solvent fed
+(9.7 % on `stripper01_NH3_water`).  KPIs `K_<c>` at the feed's temperature,
+`K_top_<c>` and `K_bottom_<c>` at the two ends of the solved profile.
 ```
 inputs  (liquidIn  strippingGas );
 outputs (strippedLiquid  richGas );
@@ -2511,7 +2528,9 @@ a 0.23, b 0.567, c 0.33 — Bowen et al. 1997, as used by Geraldes & Afonso
 2007).  Both are evaluated per solute on the solute's own D.
 
 Inputs (`feed`), outputs (`retentate permeate`).  KPIs: `J_w_avg`,
-`R_obs_<solute>`, `water_recovery`, `dP_feed`, etc.
+`R_obs_<solute>`, `recovery_volume` (permeate volume over feed volume, both at the
+feed's density; also published under its older name `water_recovery`),
+`recovery_water` (water in the permeate over water in the feed), `dP_feed`, etc.
 
 **Transport laws** (`transport <word>;`, the local J_w–c_m–c_p problem at
 each channel node):
@@ -4857,11 +4876,9 @@ control layer (`controllers (...)`).  The class boundary is refused one way
 
 ### `dynamicCSTR`
 Constant-volume continuous CSTR, optional jacket (UA·(T_j-T)).  RK4 on packed
-`(nᵢ, T)`.  MV/CV string-keyed registry so controllers bind by name.  Its outflow is
-molar and equal to the inflow, so a reaction that changes the number of moles
-(Σν ≠ 0) drains or swells the holdup at a fixed V and never reaches a steady state --
-ANNOUNCED at its site and in the caveat block (for a long-time answer use the steady
-`cstr`).  `reversible true;` or `A_rev`/`Ea_rev` on its `Arrhenius` word is read by
+`(nᵢ, T)`.  MV/CV string-keyed registry so controllers bind by name.  Its outflow
+keeps the liquid volume (below), so a reaction that changes the number of moles
+(Σν ≠ 0) reaches a steady state.  `reversible true;` or `A_rev`/`Ea_rev` on its `Arrhenius` word is read by
 the shared `RateLaw` (both legs; before 2026-10-25 the reverse leg was dropped).
 `kinetics { type Arrhenius; }` or **`type LHHW;`** (the shared `RateLaw`; same
 `catalystLoading` key as the batch reactor).  Example: `ctrl07_lhhw_inhibition` — the
@@ -4923,9 +4940,17 @@ a `Signal` `staircase` on `inletField F` for the exponential feed, and a publish
 the volume is the water's) with a named `lostMass` component for the mass its efficiencies < 1 take out, so the mass balance
 closes (1.6e-14).  The paper's V(t) is its own; Theory Guide `sec:fedbatch-mazzoleni` says which equations and tables were read.
 A `batchReactor` cannot carry a fed-batch: it has no continuous feed and its volume does not follow a recipe `transfer`.
-`operation { energy isothermal; }` holds T and solves no energy equation
-(announced; the first law is withheld) -- for a vessel with NO reaction and NO
-jacket (both refused), e.g. the recirculation tank of a feed-and-bleed loop
+**Constant volume (the default):** the outflow keeps the LIQUID volume of the
+charge, `F_out = (dV/dt with the outlet shut) / (V/n)`, on the package's liquid
+density; it equals the molar inflow only when nothing (reaction, temperature,
+composition) changes the volume.  A package with no liquid density gives
+`F_out = F_in`, announced.  A declared `V` that differs from the volume of the
+charge by more than 2 % is announced: the rate laws divide by the declared V.
+`operation { energy isothermal; }` holds T (no jacket: `UA` is refused).  With
+a reaction the duty that does it is computed and published at every instant as
+`Q_hold_kW` (needs per-species enthalpies, refused by name otherwise) and the
+first law is claimed.  Without one no energy equation is solved (announced; the
+first law is withheld), e.g. the recirculation tank of a feed-and-bleed loop
 whose solute carries no heat capacity (`unsteady04_uf_feed_and_bleed_startup`).
 Absent, the energy equation is chosen by probing, as before.
 
@@ -4992,7 +5017,7 @@ is `unsteady07_fast_tank_full` with its small tank reduced that way (the
 pass-through: it reads `inputStreams`, which a single inlet does not supply.
 
 **WHO SETS THE FLOW OF A LOOP (refused before integrating since 2026-11-12,
-review row TI-02).**  A constant-volume `dynamicCSTR` passes `F_out = F_in`
+review row TI-02).**  A constant-volume `dynamicCSTR` follows what it is fed
 and a quasi-steady unit's outflow follows its inflow, so on a loop made only
 of such units nothing says how much circulates.  The flow is determined when
 (i) the loop is FED from outside -- a domain inlet or a stream from another
@@ -5259,10 +5284,12 @@ operation { stages 5;  solvent benzene;  temperature 298.15 K; }
 Example: `extract01_ethanol_water_benzene`.
 
 Beside the rigorous count the unit prints and publishes a Kremser-Souders-Brown
-CHECK (Perry's 9th ed. Eq. 15-43, case A): KPIs `N_shortcut`, `E_shortcut`,
+ESTIMATE of the stage number (Perry's 9th ed. Eq. 15-43, case A, straight line,
+immiscible solvents, molar solute-free ratios; the printed solvent/feed is
+kmol/kmol with the kg/kg beside it): KPIs `N_shortcut`, `E_shortcut`,
 `Kp_feedEnd`, `Kp_raffinateEnd`, with K' = Y/X read from the two end stages the
-cascade solved (solute-free mole ratios).  A check on a straight line, not a
-design; not published when a stage did not split.  An optional declared HETS
+cascade solved.  It can differ from the declared count by two or three stages
+and is not a design; not published when a stage did not split.  An optional declared HETS
 turns stages into a height, a rating on the case's own number (none ships):
 ```
 operation { stages 5;  solvent methylIsobutylKetone;

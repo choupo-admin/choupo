@@ -42,7 +42,7 @@ License
 #include "thermo/activityCoefficient/ActivityModel.H"
 #include "thermo/ThermoPackage.H"
 #include "thermo/ThermoPackageBuilder.H"
-#include "unitOperations/saturation/BubblePoint.H"
+#include "unitOperations/saturation/TwoLiquidBubblePoint.H"
 
 #include <algorithm>
 #include <chrono>
@@ -114,9 +114,9 @@ std::string isoDateUtc()
 //
 // Algorithm:
 //   For each (x_1, P_k, T_exp) point in the dataset, build x = (x_1, 1-x_1),
-//   run BubblePoint::compute(thermo, x, P_k), capture T_bub_model,
-//   residual_i = T_bub_model - T_exp.
-//
+//   run twoLiquidBubble::temperature(thermo, x, P_k), capture T_bub_model,
+//   residual_i = T_bub_model - T_exp.  Where the model splits x in TWO liquids
+//   the boiling point is theirs, not the metastable one's (TwoLiquidBubblePoint.H).
 // THE PRESSURE IS PER POINT (2026-08-25), and it used to be one scalar for the
 // whole dataset.  A bubble point is (x, P, T); which two are independent is the
 // experimenter's choice, and a study that measured three isobars has told us
@@ -134,10 +134,10 @@ std::string isoDateUtc()
 //  THE RESIDUAL KIND OF THE RUNNING OP.  `P_bubble` swaps the roles of the
 //  two coordinates (run() says how); the residual routine below reads this
 //  flag instead of taking a ninth argument through every one of its call
-//  sites.  One operation runs at a time; run() sets it before the first
-//  evaluation and the flag describes nothing else.
-bool s_bubbleP = false;
+//  sites.  One operation runs at a time; run() sets it before the first evaluation.
+bool s_bubbleP = false; std::vector<scalar> s_liquids;   // liquids each row of the last pass boiled as (1, or 2 inside the model's gap: TwoLiquidBubblePoint.H)
 
+int  countTwo(const sVector& l); void sayTwoLiquids(const sVector& l, bool kindP); void publishTwoLiquids(std::map<std::string, scalar>& d, const std::vector<PublishedTable>& t, bool kindP, int verbosity);
 scalar computeResiduals(const ThermoPackage& thermo,
                         const sVector& pData_Pa,     // FIXED coordinate: P [Pa], or T [K] under P_bubble
                         const sVector& xData_first,
@@ -149,7 +149,7 @@ scalar computeResiduals(const ThermoPackage& thermo,
 {
     const std::size_t n = thermo.n();
     const std::size_t N = xData_first.size();
-    residualsOut.assign(N, 0.0);
+    residualsOut.assign(N, 0.0); s_liquids.assign(N, 1.0); twoLiquidBubble::Liquids split;
     scalar chi2 = 0.0;
     if (nFailed) *nFailed = 0;
 
@@ -166,18 +166,18 @@ scalar computeResiduals(const ThermoPackage& thermo,
             //  the bubble PRESSURE at the fixed T, started from the measured
             //  value (a start, never an answer: the solver brackets and
             //  bisects from it); the residual is RELATIVE
-            auto r = BubblePoint::pressure(thermo, x, pData_Pa[k], tData_exp[k]); const bool aRow = fitalpha::isAlphaRow(k);
+            auto r = twoLiquidBubble::pressure(thermo, x, pData_Pa[k], tData_exp[k], &split); const bool aRow = fitalpha::isAlphaRow(k);
             ok  = r.converged && !r.belowFloor;
             res = ok ? (aRow ? fitalpha::alphaResidual(r, x, i1, i2, k) : (r.P - tData_exp[k]) / tData_exp[k]) * fitalpha::scaleOf(k) : 1.0e3;
         }
         else
         {
-            auto r = BubblePoint::compute(thermo, x, pData_Pa[k]);
+            auto r = twoLiquidBubble::temperature(thermo, x, pData_Pa[k], &split);
             ok  = r.converged;
             res = ok ? (r.T - tData_exp[k]) * (weights ? (*weights)[k] : 1.0) : 1.0e3;
         }
         if (!ok && nFailed) ++(*nFailed);
-        residualsOut[k] = res;
+        residualsOut[k] = res; s_liquids[k] = split.two ? 2.0 : 1.0;
         chi2 += res * res;
     }
     return chi2;
@@ -841,7 +841,7 @@ int FitParameters::run(const DictPtr& dict,
                 + "] K -- the verdict extrapolates the artefact");
 
         sVector r; int nFailed = 0;
-        computeResiduals(thermo, pExp, xExp, tExp, r, &nFailed, i1, i2);
+        computeResiduals(thermo, pExp, xExp, tExp, r, &nFailed, i1, i2); const sVector liquids = s_liquids;
 
         scalar sse = 0.0, aad = 0.0, maxAbs = 0.0;
         std::size_t maxIdx = 0, nGood = 0;
@@ -922,7 +922,7 @@ int FitParameters::run(const DictPtr& dict,
                     if (std::abs(r[k]) >= 9.99e2) std::cout << "   nonconverged\n";
                     else std::cout << "   " << std::setw(8)
                                    << (kindP ? tExp[k] * (1.0 + r[k]) : tExp[k] + r[k])
-                                   << "   " << std::showpos << r[k] << std::noshowpos << "\n";
+                                   << "   " << std::showpos << r[k] << std::noshowpos << (liquids[k] > 1.0 ? "   two liquids\n" : "\n");
                 }
             }
             std::cout << "  --------------------------------------------------\n"
@@ -932,7 +932,7 @@ int FitParameters::run(const DictPtr& dict,
                       << "  max|resid| = " << maxAbs << " " << yUnit << "  (at x_1 = "
                       << xExp[maxIdx] << ")   n_data = " << N
                       << "   feasible = " << nGood << "\n";
-            if (nFailed > 0)
+            sayTwoLiquids(liquids, kindP); if (nFailed > 0)
                 std::cout << "  WARNING: PARTIAL result -- " << nFailed
                           << " point(s) did not converge (status=nonconverged in "
                              "the parity CSV); statistics cover the feasible rows only\n";
@@ -940,7 +940,7 @@ int FitParameters::run(const DictPtr& dict,
         }
 
         diag_.clear();
-        diag_["mode_evaluate"]    = 1.0;
+        diag_["mode_evaluate"]    = 1.0; if (countTwo(liquids) > 0) diag_["two_liquid_points"] = scalar(countTwo(liquids));
         diag_["sse"]              = sse;
         diag_["chi2"]             = sse;    // legacy alias, same feasible-only sum
         diag_["rms"]              = rms;
@@ -1596,7 +1596,7 @@ int FitParameters::run(const DictPtr& dict,
     //  file, and not the result JSON -- so the GUI's own fit panel could not
     //  show it and no golden could pin it.  `validation()` below publishes
     //  exactly this word, plus the band it was judged against.
-    const std::string curationVerdict = engaged
+    publishTwoLiquids(diag_, tables_, kindP, verbosity); const std::string curationVerdict = engaged
         ? lle::verdict(*partPtr, CurationDossier::verdictOf(*partPtr, nHeldOut > 0, aadHeldOut), nHeldOut > 0, lleVal.active(), lleHeld)
         : std::string("notClaimed");
 
@@ -3219,6 +3219,55 @@ std::string FitParameters::defaultViews(const std::string& op) const
     return s + "); }\n";
 }
 
+namespace {
+//  THE POINTS THAT BOIL AS TWO LIQUIDS (C1078): counted, said, and marked in the
+//  table, because the reader of a residual must know which boiling point it is.
+int countTwo(const sVector& l)
+{
+    int n = 0;
+    for (const scalar v : l) if (v > 1.0) ++n;
+    return n;
+}
+
+void addLiquidsColumn(PublishedTable& tab, const sVector& liquids)
+{
+    tab.columns.push_back({ "liquids", "-" });
+    for (std::size_t k = 0; k < tab.rows.size(); ++k) tab.rows[k].push_back(liquids[k]);
+    tab.description += "; liquids = 2 marks a point inside the model's gap, where the boiling point"
+                       " is that of the two liquids and does not depend on x";
+}
+
+void sayTwoLiquids(const sVector& l, bool kindP)
+{
+    if (countTwo(l) == 0) return;
+    std::cout << "  TWO LIQUIDS: " << countTwo(l) << " of " << l.size() << " point(s) lie inside the gap this model"
+                 " predicts and are scored on the " << (kindP ? "boiling pressure" : "boiling temperature")
+              << " of the TWO liquids (it does not depend on x there), not on that of one liquid that"
+                 " cannot exist.\n";
+}
+
+void publishTwoLiquids(std::map<std::string, scalar>& d, const std::vector<PublishedTable>& t,
+                       bool kindP, int verbosity)
+{
+    if (t.empty() || t[0].name != "fitPoints") return;
+    std::size_t cL = 0, cH = 0;
+    for (std::size_t c = 0; c < t[0].columns.size(); ++c)
+    {
+        if (t[0].columns[c].name == "liquids") cL = c;
+        if (t[0].columns[c].name == "heldOut") cH = c;
+    }
+    if (cL == 0) return;
+    sVector fit, held;
+    for (const auto& r : t[0].rows) ((cH > 0 && r[cH] > 0.0) ? held : fit).push_back(r[cL]);
+    d["two_liquid_points"] = static_cast<scalar>(countTwo(fit));
+    if (!held.empty()) d["heldout.two_liquid_points"] = static_cast<scalar>(countTwo(held));
+    if (verbosity < 2) return;
+    if (countTwo(held) > 0) std::cout << "  (fitted points first, then held-out)\n";
+    sayTwoLiquids(fit, kindP);
+    sayTwoLiquids(held, kindP);
+}
+} // namespace
+
 //  The bubble fit's points as a published table, and the parity CSV (when
 //  declared) written from the same numbers.  The arithmetic is the block it
 //  was moved out of, verbatim (DEV.md 4c C149).
@@ -3240,6 +3289,7 @@ PublishedTable FitParameters::bubbleFitPoints(const ThermoPackage& thermo,
     tab.columns.push_back({ "measured", measU });
     tab.columns.push_back({ "model", measU });
     tab.columns.push_back({ "residual", resU });
+    sVector liquids;                  // how many liquids each point boils as
     std::ofstream pcsv;
     if (!parityPath.empty())
     {
@@ -3254,9 +3304,11 @@ PublishedTable FitParameters::bubbleFitPoints(const ThermoPackage& thermo,
     {
         sVector x(thermo.n(), 0.0);
         x[iF1] = xExp[k]; x[iF2] = 1.0 - xExp[k];
+        twoLiquidBubble::Liquids split;
         if (kindP)
         {
-            auto br = BubblePoint::pressure(thermo, x, pExp[k], tExp[k]);
+            auto br = twoLiquidBubble::pressure(thermo, x, pExp[k], tExp[k], &split);
+            liquids.push_back(split.two ? 2.0 : 1.0);
             const scalar Pm = (br.converged && !br.belowFloor) ? br.P : std::nan("");
             if (pcsv.is_open())
                 pcsv << xExp[k] << "," << pExp[k] << "," << tExp[k] << "," << Pm
@@ -3265,7 +3317,8 @@ PublishedTable FitParameters::bubbleFitPoints(const ThermoPackage& thermo,
                 pExp[k], tExp[k], Pm, (Pm - tExp[k]) / tExp[k] });
             continue;
         }
-        auto br = BubblePoint::compute(thermo, x, pExp[k]);
+        auto br = twoLiquidBubble::temperature(thermo, x, pExp[k], &split);
+        liquids.push_back(split.two ? 2.0 : 1.0);
         const scalar Tm = br.converged ? br.T : std::nan("");
         if (pcsv.is_open())
             pcsv << xExp[k] << "," << pExp[k] << "," << tExp[k] << "," << Tm
@@ -3273,6 +3326,7 @@ PublishedTable FitParameters::bubbleFitPoints(const ThermoPackage& thermo,
         tab.rows.push_back(std::vector<scalar>{ static_cast<scalar>(k + 1), xExp[k],
             pExp[k], tExp[k], Tm, Tm - tExp[k] });
     }
+    if (countTwo(liquids) > 0) addLiquidsColumn(tab, liquids);
     return tab;
 }
 
@@ -3291,6 +3345,14 @@ void FitParameters::appendHeldOutPoints(std::vector<PublishedTable>& tables,
     if (tables.empty() || tables[0].name != "fitPoints" || xVal.empty()) return;
     PublishedTable held = bubbleFitPoints(thermo, xVal, fixedVal, measVal, iF1, iF2, kindP, "");
     PublishedTable& tab = tables[0];
+    //  `liquids` is written when one row of a table boils as two: both or none.
+    const auto marked = [](const PublishedTable& t)
+        { return !t.columns.empty() && t.columns.back().name == "liquids"; };
+    if (marked(tab) != marked(held))
+    {
+        PublishedTable& bare = marked(tab) ? held : tab;
+        addLiquidsColumn(bare, sVector(bare.rows.size(), 1.0));
+    }
     const scalar nFit = static_cast<scalar>(tab.rows.size());
     tab.columns.push_back({ "heldOut", "-" });
     for (auto& r : tab.rows) r.push_back(0.0);
@@ -3329,7 +3391,7 @@ PublishedTable FitParameters::bubbleFitCurve(const ThermoPackage& thermo, const 
         {
             sVector x(thermo.n(), 0.0);
             x[iF1] = static_cast<scalar>(k) / nPts; x[iF2] = 1.0 - x[iF1];
-            const auto br = BubblePoint::compute(thermo, x, P);
+            const auto br = twoLiquidBubble::temperature(thermo, x, P);
             if (!br.converged) continue;
             tab.rows.push_back(std::vector<scalar>{ P, x[iF1], br.T, br.y.size() > iF1 ? br.y[iF1] : std::nan("") });
         }

@@ -16,33 +16,27 @@
   so that the energy report runs; only differences of it are read.  No
   number here is a property of any real mixture.
 
-  THE QUESTION.  An unpinned (T, P, z) means its own equilibrium (R-E2), and
-  for a feed to a unit that admits a vapour and TWO liquids that equilibrium
-  is the three-phase one -- which is why, since DEV.md C35 item 4, a stream
-  fed to a VLLE flash is resolved with the flash's own search by the energy
-  report and the stream table.  But a PRODUCED stream keeps its PRODUCER's
-  answer (CLAUDE.md §3).  `preheater` is a heater: it solves for the outlet
-  whose enthalpy is H_in + Q on the VAPOUR-LIQUID surface, and publishes
-  `heated` at 352.33 K with vf = 0.0089 -- one liquid and a whisker of
-  vapour.  Under the decanter's three-phase search the same (T, P, z) is two
-  liquids and a fifth of vapour.
+  THE QUESTION.  `preheater` takes 50 kW and must publish an outlet; the
+  package declares a vapour and TWO liquids.  A heater solves for the outlet
+  whose enthalpy is H_in + Q, and a stream at (T, P, z) means its own
+  equilibrium (R-E2), so the outlet it looks for is a vapour beside two
+  liquids: 343.46 K, 12.9 % vapour and two liquids of 43.6 % each.
 
-  WHAT WENT WRONG (measured 2026-10-05, before C37 item 4).  The report
-  re-read `heated` with the decanter's search while the heater had priced
-  it vapour-liquid: the preheater's row left 193.92 kW unattributed and the
-  plant's first law missed by -193.92 kW, at exit 0.
-
-  THE RULE (DEV.md C37 item 4).  A stream means its CONSUMER's search only
-  when it is an AUTHORED inlet or a three-phase search itself published it
-  (`flashState::consumerSearchApplies`).  `heated` is a heater's outlet, so
-  the report, the stream table and the decanter's own duty all read the
-  state the heater published; the demixing it undergoes in the drum is the
-  decanter's duty (169.8 kW at 350 K), and every row closes.
+  WHAT WENT WRONG, TWICE.  Until C37 item 4 (2026-10-05) the heater priced
+  its outlet with one liquid and the energy report re-read it with the
+  decanter's three-phase search: 193.92 kW of the preheater's row had no
+  owner.  The rule since then: a PRODUCED stream keeps its PRODUCER's answer
+  (`flashState::consumerSearchApplies`), so every row closed, on the wrong
+  state: the heater still ended at 352.33 K with one liquid and 0.9 %
+  vapour, and the missing heat was paid by the decanter (169.7 kW where
+  77.9 are due).  Since C1013 the outlet of a heater, a cooler, a valve or a
+  mixer on such a package is resolved with its two liquids.
 
   What to read: the energy balance by unit (both rows close) and the plant
-  first law; the decanter's `Q_kW`, which is the cost of bringing the
-  heater's vapour-liquid outlet to the drum's three-phase state.
-  Gate: check_vlle_fallback arm (f).
+  first law; `T_out` and `vf_out` of the preheater; the decanter's `Q_kW`,
+  which is now only the heat from 343.46 K to 350 K.  Set the decanter to
+  343.4607 K and its duty is zero: the two units find one state.
+  Gates: check_vlle_fallback arm (f), check_exit_zero_answers arm twoliquids.
 \*---------------------------------------------------------------------------*/
 
 units

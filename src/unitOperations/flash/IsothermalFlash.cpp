@@ -2204,14 +2204,44 @@ IsothermalFlash::solveSearch(const FlashInput&    in,
                           " (the vapour trial's tm is not negative)"; break; }
                 scalar bV0 = 0.2, bA0 = 0.8 * (1.0 - ll.beta), bB0 = 0.8 * ll.beta;
                 sVector y0, xA0, xB0;
-                if (!llSplit::threePhaseFractions(in.z, act, KV, KB, bV0, bA0, bB0,
-                                                  y0, xA0, xB0, seqRr))
-                { whyLL = "the three phase fractions at the two-phase K-values"
-                          " leave one phase absent"; break; }
                 const scalar g2 = (1.0 - ll.beta) * gLiquid(ll.xA)
                                 + ll.beta * gLiquid(ll.xB);
-                if (newtonAndVerify(bV0, bA0, y0, xA0, g2, whyLL))
+                if (!llSplit::threePhaseFractions(in.z, act, KV, KB, bV0, bA0, bB0,
+                                                  y0, xA0, xB0, seqRr))
+                    whyLL = "the three phase fractions at the two-phase K-values"
+                            " leave one phase absent";
+                else if (newtonAndVerify(bV0, bA0, y0, xA0, g2, whyLL))
                 { seqDone = true; seqRoute = "LL first"; }
+                //  C1013: the pair's K-values are those of liquids that still
+                //  hold every mole of the volatile, and a favourable vapour
+                //  that takes a good share of it is far from them.  So a share
+                //  of the incipient vapour is taken out of the feed, what is
+                //  left is split, and the Newton starts there.  Measured
+                //  (vlle05's ternary): without it the search that ran instead
+                //  found no state from 348 to 348.5 K, between temperatures
+                //  where the same root is found.
+                for (const scalar bV : { 0.05, 0.1, 0.2, 0.3, 0.45, 0.6, 0.8 })
+                {
+                    if (seqDone) break;
+                    sVector rest(n, 0.0);
+                    bool feasible = true;
+                    for (std::size_t i : act)
+                    {
+                        rest[i] = (in.z[i] - bV * yI[i]) / (1.0 - bV);
+                        if (!(rest[i] > 1.0e-6)) feasible = false;
+                    }
+                    if (!feasible) break;               // a larger share takes more
+                    llSplit::Polished lr = llSplit::splitFromIncipientPhase(
+                        thermo.phase(pAlpha), thermo.phase(pBeta), in.T, rest,
+                        act, ll.xB, gLiquid(rest), true);
+                    seqLlK += lr.kSteps;  seqLlNewton += lr.iterations;
+                    if (!lr.accepted) continue;
+                    llSplit::labelByHints(iA, iB, lr.beta, lr.xA, lr.xB);
+                    std::string whyShare;
+                    if (newtonAndVerify(bV, (1.0 - bV) * (1.0 - lr.beta), yI,
+                                        lr.xA, g2, whyShare))
+                    { seqDone = true; seqRoute = "LL first, a share of the vapour taken out"; }
+                }
             } while (false);
             //  ---- VL first ----
             if (!seqDone) do
@@ -4406,8 +4436,9 @@ int IsothermalFlash::solve(const DictPtr& dict,
         //  report makes on the stream (`reporting::streamSplit`).  Only for
         //  a feed that means it: an authored inlet, or one a three-phase
         //  search published.  A heater's or a mixer's outlet keeps the
-        //  vapour-liquid state its producer priced (DEV.md C37 item 4), and
-        //  the report reads it the same way, by the same rule.
+        //  state its producer priced (DEV.md C37 item 4), and the report
+        //  reads it the same way, by the same rule: the vapour-liquid door,
+        //  which gives two layers where the liquid splits (C1013).
         const bool feedMeansThreePhase =
             flashState::consumerSearchApplies(feedDict);
         const std::optional<FlashOptions> feedRecipe = feedMeansThreePhase
@@ -4552,7 +4583,8 @@ int IsothermalFlash::solve(const DictPtr& dict,
             // equilibrium PHASE compositions (x α-phase, y β-phase) so a feed
             // already at the drum's conditions reads Q = 0, not a phantom latent.
             const scalar bV = sol.V_over_F;
-            if (sol.threePhase || feedSol.threePhase)
+            const bool twoLiquids = flashState::declaresTwoLiquids(thermo);
+            if (sol.threePhase || feedSol.threePhase || twoLiquids)
             {
                 //  A THREE-PHASE ANSWER IS PRICED PORT BY PORT, THE WAY THE
                 //  ENERGY REPORT PRICES THOSE PORTS (2026-10-05).  The two-
@@ -4585,9 +4617,24 @@ int IsothermalFlash::solve(const DictPtr& dict,
                                 "outlet of an isothermalFlash", &notes);
                 }
                 else
-                    H_out = (1.0 - bV) * thermo.H_stream_formation(in.T, in.P, 0.0, sol.x)
-                          +        bV  * thermo.H_stream_formation(in.T, in.P,
-                                                                   betaVfOf(sol), sol.y);
+                {
+                    //  C1013: a liquid port of a package that declares two
+                    //  liquids is priced as the state the report resolves for
+                    //  that stream, two layers when it splits.
+                    const auto portH = [&](const sVector& z, scalar beta, scalar vf)
+                    {
+                        if (beta <= 0.0) return 0.0;
+                        FlashSolution one;
+                        one.converged = true;
+                        one.V_over_F  = vf;
+                        one.x = one.y = z;
+                        FlashInput pin;
+                        pin.F = 1.0; pin.T = in.T; pin.P = in.P; pin.z = z;
+                        if (twoLiquids) flashState::resolveTwoLiquids(one, pin, thermo);
+                        return beta * flashState::hOfState(one, in.T, in.P, z, thermo);
+                    };
+                    H_out = portH(sol.x, 1.0 - bV, 0.0) + portH(sol.y, bV, betaVfOf(sol));
+                }
             }
             else
             {

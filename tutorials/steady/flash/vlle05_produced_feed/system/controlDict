@@ -7,6 +7,6 @@
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
 application   choupoSolve;
-description   "Synthetic VLLE decanter fed by a heater: a produced stream keeps its producer's vapour-liquid answer (DEV.md C37 item 4).";
+description   "Synthetic VLLE decanter fed by a heater that ends in a vapour and two liquids: heater, stream table and decanter read one state.";
 
 verbosity     3;

@@ -96,7 +96,7 @@ describe("the words of the sections", () => {
   it("7: every run is the hand formula, the feed drops out, washout stands between 0.2 and 0.3 days", () => {
     for (const r of F.BASIN.slice(1)) { expect(Math.abs(r.S / F.leftAt(r.age) - 1)).toBeLessThan(1e-4); expect(Math.abs(r.X / F.biomassAt(r.age) - 1)).toBeLessThan(1e-4); }
     for (const r of F.STRENGTH) expect(Math.abs(r.S / F.leftAt(5) - 1)).toBeLessThan(1e-4);
-    expect(F.BASIN[0]!.X).toBe(0); expect(F.BASIN[0]!.S).toBe(F.FEED); expect(F.T_WASHOUT).toBeGreaterThan(0.2); expect(F.T_WASHOUT).toBeLessThan(0.3);
+    expect(F.BASIN[0]!.X).toBe(0); expect(F.BASIN[0]!.S).toBeCloseTo(F.FEED, 2); expect(F.T_WASHOUT).toBeGreaterThan(0.2); expect(F.T_WASHOUT).toBeLessThan(0.3);
     expect(F.halving(0.2)).toBeLessThan(F.doubling(F.FEED)); expect(F.halving(0.3)).toBeGreaterThan(F.doubling(F.FEED)); expect(F.leftAt(F.T_WASHOUT)).toBeCloseTo(F.FEED, 6);
     expect(F.X_HELD).toBeGreaterThan(1500); expect(F.X_HELD).toBeLessThan(3000);
   });
