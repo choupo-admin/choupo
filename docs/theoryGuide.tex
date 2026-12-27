@@ -61935,8 +61935,20 @@ first-order lags in a row,
 \label{eq:pt-lags}
 \end{equation}
 where $UA$ is in W/K and $F$ is the molar feed.  The fit of one lag and a dead time
-returns $\tau=238.8$~s and $\theta=25.9$~s: the short lag is written down as a dead time.  The two
-crossings \cite{SundaresanKrishnaswamy1978} give 232.9 and 32.8~s on the same record.
+returns $\tau=238.8$~s and $\theta=25.9$~s: the short lag is written down as a dead time.  The
+residence time $\tau_x$ is the pace at which the contents are renewed; a first-order reaction shortens
+the lag of the composition at a fixed temperature to $\tau_x(1-x)$, 1.7\,\% less here, which is left out.
+
+\paragraph{The two crossings.}  For the model $y=1-\exp[-(t-\theta)/\tau]$, $t\ge\theta$, the times of the levels
+0.353 and 0.853 are $\theta+0.4354\,\tau$ and $\theta+1.9173\,\tau$, so
+\begin{equation}
+\tau=\frac{t_{85.3}-t_{35.3}}{1.4819},\qquad \theta=t_{35.3}-0.4354\,\tau,
+\label{eq:pt-crossings}
+\end{equation}
+which gives $\tau=234.6$~s and $\theta=30.1$~s on the same record.  Eq.~\eqref{eq:rc-twopoint}
+\cite{SundaresanKrishnaswamy1978} is this pair with rounded coefficients and gives 232.9 and 32.8~s.  Its last two
+coefficients add to 1.01 and not to 1, so a shift of the clock by 100~s moves $\theta$ by 101~s.  The chapter uses
+Eq.~\eqref{eq:pt-crossings}; the engine prints Eq.~\eqref{eq:rc-twopoint} beside its fit.
 
 \paragraph{The local gain.}  For a first-order reaction the steady conversion is
 $x=k\tau_x/(1+k\tau_x)$, and $k=A\exp(-E_a/RT)$ gives $dx/dT=x(1-x)\,E_a/(RT^2)$.
@@ -61975,16 +61987,16 @@ on records of one point per second.
 \toprule
 settings & $K_c$, K/mol\,\% & $\tau_I$, s & overshoot, \% & settled, s & IAE after the feed, mol\,\%\,s \\
 \midrule
-Ziegler and Nichols & 80.2 & 86.4 & 41 & 220 & 0.6 \\
-Cohen and Coon & 81.0 & 70.4 & 48 & 223 & 0.6 \\
-IMC, $\lambda=\tau$ & 9.7 & 251.8 & none & 723 & 15.8 \\
+Ziegler and Nichols & 80.2 & 86.4 & 41 & 220 & 0.65 \\
+Cohen and Coon & 81.0 & 70.4 & 48 & 223 & 0.61 \\
+IMC, $\lambda=\tau$ & 9.7 & 251.8 & none & 723 & 15.85 \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \noindent
-The last column is the area after the feed becomes 5~K colder.  The first two rules
-\cite{ZieglerNichols1942,CohenCoon1953} were written for that task and do it 24 times better; IMC \cite{RiveraMorariSkogestad1986} keeps the jacket within 5.6~K where they
+The last column is the area from the colder feed at 1500~s to the end of the run at 3000~s.  The first two rules
+\cite{ZieglerNichols1942,CohenCoon1953} were written for that task and leave 24 to 26 times less error; IMC \cite{RiveraMorariSkogestad1986} keeps the jacket within 5.6~K where they
 use 53 to 57~K.
 
 \paragraph{A sample line, and the loop by hand.}  A line of 60~s is modeled as $m=5$ stirred
@@ -61998,7 +62010,8 @@ G=\frac{K K_c\sqrt{1+(\omega \tau_I)^2}}{\omega \tau_I}\prod_j\frac{1}{\sqrt{1+(
 \end{equation}
 where $j$ runs over the two lags of Eq.~\eqref{eq:pt-lags} and the $m$ vessels.  Where
 $\phi=-\pi$ the correction arrives reversed, and a swing grows if $G>1$.  With the settings
-found at the reactor and the gain of a 1~K step, $G=2.5$ at $0.0139$~rad/s.  The engine's
+found at the reactor and the gain of a 1~K step, $K=0.0935$~mol\,\% per kelvin, $G=2.5$ at $0.0139$~rad/s; the setpoint
+moves by only 0.01~mol\,\% in that run.  The 0.1033 of the 5~K step would give 2.7.  The engine's
 loop swings with each maximum 5 to 6 times the one before.  Without the line the two lags
 never turn the wave by half a turn when $\tau_I>\tau_T\tau_x/(\tau_T+\tau_x)$, which holds here.
 A new test through the line gives $\theta=86.6$~s, a gain of 24.3 for Ziegler and Nichols
@@ -62010,13 +62023,14 @@ $N=127$ signs $s_i$ and height $a=2.5$~K, repeated.  Its circular autocorrelatio
 1~K that lasts one move, zero for large $k$.  For a linear plant
 \begin{equation}
 c_k=\frac1N\sum_{i=1}^{N}s_i\,y_{i+k}
-   =a\left(1+\frac1N\right)h_k+c_\infty,
+   =a\left(1+\frac1N\right)h_k+\bar c,
 \qquad
-h_k=\frac{N}{N+1}\,\frac{c_k-c_\infty}{a},
+h_k=\frac{N}{N+1}\,\frac{c_k-\bar c}{a},
 \label{eq:pt-prbs}
 \end{equation}
-where $c_\infty$ collects the terms that do not depend on $k$ and is read as the mean of
-$c_k$ at large $k$.  The sum of the $h_k$ is the gain.  The runs give 0.0920~mol\,\% per kelvin,
+where $\bar c$ collects the terms that do not depend on $k$ and is read as the mean of
+$c_k$ over the second half of the list, $k=63$ to 126; $c_k$ repeats with period $N$.  The sum of the $h_k$ over the first
+half is the gain.  The runs give 0.0920~mol\,\% per kelvin,
 within 1\,\% of Eq.~\eqref{eq:pt-gain}, while the composition moves by at most 8\,\% of its value.
 The sequence has to last longer than the plant remembers, about $5\tau$.
 
@@ -62074,7 +62088,7 @@ $r=K K_c/\tau_I=0.148~\mathrm{s^{-1}}$.
 \label{eq:li-lag}
 \end{equation}
 The linear closed loop is of second order, $T_m/T_\mathrm{sp}=r/(\tau_m s^2+s+r)$, with a damping ratio
-$\zeta=1/(2\sqrt{r\tau_m})$.  The reading overshoots by $\exp(-\pi\zeta/\sqrt{1-\zeta^2})$, and the reactor, whose
+$\zeta=1/(2\sqrt{r\tau_m})$.  The maximum of $T_m$ comes later than that of $T$, at an instant where $T=T_m$.  The reading overshoots by $\exp(-\pi\zeta/\sqrt{1-\zeta^2})$, and the reactor, whose
 response has the additional factor $1+\tau_m s$, by much more.
 
 \begin{center}
@@ -62103,7 +62117,8 @@ open loop has the phase and the amplitude ratio
 G=\frac{r}{\omega}\left[1+\left(\frac{\omega\tau_m}{m}\right)^2\right]^{-m/2}.
 \label{eq:li-line}
 \end{equation}
-For $m=1$ the phase never reaches $-\pi$, and the loop is stable for every gain.  For $m\ge 3$ it does so at
+For $m=1$ the phase never reaches $-\pi$, and the loop is stable for every positive gain; this holds for the
+continuous model with one vessel and with the zero of the controller on the lag of the reactor.  For $m\ge 3$ it does so at
 $\omega_u=(m/\tau_m)\tan(\pi/2m)$.  For five vessels of 6~s, $\omega_u=0.0542$~rad/s and $G=2.1$: the swings grow, and in the
 run they end as a cycle between the two limits of the jacket.  With a quarter of the gain $G=0.53$ and the loop settles.  A
 true delay has $\varphi=-\pi/2-\omega\tau_m$ and no attenuation, $\omega_u=\pi/(2\tau_m)$ and $G=2.8$.
@@ -62114,7 +62129,7 @@ K_c=\frac{\sqrt2\,\tau_I}{K\,\tau_m},
 \label{eq:li-margin}
 \end{equation}
 1.36 for 30~s.  A derivative time $\tau_D=\tau_m$ makes $T_m+\tau_D\,dT_m/dt=T$ by
-Eq.~\eqref{eq:li-lag}, so the proportional and derivative parts together act on the temperature of the reactor;
+Eq.~\eqref{eq:li-lag}, so the proportional and derivative parts together act on the temperature of the reactor, exactly so only for a continuous derivative;
 the integral still acts on $T_m$.
 
 \paragraph{A steady error.}  A vessel that loses heat to a room at $T_a$ settles at
@@ -62123,7 +62138,7 @@ T-T_m=\frac{UA_m\,(T_m-T_a)}{F c_p}.
 \label{eq:li-loss}
 \end{equation}
 Integral action brings $T_m$ to the setpoint, so the reactor carries the whole error.  With $F c_p=6$~W/K,
-$T_m=325.45$~K and $T_a=300$~K a loss of 1~W/K gives 4.24~K, equal to the run.
+$T_m=325.45$~K and $T_a=300$~K a loss of 1~W/K gives 4.24~K, equal to the run.  The jacket gives it away: it rests hotter by the error over $K$.
 
 \paragraph{Noise and a filter.}  The room temperature of a vessel of 5~s with 0.3~W/K follows a
 pseudorandom binary sequence of 511 moves of 2~s, $300\pm20$~K.  Standard deviations are taken over one whole
@@ -62151,7 +62166,8 @@ upsets the reactor; it has to be designed together with the controller.  Filters
 
 \paragraph{The sample time.}  With an output held for $\Delta t$ the first interval ends at
 $T_0+K\,\Delta u\,(1-e^{-\Delta t/\tau})$.  For $\Delta t=30$~s and $\Delta u=20$~K this is 7.9~K above the setpoint, and
-the run agrees.  The overshoot is 1\,\% at 5~s, 24\,\% at 10~s, 169\,\% at 30~s, and at 60~s the swings grow.
+the run agrees.  The overshoot is 1\,\% at 5~s, 24\,\% at 10~s, 169\,\% at 30~s, and at 60~s the swings grow until the run leaves
+300 to 400~K after 150~s.
 
 \paragraph{A limit.}  A feed 10~K colder needs $10\,F c_p/UA=1.2$~K more in the jacket, 326.2~K.  With an upper limit of
 326~K the reactor stays 0.19~K below the setpoint, and the settings do not matter.

@@ -61,6 +61,12 @@ export const wrongAt = (loss: number): (typeof WRONG.rows)[number] => WRONG.rows
 export const samplingAt = (every: number): (typeof SAMPLING)[number] => SAMPLING.find((r) => r.every === every)!;
 export const limitedAt = (high: number): (typeof LIMITED)[number] => LIMITED.find((r) => r.high === high)!;
 
+/** page: the instants of the largest temperature and of the largest reading, s, on the record of one point every 2 s, with the reactor at the second. */
+export function tops(tau: Lag): { reactor: number; reading: number; then: number } {
+  const { T, pv, dt } = pocket(tau).curve, i = T.indexOf(Math.max(...T)), j = pv.indexOf(Math.max(...pv));
+  return { reactor: i * dt, reading: j * dt, then: T[j]! };
+}
+
 // ---- the page's arithmetic -------------------------------------------------------------------------
 
 /** page: first move of the jacket for the setpoint step, K. */
@@ -72,6 +78,13 @@ export const volumeOf = (tau: number): number => (1000 * holdupOf(tau)) / BASE.h
 export const readingError = (loss: number, reading = BASE.setpoint): number => (loss * (reading - WRONG.room)) / FCP;
 /** page: with an integral time equal to the time constant of the reactor, controller and reactor together act as an integrator of this rate, 1/s. */
 export const rate = (Kc: number): number => (BASE.K * Kc) / BASE.Ti;
+/** How many times faster than the reactor by itself the loop of Example 1 may be asked to be. */
+export const SPEEDS = [1, 2, 4] as const;
+export type Speed = (typeof SPEEDS)[number];
+/** page: gain and response time of that loop; with the integral time equal to the time constant it closes the distance along one exponential. */
+export const speedOf = (k: Speed): { Kc: number; lambda: number } => ({ Kc: k / BASE.K, lambda: BASE.tau / k });
+/** page: the gap of the jacket that a heat loss of the pocket opens, turned into kelvin of reactor. */
+export const hiddenBy = (jacket: number, before: number): number => BASE.K * (jacket - before);
 const DEG = 180 / Math.PI;
 /** page: angle in degrees by which n equal vessels of total residence time tau turn a wave of w rad/s; n = 0 stands for a true delay. */
 export const turn = (w: number, tau: number, n: number): number => DEG * (n ? n * Math.atan((w * tau) / n) : w * tau);

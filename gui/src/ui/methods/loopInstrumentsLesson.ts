@@ -51,9 +51,14 @@ export const LOOP_INSTRUMENTS_STEPS: readonly LessonStep[] = [
     body: "In a simulation the controller usually knows the temperature of the reactor exactly and at once.  No plant has such a controller.  It is still the right place to begin, because every later trouble can then be measured against it.\n\n"
       + "The plant is the stirred reactor of the chapter Test and tune, 1 L of liquid with a jacket around it.  This time the controller holds the temperature of the liquid, and it does so by moving the temperature of the jacket.  The step test of that chapter gives the two numbers needed.  "
       + "For each kelvin of jacket the liquid ends 0.94 K hotter, and it gets there along an exponential with a {@time-constant|time constant} of 27 s.  The dead time is zero.\n\n"
-      + "Without a dead time the controller may be strong.  Its gain is chosen so that the loop is four times as fast as the reactor left alone.\n\n"
+      + "Without a dead time the controller may be strong.  How strong decides how fast the loop is.  The rule below sets the integral time equal to the time constant of the liquid.  The liquid then climbs at a rate proportional to the distance that is left, which is again an exponential, but a faster one.  Its response time λ is the wish of the engineer.  Here the loop is asked to be four times as fast as the reactor left alone.\n\n"
       + "The drawing shows the loop.  The reactor sends a sample to a sensor, the sensor sends a reading to the controller, and the controller sends an order to the jacket.  The numbers in circles are the sections of this chapter, each at the place that it disturbs.  "
       + "Everything else stays as it is: the same reactor, the same settings, one change at a time.  Example 1 shows the loop with nothing disturbed.",
+    derivation: [
+      { step: "The balance of the liquid, written as a lag, and the controller with an integral time equal to τ.", eq: String.raw`\begin{array}{l} \tau\,\dfrac{\mathrm{d}T}{\mathrm{d}t} + (T - T_0) = K\,(u - u_0) \\[2ex] u - u_0 = K_c\left(e + \dfrac{1}{\tau}\displaystyle\int_0^t e\,\mathrm{d}t\right) \end{array}` },
+      { step: "Both hold at every instant if the liquid climbs in proportion to the error e, the distance left to the setpoint.", eq: String.raw`\frac{\mathrm{d}T}{\mathrm{d}t} = \frac{K K_c}{\tau}\,e` },
+      { step: "This is an exponential with the response time λ.  Solved for the gain, it is the rule.", eq: String.raw`\lambda = \frac{\tau}{K K_c}` },
+    ],
     formula: String.raw`K_c = \frac{\tau}{K\,\lambda} \qquad \tau_I = \tau`,
     where: [
       { sym: "K_c", means: "Gain of the controller: kelvin of jacket for each kelvin of error.", unit: "K/K" },
@@ -61,6 +66,10 @@ export const LOOP_INSTRUMENTS_STEPS: readonly LessonStep[] = [
       { sym: "K", means: "Gain of the process: final rise of the liquid for one kelvin of jacket.", unit: "K/K" },
       { sym: "\\lambda", means: "Response time wanted for the closed loop, here a quarter of τ.", unit: "s" },
       { sym: "\\tau_I", means: "Integral time.", unit: "s" },
+      { sym: "T, T_0", means: "Temperature of the liquid, and its value before the change.", unit: "K" },
+      { sym: "u, u_0", means: "Temperature of the jacket, and its value before the change.", unit: "K" },
+      { sym: "e", means: "Error: setpoint minus temperature.", unit: "K" },
+      { sym: "t", means: "Time.", unit: "s" },
     ],
     leadsTo: { tool: "plant-test", toolLabel: "Test and tune", stepTitle: "Three rules, three controllers",
       body: "That section explains where the rule comes from and what the integral time does." },
@@ -72,7 +81,7 @@ export const LOOP_INSTRUMENTS_STEPS: readonly LessonStep[] = [
     body: "Put a cold spoon into hot tea.  The spoon needs a moment to get hot, and during that moment it reports a temperature that is not the tea's.  A thermometer in its pocket is such a spoon.  Its reading runs behind the truth, and this running behind is called measurement lag.\n\n"
       + "In the runs the pocket is a small stirred vessel placed after the reactor.  The stream from the reactor has to replace the liquid in it before the new temperature shows.  The time this takes is the residence time of the vessel.  The control chooses it.\n\n"
       + "Look at the first seconds of the upper plot.  The setpoint moves up and the jacket gets hot.  The reactor passes the setpoint after less than 10 s.  The pocket has noticed only a part of this, so the controller goes on heating.  When the reading at last reaches the setpoint, the reactor is far above it.  On the way down the same thing happens again.\n\n"
-      + "Now compare the two peaks.  The panel shows the reading, and the reading is a smoothed copy of the truth.  A slower pocket does two things at once.  It makes the reactor swing more, and it hides a larger part of the swing.  Try the slowest pocket.  The trend on the panel looks poor but bearable, and the reactor has gone almost five times as far.",
+      + "Now compare the two peaks.  They do not come together.  The reactor is highest first.  The reading goes on climbing as long as the reactor is hotter than the pocket, so it is highest where the two curves cross.  The panel shows the reading, and the reading is a smoothed copy of the truth.  A slower pocket does two things at once.  It makes the reactor swing more, and it hides a larger part of the swing.  Try the slowest pocket.  The trend on the panel looks poor but bearable, and the reactor has gone almost five times as far.",
     note: "In the engine: the pocket is a `dynamicCSTR` with no reaction, and the PID measures the temperature in it.",
     formula: String.raw`\tau_m\,\frac{\mathrm{d}T_m}{\mathrm{d}t} = T - T_m \qquad \tau_m = \frac{n_m}{F}`,
     where: [
@@ -90,14 +99,14 @@ export const LOOP_INSTRUMENTS_STEPS: readonly LessonStep[] = [
     n: 3,
     title: "A line is worse than a tank",
     body: "Suppose the thermometer sits some meters away, at the end of a narrow tube.  The tube holds as much liquid as a pocket of 30 s.  Is that the same thing?\n\n"
-      + "It is not.  A pocket mixes.  The first drop of hot liquid already moves the reading a little, and the controller gets some news at once.  In a tube the hot liquid stands in a queue.  The reading does not move at all, and then it moves quickly.\n\n"
-      + "The tube is modeled as five small stirred vessels in a row, 6 s each.  This is an approximation of a delay, and a true delay would be harder still.\n\n"
+      + "It is not.  A pocket mixes.  The first drop of hot liquid already moves the reading a little, and the controller gets some news at once.  In a tube the hot liquid stands in a queue.  In an ideal tube the reading would not move at all for 30 s, and then it would move at once.\n\n"
+      + "The tube is modeled as five small stirred vessels in a row, 6 s each.  This is an approximation of a delay: a little of the news arrives early and a part of it late.  A true delay would be harder still.\n\n"
       + "Send a slow wave round the loop to see the difference.  Every part of the loop turns the wave back by an angle.  The controller and the reactor turn it together by a quarter turn, here at every frequency.  One stirred vessel adds less than a second quarter, however fast the wave.  Five vessels can add up to five quarters.  "
       + "At half a turn in all, the correction arrives upside down and pushes the swing instead of stopping it.  If the wave also comes back larger than it left, the swing grows.\n\n"
-      + "The first plot draws these angles.  The line of the pocket stays above half a turn for ever, and the line of the tube goes through it.  The second plot shows the two runs.  With the tube the swings grow, until the jacket goes from one of its limits to the other and back.  Only the limits stop the growth.",
+      + "The first plot draws these angles.  The line of the pocket never reaches half a turn, and the line of the tube goes through it.  The second plot shows the two runs.  With the tube the swings grow, until the jacket goes from one of its limits to the other and back.  Only the limits stop the growth.",
     formula: String.raw`\begin{array}{l} \varphi = -90^\circ - m\,\arctan\!\left(\dfrac{\omega\tau_m}{m}\right) \\[2ex] G = \dfrac{K K_c}{\tau_I\,\omega}\left[1 + \left(\dfrac{\omega\tau_m}{m}\right)^{2}\right]^{-m/2} \end{array}`,
     where: [
-      { sym: "\\varphi", means: "Angle by which the wave is turned in one trip round the loop; half a turn is −180°.", unit: "°" },
+      { sym: "\\varphi", means: "Angle by which the wave is turned in one trip round the loop, the arctangent taken in degrees; half a turn is −180°.", unit: "°" },
       { sym: "G", means: "Size of the wave after one trip, over its size at the start." },
       { sym: "m", means: "Number of equal vessels in the row." },
       { sym: "\\omega", means: "Frequency of the wave.", unit: "rad/s" },
@@ -113,7 +122,7 @@ export const LOOP_INSTRUMENTS_STEPS: readonly LessonStep[] = [
     body: "The best remedy is a faster pocket: a thin wall, little liquid, and a stream that moves quickly past it.  If the slow pocket has to stay, the controller has to know about it.\n\n"
       + "One way is to push less.  With a quarter of the gain the controller waits for the news to arrive before it has gone too far.  How much gain is allowed can be computed.  A common wish is a {@phase-margin|phase margin} of 45°, and Example 4 finds the gain that gives it.\n\n"
       + "The other way is to look at the slope.  A reading that climbs fast tells that the reactor is already further on.  This is derivative action.  Something neat happens when the derivative time is set equal to the residence time of the pocket.  "
-      + "The reading plus its slope times that time is exactly the temperature of the reactor, as the lines below show.  The proportional part of the controller then acts as if the pocket were not there.  The integral part still adds up the late reading, so some overshoot remains.\n\n"
+      + "On paper, the reading plus its slope times that time is the temperature of the reactor, as the lines below show.  A real controller takes the slope from two readings, so it comes close and no more.  The proportional part of the controller then acts as if the pocket were not there.  The integral part still adds up the late reading, so some overshoot remains.\n\n"
       + "The first plot shows the setpoint change.  Both remedies cut the swing to about a third or less.  The second plot shows the reactor after the feed has become 10 K colder.  Here they part.  The gentle controller lets the temperature sag further than before, and the one that looks ahead catches it early.  "
       + "Is derivative action then the better remedy?  So far, yes.  Section 6 shows what it costs.",
     derivation: [
@@ -136,7 +145,7 @@ export const LOOP_INSTRUMENTS_STEPS: readonly LessonStep[] = [
     body: "A pocket sticks out of the hot reactor into a cooler room, and it loses heat on its way out, like the handle of a pan.  The liquid around the thermometer is then a little colder than the reactor.  The thermometer is in perfect order.  It reports truthfully the temperature of the wrong place.\n\n"
       + "What does the controller make of this?  Integral action is famous for removing every error.  It removes the error that it can see.  It goes on heating until the reading stands on the setpoint, and then it rests.  At that moment the reactor stands above the setpoint by the whole error of the pocket.  "
       + "The loop has not removed the error.  It has moved it out of the instrument and into the product.\n\n"
-      + "The figure shows four pockets, from a well insulated one to a bare one.  The blue marks are what the panel shows, and they are all in the same place.  The orange marks are the reactor.  No trend, no alarm on the reading and no better tuning can show the difference.\n\n"
+      + "The figure shows four pockets, from a well insulated one to a bare one.  The blue marks are what the panel shows, and they are all in the same place.  The orange marks are the reactor.  No trend of the reading, no alarm on it and no better tuning can show the difference.\n\n"
       + "Two words help here.  A sensor is repeatable when it gives the same answer to the same question, and accurate when the answer is right.  This pocket is repeatable and not accurate.  Such an error moves the operating point and then stays quiet.  "
       + "An operator may never notice it, or may have learned to write a lower setpoint.  An error that is not repeatable moves the jacket all day, and that is the next section.",
     formula: String.raw`\begin{array}{l} F c_p\,(T - T_m) = U\!A_m\,(T_m - T_a) \\[2ex] T - T_m = \dfrac{U\!A_m\,(T_m - T_a)}{F c_p} \end{array}`,
@@ -159,14 +168,14 @@ export const LOOP_INSTRUMENTS_STEPS: readonly LessonStep[] = [
       + "The figure has one block for each controller, over the same four minutes.  Compare the readings in the top row first.  They look much alike.  Then compare the jackets.  They do not.  The gentle controller hardly moves it, the strong one shakes it, and derivative action throws it about, because noise is almost nothing but slope.  "
       + "This is the price that section 4 announced.\n\n"
       + "The bottom row is the reactor.  With the controller switched off, this line would be perfectly flat.  All the movement in it was made by the loop.\n\n"
-      + "The table of Example 6 also gives the travel of the jacket, all its ups and downs added together, per minute.  Behind the jacket there is a valve, and a valve that travels all day wears out.",
+      + "The table of Example 6 also gives the travel of the jacket, all its ups and downs added together, per minute.  Behind the jacket there is a valve, and a valve that travels all day wears out.  How far the valve moves for each kelvin depends on the valve, so the number serves to compare controllers.",
     formula: String.raw`\Delta u = -K_c\left(\Delta T_m + \tau_D\,\frac{\mathrm{d}T_m}{\mathrm{d}t}\right)`,
     where: [
       { sym: "\\Delta u", means: "Quick movement of the jacket temperature.", unit: "K" },
       { sym: "\\Delta T_m", means: "Quick movement of the reading.", unit: "K" },
       { sym: "K_c", means: "Gain of the controller.", unit: "K/K" },
       { sym: "\\tau_D", means: "Derivative time, zero for a controller without derivative action.", unit: "s" },
-      { sym: "\\mathrm{d}T_m/\\mathrm{d}t", means: "Slope of the reading.", unit: "K/s" },
+      { sym: "\\mathrm{d}T_m/\\mathrm{d}t", means: "Slope of the reading; it was zero before the movement.", unit: "K/s" },
     ],
   },
   {
@@ -238,8 +247,8 @@ export function loopInstrumentsQuiz(): QuizQuestion[] {
       feedback: `The reactor overshot by ${f(p30.overshoot, 0)} %.  A pocket averages the recent past, so it flattens every peak.  An accurate sensor can still be late.`,
       hint: "The spoon is always behind the tea.", hintStep: 2 },
     { id: "loop-instruments-line", steps: [3], origins: ["engine", "page"],
-      q: "The pocket of 30 s is replaced by a tube that also holds 30 s of liquid. The loop, which swung but settled, now swings without end. Why?",
-      options: ["the tube brings no early news, and its correction can arrive upside down", "the tube holds more liquid", "the tube cools the sample", "small vessels are too fast for the controller"], correct: 0,
+      q: "The pocket of 30 s is replaced by a tube that also holds 30 s of liquid, run as five small vessels in a row. The loop, which swung but settled, no longer settles. Why?",
+      options: ["the tube brings hardly any early news, and the correction can arrive upside down", "the tube holds more liquid", "the tube cools the sample", "small vessels are too fast for the controller"], correct: 0,
       feedback: `One stirred vessel turns a wave by less than a quarter turn.  Five in a row turn it further, and at half a turn in all the wave comes back ${f(comesBack(halfTurn(30, LINE.taus.length)!, BASE.tight, 30, LINE.taus.length), 1)} times as large as it left.`,
       hint: "Compare the first drop in a pocket with the first drop in a queue.", hintStep: 3 },
     { id: "loop-instruments-wrong", steps: [5], origins: ["engine", "page"],

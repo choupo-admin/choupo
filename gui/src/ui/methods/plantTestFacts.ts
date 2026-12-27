@@ -73,12 +73,28 @@ export const normal = (what: "x" | "T"): number[] => { const v = CURVE[what], en
 export function crossing(y: readonly number[], dt: number, level: number): number {
   const i = Math.max(1, y.findIndex((v) => v >= level)); return dt * (i - 1 + (level - y[i - 1]!) / (y[i]! - y[i - 1]!));
 }
-export const T35 = crossing(normal("x"), CURVE.dt, 0.353), T85 = crossing(normal("x"), CURVE.dt, 0.853), T63 = crossing(normal("x"), CURVE.dt, 1 - Math.exp(-1));
-/** page: the two-crossings construction. */
-export const twoPoint = (a: number, b: number): { tau: number; theta: number } => ({ tau: 0.67 * (b - a), theta: 1.3 * a - 0.29 * b });
+export const LEVELS = [0.353, 0.853] as const;
+export const T35 = crossing(normal("x"), CURVE.dt, LEVELS[0]), T85 = crossing(normal("x"), CURVE.dt, LEVELS[1]), T63 = crossing(normal("x"), CURVE.dt, 1 - Math.exp(-1));
+/** page: the two logarithms of the levels, ln 1/(1 - level): the crossings are theta + LOG35 tau and theta + LOG85 tau. */
+export const LOG35 = -Math.log(1 - LEVELS[0]), LOG85 = -Math.log(1 - LEVELS[1]);
+/** page: the two-crossings construction, exact for the model. */
+export const twoPoint = (a: number, b: number): { tau: number; theta: number } => { const tau = (b - a) / (LOG85 - LOG35); return { tau, theta: a - LOG35 * tau }; };
+/** The published recipe with its rounded coefficients; the engine prints it beside its fit (`tau_twoPoint`, `theta_twoPoint`). */
+export const RECIPE = { span: 0.67, first: 1.3, second: 0.29 } as const;
+export const recipe = (a: number, b: number): { tau: number; theta: number } => ({ tau: RECIPE.span * (b - a), theta: RECIPE.first * a - RECIPE.second * b });
 export const RULER = { ...twoPoint(T35, T85), K: RISE / STEP_K };
 /** page: the model with a gain, a lag and a dead time, as a part of its final change. */
 export const model = (t: number, tau: number, theta: number): number => (t <= theta ? 0 : 1 - Math.exp(-(t - theta) / tau));
+
+/** Dead times that a ruler may give (Example 1 says 25), s. */
+export const GUESSES = [15, 20, 25, 30] as const;
+export type Guess = (typeof GUESSES)[number];
+/** page: the model with a chosen dead time that still passes through the record at 63.2 % of the change, the largest distance
+ *  between the two as a part of the change, and the Ziegler-Nichols gain that follows. */
+export function guessed(theta: number): { tau: number; gap: number; Kc: number } {
+  const tau = T63 - theta, gap = Math.max(...normal("x").map((v, i) => Math.abs(v - model(i * CURVE.dt, tau, theta))));
+  return { tau, gap, Kc: (0.9 * tau) / (RULER.K * theta) };
+}
 
 // ---- the page's arithmetic: rules and hand balances --------------------------------------------------
 
@@ -103,12 +119,26 @@ export function openLoop(w: number, K: number, s: Setting, line: readonly number
   for (const lag of [LAG_X, LAG_T, ...line]) { phase -= Math.atan(w * lag); gain /= Math.hypot(1, w * lag); }
   return { phase, gain };
 }
+/** page: what the size of that wave is made of: gain times gain, the integral part, the two lags of the reactor, the line. */
+export function waveParts(w: number, K: number, s: Setting, line: readonly number[]): { push: number; integral: number; lags: readonly [number, number]; line: number } {
+  const lag = (t: number): number => 1 / Math.hypot(1, w * t);
+  return { push: K * s.Kc, integral: Math.hypot(1, 1 / (w * s.Ti)), lags: [lag(LAG_T), lag(LAG_X)], line: line.reduce((q, t) => q * lag(t), 1) };
+}
 /** page: frequency at which the phase passes -180 degrees and the gain there; undefined when it never does. */
 export function critical(K: number, s: Setting, line: readonly number[]): { w: number; gain: number } | undefined {
   let lo = 1e-4, hi = 0.5;
   if (openLoop(hi, K, s, line).phase > -Math.PI) return undefined;
   for (let i = 0; i < 60; i++) { const m = Math.sqrt(lo * hi); if (openLoop(m, K, s, line).phase > -Math.PI) lo = m; else hi = m; }
   return { w: lo, gain: openLoop(lo, K, s, line).gain };
+}
+
+/** An oil heater invented for the last problem: step of the steam valve in %, rise in degrees C, the two crossings and the interval of the recorder in s. */
+export const OIL = { step: 4, rise: 9, t35: 95, t85: 250, record: 10 } as const;
+/** page: its three numbers, the settings of two rules, and the dead time if the first crossing came one record earlier. */
+export function oilHeater(): { K: number; tau: number; theta: number; early: number; t2: number; zn: Setting; imc: Setting } {
+  const K = OIL.rise / OIL.step, { tau, theta } = twoPoint(OIL.t35, OIL.t85);
+  const other = twoPoint(OIL.t35 - OIL.record, OIL.t85);
+  return { K, tau, theta, early: other.theta, t2: other.tau, zn: ruleOf("zn", K, tau, theta), imc: ruleOf("imc", K, tau, theta) };
 }
 
 // ---- the pulses -----------------------------------------------------------------------------------------
