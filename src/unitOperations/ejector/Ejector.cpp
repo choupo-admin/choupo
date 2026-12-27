@@ -321,7 +321,7 @@ struct Diffused
 Diffused diffuserPressure(const States& states, const ThermoPackage& thermo,
                           const std::string& who, const std::string& what,
                           const SpecifiedState& x, const sVector& z_x,
-                          scalar H_target, scalar P_s, scalar P_m)
+                          scalar h_stop, scalar P_s, scalar P_m)
 {
     AdvisoryFrame walk("the search for the diffuser's pressure (Eq. 5) of "
                        + who, /*trial=*/true);
@@ -333,7 +333,7 @@ Diffused diffuserPressure(const States& states, const ThermoPackage& thermo,
         st = states.at(SpecPair::PS, P_s * std::exp(u), x.S, z_x, seedT,
                        "the diffuser's isentrope" + what);
         seedT = st.T;
-        return st.H - H_target;
+        return st.H - h_stop;     // the search is in P; each state comes from specifiedFlash
     };
 
     //  The interval's upper end is the motive pressure itself, and it can be
