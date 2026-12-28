@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Self-test: cognac_table.py finds each component's structure, or refuses by name.
 
-Defect it would catch: a component whose record carries no `InChI` reaching the
+Defect it would catch: a component with no structure (case record or catalogue STRUCTURES) reaching the
 network with no structure (or with another component's), and a refusal that does
 not say which component and which key is missing.  Needs neither the COGNAC
 package nor RDKit: it exercises the reading of the records only, on scratch
@@ -20,12 +20,12 @@ tmp = Path(tempfile.mkdtemp())
 std, case = tmp / "standards", tmp / "case"
 (std / "components").mkdir(parents=True)
 (case / "constant" / "components").mkdir(parents=True)
-(std / "components" / "water.dat").write_text(
-    'name water;\n//  InChI "InChI=1S/commented-out";\nInChI "InChI=1S/H2O/h1H2";\nformula H2O;\n')
-(std / "components" / "ethanol.dat").write_text("name ethanol;\nformula C2H6O;\n")
+(std / "components" / "STRUCTURES").write_text(
+    'structures\n{\n    //  NaCl  { InChI "InChI=1S/commented-out"; via cas; }\n'
+    '    water  { InChI "InChI=1S/H2O/h1H2"; via casAndName; }\n'
+    '    ethanol  { InChI "InChI=1S/C2H6O/c1-2-3/h3H,2H2,1H3"; via casAndName; }\n}\n')
 (case / "constant" / "components" / "ethanol.dat").write_text(
-    'name ethanol;\nInChI "InChI=1S/C2H6O/c1-2-3/h3H,2H2,1H3";\n')
-(std / "components" / "NaCl.dat").write_text("name NaCl;\nformula NaCl;\n")
+    'name ethanol;\nInChI "InChI=1S/C2H6O/c1-2-3/h3H,2H2,1H3/local";\n')
 
 fails = []
 
@@ -37,12 +37,12 @@ def expect(cond, what):
 
 got = ct.structures(["water", "ethanol"], {}, case, std)
 expect(got["water"] == ("inchi", "InChI=1S/H2O/h1H2"), f"water read from the catalogue record: {got}")
-expect(got["ethanol"][1].startswith("InChI=1S/C2H6O"), f"ethanol read from the case's own record: {got}")
+expect(got["ethanol"][1].endswith("/local"), f"ethanol read from the case's own record first: {got}")
 got = ct.structures(["water"], {"water": "O"}, case, std)
 expect(got["water"] == ("smiles", "O"), "--structure wins over the record")
 
-for names, needle in ((["water", "NaCl"], "NaCl.dat has no `InChI` key"),
-                      (["water", "unobtainium"], "unobtainium (no component record")):
+for names, needle in ((["water", "NaCl"], "component(s) NaCl:"),
+                      (["water", "unobtainium"], "component(s) unobtainium:")):
     try:
         ct.structures(names, {}, case, std)
         fails.append(f"{names}: not refused")
@@ -55,6 +55,6 @@ if fails:
     for f in fails:
         print("  - " + f)
     sys.exit(1)
-print("test_cognac_table: OK -- a record's InChI is read (case record first), --structure wins,"
-      " a component without either is refused by name with the missing key.  NOT CHECKED: the"
+print("test_cognac_table: OK -- the case record's InChI wins over the catalogue's STRUCTURES line, --structure wins,"
+      " a component without either is refused by name .  NOT CHECKED: the"
       " InChI -> SMILES step (RDKit) and the network itself.")

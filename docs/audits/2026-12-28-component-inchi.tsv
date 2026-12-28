@@ -3,7 +3,7 @@
 # Checks: the CAS number gives ONE structure; the name, when PubChem knows it, gives the SAME one; the formula of the InChI equals the record's `formula`;
 #   MW from that formula (standard atomic weights) within 0.05 % of the record's `MW`.  No measured value is taken.  via: CAS+name, CAS (name unknown to PubChem), name (record has no CAS).
 # status confirmed = may be written as `InChI "<value>";` at the top of the record; doubt = left without (reason in note); excluded = no molecular structure by decision (class).
-# Not written into the records because a new key changes each record's computational hash (choupoProps --canonical-hash), so every case that pins it must be re-pinned.
+# The HOME of these structures is data/standards/components/STRUCTURES (confirmed rows only); this file is the curation record (checks, doubts decided, exclusions).  The key moves into the records at the standards-form migration, with one re-pin.
 component	status	class	CAS	InChI	via	formula	MW_record	MW_formula	inNetworkDomain	stereo	note
 1122Tetrachloroethane	confirmed	molecular	79-34-5	InChI=1S/C2H2Cl4/c3-1(4)2(5)6/h1-2H	CAS+name	C2H2Cl4	167.8380	167.8380	yes	no	
 112Trichloroethane	confirmed	molecular	79-00-5	InChI=1S/C2H3Cl3/c3-1-2(4)5/h2H,1H2	CAS+name	C2H3Cl3	133.4042	133.3960	yes	no	
@@ -575,8 +575,8 @@ vinylChloride	confirmed	molecular	75-01-4	InChI=1S/C2H3Cl/c1-2-3/h2H,1H2	CAS+nam
 vinylPropionate	confirmed	molecular	105-38-4	InChI=1S/C5H8O2/c1-3-5(6)7-4-2/h4H,2-3H2,1H3	CAS+name	C5H8O2	100.1170	100.1170	yes	no	
 water	confirmed	molecular	7732-18-5	InChI=1S/H2O/h1H2	CAS+name	H2O	18.015	18.0150	yes	no	
 Xe	confirmed	molecular	7440-63-3	InChI=1S/Xe	CAS+name	Xe1	131.2930	131.2930	no	no	
-Dichloroethane	doubt	molecular	107-06-2			C2Cl2H4	98.9590				CAS and name ('dichloroethane') give different structures: InChI=1S/C2H4Cl2/c3-1-2-4/h1-2H2 vs InChI=1S/C2H4Cl2/c1-2(3)4/h2H,1H3
-lacticAcid	doubt	molecular	-			C3H6O3	90.078				the record says the enantiopure acid without saying which (L or D); the name gives the unspecified structure InChI=1S/C3H6O3/c1-2(4)3(5)6/h2,4H,1H3,(H,5,6)
+Dichloroethane	confirmed	molecular	107-06-2	InChI=1S/C2H4Cl2/c3-1-2-4/h1-2H2	CAS	C2Cl2H4	98.9590		yes	no	decided 2026-12-28: the record's CAS 107-06-2 is 1,2-dichloroethane, and 1,1-dichloroethane has its own record (11Dichloroethane); the name alone is ambiguous
+lacticAcid	confirmed	molecular	-	InChI=1S/C3H6O3/c1-2(4)3(5)6/h2,4H,1H3,(H,5,6)	name	C3H6O3	90.078		yes	no	decided 2026-12-28: no stereo layer -- the record says the enantiopure acid but not which one, so the structure claims neither
 akermanite	excluded	mineral	-			Ca2MgSi2O7					mineral or network solid
 anthophyllite	excluded	mineral	-			Mg7Si8O22(OH)2					mineral or network solid
 artinite	excluded	mineral	-			Mg2CO3(OH)2:3H2O					mineral or network solid

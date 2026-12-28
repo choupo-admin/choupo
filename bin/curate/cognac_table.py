@@ -18,10 +18,10 @@ whose self-consistent residual the modified-UNIFAC equations do not have.
 
 THE INPUTS.  The components are read from the case's constant/thermoPhysPropDict
 (`components ( ... );`).  Each one's structure is `--structure <name>=<SMILES>` when
-given, else the standard InChI its component record holds (key `InChI`, at the top of
-the record: the case's own constant/components/<name>.dat, else the catalogue's
-data/standards/components/<name>.dat), turned into SMILES with RDKit; a component
-with neither is refused by name, naming the record and the key it lacks.  The package is found by `--cognac` or the environment variable
+given, else a standard InChI, turned into SMILES with RDKit: the key `InChI` at the top
+of the case's own constant/components/<name>.dat (a user's compound), else the line of
+data/standards/components/STRUCTURES (the catalogue's one home until the key moves into
+the records).  A component with none is refused by name.  The package is found by `--cognac` or the environment variable
 CHOUPO_COGNAC (the directory that holds the `cognac` package, i.e. the clone); run this
 with a Python that has torch, RDKit and NumPy.  The weights are checked against the
 package's own checkpoints/SHA256SUMS.json before use.
@@ -72,34 +72,37 @@ def _uncomment(text):
     return re.sub(r"//[^\n]*", "", text)
 
 
-def record_inchi(name, case, std=STD):
-    """(InChI or None, the record file read or None) for component `name`."""
-    for f in (case / "constant" / "components" / f"{name}.dat",
-              std / "components" / f"{name}.dat"):
-        if f.is_file():
-            m = re.search(r'^InChI\s+"([^"]+)"\s*;', _uncomment(f.read_text()), flags=re.M)
-            return (m.group(1) if m else None), f
-    return None, None
+def catalogue_structures(std=STD):
+    """name -> InChI of data/standards/components/STRUCTURES (the catalogue's one home)."""
+    f = std / "components" / "STRUCTURES"
+    if not f.is_file():
+        return {}
+    return dict(re.findall(r'^\s*(\S+)\s*\{\s*InChI\s+"([^"]+)"', _uncomment(f.read_text()), flags=re.M))
 
 
 def structures(names, given, case, std=STD):
-    """name -> ("smiles", s) from --structure, or ("inchi", i) from the record.
-    Refuses, by name, every component that has neither."""
+    """name -> ("smiles", s) from --structure, or ("inchi", i) from the case's own
+    record (key `InChI`) or the catalogue's STRUCTURES.  Refuses, by name, every
+    component that has none."""
+    cat = catalogue_structures(std)
     out, missing = {}, []
     for c in names:
+        local = case / "constant" / "components" / f"{c}.dat"
+        m = (re.search(r'^InChI\s+"([^"]+)"\s*;', _uncomment(local.read_text()), flags=re.M)
+             if local.is_file() else None)
         if c in given:
             out[c] = ("smiles", given[c])
-            continue
-        inchi, f = record_inchi(c, case, std)
-        if inchi:
-            out[c] = ("inchi", inchi)
-        elif f is None:
-            missing.append(f"{c} (no component record {c}.dat in the case or in data/standards/components/)")
+        elif m:
+            out[c] = ("inchi", m.group(1))
+        elif c in cat:
+            out[c] = ("inchi", cat[c])
         else:
-            missing.append(f"{c} ({f} has no `InChI` key)")
+            missing.append(c)
     if missing:
-        refuse("no structure for component(s) " + "; ".join(missing) + ": curate the"
-               " record's `InChI`, or give --structure <name>=<SMILES>")
+        refuse("no structure for component(s) " + ", ".join(missing) + ": neither an `InChI`"
+               " key in the case's constant/components/<name>.dat nor a line in"
+               " data/standards/components/STRUCTURES (a salt, mineral, polymer or mixture has"
+               " none); give --structure <name>=<SMILES>")
     return out
 
 
