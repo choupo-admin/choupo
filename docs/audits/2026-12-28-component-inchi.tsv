@@ -1,0 +1,682 @@
+# Standard InChI of the molecular components of data/standards/components/, checked, NOT yet written into the records.
+# Origin: PubChem PUG REST (public identifiers only), by CAS registry number; the name (the record header's name, else one read from the record's identifier) as a cross-check; retrieved 2026-12-27/28.
+# Checks: the CAS number gives ONE structure; the name, when PubChem knows it, gives the SAME one; the formula of the InChI equals the record's `formula`;
+#   MW from that formula (standard atomic weights) within 0.05 % of the record's `MW`.  No measured value is taken.  via: CAS+name, CAS (name unknown to PubChem), name (record has no CAS).
+# status confirmed = may be written as `InChI "<value>";` at the top of the record; doubt = left without (reason in note); excluded = no molecular structure by decision (class).
+# Not written into the records because a new key changes each record's computational hash (choupoProps --canonical-hash), so every case that pins it must be re-pinned.
+component	status	class	CAS	InChI	via	formula	MW_record	MW_formula	inNetworkDomain	stereo	note
+1122Tetrachloroethane	confirmed	molecular	79-34-5	InChI=1S/C2H2Cl4/c3-1(4)2(5)6/h1-2H	CAS+name	C2H2Cl4	167.8380	167.8380	yes	no	
+112Trichloroethane	confirmed	molecular	79-00-5	InChI=1S/C2H3Cl3/c3-1-2(4)5/h2H,1H2	CAS+name	C2H3Cl3	133.4042	133.3960	yes	no	
+11Dichloroethane	confirmed	molecular	75-34-3	InChI=1S/C2H4Cl2/c1-2(3)4/h2H,1H3	CAS+name	C2H4Cl2	98.95916	98.9540	yes	no	
+11Diethoxyethane	confirmed	molecular	105-57-7	InChI=1S/C6H14O2/c1-4-7-6(3)8-5-2/h6H,4-5H2,1-3H3	CAS+name	C6H14O2	118.1760	118.1760	yes	no	
+11Dimethylcyclohexane	confirmed	molecular	590-66-9	InChI=1S/C8H16/c1-8(2)6-4-3-5-7-8/h3-7H2,1-2H3	CAS+name	C8H16	112.2126	112.2160	yes	no	
+11Dimethylcyclopentane	confirmed	molecular	1638-26-2	InChI=1S/C7H14/c1-7(2)5-3-4-6-7/h3-6H2,1-2H3	CAS+name	C7H14	98.18607	98.1890	yes	no	
+1234Tetramethylbenzene	confirmed	molecular	488-23-3	InChI=1S/C10H14/c1-7-5-6-8(2)10(4)9(7)3/h5-6H,1-4H3	CAS+name	C10H14	134.2182	134.2220	yes	no	
+1235Tetramethylbenzene	confirmed	molecular	527-53-7	InChI=1S/C10H14/c1-7-5-8(2)10(4)9(3)6-7/h5-6H,1-4H3	CAS+name	C10H14	134.2182	134.2220	yes	no	
+123Trimethylbenzene	confirmed	molecular	526-73-8	InChI=1S/C9H12/c1-7-5-4-6-8(2)9(7)3/h4-6H,1-3H3	CAS+name	C9H12	120.1916	120.1950	yes	no	
+1245Tetramethylbenzene	confirmed	molecular	95-93-2	InChI=1S/C10H14/c1-7-5-9(3)10(4)6-8(7)2/h5-6H,1-4H3	CAS+name	C10H14	134.2182	134.2220	yes	no	
+124Trichlorobenzene	confirmed	molecular	120-82-1	InChI=1S/C6H3Cl3/c7-4-1-2-5(8)6(9)3-4/h1-3H	CAS+name	C6H3Cl3	181.447	181.4400	yes	no	
+124Trimethylbenzene	confirmed	molecular	95-63-6	InChI=1S/C9H12/c1-7-4-5-8(2)9(3)6-7/h4-6H,1-3H3	CAS+name	C9H12	120.1916	120.1950	yes	no	
+12Butadiene	confirmed	molecular	590-19-2	InChI=1S/C4H6/c1-3-4-2/h4H,1H2,2H3	CAS+name	C4H6	54.09044	54.0920	yes	no	
+12Butanediol	confirmed	molecular	584-03-2	InChI=1S/C4H10O2/c1-2-4(6)3-5/h4-6H,2-3H2,1H3	CAS+name	C4H10O2	90.1220	90.1220	yes	no	
+12Propanediol	confirmed	molecular	57-55-6	InChI=1S/C3H8O2/c1-3(5)2-4/h3-5H,2H2,1H3	CAS+name	C3H8O2	76.0950	76.0950	yes	no	
+12PropyleneOxide	confirmed	molecular	75-56-9	InChI=1S/C3H6O/c1-3-2-4-3/h3H,2H2,1H3	CAS+name	C3H6O	58.07804	58.0800	yes	no	
+13Butadiene	confirmed	molecular	106-99-0	InChI=1S/C4H6/c1-3-4-2/h3-4H,1-2H2	CAS+name	C4H6	54.09044	54.0920	yes	no	
+13Butanediol	confirmed	molecular	107-88-0	InChI=1S/C4H10O2/c1-4(6)2-3-5/h4-6H,2-3H2,1H3	CAS+name	C4H10O2	90.1220	90.1220	yes	no	
+13Dioxolane	confirmed	molecular	646-06-0	InChI=1S/C3H6O2/c1-2-5-3-4-1/h1-3H2	CAS+name	C3H6O2	74.0790	74.0790	yes	no	
+13Propanediol	confirmed	molecular	504-63-2	InChI=1S/C3H8O2/c4-2-1-3-5/h4-5H,1-3H2	CAS+name	C3H8O2	76.0950	76.0950	yes	no	
+14Butanediol	confirmed	molecular	110-63-4	InChI=1S/C4H10O2/c5-3-1-2-4-6/h5-6H,1-4H2	CAS+name	C4H10O2	90.121	90.1220	yes	no	
+14Dioxane	confirmed	molecular	123-91-1	InChI=1S/C4H8O2/c1-2-6-4-3-5-1/h1-4H2	CAS+name	C4H8O2	88.10513	88.1060	yes	no	
+16Hexanediol	confirmed	molecular	629-11-8	InChI=1S/C6H14O2/c7-5-3-1-2-4-6-8/h7-8H,1-6H2	CAS+name	C6H14O2	118.1760	118.1760	yes	no	
+1Butanamine	confirmed	molecular	109-73-9	InChI=1S/C4H11N/c1-2-3-4-5/h2-5H2,1H3	CAS+name	C4H11N	73.1390	73.1390	yes	no	record already carries InChIKey (agrees)
+1Butene	confirmed	molecular	106-98-9	InChI=1S/C4H8/c1-3-4-2/h3H,1,4H2,2H3	CAS+name	C4H8	56.1063	56.1080	yes	no	
+1Chlorobutane	confirmed	molecular	109-69-3	InChI=1S/C4H9Cl/c1-2-3-4-5/h2-4H2,1H3	CAS+name	C4H9Cl	92.5660	92.5660	yes	no	
+1Decanol	confirmed	molecular	112-30-1	InChI=1S/C10H22O/c1-2-3-4-5-6-7-8-9-10-11/h11H,2-10H2,1H3	CAS+name	C10H22O	158.2850	158.2850	yes	no	
+1Heptanol	confirmed	molecular	111-70-6	InChI=1S/C7H16O/c1-2-3-4-5-6-7-8/h8H,2-7H2,1H3	CAS+name	C7H16O	116.2013	116.2040	yes	no	
+1Heptene	confirmed	molecular	592-76-7	InChI=1S/C7H14/c1-3-5-7-6-4-2/h3H,1,4-7H2,2H3	CAS+name	C7H14	98.18607	98.1890	yes	no	
+1Hexanol	confirmed	molecular	111-27-3	InChI=1S/C6H14O/c1-2-3-4-5-6-7/h7H,2-6H2,1H3	CAS+name	C6H14O	102.1748	102.1770	yes	no	
+1Hexene	confirmed	molecular	592-41-6	InChI=1S/C6H12/c1-3-5-6-4-2/h3H,1,4-6H2,2H3	CAS+name	C6H12	84.15948	84.1620	yes	no	
+1HPerfluorooctane	confirmed	molecular	335-65-9	InChI=1S/C8HF17/c9-1(10)2(11,12)3(13,14)4(15,16)5(17,18)6(19,20)7(21,22)8(23,24)25/h1H	CAS+name	C8HF17	420.0620	420.0689	yes	no	
+1Methoxy2Propanol	confirmed	molecular	107-98-2	InChI=1S/C4H10O2/c1-4(5)3-6-2/h4-5H,3H2,1-2H3	CAS+name	C4H10O2	90.1220	90.1220	yes	no	
+1Methoxy2PropylAcetate	confirmed	molecular	108-65-6	InChI=1S/C6H12O3/c1-5(4-8-3)9-6(2)7/h5H,4H2,1-3H3	CAS	C6H12O3	132.1590	132.1590	yes	no	
+1Methyl1Ethylcyclopentane	confirmed	molecular	16747-50-5	InChI=1S/C8H16/c1-3-8(2)6-4-5-7-8/h3-7H2,1-2H3	CAS+name	C8H16	112.2126	112.2160	yes	no	
+1Methyl3NPropylbenzene	confirmed	molecular	1074-43-7	InChI=1S/C10H14/c1-3-5-10-7-4-6-9(2)8-10/h4,6-8H,3,5H2,1-2H3	CAS+name	C10H14	134.2182	134.2220	yes	no	
+1Methyl4NPropylbenzene	confirmed	molecular	1074-55-1	InChI=1S/C10H14/c1-3-4-10-7-5-9(2)6-8-10/h5-8H,3-4H2,1-2H3	CAS+name	C10H14	134.2182	134.2220	yes	no	
+1Methylindene	confirmed	molecular	767-59-9	InChI=1S/C10H10/c1-8-6-7-9-4-2-3-5-10(8)9/h2-8H,1H3	CAS+name	C10H10	130.1864	130.1900	yes	no	
+1Methylnaphthalene	confirmed	molecular	90-12-0	InChI=1S/C11H10/c1-9-5-4-7-10-6-2-3-8-11(9)10/h2-8H,1H3	CAS+name	C11H10	142.1971	142.2010	yes	no	
+1Nitrobutane	confirmed	molecular	627-05-4	InChI=1S/C4H9NO2/c1-2-3-4-5(6)7/h2-4H2,1H3	CAS+name	C4H9NO2	103.1198	103.1210	yes	no	
+1Nitropropane	confirmed	molecular	108-03-2	InChI=1S/C3H7NO2/c1-2-3-4(5)6/h2-3H2,1H3	CAS+name	C3H7NO2	89.09318	89.0940	yes	no	
+1Nonene	confirmed	molecular	124-11-8	InChI=1S/C9H18/c1-3-5-7-9-8-6-4-2/h3H,1,4-9H2,2H3	CAS+name	C9H18	126.2392	126.2430	yes	no	
+1Octanol	confirmed	molecular	111-87-5	InChI=1S/C8H18O/c1-2-3-4-5-6-7-8-9/h9H,2-8H2,1H3	CAS+name	C8H18O	130.2310	130.2310	yes	no	
+1Octene	confirmed	molecular	111-66-0	InChI=1S/C8H16/c1-3-5-7-8-6-4-2/h3H,1,4-8H2,2H3	CAS+name	C8H16	112.2126	112.2160	yes	no	
+1Pentanamine	confirmed	molecular	110-58-7	InChI=1S/C5H13N/c1-2-3-4-5-6/h2-6H2,1H3	CAS+name	C5H13N	87.1660	87.1660	yes	no	
+1Pentanol	confirmed	molecular	71-41-0	InChI=1S/C5H12O/c1-2-3-4-5-6/h6H,2-5H2,1H3	CAS+name	C5H12O	88.14818	88.1500	yes	no	
+1Pentene	confirmed	molecular	109-67-1	InChI=1S/C5H10/c1-3-5-4-2/h3H,1,4-5H2,2H3	CAS+name	C5H10	70.1329	70.1350	yes	no	
+1Phenylnaphthalene	confirmed	molecular	605-02-7	InChI=1S/C16H12/c1-2-7-13(8-3-1)16-12-6-10-14-9-4-5-11-15(14)16/h1-12H	CAS+name	C16H12	204.2665	204.2720	yes	no	
+1Propanol	confirmed	molecular	71-23-8	InChI=1S/C3H8O/c1-2-3-4/h4H,2-3H2,1H3	CAS+name	C3H8O	60.09502	60.0960	yes	no	
+1Propoxy2Propanol	confirmed	molecular	1569-01-3	InChI=1S/C6H14O2/c1-3-4-8-5-6(2)7/h6-7H,3-5H2,1-2H3	CAS+name	C6H14O2	118.1760	118.1760	yes	no	
+1Undecene	confirmed	molecular	821-95-4	InChI=1S/C11H22/c1-3-5-7-9-11-10-8-6-4-2/h3H,1,4-11H2,2H3	CAS+name	C11H22	154.2924	154.2970	yes	no	
+2233Tetramethylbutane	confirmed	molecular	594-82-1	InChI=1S/C8H18/c1-7(2,3)8(4,5)6/h1-6H3	CAS+name	C8H18	114.2285	114.2320	yes	no	
+2233Tetramethylpentane	confirmed	molecular	7154-79-2	InChI=1S/C9H20/c1-7-9(5,6)8(2,3)4/h7H2,1-6H3	CAS+name	C9H20	128.2551	128.2590	yes	no	
+2234Tetramethylpentane	confirmed	molecular	1186-53-4	InChI=1S/C9H20/c1-7(2)8(3)9(4,5)6/h7-8H,1-6H3	CAS+name	C9H20	128.2551	128.2590	yes	no	
+223Trimethylbutane	confirmed	molecular	464-06-2	InChI=1S/C7H16/c1-6(2)7(3,4)5/h6H,1-5H3	CAS+name	C7H16	100.202	100.2050	yes	no	
+223Trimethylpentane	confirmed	molecular	564-02-3	InChI=1S/C8H18/c1-6-7(2)8(3,4)5/h7H,6H2,1-5H3	CAS+name	C8H18	114.2285	114.2320	yes	no	
+2244Tetramethylpentane	confirmed	molecular	1070-87-7	InChI=1S/C9H20/c1-8(2,3)7-9(4,5)6/h7H2,1-6H3	CAS+name	C9H20	128.2551	128.2590	yes	no	
+224Trimethylpentane	confirmed	molecular	540-84-1	InChI=1S/C8H18/c1-7(2)6-8(3,4)5/h7H,6H2,1-5H3	CAS+name	C8H18	114.2285	114.2320	yes	no	
+225Trimethylhexane	confirmed	molecular	3522-94-9	InChI=1S/C9H20/c1-8(2)6-7-9(3,4)5/h8H,6-7H2,1-5H3	CAS+name	C9H20	128.2551	128.2590	yes	no	
+22Dimethyl1Propanol	confirmed	molecular	75-84-3	InChI=1S/C5H12O/c1-5(2,3)4-6/h6H,4H2,1-3H3	CAS+name	C5H12O	88.14818	88.1500	yes	no	
+22Dimethylbutane	confirmed	molecular	75-83-2	InChI=1S/C6H14/c1-5-6(2,3)4/h5H2,1-4H3	CAS+name	C6H14	86.17536	86.1780	yes	no	
+22Dimethylheptane	confirmed	molecular	1071-26-7	InChI=1S/C9H20/c1-5-6-7-8-9(2,3)4/h5-8H2,1-4H3	CAS+name	C9H20	128.2551	128.2590	yes	no	
+22Dimethylhexane	confirmed	molecular	590-73-8	InChI=1S/C8H18/c1-5-6-7-8(2,3)4/h5-7H2,1-4H3	CAS+name	C8H18	114.2285	114.2320	yes	no	
+22Dimethyloctane	confirmed	molecular	15869-87-1	InChI=1S/C10H22/c1-5-6-7-8-9-10(2,3)4/h5-9H2,1-4H3	CAS+name	C10H22	142.2817	142.2860	yes	no	
+22Dimethylpentane	confirmed	molecular	590-35-2	InChI=1S/C7H16/c1-5-6-7(2,3)4/h5-6H2,1-4H3	CAS+name	C7H16	100.202	100.2050	yes	no	
+2334Tetramethylpentane	confirmed	molecular	16747-38-9	InChI=1S/C9H20/c1-7(2)9(5,6)8(3)4/h7-8H,1-6H3	CAS+name	C9H20	128.2551	128.2590	yes	no	
+233Trimethylpentane	confirmed	molecular	560-21-4	InChI=1S/C8H18/c1-6-8(4,5)7(2)3/h7H,6H2,1-5H3	CAS+name	C8H18	114.2285	114.2320	yes	no	
+234Trimethylpentane	confirmed	molecular	565-75-3	InChI=1S/C8H18/c1-6(2)8(5)7(3)4/h6-8H,1-5H3	CAS+name	C8H18	114.2285	114.2320	yes	no	
+23Dimethylbutane	confirmed	molecular	79-29-8	InChI=1S/C6H14/c1-5(2)6(3)4/h5-6H,1-4H3	CAS+name	C6H14	86.17536	86.1780	yes	no	
+23Dimethylhexane	confirmed	molecular	584-94-1	InChI=1S/C8H18/c1-5-6-8(4)7(2)3/h7-8H,5-6H2,1-4H3	CAS+name	C8H18	114.2285	114.2320	yes	no	
+23Dimethylpentane	confirmed	molecular	565-59-3	InChI=1S/C7H16/c1-5-7(4)6(2)3/h6-7H,5H2,1-4H3	CAS+name	C7H16	100.202	100.2050	yes	no	
+244Trimethyl1Pentene	confirmed	molecular	107-39-1	InChI=1S/C8H16/c1-7(2)6-8(3,4)5/h1,6H2,2-5H3	CAS+name	C8H16	112.2160	112.2160	yes	no	
+244Trimethylhexane	confirmed	molecular	16747-30-1	InChI=1S/C9H20/c1-6-9(4,5)7-8(2)3/h8H,6-7H2,1-5H3	CAS+name	C9H20	128.2551	128.2590	yes	no	
+246Trinitrotoluene	confirmed	molecular	118-96-7	InChI=1S/C7H5N3O6/c1-4-6(9(13)14)2-5(8(11)12)3-7(4)10(15)16/h2-3H,1H3	CAS+name	C7H5N3O6	227.1311	227.1320	yes	no	
+24Dimethylhexane	confirmed	molecular	589-43-5	InChI=1S/C8H18/c1-5-8(4)6-7(2)3/h7-8H,5-6H2,1-4H3	CAS+name	C8H18	114.2285	114.2320	yes	no	
+24Dimethylpentane	confirmed	molecular	108-08-7	InChI=1S/C7H16/c1-6(2)5-7(3)4/h6-7H,5H2,1-4H3	CAS+name	C7H16	100.202	100.2050	yes	no	
+24Dinitrotoluene	confirmed	molecular	121-14-2	InChI=1S/C7H6N2O4/c1-5-2-3-6(8(10)11)4-7(5)9(12)13/h2-4H,1H3	CAS+name	C7H6N2O4	182.1335	182.1350	yes	no	
+25Dimethylhexane	confirmed	molecular	592-13-2	InChI=1S/C8H18/c1-7(2)5-6-8(3)4/h7-8H,5-6H2,1-4H3	CAS+name	C8H18	114.2285	114.2320	yes	no	
+25Dinitrotoluene	confirmed	molecular	619-15-8	InChI=1S/C7H6N2O4/c1-5-4-6(8(10)11)2-3-7(5)9(12)13/h2-4H,1H3	CAS+name	C7H6N2O4	182.1335	182.1350	yes	no	
+26Dimethylpyridine	confirmed	molecular	108-48-5	InChI=1S/C7H9N/c1-6-4-3-5-7(2)8-6/h3-5H,1-2H3	CAS	C7H9N	107.1560	107.1560	yes	no	record already carries InChIKey (agrees)
+26Dinitrotoluene	confirmed	molecular	606-20-2	InChI=1S/C7H6N2O4/c1-5-6(8(10)11)3-2-4-7(5)9(12)13/h2-4H,1H3	CAS+name	C7H6N2O4	182.1335	182.1350	yes	no	
+2Amino2Methyl1Propanol	confirmed	molecular	124-68-5	InChI=1S/C4H11NO/c1-4(2,5)3-6/h6H,3,5H2,1-2H3	CAS+name	C4H11NO	89.1380	89.1380	yes	no	
+2Butanamine	confirmed	molecular	13952-84-6	InChI=1S/C4H11N/c1-3-4(2)5/h4H,3,5H2,1-2H3	CAS+name	C4H11N	73.1390	73.1390	yes	no	record already carries InChIKey (agrees)
+2Butanol	confirmed	molecular	78-92-2	InChI=1S/C4H10O/c1-3-4(2)5/h4-5H,3H2,1-2H3	CAS+name	C4H10O	74.1216	74.1230	yes	no	
+2Butoxyethanol	confirmed	molecular	111-76-2	InChI=1S/C6H14O2/c1-2-3-5-8-6-4-7/h7H,2-6H2,1H3	CAS+name	C6H14O2	118.1760	118.1760	yes	no	
+2Chlorobutane	confirmed	molecular	78-86-4	InChI=1S/C4H9Cl/c1-3-4(2)5/h4H,3H2,1-2H3	CAS+name	C4H9Cl	92.5660	92.5660	yes	no	
+2Chlorotoluene	confirmed	molecular	95-49-8	InChI=1S/C7H7Cl/c1-6-4-2-3-5-7(6)8/h2-5H,1H3	CAS+name	C7H7Cl	126.5830	126.5830	yes	no	
+2Ethoxyethanol	confirmed	molecular	110-80-5	InChI=1S/C4H10O2/c1-2-6-4-3-5/h5H,2-4H2,1H3	CAS+name	C4H10O2	90.1220	90.1220	yes	no	
+2Ethoxypropene	confirmed	molecular	926-66-9	InChI=1S/C5H10O/c1-4-6-5(2)3/h2,4H2,1,3H3	CAS+name	C5H10O	86.1340	86.1340	yes	no	
+2Ethyl1Hexanol	confirmed	molecular	104-76-7	InChI=1S/C8H18O/c1-3-5-6-8(4-2)7-9/h8-9H,3-7H2,1-2H3	CAS+name	C8H18O	130.2310	130.2310	yes	no	
+2EthylMXylene	confirmed	molecular	2870-04-4	InChI=1S/C10H14/c1-4-10-8(2)6-5-7-9(10)3/h5-7H,4H2,1-3H3	CAS+name	C10H14	134.2182	134.2220	yes	no	
+2EthylPXylene	confirmed	molecular	1758-88-9	InChI=1S/C10H14/c1-4-10-7-8(2)5-6-9(10)3/h5-7H,4H2,1-3H3	CAS+name	C10H14	134.2182	134.2220	yes	no	
+2Ethylthiophene	confirmed	molecular	872-55-9	InChI=1S/C6H8S/c1-2-6-4-3-5-7-6/h3-5H,2H2,1H3	CAS+name	C6H8S	112.1900	112.1900	yes	no	
+2Heptanone	confirmed	molecular	110-43-0	InChI=1S/C7H14O/c1-3-4-5-6-7(2)8/h3-6H2,1-2H3	CAS+name	C7H14O	114.1855	114.1880	yes	no	
+2Hexanone	confirmed	molecular	591-78-6	InChI=1S/C6H12O/c1-3-4-5-6(2)7/h3-5H2,1-2H3	CAS+name	C6H12O	100.1589	100.1610	yes	no	
+2Methoxy2MethylHeptane	confirmed	molecular	76589-16-7	InChI=1S/C9H20O/c1-5-6-7-8-9(2,3)10-4/h5-8H2,1-4H3	CAS	C9H20O	144.2545	144.2580	yes	no	
+2Methoxyethanol	confirmed	molecular	109-86-4	InChI=1S/C3H8O2/c1-5-3-2-4/h4H,2-3H2,1H3	CAS+name	C3H8O2	76.0950	76.0950	yes	no	
+2Methyl1Butanol	confirmed	molecular	137-32-6	InChI=1S/C5H12O/c1-3-5(2)4-6/h5-6H,3-4H2,1-2H3	CAS+name	C5H12O	88.14818	88.1500	yes	no	
+2Methyl1Butene	confirmed	molecular	563-46-2	InChI=1S/C5H10/c1-4-5(2)3/h2,4H2,1,3H3	CAS+name	C5H10	70.1329	70.1350	yes	no	
+2Methyl1Heptene	confirmed	molecular	15870-10-7	InChI=1S/C8H16/c1-4-5-6-7-8(2)3/h2,4-7H2,1,3H3	CAS+name	C8H16	112.2126	112.2160	yes	no	
+2Methyl1Pentene	confirmed	molecular	763-29-1	InChI=1S/C6H12/c1-4-5-6(2)3/h2,4-5H2,1,3H3	CAS+name	C6H12	84.15948	84.1620	yes	no	
+2Methyl1Propanol	confirmed	molecular	78-83-1	InChI=1S/C4H10O/c1-4(2)3-5/h4-5H,3H2,1-2H3	CAS+name	C4H10O	74.1216	74.1230	yes	no	
+2Methyl2Butanol	confirmed	molecular	75-85-4	InChI=1S/C5H12O/c1-4-5(2,3)6/h6H,4H2,1-3H3	CAS+name	C5H12O	88.14818	88.1500	yes	no	
+2Methyl2Butene	confirmed	molecular	513-35-9	InChI=1S/C5H10/c1-4-5(2)3/h4H,1-3H3	CAS+name	C5H10	70.1329	70.1350	yes	no	
+2Methyl2Heptanol	confirmed	molecular	625-25-2	InChI=1S/C8H18O/c1-4-5-6-7-8(2,3)9/h9H,4-7H2,1-3H3	CAS+name	C8H18O	130.2279	130.2310	yes	no	
+2Methyl2Propanol	confirmed	molecular	75-65-0	InChI=1S/C4H10O/c1-4(2,3)5/h5H,1-3H3	CAS+name	C4H10O	74.1216	74.1230	yes	no	
+2Methyl3Ethylpentane	confirmed	molecular	609-26-7	InChI=1S/C8H18/c1-5-8(6-2)7(3)4/h7-8H,5-6H2,1-4H3	CAS+name	C8H18	114.2285	114.2320	yes	no	
+2Methylfuran	confirmed	molecular	534-22-5	InChI=1S/C5H6O/c1-5-3-2-4-6-5/h2-4H,1H3	CAS+name	C5H6O	82.1020	82.1020	yes	no	
+2Methylheptane	confirmed	molecular	592-27-8	InChI=1S/C8H18/c1-4-5-6-7-8(2)3/h8H,4-7H2,1-3H3	CAS+name	C8H18	114.2285	114.2320	yes	no	
+2Methylhexane	confirmed	molecular	591-76-4	InChI=1S/C7H16/c1-4-5-6-7(2)3/h7H,4-6H2,1-3H3	CAS+name	C7H16	100.202	100.2050	yes	no	
+2Methylindene	confirmed	molecular	2177-47-1	InChI=1S/C10H10/c1-8-6-9-4-2-3-5-10(9)7-8/h2-6H,7H2,1H3	CAS+name	C10H10	130.1864	130.1900	yes	no	
+2Methylnaphthalene	confirmed	molecular	91-57-6	InChI=1S/C11H10/c1-9-6-7-10-4-2-3-5-11(10)8-9/h2-8H,1H3	CAS+name	C11H10	142.1971	142.2010	yes	no	
+2Methylnonane	confirmed	molecular	871-83-0	InChI=1S/C10H22/c1-4-5-6-7-8-9-10(2)3/h10H,4-9H2,1-3H3	CAS+name	C10H22	142.2817	142.2860	yes	no	
+2Methyloctane	confirmed	molecular	3221-61-2	InChI=1S/C9H20/c1-4-5-6-7-8-9(2)3/h9H,4-8H2,1-3H3	CAS+name	C9H20	128.2551	128.2590	yes	no	
+2Methylpropanal	confirmed	molecular	78-84-2	InChI=1S/C4H8O/c1-4(2)3-5/h3-4H,1-2H3	CAS+name	C4H8O	72.10572	72.1070	yes	no	
+2MethylpropanoicAcid	confirmed	molecular	79-31-2	InChI=1S/C4H8O2/c1-3(2)4(5)6/h3H,1-2H3,(H,5,6)	CAS+name	C4H8O2	88.1060	88.1060	yes	no	record already carries InChIKey (agrees)
+2Methylpyridine	confirmed	molecular	109-06-8	InChI=1S/C6H7N/c1-6-4-2-3-5-7-6/h2-5H,1H3	CAS+name	C6H7N	93.1290	93.1290	yes	no	record already carries InChIKey (agrees)
+2Methyltetrahydrofuran	confirmed	molecular	96-47-9	InChI=1S/C5H10O/c1-5-3-2-4-6-5/h5H,2-4H2,1H3	CAS+name	C5H10O	86.1340	86.1340	yes	no	
+2Nitropropane	confirmed	molecular	79-46-9	InChI=1S/C3H7NO2/c1-3(2)4(5)6/h3H,1-2H3	CAS+name	C3H7NO2	89.09318	89.0940	yes	no	
+2Pentanol	confirmed	molecular	6032-29-7	InChI=1S/C5H12O/c1-3-4-5(2)6/h5-6H,3-4H2,1-2H3	CAS+name	C5H12O	88.14818	88.1500	yes	no	
+2Pentanone	confirmed	molecular	107-87-9	InChI=1S/C5H10O/c1-3-4-5(2)6/h3-4H2,1-2H3	CAS+name	C5H10O	86.1323	86.1340	yes	no	
+2Propoxyethanol	confirmed	molecular	2807-30-9	InChI=1S/C5H12O2/c1-2-4-7-5-3-6/h6H,2-5H2,1H3	CAS+name	C5H12O2	104.1490	104.1490	yes	no	
+335Trimethylheptane	confirmed	molecular	7154-80-5	InChI=1S/C10H22/c1-6-9(3)8-10(4,5)7-2/h9H,6-8H2,1-5H3	CAS+name	C10H22	142.2817	142.2860	yes	no	
+33Diethylpentane	confirmed	molecular	1067-20-5	InChI=1S/C9H20/c1-5-9(6-2,7-3)8-4/h5-8H2,1-4H3	CAS+name	C9H20	128.2551	128.2590	yes	no	
+33Dimethyl2Butanone	confirmed	molecular	75-97-8	InChI=1S/C6H12O/c1-5(7)6(2,3)4/h1-4H3	CAS+name	C6H12O	100.1589	100.1610	yes	no	
+33Dimethylhexane	confirmed	molecular	563-16-6	InChI=1S/C8H18/c1-5-7-8(3,4)6-2/h5-7H2,1-4H3	CAS+name	C8H18	114.2285	114.2320	yes	no	
+33Dimethylpentane	confirmed	molecular	562-49-2	InChI=1S/C7H16/c1-5-7(3,4)6-2/h5-6H2,1-4H3	CAS+name	C7H16	100.202	100.2050	yes	no	
+33Oxydipropanol	confirmed	molecular	2396-61-4	InChI=1S/C6H14O3/c7-3-1-5-9-6-2-4-8/h7-8H,1-6H2	CAS+name	C6H14O3	134.1750	134.1750	yes	no	
+34Dimethylhexane	confirmed	molecular	583-48-2	InChI=1S/C8H18/c1-5-7(3)8(4)6-2/h7-8H,5-6H2,1-4H3	CAS+name	C8H18	114.2285	114.2320	yes	no	
+34Dinitrotoluene	confirmed	molecular	610-39-9	InChI=1S/C7H6N2O4/c1-5-2-3-6(8(10)11)7(4-5)9(12)13/h2-4H,1H3	CAS+name	C7H6N2O4	182.1335	182.1350	yes	no	
+35Dinitrotoluene	confirmed	molecular	618-85-9	InChI=1S/C7H6N2O4/c1-5-2-6(8(10)11)4-7(3-5)9(12)13/h2-4H,1H3	CAS+name	C7H6N2O4	182.1335	182.1350	yes	no	
+3Ethylheptane	confirmed	molecular	15869-80-4	InChI=1S/C9H20/c1-4-7-8-9(5-2)6-3/h9H,4-8H2,1-3H3	CAS+name	C9H20	128.2551	128.2590	yes	no	
+3Ethylhexane	confirmed	molecular	619-99-8	InChI=1S/C8H18/c1-4-7-8(5-2)6-3/h8H,4-7H2,1-3H3	CAS+name	C8H18	114.2285	114.2320	yes	no	
+3Ethylpentane	confirmed	molecular	617-78-7	InChI=1S/C7H16/c1-4-7(5-2)6-3/h7H,4-6H2,1-3H3	CAS+name	C7H16	100.202	100.2050	yes	no	
+3Heptanone	confirmed	molecular	106-35-4	InChI=1S/C7H14O/c1-3-5-6-7(8)4-2/h3-6H2,1-2H3	CAS+name	C7H14O	114.1855	114.1880	yes	no	
+3Hexanone	confirmed	molecular	589-38-8	InChI=1S/C6H12O/c1-3-5-6(7)4-2/h3-5H2,1-2H3	CAS+name	C6H12O	100.1589	100.1610	yes	no	
+3Methyl1Butanol	confirmed	molecular	123-51-3	InChI=1S/C5H12O/c1-5(2)3-4-6/h5-6H,3-4H2,1-2H3	CAS+name	C5H12O	88.1500	88.1500	yes	no	
+3Methyl1Butene	confirmed	molecular	563-45-1	InChI=1S/C5H10/c1-4-5(2)3/h4-5H,1H2,2-3H3	CAS+name	C5H10	70.1329	70.1350	yes	no	
+3Methyl2Butanol	confirmed	molecular	598-75-4	InChI=1S/C5H12O/c1-4(2)5(3)6/h4-6H,1-3H3	CAS+name	C5H12O	88.1500	88.1500	yes	no	
+3Methyl3Ethylpentane	confirmed	molecular	1067-08-9	InChI=1S/C8H18/c1-5-8(4,6-2)7-3/h5-7H2,1-4H3	CAS+name	C8H18	114.2285	114.2320	yes	no	
+3Methylheptane	confirmed	molecular	589-81-1	InChI=1S/C8H18/c1-4-6-7-8(3)5-2/h8H,4-7H2,1-3H3	CAS+name	C8H18	114.2285	114.2320	yes	no	
+3Methylhexane	confirmed	molecular	589-34-4	InChI=1S/C7H16/c1-4-6-7(3)5-2/h7H,4-6H2,1-3H3	CAS+name	C7H16	100.202	100.2050	yes	no	
+3Methylnonane	confirmed	molecular	5911-04-6	InChI=1S/C10H22/c1-4-6-7-8-9-10(3)5-2/h10H,4-9H2,1-3H3	CAS+name	C10H22	142.2817	142.2860	yes	no	
+3Methyloctane	confirmed	molecular	2216-33-3	InChI=1S/C9H20/c1-4-6-7-8-9(3)5-2/h9H,4-8H2,1-3H3	CAS+name	C9H20	128.2551	128.2590	yes	no	
+3Methylpentane	confirmed	molecular	96-14-0	InChI=1S/C6H14/c1-4-6(3)5-2/h6H,4-5H2,1-3H3	CAS+name	C6H14	86.17536	86.1780	yes	no	
+3Methylthiophene	confirmed	molecular	616-44-4	InChI=1S/C5H6S/c1-5-2-3-6-4-5/h2-4H,1H3	CAS+name	C5H6S	98.1630	98.1630	yes	no	
+3Pentanol	confirmed	molecular	584-02-1	InChI=1S/C5H12O/c1-3-5(6)4-2/h5-6H,3-4H2,1-2H3	CAS+name	C5H12O	88.1500	88.1500	yes	no	
+3Pentanone	confirmed	molecular	96-22-0	InChI=1S/C5H10O/c1-3-5(6)4-2/h3-4H2,1-2H3	CAS+name	C5H10O	86.1323	86.1340	yes	no	
+4Chlorotoluene	confirmed	molecular	106-43-4	InChI=1S/C7H7Cl/c1-6-2-4-7(8)5-3-6/h2-5H,1H3	CAS+name	C7H7Cl	126.5830	126.5830	yes	no	
+4EthylMXylene	confirmed	molecular	874-41-9	InChI=1S/C10H14/c1-4-10-6-5-8(2)7-9(10)3/h5-7H,4H2,1-3H3	CAS	C10H14	134.2182	134.2220	yes	no	
+4EthylOXylene	confirmed	molecular	934-80-5	InChI=1S/C10H14/c1-4-10-6-5-8(2)9(3)7-10/h5-7H,4H2,1-3H3	CAS+name	C10H14	134.2182	134.2220	yes	no	
+4Heptanone	confirmed	molecular	123-19-3	InChI=1S/C7H14O/c1-3-5-7(8)6-4-2/h3-6H2,1-2H3	CAS+name	C7H14O	114.1855	114.1880	yes	no	
+4MethylCis2Pentene	confirmed	molecular	691-38-3	InChI=1S/C6H12/c1-4-5-6(2)3/h4-6H,1-3H3/b5-4-	CAS	C6H12	84.15948	84.1620	yes	yes	
+4Methylheptane	confirmed	molecular	589-53-7	InChI=1S/C8H18/c1-4-6-8(3)7-5-2/h8H,4-7H2,1-3H3	CAS+name	C8H18	114.2285	114.2320	yes	no	
+4Methylnonane	confirmed	molecular	17301-94-9	InChI=1S/C10H22/c1-4-6-7-9-10(3)8-5-2/h10H,4-9H2,1-3H3	CAS+name	C10H22	142.2817	142.2860	yes	no	
+4Methyloctane	confirmed	molecular	2216-34-4	InChI=1S/C9H20/c1-4-6-8-9(3)7-5-2/h9H,4-8H2,1-3H3	CAS+name	C9H20	128.2551	128.2590	yes	no	
+4MethylTrans2Pentene	confirmed	molecular	674-76-0	InChI=1S/C6H12/c1-4-5-6(2)3/h4-6H,1-3H3/b5-4+	CAS	C6H12	84.15948	84.1620	yes	yes	
+5Methyl2Hexanone	confirmed	molecular	110-12-3	InChI=1S/C7H14O/c1-6(2)4-5-7(3)8/h6H,4-5H2,1-3H3	CAS+name	C7H14O	114.1855	114.1880	yes	no	
+5Methylnonane	confirmed	molecular	15869-85-9	InChI=1S/C10H22/c1-4-6-8-10(3)9-7-5-2/h10H,4-9H2,1-3H3	CAS+name	C10H22	142.2817	142.2860	yes	no	
+acenaphthene	confirmed	molecular	83-32-9	InChI=1S/C12H10/c1-3-9-4-2-6-11-8-7-10(5-1)12(9)11/h1-6H,7-8H2	CAS+name	C12H10	154.2078	154.2120	yes	no	
+acetaldehyde	confirmed	molecular	75-07-0	InChI=1S/C2H4O/c1-2-3/h2H,1H3	CAS	C2H4O	44.053	44.0530	yes	no	
+aceticAcid	confirmed	molecular	64-19-7	InChI=1S/C2H4O2/c1-2(3)4/h1H3,(H,3,4)	CAS+name	C2H4O2	60.052	60.0520	yes	no	
+aceticAnhydride	confirmed	molecular	108-24-7	InChI=1S/C4H6O3/c1-3(5)7-4(2)6/h1-2H3	CAS+name	C4H6O3	102.0886	102.0890	yes	no	
+acetone	confirmed	molecular	67-64-1	InChI=1S/C3H6O/c1-3(2)4/h1-2H3	CAS+name	C3H6O	58.080	58.0800	yes	no	
+acetonitrile	confirmed	molecular	75-05-8	InChI=1S/C2H3N/c1-2-3/h1H3	CAS+name	C2H3N	41.05192	41.0530	yes	no	
+acetylChloride	confirmed	molecular	75-36-5	InChI=1S/C2H3ClO/c1-2(3)4/h1H3	CAS+name	C2H3ClO	78.49762	78.4950	yes	no	
+acetylene	confirmed	molecular	74-86-2	InChI=1S/C2H2/c1-2/h1-2H	CAS+name	C2H2	26.038	26.0380	yes	no	
+acrylicAcid	confirmed	molecular	79-10-7	InChI=1S/C3H4O2/c1-2-3(4)5/h2H,1H2,(H,4,5)	CAS+name	C3H4O2	72.06266	72.0630	yes	no	
+acrylonitrile	confirmed	molecular	107-13-1	InChI=1S/C3H3N/c1-2-3-4/h2H,1H2	CAS+name	C3H3N	53.06262	53.0640	yes	no	
+adipicAcid	confirmed	molecular	124-04-9	InChI=1S/C6H10O4/c7-5(8)3-1-2-4-6(9)10/h1-4H2,(H,7,8)(H,9,10)	CAS+name	C6H10O4	146.1412	146.1420	yes	no	
+alanine	confirmed	molecular	-	InChI=1S/C3H7NO2/c1-2(4)3(5)6/h2H,4H2,1H3,(H,5,6)/t2-/m0/s1	name	C3H7NO2	89.094	89.0940	yes	yes	
+allylAlcohol	confirmed	molecular	107-18-6	InChI=1S/C3H6O/c1-2-3-4/h2,4H,1,3H2	CAS+name	C3H6O	58.0800	58.0800	yes	no	
+aniline	confirmed	molecular	62-53-3	InChI=1S/C6H7N/c7-6-4-2-1-3-5-6/h1-5H,7H2	CAS+name	C6H7N	93.12648	93.1290	yes	no	
+anisole	confirmed	molecular	100-66-3	InChI=1S/C7H8O/c1-8-7-5-3-2-4-6-7/h2-6H,1H3	CAS+name	C7H8O	108.1378	108.1400	yes	no	
+Ar	confirmed	molecular	7440-37-1	InChI=1S/Ar	CAS+name	Ar	39.948	39.9480	no	no	
+asparticAcid	confirmed	molecular	-	InChI=1S/C4H7NO4/c5-2(4(8)9)1-3(6)7/h2H,1,5H2,(H,6,7)(H,8,9)/t2-/m0/s1	name	C4H7NO4	133.103	133.1030	yes	yes	
+benzene	confirmed	molecular	71-43-2	InChI=1S/C6H6/c1-2-4-6-5-3-1/h1-6H	CAS+name	C6H6	78.114	78.1140	yes	no	
+benzoBThiophene	confirmed	molecular	95-15-8	InChI=1S/C8H6S/c1-2-4-8-7(3-1)5-6-9-8/h1-6H	CAS+name	C8H6S	134.1960	134.1960	yes	no	
+benzoicAcid	confirmed	molecular	65-85-0	InChI=1S/C7H6O2/c8-7(9)6-4-2-1-3-5-6/h1-5H,(H,8,9)	CAS+name	C7H6O2	122.1213	122.1230	yes	no	
+biphenyl	confirmed	molecular	92-52-4	InChI=1S/C12H10/c1-3-7-11(8-4-1)12-9-5-2-6-10-12/h1-10H	CAS+name	C12H10	154.2078	154.2120	yes	no	
+bromine	confirmed	molecular	7726-95-6	InChI=1S/Br2/c1-2	CAS+name	Br2	159.808	159.8080	yes	no	
+bromobenzene	confirmed	molecular	108-86-1	InChI=1S/C6H5Br/c7-6-4-2-1-3-5-6/h1-5H	CAS+name	C6H5Br	157.0079	157.0100	yes	no	
+butanal	confirmed	molecular	123-72-8	InChI=1S/C4H8O/c1-2-3-4-5/h4H,2-3H2,1H3	CAS+name	C4H8O	72.10572	72.1070	yes	no	
+butylEthylEther	confirmed	molecular	628-81-9	InChI=1S/C6H14O/c1-3-5-6-7-4-2/h3-6H2,1-2H3	CAS+name	C6H14O	102.1770	102.1770	yes	no	record already carries InChIKey (agrees)
+butylVinylEther	confirmed	molecular	111-34-2	InChI=1S/C6H12O/c1-3-5-6-7-4-2/h4H,2-3,5-6H2,1H3	CAS+name	C6H12O	100.1589	100.1610	yes	no	
+C4H2	confirmed	molecular	460-12-8	InChI=1S/C4H2/c1-3-4-2/h1-2H	CAS+name	C4H2	50.06	50.0600	yes	no	
+C4H4	confirmed	molecular	689-97-4	InChI=1S/C4H4/c1-3-4-2/h1,4H,2H2	CAS+name	C4H4	52.076	52.0760	yes	no	
+carbonTetrachloride	confirmed	molecular	56-23-5	InChI=1S/CCl4/c2-1(3,4)5	CAS+name	CCl4	153.8227	153.8110	yes	no	
+carbonylSulfide	confirmed	molecular	463-58-1	InChI=1S/COS/c2-1-3	CAS+name	C1O1S1	60.0751	60.0700	yes	no	
+CH4	confirmed	molecular	74-82-8	InChI=1S/CH4/h1H4	CAS+name	CH4	16.043	16.0430	yes	no	
+chloroform	confirmed	molecular	67-66-3	InChI=1S/CHCl3/c2-1(3)4/h1H	CAS+name	CHCl3	119.3776	119.3690	yes	no	
+chrysene	confirmed	molecular	218-01-9	InChI=1S/C18H12/c1-3-7-15-13(5-1)9-11-18-16-8-4-2-6-14(16)10-12-17(15)18/h1-12H	CAS+name	C18H12	228.2879	228.2940	yes	no	
+cis12Dimethylcyclohexane	confirmed	molecular	2207-01-4	InChI=1S/C8H16/c1-7-5-3-4-6-8(7)2/h7-8H,3-6H2,1-2H3/t7-,8+	CAS+name	C8H16	112.2126	112.2160	yes	yes	
+cis12Dimethylcyclopentane	confirmed	molecular	1192-18-3	InChI=1S/C7H14/c1-6-4-3-5-7(6)2/h6-7H,3-5H2,1-2H3/t6-,7+	CAS+name	C7H14	98.18607	98.1890	yes	yes	
+cis13Dimethylcyclohexane	confirmed	molecular	638-04-0	InChI=1S/C8H16/c1-7-4-3-5-8(2)6-7/h7-8H,3-6H2,1-2H3/t7-,8+	CAS+name	C8H16	112.2126	112.2160	yes	yes	
+cis13Dimethylcyclopentane	confirmed	molecular	2532-58-3	InChI=1S/C7H14/c1-6-3-4-7(2)5-6/h6-7H,3-5H2,1-2H3/t6-,7+	CAS+name	C7H14	98.18607	98.1890	yes	yes	
+cis14Dimethylcyclohexane	confirmed	molecular	624-29-3	InChI=1S/C8H16/c1-7-3-5-8(2)6-4-7/h7-8H,3-6H2,1-2H3	CAS+name	C8H16	112.2126	112.2160	yes	no	
+cis2Butene	confirmed	molecular	590-18-1	InChI=1S/C4H8/c1-3-4-2/h3-4H,1-2H3/b4-3-	CAS+name	C4H8	56.1063	56.1080	yes	yes	
+cis2Hexene	confirmed	molecular	7688-21-3	InChI=1S/C6H12/c1-3-5-6-4-2/h3,5H,4,6H2,1-2H3/b5-3-	CAS+name	C6H12	84.15948	84.1620	yes	yes	
+cis2Pentene	confirmed	molecular	627-20-3	InChI=1S/C5H10/c1-3-5-4-2/h3,5H,4H2,1-2H3/b5-3-	CAS+name	C5H10	70.1329	70.1350	yes	yes	
+cisDecahydronaphthalene	confirmed	molecular	493-01-6	InChI=1S/C10H18/c1-2-6-10-8-4-3-7-9(10)5-1/h9-10H,1-8H2	CAS+name	C10H18	138.2499	138.2540	yes	no	
+citricAcid	confirmed	molecular	-	InChI=1S/C6H8O7/c7-3(8)1-6(13,5(11)12)2-4(9)10/h13H,1-2H2,(H,7,8)(H,9,10)(H,11,12)	name	C6H8O7	192.123	192.1230	yes	no	
+Cl2	confirmed	molecular	7782-50-5	InChI=1S/Cl2/c1-2	CAS+name	Cl2	70.906	70.9000	yes	no	
+CO	confirmed	molecular	630-08-0	InChI=1S/CO/c1-2	CAS+name	CO	28.010	28.0100	yes	no	
+CO2	confirmed	molecular	124-38-9	InChI=1S/CO2/c2-1-3	CAS+name	CO2	44.010	44.0090	yes	no	
+CS2	confirmed	molecular	75-15-0	InChI=1S/CS2/c2-1-3	CAS+name	CS2	76.131	76.1310	yes	no	
+cumene	confirmed	molecular	98-82-8	InChI=1S/C9H12/c1-8(2)9-6-4-3-5-7-9/h3-8H,1-2H3	CAS+name	C9H12	120.1916	120.1950	yes	no	
+cumeneHydroperoxide	confirmed	molecular	80-15-9	InChI=1S/C9H12O2/c1-9(2,11-10)8-6-4-3-5-7-8/h3-7,10H,1-2H3	CAS+name	C9H12O2	152.1904	152.1930	yes	no	
+cyclobutane	confirmed	molecular	287-23-0	InChI=1S/C4H8/c1-2-4-3-1/h1-4H2	CAS+name	C4H8	56.10632	56.1080	yes	no	
+cyclohexane	confirmed	molecular	110-82-7	InChI=1S/C6H12/c1-2-4-6-5-3-1/h1-6H2	CAS+name	C6H12	84.1595	84.1620	yes	no	
+cyclohexanol	confirmed	molecular	108-93-0	InChI=1S/C6H12O/c7-6-4-2-1-3-5-6/h6-7H,1-5H2	CAS+name	C6H12O	100.1589	100.1610	yes	no	
+cyclohexanone	confirmed	molecular	108-94-1	InChI=1S/C6H10O/c7-6-4-2-1-3-5-6/h1-5H2	CAS+name	C6H10O	98.143	98.1450	yes	no	
+cyclohexene	confirmed	molecular	110-83-8	InChI=1S/C6H10/c1-2-4-6-5-3-1/h1-2H,3-6H2	CAS+name	C6H10	82.1436	82.1460	yes	no	
+cyclopentane	confirmed	molecular	287-92-3	InChI=1S/C5H10/c1-2-4-5-3-1/h1-5H2	CAS+name	C5H10	70.1329	70.1350	yes	no	
+cyclopentanol	confirmed	molecular	96-41-3	InChI=1S/C5H10O/c6-5-3-1-2-4-5/h5-6H,1-4H2	CAS+name	C5H10O	86.1340	86.1340	yes	no	
+cyclopentanone	confirmed	molecular	120-92-3	InChI=1S/C5H8O/c6-5-3-1-2-4-5/h1-4H2	CAS+name	C5H8O	84.1180	84.1180	yes	no	
+cyclopentylMethylEther	confirmed	molecular	5614-37-9	InChI=1S/C6H12O/c1-7-6-4-2-3-5-6/h6H,2-5H2,1H3	CAS+name	C6H12O	100.1610	100.1610	yes	no	record already carries InChIKey (agrees)
+cyclopropane	confirmed	molecular	75-19-4	InChI=1S/C3H6/c1-2-3-1/h1-3H2	CAS+name	C3H6	42.0810	42.0810	yes	no	
+D2	confirmed	molecular	7782-39-0	InChI=1S/H2/h1H/i1+1D	CAS	D2	4.0282	4.0282	yes	no	isotopic (deuterium): the network sees H
+diButylCarbonate	confirmed	molecular	542-52-9	InChI=1S/C9H18O3/c1-3-5-7-11-9(10)12-8-6-4-2/h3-8H2,1-2H3	CAS	C9H18O3	174.2374	174.2400	yes	no	
+dichloroacetaldehyde	confirmed	molecular	79-02-7	InChI=1S/C2H2Cl2O/c3-2(4)1-5/h1-2H	CAS+name	C2H2Cl2O	112.9427	112.9370	yes	no	
+dichloroacetylChloride	confirmed	molecular	79-36-7	InChI=1S/C2HCl3O/c3-1(4)2(5)6/h1H	CAS+name	C2HCl3O	147.3877	147.3790	yes	no	
+dichloromethane	confirmed	molecular	75-09-2	InChI=1S/CH2Cl2/c2-1-3/h1H2	CAS+name	CH2Cl2	84.9270	84.9270	yes	no	
+dicyclopentadiene	confirmed	molecular	77-73-6	InChI=1S/C10H12/c1-2-9-7-4-5-8(6-7)10(9)3-1/h1-2,4-5,7-10H,3,6H2	CAS+name	C10H12	132.2023	132.2060	yes	no	
+diethanolamine	confirmed	molecular	111-42-2	InChI=1S/C4H11NO2/c6-3-1-5-2-4-7/h5-7H,1-4H2	CAS+name	C4H11NO2	105.1356	105.1370	yes	no	
+diethylamine	confirmed	molecular	109-89-7	InChI=1S/C4H11N/c1-3-5-4-2/h5H,3-4H2,1-2H3	CAS+name	C4H11N	73.13684	73.1390	yes	no	
+diEthylCarbonate	confirmed	molecular	105-58-8	InChI=1S/C5H10O3/c1-3-7-5(6)8-4-2/h3-4H2,1-2H3	CAS	C5H10O3	118.1311	118.1320	yes	no	
+diethylDisulfide	confirmed	molecular	110-81-6	InChI=1S/C4H10S2/c1-3-5-6-4-2/h3-4H2,1-2H3	CAS+name	C4H10S2	122.2522	122.2440	yes	no	
+diethyleneGlycol	confirmed	molecular	111-46-6	InChI=1S/C4H10O3/c5-1-3-7-4-2-6/h5-6H,1-4H2	CAS+name	C4H10O3	106.1204	106.1210	yes	no	
+diethyleneGlycolDibutylEther	confirmed	molecular	112-73-2	InChI=1S/C12H26O3/c1-3-5-7-13-9-11-15-12-10-14-8-6-4-2/h3-12H2,1-2H3	CAS+name	C12H26O3	218.3370	218.3370	yes	no	
+diethyleneGlycolDiethylEther	confirmed	molecular	112-36-7	InChI=1S/C8H18O3/c1-3-9-5-7-11-8-6-10-4-2/h3-8H2,1-2H3	CAS+name	C8H18O3	162.2290	162.2290	yes	no	
+diethyleneGlycolMonohexylEther	confirmed	molecular	112-59-4	InChI=1S/C10H22O3/c1-2-3-4-5-7-12-9-10-13-8-6-11/h11H,2-10H2,1H3	CAS	C10H22O3	190.2830	190.2830	yes	no	
+diethylenetriamine	confirmed	molecular	111-40-0	InChI=1S/C4H13N3/c5-1-3-7-4-2-6/h7H,1-6H2	CAS+name	C4H13N3	103.1661	103.1690	yes	no	
+diethylethanolamine	confirmed	molecular	100-37-8	InChI=1S/C6H15NO/c1-3-7(4-2)5-6-8/h8H,3-6H2,1-2H3	CAS+name	C6H15NO	117.1894	117.1920	yes	no	
+diethylEther	confirmed	molecular	60-29-7	InChI=1S/C4H10O/c1-3-5-4-2/h3-4H2,1-2H3	CAS+name	C4H10O1	74.1216	74.1230	yes	no	
+diethylSuccinate	confirmed	molecular	123-25-1	InChI=1S/C8H14O4/c1-3-11-7(9)5-6-8(10)12-4-2/h3-6H2,1-2H3	CAS+name	C8H14O4	174.1960	174.1960	yes	no	
+diethylSulfide	confirmed	molecular	352-93-2	InChI=1S/C4H10S/c1-3-5-4-2/h3-4H2,1-2H3	CAS+name	C4H10S	90.18719	90.1840	yes	no	
+diIsobutylEther	confirmed	molecular	628-55-7	InChI=1S/C8H18O/c1-7(2)5-9-6-8(3)4/h7-8H,5-6H2,1-4H3	CAS+name	C8H18O	130.2310	130.2310	yes	no	
+diisobutylKetone	confirmed	molecular	108-83-8	InChI=1S/C9H18O/c1-7(2)5-9(10)6-8(3)4/h7-8H,5-6H2,1-4H3	CAS+name	C9H18O	142.2386	142.2420	yes	no	
+diisopropanolamine	confirmed	molecular	110-97-4	InChI=1S/C6H15NO2/c1-5(8)3-7-4-6(2)9/h5-9H,3-4H2,1-2H3	CAS+name	C6H15NO2	133.1888	133.1910	yes	no	
+diisopropylamine	confirmed	molecular	108-18-9	InChI=1S/C6H15N/c1-5(2)7-6(3)4/h5-7H,1-4H3	CAS+name	C6H15N	101.19	101.1930	yes	no	
+diisopropylEther	confirmed	molecular	108-20-3	InChI=1S/C6H14O/c1-5(2)7-6(3)4/h5-6H,1-4H3	CAS+name	C6H14O	102.1748	102.1770	yes	no	
+diisopropylKetone	confirmed	molecular	565-80-0	InChI=1S/C7H14O/c1-5(2)7(8)6(3)4/h5-6H,1-4H3	CAS+name	C7H14O	114.1855	114.1880	yes	no	
+dimethylacetylene	confirmed	molecular	503-17-3	InChI=1S/C4H6/c1-3-4-2/h1-2H3	CAS+name	C4H6	54.09044	54.0920	yes	no	
+dimethylCarbonate	confirmed	molecular	616-38-6	InChI=1S/C3H6O3/c1-5-3(4)6-2/h1-2H3	CAS+name	C3H6O3	90.0779	90.0780	yes	no	
+dimethylDisulfide	confirmed	molecular	624-92-0	InChI=1S/C2H6S2/c1-3-4-2/h1-2H3	CAS+name	C2H6S2	94.19904	94.1900	yes	no	
+dimethylethanolamine	confirmed	molecular	108-01-0	InChI=1S/C4H11NO/c1-5(2)3-4-6/h6H,3-4H2,1-2H3	CAS+name	C4H11NO	89.13624	89.1380	yes	no	
+dimethylEther	confirmed	molecular	115-10-6	InChI=1S/C2H6O/c1-3-2/h1-2H3	CAS+name	C2H6O1	46.0684	46.0690	yes	no	
+dimethylSulfide	confirmed	molecular	75-18-3	InChI=1S/C2H6S/c1-3-2/h1-2H3	CAS+name	C2H6S	62.13404	62.1300	yes	no	
+dimethylSulfoxide	confirmed	molecular	67-68-5	InChI=1S/C2H6OS/c1-4(2)3/h1-2H3	CAS+name	C2H6OS	78.13344	78.1290	yes	no	
+dimethylTerephthalate	confirmed	molecular	120-61-6	InChI=1S/C10H10O4/c1-13-9(11)7-3-5-8(6-4-7)10(12)14-2/h3-6H,1-2H3	CAS+name	C10H10O4	194.184	194.1860	yes	no	
+diNButylEther	confirmed	molecular	142-96-1	InChI=1S/C8H18O/c1-3-5-7-9-8-6-4-2/h3-8H2,1-2H3	CAS+name	C8H18O	130.2279	130.2310	yes	no	
+diNPropylDisulfide	confirmed	molecular	629-19-6	InChI=1S/C6H14S2/c1-3-5-7-8-6-4-2/h3-6H2,1-2H3	CAS+name	C6H14S2	150.3054	150.2980	yes	no	
+diNPropylEther	confirmed	molecular	111-43-3	InChI=1S/C6H14O/c1-3-5-7-6-4-2/h3-6H2,1-2H3	CAS+name	C6H14O	102.1770	102.1770	yes	no	
+diNPropylSulfide	confirmed	molecular	111-47-7	InChI=1S/C6H14S/c1-3-5-7-6-4-2/h3-6H2,1-2H3	CAS+name	C6H14S	118.2404	118.2380	yes	no	
+diPhenylCarbonate	confirmed	molecular	102-09-0	InChI=1S/C13H10O3/c14-13(15-11-7-3-1-4-8-11)16-12-9-5-2-6-10-12/h1-10H	CAS	C13H10O3	214.2167	214.2200	yes	no	
+diphenylDisulfide	confirmed	molecular	882-33-7	InChI=1S/C12H10S2/c1-3-7-11(8-4-1)13-14-12-9-5-2-6-10-12/h1-10H	CAS+name	C12H10S2	218.3378	218.3320	yes	no	
+diphenylmethane	confirmed	molecular	101-81-5	InChI=1S/C13H12/c1-3-7-12(8-4-1)11-13-9-5-2-6-10-13/h1-10H,11H2	CAS+name	C13H12	168.2390	168.2390	yes	no	
+diSecButylEther	confirmed	molecular	6863-58-7	InChI=1S/C8H18O/c1-5-7(3)9-8(4)6-2/h7-8H,5-6H2,1-4H3	CAS	C8H18O	130.2279	130.2310	yes	no	
+diTertButylDisulfide	confirmed	molecular	110-06-5	InChI=1S/C8H18S2/c1-7(2,3)9-10-8(4,5)6/h1-6H3	CAS	C8H18S2	178.3585	178.3520	yes	no	
+ethane	confirmed	molecular	74-84-0	InChI=1S/C2H6/c1-2/h1-2H3	CAS+name	C2H6	30.070	30.0700	yes	no	
+ethanol	confirmed	molecular	64-17-5	InChI=1S/C2H6O/c1-2-3/h3H,2H2,1H3	CAS+name	C2H6O	46.069	46.0690	yes	no	
+ethylAcetate	confirmed	molecular	141-78-6	InChI=1S/C4H8O2/c1-3-6-4(2)5/h3H2,1-2H3	CAS+name	C4H8O2	88.106	88.1060	yes	no	
+ethylacetylene	confirmed	molecular	107-00-6	InChI=1S/C4H6/c1-3-4-2/h1H,4H2,2H3	CAS+name	C4H6	54.09044	54.0920	yes	no	
+ethylAcrylate	confirmed	molecular	140-88-5	InChI=1S/C5H8O2/c1-3-5(6)7-4-2/h3H,1,4H2,2H3	CAS+name	C5H8O2	100.1170	100.1170	yes	no	record already carries InChIKey (agrees)
+ethylamine	confirmed	molecular	75-04-7	InChI=1S/C2H7N/c1-2-3/h2-3H2,1H3	CAS+name	C2H7N	45.08368	45.0850	yes	no	
+ethylBenzene	confirmed	molecular	100-41-4	InChI=1S/C8H10/c1-2-8-6-4-3-5-7-8/h3-7H,2H2,1H3	CAS+name	C8H10	106.1650	106.1680	yes	no	
+ethylButanoate	confirmed	molecular	105-54-4	InChI=1S/C6H12O2/c1-3-5-6(7)8-4-2/h3-5H2,1-2H3	CAS+name	C6H12O2	116.1600	116.1600	yes	no	
+ethylChloride	confirmed	molecular	75-00-3	InChI=1S/C2H5Cl/c1-2-3/h2H2,1H3	CAS+name	C2H5Cl	64.5141	64.5120	yes	no	
+ethylcyclohexane	confirmed	molecular	1678-91-7	InChI=1S/C8H16/c1-2-8-6-4-3-5-7-8/h8H,2-7H2,1H3	CAS+name	C8H16	112.2126	112.2160	yes	no	
+ethylcyclopentane	confirmed	molecular	1640-89-7	InChI=1S/C7H14/c1-2-7-5-3-4-6-7/h7H,2-6H2,1H3	CAS+name	C7H14	98.18607	98.1890	yes	no	
+ethylDecanoate	confirmed	molecular	110-38-3	InChI=1S/C12H24O2/c1-3-5-6-7-8-9-10-11-12(13)14-4-2/h3-11H2,1-2H3	CAS+name	C12H24O2	200.3220	200.3220	yes	no	
+ethylene	confirmed	molecular	74-85-1	InChI=1S/C2H4/c1-2/h1-2H2	CAS+name	C2H4	28.054	28.0540	yes	no	
+ethyleneCarbonate	confirmed	molecular	96-49-1	InChI=1S/C3H4O3/c4-3-5-1-2-6-3/h1-2H2	CAS+name	C3H4O3	88.06207	88.0620	yes	no	
+ethylenediamine	confirmed	molecular	107-15-3	InChI=1S/C2H8N2/c3-1-2-4/h1-4H2	CAS+name	C2H8N2	60.09832	60.1000	yes	no	
+ethyleneGlycol	confirmed	molecular	107-21-1	InChI=1S/C2H6O2/c3-1-2-4/h3-4H,1-2H2	CAS+name	C2H6O2	62.06784	62.0680	yes	no	
+ethyleneOxide	confirmed	molecular	75-21-8	InChI=1S/C2H4O/c1-2-3-1/h1-2H2	CAS+name	C2H4O1	44.0526	44.0530	yes	no	
+ethylFormate	confirmed	molecular	109-94-4	InChI=1S/C3H6O2/c1-2-5-3-4/h3H,2H2,1H3	CAS+name	C3H6O2	74.07854	74.0790	yes	no	
+ethylHexanoate	confirmed	molecular	123-66-0	InChI=1S/C8H16O2/c1-3-5-6-7-8(9)10-4-2/h3-7H2,1-2H3	CAS+name	C8H16O2	144.2140	144.2140	yes	no	
+ethylLactate	confirmed	molecular	97-64-3	InChI=1S/C5H10O3/c1-3-8-5(7)4(2)6/h4,6H,3H2,1-2H3	CAS+name	C5H10O3	118.1320	118.1320	yes	no	
+ethylMercaptan	confirmed	molecular	75-08-1	InChI=1S/C2H6S/c1-2-3/h3H,2H2,1H3	CAS+name	C2H6S	62.13404	62.1300	yes	no	
+ethylMethylDisulfide	confirmed	molecular	20333-39-5	InChI=1S/C3H8S2/c1-3-5-4-2/h3H2,1-2H3	CAS+name	C3H8S2	108.2256	108.2170	yes	no	
+ethylOctanoate	confirmed	molecular	106-32-1	InChI=1S/C10H20O2/c1-3-5-6-7-8-9-10(11)12-4-2/h3-9H2,1-2H3	CAS+name	C10H20O2	172.2680	172.2680	yes	no	
+ethylPhenylCarbonate	confirmed	molecular	3878-46-4	InChI=1S/C9H10O3/c1-2-11-9(10)12-8-6-4-3-5-7-8/h3-7H,2H2,1H3	CAS+name	C9H10O3	166.1739	166.1760	yes	no	
+ethylPropionate	confirmed	molecular	105-37-3	InChI=1S/C5H10O2/c1-3-5(6)7-4-2/h3-4H2,1-2H3	CAS+name	C5H10O2	102.1330	102.1330	yes	no	
+ethylPropylDisulfide	confirmed	molecular	30453-31-7	InChI=1S/C5H12S2/c1-3-5-7-6-4-2/h3-5H2,1-2H3	CAS+name	C5H12S2	136.2788	136.2710	yes	no	
+ethylTertPentylEther	confirmed	molecular	919-94-8	InChI=1S/C7H16O/c1-5-7(3,4)8-6-2/h5-6H2,1-4H3	CAS+name	C7H16O	116.2013	116.2040	yes	no	
+fluoranthene	confirmed	molecular	206-44-0	InChI=1S/C16H10/c1-2-8-13-12(7-1)14-9-3-5-11-6-4-10-15(13)16(11)14/h1-10H	CAS+name	C16H10	202.2506	202.2560	yes	no	
+fluorene	confirmed	molecular	86-73-7	InChI=1S/C13H10/c1-3-7-12-10(5-1)9-11-6-2-4-8-13(11)12/h1-8H,9H2	CAS+name	C13H10	166.2185	166.2230	yes	no	
+fluorine	confirmed	molecular	7782-41-4	InChI=1S/F2/c1-2	CAS+name	F2	37.9968	37.9968	yes	no	
+fluorobenzene	confirmed	molecular	462-06-6	InChI=1S/C6H5F/c7-6-4-2-1-3-5-6/h1-5H	CAS+name	C6H5F	96.1040	96.1044	yes	no	record already carries InChIKey (agrees)
+fluoroethane	confirmed	molecular	353-36-6	InChI=1S/C2H5F/c1-2-3/h2H2,1H3	CAS+name	C2H5F	48.0600	48.0604	yes	no	
+fumaricAcid	confirmed	molecular	-	InChI=1S/C4H4O4/c5-3(6)1-2-4(7)8/h1-2H,(H,5,6)(H,7,8)/b2-1+	name	C4H4O4	116.072	116.0720	yes	yes	
+furan	confirmed	molecular	110-00-9	InChI=1S/C4H4O/c1-2-4-5-3-1/h1-4H	CAS+name	C4H4O	68.0750	68.0750	yes	no	
+furfural	confirmed	molecular	98-01-1	InChI=1S/C5H4O2/c6-4-5-2-1-3-7-5/h1-4H	CAS+name	C5H4O2	96.08406	96.0850	yes	no	
+glucose	confirmed	molecular	50-99-7	InChI=1S/C6H12O6/c7-1-2-3(8)4(9)5(10)6(11)12-2/h2-11H,1H2/t2-,3-,4+,5-,6?/m1/s1	CAS+name	C6H12O6	180.16	180.1560	yes	yes	
+glutamicAcid	confirmed	molecular	-	InChI=1S/C5H9NO4/c6-3(5(9)10)1-2-4(7)8/h3H,1-2,6H2,(H,7,8)(H,9,10)/t3-/m0/s1	name	C5H9NO4	147.130	147.1300	yes	yes	
+glycerol	confirmed	molecular	56-81-5	InChI=1S/C3H8O3/c4-1-3(6)2-5/h3-6H,1-2H2	CAS+name	C3H8O3	92.09382	92.0940	yes	no	
+glycine	confirmed	molecular	-	InChI=1S/C2H5NO2/c3-1-2(4)5/h1,3H2,(H,4,5)	name	C2H5NO2	75.067	75.0670	yes	no	
+H2	confirmed	molecular	1333-74-0	InChI=1S/H2/h1H	CAS+name	H2	2.016	2.0160	yes	no	
+H2O2	confirmed	molecular	7722-84-1	InChI=1S/H2O2/c1-2/h1-2H	CAS+name	H2O2	34.0147	34.0140	yes	no	
+H2S	confirmed	molecular	7783-06-4	InChI=1S/H2S/h1H2	CAS+name	H2S	34.076	34.0760	yes	no	
+H2SO4	confirmed	molecular	7664-93-9	InChI=1S/H2O4S/c1-5(2,3)4/h(H2,1,2,3,4)	CAS+name	H2SO4	98.079	98.0720	yes	no	
+H3PO4	confirmed	molecular	7664-38-2	InChI=1S/H3O4P/c1-5(2,3)4/h(H3,1,2,3,4)	CAS+name	H3PO4	97.995	97.9938	yes	no	
+HCHO	confirmed	molecular	50-00-0	InChI=1S/CH2O/c1-2/h1H2	CAS+name	CH2O	30.026	30.0260	yes	no	
+HCl	confirmed	molecular	7647-01-0	InChI=1S/ClH/h1H	CAS+name	HCl	36.461	36.4580	yes	no	
+HCN	confirmed	molecular	74-90-8	InChI=1S/CHN/c1-2/h1H	CAS+name	HCN	27.026	27.0260	yes	no	
+He	confirmed	molecular	7440-59-7	InChI=1S/He	CAS+name	He	4.0026	4.0026	no	no	
+heavyWater	confirmed	molecular	7789-20-0	InChI=1S/H2O/h1H2/i/hD2	CAS+name	D2O1	20.027508	20.0272	yes	no	isotopic (deuterium): the network sees H
+heptanal	confirmed	molecular	111-71-7	InChI=1S/C7H14O/c1-2-3-4-5-6-7-8/h7H,2-6H2,1H3	CAS+name	C7H14O	114.1855	114.1880	yes	no	
+hexafluorobenzene	confirmed	molecular	392-56-3	InChI=1S/C6F6/c7-1-2(8)4(10)6(12)5(11)3(1)9	CAS+name	C6F6	186.0540	186.0564	yes	no	
+hexamethyldisiloxane	confirmed	molecular	107-46-0	InChI=1S/C6H18OSi2/c1-8(2,3)7-9(4,5)6/h1-6H3	CAS+name	C6H18O1Si2	162.3775	162.3790	yes	no	
+hexanal	confirmed	molecular	66-25-1	InChI=1S/C6H12O/c1-2-3-4-5-6-7/h6H,2-5H2,1H3	CAS+name	C6H12O	100.1589	100.1610	yes	no	
+hfe143m	confirmed	molecular	421-14-7	InChI=1S/C2H3F3O/c1-6-2(3,4)5/h1H3	CAS	C2F3H3O1	100.0400	100.0402	yes	no	
+HNO3	confirmed	molecular	7697-37-2	InChI=1S/HNO3/c2-1(3)4/h(H,2,3,4)	CAS+name	HNO3	63.013	63.0120	yes	no	
+HOCl	confirmed	molecular	7790-92-3	InChI=1S/ClHO/c1-2/h2H	CAS+name	HOCl	52.457	52.4570	yes	no	
+HONO	confirmed	molecular	7782-77-6	InChI=1S/HNO2/c2-1-3/h(H,2,3)	CAS+name	HONO	47.013	47.0130	yes	no	
+hydrogenIodide	confirmed	molecular	10034-85-2	InChI=1S/HI/h1H	CAS+name	HI	127.9124	127.9125	yes	no	
+indane	confirmed	molecular	496-11-7	InChI=1S/C9H10/c1-2-5-9-7-3-6-8(9)4-1/h1-2,4-5H,3,6-7H2	CAS+name	C9H10	118.1757	118.1790	yes	no	
+indene	confirmed	molecular	95-13-6	InChI=1S/C9H8/c1-2-5-9-7-3-6-8(9)4-1/h1-6H,7H2	CAS+name	C9H8	116.1598	116.1630	yes	no	
+iodobenzene	confirmed	molecular	591-50-4	InChI=1S/C6H5I/c7-6-4-2-1-3-5-6/h1-5H	CAS+name	C6H5I	204.0084	204.0105	yes	no	
+isoButane	confirmed	molecular	75-28-5	InChI=1S/C4H10/c1-4(2)3/h4H,1-3H3	CAS+name	C4H10	58.1222	58.1240	yes	no	
+isoButene	confirmed	molecular	115-11-7	InChI=1S/C4H8/c1-4(2)3/h1H2,2-3H3	CAS	C4H8	56.1063	56.1080	yes	no	
+isobutylAcetate	confirmed	molecular	110-19-0	InChI=1S/C6H12O2/c1-5(2)4-8-6(3)7/h5H,4H2,1-3H3	CAS+name	C6H12O2	116.1583	116.1600	yes	no	
+isobutylbenzene	confirmed	molecular	538-93-2	InChI=1S/C10H14/c1-9(2)8-10-6-4-3-5-7-10/h3-7,9H,8H2,1-2H3	CAS+name	C10H14	134.2182	134.2220	yes	no	
+isobutylMercaptan	confirmed	molecular	513-44-0	InChI=1S/C4H10S/c1-4(2)3-5/h4-5H,3H2,1-2H3	CAS+name	C4H10S	90.18719	90.1840	yes	no	
+isohexane	confirmed	molecular	107-83-5	InChI=1S/C6H14/c1-4-5-6(2)3/h6H,4-5H2,1-3H3	CAS+name	C6H14	86.1754	86.1780	yes	no	
+isopentane	confirmed	molecular	78-78-4	InChI=1S/C5H12/c1-4-5(2)3/h5H,4H2,1-3H3	CAS+name	C5H12	72.1488	72.1510	yes	no	
+isopentylAcetate	confirmed	molecular	123-92-2	InChI=1S/C7H14O2/c1-6(2)4-5-9-7(3)8/h6H,4-5H2,1-3H3	CAS+name	C7H14O2	130.1870	130.1870	yes	no	
+isoprene	confirmed	molecular	78-79-5	InChI=1S/C5H8/c1-4-5(2)3/h4H,1-2H2,3H3	CAS+name	C5H8	68.11702	68.1190	yes	no	
+isopropanol	confirmed	molecular	67-63-0	InChI=1S/C3H8O/c1-3(2)4/h3-4H,1-2H3	CAS+name	C3H8O	60.09502	60.0960	yes	no	
+isopropylAcetate	confirmed	molecular	108-21-4	InChI=1S/C5H10O2/c1-4(2)7-5(3)6/h4H,1-3H3	CAS+name	C5H10O2	102.1317	102.1330	yes	no	
+isopropylButylEther	confirmed	molecular	1860-27-1	InChI=1S/C7H16O/c1-4-5-6-8-7(2)3/h7H,4-6H2,1-3H3	CAS	C7H16O	116.2013	116.2040	yes	no	
+isopropylcyclopentane	confirmed	molecular	3875-51-2	InChI=1S/C8H16/c1-7(2)8-5-3-4-6-8/h7-8H,3-6H2,1-2H3	CAS+name	C8H16	112.2126	112.2160	yes	no	
+isopropylMercaptan	confirmed	molecular	75-33-2	InChI=1S/C3H8S/c1-3(2)4/h3-4H,1-2H3	CAS+name	C3H8S	76.16061	76.1570	yes	no	
+krypton	confirmed	molecular	7439-90-9	InChI=1S/Kr	CAS+name	Kr1	83.7980	83.7980	no	no	
+maleicAcid	confirmed	molecular	110-16-7	InChI=1S/C4H4O4/c5-3(6)1-2-4(7)8/h1-2H,(H,5,6)(H,7,8)/b2-1-	CAS+name	C4H4O4	116.0722	116.0720	yes	yes	
+maleicAnhydride	confirmed	molecular	108-31-6	InChI=1S/C4H2O3/c5-3-1-2-4(6)7-3/h1-2H	CAS+name	C4H2O3	98.05688	98.0570	yes	no	
+malicAcid	confirmed	molecular	-	InChI=1S/C4H6O5/c5-2(4(8)9)1-3(6)7/h2,5H,1H2,(H,6,7)(H,8,9)	name	C4H6O5	134.087	134.0870	yes	no	
+mCresol	confirmed	molecular	108-39-4	InChI=1S/C7H8O/c1-6-3-2-4-7(8)5-6/h2-5,8H,1H3	CAS+name	C7H8O	108.1378	108.1400	yes	no	
+mCymene	confirmed	molecular	535-77-3	InChI=1S/C10H14/c1-8(2)10-6-4-5-9(3)7-10/h4-8H,1-3H3	CAS+name	C10H14	134.2182	134.2220	yes	no	
+MD3M	confirmed	molecular	141-63-9	InChI=1S/C12H36O4Si5/c1-17(2,3)13-19(7,8)15-21(11,12)16-20(9,10)14-18(4,5)6/h1-12H3	CAS	C12H36O4Si5	384.8390	384.8410	yes	no	
+MD4M	confirmed	molecular	107-52-8	InChI=1S/C14H42O5Si6/c1-20(2,3)15-22(7,8)17-24(11,12)19-25(13,14)18-23(9,10)16-21(4,5)6/h1-14H3	CAS	C14H42O5Si6	458.9933	458.9950	yes	no	
+mDichlorobenzene	confirmed	molecular	541-73-1	InChI=1S/C6H4Cl2/c7-5-2-1-3-6(8)4-5/h1-4H	CAS+name	C6H4Cl2	147.002	146.9980	yes	no	
+mDiethylbenzene	confirmed	molecular	141-93-5	InChI=1S/C10H14/c1-3-9-6-5-7-10(4-2)8-9/h5-8H,3-4H2,1-2H3	CAS+name	C10H14	134.2182	134.2220	yes	no	
+MDM	confirmed	molecular	107-51-7	InChI=1S/C8H24O2Si3/c1-11(2,3)9-13(7,8)10-12(4,5)6/h1-8H3	CAS	C8H24O2Si3	236.5315	236.5330	yes	no	
+mesitylene	confirmed	molecular	108-67-8	InChI=1S/C9H12/c1-7-4-8(2)6-9(3)5-7/h4-6H,1-3H3	CAS+name	C9H12	120.1916	120.1950	yes	no	
+methacrylicAcid	confirmed	molecular	79-41-4	InChI=1S/C4H6O2/c1-3(2)4(5)6/h1H2,2H3,(H,5,6)	CAS+name	C4H6O2	86.08924	86.0900	yes	no	
+methacrylonitrile	confirmed	molecular	126-98-7	InChI=1S/C4H5N/c1-4(2)3-5/h1H2,2H3	CAS+name	C4H5N	67.0892	67.0910	yes	no	
+methanol	confirmed	molecular	67-56-1	InChI=1S/CH4O/c1-2/h2H,1H3	CAS+name	CH4O	32.042	32.0420	yes	no	
+methylAcetate	confirmed	molecular	79-20-9	InChI=1S/C3H6O2/c1-3(4)5-2/h1-2H3	CAS+name	C3H6O2	74.079	74.0790	yes	no	
+methylAcrylate	confirmed	molecular	96-33-3	InChI=1S/C4H6O2/c1-3-4(5)6-2/h3H,1H2,2H3	CAS+name	C4H6O2	86.0900	86.0900	yes	no	record already carries InChIKey (agrees)
+methylal	confirmed	molecular	109-87-5	InChI=1S/C3H8O2/c1-4-3-5-2/h3H2,1-2H3	CAS+name	C3H8O2	76.09442	76.0950	yes	no	
+methylamine	confirmed	molecular	74-89-5	InChI=1S/CH5N/c1-2/h2H2,1H3	CAS+name	CH5N	31.0571	31.0580	yes	no	
+methylButanoate	confirmed	molecular	623-42-7	InChI=1S/C5H10O2/c1-3-4-5(6)7-2/h3-4H2,1-2H3	CAS+name	C5H10O2	102.1330	102.1330	yes	no	
+methylChloride	confirmed	molecular	74-87-3	InChI=1S/CH3Cl/c1-2/h1H3	CAS+name	CH3Cl	50.48752	50.4850	yes	no	
+methylcyclohexane	confirmed	molecular	108-87-2	InChI=1S/C7H14/c1-7-5-3-2-4-6-7/h7H,2-6H2,1H3	CAS+name	C7H14	98.18607	98.1890	yes	no	
+methylcyclopentane	confirmed	molecular	96-37-7	InChI=1S/C6H12/c1-6-4-2-3-5-6/h6H,2-5H2,1H3	CAS+name	C6H12	84.15948	84.1620	yes	no	
+methylDecanoate	confirmed	molecular	110-42-9	InChI=1S/C11H22O2/c1-3-4-5-6-7-8-9-10-11(12)13-2/h3-10H2,1-2H3	CAS+name	C11H22O2	186.2950	186.2950	yes	no	
+methylDiEthanolAmine	confirmed	molecular	105-59-9	InChI=1S/C5H13NO2/c1-6(2-4-7)3-5-8/h7-8H,2-5H2,1H3	CAS	C5H13NO2	119.1622	119.1640	yes	no	
+methylethanolamine	confirmed	molecular	109-83-1	InChI=1S/C3H9NO/c1-4-2-3-5/h4-5H,2-3H2,1H3	CAS+name	C3H9NO	75.10966	75.1110	yes	no	
+methylEthylCarbonate	confirmed	molecular	623-53-0	InChI=1S/C4H8O3/c1-3-7-4(5)6-2/h3H2,1-2H3	CAS+name	C4H8O3	104.1045	104.1050	yes	no	
+methylEthylEther	confirmed	molecular	540-67-0	InChI=1S/C3H8O/c1-3-4-2/h3H2,1-2H3	CAS+name	C3H8O	60.09502	60.0960	yes	no	
+methylEthylKetone	confirmed	molecular	78-93-3	InChI=1S/C4H8O/c1-3-4(2)5/h3H2,1-2H3	CAS+name	C4H8O	72.10572	72.1070	yes	no	
+methylEthylSulfide	confirmed	molecular	624-89-5	InChI=1S/C3H8S/c1-3-4-2/h3H2,1-2H3	CAS+name	C3H8S	76.16061	76.1570	yes	no	
+methylFormate	confirmed	molecular	107-31-3	InChI=1S/C2H4O2/c1-4-2-3/h2H,1H3	CAS+name	C2H4O2	60.05196	60.0520	yes	no	
+methylHeptanoate	confirmed	molecular	106-73-0	InChI=1S/C8H16O2/c1-3-4-5-6-7-8(9)10-2/h3-7H2,1-2H3	CAS+name	C8H16O2	144.2140	144.2140	yes	no	
+methylHexanoate	confirmed	molecular	106-70-7	InChI=1S/C7H14O2/c1-3-4-5-6-7(8)9-2/h3-6H2,1-2H3	CAS+name	C7H14O2	130.1870	130.1870	yes	no	
+methylIodide	confirmed	molecular	74-88-4	InChI=1S/CH3I/c1-2/h1H3	CAS+name	CH3I	141.939	141.9395	yes	no	
+methylIsobutylEther	confirmed	molecular	625-44-5	InChI=1S/C5H12O/c1-5(2)4-6-3/h5H,4H2,1-3H3	CAS+name	C5H12O	88.14818	88.1500	yes	no	
+methylIsobutylKetone	confirmed	molecular	108-10-1	InChI=1S/C6H12O/c1-5(2)4-6(3)7/h5H,4H2,1-3H3	CAS+name	C6H12O	100.1589	100.1610	yes	no	
+methylIsopropylEther	confirmed	molecular	598-53-8	InChI=1S/C4H10O/c1-4(2)5-3/h4H,1-3H3	CAS+name	C4H10O	74.1216	74.1230	yes	no	
+methylIsopropylKetone	confirmed	molecular	563-80-4	InChI=1S/C5H10O/c1-4(2)5(3)6/h4H,1-3H3	CAS+name	C5H10O	86.1323	86.1340	yes	no	
+methylLactate	confirmed	molecular	547-64-8	InChI=1S/C4H8O3/c1-3(5)4(6)7-2/h3,5H,1-2H3	CAS+name	C4H8O3	104.1050	104.1050	yes	no	
+methylLevulinate	confirmed	molecular	624-45-3	InChI=1S/C6H10O3/c1-5(7)3-4-6(8)9-2/h3-4H2,1-2H3	CAS+name	C6H10O3	130.1430	130.1430	yes	no	
+methylLinoleate	confirmed	molecular	112-63-0	InChI=1S/C19H34O2/c1-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17-18-19(20)21-2/h7-8,10-11H,3-6,9,12-18H2,1-2H3/b8-7-,11-10-	CAS+name	C19H34O2	294.4721	294.4790	yes	yes	
+methylLinolenate	confirmed	molecular	301-00-8	InChI=1S/C19H32O2/c1-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17-18-19(20)21-2/h4-5,7-8,10-11H,3,6,9,12-18H2,1-2H3/b5-4-,8-7-,11-10-	CAS+name	C19H32O2	292.4562	292.4630	yes	yes	
+methylMercaptan	confirmed	molecular	74-93-1	InChI=1S/CH4S/c1-2/h2H,1H3	CAS+name	CH4S	48.10746	48.1030	yes	no	
+methylMethacrylate	confirmed	molecular	80-62-6	InChI=1S/C5H8O2/c1-4(2)5(6)7-3/h1H2,2-3H3	CAS+name	C5H8O2	100.1158	100.1170	yes	no	
+methylNButylEther	confirmed	molecular	628-28-4	InChI=1S/C5H12O/c1-3-4-5-6-2/h3-5H2,1-2H3	CAS+name	C5H12O	88.1500	88.1500	yes	no	record already carries InChIKey (agrees)
+methylNPropylEther	confirmed	molecular	557-17-5	InChI=1S/C4H10O/c1-3-4-5-2/h3-4H2,1-2H3	CAS+name	C4H10O	74.1216	74.1230	yes	no	
+methylNPropylSulfide	confirmed	molecular	3877-15-4	InChI=1S/C4H10S/c1-3-4-5-2/h3-4H2,1-2H3	CAS+name	C4H10S	90.18719	90.1840	yes	no	
+methylOctanoate	confirmed	molecular	111-11-5	InChI=1S/C9H18O2/c1-3-4-5-6-7-8-9(10)11-2/h3-8H2,1-2H3	CAS+name	C9H18O2	158.2410	158.2410	yes	no	
+methylOleate	confirmed	molecular	112-62-9	InChI=1S/C19H36O2/c1-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17-18-19(20)21-2/h10-11H,3-9,12-18H2,1-2H3/b11-10-	CAS+name	C19H36O2	296.4879	296.4950	yes	yes	
+methylPalmitate	confirmed	molecular	112-39-0	InChI=1S/C17H34O2/c1-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17(18)19-2/h3-16H2,1-2H3	CAS+name	C17H34O2	270.4507	270.4570	yes	no	
+methylPentanoate	confirmed	molecular	624-24-8	InChI=1S/C6H12O2/c1-3-4-5-6(7)8-2/h3-5H2,1-2H3	CAS+name	C6H12O2	116.1600	116.1600	yes	no	
+methylPhenylCarbonate	confirmed	molecular	13509-27-8	InChI=1S/C8H8O3/c1-10-8(9)11-7-5-3-2-4-6-7/h2-6H,1H3	CAS+name	C8H8O3	152.1473	152.1490	yes	no	
+methylPropionate	confirmed	molecular	554-12-1	InChI=1S/C4H8O2/c1-3-4(5)6-2/h3H2,1-2H3	CAS+name	C4H8O2	88.10513	88.1060	yes	no	
+methylStearate	confirmed	molecular	112-61-8	InChI=1S/C19H38O2/c1-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17-18-19(20)21-2/h3-18H2,1-2H3	CAS+name	C19H38O2	298.5038	298.5110	yes	no	
+methylTButylSulfide	confirmed	molecular	6163-64-0	InChI=1S/C5H12S/c1-5(2,3)6-4/h1-4H3	CAS	C5H12S	104.2138	104.2110	yes	no	
+methylTertButylEther	confirmed	molecular	1634-04-4	InChI=1S/C5H12O/c1-5(2,3)6-4/h1-4H3	CAS+name	C5H12O	88.14818	88.1500	yes	no	
+methylTertPentylEther	confirmed	molecular	994-05-8	InChI=1S/C6H14O/c1-5-6(2,3)7-4/h5H2,1-4H3	CAS+name	C6H14O	102.1748	102.1770	yes	no	
+mEthyltoluene	confirmed	molecular	620-14-4	InChI=1S/C9H12/c1-3-9-6-4-5-8(2)7-9/h4-7H,3H2,1-2H3	CAS+name	C9H12	120.1916	120.1950	yes	no	
+methylTPentylSulfide	confirmed	molecular	13286-92-5	InChI=1S/C6H14S/c1-5-6(2,3)7-4/h5H2,1-4H3	CAS	C6H14S	118.2404	118.2380	yes	no	
+mNitrotoluene	confirmed	molecular	99-08-1	InChI=1S/C7H7NO2/c1-6-3-2-4-7(5-6)8(9)10/h2-5H,1H3	CAS+name	C7H7NO2	137.136	137.1380	yes	no	
+monochlorobenzene	confirmed	molecular	108-90-7	InChI=1S/C6H5Cl/c7-6-4-2-1-3-5-6/h1-5H	CAS+name	C6H5Cl	112.5569	112.5560	yes	no	
+monoethanolamine	confirmed	molecular	141-43-5	InChI=1S/C2H7NO/c3-1-2-4/h4H,1-3H2	CAS+name	C2H7NO	61.08308	61.0840	yes	no	
+morpholine	confirmed	molecular	110-91-8	InChI=1S/C4H9NO/c1-3-6-4-2-5-1/h5H,1-4H2	CAS+name	C4H9NO	87.1220	87.1220	yes	no	
+mXylene	confirmed	molecular	108-38-3	InChI=1S/C8H10/c1-7-4-3-5-8(2)6-7/h3-6H,1-2H3	CAS+name	C8H10	106.1650	106.1680	yes	no	
+N2	confirmed	molecular	7727-37-9	InChI=1S/N2/c1-2	CAS+name	N2	28.013	28.0140	yes	no	
+N2H4	confirmed	molecular	302-01-2	InChI=1S/H4N2/c1-2/h1-2H2	CAS	N2H4	32.046	32.0460	yes	no	
+N2O	confirmed	molecular	10024-97-2	InChI=1S/N2O/c1-2-3	CAS+name	N2O	44.013	44.0130	yes	no	
+nAminoethylEthanolamine	confirmed	molecular	111-41-1	InChI=1S/C4H12N2O/c5-1-2-6-3-4-7/h6-7H,1-5H2	CAS+name	C4H12N2O	104.1509	104.1530	yes	no	
+nAminoethylPiperazine	confirmed	molecular	140-31-8	InChI=1S/C6H15N3/c7-1-4-9-5-2-8-3-6-9/h8H,1-7H2	CAS+name	C6H15N3	129.2034	129.2070	yes	no	
+naphthalene	confirmed	molecular	91-20-3	InChI=1S/C10H8/c1-2-6-10-8-4-3-7-9(10)5-1/h1-8H	CAS+name	C10H8	128.1705	128.1740	yes	no	
+nButane	confirmed	molecular	106-97-8	InChI=1S/C4H10/c1-3-4-2/h3-4H2,1-2H3	CAS+name	C4H10	58.123	58.1240	yes	no	
+nButanol	confirmed	molecular	71-36-3	InChI=1S/C4H10O/c1-2-3-4-5/h5H,2-4H2,1H3	CAS+name	C4H10O	74.122	74.1230	yes	no	
+nButylAcetate	confirmed	molecular	123-86-4	InChI=1S/C6H12O2/c1-3-4-5-8-6(2)7/h3-5H2,1-2H3	CAS+name	C6H12O2	116.1583	116.1600	yes	no	
+nButylbenzene	confirmed	molecular	104-51-8	InChI=1S/C10H14/c1-2-3-7-10-8-5-4-6-9-10/h4-6,8-9H,2-3,7H2,1H3	CAS+name	C10H14	134.2182	134.2220	yes	no	
+nButylButanoate	confirmed	molecular	109-21-7	InChI=1S/C8H16O2/c1-3-5-7-10-8(9)6-4-2/h3-7H2,1-2H3	CAS+name	C8H16O2	144.2140	144.2140	yes	no	
+nButylcyclohexane	confirmed	molecular	1678-93-9	InChI=1S/C10H20/c1-2-3-7-10-8-5-4-6-9-10/h10H,2-9H2,1H3	CAS+name	C10H20	140.2658	140.2700	yes	no	
+nButylcyclopentane	confirmed	molecular	2040-95-1	InChI=1S/C9H18/c1-2-3-6-9-7-4-5-8-9/h9H,2-8H2,1H3	CAS+name	C9H18	126.2392	126.2430	yes	no	
+nButylFormate	confirmed	molecular	592-84-7	InChI=1S/C5H10O2/c1-2-3-4-7-5-6/h5H,2-4H2,1H3	CAS+name	C5H10O2	102.1330	102.1330	yes	no	
+nButylPropionate	confirmed	molecular	590-01-2	InChI=1S/C7H14O2/c1-3-5-6-9-7(8)4-2/h3-6H2,1-2H3	CAS+name	C7H14O2	130.1870	130.1870	yes	no	
+nButyricAcid	confirmed	molecular	107-92-6	InChI=1S/C4H8O2/c1-2-3-4(5)6/h2-3H2,1H3,(H,5,6)	CAS+name	C4H8O2	88.10513	88.1060	yes	no	
+nDecane	confirmed	molecular	124-18-5	InChI=1S/C10H22/c1-3-5-7-9-10-8-6-4-2/h3-10H2,1-2H3	CAS+name	C10H22	142.2817	142.2860	yes	no	
+nDocosane	confirmed	molecular	629-97-0	InChI=1S/C22H46/c1-3-5-7-9-11-13-15-17-19-21-22-20-18-16-14-12-10-8-6-4-2/h3-22H2,1-2H3	CAS+name	C22H46	310.6006	310.6100	yes	no	
+nDodecane	confirmed	molecular	112-40-3	InChI=1S/C12H26/c1-3-5-7-9-11-12-10-8-6-4-2/h3-12H2,1-2H3	CAS+name	C12H26	170.3348	170.3400	yes	no	
+nEicosane	confirmed	molecular	112-95-8	InChI=1S/C20H42/c1-3-5-7-9-11-13-15-17-19-20-18-16-14-12-10-8-6-4-2/h3-20H2,1-2H3	CAS+name	C20H42	282.5475	282.5560	yes	no	
+neon	confirmed	molecular	7440-01-9	InChI=1S/Ne	CAS+name	Ne1	20.1790	20.1797	no	no	
+neopentane	confirmed	molecular	463-82-1	InChI=1S/C5H12/c1-5(2,3)4/h1-4H3	CAS+name	C5H12	72.1488	72.1510	yes	no	
+NH3	confirmed	molecular	7664-41-7	InChI=1S/H3N/h1H3	CAS+name	NH3	17.030	17.0310	yes	no	
+nHeneicosane	confirmed	molecular	629-94-7	InChI=1S/C21H44/c1-3-5-7-9-11-13-15-17-19-21-20-18-16-14-12-10-8-6-4-2/h3-21H2,1-2H3	CAS+name	C21H44	296.5741	296.5830	yes	no	
+nHeptacosane	confirmed	molecular	593-49-7	InChI=1S/C27H56/c1-3-5-7-9-11-13-15-17-19-21-23-25-27-26-24-22-20-18-16-14-12-10-8-6-4-2/h3-27H2,1-2H3	CAS+name	C27H56	380.7336	380.7450	yes	no	
+nHeptadecane	confirmed	molecular	629-78-7	InChI=1S/C17H36/c1-3-5-7-9-11-13-15-17-16-14-12-10-8-6-4-2/h3-17H2,1-2H3	CAS+name	C17H36	240.4677	240.4750	yes	no	
+nHeptane	confirmed	molecular	142-82-5	InChI=1S/C7H16/c1-3-5-7-6-4-2/h3-7H2,1-2H3	CAS+name	C7H16	100.2020	100.2050	yes	no	
+nHexacosane	confirmed	molecular	630-01-3	InChI=1S/C26H54/c1-3-5-7-9-11-13-15-17-19-21-23-25-26-24-22-20-18-16-14-12-10-8-6-4-2/h3-26H2,1-2H3	CAS+name	C26H54	366.707	366.7180	yes	no	
+nHexadecane	confirmed	molecular	544-76-3	InChI=1S/C16H34/c1-3-5-7-9-11-13-15-16-14-12-10-8-6-4-2/h3-16H2,1-2H3	CAS+name	C16H34	226.4412	226.4480	yes	no	
+nHexane	confirmed	molecular	110-54-3	InChI=1S/C6H14/c1-3-5-6-4-2/h3-6H2,1-2H3	CAS+name	C6H14	86.178	86.1780	yes	no	
+nHexylAcetate	confirmed	molecular	142-92-7	InChI=1S/C8H16O2/c1-3-4-5-6-7-10-8(2)9/h3-7H2,1-2H3	CAS+name	C8H16O2	144.2114	144.2140	yes	no	
+nHexylMercaptan	confirmed	molecular	111-31-9	InChI=1S/C6H14S/c1-2-3-4-5-6-7/h7H,2-6H2,1H3	CAS+name	C6H14S	118.2404	118.2380	yes	no	
+nitrobenzene	confirmed	molecular	98-95-3	InChI=1S/C6H5NO2/c8-7(9)6-4-2-1-3-5-6/h1-5H	CAS+name	C6H5NO2	123.1094	123.1110	yes	no	
+nitroethane	confirmed	molecular	79-24-3	InChI=1S/C2H5NO2/c1-2-3(4)5/h2H2,1H3	CAS+name	C2H5NO2	75.0666	75.0670	yes	no	
+nitrogenTetroxide	confirmed	molecular	10544-72-6	InChI=1S/N2O4/c3-1(4)2(5)6	CAS+name	N2O4	92.011	92.0100	yes	no	
+nitrogenTrioxide	confirmed	molecular	10544-73-7	InChI=1S/N2O3/c3-1-2(4)5	CAS+name	N2O3	76.0116	76.0110	yes	no	
+nitromethane	confirmed	molecular	75-52-5	InChI=1S/CH3NO2/c1-2(3)4/h1H3	CAS+name	CH3NO2	61.04002	61.0400	yes	no	
+NMethyl13Diaminopropane	confirmed	molecular	6291-84-5	InChI=1S/C4H12N2/c1-6-4-2-3-5/h6H,2-5H2,1H3	CAS+name	C4H12N2	88.1540	88.1540	yes	no	
+nNDimethylacetamide	confirmed	molecular	127-19-5	InChI=1S/C4H9NO/c1-4(6)5(2)3/h1-3H3	CAS+name	C4H9NO	87.12036	87.1220	yes	no	
+nNDimethylformamide	confirmed	molecular	68-12-2	InChI=1S/C3H7NO/c1-4(2)3-5/h3H,1-2H3	CAS+name	C3H7NO	73.09378	73.0950	yes	no	
+nNonacosane	confirmed	molecular	630-03-5	InChI=1S/C29H60/c1-3-5-7-9-11-13-15-17-19-21-23-25-27-29-28-26-24-22-20-18-16-14-12-10-8-6-4-2/h3-29H2,1-2H3	CAS	C29H60	408.7867	408.7990	yes	no	
+nNonadecane	confirmed	molecular	629-92-5	InChI=1S/C19H40/c1-3-5-7-9-11-13-15-17-19-18-16-14-12-10-8-6-4-2/h3-19H2,1-2H3	CAS	C19H40	268.5209	268.5290	yes	no	
+nNonane	confirmed	molecular	111-84-2	InChI=1S/C9H20/c1-3-5-7-9-8-6-4-2/h3-9H2,1-2H3	CAS	C9H20	128.2551	128.2590	yes	no	
+NO	confirmed	molecular	10102-43-9	InChI=1S/NO/c1-2	CAS+name	NO	30.006	30.0060	yes	no	
+NO2	confirmed	molecular	10102-44-0	InChI=1S/NO2/c2-1-3	CAS+name	NO2	46.006	46.0050	yes	no	
+nOctacosane	confirmed	molecular	630-02-4	InChI=1S/C28H58/c1-3-5-7-9-11-13-15-17-19-21-23-25-27-28-26-24-22-20-18-16-14-12-10-8-6-4-2/h3-28H2,1-2H3	CAS+name	C28H58	394.7601	394.7720	yes	no	
+nOctadecane	confirmed	molecular	593-45-3	InChI=1S/C18H38/c1-3-5-7-9-11-13-15-17-18-16-14-12-10-8-6-4-2/h3-18H2,1-2H3	CAS+name	C18H38	254.4943	254.5020	yes	no	
+nOctane	confirmed	molecular	111-65-9	InChI=1S/C8H18/c1-3-5-7-8-6-4-2/h3-8H2,1-2H3	CAS+name	C8H18	114.231	114.2320	yes	no	
+novec649	confirmed	molecular	756-13-8	InChI=1S/C6F12O/c7-2(4(10,11)12,5(13,14)15)1(19)3(8,9)6(16,17)18	CAS	C6F12O1	316.0438	316.0458	yes	no	
+nPentacosane	confirmed	molecular	629-99-2	InChI=1S/C25H52/c1-3-5-7-9-11-13-15-17-19-21-23-25-24-22-20-18-16-14-12-10-8-6-4-2/h3-25H2,1-2H3	CAS+name	C25H52	352.6804	352.6910	yes	no	
+nPentadecane	confirmed	molecular	629-62-9	InChI=1S/C15H32/c1-3-5-7-9-11-13-15-14-12-10-8-6-4-2/h3-15H2,1-2H3	CAS+name	C15H32	212.4146	212.4210	yes	no	
+nPentane	confirmed	molecular	109-66-0	InChI=1S/C5H12/c1-3-5-4-2/h3-5H2,1-2H3	CAS+name	C5H12	72.1488	72.1510	yes	no	
+nPentylAcetate	confirmed	molecular	628-63-7	InChI=1S/C7H14O2/c1-3-4-5-6-9-7(2)8/h3-6H2,1-2H3	CAS+name	C7H14O2	130.1849	130.1870	yes	no	
+nPropylAcetate	confirmed	molecular	109-60-4	InChI=1S/C5H10O2/c1-3-4-7-5(2)6/h3-4H2,1-2H3	CAS+name	C5H10O2	102.1317	102.1330	yes	no	
+nPropylbenzene	confirmed	molecular	103-65-1	InChI=1S/C9H12/c1-2-6-9-7-4-3-5-8-9/h3-5,7-8H,2,6H2,1H3	CAS+name	C9H12	120.1916	120.1950	yes	no	
+nPropylcyclohexane	confirmed	molecular	1678-92-8	InChI=1S/C9H18/c1-2-6-9-7-4-3-5-8-9/h9H,2-8H2,1H3	CAS+name	C9H18	126.2392	126.2430	yes	no	
+nPropylcyclopentane	confirmed	molecular	2040-96-2	InChI=1S/C8H16/c1-2-5-8-6-3-4-7-8/h8H,2-7H2,1H3	CAS+name	C8H16	112.2126	112.2160	yes	no	
+nPropylFormate	confirmed	molecular	110-74-7	InChI=1S/C4H8O2/c1-2-3-6-4-5/h4H,2-3H2,1H3	CAS+name	C4H8O2	88.10513	88.1060	yes	no	
+nPropylMercaptan	confirmed	molecular	107-03-9	InChI=1S/C3H8S/c1-2-3-4/h4H,2-3H2,1H3	CAS+name	C3H8S	76.16061	76.1570	yes	no	
+nPropylPropionate	confirmed	molecular	106-36-5	InChI=1S/C6H12O2/c1-3-5-8-6(7)4-2/h3-5H2,1-2H3	CAS+name	C6H12O2	116.1600	116.1600	yes	no	
+nTetracosane	confirmed	molecular	646-31-1	InChI=1S/C24H50/c1-3-5-7-9-11-13-15-17-19-21-23-24-22-20-18-16-14-12-10-8-6-4-2/h3-24H2,1-2H3	CAS+name	C24H50	338.6538	338.6640	yes	no	
+nTetradecane	confirmed	molecular	629-59-4	InChI=1S/C14H30/c1-3-5-7-9-11-13-14-12-10-8-6-4-2/h3-14H2,1-2H3	CAS+name	C14H30	198.388	198.3940	yes	no	
+nTricosane	confirmed	molecular	638-67-5	InChI=1S/C23H48/c1-3-5-7-9-11-13-15-17-19-21-23-22-20-18-16-14-12-10-8-6-4-2/h3-23H2,1-2H3	CAS+name	C23H48	324.6272	324.6370	yes	no	
+nTridecane	confirmed	molecular	629-50-5	InChI=1S/C13H28/c1-3-5-7-9-11-13-12-10-8-6-4-2/h3-13H2,1-2H3	CAS+name	C13H28	184.3614	184.3670	yes	no	
+nUndecane	confirmed	molecular	1120-21-4	InChI=1S/C11H24/c1-3-5-7-9-11-10-8-6-4-2/h3-11H2,1-2H3	CAS+name	C11H24	156.3083	156.3130	yes	no	
+O2	confirmed	molecular	7782-44-7	InChI=1S/O2/c1-2	CAS+name	O2	31.999	31.9980	yes	no	
+O3	confirmed	molecular	10028-15-6	InChI=1S/O3/c1-3-2	CAS+name	O3	47.9982	47.9970	yes	no	
+oCresol	confirmed	molecular	95-48-7	InChI=1S/C7H8O/c1-6-4-2-3-5-7(6)8/h2-5,8H,1H3	CAS+name	C7H8O	108.1378	108.1400	yes	no	
+oCymene	confirmed	molecular	527-84-4	InChI=1S/C10H14/c1-8(2)10-7-5-4-6-9(10)3/h4-8H,1-3H3	CAS+name	C10H14	134.2182	134.2220	yes	no	
+oDichlorobenzene	confirmed	molecular	95-50-1	InChI=1S/C6H4Cl2/c7-5-3-1-2-4-6(5)8/h1-4H	CAS+name	C6H4Cl2	147.002	146.9980	yes	no	
+oDiethylbenzene	confirmed	molecular	135-01-3	InChI=1S/C10H14/c1-3-9-7-5-6-8-10(9)4-2/h5-8H,3-4H2,1-2H3	CAS+name	C10H14	134.2182	134.2220	yes	no	
+oEthyltoluene	confirmed	molecular	611-14-3	InChI=1S/C9H12/c1-3-9-7-5-4-6-8(9)2/h4-7H,3H2,1-2H3	CAS+name	C9H12	120.1916	120.1950	yes	no	
+oNitrotoluene	confirmed	molecular	88-72-2	InChI=1S/C7H7NO2/c1-6-4-2-3-5-7(6)8(9)10/h2-5H,1H3	CAS+name	C7H7NO2	137.136	137.1380	yes	no	
+oToluicAcid	confirmed	molecular	118-90-1	InChI=1S/C8H8O2/c1-6-4-2-3-5-7(6)8(9)10/h2-5H,1H3,(H,9,10)	CAS+name	C8H8O2	136.1479	136.1500	yes	no	
+oxalicAcid	confirmed	molecular	144-62-7	InChI=1S/C2H2O4/c3-1(4)2(5)6/h(H,3,4)(H,5,6)	CAS+name	C2H2O4	90.03488	90.0340	yes	no	
+oXylene	confirmed	molecular	95-47-6	InChI=1S/C8H10/c1-7-5-3-4-6-8(7)2/h3-6H,1-2H3	CAS+name	C8H10	106.1650	106.1680	yes	no	
+pCresol	confirmed	molecular	106-44-5	InChI=1S/C7H8O/c1-6-2-4-7(8)5-3-6/h2-5,8H,1H3	CAS+name	C7H8O	108.1378	108.1400	yes	no	
+pCymene	confirmed	molecular	99-87-6	InChI=1S/C10H14/c1-8(2)10-6-4-9(3)5-7-10/h4-8H,1-3H3	CAS+name	C10H14	134.2182	134.2220	yes	no	
+pDichlorobenzene	confirmed	molecular	106-46-7	InChI=1S/C6H4Cl2/c7-5-1-2-6(8)4-3-5/h1-4H	CAS+name	C6H4Cl2	147.002	146.9980	yes	no	
+pDiethylbenzene	confirmed	molecular	105-05-5	InChI=1S/C10H14/c1-3-9-5-7-10(4-2)8-6-9/h5-8H,3-4H2,1-2H3	CAS+name	C10H14	134.2182	134.2220	yes	no	
+pDiisopropylbenzene	confirmed	molecular	100-18-5	InChI=1S/C12H18/c1-9(2)11-5-7-12(8-6-11)10(3)4/h5-10H,1-4H3	CAS+name	C12H18	162.2713	162.2760	yes	no	
+pentanal	confirmed	molecular	110-62-3	InChI=1S/C5H10O/c1-2-3-4-5-6/h5H,2-4H2,1H3	CAS+name	C5H10O	86.1323	86.1340	yes	no	
+pentanenitrile	confirmed	molecular	110-59-8	InChI=1S/C5H9N/c1-2-3-4-5-6/h2-4H2,1H3	CAS+name	C5H9N	83.1340	83.1340	yes	no	
+pentanoicAcid	confirmed	molecular	109-52-4	InChI=1S/C5H10O2/c1-2-3-4-5(6)7/h2-4H2,1H3,(H,6,7)	CAS+name	C5H10O2	102.1330	102.1330	yes	no	
+perfluorooctane	confirmed	molecular	307-34-6	InChI=1S/C8F18/c9-1(10,3(13,14)5(17,18)7(21,22)23)2(11,12)4(15,16)6(19,20)8(24,25)26	CAS+name	C8F18	438.0520	438.0593	yes	no	
+pEthyltoluene	confirmed	molecular	622-96-8	InChI=1S/C9H12/c1-3-9-6-4-8(2)5-7-9/h4-7H,3H2,1-2H3	CAS+name	C9H12	120.1916	120.1950	yes	no	
+phenanthrene	confirmed	molecular	85-01-8	InChI=1S/C14H10/c1-3-7-13-11(5-1)9-10-12-6-2-4-8-14(12)13/h1-10H	CAS+name	C14H10	178.2292	178.2340	yes	no	
+phenol	confirmed	molecular	108-95-2	InChI=1S/C6H6O/c7-6-4-2-1-3-5-6/h1-5,7H	CAS+name	C6H6O	94.11124	94.1130	yes	no	
+phosgene	confirmed	molecular	75-44-5	InChI=1S/CCl2O/c2-1(3)4	CAS+name	CCl2O	98.9161	98.9100	yes	no	
+phthalicAcid	confirmed	molecular	88-99-3	InChI=1S/C8H6O4/c9-7(10)5-3-1-2-4-6(5)8(11)12/h1-4H,(H,9,10)(H,11,12)	CAS+name	C8H6O4	166.1308	166.1320	yes	no	
+piperazine	confirmed	molecular	110-85-0	InChI=1S/C4H10N2/c1-2-6-4-3-5-1/h5-6H,1-4H2	CAS+name	C4H10N2	86.1356	86.1380	yes	no	
+pNitrotoluene	confirmed	molecular	99-99-0	InChI=1S/C7H7NO2/c1-6-2-4-7(5-3-6)8(9)10/h2-5H,1H3	CAS+name	C7H7NO2	137.136	137.1380	yes	no	
+pPhenylenediamine	confirmed	molecular	106-50-3	InChI=1S/C6H8N2/c7-5-1-2-6(8)4-3-5/h1-4H,7-8H2	CAS+name	C6H8N2	108.1411	108.1440	yes	no	
+propadiene	confirmed	molecular	463-49-0	InChI=1S/C3H4/c1-3-2/h1-2H2	CAS+name	C3H4	40.06386	40.0650	yes	no	
+propanal	confirmed	molecular	123-38-6	InChI=1S/C3H6O/c1-2-3-4/h3H,2H2,1H3	CAS+name	C3H6O	58.07914	58.0800	yes	no	
+propane	confirmed	molecular	74-98-6	InChI=1S/C3H8/c1-3-2/h3H2,1-2H3	CAS+name	C3H8	44.096	44.0970	yes	no	
+propionicAcid	confirmed	molecular	79-09-4	InChI=1S/C3H6O2/c1-2-3(4)5/h2H2,1H3,(H,4,5)	CAS+name	C3H6O2	74.07854	74.0790	yes	no	
+propionitrile	confirmed	molecular	107-12-0	InChI=1S/C3H5N/c1-2-3-4/h2H2,1H3	CAS+name	C3H5N	55.0785	55.0800	yes	no	
+propylene	confirmed	molecular	115-07-1	InChI=1S/C3H6/c1-3-2/h3H,1H2,2H3	CAS	C3H6	42.081	42.0810	yes	no	
+propyleneCarbonate	confirmed	molecular	108-32-7	InChI=1S/C4H6O3/c1-3-2-6-4(5)7-3/h3H,2H2,1H3	CAS+name	C4H6O3	102.0886	102.0890	yes	no	
+propyne	confirmed	molecular	74-99-7	InChI=1S/C3H4/c1-3-2/h1H,2H3	CAS+name	C3H4	40.065	40.0650	yes	no	
+pToluicAcid	confirmed	molecular	99-94-5	InChI=1S/C8H8O2/c1-6-2-4-7(5-3-6)8(9)10/h2-5H,1H3,(H,9,10)	CAS+name	C8H8O2	136.1479	136.1500	yes	no	
+pXylene	confirmed	molecular	106-42-3	InChI=1S/C8H10/c1-7-3-5-8(2)6-4-7/h3-6H,1-2H3	CAS+name	C8H10	106.1650	106.1680	yes	no	
+pyrene	confirmed	molecular	129-00-0	InChI=1S/C16H10/c1-3-11-7-9-13-5-2-6-14-10-8-12(4-1)15(11)16(13)14/h1-10H	CAS+name	C16H10	202.2506	202.2560	yes	no	
+pyridine	confirmed	molecular	110-86-1	InChI=1S/C5H5N/c1-2-4-6-5-3-1/h1-5H	CAS+name	C5H5N	79.0999	79.1020	yes	no	
+pyrrole	confirmed	molecular	109-97-7	InChI=1S/C4H5N/c1-2-4-5-3-1/h1-5H	CAS+name	C4H5N	67.0910	67.0910	yes	no	
+pyrrolidine	confirmed	molecular	123-75-1	InChI=1S/C4H9N/c1-2-4-5-3-1/h5H,1-4H2	CAS+name	C4H9N	71.1230	71.1230	yes	no	record already carries InChIKey (agrees)
+R11	confirmed	molecular	75-69-4	InChI=1S/CCl3F/c2-1(3,4)5	CAS	C1Cl3F1	137.3680	137.3594	yes	no	
+R113	confirmed	molecular	76-13-1	InChI=1S/C2Cl3F3/c3-1(4,6)2(5,7)8	CAS	C2Cl3F3	187.3750	187.3672	yes	no	
+R12	confirmed	molecular	75-71-8	InChI=1S/CCl2F2/c2-1(3,4)5	CAS	C1Cl2F2	120.9130	120.9078	yes	no	
+R1234yf	confirmed	molecular	754-12-1	InChI=1S/C3H2F4/c1-2(4)3(5,6)7/h1H2	CAS	C3F4H2	114.0416	114.0426	yes	no	
+R1234zeE	confirmed	molecular	29118-24-9	InChI=1S/C3H2F4/c4-2-1-3(5,6)7/h1-2H/b2-1+	CAS	C3F4H2	114.0416	114.0426	yes	yes	
+R1234zeZ	confirmed	molecular	29118-25-0	InChI=1S/C3H2F4/c4-2-1-3(5,6)7/h1-2H/b2-1-	CAS	C3F4H2	114.0416	114.0426	yes	yes	
+R134a	confirmed	molecular	811-97-2	InChI=1S/C2H2F4/c3-1-2(4,5)6/h1H2	CAS	C2F4H2	102.0320	102.0316	yes	no	
+R13I1	confirmed	molecular	2314-97-8	InChI=1S/CF3I/c2-1(3,4)5	CAS	C1F3I1	195.9104	195.9107	yes	no	
+R143a	confirmed	molecular	420-46-2	InChI=1S/C2H3F3/c1-2(3,4)5/h1H3	CAS	C2F3H3	84.0410	84.0412	yes	no	
+R21	confirmed	molecular	75-43-4	InChI=1S/CHCl2F/c2-1(3)4/h1H	CAS	C1Cl2F1H1	102.9227	102.9174	yes	no	
+R218	confirmed	molecular	76-19-7	InChI=1S/C3F8/c4-1(5,2(6,7)8)3(9,10)11	CAS	C3F8	188.0193	188.0202	yes	no	
+R22	confirmed	molecular	75-45-6	InChI=1S/CHClF2/c2-1(3)4/h1H	CAS	C1Cl1F2H1	86.4680	86.4658	yes	no	
+R236EA	confirmed	molecular	431-63-0	InChI=1S/C3H2F6/c4-1(2(5)6)3(7,8)9/h1-2H	CAS	C3F6H2	152.0384	152.0394	yes	no	
+R245fa	confirmed	molecular	460-73-1	InChI=1S/C3H3F5/c4-2(5)1-3(6,7)8/h2H,1H2	CAS	C3F5H3	134.0479	134.0490	yes	no	
+R32	confirmed	molecular	75-10-5	InChI=1S/CH2F2/c2-1-3/h1H2	CAS	C1F2H2	52.0240	52.0238	yes	no	
+R365MFC	confirmed	molecular	406-58-6	InChI=1S/C4H5F5/c1-3(5,6)2-4(7,8)9/h2H2,1H3	CAS	C4F5H5	148.0745	148.0760	yes	no	
+RC318	confirmed	molecular	115-25-3	InChI=1S/C4F8/c5-1(6)2(7,8)4(11,12)3(1,9)10	CAS	C4F8	200.0312	200.0312	yes	no	
+S2	confirmed	molecular	23550-45-0	InChI=1S/S2/c1-2	CAS+name	S2	64.12	64.1200	yes	no	
+salicylicAcid	confirmed	molecular	69-72-7	InChI=1S/C7H6O3/c8-6-4-2-1-3-5(6)7(9)10/h1-4,8H,(H,9,10)	CAS+name	C7H6O3	138.1207	138.1220	yes	no	
+secButylbenzene	confirmed	molecular	135-98-8	InChI=1S/C10H14/c1-3-9(2)10-7-5-4-6-8-10/h4-9H,3H2,1-2H3	CAS+name	C10H14	134.2182	134.2220	yes	no	
+secButylMercaptan	confirmed	molecular	513-53-1	InChI=1S/C4H10S/c1-3-4(2)5/h4-5H,3H2,1-2H3	CAS+name	C4H10S	90.18719	90.1840	yes	no	
+SF6	confirmed	molecular	2551-62-4	InChI=1S/F6S/c1-7(2,3,4,5)6	CAS	F6S1	146.0554	146.0504	yes	no	
+SO2	confirmed	molecular	7446-09-5	InChI=1S/O2S/c1-3-2	CAS+name	SO2	64.058	64.0580	yes	no	
+SO3	confirmed	molecular	7446-11-9	InChI=1S/O3S/c1-4(2)3	CAS+name	SO3	80.057	80.0570	yes	no	
+squalane	confirmed	molecular	111-01-3	InChI=1S/C30H62/c1-25(2)15-11-19-29(7)23-13-21-27(5)17-9-10-18-28(6)22-14-24-30(8)20-12-16-26(3)4/h25-30H,9-24H2,1-8H3	CAS+name	C30H62	422.8133	422.8260	yes	no	
+styrene	confirmed	molecular	100-42-5	InChI=1S/C8H8/c1-2-8-6-4-3-5-7-8/h2-7H,1H2	CAS+name	C8H8	104.149	104.1520	yes	no	
+succinicAcid	confirmed	molecular	-	InChI=1S/C4H6O4/c5-3(6)1-2-4(7)8/h1-2H2,(H,5,6)(H,7,8)	name	C4H6O4	118.088	118.0880	yes	no	
+sucrose	confirmed	molecular	57-50-1	InChI=1S/C12H22O11/c13-1-4-6(16)8(18)9(19)11(21-4)23-12(3-15)10(20)7(17)5(2-14)22-12/h4-11,13-20H,1-3H2/t4-,5-,6-,7-,8+,9-,10+,11-,12+/m1/s1	CAS+name	C12H22O11	342.297	342.2970	yes	yes	
+sulfolane	confirmed	molecular	126-33-0	InChI=1S/C4H8O2S/c5-7(6)3-1-2-4-7/h1-4H2	CAS+name	C4H8O2S	120.1701	120.1660	yes	no	
+tartaricAcid	confirmed	molecular	87-69-4	InChI=1S/C4H6O6/c5-1(3(7)8)2(6)4(9)10/h1-2,5-6H,(H,7,8)(H,9,10)/t1-,2-/m1/s1	CAS+name	C4H6O6	150.087	150.0860	yes	yes	
+terephthalicAcid	confirmed	molecular	100-21-0	InChI=1S/C8H6O4/c9-7(10)5-1-2-6(4-3-5)8(11)12/h1-4H,(H,9,10)(H,11,12)	CAS+name	C8H6O4	166.1308	166.1320	yes	no	
+tertButylAcetate	confirmed	molecular	540-88-5	InChI=1S/C6H12O2/c1-5(7)8-6(2,3)4/h1-4H3	CAS	C6H12O2	116.1600	116.1600	yes	no	
+tertButylbenzene	confirmed	molecular	98-06-6	InChI=1S/C10H14/c1-10(2,3)9-7-5-4-6-8-9/h4-8H,1-3H3	CAS+name	C10H14	134.2182	134.2220	yes	no	
+tertButylcyclohexane	confirmed	molecular	3178-22-1	InChI=1S/C10H20/c1-10(2,3)9-7-5-4-6-8-9/h9H,4-8H2,1-3H3	CAS+name	C10H20	140.2658	140.2700	yes	no	
+tertButylEthylEther	confirmed	molecular	637-92-3	InChI=1S/C6H14O/c1-5-7-6(2,3)4/h5H2,1-4H3	CAS+name	C6H14O	102.1748	102.1770	yes	no	
+tertButylMercaptan	confirmed	molecular	75-66-1	InChI=1S/C4H10S/c1-4(2,3)5/h5H,1-3H3	CAS+name	C4H10S	90.18719	90.1840	yes	no	
+tetrachloroethylene	confirmed	molecular	127-18-4	InChI=1S/C2Cl4/c3-1(4)2(5)6	CAS+name	C2Cl4	165.8220	165.8220	yes	no	record already carries InChIKey (agrees)
+tetradecanoicAcid	confirmed	molecular	544-63-8	InChI=1S/C14H28O2/c1-2-3-4-5-6-7-8-9-10-11-12-13-14(15)16/h2-13H2,1H3,(H,15,16)	CAS+name	C14H28O2	228.3760	228.3760	yes	no	
+tetraethyleneGlycol	confirmed	molecular	112-60-7	InChI=1S/C8H18O5/c9-1-3-11-5-7-13-8-6-12-4-2-10/h9-10H,1-8H2	CAS+name	C8H18O5	194.2255	194.2270	yes	no	
+tetrahydrofuran	confirmed	molecular	109-99-9	InChI=1S/C4H8O/c1-2-4-5-3-1/h1-4H2	CAS+name	C4H8O	72.10572	72.1070	yes	no	
+tetrahydropyran	confirmed	molecular	142-68-7	InChI=1S/C5H10O/c1-2-4-6-5-3-1/h1-5H2	CAS+name	C5H10O	86.1340	86.1340	yes	no	
+thiophene	confirmed	molecular	110-02-1	InChI=1S/C4H4S/c1-2-4-5-3-1/h1-4H	CAS+name	C4H4S	84.13956	84.1360	yes	no	
+toluene	confirmed	molecular	108-88-3	InChI=1S/C7H8/c1-7-5-3-2-4-6-7/h2-6H,1H3	CAS+name	C7H8	92.141	92.1410	yes	no	
+trans12Dimethylcyclohexane	confirmed	molecular	6876-23-9	InChI=1S/C8H16/c1-7-5-3-4-6-8(7)2/h7-8H,3-6H2,1-2H3/t7-,8-/m1/s1	CAS+name	C8H16	112.2126	112.2160	yes	yes	
+trans12Dimethylcyclopentane	confirmed	molecular	822-50-4	InChI=1S/C7H14/c1-6-4-3-5-7(6)2/h6-7H,3-5H2,1-2H3/t6-,7-/m1/s1	CAS+name	C7H14	98.18607	98.1890	yes	yes	
+trans13Dimethylcyclohexane	confirmed	molecular	2207-03-6	InChI=1S/C8H16/c1-7-4-3-5-8(2)6-7/h7-8H,3-6H2,1-2H3/t7-,8-/m1/s1	CAS+name	C8H16	112.2126	112.2160	yes	yes	
+trans13Dimethylcyclopentane	confirmed	molecular	1759-58-6	InChI=1S/C7H14/c1-6-3-4-7(2)5-6/h6-7H,3-5H2,1-2H3/t6-,7-/m1/s1	CAS+name	C7H14	98.18607	98.1890	yes	yes	
+trans14Dimethylcyclohexane	confirmed	molecular	2207-04-7	InChI=1S/C8H16/c1-7-3-5-8(2)6-4-7/h7-8H,3-6H2,1-2H3	CAS+name	C8H16	112.2126	112.2160	yes	no	
+trans2Butene	confirmed	molecular	624-64-6	InChI=1S/C4H8/c1-3-4-2/h3-4H,1-2H3/b4-3+	CAS+name	C4H8	56.1063	56.1080	yes	yes	
+trans2Hexene	confirmed	molecular	4050-45-7	InChI=1S/C6H12/c1-3-5-6-4-2/h3,5H,4,6H2,1-2H3/b5-3+	CAS+name	C6H12	84.15948	84.1620	yes	yes	
+trans2Pentene	confirmed	molecular	646-04-8	InChI=1S/C5H10/c1-3-5-4-2/h3,5H,4H2,1-2H3/b5-3+	CAS+name	C5H10	70.1329	70.1350	yes	yes	
+transDecahydronaphthalene	confirmed	molecular	493-02-7	InChI=1S/C10H18/c1-2-6-10-8-4-3-7-9(10)5-1/h9-10H,1-8H2	CAS+name	C10H18	138.2499	138.2540	yes	no	
+trichloroacetaldehyde	confirmed	molecular	75-87-6	InChI=1S/C2HCl3O/c3-2(4,5)1-6/h1H	CAS+name	C2HCl3O	147.3877	147.3790	yes	no	
+trichloroacetylChloride	confirmed	molecular	76-02-8	InChI=1S/C2Cl4O/c3-1(7)2(4,5)6	CAS+name	C2Cl4O	181.8328	181.8210	yes	no	
+trichloroethylene	confirmed	molecular	79-01-6	InChI=1S/C2HCl3/c3-1-2(4)5/h1H	CAS+name	C2HCl3	131.3883	131.3800	yes	no	
+triethanolamine	confirmed	molecular	102-71-6	InChI=1S/C6H15NO3/c8-4-1-7(2-5-9)3-6-10/h8-10H,1-6H2	CAS+name	C6H15NO3	149.1882	149.1900	yes	no	
+triethylamine	confirmed	molecular	121-44-8	InChI=1S/C6H15N/c1-4-7(5-2)6-3/h4-6H2,1-3H3	CAS+name	C6H15N	101.19	101.1930	yes	no	
+triethyleneGlycol	confirmed	molecular	112-27-6	InChI=1S/C6H14O4/c7-1-3-9-5-6-10-4-2-8/h7-8H,1-6H2	CAS+name	C6H14O4	150.173	150.1740	yes	no	
+trimethylamine	confirmed	molecular	75-50-3	InChI=1S/C3H9N/c1-4(2)3/h1-3H3	CAS+name	C3H9N	59.11026	59.1120	yes	no	
+vinylAcetate	confirmed	molecular	108-05-4	InChI=1S/C4H6O2/c1-3-6-4(2)5/h3H,1H2,2H3	CAS+name	C4H6O2	86.08924	86.0900	yes	no	
+vinylChloride	confirmed	molecular	75-01-4	InChI=1S/C2H3Cl/c1-2-3/h2H,1H2	CAS+name	C2H3Cl	62.49822	62.4960	yes	no	
+vinylPropionate	confirmed	molecular	105-38-4	InChI=1S/C5H8O2/c1-3-5(6)7-4-2/h4H,2-3H2,1H3	CAS+name	C5H8O2	100.1170	100.1170	yes	no	
+water	confirmed	molecular	7732-18-5	InChI=1S/H2O/h1H2	CAS+name	H2O	18.015	18.0150	yes	no	
+Xe	confirmed	molecular	7440-63-3	InChI=1S/Xe	CAS+name	Xe1	131.2930	131.2930	no	no	
+Dichloroethane	doubt	molecular	107-06-2			C2Cl2H4	98.9590				CAS and name ('dichloroethane') give different structures: InChI=1S/C2H4Cl2/c3-1-2-4/h1-2H2 vs InChI=1S/C2H4Cl2/c1-2(3)4/h2H,1H3
+lacticAcid	doubt	molecular	-			C3H6O3	90.078				the record says the enantiopure acid without saying which (L or D); the name gives the unspecified structure InChI=1S/C3H6O3/c1-2(4)3(5)6/h2,4H,1H3,(H,5,6)
+akermanite	excluded	mineral	-			Ca2MgSi2O7					mineral or network solid
+anthophyllite	excluded	mineral	-			Mg7Si8O22(OH)2					mineral or network solid
+artinite	excluded	mineral	-			Mg2CO3(OH)2:3H2O					mineral or network solid
+barite	excluded	mineral	-			BaSO4					mineral or network solid
+bischofite	excluded	mineral	-			MgCl2:6H2O					mineral or network solid
+bloedite	excluded	mineral	-			Na2Mg(SO4)2:4H2O					mineral or network solid
+burkeite	excluded	mineral	-			Na6CO3(SO4)2					mineral or network solid
+carnallite	excluded	mineral	-			KMgCl3:6H2O					mineral or network solid
+celestite	excluded	mineral	-			SrSO4					mineral or network solid
+chrysotile	excluded	mineral	-			Mg3Si2O5(OH)4					mineral or network solid
+diopside	excluded	mineral	-			CaMgSi2O6					mineral or network solid
+dolomite	excluded	mineral	-			CaMg(CO3)2	184.40				mineral or network solid
+enstatite	excluded	mineral	-			MgSiO3					mineral or network solid
+epsomite	excluded	mineral	-			MgSO4:7H2O					mineral or network solid
+fluorite	excluded	mineral	-			CaF2					mineral or network solid
+forsterite	excluded	mineral	-			Mg2SiO4					mineral or network solid
+gaylussite	excluded	mineral	-			CaNa2(CO3)2:5H2O					mineral or network solid
+glaserite	excluded	mineral	-			NaK3(SO4)2					mineral or network solid
+glauberite	excluded	mineral	-			Na2Ca(SO4)2					mineral or network solid
+goergeyite	excluded	mineral	-			K2Ca5(SO4)6H2O					mineral or network solid
+graphite	excluded	mineral	7782-42-5			C	12.011				mineral or network solid
+gypsum	excluded	mineral	-			CaSO4:2H2O					mineral or network solid
+hexahydrite	excluded	mineral	-			MgSO4:6H2O					mineral or network solid
+huntite	excluded	mineral	-			CaMg3(CO3)4					mineral or network solid
+hydroxyapatite	excluded	mineral	-			Ca5(PO4)3OH					mineral or network solid
+kainite	excluded	mineral	-			KMgClSO4:3H2O					mineral or network solid
+kalicinite	excluded	mineral	-			KHCO3					mineral or network solid
+kieserite	excluded	mineral	-			MgSO4:H2O					mineral or network solid
+labile_S	excluded	mineral	-			Na4Ca(SO4)3:2H2O					mineral or network solid
+leonhardite	excluded	mineral	-			MgSO4:4H2O					mineral or network solid
+leonite	excluded	mineral	-			K2Mg(SO4)2:4H2O					mineral or network solid
+lithiumChlorideH2O	excluded	mineral	-			LiCl:H2O					mineral or network solid
+magnesite	excluded	mineral	-			MgCO3					mineral or network solid
+melanterite	excluded	mineral	-			FeSO4:7H2O					mineral or network solid
+mirabilite	excluded	mineral	-			Na2SO4:10H2O					mineral or network solid
+misenite	excluded	mineral	-			K8H6(SO4)7					mineral or network solid
+natron	excluded	mineral	-			Na2CO3:10H2O					mineral or network solid
+nesquehonite	excluded	mineral	-			MgCO3:3H2O					mineral or network solid
+pentahydrite	excluded	mineral	-			MgSO4:5H2O					mineral or network solid
+pirssonite	excluded	mineral	-			Na2Ca(CO3)2:2H2O					mineral or network solid
+polyhalite	excluded	mineral	-			K2MgCa2(SO4)4:2H2O					mineral or network solid
+pyrochroite	excluded	mineral	-			Mn(OH)2					mineral or network solid
+rhodochrosite	excluded	mineral	-			MnCO3					mineral or network solid
+schoenite	excluded	mineral	-			K2Mg(SO4)2:6H2O					mineral or network solid
+sepiolite	excluded	mineral	-			Mg2Si3O7.5OH:3H2O					mineral or network solid
+sepiolite_d	excluded	mineral	-			Mg2Si3O7.5OH:3H2O					mineral or network solid
+siderite	excluded	mineral	-			FeCO3					mineral or network solid
+silica	excluded	mineral	7631-86-9			SiO2	60.08				mineral or network solid
+strontianite	excluded	mineral	-			SrCO3					mineral or network solid
+syngenite	excluded	mineral	-			K2Ca(SO4)2:H2O					mineral or network solid
+talc	excluded	mineral	-			Mg3Si4O10(OH)2					mineral or network solid
+trona	excluded	mineral	-			Na3H(CO3)2:2H2O					mineral or network solid
+vivianite	excluded	mineral	-			Fe3(PO4)2:8H2O					mineral or network solid
+witherite	excluded	mineral	-			BaCO3					mineral or network solid
+zabuyelite	excluded	mineral	-			Li2CO3					mineral or network solid
+PET	excluded	polymer	-			C10H8O4 (-[OC-C6H4-CO-O-CH2CH2-O]-)	192.17				polymer repeat unit
+PMMA	excluded	polymer	-			C5H8O2 (-[CH2-C(CH3)(COOCH3)]-)	100.12				polymer repeat unit
+polyethylene	excluded	polymer	-			C2H4 (-[CH2-CH2]-)	28.05				polymer repeat unit
+polypropylene	excluded	polymer	-			C3H6 (-[CH2-CH(CH3)]-)	42.08				polymer repeat unit
+polystyrene	excluded	polymer	-			C8H8 (-[CH2-CH(C6H5)]-)	104.15				polymer repeat unit
+PVC	excluded	polymer	-			C2H3Cl (-[CH2-CHCl]-)	62.5				polymer repeat unit
+air	excluded	pseudo-component or mixture	132259-10-0				28.96				pseudo-component, test component or mixture
+compA	excluded	pseudo-component or mixture	00-00-0			A	30.0				pseudo-component, test component or mixture
+compB	excluded	pseudo-component or mixture	00-00-0			B	50.0				pseudo-component, test component or mixture
+compC	excluded	pseudo-component or mixture	00-00-0			C	50.0				pseudo-component, test component or mixture
+dowthermA	excluded	pseudo-component or mixture	8004-13-5			(C6H5)2O + C6H5C6H5 eutectic	165.8				pseudo-component, test component or mixture
+hitecSalt	excluded	pseudo-component or mixture	n/a			(NaNO3)_{0.07}(NaNO2)_{0.49}(KNO3)_{0.44}	87.4				pseudo-component, test component or mixture
+propyleneGlycol30	excluded	pseudo-component or mixture	n/a			C3H8O2 (30 vol %) + H2O (70 vol %)	36.6				pseudo-component, test component or mixture
+C6mimNTf2	excluded	salt	-			C12H19F6N3O4S2	447.41				ionic solid or ionic liquid: no single molecular structure
+CaCl2	excluded	salt	10043-52-4			CaCl2	110.98				ionic solid or ionic liquid: no single molecular structure
+CaCO3	excluded	salt	471-34-1			CaCO3	100.0869				ionic solid or ionic liquid: no single molecular structure
+calciumHydroxide	excluded	salt	1305-62-0			Ca(OH)2	74.093				ionic solid or ionic liquid: no single molecular structure
+calciumNitrate	excluded	salt	10124-37-5			Ca(NO3)2	164.086				ionic solid or ionic liquid: no single molecular structure
+calciumTartrate	excluded	salt	3164-34-9			CaC4H4O6	188.15				ionic solid or ionic liquid: no single molecular structure
+CaO	excluded	salt	1305-78-8			CaO	56.077				ionic solid or ionic liquid: no single molecular structure
+CaSO4	excluded	salt	7778-18-9			CaSO4	136.141				ionic solid or ionic liquid: no single molecular structure
+disodiumHydrogenPhosphateDodecahydrate	excluded	salt	-			Na2HPO4:12H2O	358.14				ionic solid or ionic liquid: no single molecular structure
+hydrohalite	excluded	salt	-			NaCl:2H2O	94.47				ionic solid or ionic liquid: no single molecular structure
+K2SO4	excluded	salt	7778-80-5			K2SO4	174.259				ionic solid or ionic liquid: no single molecular structure
+KBr	excluded	salt	7758-02-3			KBr	119.002				ionic solid or ionic liquid: no single molecular structure
+KCl	excluded	salt	7447-40-7			KCl	74.551				ionic solid or ionic liquid: no single molecular structure
+KNO3	excluded	salt	7757-79-1			KNO3	101.102				ionic solid or ionic liquid: no single molecular structure
+KOH	excluded	salt	1310-58-3			KOH	56.105				ionic solid or ionic liquid: no single molecular structure
+LiBr	excluded	salt	7550-35-8			LiBr	86.844				ionic solid or ionic liquid: no single molecular structure
+LiCl	excluded	salt	7447-41-8			LiCl	42.394				ionic solid or ionic liquid: no single molecular structure
+magnesiumHydroxide	excluded	salt	1309-42-8			Mg(OH)2	58.320				ionic solid or ionic liquid: no single molecular structure
+MgCl2	excluded	salt	7786-30-3			MgCl2	95.205				ionic solid or ionic liquid: no single molecular structure
+MgSO4	excluded	salt	7487-88-9			MgSO4	120.37				ionic solid or ionic liquid: no single molecular structure
+Na2CO3	excluded	salt	497-19-8			Na2CO3	105.988				ionic solid or ionic liquid: no single molecular structure
+Na2SO4	excluded	salt	7757-82-6			Na2SO4	142.036				ionic solid or ionic liquid: no single molecular structure
+NaBr	excluded	salt	7647-15-6			NaBr	102.894				ionic solid or ionic liquid: no single molecular structure
+NaCl	excluded	salt	7647-14-5			NaCl	58.44				ionic solid or ionic liquid: no single molecular structure
+NaF	excluded	salt	7681-49-4			NaF	41.988				ionic solid or ionic liquid: no single molecular structure
+NaHCO3	excluded	salt	144-55-8			NaHCO3	84.007				ionic solid or ionic liquid: no single molecular structure
+NaNO3	excluded	salt	7631-99-4			NaNO3	84.994				ionic solid or ionic liquid: no single molecular structure
+NaOH	excluded	salt	1310-73-2			NaOH	39.997				ionic solid or ionic liquid: no single molecular structure
+NH4Cl	excluded	salt	12125-02-9			NH4Cl	53.491				ionic solid or ionic liquid: no single molecular structure
+potassiumBitartrate	excluded	salt	868-14-4			KHC4H4O6	188.177				ionic solid or ionic liquid: no single molecular structure
+sodiumDihydrogenPhosphateDihydrate	excluded	salt	-			NaH2PO4:2H2O	156.01				ionic solid or ionic liquid: no single molecular structure
+OrthoDeuterium	excluded	spin isomer	7782-39-0o			N/A	4.0282				nuclear-spin isomer: InChI does not distinguish ortho/para
+OrthoHydrogen	excluded	spin isomer	1333-74-0o			N/A	2.0159				nuclear-spin isomer: InChI does not distinguish ortho/para
+ParaDeuterium	excluded	spin isomer	7782-39-0p			N/A	4.0282				nuclear-spin isomer: InChI does not distinguish ortho/para
+ParaHydrogen	excluded	spin isomer	1333-74-0p			N/A	2.0159				nuclear-spin isomer: InChI does not distinguish ortho/para

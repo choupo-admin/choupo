@@ -255,8 +255,13 @@ python bin/curate/cognac_table.py --case <case> \
 #   the COGNAC package by --cognac <dir> or CHOUPO_COGNAC; a Python with torch
 ```
 
-The tool refuses a component with no `--structure` by name (the component
-records carry no structure) and a package whose weights do not match its own
+A component without `--structure` takes the standard InChI of its record
+(key `InChI` at the top of the case's own `constant/components/<name>.dat`,
+else the catalogue's; turned into SMILES with RDKit).  The tool refuses by
+name a component with neither, naming the record and the missing key (no
+catalogue record carries `InChI` yet: writing it changes each record's
+computational hash, so it waits for its re-pin; the checked identities are
+in `docs/audits/2026-12-28-component-inchi.tsv`), and a package whose weights do not match its own
 sha-256 list; it writes the model `COGNAC` (explicit residual term), never
 `COGNAC-IMP` (a self-consistent residual the Dortmund equations do not have).
 The record holds `components` (name, structure, atom-group ids), `groups`

@@ -17,9 +17,11 @@ network.  The model written is "COGNAC" (explicit residual term), never "COGNAC-
 whose self-consistent residual the modified-UNIFAC equations do not have.
 
 THE INPUTS.  The components are read from the case's constant/thermoPhysPropDict
-(`components ( ... );`); every one needs `--structure <name>=<SMILES>`, and a
-component without one is refused by name (the catalogue's component records carry no
-structure).  The package is found by `--cognac` or the environment variable
+(`components ( ... );`).  Each one's structure is `--structure <name>=<SMILES>` when
+given, else the standard InChI its component record holds (key `InChI`, at the top of
+the record: the case's own constant/components/<name>.dat, else the catalogue's
+data/standards/components/<name>.dat), turned into SMILES with RDKit; a component
+with neither is refused by name, naming the record and the key it lacks.  The package is found by `--cognac` or the environment variable
 CHOUPO_COGNAC (the directory that holds the `cognac` package, i.e. the clone); run this
 with a Python that has torch, RDKit and NumPy.  The weights are checked against the
 package's own checkpoints/SHA256SUMS.json before use.
@@ -39,6 +41,8 @@ import os
 import re
 import sys
 from pathlib import Path
+
+STD = Path(__file__).resolve().parents[2] / "data" / "standards"
 
 MODEL = "COGNAC"
 WEIGHTS = "COGNAC/full_data.pt"
@@ -61,6 +65,55 @@ def case_components(case):
     if not m:
         refuse(f"{f} has no `components ( ... );` list")
     return m.group(1).split()
+
+
+def _uncomment(text):
+    text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+    return re.sub(r"//[^\n]*", "", text)
+
+
+def record_inchi(name, case, std=STD):
+    """(InChI or None, the record file read or None) for component `name`."""
+    for f in (case / "constant" / "components" / f"{name}.dat",
+              std / "components" / f"{name}.dat"):
+        if f.is_file():
+            m = re.search(r'^InChI\s+"([^"]+)"\s*;', _uncomment(f.read_text()), flags=re.M)
+            return (m.group(1) if m else None), f
+    return None, None
+
+
+def structures(names, given, case, std=STD):
+    """name -> ("smiles", s) from --structure, or ("inchi", i) from the record.
+    Refuses, by name, every component that has neither."""
+    out, missing = {}, []
+    for c in names:
+        if c in given:
+            out[c] = ("smiles", given[c])
+            continue
+        inchi, f = record_inchi(c, case, std)
+        if inchi:
+            out[c] = ("inchi", inchi)
+        elif f is None:
+            missing.append(f"{c} (no component record {c}.dat in the case or in data/standards/components/)")
+        else:
+            missing.append(f"{c} ({f} has no `InChI` key)")
+    if missing:
+        refuse("no structure for component(s) " + "; ".join(missing) + ": curate the"
+               " record's `InChI`, or give --structure <name>=<SMILES>")
+    return out
+
+
+def to_smiles(name, kind, value):
+    if kind == "smiles":
+        return value
+    try:
+        from rdkit import Chem
+    except ImportError:
+        refuse("RDKit is needed to read a record's InChI: run this tool with the Python of the COGNAC package")
+    m = Chem.MolFromInchi(value)
+    if m is None:
+        refuse(f"{name}: RDKit does not read the record's InChI {value!r}")
+    return Chem.MolToSmiles(m)
 
 
 def load_package(path):
@@ -121,16 +174,13 @@ def main():
             refuse(f"--structure {s!r}: write NAME=SMILES")
         k, v = s.split("=", 1)
         given[k.strip()] = v.strip()
-    missing = [c for c in names if c not in given]
-    if missing:
-        refuse("no structure for component(s) " + ", ".join(missing) + ": give each as"
-               " --structure <name>=<SMILES> (the component records carry no structure)")
     extra = [k for k in given if k not in names]
     if extra:
         refuse("structure given for " + ", ".join(extra) + ", which the case does not list")
+    found = structures(names, given, case)
 
     cognac, unifac, sha = load_package(a.cognac)
-    smiles = [given[c] for c in names]
+    smiles = [to_smiles(c, *found[c]) for c in names]
     try:
         table = cognac.load_model(MODEL).unifac_table(smiles)
     except cognac.OutOfDomainError as e:
