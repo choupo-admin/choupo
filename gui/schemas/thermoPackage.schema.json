@@ -37,7 +37,7 @@
       "type": "object",
       "required": ["model"],
       "properties": {
-        "model": { "type": "string", "enum": ["ideal", "NRTL", "Wilson", "UNIFAC", "UNIFACDortmund", "UNIQUAC", "cosmoSAC"] },
+        "model": { "type": "string", "enum": ["ideal", "NRTL", "Wilson", "UNIFAC", "UNIFACDortmund", "COGNAC", "UNIQUAC", "cosmoSAC"] },
         "pairs": {
           "type": "array",
           "items": { "$ref": "#/$defs/BinaryInteractionPair" }
