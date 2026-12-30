@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://choupo.org/schemas/records/extendedUniquacSpecies.schema.json",
+  "title": "Extended UNIQUAC species (species.dat)",
+  "description": "The volume and surface parameters r and q of each species of the set.",
+  "x-choupo": {
+    "home": "data/standards/parameters/ExtendedUNIQUAC/<Set>/species.dat",
+    "caseHome": "constant/parameters/ExtendedUNIQUAC/<Set>/species.dat",
+    "reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp (ExtendedUNIQUAC constructor)",
+    "select": "a file under parameters/ExtendedUNIQUAC/ named species.dat",
+    "audit": "No unread-key audit runs on records: a key the reader does not ask for is ignored without a message. `additionalProperties: false` here means 'not in the grammar', not 'refused by the engine'."
+  },
+  "type": "object",
+  "required": [
+    "recordType",
+    "convention",
+    "table",
+    "species"
+  ],
+  "properties": {
+    "recordType": {
+      "type": "string",
+      "description": "`extendedUNIQUACSpecies`.",
+      "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:147",
+      "x-whenMissing": "refuse"
+    },
+    "schemaVersion": {
+      "type": "number",
+      "description": "Record format version (1).",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "people and tools: the record format version (no gate asks for it)"
+    },
+    "set": {
+      "type": "string",
+      "description": "The set's name: repeats the directory.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "people (a citation or note read by the curator)"
+    },
+    "convention": {
+      "type": "string",
+      "description": "Must equal the set's convention.",
+      "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:64",
+      "x-whenMissing": "refuse"
+    },
+    "table": {
+      "type": "string",
+      "description": "Where the table is printed (cited in the run).",
+      "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:148",
+      "x-whenMissing": "refuse"
+    },
+    "species": {
+      "type": "array",
+      "description": "`{ name; r; q; }` per species.",
+      "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:149",
+      "x-whenMissing": "refuse",
+      "items": {
+        "type": "object",
+        "description": "One species.",
+        "x-whenMissing": "ignore",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Species.",
+            "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:154",
+            "x-whenMissing": "refuse"
+          },
+          "r": {
+            "type": "number",
+            "description": "Volume parameter.",
+            "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:152",
+            "x-whenMissing": "refuse"
+          },
+          "from": {
+            "type": "string",
+            "description": "Where the row comes from.",
+            "x-whenMissing": "ignore",
+            "x-status": "metadata",
+            "x-readBy": "people (a citation or note read by the curator)"
+          },
+          "q": {
+            "type": "number",
+            "description": "Surface parameter.",
+            "x-reader": "src/thermo/electrolyte/ExtendedUNIQUAC.cpp:153",
+            "x-whenMissing": "refuse"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "r",
+          "q"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false
+}

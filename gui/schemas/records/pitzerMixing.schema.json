@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://choupo.org/schemas/records/pitzerMixing.schema.json",
+  "title": "Pitzer mixing parameter record",
+  "description": "One Pitzer mixing parameter: theta (two like-sign ions), psi (two like-sign ions and one of the other sign), lambda (a neutral and an ion) or zeta (a neutral, a cation and an anion). The engine finds the file by its NAME (<kind>/<a>-<b>[-<c>].dat) and reads `value` and `temperatureSeries`; the identity keys repeat the file name.",
+  "x-choupo": {
+    "home": "data/standards/parameters/Pitzer/<kind>/<a>-<b>[-<c>].dat; in a set: parameters/Pitzer/<Set>/<kind>/...",
+    "caseHome": "constant/parameters/Pitzer/<kind>/<file>.dat",
+    "reader": "src/thermo/electrolyte/PitzerHMW.cpp (mixingFileValue, the tree); src/thermo/electrolyte/PitzerSet.cpp (a set's members)",
+    "select": "a file under parameters/Pitzer/ with recordType electrolyteMixingParameter",
+    "audit": "No unread-key audit runs on records: a key the reader does not ask for is ignored without a message. `additionalProperties: false` here means 'not in the grammar', not 'refused by the engine'."
+  },
+  "type": "object",
+  "required": [
+    "recordType",
+    "kind",
+    "value"
+  ],
+  "properties": {
+    "recordType": {
+      "type": "string",
+      "description": "`electrolyteMixingParameter`.",
+      "x-reader": "src/curation/AqueousGraph.cpp:276",
+      "x-whenMissing": "ignore"
+    },
+    "schemaVersion": {
+      "type": "number",
+      "description": "Record format version (1).",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "people and tools: the record format version (no gate asks for it)"
+    },
+    "kind": {
+      "type": "string",
+      "description": "theta | psi | lambda | zeta: repeats the directory.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "src/curation/AqueousGraph.cpp (the aqueous graph); the engine takes the kind from the directory"
+    },
+    "a": {
+      "type": "string",
+      "description": "First ion (theta, psi) or the anion (zeta): repeats the file name.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "src/curation/AqueousGraph.cpp"
+    },
+    "b": {
+      "type": "string",
+      "description": "Second like-sign ion: repeats the file name.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "src/curation/AqueousGraph.cpp"
+    },
+    "c": {
+      "type": "string",
+      "description": "The ion of the other sign (psi) or the cation (zeta): repeats the file name.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "src/curation/AqueousGraph.cpp"
+    },
+    "n": {
+      "type": "string",
+      "description": "The neutral species (lambda, zeta): repeats the file name.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "src/curation/AqueousGraph.cpp"
+    },
+    "ion": {
+      "type": "string",
+      "description": "The ion (lambda): repeats the file name.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "src/curation/AqueousGraph.cpp"
+    },
+    "value": {
+      "type": "number",
+      "description": "The parameter at 25 C.",
+      "unit": "kg/mol (theta, lambda); kg2/mol2 (psi, zeta)",
+      "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:469",
+      "x-whenMissing": "refuse"
+    },
+    "temperatureSeries": {
+      "type": "array",
+      "description": "Temperature function of `value`: `( { basis; coefficient; [T0;] } ... )`; the 25 C value is `value`.",
+      "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:473",
+      "x-whenMissing": "ignore",
+      "items": {
+        "type": "object",
+        "description": "One term.",
+        "x-whenMissing": "ignore",
+        "properties": {
+          "basis": {
+            "type": "string",
+            "description": "T T2 T3 invT lnT invTminusT0 invT0minusT lnTminusT0.",
+            "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:476",
+            "x-whenMissing": "refuse"
+          },
+          "coefficient": {
+            "type": "number",
+            "description": "Coefficient of the term.",
+            "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:476",
+            "x-whenMissing": "refuse"
+          },
+          "T0": {
+            "type": "number",
+            "description": "Pole temperature (pole words only).",
+            "unit": "K",
+            "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:477",
+            "x-whenMissing": "ignore"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "convention": {
+      "type": "string",
+      "description": "The set's convention. Read only inside a set directory, where it must equal the set's (refused otherwise, R-P2); outside a set no reader asks for it.",
+      "x-reader": "src/thermo/electrolyte/PitzerSet.cpp:210",
+      "x-whenMissing": "ignore"
+    },
+    "source": {
+      "type": "string",
+      "description": "Citation.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "bin/curate/check_electrolyte_records.py"
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Origin, method, validity, printed form.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "bin/curate/check_electrolyte_records.py",
+      "x-open": true
+    },
+    "overlayOf": {
+      "type": "string",
+      "description": "Case-local record only: a delta over the catalogue record of this name; only the keys written are changed.",
+      "x-reader": "src/thermo/PinCheck.cpp:420",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    },
+    "variationOf": {
+      "type": "string",
+      "description": "Case-local record only: a full record, read alone, that differs on purpose from the catalogue record of this name.",
+      "x-reader": "src/thermo/PinCheck.cpp:420",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    },
+    "distinctFrom": {
+      "type": "string",
+      "description": "Case-local record only: a record that shares a name with a catalogue record but is a different substance or pair.",
+      "x-reader": "src/thermo/PinCheck.cpp:420",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    },
+    "variationReason": {
+      "type": "string",
+      "description": "Why the case-local record differs. Required with overlayOf, variationOf or distinctFrom.",
+      "x-reader": "src/thermo/PinCheck.cpp:429",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    }
+  },
+  "additionalProperties": false
+}

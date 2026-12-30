@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://choupo.org/schemas/records/henryPair.schema.json",
+  "title": "Henry pair record",
+  "description": "Henry constant of one gas in one solvent and its temperature dependence. Read by HenrysLaw.",
+  "x-choupo": {
+    "home": "data/standards/parameters/Henry/<solute>-<solvent>.dat",
+    "caseHome": "constant/parameters/Henry/<file>.dat",
+    "reader": "src/thermo/henrysLaw/HenrysLaw.cpp 40-62",
+    "audit": "No unread-key audit runs on records: a key the reader does not ask for is ignored without a message. `additionalProperties: false` here means 'not in the grammar', not 'refused by the engine'."
+  },
+  "type": "object",
+  "required": [
+    "solute",
+    "solvent",
+    "H_ref",
+    "T_ref",
+    "enthalpy"
+  ],
+  "properties": {
+    "solute": {
+      "type": "string",
+      "description": "Dissolved gas component.",
+      "x-reader": "src/thermo/henrysLaw/HenrysLaw.cpp:43",
+      "x-whenMissing": "refuse"
+    },
+    "solvent": {
+      "type": "string",
+      "description": "Solvent component.",
+      "x-reader": "src/thermo/henrysLaw/HenrysLaw.cpp:44",
+      "x-whenMissing": "refuse"
+    },
+    "model": {
+      "type": "string",
+      "description": "Temperature law; only vantHoff.",
+      "x-reader": "src/thermo/henrysLaw/HenrysLaw.cpp:45",
+      "x-whenMissing": "default",
+      "x-default": "vantHoff"
+    },
+    "H_ref": {
+      "type": "number",
+      "description": "Henry constant at T_ref (unit written after the number).",
+      "unit": "Pa",
+      "x-reader": "src/thermo/henrysLaw/HenrysLaw.cpp:50",
+      "x-whenMissing": "refuse"
+    },
+    "T_ref": {
+      "type": "number",
+      "description": "Reference temperature.",
+      "unit": "K",
+      "x-reader": "src/thermo/henrysLaw/HenrysLaw.cpp:51",
+      "x-whenMissing": "refuse"
+    },
+    "enthalpy": {
+      "type": "number",
+      "description": "Temperature coefficient of ln H (van 't Hoff).",
+      "unit": "J/mol",
+      "x-reader": "src/thermo/henrysLaw/HenrysLaw.cpp:52",
+      "x-whenMissing": "refuse"
+    },
+    "v_inf": {
+      "type": "number",
+      "description": "Partial molar volume at infinite dilution (pressure correction).",
+      "unit": "m3/mol",
+      "x-reader": "src/thermo/henrysLaw/HenrysLaw.cpp:55",
+      "x-whenMissing": "default",
+      "x-default": 0.0,
+      "x-note": "0 = correction off."
+    },
+    "margulesA": {
+      "type": "number",
+      "description": "Two-suffix Margules term for the solute activity.",
+      "unit": "J/mol",
+      "x-reader": "src/thermo/henrysLaw/HenrysLaw.cpp:56",
+      "x-whenMissing": "default",
+      "x-default": 0.0,
+      "x-note": "0 = correction off."
+    },
+    "Trange": {
+      "type": "array",
+      "description": "Soft validity span (2 values); leaving it is announced.",
+      "unit": "K",
+      "x-reader": "src/thermo/henrysLaw/HenrysLaw.cpp:58",
+      "x-whenMissing": "ignore",
+      "x-note": "another count is ignored without a message."
+    },
+    "gasSpecies": {
+      "type": "string",
+      "description": "Gas-phase species name; not read.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "bin/curate/check_henry_records.py (must equal the file's gas)"
+    },
+    "dissolvedSpecies": {
+      "type": "string",
+      "description": "Dissolved species name; not read.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "bin/curate/check_henry_records.py (must equal the file's gas)"
+    },
+    "convention": {
+      "type": "string",
+      "description": "Form of the constant (e.g. Sander-Hxp-v1); not read: the engine assumes H = p/x.",
+      "x-whenMissing": "ignore",
+      "x-status": "guard",
+      "x-guardValue": "Sander-Hxp-v1"
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Source and fit record; not read.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-open": true,
+      "x-readBy": "bin/curate/check_henry_records.py"
+    },
+    "review": {
+      "type": "object",
+      "description": "Review block; not read for Henry pairs.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-open": true,
+      "x-readBy": "bin/curate/check_henry_records.py"
+    },
+    "reviewStatus": {
+      "type": "string",
+      "description": "Review state; not read for Henry pairs.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "bin/curate/check_henry_records.py"
+    },
+    "overlayOf": {
+      "type": "string",
+      "description": "Case-local record only: a delta over the catalogue record of this name; only the keys written are changed.",
+      "x-reader": "src/thermo/PinCheck.cpp:420",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    },
+    "variationOf": {
+      "type": "string",
+      "description": "Case-local record only: a full record, read alone, that differs on purpose from the catalogue record of this name.",
+      "x-reader": "src/thermo/PinCheck.cpp:420",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    },
+    "distinctFrom": {
+      "type": "string",
+      "description": "Case-local record only: a record that shares a name with a catalogue record but is a different substance or pair.",
+      "x-reader": "src/thermo/PinCheck.cpp:420",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    },
+    "variationReason": {
+      "type": "string",
+      "description": "Why the case-local record differs. Required with overlayOf, variationOf or distinctFrom.",
+      "x-reader": "src/thermo/PinCheck.cpp:429",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    }
+  },
+  "additionalProperties": false
+}

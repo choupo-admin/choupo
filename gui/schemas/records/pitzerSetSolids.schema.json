@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://choupo.org/schemas/records/pitzerSetSolids.schema.json",
+  "title": "Solids of a Pitzer set (solids.dat)",
+  "description": "The solids of a parameter set, each its own printed constant. Read with the set; the convention must be the set's.",
+  "x-choupo": {
+    "home": "data/standards/parameters/Pitzer/<Set>/solids.dat",
+    "caseHome": "constant/parameters/Pitzer/<Set>/solids.dat",
+    "reader": "src/thermo/electrolyte/SetSolids.cpp (readSetSolids)",
+    "select": "recordType pitzerSetSolids",
+    "audit": "No unread-key audit runs on records: a key the reader does not ask for is ignored without a message. `additionalProperties: false` here means 'not in the grammar', not 'refused by the engine'."
+  },
+  "type": "object",
+  "required": [
+    "recordType",
+    "convention",
+    "solids"
+  ],
+  "properties": {
+    "recordType": {
+      "type": "string",
+      "description": "`pitzerSetSolids`.",
+      "x-reader": "src/thermo/electrolyte/SetSolids.cpp:128",
+      "x-whenMissing": "refuse"
+    },
+    "schemaVersion": {
+      "type": "number",
+      "description": "Record format version (1).",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "people and tools: the record format version (no gate asks for it)"
+    },
+    "set": {
+      "type": "string",
+      "description": "The set's name: repeats the directory.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "people (a citation or note read by the curator)"
+    },
+    "convention": {
+      "type": "string",
+      "description": "Must equal the set's.",
+      "x-reader": "src/thermo/electrolyte/SetSolids.cpp:130",
+      "x-whenMissing": "refuse"
+    },
+    "solids": {
+      "type": "object",
+      "description": "Solids by name.",
+      "x-reader": "src/thermo/electrolyte/SetSolids.cpp:158",
+      "x-whenMissing": "refuse",
+      "additionalProperties": {
+        "type": "object",
+        "description": "One solid of the set, by catalogue name.",
+        "x-whenMissing": "ignore",
+        "properties": {
+          "lnK": {
+            "type": "object",
+            "description": "A printed constant: `{ form toner2017eq32|phreeqcAnalytic; coefficients ( a0..a5 ); }`.",
+            "x-reader": "src/thermo/electrolyte/SetSolids.cpp:72",
+            "x-whenMissing": "ignore",
+            "properties": {
+              "form": {
+                "type": "string",
+                "description": "Printed form.",
+                "x-reader": "src/thermo/electrolyte/SetSolids.cpp:79",
+                "x-whenMissing": "refuse"
+              },
+              "coefficients": {
+                "type": "array",
+                "description": "Six coefficients as printed.",
+                "x-reader": "src/thermo/electrolyte/SetSolids.cpp:80",
+                "x-whenMissing": "refuse"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "form",
+              "coefficients"
+            ]
+          },
+          "log10K": {
+            "type": "object",
+            "description": "A printed constant: `{ form toner2017eq32|phreeqcAnalytic; coefficients ( a0..a5 ); }`.",
+            "x-reader": "src/thermo/electrolyte/SetSolids.cpp:72",
+            "x-whenMissing": "ignore",
+            "properties": {
+              "form": {
+                "type": "string",
+                "description": "Printed form.",
+                "x-reader": "src/thermo/electrolyte/SetSolids.cpp:79",
+                "x-whenMissing": "refuse"
+              },
+              "coefficients": {
+                "type": "array",
+                "description": "Six coefficients as printed.",
+                "x-reader": "src/thermo/electrolyte/SetSolids.cpp:80",
+                "x-whenMissing": "refuse"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "form",
+              "coefficients"
+            ]
+          },
+          "aliases": {
+            "type": "array",
+            "description": "Other names.",
+            "x-reader": "src/thermo/electrolyte/SetSolids.cpp:164",
+            "x-whenMissing": "ignore"
+          },
+          "source": {
+            "type": "string",
+            "description": "Citation.",
+            "x-reader": "src/thermo/electrolyte/SetSolids.cpp:88",
+            "x-whenMissing": "ignore"
+          },
+          "how": {
+            "type": "string",
+            "description": "How the constant was obtained.",
+            "x-whenMissing": "ignore",
+            "x-status": "metadata",
+            "x-readBy": "people (a citation or note read by the curator)"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "withheld": {
+      "type": "array",
+      "description": "Groups `{ reason; solids ( ... ); }` the set declines.",
+      "x-reader": "src/thermo/electrolyte/SetSolids.cpp:188",
+      "x-whenMissing": "ignore",
+      "items": {
+        "type": "object",
+        "description": "One group.",
+        "x-whenMissing": "ignore",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "description": "Why.",
+            "x-reader": "src/thermo/electrolyte/SetSolids.cpp:191",
+            "x-whenMissing": "refuse"
+          },
+          "solids": {
+            "type": "array",
+            "description": "Names.",
+            "x-reader": "src/thermo/electrolyte/SetSolids.cpp:192",
+            "x-whenMissing": "refuse"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

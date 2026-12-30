@@ -1,0 +1,890 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://choupo.org/schemas/records/component.schema.json",
+  "title": "component record",
+  "description": "A pure-component record: identity, constants, property laws, formation data. Read by Component::readFromDict when a case names the component.",
+  "x-choupo": {
+    "home": "data/standards/components/<name>.dat",
+    "caseHome": "constant/components/<name>.dat",
+    "reader": "src/thermo/Component.cpp (Component::readFromDict), Database.cpp, RecordLaws.cpp",
+    "audit": "No unread-key audit runs on records: a key the reader does not ask for is ignored without a message. `additionalProperties: false` here means 'not in the grammar', not 'refused by the engine'.",
+    "select": "a file in components/ with neither dissociatesTo nor dissociation, and not a mineral"
+  },
+  "type": "object",
+  "required": [
+    "MW"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Component name; the file is <name>.dat.",
+      "x-reader": "src/thermo/Component.cpp:326",
+      "x-whenMissing": "announce",
+      "x-note": "absent: the file name is used, announced as [identity]."
+    },
+    "formula": {
+      "type": "string",
+      "description": "Chemical formula.",
+      "x-reader": "src/thermo/Component.cpp:135",
+      "x-whenMissing": "default",
+      "x-default": ""
+    },
+    "CAS": {
+      "type": "string",
+      "description": "CAS registry number.",
+      "x-reader": "src/thermo/Component.cpp:136",
+      "x-whenMissing": "default",
+      "x-default": ""
+    },
+    "aliases": {
+      "type": "array",
+      "description": "Other names the component may be called by.",
+      "x-reader": "src/thermo/Component.cpp:134",
+      "x-whenMissing": "ignore"
+    },
+    "MW": {
+      "type": "number",
+      "description": "Molar mass.",
+      "unit": "g/mol",
+      "x-reader": "src/thermo/Component.cpp:329",
+      "x-whenMissing": "refuse"
+    },
+    "Tc": {
+      "type": "number",
+      "description": "Critical temperature.",
+      "unit": "K",
+      "x-reader": "src/thermo/Component.cpp:330",
+      "x-whenMissing": "default",
+      "x-default": 0.0
+    },
+    "Pc": {
+      "type": "number",
+      "description": "Critical pressure. A bare number is read in bar.",
+      "unit": "bar",
+      "x-reader": "src/thermo/Component.cpp:333",
+      "x-whenMissing": "default",
+      "x-default": 0.0
+    },
+    "omega": {
+      "type": "number",
+      "description": "Acentric factor.",
+      "x-reader": "src/thermo/Component.cpp:334",
+      "x-whenMissing": "default",
+      "x-default": 0.0,
+      "x-note": "0 is also a valid value: absence cannot be told from it."
+    },
+    "Tb": {
+      "type": "number",
+      "description": "Normal boiling point.",
+      "unit": "K",
+      "x-reader": "src/thermo/Component.cpp:335",
+      "x-whenMissing": "default",
+      "x-default": 0.0
+    },
+    "HvapTb": {
+      "type": "number",
+      "description": "Enthalpy of vaporisation at Tb.",
+      "unit": "J/mol",
+      "x-reader": "src/thermo/Component.cpp:336",
+      "x-whenMissing": "default",
+      "x-default": 0.0
+    },
+    "Vliq": {
+      "type": "number",
+      "description": "Liquid molar volume at VliqT.",
+      "unit": "m3/mol",
+      "x-reader": "src/thermo/Component.cpp:337",
+      "x-whenMissing": "default",
+      "x-default": 0.0
+    },
+    "VliqT": {
+      "type": "number",
+      "description": "Temperature of Vliq.",
+      "unit": "K",
+      "x-reader": "src/thermo/Component.cpp:153",
+      "x-whenMissing": "default",
+      "x-default": 298.15,
+      "x-note": "refused without Vliq or at or above Tc."
+    },
+    "liquidDensity": {
+      "type": "object",
+      "description": "Liquid density law (`model polynomial; coefficients; Trange`). Not together with Vliq.",
+      "x-reader": "src/thermo/Component.cpp:2527",
+      "x-whenMissing": "ignore",
+      "x-open": true
+    },
+    "solubilityParameter": {
+      "type": "number",
+      "description": "Hildebrand solubility parameter.",
+      "unit": "Pa^0.5",
+      "x-reader": "src/thermo/Component.cpp:349",
+      "x-whenMissing": "derived",
+      "x-note": "absent: derived from HvapTb and Vliq."
+    },
+    "hansen": {
+      "type": "object",
+      "description": "Hansen parameters dD dP dH, Tref, optional R0.",
+      "unit": "Pa^0.5",
+      "x-reader": "src/thermo/Component.cpp:253",
+      "x-whenMissing": "ignore",
+      "x-open": true,
+      "x-note": "a partial block is refused."
+    },
+    "diffusionVolume": {
+      "type": "number",
+      "description": "Atomic diffusion volume sum (gas diffusivity).",
+      "x-reader": "src/thermo/Component.cpp:365",
+      "x-whenMissing": "default",
+      "x-default": 0.0
+    },
+    "lennardJones": {
+      "type": "object",
+      "description": "Lennard-Jones sigma (m) and epsOverK (K).",
+      "x-reader": "src/thermo/Component.cpp:374",
+      "x-whenMissing": "ignore",
+      "x-open": true,
+      "x-note": "a partial block is refused."
+    },
+    "associationFactor": {
+      "type": "number",
+      "description": "Association factor for liquid diffusivity.",
+      "x-reader": "src/thermo/Component.cpp:419",
+      "x-whenMissing": "default",
+      "x-default": 1.0
+    },
+    "liquidViscosity": {
+      "type": "object",
+      "description": "Liquid viscosity law(s). One law inline, or several named sub-blocks with `preferred <name>;`. Inner keys depend on `model`; the soft window is `Trange`, `Tmin`/`Tmax` or `Tlow`/`Thigh`.",
+      "x-reader": "src/thermo/Component.cpp:420",
+      "x-whenMissing": "ignore",
+      "x-open": true
+    },
+    "liquidThermalConductivity": {
+      "type": "object",
+      "description": "Liquid thermal conductivity law(s). One law inline, or several named sub-blocks with `preferred <name>;`. Inner keys depend on `model`; the soft window is `Trange`, `Tmin`/`Tmax` or `Tlow`/`Thigh`.",
+      "x-reader": "src/thermo/Component.cpp:422",
+      "x-whenMissing": "ignore",
+      "x-open": true
+    },
+    "surfaceTension": {
+      "type": "object",
+      "description": "Surface tension law(s). One law inline, or several named sub-blocks with `preferred <name>;`. Inner keys depend on `model`; the soft window is `Trange`, `Tmin`/`Tmax` or `Tlow`/`Thigh`.",
+      "x-reader": "src/thermo/Component.cpp:424",
+      "x-whenMissing": "ignore",
+      "x-open": true
+    },
+    "vaporPressure": {
+      "type": "object",
+      "description": "Vapour pressure law(s). Required when role is volatile or solute. One law inline, or several named sub-blocks with `preferred <name>;`. Inner keys depend on `model`; the soft window is `Trange`, `Tmin`/`Tmax` or `Tlow`/`Thigh`.",
+      "x-reader": "src/thermo/Component.cpp:542",
+      "x-whenMissing": "refuse",
+      "x-open": true
+    },
+    "idealGasHeatCapacity": {
+      "type": "object",
+      "description": "Ideal-gas heat capacity law(s). One law inline, or several named sub-blocks with `preferred <name>;`. Inner keys depend on `model`; the soft window is `Trange`, `Tmin`/`Tmax` or `Tlow`/`Thigh`.",
+      "x-reader": "src/thermo/Component.cpp:2026",
+      "x-whenMissing": "ignore",
+      "x-open": true
+    },
+    "liquidHeatCapacity": {
+      "type": "object",
+      "description": "Liquid heat capacity law(s). One law inline, or several named sub-blocks with `preferred <name>;`. Inner keys depend on `model`; the soft window is `Trange`, `Tmin`/`Tmax` or `Tlow`/`Thigh`.",
+      "x-reader": "src/thermo/Component.cpp:829",
+      "x-whenMissing": "ignore",
+      "x-open": true
+    },
+    "solidHeatCapacity": {
+      "type": "object",
+      "description": "Solid heat capacity law(s). One law inline, or several named sub-blocks with `preferred <name>;`. Inner keys depend on `model`; the soft window is `Trange`, `Tmin`/`Tmax` or `Tlow`/`Thigh`.",
+      "x-reader": "src/thermo/Component.cpp:2281",
+      "x-whenMissing": "ignore",
+      "x-open": true
+    },
+    "dissociatesTo": {
+      "type": "object",
+      "description": "Ions formed on dissolution: `{ <ion> <nu>; ... }`.",
+      "x-reader": "src/thermo/Component.cpp:189",
+      "x-whenMissing": "ignore",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "dissociation": {
+      "type": "number",
+      "description": "Van 't Hoff factor (ions per formula unit).",
+      "x-reader": "src/thermo/Component.cpp:449",
+      "x-whenMissing": "default",
+      "x-default": 1.0,
+      "x-duplicateOf": "dissociatesTo",
+      "x-note": "ignored when dissociatesTo is present."
+    },
+    "aqueousMapping": {
+      "type": "array",
+      "description": "Aqueous species of the component: `( { species <s>; nu <n>; } )`.",
+      "x-reader": "src/thermo/Component.cpp:182",
+      "x-whenMissing": "ignore",
+      "x-duplicateOf": "dissociatesTo",
+      "items": {
+        "type": "object",
+        "description": "One species.",
+        "x-whenMissing": "ignore",
+        "properties": {
+          "species": {
+            "type": "string",
+            "description": "Species name.",
+            "x-reader": "src/thermo/Component.cpp:186",
+            "x-whenMissing": "refuse"
+          },
+          "nu": {
+            "type": "number",
+            "description": "Coefficient.",
+            "x-reader": "src/thermo/Component.cpp:187",
+            "x-whenMissing": "default",
+            "x-default": 1.0
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "aqueousSpeciation": {
+      "type": "string",
+      "description": "How the component behaves in water (word).",
+      "x-reader": "src/thermo/Component.cpp:461",
+      "x-whenMissing": "announce",
+      "x-note": "absent: marked undeclared; refused later only in an electrolyte system."
+    },
+    "role": {
+      "type": "string",
+      "description": "volatile | solute | nonvolatile | gasOnly | gasData.",
+      "x-reader": "src/thermo/Component.cpp:473",
+      "x-whenMissing": "ignore",
+      "x-note": "an unknown word is refused."
+    },
+    "volatility": {
+      "type": "object",
+      "description": "`class` word; Tb inside is refused.",
+      "x-reader": "src/thermo/Component.cpp:505",
+      "x-whenMissing": "ignore",
+      "properties": {
+        "class": {
+          "type": "string",
+          "description": "Volatility class.",
+          "x-reader": "src/thermo/Component.cpp:508",
+          "x-whenMissing": "refuse"
+        },
+        "provenance": {
+          "type": "object",
+          "description": "Citation of the class; not read.",
+          "x-whenMissing": "ignore",
+          "x-status": "metadata",
+          "x-open": true,
+          "x-readBy": "people (a citation or note read by the curator)"
+        }
+      },
+      "additionalProperties": false
+    },
+    "noncondensable": {
+      "type": "boolean",
+      "description": "true: the component never condenses.",
+      "x-reader": "src/thermo/Component.cpp:538",
+      "x-whenMissing": "default",
+      "x-default": false
+    },
+    "ebulioscopic": {
+      "type": "object",
+      "description": "K_b and K_f.",
+      "unit": "K kg/mol",
+      "x-reader": "src/thermo/Component.cpp:578",
+      "x-whenMissing": "default",
+      "x-default": 0.0,
+      "x-open": true
+    },
+    "anchors": {
+      "type": "object",
+      "description": "K_b and K_f (second spelling).",
+      "unit": "K kg/mol",
+      "x-reader": "src/thermo/Component.cpp:583",
+      "x-whenMissing": "ignore",
+      "x-duplicateOf": "ebulioscopic",
+      "x-open": true,
+      "x-note": "both blocks together are refused."
+    },
+    "reviewStatus": {
+      "type": "string",
+      "description": "Curation state word.",
+      "x-reader": "src/thermo/Component.cpp:626",
+      "x-whenMissing": "announce",
+      "x-note": "absent: announced [unmarked]."
+    },
+    "reviewReason": {
+      "type": "string",
+      "description": "Why the record has this review state.",
+      "x-reader": "src/thermo/Component.cpp:627",
+      "x-whenMissing": "ignore"
+    },
+    "review": {
+      "type": "object",
+      "description": "`by human|model|none; reviewer; date; checked (); verdict; note`.",
+      "x-reader": "src/thermo/ReviewRecord.cpp:19",
+      "x-whenMissing": "ignore",
+      "x-open": true
+    },
+    "humanReviewed": {
+      "type": "boolean",
+      "description": "Older spelling: true reads as review { by human; }.",
+      "x-reader": "src/thermo/ReviewRecord.cpp:58",
+      "x-whenMissing": "ignore",
+      "x-duplicateOf": "review"
+    },
+    "solidPhases": {
+      "type": "object",
+      "description": "Solid phases of the component, each a named block.",
+      "x-reader": "src/thermo/Component.cpp:196",
+      "x-whenMissing": "ignore",
+      "additionalProperties": {
+        "type": "object",
+        "description": "One solid phase, named by the block.",
+        "x-whenMissing": "ignore",
+        "properties": {
+          "sameSolidAs": {
+            "type": "string",
+            "description": "This phase is the same solid as another phase of the record (an alternative constant for it).",
+            "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:1358",
+            "x-whenMissing": "ignore"
+          },
+          "dissolutionReaction": {
+            "type": "object",
+            "description": "The dissolution of the solid into aqueous species.",
+            "x-reader": "src/thermo/Component.cpp:226",
+            "x-whenMissing": "ignore",
+            "properties": {
+              "masters": {
+                "type": "array",
+                "description": "Product species and their coefficients.",
+                "x-reader": "src/thermo/Component.cpp:228",
+                "x-whenMissing": "refuse",
+                "items": {
+                  "type": "object",
+                  "description": "One product.",
+                  "x-whenMissing": "ignore",
+                  "properties": {
+                    "ion": {
+                      "type": "string",
+                      "description": "Species name (a file in species/).",
+                      "x-reader": "src/thermo/Component.cpp:232",
+                      "x-whenMissing": "refuse"
+                    },
+                    "nu": {
+                      "type": "number",
+                      "description": "Stoichiometric coefficient.",
+                      "x-reader": "src/thermo/Component.cpp:235",
+                      "x-whenMissing": "default",
+                      "x-default": 1.0
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "ion"
+                  ]
+                }
+              },
+              "nuWater": {
+                "type": "number",
+                "description": "Water molecules released (negative when taken up).",
+                "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:1351",
+                "x-whenMissing": "default",
+                "x-default": 0.0
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "masters"
+            ]
+          },
+          "equilibrium": {
+            "type": "object",
+            "description": "Solubility constant of the dissolution reaction.",
+            "x-reader": "src/thermo/Component.cpp:655",
+            "x-whenMissing": "ignore",
+            "properties": {
+              "logK25": {
+                "type": "number",
+                "description": "log10 K at 298.15 K.",
+                "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:1346",
+                "x-whenMissing": "refuse"
+              },
+              "dH": {
+                "type": "number",
+                "description": "Reaction enthalpy for the van 't Hoff temperature dependence.",
+                "unit": "J/mol",
+                "x-reader": "src/thermo/Component.cpp:657",
+                "x-whenMissing": "announce",
+                "x-note": "absent: K constant in T, listed in the run report."
+              },
+              "analytic": {
+                "type": "array",
+                "description": "Analytic log K(T) coefficients (1 to 6 terms).",
+                "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:284",
+                "x-whenMissing": "ignore"
+              },
+              "validC": {
+                "type": "array",
+                "description": "Temperature span of the analytic form, in degC (2 values).",
+                "unit": "degC",
+                "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:284",
+                "x-whenMissing": "ignore"
+              },
+              "source": {
+                "type": "string",
+                "description": "Citation of the constant.",
+                "x-reader": "src/thermo/electrolyte/SpeciationSolver.cpp:1351",
+                "x-whenMissing": "default",
+                "x-default": "undeclared"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "logK25"
+            ]
+          },
+          "calorimetric": {
+            "type": "object",
+            "description": "Calorimetric data of the solid.",
+            "x-reader": "src/thermo/Component.cpp:2334",
+            "x-whenMissing": "ignore",
+            "properties": {
+              "dissolutionEnthalpy": {
+                "type": "object",
+                "description": "Enthalpy of dissolution, checked against the reaction.",
+                "x-reader": "src/thermo/Component.cpp:2336",
+                "x-whenMissing": "ignore",
+                "properties": {
+                  "value": {
+                    "type": "number",
+                    "description": "The enthalpy.",
+                    "unit": "J/mol",
+                    "x-reader": "src/thermo/Component.cpp:2336",
+                    "x-whenMissing": "refuse"
+                  },
+                  "unit": {
+                    "type": "string",
+                    "description": "Unit as written; not read.",
+                    "x-whenMissing": "ignore",
+                    "x-status": "guard",
+                    "x-guardValue": "J/mol"
+                  },
+                  "basis": {
+                    "type": "string",
+                    "description": "The reaction written out; not read.",
+                    "x-whenMissing": "ignore",
+                    "x-status": "metadata",
+                    "x-readBy": "people (a citation or note read by the curator)"
+                  },
+                  "origin": {
+                    "type": "string",
+                    "description": "Where the number came from; not read.",
+                    "x-whenMissing": "ignore",
+                    "x-status": "metadata",
+                    "x-readBy": "bin/curate/check_origin_vocabulary.py"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "solubility": {
+                "type": "object",
+                "description": "A solubility point (value, unit, T, source); no engine reader.",
+                "x-whenMissing": "ignore",
+                "x-status": "dead",
+                "x-open": true,
+                "x-note": "No engine reader, gate or GUI view reads it."
+              }
+            },
+            "additionalProperties": false
+          },
+          "crystal": {
+            "type": "object",
+            "description": "Crystal properties for crystallisers.",
+            "x-reader": "src/thermo/Component.cpp:671",
+            "x-whenMissing": "ignore",
+            "properties": {
+              "rho_p": {
+                "type": "number",
+                "description": "Crystal density.",
+                "unit": "kg/m3",
+                "x-reader": "src/thermo/Component.cpp:675",
+                "x-whenMissing": "default",
+                "x-default": 0.0
+              },
+              "k_v": {
+                "type": "number",
+                "description": "Volume shape factor (V = k_v L^3).",
+                "x-reader": "src/thermo/Component.cpp:676",
+                "x-whenMissing": "default",
+                "x-default": 0.5235987756,
+                "x-note": "pi/6, a sphere; the engine notes whether it was declared."
+              },
+              "habit": {
+                "type": "string",
+                "description": "Crystal habit word; not read.",
+                "x-whenMissing": "ignore",
+                "x-status": "dead",
+                "x-note": "No engine reader, gate or GUI view reads it."
+              },
+              "provenance": {
+                "type": "object",
+                "description": "Sources of rho_p and k_v.",
+                "x-whenMissing": "ignore",
+                "x-status": "metadata",
+                "x-open": true,
+                "x-readBy": "people (a citation or note read by the curator)"
+              }
+            },
+            "additionalProperties": false
+          },
+          "fusion": {
+            "type": "object",
+            "description": "Melting curve of the solid (model murphyKoop2005 only).",
+            "x-reader": "src/thermo/Component.cpp:737",
+            "x-whenMissing": "ignore",
+            "x-open": true,
+            "x-note": "another model is refused."
+          },
+          "molarVolume": {
+            "type": "object",
+            "description": "Molar volume of the solid (`value`).",
+            "x-reader": "src/thermo/Component.cpp:750",
+            "x-whenMissing": "ignore",
+            "x-open": true
+          },
+          "thermochemistry": {
+            "type": "object",
+            "description": "Formation data of this phase (Hf298, S298, Cp298, source). No reader of this record reads it.",
+            "x-whenMissing": "ignore",
+            "x-status": "dead",
+            "x-duplicateOf": "standardThermochemistry",
+            "x-open": true
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "solid": {
+      "type": "object",
+      "description": "Physical solid: rho_p, k_v (used when no solidPhases.*.crystal).",
+      "x-reader": "src/thermo/Component.cpp:681",
+      "x-whenMissing": "ignore",
+      "properties": {
+        "rho_p": {
+          "type": "number",
+          "description": "Solid density.",
+          "unit": "kg/m3",
+          "x-reader": "src/thermo/Component.cpp:685",
+          "x-whenMissing": "default",
+          "x-default": 0.0
+        },
+        "k_v": {
+          "type": "number",
+          "description": "Volume shape factor.",
+          "x-reader": "src/thermo/Component.cpp:686",
+          "x-whenMissing": "default",
+          "x-default": 0.5235987756
+        }
+      },
+      "additionalProperties": false
+    },
+    "rho_p": {
+      "type": "number",
+      "description": "Solid density at the top level. Not read: the engine reads solid.rho_p or solidPhases.*.crystal.rho_p.",
+      "unit": "kg/m3",
+      "x-whenMissing": "ignore",
+      "x-status": "dead",
+      "x-duplicateOf": "solid.rho_p"
+    },
+    "k_v": {
+      "type": "number",
+      "description": "Shape factor at the top level. Not read.",
+      "x-whenMissing": "ignore",
+      "x-status": "dead",
+      "x-duplicateOf": "solid.k_v"
+    },
+    "triplePoint": {
+      "type": "object",
+      "description": "Triple point T (K) and P (Pa).",
+      "x-reader": "src/thermo/Component.cpp:696",
+      "x-whenMissing": "default",
+      "x-default": 0.0,
+      "x-open": true
+    },
+    "sublimation": {
+      "type": "object",
+      "description": "Hfus and Hsub (J/mol).",
+      "x-reader": "src/thermo/Component.cpp:712",
+      "x-whenMissing": "default",
+      "x-default": 0.0,
+      "x-open": true
+    },
+    "sorption": {
+      "type": "object",
+      "description": "GAB sorption isotherm Xm, C, K.",
+      "x-reader": "src/thermo/Component.cpp:776",
+      "x-whenMissing": "ignore",
+      "x-open": true,
+      "x-note": "a partial block is refused."
+    },
+    "solubility": {
+      "type": "object",
+      "description": "Solubility curve: coefficients (c_sat of T in degC), dHcryst, dHcrystOrigin.",
+      "x-reader": "src/thermo/Component.cpp:799",
+      "x-whenMissing": "ignore",
+      "x-open": true,
+      "x-note": "dHcryst absent -> 0."
+    },
+    "standardThermochemistry": {
+      "type": "object",
+      "description": "Formation data at 298.15 K in the natural phase.",
+      "x-reader": "src/thermo/Component.cpp:868",
+      "x-whenMissing": "ignore",
+      "properties": {
+        "dHf_298": {
+          "type": "number",
+          "description": "Enthalpy of formation.",
+          "unit": "J/mol",
+          "x-reader": "src/thermo/Component.cpp:871",
+          "x-whenMissing": "refuse"
+        },
+        "s_298": {
+          "type": "number",
+          "description": "Absolute entropy.",
+          "unit": "J/mol/K",
+          "x-reader": "src/thermo/Component.cpp:872",
+          "x-whenMissing": "refuse"
+        },
+        "referenceState": {
+          "type": "string",
+          "description": "idealGas | pureLiquid | pureSolid: the phase dHf_298 and s_298 refer to.",
+          "x-reader": "src/thermo/Component.cpp:873",
+          "x-whenMissing": "default",
+          "x-default": "idealGas"
+        },
+        "idealGas": {
+          "type": "object",
+          "description": "Formation data of the ideal gas.",
+          "x-reader": "src/thermo/Component.cpp:909",
+          "x-whenMissing": "ignore",
+          "x-open": true
+        },
+        "pureLiquid": {
+          "type": "object",
+          "description": "Formation data of the pure liquid.",
+          "x-reader": "src/thermo/Component.cpp:909",
+          "x-whenMissing": "ignore",
+          "x-open": true
+        },
+        "pureSolid": {
+          "type": "object",
+          "description": "Formation data of the pure solid.",
+          "x-reader": "src/thermo/Component.cpp:909",
+          "x-whenMissing": "ignore",
+          "x-open": true
+        },
+        "vaporisation": {
+          "type": "object",
+          "description": "dH_298 and its `checks`. Needs a vaporPressure law.",
+          "x-reader": "src/thermo/Component.cpp:921",
+          "x-whenMissing": "ignore",
+          "x-open": true
+        },
+        "dGf_298": {
+          "type": "number",
+          "description": "Gibbs energy of formation: a check value, read by curation gates only.",
+          "unit": "J/mol",
+          "x-whenMissing": "ignore",
+          "x-status": "metadata",
+          "x-readBy": "bin/curate/check_record_primitives.py (a check value: dHf - T dSf)"
+        },
+        "source": {
+          "type": "string",
+          "description": "Citation.",
+          "x-whenMissing": "ignore",
+          "x-status": "metadata",
+          "x-readBy": "people (a citation or note read by the curator)"
+        }
+      },
+      "additionalProperties": {
+        "x-open": true,
+        "description": "provenance-like annotation"
+      },
+      "required": [
+        "dHf_298",
+        "s_298"
+      ]
+    },
+    "Hf_298": {
+      "type": "number",
+      "description": "Formation enthalpy at the top level; not read.",
+      "unit": "J/mol",
+      "x-whenMissing": "ignore",
+      "x-status": "dead",
+      "x-duplicateOf": "standardThermochemistry.dHf_298"
+    },
+    "S_298": {
+      "type": "number",
+      "description": "Entropy at the top level; not read.",
+      "unit": "J/mol/K",
+      "x-whenMissing": "ignore",
+      "x-status": "dead",
+      "x-duplicateOf": "standardThermochemistry.s_298"
+    },
+    "elementalComposition": {
+      "type": "object",
+      "description": "Elements by `basis` (atomCounts or massFractions).",
+      "x-reader": "src/thermo/Component.cpp:937",
+      "x-whenMissing": "ignore",
+      "x-open": true
+    },
+    "groups": {
+      "type": "object",
+      "description": "Group counts by method: `<method> ( { group <g>; count <n>; } )`.",
+      "x-reader": "src/thermo/Component.cpp:1143",
+      "x-whenMissing": "ignore",
+      "x-open": true,
+      "x-note": "count absent -> 1; a malformed block is skipped without a message."
+    },
+    "unifacDortmund": {
+      "type": "object",
+      "description": "Dortmund groups at the top level.",
+      "x-reader": "src/thermo/activityCoefficient/UNIFAC.cpp:497",
+      "x-whenMissing": "ignore",
+      "x-duplicateOf": "groups",
+      "x-open": true
+    },
+    "uniquac": {
+      "type": "object",
+      "description": "UNIQUAC volume r and area q.",
+      "x-reader": "src/thermo/Component.cpp:1166",
+      "x-whenMissing": "ignore",
+      "properties": {
+        "r": {
+          "type": "number",
+          "description": "Volume parameter.",
+          "x-reader": "src/thermo/Component.cpp:1169",
+          "x-whenMissing": "default",
+          "x-default": 0.0
+        },
+        "q": {
+          "type": "number",
+          "description": "Area parameter.",
+          "x-reader": "src/thermo/Component.cpp:1170",
+          "x-whenMissing": "default",
+          "x-default": 0.0
+        }
+      },
+      "additionalProperties": false
+    },
+    "pcsaft": {
+      "type": "object",
+      "description": "PC-SAFT m, sigma, epsilonK, and optional assocScheme, epsAB_K, kappaAB.",
+      "x-reader": "src/thermo/Component.cpp:1175",
+      "x-whenMissing": "ignore",
+      "x-open": true,
+      "x-note": "m, sigma, epsilonK absent -> 0; partial association refused."
+    },
+    "cubicAlpha": {
+      "type": "object",
+      "description": "Alpha function per cubic EoS (SRK, PengRobinson).",
+      "x-reader": "src/thermo/Component.cpp:2469",
+      "x-whenMissing": "ignore",
+      "x-open": true
+    },
+    "cosmo": {
+      "type": "object",
+      "description": "COSMO sigma profiles by set: model, variant, source, protocol, area, volume, sigmaProfile, installed.",
+      "x-reader": "src/thermo/Component.cpp:1204",
+      "x-whenMissing": "ignore",
+      "x-open": true,
+      "x-note": "model absent -> COSMOSAC, variant -> 2002, source -> undeclared; derivation and licence inside are not read."
+    },
+    "relativePermittivity": {
+      "type": "number",
+      "description": "Static relative permittivity.",
+      "x-reader": "src/thermo/Component.cpp:1247",
+      "x-whenMissing": "default",
+      "x-default": 0.0
+    },
+    "assumedEnthalpyDatum": {
+      "type": "object",
+      "description": "An enthalpy datum the case assumes (pureLiquid).",
+      "x-reader": "src/thermo/Component.cpp:2584",
+      "x-whenMissing": "ignore",
+      "x-open": true
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Sources, by property and law: `provenance { <property> { [<law> {] origin; method; methodVersion; notes; uncertainty; validity (lo hi); [}] } }`.",
+      "x-reader": "src/thermo/Component.cpp:1043",
+      "x-whenMissing": "ignore",
+      "x-open": true,
+      "x-note": "`origin` absent -> `unattributed` without a message; a `validity` with other than 2 values is ignored."
+    },
+    "source": {
+      "type": "object",
+      "description": "Import metadata of the record (authors, database, licence, review, sourceFile, ...). No engine reader.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-open": true,
+      "x-readBy": "bin/curate/check_provenance_home.py"
+    },
+    "polymer": {
+      "type": "object",
+      "description": "Polymer properties (Tg, Tm, Cp_solid, ...). The component reader does not read it; an estimate operation reads its own `polymer` block.",
+      "x-whenMissing": "ignore",
+      "x-status": "dead",
+      "x-open": true,
+      "x-note": "No engine reader, gate or GUI view reads it."
+    },
+    "InChIKey": {
+      "type": "string",
+      "description": "InChIKey identifier.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "gui/src/case/componentRecord.ts; bin/curate/check_thermoml_index.py"
+    },
+    "tags": {
+      "type": "array",
+      "description": "Free tags.",
+      "x-whenMissing": "ignore",
+      "x-status": "dead",
+      "x-note": "No engine reader, gate or GUI view reads it."
+    },
+    "overlayOf": {
+      "type": "string",
+      "description": "Case-local record only: a delta over the catalogue record of this name; only the keys written are changed.",
+      "x-reader": "src/thermo/PinCheck.cpp:420",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    },
+    "variationOf": {
+      "type": "string",
+      "description": "Case-local record only: a full record, read alone, that differs on purpose from the catalogue record of this name.",
+      "x-reader": "src/thermo/PinCheck.cpp:420",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    },
+    "distinctFrom": {
+      "type": "string",
+      "description": "Case-local record only: a record that shares a name with a catalogue record but is a different substance or pair.",
+      "x-reader": "src/thermo/PinCheck.cpp:420",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    },
+    "variationReason": {
+      "type": "string",
+      "description": "Why the case-local record differs. Required with overlayOf, variationOf or distinctFrom.",
+      "x-reader": "src/thermo/PinCheck.cpp:429",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    }
+  },
+  "additionalProperties": false
+}

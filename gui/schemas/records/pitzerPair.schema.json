@@ -1,0 +1,546 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://choupo.org/schemas/records/pitzerPair.schema.json",
+  "title": "Pitzer pair record",
+  "description": "Pitzer cation-anion parameters (beta0, beta1, beta2, Cphi) and their temperature dependence. Read by SaltFromCatalogue.H and PitzerHMW.cpp.",
+  "x-choupo": {
+    "home": "data/standards/parameters/Pitzer/pairs/<cation>-<anion>.dat (also Pitzer/<set>/pairs/)",
+    "caseHome": "constant/parameters/Pitzer/pairs/<file>.dat",
+    "reader": "src/thermo/electrolyte/PitzerHMW.cpp 145-196; src/thermo/electrolyte/SaltFromCatalogue.H 139, 381-440",
+    "audit": "No unread-key audit runs on records: a key the reader does not ask for is ignored without a message. `additionalProperties: false` here means 'not in the grammar', not 'refused by the engine'.",
+    "select": "recordType electrolytePairParameters under parameters/Pitzer"
+  },
+  "type": "object",
+  "required": [
+    "pair",
+    "parameters"
+  ],
+  "properties": {
+    "recordType": {
+      "type": "string",
+      "description": "Record type word (`electrolytePairParameters`). Tells tools which kind of file this is; the record reader does not ask for it.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "bin/curate/check_electrolyte_records.py"
+    },
+    "schemaVersion": {
+      "type": "number",
+      "description": "Record format version (1). Not read by the record reader.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "bin/curate/check_electrolyte_records.py (`schemaVersion 1`)"
+    },
+    "model": {
+      "type": "string",
+      "description": "pitzer.",
+      "x-whenMissing": "ignore"
+    },
+    "pair": {
+      "type": "object",
+      "description": "The cation and the anion.",
+      "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:139",
+      "x-whenMissing": "refuse",
+      "properties": {
+        "cation": {
+          "type": "string",
+          "description": "Cation species.",
+          "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:139",
+          "x-whenMissing": "refuse"
+        },
+        "anion": {
+          "type": "string",
+          "description": "Anion species.",
+          "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:139",
+          "x-whenMissing": "refuse"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "cation",
+        "anion"
+      ]
+    },
+    "parameters": {
+      "type": "object",
+      "description": "Pitzer parameters at 25 C and their temperature derivatives.",
+      "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:381",
+      "x-whenMissing": "refuse",
+      "properties": {
+        "beta0": {
+          "type": "number",
+          "description": "beta(0).",
+          "unit": "kg/mol",
+          "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:153",
+          "x-whenMissing": "refuse"
+        },
+        "beta1": {
+          "type": "number",
+          "description": "beta(1).",
+          "unit": "kg/mol",
+          "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:154",
+          "x-whenMissing": "refuse"
+        },
+        "beta2": {
+          "type": "number",
+          "description": "beta(2) (2-2 salts).",
+          "unit": "kg/mol",
+          "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:155",
+          "x-whenMissing": "default",
+          "x-default": 0.0
+        },
+        "Cphi": {
+          "type": "number",
+          "description": "C(phi).",
+          "unit": "kg2/mol2",
+          "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:156",
+          "x-whenMissing": "refuse"
+        },
+        "alpha1": {
+          "type": "number",
+          "description": "alpha1.",
+          "unit": "(kg/mol)^0.5",
+          "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:157",
+          "x-whenMissing": "default",
+          "x-default": 2.0
+        },
+        "alpha2": {
+          "type": "number",
+          "description": "alpha2.",
+          "unit": "(kg/mol)^0.5",
+          "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:158",
+          "x-whenMissing": "default",
+          "x-default": 12.0
+        },
+        "dbeta0_dT": {
+          "type": "number",
+          "description": "d beta(0)/dT at 25 C.",
+          "unit": "kg/mol/K",
+          "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:164",
+          "x-whenMissing": "default",
+          "x-default": 0.0,
+          "x-note": "all absent and no temperatureSeries: parameters constant in T."
+        },
+        "dbeta1_dT": {
+          "type": "number",
+          "description": "d beta(1)/dT at 25 C.",
+          "unit": "kg/mol/K",
+          "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:165",
+          "x-whenMissing": "default",
+          "x-default": 0.0,
+          "x-note": "all absent and no temperatureSeries: parameters constant in T."
+        },
+        "dbeta2_dT": {
+          "type": "number",
+          "description": "d beta(2)/dT at 25 C.",
+          "unit": "kg/mol/K",
+          "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:167",
+          "x-whenMissing": "default",
+          "x-default": 0.0,
+          "x-note": "all absent and no temperatureSeries: parameters constant in T."
+        },
+        "dCphi_dT": {
+          "type": "number",
+          "description": "d C(phi)/dT at 25 C.",
+          "unit": "kg2/mol2/K",
+          "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:166",
+          "x-whenMissing": "default",
+          "x-default": 0.0
+        },
+        "sp_q1": {
+          "type": "number",
+          "description": "Silvester-Pitzer coefficient q1.",
+          "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:179",
+          "x-whenMissing": "ignore"
+        },
+        "sp_q2": {
+          "type": "number",
+          "description": "Silvester-Pitzer coefficient q2.",
+          "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:180",
+          "x-whenMissing": "ignore"
+        },
+        "sp_q3": {
+          "type": "number",
+          "description": "Silvester-Pitzer coefficient q3.",
+          "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:181",
+          "x-whenMissing": "ignore"
+        },
+        "sp_q4": {
+          "type": "number",
+          "description": "Silvester-Pitzer coefficient q4.",
+          "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:182",
+          "x-whenMissing": "ignore"
+        },
+        "sp_q5": {
+          "type": "number",
+          "description": "Silvester-Pitzer coefficient q5.",
+          "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:183",
+          "x-whenMissing": "ignore"
+        },
+        "sp_q6": {
+          "type": "number",
+          "description": "Silvester-Pitzer coefficient q6.",
+          "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:184",
+          "x-whenMissing": "ignore"
+        },
+        "sp_q9": {
+          "type": "number",
+          "description": "Silvester-Pitzer coefficient q9.",
+          "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:185",
+          "x-whenMissing": "ignore"
+        },
+        "sp_q10": {
+          "type": "number",
+          "description": "Silvester-Pitzer coefficient q10.",
+          "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:186",
+          "x-whenMissing": "ignore"
+        },
+        "sp_q11": {
+          "type": "number",
+          "description": "Silvester-Pitzer coefficient q11.",
+          "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:187",
+          "x-whenMissing": "ignore"
+        },
+        "sp_q12": {
+          "type": "number",
+          "description": "Silvester-Pitzer coefficient q12.",
+          "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:188",
+          "x-whenMissing": "ignore"
+        },
+        "sp_q13": {
+          "type": "number",
+          "description": "Silvester-Pitzer coefficient q13.",
+          "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:189",
+          "x-whenMissing": "ignore"
+        },
+        "sp_q14": {
+          "type": "number",
+          "description": "Silvester-Pitzer coefficient q14.",
+          "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:190",
+          "x-whenMissing": "ignore"
+        },
+        "TvalidLo": {
+          "type": "number",
+          "description": "Lower temperature of validity.",
+          "unit": "K",
+          "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:192",
+          "x-whenMissing": "default",
+          "x-default": 273.15,
+          "x-duplicateOf": "provenance.validity.temperature.min"
+        },
+        "TvalidHi": {
+          "type": "number",
+          "description": "Upper temperature of validity.",
+          "unit": "K",
+          "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:193",
+          "x-whenMissing": "default",
+          "x-default": 573.15,
+          "x-duplicateOf": "provenance.validity.temperature.max"
+        },
+        "calorimetricFit": {
+          "type": "boolean",
+          "description": "true: fitted with calorimetric data.",
+          "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:393",
+          "x-whenMissing": "default",
+          "x-default": false
+        },
+        "lphiValidityMax": {
+          "type": "number",
+          "description": "Upper molality of the relative apparent enthalpy fit.",
+          "unit": "mol/kg",
+          "x-reader": "src/thermo/ThermoPackageBuilder.cpp:991",
+          "x-whenMissing": "default",
+          "x-default": 0.0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "beta0",
+        "beta1",
+        "Cphi"
+      ]
+    },
+    "tCorrelationForm": {
+      "type": "string",
+      "description": "temperatureSeries when the record carries one.",
+      "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:345",
+      "x-whenMissing": "ignore"
+    },
+    "temperatureSeries": {
+      "type": "object",
+      "description": "Temperature functions: `<beta0|beta1|beta2|Cphi> ( { basis; coefficient; [T0;] } ... )`.",
+      "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:473",
+      "x-whenMissing": "ignore",
+      "properties": {
+        "beta0": {
+          "type": "array",
+          "description": "Terms of beta0(T).",
+          "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:473",
+          "x-whenMissing": "ignore",
+          "items": {
+            "type": "object",
+            "description": "One term.",
+            "x-whenMissing": "ignore",
+            "properties": {
+              "basis": {
+                "type": "string",
+                "description": "T T2 T3 invT lnT invTminusT0 invT0minusT lnTminusT0.",
+                "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:476",
+                "x-whenMissing": "refuse"
+              },
+              "coefficient": {
+                "type": "number",
+                "description": "Coefficient of the term.",
+                "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:476",
+                "x-whenMissing": "refuse"
+              },
+              "T0": {
+                "type": "number",
+                "description": "Pole temperature (pole words only).",
+                "unit": "K",
+                "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:477",
+                "x-whenMissing": "ignore"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "beta1": {
+          "type": "array",
+          "description": "Terms of beta1(T).",
+          "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:473",
+          "x-whenMissing": "ignore",
+          "items": {
+            "type": "object",
+            "description": "One term.",
+            "x-whenMissing": "ignore",
+            "properties": {
+              "basis": {
+                "type": "string",
+                "description": "T T2 T3 invT lnT invTminusT0 invT0minusT lnTminusT0.",
+                "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:476",
+                "x-whenMissing": "refuse"
+              },
+              "coefficient": {
+                "type": "number",
+                "description": "Coefficient of the term.",
+                "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:476",
+                "x-whenMissing": "refuse"
+              },
+              "T0": {
+                "type": "number",
+                "description": "Pole temperature (pole words only).",
+                "unit": "K",
+                "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:477",
+                "x-whenMissing": "ignore"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "beta2": {
+          "type": "array",
+          "description": "Terms of beta2(T).",
+          "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:473",
+          "x-whenMissing": "ignore",
+          "items": {
+            "type": "object",
+            "description": "One term.",
+            "x-whenMissing": "ignore",
+            "properties": {
+              "basis": {
+                "type": "string",
+                "description": "T T2 T3 invT lnT invTminusT0 invT0minusT lnTminusT0.",
+                "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:476",
+                "x-whenMissing": "refuse"
+              },
+              "coefficient": {
+                "type": "number",
+                "description": "Coefficient of the term.",
+                "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:476",
+                "x-whenMissing": "refuse"
+              },
+              "T0": {
+                "type": "number",
+                "description": "Pole temperature (pole words only).",
+                "unit": "K",
+                "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:477",
+                "x-whenMissing": "ignore"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "Cphi": {
+          "type": "array",
+          "description": "Terms of Cphi(T).",
+          "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:473",
+          "x-whenMissing": "ignore",
+          "items": {
+            "type": "object",
+            "description": "One term.",
+            "x-whenMissing": "ignore",
+            "properties": {
+              "basis": {
+                "type": "string",
+                "description": "T T2 T3 invT lnT invTminusT0 invT0minusT lnTminusT0.",
+                "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:476",
+                "x-whenMissing": "refuse"
+              },
+              "coefficient": {
+                "type": "number",
+                "description": "Coefficient of the term.",
+                "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:476",
+                "x-whenMissing": "refuse"
+              },
+              "T0": {
+                "type": "number",
+                "description": "Pole temperature (pole words only).",
+                "unit": "K",
+                "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:477",
+                "x-whenMissing": "ignore"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "complexes": {
+      "type": "array",
+      "description": "Complexes the coefficients were fitted with.",
+      "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:406",
+      "x-whenMissing": "ignore"
+    },
+    "solidPhases": {
+      "type": "array",
+      "description": "Solid phases whose solubility constant was fitted with these coefficients.",
+      "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:414",
+      "x-whenMissing": "ignore"
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Source, validity and review of the pair.",
+      "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:272",
+      "x-whenMissing": "ignore",
+      "properties": {
+        "validity": {
+          "type": "object",
+          "description": "Declared validity.",
+          "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:327",
+          "x-whenMissing": "ignore",
+          "properties": {
+            "temperature": {
+              "type": "object",
+              "description": "Temperature span.",
+              "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:329",
+              "x-whenMissing": "ignore",
+              "properties": {
+                "min": {
+                  "type": "number",
+                  "description": "Lower end.",
+                  "unit": "K",
+                  "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:331",
+                  "x-whenMissing": "ignore"
+                },
+                "max": {
+                  "type": "number",
+                  "description": "Upper end.",
+                  "unit": "K",
+                  "x-reader": "src/thermo/electrolyte/SaltFromCatalogue.H:331",
+                  "x-whenMissing": "ignore"
+                }
+              },
+              "additionalProperties": false
+            },
+            "molality": {
+              "type": "object",
+              "description": "Molality span; not read (the engine has no molality limit for pairs).",
+              "x-whenMissing": "ignore",
+              "x-status": "metadata",
+              "x-open": true,
+              "x-readBy": "people (a citation or note read by the curator)"
+            },
+            "note": {
+              "type": "string",
+              "description": "Free note; not read.",
+              "x-whenMissing": "ignore",
+              "x-status": "metadata",
+              "x-readBy": "people (a citation or note read by the curator)"
+            }
+          },
+          "additionalProperties": false
+        },
+        "reviewStatus": {
+          "type": "string",
+          "description": "Review state.",
+          "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:303",
+          "x-whenMissing": "ignore"
+        },
+        "reviewReason": {
+          "type": "string",
+          "description": "Review reason.",
+          "x-reader": "src/thermo/electrolyte/PitzerHMW.cpp:304",
+          "x-whenMissing": "ignore"
+        },
+        "printed": {
+          "type": "object",
+          "description": "The source's printed form and coefficients; read by the curation gate only.",
+          "x-whenMissing": "ignore",
+          "x-status": "metadata",
+          "x-open": true,
+          "x-readBy": "bin/curate/check_electrolyte_records.py"
+        }
+      },
+      "additionalProperties": {
+        "x-open": true,
+        "x-status": "metadata",
+        "description": "other provenance keys (origin, method, source, evidence, fit statistics); not read",
+        "x-readBy": "bin/curate/check_electrolyte_records.py"
+      }
+    },
+    "source": {
+      "type": "string",
+      "description": "Citation of the pair; not read.",
+      "x-whenMissing": "ignore",
+      "x-status": "metadata",
+      "x-readBy": "bin/curate/check_electrolyte_records.py"
+    },
+    "convention": {
+      "type": "string",
+      "description": "Parameter set convention (e.g. toner2017); not read from the pair: the set reads its own (PitzerSet.cpp:141).",
+      "x-whenMissing": "ignore",
+      "x-status": "guard",
+      "x-guardNote": "must equal the convention of the set that lists the pair; the engine reads the set's (PitzerSet.cpp:141), never the pair's"
+    },
+    "overlayOf": {
+      "type": "string",
+      "description": "Case-local record only: a delta over the catalogue record of this name; only the keys written are changed.",
+      "x-reader": "src/thermo/PinCheck.cpp:420",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    },
+    "variationOf": {
+      "type": "string",
+      "description": "Case-local record only: a full record, read alone, that differs on purpose from the catalogue record of this name.",
+      "x-reader": "src/thermo/PinCheck.cpp:420",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    },
+    "distinctFrom": {
+      "type": "string",
+      "description": "Case-local record only: a record that shares a name with a catalogue record but is a different substance or pair.",
+      "x-reader": "src/thermo/PinCheck.cpp:420",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    },
+    "variationReason": {
+      "type": "string",
+      "description": "Why the case-local record differs. Required with overlayOf, variationOf or distinctFrom.",
+      "x-reader": "src/thermo/PinCheck.cpp:429",
+      "x-whenMissing": "ignore",
+      "x-caseOnly": true
+    }
+  },
+  "additionalProperties": false
+}
