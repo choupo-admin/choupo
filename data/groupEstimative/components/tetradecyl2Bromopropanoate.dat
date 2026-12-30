@@ -35,6 +35,7 @@ groups
 aliases     ( "tetradecyl 2-bromanylpropanoate" "2- bromopropionic acid, tetradecyl ester" "propanoic acid, 2-bromo-, tetradecyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -690440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     910.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-206230.0
 }

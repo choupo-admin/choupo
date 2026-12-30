@@ -35,6 +35,7 @@ groups
 aliases     ( "11-oxahexadecanolide" "musk r 1" "11-oxahexadecan-16-olide" "16-hydroxy-11-oxahexadecanoic acid, omega-lactone" "decanoic acid, 10-((5-hydroxypentyl)oxy)-, o-lactone" "1,7dioxa-cycloheptadecan-8-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -782990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     931.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-397810.0
 }

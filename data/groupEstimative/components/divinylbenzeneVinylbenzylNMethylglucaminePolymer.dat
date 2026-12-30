@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2-bis(ethenyl)benzene;(2r,3s,4r,5r)-1-[(2-ethenylphenyl)methyl-methyl-amino]hexane-1,2,3,4,5,6-hexol" "d-glucitol, 1-deoxy-1-(((ethenylphenyl)methyl)methylamino)-, polymer with diethenylbenzene" "1,2-bis(ethenyl)benzene; (2r,3s,4r,5r)-1-[(2-ethenylphenyl)methyl-methylamino]hexane-1,2,3,4,5,6-hexol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -737430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1311.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-189980.0
 }

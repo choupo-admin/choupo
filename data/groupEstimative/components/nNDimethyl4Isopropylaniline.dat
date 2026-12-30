@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethyl-4-propan-2-yl-aniline" "4-isopropyl-n,n-dimethylaniline" "n,n-dimethyl-4-propan-2-ylaniline" "benzenamine,n,n-dimethyl-4-(1-methylethyl)-" "cumidine,n,n-dimethyl- (7ci,8ci); 4-isopropyl-n,n-dimethylaniline;p-isopropyl-n,n-dimethylaniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   16940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     478.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=252860.0
 }

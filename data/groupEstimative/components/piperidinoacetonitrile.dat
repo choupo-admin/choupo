@@ -35,6 +35,7 @@ groups
 aliases     ( "2-piperidin-1-ylethanenitrile" "piperidin-1-ylacetonitrile" "1-piperidineacetonitrile" "piperidoacetonitrile" "1-cyanomethylpiperidine" "n-piperidinoacetonitrile" "n-cyanomethylpiperidine" "1-piperidinoacetonitrile" "piperidine-1-acetonitrile" "2-piperidin-1-ylacetonitrile" "2-piperidylethanenitrile" "piperidineacetonitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   125420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     442.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=296280.0
 }

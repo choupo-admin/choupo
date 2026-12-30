@@ -35,6 +35,7 @@ groups
 aliases     ( "isomyristic acid" "12-methyltridecylic acid" "aseanostatin p1" "(+)-isomyristic acid" "12-methyltridecansaeure" "12-methyl-tridecanoic acid" "12-methyltridecancarbonsaeure" "tridecanoic acid, 12-methyl" "tridecanoic acid,12-methyl-" "dimethyldodecanoic acid" "tridecanoic acid, 12-methyl-" "i14:0" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -687840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     744.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-279350.0
 }

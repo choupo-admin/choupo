@@ -35,6 +35,7 @@ groups
 aliases     ( "nonadecan-2-amine" "1-methyloctadecylamine" "2-nonadecanamine" "octadecylamine,1-methyl- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -406980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     938.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=173110.0
 }

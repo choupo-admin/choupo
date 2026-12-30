@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(5-bromanyl-3,4-dimethyl-2-oxidanyl-phenyl)propan-1-one" "propiophenone, 5-bromo-3,4-dimethyl-2-hydroxy-" "propiophenone, 5-bromo-3,4-dimethyl-2-hydroxy-," "propiophenone, 5'-bromo-2'-hydroxy-3',4'-dimethyl-" "1-(5-bromo-2-hydroxy-3,4-dimethyl-phenyl)propan-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -331810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     563.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-143960.0
 }

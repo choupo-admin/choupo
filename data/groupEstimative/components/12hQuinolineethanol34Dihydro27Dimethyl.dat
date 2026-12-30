@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2,7-dimethyl-3,4-dihydro-2h-quinolin-1-yl)ethanol" "2-(2,7-dimethyl-3,4-dihydroquinolin-1(2h)-yl)ethanol" "2,7-dimethyl-1-(2-hydroxyethyl)-1,2,3,4-tetrahydroquinoline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -109960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     520.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=186440.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-bis(bromanyl)-1,1,1-tris(fluoranyl)propane" "xfoctdplvdzsga-uhfffaoysa-" "2,3-dibromo-1,1,1-trifluoropropane;" "propane,2,3-dibromo-1,1,1-trifluoro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -654950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     421.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-581010.0
 }

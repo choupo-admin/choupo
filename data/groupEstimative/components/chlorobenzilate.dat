@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2,2-bis(4-chlorophenyl)-2-oxidanyl-ethanoate" "chlorbenzylate" "chlorobenzylate" "ethyl 4,4'-dichlorobenzilate" "chlorbenzilat" "acaraben" "benzilan" "folbex" "acar" "akar" "kop-mite" "chlorbenzilate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -433190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     684.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-178810.0
 }

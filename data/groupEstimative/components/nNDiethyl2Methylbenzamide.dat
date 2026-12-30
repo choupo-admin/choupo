@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-diethyl-2-methyl-benzamide" "o-deta" "n,n-diethyl-o-toluamide" "o-toluamide, n,n-diethyl-" "2-methyl-n,n-diethylbenzamide" "o-deet" "benzamide, n,n-diethyl-2-methyl-" "o-toluamide,n-diethyl-" "toluic acid diethylamide" "toluamide, n,n-diethyl-" "n,n-diethylmethylbenzamide" "benzamide,n,n-diethylmethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -111000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     553.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=134800.0
 }

@@ -31,6 +31,7 @@ groups
 aliases     ( "decanoic acid; hexadecane; octadecane; octanoic acid" "decanoic acid, mixed esters with cetyl alc, octanoic acid and stearyl alc." "decanoic acid, mixed esters with cetyl alc., octanoic acid and stearyl alc." );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2018370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     2608.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-519680.0
 }

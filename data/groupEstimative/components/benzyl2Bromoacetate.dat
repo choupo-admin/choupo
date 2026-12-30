@@ -35,6 +35,7 @@ groups
 aliases     ( "(phenylmethyl) 2-bromanylethanoate" "benzyl bromoacetate" "bromoacetic acid benzyl ester" "merbac 35" "acetic acid, bromo-, phenylmethyl ester" "phenylmethyl 2-bromoacetate" "acetic acid, bromo-, benzyl ester" "benzyl-bromoacetate" "benzyl bromoethanoate" "jhvllyqqqyiwkx-uhfffaoysa-" "q775" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -283510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     502.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-158740.0
 }

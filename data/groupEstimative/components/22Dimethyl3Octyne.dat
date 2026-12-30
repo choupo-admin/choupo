@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-dimethyloct-3-yne" "3-octyne, 2,2-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   13820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     478.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=238960.0
 }

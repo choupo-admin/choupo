@@ -35,6 +35,7 @@ groups
 aliases     ( "chloranyl-fluoranyl-iodanyl-methane" "agn-pc-00g6od" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -204230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     306.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-193520.0
 }

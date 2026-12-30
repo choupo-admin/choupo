@@ -35,6 +35,7 @@ groups
 aliases     ( "palmitonitrile" "1-cyanopentadecane" "palmitic acid, nitrile" "palmitonitrile (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -208690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     785.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=217020.0
 }

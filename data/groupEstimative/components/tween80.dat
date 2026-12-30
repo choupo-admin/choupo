@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[3,4-bis(2-hydroxyethyloxy)oxolan-2-yl]-2-(2-hydroxyethyloxy)ethoxy]ethyl octadec-9-enoate" "2-[2-[3,4-bis(2-hydroxyethoxy)oxolan-2-yl]-2-(2-hydroxyethoxy)ethoxy]ethyl octadec-9-enoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2006920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1448.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-909480.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "butane-1,4-diol; 3-(4-carboxyphenyl)-1,1,3-trimethyl-2h-indene-5-carboxylic acid; [4-(hydroxymethyl)cyclohexyl]methanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1680940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1629.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-971330.0
 }

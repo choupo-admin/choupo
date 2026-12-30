@@ -35,6 +35,7 @@ groups
 aliases     ( "12-oxidanyldodecanoic acid" "12-hydroxylauric acid" "omega-hydroxydodecanoic acid" "12-hydroxy-dodecanoic acid" "dodecanoic acid, 12-hydroxy-" "12-hydroxydodecanoate" "omega-hydroxydodecanoate" "12h" "12-hydroxylaurate" "omega-oh lauric acid" "12-hydroxy lauric acid" "omega hydroxy dodecanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -793510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     727.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-430570.0
 }

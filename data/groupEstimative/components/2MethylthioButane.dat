@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylsulfanylbutane" "butane, 2-(methylthio)-" "sec-butyl methyl sulfide" "sulfide, sec-butyl methyl" "methyl sec-butyl sulfide" "sulfide,sec-butyl methyl (6ci,7ci,8ci); 2-(methylthio)butane; sec-butyl methyl sulfide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -109940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     402.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=21900.0
 }

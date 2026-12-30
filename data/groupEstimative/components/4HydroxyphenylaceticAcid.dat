@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-hydroxyphenyl)ethanoic acid" "4-hydroxyphenylacetate" "(4-hydroxyphenyl)acetic acid" "p-hydroxyphenylacetic acid" "4-hydroxybenzeneacetic acid" "benzeneacetic acid, 4-hydroxy-" "(p-hydroxyphenyl)acetic acid" "4-carboxymethylphenol" "acetic acid, (p-hydroxyphenyl)-" "parahydroxy phenylacetic acid" "2-(4-hydroxyphenyl)acetic acid" "4-hydroxyphenyl acetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -499500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     440.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-369640.0
 }

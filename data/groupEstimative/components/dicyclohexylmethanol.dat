@@ -35,6 +35,7 @@ groups
 aliases     ( "dicyclohexylcarbinol" "cyclohexanemethanol, .alpha.-cyclohexyl-" "dicyclohexyl-methanol" "dicyclohexylmethan-1-ol" "alpha-cyclohexylcyclohexanemethanol" "cyclohexanemethanol, alpha-cyclohexyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -360520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     642.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-31780.0
 }

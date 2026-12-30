@@ -35,6 +35,7 @@ groups
 aliases     ( "(2e,4e,6e,8e)-n-ethyl-3,7-dimethyl-9-(2,6,6-trimethylcyclohexen-1-yl)nona-2,4,6,8-tetraenamide" "n-ethylretinamide" "n-ethyl retinamide" "retinamide, n-ethyl-" "retinoic acid ethyl amide" "vitamin a acid ethylamide" "all-trans-n-ethylretinamide" "retinamide, n-ethyl-, all-trans-" "(2z,4e,6e,8e)-n-ethyl-3,7-dimethyl-9-(2,6,6-trimethyl-1-cyclohexenyl)nona-2,4,6,8-tetraenamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1034.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=428270.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "nonyl 2-chloranylethanoate" "chloroacetic acid, nonyl ester" "nonyl 2-chloroacetate" "acetic acid, 2-chloro-,nonyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -603390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     669.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-280560.0
 }

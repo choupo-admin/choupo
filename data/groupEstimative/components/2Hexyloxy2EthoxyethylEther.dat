@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[1-ethoxy-2-(2-ethoxy-2-hexoxy-ethoxy)ethoxy]hexane" "2-hexyloxy-2-ethyloxyethyl ether" "ether, bis((2-hexyloxy-2-ethoxy)ethyl)" "1-[1-ethoxy-2-(2-ethoxy-2-hexoxyethoxy)ethoxy]hexane" "1-{1-ethoxy-2-[2-ethoxy-2-(hexyloxy)ethoxy]ethoxy}hexane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1127790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     972.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-412360.0
 }

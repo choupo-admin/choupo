@@ -35,6 +35,7 @@ groups
 aliases     ( "hexa-2,4-diyne" "dimethylbutadiyne" "dimethylbutadiyne;dimethyldiacetylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   377430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     333.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=405240.0
 }

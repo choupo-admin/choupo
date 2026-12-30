@@ -35,6 +35,7 @@ groups
 aliases     ( "2-cyclohexylbutan-2-ylcyclohexane" "cyclohexane, 1,1'-(1-methylpropylidene)bis-" "2,2-dicyclohexylbutane" "1,1'-butane-2,2-diyldicyclohexane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -273680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     679.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=135580.0
 }

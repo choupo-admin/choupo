@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethyl 4-methylcyclohex-4-ene-1,2-dicarboxylate" "4-cyclohexene-1,2-dicarboxylic acid, 4-methyl-, dimethyl ester" "agn-pc-00jsv0" "4-cyclohexene-1, 4-methyl-, dimethyl ester, trans-" "4-cyclohexene-1,2-dicarboxylic acid, 4-methyl-, dimethyl ester, trans-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -824640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     570.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-541930.0
 }

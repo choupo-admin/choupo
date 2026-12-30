@@ -36,6 +36,7 @@ groups
 aliases     ( "heptachlorane" "heptamul" "3-chlorochlordene" "rhodiachlor" "aahepta" "agroceres" "heptagran" "drinox" "hepta" "velsicol heptachlor" "gpkh" "heptachloor" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -70350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     523.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=121020.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "piperidine-4-carboxamide" "4-piperidinecarboxamide" "hexahydroisonicotinamide" "piperidin-4-carboxamid" "piperidine-4-carboxylicacidamide" "piperidine-4-carboxylic acid amide" "iso nipecotamide" "isonipectoamide" "hexahydroisonicotinamide; isonipecotamide" "i360" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -153830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     431.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=49330.0
 }

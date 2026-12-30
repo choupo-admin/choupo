@@ -35,6 +35,7 @@ groups
 aliases     ( "6-ethoxy-6-oxidanylidene-hexanoic acid" "monoethyl adipate" "6-ethoxy-6-oxohexanoic acid" "hexanedioic acid, monoethyl ester" "ethyl hydrogen adipate" "monoethyladipate" "mono-ethyl adipate" "monoethyl hexanedioate" "adipic acid, monoethyl ester" "monoethyladipic acid ester" "hexanedioic acid, 1-ethyl ester" "mono ethyl adipate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -876000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     572.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-637800.0
 }

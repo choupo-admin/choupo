@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-bromophenyl)ethanoic acid" "4-bromophenyl acetic acid" "2-(4-bromophenyl)acetic acid" "p-bromophenylacetic acid" "(4-bromophenyl)acetic acid" "benzeneacetic acid, 4-bromo-" "4-bromobenzeneacetic acid" "(p-bromophenyl)acetic acid" "acetic acid, (p-bromophenyl)-" "p-bromphenylessigsaure [german]" "4-bromophenylacetate" "acide p-bromophenylacetique [french]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -307330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     459.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-210330.0
 }

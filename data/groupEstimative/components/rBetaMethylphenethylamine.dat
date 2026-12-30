@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-2-phenylpropan-1-amine" "(r)-2-phenyl-1-propylamine" "(r)-(+)-2-phenyl-1-propylamine" "(r)-1-phenylpropylamine" "(r)-2-phenylpropan-1-amine" "(r)-2-phenylpropylamine" "(r)-b-methylphenethylamine" "(r)-beta-methylphenethylamine" "(r)-(+)-2-phenylpropylamine" "(+)-phenyl-1-propylamine" "(2r)-(+)-2-phenylpropylamine" "(r)-(+)-b-methylphenethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   35950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     442.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=201320.0
 }

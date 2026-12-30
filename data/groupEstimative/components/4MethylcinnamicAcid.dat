@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-3-(4-methylphenyl)prop-2-enoic acid" "p-methylcinnamic acid" "p-methyl cinnamic acid" "3-(p-tolyl)acrylic acid" "(2e)-3-(4-methylphenyl)acrylic acid" "(e)-3-(p-tolyl)acrylic acid" "3-(4-methylphenyl)acrylic acid" "3-(4-methylphenyl)prop-2-enoic acid" "(2e)-3-(4-methylphenyl)prop-2-enoic acid" "trans-p-methylcinnamic acid" "4-methylcinnamic acid, predominantly trans" "4-methyl-cinnamic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -257720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     479.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-127590.0
 }

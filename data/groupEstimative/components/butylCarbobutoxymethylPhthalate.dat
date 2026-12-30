@@ -35,6 +35,7 @@ groups
 aliases     ( "o2-(2-butoxy-2-oxidanylidene-ethyl) o1-butyl benzene-1,2-dicarboxylate" "butyl phthalyl butyl glycolate" "butoxycarbonylmethyl butyl phthalate" "reomol 4pg" "santicizer b-16" "2-butoxy-2-oxoethyl butyl phthalate" "phthalic acid, butyl ester, ester with butyl glycolate" "butyl glycolyl butyl phthalate" "butyl phthalate butyl glycolate" "butylcarbobutoxymethyl phthalate" "dibutyl o-carboxybenzoyloxyacetate" "butylphthalyl butylglycolate(bpbg)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1141630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     898.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-727650.0
 }

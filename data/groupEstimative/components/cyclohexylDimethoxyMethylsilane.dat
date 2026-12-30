@@ -40,6 +40,7 @@ groups
 aliases     ( "cyclohexyl-dimethoxy-methyl-silane" "cyclohexyldimethoxy(methyl)silane" "cyclohexyl-dimethoxy-methylsilane" "silane, cyclohexyldimethoxymethyl-" "sjjcabyovihnpz-uhfffaoysa-" "cyclohexane, (dimethoxymethylsilyl)-" "methyl cyclohexyl dimethoxy silane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -550830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     625.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-265410.0
 }

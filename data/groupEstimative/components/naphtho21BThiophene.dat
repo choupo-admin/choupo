@@ -35,6 +35,7 @@ groups
 aliases     ( "benzo[e][1]benzothiole" "naphtho(2,1-b)thiophene" "naphtho[2.1-b]thiophene" "benzo[e]benzothiophene" "3-thia-3h-benz[e]indene;4,5-benzothionaphthene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   309830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     360.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=388240.0
 }

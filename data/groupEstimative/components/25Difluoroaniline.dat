@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-bis(fluoranyl)aniline" "benzenamine, 2,5-difluoro-" "2,5-difluorobenzenamine" "aniline, 2,5-difluoro-" "zr bf ef" "aniline,5-difluoro-" "2,5-difluorophenylamine" "benzenamine,5-difluoro-" "2,5-difluoro-phenylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -312010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     385.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-230380.0
 }

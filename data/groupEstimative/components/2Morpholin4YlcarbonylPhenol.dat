@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-hydroxyphenyl)-morpholin-4-yl-methanone" "4-salicyloylmorpholine" "morpholine, 4-salicyloyl-" "n-salicyloyl morpholine" "morpholine, 4-(2-hydroxybenzoyl)-" "2-hydroxyphenyl morpholin-4-yl ketone" "(2-hydroxyphenyl)-morpholin-4-ylmethanone" "(2-hydroxyphenyl)(morpholin-4-yl)methanone" "(2-hydroxy-phenyl)-morpholin-4-yl-methanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -307380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     487.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-60470.0
 }

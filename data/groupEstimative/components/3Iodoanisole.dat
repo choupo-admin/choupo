@@ -35,6 +35,7 @@ groups
 aliases     ( "1-iodanyl-3-methoxy-benzene" "m-iodoanisole" "1-iodo-3-methoxybenzene" "benzene, 1-iodo-3-methoxy-" "anisole, m-iodo-" "m-methoxyiodobenzene" "3-methoxyiodobenzene" "3-methoxyphenyl iodide" "rshbaggasajqch-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -18100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     382.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=63960.0
 }

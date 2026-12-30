@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(phenylmethyl)phenol" "3-benzylphenol;" "phenol,3-(phenylmethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -15900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     476.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=128780.0
 }

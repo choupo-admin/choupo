@@ -35,6 +35,7 @@ groups
 aliases     ( "chloromethyl 3-chloranylheptanoate" "3-chloroheptanoic acid, chloromethyl ester" "heptanoic acid, 3-chloro-, chloromethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -562490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     576.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-320190.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(dimethylamino)-2-methyl-propan-1-ol" "1-propanol, 2-(dimethylamino)-2-methyl-" "2-dimethylamino-2-methyl-1-propanol" "2-(dimethylamino)-2-methyl-1-propanol" "usaf cs-1" "2-(dimethylamino)-2-methylpropanol" "2-(dimethylamino)-2-methylpropan-1-ol" "2-dimethylamino-2-methylpropan-1-ol" "2-(n,n-dimethylamino)-2-methyl-1-propanol" "2-(dimethylamino)isobutanol" "dmamp-80(tm)" "2-(n,n-dimethylamino)isobutanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -260620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     417.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-23560.0
 }

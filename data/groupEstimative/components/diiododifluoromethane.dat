@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(fluoranyl)-bis(iodanyl)methane" "difluorodiiodomethane" "difluoro(diiodo)methane" "difluorodiiodomethane;methane, difluorodiiodo-;difluoro(diiodo)methane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -311200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     330.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-313000.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-bis(oxidanyl)propyl octadecanoate" "monostearin" "tegin" "stearin, 1-mono-" "octadecanoic acid, 2,3-dihydroxypropyl ester" "1-monostearin" "alpha-monostearin" "glycerin 1-monostearate" "glyceryl stearate" "sandin eu" "aldo msd" "aldo mslg" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1103790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1117.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-460510.0
 }

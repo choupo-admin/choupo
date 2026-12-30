@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-azanylbenzoate" "methyl 2-aminobenzoate" "2-aminobenzoic acid methyl ester" "methyl o-aminobenzoate" "nevoli oil" "anthranilic acid methyl ester" "o-carbomethoxyaniline" "2-carbomethoxyaniline" "benzoic acid, 2-amino-, methyl ester" "anthranilic acid, methyl ester" "2-(methoxycarbonyl)aniline" "methylanthranilate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -266880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     457.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-124660.0
 }

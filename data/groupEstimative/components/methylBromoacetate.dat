@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-bromanylethanoate" "methyl 2-bromoacetate" "bromoacetic acid methyl ester" "methyl monobromoacetate" "methyl alpha-bromoacetate" "acetic acid, 2-bromo-, methyl ester" "methyl .alpha.-bromoacetate" "methylester kyseliny bromoctove" "2-bromoacetic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -396200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     375.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-321670.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethenylbenzene;6-methylheptyl prop-2-enoate;prop-2-enamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -509180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1228.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-74510.0
 }

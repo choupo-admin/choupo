@@ -35,6 +35,7 @@ groups
 aliases     ( "[2-ethyl-5-methoxy-2-(3-methoxyprop-2-enyl)pent-4-enyl] ethanoate" "1-butanol, 2,2-bis[(2-propen-1-yloxy)methyl]-, 1-acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -688320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     723.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-290090.0
 }

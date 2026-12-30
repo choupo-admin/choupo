@@ -35,6 +35,7 @@ groups
 aliases     ( "4-heptoxybenzoic acid" "4-heptyloxybenzoic acid" "4-n-heptyloxybenzoic acid" "4-heptyloxybenzoicacid" "p-heptyloxybenzoic acid" "p-(heptyloxy)benzoic acid" "benzoic acid, 4-(heptyloxy)-" "4-(heptyloxy)benzoic acid acid" "p-heptoxybenzoic acid" "4-(heptyloxy)benzoate" "4-heptyloxy-benzoic acid" "4-n-heptyl-oxybenzoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -589720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     653.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-279130.0
 }

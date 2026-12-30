@@ -35,6 +35,7 @@ groups
 aliases     ( "iodanylmethylbenzene" "(iodomethyl)benzene" "benzene, (iodomethyl)-" "iodomethylbenzene" "alpha-iodotoluene" "toluene, .alpha.-iodo-" "benzyl-iodide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   125590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     377.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=178590.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-dimethyl-1-propyl-benzene" "benzene, 1,3-dimethyl-4-propyl" "m-xylene, 4-propyl-" "2,4-dimethyl-1-propylbenzene" "1,3-dimethyl-4-n-propylbenzene" "benzene,2,4-dimethyl-1-propyl-" "m-xylene,4-propyl- (7ci); 1,3-dimethyl-4-propylbenzene; 2,4-dimethyl-1-propylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -56780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     465.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=134890.0
 }

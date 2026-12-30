@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylbuta-1,3-diene;2-methylprop-1-ene" "poly(isobutylene-co-isoprene)" "isobutylene/isoprene copolymer" "1,3-butadiene, 2-methyl-, polymer with 2-methyl-1-propene" "2-methyl-1,3-butadiene polymer with 2-methyl-1-propene" "butyl rubber, brominated" "isobutylene-isoprene copolymer" "1,3-butadiene, 2-methyl-, polymer with 2-methyl-1-propene, brominated" "1,3-butadiene, 2-methyl-, polymer with 2-methyl-1-propene, chlorinated" "chlorinated isobutylene, isoprene polymer" "isobutylene, isoprene polymer, brominated" "isobutylene-isoprene copolymer, chlorinated" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   16000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     592.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=166560.0
 }

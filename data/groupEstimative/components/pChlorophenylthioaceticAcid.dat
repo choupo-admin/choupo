@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-chlorophenyl)sulfanylethanoic acid" "(4-chlorophenylthio)acetic acid" "p-chlorophenylmercaptoacetic acid" "[(4-chlorophenyl)thio]acetic acid" "[(4-chlorophenyl)sulfanyl]acetic acid" "((p-chlorophenyl)thio)acetic acid" "2-(p-chlorophenylthio)acetic acid" "2-[(4-chlorophenyl)thio]acetic acid" "(4-chloro-phenylsulfanyl)-acetic acid" "2-(4-chlorophenylthio)acetic acid" "acetic acid, ((4-chlorophenyl)thio)-" "acetic acid, [(4-chlorophenyl)thio]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -307530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     502.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-203460.0
 }

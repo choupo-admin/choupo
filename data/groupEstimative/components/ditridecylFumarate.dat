@@ -35,6 +35,7 @@ groups
 aliases     ( "ditridecyl but-2-enedioate" "2-butenedioic acid (2e)-, ditridecyl ester" "2-butenedioic acid (2z)-, ditridecyl ester" "2-butenedioic acid (2e)-, 1,4-ditridecyl ester" "2-butenedioic acid (2z)-, 1,4-ditridecyl ester" "2-butenedioic acid(2e)-, 1,4-ditridecyl ester" "2-butenedioicacid (2e)-, ditridecyl ester (9ci); 2-butenedioic acid (e)-, ditridecyl ester;fumaric acid, ditridecyl ester (7ci,8ci); 1-tridecanol, diester with fumaricacid (8ci); ditridecyl fumarate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1179870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1420.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-338800.0
 }

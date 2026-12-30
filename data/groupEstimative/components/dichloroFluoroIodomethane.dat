@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(chloranyl)-fluoranyl-iodanyl-methane" "agn-pc-03x6nh" "methane, dichlorofluoroiodo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -223440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     310.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-200170.0
 }

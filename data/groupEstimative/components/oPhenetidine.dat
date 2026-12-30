@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethoxyaniline" "benzenamine, 2-ethoxy-" "2-aminophenetole" "o-ethoxyaniline" "2-ethoxybenzenamine" "o-aminophenetole" "2-ethoxyphenylamine" "ethoxyaniline" "benzenamine, ar-ethoxy-" "1-amino-2-ethoxybenzene" "2-phenetidine" "2-ethoxybenzamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -81820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     417.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=80710.0
 }

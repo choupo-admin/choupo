@@ -35,6 +35,7 @@ groups
 aliases     ( "propionitrile" "ethyl cyanide" "propiononitrile" "propylnitrile" "cyanoethane" "ether cyanatus" "hydrocyanic ether" "propionic nitrile" "propionitril" "ethylkyanid" "propannitril" "propanenitrile, 3-(c12-18-alkyloxy) derivs." );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   59630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     278.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=107560.0
 }

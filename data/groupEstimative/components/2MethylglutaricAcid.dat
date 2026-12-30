@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylpentanedioic acid" "pentanedioic acid, 2-methyl-" "alpha-methylglutaric acid" ".alpha.-methylglutaric acid" "glutaric acid, 2-methyl-" "2-methylpentanedioate" "a-methylglutarate" "2-methylglutarate" "alpha-methylglutarate" "a-methylglutaric acid" "a-methylglutaric acid" "2-methyl glutaric acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -872990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     486.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-690620.0
 }

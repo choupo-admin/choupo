@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2,4,6-trimethylphenyl)ethanoic acid" "2,4,6-trimethylphenylacetic acid" "2-mesitylacetic acid" "mesityleneacetic acid" "2,4,6-trimethylbenzeneacetic acid" "2-(2,4,6-trimethylphenyl)acetic acid" "2-mesityleneacetic acid" "(2,4,6-trimethylphenyl)acetic acid" "mesityl-acetic acid" "2,4,6-tmpac" "(2,4,6-trimethyl-phenyl)-acetic acid" "2,4,6-trimethylbenzeneacetyl chloride" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -418520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     512.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-218650.0
 }

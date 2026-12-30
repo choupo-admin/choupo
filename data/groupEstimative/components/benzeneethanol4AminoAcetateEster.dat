@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-aminophenyl)ethyl ethanoate" "2-(4-aminophenyl)ethyl acetate" "benzeneethanol,4-amino-,acetate(ester)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -308160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     535.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-107820.0
 }

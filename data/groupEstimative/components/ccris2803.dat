@@ -35,6 +35,7 @@ groups
 aliases     ( "12-(bromomethyl)-7-methyl-benzo[a]anthracene" "benz(a)anthracene, 12-bromomethyl-7-methyl-" "12-(bromomethyl)-7-methylbenzo[a]anthracene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   334060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     528.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=525680.0
 }

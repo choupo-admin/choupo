@@ -35,6 +35,7 @@ groups
 aliases     ( "2-pent-3-enylpyridine" "pyridine, 2-(3-penten-1-yl)-" "pyridine,2-(3-penten-1-yl)-" "pyridine,2-(3-pentenyl)- (6ci,7ci,9ci);2-(3-pentenyl)pyridine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   136810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     445.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=303000.0
 }

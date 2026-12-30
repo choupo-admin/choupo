@@ -35,6 +35,7 @@ groups
 aliases     ( "butane-1,4-diol;phthalic acid;terephthalic acid" "phthalic acid, terephthalic acid, 1,4-butanediol polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1934790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1239.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1535720.0
 }

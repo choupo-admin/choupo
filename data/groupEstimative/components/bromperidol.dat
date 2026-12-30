@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[4-(4-bromophenyl)-4-oxidanyl-piperidin-1-yl]-1-(4-fluorophenyl)butan-1-one" "impromen" "bromoperidol" "bromperidolum [inn-latin]" "4-(4-(4-bromophenyl)-4-hydroxypiperidino)-4'-fluorobutyrophenone" "4-[4-(4-bromophenyl)-4-hydroxypiperidin-1-yl]-1-(4-fluorophenyl)butan-1-one" "tesoprel" "4-(4-(p-bromophenyl)-4-hydroxypiperidino)-4'-fluorobutyrophenone" "4-(4-(p-bromophenyl)-4-hydroxypiperidinol)-4'-fluorobutyrophenone" "4-(4-(4-bromophenyl)-4-hydroxypiperidin-1-yl)-1-(4-fluorophenyl)butan-1-one" "butyrophenone, 4-(4-(p-bromophenyl)-4-hydroxypiperidino)-4'-fluoro-" "1-butanone, 4-(4-(4-bromophenyl)-4-hydroxy-1-piperidinyl)-1-(4-fluorophenyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -317990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     944.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=27110.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "[2,4,5-tris(chloranyl)phenyl] ethanoate" "2,4,5-trichlorophenyl acetate" "seedox 50" "phenol, 2,4,5-trichloro-, acetate" "2,5-trichlorophenol acetate" "2,5-trichlorophenyl acetate" "2,4,5-trichlorophenol acetate" "phenol,4,5-trichloro-, acetate" "(2,4,5-trichlorophenyl) acetate" "phenol, 2,4,5-trichloro-, acetate (8ci)(9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -370830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     494.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-246160.0
 }

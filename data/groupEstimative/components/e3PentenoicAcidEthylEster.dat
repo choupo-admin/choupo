@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl (e)-pent-3-enoate" "(z)-3-pentenoic acid ethyl ester" "(e)-pent-3-enoic acid ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -387870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     473.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-222090.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl icosanoate" "eicosanoic acid, methyl ester" "methyl arachisate" "methyl eicosanoate" "arachidic acid methyl ester" "arachidic acid methylester" "icosanoic acid methyl ester" "eicosanoic acid methyl ester" "eicosanoic acid methyl ester (fame mix)" "4b020cf8-8307-42ee-ae7f-95190ab03dfa" "arachicacid methyl ester;arachidic acid methyl ester;methyl arachate;methylarachidate;methyl eicosanoate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -794050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1025.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-184430.0
 }

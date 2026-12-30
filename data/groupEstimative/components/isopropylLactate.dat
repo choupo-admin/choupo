@@ -35,6 +35,7 @@ groups
 aliases     ( "propan-2-yl 2-oxidanylpropanoate" "lactic acid, isopropyl ester" "isopropyl 2-hydroxypropanoate" "1-methylethyl 2-hydroxypropanoate" "propanoic acid, 2-hydroxy-, 1-methylethyl ester" "isopropyl (s)-(-)-lactate" "propan-2-yl (2s)-2-hydroxypropanoate" "(s)-isopropyl lactate" "(2r)-2-hydroxy-propanoic acid isopropyl ester" "propanoic acid, 2-hydroxy-, 1-methylethyl ester, (2s)-" "propan-2-yl 2-hydroxypropanoate" "2-hydroxy-propionic acid isopropyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -647240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     472.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-452430.0
 }

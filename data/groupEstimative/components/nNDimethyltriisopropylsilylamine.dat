@@ -40,6 +40,7 @@ groups
 aliases     ( "n-methyl-n-tri(propan-2-yl)silyl-methanamine" "(dimethylamino)triisopropylsilane" "n-methyl-n-tri(propan-2-yl)silylmethanamine" "silanamine,n,n-dimethyl-1,1,1-tris(1-methylethyl)-" "(dimethylamino)triisopropylsilane  96;n,n-dimethyltriisopropylsilylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -330300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     698.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=40440.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethyl-1,4-dimethyl-benzene" "2-ethyl-1,4-dimethylbenzene" "p-xylene, 2-ethyl-" "2,5-dimethylethylbenzene" "benzene, 2-ethyl-1,4-dimethyl-" "1,4-dimethyl-2-ethylbenzene" "1-ethyl-2,5-dimethylbenzene" "p-xylene, 2-ethyl- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -36140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     426.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=126470.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3,3-dimethyl-2-(phenylmethyl)butanoic acid" "alpha-(tert-butyl)hydrocinnamic acid" "a-(tert-butyl)hydrocinnamic acid" ".alpha.-(tert-butyl)hydrocinnamic acid" "benzenepropanoic acid, .alpha.-(1,1-dimethylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -439420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     560.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-172520.0
 }

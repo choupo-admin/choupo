@@ -35,6 +35,7 @@ groups
 aliases     ( "quinolin-8-ol" "8-quinolinol" "oxyquinoline" "oxine" "quinophenol" "8-oxyquinoline" "8-quinol" "oxychinolin" "bioquin" "oxybenzopyridine" "oxin" "1-azanaphthalene-8-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   53990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     330.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=166390.0
 }

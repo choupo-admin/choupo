@@ -35,6 +35,7 @@ groups
 aliases     ( "6,7,8,9-tetrahydro-5h-cyclohepta[b]pyridine" "5h-cyclohepta[b]pyridine, 6,7,8,9-tetrahydro-" "6,7,8,9-tetrahydro-5h-cyclohepta(b)pyridine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   88940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     437.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=257410.0
 }

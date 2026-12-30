@@ -35,6 +35,7 @@ groups
 aliases     ( "3-azanyl-3-(4-chlorophenyl)propanoic acid" "3-amino-3-(4-chlorophenyl)propanoic acid" "3-(p-chlorophenyl)-dl-beta-alanine" "3-amino-3-(4-chloro-phenyl)-propionic acid" "dl-beta-(p-chlorophenyl)alanine" "dl-3-amino-3-(4-chlorophenyl)-propionic acid" "3-amino-3-(p-chlorophenyl)propionic acid" "dl-3-amino-3-(4'-chlorophenyl)propionic acid" "benzenepropanoic acid, b-amino-4-chloro-, (br)-" "dl-a-(p-chlorophenyl)alanine" "rarechem ak hc t318" "(r)-?(p-chlorophenyl)alanine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -341530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     522.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-164150.0
 }

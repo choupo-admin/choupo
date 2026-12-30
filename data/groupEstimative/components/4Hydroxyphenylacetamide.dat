@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-hydroxyphenyl)ethanamide" "2-(4-hydroxyphenyl)acetamide" "p-hydroxyphenylacetamide" "4-hydroxybenzeneacetamide" "benzeneacetamide, 4-hydroxy-" "p-(carbamoylmethyl)phenol" "(p-hydroxyphenyl)acetamide" "4-(hydroxyphenyl)acetamide" "2-(p-hydroxyphenyl)acetamide" "2-(4-hydroxyphenyl)-ethylamide" "acetamide, 2-(p-hydroxyphenyl)-" "p-hydroxy-phenylacetamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -228020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     465.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-88200.0
 }

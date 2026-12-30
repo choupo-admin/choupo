@@ -40,6 +40,7 @@ groups
 aliases     ( "2,2,2-trideuterioethanoic acid" "acetic acid-c,c,c-d3" "2,2,2-trideuterioacetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -434880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     287.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-377950.0
 }

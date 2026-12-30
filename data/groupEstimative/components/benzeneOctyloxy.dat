@@ -35,6 +35,7 @@ groups
 aliases     ( "octoxybenzene" "n-octyl phenyl ether" "(octyloxy)benzene" "octyl phenyl ether" "ether, octyl phenyl" "n-octyloxybenzene" "ether,octyl phenyl (6ci,8ci); (octyloxy)benzene; 1-(octyloxy)benzene; 1-octyl phenylether; 1-phenoxyoctane; octyl phenyl ether; phenyl octyl ether; n-octyl phenylether; n-octyloxybenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -227980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     606.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=74410.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "trimethyl benzene-1,2,4-tricarboxylate" "1,2,4-benzenetricarboxylic acid, 1,2,4-trimethyl ester" "1,2,4-benzenetricarboxylic acid, trimethyl ester" "1,2,4-Tris(methoxycarbonyl)benzene" "methyl trimellitate" "tmtm" "trimellitic acid trimethyl ester" "trimethyl 1,2,4-benzenetricarboxylate" "trimethyl1,2,4-benzenetricarboxylate" "1,2,4-benzenetricarboxylic acid trimethyl ester" "CHEMBL3183850" "tox21_302449" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1029260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     658.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-787800.0
 }

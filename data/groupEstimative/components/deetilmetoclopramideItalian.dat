@@ -35,6 +35,7 @@ groups
 aliases     ( "4-azanyl-5-chloranyl-n-[2-(ethylamino)ethyl]-2-methoxy-benzamide" "4-amino-5-chloro-n-(2-(ethylamino)ethyl)-o-anisamide" "4-amino-5-chloro-n-(2-ethylaminoethyl)-2-methoxybenzamide" "benzamide, 4-amino-5-chloro-n-(2-(ethylamino)ethyl)-2-methoxy-" "o-anisamide, 4-amino-5-chloro-n-(2-(ethylamino)ethyl)-" "4-amino-5-chloro-n-[2-(ethylamino)ethyl]-o-anisamide" "deetilmetoclopramide" "monodeethylated-mcp" "mdmcp" "deetilato metoclopramide" "n-desethyl metoclopramide" "n-(ethylaminoethyl)-2-methoxy-4-amino-5-chlorobenzamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -208700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     702.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=133060.0
 }

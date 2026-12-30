@@ -35,6 +35,7 @@ groups
 aliases     ( "decyl 2,2,3,3,4,4,4-heptakis(fluoranyl)butanoate" "decyl 2,2,3,3,4,4,4-heptafluorobutanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2048590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     857.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1598520.0
 }

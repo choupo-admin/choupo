@@ -40,6 +40,7 @@ groups
 aliases     ( "triphenyl(triphenylsilyloxy)silane" "disiloxane, hexaphenyl-" "bis(triphenylsilyl)ether" "disiloxane, 1,1,1,3,3,3-hexaphenyl-" "ivztvzjlmihpey-uhfffaoysa-" "tri(phenyl)-tri(phenyl)silyloxysilane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   277350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1184.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=612180.0
 }

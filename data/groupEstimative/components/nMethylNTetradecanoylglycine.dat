@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[methyl(tetradecanoyl)amino]ethanoic acid" "glycine, n-methyl-n-(1-oxotetradecyl)-" "myristoyl sarcosine" "myristoyl n-methylglycine" "n-myristoylsarcosine acid" "n-(1-oxotetradecyl)sarcosine" "n-methyl-n-(1-oxotetradecyl)glycine" "glycine,n-methyl-n-(1-oxotetradecyl)-" "2-[methyl(tetradecanoyl)amino]acetic acid" "sarcosine,n-myristoyl- (6ci,7ci); crodasinic m; hamposyl m; myristoyl sarcosinate;myristoyl sarcosine; n-myristoylsarcosine; n-tetradecanoylsarcosine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -789530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     914.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-269790.0
 }

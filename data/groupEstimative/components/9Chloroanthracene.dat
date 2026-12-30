@@ -35,6 +35,7 @@ groups
 aliases     ( "9-chloranylanthracene" "anthracene, 9-chloro-" "9-chloro-anthracene" "10-chloroanthracene;9-chloroanthracene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   247700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     398.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=361520.0
 }

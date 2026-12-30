@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,2-tris(fluoranyl)-n,n-dimethyl-ethanamine" "(ch3)2nch2cf3" "2,2,2-trifluoro-n,n-dimethylethanamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -655440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     384.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-488010.0
 }

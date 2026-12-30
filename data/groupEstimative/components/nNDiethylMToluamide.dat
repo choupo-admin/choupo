@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-diethyl-3-methyl-benzamide" "n,n-diethyl-3-methylbenzamide" "deet" "diethyltoluamide" "metadelphene" "flypel" "delphene" "detamide" "dieltamid" "autan" "deta" "repudin-special" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -111000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     553.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=134800.0
 }

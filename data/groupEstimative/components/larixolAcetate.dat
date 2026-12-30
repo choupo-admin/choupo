@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-(3-acetyloxy-3-methyl-pent-4-enyl)-4a,8,8-trimethyl-3-methylidene-2,4,5,6,7,8a-hexahydro-1h-naphthalen-1-yl] ethanoate" "agn-pc-00hu1g" "[(1s,4r,4ar,8as)-4-[(3s)-3-acetyloxy-3-methylpent-4-enyl]-4a,8,8-trimethyl-3-methylidene-2,4,5,6,7,8a-hexahydro-1h-naphthalen-1-yl] acetate" "[4-(3-acetyloxy-3-methylpent-4-enyl)-4a,8,8-trimethyl-3-methylidene-2,4,5,6,7,8a-hexahydro-1h-naphthalen-1-yl] acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -881910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1034.92;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-286790.0
 }

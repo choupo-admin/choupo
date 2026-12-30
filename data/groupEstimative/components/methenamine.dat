@@ -35,6 +35,7 @@ groups
 aliases     ( "hexamethylenetetramine" "urotropine" "hexamine" "1,3,5,7-tetraazaadamantane" "aminoform" "methenamin" "urotropin" "uritone" "aminoformaldehyde" "hexamethylenamine" "ammonioformaldehyde" "methenaminum" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   400850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     250.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=684440.0
 }

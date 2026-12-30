@@ -35,6 +35,7 @@ groups
 aliases     ( "bicyclo(2.2.0)hexa-2,5-diene" "dewar benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   93990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     134.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=181060.0
 }

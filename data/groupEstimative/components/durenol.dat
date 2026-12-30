@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3,5,6-tetramethylphenol" "phenol, 2,3,5,6-tetramethyl-" "phenol, tetramethyl-" "2,5,6-tetramethylphenol" "phenol,3,5,6-tetramethyl-" "phenol,2,3,5,6-tetramethyl-" "klaqspuvcdbegf-uhfffaoysa-" "2,3,5,6-tetramethyl phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -224920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     447.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-37780.0
 }

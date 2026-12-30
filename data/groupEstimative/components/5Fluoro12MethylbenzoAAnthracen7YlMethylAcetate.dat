@@ -35,6 +35,7 @@ groups
 aliases     ( "(5-fluoranyl-12-methyl-benzo[a]anthracen-7-yl)methyl ethanoate" "(5-fluoro-12-methyltetraphen-7-yl)methyl acetate" "5-fluoro-7-hydroxymethyl-12-methylbenz(a)anthracene acetate" "benz(a)anthracene-7-methanol, 5-fluoro-12-methyl-, acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -258410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     631.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=13390.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1-bis(chloranyl)cyclohexane" "cyclohexane, 1,1-dichloro-" "cyclohexane,1-dichloro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -129090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     495.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-5260.0
 }

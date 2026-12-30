@@ -35,6 +35,7 @@ groups
 aliases     ( "9h-fluoren-9-yl ethanoate" "fluoren-9-ol, acetate" "9h-fluoren-9-ol, acetate" "fluoren-9-yl acetate" "9h-fluoren-9-yl acetate" "acetic acid 9h-fluoren-9-yl ester" "9-acetoxyfluorene;9h-fluoren-9-yl acetate;fluoren-9-ol, acetate;fluorenyl acetate;9-fluorenyl acetate;timtec-bb sbb007914;9-fluoroenyl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -134970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     436.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=55560.0
 }

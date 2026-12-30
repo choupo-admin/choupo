@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-tert-butylphenyl)ethanoic acid" "benzeneacetic acid, 2-(1,1-dimethylethyl)-" "2-(2-tert-butylphenyl)acetic acid" "acetic acid, (o-tert-butylphenyl)-" "2-[2-(tert-butyl)phenyl]acetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -424970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     525.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-188130.0
 }

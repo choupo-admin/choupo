@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-hydroxyethyl)phenol" "2-hydroxyphenylethanol" "o-(2-hydroxyethyl)phenol" "benzeneethanol, 2-hydroxy-" "2-hydroxy-benzeneethanol" "benzeneethanol, hydroxy-" "o-hydroxyphenethyl alcohol" "2-(o-hydroxyphenyl)ethanol" "beta-(o-hydroxyphenyl)ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -301460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     438.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-162550.0
 }

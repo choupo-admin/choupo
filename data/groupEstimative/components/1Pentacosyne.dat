@@ -35,6 +35,7 @@ groups
 aliases     ( "pentacos-1-yne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -267430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1099.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=382690.0
 }

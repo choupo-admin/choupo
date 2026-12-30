@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methylhex-1-yne" "4-methyl-1-hexyne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   98810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     388.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=228690.0
 }

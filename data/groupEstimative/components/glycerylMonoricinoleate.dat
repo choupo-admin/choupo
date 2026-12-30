@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-bis(oxidanyl)propyl 12-oxidanyloctadec-9-enoate" "2,3-dihydroxypropyl 12-hydroxy-9-octadecenoate" "9-octadecenoic acid, 12-hydroxy-, 2,3-dihydroxypropyl ester, (9z,12r)-" "9-octadecenoic acid, 12-hydroxy-, (9z,12r)-, monoester with 1,2,3-propanetriol" "9-octadecenoic acid, 12-hydroxy-, [r-(z)]-, monoester with 1,2,3-propanetriol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1144080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1152.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-519550.0
 }

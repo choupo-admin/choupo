@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(dimethylamino)ethyl 2-methylprop-2-enoate;2-hydroxyethyl 2-methylprop-2-enoate;octadecyl 2-methylprop-2-enoate" "hydroxyethyl methacrylate, octadecyl methacrylate, dimethylaminoethyl methacrylate polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1699230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1968.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-676560.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "butanamide" "n-butyramide" "n-butylamide" "butanimidic acid" "butanoic acid, amide" "butyroamide" "amide c4" "butyrylamide" "butyramid" "n-butanamide" "n-c3h7c(o)nh2" "c3h7c(o)nh2" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -204680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     390.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-79670.0
 }

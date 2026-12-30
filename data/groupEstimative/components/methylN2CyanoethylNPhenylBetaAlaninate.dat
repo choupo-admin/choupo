@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 3-[2-cyanoethyl(phenyl)amino]propanoate" "methyl n-(2-cyanoethyl)-n-phenyl-" "a-alaninate" "3-((2-(carbomethoxy)ethyl)phenylamino)propanenitrile" "methyl 3-[n-(2-cyanoethyl)anilino]propanoate" "beta-alanine, n-(2-cyanoethyl)-n-phenyl-, methyl ester" ".beta.-alanine, n-(2-cyanoethyl)-n-phenyl-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -159990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     629.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=104580.0
 }

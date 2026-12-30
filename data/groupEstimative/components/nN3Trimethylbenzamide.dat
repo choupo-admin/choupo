@@ -35,6 +35,7 @@ groups
 aliases     ( "benzamide, n,n,3-trimethyl-" "benzamide,n,n,3-trimethyl-" "n,n-dimethyl-3-toluamide" "3-ch3-c6h4con(ch3)2" "n,n-dimethyl(3-methylphenyl)carboxamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -69720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     475.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=117960.0
 }

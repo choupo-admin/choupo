@@ -35,6 +35,7 @@ groups
 aliases     ( "phenethyl alcohol, 2,5-dimethoxy-" "a-methyl-" "phenethyl alcohol, 2,5-dimethoxy-alpha-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -478730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     529.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-214370.0
 }

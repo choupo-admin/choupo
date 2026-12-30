@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxy-1-(2-methylbutoxy)-4-[(e)-prop-1-enyl]benzene" "amyl isoeugenol branched" "benzene, 2-methoxy-1-(pentyloxy)-4-(1-propen-1-yl)-, branched" "benzene, 2-methoxy-1-(pentyloxy)-4-(1-propenyl)-, branched" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -291840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     627.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=36350.0
 }

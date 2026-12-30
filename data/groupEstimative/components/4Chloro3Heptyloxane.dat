@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranyl-3-heptyl-oxane" "pyran, 4-chloro-3-heptyltetrahydro-" "4-chloro-3-heptyltetrahydro-2h-pyran" "pyran, 4-chloro-3-heptyltetrahydro-," );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -404770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     532.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-31150.0
 }

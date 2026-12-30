@@ -35,6 +35,7 @@ groups
 aliases     ( "9-dodecylanthracene" "anthracene, 9-dodecyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   15760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     832.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=474490.0
 }

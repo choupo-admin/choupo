@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,9-heptadecakis(fluoranyl)nonanoic acid" "heptadecafluorononanoic acid" "nonanoic acid, heptadecafluoro-" "perfluoro-n-nonanoic acid" "perfluorononan-1-oic acid" "heptadecafluoropelargonic acid" "2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,9-heptadecafluorononanoic acid" "nonanoic acid, 2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,9-heptadecafluoro-" "perfluornonansaeure" "heptadecafluornonansaeure" "heptadekafluornonansaeure" "perfluoropelargonic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -3983230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     787.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-3608060.0
 }

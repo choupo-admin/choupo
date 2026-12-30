@@ -35,6 +35,7 @@ groups
 aliases     ( "4-propylbiphenyl-4'-carboxylic acid" "4-(4-n-propylphenyl)benzoic acid" "4-propyl-4'-biphenylcarboxylic acid" "4-n-propylbiphenyl-4'-carboxylic acid" "4'-propylbiphenyl-4-carboxylic acid" "4'-propyl-[1,1'-biphenyl]-4-carboxylic acid" "4-(4-propylphenyl)benzoicacid; 4'-propylbiphenyl-4-carboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -273720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     607.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-54510.0
 }

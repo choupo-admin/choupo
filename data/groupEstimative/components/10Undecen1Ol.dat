@@ -35,6 +35,7 @@ groups
 aliases     ( "undec-10-en-1-ol" "undecylenic alcohol" "10-undecenol" "undecylenyl alcohol" "10-undecylen-1-ol" "11-hydroxy-1-undecene" ".omega.-undecenyl alcohol" "undecen-1-ol" "omega-undecenyl alcohol" "c-11 alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -297170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     630.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-7240.0
 }

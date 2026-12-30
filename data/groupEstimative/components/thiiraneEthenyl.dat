@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethenylthiirane" "1-butene, 3,4-epithio-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   117600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     267.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=171250.0
 }

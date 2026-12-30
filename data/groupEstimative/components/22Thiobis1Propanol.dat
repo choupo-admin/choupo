@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(1-oxidanylpropan-2-ylsulfanyl)propan-1-ol" "1-propanol, 2,2'-thiobis-" "2,2'-thiodipropanol" "2,2'-sulfanediyldipropan-1-ol" "2-(1-hydroxypropan-2-ylsulfanyl)propan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -440320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     533.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-245760.0
 }

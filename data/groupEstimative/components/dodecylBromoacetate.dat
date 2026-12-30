@@ -35,6 +35,7 @@ groups
 aliases     ( "dodecyl 2-bromanylethanoate" "dodecyl 2-bromoacetate" "bromoacetic acid, dodecyl ester" "acetic acid, 2-bromo-,dodecyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -623240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     803.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-229050.0
 }

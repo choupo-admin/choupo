@@ -35,6 +35,7 @@ groups
 aliases     ( "oxolane-2,3,4,5-tetracarboxylic acid" "2,5-anhydro-3,4-dicarboxy-3,4-dideoxyhexaric acid" "agn-pc-00hrda" "furantetracarboxylic acid, tetrahydro-" "2,3,4,5-furantetracarboxylicacid, tetrahydro-" "tetrahydrofuran-2,3,4,5-tetracarboxylic acid, mixed isomers" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1742070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1431860.0
 }

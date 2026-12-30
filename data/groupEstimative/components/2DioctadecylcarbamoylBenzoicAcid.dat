@@ -35,6 +35,7 @@ groups
 aliases     ( "benzoic acid, 2-[(dioctadecylamino)carbonyl]-" "benzoic acid, 2-((dioctadecylamino)carbonyl)-" "distearyl phthalamic acid" "agn-pc-00jp9d" "dihydrogenated tallow phthalic acid amide" "2-[(dioctadecylamino)carbonyl]benzoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1121750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1853.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=60330.0
 }

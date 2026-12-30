@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(2-azanyl-3-oxidanyl-propanoyl)amino]ethanoic acid" "l-serylglycine" "((2-amino-3-hydroxypropanoyl)amino)acetic acid" "2-(2-amino-3-hydroxypropanoylamino)acetic acid" "2-[(2-amino-3-hydroxypropanoyl)amino]acetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -679630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     564.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-465030.0
 }

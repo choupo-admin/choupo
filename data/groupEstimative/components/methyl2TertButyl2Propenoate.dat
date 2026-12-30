@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 3,3-dimethyl-2-methylidene-butanoate" "methyl 3,3-dimethyl-2-methylidenebutanoate" "2-methylene-3,3-dimethylbutanoic acid methyl ester" "2-methylene-3,3-dimethyl-butanoic acid methyl ester" "butanoic acid,3,3-dimethyl-2-methylene-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -418840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     471.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-211760.0
 }

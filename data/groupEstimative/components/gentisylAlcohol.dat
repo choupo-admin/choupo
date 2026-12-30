@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(hydroxymethyl)benzene-1,4-diol" "2,5-dihydroxybenzyl alcohol" "3,6-dihydroxybenzyl alcohol" "2-(hydroxymethyl)-1,4-benzenediol" "1,4-benzenediol, 2-(hydroxymethyl)-" "puzsuvgrvheuqo-uhfffaoysa-" "1,4-benzenediol,2-(hydroxymethyl)-" "2-(hydroxymethyl)-benzene-1,4-diol" "benzylalcohol, 2,5-dihydroxy- (7ci,8ci); 2,5-dihydroxybenzyl alcohol; be 53594b;gentisin alcohol; gentisyl alcohol; salirepol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -458130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     426.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-325590.0
 }

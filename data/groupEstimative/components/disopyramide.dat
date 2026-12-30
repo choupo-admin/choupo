@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[di(propan-2-yl)amino]-2-phenyl-2-pyridin-2-yl-butanamide" "dicorantil" "ritmodan" "rythmodan" "disopiramida" "disopyramidum" "isorythm" "lispine" "disopyramidum [inn-latin]" "xi-disopyramide" "rythmodan-la" "rythmodan p" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     810.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=474080.0
 }

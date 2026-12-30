@@ -35,6 +35,7 @@ groups
 aliases     ( "2-oxidanylpropyl octanoate" "propylene glycol octanoate" "octanoic acid, ester with 1,2-propanediol" "octanoic acid, 2-hydroxypropyl ester" "octanoic acid, 1,2-propyleneglycol ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -745160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     677.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-407890.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "propan-2-yl 1-methyl-4-phenyl-piperidine-4-carboxylate" "ipropethidine" "gevelina" "4-piperidinecarboxylic acid, 1-methyl-4-phenyl-, 1-methylethyl ester" "propan-2-yl 1-methyl-4-phenylpiperidine-4-carboxylate" "properidina" "properidinum" "isopedine" "properidinum [inn-latin]" "properidine [inn:ban:dcf]" "isopropyl 1-methyl-4-phenylisonipecotate" "isopropyl 1-methyl-4-phenylpiperidine-4-carboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -316350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     749.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=25280.0
 }

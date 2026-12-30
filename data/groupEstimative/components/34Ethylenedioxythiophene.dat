@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-dihydrothieno[3,4-b][1,4]dioxine" "edot" "3,4-ethylenedioxy thiophene" "thieno[3,4-b]-1,4-dioxin, 2,3-dihydro-" "2h,3h-thiopheno[3,4-e]1,4-dioxane" "2,3-dihydrothieno(3,4-b)-1,4-dioxin" "2,3-dihydrothieno[3,4-b]-1,4-dioxin" "thieno(3,4-b)-1,4-dioxin, 2,3-dihydro-" "3,4-ethylendioxythiophen" "3,4-ethyl enedioxythiophene" "am711" "2,3-dihydrothieno[3,4-b][1,4]dioxin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -125490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     214.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=8540.0
 }

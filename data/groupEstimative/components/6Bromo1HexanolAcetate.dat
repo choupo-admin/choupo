@@ -35,6 +35,7 @@ groups
 aliases     ( "6-bromanylhexan-1-ol;ethanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -796240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     730.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-554690.0
 }

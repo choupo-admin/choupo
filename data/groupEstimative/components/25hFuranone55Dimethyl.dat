@@ -35,6 +35,7 @@ groups
 aliases     ( "5,5-dimethylfuran-2-one" "4,4-dimethyl-2-buten-4-olide" "5,5-dimethyl-2(5h)-furanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -338630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     382.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-225510.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-dimethyl-4-oxidanylidene-pentanoic acid" "pentanoicacid, 2,2-dimethyl-4-oxo-" "pentanoic acid, 2,2-dimethyl-4-oxo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -659410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     469.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-461930.0
 }

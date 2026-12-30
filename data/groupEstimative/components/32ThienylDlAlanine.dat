@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-3-thiophen-2-yl-propanoic acid" "thienylalanine" "2-thiophenealanine" "2-thienylalanine" "3-(2-thienyl)alanine" "t5sj b1yzvq[wln]" "2-amino-3-(thiophen-2-yl)propanoic acid" "h-beta-(2-thienyl)-dl-ala-oh" "alpha-amino-2-thiophenepropanoic acid" "2-amino-3-(2-thienyl)propionic acid" "2-thiophenepropionic acid, alpha-amino-" "a(2-thienyl)alanine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -279400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     485.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-137430.0
 }

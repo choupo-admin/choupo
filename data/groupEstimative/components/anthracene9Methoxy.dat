@@ -35,6 +35,7 @@ groups
 aliases     ( "9-methoxyanthracene" "anthranol methyl ether" "9-methoxy-anthracene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   110580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     415.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=276870.0
 }

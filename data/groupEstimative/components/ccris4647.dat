@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(2-ethylhexoxy)propanenitrile" "3-[(2-ethylhexyl)oxy]propanenitrile" "propionitrile, 3-(2-ethylhexyloxy)-" "3-(2-ethylhexyloxy)propionitrile" "3-((2-ethylhexyl)oxy)propiononitrile" "propanenitrile, 3-((2-ethylhexyl)oxy)-" "propanenitrile, 3-[(2-ethylhexyl)oxy]-" "3-[(2-ethylhexyl)oxy]propionitrile" "3-(2-ethylhexyloxy)propannitril" "beta(2-ethyl hexoxy)propionitrile" "3-((ethylhexyl)oxy)propionitrile" "3-((ethylhexyl)oxy) propionitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -242990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     592.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=67480.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "9-methylfluorene" "9h-fluorene, 9-methyl-" "fluorene, 9-methyl-" "agn-pc-0dbdwm" "9h-fluorene, 9-methyl- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   202950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     346.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=357510.0
 }

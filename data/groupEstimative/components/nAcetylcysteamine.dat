@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(2-sulfanylethyl)ethanamide" "acetylcysteamine" "2-acetamidoethanethiol" "n-(2-mercaptoethyl)acetamide" "n-acetylmercaptoethylamine" "cysteamine,n-acetyl" "cysteamine, n-acetyl-" "n-acetyl cysteamin" "n-(2-sulfanylethyl)acetamide" "n-acetyl cysteamine" "ethanethiol, 2-(acetylamino)-" "acetamide, n-(2-mercaptoethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -146520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     441.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-27340.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(phenylmethyl) (2r,3r)-2,3-bis(oxidanyl)butanedioate" "dibenzyl l-tartrate" "l-tartaric acid dibenzyl ester" "(2r,3r)-dibenzyl 2,3-dihydroxysuccinate" "dibenzyl (2r,3r)-2,3-dihydroxybutanedioate" "butanedioicacid, 2,3-dihydroxy- (2r,3r)-, bis(phenylmethyl) ester (9ci); butanedioic acid,2,3-dihydroxy- [r-(r*,r*)]-, bis(phenylmethyl) ester; tartaric acid, dibenzylester, (+)- (8ci); dibenzyl (2r,3r)-tartrate; dibenzyl (r,r)-tartrate; dibenzyll-tartrate; dibenzyl tartrate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -891370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     829.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-573760.0
 }

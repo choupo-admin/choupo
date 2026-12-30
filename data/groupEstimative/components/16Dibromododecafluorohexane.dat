@@ -35,6 +35,7 @@ groups
 aliases     ( "1,6-bis(bromanyl)-1,1,2,2,3,3,4,4,5,5,6,6-dodecakis(fluoranyl)hexane" "1,6-dibromoperfluorohexane" "1,6-dibromo-1,1,2,2,3,3,4,4,5,5,6,6-dodecafluorohexane" "hexane, 1,6-dibromo-dodecafluoro-" "dibromoperfluorohexane" "perfluoro(1,6-dibromohexane)" "perfluoro(1,6-dibromohexane) 96%" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2520330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     638.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-2292400.0
 }

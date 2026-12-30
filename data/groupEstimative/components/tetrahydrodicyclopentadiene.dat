@@ -35,6 +35,7 @@ groups
 aliases     ( "4,7-methano-1h-indene, octahydro-" "trimethylenenorbornane" "2,3-trimethylenenorbornane" "exo-tetrahydrodicyclopentadiene" "tetrahydrocyclopentadiene dimer" "endo-tetrahydrodicyclopentadiene" "hexahydro-4,7-methanoindan" "4,7-methanoindan, hexahydro-" "norbornane, 2,3-trimethylene-" "octahydro-1h-4,7-methanoindene" "tricyclo(5.2.1.02,6)decane" "tricyclo[5.2.1.02,6]decane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -57830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     252.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=195760.0
 }

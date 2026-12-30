@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3-azanylpropanoylamino)ethanoic acid" "glycine, b-alanyl-" ".beta.-alanylglycine" "[(3-ammoniopropanoyl)amino]acetate" "2-(3-aminopropanoylamino)acetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -522120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     522.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-325770.0
 }

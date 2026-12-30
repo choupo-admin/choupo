@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methylsulfanylphenol" "4-(methylmercapto)phenol" "phenol, 4-(methylthio)-" "p-(methylthio)phenol" "4-hydroxythioanisole" "4-methylmercaptophenol" "phenol, p-(methylthio)-" "p-hydroxythioanisole" "4-(methylthio)-phenol" "4-(methylsulfanyl)phenol" "4-(methylsulphanyl)phenol" "p-hydroxyphenyl methyl sulfide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -86720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     410.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1030.0
 }

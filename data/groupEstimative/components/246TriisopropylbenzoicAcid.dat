@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4,6-tri(propan-2-yl)benzoic acid" "2,4,6-triisopropyl benzoic acid" "benzoic acid, 2,4,6-tris(1-methylethyl)-" "2,4,6-tris(methylethyl)benzoic acid" "2,4,6-tris(1-methylethyl)benzoic acid" "benzoic acid,2,4,6-tris(1-methylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -537560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     678.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-183870.0
 }

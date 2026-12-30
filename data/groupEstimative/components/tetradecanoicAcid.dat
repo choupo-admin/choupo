@@ -35,6 +35,7 @@ groups
 aliases     ( "myristic acid" "n-tetradecanoic acid" "n-tetradecoic acid" "crodacid" "myristate" "n-tetradecan-1-oic acid" "1-tridecanecarboxylic acid" "myristinsaeure" "tetradecoic acid" "univol u 316s" "c14 fatty acid" "tetradecanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -682560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     754.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-276910.0
 }

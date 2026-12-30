@@ -35,6 +35,7 @@ groups
 aliases     ( "oct-7-ynyl ethanoate" "7-octyn-1-ol, acetate" "7-octyn-1-ol, 1-acetate" "oct-7-ynyl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -275110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     566.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-53980.0
 }

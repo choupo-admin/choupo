@@ -35,6 +35,7 @@ groups
 aliases     ( "hexane, 3-methyl-" "2-ethylpentane" "3-methyl hexane" "3-methyl-hexane" "agn-pc-00o1jp" "(s)-(+)-3-methylhexane" "hexane, 3-methyl-, (s)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -193090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     419.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=5620.0
 }

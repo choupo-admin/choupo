@@ -35,6 +35,7 @@ groups
 aliases     ( "2-pentynoic acid, 4,4-dimethyl, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -262180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-88250.0
 }

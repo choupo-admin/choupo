@@ -35,6 +35,7 @@ groups
 aliases     ( "3-phenylpropyl 3-methylbutanoate" "hydrocinnamyl isovalerate" "butanoic acid, 3-methyl-, 3-phenylpropyl ester" "isovaleric acid, 3-phenylpropyl ester" "3-phenylpropyl isopentanoate" "3-phenylpropyl isovalerianate" "hydrocinnamyl 3-methylbutanoate" "3-phenylpropyl-" "a-methylbutyrate" "3-phenylpropyl-beta-methylbutyrate" "phenylpropyl 3-methylbutanoate, beta-" "butanoic acid,3-methyl-, 3-phenylpropyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -418320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     636.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-133400.0
 }

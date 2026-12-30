@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r,5s)-2,5-dimethylpiperazine" "(2r,5s)-2,5-dimethylpiperazin" "(2s,5r)-2,5-dimethylpiperazine" "(2s,5r)-2,5-dimethyl-piperazine" "ambap2815-34-1" "piperazine,5-dimethyl-, trans-" "trans-2,5-dimethylpyrazine" "(2r,5s)-2,5-dimethyl-piperazine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -57570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     304.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=191800.0
 }

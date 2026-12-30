@@ -35,6 +35,7 @@ groups
 aliases     ( "3,3-dimethyldec-4-yne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -27460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     556.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=255800.0
 }

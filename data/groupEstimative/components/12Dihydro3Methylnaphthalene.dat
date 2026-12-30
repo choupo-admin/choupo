@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methyl-1,2-dihydronaphthalene" "naphthalene, 1,2-dihydro-3-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   87980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     400.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=221210.0
 }

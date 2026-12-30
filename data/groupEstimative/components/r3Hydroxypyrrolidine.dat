@@ -35,6 +35,7 @@ groups
 aliases     ( "(3r)-pyrrolidin-3-ol" "(r)-3-pyrrolidinol" "(r)-pyrrolidin-3-ol" "(3r)-3-pyrrolidinol" "(r)-(+)-3-hydroxypyrrolidine" "3r-pyrrolidinol" "r-hp" "(r)-hydroxypyrrolidine" "r-(-)-3-pyrrolidinol" "3-pyrrolidinol, (3r)-" "(3r)-3-hydroxypyrrolidine" "(r)-3-hydroxy-pyrrolidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -179830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     306.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-29760.0
 }

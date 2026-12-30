@@ -35,6 +35,7 @@ groups
 aliases     ( "trimethyl (z)-prop-1-ene-1,2,3-tricarboxylate" "trimethyl (1z)-1-propene-1,2,3-tricarboxylate" "1-propene-1,2,3-tricarboxylic acid, trimethyl ester" "trimethyl trans-aconitate" "1-propene-1,2,3-tricarboxylic acid, trimethyl ester, (z)-" "1-propene-1,3-tricarboxylic acid, trimethyl ester" "1-propene-1,2,3-tricarboxylic acid, trimethyl ester, (e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1073500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     649.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-834540.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-oxidanylbutanoate" "butyric acid, 2-hydroxy-, methyl ester" "butanoic acid, 2-hydroxy-, methyl ester" "(r)-methyl 2-hydroxybutanoate" "agn-pc-00eesb" "butanoic acid, hydroxy-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -621320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     443.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-458410.0
 }

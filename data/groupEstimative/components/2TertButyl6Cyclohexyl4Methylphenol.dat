@@ -35,6 +35,7 @@ groups
 aliases     ( "2-tert-butyl-6-cyclohexyl-4-methyl-phenol" "phenol, 2-cyclohexyl-6-(1,1-dimethylethyl)-4-methyl-" "2-cyclohexyl-6-(1,1-dimethylethyl)-4-methylphenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -312360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     656.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=58080.0
 }

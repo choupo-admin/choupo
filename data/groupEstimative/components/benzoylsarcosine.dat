@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[methyl(phenylcarbonyl)amino]ethanoic acid" "n-methylhippuric acid" "n-benzoyl-n-methylglycine" "n-benzoylsarcosine" "glycine, n-benzoyl-n-methyl-" "sarcosine, n-benzoyl-" "[benzoyl(methyl)amino]acetic acid" "n-methyl hippuric acid" "glycine,n-benzoyl-n-methyl-" "hippuric acid, .beta.-methyl-" "2-(n-methylbenzamido)acetic acid" "(benzoyl-methyl-amino)-acetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -408520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     535.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-216320.0
 }

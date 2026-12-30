@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2,4,5-tris(chloranyl)phenoxy]ethyl 2,2-bis(chloranyl)propanoate" "pentanate" "novege" "baron" "novon" "erbn" "erbon [ansi]" "propanoic acid, 2,2-dichloro-, 2-(2,4,5-trichlorophenoxy)ethyl ester" "2-(2,4,5-trichlorophenoxy)ethyl 2,2-dichloropropanoate" "2-(2,4,5-trichlorophenoxy)ethyl 2,2-dichloropropionate" "2,4,5-trichlorophenoxyethyl-alpha,alpha-dichloropropionate" "ethanol, 2-(2,4,5-trichlorophenoxy)-, 2,2-dichloropropionate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -605200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     650.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-346920.0
 }

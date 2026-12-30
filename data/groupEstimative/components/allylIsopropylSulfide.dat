@@ -35,6 +35,7 @@ groups
 aliases     ( "2-prop-2-enylsulfanylpropane" "allyl isopropyl sulphide" "1-propene, 3-[(1-methylethyl)thio]-" "1-propene, 3-[(1-methylethyl)thio]-;3-(isopropylsulfanyl)-1-propene;allyl iso-propyl sulfide;allyl isopropyl sulphide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -5150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     436.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=118160.0
 }

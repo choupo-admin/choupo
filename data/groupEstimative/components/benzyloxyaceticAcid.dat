@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylmethoxyethanoic acid" "(benzyloxy)acetic acid" "acetic acid, (phenylmethoxy)-" "2-(benzyloxy)acetic acid" "phenylmethoxyacetic acid" "2-(phenylmethoxy)acetic acid" "phenylmethoxyaceticacid" "(benzyloxy)-acetic acid" "2-phenylmethoxyacetic acid" "2-(benzyl-oxy)acetic acid" "m040" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -475050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     464.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-311600.0
 }

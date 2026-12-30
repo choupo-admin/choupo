@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-3-methyl-butanoic acid" "valine, dl-" "valin" "dl-2-amino-3-methylbutanoic acid" "valina" "(+/-)-alpha-aminoisovaleric acid" "l -2-amino-3-methylbutanoic acid" "dl -2-amino-3-methylbutanoic acid" "hval" "h-dl-val-oh" "poly-l-valine" "dl-2-aminoisovaleric acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -473570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     436.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-291120.0
 }

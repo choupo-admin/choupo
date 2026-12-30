@@ -35,6 +35,7 @@ groups
 aliases     ( "dialin" "1,2-dialin" "diolin" "delta1-dialin" "naphthalene, 1,2-dihydro-" "dialin (van)" "dihydronaphthalene" "1,2-dihydro-naphthalene" "naphthalene, dihydro-" "delta(1)-dialin" " currency1-dialin" "naphthalene,2-dihydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   120090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     367.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=222420.0
 }

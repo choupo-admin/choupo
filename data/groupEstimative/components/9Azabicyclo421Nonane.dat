@@ -35,6 +35,7 @@ groups
 aliases     ( "9-azabicyclo(4.2.1)nonane" "9-azabicyclo[4.2.1]nonane(7ci,8ci,9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -43520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     340.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=189390.0
 }

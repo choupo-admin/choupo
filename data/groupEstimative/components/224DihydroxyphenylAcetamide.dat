@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2,4-bis(oxidanyl)phenyl]ethanamide" "benzeneacetamide, 2,4-dihydroxy-" "2,4-resorcylic acetamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -405330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     492.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-242820.0
 }

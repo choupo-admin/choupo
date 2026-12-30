@@ -35,6 +35,7 @@ groups
 aliases     ( "pyridin-4-ylmethanol" "4-pyridylcarbinol" "4-(hydroxymethyl)pyridine" "4-pyridylmethanol" "4-pyridinylmethanol" "pyridine-4-methanol" "4-hydroxymethylpyridine" ".gamma.-picolyl alcohol" "4-pyridinecarbinol" "4-picolyl alcohol" "gamma-picolyl alcohol" "4-pyridyl carbinol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -50080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     346.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=52280.0
 }

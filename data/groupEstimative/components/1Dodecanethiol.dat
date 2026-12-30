@@ -35,6 +35,7 @@ groups
 aliases     ( "dodecane-1-thiol" "n-dodecanethiol" "dodecyl mercaptan" "lauryl mercaptan" "n-dodecyl mercaptan" "n-dodecylmercaptan" "1-mercaptododecane" "n-lauryl mercaptan" "1-dodecyl mercaptan" "dodecanethiol" "dodecylmercaptan" "pennfloat m" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -252530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     685.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=79550.0
 }

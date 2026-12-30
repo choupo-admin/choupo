@@ -35,6 +35,7 @@ groups
 aliases     ( "3,7,11,15,18,22,26,30-octamethyldotriacontane" "agn-pc-00o0xv" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -911170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1637.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=266400.0
 }

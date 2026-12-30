@@ -35,6 +35,7 @@ groups
 aliases     ( "(13s,13ar)-2,3,9,10-tetramethoxy-13-methyl-6,8,13,13a-tetrahydro-5h-isoquinolino[2,1-b]isoquinoline" "(+)-corydaline" "corydalin" "d-corydaline" "berbine, 2,3,9,10-tetramethoxy-13-methyl-" "6h-dibenzo(a,g)quinolizine, 5,8,13,13a-tetrahydro-2,3,9,10-tetramethoxy-13-methyl-, (13s-e)-" "(+/-)-corydaline" "corydaline, (+/-)-" "corydaline dl-form [mi]" "2,3,9,10-tetramethoxy-13beta-methyl-13abeta-berbine" "brd-k13148078-001-01-2" "13abeta-berbine, 2,3,9,10-tetramethoxy-13alpha-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -402760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     623.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=125780.0
 }

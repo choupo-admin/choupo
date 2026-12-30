@@ -35,6 +35,7 @@ groups
 aliases     ( "(2z,4e)-3-methyl-5-[(1s)-2,6,6-trimethyl-1-oxidanyl-4-oxidanylidene-cyclohex-2-en-1-yl]penta-2,4-dienoic acid" "abscisic acid" "abscisin ii" "(s)-(+)-abscisic acid" "dormin (van)" "s-aba" "acide abscisique [french]" "dormin (abscission factor)" "(+)-(s)-abscisic acid" "2-cis,4-trans-abscisic acid" "(+)-cis,trans-abscisic acid" "aba" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -657710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     770.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-349920.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[bis(2-hydroxy-2-oxoethyl)amino]ethyl-(2-hydroxyethyl)amino]ethanoic acid" "hedta" "versenol" "detarol" "chel dm acid" "n-(2-hydroxyethyl)ethylenediaminetriacetic acid" "hamp-ol acid" "n-(hydroxyethyl)ethylenediaminetriacetic acid" "2-hydroxyethylenediamine triacetate" "(2-hydroxyethyl)ethylenediaminetriacetic acid" "oxyethylethylenediaminetriacetic acid" "n-hydroxyethylenediaminetriacetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1317710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     787.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-913670.0
 }

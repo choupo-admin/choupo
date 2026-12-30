@@ -35,6 +35,7 @@ groups
 aliases     ( "(phenylmethylsulfanyl)benzene" "benzylthiobenzene" "benzylsulfanylbenzene" "benzyl(phenyl)sulfane" "phenyl benzyl sulfide" "benzene, [(phenylmethyl)thio]-" "(benzylsulfanyl)benzene" "(phenylmethylthio)benzene" "benzyl-phenyl sulfide" "benzyl phenyl sulphide" "sulfide, benzyl phenyl" "1,2-diphenyl-1-thiaethane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   203280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     510.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=316520.0
 }

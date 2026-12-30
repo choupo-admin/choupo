@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopentene-1-carbaldehyde" "1-cyclopentene-1-carboxaldehyde" "cyclopentenecarboxaldehyde" "cyclopent-1-ene-1-carbaldehyde" "cyclopentene-1-carbaldehyde;1-cyclopentene-1-carboxaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -125620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     356.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-35290.0
 }

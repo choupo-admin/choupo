@@ -35,6 +35,7 @@ groups
 aliases     ( "5,5,6-trimethyl-2,3,4,7-tetrahydro-1h-tricyclo[2.2.1.0^{2,6}]heptane" "1,3,3-trimethyltricyclo[2.2.1.02,6]heptane" "tricyclo[2.2.1.0(2,6)]heptane, 1,3,3-trimethyl-" "1,3,3-trimethyltricyclo(2.2.1.02,6)heptane" "tricyclo(2.2.1.0(2,6))heptane, 1,3,3-trimethyl-" "cyclofenchene(6ci); cyclofenchone; cyclofeuchene" "tricyclo[2.2.1.02,6]heptane,1,3,3-trimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -29210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     289.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=213370.0
 }

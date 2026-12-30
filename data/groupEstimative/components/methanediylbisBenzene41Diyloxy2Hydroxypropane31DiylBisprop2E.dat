@@ -35,6 +35,7 @@ groups
 aliases     ( "[2-oxidanyl-3-[4-[[4-(2-oxidanyl-3-prop-2-enoyloxy-propoxy)phenyl]methyl]phenoxy]propyl] prop-2-enoate" "methylenebis(4,1-phenyleneoxy(2-hydroxy-3,1-propanediyl)) acrylate" "methylenebis[4,1-phenyleneoxy(2-hydroxy-3,1-propanediyl)] acrylate" "2-propenoic acid, 1,1'-(methylenebis(4,1-phenyleneoxy(2-hydroxy-3,1-propanediyl))) ester" "2-propenoic acid, 1,1'-[methylenebis[4,1-phenyleneoxy(2-hydroxy-3,1-propanediyl)]] ester" "bisphenol f, epichlorohydrin, acrylic acid adduct" "2-propenoic acid, methylenebis(4,1-phenyleneoxy(2-hydroxy-3,1-propanediyl)) ester" "[2-hydroxy-3-[4-[[4-(2-hydroxy-3-prop-2-enoyloxypropoxy)phenyl]methyl]phenoxy]propyl] prop-2-enoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1072370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1103.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-568400.0
 }

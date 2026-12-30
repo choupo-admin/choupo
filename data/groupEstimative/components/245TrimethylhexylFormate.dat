@@ -40,6 +40,7 @@ groups
 aliases     ( "2,4,5-trimethylhexyl methanoate" "1-hexanol, trimethyl-, formate" "1-hexanol, trimethyl-, 1-formate" "trimethylhexyl formate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -189120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     700.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=69960.0
 }

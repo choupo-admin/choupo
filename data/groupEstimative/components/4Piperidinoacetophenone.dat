@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(4-piperidin-1-ylphenyl)ethanone" "p-(1-piperidino)acetophenone" "4-piperidinoacetophenone" "1-(4-(piperidin-1-yl)phenyl)ethanone" "ethanone, 1-[4-(1-piperidinyl)phenyl]-" "1-acetyl-4-piperidylbenzene" "ethanone, 1-(4-(1-piperidinyl)phenyl)-" "1-[4-(1-piperidinyl)]phenyl]ethanone" "ethanone,1-[4-(1-piperidinyl)phenyl]-" "1-(4-(piperidin-1-yl)phenyl)ethan-1-one" "4 inverted exclamation marka-piperidinoacetophenone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -50820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     584.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=187480.0
 }

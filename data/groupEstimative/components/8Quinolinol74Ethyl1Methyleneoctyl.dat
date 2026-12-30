@@ -35,6 +35,7 @@ groups
 aliases     ( "7-[(5r)-5-ethylnon-1-en-2-yl]quinolin-8-ol" "7-(4-ethyl-1-methyleneoctyl)-8-guinolinol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -74160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     734.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=326230.0
 }

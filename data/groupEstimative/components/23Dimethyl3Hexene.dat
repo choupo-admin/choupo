@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-2,3-dimethylhex-3-ene" "3-hexene, 2,3-dimethyl-" "3-hexene, 2,3-dimethyl-, trans" "3-hexene,3-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -106300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     447.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=85710.0
 }

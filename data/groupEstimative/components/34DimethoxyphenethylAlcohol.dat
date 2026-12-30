@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3,4-dimethoxyphenyl)ethanol" "homoveratryl alcohol" "2-(3,4-dimethoxyphenyl)ethan-1-ol" "3,4-dimethoxybenzeneethanol" "3,4-dimethoxyphenethylalcohol" "3,4-dimethoxyphenethanol" "benzeneethanol,4-dimethoxy-" "phenethyl alcohol,4-dimethoxy-" "3,4-dimethoxy-.beta.-phenethyl alcohol" "1-(2-hydroxyethyl)-3,4-dimethoxybenzene" "benzeneethanol, 3,4-dimethoxy-" "2-(3,4-dimethoxyphenyl)-ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -452810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     500.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-220350.0
 }

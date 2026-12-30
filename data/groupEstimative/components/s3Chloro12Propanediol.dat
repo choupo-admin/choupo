@@ -35,6 +35,7 @@ groups
 aliases     ( "(2s)-3-chloranylpropane-1,2-diol" "(s)-3-chloro-1,2-propanediol" "(s)-3-chloropropane-1,2-diol" "(s)-alpha-chlorohydrin" "s-3-chloro-1,2-propanediol" "(2s)-3-chloropropane-1,2-diol" "1,2-propanediol, 3-chloro-, (s)-" "(s)-alpha-glycerol chlorohydrin" "sgphmqdik]uqx@" "(s)-(+)-alpha-chlorohydrin" "(s)-" "a-glycerol chlorohydrin" "(s)-(+)-alpha-monochlorohydrin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -430730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     398.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-313630.0
 }

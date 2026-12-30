@@ -35,6 +35,7 @@ groups
 aliases     ( "henicosane" "n-heneicosane" "ai3-36479" "CH3-[CH2]19-ch3" "eicosane, methyl-" "CH3-(CH2)19-CH3" "heneicosane; n-heneicosane; henicosane;" "henicosan" "henicosane #" "heneicosane, 98%" "heneicosane, analytical standard" "HY-W089845" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -476770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     974.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=125940.0
 }

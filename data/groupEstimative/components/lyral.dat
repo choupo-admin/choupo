@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(4-methyl-4-oxidanyl-pentyl)cyclohex-3-ene-1-carbaldehyde" "4-(4-hydroxy-4-methylpentyl)-3-cyclohexene-1-carboxaldehyde" "4-(4-hydroxy-4-methylpentyl)cyclohex-3-enecarbaldehyde" "4-(4-hydroxy-4-methylpentyl)cyclohex-3-ene-1-carbaldehyde" "3-cyclohexene-1-carboxaldehyde, 4-(4-hydroxy-4-methylpentyl)-" "kovanol" "landolal" "mugonal" "liral" "4-(4-hydroxy-4-methylpentyl)-1-cyclohex-3-enecarboxaldehyde" "4-(4-hydroxy-4-methylpentyl)-3-cyclohexene-1-carboxaldehyde;4-(4-hydroxy-4-methylpentyl)-3-cyclohexenecarboxaldehyde;4-(4-methyl-4-hydroxyamyl)cyclohex-3-ene carboxaldehyde;" "t82" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -457580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     619.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-130140.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "[2,2-bis(chloranyl)cyclopropyl]benzene" "(2,2-dichlorocyclopropyl)-benzene" "1,1-dichloro-2-phenylcyclopropane" "2,2-dichlorocyclopropylbenzene" "wlwfqgxzidywqf-uhfffaoysa-" "benzene, 2,2-dichlorocyclopropyl-" "(2,2-dichloro-cyclopropyl)-benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   43660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     403.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=161000.0
 }

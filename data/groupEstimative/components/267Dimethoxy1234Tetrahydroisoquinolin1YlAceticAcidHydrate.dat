@@ -40,6 +40,7 @@ groups
 aliases     ( "2-(6,7-dimethoxy-1,2,3,4-tetrahydroisoquinolin-1-yl)ethanoic acid;hydrate" "1-isoquinolineaceticacid, 1,2,3,4-tetrahydro-6,7-dimethoxy-, hydrate (1:1)" "1-isoquinolineaceticacid, 1,2,3,4-tetrahydro-6,7-dimethoxy-, monohydrate (9ci)" "6,7-dimethoxy-1,2,3,4-tetrahydro-1-isoquinoline acetic acid monohydrate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -619790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     769.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-275450.0
 }

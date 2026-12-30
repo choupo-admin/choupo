@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[3,5-bis(chloranyl)phenyl]-3,5-bis(chloranyl)benzene" "3,3',5,5'-tetrachlorobiphenyl" "3,3',5,5'-tetrachlorodiphenyl" "3,5,3',5'-tetrachlorobiphenyl" "biphenyl, 3,3',5,5'-tetrachloro-" "biphenyl, 3,3',5,5'-tetrachloro- (8ci)" "1,1'-biphenyl, 3,3',5,5'-tetrachloro- (9ci)" "pcb 80" "3,5,5'-tetrachlorobiphenyl" "3,5,5'-tetrachlorodiphenyl" "3,3',5'-tetrachlorobiphenyl" "biphenyl,3',5,5'-tetrachloro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   73210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     519.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=188740.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-acetyloxyphenyl)carbonyloxybenzoic acid" "salicylacetylsalicylic acid" "2-((2-acetoxybenzoyl)oxy)benzoic acid" "2-carboxyphenyl o-acetylsalicylate" "benzoic acid, 2-(acetyloxy)-, 2-carboxyphenyl ester" "2-carboxyphenyl 2-(acetyloxy)benzoate" "prestwick_544" "diplosalacetat" "acesalum" "diplosal acetate" "aspirin impurity d" "2-(2-acetyloxybenzoyl)oxybenzoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -908280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     709.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-675250.0
 }

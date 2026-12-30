@@ -35,6 +35,7 @@ groups
 aliases     ( "4-ethylsulfanylbutanoic acid" "4-(ethylthio)butanoic acid" "butyric acid, 4-ethylthio-" "4-(ethylsulfanyl)butanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -475570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     504.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-311150.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-bis(prop-2-enoyloxymethyl)butyl 3-(azepan-1-yl)propanoate" "1h-azepine-1-propanoic acid, hexahydro-, 2,2-bis(((1-oxo-2-propen-1-yl)oxy)methyl)butyl ester" "1h-azepine-1-propanoic acid, hexahydro-, 2,2-bis[[(1-oxo-2-propen-1-yl)oxy]methyl]butyl ester" "1h-azepine-1-propanoic acid, hexahydro-, 2,2-bis(((1-oxo-2-propenyl)oxy)methyl)butyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1044310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1107.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-483710.0
 }

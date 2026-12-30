@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(8-methylnonyl) hexanedioate" "hexanedioic acid, diisodecyl ester" "adipic acid, diisodecyl ester" "diisodecyl hexanedioate" "hexanedioic acid, 1,6-diisodecyl ester" "monoplex dda" "diisodecyl adipate, adipate" "adipic acid diisodecyl ester" "hexanedioic acid, bis(8-methylnonyl) ester" "hexanedioic acid,1,6-bis(8-methylnonyl) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1225090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1252.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-457580.0
 }

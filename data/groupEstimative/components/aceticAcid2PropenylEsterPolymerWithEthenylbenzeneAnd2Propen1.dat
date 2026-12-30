@@ -35,6 +35,7 @@ groups
 aliases     ( "ethenylbenzene;prop-2-en-1-ol;prop-2-enyl ethanoate" "acetic acid, 2-propen-1-yl ester, polymer with ethenylbenzene and 2-propen-1-ol" "styrene, allyl alcohol, allyl acetate polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -453500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     976.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-196940.0
 }

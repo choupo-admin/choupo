@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[2-[2-(2-acetyloxyethoxy)ethoxy]ethoxy]ethoxy]ethyl ethanoate" "16-oxo-3,6,9,12,15-pentaoxaheptadec-1-yl acetate" "3,6,9,12-tetraoxatetradecane-1,14-diol, diacetate" "pentaethyleneglycol, diacetate (7ci,8ci)" "3,6,9,12-tetraoxatetradecane-1,14-diol,diacetate (9ci)" "2-[2-[2-[2-(2-acetyloxyethoxy)ethoxy]ethoxy]ethoxy]ethyl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1495730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     849.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-973740.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl hex-2-enoate" "2-hexenoic acid, methyl ester" "methyl trans-2-hexenoate" "hexenoic acid, methyl ester" "2-hexenoic acid, methyl ester, (2e)-" "methyl beta-propylacrylate" "2-hexenoicacid, methyl ester, (e)- (8ci); (2e)-2-hexenoic acid methyl ester; methyl(e)-2-hexenoate; methyl trans-2-hexenoate; methyl trans-2-hexenoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -387870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     473.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-222090.0
 }

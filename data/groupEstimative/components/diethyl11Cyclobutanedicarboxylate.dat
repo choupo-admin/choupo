@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl cyclobutane-1,1-dicarboxylate" "1,1-cyclobutanedicarboxylic acid, diethyl ester" "cyclobutane-1,1-dicarboxylic acid diethyl ester" "1,1-diethyl cyclobutane-1,1-dicarboxylate" "1,1-cyclobutanedicarboxylic acid, 1,1-diethyl ester" "ethyl 1-(ethoxycarbonyl)cyclobutanecarboxylate" "o990" "1,1-cyclobutanedicarboxylic acid diethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -802410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     647.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-544260.0
 }

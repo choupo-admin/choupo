@@ -35,6 +35,7 @@ groups
 aliases     ( "16,16-diethoxyhexadec-7-yne" "9-hexadecynal diethyl acetal" "16,16-diethoxy-7-hexadecyne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -453550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     919.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=107880.0
 }

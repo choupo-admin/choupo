@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopropyl(thiophen-2-yl)methanol" "2-thiophenemethanol, a-cyclopropyl-" "alpha-cyclopropyl-2-thiophenemethanol" "alpha-cyclopropylthiophene-2-methanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -62990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     379.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=72380.0
 }

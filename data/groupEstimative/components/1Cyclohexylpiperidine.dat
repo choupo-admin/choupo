@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohexylpiperidine" "piperidine, 1-cyclohexyl-" "n-cyclohexylpiperidine" "1-piperidinocyclohexane" "1-cyclohexyl-piperidine" "cyclohexyl piperidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -67700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     562.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=221230.0
 }

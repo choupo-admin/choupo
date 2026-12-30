@@ -35,6 +35,7 @@ groups
 aliases     ( "(5-methyl-2-propan-2-yl-cyclohexyl) 3-oxidanylidenebutanoate" "menthyl acetoacetate" "butanoic acid, 3-oxo-, 5-methyl-2-(1-methylethyl)cyclohexyl ester" "butanoic acid, 3-oxo-menthylester" "(5-methyl-2-propan-2-ylcyclohexyl) 3-oxobutanoate" "5-methyl-2-(propan-2-yl)cyclohexyl 3-oxobutanoate" "butanoic acid, 3-oxo-,(1r,2s,5r)-5-methyl-2-(1-methylethyl)cyclohexyl ester" "butanoicacid, 3-oxo-, 5-methyl-2-(1-methylethyl)cyclohexyl ester, [1r-(1a,2b,5a)]-; (-)-menthyl acetoacetate; l-menthyl acetoacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -753790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     654.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-365700.0
 }

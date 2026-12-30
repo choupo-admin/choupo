@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propenoic acid, 2-methyl-, methyl ester, polymer with 2-(1-oxa-4-azaspiro(4.5)dec-7-yl)ethyl 2-methyl-2-propenoate" "methyl 2-methylprop-2-enoate; 2-(4-oxa-1-azaspiro[4.5]decan-9-yl)ethyl 2-methylprop-2-enoate" "poly(methacrylic acid, methyl ester:methacrylic acid, 2-(spiro(cyclohexane-1,2'-oxazolidin)-3-yl)ethyl ester)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -908380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     999.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-388620.0
 }

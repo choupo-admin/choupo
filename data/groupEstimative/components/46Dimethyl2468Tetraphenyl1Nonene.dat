@@ -35,6 +35,7 @@ groups
 aliases     ( "(4,6-dimethyl-2,6,8-triphenyl-non-1-en-4-yl)benzene" "benzene, 1,1',1'',1'''-(1,3,5-trimethyl-7-methylene-1,3,5,7-heptanetetrayl)tetrakis-" "4,6,8-trimethyl-2,4,6-tetraphenyl-1-octene" "(4,6-dimethyl-2,6,8-triphenylnon-1-en-4-yl)benzene" "1,1',1'',1'''-(1,3,5-trimethyl-7-methyleneheptane-1,3,5,7-tetrayl)tetrabenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   273250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     997.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=775990.0
 }

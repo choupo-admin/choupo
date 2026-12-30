@@ -35,6 +35,7 @@ groups
 aliases     ( "octadecyl 2-[4-[bis(2-chloroethyl)amino]phenyl]ethanoate" "2-(n,n-bis(2-chloroethyl)aminophenyl)acetic acid octadecyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -718700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1346.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=81050.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "[3,5-bis(trifluoromethyl)phenyl]methanamine" "3,5-di(trifluoromethyl)benzylamine" "(3,5-bis(trifluoromethyl)phenyl)methanamine" "mbt-bym" "3,5-ditrifluoromethylbenzylamine" "3, 5-bis(trifluoromethyl)benzylamine" "[3,5-bis(trifluoromethyl)phenyl]methylamine" "3,5-bis-trifluoromethyl-benzylamine" "3,5-bis(trifluoromethyl) benzylamine" "3,5-bis(trifluoromethyl)benzyl amine" "i674" "benzenemethanamine,3,5-bis(trifluoromethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1175870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     551.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-978680.0
 }

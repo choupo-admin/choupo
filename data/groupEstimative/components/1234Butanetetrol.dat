@@ -35,6 +35,7 @@ groups
 aliases     ( "butane-1,2,3,4-tetrol" "dl-threitol" "erythrite" "erythrol" "erythrol (van)" "dl-1,2,3,4-butanetetrol" "l-threitol" "butane-1,2,3,4-tetraol" "antierythrite" "paycite" "1,2,3,4-butanetetrol, (2r,3s)-rel-" "1,2,3,4-butanetetrol, [s-(r*,r*)]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -745370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     496.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-569360.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3-bromanylnaphthalen-2-amine" "3-bromonaphthalen-2-amine" "2-amino-3-bromonaphthalene" "2-naphthalenamine, 3-bromo-" "2-naphthalenamine,3-bromo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   215050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     420.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=313890.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "octyl 4-(dimethylamino)benzoate" "octyl-dimethyl-p-aminobenzoic acid" "octyl dimethyl 4-aminobenzoic acid" "p-dimethylaminobenzoic acid, octyl ester" "benzoic acid, p-dimethylamino-, octyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -418900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     772.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-4550.0
 }

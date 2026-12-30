@@ -35,6 +35,7 @@ groups
 aliases     ( "n1,n1-diethylpentane-1,4-diamine" "novoldiamine" "4-amino-1-diethylaminopentane" "1-diethylamino-4-aminopentane" "1,4-pentanediamine, n1,n1-diethyl-" "n1,n1-diethyl-1,4-pentanediamine" "1-methyl-4-dietylaminobutylamine" "4-diethylamino-1'-methylbutylamine" "4-aminopentyldiethylamine" "d-diethylaminoisopentylamine" "(4-aminopentyl)diethylamine" "n,n-diethyl-4-methyltetramethylenediamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -133050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     564.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=199690.0
 }

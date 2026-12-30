@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(5-chloranyl-2-ethoxy-phenyl)-n,n-dimethyl-pentan-1-amine" "5-chloro-n,n-dimethyl-2-ethoxy-beta-propylphenethylamine" "phenethylamine, 5-chloro-n,n-dimethyl-2-ethoxy-beta-propyl-" "2-(5-chloro-2-ethoxyphenyl)-n,n-dimethyl-1-pentanamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -225050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     672.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=159980.0
 }

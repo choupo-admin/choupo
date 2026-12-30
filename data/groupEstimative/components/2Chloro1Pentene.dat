@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranylpent-1-ene" "2-chloropent-1-ene" "1-pentene, 2-chloro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -46630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     375.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=58580.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "chloranylethene;diethyl (z)-but-2-enedioate;ethenyl ethanoate" "2-butenedioic acid (2z)-, diethyl ester, polymer with chloroethene and ethenyl acetate" "2-butenedioic acid (2z)-, 1,4-diethyl ester, polymer with chloroethene and ethenyl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1155030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1088.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-829660.0
 }

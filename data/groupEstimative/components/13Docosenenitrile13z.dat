@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-docos-13-enenitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -215310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1012.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=347760.0
 }

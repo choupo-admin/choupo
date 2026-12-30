@@ -40,6 +40,7 @@ groups
 aliases     ( "[dimethyl(trimethylsilyl)silyl]-[[[[dimethyl(trimethylsilyl)silyl]-dimethyl-silyl]-dimethyl-silyl]-dimethyl-silyl]-dimethyl-silane" "[dimethyl(trimethylsilyl)silyl]-[[[[dimethyl(trimethylsilyl)silyl]-dimethylsilyl]-dimethylsilyl]-dimethylsilyl]-dimethylsilane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1307810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1869.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-737400.0
 }

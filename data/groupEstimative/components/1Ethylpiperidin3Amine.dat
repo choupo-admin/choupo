@@ -35,6 +35,7 @@ groups
 aliases     ( "3-piperidinamine, 1-ethyl-" "piperidine, 3-amino-1-ethyl-" "1-ethyl-3-piperidylamine" "3-amino-n-ethylpiperidine" "n-ethyl-3-aminopiperidine" "3-amino-1-ethylpiperidine" "1-ethylpiperidin-3-ylamine" "3-piperidinamine,1-ethyl-" "1-ethyl-piperidin-3-ylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -26010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     445.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=221840.0
 }

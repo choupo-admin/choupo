@@ -35,6 +35,7 @@ groups
 aliases     ( "bicyclo[2.2.1]heptane-2-carboxylic acid, 3,3-dimethyl-" "3,3-dimethylbicyclo(2.2.1)heptane-2-carboxylic acid" "bicyclo(2.2.1)heptane-2-carboxylic acid, 3,3-dimethyl-" "agn-pc-00a6mz" "bicyclo[2.2.1]heptane-2-carboxylicacid, 3,3-dimethyl-" "endo-3,3-dimethylbicyclo(2.2.1)heptane-2-carboxylic acid" "exo-3,3-dimethylbicyclo(2.2.1)heptane-2-carboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -486000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     422.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-222100.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(4as,6ar,6as,6br,8ar,9s,10s,12ar,14bs)-9-methanoyl-2,2,6a,6b,9,12a-hexamethyl-10-oxidanyl-1,3,4,5,6,6a,7,8,8a,10,11,12,13,14b-tetradecahydropicene-4a-carboxylic acid" "albsapogenin" "githagenin" "gypsophilasaponin" "astrantiagenin d" "saponin-gypsophila" "gypsophilasapogenin" "albasapogenin" "3beta-hydroxy-23-oxoolean-12-en-28-oic acid" "olean-12-en-28-oic acid, 3-beta-hydroxy-23-oxo-" "gypsophila paniculata saponin (swiss standard saponin)" "(3beta,4alpha)-3-hydroxy-23-oxoolean-12-en-28-oic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -893680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1297.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-210640.0
 }

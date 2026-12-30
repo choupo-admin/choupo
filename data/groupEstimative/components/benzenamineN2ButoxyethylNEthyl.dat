@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(2-butoxyethyl)-n-ethyl-aniline" "n-(2-butoxyethyl)-n-ethylaniline" "n-phenyl-n-ethylethanolamine, butyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -160450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     622.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=185190.0
 }

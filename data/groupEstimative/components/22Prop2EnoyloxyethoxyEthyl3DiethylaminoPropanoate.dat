@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-((1-oxoallyl)oxy)ethoxy)ethyl n,n-diethyl-beta-alaninate" "2-(2-((3-(diethylamino)propionyl)oxy)ethoxy)ethyl 2-propenoate" ".beta.-alanine, n,n-diethyl-, 2-[2-[(1-oxo-2-propen-1-yl)oxy]ethoxy]ethyl ester" ".beta.-alanine, n,n-diethyl-, 2-[2-[(1-oxo-2-propenyl)oxy]ethoxy]ethyl ester" "beta-alanine, n,n-diethyl-, 2-(2-((1-oxo-2-propen-1-yl)oxy)ethoxy)ethyl ester" "beta-alanine, n,n-diethyl-, 2-(2-((1-oxo-2-propenyl)oxy)ethoxy)ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -906110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     826.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-460120.0
 }

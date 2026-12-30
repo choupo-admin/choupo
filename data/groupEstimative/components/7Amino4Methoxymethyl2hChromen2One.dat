@@ -35,6 +35,7 @@ groups
 aliases     ( "7-azanyl-4-(methoxymethyl)chromen-2-one" "7-amino-4-(methoxymethyl)coumarin" "7-amino-4-(methoxymethyl)chromen-2-one" "7-amino-4-methoxymethylcoumarin;" "sdccgmls-0066213.p001" "7-amino-4-(methoxymethyl)-1-benzopyran-2-one" "2h-1-benzopyran-2-one,7-amino-4-(methoxymethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -326880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     468.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-113140.0
 }

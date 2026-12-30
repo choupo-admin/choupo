@@ -35,6 +35,7 @@ groups
 aliases     ( "10-undecenoic acid, 2-methylbutyl ester" "2-methylbutyl undecyl-10-enate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -570700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     816.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-141130.0
 }

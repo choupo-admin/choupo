@@ -35,6 +35,7 @@ groups
 aliases     ( "3-ethyl-2-oxidanyl-heptanoic acid" "2-hydroxy-3-ethylheptanoic acid" "kyselina 2-hydroxy-3-ethylheptanova" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -742150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     591.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-460710.0
 }

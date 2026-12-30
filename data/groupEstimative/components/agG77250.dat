@@ -35,6 +35,7 @@ groups
 aliases     ( "tris[2-(2-butoxyethoxy)ethyl] benzene-1,2,4-tricarboxylate" "1,2,4-benzenetricarboxylic acid, tris(2-(2-butoxyethoxy)ethyl) ester" "1,2,4-benzenetricarboxylic acid, tris[2-(2-butoxyethoxy)ethyl] ester" "1,2,4-benzenetricarboxylic acid, 1,2,4-tris(2-(2-butoxyethoxy)ethyl) ester" "1,2,4-benzenetricarboxylic acid, 1,2,4-tris[2-(2-butoxyethoxy)ethyl] ester" "1,2,4-benzenetricarboxylic acid tris[2-(2-butoxyethoxy)ethyl] ester" "1,2,4-benzenetricarboxylicacid, 1,2,4-tris[2-(2-butoxyethoxy)ethyl] ester" "1,2,4-benzenetricarboxylicacid, tris[2-(2-butoxyethoxy)ethyl] ester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2256020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1544.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1240980.0
 }

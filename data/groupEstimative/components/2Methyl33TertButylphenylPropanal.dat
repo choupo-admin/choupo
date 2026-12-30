@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(3-tert-butylphenyl)-2-methyl-propanal" "3-(3-tert-butylphenyl)-2-methylpropanal" "3-(m-tert-butylphenyl)-2-methylpropionaldehyde" "benzenepropanal, 3-(1,1-dimethylethyl)-.alpha.-methyl-" "benzenepropanal, 3-(1,1-dimethylethyl)-alpha-methyl-" "benzenepropanl, 3-[1,1-dimethylethyl]-.alpha.-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -206840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     558.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=70660.0
 }

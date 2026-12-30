@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethyl 5-chloranylbenzene-1,3-dicarboxylate" "dimethyl 5-chlorobenzene-1,3-dicarboxylate" "1,3-dimethyl 5-chlorobenzene-1,3-dicarboxylate" "1,3-benzenedicarboxylicacid, 5-chloro-, 1,3-dimethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -686440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     562.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-506200.0
 }

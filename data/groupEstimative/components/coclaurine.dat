@@ -35,6 +35,7 @@ groups
 aliases     ( "(1s)-1-[(4-hydroxyphenyl)methyl]-6-methoxy-1,2,3,4-tetrahydroisoquinolin-7-ol" "(s)-coclaurine" "(1s)-1-(4-hydroxybenzyl)-6-methoxy-1,2,3,4-tetrahydroisoquinolin-7-ol" "1,2,3,4-tetrahydro-1-(p-hydroxybenzyl)-6-methoxy-7-isoquinolinol" "1-(p-hydroxybenzyl)-6-methoxy-7-hydroxy-1,2,3,4-tetrahydroisoquinoline" "(s)-1,2,3,4-tetrahydro-1-[(4-hydroxyphenyl)methyl]-6-methoxy-7-isoquinolinol" "7-isoquinolinol,1,2,3,4-tetrahydro-1-[(4-hydroxyphenyl)methyl]-6-methoxy-, (1s)-" "7-isoquinolinol,1,2,3,4-tetrahydro-1-[(4-hydroxyphenyl)methyl]-6-methoxy-, (s)-; coclaurine(6ci,7ci,8ci); (-)-coclaurine;(s)-1,2,3,4-tetrahydro-1-(p-hydroxybenzyl)-6-methoxy-7-isoquinolinol;(s)-1-(p-hydroxybenzyl)-6-methoxy-7-hydroxy-1,2,3,4-tetrahydroisoquinoline;(s)-coclaurine; coclaurin; machiline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -326480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     580.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=19940.0
 }

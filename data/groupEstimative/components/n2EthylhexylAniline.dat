@@ -35,6 +35,7 @@ groups
 aliases     ( "aniline, n-(2-ethylhexyl)-" "benzenamine, n-(2-ethylhexyl)-" "n-2-(ethylhexyl)aniline" "n-(2-ethylhexyl)benzenamine" "hexylamine, 2-ethyl-n-phenyl-" "benzenamine, n-(2-ethylhexyl)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -47570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     626.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=266360.0
 }

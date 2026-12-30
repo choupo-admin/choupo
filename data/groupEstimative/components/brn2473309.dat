@@ -35,6 +35,7 @@ groups
 aliases     ( "7,12-dimethylbenzo[a]anthracene-3,4-diol" "benz(a)anthracene-3,4-diol, 7,12-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -46890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     530.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=202120.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2,4-trimethoxy-5-prop-1-enyl-benzene" "cis-1-propenyl-2,4,5-trimethoxybenzene" "1,2,4-trimethoxy-5-(1-propenyl)benzene" "benzene,1,2,4-trimethoxy-5-(1-propenyl)-, (z)-;benzene,1,2,4-trimethoxy-5-(1z)-1-propenyl- (9ci);benzene, 1,2,4-trimethoxy-5-propenyl-,(z)- (8ci);b-asarone(6ci);(z)-asarone;cis-asarone;cis-isoasarone;cis-b-asarone;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -368330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     525.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-101100.0
 }

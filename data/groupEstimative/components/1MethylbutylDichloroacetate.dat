@@ -35,6 +35,7 @@ groups
 aliases     ( "pentan-2-yl 2,2-bis(chloranyl)ethanoate" "dichloroacetic acid, 2-pentyl ester" "pentan-2-yl 2,2-dichloroacetate" "acetic acid, dichloro-, 1-methylbutyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -547130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     527.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-331050.0
 }

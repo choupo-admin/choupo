@@ -35,6 +35,7 @@ groups
 aliases     ( "isovaleraldehyde" "3-methylbutyraldehyde" "isopentaldehyde" "isoamylaldehyde" "isovaleral" "isovalerylaldehyde" "butanal, 3-methyl-" "isopentanal" "beta-methylbutanal" "isovaleric aldehyde" "isoamyl aldehyde" "2-methylbutanal-4" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -237390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     359.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-110740.0
 }

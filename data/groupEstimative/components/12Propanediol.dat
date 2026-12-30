@@ -35,6 +35,7 @@ groups
 aliases     ( "propane-1,2-diol" "propylene glycol" "1,2-propylene glycol" "methylethylene glycol" "2-hydroxypropanol" "methylethyl glycol" "monopropylene glycol" "1,2-dihydroxypropane" "dowfrost" "isopropylene glycol" "sirlene" "trimethyl glycol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -414990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     365.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-301700.0
 }

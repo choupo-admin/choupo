@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(2-azanylethylamino)propan-2-ol" "n-(2-hydroxypropyl)ethylenediamine" "1-(2-aminoethylamino)propan-2-ol" "1-((2-aminoethyl)amino)propan-2-ol" "1-(2-aminoethylamino)-2-propanol" "n-(.beta.-hydroxypropyl)ethylenediamine" "2-propanol, 1-((2-aminoethyl)amino)-" "1-[(2-aminoethyl)amino]propan-2-ol" "2-propanol, 1-[(2-aminoethyl)amino]-" "n-aminoethylisopropanolamine" "cwkvfrncodqpdb-uhfffaoysa-" "2-(2-aminoethylamino)isopropanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -216780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     484.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=7800.0
 }

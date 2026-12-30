@@ -35,6 +35,7 @@ groups
 aliases     ( "aniline, n-hexadecyl-" "benzenamine, n-hexadecyl-" "n-phenylhexadecan-1-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -207410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     947.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=336160.0
 }

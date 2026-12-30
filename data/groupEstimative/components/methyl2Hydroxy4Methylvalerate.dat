@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 4-methyl-2-oxidanyl-pentanoate" "methyl 2-hydroxy-4-methylpentanoate" "pentanoic acid, 2-hydroxy-4-methyl-, methyl ester" "valeric acid, 2-hydroxy-4-methyl-, methyl ester" "methyl 2-hydroxyisocaproate" "agn-pc-00ocpa" "(s)-methyl 2-hydroxy-4-methylpentanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -667880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     511.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-444010.0
 }

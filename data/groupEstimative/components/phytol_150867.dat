@@ -35,6 +35,7 @@ groups
 aliases     ( "(7r,11r)-3,7,11,15-tetramethylhexadec-2-en-1-ol" "2-hexadecen-1-ol, 3,7,11,15-tetramethyl-, (7r,11r)-" "2-hexadecen-1-ol,3,7,11,15-tetramethyl-, (2e,7r,11r)-" "2-hexadecen-1-ol,3,7,11,15-tetramethyl-, [r-[r*,r*-(e)]]-;phytol (6ci,8ci);(7r,11r,2e)-phytol;(e)-phytol;(e,r,r)-phytol;trans-phytol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -516770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     946.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=45050.0
 }

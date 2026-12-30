@@ -35,6 +35,7 @@ groups
 aliases     ( "n,2-dimethyl-n-propan-2-yl-propan-2-amine" "n,2-dimethyl-n-propan-2-ylpropan-2-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -154950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     435.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=127660.0
 }

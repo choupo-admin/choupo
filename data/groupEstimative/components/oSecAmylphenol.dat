@@ -35,6 +35,7 @@ groups
 aliases     ( "2-pentan-2-ylphenol" "phenol, 2-sec-pentyl-" "2-sec-amylphenol" "phenol, 2-(1-methylbutyl)-" "2-(1-methylbutyl)phenol" "2-sec-pentylphenol" "2-(pentan-2-yl)phenol" "phenol, o-(sec-pentyl)-" "o-sec-amyl phenol" "phenol, o-sec-amyl-" "2-(1-methyl-butyl)phenol" "phenol, o-(1-methylbutyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -216430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     495.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-2910.0
 }

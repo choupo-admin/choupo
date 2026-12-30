@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 3,3-dimethylbutanoate" "ethyl 3,3-dimethylbutyrate" "tert-butylacetic acid ethyl ester" "jwmnhamytbaupi-uhfffaoysa-" "t-c4h9ch2c(o)och2ch3" "tert-butylacetic ethyl ester" "3,3-dimethylbutyric acid ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -534480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     480.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-291050.0
 }

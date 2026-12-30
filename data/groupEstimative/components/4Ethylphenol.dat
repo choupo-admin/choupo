@@ -35,6 +35,7 @@ groups
 aliases     ( "p-ethylphenol" "phenol, 4-ethyl-" "phenol, p-ethyl-" "1-ethyl-4-hydroxybenzene" "1-hydroxy-4-ethylbenzene" "4-hydroxyphenylethane" "para-ethylphenol" "4-ethyl-phenol" "4-hydroxyethylbenzene" "hydroxyphenylethane, p-" "phenol, 3(or 4)-ethyl-" "benzene,1-ethyl,4-hydroxy" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -149230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     387.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-25730.0
 }

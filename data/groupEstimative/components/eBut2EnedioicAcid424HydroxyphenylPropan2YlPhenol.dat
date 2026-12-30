@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-but-2-enedioic acid; 4-[2-(4-hydroxyphenyl)propan-2-yl]phenol" "2-butenedioic acid, polymer with 4,4'-(1-methylethylidene)bis(phenol)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1020740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     904.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-684840.0
 }

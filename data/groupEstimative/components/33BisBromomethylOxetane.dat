@@ -35,6 +35,7 @@ groups
 aliases     ( "3,3-di(bromomethyl) oxetane" "oxetane, 3,3-bis(bromomethyl)-" "oxetane,3-bis(bromomethyl)-" "oxetane,3,3-bis(bromomethyl)-" "ht158" "2402-83-7 3,3-bis(bromomethyl)oxetane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -143990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     400.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-23100.0
 }

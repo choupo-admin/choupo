@@ -35,6 +35,7 @@ groups
 aliases     ( "dibenzo[de,yz]naphtho[8,1,2-hij]hexaphene" "tribenzo(de,ij,q)naphtho(2,1,8-uva)pentaphene" "tribenzo[de,ij,q]naphtho[2,1,8-uva]pentaphene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   945830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     495.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=1252780.0
 }

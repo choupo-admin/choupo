@@ -35,6 +35,7 @@ groups
 aliases     ( "3-naphthalen-1-ylpropanoic acid" "1-naphthalenepropanoic acid" "3-(1-naphthyl)propionic acid" "3-(1-naphthyl)-propionic acid" "3-(naphthalen-1-yl)propanoic acid" "1-naphthalenepropionic acid" "3-(1-naphthyl)propanoic acid" "alpha-naphthylpropionate" "1-naphthalenepropanoicacid" "3-(naphth-1-yl)propanoic acid" "3-naphthalen-1-ylpropionic acid" "beta-(1-naphthyl)propionic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -245790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     494.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-75900.0
 }

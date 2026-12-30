@@ -35,6 +35,7 @@ groups
 aliases     ( "icosylcyclohexane" "eicosane, 1-cyclohexyl-" "n-eicosylcyclohexane" "1-cyclohexyleicosane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -525650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1138.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=192490.0
 }

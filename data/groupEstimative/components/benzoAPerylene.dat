@@ -35,6 +35,7 @@ groups
 aliases     ( "benzo[a]perylene" "1,2-benzoperylene" "1,2-benzoperylene;1,2-benzperylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   561850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     412.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=752580.0
 }

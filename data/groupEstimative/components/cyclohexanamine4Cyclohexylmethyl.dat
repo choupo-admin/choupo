@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(cyclohexylmethyl)cyclohexan-1-amine" "4-aminodicyclohexylmethane" "4-(cyclohexylmethyl)cyclohexanamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -189560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     610.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=166220.0
 }

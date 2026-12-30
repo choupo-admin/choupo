@@ -35,6 +35,7 @@ groups
 aliases     ( "2-oxidanylhexadecanoic acid" "2-hydroxypalmitic acid" "2-hydroxy palmitic acid" "2-hydroxy-hexadecanoic acid" "hexadecanoic acid, hydroxy-" "dl-alpha-hydroxypalmitic acid" "ambap10067-06-8" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -881350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     873.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-399330.0
 }

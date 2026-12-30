@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(chloromethyl)-4-ethenyl-benzene" "4-chloromethylstyrene" "4-(chloromethyl)styrene" "1-(chloromethyl)-4-vinylbenzene" "4-chloromethyl styrene" "1-(chloromethyl)-4-ethenylbenzene" "benzene, 1-(chloromethyl)-4-ethenyl-" "4-vinylbenzylchloride" "vinyl-benzyl chloride" "toluene, .alpha.-chlorovinyl-" "n964" "styrene,p-(chloromethyl)- (6ci,7ci,8ci);1-(chloromethyl)-4-vinylbenzene;4-(chloromethyl)styrene;cms 14;p-(chloromethyl)styrene;p-vinylbenzyl chloride;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   105660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     422.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=203590.0
 }

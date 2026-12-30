@@ -35,6 +35,7 @@ groups
 aliases     ( "4-ethyl-3-methyl-pyridine" "4-ethyl-3-methylpyridine" "3-picoline, 4-ethyl-" "3-methyl-4-ethylpyridine" "3-methyl-4-ethyl pyridine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   49400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     367.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=196310.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-phenylbutylbenzene" "benzene, 1,1'-butylidenebis-" "(phenylbutyl)benzene" "(1-phenylbutyl)benzene" "benzene,1,1'-butylidenebis-" "butane,1,1-diphenyl- (6ci,7ci,8ci); 1,1-diphenylbutane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   94210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     556.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=306220.0
 }

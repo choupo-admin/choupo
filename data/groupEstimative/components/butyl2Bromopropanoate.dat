@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl 2-bromanylpropanoate" "butyl 2-bromopropionate" "propanoic acid, 2-bromo-, butyl ester" "propanoic acid, 2-bromo-, butyl ester, (r)-" "propanoic acid, 2-bromo-, butyl ester, (s)-" "agn-pc-00ejve" "inmaexgivzjyij-uhfffaoysa-" "2-bromopropionic acid butyl ester" "2-bromopropionicacid butylester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -484040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     521.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-290430.0
 }

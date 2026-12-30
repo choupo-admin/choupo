@@ -35,6 +35,7 @@ groups
 aliases     ( "dibenzo(def,mno)chrysene-6-methanol" "dibenzo[def,mno]chrysene-6-methanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   373330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     416.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=591950.0
 }

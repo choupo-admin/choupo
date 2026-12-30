@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(6r)-3-methyl-6-prop-1-en-2-yl-cyclohex-2-en-1-yl]-5-pentyl-benzene-1,3-diol" "cbd" "(-)-cbd" "resorcinol, 2-p-mentha-1,8-dien-3-yl-5-pentyl-, (-)-(e)-" " currency1(2)-trans-cannabidiol" "1,3-benzenediol, 2-(3-methyl-6-(1-methylethenyl)-2-cyclohexen-1-yl)-5-pentyl-, (1r-trans)-" "trans-(-)-(2-p-mentha-1,8-dien-3-yl-5-pentylresorcinol" "(1r-trans)-2-[3-methyl-6-(1-methylethenyl)-2-cyclohexen-1-yl]-5-pentyl-1,3-benzenediol" "2-(3-methyl-6-prop-1-en-2-yl-1-cyclohex-2-enyl)-5-pentyl-benzene-1,3-diol" "2-[(1r,6r)-3-methyl-6-(1-methylethenyl)-2-cyclohexen-1-yl]-5-pentyl-1,3-benzenediol" "2-[(6r)-3-methyl-6-prop-1-en-2-ylcyclohex-2-en-1-yl]-5-pentylbenzene-1,3-diol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -410400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     789.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=35840.0
 }

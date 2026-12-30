@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[3-(2-oxidanylpropan-2-yl)phenyl]propan-2-ol" "2,2'-(1,3-phenylene)dipropan-2-ol" "1,3-benzenedimethanol, .alpha.,.alpha.,.alpha.',.alpha.'-tetramethyl-" ".alpha.,.alpha.'-dihydroxy-m-diisopropylbenzene" "2-[3-(2-hydroxypropan-2-yl)phenyl]propan-2-ol" "alpha,alpha,alpha',alpha'-tetramethyl-1,3-benzenedimethanol" "1,3-benzenedimethanol, alpha,alpha,alpha',alpha'-tetramethyl-" "1,3-bis(alpha-hydroxyisopropyl)benzene" "alpha,alpha'-dihydroxy-1,3-diisopropylbenzene" "2-[3-(1-hydroxy-isopropyl)phenyl]propan-2-ol" "alpha,alpha&#39-dihydroxy-1,3-diisopropylbenzene" "1,3-benzenedimethanol, " "a1," "a1," "a3," "a3-tetramethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -387910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     534.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-115020.0
 }

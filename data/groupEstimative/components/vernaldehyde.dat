@@ -35,6 +35,7 @@ groups
 aliases     ( "1-methyl-4-(4-methylpentyl)cyclohex-3-ene-1-carbaldehyde" "1-methyl-4-(4-methylpentyl)-3-cyclohexene-1-carboxaldehyde" "3-cyclohexene-1-carboxaldehyde, 1-methyl-4-(4-methylpentyl)-" "1-formyl-1-methyl-4-(4-methylpentyl)-3-cyclohexene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -307280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     705.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=4330.0
 }

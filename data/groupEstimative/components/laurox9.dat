@@ -35,6 +35,7 @@ groups
 aliases     ( "2-hydroxyethyl dodecanoate" "nopalcol 6-l" "peg-4 laurate" "peg-8 laurate" "peg-10 laurate" "peg-12 laurate" "peg-14 laurate" "peg-20 laurate" "peg-32 laurate" "peg-75 laurate" "peg-150 laurate" "2-hydroxyethyl laurate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -801800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     803.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-380190.0
 }

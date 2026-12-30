@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[2-[2-[2-[2-[2-[2-[2-[2-(2,4-dipentylphenoxy)ethoxy]ethoxy]ethoxy]ethoxy]ethoxy]ethoxy]ethoxy]ethoxy]ethoxy]ethanol" "3,6,9,12,15,18,21,24,27-nonaoxanonacosan-1-ol, 29-(2,4-dipentylphenoxy)-" "29-(2,4-dipentylphenoxy)-3,6,9,12,15,18,21,24,27-nonaoxanonacosanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2047210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1603.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-841430.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "6-oxidanylhexan-2-one" "6-hydroxy-hexan-2-one" "2-hexanone, 6-hydroxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -431980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     467.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-266100.0
 }

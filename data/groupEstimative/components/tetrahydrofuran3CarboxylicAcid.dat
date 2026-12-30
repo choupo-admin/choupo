@@ -35,6 +35,7 @@ groups
 aliases     ( "oxolane-3-carboxylic acid" "tetrahydro-3-furoic acid" "tetrahydro-furan-3-carboxylic acid" "tetrahydro-3-furoicacid" "3-oxolanecarboxylic acid" "3-carboxytetrahydrofuran" "agn-pc-02wftr" "tetrahydro-3-furancarboxylic acid" "3-furancarboxylic acid, tetrahydro-" "(r)-tetrahydro-furan-3-carboxylic acid" "oxolane-3-carboxylic acid; 3-carboxytetrahydrofuran; tetrahydrofuran-3-carboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -568320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     302.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-402260.0
 }

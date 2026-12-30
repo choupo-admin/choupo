@@ -35,6 +35,7 @@ groups
 aliases     ( "3,7-dimethylocta-1,6-dien-3-yl 2-azanylbenzoate" "anthranilic acid, linalyl ester" "linalyl o-aminobenzoate" "linalyl 2-aminobenzoate" "1,6-octadien-3-ol, 3,7-dimethyl-, 2-aminobenzoate" "anthranilic acid, 1,5-dimethyl-1-vinyl-4-hexenyl ester" "1,5-dimethyl-1-vinyl-4-hexenyl anthranilate" "3,7-dimethyl-1,6-octadien-3-yl, anthranilate" "3,7-dimethyl-1,6-octadien-3-ol 2-aminobenzoate" "3,7-dimethyl-1,6-octadien-3-yl 2-aminobenzoate" "3,7-dimethyl-1,6-octadien-3-yl o-aminobenzoate" "3,7-dimethylocta-1,6-dien-3-yl 2-aminobenzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -228530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     754.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=113470.0
 }

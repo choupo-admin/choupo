@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylbut-2-enedioic acid" "2-butenedioic acid, 2-phenyl-, (2z)-" "2-phenyl-2-butenedioic acid" "2-butenedioic acid,2-phenyl-, (2z)-" "2-butenedioicacid, 2-phenyl-, (z)-; maleic acid, phenyl- (6ci,8ci); phenylmaleic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -606310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     534.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-470420.0
 }

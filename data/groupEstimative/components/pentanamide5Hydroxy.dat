@@ -35,6 +35,7 @@ groups
 aliases     ( "5-oxidanylpentanamide" "valeramide, 5-hydroxy-" "5-hydroxypentanamide" ".delta.-hydroxyvaleramide" "5-hydroxyvaleramide" "5-hydroxy-pentanoic acid amide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -377550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     479.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-208070.0
 }

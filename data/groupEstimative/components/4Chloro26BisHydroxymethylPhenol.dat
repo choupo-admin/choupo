@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranyl-2,6-bis(hydroxymethyl)phenol" "o,o-dimethylol-p-chlorophenol" "2,6-dimethylol-4-chlorophenol" "1,3-benzenedimethanol, 5-chloro-2-hydroxy-" "1, 5-chloro-2-hydroxy-" "2,6-bis(hydroxymethyl)-4-chlorophenol" "5-chloro-m-xylene-2,alpha,alpha'-triol" "m-xylene-.alpha., 5-chloro-2-hydroxy-" "m-xylene, a,a'-diol 5-chloro-2-hydroxy-" "(5-chloro-2-hydroxy-1,3-phenylene)dimethanol" "m-xylene-alpha,alpha'-diol, 5-chloro-2-hydroxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -492370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     510.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-330560.0
 }

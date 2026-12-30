@@ -35,6 +35,7 @@ groups
 aliases     ( "4,7-dimethyl-3-oxidanylidene-bicyclo[2.2.1]heptane-7-carbaldehyde" "pi-oxocamphor" "trans-pi-oxocamphor" "1,7-dimethyl-2-oxobicyclo[2.2.1]heptane-7-carbaldehyde" "7-norbornanecarboxaldehyde, 1,7-dimethyl-2-oxo-, trans-" "trans-pi-oxocamphor [jan]" "4,7-dimethyl-3-oxobicyclo[2.2.1]heptane-7-carbaldehyde" "(1s,4r)-4,7-dimethyl-3-oxobicyclo[2.2.1]heptane-7-carbaldehyde" "bicyclo(2.2.1)heptane-7-carboxaldehyde, 1,7-dimethyl-2-oxo-, anti-" "bicyclo(2.2.1)heptane-7-carboxaldehyde, 1,7-dimethyl-2-oxo-, anti- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -323430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     421.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-98080.0
 }

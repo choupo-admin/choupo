@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 4-[2,4,5-tris(chloranyl)phenoxy]butanoate" "butanoic acid, 4-(2,4,5-trichlorophenoxy)-, methyl ester" "methyl 4-(2,4,5-trichlorophenoxy)butanoate" "4-(2,4,5-trichlorophenoxy)butanoic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -564970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     622.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-325900.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(2-sulfanylethyl)octanamide" "octanamide, n-(2-mercaptoethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -270360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     675.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=23180.0
 }

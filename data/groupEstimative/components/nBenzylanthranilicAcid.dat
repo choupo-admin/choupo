@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(phenylmethyl)amino]benzoic acid" "2-(benzylamino)benzoic acid" "anthranilic acid, n-benzyl-" "benzoic acid, 2-[(phenylmethyl)amino]-" "anthranilic acid, polymer-bound" "2-[benzylamino]benzoic acid" "2-benzylamino-benzoic acid" "2-((phenylmethyl)amino)benzoic acid" "benzoic acid,2-[(phenylmethyl)amino]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -167500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     576.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=27670.0
 }

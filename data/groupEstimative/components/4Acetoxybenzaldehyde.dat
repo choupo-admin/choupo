@@ -40,6 +40,7 @@ groups
 aliases     ( "(4-methanoylphenyl) ethanoate" "4-formylphenyl acetate" "p-acetoxybenzaldehyde" "benzaldehyde, 4-(acetyloxy)-" "4-acetoxy benzaldehyde" "4-acetyloxybenzaldehyde" "(4-formylphenyl) acetate" "p-hydroxybenzaldehyde acetate" "acetic acid 4-formylphenyl ester" "benzaldehyde, acetate" "benzaldehyde,4-(acetyloxy)-" "p-formylphenyl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -244860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     526.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-138730.0
 }

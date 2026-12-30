@@ -35,6 +35,7 @@ groups
 aliases     ( "pentadecyl ethanoate" "1-pentadecanol acetate" "pentadecanyl acetate" "acetic acid pentadecyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -711490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     869.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-218110.0
 }

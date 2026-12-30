@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxycyclohexanol" "cyclohexanol, 2-methoxy-" "cyclohexanol, 2-methoxy-, trans-" "trans-2-methoxycyclohexanol" "cyclohexanol,2-methoxy-,cis-" "cyclohexanol,2-methoxy-,trans-" "cyclohexanol, 2-methoxy-, cis-" "(1r, 2r)-2-methoxycyclohexanol" "2-methoxycyclohexanol, mixture of cis and trans" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -438280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     417.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-217020.0
 }

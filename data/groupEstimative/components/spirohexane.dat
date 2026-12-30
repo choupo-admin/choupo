@@ -35,6 +35,7 @@ groups
 aliases     ( "spiro[2.3]hexane" "spirohexane(6ci,7ci,8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   14010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     321.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=123360.0
 }

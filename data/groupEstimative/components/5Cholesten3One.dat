@@ -35,6 +35,7 @@ groups
 aliases     ( "(8s,9s,10r,13r,14s,17r)-10,13-dimethyl-17-[(2r)-6-methylheptan-2-yl]-1,2,4,7,8,9,11,12,14,15,16,17-dodecahydrocyclopenta[a]phenanthren-3-one" "3-keto cholesterol" "cholest-5-en-3-one" "3-keto-5-cholestene" "oxidized cholesterol" "delta(sup 5)-cholestenone" "5-cholestenone" "3-ketocholesterol" "3-oxocholest-5-ene" "delta(5)-cholestenone" "cholestenone (delta 5)" " currency5-cholesten-3-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -452360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     859.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=225420.0
 }

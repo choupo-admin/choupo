@@ -40,6 +40,7 @@ groups
 aliases     ( "2-chloroethyl(triethoxy)silane" "(2-chloroethyl)(triethoxy)silane" "silane, (2-chloroethyl)triethoxy-" "silane,(2-chloroethyl)triethoxy-" "2-chloroethyltriethoxysilane;c 3281;triethoxysilylethyl chloride;b-chloroethyltriethoxysilane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -732470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     661.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-415210.0
 }

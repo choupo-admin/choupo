@@ -35,6 +35,7 @@ groups
 aliases     ( "20-ethyl-1,6,16-trimethoxy-4-(methoxymethyl)aconitane-7,8,14-triol" "aconitane-7,8,14-triol, 20-ethyl-4-(methoxymethyl)-1,6,16-trimethoxy-, (1-alpha,6-beta,14-alpha,16-beta)-" "browniine (7ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1121990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     783.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-271490.0
 }

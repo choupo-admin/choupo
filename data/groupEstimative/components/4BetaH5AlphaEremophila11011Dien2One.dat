@@ -35,6 +35,7 @@ groups
 aliases     ( "4,4a-dimethyl-6-prop-1-en-2-yl-3,4,5,6,7,8-hexahydronaphthalen-2-one" "2(3h)-naphthalenone, 4,4a,5,6,7,8-hexahydro-4,4a-dimethyl-6-(1-methylethenyl)-, (4r,4as,6r)-" "2(3h)-naphthalenone, 4,4a,5,6,7,8-hexahydro-4,4a-dimethyl-6-(1-methylethenyl)-, [4r-(4.alpha.,4a.alpha.,6.beta.)]-" "6-isopropenyl-4,4a-dimethyl-4,4a,5,6,7,8-hexahydro-2(3h)-naphthalenone" "2(3h)-naphthalenone, 4,4a,5,6,7,8-hexahydro-4,4a-dimethyl-6-(1-methylethenyl)-" "4,4a-dimethyl-6-(prop-1-en-2-yl)-4,4a,5,6,7,8-hexahydronaphthalen-2(3h)-one" "(4r,4as,6r)-4,4a-dimethyl-6-(prop-1-en-2-yl)-4,4a,5,6,7,8-hexahydronaphthalen-2(3h)-one" "2(3h)-naphthalenone, 4,4a,5,6,7,8-hexahydro-4, 4a-dimethyl-6-(1-methylethenyl)-, [4r-(4?,4a?,6ss)]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -212820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     535.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=112350.0
 }

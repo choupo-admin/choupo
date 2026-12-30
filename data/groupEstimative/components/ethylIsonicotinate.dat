@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl pyridine-4-carboxylate" "isonicotinic acid, ethyl ester" "4-picolinic acid ethyl ester" "4-carbethoxypyridine" "4-pyridinecarboxylic acid, ethyl ester" "isonicotinic acid ethyl ester" "ethyl 4-pyridinecarboxylate" "4-carboethoxypyridine" "gamma-pyridinecarboxylic acid ethyl ester" ".gamma.-pyridinecarboxylic acid ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -256410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     425.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-104430.0
 }

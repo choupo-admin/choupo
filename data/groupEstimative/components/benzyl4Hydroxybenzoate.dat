@@ -35,6 +35,7 @@ groups
 aliases     ( "(phenylmethyl) 4-oxidanylbenzoate" "benzylparaben" "benzyl p-hydroxybenzoate" "nipabenzyl" "parosept" "benzyl paraben" "benzyl parasept" "benzyl tegosept" "benzyl-parasept" "solbrol z" "benzyl parahydroxybenzoate" "phenylmethyl 4-hydroxybenzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -353820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     566.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-173170.0
 }

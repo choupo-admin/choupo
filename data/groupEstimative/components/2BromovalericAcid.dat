@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanylpentanoic acid" "2-bromopentanoic acid" ".alpha.-bromovaleric acid" "pentanoic acid, 2-bromo-" "alpha-bromovaleric acid" "alpha-bromopentanoic acid" "valeric acid, 2-bromo-" "alpha-bromo-n-valeric acid" ".alpha.-bromopentanoic acid" "valeric acid, alpha-bromo-" "valeric acid, .alpha.-bromo-" "valeric acid, 2-bromo- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -475750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     445.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-340810.0
 }

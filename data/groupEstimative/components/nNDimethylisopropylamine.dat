@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethylpropan-2-amine" "dimethylisopropylamine" "2-propanamine, n,n-dimethyl-" "ethylamine, n,n,1-trimethyl-" "n-isopropyldimethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -84280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     357.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=99560.0
 }

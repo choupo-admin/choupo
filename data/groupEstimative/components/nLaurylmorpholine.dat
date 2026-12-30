@@ -35,6 +35,7 @@ groups
 aliases     ( "4-dodecylmorpholine" "morpholine, 4-dodecyl-" "n-dodecylmorpholine" "dodecyl morpholine" "4-dodecyl-morpholine" "4-(n-dodecyl)morpholine;4-dodecylmorpholine; 4-laurylmorpholine; busan 2180; busperse 2180; ddm;n-dodecylmorpholine; n-laurylmorpholine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -357220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     735.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=152760.0
 }

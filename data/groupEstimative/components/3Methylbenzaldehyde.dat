@@ -40,6 +40,7 @@ groups
 aliases     ( "m-tolualdehyde" "benzaldehyde, 3-methyl-" "m-methylbenzaldehyde" "3-tolylaldehyde" "m-tolyl aldehyde" "3-tolualdehyde" "m-toluylaldehyde" "m-tolylaldehyde" "m-tolualdehyde, b" "3-methyl-benzaldehyd" "3-methyl-benzaldehyde" "agn-pc-0cqttd" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   93060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     435.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=163220.0
 }

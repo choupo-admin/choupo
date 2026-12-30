@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(6-oxidanylnaphthalen-2-yl)propanoic acid" "amphihydroxynaphthyl-b-propionic acid" "6-hydroxy-2-naphthalenepropanoic acid" "2-naphthalenepropanoic acid, 6-hydroxy-" "2-hydroxy-6-naphthalenepropionic acid" "6-hydroxy-2-naphthalenepropionic acid" "2-naphthalenepropanoicacid, 6-hydroxy-" "2-naphthalenepropionic acid, 6-hydroxy-" "3-(6-hydroxynaphthalen-2-yl)propanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -423100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     520.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-230520.0
 }

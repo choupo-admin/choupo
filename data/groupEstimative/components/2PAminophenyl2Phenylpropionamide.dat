@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-aminophenyl)-2-phenyl-propanamide" "2-phenyl-2-(p-aminophenyl)propionamide" "propionamide, 2-(p-aminophenyl)-2-phenyl-" "2-(4-aminophenyl)-2-phenylpropanamide" "2-fenil-2-(p-aminofenil)propionammide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   54910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     612.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=297430.0
 }

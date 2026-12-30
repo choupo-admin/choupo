@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-1,3-bis(chloranyl)prop-1-ene" "telone ii" "nematox" "telone" "nemex" "1,3-dichloropropylene" "1-propene, 1,3-dichloro-" "di-trapex cp" "1,3-dichloropropene" "dorlone" "trans-telone" "trans-1,3-dichloropropylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -19510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     333.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=30740.0
 }

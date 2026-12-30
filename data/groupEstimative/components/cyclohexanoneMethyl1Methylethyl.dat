@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methyl-4-propan-2-yl-cyclohexan-1-one" "2-methyl-4-(propan-2-yl)cyclohexanone" "2-methyl-4-propan-2-ylcyclohexan-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -358730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     384.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-74970.0
 }

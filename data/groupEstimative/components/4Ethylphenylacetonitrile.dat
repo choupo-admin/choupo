@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-ethylphenyl)ethanenitrile" "2-(4-ethylphenyl)acetonitrile" "acetonitrile,(p-ethylphenyl)- (6ci,7ci);(4-ethylphenyl)acetonitrile;4-ethylbenzeneacetonitrile;4-ethylbenzyl cyanide;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   140210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     439.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=269280.0
 }

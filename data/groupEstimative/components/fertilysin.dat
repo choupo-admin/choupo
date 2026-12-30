@@ -35,6 +35,7 @@ groups
 aliases     ( "n-[8-[2,2-bis(chloranyl)ethanoylamino]octyl]-2,2-bis(chloranyl)ethanamide" "bis-diamine" "bisdiamine" "fertilysine" "fertilysine n" "n,n'-octamethylenebis(dichloroacetamide)" "win 18,446" "n,n'-(octane-1,8-diyl)bis(2,2-dichloroacetamide)" "n,n'-bis(dichloroacetyl)-1,8-octamethylenediamine" "n,n-bis(dichloroacetyl)-1,8-octanediamine" "n,n'-bis(dichloracetyl)-1,8-octanediamine" "n,n'-bis(dichloroacetyl)-1,8-diaminooctane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -482750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     872.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-81500.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "bromanylcyclopropane" "cyclopropyl bromide" "cyclopropane, bromo-" "cyclopropylbromide" "bromo-cyclopropan" "bromo-cyclopropane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -6120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     233.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=49450.0
 }

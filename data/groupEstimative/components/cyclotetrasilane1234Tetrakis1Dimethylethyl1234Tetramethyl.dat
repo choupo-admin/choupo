@@ -40,6 +40,7 @@ groups
 aliases     ( "1,2,3,4-tetratert-butyl-1,2,3,4-tetramethyl-1,2,3,4-tetrasiletane" "1,2,3,4-tetratert-butyl-1,2,3,4-tetramethyltetrasiletane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -825990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1177.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-185400.0
 }

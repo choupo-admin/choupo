@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[bis(2-hydroxyethyl)amino]ethanoic acid" "n,n-bis(2-hydroxyethyl)glycine" "diethylolglycine" "dihydroxyethylglycine" "diethanol glycine" "bicene" "n,n-dihydroxyethylglycine" "n,n-di(2-hydroxyethyl)glycine" "n,n-dihydroxyethyl glycine" "fe-3-specific" "bis(2-hydroxyethyl)glycine" "dheg" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -754370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     560.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-507130.0
 }

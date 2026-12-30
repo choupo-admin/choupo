@@ -35,6 +35,7 @@ groups
 aliases     ( "ethenol, 1-phenyl-2,2-bis(2,4,6-trimethylphenyl)-" "benzenemethanol, a-[bis(2,4,6-trimethylphenyl)methylene]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   6210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     848.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=373790.0
 }

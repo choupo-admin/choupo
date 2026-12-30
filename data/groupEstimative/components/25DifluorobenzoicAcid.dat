@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-bis(fluoranyl)benzoic acid" "2,5-difluorobenzoicacid" "2,5-difluoro-benzoic acid" "benzoic acid, 2,5-difluoro-" "qvr bf ef" "2,5-difluorobenzoic acid 98%" "lbqmiavigllbgw-uhfffaoysa-" "2991-28-8 2,5-difluorobenzoic acid" "2,5-difluorobenzoate;2,5-difluorobenzoicacid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -716710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     426.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-632320.0
 }

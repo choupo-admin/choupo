@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-methylphenyl)ethanal" "p-tolylacetaldehyde" "benzeneacetaldehyde, 4-methyl-" "p-methylphenylacetaldehyde" "4-tolylacetaldehyde" "2-(4-methylphenyl)acetaldehyde" "acetaldehyde, p-tolyl-" "4-methylbenzeneacetaldehyde" "methylphenylacetaldehyde, p-" "lilac acetaldehyde" "p-tolylactaldehyde" "2-p-tolylacetaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -89610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     412.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=28160.0
 }

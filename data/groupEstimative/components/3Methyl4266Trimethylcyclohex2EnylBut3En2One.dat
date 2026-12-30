@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methyl-4-(2,6,6-trimethylcyclohex-2-en-1-yl)but-3-en-2-one" "isonaline 70" "3-buten-2-one, 3-methyl-4-(2,6,6-trimethyl-2-cyclohexen-1-yl)-" "3-buten-2-one, 3-methyl-4-(2,6,6-trimethyl-2-cyclohexen-1-yl)-, (e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -241910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     670.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=41330.0
 }

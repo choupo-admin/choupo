@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r,6s)-6-azanylcyclohex-3-ene-1-carboxylic acid" "aa004" "(1r,6s)-6-aminocyclohex-3-ene-1-carboxylic acid" "3-cyclohexene-1-carboxylic acid, 6-amino-, (1r,6s)-" "3-cyclohexene-1-carboxylicacid, 6-amino-, (1r,6s)-" "3-cyclohexene-1-carboxylicacid, 6-amino-, (1r-cis)-; (1r,2s)-2-amino-4-cyclohexene-1-carboxylic acid;cis-(1r,2s)-2-amino-4-cyclohexene-1-carboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -412530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     423.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-222700.0
 }

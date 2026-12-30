@@ -40,6 +40,7 @@ groups
 aliases     ( "n,n-diethyl-3-trimethoxysilyl-propan-1-amine" "n,n-diethyl-3-(trimethoxysilyl)propylamine" "(n,n-diethyl-3-aminopropyl)trimethoxysilane" "n,n-diethyl-3-(trimethoxysilyl)propan-1-amine" "1-propanamine, n,n-diethyl-3-(trimethoxysilyl)-" "u632" "n,n-diethyl-3-trimethoxysilyl-1-propanamine" "n,n-diethyl-3-trimethoxysilylpropan-1-amine" "1-propanamine,n,n-diethyl-3-(trimethoxysilyl)-" "3-(diethylamino)propyltrimethoxysilane;3-n,n-diethylaminopropyltrimethoxysilane;n,n-diethyl-3-(trimethoxysilyl)-1-propanamine;n,n-diethyl-3-(trimethoxysilyl)propylamine;n,n-diethyl-3-aminopropyltrimethoxysilane;sid 3396.0;silar 1104;[3-(diethylamino)propyl]trimethoxysilane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -690480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     721.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-275660.0
 }

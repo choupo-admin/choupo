@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6,8-trimethylnonan-4-yl octadecanoate" "2,6,8-trimethylnonan-4-yl stearate" "octadecanoic acid 3,5-dimethyl-1-(2-methylpropyl)hexyl ester" "octadecanoic acid, 3,5-dimethyl-1-(2-methylpropyl)hexyl ester" "3,5-dimethyl-1-(2-methylpropyl)hexyl stearate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1000930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1337.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-118410.0
 }

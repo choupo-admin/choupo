@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylethyl undec-10-enoate" "10-undecenoic acid, 2-phenylethyl ester" "10-undecenoic acid,2-phenylethyl ester" "10-undecenoicacid, phenethyl ester (6ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -390810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     836.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1020.0
 }

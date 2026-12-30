@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohexanamine" "aminocyclohexane" "hexahydroaniline" "hexahydrobenzenamine" "aminohexahydrobenzene" "1-aminocyclohexane" "cyclohexyl amine" "1-cyclohexylamine" "aniline, hexahydro-" "benzenamine, hexahydro-" "aminocylcohexane" "1-amino-cyclohexane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -79060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     410.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=90540.0
 }

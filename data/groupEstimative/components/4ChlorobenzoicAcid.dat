@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranylbenzoic acid" "p-chlorobenzoic acid" "benzoic acid, 4-chloro-" "p-chlorbenzoic acid" "benzoic acid, p-chloro-" "chlorodracylic acid" "p-carboxychlorobenzene" "4-chloro-benzoic acid" "para-chlorobenzoic acid" "pcba" "mycosid" "acido p-clorobenzoico" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -328760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     402.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-245000.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "(2s,3r,4r,5r)-4-[(2s,3r,4s,5r,6r)-6-(hydroxymethyl)-3,4,5-tris(oxidanyl)oxan-2-yl]oxyhexane-1,2,3,5,6-pentol;hydrate" "d-lactitol monohydrate" "4-o-beta-d-galactopyranosyl-d-glucitol" "4-o-beta-d-galactopyranosyl-d-glucitol monohydrate" "d-glucitol, 4-o-beta-d-galactopyranosyl-, monohydrate" "portolac (tn)" "lactitol (monohydrate)" "lactitol hydrate (jan)" "c12h24o11.h2o" "4-o-" "a-d-galactopyranosyl-d-glucitol" "d-glucitol,4-o-b-d-galactopyranosyl-, monohydrate(9ci);" "(2s,3r,4r,5r)-4-[(2s,3r,4s,5r,6r)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]oxyhexane-1,2,3,5,6-pentol hydrate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1973460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1036.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1388490.0
 }

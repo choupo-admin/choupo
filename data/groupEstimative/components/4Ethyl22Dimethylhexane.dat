@@ -35,6 +35,7 @@ groups
 aliases     ( "4-ethyl-2,2-dimethyl-hexane" "hexane, 4-ethyl-2,2-dimethyl-" "hexane,4-ethyl-2,2-dimethyl-" "2,2-dimethyl-4-ethylhexane;4-ethyl-2,2-dimethylhexane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -263760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     497.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=33720.0
 }

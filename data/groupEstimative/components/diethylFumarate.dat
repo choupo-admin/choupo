@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl (e)-but-2-enedioate" "fumaric acid, diethyl ester" "anti-psoriaticum" "diethyl (2e)-but-2-enedioate" "2-butenedioic acid (e)-, diethyl ester" "fumaric acid diethyl ester" "trans-2-butenedioic acid diethyl ester" "2-butenedioic acid (2e)-, diethyl ester" "2-butenedioic acid(e)-,diethyl ester" "(e)-but-2-enedioic acid diethyl ester" "2-butenedioic acid, diethyl ester, (e)-" "2-butenedioic acid (2e)-, 1,4-diethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -725790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     563.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-524040.0
 }

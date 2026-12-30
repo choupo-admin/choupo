@@ -35,6 +35,7 @@ groups
 aliases     ( "2-naphthalen-1-ylethanamide" "1-naphthylacetamide" "rootone" "frufix" "2-(1-naphthyl)acetamide" "amid-thin" "dirigol n" "alpha-naa amide" "alpha-naphthaleneacetamide" "amid-thin w" "naam" "naphthaleneacetamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   46330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     480.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=197120.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(3s,6s)-6-propylpiperidin-3-ol" "(3s-trans)-6-propyl-3-piperidinol" "3-piperidinol, 6-propyl-, (3s-trans)-" "3-piperidinol, 6-propyl-, (3s-trans)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -288890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     439.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-15890.0
 }

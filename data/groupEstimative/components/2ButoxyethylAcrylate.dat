@@ -35,6 +35,7 @@ groups
 aliases     ( "2-butoxyethyl prop-2-enoate" "2-butoxyethoxy acrylate" "butyl cellosolve acrylate" "2-propenoic acid, 2-butoxyethyl ester" "acrylic acid, butoxyethyl ester" "acrylic acid, 2-butoxyethyl ester" "2-n-butoxyethyl acrylate" "2-propenoic acid,2-butoxyethyl ester" "acrylic acid, 2-butoxyethyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -553160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     564.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-302630.0
 }

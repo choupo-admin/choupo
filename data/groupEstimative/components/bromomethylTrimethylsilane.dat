@@ -40,6 +40,7 @@ groups
 aliases     ( "bromomethyl(trimethyl)silane" "(trimethylsilyl)methyl bromide" "silane, (bromomethyl)trimethyl-" "(bromomethyl)(trimethyl)silane" "bromomethyltrimethylsilane" "silane,(bromomethyl)trimethyl-" "(trimethylsilyl)methylbromide;[trimethyl][bromomethyl]silane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -211180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     489.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-107640.0
 }

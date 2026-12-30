@@ -35,6 +35,7 @@ groups
 aliases     ( "(3r,4r)-3,4-dihydrobenzo[a]anthracene-3,4-diol" "benz(a)anthracene-3,4-dihydrodiol" "(+-)-trans-benz(a)anthracene-3,4-dihydrodiol" "(+/-)-trans-benz(a)anthracene-3,4-dihydrodiol" "(-)(3r,4r)-trans-benz(a)anthracene-3,4-diol" "trans-3,4-dihydro-3,4-dihydroxybenz(a)anthracene" "trans-3,4-dihydro-3,4-dihydroxybenzo(a)anthracene" "trans-3,4-dihydroxy-3,4-dihydrobenz(a)anthracene" "trans-3,4-dihydroxy-3,4-dihydrobenzo(a)anthracene" "trans-(+-)-3,4-dihydrobenz(a)anthracene-3,4-diol" "(-)(3r,4r)-trans-3,4-dihydro-3,4-dihydroxybenz(a)anthracene" "(-)(3r,4r)trans-3,4-dihydro-3,4-dihydroxybenzo(a)anthracene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -30970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     466.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=194760.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "6-methyl-n-(phenylmethyl)pyridin-2-amine" "2-benzylamino-6-methylpyridine" "2-pyridinamine, 6-methyl-n-(phenylmethyl)-" "(6-methyl(2-pyridyl))benzylamine" "n-(benzyl)-6-methylpyridin-2-amine" "6-methyl-n-(phenylmethyl)-2-pyridinamine" "2-pyridinamine,6-methyl-n-(phenylmethyl)-" "2-picoline,6-benzylamino- (6ci); 2-(benzylamino)-6-methylpyridine;6-(benzylamino)-2-picoline; n-benzyl-6-methyl-2-aminopyridine;n-benzyl-6-methyl-2-pyridinamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   236200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     496.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=440210.0
 }

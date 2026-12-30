@@ -35,6 +35,7 @@ groups
 aliases     ( "(3s,3as,5ar,5br,7s,7as,11ar,11br,13ar,13bs)-5a,5b,8,8,11a,13b-hexamethyl-3-(2-oxidanylpropan-2-yl)-1,2,3,3a,4,5,6,7,7a,9,10,11,11b,12,13,13a-hexadecahydrocyclopenta[a]chrysen-7-ol" "a'-neogammacerane-6,22-diol, (6alpha)-" "zeorin" "zeorin, zeorine" "(3s,3as,5ar,5br,7s,7as,11ar,11br,13ar,13bs)-3-(2-hydroxypropan-2-yl)-5a,5b,8,8,11a,13b-hexamethyl-1,2,3,3a,4,5,6,7,7a,9,10,11,11b,12,13,13a-hexadecahydrocyclopenta[a]chrysen-7-ol" "(6s,9s,20s,1r,2r,14r)-6-(1-hydroxy-isopropyl)-1,2,9,14,18,18-hexamethylpentacyclo[11.8.0.0<2,10>.0<5,9>.0<14,19>]henicosan-20-ol; a'-neogammacerane-6,22-diol, (6alpha)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -694540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1149.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=88360.0
 }

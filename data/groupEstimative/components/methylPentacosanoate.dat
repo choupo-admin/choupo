@@ -35,6 +35,7 @@ groups
 aliases     ( "pentacosanoic acid, methyl ester" "pentacosanoic acid methyl ester" "pentacosanoic acid,methyl ester" "a54064e3-ac5b-482d-bd24-6596fcd48d2e" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -897250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1220.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-142330.0
 }

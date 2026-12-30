@@ -35,6 +35,7 @@ groups
 aliases     ( "1,4:5,8-dimethanonaphthalen-2(1h)-one, octahydro-, (1alpha,4alpha,4abeta,5beta,8beta,8abeta)-" "1,4:5,8-dimethanonaphthalen-2(1h)-one, octahydro-, (1.alpha.,4.alpha.,4a.beta.,5.beta.,8.beta.,8a.beta)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -178190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     98.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=155150.0
 }

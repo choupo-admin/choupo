@@ -35,6 +35,7 @@ groups
 aliases     ( "propyl 3-chloranylbutanoate" "n-propyl 3-chlorobutyrate" "butanoic acid, 3-chloro, propyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -526110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     503.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-316680.0
 }

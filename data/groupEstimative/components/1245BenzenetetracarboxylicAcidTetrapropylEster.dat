@@ -35,6 +35,7 @@ groups
 aliases     ( "tetrapropyl benzene-1,2,4,5-tetracarboxylate" "1,2,4,5-benzene-tetracarboxylic acid tetrapropyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1564410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1093.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1023600.0
 }

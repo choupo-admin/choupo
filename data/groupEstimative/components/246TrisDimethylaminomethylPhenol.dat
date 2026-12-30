@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4,6-tris[(dimethylamino)methyl]phenol" "sumicure d" "dmp-30" "dmp 30" "dmf 3" "actiron nx 3" "ancamine k 54" "capcure eh 30" "anchor k 54" "dabco tmr 30" "phenol, 2,4,6-tris[(dimethylamino)methyl]-" "2,4,6-tri(dimethylaminomethyl)phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -114060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     696.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=346290.0
 }

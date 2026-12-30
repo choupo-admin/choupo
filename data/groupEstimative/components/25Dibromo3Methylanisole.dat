@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-bis(bromanyl)-1-methoxy-3-methyl-benzene" "benzene, 2,5-dibromo-1-methoxy-3-methyl-" "2,5-dibromo-1-methoxy-3-methylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -85890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     456.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=23640.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "tridec-2-enal" "2-tridecen-1-al" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -280010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     674.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=39280.0
 }

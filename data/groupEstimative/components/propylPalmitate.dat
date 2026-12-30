@@ -35,6 +35,7 @@ groups
 aliases     ( "propyl hexadecanoate" "hexadecanoic acid, propyl ester" "palmitic acid propyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -752770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     947.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-201270.0
 }

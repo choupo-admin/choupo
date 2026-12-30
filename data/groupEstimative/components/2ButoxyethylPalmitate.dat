@@ -35,6 +35,7 @@ groups
 aliases     ( "2-butoxyethyl hexadecanoate" "hexadecanoic acid, 2-butoxyethyl ester" "hexadecanoic acid 2-butoxyethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -946910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1075.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-281010.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "9h-fluoren-9-ol" "9-fluorenol" "fluoren-9-ol" "9-hydroxy fluorene" "fluorenol" "diphenylene carbinol" "fluorene,9-hydroxy" "9-hydroxyfluorene; 9-fluorenol" "afmveszoykhdbj-uhfffaoysa-" "9h-fluoren-9-ol, 8a,9a-dihydro-" "l899" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   71360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     357.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=212270.0
 }

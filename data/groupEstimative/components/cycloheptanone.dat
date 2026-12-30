@@ -35,6 +35,7 @@ groups
 aliases     ( "suberone" "suberon" "ketoheptamethylene" "cycloheptanon" "cycloheptyloxy" "cycloheptan-1-one" "1-oxocycloheptane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -257010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     381.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-94470.0
 }

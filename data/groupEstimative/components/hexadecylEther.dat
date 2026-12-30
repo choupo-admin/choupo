@@ -35,6 +35,7 @@ groups
 aliases     ( "1-hexadecoxyhexadecane" "dihexadecyl ether" "dicetyl ether" "hexadecane, 1,1'-oxybis-" "cetyl ether" "hexadecane,1'-oxybis-" "n-hexadecyl ether" "1-(hexadecyloxy)hexadecane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -836030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1413.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=113560.0
 }

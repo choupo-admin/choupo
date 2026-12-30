@@ -35,6 +35,7 @@ groups
 aliases     ( "1-bromanyl-4-(chloromethyl)benzene" "1-bromo-4-(chloromethyl)benzene" "p-bromobenzyl chloride" "4-bromo-alpha-chlorotoluene" "benzene, 1-bromo-4-(chloromethyl)-" "4-bromobenzylchloride" "4-bromo-1-(chloromethyl)benzene" "p-bromo-alpha-chlorotoluene" "589-17-3 4-bromobenzyl chloride" "toluene,p-bromo-a-chloro- (6ci,7ci,8ci);1-bromo-4-(chloromethyl)benzene;4-bromobenzyl chloride;p-bromo-a-chlorotoluene;p-bromobenzylchloride;a-chloro-4-bromotoluene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   47840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     400.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=113230.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[2,2-bis(prop-1-en-2-yloxymethyl)butoxycarbonyl]benzene-1,3-dicarboxylic acid" "1,2,4-benzenetricarboxylic acid 2,2-bis[(2-allyloxy)methyl]butyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1322910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     978.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-827680.0
 }

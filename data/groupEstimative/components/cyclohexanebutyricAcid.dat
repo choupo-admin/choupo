@@ -35,6 +35,7 @@ groups
 aliases     ( "4-cyclohexylbutanoic acid" "4-cyclohexylbutyric acid" "cyclohexanebutanoic acid" "4-cyclohexanebutyric acid" "cyclohexane-butyric acid" "cyclohexanebutyric acid (8ci)" "uvzmngnfervgrc-uhfffaoysa-" "2218-80-6 (copper salt)" "3906-55-6 (nickel salt)" "38582-17-1 (cobalt salt)" "38582-18-2 (zinc salt)" "62637-99-4 (lead salt)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -545680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     568.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-286140.0
 }

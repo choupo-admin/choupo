@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-diethylhexadecylamine" "1-hexadecanamine,n,n-diethyl-" "1-hexadecanamine, n,n-diethyl-" "cetylamine,n,n-diethyl- (4ci); hexadecylamine, n,n-diethyl- (6ci,8ci);diethylhexadecylamine; hexadecyldiethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -388600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     951.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=228300.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,3,4,4-pentakis(chloranyl)but-3-enoic acid" "2,2,3,4,4-pentachloro-3-butenoic acid" "3-butenoic acid, pentachloro-" "3-butanoic acid, 2,2,3,4,4-pentachloro-" "3-butenoic acid, 2,2,3,4,4-pentachloro-" "pentachloro-3-butenoicacid" "2,2,3,4,4-pentachlorobut-3-enoic acid" "3-butenoic acid,2,2,3,4,4-pentachloro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -465970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     478.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-354800.0
 }

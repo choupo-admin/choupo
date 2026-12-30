@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethyl(phenylmethoxy)silane" "benzyloxytrimethylsilane" "silane, trimethyl(phenylmethoxy)-" "agn-pc-00a6ob" "benzene,[[(trimethylsilyl)oxy]methyl]-" "silane,(benzyloxy)trimethyl- (6ci,7ci,8ci);silane, trimethyl(phenylmethoxy)- (9ci);(benzyloxy)trimethylsilane;benzyl alcohol trimethylsilyl ether;benzyltrimethylsilyl ether;phenyl(trimethylsiloxy)methane;trimethyl(benzyloxy)silane;trimethyl(phenylmethoxy)silane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -257040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     576.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-64030.0
 }

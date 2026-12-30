@@ -35,6 +35,7 @@ groups
 aliases     ( "bicyclo[2.2.1]heptan-3-ol" "norborneol" "exo-norbornyl alcohol" "2-norbornanol" "norbornyl alcohol" "exo-norbornanol" "exo-norborneol" "exo-2-norborneol" "exo-2-norbornanol" "exo-2-norbornyl alcohol" "2-norbornanol, exo-" "2-norbornanol, endo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -220940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     276.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-27070.0
 }

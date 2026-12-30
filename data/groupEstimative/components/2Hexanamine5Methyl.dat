@@ -35,6 +35,7 @@ groups
 aliases     ( "5-methylhexan-2-amine" "1,4-dimethylpentylamine" "2-amino-5-methylhexane" "5-methyl-2-hexylamine" "pentylamine, 1,4-dimethyl-" "5-methylhex-2-ylamine" "pentylamine,4-dimethyl-" "2-amino-5-methyl hexane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -164580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     461.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=69630.0
 }

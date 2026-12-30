@@ -35,6 +35,7 @@ groups
 aliases     ( "benzene, p-bis(1-methylnonyl)-" "benzene, p-bis(1-methylnonyl)-," );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -365470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1037.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=265940.0
 }

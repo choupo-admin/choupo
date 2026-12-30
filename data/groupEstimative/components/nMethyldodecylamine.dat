@@ -35,6 +35,7 @@ groups
 aliases     ( "n-methyldodecan-1-amine" "dodecylmethylamine" "dodecyl-methyl-amine" "dodecyl(methyl)amine" "n-dodecyl-n-methylamine" "1-dodecanamine,n-methyl-" "1-dodecanamine, n-methyl-" "2292-50-4 (hydrochloride)" "1-dodecanamine, n-methyl- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -258180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     703.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=147970.0
 }

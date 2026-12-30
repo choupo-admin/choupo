@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopentylmethylcyclopentane" "methane, dicyclopentyl-(6ci,7ci,8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -149410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     483.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=114840.0
 }

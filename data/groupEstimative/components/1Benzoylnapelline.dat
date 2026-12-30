@@ -35,6 +35,7 @@ groups
 aliases     ( "12,3,6a-ethanylylidene-9,11a-methanoazuleno(2,1-b)azocine-6,8,11-triol, tetradecahydro-1-ethyl-3-methyl-10-methylene-, 6-benzoate, (3r-(3-alpha,6-beta,6a-alpha,6b-alpha,8-beta,9-beta,11a,11a-beta,12a,12a-beta,14r*))-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -494510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     777.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=195040.0
 }

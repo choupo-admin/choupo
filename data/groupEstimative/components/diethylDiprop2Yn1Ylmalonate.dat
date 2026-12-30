@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl 2,2-bis(prop-2-ynyl)propanedioate" "diethyl, dipropargyl malonate" "diethyl diprop-2-yn-1-ylpropanedioate" "bim-0019120.p001" "diethyl 2,2-diprop-2-ynylpropane-1,3-dioate" "propanedioic acid,2,2-di-2-propyn-1-yl-, 1,3-diethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -371160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     665.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-113180.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-propan-2-yl-3-(4-propan-2-ylphenyl)benzene" "3,4'-diisopropyl-1,1'-biphenyl" "1-(methylethyl)-3-[4-(methylethyl)phenyl]benzene" "3,4'-di-iso-propylbiphenyl" "1,1'-biphenyl,3,4'-bis(1-methylethyl)-" "1,1'-biphenyl, 4,4'-bis(1-methylethyl)-" "3,4'-bis(1-methylethyl)-1,1'-biphenyl;3,4'-diisopropylbiphenyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   24710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     612.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=301360.0
 }

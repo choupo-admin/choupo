@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylsulfanylethanol" "ethanol, 2-(methylthio)-" "methylthioethanol" "2-hydroxyethyl methyl sulfide" "beta-hydroxyethyl methyl sulfide" "2-(methylsulfanyl)ethanol" "hydroxyethyl methyl sulfide" "2-methylmercaptoethanol" "2-(methylthio) ethanol" "2-(methylmercapto)ethanol" "2-[methylmercapto]ethanol" "methylmercaptoethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -215610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     385.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-129320.0
 }

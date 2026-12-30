@@ -35,6 +35,7 @@ groups
 aliases     ( "deca-1,5,9-triene" "1,5,9-decatriene, mixture of cis and trans" "1,5,9-decatriene, (z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   118350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     529.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=289220.0
 }

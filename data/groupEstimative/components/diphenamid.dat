@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethyl-2,2-diphenyl-ethanamide" "fenam" "n,n-dimethyl-2,2-diphenylacetamide" "difenamide" "diherbid" "trefmid" "rideon" "dimid" "dymid" "enide" "zarur" "enide 50w" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   49160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     599.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=288080.0
 }

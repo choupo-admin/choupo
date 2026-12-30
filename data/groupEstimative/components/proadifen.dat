@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(diethylamino)ethyl 2,2-diphenylpentanoate" "bctb" "ethyl aprofen" "proadifen [inn]" "proadifene [inn-french]" "proadifenum [inn-latin]" "2-diethylaminoethyl propyldiphenylacetate" "2-diethylaminoethyl-2,2-diphenylvalerate" "benzeneacetic acid, alpha-phenyl-alpha-propyl-, 2-(diethylamino)ethyl ester" "2,2-diphenylpentansaeure-2-diethylaminoethylester" "proadifene" "proadifeno" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -303490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     867.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=170850.0
 }

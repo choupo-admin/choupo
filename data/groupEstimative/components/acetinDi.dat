@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-acetyloxy-3-oxidanyl-propyl) ethanoate" "1,2,3-propanetriol, diacetate" "(hydroxymethyl)ethylene acetate" "glycerol diacetate" "1,2-diacylglycerol" "2,3-diacetin" "diacetylglycerol" "acetic acid, diglyceride" "glycerin diacetate" "glyceryl diacetate" "glycerine diacetate" "1,2-diacetin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -979880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     572.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-751940.0
 }

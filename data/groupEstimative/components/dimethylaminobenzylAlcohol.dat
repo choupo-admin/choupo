@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-(dimethylamino)phenyl]methanol" "4-(dimethylamino)benzyl alcohol" "(4-(dimethylamino)phenyl)methanol" "benzenemethanol, 4-(dimethylamino)-" "4-(dimethylamino)-benzenemethanol" "benzyl alcohol, p-(dimethylamino)-" "4-hydroxymethyl-n,n-dimethylaniline" "[4-(dimethylamino)phenyl]methan-1-ol" "n,n-dimethyl-4-(hydroxymethyl)aniline" "(4-dimethylaminophenyl)methanol" "p-(dimethylamino)benzyl alcohol" "benzenemethanol,4-(dimethylamino)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -88730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     460.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=101640.0
 }

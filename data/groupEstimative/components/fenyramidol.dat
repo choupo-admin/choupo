@@ -35,6 +35,7 @@ groups
 aliases     ( "1-phenyl-2-(pyridin-2-ylamino)ethanol" "evasprine" "phenyramidol" "bonapar" "cabral" "evasprin" "vilexin" "(+-)-phenyramidol" "feniramidolo [dcit]" "fenyramidol [inn:ban]" "fenyramidolum [inn-latin]" "benzenemethanol, .alpha.-[(2-pyridinylamino)methyl]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   90160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     544.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=310580.0
 }

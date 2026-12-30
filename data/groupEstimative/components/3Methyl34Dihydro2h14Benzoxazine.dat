@@ -35,6 +35,7 @@ groups
 aliases     ( "3j-356s" "3-methyl-2h,3h,4h-benzo[e]1,4-oxazine" "2h-1,4-benzoxazine,3,4-dihydro-3-methyl-" "3-methyl-3,4-dihydro-2h-benzo[b][1,4]oxazine" "2h-1,4-benzoxazine, 3,4-dihydro-3-methyl" "3-methyl-3,4-dihydro-2h-benzo[1,4]oxazine" "2,3-dihydro-3-methyl-4h-1,4-benzoxazine;3,4-dihydro-3-methyl-2h-1,4-benzoxazine; 3-methyl-3,4-dihydro-2h-1,4-benzoxazine;3-methyl-3,4-dihydro-2h-benzo[1,4]oxazine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -31580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     266.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=177920.0
 }

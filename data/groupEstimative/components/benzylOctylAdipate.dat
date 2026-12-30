@@ -35,6 +35,7 @@ groups
 aliases     ( "o1-octyl o6-(phenylmethyl) hexanedioate" "hexanedioic acid, octyl phenylmethyl ester" "benzyl octyl hexanedioate" "6-o-benzyl 1-o-octyl hexanedioate" "hexanedioic acid,1-octyl 6-(phenylmethyl) ester" "hexanedioic acid, 1-octyl 6-(phenylmethyl) ester" "hexanedioic acid o1-octyl ester o6-(phenylmethyl) ester" "adipicacid, benzyl octyl ester (6ci,7ci,8ci); hexanedioic acid, octyl phenylmethylester (9ci); adimoll bo; benzyl octyl adipate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -874800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     970.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-382390.0
 }

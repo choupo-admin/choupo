@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl 2-methylprop-2-enoate;2-methylidenebutanedioic acid" "butanedioic acid, methylene-, polymer with butyl 2-methyl-2-propenoate" "butanedioic acid, 2-methylene-, polymer with butyl 2-methyl-2-propenoate" "butyl 2-methylprop-2-enoate; 2-methylidenebutanedioic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1209810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     910.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-885790.0
 }

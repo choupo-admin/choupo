@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanyl-1,3,5-tritert-butyl-benzene" "2-bromo-1,3,5-tri-tert-butylbenzene" "1-bromo-2,4,6-tri-tert-butylbenzene" "2,4,6-tri-tert-butylbromobenzene" "2-bromo-1,3,5-tritert-butylbenzene" "bromobenzene, 2,4,6-tri-tert-butyl-" "benzene,2-bromo-1,3,5-tris(1,1-dimethylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -212650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     666.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=207040.0
 }

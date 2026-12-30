@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-hydroxyethyloxy)ethyl 2-chloranylethanoate" "2-(2-hydroxyethoxy)ethyl chloroacetate" "diethylene glycol monochloroacetate" "acetic acid, chloro-, 2-(2-hydroxyethoxy)ethyl ester" "2-(2-hydroxyethoxy)ethyl 2-chloroacetate" "acetic acid, 2-chloro-,2-(2-hydroxyethoxy)ethyl ester" "aceticacid, chloro-, 2-(2-hydroxyethoxy)ethyl ester (9ci); diethylene glycolmonochloroacetate; kuscide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -784640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     536.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-564480.0
 }

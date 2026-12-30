@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1-bis(chloranyl)-2,2-diethoxy-ethane" "dichloroacetaldehyde diethyl acetal" "1,1-dichloro-2,2-diethoxyethane" "ethane, 1,1-dichloro-2,2-diethoxy-" "dichloroacetal" "2,2-dichloro-1,1-diethyoxyethane" "ethane,1,1-dichloro-2,2-diethoxy-" "u262" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -473650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     460.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-239100.0
 }

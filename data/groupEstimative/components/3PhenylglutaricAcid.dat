@@ -35,6 +35,7 @@ groups
 aliases     ( "3-phenylpentanedioic acid" "3-phenyl-pentanedioic acid" "pentanedioic acid, 3-phenyl-" "glutaricacid, 3-phenyl- (6ci,7ci,8ci); 3-phenylglutaric acid; 3-phenylpentanedioicacid; b-phenylglutaric acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -739660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     574.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-536110.0
 }

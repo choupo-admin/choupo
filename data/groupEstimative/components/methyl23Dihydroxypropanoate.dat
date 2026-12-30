@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2,3-bis(oxidanyl)propanoate" "propanoic acid, 2,3-dihydroxy-, methyl ester, (+-)-" "propanoic acid, 2,3-dihydroxy-, methyl ester" "propanoic acid, 2,3-dihydroxy-, methyl ester, (.+/-.)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -752910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     455.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-603650.0
 }

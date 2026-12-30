@@ -35,6 +35,7 @@ groups
 aliases     ( "2-acetoxybenzoic acid, 2-hydroxybenzoic acid polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1218730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     851.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-958540.0
 }

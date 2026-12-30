@@ -35,6 +35,7 @@ groups
 aliases     ( "(1s,2r,4e,8e)-2,5,8-trimethylcyclododeca-4,8-dien-1-ol" "cyclododecadien-1-ol, trimethyl-" "hydroxytrimethylcyclododeca-1,5-diene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -415520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     750.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-76600.0
 }

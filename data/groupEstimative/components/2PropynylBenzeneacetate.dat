@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-2-ynyl 2-phenylethanoate" "benzeneacetic acid, 2-propynyl ester" "benzeneacetic acid, 2-propyn-1-yl ester" "prop-2-ynyl 2-phenylacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -59220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     498.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=66850.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "2-trimethylsilyloxy-n,n-bis(2-trimethylsilyloxyethyl)ethanamine" "triethylamine, 2,2',2''-tris(trimethylsiloxy)-" "silane, nitrilotris(ethyleneoxy)tris(trimethyl-" "2-[(trimethylsilyl)oxy]-n,n-bis{2-[(trimethylsilyl)oxy]ethyl}ethanamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1016920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1169.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-443080.0
 }

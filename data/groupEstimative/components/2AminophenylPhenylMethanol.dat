@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-aminophenyl)-phenyl-methanol" "2-aminobenzhydrol" "(2-aminophenyl)-phenylmethanol" "benzenemethanol, 2-amino-.alpha.-phenyl-" "(2-aminophenyl)phenylmethan-1-ol" "o-aminodiphenylcarbinol" "a-o-aminophenylbenzyl alcohol" "2-[hydroxy(phenyl)methyl]aniline" "benzenemethanol,2-amino-a-phenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   26220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     536.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=200960.0
 }

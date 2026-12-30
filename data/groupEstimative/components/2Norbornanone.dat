@@ -35,6 +35,7 @@ groups
 aliases     ( "bicyclo[2.2.1]heptan-3-one" "bicyclo[2.2.1]heptan-2-one" "norcamphor" "norcampher" "2-oxonorbornane" "2,5-methanocyclohexanone" "8,9,10-trinorbornan-2-one" "bicyclo(2.2.1)heptan-2-one" "norbornan-2-one" "2-norcamphor" "bicyclo[2.2.1]heptanone" "agn-pc-00g6x7" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -186070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     189.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-5130.0
 }

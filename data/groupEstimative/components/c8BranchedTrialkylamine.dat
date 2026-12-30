@@ -35,6 +35,7 @@ groups
 aliases     ( "4-ethyl-n-(3-ethyl-2-methyl-pentyl)-5-methyl-n-octyl-hexan-1-amine" "1-octanamine, n,n-dioctyl-, branched" "4-ethyl-n-(3-ethyl-2-methylpentyl)-5-methyl-n-octylhexan-1-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -512920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1107.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=260640.0
 }

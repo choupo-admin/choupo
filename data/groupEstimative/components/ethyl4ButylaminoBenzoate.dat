@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl p-butylaminobenzoate" "benzoic acid, 4-(butylamino)-, ethyl ester" "4-(butylamino)benzoic acid ethyl ester" "ethyl-(4-n-butylamino)benzoate" "p-(butylamino)benzoic acid ethyl ester" "4-(n-butylamino)benzoic acid ethyl ester" "m398" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -350400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     641.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-59620.0
 }

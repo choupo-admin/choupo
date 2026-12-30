@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 4-bromanylbenzoate" "4-bromobenzoic acid ethyl ester" "ethyl p-bromobenzoate" "benzoic acid, 4-bromo-, ethyl ester" "p-(ethoxycarbonyl)phenyl bromide" "benzoic acid, p-bromo-, ethyl ester" "ethyl-4-bromobenzoate" "4-bromo-benzoic acid ethyl ester" "benzoic acid, p-bromo-, ethyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -294980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     496.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-168370.0
 }

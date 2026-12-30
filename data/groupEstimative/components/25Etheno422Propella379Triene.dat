@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-etheno(4.2.2)propella-3,7,9-triene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   261790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     251.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=402020.0
 }

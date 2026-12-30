@@ -35,6 +35,7 @@ groups
 aliases     ( "3-bromanylpent-1-ene" "3-bromopent-1-ene" "3-bromo-1-pentene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -50.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     387.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=90940.0
 }

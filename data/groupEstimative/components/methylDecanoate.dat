@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl caprate" "decanoic acid, methyl ester" "capric acid methyl ester" "methyl caprinate" "methyl-n-caprate" "decanoic acid methyl ester" "uniphat a30" "methyl n-caprate" "methyl n-decanoate" "methyl decanoate (natural)" "formyl decanoate" "decanoic acid,methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -587650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     635.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-268630.0
 }

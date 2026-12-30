@@ -35,6 +35,7 @@ groups
 aliases     ( "dodecanedioic acid, diisotridecyl ester" "diisotridecyl dodecanedioate" "dodecanedioic acid, di-c11-14-isoalkyl esters, c13-rich" "dodecanedioic acid,1,12-diisotridecyl ester" "dodecanedioicacid, diisotridecyl ester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1472770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1719.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-356540.0
 }

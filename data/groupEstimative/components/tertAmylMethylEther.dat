@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxy-2-methyl-butane" "butane, 2-methoxy-2-methyl-" "methyl tert-pentyl ether" "2-methoxy-2-methylbutane" "ether, methyl tert-pentyl" "1,1-dimethylpropyl methyl ether" "t-amyl methyl ether" "tert-pentyl methyl ether" "tertiary-amyl methyl ether" "methyl tert-amyl ether" "tame (ether)" "tertiary amyl methyl ether (tame)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -308140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     362.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-102520.0
 }

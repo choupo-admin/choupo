@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(2-methylpropyl)aniline" "4-isobutylbenzenamine" "benzenamine,4-(2-methylpropyl)-" "aniline,p-isobutyl- (7ci,8ci);4-isobutylaniline;p-isobutylaniline;4-isobutylbenzenamine;benzenamine, 4-(2-methylpropyl)-;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   3840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     475.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=200110.0
 }

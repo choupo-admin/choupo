@@ -35,6 +35,7 @@ groups
 aliases     ( "1-chloranyl-2-[2,2,2-tris(chloranyl)-1-(4-chlorophenyl)ethyl]benzene" "2,4'-ddt" "ortho,para'-ddt" "ddt, o,p'-" "2-(2-chlorophenyl)-2-(4-chlorophenyl)-1,1,1-trichloroethane" "1,1,1-trichloro-2-(o-chlorophenyl)-2-(p-chlorophenyl)ethane" "2,2,2,o,p'-pentachloroethylidenebisbenzene" "benzene, 1-chloro-2-[2,2,2-trichloro-1-(4-chlorophenyl)ethyl]-" "(-)-o,p'-ddt" "2,2-bis(o,p-chlorophenyl)-1,1,1-trichloroethane" "1-chloro-2-(2,2,2-trichloro-1-(4-chlorophenyl)ethyl)benzene" "1-chloro-2-[2,2,2-trichloro-1-(4-chlorophenyl)ethyl]benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   25100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     594.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=213310.0
 }

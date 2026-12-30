@@ -35,6 +35,7 @@ groups
 aliases     ( "henicosan-1-ol" "1-henicosanol" "heneicosanol" "henicosanol" "heneicosan-1-ol" "heneicosyl alcohol" "n-heneicosanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -629000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1024.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-10880.0
 }

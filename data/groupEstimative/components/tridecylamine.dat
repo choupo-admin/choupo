@@ -35,6 +35,7 @@ groups
 aliases     ( "tridecan-1-amine" "1-aminotridecane" "n-tridecylamine" "1-tridecanamine" "tridecanamine" "monotridecylamine" "1-tridecylamine" "tridecyl-amine" "n-tridecylamine(primary amine)" "tridecylamine(6ci,7ci,8ci);1-aminotridecane;1-tridecylamine;monotridecylamine;tridecanamine;n-tridecylamine;tridecan-1-amine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -277860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     713.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=125030.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-bromanyloctane" "n-octyl bromide" "octyl bromide" "octane, 1-bromo-" "1-octylbromide" "bromooctane" "1-bromo octane" "1-bromo-octane" "1-bromo-n-octane" "capryl bromide" "i860" "1-bromo octane;1-octylbromide;octyl bromide;octane, 1-bromo-;n-bromooctane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -182120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     518.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=30800.0
 }

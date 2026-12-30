@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanyldodecanoic acid" "2-bromolauric acid" "dodecanoic acid, 2-bromo-" "2-bromo-dodecanoic acid" "2-bromododecanoate" "alpha-bromolauric" ".alpha.-bromolauric" "alpha-bromolauric acid" ".alpha.-bromolauric acid" "dodecanoic acid,2-bromo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -620230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     718.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-281870.0
 }

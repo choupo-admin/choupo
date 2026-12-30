@@ -35,6 +35,7 @@ groups
 aliases     ( "benzene, 1-ethyl-4-(4-propylcyclohexyl)-" "trans-1-ethyl-4-(4-propylcyclohexyl)benzene" "benzene, 1-ethyl-4-(trans-4-propylcyclohexyl)-" "4-(trans-4-propylcyclohexyl)-1-ethylbenzene" "benzene, 1-ethyl-4-(4-propylcyclohexyl)-, trans-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -135170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     632.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=211780.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-5-methoxy-phenol" "phenol, 2-chloro-5-methoxy-" "4-chloro-3-hydroxyanisole" "2-chloro-5-methoxy phenol" "6-chloro-3-methoxyphenol;" "phenol,2-chloro-5-methoxy-" "phenol, 2-chloro-5-methoxy-," "6-chlororesorcinol monomethyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -288020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     387.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-160710.0
 }

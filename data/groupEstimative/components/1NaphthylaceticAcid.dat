@@ -35,6 +35,7 @@ groups
 aliases     ( "2-naphthalen-1-ylethanoic acid" "1-naphthaleneacetic acid" "transplantone" "stop-drop" "1-naphthalene acetic acid" "tip-off" "alphaspra" "fruitofix" "klingtite" "phyomone" "planofix" "planofixe" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -225150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     455.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-84320.0
 }

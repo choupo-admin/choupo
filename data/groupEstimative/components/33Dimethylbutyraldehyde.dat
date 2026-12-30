@@ -35,6 +35,7 @@ groups
 aliases     ( "3,3-dimethylbutanal" "3,3-dimethyl-butyraldehyde" "butanal, 3,3-dimethyl-" "tert-butylacetaldehyde" "3,3-dimethyl-butanal" "butyraldehyde,3,3-dimethyl- (7ci,8ci);3,3-dimethylbutanal;tert-butylacetaldehyde;3,3-dimethyl butyraldehyde;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -261500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     369.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-97040.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-bis(fluoranyl)hexane" "2,2-difluoro-hexane" "hexane, 2,2-difluoro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -568140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     414.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-387140.0
 }

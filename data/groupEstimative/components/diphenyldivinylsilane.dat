@@ -40,6 +40,7 @@ groups
 aliases     ( "bis(ethenyl)-diphenyl-silane" "diethenyldiphenylsilane" "bis(ethenyl)-diphenylsilane" "benzene,1,1'-(diethenylsilylene)bis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   238730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     683.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=379580.0
 }

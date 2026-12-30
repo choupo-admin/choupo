@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl octadecanoate" "n-butyl stearate" "octadecanoic acid, butyl ester" "kesscoflex bs" "stearic acid, butyl ester" "kessco bsc" "n-butyl octadecanoate" "tegester butyl stearate" "rc plasticizer b-17" "stearic acid butyl ester" "apex 4" "uniflex bys" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -814690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1064.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-176010.0
 }

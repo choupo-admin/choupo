@@ -40,6 +40,7 @@ groups
 aliases     ( "2-chloroethylsulfonylmethylbenzene" "1-{[(2-chloroethyl)sulphonyl]methyl}benzene" "benzene, [[(2-chloroethyl)sulfonyl]methyl]-" "[(2-chloroethanesulfonyl)methyl]benzene" "{[(2-chloroethyl)sulfonyl]methyl}benzene" "(((2-chloroethyl)sulphonyl)methyl)benzene" "1-{[(2-chloroethyl)sulfonyl]methyl}benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -503520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     692.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-376280.0
 }

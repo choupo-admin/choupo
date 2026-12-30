@@ -35,6 +35,7 @@ groups
 aliases     ( "pentyl 4-(dimethylamino)benzoate" "padimatum" "amyl dimethyl paba" "pentyl dimethyl paba" "benzoic acid, 4-(dimethylamino)-, pentyl ester" "amyl-p-dimethylaminobenzoate" "amyl 4-(dimethylamino)benzoate" "pentyl p-(dimethylamino)benzoate" "padimate a (usan)" "padimate a [usan]" "p-dimethylaminobenzoic acid, pentyl ester" "benzoic acid, p-dimethylamino-, pentyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -356980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     656.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-29810.0
 }

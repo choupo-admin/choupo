@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethoxy(3-methoxypropyl)silane" "methyl (trimethoxysilylpropyl) ether" "ether, methyl (3-(trimethoxysilyl)propyl)" "silane, (3-methoxypropyl)trimethoxy-" "3-methoxypropyltrimethoxysilane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -828310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     600.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-516700.0
 }

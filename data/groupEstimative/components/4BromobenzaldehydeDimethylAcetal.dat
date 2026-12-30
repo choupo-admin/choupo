@@ -35,6 +35,7 @@ groups
 aliases     ( "1-bromanyl-4-(dimethoxymethyl)benzene" "1-bromo-4-(dimethoxymethyl)benzene" "4- bromobenzaldehyde dimethyl acetal" "benzene,1-bromo-4-(dimethoxymethyl)-" "benzaldehyde,p-bromo-, dimethyl acetal (8ci);1-bromo-4-(dimethoxymethyl)benzene;4-bromobenzaldehyde dimethyl acetal;p-bromobenzaldehyde dimethyl acetal;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -247420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     458.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-70440.0
 }

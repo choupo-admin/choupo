@@ -35,6 +35,7 @@ groups
 aliases     ( "1-butyl-2-methyl-cyclopropane" "trans-1-butyl-2-methylcyclopropane" "cis-1-butyl-2-methylcyclopropane" "cyclopropane, 1-butyl-2-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -155990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     335.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=69520.0
 }

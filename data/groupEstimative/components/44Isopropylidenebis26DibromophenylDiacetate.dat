@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-[2-[4-acetyloxy-3,5-bis(bromanyl)phenyl]propan-2-yl]-2,6-bis(bromanyl)phenyl] ethanoate" "phenol, 4,4'-(1-methylethylidene)bis(2,6-dibromo-, diacetate" "phenol, 4,4'-(1-methylethylidene)bis[2,6-dibromo-, diacetate" "phenol, 4,4'-(1-methylethylidene)bis(2,6-dibromo-, 1,1'-diacetate" "phenol, 4,4'-(1-methylethylidene)bis[2,6-dibromo-, 1,1'-diacetate" "[4-[2-(4-acetyloxy-3,5-dibromophenyl)propan-2-yl]-2,6-dibromophenyl] acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -569240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     914.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-284480.0
 }

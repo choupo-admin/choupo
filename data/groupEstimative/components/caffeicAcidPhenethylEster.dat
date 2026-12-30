@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylethyl (e)-3-[3,4-bis(oxidanyl)phenyl]prop-2-enoate" "phenethyl caffeate" "cape" "capeee" "phenylethyl caffeate" "phenethyl 3-(3,4-dihydroxyphenyl)acrylate" "caffeic acid 2-phenylethyl ester" "caffeic acid phenethyl ester, synthetic" "2-phenylethyl 3-(3,4-dihydroxyphenyl)-2-propenoate" "2-phenylethyl (2e)-3-(3,4-dihydroxyphenyl)prop-2-enoate" "2-propenoic acid, 3-(3,4-dihydroxyphenyl)-, 2-phenylethyl ester" "qap" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -475830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     702.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-222310.0
 }

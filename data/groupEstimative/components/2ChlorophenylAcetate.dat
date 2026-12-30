@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-chlorophenyl) ethanoate" "o-acetoxychlorobenzene" "o-chlorophenyl acetate" "phenol, o-chloro-, acetate" "acetic acid 2-chlorophenyl ester" "acetic acid, 2-chlorophenyl ester" "o-chloro-phenol acetate" "(2-chlorophenyl) acetate" "1-acetoxy-2-chlorobenzene" "o-chlorfenylester kyseliny octove" "acetic acid, 2-chlorophenyl ester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -316410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     439.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-203040.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(2-ethylhexyl) nonanedioate" "dioctyl azelate" "nonanedioic acid, bis(2-ethylhexyl) ester" "sansocizer doz" "di(2-ethylhexyl) azelate" "staflex dox" "truflex dox" "dioctyl nonanedioate" "azelaic acid, bis(2-ethylhexyl) ester" "di-2-ethylhexyl azelate" "bis(2-ethylhexyl)azelate" "azelaic acid, di(2-ethylhexyl)ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1204450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1213.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-466000.0
 }

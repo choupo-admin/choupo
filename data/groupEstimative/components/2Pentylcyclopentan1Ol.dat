@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopentanol, 2-pentyl-" "cyclopentanol,2-pentyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -361820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     503.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-74660.0
 }

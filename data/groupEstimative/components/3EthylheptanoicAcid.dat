@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethylhexylcarboxylic acid" "3-ethyl-heptanoic acid" "heptanoic acid,3-ethyl-" "heptanoic acid, 3-ethyl-" "agn-pc-00fs5u" "enanthicacid, b-ethyl- (4ci);3-ethylheptanoicacid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -584640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     550.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-321450.0
 }

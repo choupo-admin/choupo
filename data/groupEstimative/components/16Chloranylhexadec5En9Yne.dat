@@ -35,6 +35,7 @@ groups
 aliases     ( "5-hexadecen-9-yne, 16-chloro-, (5e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     777.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=354930.0
 }

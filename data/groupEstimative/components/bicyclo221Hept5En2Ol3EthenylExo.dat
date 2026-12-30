@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethenylbicyclo[2.2.1]hept-5-en-3-ol" "bicyclo(2.2.1)hept-5-en-2-ol, 3-ethenyl-, (exo)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -99350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     270.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=99860.0
 }

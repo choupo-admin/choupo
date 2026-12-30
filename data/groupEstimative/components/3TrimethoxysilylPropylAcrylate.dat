@@ -40,6 +40,7 @@ groups
 aliases     ( "3-trimethoxysilylpropyl prop-2-enoate" "3-(acryloyloxy)propyltrimethoxysilane" "3-acryloxypropyltrimethoxysilane" "2-propenoic acid, 3-(trimethoxysilyl)propyl ester" "(3-acryloyloxypropyl)trimethoxysilane" "3-(trimethoxysilyl)propyl 2-propenoate" "o002" "acrylic acid 3-(trimethoxysilyl)propyl ester" "acrylicacid, 3-(trimethoxysilyl)propyl ester (7ci,8ci);1-propanol,3-(trimethoxysilyl)-, acrylate (8ci);(3-acryloxypropyl)trimethoxysilane;3-(trimethoxysilyl)propyl acrylate;a 0397;ay 43-310m;acryloxypropyltrimethoxysilane;kbm 5103;kmb 5103;sia 0200.0;[3-(acryloyloxy)propyl]trimethoxysilane;[g-(acryloyloxy)propyl]trimethoxysilane;g-acryloxypropyltrimethoxysilane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -929220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     713.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-617390.0
 }

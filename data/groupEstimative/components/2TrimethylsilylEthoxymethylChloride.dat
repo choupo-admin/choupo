@@ -40,6 +40,7 @@ groups
 aliases     ( "2-(chloromethyloxy)ethyl-trimethyl-silane" "sem-chloride" "sem-cl" "(2-(chloromethoxy)ethyl)trimethylsilane" "(2-chloromethoxyethyl)trimethylsilane" "chloromethyl 2-trimethylsilylethyl ether" "2-(chloromethoxy)ethyl-trimethylsilane" "2-(trimethsilyl)-ethoxymethyl chloride" "2-(trimethysilyl)-ethoxymethyl chloride" "[2-(chloromethoxy)ethyl](trimethyl)silane" "2-chloromethyl 2-(trimethylsilyl)ethyl ether" "2-(chloromethoxy)ethyltrimethylsilane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -426750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     560.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-222050.0
 }

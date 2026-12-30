@@ -35,6 +35,7 @@ groups
 aliases     ( "1-methoxycyclohexa-1,3-diene" "cyclohexadiene, 1-methoxy-" "1,3-cyclohexadiene, 1-methoxy-" "dihydroanisole" "2,3-dihydroanisole" "1-methoxycyclohexadiene" "1-methoxy-cyclohexa-1,3-diene" "1,3-cyclohexadiene,1-methoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -141280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     370.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-14490.0
 }

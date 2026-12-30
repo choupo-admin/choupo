@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2,4-tritert-butylbenzene" "1,2,4-tritert-butyl-benzene" "1,2,4-tris-(1,1-dimethylethyl)benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -227510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     621.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=202350.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "7-methylbicyclo[4.4.1]undeca-1,3,5,7,9-pentaene" "2-methylbicyclo[4.4.1]undeca-1,3,5,7,9-pentaene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   118960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     421.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=247490.0
 }

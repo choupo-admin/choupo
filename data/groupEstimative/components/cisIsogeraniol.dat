@@ -35,6 +35,7 @@ groups
 aliases     ( "7-methyl-3-methylidene-oct-6-en-1-ol" "trans-isogeraniol" "7-methyl-3-methylene-6-octen-1-ol" "6-octen-1-ol, 7-methyl-3-methylene-" "7-methyl-3-methylideneoct-6-en-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -178890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     576.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=47460.0
 }

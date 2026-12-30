@@ -40,6 +40,7 @@ groups
 aliases     ( "2-(chloromethyl)-2,4,4,6,6,8,8-heptamethyl-1,3,5,7,2,4,6,8-tetraoxatetrasilocane" "cyclotetrasiloxane, (chloromethyl)heptamethyl-" "cyclotetrasiloxane, 2-(chloromethyl)-2,4,4,6,6,8,8-heptamethyl-" "2-(chloromethyl)-2,4,4,6,6,8,8-heptamethyl-1,3,5,7,2,4,6,8-tetroxatetrasilocane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1111690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     773.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-702610.0
 }

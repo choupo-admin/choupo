@@ -35,6 +35,7 @@ groups
 aliases     ( "4-azanyl-n-[4-[2,4-bis(2-methylbutan-2-yl)phenoxy]butyl]-1-oxidanyl-naphthalene-2-carboxamide" "2-naphthalenecarboxamide, 4-amino-n-(4-(2,4-bis(1,1-dimethylpropyl)phenoxy)butyl)-1-hydroxy-" "2-naphthalenecarboxamide, 4-amino-n-[4-[2,4-bis(1,1-dimethylpropyl)phenoxy]butyl]-1-hydroxy-" "4-amino-n-[4-[2,4-bis(2-methylbutan-2-yl)phenoxy]butyl]-1-hydroxynaphthalene-2-carboxamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -417270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1096.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=276070.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "dioctadecyl decanedioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1627330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     2050.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-284300.0
 }

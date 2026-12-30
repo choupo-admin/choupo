@@ -35,6 +35,7 @@ groups
 aliases     ( "1-ethenoxy-2,6,8-trimethyl-nonane" "vinyl 2,6,8-trimethylnonyl ether" "ether, 2,6,8-trimethylnonyl vinyl" "1-ethenoxy-2,6,8-trimethylnonane" "1-(ethenyloxy)-2,6,8-trimethylnonane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -354920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     679.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=42520.0
 }

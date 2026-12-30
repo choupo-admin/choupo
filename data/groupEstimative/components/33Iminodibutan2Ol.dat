@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(3-oxidanylbutan-2-ylamino)butan-2-ol" "3-(3-hydroxybutan-2-ylamino)butan-2-ol" "2-butanol, 3,3'-iminodi-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -480560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     571.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-177530.0
 }

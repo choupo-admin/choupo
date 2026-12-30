@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-diethoxybuta-1,3-diene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -241610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     472.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-34940.0
 }

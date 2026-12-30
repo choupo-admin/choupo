@@ -35,6 +35,7 @@ groups
 aliases     ( "behenyl behenate" "docosanyl docosanoate" "docosanoic acid, docosyl ester" "behenic acid behenyl ester" "docosanoic acid,docosyl ester" "we(22:0/22:0)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1268770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1921.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=9230.0
 }

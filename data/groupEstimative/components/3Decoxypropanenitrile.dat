@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(decyloxy)propionitrile" "propanenitrile, 3-(decyloxy)-" "3-decyloxypropanenitrile" "3-(decyloxy)propanenitrile" "3-(decyloxy)propiononitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -278990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     679.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=86760.0
 }

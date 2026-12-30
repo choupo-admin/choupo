@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(chloromethyloxy)-2-methyl-propane" "1-(chloromethoxy)-2-methylpropane" "propane, 1-(chloromethoxy)-2-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -299770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     385.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-128150.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "7-methylnonan-1-ol" "1-nonanol, 7-methyl-" "7-ethyl-1-octanol;7-methyl-1-nonanol; 7-methylnonanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -407240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     586.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-105940.0
 }

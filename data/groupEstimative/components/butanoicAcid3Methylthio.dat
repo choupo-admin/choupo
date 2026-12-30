@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylsulfanylbutanoic acid" "3-(methylsulfanyl)butanoic acid" "3-(methylthio)butyric acid" "agn-pc-00nm3p" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -460210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     455.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-322010.0
 }

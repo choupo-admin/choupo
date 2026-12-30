@@ -35,6 +35,7 @@ groups
 aliases     ( "(e,5r)-4,8-dimethylnon-3-en-5-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -325730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     605.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-28290.0
 }

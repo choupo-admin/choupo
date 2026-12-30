@@ -35,6 +35,7 @@ groups
 aliases     ( "hexanamide, n,n-bis(2-hydroxyethyl)-" "caproic diethanolamide" "amides, c6-12, n,n-bis(hydroxyethyl)" "hexanoic acid, diethanolamide" "hexanamide,n,n-bis(2-hydroxyethyl)-" "caproicacid diethanolamide; caproic diethanolamide; n,n-bis(2-hydroxyethyl)caproamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -599240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     690.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-258460.0
 }

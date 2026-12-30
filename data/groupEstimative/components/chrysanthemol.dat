@@ -35,6 +35,7 @@ groups
 aliases     ( "[2,2-dimethyl-3-(2-methylprop-1-enyl)cyclopropyl]methanol" "cis-chrysanthemol" "chrysanthemyl alcohol" "2,2-dimethyl-3-(2-methylpropenyl)cyclopropanemethanol" "chrysanthemyl alcohol, mixture of cis and trans" "[2,2-dimethyl-3-(2-methyl-1-propenyl)cyclopropyl]methanol" "trans-chrysanthemol" "sdccgmls-0066572.p001" "[2,2-dimethyl-3-(2-methylprop-1-enyl)cyclopropyl]methan-1-ol" "cyclopropanemethanol, 2,2-dimethyl-3-(2-methyl-1-propenyl)-" "cyclopropanemethanol, 2,2-dimethyl-3-(2-methyl-1-propenyl)-, (cis,trans-(+/-))-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -247170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     480.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=8010.0
 }

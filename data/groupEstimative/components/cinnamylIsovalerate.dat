@@ -35,6 +35,7 @@ groups
 aliases     ( "3-phenylprop-2-enyl 3-methylbutanoate" "trans-cinnamyl isovalerate" "butanoic acid, 3-methyl-, 3-phenyl-2-propen-1-yl ester" "isovaleric acid cinnamyl ester" "butanoic acid, 3-methyl-, (2e)-3-phenyl-2-propenyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -301100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     630.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-53180.0
 }

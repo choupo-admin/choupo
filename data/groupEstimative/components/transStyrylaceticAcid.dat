@@ -35,6 +35,7 @@ groups
 aliases     ( "4-phenylbut-3-enoic acid" "3-butenoic acid, 4-phenyl-, (z)-" "styrylacetic acid;trans 4-phenyl-3-butenoic acid;(3e)-4-phenyl-3-butenoic acid;3-butenoic acid, 4-phenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -246250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     485.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-117960.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "octadec-3-en-13-ynyl ethanoate" "3-octadecen-13-yn-1-ol, 1-acetate, (3e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -383890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     951.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=90170.0
 }

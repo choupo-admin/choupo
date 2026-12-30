@@ -35,6 +35,7 @@ groups
 aliases     ( "ambap608-98-0" "1,3-benzenediol,2,4,6-trimethyl-" "2,4-dihydroxy-1,3,5-trimethylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -370120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     440.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-191190.0
 }

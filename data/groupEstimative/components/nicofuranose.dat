@@ -35,6 +35,7 @@ groups
 aliases     ( "[(2r,3r,4s,5r)-5-oxidanyl-3,4-bis(pyridin-3-ylcarbonyloxy)-5-(pyridin-3-ylcarbonyloxymethyl)oxolan-2-yl]methyl pyridine-3-carboxylate" "bradilan" "vasperdil" "tetranicotylfructose" "tetranicotinoylfructose" "nicofuranoso [dcit]" "tetranicotylfructofuranose" "nicofuranosum [inn-latin]" "fructofuranose, tetranicotinate" "d-fructofuranose 1,3,4,6-tetranicotinat" "1,3,4,6-tetra-o-nicotinoyl-d-fructofuranose" "nicofuranosa" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1123900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1046.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-496930.0
 }

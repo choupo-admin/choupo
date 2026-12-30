@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylpropyl prop-2-enoate" "acrylic acid, isobutyl ester" "2-propenoic acid, 2-methylpropyl ester" "isobutyl propenoate" "isobutyl 2-propenoate" "2-methylpropyl acrylate" "propenoic acid, isobutyl ester" "2-propenoic acid isobutyl ester" "z-methylpropyl acrylate" "acrylic acid isobutyl ester" "isobutyl acrylate, inhibited" "isobutylester kyseliny akrylove" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -384940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     465.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-216910.0
 }

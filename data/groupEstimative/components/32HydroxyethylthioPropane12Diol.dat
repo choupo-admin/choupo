@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(2-hydroxyethylsulfanyl)propane-1,2-diol" "1,2-propanediol, 3-((2-hydroxyethyl)thio)-" "1,2-propanediol, 3-[(2-hydroxyethyl)thio]-" "3-((2-hydroxyethyl)thio)propane-1,2-diol" "3-[(2-hydroxyethyl)sulfanyl]propane-1,2-diol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -566630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     555.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-388560.0
 }

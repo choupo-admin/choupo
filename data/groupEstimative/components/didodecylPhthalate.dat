@@ -35,6 +35,7 @@ groups
 aliases     ( "didodecyl benzene-1,2-dicarboxylate" "dilauryl phthalate" "1,2-benzenedicarboxylic acid, didodecyl ester" "didodecylphthalate" "phthalic acid, didodecyl ester" "di-n-dodecyl phthalate" "1,2-benzenedicarboxylic acid, 1,2-didodecyl ester" "1, didodecyl ester" "1,2-benzenedicarboxylicacid, 1,2-didodecyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1113310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1392.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-299400.0
 }

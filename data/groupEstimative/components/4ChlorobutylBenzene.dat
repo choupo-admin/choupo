@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranylbutylbenzene" "4-phenylbutyl chloride" "1-chloro-4-phenylbutane" "4-chlorobutylbenzene" "1-chloro-4-phenyl-mutane" "benzene, (4-chlorobutyl)-" "(4-chlorobutyl)benzene;1-(4-chlorobutyl)benzene;1-chloro-4-phenylbutane;4-phenyl-1-chlorobutane;4-phenylbutyl chloride;d-chlorobutylbenzene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -28940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     472.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=133800.0
 }

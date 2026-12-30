@@ -35,6 +35,7 @@ groups
 aliases     ( "3-tetradecoxypropane-1,2-diol" "myristyl glyceryl ether" "1,2-propanediol, 3-(tetradecyloxy)-" "3-tetradecyloxy-1,2-propanediol" "1, 3-(tetradecyloxy)-" "agn-pc-00jzm3" "1,2-propanediol, 3-(tetradecyloxy)- (8ci)(9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -836170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     921.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-288820.0
 }

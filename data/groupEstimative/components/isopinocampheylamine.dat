@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r,3s,4s,5s)-4,6,6-trimethylbicyclo[3.1.1]heptan-3-amine" "(1s,2s,3s,5r)-3-pinanamine" "(1s,2s,3s,5r)-(+)-isopinocampheylamine" "lsr-2-007c" "(+)-isopinocampheylamine; (1s,2s,3s,5r)-3-pinanamine" "(1s,2s,3s,5r)-2,6,6-trimethylbicyclo[3.1.1]heptan-3-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -122280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     378.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=180550.0
 }

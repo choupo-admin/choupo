@@ -35,6 +35,7 @@ groups
 aliases     ( "2-cyanoethyl prop-2-enoate" "cyanoethyl acrylate" "2-cyanoethyl propenoate" "2-propenoic acid, 2-cyanoethyl ester" "acrylic acid, 2-cyanoethyl ester" "hydracrylonitrile, acrylate" "acrylic acid, ester with hydracrylonitrile" "2-cyanoethylacrylate" "hydracrylonitrile acrylate" "3-acryloyloxypropionitrile" "b-cyanoethyl acrylate" "acrylic acid 2-cyanoethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -194140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     442.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-89710.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "heptyl 4-methoxybenzoate" "p-methoxybenzoic acid, heptyl ester" "benzoic acid,4-methoxy-, heptyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -577370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     690.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-237170.0
 }

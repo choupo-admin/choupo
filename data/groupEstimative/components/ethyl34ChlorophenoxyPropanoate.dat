@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 3-(4-chloranylphenoxy)propanoate" "propionic acid, 3-(p-chlorophenoxy)-, ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -510550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     567.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-282780.0
 }

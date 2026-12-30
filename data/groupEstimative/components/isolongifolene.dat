@@ -35,6 +35,7 @@ groups
 aliases     ( "trans-isolongifolene" "2h-2,4a-methanonaphthalene, 1,3,4,5,6,7-hexahydro-1,1,5,5-tetramethyl-, (2s)-" "2h-2,4a-methanonaphthalene, 1,3,4,5,6,7-hexahydro-1,1,5,5-tetramethyl-, (2s,4ar)-" "2h-2,4a-methanonaphthalene, 1,3,4,5,6,7-hexahydro-1,1,5,5-tetramethyl-, (2s,4ar)-(-)-" "iso-longifolene" "2,3a-ethanoindan, 3a,4,5,6-tetrahydro-1,1,4,4-tetramethyl-" "2h-2,4a-methanonaphthalene, 1,3,4,5,6,7-hexahydro-1,1,5,5-tetramethyl-" "(2s)-1,3,4,5,6,7-hexahydro-1,1,5,5-tetramethyl-2h-2,4a-methanonaphthalene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -75160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     632.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=229620.0
 }

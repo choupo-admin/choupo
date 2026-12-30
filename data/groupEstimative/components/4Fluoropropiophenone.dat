@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(4-fluorophenyl)propan-1-one" "p-fluoropropiophenone" "4-fluoropropiophenone" "ethyl 4-fluorophenyl ketone" "propiophenone, 4'-fluoro-" "1-propanone, 1-(4-fluorophenyl)-" "qijnvllxiipxqt-uhfffaoysa-" "1-(4-fluorophenyl)-1-propanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -312720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     452.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-196050.0
 }

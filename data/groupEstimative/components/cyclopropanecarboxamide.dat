@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopropylcarboxamide" "cyclopropyl carboxamide" "carbamoylcyclopropane" "cyclopropylcarboxamides" "(carbamoyl)cyclopropane" "cyclopropanecarboxylic acid amide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -131880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     299.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-18920.0
 }

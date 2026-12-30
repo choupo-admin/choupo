@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylidene-1,3-dihydroindene" "2-methylene-1,3-dihydro-indene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   152710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     358.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=257640.0
 }

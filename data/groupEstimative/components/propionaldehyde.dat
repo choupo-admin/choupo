@@ -35,6 +35,7 @@ groups
 aliases     ( "propanal" "propaldehyde" "methylacetaldehyde" "propionic aldehyde" "propanaldehyde" "propylaldehyde" "propional" "n-propanal" "propylic aldehyde" "aldehyde propionique" "propyl aldehyde" "n-propionaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -190830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     291.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-125140.0
 }

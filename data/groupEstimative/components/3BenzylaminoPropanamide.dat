@@ -35,6 +35,7 @@ groups
 aliases     ( "3-[(phenylmethyl)amino]propanamide" "n3-benzyl-" "a-alaninamide" "3-[benzylamino]propanamide" "n~3~-benzyl-beta-alaninamide" "propanamide, 3-((phenylmethyl)amino)-" "propanamide, 3-[(phenylmethyl)amino]-" "n3-benzyl-b-alaninamide" "3-benzylamino-propionamide" "3-(benzylamino)propionamide" "propionamide, 3-(benzylamino)-" "propanamide,3-[(phenylmethyl)amino]-" "brd-k02467206-003-01-0" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -38520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     558.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=172650.0
 }

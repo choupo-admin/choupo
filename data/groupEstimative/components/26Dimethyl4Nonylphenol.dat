@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-dimethyl-4-nonyl-phenol" "phenol, 2,6-dimethyl-4-nonyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -357930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     725.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=30790.0
 }

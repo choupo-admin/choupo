@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[(3s,5r,8r,9s,10s,13s,14s,17s)-10,13-dimethyl-3-oxidanyl-2,3,4,5,6,7,8,9,11,12,14,15,16,17-tetradecahydro-1h-cyclopenta[a]phenanthren-17-yl]ethanone" "pregnanolone i" "3beta-hydroxy-5beta-pregnane-20-one" "3b-hydroxy-5b-pregnan-20-one" "3beta-hydroxy-5beta-tetrahydroprogesterone" "3beta-hydroxy-5beta-pregnan-20-one" "(3beta,5beta)-3-hydroxypregnan-20-one" "5beta-pregnanolone" "pregnan-3beta-ol-20-one (van)" "3b,5b-pregnanolone" "5.beta.-pregnanolone" "5b-pregnan-3b-ol-20-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -532060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     759.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=880.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "p-heptylphenol" "phenol, 4-heptyl-" "phenol, heptyl derivs." "4-heptyl-phenol" "phenol,p-heptyl- (6ci,7ci,8ci);4-heptylphenol;p-heptylphenol;p-hydroxy-n-heptylbenzene;p-hydroxyheptylbenzene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -252430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     582.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=16370.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-but-2-enedioic acid;6-[(2-methylpiperidin-1-yl)methyl]-2,3-dihydro-1h-inden-5-ol" "pipecolinomethylhydroxyindane maleate" "(+-)-6-((2-methylpiperidino)methyl)-5-indanol maleate" "dl-6-(n-alpha-pipecolinomethyl)-5-hydroxy-indane maleate" "5-indanol, 6-((2-methylpiperidino)methyl)-, maleate, (+-)-" "1h-inden-5-ol, 2,3-dihydro-6-((2-methyl-1-piperidinyl)methyl)-, (z)-2-butenedioate, (+-)-" "6-(n-alpha-pipecolinomethyl)-5-hydroxy-indane maleate" "(z)-but-2-enedioic acid; 6-[(2-methylpiperidin-1-yl)methyl]-2,3-dihydro-1h-inden-5-ol" "1h-inden-5-ol, 2,3-dihydro-6-((2-methyl-1-piperidinyl)methyl)-, (z)-2-butenedioate (1:1) (salt)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -893640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     967.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-440520.0
 }

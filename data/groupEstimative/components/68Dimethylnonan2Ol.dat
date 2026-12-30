@@ -35,6 +35,7 @@ groups
 aliases     ( "2-nonanol, 6,8-dimethyl-" "6,8-dimethyl-2-nonanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -438440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     606.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-102400.0
 }

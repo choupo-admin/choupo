@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethylbut-2-enal" "crotonaldehyde,2-ethyl- (6ci,7ci,8ci); crotonaldehyde, a-ethyl- (4ci); 2-ethyl-2-butenal;2-ethylcrotonaldehyde; a-ethyl-2-butenal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -145320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     397.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-28210.0
 }

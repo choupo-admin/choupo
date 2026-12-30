@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(diethylamino)propyl 3-phenylprop-2-enoate" "2-propenoic acid,3-phenyl-, 3-(diethylamino)propyl ester" "cinnamicacid, 3-(diethylamino)propyl ester (8ci); 1-propanol, 3-(diethylamino)-,cinnamate (ester); apothesine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -269570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     733.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=76880.0
 }

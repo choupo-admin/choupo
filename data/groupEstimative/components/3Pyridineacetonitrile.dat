@@ -35,6 +35,7 @@ groups
 aliases     ( "2-pyridin-3-ylethanenitrile" "3-pyridylacetonitrile" "3-cyanomethylpyridine" "2-(pyridin-3-yl)acetonitrile" "pyridin-3-ylacetonitrile" "pyridine-3-acetonitrile" "3-(cyanomethyl)pyridine" "2-pyridin-3-ylacetonitrile" "2-(3-pyridyl)ethanenitrile" "3-pyridinylacetonitrile" "oiphwupmxhqwlr-uhfffaoysa-" "(pyridin-3-yl)acetonitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   246390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     341.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=330700.0
 }

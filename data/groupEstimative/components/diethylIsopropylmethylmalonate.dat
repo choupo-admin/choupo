@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl 2-methyl-2-propan-2-yl-propanedioate" "diethyl methyl-isopropylmalonate" "diethyl methylisopropylmalonate" "diethyl methyl-iso-propylmalonate" "diethyl 2-methyl-2-propan-2-ylpropanedioate" "diethyl 2-methyl-2-(methylethyl)propane-1,3-dioate" "2-methyl-2-propan-2-ylpropanedioic acid diethyl ester" "propanedioic acid,2-methyl-2-(1-methylethyl)-, 1,3-diethyl ester" "diethyl isopropyl(methyl)malonate;diethyl methyl(1-methylethyl)propanedioate;diethyl methylisopropylmalonate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -918960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     638.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-578600.0
 }

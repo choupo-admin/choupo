@@ -35,6 +35,7 @@ groups
 aliases     ( "benzenamine, n-ethyl-" "ethylaniline" "n-ethyl aniline" "anilinoethane" "aniline, n-ethyl-" "ethylphenylamine" "n-ethylbenzenamine" "n-ethyl-n-phenylamine" "n-ethylaminobenzene" "aethylanilin" "n-ethylbenzenamino" "n-ethylbenzeneamino" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   81550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     401.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=218280.0
 }

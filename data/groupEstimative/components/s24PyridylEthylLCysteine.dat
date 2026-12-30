@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-3-(2-pyridin-4-ylethylsulfanyl)propanoic acid" "s-[2-(pyridin-4-yl)ethyl]cysteine" "s-beta-(4-pyridylethyl)-l-cysteine" "l-cysteine, s-[2-(4-pyridinyl)ethyl]-" "2-amino-3-{[2-(pyridin-4-yl)ethyl]sulfanyl}propanoic acid" "s-[2-(4-pyridyl)ethyl]-l-cysteine" "l-cysteine, s-(2-(4-pyridinyl)ethyl)-" "2-amino-3-(2-(4-pyridyl)ethylthio)propanoic acid" "pec" "dl-cysteine, s-[2-(4-pyridinyl)ethyl]-" "alanine, 3-((2-(4-pyridyl)ethyl)thio)-, l-" "2-amino-3-(2-pyridin-4-ylethylsulfanyl)propanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -260300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     608.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-24000.0
 }

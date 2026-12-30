@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-dimethyl-4-tridecyl-morpholine" "2,6-dimethyl-4-tridecylmorpholine" "calixin" "calixine" "tridemorphe" "tridemorpn" "kalinin" "kalixin" "f 220 (fungicide)" "tridemorph [iso]" "basf 220f" "morpholine, 2,6-dimethyl-4-tridecyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -459820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     768.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=162600.0
 }

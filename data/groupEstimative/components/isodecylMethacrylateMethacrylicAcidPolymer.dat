@@ -35,6 +35,7 @@ groups
 aliases     ( "8-methylnonyl 2-methylprop-2-enoate;2-methylprop-2-enoic acid" "2-propenoic acid, 2-methyl-, polymer with isodecyl 2-methyl-2-propenoate" "8-methylnonyl 2-methylprop-2-enoate; 2-methylprop-2-enoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -968020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1042.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-502220.0
 }

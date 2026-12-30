@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1-diphenyl-2-propanol" "1,1-diphenyl-propan-2-ol" "benzeneethanol, a-methyl-b-phenyl-" "alpha-methyl-beta-phenylphenethyl alcohol" "benzeneethanol, .alpha.-methyl-.beta.-phenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -42660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     559.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=158540.0
 }

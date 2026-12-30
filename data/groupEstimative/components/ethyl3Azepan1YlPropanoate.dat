@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 3-azaperhydroepinylpropanoate" "ethyl hexahydro-1h-azepine-1-propionate" "1h-azepine-1-propanoicacid, hexahydro-, ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -445460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     663.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-125690.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "propyl (2s)-2-oxidanylpropanoate" "(s)-propyl 2-hydroxypropanoate" "propanoic acid, 2-hydroxy-, propyl ester, (2s)-" "propyl (2s)-2-hydroxypropanoate" "propyl (s)-lactate" "(2s)-2-hydroxypropanoic acid propyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -641960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-449990.0
 }

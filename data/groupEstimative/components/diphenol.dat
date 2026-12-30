@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3-hydroxyphenyl)phenol" "dihydroxybiphenyl" "biphenol" "(1,1'-biphenyl)-ar,ar'-diol" "[1,1'-biphenyl]-2,3'-diol" "(1,1'-biphenyl)-2,3'-diol" "ar,ar'-biphenyldiol" "2,3'-dihydroxybiphenyl" "ar,ar'-biphenyldiol (8ci)" "3-(2-hydroxyphenyl)phenol" "2,3'-biphenyldiol(8ci); 2,3'-biphenol; 2,3'-dihydroxybiphenyl; 2,5'-dihydroxybiphenyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -172570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     463.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-34260.0
 }

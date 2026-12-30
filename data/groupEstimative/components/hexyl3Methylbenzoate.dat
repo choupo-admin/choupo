@@ -35,6 +35,7 @@ groups
 aliases     ( "m-toluic acid, hexyl ester" "benzoic acid,3-methyl-, hexyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -424510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     640.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-140590.0
 }

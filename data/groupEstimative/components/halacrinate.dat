@@ -35,6 +35,7 @@ groups
 aliases     ( "(7-bromanyl-5-chloranyl-quinolin-8-yl) prop-2-enoate" "halacrinate [iso]" "2-propenoic acid, 7-bromo-5-chloro-8-quinolinyl ester" "7-bromo-5-chloroquinolin-8-yl acrylate" "8-acryloyloxy-7-bromo-5-chloroquinoline" "5-chloro-7-bromo-8-quinolyl vinyl carbonate" "(7-bromo-5-chloroquinolin-8-yl) prop-2-enoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -46290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     533.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=97240.0
 }

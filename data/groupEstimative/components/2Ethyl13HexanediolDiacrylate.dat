@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-ethyl-3-prop-2-enoyloxy-hexyl) prop-2-enoate" "2-ethyl-1-propyl-1,3-propanediyl diacrylate" "2-propenoic acid, 1,1'-(2-ethyl-1-propyl-1,3-propanediyl) ester" "2-propenoic acid, 2-ethyl-1-propyl-1,3-propanediyl ester" "3-(acryloyloxy)-2-ethylhexyl prop-2-enoate" "(2-ethyl-3-prop-2-enoyloxyhexyl) prop-2-enoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -726550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     775.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-382940.0
 }

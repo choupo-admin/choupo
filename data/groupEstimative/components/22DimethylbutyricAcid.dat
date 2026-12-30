@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-dimethylbutanoic acid" "2,2-dimethyl butanoic acid" "2,2-dimethyl-butyric acid" "2,2-dimethyl-butanoic acid" "butyric acid, 2,2-dimethyl-" "butanoic acid, 2,2-dimethyl-" "neohexanoic acid" "dimethyl ethyl acetic acid" "butanoic acid,2-dimethyl-" "alpha,alpha-dimethylbutyric acid" "alpha,alpha-dimethylbutanoic acid" ".alpha.,.alpha.-dimethylbutyric acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -526190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     403.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-341430.0
 }

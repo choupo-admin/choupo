@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2-bis(chloranyl)-3,3,4,4-tetrakis(fluoranyl)cyclobutene" "1,2-dichlorotetrafluorocyclobut-1-ene" "1,2-dichloro-3,3,4,4-tetrafluorocyclobutene" "1,2-dichloro-3,3,4,4-tetrafluorocyclobut-1-ene" "1,2-dichlorotetrafluorocyclobutene" "cyclobutene, 1,2-dichloro-3,3,4,4-tetrafluoro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -830190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-779640.0
 }

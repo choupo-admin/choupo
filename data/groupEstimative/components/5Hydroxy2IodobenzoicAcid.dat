@@ -35,6 +35,7 @@ groups
 aliases     ( "2-iodanyl-5-oxidanyl-benzoic acid" "ambap57772-57-3" "benzoicacid, 5-hydroxy-2-iodo-" "2-iodo-5-hydroxybenzoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -413460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-329570.0
 }

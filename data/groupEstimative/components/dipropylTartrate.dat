@@ -35,6 +35,7 @@ groups
 aliases     ( "dipropyl 2,3-bis(oxidanyl)butanedioate" "dipropyl 2,3-dihydroxybutanedioate" "dipropyl 2,3-dihydroxybutanedioate (r-(r*,r*))-" "butanedioic acid, 2,3-dihydroxy-, dipropyl ester, (r-(r*,r*))-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1199310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     730.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-865940.0
 }

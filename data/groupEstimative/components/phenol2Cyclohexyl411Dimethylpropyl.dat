@@ -35,6 +35,7 @@ groups
 aliases     ( "2-cyclohexyl-4-(2-methylbutan-2-yl)phenol" "2-cyclohexyl-4-tert-amylphenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -300890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     662.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=67710.0
 }

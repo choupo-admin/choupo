@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(dibenzo[1,2-a:1',2'-e][7]annulen-11-ylidene)piperidine" "4-(5h-dibenzo[a,d][7]annulen-5-ylidene)piperidine" "piperidine, 4-(5h-dibenzo(a,d)cyclohepten-5-ylidene)-" "piperidine,4-(5h-dibenzo[a,d]cyclohepten-5-ylidene)-" "4-(5-dibenzo[a,d]cycloheptenylidene)piperidine;4-(5h-dibenzo[a,d]cyclohepten-5-ylidene)piperidine; demethylcyproheptadine;desmethylcyproheptadine; n-desmethylcyproheptadine; norcyproheptadine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   292220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     580.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=552070.0
 }

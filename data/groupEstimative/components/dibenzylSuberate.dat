@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(phenylmethyl) octanedioate" "octanedioic acid, bis(phenylmethyl) ester" "octanedioic acid, 1,8-bis(phenylmethyl) ester" "dibenzyl octanedioate" "octanedioic acid bisbenzyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -658910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     902.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-261560.0
 }

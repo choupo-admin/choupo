@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl 2-chloranylethanoate" "butyl chloroacetate" "n-butyl chloroacetate" "acetic acid, chloro-, butyl ester" "acetic acid, 2-chloro-, butyl ester" "n-butyl-chloroacetate" "chloroacetic acid butyl ester" "2-chloroacetic acid butyl ester" "u415" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -500190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     474.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-322660.0
 }

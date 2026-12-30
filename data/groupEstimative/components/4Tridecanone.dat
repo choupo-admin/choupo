@@ -35,6 +35,7 @@ groups
 aliases     ( "tridecan-4-one" "n-nonyl n-propyl ketone" "n-propyl n-nonyl ketone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -424230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     689.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-70340.0
 }

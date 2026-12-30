@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methyl-1-phenyl-pentan-2-one" "4-methyl-1-phenyl-2-pentanone" "2-pentanone, 4-methyl-1-phenyl-" "4-methyl-1-phenylpentan-2-one" "isobutyl benzyl ketone" "dtygtegdvpakda-uhfffaoysa-" "2-pentanone,4-methyl-1-phenyl-" "u405" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -172340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     534.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=31210.0
 }

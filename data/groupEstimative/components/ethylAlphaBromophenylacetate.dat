@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-bromanyl-2-phenyl-ethanoate" "ethyl bromophenylacetate" "ethyl 2-bromo-2-phenylacetate" "eyr&vo2" "ethylbromo(phenyl)acetate" "ethyl-.alpha.-bromophenyl acetate" "benzeneacetic acid, .alpha.-bromo-, ethyl ester" "(s)-ethyl 2-bromo-2-phenylacetate" "ethyl bromo(phenyl)acetate" "ethyl (1)-bromophenylacetate" "ethyl 2-bromo-2-phenylethanoate" "bromophenylacetic acid ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -309430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     531.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-152760.0
 }

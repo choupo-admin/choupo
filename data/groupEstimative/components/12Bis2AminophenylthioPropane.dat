@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-(2-aminophenyl)sulfanylpropylsulfanyl]aniline" "benzenamine, 2,2'-((1-methyl-1,2-ethanediyl)bis(thio))bis-" "benzenamine, 2,2'-[(1-methyl-1,2-ethanediyl)bis(thio)]bis-" "1,2-bis(o-aminophenylthio)propane" "2,2'-((1-methylethylene)bis(thio))dianiline" "benzenamine,2,2'-[(1-methyl-1,2-ethanediyl)bis(thio)]bis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   243230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     731.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=477680.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[[2-[bis(2-hydroxy-2-oxoethyl)amino]cyclohexyl]-(2-hydroxy-2-oxoethyl)amino]ethanoic acid" "complexon iv" "cydta" "cgta" "octa" "komplexon iv" "1,2-diaminocyclohexanetetraacetic acid" "1,2-cyclohexylenedinitrilotetraacetic acid" "o-cyclohexanediaminetetraacetic acid" "1,2-cyclohexanediaminetetraacetic acid" "(1,2-cyclohexylenedinitrilo)tetraacetic acid" "1,2-cyclohexylenediaminetetraacetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1564330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     873.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1070340.0
 }

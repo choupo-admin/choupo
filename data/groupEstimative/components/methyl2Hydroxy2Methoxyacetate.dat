@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-methoxy-2-oxidanyl-ethanoate" "ovjjvyhdjvqfsf-uhfffaoysa-" "2-hydroxy-2-methoxyacetic acid methyl ester" "glyoxylic acid methyl ester methyl hemiacetal" "aceticacid, 2-hydroxy-2-methoxy-, methyl ester" "aceticacid, hydroxymethoxy-, methyl ester (9ci);glycolic acid, methoxy-, methylester (8ci);glyoxylic acid, methyl ester, methyl hemiacetal (8ci);2-hydroxy-2-methoxyacetic acid methyl ester;gmha;glycolic acid methylester-hemiacetal;methyl glyoxylate methylhemiacetal;a-hydroxy-a-methoxyacetic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -732900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     415.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-571830.0
 }

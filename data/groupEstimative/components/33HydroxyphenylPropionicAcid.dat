@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(3-hydroxyphenyl)propanoic acid" "3-(m-hydroxyphenyl)propionic acid" "dihydro-3-coumaric acid" "benzenepropanoic acid, 3-hydroxy-" "m-hydroxy-hydrocinnamic acid" "beta-(m-hydroxyphenyl)propionic acid" "m-hydroxyphenylpropionic acid" "3-hydroxyphenylpropionic acid" "beta-(3-hydroxyphenyl)propionic acid" "hydrocinnamic acid, m-hydroxy-" ".beta.-(m-hydroxyphenyl)propionic acid" "3-hydroxybenzenepropanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -520140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     479.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-361220.0
 }

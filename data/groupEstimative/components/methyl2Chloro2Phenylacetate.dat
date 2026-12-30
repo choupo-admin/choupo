@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-chloranyl-2-phenyl-ethanoate" "methyl chloro(phenyl)acetate" "methyl alpha-chlorophenylacetate" "methyl .alpha.-chlorophenylacetate" "methyl 2-chloro-2-phenylacetate," "methyl (2r)-chloro(phenyl)ethanoate" "2-chloro-2-phenylacetic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -330860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     475.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-187430.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-chloranyl-2-ethylsulfanyl-ethane" "1-chloro-2-(ethylthio)ethane" "ethane, 1-chloro-2-(ethylthio)-" "half-mustard gas" "2-ethylthioethyl chloride" "2-(ethylthio)chloroethane" "sulfide, chloroethyl ethyl" "ethyl 2-chloroethyl sulfide" "2-chloroethyl ethyl thioether" "sulfide, 2-chloroethyl ethyl" "h-mg" "h-mg; half-mustard gas" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -99760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     406.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=3990.0
 }

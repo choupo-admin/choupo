@@ -35,6 +35,7 @@ groups
 aliases     ( "2-hexyl-5-methyl-1,3-dioxane" "trans-2-hexyl-5-methyl-1,3-dioxane" "1,3-dioxane,2-hexyl-5-methyl-, cis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -500390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     409.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-113760.0
 }

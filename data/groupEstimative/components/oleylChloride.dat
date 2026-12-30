@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-1-chloranyloctadec-9-ene" "9-octadecene, 1-chloro-" "cis-1-chloro-9-octadecene" "(z)-1-chlorooctadec-9-ene" "(9z)-1-chloro-9-octadecene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -313370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     883.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=168970.0
 }

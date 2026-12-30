@@ -35,6 +35,7 @@ groups
 aliases     ( "4,4-diethoxybutan-1-amine" "4-aminobutyraldehyde diethyl acetal" "1-butanamine, 4,4-diethoxy-" "agn-pc-0d2xpt" "butyraldehyde,4-amino-, diethyl acetal (6ci,7ci,8ci);butylamine, 4,4-diethoxy- (8ci);4,4-diethoxy-1-butanamine;4-aminobutanal diethylacetal;4-aminobutyraldehyde diethyl acetal;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -444380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     532.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-129510.0
 }

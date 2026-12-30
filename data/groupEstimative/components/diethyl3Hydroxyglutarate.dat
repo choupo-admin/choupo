@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl 3-oxidanylpentanedioate" "diethyl 3-hydroxypentanedioate" "diethyl3-hydroxyglutarate" "diethyl- .beta.-hydroxyglutarate" "ollqyibtjxueex-uhfffaoysa-" "1,5-diethyl 3-hydroxypentanedioate" "diethyl-beta-hydroxyglutarate" "3-hydroxyglutaric acid diethyl ester" "1,2,3-propanetriol,1,3-dipropanoate" "3-hydroxy-pentanedioic acid diethyl ester" "p821" "propionin,1,3-di- (8ci); 1,3-dipropanoylglycerin; 1,3-dipropanoylglycerol;1,3-dipropionin; glycerol 1,3-dipropionate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1021160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     650.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-735100.0
 }

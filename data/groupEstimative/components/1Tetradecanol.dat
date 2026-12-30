@@ -35,6 +35,7 @@ groups
 aliases     ( "tetradecan-1-ol" "myristyl alcohol" "tetradecanol" "tetradecyl alcohol" "n-tetradecanol" "myristic alcohol" "lanette k" "loxanol v" "lanette wax ks" "n-tetradecan-1-ol" "n-tetradecyl alcohol" "alfol 14" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -484520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     752.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-69820.0
 }

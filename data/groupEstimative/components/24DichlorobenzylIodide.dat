@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-bis(chloranyl)-1-(iodanylmethyl)benzene" "1,3-dichloro-4-(iodomethyl)benzene" "benzene,2,4-dichloro-1-(iodomethyl)-" "2,4-dichloro-alpha-iodo toluene" "2,4-dichlorophenylmethyl iodide" "2,4-dichloro-1-(iodomethyl)benzene" "2,4-dichlorobenzyliodide;2,4-dichlorophenylmethyl iodide;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   71170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     432.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=135470.0
 }

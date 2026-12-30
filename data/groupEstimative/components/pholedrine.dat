@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[2-(methylamino)propyl]phenol" "pulsotyl" "veritol" "isodrine" "pressitan" "p-hydroxymethamphetamine" "sympropamin" "foledrin" "isodrinum" "paredrinol" "pholetone" "stimatone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -142320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     496.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=78060.0
 }

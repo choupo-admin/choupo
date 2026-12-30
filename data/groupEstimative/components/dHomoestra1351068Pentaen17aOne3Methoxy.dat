@@ -35,6 +35,7 @@ groups
 aliases     ( "8-methoxy-12a-methyl-1,3,4,4a,11,12-hexahydrochrysen-2-one" "d-homoestra-1,3,5(10),6,8-pentaen-17a-one, 3-methoxy-" "8-methoxy-12a-methyl-3,4,4a,11,12,12a-hexahydrochrysen-2(1h)-one" "d-homoestra-1,3,5(10),6,8-pentaen-17a-one, 3-methoxy-, (14beta)-" "d-homoestra-1,3,5(10),6,8-pentaen-17a-one,3-methoxy-,(14.beta.)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -184340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     562.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=171910.0
 }

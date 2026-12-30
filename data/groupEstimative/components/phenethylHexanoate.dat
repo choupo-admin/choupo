@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylethyl hexanoate" "hexanoic acid, 2-phenylethyl ester" "hexanoic acid, phenethyl ester" "phenethyl caproate" "2-phenylethyl caproate" "benzylcarbinyl caproate" "benzylcarbinyl hexanoate" "hexanoic acid phenethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -413040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     646.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-130960.0
 }

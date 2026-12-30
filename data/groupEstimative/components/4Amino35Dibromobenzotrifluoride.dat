@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-bis(bromanyl)-4-(trifluoromethyl)aniline" "2,6-dibromo-4-(trifluoromethyl)aniline" "2,6-dibromo-4-(trifluoromethyl)aniline," "2,6-dibromo-4-(trifluoromethyl)phenylamine" "2,6-dibromo-4-(trifluoromethyl)aniline 97%" "benzenamine,2,6-dibromo-4-(trifluoromethyl)-" "2,6-dibromo-4-(trifluoromehyl)aniline;2,6-dibromo-4-(trifluoromethyl)aniline;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -496320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     513.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-394920.0
 }

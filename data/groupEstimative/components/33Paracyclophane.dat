@@ -35,6 +35,7 @@ groups
 aliases     ( "tricyclo[10.2.2.2(5,8)]octadeca-5,7,12,14,15,17-hexaene" "tricyclo(10.2.2.25,8)octadeca-5,7,12,14,15,17-hexaene" "tricyclo[10.2.2.25,8]octadeca-1(14),5,7,12,15,17-hexaene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   109930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     643.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=338400.0
 }

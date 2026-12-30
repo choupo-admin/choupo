@@ -35,6 +35,7 @@ groups
 aliases     ( "octa-2,4,6-triene" "agn-pc-0d63jp" "2,4,6-octatriene, (e,e,z)-" "2,4,6-octatriene, (z,z,z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   143210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     447.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=257140.0
 }

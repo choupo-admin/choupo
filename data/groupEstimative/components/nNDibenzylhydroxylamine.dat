@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-bis(phenylmethyl)hydroxylamine" "dibenzylhydroxylamine" "benzenemethanamine, n-hydroxy-n-(phenylmethyl)-" "n,n-dibenzylhydroxyamine" "bisbenzylhydroxylamine" "hydroxylamine,n-dibenzyl-" "hydroxylamine, n,n-dibenzyl-" "gxeltrotkvkzbq-uhfffaoysa-" "n-benzyl-n-hydroxy-1-phenylmethanamine" "benzenemethanamine,n-hydroxyn(phenylmethyl)-;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   56070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     555.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=265780.0
 }

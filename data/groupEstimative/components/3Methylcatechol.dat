@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylbenzene-1,2-diol" "2,3-dihydroxytoluene" "3-methylpyrocatechol" "1,2-benzenediol, 3-methyl-" "dihydroxytoluene" "pyrocatechol, 3-methyl-" "2,3-toluenediol" "catechol, 3-methyl-" "1,2-dihydroxy-3-methylbenzene" "3-methyl catechol" "3-methyl-1,2-benzenediol" "3-methyl-1,2-dihydroxybenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -305900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     375.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-188770.0
 }

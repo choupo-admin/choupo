@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,4-trimethyladipic acid" "hexanedioic acid, 2,2,4-trimethyl-" "2,2,4(or 2,4,4)-trimethyladipic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -943660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     564.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-662520.0
 }

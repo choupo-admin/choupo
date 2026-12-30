@@ -35,6 +35,7 @@ groups
 aliases     ( "n-[(4-methoxyphenyl)methyl]pyridin-2-amine" "[(4-methoxyphenyl)methyl]-2-pyridylamine" "p-anisyl(2-pyridyl)amine" "2-(4-methoxybenzylamino)pyridine" "n2-(4-methoxybenzyl)pyridin-2-amine" "(4-methoxy-benzyl)-pyridin-2-yl-amine" "2-(p-methoxybenzyl)aminopyridine" "2-pyridinamine,n-[(4-methoxyphenyl)methyl]-" "(4-methoxy-benzyl)-pyridin-2-yl-amine 2hcl salt" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   103980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     508.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=335210.0
 }

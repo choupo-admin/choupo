@@ -35,6 +35,7 @@ groups
 aliases     ( "tetradecyl 3-chloranylpropanoate" "3-chloropropionic acid, tetradecyl ester" "propanoic acid, 3-chloro-, tetradecyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -727230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     902.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-230040.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-(2-aminophenyl)sulfanylethylsulfanyl]aniline" "cynacure" "2-({2-[(2-aminophenyl)thio]ethyl}thio)aniline" "bis(o-aminophenylthio)ethane" "2,2'-(ethylenedithio)dianiline" "2,2'-(1,2-ethanediylbis(thio))bisbenzenamine" "2,2'-(ethane-1,2-diyldisulfanediyl)dianiline" "benzenamine, 2,2'-(1,2-ethanediylbis(thio))bis-" "2-[2-(2-aminophenylthio)ethylthio]phenylamine" "benzenamine, 2,2'-[1,2-ethanediylbis(thio)]bis-" "2-({2-[(2-aminophenyl)sulfanyl]ethyl}sulfanyl)aniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   269150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     702.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=471700.0
 }

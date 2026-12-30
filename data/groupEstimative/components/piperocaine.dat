@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(2-methylpiperidin-1-yl)propyl benzoate" "metycaine" "neothesin" "isocaine (iso-sol. co.) base" "(2-methylpiperidino)propyl benzoate" "2-methyl-1-piperidinopropanol, benzoate" "gamma-(2-methylpiperidyl)propyl benzoate" "3-benzoxy-1-(2-methylpiperidino)propane" "benzoyl-gamma-(2-methylpiperidino)propanol" "1-piperidinepropanol, 2-methyl-, benzoate(ester)" "1-piperidinepropanol, 2-methyl-, benzoate (ester), (.+/-.)-" "piperocaina" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -326310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     689.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=33210.0
 }

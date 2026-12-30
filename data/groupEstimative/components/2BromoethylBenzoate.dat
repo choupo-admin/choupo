@@ -35,6 +35,7 @@ groups
 aliases     ( "benzoic acid 2-bromoethyl ester" "2-bromoethyl benzoate , 98 %" "knbbdzulqfksie-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -283510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     502.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-158740.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1-diphenylcyclopropane" "benzene, 1,1'-cyclopropylidenebis-" "(1-phenyl-cyclopropyl)-benzene" "benzene,1,1'-cyclopropylidenebis-" "1,1'-cyclopropane-1,1-diyldibenzene" "cyclopropane,1,1-diphenyl- (6ci,7ci,8ci); 1,1-diphenylcyclopropane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   208170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     506.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=355500.0
 }

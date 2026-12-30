@@ -35,6 +35,7 @@ groups
 aliases     ( "iodanylcyclopentane" "cyclopentyl iodide" "cyclopentane, iodo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -9180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     355.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=85890.0
 }

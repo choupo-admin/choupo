@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylbutan-2-yl propanoate" "1,1-dimethylpropyl propanoate" "tert-pentyl propionate" "propionic acid 1,1-dimethyl-propyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -534480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     480.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-291050.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "hexanedioic acid;2-(2-hydroxyethyloxy)ethanol;oxepan-2-one" "adipic acid, diethylene glycol, epsilon-caprolactone polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1970490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1257.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1458250.0
 }

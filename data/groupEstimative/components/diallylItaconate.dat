@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(prop-2-enyl) 2-methylidenebutanedioate" "diallyl 2-methylenesuccinate" "butanedioic acid, methylene-, di-2-propenyl ester" "butanedioic acid, 2-methylene-, 1,4-di-2-propen-1-yl ester" "succinic acid, methylene-, diallyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -538430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     669.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-324030.0
 }

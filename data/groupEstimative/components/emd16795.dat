@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[2-[4-(7-methoxy-3-phenyl-2h-chromen-4-yl)phenoxy]ethyl]pyrrolidine" "1-(2-(4-(7-methoxy-3-phenyl-2h-1-benzopyran-4-yl)phenoxy)ethyl)pyrrolidine" "pyrrolidine, 1-(2-(4-(7-methoxy-3-phenyl-2h-1-benzopyran-4-yl)phenoxy)ethyl)-" "pyrrolidine, 1-(2-(p-(7-methoxy-3-phenyl-2h-1-benzopyran-4-yl)phenoxy)ethyl)-" "pyrrolidine, 1-(2-(p-(7-methoxy-3-phenyl-2h-1-benzopyran-4-yl)phenoxy)ethyl)- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -66180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     790.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=431300.0
 }

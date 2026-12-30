@@ -35,6 +35,7 @@ groups
 aliases     ( "1-fluoranyl-3-propan-2-yl-benzene" "agn-pc-02d6cz" "1-fluoro-3-isopropylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -205420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     416.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-69570.0
 }

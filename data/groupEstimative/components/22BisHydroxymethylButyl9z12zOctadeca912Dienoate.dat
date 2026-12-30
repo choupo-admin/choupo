@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-bis(hydroxymethyl)butyl octadeca-9,12-dienoate" "9,12-octadecadienoic acid (9z,12z)-, 2,2-bis(hydroxymethyl)butyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -934740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1191.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-269530.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methyloctyl 2-methylprop-2-enoate" "2-propenoic acid, 2-methyl-, 2-methyloctyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -518570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     695.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-174940.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-ethene-1,2-diol" "1,2-ethenediol, (1e)-" "1,2-ethenediol(7ci,8ci,9ci)" "1,2-ethenediol, (1z)-(9ci)" "1,2-dihydroxyethene;1,2-dihydroxyethylene" "1,2-ethenediol,(z)-; (z)-1,2-dihydroxyethene; cis-1,2-dihydroxyethylene; cis-1,2-ethenediol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -271850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     329.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-227460.0
 }

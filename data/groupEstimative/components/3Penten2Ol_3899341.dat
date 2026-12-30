@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-pent-3-en-2-ol" "trans-3-penten-2-ol" "methyl propenyl carbinol" "3-penten-2-ol, predominantly trans" ".alpha.,.gamma.-dimethylallyl alcohol" "(3e)-3-penten-2-ol" "3-penten-2-ol (trans)" "(3e)pent-3-en-2-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -186820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     385.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-67820.0
 }

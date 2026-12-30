@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranylbutanamide" "2-chlorobutanamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -225700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     414.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-94040.0
 }

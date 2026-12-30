@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[4-[2-[4-(2-oxidanylpropoxy)phenyl]propan-2-yl]phenoxy]propan-2-ol" "isopropylidenediphenoxypropanol" "bisphenol a bis(2-hydroxypropyl) ether" "hydroxypropylated diphenylolpropane" "oxypropyldiphenylolpropane" "propane, 2,2-bis[4-(2-hydroxypropyloxy)-phenyl]-" "bisphenol a-propylene oxide adduct (1:2)" "1,1'-isopropylidenebis(p-phenyleneoxy)dipropan-2-ol" "bisphenol a bis(beta-hydroxypropyl) ether" "2,2-bis(4-(2-hydroxypropoxy)phenyl)propane" "2,2-bis(p-(2-hydroxypropoxy)phenyl)propane" "2,2-bis(4-(beta-hydroxypropoxy)phenyl)propane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -614860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     815.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-154180.0
 }

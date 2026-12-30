@@ -35,6 +35,7 @@ groups
 aliases     ( "4-bromanyl-2-fluoranyl-phenol" "2-fluoro-4-bromophenol" "4-bromo-2-fluoro-phenol" "4-bromo-2-fluoro phenol" "phenol, 4-bromo-2-fluoro-" "ryvozmptisnbdb-uhfffaoysa-" "4-bromo-2-fluoro-phenol;phenol, 4-bromo-2-fluoro-;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -289200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     386.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-232690.0
 }

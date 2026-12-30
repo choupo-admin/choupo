@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[2-[bis(2-oxidanylpropyl)amino]ethyl-(2-hydroxyethyl)amino]propan-2-ol" "2-propanol, 1,1'-[[2-[(2-hydroxyethyl)(2-hydroxypropyl)amino]ethyl]imino]bis-" "1,1'-(2-(n-2-hydroxyethyl-2-hydroxypropylamino)ethylimino)dipropan-2-ol" "1-[2-[bis(2-hydroxypropyl)amino]ethyl-(2-hydroxyethyl)amino]propan-2-ol" "2-propanol,1'-[[2-[(2-hydroxyethyl)(2-hydroxypropy)amino]ethyl]imino]bis-" "2-propanol,1'-[[2-[(2-hydroxyethyl)(2-hydroxypropyl)amino]ethyl]imino]di-" "2-propanol, 1,1'-((2-((2-hydroxyethyl)(2-hydroxypropy)amino)ethyl)imino)bis- (9ci)" "2-propanol, 1,1'-((2-((2-hydroxyethyl)(2-hydroxypropyl)amino)ethyl)imino)di- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -801350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     869.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-274460.0
 }

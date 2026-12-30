@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-phenylmethoxyphenyl)methanol" "p-benzyloxybenzyl alcohol" "(4-(benzyloxy)phenyl)methanol" "[4-(benzyloxy)phenyl]methanol" "wang resin" "argopore&trade;-wang" "4-benzyl-oxybenzyl alcohol" "p-alkoxybenzyl alcohol resin" "benzenemethanol,4-(phenylmethoxy)-" "stratospheres&trade; pl-wang resin" "p-alkoxy-benzyl alcohol polymer-bound" "p-alkoxybenzyl alcohol, polymer-bound" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -155150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     544.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=40370.0
 }

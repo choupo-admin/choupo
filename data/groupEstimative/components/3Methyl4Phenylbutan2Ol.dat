@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methyl-4-phenyl-butan-2-ol" "3-methyl-4-phenyl-2-butanol" "benzenepropanol, alpha,beta-dimethyl-" "(2r,3r)-3-methyl-4-phenylbutan-2-ol" "benzenepropanol, .alpha.,.beta.-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -196630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     509.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=12450.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4a-methyl-3,4,9,10-tetrahydrophenanthren-2-one" "2(3h)-phenanthrone, 4,4a,9,10-tetrahydro-4a-methyl-" "4a-methyl-3,4,9,10-tetrahydro-phenanthren-2-one" "4a-methyl-4,4a,9,10-tetrahydro-2(3h)-phenanthrenone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -50400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     476.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=175460.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-phenylpropan-1-ol" "fepar" "alpha-ethylbenzyl alcohol" "gallenperlen" "phenycholon" "bilergon" "carbicol" "choleda" "epatoxfen" "felicur" "felitrope" "livonal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -150070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     441.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1950.0
 }

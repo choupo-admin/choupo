@@ -35,6 +35,7 @@ groups
 aliases     ( "2-benzoyloxyethyl benzoate" "1,2-ethanediol, 1,2-dibenzoate" "1,2-ethanediol, dibenzoate" "1,2-ethylene glycol dibenzoate" "benzoflex e-60" "dibenzoyl ethylene glycol" "ethanediol dibenzoate" "ethylene dibenzoate" "ethylene glycol, dibenzoate" "monocizer pb 10" "pb 10" "ethylene glycol dibenzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -535070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     668.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-312080.0
 }

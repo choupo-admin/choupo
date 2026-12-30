@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-3-(methylamino)propanoic acid" "dl-alanine, 3-(methylamino)-" "dl-alpha-amino-beta-methylaminopropionic acid" "propionic acid, 2-amino-3-(methylamino)-, dl-" "propionic acid, alpha-amino-beta-methylamino-, dl-" "l-bmaa" "2-amino-3-(methylamino)propanoic acid" "(s)-2-amino-3-(methylamino)propanoicacid" "propionic acid, alpha-amino-beta-methylamino-" "alanine, 3-(methylamino)-" "2-amino-3(methylamino)propionic acid" "2-amino-3-methylamino-propionic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -394180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     447.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-207710.0
 }

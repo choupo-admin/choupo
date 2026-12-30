@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(methylamino)propionic acid ethyl ester" ".beta.-alanine, n-methyl-, ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -430980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-221340.0
 }

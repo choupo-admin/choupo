@@ -35,6 +35,7 @@ groups
 aliases     ( "5-chloranyl-2-oxidanyl-benzoic acid" "5-chloro-2-hydroxybenzoic acid" "salicylic acid, 5-chloro-" "benzoic acid, 5-chloro-2-hydroxy-" "5-chlorosalicyclic acid" "2-hydroxy-5-chlorobenzoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -506070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     429.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-399620.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranylphenol" "p-chlorophenol" "parachlorophenol" "phenol, 4-chloro-" "4-hydroxychlorobenzene" "4-monochlorophenol" "phenol, p-chloro-" "applied 3-78" "p-chlorophenic acid" "4-chloro-1-hydroxybenzene" "p-chlorfenol" "parachlorophenol [usp]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -123690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     343.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-54500.0
 }

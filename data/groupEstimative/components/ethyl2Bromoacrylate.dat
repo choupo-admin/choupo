@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-bromanylprop-2-enoate" "ethyl-2-bromoacrylate" "ethyl 2-bromoprop-2-enoate" "acrylic acid, 2-bromo-, ethyl ester" "2-bromoacrylic acid ethyl ester" "2-propenoic acid, bromo-, ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -321840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     444.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-225540.0
 }

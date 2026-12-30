@@ -35,6 +35,7 @@ groups
 aliases     ( "1-pentyn-3-one, 1-phenyl-" "1-phenyl-1-pentyn-3-one" "1-phenylpenta-1-yn-3-one" "1-phenyl-pent-1-yn-3-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   125880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     476.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=228030.0
 }

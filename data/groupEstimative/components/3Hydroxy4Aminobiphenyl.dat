@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-5-phenyl-phenol" "4-aminobiphenyl-3-ol" "4-amino-3-biphenylol" "4-amino-3-hydroxybiphenyl" "(1,1'-biphenyl)-3-ol, 4-amino-" "2-amino-5-phenylphenol" "[1,1'-biphenyl]-3-ol,4-amino-" "73728-82-2 (sulfate[1:1])" "3-biphenylol,4-amino- (8ci);phenol, 2-amino-5-phenyl- (6ci,7ci);2-amino-5-phenylphenol;3-hydroxy-4-aminobiphenyl;4-amino-3-hydroxybiphenyl;4-amino[1,1'-biphenyl]-3-ol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   27060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=177180.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethyl 2-propan-2-ylidenebutanedioate" "dimethyl 2-(1-methylethylidene)succinate" "butanedioic acid, (1-methylethylidene)-, dimethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -766010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     594.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-532720.0
 }

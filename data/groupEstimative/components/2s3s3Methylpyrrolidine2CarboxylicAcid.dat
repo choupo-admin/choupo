@@ -35,6 +35,7 @@ groups
 aliases     ( "(2s,3s)-3-methylpyrrolidine-2-carboxylicacid" "l-proline, 3-methyl-,(3s)-" "trans-3-methyl-l-proline" "h-l-trans-pro(3-me)-oh" "l-proline,3-methyl-, trans-; proline, 3-methyl-, l-trans- (8ci); (2s,3s)-3-methylproline;3s-methyl-l-proline; trans-3-methyl-l-proline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -439490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     343.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-227720.0
 }

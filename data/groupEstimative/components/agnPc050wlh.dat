@@ -35,6 +35,7 @@ groups
 aliases     ( "heptadeca-8,10,12-trien-4,6-diyne-1,14-diol" "8,10,12-heptadecatriene-4,6-diyne-1,14-diol" "heptadeca-8,10,12-triene-4,6-diyne-1,14-diol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   192310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     834.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=462440.0
 }

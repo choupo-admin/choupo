@@ -40,6 +40,7 @@ groups
 aliases     ( "[(e)-hex-2-enyl] methanoate" "(e)-2-hexenyl formate" "2-hexen-1-ol, formate, (2e)-" "2-hexen-1-ol, 1-formate, (2e)-" "(z)-2-hexenyl formate" "(e)-hex-2-enyl formate" "[(e)-hex-2-enyl] formate" "3-methylpentyl ethylphosphonofluoridoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   5860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     605.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=132240.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethenylcyclobutane" "cyclobutane, vinyl-" "cyclobutane,vinyl- (6ci,7ci,8ci); cyclobutylethylene; ethenylcyclobutane; vinylcyclobutane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   24900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     314.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=136130.0
 }

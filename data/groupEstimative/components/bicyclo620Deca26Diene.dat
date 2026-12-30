@@ -35,6 +35,7 @@ groups
 aliases     ( "bicyclo[6.2.0]deca-2,6-diene,cis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -13210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     369.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=166340.0
 }

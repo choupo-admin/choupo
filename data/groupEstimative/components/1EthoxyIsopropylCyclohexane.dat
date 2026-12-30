@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethoxypropan-2-ylcyclohexane" "2-cyclohexyl-2-ethoxypropane" "(1-ethoxy-1-methylethyl)cyclohexane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -357020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     526.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-35970.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-hexylbenzene-1,3-diol" "hexylresorcinol" "p-hexylresorcinol" "antascarin" "adrover" "ascaricid" "ascarinol" "caprokol" "crystoids" "hidesol" "oxana" "4-n-hexylresorcinol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -409100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     569.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-146670.0
 }

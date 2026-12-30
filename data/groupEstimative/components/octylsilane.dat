@@ -36,6 +36,7 @@ groups
 aliases     ( "octylsilicon" "silane, octyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -152640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     432.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=68860.0
 }

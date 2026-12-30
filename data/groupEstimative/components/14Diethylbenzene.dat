@@ -35,6 +35,7 @@ groups
 aliases     ( "p-diethylbenzene" "benzene, 1,4-diethyl-" "benzene, p-diethyl-" "p-ethylethylbenzene" "agn-pc-0cqers" "ambap105-05-5" "i794" "benzene,p-diethyl- (8ci);p-xylene, a,a'-dimethyl- (7ci);p-diethylbenzene;p-ethylethylbenzene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -24670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     432.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=136100.0
 }

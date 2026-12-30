@@ -35,6 +35,7 @@ groups
 aliases     ( "(5r,6r)-4-iodanyl-5,6-bis(oxidanyl)cyclohexa-1,3-diene-1-carboxylic acid" "(5r,6r)-5,6-dihydroxy-4-iodocyclohexa-1,3-diene-1-carboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -639070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     479.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-493970.0
 }

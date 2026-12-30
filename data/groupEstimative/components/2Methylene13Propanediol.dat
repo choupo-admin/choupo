@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylidenepropane-1,3-diol" "2-methylenepropane-1,3-diol" "1,3-propanediol, 2-methylene-" "1,3-dihydroxy-2-methylenepropane" "1,3-dihydroxy-2-methylidenepropane" "1,3-propanediol,2-methylene-" "h638" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -314710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     404.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-211550.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "heptane-1-thiol" "n-heptylmercaptan" "heptylthiol" "heptyl thiol" "n-heptanthiol" "mercaptan c7" "hemolymph plasma powder from limulus polyphemus" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -149330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     491.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=37450.0
 }

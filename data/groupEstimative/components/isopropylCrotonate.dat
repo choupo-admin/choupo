@@ -35,6 +35,7 @@ groups
 aliases     ( "propan-2-yl but-2-enoate" "crotonic acid isopropyl ester" "isopropyl 2-butenoate" "2-butenoic acid,1-methylethyl ester" "crotonicacid, isopropyl ester (7ci,8ci);isopropyl 2-butenoate;isopropyl crotonate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -393150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     463.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-224530.0
 }

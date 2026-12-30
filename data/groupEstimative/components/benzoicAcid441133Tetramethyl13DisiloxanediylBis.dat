@@ -40,6 +40,7 @@ groups
 aliases     ( "4-[[(4-carboxyphenyl)-dimethyl-silyl]oxy-dimethyl-silyl]benzoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1020730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1002.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-696100.0
 }

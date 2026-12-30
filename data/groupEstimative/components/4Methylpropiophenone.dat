@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(4-methylphenyl)propan-1-one" "1-(p-tolyl)propan-1-one" "p-methylpropiophenone" "4-methylpropiophenone" "1-propanone, 1-(4-methylphenyl)-" "p-tolyl ethyl ketone" "p-methyl propiophenone" "1-p-tolylpropan-1-one" "patyhuuyaduhqs-uhfffaoysa-" "1-propanone,1-(4-methylphenyl)-" "l757" "4 inverted exclamation marka-methylpropiophenone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -137250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     459.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=7180.0
 }

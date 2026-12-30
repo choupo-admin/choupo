@@ -40,6 +40,7 @@ groups
 aliases     ( "12-methylbenzo[a]anthracene-7-carbaldehyde" "12-methylbenz(a)anthracene-7-carboxaldehyde" "benz(a)anthracene-7-carboxaldehyde, 12-methyl-" "12-methyltetraphene-7-carbaldehyde" "benz[a]anthracene-7-carboxaldehyde,12-methyl-" "12-methylbenz[a]anthracene-7-carboxaldehyde;7-formyl-12-methylbenz[a]anthracene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   384180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     558.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=555320.0
 }

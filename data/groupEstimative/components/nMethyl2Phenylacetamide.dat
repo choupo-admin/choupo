@@ -35,6 +35,7 @@ groups
 aliases     ( "n-methyl-2-phenyl-ethanamide" "benzeneacetamide, n-methyl-" "n-methylphenylacetamide" "acetamide, n-methyl-2-phenyl-" "methylphenylacetamide" "n-methyl-2-phenyl-acetamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -51670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     467.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=97780.0
 }

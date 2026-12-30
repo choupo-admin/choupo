@@ -35,6 +35,7 @@ groups
 aliases     ( "(2e,4e)-hexa-2,4-dienoic acid" "2,4-hexadienoic acid" "panosorb" "sorbistat" "hexadienoic acid" "2-propenylacrylic acid" "trans,trans-sorbic acid" "hexa-2,4-dienoic acid" "2e,4e-hexadienoic acid" "2,4-hexadienoic acid, (e,e)-" "(e,e)-2,4-hexadienoic acid" "alpha-trans-gamma-trans-sorbic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -283000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     429.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-183830.0
 }

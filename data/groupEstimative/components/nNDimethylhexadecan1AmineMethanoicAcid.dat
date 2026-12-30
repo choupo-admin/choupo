@@ -40,6 +40,7 @@ groups
 aliases     ( "formic acid, compd. with n,n-dimethyl-1-hexadecanamine (1:1)" "formic acid compd. with n,n-dimethyl-1-hexadecanamine (1:1)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -774040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1084.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-176410.0
 }

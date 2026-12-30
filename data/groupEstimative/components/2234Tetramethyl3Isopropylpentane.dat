@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,3,4-tetramethyl-3-propan-2-yl-pentane" "agn-pc-00kjiy" "pentane, 2,2,3,4-tetramethyl-3-(1-methylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -319070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     526.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=50960.0
 }

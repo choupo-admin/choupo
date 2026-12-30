@@ -35,6 +35,7 @@ groups
 aliases     ( "eicosanoic acid, (9z)-9-octadecen-1-yl ester" "eicosanoic acid,9-octadecen-1-yl ester" "eicosanoicacid, 9-octadecenyl ester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1027710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1680.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=38930.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "hexacyclo[6.4.0.02,7.03,12.04,6.09,11]dodecane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   101390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     -207.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=456420.0
 }

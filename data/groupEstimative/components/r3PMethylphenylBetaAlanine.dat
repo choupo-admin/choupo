@@ -35,6 +35,7 @@ groups
 aliases     ( "(3r)-3-azanyl-3-(4-methylphenyl)propanoic acid" "(3r)-3-amino-3-(4-methylphenyl)propanoic acid" "(r)-3-amino-3-p-tolyl-propionic acid" "r-3-amino-3-(4-methyl-phenyl)-propionic acid" "(r)-3-amino-3-(4-methyl-phenyl)-propionic acid" "h-d-beta-phe(4-me)-oh" "h-phg(4-me)-(c*ch2)oh" "(r)-a-(p-methylphenyl)alanine" "(r)-4-methyl-beta-phenylalanine" "(r)-b-(p-methylphenyl)-b-alanine" "(r)-3-amino-2-p-tolylpropanoic acid" "(r)-3-amino-3-(4-tolyl)propionic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -346430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     528.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-143800.0
 }

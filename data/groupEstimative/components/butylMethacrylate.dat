@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl 2-methylprop-2-enoate" "butylmethacrylate" "methacrylic acid, butyl ester" "n-butyl methacrylate" "butyl 2-methacrylate" "2-propenoic acid, 2-methyl-, butyl ester" "2-methyl-butylacrylate" "poly(butyl methacrylate)" "butylmethacrylaat" "butil metacrilato" "butyl 2-methyl-2-propenoate" "butyl methacrylate homopolymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -410090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     510.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-214600.0
 }

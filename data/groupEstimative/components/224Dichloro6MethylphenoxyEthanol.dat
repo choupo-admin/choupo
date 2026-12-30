@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2,4-bis(chloranyl)-6-methyl-phenoxy]ethanol" "ethanol, 2-(4,6-dichloro-o-tolyl)-" "ethanol, 2-(4,6-dichloro-o-tolyl)-," );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -342900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     510.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-157260.0
 }

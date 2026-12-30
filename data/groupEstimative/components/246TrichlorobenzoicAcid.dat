@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4,6-tris(chloranyl)benzoic acid" "benzoic acid, 2,4,6-trichloro-" "2,4,6-trichlorbenzoes" "2,4,6-trichlorobenzoicacid" "2,4,6-trichlorobenzoicacid;" "2,4,6-trichloro-benzoic acid" "l050" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -383180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     457.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-288120.0
 }

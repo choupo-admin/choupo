@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(cyclohexylamino)-1-naphthalen-1-yloxy-butan-2-ol" "4-(cyclohexylamino)-1-(1-naphthalenyloxy)-2-butanol" "2-butanol, 4-(cyclohexylamino)-1-(1-naphthyloxy)-" "naphthoxybutanolcyclohexylamine" "4-(cyclohexylamino)-1-naphthalen-1-yloxybutan-2-ol" "2-butanol,4-(cyclohexylamino)-1-(1-naphthalenyloxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -221940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     776.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=196530.0
 }

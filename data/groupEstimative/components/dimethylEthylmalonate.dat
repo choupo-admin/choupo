@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethyl 2-ethylpropanedioate" "propanedioic acid, ethyl-, dimethyl ester" "malonic acid, ethyl-, dimethyl ester" "dimethyl ethyl malonate" "2-ethylpropanedioic acid dimethyl ester" "2-ethyl-propanedioic acid dimethyl ester" "m319" "propanedioic acid,2-ethyl-, 1,3-dimethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -827650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     521.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-615120.0
 }

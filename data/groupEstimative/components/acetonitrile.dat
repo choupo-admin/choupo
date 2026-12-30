@@ -35,6 +35,7 @@ groups
 aliases     ( "ethanenitrile" "methyl cyanide" "ethyl nitrile" "methanecarbonitrile" "methane, cyano-" "acetonitril" "cyanure de methyl" "methylkyanid" "cyanure de methyl [french]" "acetonitril [german, dutch]" "acetnitrile" "mecn" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   80270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     240.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=99140.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "hexadecyl 2-bromanylethanoate" "bromoacetic acid, hexadecyl ester" "hexadecyl 2-bromoacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -705800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     959.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-195370.0
 }

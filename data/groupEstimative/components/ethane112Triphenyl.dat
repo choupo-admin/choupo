@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2-diphenylethylbenzene" "benzene, 1,1',1''-(1-ethanyl-2-ylidene)tris-" "1,2-triphenylethane" "1,1,2-triphenylethane" "ethane,1,2-triphenyl-" "benzene,1',1''-(1-ethanyl-2-ylidene)tris-" "benzene,1,1',1''-(1-ethanyl-2-ylidene)tris-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   248180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     606.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=452310.0
 }

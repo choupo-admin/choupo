@@ -35,6 +35,7 @@ groups
 aliases     ( "(1,10,13-trimethyl-3-oxidanylidene-4,5,6,7,8,9,11,12,14,15,16,17-dodecahydrocyclopenta[a]phenanthren-17-yl) ethanoate" "1-methyl-3-oxoandrost-1-en-17-yl acetate" "primobolan" "nibal" "methenolone 17-acetate" "agn-pc-02lrvc" "17beta-hydroxy-1-methyl-5alpha-androst-1-en-3-one acetate" "17-beta-hydroxy-1-methyl-5-alpha-androst-1-en-3-one acetate" "5alpha-androst-1-en-3-one, 17beta-hydroxy-1-methyl-, acetate" "testosterone, 1-dehydro-4,5alpha-dihydro-1-methyl-, acetate" "androst-1-en-3-one, 17-(acetyloxy)-1-methyl-, (5alpha,17beta)-" "5-alpha-androst-1-en-3-one, 17-beta-hydroxy-1-methyl-, acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -676220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     692.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-129880.0
 }

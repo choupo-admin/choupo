@@ -35,6 +35,7 @@ groups
 aliases     ( "hexadeca-1,8,15-triyne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   482530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     689.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=732780.0
 }

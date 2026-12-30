@@ -35,6 +35,7 @@ groups
 aliases     ( "hex-2-enoic acid" "2-hexenoic acid" "a-hexenoic acid (3ci)" "2-hexenoic acid, (2z)-" "2-hexenoicacid, (e)- (8ci);(e)-2-hexenoic acid;(2e)-hex-2-enoic acid;(2e)-2-hexenoic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -400220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     436.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-264050.0
 }

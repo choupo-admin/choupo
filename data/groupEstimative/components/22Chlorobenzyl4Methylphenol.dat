@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(2-chlorophenyl)methyl]-4-methyl-phenol" "2-[(2-chlorophenyl)methyl]-4-methylphenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -75220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     536.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=106010.0
 }

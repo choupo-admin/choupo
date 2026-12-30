@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-phenylphenyl)propan-2-ol" "2-(biphenyl-4-yl)propan-2-ol" "2-hydroxy-2-(4-biphenylyl)propane" "alpha,alpha-dimethyl(1,1-biphenyl)-4-methanol" "alpha,alpha-dimethyl(1,1'-biphenyl)-4-methanol" "(1,1'-biphenyl)-4-methanol, alpha,alpha-dimethyl-" "[1,1'-biphenyl]-4-methanol, .alpha.,.alpha.-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -52320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     533.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=156630.0
 }

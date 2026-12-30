@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(propoxymethoxy)propane" "propylal" "dipropoxymethane" "di-n-propoxymethane" "di-n-propyl formal" "propane, 1,1'-[methylenebis(oxy)]bis-" "formaldehyde dipropyl acetal" "propane, 1,1'-(methylenebis(oxy))bis-" "methane, dipropoxy- (8ci)" "propane,1'-[methylenebis(oxy)]bis-" "propane,1,1'-[methylenebis(oxy)]bis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -452250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-201940.0
 }

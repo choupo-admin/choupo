@@ -35,6 +35,7 @@ groups
 aliases     ( "anthracen-1-amine" "1-anthramine" "1-anthracenamine" "1-anthracylamine" "1-anthrylamine" "anthracene, amino-" "anthracen-1-ylamine" "alpha-aminoanthracene" "aminoanthracene" "anthracene, 1-amino-" "anthrylamine" "1-anthramine (6ci,7ci,8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   297230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     416.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=439900.0
 }

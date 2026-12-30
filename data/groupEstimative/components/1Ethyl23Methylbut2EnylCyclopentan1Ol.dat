@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopentanol, 1-ethyl-2-(3-methyl-2-butenyl)-" "cyclopentanol, 1-ethyl-2-(3-methyl-2-buten-1-yl)-" "1-ethyl-2-(3-methyl-2-butenyl)cyclopentan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -280430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     640.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=8360.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[4-(4-phenylphenyl)phenyl]ethanamide" "p-terphenyl-4-ylacetamide" "acetamide, p-terphenyl-4-yl-" "4-acetylamino-p-diphenylbenzene" "2-[4-(4-phenylphenyl)phenyl]acetamide" "2-(1,1':4',1''-terphenyl-4-yl)acetamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   151730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     681.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=373020.0
 }

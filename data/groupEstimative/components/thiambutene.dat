@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-diethyl-4,4-dithiophen-2-yl-but-3-en-2-amine" "diethylthiambutene" "diethibutin" "themalon" "diaethylthiambutenum" "dietiltiambutene [dcit]" "3-buten-2-amine, n,n-diethyl-4,4-di-2-thienyl-" "diethylthiambutenum [inn-latin]" "3-diethylamino-1,1-dithienylbut-1-ene" "3-diethylamino-1,1-bis(2-thienyl)-1-butene" "3-diethylamino-1,1-di(2'-thienyl)-1-butene" "n,n-diethyl-4,4-di-2-thienyl-3-buten-2-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   256450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     697.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=532670.0
 }

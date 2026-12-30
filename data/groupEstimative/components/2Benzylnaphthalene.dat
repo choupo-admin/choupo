@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(phenylmethyl)naphthalene" "naphthalene, 2-benzyl-" "naphthalene, 2-(phenylmethyl)-" "naphthalene,2-(phenylmethyl)-" "naphthalene, 2-benzyl- (8ci)" "naphthalene, 2-(phenylmethyl)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   258450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     490.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=414100.0
 }

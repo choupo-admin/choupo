@@ -35,6 +35,7 @@ groups
 aliases     ( "7-methyl-9,10-dihydrobenzo[a]pyrene" "9,10-dihydro-7-methylbenzo(a)pyrene" "benzo(a)pyrene, 9,10-dihydro-7-methyl-" "9,10-dihydro-7-methylbenzo[a]pyrene" "benzo[a]pyrene,10-dihydro-7-methyl-" "7-methyl-9,10-dihydrobenzo[pqr]tetraphene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   374920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     442.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=590710.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-decoxyaniline" "4-n-decyloxyaniline" "p-(decyloxy)aniline" "benzenamine, 4-(decyloxy)-" "aniline, p-(decyloxy)-" "4-decyloxyphenylamine" "4-decyloxyaniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -246940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     729.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=148070.0
 }

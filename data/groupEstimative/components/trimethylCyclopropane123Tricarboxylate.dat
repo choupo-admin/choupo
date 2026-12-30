@@ -35,6 +35,7 @@ groups
 aliases     ( "dl-trans-cyclopropane-1,2,3-tricarboxylic acid" "cyclopropane-1,2,3-tricarboxylic acid trimethyl ester" "dl-trans-cyclopropane-1,2,3-tricarboxylic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1148810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     485.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-860880.0
 }

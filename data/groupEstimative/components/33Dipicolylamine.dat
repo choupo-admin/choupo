@@ -35,6 +35,7 @@ groups
 aliases     ( "1-pyridin-3-yl-n-(pyridin-3-ylmethyl)methanamine" "bis(3-pyridylmethyl)amine" "3-pyridinemethanamine, n-(3-pyridinylmethyl)-" "bis(pyridin-3-ylmethyl)amine" "bis((3-pyridyl)methyl)amine" "bis-pyridin-3-ylmethyl-amine" "3,3'-(iminodimethylene)dipyridine" "pyridine, 3,3'-(iminodimethylene)di-" "bis[(3-pyridyl)methyl]amine" "3,3'-dipicolylamine;" "febqxmfolrvsgc-uhfffaoysa-" "alpha,alpha'-iminodi(3-picoline)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   301100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     476.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=518470.0
 }

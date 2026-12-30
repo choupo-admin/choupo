@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3,4-tris(chloranyl)aniline" "aniline, 2,3,4-trichloro-" "benzenamine, 2,3,4-trichloro-" "2,3,4-trichlorophenylamine" "2,4-trichloroaniline" "benzenamine, trichloro-" "aniline,3,4-trichloro-" "benzenamine,3,4-trichloro-" "aniline, 2,3,4-trichloro- (8ci)" "benzenamine, 2,3,4-trichloro- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   21520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     416.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=113820.0
 }

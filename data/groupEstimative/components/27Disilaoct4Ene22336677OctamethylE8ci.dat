@@ -40,6 +40,7 @@ groups
 aliases     ( "(2,5-dimethyl-5-trimethylsilyl-hex-3-en-2-yl)-trimethyl-silane" "silane,(1,1,4,4-tetramethyl-2-butene-1,4-diyl)bis[trimethyl-, (e)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -455810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     869.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-56620.0
 }

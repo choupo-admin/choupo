@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-6-(6-methoxy-7-methyl-4-oxidanyl-3-oxidanylidene-1h-2-benzofuran-5-yl)-4-methyl-hex-4-enoic acid" "melbex" "mycophenolate" "myfortic" "mycophenolsaeure" "acido micofenolico" "micofenolico acido" "acide mycophenolique" "acidum mycophenolicum" "6-(4-hydroxy-6-methoxy-7-methyl-3-oxo-5-phthalanyl)-4-methyl-4-hexenoic acid" "acide mycophenolique [inn-french]" "acidum mycophenolicum [inn-latin]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -967750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     730.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-583420.0
 }

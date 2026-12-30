@@ -35,6 +35,7 @@ groups
 aliases     ( "4-phenylbut-1-enylbenzene" "benzene, 1,1'-(butene-1,4-diyl)bis-" "benzene, 1,1'-(1-butene-1,4-diyl)bis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   216710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     559.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=388880.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "trimethyl 2-oxidanylpropane-1,2,3-tricarboxylate" "citric acid, trimethyl ester" "1,2,3-propanetricarboxylic acid, 2-hydroxy-, trimethyl ester" "trimethyl 2-hydroxypropane-1,2,3-tricarboxylate" "1,2,3-propanetricarboxylic acid, 2-hydroxy-, 1,2,3-trimethyl ester" "citric acid trimethyl ester" "hddlvzwgopwkfw-uhfffaoysa-" "citric acid, trimethyl ester (8ci)" "1,2,3-trimethyl 2-hydroxypropane-1,2,3-tricarboxylate" "1,3-propanetricarboxylic acid, 2-hydroxy-, trimethyl ester" "dimethyl 3-hydroxy-3-(methoxycarbonyl)pentane-1,5-dioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1341910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     672.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1040190.0
 }

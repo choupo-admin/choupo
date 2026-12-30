@@ -35,6 +35,7 @@ groups
 aliases     ( "levo-alpha-cedrene" "laevo-alpha-cedrene" "alpha-cedrene" "1h-3a,7-methanoazulene, 2,3,4,7,8,8a-hexahydro-3,6,8,8-tetramethyl-, (3r,3as,7s,8as)-" "(3r-(3alpha,3abeta,7beta,8aalpha))-2,3,4,7,8,8a-hexahydro-3,6,8,8-tetramethyl-1h-3a,7-methanoazulene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -110740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     520.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=227400.0
 }

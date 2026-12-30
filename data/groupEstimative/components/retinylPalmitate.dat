@@ -35,6 +35,7 @@ groups
 aliases     ( "[(2e,4e,6e,8e)-3,7-dimethyl-9-(2,6,6-trimethylcyclohexen-1-yl)nona-2,4,6,8-tetraenyl] hexadecanoate" "vitamin a palmitate" "retinol palmitate" "all-trans-retinyl palmitate" "arovit" "retinol, hexadecanoate" "aquapalm" "dispatabs tabs" "vitazyme a" "optovit a" "optovit-a" "all-trans-retinol palmitate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -549950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1564.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=275310.0
 }

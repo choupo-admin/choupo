@@ -35,6 +35,7 @@ groups
 aliases     ( "18-methylnonadecan-1-ol" "1-nonadecanol, 18-methyl-" "18-methylnonadecanol" "isoarachidyl alcohol" "isoeicosanol" "18-methyl-nonadecanol" "Q27158179" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -613640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     976.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-21740.0
 }

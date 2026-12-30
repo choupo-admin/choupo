@@ -35,6 +35,7 @@ groups
 aliases     ( "(e,14r)-1,1-dimethoxy-14-methyl-hexadec-8-ene" "(e,14r)-1,1-dimethoxy-14-methylhexadec-8-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -593270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     893.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-25560.0
 }

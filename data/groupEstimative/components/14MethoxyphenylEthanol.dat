@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methoxyphenyl methyl carbinol" "4-methoxy-alpha-methylbenzyl alcohol" "1-(4-methoxyphenyl)ethan-1-ol" "4-methoxy-.alpha.-methylbenzyl alcohol" "benzenemethanol, 4-methoxy-alpha-methyl-" "1(p-methoxyphenyl)ethanol" "p-(a-hydroxyethyl)anisole" "1-(p-methoxyphenyl) ethanol" "1-(4-methoxyphenyl)-ethanol" "methyl-p-methoxyphenyl carbinol" "p-methoxyphenyl methyl carbinol" "p-methoxy-a-methylbenzyl alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -293760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     446.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-116580.0
 }

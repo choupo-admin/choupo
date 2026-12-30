@@ -35,6 +35,7 @@ groups
 aliases     ( "octanamide, n,n'-1,6-hexanediylbis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -615630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1147.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=55300.0
 }

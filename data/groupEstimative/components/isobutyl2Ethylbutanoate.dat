@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylpropyl 2-ethylbutanoate" "isobutyl 2-ethylbutyrate" "butanoic acid, 2-ethyl-, 2-methylpropyl ester" "sawrjlrkazykpm-uhfffaoysa-" "butanoic acid,2-ethyl-, 2-methylpropyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -577570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     577.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-281930.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-tert-butyl-4,6-dimethyl-phenol" "6-tert-butyl-2,4-dimethylphenol" "2-(tert-butyl)-4,6-dimethylphenol" "topanol a" "6-tert-butyl-2,4-xylenol" "2-tert-butyl-4,6-dimethylphenol" "6-t-butyl-2,4-xylenol" "6-t-butyl-2,4-dimethylphenol" "2,4-xylenol, 6-tert-butyl-" "phenol, 2-(1,1-dimethylethyl)-4,6-dimethyl-" "2,4-dimethyl-6-tert-butyl phenol" "2-(tert-butyl)-4,6-dimethyl phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -263480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     492.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-8470.0
 }

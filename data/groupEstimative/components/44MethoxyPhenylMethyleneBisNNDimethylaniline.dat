@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[[4-(dimethylamino)phenyl]-methoxy-phenyl-methyl]-n,n-dimethyl-aniline" "benzenamine, 4,4'-(methoxyphenylmethylene)bis(n,n-dimethyl-" "benzenamine, 4,4'-(methoxyphenylmethylene)bis[n,n-dimethyl-" "4,4'-(methoxyphenylmethylene)bis(n,n'-dimethylbenzenamine)" "4-[(4-dimethylaminophenyl)-methoxy-phenylmethyl]-n,n-dimethylaniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   142050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     763.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=588570.0
 }

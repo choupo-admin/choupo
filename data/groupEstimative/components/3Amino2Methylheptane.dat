@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylheptan-3-amine" "2-methylhept-3-ylamine" "agn-pc-00ns71" "(3r)-2-methylheptan-3-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -185220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     500.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=78050.0
 }

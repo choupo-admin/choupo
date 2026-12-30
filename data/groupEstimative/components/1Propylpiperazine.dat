@@ -35,6 +35,7 @@ groups
 aliases     ( "propylpiperazine" "1-propylpiperazine dihydrochloride" "1-propylpiperazine hcl" "n-propylpiperazine" "n-propylpiperazine;" "1-propyl-piperazine" "1-n-propylpiperazine" "piperazine, 1-propyl-" "qleidmaurcrvcx-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     430.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=250810.0
 }

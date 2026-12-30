@@ -35,6 +35,7 @@ groups
 aliases     ( "5-bromanyl-5-methyl-hex-1-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -44800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     436.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=113060.0
 }

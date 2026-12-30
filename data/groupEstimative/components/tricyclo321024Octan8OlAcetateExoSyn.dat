@@ -35,6 +35,7 @@ groups
 aliases     ( "tricyclo[3.2.1.02,4]octan-8-ol,acetate,endo-anti-" "tricyclo[3.2.1.02,4]octan-8-ol,acetate,endo-syn-" "tricyclo[3.2.1.02,4]octan-8-ol,acetate,exo-anti-" "tricyclo(3.2.1.02,4)octan-8-ol, acetate, endo-anti-" "tricyclo(3.2.1.02,4)octan-8-ol, acetate, endo-syn-" "tricyclo(3.2.1.02,4)octan-8-ol, acetate, exo-anti-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -383130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     221.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-98120.0
 }

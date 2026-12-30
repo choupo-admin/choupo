@@ -35,6 +35,7 @@ groups
 aliases     ( "tetracont-1-ene" "Q27253680" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -743500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1709.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=373760.0
 }

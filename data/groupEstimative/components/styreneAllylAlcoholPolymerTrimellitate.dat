@@ -35,6 +35,7 @@ groups
 aliases     ( "benzene-1,2,4-tricarboxylic acid;ethenylbenzene;prop-2-en-1-ol" "2-propen-1-ol, polymer with ethenylbenzene, 1,2,4-benzenetricarboxylate" "benzene-1,2,4-tricarboxylic acid; prop-2-en-1-ol; styrene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1181430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1126.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-879310.0
 }

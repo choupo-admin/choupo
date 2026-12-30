@@ -35,6 +35,7 @@ groups
 aliases     ( "oct-7-yn-1-ol" "8-hydroxy-1-octyne;oct-7-yn-1-ol;octane-7-yne-1-ol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -68780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     488.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=102730.0
 }

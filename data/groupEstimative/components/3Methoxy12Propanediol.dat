@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methoxypropane-1,2-diol" "1,2-propanediol, 3-methoxy-" "1-o-methylglycerol" "glycerol 1-monomethyl ether" "3-methoxypropan-1,2-diol" "glycerin-alpha-monomethyl ether" "glycerin-.alpha.-monomethyl ether" "(2s)-3-methoxypropane-1,2-diol" "glycerol alpha-monomethyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -567850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     415.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-398280.0
 }

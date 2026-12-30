@@ -35,6 +35,7 @@ groups
 aliases     ( "3-bromanylprop-1-ene" "3-bromopropene" "1-propene, 3-bromo-" "3-bromo-1-propene" "3-bromopropylene" "bromallylene" "3-bromoprop-1-ene" "propene, 3-bromo-" "2-propenyl bromide" "1-bromo-2-propene" "bromoallylene" "3-bromo-prop-1-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   46510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     319.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=76540.0
 }

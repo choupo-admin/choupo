@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxy-5-phenyl-aniline" "3-amino-4-methoxybiphenyl" "2-methoxy-5-phenylaniline" "2-amino-4-phenylanisole" "4-methoxybiphenyl-3-amine" "[1,1'-biphenyl]-3-amine, 4-methoxy-" "2-methoxy-5-phenylphenylamine" "4-methoxy-[1,1'-biphenyl]-3-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   40040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     500.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=225590.0
 }

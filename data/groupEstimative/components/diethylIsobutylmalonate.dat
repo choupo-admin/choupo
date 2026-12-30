@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl 2-(2-methylpropyl)propanedioate" "isobutylmalonic acid diethyl ester" "propanedioic acid, (2-methylpropyl)-, diethyl ester" "ethyl 2-carbethoxy-4-methyl pentanoate" "malonic acid, isobutyl-, diethyl ester" "propanedioic acid, 2-(2-methylpropyl)-, 1,3-diethyl ester" "diethyl 2-isobutylmalonate" "ofrfgnszcydfoh-uhfffaoysa-" "o269" "2-(2-methylpropyl)propanedioic acid diethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -915490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     667.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-583880.0
 }

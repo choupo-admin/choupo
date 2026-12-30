@@ -35,6 +35,7 @@ groups
 aliases     ( "[(3r,6r)-6-(dimethylamino)-4,4-diphenyl-heptan-3-yl] ethanoate" "alfacetilmetadol" "alphacemethadone" "alfacetilmetadolo" "alfacetimethadone" "alphacetylmethadolum" "alpha-d-acetylmethadol" "alfacetilmetadolo [dcit]" "alphacetylmethadolum [inn-latin]" "alphacetylmethadol [inn:ban:dcf]" "alpha-3-acetoxy-6-dimethylamino-4,4-diphenylheptane" "(3r,6r)-3-acetoxy-6-dimethylamino-4,4-diphenylheptane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -314050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     848.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=165970.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(phenylmethyl)bicyclo[2.2.1]heptan-3-amine" "norbornane, 2-(benzylamino)-" "2-norbornanamine, n-benzyl-" "n-benzylnorborn-2-ylamine" "bicyclo[2.2.1]heptan-2-amine, n-(phenylmethyl)-" "bicyclo(2.2.1)heptan-2-amine, n-(phenylmethyl)-" "exo-n-benzyl-2-aminonorbornane" "n-benzylbicyclo[2.2.1]heptan-3-amine" "q772" "bicyclo(2.2.1)heptan-2-amine, n-(phenylmethyl)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   76810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     432.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=370490.0
 }

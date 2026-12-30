@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethyl-2-[[2-methyl-4-[3-(trifluoromethyl)phenyl]-3,4-dihydro-2h-chromen-7-yl]oxy]ethanamine" "2-((3,4-dihydro-2-methyl-4-(3-(trifluoromethyl)phenyl)-2h-1-benzopyran-7-yl)oxy)-n,n-dimethylethanamine" "ethanamine, 2-((3,4-dihydro-2-methyl-4-(3-(trifluoromethyl)phenyl)-2h-1-benzopyran-7-yl)oxy)-n,n-dimethyl-" "ethanamine,2-[[3,4-dihydro-2-methyl-4-[3-(trifluoromethyl)phenyl]-2h-1-benzopyran-7-yl]oxy]-n,n-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -785590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     662.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-299120.0
 }

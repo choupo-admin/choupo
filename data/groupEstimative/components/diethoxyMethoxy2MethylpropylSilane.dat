@@ -40,6 +40,7 @@ groups
 aliases     ( "diethoxy-methoxy-(2-methylpropyl)silane" "silane, diethoxymethoxy(2-methylpropyl)-" "diethoxymethoxy(2-methylpropyl)silane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -742650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     657.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-397300.0
 }

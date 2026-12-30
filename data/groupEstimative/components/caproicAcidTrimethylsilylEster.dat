@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethylsilyl hexanoate" "hexanoic acid, trimethylsilyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -657990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     684.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-390230.0
 }

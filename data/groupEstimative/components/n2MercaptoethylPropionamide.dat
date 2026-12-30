@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(2-sulfanylethyl)propanamide" "propanamide, n-(2-mercaptoethyl)-" "beta-mercaptoethyl propionamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -167160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     480.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-18920.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3-fluoranylphthalic acid" "3-fluoro-1,2-benzenedicarboxylic acid" "3-fluorobenzene-1,2-dicarboxylic acid" "3-fluorophthalate" "1,2-benzenedicarboxylic acid, 3-fluoro-" "1583-67-1 3-fluorophthalic acid" "bbcqsmscejbird-uhfffaoysa-" "wt491" "1,2-benzenedicarboxylicacid, 3-fluoro-" "q554" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -891510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     486.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-773000.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(4-octoxyphenyl)ethanone" "1-acetyl-4-octyloxybenzene" "4'-n-octyloxyacetophenone" "4'-octyl-oxyacetophenone" "1-[4-(octyloxy)phenyl]ethan-1-one" "acetophenone,4'-(octyloxy)- (6ci,7ci); 1-[4-(octyloxy)phenyl]ethanone;4-octyloxyacetophenone; p-(octyloxy)acetophenone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -393310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     704.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-47300.0
 }

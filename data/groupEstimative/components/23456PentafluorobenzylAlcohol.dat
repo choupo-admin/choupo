@@ -35,6 +35,7 @@ groups
 aliases     ( "[2,3,4,5,6-pentakis(fluoranyl)phenyl]methanol" "pentafluorobenzyl alcohol" "(pentafluorphenyl)methanol" "(pentafluorophenyl)methanol" "2,3,4,5,6-pentafluorobenzenemethanol" "(2,3,4,5,6-pentafluorophenyl)methanol" "(hydroxymethyl)pentafluorobenzene" "2,3,4,5,6-pentafluorobenzylic alcohol" "2, 3, 4, 5, 6-pentafluorobenzyl alcohol" "benzyl alcohol, 2,3,4,5,6-pentafluoro-" "pfb" "(2,3,4,5,6-pentafluorophenyl)methan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1141410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     500.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1038550.0
 }

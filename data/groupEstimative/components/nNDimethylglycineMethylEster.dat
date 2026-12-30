@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-(dimethylamino)ethanoate" "glycine, n,n-dimethyl-, methyl ester" "methyl (dimethylamino) acetate" "methyl n,n-dimethylglycinate" "methyl (dimethylamino)acetate" "methyl 2-(dimethylamino)acetate" "methyl 2-dimethylaminoacetate" "lrzfebjujiqvdq-uhfffaoysa-" "glycine,n-dimethyl-, methyl ester" "glycine, n,n-dimethyl-,methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -396280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     418.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-208370.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[8-(chloromethyl)naphthalen-1-yl]sulfanylethanoic acid" "kyselina s-(8-chlormethyl-1-naftyl)thioglykolova" "{[8-(chloromethyl)naphthalen-1-yl]sulfanyl}acetic acid" "2-[8-(chloromethyl)naphthalen-1-yl]sulfanylacetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -231130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     582.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-64340.0
 }

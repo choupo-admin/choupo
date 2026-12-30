@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methyl-2-oxidanyl-butanedioic acid" "citramalate" "2-hydroxy-2-methylbutanedioic acid" "2-hydroxy-2-methylbutandis" "2-hydroxy-2-methylsuccinic acid" "2-hydroxy-2-methyl-butanedioic acid" "alpha-methylmalate" "malic acid, 2-methyl-" "(-)-citramalic acid" "dl-citramalate" "(b)-citramalate" "dl-citramalic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1008050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     469.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-830580.0
 }

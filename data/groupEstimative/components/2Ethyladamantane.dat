@@ -35,6 +35,7 @@ groups
 aliases     ( "tricyclo[3.3.1.13,7]decane, 2-ethyl-" "tricyclo(3.3.1.13,7)decane, 2-ethyl-" "tricyclo[3.3.1.13,7]decane,2-ethyl-" "adamantane,2-ethyl- (8ci);2-ethyladamantane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -119450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     287.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=204890.0
 }

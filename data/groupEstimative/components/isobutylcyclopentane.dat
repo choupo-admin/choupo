@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylpropylcyclopentane" "cyclopentane, isobutyl-" "cyclopentane, (2-methylpropyl)-" "iso-butylcyclopentane" "isobutyl cyclopentane" "cyclopentane,(2-methylpropyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -173890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     446.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=59010.0
 }

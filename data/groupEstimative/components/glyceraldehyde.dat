@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-bis(oxidanyl)propanal" "dl-glyceraldehyde" "2,3-dihydroxypropanal" "glyceric aldehyde" "glycerose" "glycerinformal" "glycerinaldehyde" "propanal, 2,3-dihydroxy-" "2,3-dihydroxypropionaldehyde" "aldotriose" "dl-glyc" "alpha,beta-dihydroxypropionaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -500570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     383.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-401220.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 4-methoxybutyrate" "butyric acid, 4-methoxy-, methyl ester" "methyl,4-methoxybutanoate" "butanoic acid,4-methoxy-, methyl ester" "butanoic acid, 4-methoxy-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -616670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     452.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-415730.0
 }

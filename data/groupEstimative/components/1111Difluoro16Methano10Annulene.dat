@@ -35,6 +35,7 @@ groups
 aliases     ( "11,11-bis(fluoranyl)bicyclo[4.4.1]undeca-1,3,5,7,9-pentaene" "11,11-difluoro-1,6-methano(10)annulene" "11,11-difluorobicyclo[4.4.1]undeca-1,3,5,7,9-pentaene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -246250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     479.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-154120.0
 }

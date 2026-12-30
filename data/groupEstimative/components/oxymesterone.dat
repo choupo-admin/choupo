@@ -35,6 +35,7 @@ groups
 aliases     ( "(8r,9s,10r,13s,14s,17s)-10,13,17-trimethyl-4,17-bis(oxidanyl)-2,6,7,8,9,11,12,14,15,16-decahydro-1h-cyclopenta[a]phenanthren-3-one" "anamidol" "oranabol" "aranabol" "theranabol" "4-hydroxy-17-methyltestosterone" "ossimesterone" "oximesterona" "oximesteronum" "oxymesteronum" "oxymestrone" "balnimax" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -598010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     770.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-117400.0
 }

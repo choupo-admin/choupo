@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(dimethylamino)ethanoic acid" "dimethylglycine" "glycine, n,n-dimethyl-" "(dimethylamino)acetic acid" "n,n-dimethylaminoacetic acid" "n-methylsarcosine" "2-(dimethylamino)acetic acid" "n,n-dimethyl glycine" "2-(dimethylamino)acetate" "dmg" "(dimethylamino)acetate" "n,n-dimethylaminoacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -408630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     381.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-250330.0
 }

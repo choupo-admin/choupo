@@ -36,6 +36,7 @@ groups
 aliases     ( "trihexylsilicon" "silane, trihexyl-" "ibnsyfqzhbbnlr-uhfffaoysa-" "trihexylsilane;silane, trihexyl-;tri-n-hexylsilane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -470660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     929.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=48300.0
 }

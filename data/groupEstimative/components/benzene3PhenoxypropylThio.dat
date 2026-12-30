@@ -35,6 +35,7 @@ groups
 aliases     ( "3-phenoxypropylsulfanylbenzene" "benzene,[(3-phenoxypropyl)thio]-" "[(3-phenoxypropyl)sulfanyl]benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   29780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     600.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=228360.0
 }

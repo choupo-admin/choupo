@@ -35,6 +35,7 @@ groups
 aliases     ( "(z,z)-11,13-hexadecadienal" "11,13-hexadecadienal, (11z,13z)-" "(11z,13z)-11,13-hexadecadienal" "agn-pc-00le3a" "(11z,13e)-hexadeca-11,13-dienal" "11,13-hexadecadienal,(11z,13z)-" "11,13-hexadecadienal, (11e,13z)-" "11,13-hexadecadienal,(z,z)-; (z,z)-11,13-hexadecadienal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -224710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     784.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=144760.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,2-tris(fluoranyl)ethyl ethanoate" "acetic acid, 2,2,2-trifluoroethyl ester" "2,2,2-trifluoroethyl ethanoate" "2-acetoxy-1,1,1-trifluoroethane" "acetic acid 2,2,2-trifluoroethyl ester" "1-(2,2,2-trifluoroethoxy)ethan-1-one" "ethanol,2,2,2-trifluoro-, acetate (6ci,7ci,8ci,9ci);2,2,2-trifluoroethyl acetate;trifluoroethyl acetate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1040250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     419.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-909160.0
 }

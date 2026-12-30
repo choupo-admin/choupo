@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2,3-bis(bromanyl)-2-methyl-propanoate" "propanoic acid, 2,3-dibromo-2-methyl-, methyl ester" "agn-pc-00q3vg" "2,3-dibromo-2-methyl-propionic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -419900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     465.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-287670.0
 }

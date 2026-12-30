@@ -35,6 +35,7 @@ groups
 aliases     ( "[4,4-diacetyloxy-3,3-bis(chloranyl)butyl] ethanoate" "(4,4-diacetyloxy-3,3-dichlorobutyl) acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1247080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     717.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-921250.0
 }

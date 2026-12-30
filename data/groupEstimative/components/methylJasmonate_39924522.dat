@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-(3-oxidanylidene-2-pent-2-enyl-cyclopentyl)ethanoate" "cyclopentaneacetic acid, 3-oxo-2-(2-pentenyl)-, methyl ester" "(+/-)-methyl jasmonate" "methyl 3-oxo-2-(2-pentenyl)cyclopentaneacetate" "3-oxo-2-(2-pentenyl)cyclopentaneacetic acid, methyl ester" "(?-methyl jasmonate" "agn-pc-00bjlf" "3-oxo-2-(2-pentenyl)cyclopentaneacetic acid methyl ester" "cyclopentaneacetic acid, 3-oxo-2-(2-penten-1-yl)-, methyl ester" "methyl 2-[(1r,2r)-3-oxo-2-[(e)-pent-2-enyl]cyclopentyl]acetate" "cyclopentaneacetic acid, 3-oxo-2-(2z)-2-penten-1-yl-, methyl ester, (1r,2r)-" "cyclopentaneacetic acid, 3-oxo-2-(2z)-2-penten-1-yl-, methyl ester, (1r,2r)-rel-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -609270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     535.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-265320.0
 }

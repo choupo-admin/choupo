@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-(trifluoromethyl)phenyl]ethanenitrile" "nc1r bxfff" "o-trifluoromethylbenzyl cyanide" "2-trifluoromethylbenzyl cyanide" "2-(2-(trifluoromethyl)phenyl)acetonitrile" "2-(trifluoromethyl)benzyl cyanide" "o-trifluoromethylphenylacetonitrile" "2-(trifluoromethyl)phenyl acetonitrile" "1-(2-(trifluoromethyl)phenyl)acetonitrile" "2-[2-(trifluoromethyl)phenyl]acetonitrile" "2-trifluoromethylphenylacetonitrile" "o-trifluoromethylbenzylcyanide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -436230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     456.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-320730.0
 }

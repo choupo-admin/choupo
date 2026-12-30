@@ -35,6 +35,7 @@ groups
 aliases     ( "coumarin 540a" "c 6f" "1h,5h,11h-[1]benzopyrano[6,7,8-ij]quinolizin-11-one, 2,3,6,7-tetrahydro-9-(trifluoromethyl)-" "9-(trifluoromethyl)-2,3,6,7-tetrahydro-1h,5h,11h-pyrano[2,3-f]pyrido[3,2,1-ij]quinolin-11-one" "2,3,6,7-tetrahydro-9-trifluoromethyl-1h,5h-quinolizino(9,1-gh)coumarin" "2,3,6,7-tetrahydro-9-(trifluoromethyl)-1h,5h,11h-(1)benzopyrano(6,7,8-ij)quinolizin-11-one" "2,3,6,7-tetrahydro-9-(trifluoromethyl)-1h,5h,11h-[1]benzopyrano(6,7,8-ij)quinolizin-11-one" "8-trifluoromethyl-2,3,5,6-4h-1,h-11-oxa-3a-aza-benzo(de)anthracen-10-one" "8-trifluoromethyl-2,3,5,6-4h-1,h-11-oxa-3a-aza-benzo[de]anthracen-10-one" "1h,5h,11h-(1)benzopyrano(6,7,8-ij)quinolizin-11-one, 2,3,6,7-tetrahydro-9-(trifluoromethyl)-" "8-trifluoromethyl-2,3,5,6-tetrahydro-1h,4h-11-oxa-3a-aza-benzo[de]anthracen-10-one" "1h,11h-[1]benzopyrano[6,7,8-ij]quinolizin-11-one, 2,3,6,7-tetrahydro-9-(trifluoromethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -697860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     564.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-385640.0
 }

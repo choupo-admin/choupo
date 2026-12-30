@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylsulfanylpentane" "methyl (1-methylbutyl) sulfide" "(1-methylbutyl) methyl sulfide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -130580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     441.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=30320.0
 }

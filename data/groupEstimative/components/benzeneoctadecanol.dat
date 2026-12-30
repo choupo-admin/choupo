@@ -35,6 +35,7 @@ groups
 aliases     ( "18-phenyloctadecan-1-ol" "18-phenyloctadecanol" "phenyloctadecyl alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -454390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1035.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=126790.0
 }

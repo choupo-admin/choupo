@@ -35,6 +35,7 @@ groups
 aliases     ( "1-ethenyl-3-ethyl-benzene" "styrene, m-ethyl-" "benzene, 1-ethenyl-3-ethyl-" "m-ethylstyrene" "m-ethyl vinylbenzen" "1-ethenyl-3-ethylbenzene" "benzene,1-ethenyl-3-ethyl-" "styrene,m-ethyl- (7ci,8ci); 1-vinyl-3-ethylbenzene; 3-ethylstyrene;3-vinylethylbenzene; m-ethylstyrene; m-ethylvinylbenzene; m-vinylethylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   100760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     428.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=223940.0
 }

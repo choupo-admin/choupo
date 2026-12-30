@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3-hydroxyphenyl)ethanol" "benzeneethanol, 3-hydroxy-" "3-hydroxyphenethyl alcohol" "phenethyl alcohol, m-hydroxy-" "m-phenethyl alcohol" "3-hydroxyphenethylalcohol" "m-hydroxyphenethyl alcohol" "benzeneethanol,3-hydroxy-" "3-(2-hydroxy-ethyl)-phenol" "3-hydroxyphenylmethyl carbinol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -301460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     438.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-162550.0
 }

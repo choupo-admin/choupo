@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-methylphenyl)ethanenitrile" "p-tolylacetonitrile" "(4-methylphenyl)acetonitrile" "4-methylphenylacetonitrile" "p-tolyacetonitrile" "4-methylbenzylcyanide" "2-(4-methylphenyl)acetonitrile" "p-methylbenzyl cyanide" "benzeneacetonitrile, 4-methyl-" "alpha-cyano-p-xylene" "2-p-tolylacetonitrile" "4-methylbenzeneacetonitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   160850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     400.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=260860.0
 }

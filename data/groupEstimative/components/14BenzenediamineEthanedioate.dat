@@ -35,6 +35,7 @@ groups
 aliases     ( "benzene-1,4-diamine;ethanedioic acid" "benzene-1,4-diamine; oxalic acid" "benzene-1,4-diamine ethanedioate (1:1)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -727970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     672.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-540420.0
 }

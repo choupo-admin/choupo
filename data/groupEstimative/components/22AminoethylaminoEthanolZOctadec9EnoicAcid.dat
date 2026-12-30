@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-azanylethylamino)ethanol;(z)-octadec-9-enoic acid" "9-octadecenoic acid (9z)-, reaction products with 2-((2-aminoethyl)amino)ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -907050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1310.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-215070.0
 }

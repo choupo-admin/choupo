@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(phenylsulfanylmethyl)benzoic acid" "benzoic acid, 2-[(phenylthio)methyl]-" "2-(phenylthiomethyl)benzoic acid" "2-phenylmercaptomethylbenzoic acid" "2-((phenylthio)methyl)benzoic acid" "2-[(phenylsulfanyl)methyl]benzoic acid" "2-[(phenylsulfanyl)methyl]benzenecarboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -179100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     596.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-28600.0
 }

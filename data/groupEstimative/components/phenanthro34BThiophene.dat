@@ -35,6 +35,7 @@ groups
 aliases     ( "naphtho[1,2-e][1]benzothiole" "phenanthro(3,4-b)thiophene" "3-thiacyclopenta[c]phenanthrene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   406870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     401.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=518940.0
 }

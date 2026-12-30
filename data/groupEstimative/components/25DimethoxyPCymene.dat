@@ -35,6 +35,7 @@ groups
 aliases     ( "1,4-dimethoxy-2-methyl-5-propan-2-yl-benzene" "p-2,5-dimethoxycymene" "thymoquinol dimethylether" "1,4-dimethoxy-2-methyl-5-propan-2-ylbenzene" "benzene, 1,4-dimethoxy-2-methyl-5-(1-methylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -358610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     511.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-78760.0
 }

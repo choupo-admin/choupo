@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(hydroxymethyl)-2,6-dimethoxy-phenol" "4-hydroxy-3,5-dimethoxybenzyl alcohol" "3,5-dimethoxy-4-hydroxybenzyl alcohol" "benzenemethanol, 4-hydroxy-3,5-dimethoxy-" "syringyl alcohol" "benzenemethanol,4-hydroxy-3,5-dimethoxy-" "3,5-dimethoxy-4-hydroxybenzylalcohol" "benzylalcohol, 4-hydroxy-3,5-dimethoxy- (6ci,7ci,8ci);2,6-dimethoxy-4-(hydroxymethyl)phenol;4-hydroxy-3,5-dimethoxybenzyl alcohol;syringic alcohol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -609480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     487.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-383390.0
 }

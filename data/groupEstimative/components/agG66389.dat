@@ -35,6 +35,7 @@ groups
 aliases     ( "hexanedioic acid;n'-octadec-9-enylpropane-1,3-diamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1208290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1507.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-380060.0
 }

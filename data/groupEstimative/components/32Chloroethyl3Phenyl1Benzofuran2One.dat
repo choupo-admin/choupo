@@ -35,6 +35,7 @@ groups
 aliases     ( "benzofuranone, 3-(2-chloroethyl)-3-phenyl-2(3h)-," );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -144640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     584.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=56190.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "dodecyl 3-(3-dodecoxy-3-oxidanylidene-propyl)sulfonylpropanoate" "dodecyl 3-(3-dodecoxy-3-oxopropyl)sulfonylpropanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1792310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1685.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-920680.0
 }

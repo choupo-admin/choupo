@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromoethylbenzene" "phenethyl bromide" "benzene, (2-bromoethyl)-" "2-phenylethyl bromide" "phenylethyl bromide" "2-phenethyl bromide" ".beta.-bromoethylbenzene" "1-bromo-2-phenylethane" "2-phenyl-1-bromoethane" "bromoethylbenzene" "polystyrene a-br" "benzene, bromoethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   54410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     412.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=143210.0
 }

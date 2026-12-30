@@ -35,6 +35,7 @@ groups
 aliases     ( "6-bromanylhexan-2-one" "6-bromo-2-hexanone" "1-bromo-5-hexanone" "2-hexanone, 6-bromo-" "5-oxohexyl bromide" "6-bromo-hexan-2-one" "1-bromo-5-hexanone;5-oxohexyl bromide;6-bromo-2-hexanone;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -253420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     467.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-114960.0
 }

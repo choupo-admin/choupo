@@ -35,6 +35,7 @@ groups
 aliases     ( "[3-[bis(2-chloroethyl)amino]phenyl]-piperidin-1-yl-methanone" "1-((bis(2-chloroethyl)amino)benzoyl)piperidine" "ketone, m-(bis(2-chloroethyl)amino)phenyl piperidino" "piperidine, 1-(m-(bis(2-chloroethyl)amino)benzoyl)-" "[3-[bis(2-chloroethyl)amino]phenyl]-piperidin-1-ylmethanone" "methanone,[3-[bis(2-chloroethyl)amino]phenyl]-1-piperidinyl-" "piperidine,1-[3-[bis(2-chloroethyl)amino]benzoyl]- (9ci); piperidine,1-[m-[bis(2-chloroethyl)amino]benzoyl]- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -76690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     784.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=299660.0
 }

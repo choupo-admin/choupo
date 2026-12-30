@@ -35,6 +35,7 @@ groups
 aliases     ( "1-cyclobutylethanone" "acetylcyclobutane" "ethanone, 1-cyclobutyl-" "ketone, cyclobutyl methyl" "1-cyclobutylethan-1-one" "ketone,cyclobutyl methyl (6ci,7ci,8ci);1-cyclobutylethan-1-one;1-cyclobutylethanone;acetylcyclobutane;cyclobutane, acetyl-;cyclobutyl methyl ketone;methylcyclobutyl ketone;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -213110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     346.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-80630.0
 }

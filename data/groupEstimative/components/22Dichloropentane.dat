@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-bis(chloranyl)pentane" "pentane, 2,2-dichloro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -186760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     378.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-29800.0
 }

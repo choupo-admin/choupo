@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propan-2-ylsulfanylethylbenzene" "2-(1-methylethylthio)ethylbenzene" "benzene, (2-((1-methylethyl)thio)ethyl)-" "[2-(propan-2-ylsulfanyl)ethyl]benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   2750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     529.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=184830.0
 }

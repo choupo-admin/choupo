@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopropene, 3,3-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     292.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=76440.0
 }

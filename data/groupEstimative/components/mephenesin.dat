@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(2-methylphenoxy)propane-1,2-diol" "decontractyl" "decontractil" "myodetensine" "anatensin" "cresodiol" "cresoxydiol" "lissenphan" "lissephen" "mefenesina" "memphenesin" "mephedan" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -466630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     536.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-244980.0
 }

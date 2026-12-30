@@ -35,6 +35,7 @@ groups
 aliases     ( "2-naphthalen-2-ylsulfanylethanoic acid" "(2-naphthylthio)acetic acid" "acetic acid, (2-naphthalenylthio)-" "2-naphthylthioglycolic acid" "thioglycolic acid, 2-naphthyl-" "acetic acid,(2-naphthalenylthio)-" "acetic acid, 2-(2-naphthalenylthio)-" "beta-(naphthylmercapto)acetic acid" "beta-naphthylthioglycolic acid" "(2-naphthylsulfanyl)acetic acid" ".beta.-naphthylthioglycolic acid" "acetic acid, (2-naphthylthio)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -183280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     516.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-51200.0
 }

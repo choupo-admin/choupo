@@ -35,6 +35,7 @@ groups
 aliases     ( "hexyl 2-methylpropanoate" "isobutyric acid, hexyl ester" "n-hexyl isobutyrate" "1-hexyl isobutyrate" "propanoic acid, 2-methyl-, hexyl ester" "hexyl isobutanoate" "n-hexyl isobutanoate" "hexyl 2-methylpropionate" "hexyl isobutyrate (natural)" "hexyl-2-methylpropionate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -572290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     587.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-279490.0
 }

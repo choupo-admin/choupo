@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,3-trimethylcyclobutan-1-one" "cyclobutanone, 2,2,3-trimethyl-" "2,2,3-trimethyl cyclobutanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -263970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     306.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-79080.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethoxy(2-methylpropyl)silane" "isobutyl(trimethoxy)silane" "silane, trimethoxy(2-methylpropyl)-" "silane,isobutyltrimethoxy- (7ci,8ci);ay 43-048;dynasylan bsm 40;dynasylan ibt-mo;isobutyltrimethoxylsilane;prosil178;ss 1120;silquest i 7810;z 2306;trimethoxy(2-methylpropyl)silane;isobutyl(trimethoxy)silane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -701370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     579.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-414140.0
 }

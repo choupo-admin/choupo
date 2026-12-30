@@ -35,6 +35,7 @@ groups
 aliases     ( "(phenylmethyl) 2-methylpropanoate" "isobutyric acid, benzyl ester" "benzyl 2-methylpropanoate" "benzyl isobutanoate" "phenylmethyl 2-methylpropanoate" "propanoic acid, 2-methyl-, phenylmethyl ester" "benzyl 2-methylpropionate" "benzyl 2-methyl propionate" "benzyl isobutyrate (natural)" "benzyl-isobutyrate" "isobutyric acid benzyl ester" "benzylester kyseliny isomaselne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -356400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     519.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-158660.0
 }

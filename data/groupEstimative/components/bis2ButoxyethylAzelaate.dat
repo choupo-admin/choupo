@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(2-butoxyethyl) nonanedioate" "nonanedioic acid, bis(2-butoxyethyl) ester" "nonanedioic acid, 1,9-bis(2-butoxyethyl) ester" "di(butoxyethyl) azelate" "bis(2-butoxyethyl) azelate" "nonanedioic acid bis(2-butoxyethyl) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1375770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1099.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-704800.0
 }

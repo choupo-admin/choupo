@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[bis(2-hydroxyethyl)amino]ethyl ethanoate" "2-(bis(2-hydroxyethyl)amino)ethyl acetate" "ethanol, 2,2'-((2-(acetyloxy)ethyl)imino)bis-" "ethanol, 2,2'-[[2-(acetyloxy)ethyl]imino]bis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -762660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     636.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-456750.0
 }

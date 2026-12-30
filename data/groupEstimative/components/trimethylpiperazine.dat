@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2,4-trimethylpiperazine" "piperazine, 1,2,4-trimethyl-" "1,4-trimethylpiperazine" "piperazine,2,4-trimethyl-" "1,2,4-trimethyldiethylenediamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   13890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     390.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=278270.0
 }

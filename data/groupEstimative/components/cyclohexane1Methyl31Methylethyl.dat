@@ -35,6 +35,7 @@ groups
 aliases     ( "1-methyl-3-propan-2-yl-cyclohexane" "1-isopropyl-3-methylcyclohexane" "m-menthane, (1r,3r)-(+)-" "agn-pc-00kz2u" "1-methyl-3-isopropylcyclohexane" "m-menthane, (1s,3r)-(+)-" "m-menthane, (1s,3s)-(+)-" "1-methyl-3-(1-methylethyl)-cyclohexane" "1-methyl-3-isopropyl cyclohexane" "cyclohexane, 1-isopropyl-3-methyl-, trans-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -221030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     463.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=47620.0
 }

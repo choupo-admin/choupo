@@ -35,6 +35,7 @@ groups
 aliases     ( "4-octanecarboxylic acid" "propylbutylacetic acid" "hexanoic acid, 2-propyl-" "2-propyl-2-butylacetic acid" "hexanoic acid,2-propyl-" "agn-pc-0cvuk2" "2-propylhexanoicacid; 4-octanecarboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -584640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     550.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-321450.0
 }

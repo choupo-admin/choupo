@@ -35,6 +35,7 @@ groups
 aliases     ( "4-fluoranylphenol" "p-fluorophenol" "phenol, 4-fluoro-" "phenol, p-fluoro-" "phenol, 4-fluoro" "para-fluorophenol" "fpn" "4-fluoro phenol" "4-fluoro-phenol" "p-hydroxyfluorobenzene" "sr-1c10" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -304060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     341.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-237380.0
 }

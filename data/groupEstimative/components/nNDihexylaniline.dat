@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-di-n-hexylaniline" "benzenamine,n,n-dihexyl-" "dihexylamine,n-phenyl- (6ci,8ci);dihexylphenylamine;n,n-dihexylaniline;n-phenyldihexylamine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -110790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     766.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=323870.0
 }

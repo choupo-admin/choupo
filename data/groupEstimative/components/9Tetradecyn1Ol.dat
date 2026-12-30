@@ -35,6 +35,7 @@ groups
 aliases     ( "tetradec-9-yn-1-ol" "tetradec-9-ynol" "timtec-bb sbb008959;9-tetradecyn-1-ol;tetradec-9-ynol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -212220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     723.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=132980.0
 }

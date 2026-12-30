@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-chloranyl-2,5-dimethyl-phenyl)sulfanylethanoic acid" "acetic acid, ((4-chloro-2,5-dimethylphenyl)thio)-" "acetic acid, [(4-chloro-2,5-dimethylphenyl)thio]-" "acetic acid, 2-((4-chloro-2,5-dimethylphenyl)thio)-" "acetic acid, 2-[(4-chloro-2,5-dimethylphenyl)thio]-" "((4-chloro-2,5-dimethylphenyl)thio)acetic acid" "2-((4-chloro-2,5-dimethylphenyl)thio)acetic acid" "2-(4-chloro-2,5-dimethylphenyl)sulfanylacetic acid" "2-[(4-chloro-2,5-dimethylphenyl)sulfanyl]acetic acid" "2-(4-chloro-2,5-dimethylphenylthio)acetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -371750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     568.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-205880.0
 }

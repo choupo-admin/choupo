@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-bromophenyl)methanamine" "p-bromobenzylamine" "4-bromo-benzylamine" "benzenemethanamine, 4-bromo-" "(4-bromophenyl)methylamine" "1-(4-bromophenyl)methanamine" "4-bromobenzylaminehydrochloride" "pzh" "p625" "(4-bromophenyl)methanamine;p-bromobenzenemethanamine" "benzylamine,p-bromo- (7ci,8ci); (4-bromophenyl)methanamine; 1-(4-bromophenyl)methanamine;4-bromobenzenemethanamine; 4-bromobenzylamine; p-bromobenzenemethanamine;p-bromobenzylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   97370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     418.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=191610.0
 }

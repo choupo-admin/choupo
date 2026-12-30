@@ -35,6 +35,7 @@ groups
 aliases     ( "pentyl (2s)-2-oxidanylpropanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -683240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     560.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-433150.0
 }

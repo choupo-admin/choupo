@@ -35,6 +35,7 @@ groups
 aliases     ( "14alpha,17alpha-ethano-1,3,5(10)-estratriene-3,16alpha,17-beta-triol" "(16-alpha,17-alpha)-14,21-cyclo-19-norpregna-1,3,5(10)-triene-3,16,17-triol" "14,21-cyclo-19-norpregna-1,3,5(10)-triene-3,16,17-triol, (16-alpha,17-alpha)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -422760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     733.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-8950.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethanoic acid;octadec-9-en-1-amine" "acetic acid; (e)-octadec-9-en-1-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -767010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1140.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-184480.0
 }

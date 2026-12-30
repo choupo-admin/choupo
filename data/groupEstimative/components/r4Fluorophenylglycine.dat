@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-2-azanyl-2-(4-fluorophenyl)ethanoic acid" "d(-)-4-fluorophenylglycine" "(r)-2-amino-2-(4-fluorophenyl)acetic acid" "d-4-fluorophenylglycine" "4-fluoro-d-alpha-phenylglycine" "4-fluoro-d-phenylglycine" "4-fluoro-d-a-phenylglycine" "(2r)-amino(4-fluorophenyl)acetic acid" "(2r)-2-amino-2-(4-fluorophenyl)acetic acid" "(r)-(-)-4-(fluorophenyl)glycine" "4-fluoro-d-2-phenylglycine" "(2r)-amino(4-fluorophenyl)ethanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -501260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-355450.0
 }

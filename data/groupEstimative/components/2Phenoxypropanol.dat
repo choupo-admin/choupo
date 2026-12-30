@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenoxypropan-1-ol" "1-propanol, 2-phenoxy-" "2-phenoxy-1-propanol" "2-phenoxypropyl alcohol" "dowanol pph glycol ether" "agn-pc-00g6eb" "(2r)-2-phenoxypropan-1-ol" "propylene glycol 2-monophenyl ether" "2-phenoxy-1-propanol;2-phenoxypropanol; 2-phenoxypropyl alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -282290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     452.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-106950.0
 }

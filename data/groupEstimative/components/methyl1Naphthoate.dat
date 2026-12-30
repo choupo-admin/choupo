@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl naphthalene-1-carboxylate" "methyl 1-naphthalenecarboxylate" "1-naphthoic acid, methyl ester" "1-naphthalenecarboxylic acid, methyl ester" "1-naphthalenecarboxylic acid methyl ester" "methyl naphthoate" "1-(methoxycarbonyl)naphthalene" "1-naphthoic acid methyl ester" "hmrrobkaacrwbp-uhfffaoysa-" "naphthalene-1-carboxylic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -192160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     453.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-50780.0
 }

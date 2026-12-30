@@ -35,6 +35,7 @@ groups
 aliases     ( "5-norbornene-2-phenyl" "5-phenylbicyclo(2.2.1)-2-heptene" "5-phenyl-2-norbornene" "bicyclo[2.2.1]hept-2-ene, 5-phenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   101760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     315.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=302640.0
 }

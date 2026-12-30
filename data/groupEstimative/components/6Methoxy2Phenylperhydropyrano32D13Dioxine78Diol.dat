@@ -35,6 +35,7 @@ groups
 aliases     ( "6-methoxy-2-phenyl-4,4a,6,7,8,8a-hexahydropyrano[3,2-d][1,3]dioxine-7,8-diol" "methyl 4,6-o-benzylidene-alpha-d-glucopyranoside" "altropyranoside,6-o-benzylidene-, .alpha.-d-" ".alpha.-d-altropyranoside,6-o-(phenylmethylene)-" "6-methoxy-2-phenyl-4,4a,6,7,8,8a-hexahydropyrano[3,2-d][1,3]dioxin-7,8-diol" "methyl-4,6-o-benzylidene-a-d-galactopyranoside" "(+)-(4,6-o-benzylidene)methyl-alpha-d-glucopyranoside" "4,6-benzylidene-.alpha.-methyl-d-glucoside" "glucopyranoside,6-o-benzylidene-, .alpha.-d-" "mannopyranoside,6-o-benzylidene-, .alpha.-d-" "methyl-4,6-o-benzylidene-.alpha. d-glucoside" "methyl-4,6-o-benzylidene-b-d-galactopyranoside" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -888840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     283.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-415330.0
 }

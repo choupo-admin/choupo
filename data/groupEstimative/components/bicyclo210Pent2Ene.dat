@@ -35,6 +35,7 @@ groups
 aliases     ( "bicyclo(2.1.0)pent-2-ene" "bicyclo[2,1,0]penten-2-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   63010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     112.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=154780.0
 }

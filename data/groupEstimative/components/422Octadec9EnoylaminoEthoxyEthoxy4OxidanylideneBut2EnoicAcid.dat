@@ -35,6 +35,7 @@ groups
 aliases     ( "2-butenedioic acid (2z)-, 1-[2-[2-[[9z)-(1-oxo-9-octadecenyl]amino]ethoxy]ethyl] ester, stereoisomer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1204410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1338.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-470330.0
 }

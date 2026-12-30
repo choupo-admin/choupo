@@ -35,6 +35,7 @@ groups
 aliases     ( "8-methoxy-3,6,9-trimethyl-3a,4,5,9b-tetrahydro-3h-benzo[g][1]benzofuran-2-one" "(+).beta.-desmotroposantonin methyl ether" "8-methoxy-3,6,9-trimethyl-3a,4,5,9b-tetrahydronaphtho[1,2-b]furan-2(3h)-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -501000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     467.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-131750.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3-[(dimethylamino)methyl]aniline" "3-amino-n,n-dimethylbenzylamine" "n-(3-aminobenzyl)-n,n-dimethylamine" "benzenemethanamine, 3-amino-n,n-dimethyl-" "3-((dimethylamino)methyl)aniline" "agn-pc-0cyuvc" "3-(dimethylaminomethyl)aniline" "3-dimethylaminomethyl-phenylamine" "benzenemethanamine,3-amino-n,n-dimethyl-" "3-amino-n,n-dimethyl-benzenemethanamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   97290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     461.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=304910.0
 }

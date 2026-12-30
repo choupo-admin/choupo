@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylidenepentanal" "2-propylacrolein" "alpha-propylacrolein" "2-methylenevaleraldehyde" "pentanal, 2-methylene-" "valeraldehyde, 2-methylene-" "pentanal, 2-methylene- (9ci)" "valeraldehyde,2-methylene- (6ci,7ci,8ci); 2-methylenepentanal; 2-propylacrolein; a-propylacrolein" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -137110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     399.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-20590.0
 }

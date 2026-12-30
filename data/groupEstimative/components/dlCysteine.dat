@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-3-sulfanyl-propanoic acid" "2-amino-3-mercaptopropanoic acid" "(+-)-cysteine" "dl-cysteina [polish]" "2-amino-3-sulfanylpropanoic acid" "l-hsch2ch(nh2)cooh" "beta-mercapto-l -alanine" "( inverted exclamation marka)-2-amino-3-mercaptopropionic acid" "dl-cysteine hydrochloride hydrate" "(+/-)-2-amino-3-mercaptopropionic acid" "zystein" "hcys" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -388530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     430.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-276130.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethoxy-n-methyl-ethanamine" "ethanamine, 2-ethoxy-n-methyl-" "agn-pc-01ucxf" "(2-ethoxyethyl)(methyl)amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -225280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     402.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-24390.0
 }

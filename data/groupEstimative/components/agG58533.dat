@@ -35,6 +35,7 @@ groups
 aliases     ( "hexanedioic acid;hexane-1,6-diol;propane-1,2,3-triol" "hexanedioic acid; hexane-1,6-diol; propane-1,2,3-triol" "hexanedioic acid, polymer with 1,6-hexanediol and 1,2,3-propanetriol" "adipic acid, 1,6-hexanediol, glycerol polyester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2043140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1306.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1508460.0
 }

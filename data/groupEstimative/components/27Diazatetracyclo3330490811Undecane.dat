@@ -35,6 +35,7 @@ groups
 aliases     ( "2,7-diazatetracyclo[3.3.3.04,9.08,11]undecane" "octahydro-6,3,5-(epiminoethane[1,2,2]triyl)cyclopenta[b]pyrrole" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   103210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     28.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=440000.0
 }

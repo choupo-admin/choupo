@@ -35,6 +35,7 @@ groups
 aliases     ( "undec-4-enal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -238730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     596.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=22440.0
 }

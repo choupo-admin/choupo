@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylbicyclo[2.2.1]heptan-3-ol" "endo-2-methyl-2-norborneol" "endo-2-methyl-2-norbornanol" "2-norbornanol, stereoisomer" "2-methyl-endo-norbornanol" "agn-pc-00hory" "2-endo-methyl-exo-fenchol" "exo-2-methyl-2-norborneol" "exo-2-methyl-2-norbornanol" "2-exo-methyl-endo-camphenilol" "2-bicyclo[2.2.1]heptanol, 2-methyl-" "2-methylbicyclo[2.2.1]heptan-endo-2-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -226340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     385.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-24140.0
 }

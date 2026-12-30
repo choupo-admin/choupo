@@ -35,6 +35,7 @@ groups
 aliases     ( "(8r,9s,13s,14s,17s)-13,17-dimethyl-7,8,9,11,12,14,15,16-octahydro-6h-cyclopenta[a]phenanthrene-3,17-diol" "17-methylestradiol" "17alpha-methylestradiol" "17.alpha.-methylestradiol" "17-alpha-methyloestradiol-17-beta" "estra-1,5(10)-triene-3,17.beta.-diol, 17-methyl-" "estra-1,3,5(10)-triene-3,17beta-diol, 17-methyl- (8ci)" "estra-1,5(10)-triene-3,17-diol, 17-methyl-, (17.beta.)-" "estra-1,3,5(10)-triene-3,17-diol, 17-methyl-, (17beta)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -344090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     684.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=52090.0
 }

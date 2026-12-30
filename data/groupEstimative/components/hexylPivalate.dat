@@ -35,6 +35,7 @@ groups
 aliases     ( "hexyl 2,2-dimethylpropanoate" "hexyl neopentanoate" "1-hexyl pivalate" "pivalic acid, hexyl ester" "propanoic acid, 2,2-dimethyl-, hexyl ester" "hexyl 2,2-dimethylpropionate" "propanoic acid, 2,2-dimethyl-, n-hexyl ester" "propanoic acid,2-dimethyl-, hexyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -596400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     596.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-265790.0
 }

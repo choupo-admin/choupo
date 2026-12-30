@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(4-piperazin-1-ylphenyl)ethanone" "1-(4-acetylphenyl)piperazine" "1-(4-(piperazin-1-yl)phenyl)ethanone" "1-(4-piperazin-1-yl-phenyl)-ethanone" "1-[4-(piperazin-1-yl)phenyl]ethanone" "1-acetyl-4-piperazinylbenzene" "4-piperazineacetophenone" "4-piperazinoacetophenone" "4'-poperazinoacetophenone" "4'-piperazineoacetophenone" "piperazin-4-ylacetophenone" "4'-(1-piperazino)acetophenone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   7630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     539.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=266770.0
 }

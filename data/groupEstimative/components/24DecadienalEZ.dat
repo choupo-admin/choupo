@@ -35,6 +35,7 @@ groups
 aliases     ( "(2e,4z)-deca-2,4-dienal" "2e,4z-decadienal" "deca-2(e),4(z)-dienal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -100870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     551.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=94240.0
 }

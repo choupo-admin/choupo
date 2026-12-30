@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[(1,4a-dimethyl-7-propan-2-yl-2,3,4,9,10,10a-hexahydrophenanthren-1-yl)methyl-(3-oxidanylidenebutyl)amino]butan-2-one" "2-butanone, 4,4'-((((1r,4as,10ar)-1,2,3,4,4a,9,10,10a-octahydro-1,4a-dimethyl-7-(1-methylethyl)-1-phenanthrenyl)methyl)imino)bis-" "2-butanone, 4,4'-[[[(1r,4as,10ar)-1,2,3,4,4a,9,10,10a-octahydro-1,4a-dimethyl-7-(1-methylethyl)-1-phenanthrenyl]methyl]imino]bis-" "(1r-(1alpha,4abeta,10aalpha))-4,4'-(((1,2,3,4,4a,9,10,10a-octahydro-7-isopropyl-1,4a-dimethylphenanthren-1-yl)methyl)imino)bisbutan-2-one" "4-[(1,4a-dimethyl-7-propan-2-yl-2,3,4,9,10,10a-hexahydrophenanthren-1-yl)methyl-(3-oxobutyl)amino]butan-2-one" "4-[[(1r,4as,10ar)-1,4a-dimethyl-7-propan-2-yl-2,3,4,9,10,10a-hexahydrophenanthren-1-yl]methyl-(3-oxobutyl)amino]butan-2-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -427150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1143.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=207140.0
 }

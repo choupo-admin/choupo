@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanylundecane" "undecane, 2-bromo-" "2-bromo-undecane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -249320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     625.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=53620.0
 }

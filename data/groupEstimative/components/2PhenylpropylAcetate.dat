@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylpropyl ethanoate" "hydratropic acetate" "hydratropyl acetate" "beta-methylphenylethyl acetate" "benzeneethanol, beta-methyl-, acetate" "benzeneethanol, .beta.-methyl-, acetate" "phenethyl alcohol, beta-methyl-, acetate" "acetic acid 2-phenylpropyl ester" "benzeneethanol, ss-methyl-, acetate" "benzeneethanol, b-methyl-, 1-acetate" "benzeneethanol, beta-methyl-, 1-acetate" "benzeneethanol, .beta.-methyl-, 1-acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -356400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     519.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-158660.0
 }

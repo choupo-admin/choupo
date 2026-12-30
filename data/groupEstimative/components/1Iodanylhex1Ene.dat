@@ -35,6 +35,7 @@ groups
 aliases     ( "trans-1-iodo-1-hexene" "1-hexene, 1-iodo-, (1e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   26920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     438.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=137980.0
 }

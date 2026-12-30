@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n'-diphenylpropane-1,3-diamine" "1,3-propanediamine, n,n'-diphenyl-" "1,3-propanediamine, n1,n3-diphenyl-" "(3-anilinopropyl)phenylamine" "n,n'-diphenyl-1,3-propanediamine" "1,3-propanediamine,n1,n3-diphenyl-" "1,3-propanediamine,n,n'-diphenyl- (6ci,7ci,8ci,9ci); 1,3-dianilinopropane; benzenamine,n,n'-1,3-propanediylbis-; n,n'-diphenyl-1,3-propanediamine;n,n'-trimethylenedianiline; warcoat gfc" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   227070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     608.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=479020.0
 }

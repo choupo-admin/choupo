@@ -40,6 +40,7 @@ groups
 aliases     ( "2-phenylethyl methanoate" "2-phenylethyl formate" "phenethyl alcohol, formate" "formic acid, 2-phenylethyl ester" "phenylethyl formate" "2-phenethyl formate" "benzylcarbinyl formate" "benzeneethanol, formate" "2-phenethyl methanoate" "benzylcarbinyl methanoate" "formic acid, phenethyl ester" "phenethyl formate (natural)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   83890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     583.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=181270.0
 }

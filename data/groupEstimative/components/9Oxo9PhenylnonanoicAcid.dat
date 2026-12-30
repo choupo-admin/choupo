@@ -35,6 +35,7 @@ groups
 aliases     ( "9-oxidanylidene-9-phenyl-nonanoic acid" "8-benzoyloctanoic acid" "benzenenonanoic acid, z-oxo-" "nonanoicacid, 7-oxo-9-phenyl- (8ci); 7-oxo-9-phenylnonanoic acid;9-phenyl-7-oxononanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -579250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     713.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-285000.0
 }

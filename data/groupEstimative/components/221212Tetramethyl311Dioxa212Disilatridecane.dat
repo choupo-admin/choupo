@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethyl(7-trimethylsilyloxyheptoxy)silane" "3,11-dioxa-2,12-disilatridecane, 2,2,12,12-tetramethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -799330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     937.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-360940.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl (e)-2-methylbut-2-enoate" "tiglic acid, ethyl ester" "tiglic acid ethyl ester" "ethyl trans-2-methyl-2-butenoate" "ethyl 2-methylbut-2-enoate" "ethyl 2-methylcrotonate" "ethyl alpha-methylcrotonate" "ethyl (e)-2-methylcrotonate" "ethyl trans-2-methylcrotonate" "(e)-2-methyl-2-butenoic acid ethyl ester" "ethyl 2-methylcrotonate, (e)-" "ethyl (e)-2-methyl-2-butenoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -397660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     469.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-230640.0
 }

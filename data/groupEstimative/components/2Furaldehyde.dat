@@ -40,6 +40,7 @@ groups
 aliases     ( "furan-2-carbaldehyde" "furfural" "2-furancarboxaldehyde" "furaldehyde" "fural" "2-furanaldehyde" "2-furancarbonal" "2-formylfuran" "2-furfural" "pyromucic aldehyde" "2-furyl-methanal" "artificial ant oil" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -17170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     291.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=43610.0
 }

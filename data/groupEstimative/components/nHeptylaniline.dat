@@ -35,6 +35,7 @@ groups
 aliases     ( "benzenamine, n-heptyl-" "aniline, n-heptyl-" "heptyl-phenyl-amine" "heptylamine, n-phenyl-" "1-heptanamine, n-phenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -21650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     596.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=260380.0
 }

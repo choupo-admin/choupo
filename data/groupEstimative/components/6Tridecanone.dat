@@ -35,6 +35,7 @@ groups
 aliases     ( "tridecan-6-one" "n-amyl n-heptyl ketone" "n-amyl n-heptyl ketone;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -424230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     689.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-70340.0
 }

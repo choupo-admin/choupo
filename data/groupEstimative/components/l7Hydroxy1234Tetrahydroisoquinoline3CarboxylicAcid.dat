@@ -35,6 +35,7 @@ groups
 aliases     ( "(3s)-7-oxidanyl-1,2,3,4-tetrahydroisoquinoline-3-carboxylic acid" "(3s)-7-hydroxy-1,2,3,4-tetrahydroisoquinoline-3-carboxylic acid" "(s)-7-hydroxy-1,2,3,4-tetrahydroisoquinoline-3-carboxylic acid" "(s)-1,2,3,4-tetrahydro-7-hydroxyisoquinoline-3-carboxylic acid" "7-hydroxy-(3s)-1,2,3,4-tetrahydroisoquinoline-3-carboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -447800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     435.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-226070.0
 }

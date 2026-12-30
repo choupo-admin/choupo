@@ -35,6 +35,7 @@ groups
 aliases     ( "n-phenylmorpholine" "morpholine, 4-phenyl-" "phenylmorpholine" "4-phenyl-morpholine" "morpholinobenzene" "phenyl morpholine" "n-phenyl morpholine" "morpholine,4-phenyl" "k688" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   3150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     395.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=214650.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "chloromethyl-dimethyl-phenyl-silane" "silane, (chloromethyl)dimethylphenyl-" "(chloromethyl)dimethylphenylsilane" "dichloromethyldimethylphenylsilane" "chloromethyl-dimethyl-phenylsilane" "phenyldimethyl(chloromethyl)silane" "(chloromethyl)dimethyl(phenyl)silane" "benzene, ((chloromethyl)dimethylsilyl)-" "benzene, [(chloromethyl)dimethylsilyl]-" "chloromethyl dimethylphenylsilane" "rjctvfqqncnbhg-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -119920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     560.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=20620.0
 }

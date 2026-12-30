@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-4-phenylbutan-2-amine" "(r)-(-)-1-methyl-3-phenylpropylamine" "(r)-1-methyl-3-phenylpropylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   15310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=209740.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "pyridine, 2-[2-(2-fluorophenyl)ethenyl]-(e)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   103840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=236230.0
 }

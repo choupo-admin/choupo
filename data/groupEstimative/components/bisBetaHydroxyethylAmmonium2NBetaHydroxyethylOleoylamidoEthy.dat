@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-hydroxyethylamino)ethanol;(z)-4-[2-[2-hydroxyethyl-[(e)-octadec-9-enoyl]amino]ethoxy]-4-oxidanylidene-but-2-enoic acid" "2-butenedioic acid (2z)-, mono(2-((2-hydroxyethyl)((9z)-1-oxo-9-octadecenyl)amino)ethyl) ester, compd. with 2,2'-iminobis(ethanol) (1:1)" "2-(2-hydroxyethylamino)ethanol; (z)-4-[2-[2-hydroxyethyl-[(e)-octadec-9-enoyl]amino]ethoxy]-4-oxobut-2-enoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1655530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1759.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-736090.0
 }

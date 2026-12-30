@@ -35,6 +35,7 @@ groups
 aliases     ( "n1,n4-di(butan-2-yl)benzene-1,4-diamine" "antioxidant 22" "topanol m" "tenamene 2" "n,n'-di-sec-butyl-p-phenyldiamine" "kerobit bpd" "santoflex 44" "n,n'-di-sec-butylparaphenylenediamine" "du pont gasoline antioxidant no. 22" "n,n'-1,4-bis(sec-butylamino)benzene" "uop 5" "n,n'-di-sec-butyl-1,4-phenylenediamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -10850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     651.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=343680.0
 }

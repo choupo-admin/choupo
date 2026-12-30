@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[3,4-bis(2-hydroxyethyloxy)oxolan-2-yl]-2-(2-hydroxyethyloxy)ethoxy]ethyl dodecanoate" "polyoxyethylene sorbitan monolaurate" "polysorbate" "polysorbate (inn)" "polyoxyethylene (20) sorbitan monolaurate" "monododecanoate" "polysorbate 20 (nf)" "polysorbate 40 (nf)" "polysorbate 60 (nf)" "tween (r) 20" "tween 20 (tn)" "tween 40 (tn)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2000300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1221.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1040220.0
 }

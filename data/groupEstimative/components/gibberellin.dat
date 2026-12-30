@@ -35,6 +35,7 @@ groups
 aliases     ( "gibberellic acid" "gibberellin a3" "gibberellins" "brellin" "cekugib" "gibreskol" "grocel" "gibberellin x" "gib-tabs" "pro-gibb" "pro-gibb plus" "gib-sol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -901540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     738.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-477120.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "benzoic acid, 4-(methylamino)-" "p-methylaminobenzoic acid" "benzoic acid, p-(methylamino)-" "4-methylaminobenzoic acid" "n-methyl-4-aminobenzoate" "4-methylamino-benzoic acid" "p-(methylamino)benzoic acid" "n-methyl-4-aminobenzoic acid" "4-(n-methylamino)benzoic acid" "4-(methylamino)benzoic" "benzoic acid, p-(methylamino)- (8ci)" "535da2ae-a158-46f5-afd0-ca8f157e14d4" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -280190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     448.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-135260.0
 }

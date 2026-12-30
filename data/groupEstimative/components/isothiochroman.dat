@@ -35,6 +35,7 @@ groups
 aliases     ( "3,4-dihydro-1h-isothiochromene" "1h-2-benzothiopyran, 3,4-dihydro-" "isothiochromane" "3,4-dihydro-1h-2-benzothiopyran" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   128210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     416.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=223900.0
 }

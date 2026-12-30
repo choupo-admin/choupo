@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-diethyl-4-phenyl-aniline" "[1, n,n-diethyl-" "n,n-diethyl-4-phenylaniline" "n,n-diethylbiphenyl-4-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   155550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     576.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=409810.0
 }

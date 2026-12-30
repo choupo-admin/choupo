@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(2,2-dimethyl-6-methylidene-cyclohexyl)but-3-en-2-one" "3-buten-2-one,4-(2,2-dimethyl-6-methylenecyclohexyl)-, monomethyl deriv." "g-ionone, methyl- (7ci);gamma-methylionone; methyl gamma-ionone; g-methylionone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -173550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     653.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=74210.0
 }

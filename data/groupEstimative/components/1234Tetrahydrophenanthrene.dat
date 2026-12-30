@@ -35,6 +35,7 @@ groups
 aliases     ( "tetrahydrophenanthrene" "phenanthrene, 1,2,3,4-tetrahydro-" "phenanthrene, tetrahydro-" "1,3,4-tetrahydrophenanthrene" "phenanthrene,2,3,4-tetrahydro-" "1,2,3,4-tetrahydro-phenanthrene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   159350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     445.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=323160.0
 }

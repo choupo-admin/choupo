@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(aziridin-1-yl)dodecan-1-one" "aziridine, 1-lauroyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -278040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     676.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=129420.0
 }

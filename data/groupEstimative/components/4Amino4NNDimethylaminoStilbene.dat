@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[2-[4-(dimethylamino)phenyl]ethenyl]aniline" "benzenamine, 4-[2-(4-aminophenyl)ethenyl]-n,n-dimethyl-" "benzenamine, 4-(2-(4-aminophenyl)ethenyl)-n,n-dimethyl-" "4-[2-(4-dimethylaminophenyl)ethenyl]aniline" "benzenamine,4-[2-(4-aminophenyl)ethenyl]-n,n-dimethyl-" "4,4'-stilbenediamine,n,n-dimethyl- (6ci,7ci,8ci); 4-(n,n-dimethylamino)-4'-aminostilbene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   295090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     615.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=546850.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxy-n,n-bis(2-methoxyethyl)ethanamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -558220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     556.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-179320.0
 }

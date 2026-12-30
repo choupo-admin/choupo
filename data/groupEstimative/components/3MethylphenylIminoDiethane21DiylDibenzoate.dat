@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(3-methylphenyl)-[2-(phenylcarbonyloxy)ethyl]amino]ethyl benzoate" "ethanol, 2,2'-((3-methylphenyl)imino)bis-, 1,1'-dibenzoate" "ethanol, 2,2'-[(3-methylphenyl)imino]bis-, 1,1'-dibenzoate" "ethanol, 2,2'-((3-methylphenyl)imino)bis-, dibenzoate (ester)" "ethanol, 2,2'-[(3-methylphenyl)imino]bis-, dibenzoate (ester)" "benzoic acid, (m-tolylimino)diethylene ester" "2-[n-(2-benzoyloxyethyl)-3-methylanilino]ethyl benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -428240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     923.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-22740.0
 }

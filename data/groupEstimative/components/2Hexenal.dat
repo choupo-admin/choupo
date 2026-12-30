@@ -35,6 +35,7 @@ groups
 aliases     ( "hex-2-enal" "2-hexen-1-al" "hexenal" "2-hexenaldehyde" "3-propyl-acrolein" "hexen-2-al" "hexen-2-en-1-al" "alpha.beta-hexylenaldehyd" "n-c3h7ch=chcho" "(E)-2-hexen-1-al" "(Z)-2-hexen-1-al" "epitope id:143637" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -135530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     401.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-19660.0
 }

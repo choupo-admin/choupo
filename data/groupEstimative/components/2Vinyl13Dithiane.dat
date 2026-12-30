@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethenyl-1,3-dithiane" "1,3-dithiane, 2-ethenyl" "1,3-dithiane, 2-ethenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   103100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     454.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=191650.0
 }

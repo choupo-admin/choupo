@@ -35,6 +35,7 @@ groups
 aliases     ( "n-[2-(butanoylamino)ethyl]butanamide" "n,n'-ethylenebisbutyramide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -367950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     680.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-45740.0
 }

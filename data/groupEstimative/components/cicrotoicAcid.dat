@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-3-cyclohexylbut-2-enoic acid" "accroibile" "cicrotoinsaeure" "3-cyclohexyl-2-butenoic acid" "acide cicrotoique [inn-french]" "acidum cicrotoicum [inn-latin]" "beta-methylcyclohexaneacrylic acid" "beta-methylcyclohexanepropenoic acid" "beta-cyclohexyl-beta-methacrylic acid" "cyclohexaneacrylic acid, beta-methyl-" "acido cicrotoico" "acide cicrotoique" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -438250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     557.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-214470.0
 }

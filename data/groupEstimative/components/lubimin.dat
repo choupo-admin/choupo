@@ -35,6 +35,7 @@ groups
 aliases     ( "(3r,6r,8s,10s)-6-methyl-8-oxidanyl-3-prop-1-en-2-yl-spiro[4.5]decane-10-carbaldehyde" "(2r,6s,8s,10r)-8-hydroxy-10-methyl-2-(prop-1-en-2-yl)spiro[4.5]decane-6-carbaldehyde" "(3r,6r,8s,10s)-8-hydroxy-6-methyl-3-prop-1-en-2-ylspiro[4.5]decane-10-carbaldehyde" "spiro(4.5)decane-6-carboxaldehyde, 8-hydroxy-10-methyl-2-(1-methylethenyl)-, (5s-(5alpha(s*),6beta,8beta,10beta))-" "spiro[4.5]decane-6-carboxaldehyde,8-hydroxy-10-methyl-2-(1-methylethenyl)-, (2r,5s,6s,8s,10r)-" "spiro[4.5]decane-6-carboxaldehyde,8-hydroxy-10-methyl-2-(1-methylethenyl)-, [5s-[5a(s*),6b,8b,10b]]-; lubimin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -399920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     642.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-37150.0
 }

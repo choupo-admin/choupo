@@ -35,6 +35,7 @@ groups
 aliases     ( "hex-1-yne" "n-butylacetylene" "butylacetylene" "hexyne" "agn-pc-0cqak5" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   124730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     359.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=222710.0
 }

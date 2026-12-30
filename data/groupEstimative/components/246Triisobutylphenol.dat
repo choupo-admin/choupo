@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4,6-tris(2-methylpropyl)phenol" "phenol, 2,4,6-tris(2-methylpropyl)-" "phenol, 2,4,6-triisobutyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -394410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     736.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=31890.0
 }

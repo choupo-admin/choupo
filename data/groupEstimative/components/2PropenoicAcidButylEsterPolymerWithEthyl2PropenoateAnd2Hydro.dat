@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl prop-2-enoate;ethyl prop-2-enoate;2-hydroxyethyl prop-2-enoate" "butyl acrylate, ethyl acrylate, 2-hydroxyethyl acrylate polymer" "ethyl acrylate, butyl acrylate, 2-hydroxyethyl acrylate polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1345230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1224.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-921670.0
 }

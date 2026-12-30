@@ -35,6 +35,7 @@ groups
 aliases     ( "trans-2-hexen-1-al diethyl acetal" "2-hexene, 1,1-diethoxy-" "2-hexenaldiethylacetal" "agn-pc-00l3o4" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -402230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     551.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-98900.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3-oxidanylidenebutyl ethanoate" "2-butanone, 4-(acetyloxy)-" "4-acetoxy-2-butanone" "2-butanone, 4-hydroxy-, acetate" "1-acetoxybutan-3-one" "4-(acetyloxy)-2-butanone" "2-butanone,4-(acetyloxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -597030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     467.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-439650.0
 }

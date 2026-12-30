@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl 2,2-dimethyl-1,3-dioxolane-4,5-dicarboxylate" "l-tartaric acid, [2,3-(o)-isopropylidene)-, diethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1133890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     518.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-735600.0
 }

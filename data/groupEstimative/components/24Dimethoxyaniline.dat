@@ -35,6 +35,7 @@ groups
 aliases     ( "benzenamine, 2,4-dimethoxy-" "aniline, 2,4-dimethoxy-" "2,4-dimethoxyphenylamine" "benzenamine, 2,4-dimethoxy-, hydrochloride" "2,4-domethoxyaniline" "2,4-dimethoxy aniline" "2,4-dimethoxybenzenamine" "(2,4-dimethoxy-phenyl)-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -225510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     423.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-33920.0
 }

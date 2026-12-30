@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(phenylmethyl)butylbenzene" "2-benzylbutylbenzene" "benzene, 1,1'-(2-ethyl-1,3-propanediyl)bis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   73570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     595.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=314640.0
 }

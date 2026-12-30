@@ -35,6 +35,7 @@ groups
 aliases     ( "9-methoxy-1-methyl-3,7-bis(oxidanyl)benzo[c]chromen-6-one" "djalonensone" "alternariol-9-methyl ether" "alternariol methyl ether" "alternariol monomethylether" "3,7-dihydroxy-9-methoxy-1-methyl-6h-dibenzo(b,d)pyran-6-one" "6h-dibenzo(b,d)pyran-6-one, 3,7-dihydroxy-9-methoxy-1-methyl-" "alternariol 5-o-methyl ether" "3,7-dihydroxy-9-methoxy-1-methylbenzo[c]chromen-6-one" "3,7-dihydroxy-9-methoxy-1-methyl-6h-benzo[c]chromen-6-one" "alternariol monomethyl ether from alternaria alternata (tenuis)" "2-biphenylcarboxylic acid, 2',3',4'-trihydroxy-5-methoxy-6'-methyl-, delta-lactone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -618250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     510.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-358130.0
 }

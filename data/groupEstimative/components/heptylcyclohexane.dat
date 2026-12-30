@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohexane, heptyl-" "n-heptylcyclohexane" "n-heptyl cyclohexane" "heptane, 1-cyclohexyl-" "heptane, 1-cyclohexyl- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -257330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     631.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=83030.0
 }

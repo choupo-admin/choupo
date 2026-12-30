@@ -35,6 +35,7 @@ groups
 aliases     ( "1-methoxy-2-phenyl-benzene" "anisole, o-phenyl-" "1,1'-biphenyl, 2-methoxy-" "2-phenylanisole" "methyl diphenyl ether" "o-phenylanisole" "o-phenyl anisole" "1-methoxy-2-phenylbenzene" "2-phenyl-anisol" "2-methoxy-biphenylate" "2-methoxy biphenyl" "biphenyl-2-yl methyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   17720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     454.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=168770.0
 }

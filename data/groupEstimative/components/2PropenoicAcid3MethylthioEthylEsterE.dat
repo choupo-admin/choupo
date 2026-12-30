@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 3-methylsulfanylprop-2-enoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -325360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     495.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-197390.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2,4-dichlorophenyl)ethanamine" "2-(2,4-dichlorophenyl)ethylamine" "2-(2,4-dichlorophenyl)ethan-1-amine" "1-(2-aminoethyl)-2,4-dichlorobenzene" "1-amino-2-(2,4-dichlorophenyl)ethane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   7450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     467.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=152220.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "nonanoic acid 3,5,5-trimethylhexyl ester" "nonanoic acid, 3,5,5-trimethylhexyl ester" "3,5,5-trimethylhexyl nonan-1-oate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -746160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     860.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-209290.0
 }

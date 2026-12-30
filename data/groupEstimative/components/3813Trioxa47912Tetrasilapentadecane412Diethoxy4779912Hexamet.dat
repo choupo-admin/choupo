@@ -40,6 +40,7 @@ groups
 aliases     ( "2-[diethoxy(methyl)silyl]ethyl-[2-[diethoxy(methyl)silyl]ethyl-dimethyl-silyl]oxy-dimethyl-silane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1522430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1419.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-843360.0
 }

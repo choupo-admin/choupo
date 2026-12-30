@@ -35,6 +35,7 @@ groups
 aliases     ( "6-butan-2-ylquinoline" "sec-butylquinoline" "quinoline, 6-(1-methylpropyl)-" "6- and 8-sec-butylquinoline (80/20)" "quinoline, 6-(sec-butyl)- mixed with 8-(sec-butyl)quinoline (4:1)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   131990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     444.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=342620.0
 }

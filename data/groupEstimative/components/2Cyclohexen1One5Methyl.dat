@@ -35,6 +35,7 @@ groups
 aliases     ( "5-methylcyclohex-2-en-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -213410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     282.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-60120.0
 }

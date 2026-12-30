@@ -35,6 +35,7 @@ groups
 aliases     ( "4,5-bis(chloranyl)phthalic acid" "1,2-benzenedicarboxylic acid, 4,5-dichloro-" "4,5-dichlorobenzene-1,2-dicarboxylic acid" "1,2-benzenedicarboxylicacid, 4,5-dichloro-" "4,5-dichloro-2-carboxybenzoicacid; 4,5-dichlorophthalic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -738350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     515.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-611680.0
 }

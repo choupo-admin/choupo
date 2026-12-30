@@ -35,6 +35,7 @@ groups
 aliases     ( "6-acetyloxynaphthalene-2-carboxylic acid" "2-naphthalenecarboxylic acid, 6-(acetyloxy)-" "6-hydroxy-2-naphthoic acid acetate" "6-(acetyloxy)-2-naphthoic acid" "6-(acetyloxy)naphthalene-2-carboxylic acid" "2-naphthalenecarboxylicacid, 6-(acetyloxy)-" "2-naphthoicacid, 6-hydroxy-, acetate (8ci);2-acetoxy-6-naphthalenecarboxylic acid;2-acetoxy-6-naphthoic acid;6-acetoxy-2-naphthoic acid;6-acetoxy-b-naphthoic acid;6-acetoxynaphthalene-2-carboxylic acid;6-acetyloxy-2-naphthoic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -574540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     539.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-395900.0
 }

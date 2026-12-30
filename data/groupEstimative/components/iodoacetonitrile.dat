@@ -35,6 +35,7 @@ groups
 aliases     ( "2-iodanylethanenitrile" "acetonitrile, iodo-" "2-iodoacetonitrile" "iodacetonitril" "iodo-acetonitrile" "2-iodoethanenitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   157140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     295.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=157260.0
 }

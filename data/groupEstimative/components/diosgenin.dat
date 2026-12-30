@@ -35,6 +35,7 @@ groups
 aliases     ( "nitogenin" "diosgenin," "(20r,25r)-spirost-5-en-3beta-ol" "dha, 512-04-9" "3beta-hydroxy-5-spirostene" "(25r)-5-spirosten-3beta-ol" "22alpha-spirost-5-en-3beta-ol" "nitrogenin" "sp 37" "spirost-5-en-3-beta-ol, (25r)-" "spirost-5-en-3-ol, (3-beta,25r)-" "disogenin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -632830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     707.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=112510.0
 }

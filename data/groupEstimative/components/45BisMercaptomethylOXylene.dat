@@ -35,6 +35,7 @@ groups
 aliases     ( "[4,5-dimethyl-2-(sulfanylmethyl)phenyl]methanethiol" "durene-a1,a2-dithiol" "1,2-benzenedimethanethiol, 4,5-dimethyl-" "durene-alpha1,alpha2-dithiol" "4,5-dimethyl-o-xylylenedithiol" "o-xylene-.alpha., 4,5-dimethyl-" "1,2-dimethyl-4,5-bis(mercaptomethyl)benzene" "1,2,4,5-tetramethylbenzene-alpha,alpha'-dithiol" "[2-(mercaptomethyl)-4,5-dimethylphenyl]methanethiol" "o-xylene-.alpha.,.alpha.'-dithiol, 4,5-dimethyl-" "o-xylene-alpha,alpha'-dithiol, 4,5-dimethyl- (8ci)" "[4,5-dimethyl-2-(sulfanylmethyl)phenyl]methane-1-thiol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   29350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     545.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=175620.0
 }

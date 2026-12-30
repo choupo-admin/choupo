@@ -35,6 +35,7 @@ groups
 aliases     ( "hexacosanoic acid methyl ester" "hexacosanoic acid, methyl ester" "hexacosanoic acid,methyl ester" "hexacosanoic acid methyl ester (fame mix)" "ceroticacid, methyl ester;methyl cerotate;methyl hexacosanoate;methyln-hexacosanoate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -917890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1259.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-133910.0
 }

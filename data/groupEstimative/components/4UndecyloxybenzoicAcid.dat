@@ -35,6 +35,7 @@ groups
 aliases     ( "4-undecoxybenzoic acid" "4-(undecyloxy)benzoic acid" "p-undecyloxybenzoic acid" "4-n-undecyloxybenzoic acid" "benzoic acid,4-(undecyloxy)-" "4-(undecyloxy)benzoic acid;benzoicacid, p-(undecyloxy)- (8ci);" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -672280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     808.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-245450.0
 }

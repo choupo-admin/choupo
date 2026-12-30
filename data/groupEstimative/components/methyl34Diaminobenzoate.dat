@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 3,4-bis(azanyl)benzoate" "3,4-diaminobenzoic acid methyl ester" "methyl3,4-diaminobenzoate" "3,4-diamino-benzoic acid methyl ester" "methyl-3,4-diaminobenzoate" "methyl 3,4-diaminobenzenecarboxylate" "benzoic acid, 3,4-diamino-, methyl ester" "buttpark 96\50-24" "4-(methoxycarbonyl)benzene-1,2-diamine" "4-(methoxycarbonyl)phenylene-1,2-diamine" "s370" "3,4-diaminobenzoic acid methyl ester;buttpark 96\\50-24;methyl 3,4-diaminobenzenecarboxylate;methyl 3,4-diaminobenzoate;methyldibromobenzoate;3,4-diaminobenzoic acid methyl ester 97%;3 5-diamino-2-methyl benzoic acid 97%;benzoicacid,3,4-diamino-,methylester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -244560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     503.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-67840.0
 }

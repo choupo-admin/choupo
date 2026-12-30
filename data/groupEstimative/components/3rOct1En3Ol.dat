@@ -35,6 +35,7 @@ groups
 aliases     ( "1-octen-3-ol, (3r)-" "matsutakeol" "(-)-matsutakeol" "(r)-matsutake alcohol" "l-1-octen-3-ol" "(-)-1-octen-3-ol" "(3r)-1-octen-3-ol" "(r)-oct-1-en-3-ol" "1-octen-3-ol, (r)-" "1-octen-3-ol, (-)-" "(r)-(-)-1-octen-3-ol" "1-octen-3-ol,(-)- (7ci); 1-octen-3-ol, (r)- (8ci); (-)-1-octen-3-ol; (-)-matsutakeol;(3r)-1-octen-3-ol; (r)-(-)-1-octen-3-ol; (r)-1-octen-3-ol; (r)-matsutakealcohol; l-1-octen-3-ol; matsutake alcohol; matsutakeol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -240530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     504.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-34940.0
 }

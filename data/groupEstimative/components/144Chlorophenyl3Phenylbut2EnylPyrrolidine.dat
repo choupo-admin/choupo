@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[4-(4-chlorophenyl)-3-phenyl-but-2-enyl]pyrrolidine" "1-[4-(4-chlorophenyl)-3-phenylbut-2-enyl]pyrrolidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   251660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     726.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=559590.0
 }

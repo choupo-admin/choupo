@@ -35,6 +35,7 @@ groups
 aliases     ( "ethanol, 2-((1s,3ar,4s,8ar)-decahydro-4,8,8-trimethyl-1,4-methanoazulen-9-ylidene)-" "(1s-(1alpha,3abeta,4alpha,8abeta))-2-(decahydro-4,8,8-trimethyl-1,4-methanoazulen-9-ylidene)ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -253890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     625.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=124130.0
 }

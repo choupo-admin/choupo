@@ -35,6 +35,7 @@ groups
 aliases     ( "1-methyl-3-(3-methylphenyl)benzene" "3,3'-ditolyl" "3,3'-dimethyl-1,1'-biphenyl" "1,1'-biphenyl, 3,3'-dimethyl-" "1-methyl-3-(3'-methylphenyl)benzene" "m,m'-bitoluene" "m,m'-bitolyl" "3,3'-bitolyl" "agn-pc-0cvkti" "m,m'-bitolyl (8ci)" "1, 3,3'-dimethyl-" "1-methyl-3-(m-tolyl)-benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   117830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     476.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=272560.0
 }

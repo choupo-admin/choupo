@@ -35,6 +35,7 @@ groups
 aliases     ( "3-[1-(3-hydroxy-3-oxopropylsulfanyl)cyclohexyl]sulfanylpropanoic acid" "3-[1-(2-carboxyethylsulfanyl)cyclohexyl]sulfanylpropanoic acid" "cyclohexane-1,1-bis(3-thiopropionic acid)-," "propanoic acid, 3,3'-[cyclohexylidenebis(thio)]bis-" "3-({1-[(2-carboxyethyl)sulfanyl]cyclohexyl}sulfanyl)propanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -838250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     891.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-552460.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "tetracyclo[3.2.0.02,7.04,6]heptane" "[2.2.1.02,6.03,5]quadricycloheptane" "quadricyclo[2.2.1.02.6.03.5]heptane" "tetracyclo(2.2.1.02,6.03,5)heptane" "tetracyclo[3.2.0.0(2,7).0(4,6)]heptane" "tetracyclo(2.2.1.0(sup 2,6).0(sup 3,5))heptane" "tetracyclo(3.2.0.0(sup 2,7).0(sup 4,6))heptane" "agn-pc-04y224" "quadricyclo[2.2.1.02,6.03,5]heptane" "tetracyclo[3.2.0.0^{2,7}.0^{4,6}]heptane" "quadricyclane;tetracyclo[2.2.1.02,6.03,5]heptane; [2.2.1.02,6.03,5]quadricycloheptane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   93510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     -116.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=296140.0
 }

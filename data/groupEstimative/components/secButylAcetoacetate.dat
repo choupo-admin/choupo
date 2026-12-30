@@ -35,6 +35,7 @@ groups
 aliases     ( "butan-2-yl 3-oxidanylidenebutanoate" "acetoacetic acid, sec-butyl ester" "butanoic acid, 3-oxo-, 1-methylpropyl ester" "butan-2-yl 3-oxobutanoate" "acetoacetic acid sec-butyl ester" "butanoic acid, 3-oxo-,1-methylpropyl ester" "acetoaceticacid, sec-butyl ester (7ci,8ci);sec-butyl acetoacetate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -643590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     536.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-425250.0
 }

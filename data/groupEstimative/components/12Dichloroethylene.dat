@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2-bis(chloranyl)ethene" "1,2-dichloroethene" "cis & trans 1,2-dichloroethylene" "ethene, dichloro-" "(z,e)-1,2-dichloroethylene" "cis,trans-1,2-dichloroethylene" "cs & trans 1,2-dichloroethylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   1130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     294.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=22320.0
 }

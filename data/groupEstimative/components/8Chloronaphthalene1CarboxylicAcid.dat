@@ -35,6 +35,7 @@ groups
 aliases     ( "8-chloranylnaphthalene-1-carboxylic acid" "8-chloro-1-naphthoic acid" "1-naphthoic acid, 8-chloro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -231720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     443.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-114300.0
 }

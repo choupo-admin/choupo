@@ -35,6 +35,7 @@ groups
 aliases     ( "phenol, 4,4'-(1,1,3-trimethyl-1,3-propanediyl)bis-, didehydro deriv." "4-[(z)-4-(4-hydroxyphenyl)-2-methyl-pent-3-en-2-yl]phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -197730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     647.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=90770.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-propanoyloxyethoxy)ethyl propanoate" "diethylene glycol, dipropionate" "ethanol, 2,2'-oxybis-, dipropanoate" "2,2'-oxybisethyl dipropionate" "ethanol,2'-oxybis-, dipropanoate" "oxydiethane-2,1-diyl dipropanoate" "ethanol, 2,2'-oxybis-,1,1'-dipropanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1016510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     659.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-692420.0
 }

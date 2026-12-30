@@ -35,6 +35,7 @@ groups
 aliases     ( "3-chloranylbenzene-1,2-diol" "3-chlorobenzene-1,2-diol" "3-chloropyrocatechol" "1,2-benzenediol, 3-chloro-" "1,2-benzenediol,chloro-" "3-chloro-1,2-benzenediol" "3-chloro-benzene-1,2-diol" "1,2-dihydroxy-3-chlorobenzene" "1-chloro-2,3-dihydroxybenzene" "3-chloro-1,2-dihydroxybenzene" "pyrocatechol,chloro- (8ci); monochlorocatechol" "3ce" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -301000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     369.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-209120.0
 }

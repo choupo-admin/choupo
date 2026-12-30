@@ -35,6 +35,7 @@ groups
 aliases     ( "pyridin-2-ylmethanethiol" "2-pyridinylmethanethiol" "pyridine-2-thiocarbinol" "2-pyridylmethyl mercaptan" "2-picolylthiol" "2-(mercaptomethyl)pyridine" "pyridin-2-yl-methanethiol" "2-pyridinylmethyl mercaptan" "pyridine-2-methanethiol" "u757" "2-mercaptomethyl pyridine; 2-pyridylmethylmercaptan" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   140630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     358.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=218490.0
 }

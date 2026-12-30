@@ -35,6 +35,7 @@ groups
 aliases     ( "n-ethylmorpholine" "morpholine, 4-ethyl-" "ethylmorpholine" "n-ethyl morpholine" "n-ethyl-morpholine" "n-ethylmorfolin" "4-ethyl-morpholine" "n-ethylmorpholine, reag" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -150820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     346.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=68560.0
 }

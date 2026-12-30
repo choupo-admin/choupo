@@ -35,6 +35,7 @@ groups
 aliases     ( "phenol, 2,4-bis(1-phenylethyl)-" "phenol, bis(1-phenylethyl)-" "bis(1-phenylethyl)phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   12840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     694.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=302460.0
 }

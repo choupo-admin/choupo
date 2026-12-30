@@ -35,6 +35,7 @@ groups
 aliases     ( "pentanoic acid" "n-valeric acid" "valerianic acid" "n-pentanoic acid" "1-butanecarboxylic acid" "propylacetic acid" "butanecarboxylic acid" "pentanoate" "pentoic acid" "n-pentanoate" "valeric acid, n-" "valerate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -496800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     403.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-352690.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "pentan-2-yl propanoate" "2-pentanol, propanoate" "1-methylbutyl propanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -531010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     509.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-296330.0
 }

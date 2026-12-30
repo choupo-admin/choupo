@@ -35,6 +35,7 @@ groups
 aliases     ( "6-chloranylhexyl ethanoate" "1-hexanol, 6-chloro-, acetate" "1-hexanol, 6-chloro-, 1-acetate" "acetic acid 6-chloro-hexyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -541470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     552.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-305820.0
 }

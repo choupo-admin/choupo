@@ -35,6 +35,7 @@ groups
 aliases     ( "3-thiophen-3-ylthiophene" "3,3'-bithienyl" "[3,3']bithiophenyl" "3,3-bithiophene" "3,3 -bithiophene" "3-(3-thienyl)thiophene" "3-(thiophen-3-yl)thiophene" "3,3'-bithienyl;3,3'-dithienyl;3-thiophen-3-ylthiophene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   251890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     390.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=285300.0
 }

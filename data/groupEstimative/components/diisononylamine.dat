@@ -35,6 +35,7 @@ groups
 aliases     ( "7-methyl-n-(7-methyloctyl)octan-1-amine" "isononanamine, n-isononyl-" "diisononylamine(8ci)" "isononanamine,n-isononyl-" "1-isononanamine, n-isononyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -371940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     878.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=185190.0
 }

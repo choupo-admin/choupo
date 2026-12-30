@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethyl-3-prop-1-en-2-yl-aniline" "n,n-dimethyl-3-prop-1-en-2-ylaniline" "3-isopropenyl-n,n-dimethylaniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   137860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     479.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=334590.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2,2-bis(chloranyl)-1-methyl-cyclopropane-1-carboxylate" "methyl 2,2-dichloro-1-methylcyclopropane-1-carboxylate" "cyclopropanecarboxylic acid, 2,2-dichloro-1-methyl-, methyl ester" "cyclopropanecarboxylicacid, 2,2-dichloro-1-methyl-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -432990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     514.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-292530.0
 }

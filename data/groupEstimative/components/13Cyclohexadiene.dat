@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohexa-1,3-diene" "cyclohexadiene" "1,2-dihydrobenzene" "3-cyclohexen-1,2-ylene" "1,3-cyclohexadien" "cyclohexadiene-1,3" "benzene,dihydro- (1ci)" "agn-pc-01z5p7" "1,3-chd" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   23050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     326.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=91720.0
 }

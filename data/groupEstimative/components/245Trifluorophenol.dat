@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4,5-tris(fluoranyl)phenol" "phenol,2,4,5-trifluoro-" "phenol, 2,4,5-trifluoro-" "2,4,5-trifluorophenol;phenol, 2,4,5-trifluoro-;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -719220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     392.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-646260.0
 }

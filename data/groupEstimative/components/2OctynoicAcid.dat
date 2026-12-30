@@ -35,6 +35,7 @@ groups
 aliases     ( "oct-2-ynoic acid" "m-pentyl propiolate" "2-octyn-1-oic acid" "propiolic acid, pentyl-" "propiolic acid, pentyl ester" "pentylpropiolic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -286420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     492.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-124630.0
 }

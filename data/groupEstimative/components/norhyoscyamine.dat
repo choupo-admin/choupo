@@ -35,6 +35,7 @@ groups
 aliases     ( "8-azabicyclo[3.2.1]octan-3-yl (2s)-3-oxidanyl-2-phenyl-propanoate" "tropic acid, 3alpha-nortropanyl ester" "8-azabicyclo[3.2.1]octan-3-yl (2s)-3-hydroxy-2-phenylpropanoate" "benzeneacetic acid, alpha-(hydroxymethyl)-, (3-endo)-8-azabicyclo(3.2.1)oct-3-yl ester, (alphas)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -461080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     576.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-76080.0
 }

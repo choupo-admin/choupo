@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-dimethoxyethylbenzene" "phenylacetaldehyde dimethyl acetal" "viridine" "hyscylene p" "benzene, (2,2-dimethoxyethyl)-" "acetaldehyde, phenyl-, dimethyl acetal" "1,1-dimethoxy-2-phenylethane" "padma" "phenacetaldehyde dimethyl acetal" "alpha-tolyl aldehyde dimethyl acetal" "phenylacetic aldehyde dimethyl acetal" "2,2-dimethoxy-1-phenylethane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -282920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     452.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-66710.0
 }

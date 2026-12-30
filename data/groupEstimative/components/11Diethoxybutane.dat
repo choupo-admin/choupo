@@ -35,6 +35,7 @@ groups
 aliases     ( "butane, 1,1-diethoxy-" "butyraldehyde, diethyl acetal" "butyraldehyde diethyl acetal" "butyraldehyde,diethyl acetal (6ci,7ci,8ci); 1,1-diethoxybutane; butanal diethyl acetal;butylaldehyde diethyl acetal; butyraldehyde ethyl acetal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -478170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     480.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-195960.0
 }

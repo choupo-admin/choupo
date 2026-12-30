@@ -35,6 +35,7 @@ groups
 aliases     ( "decane, 4-methyl-" "4-methyl decane" "agn-pc-04t8si" "(?a'a a'a currency)-4-methyldecane;4-methyldecane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -275650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     574.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=39300.0
 }

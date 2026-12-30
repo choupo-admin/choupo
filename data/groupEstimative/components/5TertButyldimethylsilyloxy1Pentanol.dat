@@ -40,6 +40,7 @@ groups
 aliases     ( "5-[tert-butyl(dimethyl)silyl]oxypentan-1-ol" "5-((tert-butyldimethylsilyl)oxy)pentan-1-ol" "1-pentanol,5-[[(1,1-dimethylethyl)dimethylsilyl]oxy]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -675190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     734.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-302000.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-phenylethylamine" "alpha-methylbenzylamine" "alpha-phenylethylamine" "1-phenethylamine" "1-amino-1-phenylethane" "dl-alpha-methylbenzylamine" "alpha-aminoethylbenzene" "1-fenylethylamin" "1-phenylethanamin" "a-phenylethylamine" "benzenemethanamine, .alpha.-methyl-" "alpha-methylbenzenemethanamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   56590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     403.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=192900.0
 }

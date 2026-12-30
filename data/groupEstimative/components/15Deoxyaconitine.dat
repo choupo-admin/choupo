@@ -35,6 +35,7 @@ groups
 aliases     ( "indaconitine" "acetylbenzoylpseudaconine" "acetylbenzoylpseudoaconine" "aconitane-3,8,13,14-tetrol, 20-ethyl-4-(methoxymethyl)-1,6,16-trimethoxy-, 8-acetate 14-benzoate, (1-alpha,3-alpha,6-alpha,14-alpha,16-beta)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1573890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1037.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-574930.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1h,3h-cyclobuta(1,11)cycloundeca(1,2-c)furan, 4,5,7,8,9,10,11,12,13,13a-decahydro-" "4,5,7,8,9,10,11,12,13,13a-decahydro-1h,3h-cyclobuta(1,11)cycloundeca(1,2-c)furan" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -227760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     625.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=109400.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "tridecyl docos-13-enoate" "erucic acid tridecyl ester;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -965790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1564.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=13670.0
 }

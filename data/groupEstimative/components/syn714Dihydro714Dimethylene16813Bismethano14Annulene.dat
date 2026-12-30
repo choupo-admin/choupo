@@ -35,6 +35,7 @@ groups
 aliases     ( "anti-7,14-dihydro-7,14-dimethylene-1,6:8,13-bismethano(14)annulene" "anti-7,14-dihydro-7,14-dimethylene-1,6:8,13-bismethano[14]annulene" "syn-7,14-dihydro-7,14-dimethylene-1,6:8,13-bismethano[14]annulene" "2,9-dimethylidenetricyclo[8.4.1.13,8]hexadeca-1(14),3,5,7,10,12-hexaene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   290730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     551.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=468760.0
 }

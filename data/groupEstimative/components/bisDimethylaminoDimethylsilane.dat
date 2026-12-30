@@ -40,6 +40,7 @@ groups
 aliases     ( "n-[dimethylamino(dimethyl)silyl]-n-methyl-methanamine" "silanediamine, hexamethyl-" "silanediamine, n,n,n',n',1,1-hexamethyl-" "bis-(dimethylamino)dimethylsilane" "silanediamine,n,n,n',n',1,1-hexamethyl-" "n-[dimethylamino(dimethyl)silyl]-n-methylmethanamine" "silanediamine,hexamethyl- (6ci,7ci,8ci,9ci);bdmads;bis(n,n-dimethylamino)dimethylsilane;dimethylbis(dimethylamino)silane;dimethylsilylbis(dimethylamine);hexamethylsilanediamine;ls 1440;n,n,n',n',1,1-hexamethylsilanediamine;silanediamine, hexamethyl-;silanediamine, n,n,n',n',1,1-hexamethyl-;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -143730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     548.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=116440.0
 }

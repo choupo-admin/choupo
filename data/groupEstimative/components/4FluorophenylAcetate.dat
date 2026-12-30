@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-fluorophenyl) ethanoate" "1-acetoxy-4-fluorobenzene" "p-fluorophenyl acetate" "acetic acid 4-fluorophenyl ester" "(4-fluorophenyl) acetate" "phenol,4-fluoro-,acetate" "phenol, 4-fluoro-, acetate" "znorexrhkzxvpc-uhfffaoysa-" "1-acetoxy-4-fluorobenzene; acetic acid 4-fluorophenyl ester" "phenol,4-fluoro-, acetate (9ci);phenol, p-fluoro-, acetate (6ci,7ci,8ci);p-fluorophenyl acetate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -496780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     438.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-385920.0
 }

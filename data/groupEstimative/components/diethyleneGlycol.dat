@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-hydroxyethyloxy)ethanol" "2,2'-oxydiethanol" "diglycol" "2-hydroxyethyl ether" "bis(2-hydroxyethyl) ether" "2,2'-oxybisethanol" "ethanol, 2,2'-oxybis-" "diethylenglykol" "digenos" "dicol" "digol" "brecolane ndg" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -562570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     424.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-395840.0
 }

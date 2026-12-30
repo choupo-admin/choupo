@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-azanylethoxy)ethanol;dodecanoic acid" "dodecanoic acid compd. with 2-(2-aminoethoxy)ethanol (1:1)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1086120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1053.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-540200.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "1,1,1,2,2-pentadeuterio-2-deuteriooxy-ethane" "ethanol-d6" "ethyl alcohol-d6" "ethyl-d5 alcohol-d" "ethanol-d6-" "(2h6)ethanol" "de255" "ethanol-d6 >99.0 atom % d" "1,1,1,2,2-pentadeuterio-2-deuteriooxyethane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -236840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     284.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-170860.0
 }

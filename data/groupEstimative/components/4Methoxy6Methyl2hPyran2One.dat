@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methoxy-6-methyl-pyran-2-one" "methyltriacetolactone" "4-methoxy-6-methylpyran-2-one" "methyltriacetolacton" "2h-pyran-2-one, 4-methoxy-6-methyl-" "methyltriacetolacton [german]" "4-methoxy-6-methyl-2-pyranone" "2h-pyran-2-one,4-methoxy-6-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -457710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     376.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-310290.0
 }

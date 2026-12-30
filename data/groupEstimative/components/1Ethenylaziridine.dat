@@ -35,6 +35,7 @@ groups
 aliases     ( "n-vinylaziridine" "aziridine, 1-ethenyl-" "n-vinylethyleneimine" "aziridine, 1-vinyl-" "1-vinyl aziridine" "1-vinylaziridine" "n-vinylethylenimine" "aziridine, 1-ethenyl- (9ci)" "aziridine,1-vinyl- (7ci,8ci); 1-vinylaziridine; n-vinylethylenimine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   166370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     255.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=261980.0
 }

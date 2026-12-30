@@ -35,6 +35,7 @@ groups
 aliases     ( "n-methylundecan-1-amine" "methylundecylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -237540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     664.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=139550.0
 }

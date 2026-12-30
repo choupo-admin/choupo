@@ -40,6 +40,7 @@ groups
 aliases     ( "2-chloranyl-6-fluoranyl-benzaldehyde" "benzaldehyde, 2-chloro-6-fluoro-" "2,6-cfad" "2-chloro-6-fluoro-benzaldehyd" "2-chloro-6-fluoro benzaldehyde" "2-fluoro-6-chloro benzaldehyde" "vhr bg ff" "2-chloro-6-fluoro-benzaldehyde" "2-fluoro-6-chlorobenzaldehyde;" "6-chloro-2-fluorobenzaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -109620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     455.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-61570.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(3-methyl-1,2-diphenyl-4-pyrrolidin-1-yl-butan-2-yl) ethanoate" "pyrroliphene hcl" "(+)-.alpha.-benzyl-.beta.-methyl-.alpha.-phenyl-1-pyrrolidinepropanol acetate (ester)" "pyrroliphene hydrochloride [usan]" "pyrrolifene" "pyrroliphene hydrochloride" "pyrrolifene [inn]" "(3-methyl-1,2-diphenyl-4-pyrrolidin-1-ylbutan-2-yl) acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -221790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     830.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=224770.0
 }

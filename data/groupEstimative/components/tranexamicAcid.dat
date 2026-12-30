@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(aminomethyl)cyclohexane-1-carboxylic acid" "cyklokapron" "trans amcha" "tranexamsaeure" "transamin" "amstat" "tranhexamic acid" "trans-4-(aminomethyl)cyclohexanecarboxylic acid" "anvitoff" "rikavarin" "tamcha" "ugurol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -490950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     499.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-244240.0
 }

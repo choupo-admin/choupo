@@ -35,6 +35,7 @@ groups
 aliases     ( "pentanal propyleneglycol acetal" "1,3-dioxolane, 2-butyl-4-methyl-" "1,3-dioxolane,2-butyl-4-methyl-" "2-butyl-4-methyl-1,3-dioxolane;2-butyl-4-methyl-1,3-dioxolane;1,3-dioxolane, 2-butyl-4-methyl-;pentanal propyleneglycol acetal;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -432310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     272.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-126920.0
 }

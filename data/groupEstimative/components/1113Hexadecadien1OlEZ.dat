@@ -35,6 +35,7 @@ groups
 aliases     ( "hexadeca-11,13-dien-1-ol" "(z,z)-11,13-hexadecadien-1-ol" "11,13-hexadecadien-1-ol, (11z,13z)-" "11,13-hexadecadien-1-ol, (z,e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -291360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     816.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=107460.0
 }

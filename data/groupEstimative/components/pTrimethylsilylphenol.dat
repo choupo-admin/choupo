@@ -40,6 +40,7 @@ groups
 aliases     ( "4-trimethylsilylphenol" "phenol, 4-(trimethylsilyl)-" "4-(trimethylsilyl)phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -281490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     553.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-122070.0
 }

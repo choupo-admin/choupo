@@ -35,6 +35,7 @@ groups
 aliases     ( "tris(methylsulfanyl)methane" "methane, tris(methylthio)-" "trimethyl trithioorthoformate" "orthoformic acid, trithio-, trimethyl ester" "trithiomethoxymethane" "methyl orthotrithioformate" "methane,tris(methylthio)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -5560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     486.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=79720.0
 }

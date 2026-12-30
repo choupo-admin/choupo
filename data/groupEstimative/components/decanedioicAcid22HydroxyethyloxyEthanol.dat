@@ -35,6 +35,7 @@ groups
 aliases     ( "decanedioic acid, polymer with 2,2-oxybis(ethanol)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1581130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1028.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1104220.0
 }

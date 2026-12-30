@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-azanyl-3-[(2-azanyl-3-methoxycarbonyl-phenyl)methyl]benzoate" "anthranilic acid, methylenedi-, dimethyl ester" "methylene-bis(methyl anthranilate)" "dimethyl methylenebis(2-aminobenzoate)" "methylenedianthranilic acid dimethyl ester" "methylenebis(2-amino-benzoic acid) dimethyl ester(9ci)" "methylenebis(2-amino-benzoic acid) dimethyl ester" "benzoic acid, methylenebis(2-amino-, dimethyl ester" "methylenebis(2-amino-benzoic acid) dimethyl ester (9ci)" "benzoic acid, methylenebis(2-amino-, dimethyl ester (9ci)" "benzoic acid,methylenebis[2-amino-, dimethyl ester (9ci)" "methyl 2-amino-3-[(2-amino-3-methoxycarbonylphenyl)methyl]benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -534010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     786.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-209280.0
 }

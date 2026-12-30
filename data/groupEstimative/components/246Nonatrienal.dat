@@ -35,6 +35,7 @@ groups
 aliases     ( "nona-2,4,6-trienal" "2,4,6-nonatrienal, (2e,4e,6z)-" "2,4,6-nonatrienal, (2e,4e,6e)-" "2,4,6-nonatrienal, (2e,4e,6e)-;nona-2,4,6-trienal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   36990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     505.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=166040.0
 }

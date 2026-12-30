@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,5,5-tetramethylcyclohexane-1,3-dione" "2,2-dimethyldimedone" "2,2,5,5-tetramethyl-1,3-cyclohexanedione" "1,3-cyclohexanedione, 2,2,5,5-tetramethyl-" "1, 2,2,5,5-tetramethyl-" "2,5,5-tetramethyl-1,3-cyclohexanedione" "medone, dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -460670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     454.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-206100.0
 }

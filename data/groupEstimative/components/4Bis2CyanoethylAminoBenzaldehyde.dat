@@ -40,6 +40,7 @@ groups
 aliases     ( "3-[2-cyanoethyl-(4-methanoylphenyl)amino]propanenitrile" "p-[bis(2-cyanoethyl)amino]benzaldehyde" "p-(bis(2-cyanoethyl)amino)benzaldehyde" "4-[bis(2-cyanoethyl)amino]benzaldehyde" "4-(n,n-bis(2-cyanoethyl)amino)benzaldehyde" "4-[n,n-bis(2-cyanoethyl)amino]benzaldehyde" "propanenitrile, 3,3'-((4-formylphenyl)imino)bis-" "propanenitrile, 3,3'-[(4-formylphenyl)imino]bis-" "3-[(2-cyanoethyl)(4-formylphenyl)amino]propanenitrile" "p-bis(beta-cyanoethyl)aminobenzaldehyde" "p-bis(.beta.-cyanoethyl)aminobenzaldehyde" "propionitrile,3'-[(p-formylphenyl)imino]di-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   387150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     658.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=582460.0
 }

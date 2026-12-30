@@ -35,6 +35,7 @@ groups
 aliases     ( "1,4-bis(bromanyl)-1,1,2,2-tetrakis(fluoranyl)butane" "butane, 1,4-dibromo-1,1,2,2-tetrafluoro-" "ashcdeyfcnwstr-uhfffaoysa-" "1,4-dibromo-1,1,2,2-tetrafluorobutane;" "1,4-dibromo-1h,1h,2h,2h-perfluorobutane" "butane,1,4-dibromo-1,1,2,2-tetrafluoro-" "1,4-dibromo-1,1,2,2-tetrafluorobutane 97%" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -875170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     462.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-762120.0
 }

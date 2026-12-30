@@ -35,6 +35,7 @@ groups
 aliases     ( "2h-1,5-benzodioxepin, 3,4-dihydro-" "3,4-dihydro-2h-benzo[b][1,4]dioxepine" "pyrocatechol trimethylene ether" "1,2-trimethylenedioxybenzene" "3,4-dihydro-2h-1,4-benzodioxepin" "2h,3h,4h-benzo[b]1,4-dioxepin" "3,4-dihydro-2h-1,5-benzodioxepin" "1,2-trimethylenedioxybenzene;3,4-dihydro-2h-1,5-benzodioxepin;pyrocatechol trimethylene ether;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -187210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     283.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-300.0
 }

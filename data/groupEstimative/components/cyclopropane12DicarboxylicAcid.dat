@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2-cyclopropanedicarboxylic acid" "trans-1,2-cyclopropanedicarboxylic acid" "1,2-cyclopropanedicarboxylic acid, trans-" "1,2-cyclopropanedicarboxylicacid" "1,2-cyclopropanedicarboxylic acid, cis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -794610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     324.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-643560.0
 }

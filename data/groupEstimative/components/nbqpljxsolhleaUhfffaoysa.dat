@@ -35,6 +35,7 @@ groups
 aliases     ( "12h-1,11-methenobenzo[1,2:4,5]dicycloheptene,11a,12a-dihydro-" "12h-1,11-methenobenzo(1,2:4,5)dicycloheptene, 11a,12a-dihydro-" "12,12a-dihydro-11ah-1,11-(metheno)benzo[1,2-a:4,5-a']di[7]annulene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   265450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     355.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=461380.0
 }

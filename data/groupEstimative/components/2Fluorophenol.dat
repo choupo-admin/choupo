@@ -35,6 +35,7 @@ groups
 aliases     ( "2-fluoranylphenol" "o-fluorophenol" "phenol, 2-fluoro-" "phenol, o-fluoro-" "1-fluoro-2-hydroxybenzene" "2-fluorohydroxybenzene" "2-fluoro-phenol" "phenol, fluoro-" "fp2" "phenol, o-fluoro-;phenol, 2-fluoro-;o-fluorophenol;1-fluoro-2-hydroxybenzene;2-fluoro phenol;o-fluoro phenol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -304060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     341.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-237380.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3-ethylsulfanyl-5,5-dimethyl-cyclohex-2-en-1-one" "3-ethylsulfanyl-5,5-dimethylcyclohex-2-en-1-one" "3-(ethylsulfanyl)-5,5-dimethylcyclohex-2-en-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -229690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     523.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-16860.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-1-en-2-yl ethanoate" "1-methylvinyl acetate" "1-propen-2-ol, acetate" "2-acetoxypropene" "2-acetoxypropylene" "methylvinyl acetate" "propen-2-yl acetate" "1-acetoxy-1-methylethylene" "1-propen-2-yl acetate" "prop-1-en-2-yl acetate" "acetic acid isopropenyl ester" "1-propen-2-ol, 2-acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -348170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     393.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-239860.0
 }

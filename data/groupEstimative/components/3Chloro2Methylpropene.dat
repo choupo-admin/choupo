@@ -35,6 +35,7 @@ groups
 aliases     ( "3-chloranyl-2-methyl-prop-1-ene" "3-chloro-2-methylprop-1-ene" "methallyl chloride" "1-propene, 3-chloro-2-methyl-" "3-chloro-2-methyl-1-propene" "2-methylallyl chloride" "propene, 3-chloro-2-methyl-" "isobutenyl chloride" "2-methyl-2-propenyl chloride" "beta-methallyl chloride" "3-chloroisobutene" "3-chloroisobutylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -25990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     336.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=50160.0
 }

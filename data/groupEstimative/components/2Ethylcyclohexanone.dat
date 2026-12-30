@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethylcyclohexan-1-one" "cyclohexanone, 2-ethyl-" "2-ethyl-cyclohexanone" "2-ethyl-cyclohexan-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -291830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     358.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-81660.0
 }

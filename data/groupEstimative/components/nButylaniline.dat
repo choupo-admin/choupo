@@ -35,6 +35,7 @@ groups
 aliases     ( "benzenamine, n-butyl-" "aniline, n-butyl-" "4-(phenylamino)butane" "n-(n-butyl)aniline" "n-butylbenzenamine" "benzamine, n-butyl-" "n-phenyl-n-butylamine" "butylphenylamine" "n-butyl aniline" "butyl-phenyl-amine" "n-phenylbutylamine" "m741" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   40270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     479.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=235120.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "decoxybenzene" "benzene, (decyloxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -269260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     684.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=91250.0
 }

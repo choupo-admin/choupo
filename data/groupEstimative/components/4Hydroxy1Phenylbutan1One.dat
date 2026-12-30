@@ -35,6 +35,7 @@ groups
 aliases     ( "4-oxidanyl-1-phenyl-butan-1-one" "1-butanone, 4-hydroxy-1-phenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -278010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     516.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-120010.0
 }

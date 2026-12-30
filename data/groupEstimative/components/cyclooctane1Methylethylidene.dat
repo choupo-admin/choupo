@@ -35,6 +35,7 @@ groups
 aliases     ( "propan-2-ylidenecyclooctane" "cyclooctane,(1-methylethylidene)-" "cyclooctane,isopropylidene- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -141790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     603.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=86610.0
 }

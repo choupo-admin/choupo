@@ -35,6 +35,7 @@ groups
 aliases     ( "amines, n-c14-18-alkyltrimethylenedi-, ethoxylated" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -923230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1623.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=212600.0
 }

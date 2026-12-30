@@ -35,6 +35,7 @@ groups
 aliases     ( "octadecan-1-ol" "stearyl alcohol" "octadecanol" "n-octadecanol" "octadecyl alcohol" "1-hydroxyoctadecane" "n-1-octadecanol" "stearol" "n-octadecyl alcohol" "stearic alcohol" "1-0ctadecanol" "atalco s" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -567080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     908.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-36140.0
 }

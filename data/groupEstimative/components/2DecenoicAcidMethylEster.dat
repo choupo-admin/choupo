@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl (e)-dec-2-enoate" "methyl (e)-2-decenoate" "methyl ester of 2-decenoic acid" "methyl 2-decenoate" "methyl (2e)-2-decenoate" "2-decenoic acid, methyl ester, (e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -470430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     629.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-188410.0
 }

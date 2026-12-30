@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-ethanoylnaphthalen-1-yl) benzoate" "ethanone, 1-(1-(benzoyloxy)-2-naphthalenyl)-" "ethanone, 1-[1-(benzoyloxy)-2-naphthalenyl]-" "2-acetylnaphthalen-1-yl benzoate" "(2-acetylnaphthalen-1-yl) benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -224160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     640.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-17980.0
 }

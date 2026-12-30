@@ -35,6 +35,7 @@ groups
 aliases     ( "propane-1,2,3-tricarboxylic acid" "1,2,3-propanetricarboxylic acid" "carballylic acid" "tricarballylate" "beta-carboxyglutaric acid" "trc" "propane 1,2,3-tricarboxylic acid" "3-carboxyglutaric acid" "carboxymethylsuccinic acid" "3-carboxypentanedioic acid" ".beta.-carboxyglutaric acid" "1,3-propanetricarboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1223260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     539.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1034530.0
 }

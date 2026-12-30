@@ -35,6 +35,7 @@ groups
 aliases     ( "ang.-steranthren [german]" "4h-dibenz(fg,j)aceanthrylene, 5,5a,6,7-tetrahydro-" "ang.-steranthren" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   406440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     429.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=668300.0
 }

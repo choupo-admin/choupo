@@ -35,6 +35,7 @@ groups
 aliases     ( "1-methoxy-4-[2,2,2-tris(chloranyl)-1-(4-methoxyphenyl)ethyl]benzene" "p,p'-methoxychlor" "dmdt" "dimethoxy-ddt" "methoxy-ddt" "methoxcide" "metox" "maralate" "marlate" "moxie" "dianisyl trichloroethane" "higalmetox" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -249140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     628.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=44010.0
 }

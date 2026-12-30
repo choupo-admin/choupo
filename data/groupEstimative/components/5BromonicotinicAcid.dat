@@ -35,6 +35,7 @@ groups
 aliases     ( "5-bromanylpyridine-3-carboxylic acid" "5-bromopyridine-3-carboxylic acid" "5-bromo-3-pyridinecarboxylic acid" "5-bromo nicotinic acid" "5-bromo-nicotinic acid" "3-pyridinecarboxylic acid, 5-bromo-" "nicotinic acid, 5-bromo-" "tpc-py044" "3-bromopyridine-5-carboxylic acid" "3-bromo pyridine-5-carboxylic acid" "3-bromo-5-pyridine carboxylic acid" "5-bromo-pyridine-3-carboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -233260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     393.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-150120.0
 }

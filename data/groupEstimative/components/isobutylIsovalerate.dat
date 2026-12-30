@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylpropyl 3-methylbutanoate" "isovaleric acid, isobutyl ester" "2-methylpropyl isovalerate" "isobutyl 3-methylpropanoate" "butanoic acid, 3-methyl-, 2-methylpropyl ester" "isobutyl isopentanoate" "2-methylpropyl 3-methylbutyrate" "isobutyl isovalerate (natural)" "isovaleric acid isobutyl ester" "2-methylpropyl-3-methylbutyrate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -556930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     538.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-290350.0
 }

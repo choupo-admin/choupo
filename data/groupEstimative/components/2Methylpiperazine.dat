@@ -35,6 +35,7 @@ groups
 aliases     ( "piperazine, 2-methyl-" "2-methyl-piperazine" "(+/-)-2-methylpiperazine" "2-methyl piperazine, anhydrous" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -16590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     307.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=191090.0
 }

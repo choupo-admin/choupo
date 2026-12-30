@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3,4,5-trimethoxyphenyl)ethanamine" "mescalin" "tmpea" "mezcaline" "3,4,5-trimethoxyphenethylamine" "mezcalin" "benzeneethanamine, 3,4,5-trimethoxy-" "3,4,5-trimethoxyphenylethylamine" "3,4,5-trimethoxybenzeneethanamine" "phenethylamine, 3,4,5-trimethoxy-" "mescalin [german]" ""constituent of ""peyote"" cacti"" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -431120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     544.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-123290.0
 }

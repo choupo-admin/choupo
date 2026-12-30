@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethoxy(propyl)silane" "silane, trimethoxypropyl-" "trimethoxypropylsilane" "trimethoxysilylpropane" "n-propyltrimethoxysilane" "ay 43-203m;dynasylan bsm;dynasylan ptmo;jh-n 313;kbm 3033;n 313;p 810;propyltrimethoxysilane;silan 103;z 6265;n-propyltrimethoxysilane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -675450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     550.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-420120.0
 }

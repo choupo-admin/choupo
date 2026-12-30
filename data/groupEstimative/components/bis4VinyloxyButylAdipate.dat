@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(4-ethenoxybutyl) hexanedioate" "hexanedioic acid,1,6-bis[4-(ethenyloxy)butyl] ester" "bis(4-vinyloxybutyl) adipate;" "vectomer&reg; 4060 vinyl ether" "vectomer(tm) 4060 vinyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1062990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     973.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-554380.0
 }

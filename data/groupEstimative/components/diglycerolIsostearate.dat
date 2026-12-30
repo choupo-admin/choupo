@@ -35,6 +35,7 @@ groups
 aliases     ( "3-[2,3-bis(oxidanyl)propoxy]propane-1,2-diol;16-methylheptadecanoic acid" "diglyceryl isostearate" "isooctanoic acid, monoester with diglycerol" "polyglyceryl-2 isostearate" "isooctadecanoic acid, ester with oxybis(propanediol)" "3-(2,3-dihydroxypropoxy)propane-1,2-diol; 16-methylheptadecanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1757560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1437.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-957070.0
 }

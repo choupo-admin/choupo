@@ -35,6 +35,7 @@ groups
 aliases     ( "dodec-1-yne" "dodec-1-in" "1-c12h22" "decylacetylene;n-decylacetylene;dodec-1-yne;dodec-1-in;dodec-1-yne;decylacetylene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     592.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=273230.0
 }

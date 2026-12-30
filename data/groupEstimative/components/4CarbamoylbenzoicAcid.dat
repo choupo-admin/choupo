@@ -35,6 +35,7 @@ groups
 aliases     ( "4-aminocarbonylbenzoic acid" "terephthalamic acid" "terephthalic acid monoamide" "terephthalamidic acid" "4-(aminocarbonyl)benzoic acid" "p-carboxylic acid benzamide" "benzoic acid, 4-(aminocarbonyl)-" "4-carboxybenzamide" "4-carboxamidobenzoic acid" "terephthalamicacid (6ci,7ci,8ci);4-(aminocarbonyl)benzoic acid;4-carbamoylbenzoic acid;p-carbamoylbenzoic acid;p-carboxybenzamide;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -412450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     486.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-287120.0
 }

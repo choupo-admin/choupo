@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[4-[(z)-1,2-diphenylbut-1-enyl]phenoxy]-n,n-dimethyl-ethanamine" "crisafeno" "citofen" "oncomox" "soltamox" "tamizam" "tamoxen" "valodex" "diemon" "tamoxifene" "tamoxifeno" "tamoxifenum" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   151100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     855.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=564540.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-diethyl-4-(2-phenylethenyl)aniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   231490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     647.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=506870.0
 }

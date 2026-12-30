@@ -35,6 +35,7 @@ groups
 aliases     ( "benzo[mno]fluoranthene" "2,13-benzofuranthene" "2,13-benzofluoranthene" "7,10-benzofluoranthene" "benzo(mno)fluoranthene" "1,12-benzfluoranthene" "benzo(ghi)fluoranthene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   460630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     291.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=599280.0
 }

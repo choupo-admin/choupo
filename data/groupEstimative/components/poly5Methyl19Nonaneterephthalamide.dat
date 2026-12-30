@@ -35,6 +35,7 @@ groups
 aliases     ( "5-methylnonane-1,9-diamine;terephthalic acid" "1,4-benzenedicarboxylic acid, polymer with 5-methyl-1,9-nonanediamine" "5-methylnonane-1,9-diamine; terephthalic acid" "benzene-1,4-dicarboxylic acid; 5-methylnonane-1,9-diamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -939650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1052.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-458660.0
 }

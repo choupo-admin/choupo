@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclododecane-1,7-dione" "agn-pc-00k8xn" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -528710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     597.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-235460.0
 }

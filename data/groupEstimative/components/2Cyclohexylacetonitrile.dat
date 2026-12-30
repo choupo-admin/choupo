@@ -35,6 +35,7 @@ groups
 aliases     ( "2-cyclohexylethanenitrile" "1-cyclohexyl acetonitrile" "1-cyclohexaneacetonitrile" "cyclohexylacetonitrile" "2-cyclohexyl-acetonitrile" "cyclohexyl-acetonitrile" "acetonitrile,phenyl- (6ci,7ci,8ci);(cyanomethyl)benzene;2-phenylacetonitrile;2-phenylethanenitrile;phenylacetonitrile;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   10750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     443.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=174110.0
 }

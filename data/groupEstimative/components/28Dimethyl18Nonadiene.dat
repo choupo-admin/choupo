@@ -35,6 +35,7 @@ groups
 aliases     ( "2,8-dimethylnona-1,8-diene" "1,8-nonadiene, 2,8-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -39090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     566.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=200320.0
 }

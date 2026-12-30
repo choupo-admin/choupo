@@ -35,6 +35,7 @@ groups
 aliases     ( "n1,n4-dimethylbutane-1,4-diamine" "1,4-butanediamine, n,n'-dimethyl-" "1,4-butanediamine, n1,n4-dimethyl-" "methyl-(4-methylaminobutyl)amine" "methyl[4-(methylamino)butyl]amine" "n,n'-dimethyl-1,4-butanediamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -60230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     471.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=178420.0
 }

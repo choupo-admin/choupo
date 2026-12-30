@@ -35,6 +35,7 @@ groups
 aliases     ( "tetradecanenitrile" "tetradecanonitrile" "1-cyanotridecane" "c14-18 nitriles" "myristyl nitrile" "myrystyl nitrile" "tridecyl cyanide" "n-tridecyl cyanide" "(c14-c18)alkylnitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -167410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     707.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=200180.0
 }

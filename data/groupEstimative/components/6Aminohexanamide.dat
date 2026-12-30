@@ -35,6 +35,7 @@ groups
 aliases     ( "6-azanylhexanamide" "hexanamide, 6-amino-" "6-aminocaproamide" "caproamide,e-amino- (4ci); 6-aminocaproamide;6-aminocaproic amide; 6-aminohexanamide; e-aminocaproamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -212170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     519.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=3620.0
 }

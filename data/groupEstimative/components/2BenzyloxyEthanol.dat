@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylmethoxyethanol" "2-benzyloxyethanol" "ethanol, 2-(phenylmethoxy)-" "ethylene glycol monobenzyl ether" "ethanol, 2-(benzyloxy)-" "2-benzyloxy-1-ethanol" "benzyl cellosolve" "glycol benzyl ether" "glycol monobenzyl ether" "2-(benzyloxy) ethanol" "2-(phenylmethoxy)ethan-1-ol" "benzylcelosolv" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -277010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     462.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-104510.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "nonane, 3,3-dimethyl" "n-(2-(3-nitrophenyl)-4-oxo-1,4-dihydro-3(2h)-quinazolinyl)benzamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -279120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     545.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=44580.0
 }

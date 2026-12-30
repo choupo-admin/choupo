@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3,4,5,6-pentakis(chloranyl)benzoic acid" "perchlorobenzoic acid" "benzoic acid, pentachloro-" "2,3,4,5,6-pentachlorobenzoic acid" "2,3,4,5,6-pentachloro-benzoic acid" "benzoic acid,2,3,4,5,6-pentachloro-" "2,3,4,5,6-pentachlorobenzoic acid;perchlorobenzoic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -437600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     511.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-331240.0
 }

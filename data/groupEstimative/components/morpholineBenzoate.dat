@@ -35,6 +35,7 @@ groups
 aliases     ( "benzoic acid;morpholine" "morpholine benzoate(1:1)" "benzoic acid; morpholine" "benzoic acid, compound with morpholine (1:1)" "morpholine benzoate (1:1)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -515260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     593.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-260770.0
 }

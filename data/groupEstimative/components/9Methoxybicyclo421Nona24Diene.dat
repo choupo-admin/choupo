@@ -35,6 +35,7 @@ groups
 aliases     ( "bicyclo(4.2.1)nona-2,4-diene, 9-methoxy-, syn-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -159610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     318.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=65730.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "tetradec-2-ene" "2-tetradecene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -215070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     694.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=147220.0
 }

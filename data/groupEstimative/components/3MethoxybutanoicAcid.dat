@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methoxybutyric acid" "butanoic acid, 3-methoxy-" "3-methoxy butanoic acid" "butyric acid, 3-methoxy-" "kyselina 3-methoxymaselna" "butanoic acid,3-methoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -634300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     405.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-460130.0
 }

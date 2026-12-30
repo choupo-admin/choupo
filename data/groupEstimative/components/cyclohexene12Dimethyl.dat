@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2-dimethylcyclohexene" "1,2-dimethyl-1-cyclohexene" "cyclohexene,2-dimethyl-" "1,2-dimethyl-cyclohexene" "1,2-dimethyl cyclohexene" "1,2-dimethyl cyclohexene, 99%" "cyclohexene, 1,2-dimethyl- (8ci)(9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -98950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     429.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=59340.0
 }

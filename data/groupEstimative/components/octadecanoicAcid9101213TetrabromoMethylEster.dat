@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 9,10,12,13-tetrakis(bromanyl)octadecanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -668570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1113.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-153750.0
 }

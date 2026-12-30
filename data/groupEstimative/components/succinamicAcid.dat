@@ -35,6 +35,7 @@ groups
 aliases     ( "4-azanyl-4-oxidanylidene-butanoic acid" "4-amino-4-oxobutanoic acid" "butanoic acid, 4-amino-4-oxo-" "succinic acid monoamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -554950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     443.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-423580.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-1-morpholin-4-ylbut-2-en-1-one" "morpholine, 4-(1-oxo-2-butenyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -187460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     444.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=36700.0
 }

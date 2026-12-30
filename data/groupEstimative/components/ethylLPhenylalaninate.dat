@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl (2s)-2-azanyl-3-phenyl-propanoate" "ethyl (2s)-2-amino-3-phenylpropanoate" "l-phenylalanine, ethylester" "ethyl 3-phenyl-l-alaninate" "alanine,phenyl-, ethyl ester, l- (7ci,8ci); (s)-phenylalanine ethyl ester; ethyl(s)-2-amino-3-phenylpropionate; ethyl l-phenylalaninate;o-ethyl-l-phenylalanine; phenylalanine ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -322610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     571.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-92210.0
 }

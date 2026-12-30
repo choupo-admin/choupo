@@ -35,6 +35,7 @@ groups
 aliases     ( "hexan-3-ylbenzene" "benzene, (1-ethylbutyl)-" "hexane, 3-phenyl-" "(ethylbutyl)benzene" "3-(3-hexyl)phenol" "(1-ethylbutyl)benzene" "1-(hexan-3-yl)benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -59760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     507.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=160130.0
 }

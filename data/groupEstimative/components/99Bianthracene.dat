@@ -35,6 +35,7 @@ groups
 aliases     ( "9-anthracen-9-ylanthracene" "9,9'-bianthryl" "9,9-bianthracene" "9,9'-bianthranyl" "9,9'-dianthracene" "9,9'-bianthracenyl" "9-(9-anthryl)anthracene" "9-(9-anthracenyl)anthracene" "r499" "9,9 inverted exclamation mark -bianthracene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   570210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     573.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=797780.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-octadiene, 1-ethoxy-3,7-dimethyl-, (2e)-" "2,6-octadiene, 1-ethoxy-3,7-dimethyl-, (2z)-" "2,6-octadiene,1-ethoxy-3,7-dimethyl-" "1-ethoxy-3,7-dimethyl-2,6-octadiene;2,6-dimethyl-8-ethoxy-2,6-octadiene; ethyl geranyl ether; geranyl ethyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -208370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     613.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=88500.0
 }

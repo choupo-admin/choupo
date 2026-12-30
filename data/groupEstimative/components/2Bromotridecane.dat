@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanyltridecane" "tridecane, 2-bromo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -290600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     703.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=70460.0
 }

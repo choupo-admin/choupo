@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanyl-1,4-bis(fluoranyl)benzene" "2-bromo-1,4-difluorobenzene" "2,5-difluorobromobenzene" "fr df be" "benzene, 2-bromo-1,4-difluoro-" "1,4-difluoro-2-bromobenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -319470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     385.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-282510.0
 }

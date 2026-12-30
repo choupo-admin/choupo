@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl 2-oxidanylpropanedioate" "propanedioic acid, hydroxy-, diethyl ester" "2-hydroxy diethyl malonate" "diethyl 2-hydroxypropanedioate" "1,3-diethyl 2-hydroxypropanedioate" "diethyl 2-hydroxypropane-1,3-dioate" "propanedioic acid,2-hydroxy-, 1,3-diethyl ester" "propanedioicacid, hydroxy-, diethyl ester (9ci);tartronic acid, diethyl ester (7ci,8ci);2-hydroxymalonic acid diethyl ester;diethyl hydroxymalonate;diethyltartronate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -979880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     572.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-751940.0
 }

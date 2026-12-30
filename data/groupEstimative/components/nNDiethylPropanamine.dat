@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-diethylpropan-1-amine" "n-(n-propyl)diethylamine" "propylamine, n,n-diethyl-" "1-propanamine, n,n-diethyl-" "diethylpropylamine" "diethyl(propyl)amine" "diethyl-n-propylamine" "n,n-diethylpropylamine" "propylamine,n-diethyl-" "1-propanamine,n-diethyl-" "ethanamine, n-ethyl-n-propyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -120280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     444.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=118840.0
 }

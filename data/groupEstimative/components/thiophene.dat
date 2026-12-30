@@ -35,6 +35,7 @@ groups
 aliases     ( "thiofuran" "thiole" "thiacyclopentadiene" "thiophen" "thiotetrole" "divinylene sulfide" "thiofurfuran" "thiaphene" "thiofuram" "furan, thio-" "huile hso" "huile h50" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   115750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     279.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=126840.0
 }

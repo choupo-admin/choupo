@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-bis(bromomethyl)propane-1,3-diol" "2,2-bis(bromomethyl)-1,3-propanediol" "pentaerythritol dibromide" "dibromopentaerythritol" "1,3-propanediol, 2,2-bis(bromomethyl)-" "pentaerythritol dibromohydrin" "1,3-dibromo-2,2-dimethylolpropane" "2,2-dibromomethyl-1,3-propanediol" "2,2-bis(2-bromomethyl)-1,3-propanediol" "1,3-propanediol, 2,2-bis(2-bromomethyl)-" "2,2-bis(bromomethyl)-1,3-propanediol, technical grade" "1,2-dimethylolpropane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -407080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     515.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-250940.0
 }

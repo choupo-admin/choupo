@@ -35,6 +35,7 @@ groups
 aliases     ( "(e,7r)-7-ethyl-2-methyl-undec-5-en-4-one" "(e,7r)-7-ethyl-2-methylundec-5-en-4-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -338210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     702.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=13420.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-heptadec-8-enedioic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -977530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     917.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-515340.0
 }

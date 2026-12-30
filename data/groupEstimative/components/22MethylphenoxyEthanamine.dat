@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-methylphenoxy)ethylamine" "ethanamine, 2-(2-methylphenoxy)-" "ethanolamine cresylate" "2-o-tolyloxy-ethylamine" "2-(o-tolyloxy)ethanamine" "1-(2-aminoethoxy)-2-methylbenzene" "2-(2-methylphenoxy)ethylamine hydrochloride" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -102460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     456.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=89130.0
 }

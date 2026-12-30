@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranylbut-2-en-1-ol" "agn-pc-03cz1h" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -186430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     385.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-94280.0
 }

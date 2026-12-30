@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methylidene-1-azatricyclo[3.3.1.13,7]decane" "1-azatricyclo(3.3.1.13,7)decane, 4-methylene-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   120440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     264.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=379430.0
 }

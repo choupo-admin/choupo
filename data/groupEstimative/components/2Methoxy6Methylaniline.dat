@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxy-6-methyl-aniline" "6-methyl-o-anisidine" "2-amino-1-methoxy-3-methylbenzene" "6-methoxy-o-toluidine" "2-methoxy-6-methylbenzenamine" "2-methoxy-6-methyl-phenylamine" "benzenamine, 2-methoxy-6-methyl-" "2-amino-3-methylanisole" "2-amino-3-methoxytoluene" "2-methyl-6-methoxyaniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -93290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     411.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=71080.0
 }

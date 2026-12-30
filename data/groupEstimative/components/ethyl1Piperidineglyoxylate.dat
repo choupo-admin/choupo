@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-oxidanylidene-2-piperidin-1-yl-ethanoate" "ethyl oxo(piperidin-1-yl)acetate" "ethyl 1-piperidineoxoacetate" "e1p" "ethyl 2-oxo-2-piperidylacetate" "ethyl 2-oxo-2-piperidin-1-ylacetate" "1-piperidineaceticacid, a-oxo-, ethyl ester" "1-piperidineacetic acid, alpha-oxo-, ethyl ester" "1-piperidineacetic acid, .alpha.-oxo-, ethyl ester" "ethyl oxo(piperidin-1-yl)acetate;ethyl 1-piperidineoxoacetate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -510600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     592.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-259350.0
 }

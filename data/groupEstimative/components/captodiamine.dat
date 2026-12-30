@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(4-butylsulfanylphenyl)-phenyl-methyl]sulfanyl-n,n-dimethyl-ethanamine" "captodiame" "captodiamin" "captodramin" "captodramine" "covatin" "covatix" "captodiamum [inn-latin]" "n 68" "p-butylmercaptobenzhydryl-beta-dimethylamino-ethylsulphide" "2-((p-(butylthio)-alpha-phenylbenzyl)thio)-n,n-dimethylethylamine" "ethanamine, 2-[[[4-(butylthio)phenyl]phenylmethyl]thio]-n,n-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   130810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     884.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=515710.0
 }

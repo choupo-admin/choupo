@@ -35,6 +35,7 @@ groups
 aliases     ( "3-[4-(3-azanylpropyl)piperazin-1-yl]propan-1-amine" "1,4-bis(3-aminopropyl)piperazine" "bis(aminopropyl)piperazine" "3,3'-piperazine-1,4-diyldipropan-1-amine" "1,4-di(3-aminopropyl)piperazine" "n,n'-bis(p-aminopropyl)piperazine" "n,n'-bis(3-aminopropyl)piperazine" "1,4-bis-(3-aminoprop-1-yl)piperazine" "3,3'-(piperazine-1,4-diyl)bis(propan-1-amine)" "3-[4-(3-aminopropyl)piperazinyl]propylamine" "1,4-bis(aminopropyl)piperazine" "1,4-bis(3-aminopropyl)-piperazine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   39890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     652.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=444140.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(2-ethoxyethyl) benzene-1,2-dicarboxylate" "bis(ethoxyethyl)phthalate" "diethoxyethyl phthalate" "bis(2-ethoxyethyl)phthalate" "1,2-benzenedicarboxylic acid, bis(2-ethoxyethyl) ester" "phthalic acid, bis(2-ethoxyethyl) ester" "1,2-benzenedicarboxylic acid, 1,2-bis(2-ethoxyethyl) ester" "1, bis(2-ethoxyethyl) ester" "benzene-1,2-dicarboxylic acid bis(2-ethoxyethyl) ester" "1,2-benzenedicarboxylicacid, 1,2-bis(2-ethoxyethyl) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1047510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     791.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-644120.0
 }

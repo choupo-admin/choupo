@@ -35,6 +35,7 @@ groups
 aliases     ( "ethenylbenzene;2-hydroxyethyl prop-2-enoate;2-methylprop-2-enoic acid" "2-propenoic acid, 2-methyl-, polymer with ethenylbenzene and 2-hydroxyethyl 2-propenoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -834200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1064.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-540980.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methyl-2-nonyl-phenol" "phenol, 4-methyl-2-nonyl-" "2-nonyl-p-cresol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -325820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     693.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=32000.0
 }

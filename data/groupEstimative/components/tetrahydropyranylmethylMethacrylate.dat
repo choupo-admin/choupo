@@ -35,6 +35,7 @@ groups
 aliases     ( "oxan-2-ylmethyl 2-methylprop-2-enoate" "(tetrahydropyran-2-yl)methyl methacrylate" "2-propenoic acid, 2-methyl-, (tetrahydro-2h-pyran-2-yl)methyl ester" "2-propenoic acid,2-methyl-, (tetrahydro-2h-pyran-2-yl)methyl ester" "methacrylicacid, (tetrahydropyran-2-yl)methyl ester (7ci,8ci); pyran-2-methanol,tetrahydro-, methacrylate (8ci); (tetrahydropyran-2-yl)methyl methacrylate;tetrahydropyranylmethyl methacrylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -529050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     506.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-259430.0
 }

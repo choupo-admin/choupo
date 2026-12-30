@@ -35,6 +35,7 @@ groups
 aliases     ( "4-heptoxyphenol" "phenol, 4-(heptyloxy)-" "p-n-heptyloxyphenol" "p-(heptyloxy)phenol" "4-n-heptyloxyphenol" "phenol, p-(heptyloxy)-" "4-(heptyloxy)benzolol" "hydroquinone monoheptyl ether" "4-(heptyloxy)phenol (9ci)" "phenol,p-(heptyloxy)- (7ci,8ci);p-(heptyloxy)phenol;p-heptoxyphenol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -384650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     593.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-88630.0
 }

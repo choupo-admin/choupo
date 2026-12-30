@@ -35,6 +35,7 @@ groups
 aliases     ( "benzenehexanoic acid" "6-phenylcaproic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -404750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     570.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-181340.0
 }

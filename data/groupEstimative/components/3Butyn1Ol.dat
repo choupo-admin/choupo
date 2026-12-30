@@ -35,6 +35,7 @@ groups
 aliases     ( "but-3-yn-1-ol" "1-butyn-4-ol" "3-butynol" "3-butynyl alcohol" "3-butyne-1-ol" "4-hydroxy-1-butyne" "2-hydroxyethylacetylene" "4-hydroxy-butyne" "(2-hydroxyethyl)acetylene" "homopropargyl alcohol" "4-butyne-1-ol" "4-hydroxy-but-1-yne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   13780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     332.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=69050.0
 }

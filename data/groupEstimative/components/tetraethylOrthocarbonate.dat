@@ -35,6 +35,7 @@ groups
 aliases     ( "triethoxymethoxyethane" "tetraethoxymethane" "ethane, 1,1',1'',1'''-[methanetetrayltetrakis(oxy)]tetrakis-" "ethane, 1,1',1'',1'''-(methanetetrayltetrakis(oxy))tetrakis-" "(triethoxymethoxy)ethane" "1-(triethoxymethoxy)ethane" "cwlnajydrsikjs-uhfffaoysa-" "orthocarbonic acid, tetraethyl ester" "ethane,1',1'',1'''-[methanetetrayltetrakis(oxy)]tetrakis-" "ethane, 1,1',1'',1'''-[methanetetrayltetrakis( oxy)]tetrakis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -766720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     512.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-392260.0
 }

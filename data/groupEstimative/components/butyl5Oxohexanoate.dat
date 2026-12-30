@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl 5-oxidanylidenehexanoate" "hexanoic acid, 5-oxo-, butyl ester" "5-oxohexanoic acid butyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -679590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     623.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-405970.0
 }

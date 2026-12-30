@@ -35,6 +35,7 @@ groups
 aliases     ( "6-hexadecan-6-yl-1,2,3,4-tetrahydronaphthalene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -284680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1012.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=315110.0
 }

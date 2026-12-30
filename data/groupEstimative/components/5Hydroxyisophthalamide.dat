@@ -35,6 +35,7 @@ groups
 aliases     ( "5-oxidanylbenzene-1,3-dicarboxamide" "5-hydroxybenzene-1,3-dicarboxamide" "1,3-benzenedicarboxamide, 5-hydroxy-" "5-hydroxyisophthaldiamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -318280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     538.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-160300.0
 }

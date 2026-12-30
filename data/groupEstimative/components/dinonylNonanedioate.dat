@@ -35,6 +35,7 @@ groups
 aliases     ( "nonanedioic acid, dinonyl ester" "nonanedioic acid, 1,9-dinonyl ester" "dinonyl azelate" "nonanedioic acid,1,9-dinonyl ester" "azelaicacid, dinonyl ester (8ci); nonanedioic acid, dinonyl ester (9ci); di-n-nonylazelate; dinonyl azelate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1235170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1310.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-444280.0
 }

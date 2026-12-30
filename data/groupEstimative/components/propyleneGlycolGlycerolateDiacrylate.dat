@@ -35,6 +35,7 @@ groups
 aliases     ( "[2-oxidanyl-3-[2-(2-oxidanyl-3-prop-2-enoyloxy-propoxy)propoxy]propyl] prop-2-enoate" "1,2-propanediol, bis(2-hydroxy-3-((2-propenoyl)oxy)propyl) ether" "[2-hydroxy-3-[2-(2-hydroxy-3-prop-2-enoyloxypropoxy)propoxy]propyl] prop-2-enoate" "2-propenoic acid, (1-methyl-1,2-ethanediyl)bis(oxy(2-hydroxy-3,1-propanediyl)) ester" "2-propenoic acid, 1,1'-((1-methyl-1,2-ethanediyl)bis(oxy(2-hydroxy-3,1-propanediyl))) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1321370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     929.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-860600.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(dipropylamino)propanenitrile" "3-(dipropylamino)propionitrile" "3-(dipropylamino)propiononitrile" "propanenitrile, 3-(dipropylamino)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   3320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     528.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=268860.0
 }

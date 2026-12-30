@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(4-methoxyphenyl)propan-2-amine" "p-methoxyamphetamine" "para-methoxyamphetamine" "1-(4-methoxybenzyl)ethylamine" "1-p-methoxyphenyl-2-propylamine" "1-p-methoxyphenyl-2-aminopropane" "p-methoxy-alpha-methylphenethylamine" "2-amino-1-(4'-methoxyphenyl)propane" "(+-)-p-methoxyamphetamine" "4-methoxy-alpha-methylphenethylamine" "benzeneethanamine,4-methoxy-a-methyl-" "dl-p-methoxy-alpha-methylphenethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -128380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     486.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=95110.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "nonanedinitrile" "1,7-dicyanoheptane" "azelaonitrile" "azeleonitrile" "heptane-1,7-dicarbonitrile" "azelonitrile" "1,9-nonanedinitrile" "heptamethylene dicyanide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   100670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     518.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=291260.0
 }

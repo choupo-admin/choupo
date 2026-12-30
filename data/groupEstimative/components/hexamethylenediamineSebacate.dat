@@ -35,6 +35,7 @@ groups
 aliases     ( "decanedioic acid;hexane-1,6-diamine" "nylon 6-10 salt" "decanedioic acid, polymer with 1,6-hexanediamine" "decanedioic acid, compd. with 1,6-hexanediamine (1:1)" "hexamethylenediammonium sebacate" "decanedioic acid - hexane-1,6-diamine (1:1)" "sebacic acid, compd. with 1,6-hexanediamine (1:1)" "sebacic acid, compound with hexane-1,6-diamine (1:1)" "nylon 6/10" "sebakan hexamethylendiaminu" "poly(hexamethylene sebacamide)" "decanedioic acid; hexane-1,6-diamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1118150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1096.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-575840.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "n-octadecyl-12-oxidanyl-octadecanamide" "12-hydroxy-n-octadecyloctadecan-1-amide" "n-stearyl-12-hydroxystearamide" "12-hydroxy-n-octadecyloctadecanamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1002990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1667.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=73450.0
 }

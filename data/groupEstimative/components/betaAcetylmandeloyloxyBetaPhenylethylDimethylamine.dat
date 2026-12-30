@@ -35,6 +35,7 @@ groups
 aliases     ( "[2-(dimethylamino)-1-phenyl-ethyl] 2-oxidanyl-3-oxidanylidene-2-phenyl-butanoate" "acetylmandelic acid (2-(dimethylamino)-1-phenyl)ethyl ester" "mandelic acid, alpha-acetyl-, 2-(dimethylamino)-1-phenylethyl ester" "[2-(dimethylamino)-1-phenylethyl] 2-hydroxy-3-oxo-2-phenylbutanoate" "mandelic acid, alpha-acetyl-,  2-(dimethylamino)-1-phenylethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -511660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     818.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-122590.0
 }

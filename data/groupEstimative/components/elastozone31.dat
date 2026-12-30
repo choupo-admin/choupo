@@ -35,6 +35,7 @@ groups
 aliases     ( "n1,n4-bis(5-methylheptan-3-yl)benzene-1,4-diamine" "eastozone 31" "santoflex 17" "tenamene 31" "uop 88" "1,4-benzenediamine, n,n'-bis(1-ethyl-3-methylpentyl)-" "n,n'-bis(5-methyl-3-heptyl)-p-phenylenediamine" "n,n'-bis(5-methylheptan-3-yl)benzene-1,4-diamine" "n,n'-di(1-ethyl-3-methylpentyl)-p-phenylenediamine" "n,n'-bis(1-ethyl-3-methylpentyl)-p-phenylenediamine" "p-phenylenediamine, n,n'-bis(1-ethyl-3-methylpentyl)-" "1,4-benzenediamine, n1,n4-bis(1-ethyl-3-methylpentyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -186530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     943.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=406160.0
 }

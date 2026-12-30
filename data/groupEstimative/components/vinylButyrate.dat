@@ -35,6 +35,7 @@ groups
 aliases     ( "ethenyl butanoate" "butanoic acid, ethenyl ester" "vinyl butanoate" "butyric acid, vinyl ester" "butyric acid vinyl ester" "vinyl butyrate, inhibited" "vinylester kyseliny maselne" "butanoic acid ethenyl ester" "butanoic acid, ethenylester" "butanoic acid, ethenyl ester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -359020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     436.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-222890.0
 }

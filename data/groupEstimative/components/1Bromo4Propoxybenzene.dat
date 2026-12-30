@@ -35,6 +35,7 @@ groups
 aliases     ( "1-bromanyl-4-propoxy-benzene" "4-n-propoxybromobenzene" "1-(4-bromophenoxy)propane" "4-bromophenyl propyl ether" "p-propoxybromobenzene;p-bromopropoxybenzene;p-bromophenyl propyl ether;4-propoxy-1-bromobenzene;1-bromo-4-(propyloxy)benzene;ether,p-bromophenyl propyl (6ci);1-bromo-4-propoxybenzene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -109920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     456.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=37000.0
 }

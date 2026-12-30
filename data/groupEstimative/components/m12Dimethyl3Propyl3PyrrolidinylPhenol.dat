@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(1,2-dimethyl-3-propyl-pyrrolidin-3-yl)phenol" "1,2-dimethyl-3-(m-hydroxyphenyl)-3-propylpyrrolidine" "phenol, 3-(1,2-dimethyl-3-propyl-3-pyrrolidinyl)-" "pyrrolidine, 1,2-dimethyl-3-(m-hydroxyphenyl)-3-propyl-" "3-(1,2-dimethyl-3-propylpyrrolidin-3-yl)phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -164640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     633.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=179440.0
 }

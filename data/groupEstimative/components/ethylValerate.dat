@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl pentanoate" "valeric acid, ethyl ester" "pentanoic acid, ethyl ester" "ethyl n-valerate" "pentanoic acid ethyl ester" "ethyl valerianate" "valeric acid ethyl ester" "icmaftslxcxhrk-uhfffaoysa-" "valeric acid, ethyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -505090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     479.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-302310.0
 }

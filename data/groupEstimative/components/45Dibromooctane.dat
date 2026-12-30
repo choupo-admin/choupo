@@ -35,6 +35,7 @@ groups
 aliases     ( "4,5-bis(bromanyl)octane" "octane, 4,5-dibromo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -166350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     550.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=40240.0
 }

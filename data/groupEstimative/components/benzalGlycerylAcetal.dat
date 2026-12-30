@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-phenyl-1,3-dioxolan-4-yl)methanol" "1,2-benzylideneglycerol" "benzylidene glycerol" "4-(hydroxymethyl)-2-phenyldioxolane" "2-phenyl-m-dioxan-5-ol" "glycerol, 1,2-o-benzylidene-" "benzaldehyde, cyclic (hydroxymethyl)ethylene acetal" "2-phenyl-1,3-dioxolane-4-methanol" "1,3-dioxolane-4-methanol, 2-phenyl-" "glycerol,2-o-benzylidene-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -389290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     294.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-134490.0
 }

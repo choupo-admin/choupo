@@ -35,6 +35,7 @@ groups
 aliases     ( "4-butan-2-yl-2-[1-(5-butan-2-yl-3-tert-butyl-2-oxidanyl-phenyl)ethyl]-6-tert-butyl-phenol" "phenol, 2,2'-ethylidenebis(6-(1,1-dimethylethyl)-4-(1-methylpropyl)-" "phenol, 2,2'-ethylidenebis[6-(1,1-dimethylethyl)-4-(1-methylpropyl)-" "2,2'-ethylidenebis(6-(1,1-dimethylethyl)-4-(1-methylpropyl)phenol)" "2,2'-ethylidenebis[6-(tert-butyl)-4-(1-methylpropyl)phenol]" "phenol,2,2'-ethylidenebis[6-(1,1-dimethylethyl)-4-(1-methylpropyl)-" "4-butan-2-yl-2-[1-(5-butan-2-yl-3-tert-butyl-2-hydroxyphenyl)ethyl]-6-tert-butylphenol" "2,2a'a inverted exclamation marka'a -ethylidenebis[6-(1,1-dimethylethyl)-4-(1-methylpropyl)phenol]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -623310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1033.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=77140.0
 }

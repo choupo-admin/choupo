@@ -35,6 +35,7 @@ groups
 aliases     ( "4,7,7-trimethylbicyclo[2.2.1]heptan-2-one" "3-bornanone, (1s,4s)-(-)-" "bicyclo[2.2.1]heptan-2-one, 4,7,7-trimethyl-" "bicyclo[2.2.1]heptan-2-one, 4,7,7-trimethyl-, (1r)-" "bicyclo[2.2.1]heptan-2-one, 4,7,7-trimethyl-, (1s)-" "epicamphor" "bicyclo(2.2.1)heptan-2-one, 4,7,7-trimethyl-, (1s)-" "d-3-bornanone" "(1s)-4,7,7-trimethylbicyclo(2.2.1)heptan-2-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -237850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     402.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=1440.0
 }

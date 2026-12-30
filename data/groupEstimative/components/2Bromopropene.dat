@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanylprop-1-ene" "isopropenyl bromide" "2-bromo-1-propene" "1-propene, 2-bromo-" "propene, 2-bromo-" "2-bromopropylene" "isopropylene bromide" "2-bromoprop-1-ene" "alpha-methylvinyl bromide" ".alpha.-methylvinyl bromide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   36720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     315.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=67990.0
 }

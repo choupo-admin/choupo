@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 3-bromanylpropanoate" "ethyl 3-bromopropanoate" "propanoic acid, 3-bromo-, ethyl ester" "ethyl beta-bromopropionate" "propionic acid, 3-bromo-, ethyl ester" "ethyl-3-bromopropionate" "ethyl .beta.-bromopropionate" "fqtiymrsuoaddk-uhfffaoysa-" "3-bromopropionic acid ethyl ester" "3-bromo-propionic acid ethyl ester" "beta-bromo-propionic acid, ethyl ester" "propionic acid, 3-bromo-, ethyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -437480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     453.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-304830.0
 }

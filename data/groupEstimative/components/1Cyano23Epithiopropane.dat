@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(thiiran-2-yl)ethanenitrile" "3,4-epithiobutanenitrile" "thiiraneacetonitrile" "(+-)-thiiraneacetonitrile" "thiiraneacetonitrile, (+-)-" "2-(thiiran-2-yl)acetonitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   157050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     277.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=216590.0
 }

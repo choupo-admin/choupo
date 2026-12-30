@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-chlorophenyl)-2-oxidanyl-ethanoic acid" "dl-2-chloromandelic acid" "(2-chlorophenyl)(hydroxy)acetic acid" "2-(2-chlorophenyl)-2-hydroxyacetic acid" "dl-2-chloro mandelic acid" "(2-chlorophenyl)glycolic acid" "benzeneacetic acid, 2-chloro-alpha-hydroxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -506910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-375840.0
 }

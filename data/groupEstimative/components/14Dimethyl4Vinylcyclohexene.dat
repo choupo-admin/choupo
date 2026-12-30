@@ -35,6 +35,7 @@ groups
 aliases     ( "4-ethenyl-1,4-dimethyl-cyclohexene" "4-ethenyl-1,4-dimethylcyclohexene" "cyclohexene, 4-ethenyl-1,4-dimethyl-" "cyclohexene,4-ethenyl-1,4-dimethyl-" "cyclohexene,1,4-dimethyl-4-vinyl- (6ci,7ci,8ci); 1,4-dimethyl-4-vinylcyclohex-1-ene;1,4-dimethyl-4-vinylcyclohexene; 4-ethenyl-1,4-dimethylcyclohexene; paradiprene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -8430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     536.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=160450.0
 }

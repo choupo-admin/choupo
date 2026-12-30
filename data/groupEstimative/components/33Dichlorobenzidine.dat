@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(4-azanyl-3-chloranyl-phenyl)-2-chloranyl-aniline" "dichlorobenzidine base" "o,o'-dichlorobenzidine" "curithane c126" "3,3'-dichlorbenzidin" "3,3'-dichlorobenzidina" "3,3'-dichloro-4,4'-diaminobiphenyl" "3,3'-dichlorobiphenyl-4,4'-diamine" "3,3'-dichlorobenzidine base" "benzidine, 3,3'-dichloro-" "ortho,ortho'-dichlorobenzidine" "3,3'-dichloro-p,p'-bianiline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   172270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     555.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=345500.0
 }

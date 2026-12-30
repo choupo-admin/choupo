@@ -35,6 +35,7 @@ groups
 aliases     ( "(2s,3s)-2,3-bis[(4-methylphenyl)carbonyloxy]butanedioic acid" "(+)-di-1,4-toluoyl-d-tartaric acid" "(2s,3s)-2,3-bis[(4-methylbenzoyl)oxy]succinic acid" "(-)-di-p-toluoyl-l-trataric acid" "(2s,3s)-2,3-bis((4-methylbenzoyl)oxy)succinic acid" "(2s,3s)-2,3-bis[(4-methylbenzoyl)oxy]butanedioic acid" "o,o'-di-p-toluoyl-d-tartaric acid" "di-p-toluoyl-l-tartaric acid monohydrate" "d-(+)-di-p-toluoyl-tartaric acid" "(+)-di-(p-toluoyl)-d-tartaric acid" "(2s,3s)-2,3-bis(4-methylbenzoyloxy)butanedioic acid" "(2s,3s)-(+)-2,3-bis[(4-methylbenzoyl)oxy]succinic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1351670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     899.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-990360.0
 }

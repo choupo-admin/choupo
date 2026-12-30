@@ -35,6 +35,7 @@ groups
 aliases     ( "2-dodecoxyethanol" "2-(dodecyloxy)ethanol" "laureth 4" "laureth 9" "aetoxisclerol" "atossisclerol" "ethoxysclerol" "aethoxysklerol" "laureth" "thesit" "cimagel" "ethanol, 2-(dodecyloxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -616740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     763.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-174820.0
 }

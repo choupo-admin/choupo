@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-n-[(2-methylphenyl)methyl]-3-phenyl-prop-2-enamide" "(e)-n-[(2-methylphenyl)methyl]-3-phenylprop-2-enamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   125490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     659.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=348140.0
 }

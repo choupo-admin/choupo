@@ -35,6 +35,7 @@ groups
 aliases     ( "benzyl alcohol, m-methoxy-alpha-undecyl-" "benzyl alcohol, m-methoxy-.alpha.-undecyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -500160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     836.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-32380.0
 }

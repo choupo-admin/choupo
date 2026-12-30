@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-ditert-butylthiophene" "thiophene, 2,5-bis(1,1-dimethylethyl)-" "thiophene, 2,5-di-tert-butyl-" "2,5-ditert-butyl-thiophene" "thiophene,5-di-tert-butyl-" "thiophene,5-bis(1,1-dimethylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -89810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     500.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=180620.0
 }

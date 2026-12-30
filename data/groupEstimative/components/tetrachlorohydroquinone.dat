@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3,5,6-tetrakis(chloranyl)benzene-1,4-diol" "2,3,5,6-tetrachlorohydroquinone" "hydroquinone, tetrachloro-" "dihydro-p-chloranil" "tetrachlorobenzoquinol" "1,4-benzenediol, 2,3,5,6-tetrachloro-" "tetrachloro-p-benzohydroquinone" "2,3,5,6-tetrachloro-1,4-benzenediol" "nordrosophilin a" "tetrachloro p-hydroquinone" "tech" "usaf do-62" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -382630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-273800.0
 }

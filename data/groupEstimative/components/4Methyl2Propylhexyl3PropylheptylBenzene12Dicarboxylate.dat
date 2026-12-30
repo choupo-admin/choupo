@@ -35,6 +35,7 @@ groups
 aliases     ( "o2-(4-methyl-2-propyl-hexyl) o1-(3-propylheptyl) benzene-1,2-dicarboxylate" "1,2-benzenedicarboxylic acid, mono-c9-11-branched alkyl esters, c10-rich" "2-o-(4-methyl-2-propylhexyl) 1-o-(3-propylheptyl) benzene-1,2-dicarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1046590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1208.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-340400.0
 }

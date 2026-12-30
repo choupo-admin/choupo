@@ -35,6 +35,7 @@ groups
 aliases     ( "n-butan-2-ylbutan-2-amine" "2-butanamine, n-(1-methylpropyl)-" "mpba" "bis(1-methylpropyl)amine" "n-(1-methylpropyl)-2-butanamine" "bis(methylpropyl)amine" "bis(1-methyl-propyl)-amine" "n-butan-2-yl-2-butanamine" "di-sec-butylamine, mixture of (+/-) and meso" "di-sec-butylamine, mixture of ( inverted exclamation marka) and meso" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -165540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     489.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=100990.0
 }

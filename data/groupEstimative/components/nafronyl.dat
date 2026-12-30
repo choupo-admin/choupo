@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(diethylamino)ethyl 2-(naphthalen-1-ylmethyl)-3-(oxolan-2-yl)propanoate" "naftidrofuryl" "naphtidrofuryl" "tridus" "dusodril" "praxilene" "ls 84" "naftidrofuryl [inn:ban]" "naftidrofurylum [inn-latin]" "dubimax" "iridus" "naftidrofuryl oxalate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -449110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     825.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=109030.0
 }

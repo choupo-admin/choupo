@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(2-methylpropyl) nonanedioate" "diisobutyl azelaate" "azelaic acid, diisobutyl ester" "nonanedioic acid, 1,9-bis(2-methylpropyl) ester" "diisobutyl azelate" "nonanedioic acid,1,9-bis(2-methylpropyl) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1039330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     901.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-533360.0
 }

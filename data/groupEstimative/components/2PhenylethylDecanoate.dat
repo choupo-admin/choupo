@@ -35,6 +35,7 @@ groups
 aliases     ( "phenethyl decanoate" "decanoic acid,2-phenylethyl ester" "decanoic acid, 2-phenylethyl ester" "decanoic acid 2-phenylethyl ester" "2-phenylethyldecanoate;phenethyl caprate;b-phenylethyl caprate;2-phenylethyl decanoate;decanoic acid phenethyl ester;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -495600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     802.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-97280.0
 }

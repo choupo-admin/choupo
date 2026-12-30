@@ -35,6 +35,7 @@ groups
 aliases     ( "4,6-dihydrodithieno[2,3-a:2',3'-d]oxepine" "4h,6h-dithieno(3,4-c:3',4'-e)oxepin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   148810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     356.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=265220.0
 }

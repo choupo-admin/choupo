@@ -35,6 +35,7 @@ groups
 aliases     ( "octane, trimethyl-" "2,2-dimethyl-nonane" "3-hydroxy-1-phenoxy-6,7-dihydro-5h-cyclopenta[c]pyridine-4-carbonitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -279120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     545.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=44580.0
 }

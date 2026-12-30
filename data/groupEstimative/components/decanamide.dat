@@ -35,6 +35,7 @@ groups
 aliases     ( "n-decanamide" "decanoic acid amide" "capramide" "decylamide" "decan-1-amide" "decanamide-" "amides, c10-16" "decanoylamide" "amides, c1o-16" "(c10-c16) alkylcarboxylic acid amide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -328520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     623.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-29150.0
 }

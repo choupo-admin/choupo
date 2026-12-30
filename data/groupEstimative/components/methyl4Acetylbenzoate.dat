@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 4-ethanoylbenzoate" "benzoic acid, 4-acetyl-, methyl ester" "4-acetylbenzoic acid methyl ester" "methyl 4-acetyl benzoate" "4-acetobenzoic acid methyl ester" "4-acetyl-benzoic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -454530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     510.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-303190.0
 }

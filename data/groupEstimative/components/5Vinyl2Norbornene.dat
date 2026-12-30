@@ -35,6 +35,7 @@ groups
 aliases     ( "5-ethenylbicyclo[2.2.1]hept-2-ene" "2-vinylnorbornene" "2-norbornene, 5-vinyl-" "5-vinylnorbornene" "vinylnorbornene" "bicyclo[2.2.1]hept-2-ene, 5-ethenyl-" "2-vinyl-5-norbornene" "5-vinylnorborn-2-ene" "vinylnorbornene (van)" "5-vinylbicyclo[2.2.1]hept-2-ene" "2-vinylbicyclo(2.2.1)hept-5-ene" "5-vinylbicyclo(2.2.1)hept-2-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   73220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     261.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=244390.0
 }

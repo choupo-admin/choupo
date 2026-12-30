@@ -35,6 +35,7 @@ groups
 aliases     ( "benzoic acid, ethyl ester" "ethyl benzenecarboxylate" "benzoic ether" "benzoyl ethyl ether" "benzoic acid ethyl ester" "ethyl benzoate (natural)" "benzoic acid, c9-11-alkyl esters" "benzoic acid, c12-13-alkyl esters" "benzoic acid, c14-15-alkyl esters" "ethylester kyseliny benzoove" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -309840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-173060.0
 }

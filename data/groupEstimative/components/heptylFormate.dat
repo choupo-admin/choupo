@@ -40,6 +40,7 @@ groups
 aliases     ( "heptyl methanoate" "heptyl methanote" "n-heptyl formate" "heptanol, formate" "n-heptyl methanoate" "heptyl alcohol formate" "formic acid, heptylester" "heptylalcohol formate (6ci); 1-heptyl formate; heptyl formate; n-heptyl formate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -132000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     651.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=60440.0
 }

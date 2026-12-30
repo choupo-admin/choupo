@@ -35,6 +35,7 @@ groups
 aliases     ( "peropyrene" "dibenzo[cd,lm]perylene" "dibenzo(cd,lm)perylene" "peropyren;peropyrene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   654710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     373.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=860680.0
 }

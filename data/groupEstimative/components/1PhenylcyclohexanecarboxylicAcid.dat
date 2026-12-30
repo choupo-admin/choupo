@@ -35,6 +35,7 @@ groups
 aliases     ( "1-phenylcyclohexane-1-carboxylic acid" "1-phenyl-1-cyclohexanecarboxylic acid" "qxxhhhwxfhpnos-uhfffaoysa-" "cyclohexanecarboxylicacid, 1-phenyl-" "cyclohexanecarboxylic acid, 1-phenyl-" "[bicyclohexyl]-1-carboxylicacid (6ci,7ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -355830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     648.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-153960.0
 }

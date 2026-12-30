@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(4-bromophenyl)pentan-1-one" "p-bromophenyl butyl ketone" "1-pentanone, 1-(4-bromophenyl)-" "p-bromovalerophenone" "p-bromo valerophenone" "1-pentanone,1-(4-bromophenyl)-" "o115" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -131560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     549.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=29920.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "vkpskydesgttfr-uhfffaoysa-" "2,2,4,6,6-pentamethylheptane;" "heptane,2,2,4,6,6-pentamethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -313790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     536.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=53400.0
 }

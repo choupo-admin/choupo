@@ -35,6 +35,7 @@ groups
 aliases     ( "undecan-1-ol" "undecanol" "n-undecanol" "hendecyl alcohol" "1-hendecanol" "n-undecyl alcohol" "tip-nip" "hendecanoic alcohol" "n-undecan-1-ol" "alcohol c-11" "decyl carbinol" "n-hendecylenic alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -422600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     635.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-95080.0
 }

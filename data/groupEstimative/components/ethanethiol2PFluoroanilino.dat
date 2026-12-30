@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(4-fluorophenyl)amino]ethanethiol" "2-(4-fluoroanilino)ethanethiol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -87550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     489.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=43230.0
 }

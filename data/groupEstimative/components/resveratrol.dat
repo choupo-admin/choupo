@@ -35,6 +35,7 @@ groups
 aliases     ( "5-[(e)-2-(4-hydroxyphenyl)ethenyl]benzene-1,3-diol" "trans-resveratrol" "3,4',5-trihydroxystilbene" "3,5,4'-trihydroxystilbene" "resvida" "3,4',5-stilbenetriol" "(e)-resveratrol" "3,4',5-trihydroxy-trans-stilbene" "(e)-5-(4-hydroxystyryl)benzene-1,3-diol" "resveratrol, e-" "prestwick_619" "s1396_selleck" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -273940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     561.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-91820.0
 }

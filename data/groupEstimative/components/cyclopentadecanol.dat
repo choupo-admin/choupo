@@ -35,6 +35,7 @@ groups
 aliases     ( "hydroxycyclopentadecane" "exaltol;normuscol" "cyclopentadecan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -506280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     939.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-145850.0
 }

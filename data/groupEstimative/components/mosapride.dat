@@ -35,6 +35,7 @@ groups
 aliases     ( "4-azanyl-5-chloranyl-2-ethoxy-n-[[4-[(4-fluorophenyl)methyl]morpholin-2-yl]methyl]benzamide" "4-amino-5-chloro-2-ethoxy-n-((4-(4-fluorobenzyl)-2-morpholinyl)methyl)benzamide" "mosapride [inn]" "mosapride (inn)" "4-amino-5-chloro-2-ethoxy-n-[[4-[(4-fluorophenyl)methyl]morpholin-2-yl]methyl]benzamide" "4-amino-5-chloro-2-ethoxy-n-[[4-[(4-fluorophenyl)methyl]-2-morpholinyl]methyl]benzamide" "4-amino-5-chloro-2-ethoxy-n-{[4-(4-fluorobenzyl)morpholin-2-yl]methyl}benzamide" "mosart (tn)" "agn-pc-00f93s" "m687" "(+-)-4-amino-5-chloro-2-ethoxy-n-((4-(p-fluorobenzyl)-2-morpholinyl)methyl)benzamide" "(- )-4-amino-5-chloro-2-ethoxy-n-((4-(p-fluorobenzyl)-2-morpholinyl)methyl)-benzamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -422970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     846.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=88630.0
 }

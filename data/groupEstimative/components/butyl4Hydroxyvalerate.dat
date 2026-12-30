@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl 4-oxidanylpentanoate" "butyl 4-hydroxypentanoate" "pentanoic acid, 4-hydroxy-, butyl ester" "pentanoic acid,4-hydroxy-, butyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -703880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     599.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-424730.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3-chlorophenyl)ethanoic acid" "m-chlorophenylacetic acid" "2-(3-chlorophenyl)acetic acid" "benzeneacetic acid, 3-chloro-" "3-chlorobenzeneacetic acid" "(m-chlorophenyl)acetic acid" "(3-chlorophenyl)acetic acid" "3-chlorophenylaceticacid" "benzeneaceticacid, 3-chloro-" "acetic acid, (m-chlorophenyl)-" "benzeneacetic acid, 3-chloro- (9ci)" "1878-65-5 3-chlorophenylacetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -349400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     441.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-236580.0
 }

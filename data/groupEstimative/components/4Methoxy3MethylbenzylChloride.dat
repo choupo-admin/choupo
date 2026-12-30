@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(chloromethyl)-1-methoxy-2-methyl-benzene" "4-(chloromethyl)-1-methoxy-2-methylbenzene" "4-(chloromethyl)-2-methylphenyl methyl ether" "4-methoxy-3-methylbenzyl chloride stablilized with calcium carbonate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -163460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     432.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=1120.0
 }

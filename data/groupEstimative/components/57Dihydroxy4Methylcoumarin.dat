@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methyl-5,7-bis(oxidanyl)chromen-2-one" "4-methyllimetol" "5,7-dihydroxy-4-methyl-2h-chromen-2-one" "4-methyl-5,7-dihydroxycoumarin" "5,7-dihydroxy-4-methylchromen-2-one" "2h-1-benzopyran-2-one, 5,7-dihydroxy-4-methyl-" "5,7-dihydroxy-4-methyl-2h-1-benzopyran-2-one" "coumarin, 5,7-dihydroxy-4-methyl-" "5,7-dihydroxy-4-methyl-2-chromenone" "5,7-dihydroxy-4-methyl-2-benzopyrone" "2h-1-benzopyran-2-one,5,7-dihydroxy-4-methyl-" "5,7-dihydroxy-4-methyl-2h-chromen-2-one; 2h-1-benzopyran-2-one, 5, 7-dihydroxy-4-methyl-; 4-methyl-5,7-dihydroxycoumarin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -550960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     425.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-382620.0
 }

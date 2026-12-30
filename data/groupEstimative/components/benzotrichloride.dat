@@ -35,6 +35,7 @@ groups
 aliases     ( "trichloromethylbenzene" "(trichloromethyl)benzene" "benzene, (trichloromethyl)-" "phenylchloroform" "alpha,alpha,alpha-trichlorotoluene" "toluene trichloride" "trichlorotoluene" "phenyl chloroform" "benzyl trichloride" "benzenyl trichloride" "benzylidyne chloride" "phenyltrichloromethane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -7250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     383.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=87520.0
 }

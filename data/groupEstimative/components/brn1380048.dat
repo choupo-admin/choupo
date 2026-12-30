@@ -35,6 +35,7 @@ groups
 aliases     ( "3,6,9-trioxabicyclo[9.4.0]pentadeca-1(15),11,13-triene-2,10-dione" "2,5,8-benzotrioxacycloundecin-1,9-dione, 3,4,6,7-tetrahydro-" "phthalic acid, cyclic oxydiethylene ester" "3,4,6,7-tetrahydro-2,5,8-benzotrioxacycloundecin-1,9-dione" "3,4,6,7-tetrahydro-2,5,8-benzotrioxacycloundecine-1,9-dione" "phthalicacid, cyclic oxydiethylene ester (8ci);diethylene glycol, cyclic phthalate(8ci);diethylene glycol bisphthalate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -751690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     554.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-509660.0
 }

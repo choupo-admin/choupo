@@ -35,6 +35,7 @@ groups
 aliases     ( "hemimellitene" "hemellitol" "benzene, 1,2,3-trimethyl-" "hemimellitol" "benzene, trimethyl-" "1,3-trimethylbenzene" "benzene,2,3-trimethyl-" "hemimellitine" "methylxylene" "trimethyl benzene" "trimethylbenzenes" "agn-pc-0cpccp" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -15500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     387.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=118050.0
 }

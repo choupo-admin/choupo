@@ -35,6 +35,7 @@ groups
 aliases     ( "(6,6-dimethyl-4-bicyclo[3.1.1]hept-3-enyl)methyl ethanoate" "(-)-myrtenyl acetate" "2-pinen-10-yl acetate" "2-pinen-10-ol, acetate" "2-pinen-10-ol, acetate (6ci,7ci,8ci)" "(1r)-6,6-dimethylbicyclo[3.1.1]hept-2-ene-2-methyl acetate" "(1s)-6,6-dimethylbicyclo(3.1.1)hept-2-ene-2-methanol acetate" "(1s)-(6,6-dimethylbicyclo(3.1.1)hept-2-en-2-yl)methyl acetate" "bicyclo(3.1.1)hept-2-ene-2-methanol, 6,6-dimethyl-, acetate, (1s,5r)-" "(1r)-(6,6-dimethylbicyclo(3.1.1)hept-2-en-2-yl)methyl acetate" "bicyclo[3.1.1]hept-2-ene-2-methanol, 6,6-dimethyl-, acetate, (1s)-" "bicyclo[3.1.1]hept-2-ene-2-methanol, 6,6-dimethyl-, acetate, (1s,5r)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -427640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     497.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-143680.0
 }

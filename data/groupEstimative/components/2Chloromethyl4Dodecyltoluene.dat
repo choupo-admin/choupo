@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(chloromethyl)-4-dodecyl-1-methyl-benzene" "2-(chloromethyl)-4-lauryltoluene" "benzene, 2-(chloromethyl)-4-dodecyl-1-methyl-" "5-dodecyl-2-methylbenzyl chloride" "2-(chloromethyl)-4-dodecyl-1-methylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -258280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     849.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=198740.0
 }

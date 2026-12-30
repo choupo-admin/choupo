@@ -35,6 +35,7 @@ groups
 aliases     ( "[3-(hydroxymethyl)-2-bicyclo[2.2.1]hept-5-enyl]methanol" "bicyclo[2.2.1]hept-5-ene-2,3-dimethanol" "2,3-bis(hydroxymethyl)-5-norbornene" "endo-5,6-bis(hydroxymethyl)bicyclo[2.2.1]hept-2-ene" "5-norbornene-2-exo,3-exo-dimethanol" "bicyclo(2.2.1)hept-5-ene-2,3-dimethanol" "5-norbornene-2-endo,3-endo-dimethanol" "bicyclo[2.2.1]hept-5-ene-2-exo,3-exo-dimethanol" "agn-pc-00ho6n" "2,3-dimethanol-5-bicycloheptene" "5-exo,6-exo-bis(hydroxymethyl)-2-norbornene" "5-endo,6-endo-bis(hydroxymethyl)-2-norbornene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -377010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     325.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-124800.0
 }

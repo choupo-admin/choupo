@@ -40,6 +40,7 @@ groups
 aliases     ( "dimethyl-bis[2,3,4,5,6-pentakis(fluoranyl)phenyl]silane" "dimethyl-bis(2,3,4,5,6-pentafluorophenyl)silane" "dimethyl[bis(2,3,4,5,6-pentafluorophenyl)]silane" "bis(perfluorophenyl)dimethylsilane" "bis(pentafluorophenyl)dimethylsilane 97%" "bis(pentafluorophenyl)dimethylsilane;bis(perfluorophenyl)dimethylsilane;dimethyl[bis(2,3,4,5,6-pentafluorophenyl)]silane;bis(pentafluorophenyl)dimethylsilane 97%;bis(pentafluorophenyl)dimethylsilane97%;dimethylbis(pentafluorophenyl)silane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2046650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     870.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1857340.0
 }

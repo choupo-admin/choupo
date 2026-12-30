@@ -36,6 +36,7 @@ groups
 aliases     ( "4,6,11-trioxa-1-aza-5$l^{3}-silabicyclo[3.3.3]undecane" "2,8,9-trioxa-5-aza-1-silabicyclo(3.3.3)undecane" "silatranes" "silitranes" "4,6,11-trioxa-1-aza-5" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -383650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     288.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-99700.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethyl(octan-2-yloxy)silane" "silane, trimethyl[(1-methylheptyl)oxy]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -519490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     712.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-170460.0
 }

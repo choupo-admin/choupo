@@ -35,6 +35,7 @@ groups
 aliases     ( "2-tetradecyloxyaniline" "2-(tetradecyloxy)aniline" "benzenamine, 2-(tetradecyloxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -329500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     885.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=181750.0
 }

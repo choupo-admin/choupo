@@ -35,6 +35,7 @@ groups
 aliases     ( "undecane-1-thiol" "undecyl mercaptan" "1-udt" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -231890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     647.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=71130.0
 }

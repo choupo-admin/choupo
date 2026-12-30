@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(bromomethyl)-2,3-dihydro-1-benzofuran" "2-(bromomethyl)-2,3-dihydrobenzofuran" "benzofuran,2-(bromomethyl)-2,3-dihydro-" "2-bromomethyl-2,3-dihydrobenzo[b]furan;2-bromomethyl-2,3-dihydrobenzofuran;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -36900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     303.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=116630.0
 }

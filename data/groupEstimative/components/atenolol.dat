@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[4-[2-oxidanyl-3-(propan-2-ylamino)propoxy]phenyl]ethanamide" "tenormin" "normiten" "tenormine" "blokium" "atehexal" "cuxanorm" "prenormine" "selobloc" "tenoblock" "myocord" "antipressan" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -427560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     750.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-50000.0
 }

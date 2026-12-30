@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxy-2,3,3-trimethyl-butane" "2-methoxy-2,3,3-trimethylbutane" "1,1,2,2-tetramethylpropylmethyl ether" "ether, methyl 1,1,2,2-tetramethylpropyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -358170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     401.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-82840.0
 }

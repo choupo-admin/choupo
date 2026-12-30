@@ -35,6 +35,7 @@ groups
 aliases     ( "n,2-dimethyl-1-phenyl-propan-2-amine" "mefenterdrin" "mephenterdrinum" "mephetedrine" "wyfentermina" "mefentermin" "mephine" "vialin" "wyamine" "n-methylphentermine" "mefentermina" "mephenterminum" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   10880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     479.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=246380.0
 }

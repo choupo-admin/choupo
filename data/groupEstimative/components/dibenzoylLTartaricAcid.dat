@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r,3r)-2,3-bis(phenylcarbonyloxy)butanedioic acid" "(2r,3r)-2,3-bis(benzoyloxy)succinic acid" "dibenzoyltartaric acid" "dibenzoyl-l-tartaricacid" "l-dibenzoyl tartaric acid" "(-)-dibenzoyl tartaric acid" "2,3-bis(benzoyloxy)tartaric acid" "o,o-dibenzoyl-(+)-tartaric acid" "tartaric acid, dibenzoate, (-)-" "(-)-dibenzoyl-l(+)-tartaric acid" "butanedioic acid, 2,3-bis(benzoyloxy)-, (2r,3r)-" "dibenzoyl d-tartaric acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1287450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     834.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-987940.0
 }

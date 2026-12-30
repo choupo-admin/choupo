@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl pyridine-2-carboxylate" "ethyl 2-picolinate" "2-pyridinecarboxylic acid, ethyl ester" "ethyl 2-pyridinecarboxylate" "picolinic acid, ethyl ester" "picolinic acid ethyl ester" "2-picolinic acid ethyl ester" "2-(ethoxycarbonyl)pyridine" "2-pyridinecarboxylic acid ethyl ester" "pyridine-2-carboxylic acid ethyl ester" "ethylpyridine-2-carboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -256410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     425.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-104430.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-4-[2-(hydroxymethyl)-2-[[(z)-4-oxidanyl-4-oxidanylidene-but-2-enoyl]oxymethyl]butoxy]-4-oxidanylidene-but-2-enoic acid;oxepan-2-one" "2-oxepanone, polymer with 2-ethyl-2-(hydroxymethyl)-1,3-propanediol, bis(hydrogen (2z)-2-butenedioate)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2065850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1293.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1535450.0
 }

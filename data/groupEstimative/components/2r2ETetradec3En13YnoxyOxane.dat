@@ -35,6 +35,7 @@ groups
 aliases     ( "2h-pyran, tetrahydro-2-((3e)-3-tetradecen-13-yn-1-yloxy)-" "(e)-2-((3-tetradecen-13-ynyl)oxy)tetrahydro-2h-pyran" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -236270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     788.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=245720.0
 }

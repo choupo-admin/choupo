@@ -40,6 +40,7 @@ groups
 aliases     ( "4-[2-chloroethyl(ethyl)amino]benzaldehyde" "4-[(2-chloroethyl)ethylamino]-benzaldehyde" "p-[(2-chloroethyl)ethylamino]-benzaldehyde" "p-([2-chloroethyl]ethylamino)benzaldehyde" "4-((2-chloroethyl)(ethyl)amino)benzaldehyde" "p-(n-(2-chloroethyl)-n-ethyl)aminobenzaldehyde" "p-((2-chloroethyl)ethylamino)benzaldehyde" "p-[(2-chloroethyl)ethylamino]benzaldehyde" "4-[(2-chloroethyl)(ethyl)amino]benzaldehyde" "vhr dn2&2g" "n-ethyl-n-chloroethyl-4-aminobenzaldehyde" "benzaldehyde, 4-[(2-chloroethyl)ethylamino]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   82930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     602.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=287330.0
 }

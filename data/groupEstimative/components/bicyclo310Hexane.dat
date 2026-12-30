@@ -35,6 +35,7 @@ groups
 aliases     ( "norsabinane" "bicyclo(3.1.0)hexane" "agn-pc-0cpwjs" "1,3-dehydrobenzene;benzene, 1,3-didehydro-; bicyclo[3.1.0]hexatriene; m-benzyne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -21570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     209.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=121140.0
 }

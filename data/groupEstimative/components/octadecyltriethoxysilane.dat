@@ -40,6 +40,7 @@ groups
 aliases     ( "triethoxy(octadecyl)silane" "triethoxyoctadecylsilane" "n-octadecyltriethoxysilane" "triethoxystearylsilane" "octadecyl triethoxysilane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1046970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1251.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-268560.0
 }

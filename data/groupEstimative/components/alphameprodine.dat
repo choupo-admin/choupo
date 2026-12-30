@@ -35,6 +35,7 @@ groups
 aliases     ( "[(3s,4r)-3-ethyl-1-methyl-4-phenyl-piperidin-4-yl] propanoate" "alfameprodina" "alphameprodinum" "alphameprodinum [inn-latin]" "alphameprodine [inn:ban:dcf]" "cis-3-ethyl-1-methyl-4-phenyl-4-propionyloxypiperidine" "3alpha-ethyl-1-methyl-4-phenyl-4alpha-piperidyl propionat" "alpha-3-ethyl-1-methyl-4-phenyl-4-propionyloxypiperidine" "[(3s,4r)-3-ethyl-1-methyl-4-phenylpiperidin-4-yl] propanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -352050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     755.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=28430.0
 }

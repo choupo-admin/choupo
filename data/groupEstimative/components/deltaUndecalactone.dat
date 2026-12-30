@@ -35,6 +35,7 @@ groups
 aliases     ( "6-hexyloxan-2-one" "2h-pyran-2-one, 6-hexyltetrahydro-" "5-undecanolide" "undecanolide-1,5" "delta-undecanolactone" "5-hydroxyundecanoic acid lactone" "delta-hexylvalerolactone" "undecanoic delta-lactone" "6-hexyltetrahydro-2h-pyran-2-one" ".delta.-hexylvalerolactone" "2h-pyran-2-one, tetrahydro-3-hexyl-" "5-hexyl-5-hydroxypentanoic acid lactone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -521010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     565.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-219980.0
 }

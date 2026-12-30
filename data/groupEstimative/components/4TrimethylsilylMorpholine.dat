@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethyl(morpholin-4-yl)silane" "n-trimethylsilylmorpholine" "n-(trimethylsilyl)morpholine" "trimethyl(4-morpholinyl)silane" "trimethyl-morpholin-4-ylsilane" "jjowiqmpccuiga-uhfffaoysa-" "2-methyl-2-morpholin-4-yl-2-silapropane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -283080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     511.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-27780.0
 }

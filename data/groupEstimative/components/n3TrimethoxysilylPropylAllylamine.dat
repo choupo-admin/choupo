@@ -40,6 +40,7 @@ groups
 aliases     ( "n-prop-2-enyl-3-trimethoxysilyl-propan-1-amine" "3-(n-allylamino)propyltrimethoxysilane" "2-propen-1-amine, n-(3-(trimethoxysilyl)propyl)-" "2-propen-1-amine, n-[3-(trimethoxysilyl)propyl]-" "trimethoxysilylpropylallylamine" "n-prop-2-enyl-3-trimethoxysilylpropan-1-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -558470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     702.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-217630.0
 }

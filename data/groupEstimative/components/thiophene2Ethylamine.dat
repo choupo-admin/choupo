@@ -35,6 +35,7 @@ groups
 aliases     ( "2-thiophen-2-ylethanamine" "2-thiopheneethylamine" "thiopheneethanamine" "2-thien-2-ylethanamine" "2-(2-thienyl)ethylamine" "2-(thiophen-2-yl)ethanamine" "2-(2-aminoethyl)thiophene" "thiopheneethylamine" "2-thiopheneethanamine" "thiophene-1-ethylamine" "2-(thiophen-2-yl)ethan-1-amine" "2-(thien-2-yl)ethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   96790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     402.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=200500.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(2-hydroxyphenyl)butan-1-one" "butyrophenone, 2'-hydroxy-" "1-(2-hydroxyphenyl)-1-butanone" "1-butanone, 1-(2-hydroxyphenyl)-" "2 -hydroxybutyrophenone" "butyrophenone,2'-hydroxy- (6ci,7ci,8ci);2-butyrylphenol;2-hydroxybutyrophenone;propyl 2-hydroxyphenyl ketone;o-hydroxybutyrophenone;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -303090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     492.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-137810.0
 }

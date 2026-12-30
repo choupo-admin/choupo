@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(6-methoxy-2h-chromen-3-yl)ethanone" "2h-1-benzopyran, 3-acetyl-6-methoxy-" "ketone, 6-methoxy-2h-1-benzopyran-3-yl methyl" "6-methoxy-3-acetyl-2h-chromene" "ethanone,1-(6-methoxy-2h-1-benzopyran-3-yl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -320930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     419.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-100040.0
 }

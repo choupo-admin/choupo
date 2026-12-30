@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-3-(4-fluorophenyl)propanoic acid" "4-fluoro-dl-phenylalanine" "p-fluorophenylalanine" "dl-p-fluorophenylalanine" "dl-4-fluorophenylalanine" "p-fluoro-dl-phenylalanine" "alnasid" "2-amino-3-(4-fluorophenyl)propanoic acid" "h-dl-phe(4-f)-oh" "d,l-p-fluorophenylalanine" "phenylalanine, 4-fluoro-" "dl-4-f-phe-oh" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -521900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     520.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-347030.0
 }

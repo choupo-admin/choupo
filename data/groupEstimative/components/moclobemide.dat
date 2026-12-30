@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranyl-n-(2-morpholin-4-ylethyl)benzamide" "aurorix" "manerix" "moclamine" "moclobemid" "moclobamide" "moclobemida" "moclobemidum" "moclobemidum [inn-latin]" "moclaime" "moclamide" "4-chloro-n-(2-morpholin-4-yl-ethyl)-benzamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -145090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     607.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=178820.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r,2s)-2-methylcyclopentan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -279260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     347.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-108340.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopenta[cd]pyrene" "acepyrylene" "cyclopenta(c,d)pyrene" "cyclopenta(cd)pyrene" "cyclopenteno(c,d)pyrene" "acepyrene;acepyrylene; cyclopenta[c,d]pyrene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   460630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     291.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=599280.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylpentan-2-yl ethanoate" "2-methylpentan-2-yl acetate" "1,1-dimethylbutyl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -534480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     480.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-291050.0
 }

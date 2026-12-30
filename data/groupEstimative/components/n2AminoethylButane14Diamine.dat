@@ -35,6 +35,7 @@ groups
 aliases     ( "n'-(2-azanylethyl)butane-1,4-diamine" "n-(2-aminoethyl)-1,4-diaminobutane" "1,4-butanediamine, n-(2-aminoethyl)-" "1,4-butanediamine, n1-(2-aminoethyl)-" "1-(aminoethyl)amino-4-aminobutane" "pa(24)" "n-(2-aminoethyl)-1,4-butanediamine" "n'-(2-aminoethyl)butane-1,4-diamine" "n-(2-aminoethyl)tetramethylene diamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -46120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     533.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=221930.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylbutanamide" "butanamide, 3-methyl-" "3-methylbutyramide" "isovaleric amide" "isopentanamide" "beta-methylbutyramide" "isovaleric acid amide" "isovaleramide (usan)" ".beta.-methylbutyramide" "s4116,541-46-8" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -230600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     419.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-73690.0
 }

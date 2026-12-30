@@ -35,6 +35,7 @@ groups
 aliases     ( "methylbenzoate" "benzoic acid, methyl ester" "clorius" "niobe oil" "oil of niobe" "benzoic acid methyl ester" "essence of niobe" "methyl benzenecarboxylate" "methyl benzoate (natural)" "oniobe oil" "oxidate le" "agn-pc-00lsaj" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -289200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     412.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-181480.0
 }

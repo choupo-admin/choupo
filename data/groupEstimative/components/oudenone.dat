@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(5s)-5-propyloxolan-2-ylidene]cyclopentane-1,3-dione" "1,3-cyclopentanedione, 2-(dihydro-5-propyl-2(3h)-furylidene)-, (s)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -522270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     306.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-189630.0
 }

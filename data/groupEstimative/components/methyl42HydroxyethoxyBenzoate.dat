@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 4-(2-hydroxyethyloxy)benzoate" "4-(2-hydroxyethoxy)benzoic acid methyl ester" "benzoic acid, 4-(2-hydroxyethoxy)-, methyl ester" "methyl p-(2-hydroxyethoxy)benzoate" "benzoic acid,4-(2-hydroxyethoxy)-, methyl ester" "benzoicacid, p-(2-hydroxyethoxy)-, methyl ester (6ci,7ci,8ci);4-(2-hydroxyethoxy)benzoic acid methyl ester; methyl4-(2-hydroxyethoxy)benzoate; methyl 4-(b-hydroxyethoxy)benzoate; methylp-(2-hydroxyethoxy)benzoate; methyl p-(b-hydroxyethoxy)benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -626400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     546.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-416090.0
 }

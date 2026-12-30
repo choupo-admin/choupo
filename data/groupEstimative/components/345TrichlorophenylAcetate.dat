@@ -35,6 +35,7 @@ groups
 aliases     ( "[3,4,5-tris(chloranyl)phenyl] ethanoate" "phenol, 3,4,5-trichloro-, acetate" "(3,4,5-trichlorophenyl) acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -370830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     494.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-246160.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "pyren-2-ylmethanol" "2-hydroxymethylpyrene" "2-(hydroxymethyl)pyrene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   183430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     414.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=353150.0
 }

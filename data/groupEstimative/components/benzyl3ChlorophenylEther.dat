@@ -35,6 +35,7 @@ groups
 aliases     ( "1-chloranyl-3-phenylmethoxy-benzene" "1-chloro-3-phenylmethoxybenzene" "3-chloro-1-(phenylmethoxy)benzene" "benzene,1-chloro-3-(phenylmethoxy)-" "1-chloro-3-phenylmethoxy-benzene" "ether,benzyl m-chlorophenyl (8ci); 3-(benzyloxy)chlorobenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   1980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     488.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=156840.0
 }

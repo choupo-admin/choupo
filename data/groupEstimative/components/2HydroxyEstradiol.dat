@@ -35,6 +35,7 @@ groups
 aliases     ( "13-methyl-6,7,8,9,11,12,14,15,16,17-decahydrocyclopenta[a]phenanthrene-2,3,17-triol" "1,3,5[10]-estratriene-2,3-17 beta-triol" "2,3,17 beta-trihydroxy-1,3,5[10]-estratriene" "2-hydroxyestradiol-17 beta" "2-hydroxyestradiol-17 alpha" "agn-pc-00lphy" "tpc-s001" "estra-1(10),2,4-triene-2,3,17-triol" "estra-1,3,5(10)-triene-2,3,17.beta.-triol" "estra-1,3,5(10)-triene-2,3,17-triol, (17.beta.)-" "15-methyltetracyclo[8.7.0.0^{2,7}.0^{11,15}]heptadeca-2(7),3,5-triene-4,5,14-triol" "(8s,9s,13s,14s,17s)-13-methyl-6,7,8,9,11,12,14,15,16,17-decahydrocyclopenta[a]phenanthrene-2,3,17-triol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -516000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     602.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-105460.0
 }

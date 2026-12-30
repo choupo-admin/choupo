@@ -35,6 +35,7 @@ groups
 aliases     ( "3,5-bis(chloranyl)-4-oxidanyl-benzoic acid" "diclhbz" "benzoic acid, 3,5-dichloro-4-hydroxy-" "3,5-dichloro-4-hydroxy-benzoic acid" "benzoic acid,5-dichloro-4-hydroxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -533280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     456.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-421180.0
 }

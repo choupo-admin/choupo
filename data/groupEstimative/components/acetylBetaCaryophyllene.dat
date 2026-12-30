@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[(1s,2r,5e,7s,9r,10r)-2,6,10-trimethyl-7-bicyclo[7.2.0]undec-5-enyl]ethanone" "ethanone, 1-((1r,4e,9r)-4,11,11-trimethyl-8-methylenebicyclo(7.2.0)undec-4-enyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -386060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     554.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=13120.0
 }

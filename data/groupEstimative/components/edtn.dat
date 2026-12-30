@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[bis(cyanomethyl)amino]ethyl-(cyanomethyl)amino]ethanenitrile" "(ethylenedinitrilo)tetraacetonitrile" "ethylenediaminetetraacetonitrile" "acetonitrile, 2,2',2'',2'''-(1,2-ethanediyldinitrilo)tetrakis-" "n,n,n',n'-tetracyanomethylethylenediamine" "n,n,n',n'-tetracyanomethylaethylenediamin [german]" "2,2',2'',2'''-(ethane-1,2-diyldinitrilo)tetraacetonitrile" "n,n',n'-tetracyanomethylaethylenediamin" "n,n',n'-tetracyanomethylethylenediamine" "acetonitrile, (ethylenedi-nitrilo)tetra-" "n,n,n',n'-tetracyanomethylaethylenediamin" "acetonitrile,2',2'',2'''-(1,2-ethanediyldinitrilo)tetrakis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   544850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     602.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=787600.0
 }

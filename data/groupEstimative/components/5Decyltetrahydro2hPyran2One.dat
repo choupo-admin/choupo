@@ -35,6 +35,7 @@ groups
 aliases     ( "5-decyloxan-2-one" "2h-pyran-2-one, 5-decyltetrahydro-" "2-oxo-5-decyl pyran" "2h-pyran-2-one,5-decyltetrahydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -603570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     721.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-186300.0
 }

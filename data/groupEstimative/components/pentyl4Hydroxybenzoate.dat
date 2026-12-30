@@ -35,6 +35,7 @@ groups
 aliases     ( "pentyl 4-oxidanylbenzoate" "amyl 4-hydroxybenzoate" "pentyl p-hydroxybenzoate" "p-hydroxybenzoic acid pentyl ester" "n-amyl-4-hydroxybenzoate" "benzoic acid, 4-hydroxy-, pentyl ester" "4-hydroxybenzoic acid pentyl ester" "p-oxybenzoesaurepentylester [german]" "benzoic acid, p-hydroxy-, pentyl ester" "amylparaben" "pentylparaben" "pentyl paraben" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -549070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     594.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-302420.0
 }

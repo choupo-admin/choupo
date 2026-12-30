@@ -35,6 +35,7 @@ groups
 aliases     ( "[(8r,9s,10r,13s,14s,17r)-17-ethynyl-13-methyl-3-oxidanylidene-1,2,6,7,8,9,10,11,12,14,15,16-dodecahydrocyclopenta[a]phenanthren-17-yl] 2,2-dimethylpropanoate" "19-norpregn-4-en-20-yn-3-one, 17-(2,2-dimethyl-1-oxopropoxy)-, (17alpha)-" "[(8r,9s,10r,13s,14s,17r)-17-ethynyl-13-methyl-3-oxo-1,2,6,7,8,9,10,11,12,14,15,16-dodecahydrocyclopenta[a]phenanthren-17-yl] 2,2-dimethylpropanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -434650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     782.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=129000.0
 }

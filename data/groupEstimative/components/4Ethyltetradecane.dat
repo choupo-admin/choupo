@@ -35,6 +35,7 @@ groups
 aliases     ( "tetradecane, 4-ethyl-" "4-ethyl-tetradecane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -378850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     769.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=81400.0
 }

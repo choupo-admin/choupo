@@ -35,6 +35,7 @@ groups
 aliases     ( "2-oxidanylbenzamide" "2-hydroxybenzamide" "benzamide, 2-hydroxy-" "o-hydroxybenzamide" "2-carbamoylphenol" "salicylic acid amide" "algamon" "algiamida" "allevin" "amidosal" "andasol" "dolomide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -207380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     427.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-96620.0
 }

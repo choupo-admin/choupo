@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(e)-2-(4-chlorophenyl)ethenyl]-n,n-dimethyl-aniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   245560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     596.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=468470.0
 }

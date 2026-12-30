@@ -35,6 +35,7 @@ groups
 aliases     ( "(8r,9s,13s,14s,17r)-17-ethynyl-13-methyl-17-oxidanyl-1,2,4,6,7,8,9,11,12,14,15,16-dodecahydrocyclopenta[a]phenanthren-3-one" "norethinodrel" "noretynodrel" "enovid" "lynestrol" "19-norethynodrel" "noretinodrel [dcit]" "norethynodrel [progestins]" "noretynodrelum [inn-latin]" "17-ethinyl-5(10)-estraeneolone" "17alpha-ethinyl-5,10-estrenolone" "19-nor-ethinyl-5,10-testosterone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -148780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     662.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=255690.0
 }

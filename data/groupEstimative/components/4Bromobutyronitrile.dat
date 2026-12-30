@@ -35,6 +35,7 @@ groups
 aliases     ( "4-bromanylbutanenitrile" "4-bromobutanenitrile" "butanenitrile, 4-bromo-" "butyronitrile, 4-bromo-" "3-bromopropyl cyanide" "3-cyanopropyl bromide" "usaf do-6" "4-bromo butyronitrile" "gamma-bromobutyronitrile" "1-bromo-3-cyanopropane" "trimethylene bromocyanide" ".gamma.-bromobutyronitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   65320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     368.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=130300.0
 }

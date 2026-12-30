@@ -35,6 +35,7 @@ groups
 aliases     ( "[(e)-prop-1-enyl]benzene" "beta-methylstyrene" "isoallylbenzene" "trans-1-phenyl-1-propene" "1-propenylbenzene" "trans-beta-methylstyrene" "trans-propenylbenzene" "propenylbenzene" "1-phenyl-1-propene" "benzene, 1-propenyl-" "trans-1-propenylbenzene" "propenylbenzene-trans" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   124660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     393.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=217530.0
 }

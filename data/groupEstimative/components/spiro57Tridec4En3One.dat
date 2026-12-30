@@ -35,6 +35,7 @@ groups
 aliases     ( "spiro[5.7]tridec-1-en-3-one" "spiro[5.7]tridec-1-ene-3-one" "spiro(5.7)tridec-1-ene-3-one" "3-spiro[5.7]tridec-4-enone" "spiro[5,7]trideca-1,4-dien-3-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -253510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     617.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=4970.0
 }

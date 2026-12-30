@@ -35,6 +35,7 @@ groups
 aliases     ( "1,3-bis(chloranyl)-2-prop-2-ynoxy-benzene" "1,3-dichloro-2-(prop-2-ynyloxy)benzene" "1,3-dichloro-2-prop-2-ynyloxybenzene" "1,3-dichloro-2-prop-2-ynoxybenzene" "1,3-dichloro-2-(prop-2-yn-1-yloxy)benzene" "benzene,1,3-dichloro-2-(2-propyn-1-yloxy)-" "benzene,1,3-dichloro-2-(2-propynyloxy)- (9ci); ether, 2,6-dichlorophenyl 2-propynyl(7ci,8ci); 1,3-dichloro-2-(prop-2-ynyloxy)benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   112700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     435.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=212260.0
 }

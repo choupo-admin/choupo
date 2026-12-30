@@ -35,6 +35,7 @@ groups
 aliases     ( "3-ethylsulfanylprop-1-ene" "allyl(ethyl)sulfide" "4-thia-1-hexene" "allyl ethylsulfide" "allylethylsulfide" "1-propene-1-one, 3-(ethylthio)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   20770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     407.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=112180.0
 }

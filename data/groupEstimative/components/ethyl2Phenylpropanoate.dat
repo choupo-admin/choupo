@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-phenylpropionate" "ethyl hydratropate" "ethyl hydrotropate" "hydratropic acid, ethyl ester" "benzeneacetic acid, alpha-methyl-, ethyl ester" "benzeneacetic acid, a-methyl-, ethyl ester, (ar)-" "2-phenylpropanoic acid ethyl ester" "2-phenyl-propionic acid ethyl ester" "benzeneacetic acid, .alpha.-methyl-, ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -356400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     519.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-158660.0
 }

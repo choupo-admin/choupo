@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl 2-ethanoylbutanedioate" "diethyl acetylsuccinate" "butanedioic acid, acetyl-, diethyl ester" "diethylacetylsuccinate" "ethyl acetylsuccinate" "diethyl acetosuccinate" "acetylsuccinic acid diethyl ester" "diethyl acetylsuccinates" "diethyl 2-acetylbutanedioate" "butanedioic acid, 2-acetyl-, 1,4-diethyl ester" "diethyl (2r)-2-acetylbutanedioate" "1,4-diethyl 2-acetylbutanedioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1002150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     665.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-718780.0
 }

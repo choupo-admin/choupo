@@ -35,6 +35,7 @@ groups
 aliases     ( "maleic acid diamide" "(2e)-2-butenediamide" "2-butenediamide, (2e)-" "2-butenediamide,(e)-;fumaramide (6ci,7ci,8ci);fumaric acid diamide;fumaric diamide;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -166250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     461.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-61920.0
 }

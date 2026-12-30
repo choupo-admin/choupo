@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-4-fluoranyl-benzoic acid" "4-fluoroanthranilic acid" "2-amino-4-fluorobenzoicacid" "fa0" "2-amino-4-fluoro benzoic acid" "2-amino-4-fluoro-benzoic acid" "2-amino-4-fluorobenzoic acid," "benzoicacid, 2-amino-4-fluoro-" "buttpark 15\04-96" "2-amino-4-fluorbenzoic acid" "benzoic acid, 2-amino-4-fluoro-" "2-amino-4-fluorobenzoic acid(or 4-fluoroanthranilic acid)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -486810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     446.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-371060.0
 }

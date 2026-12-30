@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3,4,6-tetrakis(bromanyl)-5-methyl-phenol" "2,3,4,6-tetrabromo-5-methylphenol" "phenol, 2,3,4,6-tetrabromo-5-methyl-" "2,3,4,6-tetrabromo-m-cresol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -69150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     528.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-15390.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethyl-[[2,3,4,5,6-pentakis(trimethylsilylmethyl)phenyl]methyl]silane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1153070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1946.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-362580.0
 }

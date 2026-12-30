@@ -40,6 +40,7 @@ groups
 aliases     ( "n-methyl-2-trimethylsilyloxy-n-(2-trimethylsilyloxyethyl)ethanamine" "methanamine, n,n-bis-[2-(trimethylsiloxy)ethyl]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -690520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     876.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-267000.0
 }

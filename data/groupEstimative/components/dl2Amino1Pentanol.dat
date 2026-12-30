@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanylpentan-1-ol" "2-amino-1-pentanol" "1-pentanol, 2-amino-" "2-aminopentan-1-ol" "(2s)-2-amino-1-pentanol" "1-pentanol,2-amino-, (?a'a a'a currency)-; 1-pentanol, 2-amino-, dl-(8ci); (?a'a a'a currency)-2-aminopentan-1-ol;2-amino-1-pentanol; dl-2-amino-1-pentanol; [1-(hydroxymethyl)butyl]amine;dl-norvalinol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -270250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     443.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-81590.0
 }

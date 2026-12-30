@@ -35,6 +35,7 @@ groups
 aliases     ( "[(e)-3-phenylprop-2-enyl] 3-(aziridin-1-yl)propanoate" "3-phenylprop-2-en-1-yl 3-(aziridin-1-yl)propanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -128990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     587.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=140600.0
 }

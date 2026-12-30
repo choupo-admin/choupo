@@ -35,6 +35,7 @@ groups
 aliases     ( "3,4-dimethylpentan-1-ol" "1-pentanol, 3,4-dimethyl-" "agn-pc-00kpvm" "(s)-3,4-dimethylpentanol" "1-pentanol,3,4-dimethyl-" "3,4-dimethyl-1-pentanol;3,4-dimethylpentanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -350600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     460.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-133640.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(phenylmethyl)piperidin-4-ol" "1-benzylpiperidin-4-ol" "1-benzyl-4-piperidinol" "n-benzyl-4-hydroxypiperidine" "n-benzyl-4-hydroxy piperidine" "1-benzyl-piperidin-4-ol" "4-piperidinol, 1-(phenylmethyl)-" "n-benzyl-4-piperidinol" "1-benzyl-4-hydroxpiperidine" "1-benzyl-4-hydroxy piperidine" "bppzxjzycoetda-uhfffaoysa-" "brd-k42476738-001-01-4" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -78700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     533.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=173080.0
 }

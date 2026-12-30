@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-diethylbutan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -369430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     479.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-117500.0
 }

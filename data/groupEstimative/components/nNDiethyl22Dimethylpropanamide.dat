@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-diethyl-2,2-dimethyl-propanamide" "n,n-diethyl-2,2-dimethyl-propionamide" "propanamide, n,n-diethyl-2,2-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -282890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     510.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=9600.0
 }

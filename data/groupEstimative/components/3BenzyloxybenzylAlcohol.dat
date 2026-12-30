@@ -35,6 +35,7 @@ groups
 aliases     ( "(3-phenylmethoxyphenyl)methanol" "(3-(benzyloxy)phenyl)methanol" "[3-(benzyloxy)phenyl]methanol" "[3-(phenylmethoxy)phenyl]methan-1-ol" "3-benzyloxybenzylic alcohol" "(3-benzyloxyphenyl)methanol" "3-(phenylmethoxy)benzenemethanol" "[3-(benzyl-oxy)phenyl]methanol" "benzenemethanol, 3-(phenylmethoxy)-" "3-benzyloxyphenylmethylcarbinol" "0op" "benzylalcohol, m-(benzyloxy)- (6ci,7ci);(3-benzyloxyphenyl)methanol;3-(benzyloxy)benzyl alcohol;3-benzyloxybenzylic alcohol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -155150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     544.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=40370.0
 }

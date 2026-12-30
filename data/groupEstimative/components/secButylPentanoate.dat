@@ -35,6 +35,7 @@ groups
 aliases     ( "butan-2-yl pentanoate" "pentanoic acid 1-methylpropyl ester" "pentanoic acid,1-methylpropyl ester" "valericacid, sec-butyl ester (8ci); sec-butyl pentanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -551650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     548.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-287910.0
 }

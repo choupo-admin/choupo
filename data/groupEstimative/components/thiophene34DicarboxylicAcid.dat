@@ -35,6 +35,7 @@ groups
 aliases     ( "3,4-thiophenedicarboxylic acid" "t5sj cvq dvq[wln]" "3,4-dicarboxythiophene" "3,4-thiophenedicarboxylicacid" "wt634" "4282-29-5 thiophene-3,4-dicarboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -649010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     450.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-563400.0
 }

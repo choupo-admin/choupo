@@ -35,6 +35,7 @@ groups
 aliases     ( "o2-cyclohexyl o1-[(2r)-2-ethylhexyl] benzene-1,2-dicarboxylate" "2-ethylhexanol, cyclohexanol, phthalic anhydride mixed esters" "2-o-cyclohexyl 1-o-[(2r)-2-ethylhexyl] benzene-1,2-dicarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -857870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     962.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-361590.0
 }

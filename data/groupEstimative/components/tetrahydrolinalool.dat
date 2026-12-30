@@ -35,6 +35,7 @@ groups
 aliases     ( "3,7-dimethyloctan-3-ol" "3,7-dimethyl-3-octanol" "3-octanol, 3,7-dimethyl-" "linalool tetrahydride" "2,6-dimethyl-6-octanol" "3,7-dimethyloctanol-3" "(1)-3,7-dimethyloctan-3-ol" ".+/-.-3,7-dimethyl-3-octanol" "3-octanol, 3,7-dimethyl-, (.+/-.)-" "3-octanol,7-dimethyl-" "tetrahydro linalool" "3-octanol,3,7-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -415990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     548.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-103100.0
 }

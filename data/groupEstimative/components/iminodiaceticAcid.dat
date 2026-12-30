@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-hydroxy-2-oxoethylamino)ethanoic acid" "2,2'-iminodiacetic acid" "glycine, n-(carboxymethyl)-" "diglykokoll" "acetic acid, iminodi-" "aminodiacetic acid" "iminodiethanoic acid" "diglycocoll" "diglycin" "iminobis(acetic acid)" "n-(carboxymethyl)glycine" "hampshire" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -772960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     458.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-615630.0
 }

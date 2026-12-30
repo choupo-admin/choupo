@@ -35,6 +35,7 @@ groups
 aliases     ( "3,3-bis(ethenyl)penta-1,4-diene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   263880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     449.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=379100.0
 }

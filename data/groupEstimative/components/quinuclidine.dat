@@ -35,6 +35,7 @@ groups
 aliases     ( "1-azabicyclo[2.2.2]octane" "1,4-ethanopiperidine" "1,4-ethylenepiperidine" "quinuclidinehydrochloride" "1-azabicyclo(2.2.2)octane" "chinuclidin" "quinuclidine hcl" "abco" "azabicyclo[2.2.2]octane" "quinuclidinone hydrochloride" "4-azabicyclo[2.2.2]octane" "1-azoniabicyclo[2.2.2]octane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   39500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     326.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=235950.0
 }

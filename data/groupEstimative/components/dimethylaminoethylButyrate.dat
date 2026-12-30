@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(dimethylamino)ethyl butanoate" "butyric acid, dimethylaminoethyl ester" "2-dimethylaminoethanol butyrate" "butanoic acid, 2-(dimethylamino)ethyl ester" "2-(dimethylamino)ethyl butyrate" "butyric acid, 2-(dimethylamino)ethyl ester" "2-dimethylaminoethyl butanoate" "butanoic acid,2-(dimethylamino)ethyl ester" "butanoic acid 2-(dimethylamino)ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -458200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     534.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-183110.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-oxidanylbutyl octadecanoate" "octadecanoic acid, monoester with butanediol" "stearic acid, monoester with butanediol" "4-hydroxybutyl octadecanoate" "stearic acid, 4-hydroxybutyl ester" "octadecanoic acid,4-hydroxybutyl ester" "octadecanoic acid, 4-hydroxybutyl ester" "stearicacid, 4-hydroxybutyl ester (7ci,8ci); 1,4-butanediol, monostearate (8ci);1,4-butanediol monostearate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -966920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1115.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-312830.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2,4,6-trimethylphenyl)ethanenitrile" "2,4,6-trimethylphenylacetonitrile" "2,4,6-trimethylbenzyl cyanide" "2-(2,4,6-trimethylphenyl)acetonitrile" "benzeneacetonitrile, 2,4,6-trimethyl-" "2-mesitylacetonitrile" "2,4,6-trimethyl benzyl cyanide" "sdkqogsgnpgprn-uhfffaoysa-" "(2,4,6-trimethylphenyl)acetonitrile" "i156" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   96630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     465.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=258440.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxybenzene-1,4-diamine" "2-methoxy-p-phenylenediamine" "2,5-diaminoanisole" "2-mppd" "1,4-benzenediamine, 2-methoxy-" "p-phenylenediamine, 2-methoxy-" "2-methoxy-1,4-benzenediamine" "1,4-diamino-2-methoxybenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -38860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     424.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=129110.0
 }

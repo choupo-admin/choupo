@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-bis(chloranyl)buta-1,3-diene" "2,3-dichlorobuta-1,3-diene" "2,3-dichloro-1,3-butadiene" "2,3-dichlorobutadiene" "2,3-dichlorobutadiene-1,3" "2,3-dichlor-1,3-butadien" "1,3-butadiene, 2,3-dichloro-, homopolymer, brominated" "1,3-butadiene,2,3-dichloro-" "brominated poly(2,3-dichloro-1,3-butadiene)" "2,3-dichloro-1,3-butadiene;2,3-dichlorobuta-1,3-diyne; 2,3-dichlorobutadiene; 2,3-dichlorobutadiene-1,3;dichlorobutadiene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   73910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     361.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=117520.0
 }

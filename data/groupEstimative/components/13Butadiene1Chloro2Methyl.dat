@@ -35,6 +35,7 @@ groups
 aliases     ( "(1e)-1-chloranyl-2-methyl-buta-1,3-diene" "(1e)-1-chloro-2-methylbuta-1,3-diene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   70590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     368.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=138800.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methylphenol" "4-cresol" "4-hydroxytoluene" "phenol, 4-methyl-" "p-methylphenol" "p-hydroxytoluene" "p-tolyl alcohol" "p-oxytoluene" "para-cresol" "p-kresol" "p-toluol" "p-cresylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -128590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     348.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-34150.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "retamine" "spartein-5-ol" "agn-pc-04a6ag" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -117720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     479.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=359150.0
 }

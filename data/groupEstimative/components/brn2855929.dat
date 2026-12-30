@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[(e)-2-(2,5-dimethoxyphenyl)ethenyl]aniline" "stilbenamine, 2',5'-dimethoxy-" "4'-stilbenamine, 2,5-dimethoxy-" "4-(2,5-dimethoxyphenethyl)aniline" "2,5-dimethoxy-4'-aminostilbene(trans)" "4-[2-(2,5-dimethoxyphenyl)ethenyl]aniline" "4-(2-(2,5-dimethoxyphenyl)ethyl)benzenamine" "2,5-dimethoxy-4'-aminostilbene" "dmbas" "2',5'-dimethoxy-4-stilbenamine" "2,5-dimethoxy-4'-amino-trans-stilbene" "benzenamine, 4-(2-(2,5-dimethoxyphenyl)ethyl)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -48350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     615.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=216440.0
 }

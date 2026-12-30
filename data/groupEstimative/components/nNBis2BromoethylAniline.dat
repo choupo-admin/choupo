@@ -35,6 +35,7 @@ groups
 aliases     ( "aniline, n,n-bis(2-bromoethyl)-" "benzenamine, n,n-bis(2-bromoethyl)-" "aniline,n-bis(2-bromoethyl)-" "benzenamine,n-bis(2-bromoethyl)-" "benzenamine,n,n-bis(2-bromoethyl)-" "benzenamine, n,n-bis(2-bromoethyl)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   106990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     557.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=285150.0
 }

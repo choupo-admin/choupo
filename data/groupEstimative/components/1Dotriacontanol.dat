@@ -35,6 +35,7 @@ groups
 aliases     ( "dotriacontan-1-ol" "dotriacontanol" "n-dotriacontanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -856040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1453.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=81740.0
 }

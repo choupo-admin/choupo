@@ -35,6 +35,7 @@ groups
 aliases     ( "1-iodanylpentane" "n-amyl iodide" "amyl iodide" "pentane, 1-iodo-" "pentyl iodide" "n-pentyl iodide" "1-pentyl iodide" "iodopentane" "1-jodpentan" "pentane, iodo-" "agn-pc-00cuwz" "blxsfchwmbeskv-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -69660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     406.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=49340.0
 }

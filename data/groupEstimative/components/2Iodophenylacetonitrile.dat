@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-iodanylphenyl)ethanenitrile" "2-iodobenzyl cyanide" "2-(2-iodophenyl)acetonitrile" "o-iodophenylacetonitrile" "o-iodobenzyl cyanide" "2-(2-iodophenyl)ethanenitrile" "acetonitrile,(o-iodophenyl)- (6ci,7ci); 2-(iodophenyl)acetonitrile;2-iodobenzeneacetonitrile; 2-iodobenzyl cyanide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   258360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     416.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=310560.0
 }

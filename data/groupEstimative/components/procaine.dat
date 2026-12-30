@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(diethylamino)ethyl 4-azanylbenzoate" "novocaine" "vitamin h3" "novocain" "duracaine" "spinocaine" "nissocaine" "procain" "procaine, base" "gerovital" "norocaine" "procaina" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -302550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     668.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=28220.0
 }

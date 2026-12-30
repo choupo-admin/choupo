@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propenoic acid, 3a,4,7,7a,?,?-hexahydro-4,7-methano-1h-indenyl ester" "hexahydro-4,7-methano-1h-indenyl acrylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -274160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     336.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=20740.0
 }

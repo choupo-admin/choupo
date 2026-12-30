@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethyl(2-trimethylsilyloxyethoxy)silane" "1,2-bis(trimethylsilyloxy)ethane" "ethylene glycol bis(trimethylsilyl ether)" "ethylenedioxybis(trimethylsilane)" "2,2,7,7-tetramethyl-3,6-dioxa-2,7-disilaoctane" "3,6-dioxa-2,7-disilaoctane, 2,2,7,7-tetramethyl-" "ethylenedioxybistrimethylsilane" "1,3-bis(trimethylsiloxy)ethane" "1,2 bis(trimethylsilyloxy) ethane" "1,2-bis-(trimethylsilyloxy)ethane" "1,2-bis-trimethylsilanyloxy-ethane" "1,2-bis(trimethylsilyloxy)-ethane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -696130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     743.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-403040.0
 }

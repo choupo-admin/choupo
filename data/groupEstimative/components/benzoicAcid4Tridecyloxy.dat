@@ -35,6 +35,7 @@ groups
 aliases     ( "4-tridecoxybenzoic acid" "agn-pc-02ot8z" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -713560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     886.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-228610.0
 }

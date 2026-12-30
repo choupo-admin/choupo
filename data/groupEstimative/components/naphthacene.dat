@@ -35,6 +35,7 @@ groups
 aliases     ( "tetracene" "2,3-benzanthracene" "benz(b)anthracene" "rubene" "benz[b]anthracene" "2,3-benzanthrene" "chrysogen" "tetracene (hydrocarbon)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   371950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     411.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=513780.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "7-(2-ethylhex-1-enyl)quinolin-8-ol" "8-quinolinol, 7-(2-ethyl-1-hexen-1-yl)-" "agn-pc-00lap1" "7-(2-ethyl-1-hexenyl)-8-quinolinol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -15170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     625.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=295790.0
 }

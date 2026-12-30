@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethyl-[3,3,3-tris(fluoranyl)prop-1-ynyl]silane" "trimethyl(3,3,3-trifluoroprop-1-ynyl)silane" "trimethyl-(3,3,3-trifluoroprop-1-ynyl)silane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -603570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     544.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-483910.0
 }

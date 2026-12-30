@@ -36,6 +36,7 @@ groups
 aliases     ( "diethoxysilicon" "silane, diethoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -390330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     353.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-227200.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "9,9,10,10-tetramethylanthracene-2,3,6,7-tetrol" "9,10-dihydro-9,9,10,10-tetramethylanthracene-2,3,6,7-tetrol" "2,3,6,7-anthracenetetrol, 9,10-dihydro-9,9,10,10-tetramethyl-" "2,3,6,7-tetrahydroxy-9,9,10,10-tetramethyl-9, 10-dihydroanthracene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -584870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     724.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-258080.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethyl 2-(4-methoxycarbonylphenyl)benzene-1,4-dicarboxylate" "[1,1'-biphenyl]-2,4',5-tricarboxylic acid, trimethyl ester" "(1,1'-biphenyl)-2,4',5-tricarboxylic acid, trimethyl ester" "(1,1'-biphenyl)-2,4',5-tricarboxylic acid, 2,4',5-trimethyl ester" "[1,1'-biphenyl]-2,4',5-tricarboxylic acid, 2,4',5-trimethyl ester" "1,1'-biphenyl-2,4',5-tricarboxylic acid, trimethyl ester" "trimethyl (1,1'-biphenyl)-2,4',5-tricarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -928040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     779.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-634500.0
 }

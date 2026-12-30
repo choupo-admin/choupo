@@ -35,6 +35,7 @@ groups
 aliases     ( "(8s,9r,10s,13s,14s,17s)-9-fluoranyl-10,13,17-trimethyl-17-oxidanyl-2,6,7,8,12,14,15,16-octahydro-1h-cyclopenta[a]phenanthrene-3,11-dione" "testosterone, 9-fluoro-17-methyl-11-oxo-" "9alpha-fluoro-17alpha-methyl-17-hydroxy-4-androstene-3,11-dione" "androst-4-ene-3,11-dione, 9-fluoro-17" "a-hydroxy-17-methyl-" "androst-4-ene-3,11-dione, 9-fluoro-17beta-hydroxy-17-methyl-" "9-alpha-fluoro-17-alpha-methyl-17-hydroxy-4-androstene-3,11-dione" "androst-4-ene-3,11-dione, 9-fluoro-17-beta-hydroxy-17-methyl-" "9-fluoro-17-methyl-11-oxo-testosterone" "9 alpha-fluoro-11-keto-17 alpha-methyltestosterone" "androst-4-ene-3, 9-fluoro-17.beta.-hydroxy-17-methyl-" "androst-4-ene-3, 9-fluoro-17-hydroxy-17-methyl-, (17.beta.)-" "9alpha-fluoro-17beta-hydroxy-17alpha-methylandrost-4-ene-3,11-dione" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -752880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     748.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-293840.0
 }

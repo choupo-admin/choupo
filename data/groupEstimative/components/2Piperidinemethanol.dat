@@ -35,6 +35,7 @@ groups
 aliases     ( "piperidin-2-ylmethanol" "2-piperidinylmethanol" "2-hydroxymethylpiperidine" "piperidin-2-yl-methanol" "2-(hydroxymethyl)piperidine" "2-piperidylmethan-1-ol" "2- piperidinemethanol" "prayxgyyvxrddw-uhfffaoysa-" "l338" "2-piperidine-methanol (2-(hydroxymethyl)-piperidine)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -227270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     403.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-25020.0
 }

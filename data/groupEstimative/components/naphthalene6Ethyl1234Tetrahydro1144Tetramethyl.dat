@@ -35,6 +35,7 @@ groups
 aliases     ( "6-ethyl-1,1,4,4-tetramethyl-2,3-dihydronaphthalene" "1,1,4,4-tetramethyl-6-ethyltetralin" "6-ethyl-1,1,4,4-tetramethyltetralin" "1,1,4,4-tetramethyl-1,2,3,4-tetrahydro-6-ethylnaphthalene" "6-ethyl-1,1,4,4-tetramethyl-1,2,3,4-tetrahydronaphthalene" "6-ethyl-1,2,3,4-tetrahydro-1,1,4,4-tetramethylnaphthalene" "naphthalene, 1,2,3,4-tetrahydro-6-ethyl-1,1,4,4-tetramethyl-" "naphthalene,6-ethyl-1,2,3,4-tetrahydro-1,1,4,4-tetramethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -83200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     686.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=206950.0
 }

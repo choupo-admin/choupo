@@ -35,6 +35,7 @@ groups
 aliases     ( "benzoic acid, 4-hydroxy-, 2-hydroxy-3-((2-methyl-1-oxo-2-propen-1-yl)oxy)propyl ester" "benzoic acid, 4-hydroxy-, 2-hydroxy-3-((2-methyl-1-oxo-2-propenyl)oxy)propyl ester" "benzoic acid, 4-hydroxy-, 2-hydroxy-3-[(2-methyl-1-oxo-2-propen-1-yl)oxy]propyl ester" "benzoic acid, 4-hydroxy-, 2-hydroxy-3-[(2-methyl-1-oxo-2-propenyl)oxy]propyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -949500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     756.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-655920.0
 }

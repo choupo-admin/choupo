@@ -35,6 +35,7 @@ groups
 aliases     ( "(6as)-1,2,9,10-tetramethoxy-6-methyl-5,6,6a,7-tetrahydro-4h-dibenzo[de,g]quinoline" "bromcholitin" "d-glaucine" "glauvent" "boldine dimethyl ether" "s-(+)-glaucine" "(+)-glaucine" "glaucine fumarate" "1,2,9,10-tetramethoxy-6a-alpha-aporphine" "6a-alpha-aporphine, 1,2,9,10-tetramethoxy-" "(s)-1,2,9,10-tetramethoxy-6-methyl-5,6,6a,7-tetrahydro-4h-dibenzo[de,g]quinoline" "(s)-5,6,6a,7-tetrahydro-1,2,9,10-tetramethoxy-6-methyl-4h-dibenzo(de,g)quinoline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -367090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     601.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=127540.0
 }

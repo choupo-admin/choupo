@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl (e)-oct-2-enoate" "2-octenoic acid, methyl ester" "methyl 2-octenoate" "trans-methyl-2-octenoate" "2-octenoic acid, methyl ester, (e)-" "2-octenoic acid, methyl ester, (2z)-" "methyl (e)-2-octenoate" "methyl 2-octenoate, (e)-" "trans-2-octenoic acid methyl ester" "2-octenoic acid, methyl ester, (z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -429150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     551.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-205250.0
 }

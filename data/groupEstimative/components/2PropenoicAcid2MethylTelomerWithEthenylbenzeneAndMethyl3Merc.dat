@@ -35,6 +35,7 @@ groups
 aliases     ( "ethenylbenzene;2-methylprop-2-enoic acid;methyl 3-sulfanylpropanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -748280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1041.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-471030.0
 }

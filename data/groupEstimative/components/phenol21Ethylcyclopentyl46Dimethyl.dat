@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(1-ethylcyclopentyl)-4,6-dimethyl-phenol" "2-(1-ethylcyclopentyl)-4,6-xylenol" "2-(1-ethylcyclopentyl)-4,6-dimethylphenol" "phenol,2-(1-ethylcyclopentyl)-4,6-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -240930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     667.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=45010.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "palmitaldehyde" "n-hexadecanal" "palmitoyl aldehyde" "palmitoyl" "ply" "hexadecanaldehyde" "1-hexadecanal" "palmitic aldehyde" "palmityl aldehyde" "16-hexadecanal" "hexadecyl aldehyde" "pl3" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -459150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     797.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-15680.0
 }

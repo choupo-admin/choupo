@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-chloranylbenzoate" "methyl o-chlorobenzoate" "benzoic acid, 2-chloro-, methyl ester" "2-chlorobenzoic acid methyl ester" "methyl-2-chlorobenzoate" "benzoic acid, o-chloro-, methyl ester" "o-chloro-benzoic acid methylester" "o-chloro-benzoic acid methyl ester" "benzoic acid, o-chloro-, methyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -316410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     439.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-203040.0
 }

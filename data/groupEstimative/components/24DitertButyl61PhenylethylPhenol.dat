@@ -35,6 +35,7 @@ groups
 aliases     ( "phenol, 2,4-bis(1,1-dimethylethyl)-6-(1-phenylethyl)-" "4,6-di-t-butyl-2-alpha-methylbenzylphenol" "2,4-di-tert-butyl-6-(1-phenylethyl)phenol" "2,4-di-tert-butyl-6-(alpha-methylbenzyl)phenol" "2,4-bis(1,1-dimethylethyl)-6-(1-phenylethyl)phenol" "2,4-bis(1,1-dimethylethyl)-6-(1-phenyl ethyl)phenol" "2,4-di-tert-butyl-6-(1-phenylethyl)phenol, 4a" "2,4-di-tert-butyl-6-(.alpha.-methylbenzyl)phenol" "phenol,4-bis(1,1-dimethylethyl)-6-(1-phenylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -247380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     726.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=188540.0
 }

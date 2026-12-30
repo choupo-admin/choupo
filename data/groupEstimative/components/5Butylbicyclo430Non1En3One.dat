@@ -35,6 +35,7 @@ groups
 aliases     ( "(7s,7ar)-7-butyl-1,2,3,6,7,7a-hexahydroinden-5-one" "5h-inden-5-one, 7-butyl-1,2,3,6,7,7a-hexahydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -275920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     419.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=41520.0
 }

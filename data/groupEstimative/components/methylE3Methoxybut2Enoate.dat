@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 3-methoxybut-2-enoate" "ch3c(och3)=chcooch3" "2-butenoic acid, 3-methoxy-, methyl ester, (z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -509240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     441.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-344060.0
 }

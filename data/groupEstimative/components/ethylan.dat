@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[2,2-bis(chloranyl)-1-(4-ethylphenyl)ethyl]-4-ethyl-benzene" "p,p'-ethyl-ddd" "di(p-ethylphenyl)dichloroethane" "p,p'-ethyl ddd" "perthane" "p,p-ethyl ddd" "ethane, 1,1-dichloro-2,2-bis(p-ethylphenyl)-" "perthan" "diethyl-diphenyl dichloroethane" "1,1-dichloro-2,2-bis(p-ethylphenyl)ethane" "benzene, 1,1'-(2,2-dichloroethylidene)bis[4-ethyl-" "ent 17,082" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -6770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     679.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=277500.0
 }

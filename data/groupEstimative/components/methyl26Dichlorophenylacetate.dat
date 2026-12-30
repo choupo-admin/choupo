@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-[2,6-bis(chloranyl)phenyl]ethanoate" "2,6-dichlorophenylacetic acid methyl ester" "methyl 2-(2,6-dichlorophenyl)acetate" "methyl (2,6-dichlorophenyl)acetate" "2,6-dichloro-benzeneacetic acid methyl ester" "benzeneacetic acid,2,6-dichloro-, methyl ester" "2,6-dichlorophenylaceticacid methyl ester; methyl (2,6-dichlorophenyl)acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -364260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     505.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-216180.0
 }

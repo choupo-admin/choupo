@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-but-2-enedioic acid;[2-(dimethylamino)-2-phenyl-butyl] 3,4,5-trimethoxybenzoate" "trimebutine maleate salt" "debridat" "transacalm" "cerekinon" "digerent" "modulon" "spabucol" "cerekinon (tn)" "2-(dimethylamino)-2-phenylbutyl 3,4,5-trimethoxybenzoate maleate" "trimebutine maleate (jp16)" "ambap34140-59-5" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1491420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1207.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-860140.0
 }

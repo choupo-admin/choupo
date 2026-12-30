@@ -35,6 +35,7 @@ groups
 aliases     ( "dipropan-2-yl hexanedioate" "prodipate" "isopropyl adipate" "adipic acid, diisopropyl ester" "standamul dipa" "hexanedioic acid, bis(1-methylethyl) ester" "adipic acid diisopropyl ester" "beta dia" "schercemol dia" "crodamol da" "bis(1-methylethyl)hexanedioate" "hexanedioic acid, 1,6-bis(1-methylethyl) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -936130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     706.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-575460.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(4-dodecylphenyl)methyl]benzoic acid" "benzoic acid, 2-((4-dodecylphenyl)methyl)-" "benzoic acid, 2-[(4-dodecylphenyl)methyl]-" "alpha-(p-dodecylphenyl)-o-touic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -480120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     996.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=29690.0
 }

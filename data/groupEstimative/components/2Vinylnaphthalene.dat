@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethenylnaphthalene" "naphthalene, 2-ethenyl-" "2-vinyl-naphthalene" "polyvinylnaphthalene" "beta-vinylnaphthalene" "agn-pc-03e5r0" "naphthalene, 2-ethenyl-, homopolymer" "n956" "naphthalene,2-vinyl- (8ci);(2-naphthyl)ethylene;(naphthalen-2-yl)ethene;2-ethenylnaphthalene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   250550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     397.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=347430.0
 }

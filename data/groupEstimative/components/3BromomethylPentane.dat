@@ -35,6 +35,7 @@ groups
 aliases     ( "1-bromo-2-ethylbutane" "2-ethylbutyl bromide" "pentane, 3-(bromomethyl)-" "butane, 1-bromo-2-ethyl-" "1-bromo-2-ethyl butane" "pentane,3-(bromomethyl)-" "kkgumgwnfarlsl-uhfffaoysa-" "2-ethyl-1-bromobutane;2-ethylbutyl bromide;3-(bromomethyl)pentane;butane,1-bromo-2-ethyl-;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -146120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     431.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=11520.0
 }

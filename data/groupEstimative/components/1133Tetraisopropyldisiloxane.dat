@@ -36,6 +36,7 @@ groups
 aliases     ( "[di(propan-2-yl)-$l^{3}-silanyl]oxy-di(propan-2-yl)silicon" "sym-tetra(isopropyl)disiloxane" "[di(propan-2-yl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -555970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     741.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-169360.0
 }

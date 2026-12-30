@@ -35,6 +35,7 @@ groups
 aliases     ( "hexamethyl benzene-1,2,3,4,5,6-hexacarboxylate" "hexamethyl mellitate" "benzenehexacarboxylic acid, hexamethyl ester" "benzenehexacarboxylic acid hexamethyl ester" "mellitic acid hexamethyl ester" "benzene-1,2,3,4,5,6-hexacarboxylic acid hexamethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2139350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1027.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1697280.0
 }

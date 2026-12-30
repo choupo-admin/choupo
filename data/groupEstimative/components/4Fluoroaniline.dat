@@ -35,6 +35,7 @@ groups
 aliases     ( "4-fluoranylaniline" "p-fluoroaniline" "benzenamine, 4-fluoro-" "1-amino-4-fluorobenzene" "p-fluorophenylamine" "4-fluorobenzenamine" "4-fluoronaniline" "para-fluoro aniline" "aniline, p-fluoro-" "4-fluoro-benzenamine" "aniline, 4-fluoro-" "4-fluoranilin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -104430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     360.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-25940.0
 }

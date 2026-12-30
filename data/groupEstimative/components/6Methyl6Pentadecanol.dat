@@ -35,6 +35,7 @@ groups
 aliases     ( "6-methylpentadecan-6-ol" "6-methyl pentadecanol-6" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -534550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     791.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-50140.0
 }

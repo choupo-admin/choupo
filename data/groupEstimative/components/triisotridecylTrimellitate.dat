@@ -35,6 +35,7 @@ groups
 aliases     ( "tris(11-methyldodecyl) benzene-1,2,4-tricarboxylate" "triisotridecyl benzene-1,2,4-tricarboxylate" "1,2,4-benzenetricarboxylic acid, 1,2,4-triisotridecyl ester" "tris(isotridecyl)trimellitate" "1,2,4-benzenetricarboxylic acid, triisotridecyl ester" "1,2,4-benzenetricarboxylicacid, 1,2,4-triisotridecyl ester" "1,2,4-benzenetricarboxylicacid, triisotridecyl ester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1788140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     2032.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-492000.0
 }

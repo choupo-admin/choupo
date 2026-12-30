@@ -35,6 +35,7 @@ groups
 aliases     ( "11-azanylundecanoic acid" "undecanoic acid, 11-amino-" "11-aminoundecylic acid" "aminoundecanoic acid" "omega-aminoundecanoic acid" "undecanoic acid, 11-amino-, homopolymer" "11-aminoundecanoic acid homopolymer" "nylon-11" "11-aminoundecyclic acid" "11-amino-undecanoic acid" "undecanoic acid, 11-amino-, polyamide" "poly(imino(1-oxo-1,11-undecanediyl))" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -586850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     689.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-235720.0
 }

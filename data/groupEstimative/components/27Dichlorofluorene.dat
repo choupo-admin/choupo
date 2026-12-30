@@ -35,6 +35,7 @@ groups
 aliases     ( "2,7-bis(chloranyl)-9h-fluorene" "2,7-dichloro-9h-fluorene" "2,7-dichlor-9h-fluoren" "fluorene,7-dichloro-" "9h-fluorene,7-dichloro-" "q305" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   189510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     403.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=313680.0
 }

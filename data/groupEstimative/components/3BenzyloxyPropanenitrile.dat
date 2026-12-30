@@ -35,6 +35,7 @@ groups
 aliases     ( "3-phenylmethoxypropanenitrile" "3-(benzyloxy)propionitrile" "propanenitrile, 3-(phenylmethoxy)-" "3-(phenylmethoxy)propanenitrile" "3-benzyloxypropionitrile" "3-(benzyloxy)propiononitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   19460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     456.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=173910.0
 }

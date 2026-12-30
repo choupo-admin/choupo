@@ -35,6 +35,7 @@ groups
 aliases     ( "4-butyl-4-ethyl-oxolan-2-one" "2(3h)-furanone, 4-butyl-4-ethyldihydro-" "4,5-dihydro-4-butyl-4-ethyl-2(3h)-furanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -478970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     576.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-221790.0
 }

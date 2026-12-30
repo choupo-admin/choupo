@@ -35,6 +35,7 @@ groups
 aliases     ( "4-phenylmethoxyphenol" "4-benzyloxyphenol" "4-(benzyloxy)phenol" "hydroquinone monobenzyl ether" "benoquin" "agerite alba" "monobenzyl hydroquinone" "dermochinona" "leucodinine" "monobenzon" "agerite" "benzoquin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -148120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     487.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=23780.0
 }

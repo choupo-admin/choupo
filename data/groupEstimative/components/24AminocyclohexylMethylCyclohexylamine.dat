@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(4-azanylcyclohexyl)methyl]cyclohexan-1-amine" "cyclohexanamine, 2-((4-aminocyclohexyl)methyl)-" "cyclohexanamine, 2-[(4-aminocyclohexyl)methyl]-" "2-[(4-aminocyclohexyl)methyl]cyclohexylamine" "cyclohexylamine, 2,4'-methylenebis-" "2-[(4-aminocyclohexyl)methyl]cyclohexan-1-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -176110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     619.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=224960.0
 }

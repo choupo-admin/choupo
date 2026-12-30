@@ -35,6 +35,7 @@ groups
 aliases     ( "butyldiglycol" "butyl carbitol" "diethylene glycol monobutyl ether" "butoxyethoxyethanol" "butyl digol" "ethanol, 2-(2-butoxyethoxy)-" "diethylene glycol butyl ether" "butoxydiglycol" "butyl diglycol" "butyl dioxitol" "dowanol db" "poly-solv db" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -625120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     541.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-330340.0
 }

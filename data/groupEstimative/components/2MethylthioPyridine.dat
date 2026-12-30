@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylsulfanylpyridine" "2-methylthiopyridine" "methyl 2-pyridyl sulfide" "pyridine, 2-(methylthio)-" "2-pyridyl methyl sulfide" "2-methylthiolpyridine" "2-methylthio pyridine" "methylthio-2 pyridine [french]" "methylthio-2 pyridine" "2-(methylsulfanyl)pyridine" "l314" "2-(methylthio)pyridine;2-pyridyl methyl sulfide; methyl 2-pyridyl sulfide; a-(methylthio)pyridine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   144020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     357.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=222220.0
 }

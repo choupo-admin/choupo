@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(bromomethyl)oxolane" "2-(bromomethyl)tetrahydrofuran" "furan, 2-(bromomethyl)tetrahydro-" "furan, tetrahydro-2-(bromomethyl)-" "2-(bromomethyl)-tetrahydrofuran" "2-bromomethyl-tetrahydrofuran" "vohilfsowrnvjj-uhfffaoysa-" "2-(bromomethyl)-tetrahydro-furan" "2-bromomethyltetrahydrofuran" "2-(bromomethyl)furan;2-furylmethyl bromide; furfuryl bromide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -191720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     300.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-44030.0
 }

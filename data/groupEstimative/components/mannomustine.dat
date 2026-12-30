@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r,3r,4r,5r)-1,6-bis(2-chloroethylamino)hexane-2,3,4,5-tetrol" "mannitol nitrogen mustard" "bcm (cytostatic)" "mannit-lost [german]" "mannit-mustard [german]" "mannomustinum [inn-latin]" "mannomustine [inn:ban:dcf]" "1,6-bis((2-chloroethyl)amino)-1,6-dideoxy-d-mannitol" "1,6-bis[(2-chloroethyl)amino]-1,6-dideoxy-d-mannitol" "mannomustinum" "manomustina" "mannit-mustard" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -804310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     859.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-368800.0
 }

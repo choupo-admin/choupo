@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-bis(bromanyl)-6-methyl-aniline" "2,4-dibromo-6-methylaniline" "2,4-dibromo-6-methylphenylamine" "4,6-dibromo-o-toluidine" "2-amino-3, 5-dibromotoluene" "benzenamine,2,4-dibromo-6-methyl-" "2-amino-3,5-dibromotoluene; 4,6-dibromo-o-toluidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   100760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     457.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=186670.0
 }

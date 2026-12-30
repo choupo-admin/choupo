@@ -35,6 +35,7 @@ groups
 aliases     ( "4-fluoro-alpha-methylbenzyl alcohol" "1-(4-fluorophenyl)ethan-1-ol" "p-fluorophenylmethylcarbinol" "4-fluorophenylmethylcarbinol" "1-(4-fluorophenyl)-1-ethanol" "1-(p-fluorophenyl)ethanol" "1-(4-fluoro-phenyl)-ethanol" "4-fluorophenyl methyl carbinol" "p-fluoro-a-methylbenzyl alcohol" "p-fluoro-alpha-methylbenzyl alcohol" "alpha-methyl-4-fluorobenzyl alcohol" "4-fluoromethyl-alpha-methylbenzyl alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -337010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     428.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-214810.0
 }

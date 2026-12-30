@@ -35,6 +35,7 @@ groups
 aliases     ( "[(3s,8r,9s,10r,13s,14s,17s)-10,13-dimethyl-17-propanoyloxy-2,3,4,7,8,9,11,12,14,15,16,17-dodecahydro-1h-cyclopenta[a]phenanthren-3-yl] propanoate" "stenandiol" "bisexovis" "ginandrin" "androstenediol dipropionate" "androst-5-ene-(3beta,17beta)-diol dipropionate" "androst-5-ene-3-beta,17-beta-diol, dipropionate" "androst-5-ene-3-" "a,17-" "a-diol, dipropionate" "androst-5-ene-3,17-diol, dipropanoate, (3-beta,17-beta)-" "androst-5-ene-3,17-diol, dipropanoate, (3-beta,17-beta)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -917720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     939.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-292400.0
 }

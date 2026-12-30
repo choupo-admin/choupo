@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(4-azanyl-3-methyl-phenyl)-2-methyl-aniline" "3,3'-dimethylbenzidine" "orthotolidine" "bianisidine" "diaminoditolyl" "diaminotolyl" "2-tolidine" "benzidine, 3,3'-dimethyl-" "3,3'-dimethyl-4,4'-biphenyldiamine" "4,4'-bi-o-toluidine" "o-tolidine solution" "3,3'-dimethyl-4,4'-diaminobiphenyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   162470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     567.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=386200.0
 }

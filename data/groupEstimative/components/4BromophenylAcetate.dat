@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-bromophenyl) ethanoate" "phenol, 4-bromo-, acetate" "p-acetoxybromobenzene" "p-bromophenyl acetate" "4-bromophenol acetate" "4-bromoacetoxybenzene" "phenol, p-bromo-, acetate" "phenol, 4-bromo-, 1-acetate" "phenol, p-bromo-, acetate (6ci,7ci,8ci)" "4-bromophenyl ethanoate" "(4-bromophenyl) acetate" "phenol, 4-bromo-,1-acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -274340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     457.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-176790.0
 }

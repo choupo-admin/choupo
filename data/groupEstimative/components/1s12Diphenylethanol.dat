@@ -35,6 +35,7 @@ groups
 aliases     ( "benzeneethanol, a-phenyl-, (as)-" "(s)-(+)-1,2-diphenylethanol" "benzeneethanol,a-phenyl-, (s)-; ethanol,1,2-diphenyl-, (s)-(+)- (8ci); (+)-(as)-a-phenylbenzeneethanol; (+)-1,2-diphenylethanol; (s)-1,2-diphenylethanol;(s)-a-benzylphenylmethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -16740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     529.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=152560.0
 }

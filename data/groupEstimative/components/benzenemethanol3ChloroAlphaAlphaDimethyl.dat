@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3-chlorophenyl)propan-2-ol" "benzenemethanol, 3-chloro-alpha,alpha-dimethyl-" "m-chloro-alpha,alpha-dimethylbenzyl alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -180750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     439.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-18230.0
 }

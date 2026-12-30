@@ -35,6 +35,7 @@ groups
 aliases     ( "3-ethoxy-3h-2-benzofuran-1-one" "1(3h)-isobenzofuranone, 3-ethoxy-" "3-ethoxy-1(3h)-isobenzofuranone" "3-ethoxy-1,3-dihydro-2-benzofuran-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -389050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     365.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-194320.0
 }

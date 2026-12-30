@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(methylamino)-1-phenyl-propan-1-ol" "racephedrine" "(+-)-ephedrine" "ephedrine, (.+/-.)-" "benzyl alcohol, .alpha.-(1-methylaminoethyl)-" "benzenemethanol, .alpha.-[1-(methylamino)ethyl]-" "2-(methylamino)-1-phenylpropan-1-ol" "ephedrine, (-)-" "ephedrine,( inverted exclamation marka)-" "1-alpha-(1-methylaminoethyl)-benzyl alcohol" "benzyl alcohol, alpha-(1-methylaminoethyl)-" "(r*,s*)-(+-)-alpha-(1-(methylamino)ethyl)benzyl alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -122520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     511.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=93420.0
 }

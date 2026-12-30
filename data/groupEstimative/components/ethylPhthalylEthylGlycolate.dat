@@ -35,6 +35,7 @@ groups
 aliases     ( "o2-(2-ethoxy-2-oxidanylidene-ethyl) o1-ethyl benzene-1,2-dicarboxylate" "ethoxycarbonylmethyl ethyl phthalate" "santicizer e-15" "phthalic acid, ethyl ester, ester with ethyl glycolate" "carbethoxymethyl ethyl phthalate" "1,2-benzenedicarboxylic acid, 2-ethoxy-2-oxoethyl ethyl ester" "diethyl o-carboxybenzoyloxyacetate" "ethylphthalyl ethylglycolate(epeg)" "ethyl carbethoxymethyl phthalate" "1,2-benzenedicarboxylic acid, 2-ethoxy-2-oxoethyl-, ethyl ester" "ethyl 2-[2-(ethoxycarbonyl)phenylcarbonyloxy]acetate" "ethylphthalyl ethylglycolate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1059070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     742.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-761330.0
 }

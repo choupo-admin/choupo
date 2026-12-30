@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-ditert-butylbenzene-1,4-diol" "dibug" "dtbhq" "dybug" "santovar o" "nonflex alba" "antage dbh" "2,5-di-tert-butyl-1,4-hydroquinone" "t-bubhq" "nocrac ns 7" "dbhq" "di-t-butylhydroquinone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -479350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     563.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-133780.0
 }

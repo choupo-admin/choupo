@@ -35,6 +35,7 @@ groups
 aliases     ( "nonanedioic acid" "finacea" "azelex" "anchoic acid" "skinoren" "lepargylic acid" "1,7-heptanedicarboxylic acid" "finevin" "heptanedicarboxylic acid" "1,9-nonanedioic acid" "acide azelaique" "n-nonanedioic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -929630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     612.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-662920.0
 }

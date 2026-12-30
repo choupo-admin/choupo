@@ -35,6 +35,7 @@ groups
 aliases     ( "tetraethyl ethene-1,1,2,2-tetracarboxylate" "tetraethyl ethenetetracarboxylate" "tetraethyl ethylenetetracarboxylate" "ethenetetracarboxylic acid, tetraethyl ester" "1,1,2,2-tetraethyl eth-1-ene-1,1,2,2-tetracarboxylate" "tetrakis(ethoxycarbonyl)ethylene" "sym-ethyl ethylenetetra carboxylate" "diethyl 2,3-bis(ethoxycarbonyl)but-2-ene-1,4-dioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1503770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     891.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1111360.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylpropane-1,3-diol" "1,3-propanediol, 2-methyl-" "propane-1,3-diol, 2-methyl-" "1,3-dihydroxy-2-methylpropane" "qwgrwmmwndwrqn-uhfffaoysa-" "s032" "1,3-dihydroxy-2-methylpropane;1,3-dihydroxyisobutane;2-methyl-1,3-propandiol;2-methyl-1,3-propanediol;2-methylpropan-1,3-diol;mpdiol;methylpropanediol;b-hydroxyisobutanol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -435630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     404.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-293280.0
 }

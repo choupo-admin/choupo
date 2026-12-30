@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-dimethylpentylbenzene" "benzene, (2,4-dimethylpentyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -85680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     536.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=166110.0
 }

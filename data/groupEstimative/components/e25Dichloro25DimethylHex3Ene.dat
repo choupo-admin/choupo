@@ -36,6 +36,7 @@ groups
 aliases     ( "2,5-bis(chloranyl)-2,5-dimethyl-hex-3-ene" "(e)-2, 5-dichloro-2, 5-dimethyl-hex-3-ene" "trans-2, 5-dichloror-2, 5-dimethyl-3-hexene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -140210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     450.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=78520.0
 }

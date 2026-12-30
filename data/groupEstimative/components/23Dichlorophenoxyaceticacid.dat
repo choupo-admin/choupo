@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2,3-bis(chloranyl)phenoxy]ethanoic acid" "2,3-dichlorophenoxyacetic acid" "(2,3-dichlorophenoxy)acetic acid" "2-(2,3-dichlorophenoxy)acetic acid" "acetic acid,3-dichlorophenoxy)-" "2-(2,3-dichlorophenoxy)ethanoic acid" "acetic acid, (2,3-dichlorophenoxy)-" "acetic acid,2-(2,3-dichlorophenoxy)-" "2-(3-chlorophenyl)-4,6-diphenyl-1,3,5-triazine" "acetic acid, (2,3-dichlorophenoxy)- (8ci)(9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -508830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     480.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-363140.0
 }

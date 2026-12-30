@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propan-2-ylthiophene" "thiophene, 2-(1-methylethyl)-" "2-isopropylthiophene" "2-(propan-2-yl)thiophene" "thiophene, (1-methylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   37080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     380.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=140030.0
 }

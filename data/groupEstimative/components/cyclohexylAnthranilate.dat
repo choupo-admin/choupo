@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohexyl 2-azanylbenzoate" "cyclohexyl 2-aminobenzoate" "benzoic acid, 2-amino-, cyclohexyl ester" "anthranilic acid, cyclohexyl ester" "2-aminobenzoic acid cyclohexyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -315760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     622.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-58110.0
 }

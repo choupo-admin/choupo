@@ -35,6 +35,7 @@ groups
 aliases     ( "5-oxidanylidene-5-phenyl-pentanoic acid" "5-oxo-5-phenylpentanoic acid" "5-oxo-5-phenylvaleric acid" "benzenepentanoic acid, .delta.-oxo-" "4-benzoyl-butyric acid" "5-keto-5-phenyl-valeric acid" "shkwsbavrqzyle-uhfffaoysa-" "benzenepentanoic acid, delta-oxo- (9ci)" "brd-k86245308-001-01-0" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -496690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     557.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-318680.0
 }

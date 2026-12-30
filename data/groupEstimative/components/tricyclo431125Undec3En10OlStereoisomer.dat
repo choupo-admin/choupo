@@ -35,6 +35,7 @@ groups
 aliases     ( "agn-pc-03d2g1" "tricyclo(4.3.1.12,5)undec-3-en-10-ol, stereoisomer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -199420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     282.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=77510.0
 }

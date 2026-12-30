@@ -35,6 +35,7 @@ groups
 aliases     ( "4,4-dimethylhexan-3-one" "3-hexanone, 4,4-dimethyl-" "3-hexanone,4,4-dimethyl-" "4,4-dimethyl-3-hexanone;ethyl 1,1-dimethylpropyl ketone; ethyl tert-pentyl ketone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -329780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     455.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-109600.0
 }

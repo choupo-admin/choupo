@@ -35,6 +35,7 @@ groups
 aliases     ( "7-(diethoxymethyl)-1,1,2,4,4-pentamethyl-2,3-dihydronaphthalene" "agn-pc-02pfem" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -455820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     813.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=20480.0
 }

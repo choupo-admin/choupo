@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-dihydro-1,4-dioxine" "1,4-dioxin, 2,3-dihydro-" "p-dioxin, 2,3-dihydro-" "2,3-dihydro-1,4-dioxin" "1,4-dioxane-2,3-diyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -257450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     183.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-127320.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[4-(4-hydroxyphenyl)-4-methyl-pent-1-en-2-yl]phenol" "phenol, 4,4'-(1,1-dimethyl-3-methylene-1,3-propanediyl)bis-" "4-methyl-2,4-bis(p-hydroxyphenyl)pent-1-ene" "4-methyl-2,4-bis(4-hydroxyphenyl)pent-1-ene" "4-methyl-2,4-bis-(p-hydroxyphenyl)pent-1-ene" "phenol,4,4'-(1,1-dimethyl-3-methylene-1,3-propanediyl)bis-" "4,4'-(1,1-dimethyl-3-methylene-1,3-propanediyl)bisphenol" "phenol,4,4'-(1,1-dimethyl-3-methylenetrimethylene)di- (7ci,8ci);2,4-bis(4-hydroxyphenyl)-4-methyl-1-pentene;4-methyl-2,4-bis(p-hydroxyphenyl)pent-1-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -189520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     649.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=98390.0
 }

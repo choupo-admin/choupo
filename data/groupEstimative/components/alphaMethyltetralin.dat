@@ -35,6 +35,7 @@ groups
 aliases     ( "1-methyl-1,2,3,4-tetrahydronaphthalene" "naphthalene, 1,2,3,4-tetrahydro-1-methyl-" "1,2,3,4-tetrahydromethylnaphthalene" "naphthalene, 1,2,3,4-tetrahydromethyl-" "methyltetralin" "agn-pc-00mjfc" "naphthalene, tetrahydromethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   21330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     401.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=193170.0
 }

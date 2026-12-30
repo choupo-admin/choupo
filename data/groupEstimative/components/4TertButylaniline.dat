@@ -35,6 +35,7 @@ groups
 aliases     ( "p-tert-butylaniline" "4-(tert-butyl)aniline" "benzenamine, 4-(1,1-dimethylethyl)-" "4-(tert-butyl)phenylamine" "p-t-butylaniline" "p-tertbutyl aniline" "4-t-butylbenzeneamine" "4-tert-butyl aniline" "zr dx1&1&1" "1-amino-4-(tert-butyl)benzene" "wrdwwavnelmwam-uhfffaoysa-" "k338" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     445.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=205390.0
 }

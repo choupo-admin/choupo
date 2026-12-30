@@ -35,6 +35,7 @@ groups
 aliases     ( "11-pentylhenicosane" "11-n-pentylheneicosane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -585250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1159.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=165600.0
 }

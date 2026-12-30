@@ -35,6 +35,7 @@ groups
 aliases     ( "ethanedial;prop-2-enamide;prop-2-enoic acid" "2-propenoic acid, polymer with ethanedial and 2-propenamide" "acrylamide-acrylic acid-glyoxal copolymer" "oxaldehyde; prop-2-enamide; prop-2-enoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -781050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     842.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-622780.0
 }

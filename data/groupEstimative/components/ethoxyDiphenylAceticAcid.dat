@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethoxy-2,2-diphenyl-ethanoic acid" "acide diphenylethoxyacetique" "ethoxydiphenylacetic acid" "2-ethoxy-2,2-diphenylacetic acid" "acide diphenylethoxyacetique [french]" "alpha-ethoxy-alpha-phenylbenzeneacetic acid" "benzeneacetic acid, a-ethoxy-a-phenyl-" "benzeneacetic acid, alpha-ethoxy-alpha-phenyl-" "benzeneacetic acid, alpha-ethoxy-alpha-phenyl- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -391750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     591.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-137410.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[3-(4-carboxyphenoxy)propoxy]benzoic acid" "4,4'-[propane-1,3-diylbis(oxy)]dibenzoic acid" "cpp-bis" "p(cpp)" "1,3-bis-cpp" "poly(bis(4-carbophenoxy)propane)" "1,3-bis(p-carboxyphenoxy)propane" "4,4'-(trimethylenedioxy)di-benzoic acid" "4,4'-(1,3-propanediylbis(oxy))bis-benzoic acid" "benzoic acid, 4,4'-(1,3-propanediylbis(oxy))bis-" "benzoic acid,4,4'-[1,3-propanediylbis(oxy)]bis-" "benzoic acid, 4,4'-(1,3-propanediylbis(oxy))bis-, homopolymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -909070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     721.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-600000.0
 }

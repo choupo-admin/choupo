@@ -40,6 +40,7 @@ groups
 aliases     ( "n,n-dimethylmethanamide" "dimethylformamide" "n-formyldimethylamine" "formamide, n,n-dimethyl-" "dimethyl formamide" "dmf" "dimethylformamid" "dimetilformamide" "dwumetyloformamid" "n,n-dimethyl formamide" "formyldimethylamine" "dmf (amide)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   38730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     369.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=129120.0
 }

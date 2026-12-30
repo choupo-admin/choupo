@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(2-ethylhexoxymethyl)heptane" "ether, bis(2-ethylhexyl)" "di-2-ethylhexyl ether" "di-(2-ethylhexyl) ether" "hexane, 1,1'-oxybis(2-ethyl-" "heptane, 3,3'-(oxybis(methylene))bis-" "heptane, 3,3'-[oxybis(methylene)]bis-" "2-ethylhexyl ether" "di(2-ethylhexyl) ether" "heptane,3,3'-[oxybis(methylene)]bis-" "ether,bis(2-ethylhexyl) (6ci,7ci,8ci); bis(2-ethylhexyl) ether;di(2-ethylhexyl)ether; ethylhexyl oxide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -516350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     771.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-26040.0
 }

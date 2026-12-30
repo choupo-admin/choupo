@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-1-cyclohexylbut-2-en-1-ol" "(2e)-1-cyclohexyl-2-buten-1-ol" "(1-hydroxy-2-butenyl)cyclohexane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -235700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     549.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1270.0
 }

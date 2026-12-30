@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-but-2-enedioic acid;ethenylbenzene;prop-2-en-1-ol" "allyl alcohol, styrene polymer, maleate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -824330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     990.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-590430.0
 }

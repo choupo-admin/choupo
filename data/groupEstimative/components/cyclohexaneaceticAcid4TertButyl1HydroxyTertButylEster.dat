@@ -35,6 +35,7 @@ groups
 aliases     ( "tert-butyl 2-(4-tert-butyl-1-oxidanyl-cyclohexyl)ethanoate" "tert-butyl 2-(4-tert-butyl-1-hydroxycyclohexyl)acetate" "tert-butyl 2-(1-hydroxy-4-tert-butyl-cyclohexyl)acetate" "cyclohexaneaceticacid, 4-tert-butyl-1-hydroxy-, tert-butyl ester (8ci)" "cyclohexaneacetic acid,4-(1,1-dimethylethyl)-1-hydroxy-, 1,1-dimethylethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -811360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     800.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-346420.0
 }

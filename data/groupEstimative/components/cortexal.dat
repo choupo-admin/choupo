@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-propan-2-ylphenyl)ethanal" "cumyl acetaldehyde" "cuminic acetaldehyde" "4-isopropyl phenylacetaldehyde" "benzeneacetaldehyde, 4-(1-methylethyl)-" "4-isopropylphenylacetaldehyde" "p-cymene-7-carboxaldehyde" "p-isopropylphenylacetaldehyde" "isopropylphenylacetaldehyde, p-" "acetaldehyde, (p-isopropylphenyl)-" "4-(1-methylethyl)benzeneacetaldehyde" "(4-isopropylphenyl)acetaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -136170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=42560.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(3-tert-butylcyclohexyl) ethanoate" "cis-3-tert-butylcyclohexyl acetate" "cyclohexanol, 3-(1,1-dimethylethyl)-, acetate" "cyclohexanol, 3-(1,1-dimethylethyl)-, 1-acetate" "trans-3-tert-butylcyclohexyl acetate" "agn-pc-00o355" "(3-tert-butylcyclohexyl) acetate" "[(1s,3r)-3-tert-butylcyclohexyl] acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -583060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     562.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-240630.0
 }

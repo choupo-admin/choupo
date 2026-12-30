@@ -40,6 +40,7 @@ groups
 aliases     ( "diethoxy(diethyl)silane" "diethoxydiethylsilane" "silane, diethoxydiethyl-" "diethyl-diethoxysilane" "silane,diethoxydiethyl-" "diethoxydiethylsilane;diethyldiethoxysilane;diethoxydiethyl-silan;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -584510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     616.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-298280.0
 }

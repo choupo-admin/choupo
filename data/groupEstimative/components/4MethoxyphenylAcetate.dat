@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-methoxyphenyl) ethanoate" "p-acetoxyanisole" "p-methoxyphenyl acetate" "phenol, 4-methoxy-, acetate" "phenol, p-methoxy-, acetate" "(4-methoxyphenyl) acetate" "acetic acid 4-methoxy-phenyl ester" "acetic acid (4-methoxyphenyl) ester" "phenol, p-methoxy-, acetate (8ci)" "benzenemethanol,ar-methoxy-, 1-acetate" "o306" "benzenemethanol,ar-methoxy-, acetate (9ci); benzyl alcohol, ar-methoxy-, acetate (8ci); anisylacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -453530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     456.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-287690.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-1-ynylcyclohexane" "1-propynylcyclohexane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   97530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     447.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=252150.0
 }

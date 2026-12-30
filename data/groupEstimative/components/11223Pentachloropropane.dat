@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1,2,2,3-pentakis(chloranyl)propane" "propane, 1,1,2,2,3-pentachloro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -197980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     391.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-84870.0
 }

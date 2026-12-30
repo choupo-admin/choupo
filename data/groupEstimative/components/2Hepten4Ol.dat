@@ -35,6 +35,7 @@ groups
 aliases     ( "hept-2-en-4-ol" "2-hepten-4-ol, (2e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -228100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     463.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-50980.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "propyl 3-oxidanylidenebutanoate" "acetoacetic acid, propyl ester" "propyl 3-oxobutanoate" "butanoic acid, 3-oxo-, propyl ester" "acetoacetic acid propyl ester" "acetoacetic acid n-propyl ester" "butanoic acid,3-oxo-,propyl ester" "propyl acetoacetate;propyl 3-oxobutanoate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -617670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     506.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-431230.0
 }

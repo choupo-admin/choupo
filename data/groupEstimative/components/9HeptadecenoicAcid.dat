@@ -35,6 +35,7 @@ groups
 aliases     ( "heptadec-9-enoic acid" "9-heptadecenoic acid, (e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -627260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     864.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-171430.0
 }

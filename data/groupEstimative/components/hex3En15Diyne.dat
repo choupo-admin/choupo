@@ -35,6 +35,7 @@ groups
 aliases     ( "1,5-hexadiyne-3-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   533850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     322.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=526000.0
 }

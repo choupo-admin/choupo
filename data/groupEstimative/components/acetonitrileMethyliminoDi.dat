@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[cyanomethyl(methyl)amino]ethanenitrile" "2,2'-(methylimino)diacetonitrile" "2-[cyanomethyl(methyl)amino]acetonitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   250760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     379.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=368360.0
 }

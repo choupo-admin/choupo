@@ -35,6 +35,7 @@ groups
 aliases     ( "1-cyanodecane" "decyl cyanide" "n-decyl cyanide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -105490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     590.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=174920.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-bromanyloctanoate" "ethyl 2-bromocaprylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -545960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     638.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-265170.0
 }

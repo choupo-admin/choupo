@@ -35,6 +35,7 @@ groups
 aliases     ( "hentetracontane, analytical standard" "DB-243573" "NS00044410" "Q11878802" "C41" "nc41" "n-c41" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -889570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1753.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=294340.0
 }

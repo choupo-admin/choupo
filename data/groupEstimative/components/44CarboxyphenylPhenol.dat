@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(4-hydroxyphenyl)benzoic acid" "4'-hydroxy-4-biphenylcarboxylic acid" "4'-hydroxybiphenyl-4-carboxylic acid" "4-hydroxy-4'-biphenylcarboxylic acid" "[1,1'-biphenyl]-4-carboxylicacid, 4'-hydroxy-" "4-biphenylcarboxylic acid, 4'-hydroxy-" "q322" "4'-hydroxy[1,1'-biphenyl]-4-carboxylic acid" "[1,1'-biphenyl]-4-carboxylic acid, 4'-hydroxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -377640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     522.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-224760.0
 }

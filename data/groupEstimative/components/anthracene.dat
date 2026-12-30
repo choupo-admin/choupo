@@ -35,6 +35,7 @@ groups
 aliases     ( "anthracin" "paranaphthalene" "green oil" "tetra olive n2g" "anthracen" "anthracene, pure" "anthracen [german]" "bis-alkylamino anthracene" "anthracene solution" "anthracene oil (coal tar fraction)" "coal tar pitch volatiles: anthracene" "acene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   274910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     370.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=383080.0
 }

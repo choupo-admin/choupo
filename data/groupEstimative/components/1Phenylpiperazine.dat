@@ -35,6 +35,7 @@ groups
 aliases     ( "n-phenylpiperazine" "phenylpiperazine" "piperazine, 1-phenyl-" "n-phenyldiethylenediamine" "1-phenyl-piperazine" "1-phenylpiperazinehydrochloride" "1-fenylpiperazin" "n phenyl piperazine" "n-phenyl piperazine" "1-phenyl piperazine" "1- phenylpiperazine" "4004-95-9 (di-hydrochloride)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   172960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     440.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=388480.0
 }

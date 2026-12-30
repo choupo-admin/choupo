@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methyl-3-phenyl-azetidine" "azetidine, 3-methyl-3-phenyl-" "azetidine,3-methyl-3-phenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   106490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     432.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=276600.0
 }

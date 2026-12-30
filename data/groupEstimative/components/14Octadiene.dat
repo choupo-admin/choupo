@@ -35,6 +35,7 @@ groups
 aliases     ( "octa-1,4-diene" "1,4-octadiene, (z)-" "1,4-octadiene;trans-1,4-octadiene;(4e)-1,4-octadiene;1,4-octadiene,c&t;octadiene(cis-andtrans-mixture);1,4-octadiene (cis- and trans- mixture);octa-1,4-diene;1,4-octadiene 97%" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   34200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     456.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=184540.0
 }

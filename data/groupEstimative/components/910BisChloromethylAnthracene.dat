@@ -35,6 +35,7 @@ groups
 aliases     ( "9,10-di(chloromethyl)anthracene" "9,10-bis-(chloromethyl)-anthracene" "anthracene, 9,10-bis(chloromethyl)-" "9,10-bis(chlormethyl)anthracene" "uosroerwqjtvnu-uhfffaoysa-" "9,10-bis-chloromethyl-anthracene" "anthracene,10-bis(chloromethyl)-" "9, 10-di(chloromethyl)anthracene" "9,10-dis-(chloromethyl)anthracene" "n959" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   179210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     503.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=356800.0
 }

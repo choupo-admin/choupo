@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-5-methoxy-aniline" "6-chloro-m-anisidine" "2-chloro-5-methoxyanilinehydrochloride" "2-chloro-5-methoxybenzenamine hydrochloride" "2-chloro-5-methoxyanilinium chloride" "3-amino-4-chloroanisole" "2-chloro-5-methoxyanilline" "2-chloro-5-methoxyphenylamine" "benzenamine, 2-chloro-5-methoxy-" "2-chloro-5-methoxy aniline" "2-chloro-5-methoxy-phenylamine" "q967" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -88390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     406.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=50730.0
 }

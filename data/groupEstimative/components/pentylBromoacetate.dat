@@ -35,6 +35,7 @@ groups
 aliases     ( "pentyl 2-bromanylethanoate" "bromoacetic acid, pentyl ester" "pentyl 2-bromoacetate" "acetic acid, bromo-, pentyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -478760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     530.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-287990.0
 }

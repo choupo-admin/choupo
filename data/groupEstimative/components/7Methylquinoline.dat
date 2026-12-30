@@ -35,6 +35,7 @@ groups
 aliases     ( "m-toluquinoline" "quinoline, 7-methyl-" "7-methyl-quinoline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   199190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     336.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=319800.0
 }

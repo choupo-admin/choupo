@@ -35,6 +35,7 @@ groups
 aliases     ( "(1s)-3-[(z)-2-[(1r,3ar,7ar)-7a-methyl-1-[(2r)-6-methylheptan-2-yl]-1,2,3,3a,6,7-hexahydroinden-4-yl]ethenyl]-4-methyl-cyclohex-3-en-1-ol" "previtamin d3" "(3beta,6z)-9,10-secocholesta-5(10),6,8-trien-3-ol" "precalciferol" "precholecalciferol" "(6z)-(3s)-9,10-seco-5(10),6,8-cholestatrien-3-ol" "9,10-secocholesta-5(10),6,8-trien-3" "a-ol" "previtamin d3 / precholecalciferol / (6z)-tacalciol" "(3" "a,6z)-9,10-secocholesta-5(10),6,8-trien-3-ol" "(1s)-3-[(1z)-2-[(1r,3ar,7ar)-1-[(1r)-1,5-dimethylhexyl]-2,3,3a,6,7,7a-hexahydro-7a-methyl-1h-inden-4-yl]ethenyl]-4-methyl-3-cyclohexen-1-ol" "(1s)-3-[(z)-2-[(1r,3ar,7ar)-7a-methyl-1-[(2r)-6-methylheptan-2-yl]-1,2,3,3a,6,7-hexahydroinden-4-yl]ethenyl]-4-methylcyclohex-3-en-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -388690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1015.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=242460.0
 }

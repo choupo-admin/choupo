@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-cyclohexylideneethanoate" "methyl 2-cyclohexylideneacetate" "cyclohexylideneacetic acid methyl ester" "acetic acid, cyclohexylidene-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -395680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     541.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-207850.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-diethyl-2-oxidanyl-2-phenyl-ethanamide" "n,n-diethyl-2-hydroxy-2-phenylacetamide" "mandelamide, n,n-diethyl-" "2-hydroxy-2-phenyl-n,n-diethylacetamide" "n,n-diethyl-alpha-hydroxybenzeneacetamide" "benzeneacetamide, n,n-diethyl-alpha-hydroxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -257040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     601.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=5170.0
 }

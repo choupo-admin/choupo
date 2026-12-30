@@ -35,6 +35,7 @@ groups
 aliases     ( "n-ethyl-n-methyl-4,4-dithiophen-2-yl-but-3-en-2-amine" "3-buten-2-amine, n-ethyl-n-methyl-4,4-di-2-thienyl-" "emethibutin" "etilmetiltiambutene" "etilmetiltiambuteno" "ethylmethylthiambutenum" "aethylmethylthiambutenum" "etilmetiltiambutene [dcit]" "ethylmethylthiambutenum [inn-latin]" "n-ethyl-n,1-dimethyl-3,3-di-2-thienylallylamine" "allylamine, n-ethyl-n,1-dimethyl-3,3-di-2-thienyl-" "n-ethyl-n-methyl-4,4-dithiophen-2-ylbut-3-en-2-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   277090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     658.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=524250.0
 }

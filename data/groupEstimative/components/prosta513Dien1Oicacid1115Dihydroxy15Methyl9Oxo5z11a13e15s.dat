@@ -35,6 +35,7 @@ groups
 aliases     ( "7-[(1r,2r,3r)-2-[(3s)-3-methyl-3-oxidanyl-oct-1-enyl]-3-oxidanyl-5-oxidanylidene-cyclopentyl]hept-5-enoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1023710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     862.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-429790.0
 }

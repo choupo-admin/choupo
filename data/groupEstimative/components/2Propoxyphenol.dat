@@ -35,6 +35,7 @@ groups
 aliases     ( "phenol, 2-propoxy-" "o-propoxyphenol" "jfsvgkrarhiicj-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -302090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     437.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-122310.0
 }

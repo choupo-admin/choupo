@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethyl anthranilate" "methyl n-methylanthranilate" "methyl methylaminobenzoate" "methyl methanthranilate" "benzoic acid, 2-(methylamino)-, methyl ester" "methyl methylanthranilate" "2-methylaminomethyl benzoate" "methyl o-(methylamino)benzoate" "methyl n-methyl-o-anthranilate" "anthranilic acid, n-methyl-, methyl ester" "methyl-n-methylanthranilate" "n-methylanthranilic acid, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -267840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     485.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-93300.0
 }

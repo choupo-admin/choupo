@@ -35,6 +35,7 @@ groups
 aliases     ( "buta-1,3-diene;ethenylbenzene;2-ethylhexyl prop-2-enoate;methyl 2-methylprop-2-enoate;prop-2-enenitrile" "buta-1,3-diene; 2-ethylhexyl prop-2-enoate; methyl 2-methylprop-2-enoate; prop-2-enenitrile; styrene" "2-propenoic acid, 2-methyl-, methyl ester, polymer with 1,3-butadiene, ethenylbenzene, 2-ethylhexyl 2-propenoate and 2-propenenitrile" "2-ethylhexyl acrylate, methyl methacrylate, 1,3-butadiene, styrene, acrylonitrile polymer;2-propenoic acid, 2-methyl-, methyl ester, polymer with 1,3-butadiene, ethenylbenzene, 2-ethylhexyl 2-propenoate and 2-propenenitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -625290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1755.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-68000.0
 }

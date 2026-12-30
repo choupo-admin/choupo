@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(2-ethoxyethyl) decanedioate" "decanedioic acid, bis(2-ethoxyethyl) ester" "a-ethoxyethyl sebacate" "bis(2-ethoxyethyl) sebacate" "sebacic acid, bis(2-ethoxyethyl) ester" "decanedioic acid, 1,10-bis(2-ethoxyethyl) ester" "beta-ethoxyethyl sebacate" "decanedioic acid,1,10-bis(2-ethoxyethyl) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1313850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     982.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-730060.0
 }

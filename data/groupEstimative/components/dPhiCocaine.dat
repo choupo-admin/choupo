@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl (1s,3s,4s,5r)-8-methyl-3-(phenylcarbonyloxy)-8-azabicyclo[3.2.1]octane-4-carboxylate" "(r)-pseudococaine" "(+)-pseudococaine" "pseudococaine (6ci,7ci)" "8-azabicyclo[3.2.1]octane-2-carboxylic acid, 3-(benzoyloxy)-8-methyl-, methyl ester, [1r-(2-endo,3-exo)]-" "2alpha-carbomethoxy-3beta-benzoyloxytropane" "methyl (1s,3s,4s,5r)-3-benzoyloxy-8-methyl-8-azabicyclo[3.2.1]octane-4-carboxylate" "1alphah,5alphah-tropane-2alpha-carboxylic acid, 3beta-hydroxy-, methyl ester, benzoate (ester) (8ci)" "8-azabicyclo[3.2.1]octane-2-carboxylic acid, 3-(benzoyloxy)-8-methyl-, methyl ester, (1r,2s,3s,5s)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -625950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     585.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-211310.0
 }

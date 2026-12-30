@@ -35,6 +35,7 @@ groups
 aliases     ( "4-oxidanylphthalic acid" "4-hydroxybenzene-1,2-dicarboxylic acid" "1,2-benzenedicarboxylic acid, 4-hydroxy-" "4-hydroxy-1,2-benzenedicarboxylic acid" "3,4-dicarboxyphenol" "1,2-benzenedicarboxylicacid, 4-hydroxy-" "phthalicacid, 4-hydroxy- (6ci,7ci,8ci);4-hydroxy-1,2-benzenedicarboxylic acid;4-hydroxyphthalic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -861240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     487.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-723180.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methylidenecyclohexene" "cyclohexene,4-methylene-" "cyclohexene, 4-methylene-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   28870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     376.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=123260.0
 }

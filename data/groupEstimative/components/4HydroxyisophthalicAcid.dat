@@ -35,6 +35,7 @@ groups
 aliases     ( "4-oxidanylbenzene-1,3-dicarboxylic acid" "eupirina" "4-hydroxy-m-phthalic acid" "isophthalic acid, 4-hydroxy-" "4-hydroxy-1,3-benzenedicarboxylic acid" "4-hipa" "4-hydroxybenzene-1,3-dicarboxylic acid" "4-hydroxy-1,3-benzenedecarboxylic acid" "4-hydroxy isophthalic acid" "1,3-benzenedicarboxylicacid, 4-hydroxy-" "1,3-benzenedicarboxylic acid, 4-hydroxy-" "1,3-benzenedicarboxylic acid, 4-hydroxy- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -861240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     487.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-723180.0
 }

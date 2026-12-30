@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-(4-methylphenyl)ethanoate" "ethyl 2-(4-methylphenyl)acetate" "ethyl 4-methylphenylacetate" "ethyl-p-tolylacetate" "ethyl-4-tolylacetate" "ethyl(4-methylphenyl)acetate" "ethyl 4-tolylacetate" "ethyl 2-(p-tolyl)acetate" "p-tolylacetic acid ethyl ester" "btrgzbixplfvnk-uhfffaoysa-" "4-methylphenylacetic acid ethylester" "4-methylphenylacetic acid ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -362590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     523.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-165850.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(3,3-dimethoxy-2-methyl-propyl)-4-propan-2-yl-benzene" "1-(3,3-dimethoxy-2-methylpropyl)-4-(1-methylethyl)benzene" "propionaldehyde, 2-(para-isopropylbenzyl)-, dimethyl acetal" "alpha-methyl-para-isopropylhydrocinnamic aldehyde dimethyl acetal" "benzene, 1-(3,3-dimethoxy-2-methylpropyl)-4-(1-methylethyl)-" "hydrocinnamaldehyde, p-isopropyl-alpha-methyl-, dimethyl acetal" "1-(3,3-dimethoxy-2-methylpropyl)-4-propan-2-ylbenzene" "1-(3,3-dimethoxy-2-methylpropyl)-4-(propan-2-yl)benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -408150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     621.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-39120.0
 }

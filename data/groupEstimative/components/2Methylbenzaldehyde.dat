@@ -40,6 +40,7 @@ groups
 aliases     ( "o-tolualdehyde" "o-toluylaldehyde" "2-formyltoluene" "2-tolualdehyde" "o-tolylaldehyde" "benzaldehyde, 2-methyl-" "o-toluic aldehyde" "o-methylbenzaldehyde" "2-methyl-benzaldehyde" "o-methylbenazldehyde" "toluic aldehyde" "o-tolualdehyde, a" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   93060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     435.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=163220.0
 }

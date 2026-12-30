@@ -35,6 +35,7 @@ groups
 aliases     ( "hexane-1,6-diamine;prop-2-enal" "1,6-hexanediamine, acrolein copolymer" "acrolein, 1,6-hexamethylenediamine polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -233280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     731.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=41360.0
 }

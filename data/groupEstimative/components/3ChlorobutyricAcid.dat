@@ -35,6 +35,7 @@ groups
 aliases     ( "3-chloranylbutanoic acid" "butanoic acid, 3-chloro-" "3-chlorobutanoic acid" "butyric acid, 3-chloro-" "beta-chlorobutyric acid" ".beta.-chlorobutyric acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -497180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     388.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-375480.0
 }

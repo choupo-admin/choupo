@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-propan-2-yloxyethoxy)ethanol" "isopropyl carbitol" "glycosolve dip" "diethylene glycol isopropyl ether" "2-(2-(1-methylethoxy)ethoxyl)ethanol" "ethanol, 2-(2-(1-methylethoxy)ethoxy)-" "ethanol, 2-(2-(1-methylethoxy)ethoxyl)-" "ethanol, 2-[2-(1-methylethoxy)ethoxy]-" "ethanol, 2-(2-isopropoxyethoxy)-" "ethanol, 2-(2-isopropoxyethoxy)- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -609760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     492.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-341200.0
 }

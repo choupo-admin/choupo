@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(diethylaminomethyl)-4-[3-(diethylaminomethyl)-4-oxidanyl-5-prop-2-enyl-phenyl]-6-prop-2-enyl-phenol" "camoform" "camoform hydrochloride" "bialamicol hydrochloride" "biallylamicol hydrochloride" "paa 701 dihydrochloride" "biallylamicol dihydrochlorde" "bialamicolum" "biallylamicol" "(1,1'-biphenyl)-4,4'-diol, 3,3'-bis((diethylamino)methyl)-5,5'-di-2-propenyl-" "[1,1'-biphenyl]-4,4'-diol, 3,3'-bis[(diethylamino)methyl]-5,5'-di-2-propenyl-" "bialamicol [inn:ban]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -162770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1085.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=459180.0
 }

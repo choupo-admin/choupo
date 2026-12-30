@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-propylphenyl) 4-methoxybenzoate" "4-propylphenyl p-anisate" "4-methoxybenzoic acid, 4-n-propylphenyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -393590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     655.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-117550.0
 }

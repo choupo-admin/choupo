@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,2-tris(fluoranyl)-1-methoxy-ethanol" "2,2,2-trifluoro-1-methoxyethanol" "fluoral methyl hemiacetal" "ethanol, 2,2,2-trifluoro-1-methoxy-" "trifluoroacetaldehyde hemi methyl acetal" "1-methoxy-2,2,2-trifluoroethanol" "trifluoroacetaldehyde methyl hemiacetal, tech" "trifluoroacetaldehyde methyl hemiacetal, tech." "ethanol, 1-methoxy-2,2,2-trifluoro-" "fluoral hemimethylacetal" "gwtbcuwzavmaqv-uhfffaoysa-" "trifuoroacetaldehyde hemimethylacetal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -992060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     381.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-851470.0
 }

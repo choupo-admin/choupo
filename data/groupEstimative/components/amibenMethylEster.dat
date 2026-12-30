@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 3-azanyl-2,5-bis(chloranyl)benzoate" "chloramben-methyl" "chloramben methyl" "methyl chloramben" "methyl 3-amino-2,5-dichlorobenzoate" "amchem 65-81-b" "chloramben, methyl ester" "benzoic acid, 3-amino-2,5-dichloro-, methyl ester" "chloramben methyl ester" "chloramben-methyl [iso]" "3-amino-2,5-dichlorobenzoic acid methyl ester" "2,5-dichloro-3-aminobenzoic acid, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -321300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     512.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-167780.0
 }

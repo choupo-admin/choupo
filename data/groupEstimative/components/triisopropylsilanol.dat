@@ -40,6 +40,7 @@ groups
 aliases     ( "oxidanyl-tri(propan-2-yl)silane" "silanol, tris(1-methylethyl)-" "hydroxy-tri(propan-2-yl)silane" "silanol,1,1,1-tris(1-methylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -508780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     655.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-224000.0
 }

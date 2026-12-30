@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-chlorophenyl)methanol" "benzenemethanol, 2-chloro-" "benzyl alcohol, o-chloro-" "(2-chlorophenyl)methan-1-ol" "2-chlorobenzenemethanol" "o-chlorobenzyl alcohol" "(2-chlorophenyl)-methanol" "2-chloro-benzenemethanol" "2-chlorobenzenemethanol;(2-chlorophenyl)methanol;o-chlorobenzyl alcohol;benzylalcohol, o-chloro- (6ci,8ci);" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -130720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     400.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-37910.0
 }

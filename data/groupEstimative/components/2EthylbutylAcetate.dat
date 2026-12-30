@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethylbutyl ethanoate" "acetic acid, 2-ethylbutyl ester" "acetic acid 2-ethylbutyl ester" "2-ethyl butyl acetate" "beta-ethylbutyl acetate" "hqlkzwrsohterr-uhfffaoysa-" "1-butanol,2-ethyl-, acetate (6ci);2-ethylbutyl acetate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -531010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     509.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-296330.0
 }

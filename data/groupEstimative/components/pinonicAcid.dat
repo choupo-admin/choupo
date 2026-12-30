@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3-ethanoyl-2,2-dimethyl-cyclobutyl)ethanoic acid" "cyclobutaneacetic acid, 3-acetyl-2,2-dimethyl-" "cis-pinonic acid" "3-acetyl-2,2-dimethyl-cyclobutaneacetic acid" "cis-3-acetyl-2,2-dimethylcyclobutylacetic acid" "2-(3-acetyl-2,2-dimethylcyclobutyl)acetic acid" "3-acetyl-2,2-dimethylcyclobutaneacetic acid" "cyclobutaneacetic acid,2-dimethyl-" "(+) pinonic acid" "(+)-pinonic acid" "cyclobutaneacetic acid, 3-acetyl-2,2-dimethyl-, (1r,3r)-rel-" "pinonic acid (mixed isomers)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -671380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     539.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-411770.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "diphenylene" "cyclobutadibenzene" "dibenzocyclobutadiene" "1,1'-biphenylene" "biphenylene (8ci)(9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   270730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     290.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=360480.0
 }

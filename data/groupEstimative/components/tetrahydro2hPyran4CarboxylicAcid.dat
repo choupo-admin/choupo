@@ -35,6 +35,7 @@ groups
 aliases     ( "oxane-4-carboxylic acid" "tetrahydropyran-4-yl-carboxylic acid" "tetrahydropyran-4-carboxylic acid" "4-carboxytetrahydro-2h-pyran" "2h-pyran-4-carboxylic acid, tetrahydro-" "2h-3,4,5,6-tetrahydropyran-4-carboxylic acid" "ht176" "tetrahydro-pyran-4-carboxylic acid" "tetrahydropyran-4- carboxylic acid" "tetrahydro-2h-pyran-4-carboxylicacid" "tetrahydropyran-4-yl-carboxylic acid," "tetrahydro-4-pyrancarboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -595120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     361.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-405940.0
 }

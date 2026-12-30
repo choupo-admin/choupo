@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propenoic acid, 2-methyl-, methyl ester, polymer with n-(3-(dimethylamino)propyl)-2-methyl-2-propenamide and ethyl 2-propenoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -928160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1275.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-403490.0
 }

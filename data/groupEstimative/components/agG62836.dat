@@ -35,6 +35,7 @@ groups
 aliases     ( "hexane-1,6-diamine;hexanedioic acid;2-oxidanylbenzoic acid" "hexane-1,6-diamine; hexanedioic acid; 2-hydroxybenzoic acid" "hexanedioic acid, polymer with 1,6-hexanediamine and 2-hydroxybenzoic acid, depolymd." );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1582740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1294.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1041460.0
 }

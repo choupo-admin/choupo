@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(4-methoxy-2-methyl-6-oxidanyl-phenyl)carbonyloxy-2-methyl-6-oxidanyl-benzoic acid" "lecanoric acid methyl ether" "4-((4-methoxy-6-methylsalicyloyl)oxy)-6-methylsalicylic acid" "2,6-cresotic acid, 4-methoxy-, 4-ester with 6-methyl-beta-resorcylate" "2-hydroxy-4-[2-hydroxy-4-methoxy-6-methylbenzoyloxy]-6-methylbenzoic acid" "evernic acid, pruiss" "2-hydroxy-4-(2-hydroxy-4-methoxy-6-methylbenzoyloxy)-6-methylbenzoic acid" "benzoic acid, 2-hydroxy-4-((2-hydroxy-4-methoxy-6-methylbenzoyl)oxy)-6-methyl-" "benzoic acid, 2-hydroxy-4-[(2-hydroxy-4-methoxy-6-methylbenzoyl)oxy]-6-methyl-" "2, 4-methoxy-, 4-ester with 6-methyl-.beta.-resorcylate" "2,6-cresotic acid, 4-methoxy-, 4-ester with 6-methyl-beta-resorcylic acid" "2-hydroxy-4-(2-hydroxy-4-methoxy-6-methylbenzoyl)oxy-6-methylbenzoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1121420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     749.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-789960.0
 }

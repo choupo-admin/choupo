@@ -35,6 +35,7 @@ groups
 aliases     ( "tomatidin" "5alpha-tomatidan-3beta-ol" "(3beta,5alpha,22beta,25s)-spirosolan-3-ol" "(3beta,5alpha,25s)-spirosolan-3-ol" "prestwick_473" "ambap77-59-8" "5alpha-tomatidan-3beta-ol (8ci)" "(22s,25s)-5alpha-spirosolan-3beta-ol" "spirosolan-3-ol, (3beta,5alpha,22beta,25s)-" "spirosolan-3-ol, (3beta,5alpha,22beta,25s)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -529670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     753.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=258300.0
 }

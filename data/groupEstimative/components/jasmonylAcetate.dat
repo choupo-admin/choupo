@@ -35,6 +35,7 @@ groups
 aliases     ( "hex-2-enyl 2-cyclopentylethanoate" "hex-2-enyl 2-cyclopentylacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -451230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     656.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-135020.0
 }

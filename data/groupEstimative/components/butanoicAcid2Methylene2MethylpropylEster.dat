@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylpropyl 2-methylidenebutanoate" "isobutyl 2-ethylacrylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -436010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     539.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-208620.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-2,3-bis(oxidanyl)but-2-enedioic acid" "maleic acid, dihydroxy-" "2-butenedioic acid,3-dihydroxy-, (z)-" "2,3-dihydroxymaleic acid" "maleic acid, dihydroxy- (8ci)" "2-butenedioic acid, 2,3-dihydroxy-, (z)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1033250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     504.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-915540.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-(3,3-dimethylcyclohexylidene)ethanoate" "acetic acid, (3,3-dimethylcyclohexylidene)-, ethyl ester, (2e)-" "acetic acid, (3,3-dimethylcyclohexylidene)-, ethyl ester, (2z)-" "acetic acid, 2-(3,3-dimethylcyclohexylidene)-, ethyl ester, (2e)-" "acetic acid, 2-(3,3-dimethylcyclohexylidene)-, ethyl ester, (2z)-" "acetic acid, (3,3-dimethylcyclohexylidene)-, ethyl ester, (z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -462700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     685.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-195790.0
 }

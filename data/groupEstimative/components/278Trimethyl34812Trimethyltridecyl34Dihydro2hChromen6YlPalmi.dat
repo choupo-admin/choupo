@@ -35,6 +35,7 @@ groups
 aliases     ( "[2,7,8-trimethyl-3-(4,8,12-trimethyltridecyl)-3,4-dihydro-2h-chromen-6-yl] hexadecanoate" "3,4-dihydro-2,7,8-trimethyl-3-(4,8,12-trimethyltridecyl)-2h-1-benzopyran-6-yl hexadecanoate" "hexadecanoic acid, 3,4-dihydro-2,7,8-trimethyl-3-(4,8,12-trimethyltridecyl)-2h-1-benzopyran-6-yl ester" "2,7,8-trimethyl-3-(4,8,12-trimethyltridecyl)-3,4-dihydro-2h-chromen-6-yl hexadecanoate" "hexadecanoic acid,3,4-dihydro-2,7,8-trimethyl-3-(4,8,12-trimethyltridecyl)-2h-1-benzopyran-6-ylester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1179660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1597.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=30620.0
 }

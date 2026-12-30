@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethylhexyl 2-[8-(2-ethylhexoxy)-8-oxidanylidene-octyl]-5-hexyl-cyclohexane-1-carboxylate" "2-ethylhexyl 2-[8-(2-ethylhexoxy)-8-oxooctyl]-5-hexylcyclohexane-1-carboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1438490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1565.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-355930.0
 }

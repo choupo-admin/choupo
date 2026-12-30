@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-aminophenyl)-phenyl-methanol" "(4-aminophenyl)(phenyl)methanol" "agn-pc-00mzkc" "(4-aminophenyl)-phenylmethanol" "benzenemethanol,4-amino-a-phenyl-" "(s)-(4-aminophenyl)-phenylmethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   26220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     536.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=200960.0
 }

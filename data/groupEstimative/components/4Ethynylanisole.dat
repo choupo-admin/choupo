@@ -35,6 +35,7 @@ groups
 aliases     ( "1-ethynyl-4-methoxy-benzene" "1-ethynyl-4-methoxybenzene" "4-methoxyphenylacetylene" "4'-methoxyphenyl acetylene" "4'-methoxyphenylacetylene" "1-eth-1-ynyl-4-methoxybenzene" "benzene, 1-ethynyl-4-methoxy-" "p-ethynylanisole" "4-methoxyphenyl acetylene" "4-ethynyl-1-methoxybenzene" "k952" "1-ethynyl-4-methoxybenzene; (4-methoxyphenyl)acetylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   155650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     374.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=245750.0
 }

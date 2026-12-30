@@ -35,6 +35,7 @@ groups
 aliases     ( "7-oxabicyclo(2.2.1)hept-2-ene, 5,6-bis(methylene)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   25250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     165.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=175880.0
 }

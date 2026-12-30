@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl (1s,3s,4r,5r)-8-methyl-3-(phenylcarbonyloxy)-8-azabicyclo[3.2.1]octane-4-carboxylate" "cocaethylene" "homococaine" "homocaine" "ethyl benzoylecgonine" "cocaethyline" "benzoylethylecgonin" "ecgonine ethyl ester benzoate (ester)" "benzoylecgonine ethyl ester" "cocethyline" "ecgonine ethyl ester benzoate" "ethylbenzoylecgonine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -646590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     624.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-202890.0
 }

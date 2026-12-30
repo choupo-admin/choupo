@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(2-phenylethyl)-2-(1-phenylpropan-2-yl)diazane" "1-(alpha-methylphenethyl)-2-phenethylhydrazine" "hydrazine, 1-(alpha-methylphenethyl)-2-phenethyl-" "1-phenethyl-2-(1-phenylpropan-2-yl)hydrazine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   180510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     677.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=493420.0
 }

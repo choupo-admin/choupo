@@ -35,6 +35,7 @@ groups
 aliases     ( "dec-4-enoic acid" "4-decenoic acid, (4e)-" "4-decenoic acid, (4z)-" "trans-4-decenoic acid" "4-decenoicacid, (e)-; (e)-4-decenoic acid; trans-4-decenoic acid" "4-decenoicacid, (z)- (8ci);4-cis-decenoic acid;obtusilic acid;cis-4-decenoic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -482780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     592.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-230370.0
 }

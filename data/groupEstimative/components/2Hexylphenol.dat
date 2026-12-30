@@ -35,6 +35,7 @@ groups
 aliases     ( "o-hexylphenol" "phenol, o-hexyl-" "phenol, 2-hexyl-" "2-n-hexylphenol" "phenol, 2-hexyl- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -231790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     543.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=7950.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(2s,3s)-2-azanyl-3-methyl-pentan-1-ol" "(s)-(+)-isoleucinol" "(2s,3s)-2-amino-3-methylpentan-1-ol" "l-(+)-isoleucinol" "h-isoleucinol" "l(+)-isoleucinol" "(2s,3s)-2-amino-3-methyl-1-pentanol" "(2s,3s)-(+)-2-amino-3-methyl-1-pentanol" "1-pentanol,2-amino-3-methyl-, l-erythro- (8ci);(2s,3s)-2-amino-3-methylpentan-1-ol;(2s,3s)-isoleucinol;(s)-isoleucinol;(s)-sec-leucinol;l-isoleucinol;[(1s,2s)-1-(hydroxymethyl)-2-methylbutyl]amine;l-ile-ol;h-isoleucinol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -296170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     473.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-75610.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "dibenzo[de,qr]naphthacene" "dibenzo[de,qr]tetracene" "naphtho(2,3-e)pyrene" "dibenzo(de,qr)naphthacene" "naphtho-(2',3':4,5)-pyrene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   561850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     412.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=752580.0
 }

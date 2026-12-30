@@ -35,6 +35,7 @@ groups
 aliases     ( "2-hexan-3-ylphenol" "2-(hexan-3-yl)phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -237070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     533.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=5510.0
 }

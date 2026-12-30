@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[1-(4-bromophenyl)-1-phenyl-ethoxy]-n,n-dimethyl-ethanamine" "embramine [inn:ban]" "embraminum [inn-latin]" "bromadryl" "mebrophenhydramine" "embramine hydrochloride" "2-(1-(4-bromophenyl)-1-phenylethoxy)-n,n-dimethylethanamine" "2-(p-bromo-alpha-methyl-alpha-phenylbenzyloxy)-n,n-dimethylethyl amine" "2-((p-bromo-.alpha.-methyl-.alpha.-phenylbenzyl)oxy)-n,n-dimethylethylamine" "2-((p-bromo-alpha-methyl-alpha-phenylbenzyl)oxy)-n,n-dimethylethylamine" "ethylamine, 2-((p-bromo-.alpha.-methyl-.alpha.-phenylbenzyl)oxy)-n,n-dimethyl-" "ethylamine, 2-((p-bromo-alpha-methyl-alpha-phenylbenzyl)oxy)-n,n-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     677.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=338810.0
 }

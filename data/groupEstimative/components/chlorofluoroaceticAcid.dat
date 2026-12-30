@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-2-fluoranyl-ethanoic acid" "chloro(fluoro)acetic acid" "acetic acid, chlorofluoro-" "2-chloro-2-fluoroacetic acid" "2-chloro-2-fluoroethanoic acid" "acetic acid,2-chloro-2-fluoro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -652010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     342.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-587130.0
 }

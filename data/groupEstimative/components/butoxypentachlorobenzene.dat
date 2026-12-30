@@ -35,6 +35,7 @@ groups
 aliases     ( "1-butoxy-2,3,4,5,6-pentakis(chloranyl)benzene" "benzene, butoxypentachloro-" "pentachlorophenyl butyl ether" "ether, butyl pentachlorophenyl (6ci,7ci)" "1-butoxy-2,3,4,5,6-pentachlorobenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -281470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     586.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-67070.0
 }

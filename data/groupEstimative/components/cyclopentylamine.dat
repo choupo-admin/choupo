@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopentanamine" "aminocyclopentane" "1cb" "nisgsntvmoosjq-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -52260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     351.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=94220.0
 }

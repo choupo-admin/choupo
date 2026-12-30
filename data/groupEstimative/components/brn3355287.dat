@@ -35,6 +35,7 @@ groups
 aliases     ( "naphtho[1,2-b]phenanthren-14-amine" "dibenz(a,h)anthracene, 7-amino-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   491310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     497.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=701300.0
 }

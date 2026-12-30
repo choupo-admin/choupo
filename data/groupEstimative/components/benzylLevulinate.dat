@@ -35,6 +35,7 @@ groups
 aliases     ( "(phenylmethyl) 4-oxidanylidenepentanoate" "benzyl 4-oxovalerate" "benzyl 4-oxopentanoate" "phenylmethyl 4-oxopentanoate" "pentanoic acid, 4-oxo-, phenylmethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -484340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     594.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-276720.0
 }

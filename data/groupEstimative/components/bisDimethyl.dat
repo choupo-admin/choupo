@@ -36,6 +36,7 @@ groups
 aliases     ( "[[bis[(dimethyl-$l^{3}-silanyl)oxy]-phenyl-silyl]oxy-(dimethyl-$l^{3}-silanyl)oxy-phenyl-silyl]oxy-dimethyl-silicon" "tetrasiloxane, 3,5-bis((dimethylsilyl)oxy)-1,1,7,7-tetramethyl-3,5-diphenyl-" "tetrasiloxane, 3,5-bis[(dimethylsilyl)oxy]-1,1,7,7-tetramethyl-3,5-diphenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1090650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1322.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-601700.0
 }

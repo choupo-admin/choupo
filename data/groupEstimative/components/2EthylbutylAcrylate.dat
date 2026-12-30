@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethylbutyl prop-2-enoate" "2-propenoic acid, 2-ethylbutyl ester" "acrylic acid, 2-ethylbutyl ester" "2-ethylbutylacrylate" "2-ethylbutyl 2-propenoate" "2-ethylbutylester kyseliny akrylove" "2-propenoic acid,2-ethylbutyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -426220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     543.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-200070.0
 }

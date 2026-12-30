@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4,6-tritert-butylphenol" "voidox" "alkofen b" "phenol, 2,4,6-tris(1,1-dimethylethyl)-" "2,4,6-tris(tert-butyl)phenol" "phenol, 2,4,6-tri-tert-butyl-" "2,4,6-tri-t-butylphenol" "2,4,6-tris(1,1-dimethylethyl)phenol" "p 23" "tris(1,1-dimethylethyl)phenol" "tm02" "2,4,6-tri-tert-butyl phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -404820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     648.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=47730.0
 }

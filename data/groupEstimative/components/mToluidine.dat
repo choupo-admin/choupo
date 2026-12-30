@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylaniline" "benzenamine, 3-methyl-" "3-toluidine" "3-aminotoluene" "m-toluidin" "m-methylaniline" "m-aminotoluene" "m-tolylamine" "3-amino-1-methylbenzene" "m-methylbenzenamine" "3-methylbenzenamine" "3-aminophenylmethane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   71040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     367.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=177290.0
 }

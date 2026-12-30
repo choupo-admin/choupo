@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[(4-azanylcyclohexyl)methyl]aniline" "benzenamine, 4-((4-aminocyclohexyl)methyl)-" "benzenamine, 4-[(4-aminocyclohexyl)methyl]-" "alpha-(4-aminocyclohexyl)-ptoluidine" "4-[(4-aminocyclohexyl)methyl]aniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   14970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     580.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=311000.0
 }

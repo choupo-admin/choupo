@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(2-hydroxyphenyl)methyl]phenol" "bis(2-hydroxyphenyl)methane" "2,2'-dihydroxydiphenylmethane" "phenol, 2,2'-methylenebis-" "2,2'-bisphenol f" "o-(o-hydroxybenzyl)phenol" "2,2'-methylenebis(phenol)" "phenol,2'-methylenedi-" "phenol,2'-methylenebis-" "2-(2-hydroxybenzyl)phenol" "bis(o-hydroxyphenyl)methane" "phenol, 2,2'-methylenedi-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -193210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     502.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-25840.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-3-[3,4-bis(fluoranyl)phenyl]prop-2-enoic acid" "trans-3,4-difluorocinnamic acid" "(e)-3-(3,4-difluorophenyl)acrylic acid" "(2e)-3-(3,4-difluorophenyl)prop-2-enoic acid" "3-(3,4-difluorophenyl)prop-2-enoic acid" "3,4-difluoro cinnamic acid" "3-(3,4-difluoro-phenyl)-acrylic acid" "i694" "trans-3-(3,4-difluorophenyl)acrylic acid" "(e)-3-(3,4-difluorophenyl)prop-2-enoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -640770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     497.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-535260.0
 }

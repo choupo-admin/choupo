@@ -35,6 +35,7 @@ groups
 aliases     ( "(3e,6e)-deca-3,6-diene" "alkenes, c10-16 poly-" "trans-3,trans-6-decadiene" "(c10-c16)alpha and (c10-c16)internal olefins" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -15290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     532.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=193760.0
 }

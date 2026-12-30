@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,5,5-tetramethylhexan-3-one" "2,2,5,5-tetramethyl-3-hexanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -379810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     494.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-89920.0
 }

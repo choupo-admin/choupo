@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-dimethylhexane-2,5-diol" "2,5-hexanediol, 2,5-dimethyl-" "1,1,4,4-tetramethyl-1,4-butanediol" "2,5-dihydroxy-2,5-dimethylhexane" "dimethylhexanediol" "2,5-dimethylhexanediol" "2,5-dimethyl-hexane-2,5-diol" "1,4,4-tetramethyl-1,4-butanediol" "l099" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -530410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     491.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-251480.0
 }

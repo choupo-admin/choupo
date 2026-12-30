@@ -35,6 +35,7 @@ groups
 aliases     ( "benzenemethanol, a-nonyl-, (as)-" "(s)-(-)-1-phenyl-1-decanol" "benzenemethanol,a-nonyl-, (s)-;(-)-(s)-1-phenyl-1-decanol; (s)-(-)-1-phenyl-1-decanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -294550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     714.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=56990.0
 }

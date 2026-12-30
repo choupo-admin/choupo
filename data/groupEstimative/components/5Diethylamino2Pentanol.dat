@@ -35,6 +35,7 @@ groups
 aliases     ( "5-(diethylamino)pentan-2-ol" "5-diethylaminopentan-2-ol" "2-pentanol, 5-(diethylamino)-" "2-pentanol,5-(diethylamino)-" "oaqyrndeojqvbn-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -319070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     564.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-3580.0
 }

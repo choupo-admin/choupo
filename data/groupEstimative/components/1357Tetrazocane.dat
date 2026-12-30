@@ -35,6 +35,7 @@ groups
 aliases     ( "octahydro-1,3,5,7-tetrazocine" "1,3,5,7-tetrazocine, octahydro-" "1,3,5,7-tetraazacyclooctane" "1,3,5,7-octahydro-1,3,5,7-tetrazocine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   87690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     338.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=341600.0
 }

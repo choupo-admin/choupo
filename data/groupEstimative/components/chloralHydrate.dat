@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,2-tris(chloranyl)ethane-1,1-diol" "noctec" "tosyl" "trichloroacetaldehyde hydrate" "somnote" "chloral monohydrate" "2,2,2-trichloroethane-1,1-diol" "chloraldurat" "chloradorm" "cohidrate" "felsules" "kessodrate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -450320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     387.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-343070.0
 }

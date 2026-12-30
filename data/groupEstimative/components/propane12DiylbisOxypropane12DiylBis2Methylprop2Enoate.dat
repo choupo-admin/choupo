@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[2-[2-(2-methylprop-2-enoyloxy)propoxy]propoxy]propan-2-yl 2-methylprop-2-enoate" "2-propenoic acid, 2-methyl-, (1-methyl-1,2-ethanediyl)bis(oxy(methyl-2,1-ethanediyl)) ester" "2-propenoic acid,2-methyl-, 1,1'-[(1-methyl-1,2-ethanediyl)bis[oxy(methyl-2,1-ethanediyl)]]ester" "2-propenoicacid, 2-methyl-, (1-methyl-1,2-ethanediyl)bis[oxy(methyl-2,1-ethanediyl)] ester(9ci); light ester 3pg; nk ester 3pg; tripropylene glycol dimethacrylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1077770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     897.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-587220.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "12-bromanyldodecan-1-ol" "12-bromo-dodecan-1-ol" "bromo-dodecanol" "12-bromododecan-1-ol" "bdd" "1-dodecanol, 12-bromo-" "1-bromo-12-dodecanol;12-bromo-1-dodecanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -416910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     725.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-72340.0
 }

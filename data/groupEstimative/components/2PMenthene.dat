@@ -35,6 +35,7 @@ groups
 aliases     ( "(3r,6s)-3-methyl-6-propan-2-yl-cyclohexene" "(+)-trans-p-menth-2-ene" "(3s,6r)-3-isopropyl-6-methylcyclohexene" "p-menth-2-ene, trans-" "cyclohexene, 3-methyl-6-(1-methylethyl)-, trans-" "(3r,6s)-3-methyl-6-propan-2-ylcyclohexene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -163250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     425.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=77580.0
 }

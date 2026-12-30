@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranyl-1-(3,4-dimethylphenyl)butan-1-one" "4-chloro-1-(3,4-dimethylphenyl)-1-butanone" "4-chloro-1-(3,4-dimethylphenyl)butan-1-one" "1-(3,4-dimethylphenyl)-4-chlorobutan-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -205740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     564.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=2460.0
 }

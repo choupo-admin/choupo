@@ -35,6 +35,7 @@ groups
 aliases     ( "1-cyclopropyl-1-(4-methylphenyl)ethanol" "dl-1-cyclopropyl-1-(p-tolyl)ethanol" "ethanol, 1-cyclopropyl-1-(p-tolyl)-, dl-" "dl-alpha-cyclopropyl-alpha,p-dimethylbenzyl alcohol" "benzyl alcohol, alpha-cyclopropyl-alpha,p-dimethyl-, dl-" "ethanol, dl-" "benzyl alcohol,p-dimethyl-, dl-" "benzyl alcohol,.alpha.-dimethyl-, (.+-.)-" "alpha-cyclopropyl-alpha,p-dimethylbenzyl alcohol" "alpha-cyclopropyl-alpha-4-dimethylbenzyl alcohol" "dl-.alpha.-cyclopropyl-.alpha.,p-dimethylbenzyl alcohol" "benzyl alcohol, alpha-cyclopropyl-p,alpha-dimethyl-, (+-)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -154130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     432.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=79710.0
 }

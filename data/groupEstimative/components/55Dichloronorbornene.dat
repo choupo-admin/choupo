@@ -35,6 +35,7 @@ groups
 aliases     ( "5,5-bis(chloranyl)bicyclo[2.2.1]hept-2-ene" "5,5-dichlorobicyclo(2.2.1)hept-2-ene" "5,5-dichlorobicyclo[2.2.1]hept-2-ene" "bicyclo(2.2.1)hept-2-ene, 5,5-dichloro-" "bicyclo[2.2.1]hept-2-ene, 5,5-dichloro-" "agn-pc-00kjd5" "(1r,4r)-5,5-dichlorobicyclo[2.2.1]hept-2-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -27170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     324.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=110360.0
 }

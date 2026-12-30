@@ -35,6 +35,7 @@ groups
 aliases     ( "5-tetradecyne, 14,14-dimethoxy-" "9-tetradecynal dimethyl acetal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -370990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     764.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=74200.0
 }

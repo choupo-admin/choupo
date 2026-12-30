@@ -35,6 +35,7 @@ groups
 aliases     ( "bromanyl(chloranyl)methane" "methane, bromochloro-" "methylene chlorobromide" "chlorobromomethane" "bromo(chloro)methane" "chloromethyl bromide" "monochloromonobromomethane" "methylene bromochloride" "mono-chloro-mono-bromo-methane" "borothene" "qmacdxaih@" "bromo-chloro-methane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -53380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     279.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-40070.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-octadec-11-enoic acid" "vaccenic acid" "trans-vaccenic acid" "trans-11-octadecenoic acid" "octadec-11-enoic acid" "trans-11-octadecensaeure" "11-cis-octadecenoic acid" "11-trans-octadecenoic acid" "c18:1n-7" "cis-vaccenoyl alcohol" "octadec-11-ensaeure" "11e-octadecenoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -647900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     903.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-163010.0
 }

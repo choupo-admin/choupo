@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-dimethyl-1,3-thiazolidine" "thiazolidine, 2,2-dimethyl-" "2,2-dimethyltetrahydrothiazole" "822-44-6 (hydrochloride)" "2,2-dimethyl-1,3-thiazolidine;" "u726" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   12260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     413.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=149850.0
 }

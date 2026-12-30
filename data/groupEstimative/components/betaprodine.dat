@@ -35,6 +35,7 @@ groups
 aliases     ( "(1,3-dimethyl-4-phenyl-piperidin-4-yl) propanoate" "alphaprodin" "alphaprodine" "beta-prodine" "1,3-dimethyl-4-phenyl-4-piperidinyl propionate" "betaprodinum [inn-latin]" "prodine" "betaprodine [inn:ban:dcf]" "4-piperidinol, 1,3-dimethyl-4-phenyl-, propanoate (ester), cis-" "4-piperidinol, 1,3-dimethyl-4-phenyl-, propanoate (ester), trans-" "alpha-prodinol" "beta-1,3-dimethyl-4-phenyl-4-propionyloxypiperidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -331410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     716.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=20010.0
 }

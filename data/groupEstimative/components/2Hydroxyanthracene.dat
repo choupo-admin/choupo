@@ -35,6 +35,7 @@ groups
 aliases     ( "anthracen-2-ol" "2-anthracenol" "2-anthranol" "2-anthrol" "beta-hydroxyanthracene" "2-anthrol (8ci)" ".beta.-hydroxyanthracene" "2-anthracenol (9ci)" "2-anthrol;anthracen-2-ol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   97600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     397.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=228460.0
 }

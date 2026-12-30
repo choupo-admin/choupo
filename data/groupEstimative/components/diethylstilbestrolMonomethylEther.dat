@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[(e)-4-(4-methoxyphenyl)hex-3-en-3-yl]phenol" "mestilbol" "monomestrol" "trans-diethylstilbestrol monomethyl ether" "alpha,alpha-diethyl-4'-methoxy-4-stilbenol" "3-p-hydroxyphenyl-4-p-methoxyphenyl-3-hexene" "4-(1-ethyl-2-(4-methoxyphenyl)-1-butenyl)phenol (e)-" "phenol, 4-((1e)-1-ethyl-2-(4-methoxyphenyl)-1-butenyl)-" "phenol, 4-(1-ethyl-2-(4-methoxyphenyl)-1-butenyl)-, (e)-" "mestilbol (van)" "des monomethyl ether" "4-stilbenol, alpha,alpha'-diethyl-4'-methoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -185790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     699.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=127790.0
 }

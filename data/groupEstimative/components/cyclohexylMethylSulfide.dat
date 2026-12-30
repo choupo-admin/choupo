@@ -35,6 +35,7 @@ groups
 aliases     ( "methylsulfanylcyclohexane" "sulfide, cyclohexyl methyl" "cyclohexane, (methylthio)-" "(methylthio)cyclohexane" "cyclohexyl methylsulfide" "cyclohexyl methyl sulphide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -91620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     459.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=65630.0
 }

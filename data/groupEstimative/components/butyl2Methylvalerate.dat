@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl 2-methylpentanoate" "pentanoic acid, 2-methyl-, butyl ester" "fmvuglmjuhfpsj-uhfffaoysa-" "2-methylvaleric acid butyl ester" "2-methylpentanoic acid butyl ester" "valeric acid, 2-methyl-, butyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -572290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     587.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-279490.0
 }

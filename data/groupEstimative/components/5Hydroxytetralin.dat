@@ -35,6 +35,7 @@ groups
 aliases     ( "5,6,7,8-tetrahydronaphthalen-1-ol" "5,6,7,8-tetrahydro-1-naphthol" "1-naphthalenol, 5,6,7,8-tetrahydro-" "5,6,7,8-tetrahydronaphthol" "1-naphthol, 5,6,7,8-tetrahydro-" "tn1" "tetrahydro-.alpha.-naphthol" "5,7,8-tetrahydro-1-naphthol" "1-naphthol,6,7,8-tetrahydro-" "tetrahydro-alpha-naphthol (van)" "1-naphthalenol,6,7,8-tetrahydro-" "5,6,7,8-tetrahydro-alpha-naphthol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -115000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     431.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=37840.0
 }

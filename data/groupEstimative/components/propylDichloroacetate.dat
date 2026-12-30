@@ -35,6 +35,7 @@ groups
 aliases     ( "propyl 2,2-bis(chloranyl)ethanoate" "dichloroacetic acid, propyl ester" "acetic acid, dichloro-, propyl ester" "propyl 2,2-dichloroacetate" "acetic acid,2,2-dichloro-, propyl ester" "aceticacid, dichloro-, propyl ester (9ci); propyl dichloroacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -500570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     459.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-345450.0
 }

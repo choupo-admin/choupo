@@ -35,6 +35,7 @@ groups
 aliases     ( "5-bromanyl-1,2-dihydroacenaphthylene" "5-bromo-1,2-dihydroacenaphthylene" "acenaphthene, 5-bromo-" "acenaphthene, 5-bromo- (8ci)" "qalkjgmgkykmke-uhfffaoysa-" "acenaphthylene,5-bromo-1,2-dihydro-" "acenaphthylene, 5-bromo-1,2-dihydro- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   227810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     372.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=335210.0
 }

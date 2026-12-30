@@ -35,6 +35,7 @@ groups
 aliases     ( "pentyl octadecanoate" "octadecanoic acid, pentyl ester" "pentyl stearate" "octadecanoic acid,pentyl ester" "octadecanoic acid pentyl ester" "stearicacid, pentyl ester (8ci); amyl stearate; pentyl octadecanoate; pentyl stearate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -835330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1103.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-167590.0
 }

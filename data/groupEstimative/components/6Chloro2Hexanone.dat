@@ -35,6 +35,7 @@ groups
 aliases     ( "6-chloranylhexan-2-one" "6-chlorohexan-2-one" "1-chloro-5-hexanone" "1-chlorohexane-5-one" "6-chloro-hexan-2-one" "2-hexanone, 6-chloro-" "4-chlorobutyl methyl ketone" "1-chlorohexan-5-one;4-chlorobutyl methyl ketone; 5-oxohexyl chloride; 6-chloro-2-hexanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -295490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     449.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-141210.0
 }

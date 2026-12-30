@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-tridec-4-ene" "trans-4-tridecene" "4-tridecene" "delta-trans-tridecene" "4-tridecene, (e)-" "4-tridecene, (4e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -194430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     655.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=138800.0
 }

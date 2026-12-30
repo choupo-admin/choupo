@@ -35,6 +35,7 @@ groups
 aliases     ( "n-[2-(dimethylamino)-2-oxidanylidene-ethyl]-2-phenyl-ethanamide" "benzeneacetamide,n-[2-(dimethylamino)-2-oxoethyl]-" "n-[2-(dimethylamino)-2-oxoethyl]-2-phenylacetamide" "acetamide,n,n-dimethyl-2-(2-phenylacetamido)- (8ci)" "n,n-dimethyl-2-[(2-phenylacetyl)amino]acetamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -158640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     627.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=104900.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "16-methylheptadecanoic acid" "isostearic acid" "(+)-isostearic acid" "heptadecanoic acid, 16-methyl-" "lambda-isostearic acid" "16-methyl margaric acid" "16-methyl-heptadecanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -770400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     900.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-245670.0
 }

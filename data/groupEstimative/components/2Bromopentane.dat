@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanylpentane" "pentane, 2-bromo-" "2-pentyl bromide" "(+/-)-2-bromopentane" "sec-amyl bromide" "1-methylbutyl bromide" "(+/-)-2-pentyl bromide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -125480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     392.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=3100.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(c14-c18) and (c16-c18) unsaturated alkyldimethylamine" "(c14-c18) and (c16-c18)unsaturated alkyldimethylamine" "(c14-c18) and (c16-c18)unsaturated alkyl dimethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -230100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     866.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=291680.0
 }

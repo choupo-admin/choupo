@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethyl-n-(1-methoxypropan-2-yl)-6-methyl-aniline" "benzenamine, 2-ethyl-n-(2-methoxy-1-methylethyl)-6-methyl-" "benzenamine, 2-ethyl-n-[(1s)-2-methoxy-1-methylethyl]-6-methyl-" "2-ethyl-n-(1-methoxypropan-2-yl)-6-methylaniline" "2-ethyl-6-methyl-n-(1'-methyl-2-methoxyethyl)aniline" "n-(2-methoxy-1-methylethyl)-2-ethyl-6-methylbenzenamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -182090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     586.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=133680.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(3s)-3-oxidanyloxolan-2-one" "(s)-(-)-alpha-hydroxy-gamma-butyrolactone" "(s)-2-hydroxybutyrolactone" "(3s)-3-hydroxyoxolan-2-one" "2,4-dihydroxybutyric acid lactone" "(s)-(-)-" "a-hydroxy-" "a-butyrolactone" "(s)-(-)-dihydro-3-hydroxy-2(3h)-furanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -522600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     323.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-403640.0
 }

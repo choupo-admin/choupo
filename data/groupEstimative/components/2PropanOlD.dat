@@ -40,6 +40,7 @@ groups
 aliases     ( "2-deuteriooxypropane" "isopropyl alcoh(ol-d)" "2-propanol-d" "2-propanol-o-d" "propan-2-(2h)ol" "isopropanol-od >98.0 atom % d" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -262760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     314.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-164880.0
 }

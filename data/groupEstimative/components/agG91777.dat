@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethyloctadecan-1-amine;tetradecanoic acid" "tetradecanoic acid compd. with n,n-dimethyl-1-octadecanamine (1:1)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1139450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1657.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-102490.0
 }

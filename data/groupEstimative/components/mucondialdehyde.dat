@@ -35,6 +35,7 @@ groups
 aliases     ( "(2e,4e)-hexa-2,4-dienedial" "muconic dialdehyde" "muconaldehyde" "muconic aldehyde" "hexa-2,4-dienedial" "(e,e)-muconaldehyde" "trans,trans-muconaldehyde" "(e,e)-2,4-hexendial" "(e,e)-2,4-hexadienedial" "2,4-hexadienedial, (e,e)-" "c6h8o" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -103890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     413.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-38960.0
 }

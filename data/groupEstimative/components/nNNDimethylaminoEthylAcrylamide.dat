@@ -35,6 +35,7 @@ groups
 aliases     ( "n-[2-(dimethylamino)ethyl]prop-2-enamide" "n-(2-(dimethylamino)ethyl)acrylamide" "n-[2-(dimethylamino)ethyl]acrylamide" "2-propenamide, n-[2-(dimethylamino)ethyl]-" "acrylamide, n-(2-(dimethylamino)ethyl)-" "acrylamide, n-[2-(dimethylamino)ethyl]-" "n,n-dimethylaminoethyl acrylamide" "n-(2-dimethylaminoethyl)prop-2-enamide" "2-propenamide, n-(2-(dimethylamino)ethyl)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -53960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     507.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=167150.0
 }

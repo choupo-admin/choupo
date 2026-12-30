@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propenoic acid, 2,3-dichloro-, methyl ester, (e)-" "2-propenoic acid, 2,3-dichloro-, methyl ester, (z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -367220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     419.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-279760.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3-hexylsulfanylpropanoic acid" "propanoic acid, 3-(hexylthio)-" "3-(hexylthio)propionic acid" "beta-(hexyl-mercapto)propionic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -537490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     621.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-285890.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 3-oxidanylidenecyclopentane-1-carboxylate" "methyl 3-oxocyclopentane-1-carboxylate" "cyclopentanecarboxylic acid, 3-oxo-, methyl ester" "3-oxo-cyclopentanecarboxylic acid methyl ester" "3-(methoxycarbonyl)cyclopentan-1-one" "3-(methoxycarbonyl)-1-oxocyclopentane" "agn-pc-00g715" "3-oxo-1-cyclopentanecarboxylic acid methyl ester" "3-oxo-cyclopentane-1-carboxylic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -582310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     350.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-388350.0
 }

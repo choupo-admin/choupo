@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohexane-1,4-dicarboxamide" "trans-cyclohexane-1,4-dicarboxylic acid diamide" "cis-1,4-cyclohexanedicarboxamide" "1,4-cyclohexanedicarboxamide, cis-" "trans-cyclohexane-1,4-dicarboxamide" "cyclohexane-1,4-dicarboxylic acid diamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -332050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     551.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-91720.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-2-enylsulfanylbenzene" "(allylthio)benzene" "allylphenyl sulfide" "allyl(phenyl)sulfane" "(allylsulfanyl)benzene" "prop-2-enylthiobenzene" "(prop-2-en-1-ylsulfanyl)benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   174740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     456.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=258270.0
 }

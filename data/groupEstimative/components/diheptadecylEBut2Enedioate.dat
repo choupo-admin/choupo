@@ -35,6 +35,7 @@ groups
 aliases     ( "2-butenedioic acid (e)-, di-c16-18-alkyl esters" "2-butenedioic acid (2e)-, di-c16-18-alkyl esters" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1344990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1732.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-271440.0
 }

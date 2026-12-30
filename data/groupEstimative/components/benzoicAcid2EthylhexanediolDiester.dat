@@ -35,6 +35,7 @@ groups
 aliases     ( "5-(phenylcarbonyloxymethyl)heptyl benzoate" "hexanediol, 2-ethyl-, dibenzoate" "5-(benzoyloxymethyl)heptyl benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -664190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     893.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-264000.0
 }

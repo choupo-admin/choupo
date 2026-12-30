@@ -40,6 +40,7 @@ groups
 aliases     ( "(phenylmethyl)sulfonylmethylbenzene" "benzyl sulfone" "(sulfonylbis(methylene))dibenzene" "phenyl[benzylsulfonyl]methane" "benzene,1'-[sulfonylbis(methylene)]bis-" "dibenzyl sulphone" "dibenzyl-sulfone" "benzylsulfonylmethylbenzene" "benzil-related compound, 59" "[(benzylsulfonyl)methyl]benzene" "benzene,1,1'-[sulfonylbis(methylene)]bis-" "benzene, 1,1'-(sulfonylbis(methylene))bis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -354450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     747.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-209840.0
 }

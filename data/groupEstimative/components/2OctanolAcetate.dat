@@ -35,6 +35,7 @@ groups
 aliases     ( "octan-2-yl ethanoate" "2-acetoxyoctane" "1-methylheptyl acetate" "sec-octyl acetate" "acetic acid, sec-octyl ester" "2-octyl acetate" "octan-2-yl acetate" "2-octanol, 2-acetate" "sec-octylacetate" "acetic acid, sec-octylester" "agn-pc-00h11d" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -572290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     587.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-279490.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethylenimine" "ethyleneimine" "azacyclopropane" "polyethyleneimine" "aziridine, homopolymer" "everamine" "polymin" "dimethyleneimine" "ethylene imine" "polymine p" "polymin p" "polymin fl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   46340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     179.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=122130.0
 }

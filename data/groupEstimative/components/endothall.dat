@@ -35,6 +35,7 @@ groups
 aliases     ( "7-oxabicyclo[2.2.1]heptane-2,3-dicarboxylic acid" "endothal" "aquathol" "hydout" "tri-endothal" "endothal technical" "hydrothal-47" "aquothol" "hydrothol" "herbon pennout" "aquathol plus" "des-i-cate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -942230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     277.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-663480.0
 }

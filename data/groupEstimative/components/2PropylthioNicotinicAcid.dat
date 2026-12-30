@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propylsulfanylpyridine-3-carboxylic acid" "2-propylthiopyridine-3-carboxylic acid" "2-(n-propylthio)nicotinic acid" "2-(prop-1-ylthio)nicotinic acid" "3-pyridinecarboxylicacid, 2-(propylthio)-" "2-(propylsulfanyl)pyridine-3-carboxylic acid" "2-(prop-1-ylsulphanyl)pyridine-3-carboxylic acid" "2-(propylsulfanyl)nicotinicacid;2-(propylthio)nicotinic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -279640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     521.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-106060.0
 }

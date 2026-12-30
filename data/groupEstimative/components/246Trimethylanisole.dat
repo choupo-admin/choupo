@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxy-1,3,5-trimethyl-benzene" "mesityl methyl ether" "benzene, 2-methoxy-1,3,5-trimethyl-" "anisole, 2,4,6-trimethyl-" "2-methoxy-1,3,5-trimethylbenzene" "2-methoxymesitylene" "methyl 2,4,6-trimethylphenyl ether" "benzene,1-methoxy-2,3,5-trimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -179830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     431.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=11840.0
 }

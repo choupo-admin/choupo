@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[[3-azanyl-2,4,6-tris(iodanyl)phenyl]methyl]butanoic acid" "iodopanoic acid" "telepaque" "cholevid" "iopagnost" "polognost" "jopanoic acid" "bilijodon" "choladine" "cistobil" "colepax" "copanoic" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -170870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     715.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=10090.0
 }

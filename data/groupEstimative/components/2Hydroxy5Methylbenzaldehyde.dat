@@ -40,6 +40,7 @@ groups
 aliases     ( "5-methyl-2-oxidanyl-benzaldehyde" "5-methylsalicylaldehyde" "5-methylsalicylic aldehyde" "benzaldehyde, 2-hydroxy-5-methyl-" "2,5-cresotaldehyde" "2-hydroxy-5-methyl-benzaldehyde" "q092" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -84250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     462.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=8600.0
 }

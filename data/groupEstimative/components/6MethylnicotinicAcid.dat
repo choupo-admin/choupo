@@ -35,6 +35,7 @@ groups
 aliases     ( "6-methylpyridine-3-carboxylic acid" "6-methyl nicotinic acid" "3-pyridinecarboxylic acid, 6-methyl-" "2-methyl-5-pyridinecarboxylic acid" "2-methylpyridine-5-carboxylic acid" "2-methyl-5-pyridine carboxylic acid" "agn-pc-00gqtk" "5-carboxy-2-methylpyridine" "u239" "6-methylpyridine-3-carboxylate;6-methylpyridine-3-carboxylic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -280230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     381.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-156020.0
 }

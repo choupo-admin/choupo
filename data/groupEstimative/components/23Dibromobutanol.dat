@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-bis(bromanyl)butan-1-ol" "2,3-dibromobutan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -236020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     445.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-130260.0
 }

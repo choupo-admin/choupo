@@ -35,6 +35,7 @@ groups
 aliases     ( "[2-[[2,2-bis(hydroxymethyl)-3-oxidanyl-propoxy]methyl]-2-(hydroxymethyl)-3-octanoyloxy-propyl] decanoate" "dipentaerythritol ester of octanoic and decanoic acids" "decanoic acid mixed esters with dipentaerythritol and octanoic acid" "[2-[[3-hydroxy-2,2-bis(hydroxymethyl)propoxy]methyl]-2-(hydroxymethyl)-3-octanoyloxy-propyl] decanoate" "[2-[[3-hydroxy-2,2-bis(hydroxymethyl)propoxy]methyl]-2-(hydroxymethyl)-3-octanoyloxypropyl] decanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2014450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1486.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1082460.0
 }

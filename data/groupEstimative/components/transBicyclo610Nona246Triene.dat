@@ -35,6 +35,7 @@ groups
 aliases     ( "(2z,4z,6z)-bicyclo[6.1.0]nona-2,4,6-triene" "trans-bicyclo(6.1.0)nona-2,4,6-triene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   71370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     273.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=199980.0
 }

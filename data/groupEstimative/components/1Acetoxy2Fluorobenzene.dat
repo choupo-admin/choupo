@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-fluorophenyl) ethanoate" "2-fluorophenyl acetate" "(2-fluorophenyl) acetate" "phenol,2-fluoro-,acetate" "phenol, 2-fluoro-, acetate" "phenol, 2-fluoro-,1-acetate" "acetic acid (2-fluorophenyl) ester" "phenol,2-fluoro-, acetate (9ci); phenol, o-fluoro-, acetate (8ci); 2-fluorophenylacetate; o-fluorophenyl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -496780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     438.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-385920.0
 }

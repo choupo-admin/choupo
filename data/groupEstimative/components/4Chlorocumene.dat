@@ -35,6 +35,7 @@ groups
 aliases     ( "1-chloranyl-4-propan-2-yl-benzene" "cumene, p-chloro-" "benzene, 1-chloro-4-(1-methylethyl)-" "1-chloro-4-isopropylbenzene" "1-chloro-4-(propan-2-yl)benzene" "4-isopropyl phenyl chloride" "benzene,1-chloro-4-(1-methylethyl)-" "cumene,p-chloro- (6ci,7ci,8ci); 1-chloro-4-isopropylbenzene;2-(p-chlorophenyl)propane; 4-chlorocumene; 4-chloroisopropylbenzene;p-chlorocumene; p-chloroisopropylbenzene; p-isopropylchlorobenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -25050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     417.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=113310.0
 }

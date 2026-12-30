@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(dipentylamino)-1-(1,2,3,4-tetrahydrophenanthren-9-yl)ethanol" "alpha-(diamylaminomethyl)-1,2,3,4-tetrahydro-9-phenathrenemethanol" "9-phenanthrenemethanol, 1,2,3,4-tetrahydro-alpha-((dipentylamino)methyl)-" "alpha-((dipentylamino)methyl)-1,2,3,4-tetrahydro-9-phenanthrenemethanol" "9-phenanthrenemethanol, alpha-((dipentylamino)methyl)-1,2,3,4-tetrahydro- (8ci,9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -189780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     964.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=386090.0
 }

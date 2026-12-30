@@ -35,6 +35,7 @@ groups
 aliases     ( "chloranyl(iodanyl)methane" "chloro(iodo)methane" "methane, chloroiodo-" "chlor(iod)methan" "chloro-iodomethane" "chloromethyl iodide" "chloro-iodo-methane" "qmablxaih@" "chloro-iodo-methane;" "methylene chloroiodide" "pjgjqvrxeuvaft-uhfffaoysa-" "chloroiodomethane, stab. with copper" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     283.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=3730.0
 }

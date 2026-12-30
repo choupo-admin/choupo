@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(2-butoxypropan-2-yloxy)butane" "acetone dibutyl acetal" "acetone, dibutyl acetal" "butane, 1,1'-[(1-methylethylidene)bis(oxy)]bis-" "1-[(2-butoxypropan-2-yl)oxy]butane" "1-((2-butoxypropan-2-yl)oxy)butane" "butane, 1,1'-((1-methylethylidene)bis(oxy))bis-" "acetone di-n-butylacetal" "acetone di-n-butyl acetal" "acetone, dibutyl acetal (8ci)" "cxbftmaivdlzlg-uhfffaoysa-" "1,1'-(isopropylidenebis(oxy))dibutane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -543560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     568.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-165420.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "2-bromanylbenzaldehyde" "o-bromobenzaldehyde" "benzaldehyde, 2-bromo-" "benzaldehyde, o-bromo-" "2-bromo benzaldehyde" "2-formylbromobenzene" "benzaldehyde, bromo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   140030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     447.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=169120.0
 }

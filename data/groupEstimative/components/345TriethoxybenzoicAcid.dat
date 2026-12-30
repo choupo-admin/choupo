@@ -35,6 +35,7 @@ groups
 aliases     ( "benzoic acid, 3,4,5-triethoxy-" "benzoic acid,3,4,5-triethoxy-" "upcmld0enat5883878:001" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -856460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     624.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-516810.0
 }

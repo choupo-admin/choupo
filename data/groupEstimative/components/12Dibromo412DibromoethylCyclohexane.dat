@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[1,2-bis(bromanyl)ethyl]-1,2-bis(bromanyl)cyclohexane" "cyclohexane, 1,2-dibromo-4-(1,2-dibromoethyl)-" "1-(1,2-dibromoethyl)-3,4-dibromocyclohexane" "vinylcyclohexene tetrabromide" "4-(1,2-dibromoethyl)-1,2-dibromocyclohexane" "tbech" "tetrabromoethylcyclohexane" "cyclohexane,1,2-dibromo-4-(1,2-dibromoethyl)-" "1,2-dibromo-4-(1,2-dibromoethyl)-cyclohexane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -94770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     547.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=80350.0
 }

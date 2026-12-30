@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-1-chloranylbut-1-ene" "1-chloro-1-butene" "1-chlorobut-1-ene" "trans-1-chloro-1-butene" "(z)-1-chlorobut-1-ene" "(e)-1-chloro-1-butene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -24410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     338.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=51090.0
 }

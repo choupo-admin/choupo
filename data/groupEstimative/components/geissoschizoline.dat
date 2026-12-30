@@ -35,6 +35,7 @@ groups
 aliases     ( "curan-17-ol, (16alpha)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   14600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     448.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=507740.0
 }

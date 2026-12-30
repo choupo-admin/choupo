@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r,2r)-2-[(dimethylamino)methyl]-1-(3-methoxyphenyl)cyclohexan-1-ol" "ultram" "tramal" "ralivia flashtab" "ralivia er" "tridural" "tramadolum [inn-latin]" "tramadolum" "tramadol [inn:ban]" "tradonal odis" "tramodol hcl" "tramadol (inn)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -316210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     741.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=66830.0
 }

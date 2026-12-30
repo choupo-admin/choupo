@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(phenylmethylidene)nonanal" "2-benzylidenenonanal" "alpha-heptylcinnamaldehyde" "agn-pc-02p2yy" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -115190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     680.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=168400.0
 }

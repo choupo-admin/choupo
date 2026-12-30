@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r,2s,4s,5r)-6-methoxycyclohexane-1,2,3,4,5-pentol" "(-)-quebrachitol" "quebrachitol, l-" "2-o-methyl-chiro-inositol" "ambap642-38-6" "1l-2-o-methyl-chiro-inositol" "d-chiro-inositol, 2-o-methyl-" "2b678708-4698-466e-88d8-3443a058e849" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1128560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     452.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-795140.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(5r,6r)-3,4-bis(chloranyl)-5,6-bis(oxidanyl)cyclohexa-1,3-diene-1-carboxylic acid" "(5r,6r)-3,4-dichloro-5,6-dihydroxycyclohexa-1,3-diene-1-carboxylic acid" "1,3-cyclohexadiene-1-carboxylicacid, 3,4-dichloro-5,6-dihydroxy-, (5r,6r)-" "1,3-cyclohexadiene-1-carboxylicacid, 3,4-dichloro-5,6-dihydroxy-, (5r-cis)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -758890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     484.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-585580.0
 }

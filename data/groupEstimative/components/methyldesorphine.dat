@@ -35,6 +35,7 @@ groups
 aliases     ( "(4r,4ar,7as,12bs)-3,7-dimethyl-2,4,4a,5,7a,13-hexahydro-1h-4,12-methanobenzofuro[3,2-e]isoquinoline-9-ol" "metildesorfina" "methyldesorphinum" "methyldesorphinum [inn-latin]" "mk-57" "3-hydroxy-6,n-dimethyl-4,5-epoxymorphin-6-en" "4,5alpha-epoxy-6,n-dimethyl-6-morphinen-3-ol" "3-hydroxy-6,''n''-dimethyl- 4,5-epoxymorphin-6-en" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -84130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     374.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=333810.0
 }

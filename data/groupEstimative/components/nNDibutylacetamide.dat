@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dibutylethanamide" "acetamide, n,n-dibutyl-" "acetamide,n-dibutyl-" "mexkfcwmwjzdmf-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -294780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     588.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=15180.0
 }

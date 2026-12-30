@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl (3r)-3-oxidanylbutanoate" "ethyl (r)-(-)-3-hydroxybutyrate" "ethyl (r)-3-hydroxybutanoate" "ethyl (3r)-3-hydroxybutanoate" "(r)-(-)-3-hydroxybutyric acid ethyl ester" "ethyl ((r)-3-hydroxybutyrate" "r-3-hydroxybutyric acid ethyl ester" "(r)-ethyl 3-hydroxybutanoate" "m385" "butanoicacid, 3-hydroxy-, ethyl ester, (r)-;butyric acid, 3-hydroxy-, ethyl ester,(-)- (8ci);(-)-ethyl 3-hydroxybutyrate;(3r)-3-hydroxybutanoic acid ethylester;(r)-(-)-ethyl 3-hydroxybutyrate;(r)-3-hydroxybutanoic acid ethyl ester;(r)-3-hydroxybutyric acid ethyl ester;(r)-ethyl 3-hydroxybutanoate;(r)-ethyl3-hydroxybutyrate;(r)-ethyl b-hydroxybutyrate;d-3-hydroxybutyric acid ethyl ester;ethyl (-)-b-hydroxybutyrate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -641960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-449990.0
 }

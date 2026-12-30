@@ -40,6 +40,7 @@ groups
 aliases     ( "bis(trimethylsilyl) butanedioate" "butanedioic acid, bis(trimethylsilyl) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1107530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     901.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-796940.0
 }

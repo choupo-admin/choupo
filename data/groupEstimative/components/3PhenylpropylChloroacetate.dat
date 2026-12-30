@@ -35,6 +35,7 @@ groups
 aliases     ( "3-phenylpropyl 2-chloranylethanoate" "3-phenylpropyl 2-chloroacetate" "chloroacetic acid, 3-phenylpropyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -366860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     562.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-168150.0
 }

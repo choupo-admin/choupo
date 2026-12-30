@@ -35,6 +35,7 @@ groups
 aliases     ( "propyl 2,3-dihydro-1,4-benzodioxine-3-carboxylate" "propyl 1,4-benzodioxan-2-carboxylate" "1,4-benzodioxan-2-carboxylic acid, propyl ester" "1,4-benzodioxin-2-carboxylic acid, 2,3-dihydro-, propyl ester" "1,4-benzodioxin-2-carboxylicacid, 2,3-dihydro-, propyl ester" "1,4-benzodioxin-2-carboxylic acid, 2,3-dihydro-, propyl ester (9ci)" "1,4-benzodioxan-2-carboxylicacid, propyl ester (8ci); amlure; propyl 1,4-benzodioxan-2-carboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -580590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     389.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-281020.0
 }

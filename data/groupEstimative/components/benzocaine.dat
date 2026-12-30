@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 4-azanylbenzoate" "ethyl 4-aminobenzoate" "ethyl aminobenzoate" "ethyl p-aminobenzoate" "americaine" "anaesthesin" "4-aminobenzoic acid ethyl ester" "amben ethyl ester" "anesthesin" "dermoplast" "ethoform" "hurricaine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -287520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     496.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-116240.0
 }

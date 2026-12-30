@@ -35,6 +35,7 @@ groups
 aliases     ( "docosyl benzoate" "1-docosanol, benzoate" "behenyl benzoate" "docosyl benzoate;behenyl benzoate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -722640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1230.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-4660.0
 }

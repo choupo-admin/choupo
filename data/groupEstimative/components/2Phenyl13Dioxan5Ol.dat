@@ -35,6 +35,7 @@ groups
 aliases     ( "cis-2-phenyl-1,3-dioxan-5-ol" "1,3-o-benzylideneglycerol" "cis-1,3-o-benzylideneglycerol" "1,3-dioxan-5-ol, 2-phenyl-" "(2s,5s)-2-phenyl-1,3-dioxan-5-ol" "bwkdaafsxypqos-aoooyvtpsa-" "trans-1,3-o-benzylideneglycerol" "cis-2-phenyl-1?3-dioxan-5-ol" "trans-2-phenyl-1,3-dioxan-5-ol" "m-dioxan-5-ol, 2-phenyl-, cis-" "m-dioxan-5-ol, 2-phenyl-, trans-" "1,3-dioxan-5-ol,2-phenyl-, cis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -395450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     314.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-146590.0
 }

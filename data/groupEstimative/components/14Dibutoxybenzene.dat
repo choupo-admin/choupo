@@ -35,6 +35,7 @@ groups
 aliases     ( "p-dibutoxybenzene" "benzene, 1,4-dibutoxy-" "benzene, p-dibutoxy-" "benzene,4-dibutoxy-" "1,4-dibutoxy-benzene" "1,4-dibutyloxybenzene" "4-dibutoxybenzene" "benzene, p-dibutoxy- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -371670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     611.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-40220.0
 }

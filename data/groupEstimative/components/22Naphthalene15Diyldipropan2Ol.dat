@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[5-(2-oxidanylpropan-2-yl)naphthalen-1-yl]propan-2-ol" "2,5-diyldipropan-2-ol" "2-[5-(1-hydroxy-isopropyl)naphthyl]propan-2-ol" "1,5-naphthalenedimethanol,a1,a1,a5,a5-tetramethyl-" "2-[5-(2-hydroxypropan-2-yl)naphthalen-1-yl]propan-2-ol" "1,5-naphthalenedimethanol, alpha,alpha,alpha',alpha'-tetramethyl-" ".alpha.,.alpha.',.alpha.'-tetramethyl-1,5-naphthalenedimethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -290870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     575.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=15680.0
 }

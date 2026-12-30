@@ -35,6 +35,7 @@ groups
 aliases     ( "4-ethylbenzene-1,2-diol" "4-ethylpyrocatechol" "1,2-benzenediol, 4-ethyl-" "ethylcatechol" "4-ethyl catechol" "3,4-dihydroxyethylbenzene" "1-ethyl-3,4-benzenediol" "4-ethyl-1,2-benzenediol" "ambap1124-39-6" "1-ethyl-3,4-dihydroxybenzene" "hflgbnblmbsxem-uhfffaoysa-" "1-ethyl-3,4-benzenediol;pyrocatechol,4-ethyl- (6ci,8ci);1-ethyl-3,4-dihydroxybenzene;4-ethylcatechol;4-ethyl-1,2-benzenediol;ethylcatechol;4-ethylpyrocatechol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -326540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     414.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-180350.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "butanal, 2,2-dimethyl-" "2,2-dimethyl-butyraldehyde" "butyraldehyde,2,2-dimethyl- (7ci,8ci); 2,2-dimethylbutanal; 2,2-dimethylbutyraldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -261500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     369.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-97040.0
 }

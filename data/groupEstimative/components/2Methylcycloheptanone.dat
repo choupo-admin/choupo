@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylcycloheptan-1-one" "cycloheptanone, 2-methyl-" "2-methyl-cycloheptan-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -297990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     378.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-93760.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanyl-4-methyl-pentanoic acid" "valeric acid, 2-bromo-4-methyl-," "(s)-2-bromo-4-methylvaleric acid" "2-bromo-4-methyl-valeric acid" "2-bromo-4-methyl pentanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -501670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     474.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-334830.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(2-bromoethyl)benzoicacid" "4'-(2-bromoethyl)benzoic acid" "p-(.beta.-bromoethyl)benzoic acid" "ambap52062-92-7" "benzoic acid,4-(2-bromoethyl)-" "p(beta-bromoethyl)benzoic acid" "benzoicacid, p-(2-bromoethyl)- (7ci);2-[4-carboxyphenyl]ethyl bromide;4-(2-bromoethyl)benzoic acid;p-(2-bromoethyl)benzoic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -327970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     498.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-201910.0
 }

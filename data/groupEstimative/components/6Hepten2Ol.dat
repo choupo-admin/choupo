@@ -35,6 +35,7 @@ groups
 aliases     ( "hept-6-en-2-ol" "6-hepten-2-ol, (2s)-" "agn-pc-00ahik" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -219890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     465.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-43360.0
 }

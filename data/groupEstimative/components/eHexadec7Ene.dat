@@ -35,6 +35,7 @@ groups
 aliases     ( "hexadec-7-ene" "7-hexadecene, (7z)-" "7-hexadecene,(z)-; (z)-7-hexadecene; cis-7-hexadecene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -256350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     772.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=164060.0
 }

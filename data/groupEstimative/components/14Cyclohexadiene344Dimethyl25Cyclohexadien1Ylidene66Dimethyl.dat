@@ -35,6 +35,7 @@ groups
 aliases     ( "6-(4,4-dimethylcyclohexa-2,5-dien-1-ylidene)-3,3-dimethyl-cyclohexa-1,4-diene" "6-(4,4-dimethyl-1-cyclohexa-2,5-dienylidene)-3,3-dimethyl-cyclohexa-1,4-diene" "6-(4,4-dimethylcyclohexa-2,5-dien-1-ylidene)-3,3-dimethylcyclohexa-1,4-diene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   31510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     658.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=252300.0
 }

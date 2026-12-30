@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[2,4-bis(2-methylbutan-2-yl)phenoxy]butanoic acid" "4-(2,4-di-tert-pentylphenoxy)butanoic acid" "butanoic acid, 4-[2,4-bis(1,1-dimethylpropyl)phenoxy]-" "4-[2,4-bis(1,1-dimethylpropyl)phenoxy]butanoic acid" "butanoic acid, 4-(2,4-bis(1,1-dimethylpropyl)phenoxy)-" "upcmld0enat5883862:001" "p834" "4-(2,4-bis(tert-pentyl)phenoxy)butyric acid" "butanoic acid,4-[2,4-bis(1,1-dimethylpropyl)phenoxy]-" "butanoic acid, 4-[2, 4-bis(2, 2-dimethylpropyl)phenoxy]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -742530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     802.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-232560.0
 }

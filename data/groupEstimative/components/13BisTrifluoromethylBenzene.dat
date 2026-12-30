@@ -35,6 +35,7 @@ groups
 aliases     ( "benzene, 1,3-bis(trifluoromethyl)-" "1,3-di(trifluoromethyl)benzene" "m-ditrifluoromethylbenzene" "alpha,alpha,alpha,alpha',alpha',alpha'-hexafluoro-m-xylene" "mtf-tfm" "1,3-bis(trifluoromethyl)-benzene" "a,a,a,a',a',a'-hexafluoro-m-xylene" "m-bis(trifluoromethyl)benzene" "alpha,alpha,alpha,beta,beta,beta-hexafluoro-m-xylene" "m-xylene, .alpha.,.alpha.,.alpha.,.alpha.',.alpha.',.alpha.'-hexafluoro-" "m-ditrifluorotoluene" "hexafluoro-m-xylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1177550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     467.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1043920.0
 }

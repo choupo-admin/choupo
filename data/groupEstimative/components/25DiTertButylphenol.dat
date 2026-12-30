@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-ditert-butylphenol" "phenol, 2,5-bis(1,1-dimethylethyl)-" "phenol, 2,5-di-tert-butyl-" "2,5-bis(tert-butyl)phenol" "phenol, 2,5-di-tert-butyl- (8ci)" "phenol,2,5-bis(1,1-dimethylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -302040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     537.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=20840.0
 }

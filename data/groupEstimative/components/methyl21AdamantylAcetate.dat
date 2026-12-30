@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-(1-adamantyl)ethanoate" "methyl 2-(adamantan-1-yl)acetate" "tricyclo[3.3.1.13,7]decane-1-acetic acid, methyl ester" "methyl 1-adamantaneacetate" "methyl 2-adamantanylacetate" "tricyclo(3.3.1.13,7)decane-1-acetic acid, methyl ester" "agn-pc-04rhpl" "methyl adamant-1-ylacetate" "ambap27174-71-6" "1-adamantaneaceticacid, methyl ester (8ci);methyl 1-adamantaneacetate;tricyclo[3.3.1.13,7]decane-1-aceticacid, methyl ester;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -421790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     489.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-94840.0
 }

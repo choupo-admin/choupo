@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[2,4,5-tris(chloranyl)phenoxy]butanoic acid" "butanoic acid, 4-(2,4,5-trichlorophenoxy)-" "butyric acid, 4-(2,4,5-trichlorophenoxy)-" "2,4,5-t butyric acid" "2,4,5-tb" "2,4,5-tb [iso]" "4-(2,4,5-trichlorophenoxy)butanoic acid" "gamma-(2,4,5-trichlorophenoxy)butyric acid" "2,5-t butyric acid" "2,5-tb" "butyric acid,4,5-trichlorophenoxy)-" "4-(2,5-trichlorophenoxy)butyric acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -577320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     585.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-367860.0
 }

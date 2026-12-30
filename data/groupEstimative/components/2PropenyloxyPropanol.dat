@@ -35,6 +35,7 @@ groups
 aliases     ( "2-prop-2-enoxypropan-1-ol" "dowanol pa-t" "propanol, allyloxy-" "propanol, (allyloxy)-" "propylene glycol, allyl ether" "propylene glycol allyl ether" "propanol, (2-propenyloxy)-" "1,2-propanediol, allyl ether" "allyl ether of propylene glycol" "propylene glycol monoallyl ether" "1-propanol, 2-(2-propenyloxy)-" "propanol, 1(or 2)-(2-propenyloxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -331470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     437.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-156780.0
 }

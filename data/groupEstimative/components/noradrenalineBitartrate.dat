@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(2-azanyl-1-oxidanyl-ethyl)benzene-1,2-diol;2,3-bis(oxidanyl)butanedioic acid" "levophed bitartrate" "l-noradrenaline bitartrate" "arterenol bitartrate" "noradrenaline tartrate" "norartrinal bitartrate" "l-arterenol bitartrate" "levarterenol bitartrate" "norepinephrine tartrate" "l-noradrenaline tartrate" "l-norepinephrine bitartrate" "noradrenaline acid tartrate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1660000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     959.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1290580.0
 }

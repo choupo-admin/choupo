@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,2-tris(chloranyl)-1-(4-fluorophenyl)ethanol" "benzyl alcohol, p-fluoro-" "a-(trichloromethyl)-" "benzyl alcohol, p-fluoro-alpha-(trichloromethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -392980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     489.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-247760.0
 }

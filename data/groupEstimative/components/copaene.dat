@@ -35,6 +35,7 @@ groups
 aliases     ( "ylangene" "(-)-alpha-copaene" ".alpha.-copaene" "agn-pc-02lrxj" "8-isopropyl-1,3-dimethyltricyclo(4.4.0.02,7)dec-3-ene" "(&#8722;)-alpha-copaene" "tricyclo(4.4.0.0(2,7))dec-3-ene, 1,3-dimethyl-8-(1-methylethyl)-, stereoisomer" "tricyclo[4.4.0.0(2,7)]dec-3-ene, 1,3-dimethyl-8-(1-methylethyl)-, stereoisomer" "tricyclo[4.4.0.02,7]dec-3-ene, 1,3-dimethyl-8-(1-methylethyl)-" "tricyclo[4.4.0.02,7]dec-3-ene, 1,3-dimethyl-8-(1-methylethyl)-, stereoisomer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -125100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     421.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=242550.0
 }

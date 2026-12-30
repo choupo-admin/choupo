@@ -35,6 +35,7 @@ groups
 aliases     ( "pentadecyl 4-methoxybenzoate" "benzoic acid, 4-methoxy-, pentadecyl ester" "4-methoxybenzoic acid pentadecyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -742490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1001.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-169810.0
 }

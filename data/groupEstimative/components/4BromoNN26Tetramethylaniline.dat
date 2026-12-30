@@ -35,6 +35,7 @@ groups
 aliases     ( "4-bromanyl-n,n,2,6-tetramethyl-aniline" "n1,n1,2,6-tetramethyl-4-bromoaniline" "n-(4-bromo-2,6-dimethylphenyl)-n,n-dimethylamine" "(4-bromo-2,6-dimethylphenyl)dimethylamine" "n,n,2,6-tetramethylaniline,4-bromo-" "n,n,2,6-tetramethylaniline, 4-bromo-" "benzenamine,4-bromo-n,n,2,6-tetramethyl-" "2,6-xylidine,4-bromo-n,n-dimethyl- (6ci);n,n-dimethyl-4-bromo-2,6-dimethylaniline;n,n-dimethyl-4-bromo-2,6-xylidine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   46250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     487.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=241940.0
 }

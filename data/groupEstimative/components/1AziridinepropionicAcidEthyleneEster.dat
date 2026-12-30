@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[3-(aziridin-1-yl)propanoyloxy]ethyl 3-(aziridin-1-yl)propanoate" "ethanediol, bis(1-aziridinepropionate)" "1-aziridinepropanoic acid, ethylene ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -591910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     622.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-187900.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "phenyl(piperidin-1-yl)methanone" "benzoylpiperidine" "protectine i" "piperidine, 1-benzoyl-" "alpha-repellin" "benzoic acid, piperidide" "benzoic acid n-piperidide" "n-benzoylpiperidin" "n-benzoylpiperidin [german]" "phenyl-piperidin-1-ylmethanone" "benzoyl piperidine" ".alpha.-repellin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -18710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     551.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=188690.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1,3,5-tricyclohexyl-1,3,5-triazinane" "1,5-tricyclohexylhexahydro-s-triazine" "s-triazine,3,5-tricyclohexylhexahydro-" "hexahydro-1,3,5-tricyclohexyl-s-triazine" "s-triazine, 1,3,5-tricyclohexylhexahydro-" "1,5-triazine, 1,3,5-tricyclohexylhexahydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -18080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     882.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=600090.0
 }

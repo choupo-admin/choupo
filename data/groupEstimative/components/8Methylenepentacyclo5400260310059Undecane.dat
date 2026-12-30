@@ -35,6 +35,7 @@ groups
 aliases     ( "8-methylenepentacyclo(5.4.0.02,6.03,10.05,9)undecane" "5-methylideneoctahydro-1h-2,4,1-(ethane[1,1,2]triyl)cyclobuta[cd]pentalene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   120850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     -60.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=432260.0
 }

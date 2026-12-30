@@ -35,6 +35,7 @@ groups
 aliases     ( "2-cyclopropylethanenitrile" "2-cyclopropylacetonitrile" "cyclopropaneacetonitrile" "cyclopropyl acetonitrile" "cyclopropyl-acetonitrile" "(cyanomethyl)cyclopropane;2-cyclopropylacetonitrile;cyclopropylacetonitrile;cyclopropylcarbinylcyanide;cyclopropylmethyl cyanide;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   91150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     266.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=185150.0
 }

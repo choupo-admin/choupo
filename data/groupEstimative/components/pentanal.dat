@@ -35,6 +35,7 @@ groups
 aliases     ( "valeraldehyde" "n-pentanal" "n-valeraldehyde" "valeric aldehyde" "amylaldehyde" "valeral" "butyl formal" "valeryl aldehyde" "valeric acid aldehyde" "valerianic aldehyde" "valerylaldehyde" "amyl aldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -232110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     369.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-108300.0
 }

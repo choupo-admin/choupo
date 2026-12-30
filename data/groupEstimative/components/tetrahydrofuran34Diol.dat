@@ -35,6 +35,7 @@ groups
 aliases     ( "oxolane-3,4-diol" "1,4-anhydro-l-threitol" "3,4-furandiol, tetrahydro-, trans-" "erythritan" "cis-tetrahydrofuran-3,4-diol" "trans-tetrahydrofuran-3,4-diol" "agn-pc-00ash3" "3,4-furandiol, tetrahydro-, cis-" "(3s,4s)-tetrahydro-furan-3,4-diol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -522210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     269.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-348120.0
 }

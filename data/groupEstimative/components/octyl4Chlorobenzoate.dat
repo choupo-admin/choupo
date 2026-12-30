@@ -35,6 +35,7 @@ groups
 aliases     ( "octyl 4-chloranylbenzoate" "4-chlorobenzoic acid, octyl ester" "benzoic acid, 4-chloro-, octyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -460890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     712.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-144100.0
 }

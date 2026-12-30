@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(2-ethylhexyl) 2-ethyloctanedioate" "octanedioic acid, 2-ethyl-, bis(2-ethylhexyl) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1230370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1242.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-460020.0
 }

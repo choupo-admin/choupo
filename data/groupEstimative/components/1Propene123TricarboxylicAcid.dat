@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-1-ene-1,2,3-tricarboxylic acid" "(1z)-1-propene-1,2,3-tricarboxylic acid" "1-propene-1,2,3-tricarboxylic acid, (1e)-" "1-propene-1,2,3-tricarboxylic acid, (1z)-" "trans-aconitic acid, reag" "trans-aconitic acid, 85%" "propene-trans-1,2,3-tricarboxylic acid" "1-propene-1,2,3-tricarboxylicacid, (1e)-" "1-propene-1,2,3-tricarboxylicacid, (e)- (8ci);aconitic acid, trans- (6ci);(1e)-prop-1-ene-1,2,3-tricarboxylic acid;(e)-1-propene-1,2,3-tricarboxylicacid;(e)-aconitic acid;trans-1-propene-1,2,3-tricarboxylic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1110550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     538.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-960420.0
 }

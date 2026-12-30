@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[(2e,4e)-4-(4-hydroxyphenyl)hexa-2,4-dien-3-yl]phenol" "dehydrostilbestrol" "dienestrolum" "synestrol" "dienoestrol bp" "alpha-dienestrol" "(e,e)-dienestrol" "dienestrolo" "dienestrol, (e,e)-isomer" "prestwick_52" "dienoestrol" "oestrasid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -81550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     675.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=159600.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "hexanedioic acid;2-(2-hydroxyethyloxy)ethyl prop-2-enoate" "hexanedioic acid, polymer with 2,2'-oxybis(ethanol), 2-propenoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1600110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     985.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1198350.0
 }

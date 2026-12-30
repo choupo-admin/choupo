@@ -35,6 +35,7 @@ groups
 aliases     ( "benzenebutanoic acid, 4-amino-, methyl ester" "methyl4-(4-aminophenyl)butyrate" "methyl 4-(4-aminophenyl)butyarte" "methyl 4-(4-aminophenyl)butyrate" "butyric acid, 4-(p-aminophenyl)-, methyl ester" "r798" "4-(4-aminophenyl) butyric acid methyl ester" "4-(4-aminophenyl)butanoic acid methyl ester" "benzenebutanoic acid,4-amino-, methyl ester" "butyricacid, 4-(p-aminophenyl)-, methyl ester (7ci,8ci);methyl4-(4-aminophenyl)butanoate;methyl 4-(4-aminophenyl)butyrate;methyl4-(p-aminophenyl)butyrate;methyl 4-aminobenzenebutanoate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -328800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     574.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-99400.0
 }

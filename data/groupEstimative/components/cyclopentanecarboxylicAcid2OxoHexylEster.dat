@@ -35,6 +35,7 @@ groups
 aliases     ( "hexyl 2-oxidanylidenecyclopentane-1-carboxylate" "agn-pc-03lg8p" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -685510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     545.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-346250.0
 }

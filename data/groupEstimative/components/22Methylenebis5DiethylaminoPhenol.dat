@@ -35,6 +35,7 @@ groups
 aliases     ( "5-(diethylamino)-2-[[4-(diethylamino)-2-oxidanyl-phenyl]methyl]phenol" "phenol, 2,2'-methylenebis(5-(diethylamino)-" "phenol, 2,2'-methylenebis[5-(diethylamino)-" "phenol,2'-methylenebis[5-(diethylamino)-" "2,2'-methanediylbis[5-(diethylamino)phenol]" "5-(diethylamino)-2-[[4-(diethylamino)-2-hydroxyphenyl]methyl]phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -246210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     833.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=243820.0
 }

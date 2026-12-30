@@ -35,6 +35,7 @@ groups
 aliases     ( "naphthalene, 1,2,3,4-tetrahydro-1-phenyl-" "1-phenyltetralin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   154660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     489.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=347680.0
 }

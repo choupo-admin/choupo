@@ -35,6 +35,7 @@ groups
 aliases     ( "7-(iodanylmethyl)-12-methyl-benzo[a]anthracene" "benz(a)anthracene, 7-(iodomethyl)-12-methyl-" "7-(iodomethyl)-12-methyltetraphene" "7-(iodomethyl)-12-methylbenzo[a]anthracene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   384600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     532.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=569480.0
 }

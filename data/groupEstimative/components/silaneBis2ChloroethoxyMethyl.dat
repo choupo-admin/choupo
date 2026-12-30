@@ -36,6 +36,7 @@ groups
 aliases     ( "bis(2-chloroethyloxy)-methyl-silicon" "methylbis(2-chloroethoxy)silane" "bis(2-chloroethoxy)methylsilane" "bis(2-chloroethoxy)-methylsilicon" "bis(2-chloroethoxy)(methyl)silane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -498260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     512.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-295020.0
 }

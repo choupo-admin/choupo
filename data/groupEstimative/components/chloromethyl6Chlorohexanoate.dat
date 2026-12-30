@@ -35,6 +35,7 @@ groups
 aliases     ( "chloromethyl 6-chloranylhexanoate" "6-chlorohexanoic acid, chloromethyl ester" "hexanoic acid, 6-chloro-, chloromethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -536570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     546.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-326170.0
 }

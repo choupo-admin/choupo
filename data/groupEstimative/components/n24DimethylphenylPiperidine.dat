@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(2,4-dimethylphenyl)piperidine" "piperidine,1-(2,4-dimethylphenyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   50290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     551.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=306770.0
 }

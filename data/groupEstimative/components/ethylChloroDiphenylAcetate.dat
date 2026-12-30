@@ -36,6 +36,7 @@ groups
 aliases     ( "ethyl 2-chloranyl-2,2-diphenyl-ethanoate" "ethyl 2-chloro-2,2-diphenylacetate" "ethyl 2-chloro-2,2-diphenyl-acetate" "benzeneacetic acid, a-chloro-a-phenyl-, ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -242280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     612.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-10800.0
 }

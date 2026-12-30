@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclooctene, 1-phenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   12890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     603.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=207700.0
 }

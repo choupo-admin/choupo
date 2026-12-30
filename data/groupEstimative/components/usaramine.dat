@@ -35,6 +35,7 @@ groups
 aliases     ( "mucronatine" "usaramin" "trans-retrorsine" "(+)-ursamine" "(15e)-retrorsine" "senecionan-11,16-dione, 12,18-dihydroxy-, (15e)-" "retrorsine" "mucronatine (7ci)" "retrorsine, (15e)-isomer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -969180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     822.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-484380.0
 }

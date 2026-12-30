@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(bromanyl)-bis(chloranyl)methane" "methane, dibromodichloro-" "dibromo(dichloro)methane" "methane, dibromodichloro- (8ci)" "methane, dibromodichloro- (8ci)(9ci)" "methane,dibromodichloro- (6ci,8ci,9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -51540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     325.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-34840.0
 }

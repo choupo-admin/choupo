@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(5-ethylpyridin-2-yl)ethyl prop-2-enoate" "2-(5-ethyl-2-pyridyl)ethyl propenoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -225010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     570.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=7460.0
 }

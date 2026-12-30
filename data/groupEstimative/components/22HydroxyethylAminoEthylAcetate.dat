@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-hydroxyethylamino)ethyl ethanoate" "ethanol, 2-((2-(acetyloxy)ethyl)amino)-" "ethanol, 2-[[2-(acetyloxy)ethyl]amino]-" "2-[(2-hydroxyethyl)amino]ethyl acetate" "2-(2-hydroxyethylamino)ethyl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -583210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     532.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-358160.0
 }

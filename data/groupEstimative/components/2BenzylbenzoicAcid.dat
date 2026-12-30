@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(phenylmethyl)benzoic acid" "alpha-phenyl-o-toluic acid" "o-benzylbenzoic acid" "2-benzyl-benzoic acid" "2-carboxydiphenylmethane" "benzoic acid,2-(phenylmethyl)-" "17d" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -220970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     535.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-61720.0
 }

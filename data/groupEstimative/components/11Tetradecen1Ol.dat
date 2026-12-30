@@ -35,6 +35,7 @@ groups
 aliases     ( "tetradec-11-en-1-ol" "11-tetradecen-1-ol, (11z)-" "(z)-11-tetradecen-1-ol;" "11-tetradecen-1-ol,(11e)-" "11-tetradecen-1-ol,(11z)-" "11-tetradecen-1-ol,(e)-; (e)-11-tetradecen-1-ol; (e)-11-tetradecenyl alcohol;trans-11-tetradecen-1-ol; trans-11-tetradecenyl alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -367300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     745.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=10400.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "octanoic acid, hexadecyl ester" "cns" "octanoic acid,hexadecyl ester" "1-hexadecanol,octanoate (8ci); cetyl caprylate; cetyl octanoate; emalex cc 168; hexadecylcaprylate; hexadecyl octanoate; loronate cio; palmityl octanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -855970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1142.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-159170.0
 }

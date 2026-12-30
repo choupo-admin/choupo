@@ -35,6 +35,7 @@ groups
 aliases     ( "[methoxy(phenyl)methyl]benzene" "diphenylmethyl methyl ether" "1,1'-(methoxymethanediyl)dibenzene" "benzene,1,1'-(methoxymethylene)bis-" "benzene, 1,1'-(methoxymethylene)bis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   3270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     490.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=184380.0
 }

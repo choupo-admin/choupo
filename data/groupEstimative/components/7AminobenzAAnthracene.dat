@@ -35,6 +35,7 @@ groups
 aliases     ( "benzo[a]anthracen-7-amine" "benz(a)anthracen-7-amine" "10-amino-1,2-benzanthracene" "7-aminobenz[a]anthracene" "benz[a]anthracen-7-amine" "tetraphen-7-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   394270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     457.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=570600.0
 }

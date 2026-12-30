@@ -36,6 +36,7 @@ groups
 aliases     ( "tripropylsilicon" "silane, tripropyl-" "silicon tri-n-propyl" "tri-n-propylsilane" "zhovawfvvbwegq-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -284900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     579.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-27480.0
 }

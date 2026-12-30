@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylpent-4-en-2-ol" "allyl methyl phenyl carbinol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -69390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     485.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=108010.0
 }

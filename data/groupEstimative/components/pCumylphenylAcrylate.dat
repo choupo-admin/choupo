@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-(2-phenylpropan-2-yl)phenyl] prop-2-enoate" "4-(1-methyl-1-phenylethyl)phenyl acrylate" "2-propenoic acid, 4-(1-methyl-1-phenylethyl)phenyl ester" "2-propenoicacid, ar'-(1-methylethyl)[1,1'-biphenyl]-4-yl ester(9ci)" "4-cumylphenylacrylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -153860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     645.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=96180.0
 }

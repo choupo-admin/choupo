@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethyl hexanedioate;dimethyl pentanedioate;2-oxidanylpropyl octadecanoate" "hexanedioic acid, 1,6-dimethyl ester, polymer with 1,5-dimethyl pentanedioate and 1,2-propanediol, octadecanoate" "hexanedioic acid, dimethyl ester, polymer with dimethyl pentanedioate and 1,2-propanediol, octadecanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2753520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     2071.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1648390.0
 }

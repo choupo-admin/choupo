@@ -35,6 +35,7 @@ groups
 aliases     ( "docosa-1,21-diene" "docosa-1,21-diene;einecs 258-333-4;1,21-docasadiene);" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -246550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1003.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=310040.0
 }

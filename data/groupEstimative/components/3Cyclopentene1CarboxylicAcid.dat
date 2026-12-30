@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopent-3-ene-1-carboxylic acid" "3-cyclopentenecarboxylic acid" "cyclopent-3-enecarboxylic acid" "3-cyclopentene-1-carboxylicacid" "3-cyclopentene-1-carhoxylic acid" "ghl.pd_mitscher_leg0.243" "cyclopent-3-ene carboxylic acid" "xvsydlitvybcbd-uhfffaoysa-" "4-carboxycyclopent-1-ene" "cyclopent-3-ene-1-carboxylic acid," "cyclopentene-3-carboxylic acid" "h304" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -399180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     355.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-277760.0
 }

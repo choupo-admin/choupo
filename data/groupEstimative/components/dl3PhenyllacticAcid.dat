@@ -35,6 +35,7 @@ groups
 aliases     ( "2-oxidanyl-3-phenyl-propanoic acid" "3-phenyllactic acid" "dl-beta-phenyllactic acid" "2-hydroxy-3-phenylpropanoic acid" "b-phenyllactic acid" "beta-phenyllactic acid" "l-beta-phenyllactic acid" "lactic acid, 3-phenyl-" "dl-.beta.-phenyllactic acid" "2-hydroxy-3-phenylpropionic acid" "dl-alpha-hydroxyhydrocinnamic acid" "2-hydroxy-3-phenyl-propionic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -500340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     494.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-345860.0
 }

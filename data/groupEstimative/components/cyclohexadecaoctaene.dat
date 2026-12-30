@@ -35,6 +35,7 @@ groups
 aliases     ( "[16]annulene" "(16)annulene" "1,3,5,7,9,11,13,15-cyclohexadecaoctaene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   101730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     691.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=234680.0
 }

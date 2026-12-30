@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-2-azanyl-2-phenyl-ethanol" "(r)-(-)-2-phenylglycinol" "d-plenylglycinol" "(r)-2-phenylglycinol" "d-2-phenylglycinol" "(r)-2-amino-2-phenylethanol" "(r)-(+)-2-phenylglycinol" "(2r)-2-amino-2-phenylethanol" "(2r)-2-amino-2-phenylethan-1-ol" "d-(-)-alpha-phenylglycinol" "(r)-(-)-2-amino-2-phenylethanol" "d-cyclohexylglycinol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -95640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     454.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=56080.0
 }

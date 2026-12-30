@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[[4-azanyl-3,5-bis(chloranyl)phenyl]methyl]-2,6-bis(chloranyl)aniline" "benzenamine, 4,4'-methylenebis(2,6-dichloro-" "benzenamine, 4,4'-methylenebis[2,6-dichloro-" "4,4'-methanediylbis(2,6-dichloroaniline)" "4-[(4-amino-3,5-dichloro-phenyl)methyl]-2,6-dichloro-aniline" "4-[(4-amino-3,5-dichlorophenyl)methyl]-2,6-dichloroaniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   97210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     649.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=310800.0
 }

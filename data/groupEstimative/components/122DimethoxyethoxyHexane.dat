@@ -35,6 +35,7 @@ groups
 aliases     ( "hexane, 1-(2,2-dimethoxyethoxy)-" "hexoxy dimethyl acetal" "hexoxyacetaldehyde dimethyl acetal" "acetaldehyde, (hexyloxy)-, dimethyl acetal" "hexoxyacetaldehyde dimethylacetal" "2-hexoxyacetaldehyde dimethylacetal" "2-hexoxyacetaldehyde dimethyl acetal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -651670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     569.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-284120.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "7-(ethoxymethyl)-12-methyl-benzo[a]anthracene" "9-methyl-10-ethoxymethyl-1,2-benzanthracene" "benz(a)anthracene, 7-ethoxymethyl-12-methyl-" "7-(ethoxymethyl)-12-methylbenzo[a]anthracene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   134230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     566.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=423200.0
 }

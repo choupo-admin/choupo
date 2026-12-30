@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,3,4,4-pentamethylpentan-3-ol" "3-pentanol, 2,2,3,4,4-pentamethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -428210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     479.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-94980.0
 }

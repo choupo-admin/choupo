@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-hexan-2-ol" "(r)-2-hexanol" "r-2-hexanol" "(2r)-2-hexanol" "(r)(-)-2-hexanol" "2-hexanol, (2r)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -324680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     431.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-139620.0
 }

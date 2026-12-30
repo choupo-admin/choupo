@@ -35,6 +35,7 @@ groups
 aliases     ( "3-piperidin-2-ylpyridine" "neonicotine" "3-(piperidin-2-yl)pyridine" "anabasin" "dl-anabasine" "anabazin" "(+/-)-anabasine" "3-(2-piperidinyl)pyridine" "(+-)-anabasine" "s-(-)-anabasine" "l-3-(2'-piperidyl)pyridine" "piperidine, 2-(3-pyridyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   111720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     415.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=334940.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanyl-4-propan-2-yl-aniline" "2-bromo-4-propan-2-ylaniline" "2-bromo-4-isopropyl-phenylamine" "2-bromo-4-(methylethyl)phenylamine" "benzenamine,2-bromo-4-(1-methylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   39340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     480.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=196380.0
 }

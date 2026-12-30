@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-dimethoxy-4-pyrrolidin-1-yl-aniline" "benzenamine, 2,5-dimethoxy-4-(1-pyrrolidinyl)-" "2,5-dimethoxy-4-pyrrolidin-1-ylaniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -165030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     560.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=157270.0
 }

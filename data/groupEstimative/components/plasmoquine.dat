@@ -35,6 +35,7 @@ groups
 aliases     ( "n1,n1-diethyl-n4-(6-methoxyquinolin-8-yl)pentane-1,4-diamine" "pamaquin" "pamaquine" "plasmochin" "plasmocide" "praequine" "prequine" "rhodoquine" "beprochine" "aminoquin" "gamefar" "quipenyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -14540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     739.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=478680.0
 }

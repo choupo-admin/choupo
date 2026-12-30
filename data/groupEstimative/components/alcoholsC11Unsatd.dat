@@ -35,6 +35,7 @@ groups
 aliases     ( "(5e,9e)-undeca-5,9-dien-1-ol" "(c11) isomeric alcohols" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -188160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     622.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=65360.0
 }

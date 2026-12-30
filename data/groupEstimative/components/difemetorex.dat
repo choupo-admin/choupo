@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-(diphenylmethyl)piperidin-1-yl]ethanol" "diphemetoxidine" "diphemethoxidine" "difemetorexum [inn-latin]" "2-(2-benzhydryl-piperidino)ethanol" "2-(diphenylmethyl)-1-piperidineethanol" "1-piperidineethanol, 2-(diphenylmethyl)-" "benzilic acid, 3-(3,4-dimethyl-1-piperazinyl)propyl ester (7ci,8ci)" "benzeneacetic acid, alpha-hydroxy-alpha-phenyl-, 3-(3,4-dimethyl-1-piperazinyl)propyl ester" "difemetorexum" "difemetorex [inn]" "2-(2-benzhydrylpiperidin-1-yl)ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -12570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     729.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=350410.0
 }

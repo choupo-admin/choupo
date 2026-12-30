@@ -35,6 +35,7 @@ groups
 aliases     ( "n-methyloctadecan-1-amine" "n-methylstearylamine" "1-octadecanamine, n-methyl-" "n-methyl-n-octadecylamine" "methylstearylamine" "methyloctadecylamine" "octadecylmethylamine" "methyl-n-octadecylamine" "n-methyl-n-stearylamine" "n-stearyl-n-methylamine" "octadecylamine, n-methyl-" "n-methyloctadecanamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -382020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     936.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=198490.0
 }

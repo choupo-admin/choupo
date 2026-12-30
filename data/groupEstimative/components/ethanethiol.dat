@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl mercaptan" "ethyl hydrosulfide" "mercaptoethane" "thioethanol" "1-mercaptoethane" "ethyl sulfhydrate" "ethyl thioalcohol" "thioethyl alcohol" "aethanethiol" "aethylmercaptan" "ethaanthiol" "ethylmercaptaan" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -46130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     296.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-4650.0
 }

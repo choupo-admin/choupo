@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylbut-3-en-2-ol" "methyl isopropenyl carbinol" "3-methyl-3-buten-2-ol" "3-buten-2-ol, 3-methyl-, (r)-" "(?a'a a'a currency)-3-methyl-3-buten-2-ol;2-methyl-1-buten-3-ol; 3-methyl-3-buten-2-ol; 3-methylene-2-butanol;3-methylidenebutan-2-ol; methyl isopropenyl carbinol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -188400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     383.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-68750.0
 }

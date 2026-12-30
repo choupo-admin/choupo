@@ -35,6 +35,7 @@ groups
 aliases     ( "[3-(aminomethyl)phenyl]methanamine" "1,3-benzenedimethanamine" "1,3-bis(aminomethyl)benzene" "1,3-xylenediamine" "1,3-xylylenediamine" "alpha,alpha'-diamino-m-xylene" "m-xylylendiamin" "m-phenylenebis(methylamine)" "methylamine, m-phenylenebis-" "m-xylene-alpha,alpha'-diamine" "m-xylene-.alpha.,.alpha.'-diamine" "1,3-bis-aminomethylbenzen" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   84190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     458.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=252160.0
 }

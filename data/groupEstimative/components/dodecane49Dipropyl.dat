@@ -35,6 +35,7 @@ groups
 aliases     ( "4,9-dipropyldodecane" "4,9-di-n-propyldodecane" "dodecane,9-dipropyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -425410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     838.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=95800.0
 }

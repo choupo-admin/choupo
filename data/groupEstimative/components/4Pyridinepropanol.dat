@@ -35,6 +35,7 @@ groups
 aliases     ( "3-pyridin-4-ylpropan-1-ol" "3-(pyridin-4-yl)propan-1-ol" "4-(3-hydroxypropyl)pyridine" "3-(4-pyridyl)-1-propanol" "3-(4-pyridyl)propanol" "3-(4-pyridyl)propan-1-ol" "3-pyridin-4-yl-propan-1-ol" "u761" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -91360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     424.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=69120.0
 }

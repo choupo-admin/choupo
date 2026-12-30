@@ -35,6 +35,7 @@ groups
 aliases     ( "p-dithiane" "1,4-dithiacyclohexane" "diethylene disulfide" "p-dithiin, tetrahydro-" "p-dithane" "1,4-dithiin, tetrahydro-" "para-dithiane" "1,4-dithian" "[1,4]dithiane" "tetrahydro-1,4-dithiin" "u566" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   39290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     424.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=94680.0
 }

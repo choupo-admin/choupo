@@ -35,6 +35,7 @@ groups
 aliases     ( "octadecandis" "1,16-hexadecanedicarboxylic acid" "hexadecanedicarboxylic acid" "octadecanedioate" "1,18-octadecanedioate" "1,18-octadecanedioic acid" "1,16-hexadecanedicarboxylate" "octadecane-1,18-dioic acid" "1,16-dicarboxyhexadecane;1,16-hexadecanedicarboxylic acid;1,18-octadecanedioic acid;emerox 118;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1115390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     963.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-587140.0
 }

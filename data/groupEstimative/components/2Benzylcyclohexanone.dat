@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(phenylmethyl)cyclohexan-1-one" "2-benzylcyclohexan-1-one" "cyclohexanone, 2-(phenylmethyl)-" "2-benzyl-cyclohexan-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -158500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     446.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=72850.0
 }

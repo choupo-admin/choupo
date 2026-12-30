@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-dimethylpent-1-en-3-ol" "2,4-dimethyl-1-pentene-3-ol" "1-penten-3-ol,2,4-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -234960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-54350.0
 }

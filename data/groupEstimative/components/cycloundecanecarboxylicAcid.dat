@@ -35,6 +35,7 @@ groups
 aliases     ( "cycloundecanecarboxylicacid" "cycloundecancarbons&#xe4;ure" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -617760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     745.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-329800.0
 }

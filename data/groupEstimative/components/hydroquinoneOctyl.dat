@@ -35,6 +35,7 @@ groups
 aliases     ( "2-octylbenzene-1,4-diol" "2-octylhydroquinone" "1,4-benzenediol, 2-octyl-" "1, 2-octyl-" "1,4-benzenediol,2-octyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -450380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     647.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-129830.0
 }

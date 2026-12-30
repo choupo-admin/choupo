@@ -35,6 +35,7 @@ groups
 aliases     ( "5-methylidenecyclopenta-1,3-diene" "fulven" "1,3-cyclopentadiene, 5-methylene-" "5-methylene-1,3-cyclopentadiene" "fulveno" "agn-pc-0d76r4" "1,3-cyclopentadiene,5-methylene-" "fulvene(6ci,8ci); 5-methylene-1,3-cyclopentadiene; pentafulvene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   113450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     280.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=156900.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "n-tetradecyltetradecan-1-amine" "1-tetradecanamine,n-tetradecyl-" "1-tetradecanamine, n-tetradecyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -567780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1287.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=274270.0
 }

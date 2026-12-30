@@ -35,6 +35,7 @@ groups
 aliases     ( "(4,5-diacetyloxy-2-methyl-phenyl) ethanoate" "(2,4-diacetyloxy-5-methylphenyl) acetate" "(4,5-diacetyloxy-2-methylphenyl) acetate" "1,2,4-benzenetriol, 5-methyl-, triacetate" "(2,5-diacetyloxy-4-methyl-phenyl) acetate" "1,2,4-benzenetriol,5-methyl-, 1,2,4-triacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1061370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     691.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-789010.0
 }

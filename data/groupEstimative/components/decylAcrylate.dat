@@ -35,6 +35,7 @@ groups
 aliases     ( "decyl prop-2-enoate" "n-decyl acrylate" "2-propenoic acid, decyl ester" "acrylic acid, decyl ester" "acrylic acid decyl ester" "2-propenoic acid, decylester" "decyl acrylate, pract" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -503500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     709.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-163950.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(phenylmethyl) 2-ethylhexanoate" "hexanoic acid, 2-ethyl-, phenylmethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -438960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     675.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-124980.0
 }

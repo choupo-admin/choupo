@@ -40,6 +40,7 @@ groups
 aliases     ( "3-chloranyl-4-fluoranyl-benzaldehyde" "3-chloro-4-fluorobenzaldehyde," "benzaldehyde, 3-chloro-4-fluoro-" "l510" "34328-61-5 3-chloro-4-fluorobenzaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -109620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     455.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-61570.0
 }

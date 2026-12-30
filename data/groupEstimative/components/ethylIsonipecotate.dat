@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl piperidine-4-carboxylate" "ethyl 4-piperidinecarboxylate" "piperidine-4-carboxylic acid ethyl ester" "isonipecotic acid ethyl ester" "ethylpiperidin-4-carboxylat" "4-piperidinecarboxylic acid ethyl ester" "4-(ethoxycarbonyl)piperidine" "ethylpiperidine-4-carboxylate" "sdccgmls-0066232.p001" "4-piperidine carboxylic acid ethyl ester" "methyl piperidine-4-carboxylate pound hydrochloride pound(c)" "gamma-pyridinecarboxylic acid ethyl ester;4-picolinic acid ethyl ester or ethyl isonicotinate;4-carboethoxypyridine;isonicotinic acid ethyl ester;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -433600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-181730.0
 }

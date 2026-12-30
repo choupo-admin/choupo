@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[3-(diethylamino)phenyl]ethanenitrile" "benzeneacetonitrile, 3-(diethylamino)-" "benzeneacetonitrle, 3-(diethylamino)-" "2-[3-(diethylamino)phenyl]acetonitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   166460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     533.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=396900.0
 }

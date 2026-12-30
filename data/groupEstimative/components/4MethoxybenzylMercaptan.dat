@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-methoxyphenyl)methanethiol" "4-methoxy-alpha-toluenethiol" "4-methoxybenzylmercaptan" "4-methoxy benzyl mercaptan" "4-methoxy benzylmercaptan" "4-methoxybenzenemethanethiol" "p-methoxy-.alpha.-toluenethiol" "4-methoxy-.alpha.-toluenethiol" "p-methoxybenzylthiol" "p-methoxybenzylmercaptan" "p-methoxybenzyl mercaptan" "p-methoxy-" "a-toluenethiol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -77130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     428.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=43650.0
 }

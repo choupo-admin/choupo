@@ -36,6 +36,7 @@ groups
 aliases     ( "diacetyloxy(methyl)silicon" "silanediol, methyl-, diacetate" "silanediol, 1-methyl-, 1,1-diacetate" "diacetoxymethylsilane" "methyl diacetoxysilane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -836900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     525.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-681900.0
 }

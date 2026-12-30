@@ -35,6 +35,7 @@ groups
 aliases     ( "4-octoxyaniline" "p-octyloxyaniline" "4-octyloxyaniline" "benzenamine, 4-(octyloxy)-" "4-octyloxyphenylamine" "4-n-octyloxyaniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -205660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     651.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=131230.0
 }

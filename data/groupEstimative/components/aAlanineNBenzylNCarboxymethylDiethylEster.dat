@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 3-[(2-ethoxy-2-oxidanylidene-ethyl)-(phenylmethyl)amino]propanoate" "beta-alanine, n-benzyl-n-carboxymethyl, diethyl ester" "ethyl 3-[benzyl-(2-ethoxy-2-oxoethyl)amino]propanoate" "ethyl 3-[(2-ethoxy-2-oxoethyl)-(phenylmethyl)amino]propanoate" "ethyl n-(2-ethoxy-2-oxoethyl)-n-(phenylmethyl)-beta-alaninate" "3-(benzyl-ethoxycarbonylmethyl-amino)-propionic acid ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -704070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     791.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-313710.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-hexene, 1-(1-ethoxyethoxy)-, (z)-" "2-hexene, 1-(1-ethoxyethoxy)-, (2z)-" "(z)-1-(1-ethoxyethoxy)hex-2-ene" "2-hexene,1-(1-ethoxyethoxy)-, (e)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -402230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     551.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-98900.0
 }

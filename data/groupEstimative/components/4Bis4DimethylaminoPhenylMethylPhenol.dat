@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[bis[4-(dimethylamino)phenyl]methyl]phenol" "a," "a-bis(p-dimethylaminophenyl)-p-cresol" "(4-hydroxyphenyl)bis(4-dimethylaminophenyl)methane" "4-hydroxy-4',4''-(dimethylamino)triphenylmethane" "4-[bis(4-dimethylaminophenyl)methyl]phenol" "alpha,alpha-bis(p-dimethylaminophenyl)-p-cresol" "p,p'-[p-hydroxybenzylidene-bis(n,n-dimethylaniline)]" "1om" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   121070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     769.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=525250.0
 }

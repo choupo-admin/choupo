@@ -35,6 +35,7 @@ groups
 aliases     ( "8a-methoxy-4a-methyl-1,2,3,4,5,6-hexahydronaphthalene" "naphthalene, 1,2,3,4,4a,5,6,8a-octahydro-8a-methoxy-4a-methyl-, cis-" "8a-methoxy-4a-methyl-1,2,3,4,4a,5,6,8a-octahydronaphthalene" "naphthalene, 1,2,3,4,4a,5,6,8a-octahydro-8a-methoxy-4a-methyl-, trans-" "naphthalene,1,2,3,4,4a,5,6,8a-octahydro-8a-methoxy-4a-methyl-cis-" "naphthalene,1,2,3,4,4a,5,6,8a-octahydro-8a-methoxy-4a-methyl-trans-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -214010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     635.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=37240.0
 }

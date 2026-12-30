@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[2-(2-chloroethyloxy)ethoxy]butane" "1-(2-butoxyethoxy)-2-chloroethane" "1-(2-(2-chloroethoxy)ethoxy)butane" "butane, 1-(2-(2-chloroethoxy)ethoxy)-" "butane, 1-[2-(2-chloroethoxy)ethoxy]-" "2-beta-butoxyethoxyethyl chloride" "ethane, 1-butoxy-2-(2-chloroethoxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -488630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     523.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-205450.0
 }

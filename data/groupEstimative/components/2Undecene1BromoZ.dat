@@ -35,6 +35,7 @@ groups
 aliases     ( "1-bromanylundec-2-ene" "1-bromoundec-2-ene" "2-undecene, 1-bromo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -126820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     628.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=136280.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3,7-dimethyloct-6-enyl 3-phenylprop-2-enoate" "2-propenoic acid, 3-phenyl-, 3,7-dimethyl-6-octenyl ester" "2-propenoic acid, 3-phenyl-, 3,7-dimethyl-6-octen-1-yl ester" "2-propenoic acid,3-phenyl-, 3,7-dimethyl-6-octen-1-yl ester" "2-propenoicacid, 3-phenyl-, 3,7-dimethyl-6-octenyl ester (9ci); cinnamic acid,3,7-dimethyl-6-octenyl ester (8ci); 6-octen-1-ol, 3,7-dimethyl-, cinnamate(8ci); citronellyl cinnamate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -296870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     814.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=60590.0
 }

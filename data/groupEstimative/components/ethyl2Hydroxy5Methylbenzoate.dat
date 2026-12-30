@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 5-methyl-2-oxidanyl-benzoate" "ethyl 5-methylsalicylate" "ethyl 2-hydroxy-5-methyl-benzoate" "benzoic acid, 2-hydroxy-5-methyl-, ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -519260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     510.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-328890.0
 }

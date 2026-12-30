@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohexanone ethylene ketal" "cyclohexanone ethylene acetal" "(ethylenedioxy)cyclohexane" "1,4-dioxaspiro(4.5)decane" "2,2-pentamethylene-1,3-dioxolane" "spiro(cyclohexane-1,2'-(1,3)dioxolane)" "spiro[cyclohexane-1,3]dioxolane]" "2,2-pentamethyl ene-1,3-dioxolane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -315910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     376.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-80440.0
 }

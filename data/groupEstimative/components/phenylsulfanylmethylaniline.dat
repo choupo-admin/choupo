@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(phenylsulfanylmethyl)aniline" "4-[(phenylsulfanyl)methyl]aniline" "alpha-(phenylthio)-p-toluidine" ".alpha.-(phenylthio)-p-toluidine" "p-toluidine, alpha-(phenylthio)-" "4-(phenylthiomethyl)phenylamine" "benzenamine, 4-((phenylthio)methyl)-" "benzenamine, 4-[(phenylthio)methyl]-" "4-[(phenylthio)methyl]aniline" "benzenamine,4-[(phenylthio)methyl]-" "p-toluidine, .alpha.-(phenylthio)-" "benzenamine, 4-((phenylthio)methyl)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   225600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     556.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=373340.0
 }

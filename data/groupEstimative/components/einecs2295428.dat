@@ -35,6 +35,7 @@ groups
 aliases     ( "3,9-di(cyclohex-3-en-1-yl)-2,4,8,10-tetraoxaspiro[5.5]undecane" "bis(delta-tetrahydrobenzylidene)pentaerythritol" "bis(.delta.-tetrahydrobenzylidene)pentaerythritol" "3,9-dicyclohex-3-enyl-2,4,8,10-tetraoxaspiro(5.5)undecane" "2,4,8,10-tetraoxaspiro(5.5)undecane, 3,9-di(3-cyclohexenyl)-" "3,9-di(3-cyclohexenyl)-2,4,8,10-tetraoxaspiro[5.5]undecane" "3,9-di-(3-cyclohexenyl)-2,4,8,10-tetraoxaspiro(5,5)undecane" "2,4,8,10-tetraoxaspiro(5.5)undecane, 3,9-di-3-cyclohexen-1-yl-" "2,4,8,10-tetraoxaspiro[5.5]undecane, 3,9-di-3-cyclohexen-1-yl-" "3,9-dicyclohex-3-enyl-2,4,8,10-tetraoxaspiro[5.5]undecane" "bis(delta.-tetrahydrobenzylidene)pentaerythritol" "2,8,10-tetraoxaspiro[5.5]undecane, 3,9-di(3-cyclohexenyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -629590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     501.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-78760.0
 }

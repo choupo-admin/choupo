@@ -35,6 +35,7 @@ groups
 aliases     ( "2-butyl-5-hexyl-2,3-dihydro-1h-indene" "2-n-butyl-5-n-hexyl-(2,3-dihydroindene)" "2-n-butyl-5-n-hexyl-[2,3-dihydroindene]" "2-n-butyl-5-n-hexylindan" "1h-indene,2-butyl-5-hexyl-2,3-dihydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -149100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     687.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=263000.0
 }

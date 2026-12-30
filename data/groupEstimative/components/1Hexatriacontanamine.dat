@@ -35,6 +35,7 @@ groups
 aliases     ( "hexatriacontan-1-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -752580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1609.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=318690.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-fluorophenyl)ethanol" "4-fluorophenylethanol" "benzeneethanol, 4-fluoro-" "2-(4-fluorophenyl)ethan-1-ol" "phenethyl alcohol, p-fluoro-" "4fa" "4-fluorophenethylic alcohol" "mwuvgxcuhwkqje-uhfffaoysa-" "4-fluorophenethyl alcohol?" "7589-27-7 4-fluorophenethyl alcohol" "l724" "1-fluoro-4-(2-hydroxyethyl)benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -331730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     437.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-212370.0
 }

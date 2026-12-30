@@ -35,6 +35,7 @@ groups
 aliases     ( "n-butylpropionamide" "n-n-butylpropionamide" "propanamide, n-butyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -246920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     496.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-31470.0
 }

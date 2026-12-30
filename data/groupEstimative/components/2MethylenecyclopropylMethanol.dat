@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-methylidenecyclopropyl)methanol" "2-methylenecyclopropanemethanol" "cyclopropanemethanol, 2-methylene-, (s)-" "(2-methyl enecyclopropyl)methanol" "cyclopropanemethanol, 2-methylene-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -141720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     285.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-31770.0
 }

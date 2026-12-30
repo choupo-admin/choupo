@@ -35,6 +35,7 @@ groups
 aliases     ( "p-anisamide" "p-methoxybenzamide" "benzamide, 4-methoxy-" "4-methoxy benzamide" "p-methyoxybenzamide" "4-methoxy-benzamide" "4-anisamide" "4-methoxylbenzamide" "p250" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -194400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     444.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-48210.0
 }

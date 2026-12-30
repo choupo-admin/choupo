@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl 2,2,3,3,4,4,5,5-octakis(fluoranyl)hexanedioate" "diethyl octafluoroadipate" "diethyl octafluorohexanedioate" "hexanedioic acid, octafluoro-, diethyl ester" "hexanedioic acid, 2,2,3,3,4,4,5,5-octafluoro-, 1,6-diethyl ester" "diethyl 2,2,3,3,4,4,5,5-octafluorohexanedioate" "hexanedioic acid,2,2,3,3,4,4,5,5-octafluoro-, 1,6-diethyl ester" "hexanedioic acid,octafluoro-, diethyl ester (6ci,7ci,8ci,9ci); diethyl octafluoroadipate; diethylperfluoroadipate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2488170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     746.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-2134540.0
 }

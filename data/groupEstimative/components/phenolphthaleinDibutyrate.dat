@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-[1-(4-butanoyloxyphenyl)-3-oxidanylidene-2-benzofuran-1-yl]phenyl] butanoate" "(3-oxo-1,3-dihydro-2-benzofuran-1,1-diyl)di-4,1-phenylene dibutanoate" "butanoic acid, (3-oxo-1(3h)-isobenzofuranylidene)di-4,1-phenylene ester" "butanoic acid, 1,1'-((3-oxo-1(3h)-isobenzofuranylidene)di-4,1-phenylene) ester" "butanoic acid, 1,1'-[(3-oxo-1(3h)-isobenzofuranylidene)di-4,1-phenylene] ester" "butanoic acid,1-phenylene ester" "(3-oxo-1(3h)-isobenzofurylidene)di-p-phenylene dibutyrate" "[4-[1-(4-butanoyloxyphenyl)-3-oxo-2-benzofuran-1-yl]phenyl] butanoate" "4-{1-[4-(butanoyloxy)phenyl]-3-oxo-2-benzofuran-1-yl}phenyl butanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -797550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1002.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-358430.0
 }

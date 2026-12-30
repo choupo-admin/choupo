@@ -35,6 +35,7 @@ groups
 aliases     ( "9-thiabicyclo(4.2.1)nona-2,4,7-triene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   137270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     284.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=231420.0
 }

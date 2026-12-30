@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylethanenitrile" "benzyl cyanide" "benzeneacetonitrile" "2-phenylacetonitrile" "benzyl nitrile" "alpha-tolunitrile" "alpha-cyanotoluene" "(cyanomethyl)benzene" "phenyl acetyl nitrile" "acetonitrile, phenyl-" "benzylnitrile" "usaf kf-21" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   192960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     367.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=262070.0
 }

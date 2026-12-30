@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n,n',n'-tetramethylhexane-1,6-diamine" "n,n,n',n'-tetramethyl-1,6-hexanediamine" "1,6-bis(dimethylamino)hexane" "hexamethylenebis(dimethylamine)" "toyocat mr" "minico tmhd" "n,n,n',n`-tetramethylhexanediamine" "u 1000 (amine)" "1,6-hexanediamine, n,n,n',n'-tetramethyl-" "n,n,n',n'-tetramethylhexamethylenediamine" "n,n,n',n'-tetramethyl-1,6-diaminohexane" "n,n,n',n'-tetramethylhexamethylene diamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -114670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     577.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=254880.0
 }

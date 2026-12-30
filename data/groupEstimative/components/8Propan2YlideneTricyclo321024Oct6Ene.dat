@@ -35,6 +35,7 @@ groups
 aliases     ( "tricyclo[3.2.1.02,4]oct-6-ene,8-(1-methylethylidene)-,endo-" "tricyclo(3.2.1.02,4)oct-6-ene, 8-(1-methylethylidene)-, endo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   57870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     181.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=295250.0
 }

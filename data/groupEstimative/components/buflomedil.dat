@@ -35,6 +35,7 @@ groups
 aliases     ( "4-pyrrolidin-1-yl-1-(2,4,6-trimethoxyphenyl)butan-1-one" "buflomedilum [inn-latin]" "4-(1-pyrrolidinyl)-1-(2,4,6-trimethoxyphenyl)-1-butanone" "1-butanone, 4-(1-pyrrolidinyl)-1-(2,4,6-trimethoxyphenyl)-" "(2,4,6-trimethoxyphenyl)(3-pyrrolidinopropyl) ketone" "blufomedil" "bufomedil" "buflomedilum" "buflomedil (inn)" "buflomedil [inn:ban:dcf]" "2,4,6-trimethoxyphenyl-3-pyrrolidine propyl ketone" "35543-24-9 (hydrochloride)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -546820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     741.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-101000.0
 }

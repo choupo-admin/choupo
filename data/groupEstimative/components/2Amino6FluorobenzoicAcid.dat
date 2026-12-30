@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-6-fluoranyl-benzoic acid" "6-fluoroanthranilic acid" "anthralic acid, 6-fluoro-" "2,amino-6-fluorobenzoic acid" "6-amino-2-fluorobenzoic acid" "2-carboxy-3-fluoroaniline" "2-amino-6-fluoro benzoic acid" "benzoicacid, 2-amino-6-fluoro-" "buttpark 44\01-59" "benzoic acid, 2-amino-6-fluoro-" "wt112" "2-amino-6-fluorobenzoic acid 97%" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -486810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     446.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-371060.0
 }

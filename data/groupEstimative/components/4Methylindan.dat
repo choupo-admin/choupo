@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methyl-2,3-dihydro-1h-indene" "1h-indene, 2,3-dihydro-4-methyl-" "indan, 4-methyl-" "1h-indene,2,3-dihydro-4-methyl-" "indan,4-methyl- (6ci,7ci,8ci); 2,3-dihydro-4-methyl-1h-indene; 4-methylindan" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   57000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     378.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=194930.0
 }

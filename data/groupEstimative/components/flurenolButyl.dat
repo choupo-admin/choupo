@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl 9-oxidanylfluorene-9-carboxylate" "flurenol-n-butyl ester" "butyl 9-hydroxyfluorene-9-carboxylate" "butyl flurenol" "flurenol ester" "butyl morphactin" "flurecol [bsi]" "flurenol-butyl ester" "flurecol-butyl" "9h-fluorene-9-carboxylic acid, 9-hydroxy-, butyl ester" "butyl 9-hydroxy-9h-fluorene-9-carboxylate" "9-hydroxy-9h-fluorene-9-carboxylic acid butyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -333880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     673.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-61490.0
 }

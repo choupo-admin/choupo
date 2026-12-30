@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-methylsulfanylethanoate" "methyl 2-(methylthio)acetate" "methyl 2-(methylsulfanyl)acetate" "methyl (methylithio)acetate" "methyl s-methylthioglycolate" "acetic acid, (methylthio)-, methyl ester" "methyl (methylmercapto)acetate" "agn-pc-0d9odt" "methyl (methylthio) acetate" "methyl 3-methylthio acetate" "methyl 2-methylsulfanylacetate" "(methylthio)acetic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -401300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     424.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-294450.0
 }

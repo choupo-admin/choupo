@@ -35,6 +35,7 @@ groups
 aliases     ( "1-pyren-2-ylethanol" "2-hydroxyethylpyrene" "2-hydroxyethylpyreneanlg" "2-(1-hydroxyethyl)pyrene" "alpha-methyl-2-pyrenemethanol" "2-pyrenemethanol, alpha-methyl-" "1-(2-pyrenyl)ethanol-(2-hydroxyethylpyrene)" "2-pyrenemethanol, a-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   157510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     444.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=359130.0
 }

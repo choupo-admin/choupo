@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-heptadec-5-enyl-1,2-dihydroimidazol-3-yl)ethanamine" "1h-imidazole-1-ethanamine, 2-(heptadecen-1-yl)-2,3-dihydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -116640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     960.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=558130.0
 }

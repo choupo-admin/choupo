@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(2-azanyl-1-oxidanyl-ethyl)phenol" "norphenylephrine" "norphenephrine" "m-octopamine" "3-(2-amino-1-hydroxyethyl)phenol" "metacardiol" "norenol" "normetol" "normetasympathol" "dl-m-octopamine" "r,s-norphenylephrine" "(+-)-norphenylephrine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -272950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     480.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-98540.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(2-bromophenyl)ethan-1-ol" "2-bromo-alpha-methylbenzyl alcohol" "1-(2'-bromophenyl)-1-hydroxyethane" "agn-pc-0cqa30" "2-bromo-a-methylbenzyl alcohol" "benzenemethanol,2-bromo-a-methyl-" "1-bromo-2-[(1r)-1-deuteriooxyethyl]benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -114570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     447.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-5680.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "heptane-2,6-dione" "2,6-heptadione" "2,6-heptanedione;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -412970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-249780.0
 }

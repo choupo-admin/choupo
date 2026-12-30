@@ -35,6 +35,7 @@ groups
 aliases     ( "6-methylheptyl 2-methylprop-2-enoate" "2-propenoic acid, 2-methyl-, isooctyl ester" "methacrylicacid, isooctyl ester (7ci);isooctyl methacrylate;6-methylheptyl 2-methylprop-2-enoate;2-methyl-2-propenoicaciisooctylester;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -497930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     656.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-183360.0
 }

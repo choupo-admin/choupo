@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6,6-trimethylcyclohex-2-ene-1-carbaldehyde" "2-cyclohexene-1-carboxaldehyde, 2,6,6-trimethyl-" "2,6,6-trimethyl-2-cyclohexen-1-carboxaldehyde" "2,6,6-trimethyl-2-cyclohexene-1-carboxaldehyde" "alpha-cyclocitral" "2,6,6-trimethyl-cyclohex-2-enecarbaldehyde" "2,6,6-trimethyl-1-cyclohex-2-enecarboxaldehyde" "2,6,6-trimethyl-cyclohex-2-ene-1-carbaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -239780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     517.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-34620.0
 }

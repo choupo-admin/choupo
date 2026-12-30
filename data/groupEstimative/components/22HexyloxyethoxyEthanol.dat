@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-hexoxyethoxy)ethanol" "diethylene glycol monohexyl ether" "hexol carbitol" "hexyl carbitol" "n-hexyl carbitol" "n-hexoxyethoxyethanol" "hexyldiglycol" "3,6-dioxadodecanol-1" "ethanol, 2-[2-(hexyloxy)ethoxy]-" "diethylene glycol n-hexyl ether" "diethylene glycol hexyl ether" "diethylene glycol mono(n-hexyl) ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -666400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     618.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-313500.0
 }

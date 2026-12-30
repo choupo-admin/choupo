@@ -35,6 +35,7 @@ groups
 aliases     ( "5-decoxycarbonyl-2-octoxycarbonyl-benzoic acid" "1,2,4-benzenetricarboxylic acid, monodecyl monooctyl ester" "5-[(decyloxy)carbonyl]-2-[(octyloxy)carbonyl]benzoic acid" "decyl octyl hydrogen benzene-1,2,4-tricarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1371850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1244.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-695040.0
 }

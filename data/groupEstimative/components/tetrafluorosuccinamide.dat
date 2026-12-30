@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,3,3-tetrakis(fluoranyl)butanediamide" "2,2,3,3-tetrafluorobutanediamide" "1,1,2,2-tetrafluoroethane-1,2-dicarboxamide" "tetrafluorobutanediamide" "butanediamide,n1,n1,n4,n4,2,2,3,3-octafluoro-" "butanediamide,octafluoro- (9ci); succinamide, octafluoro- (8ci); perfluorosuccinamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1085410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     517.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-915700.0
 }

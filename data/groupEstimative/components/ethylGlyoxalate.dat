@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-oxidanylideneethanoate" "ethyl glyoxylate" "ethyl oxoacetate" "ethyl 2-oxoacetate" "ethyl glyoxalate solution" "acetic acid, oxo-, ethyl ester" "acetic acid, 2-oxo-, ethyl ester" "2-oxoacetic acid, ethyl ester" "ethyl 2-oxoacetate 50% in toluene" "ethyl oxoacetate, tech 50% solution in toluene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -528750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     381.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-427090.0
 }

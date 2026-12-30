@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-methoxyphenoxy)ethanoic acid" "2-(2-methoxyphenoxy)acetic acid" "guaiacoxyacetic acid" "2-methoxyphenoxyacetic acid" "(o-methoxyphenoxy)acetic acid" "acetic acid, (2-methoxyphenoxy)-" "acetic acid, (o-methoxyphenoxy)-" "acide o-methoxyphenoxyacetique [french]" "o-methoxy phenoxyacetic acid" "acide o-methoxyphenoxyacetique" "acetic acid,2-(2-methoxyphenoxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -618740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     469.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-426230.0
 }

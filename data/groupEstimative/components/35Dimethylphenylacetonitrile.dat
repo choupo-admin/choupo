@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3,5-dimethylphenyl)ethanenitrile" "(3,5-dimethylphenyl)acetonitrile" "2-(3,5-dimethylphenyl)acetonitrile" "benzeneacetonitrile, 3,5-dimethyl-" "(3,5-dimethyl-phenyl)-acetonitrile" "acetonitrile,(3,5-xylyl)- (6ci,7ci);3,5-dimethylbenzylcyanide;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   128740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     432.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=259650.0
 }

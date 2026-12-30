@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-acetyloxy-5-bicyclo[2.2.1]heptanyl) ethanoate" "bicyclo(2.2.1)heptane-2,5-diol, diacetate" "bicyclo[2.2.1]heptane-2,5-diol, diacetate" "bicyclo(2.2.1)heptane-2,5-diol, 2,5-diacetate" "bicyclo[2.2.1]heptane-2,5-diol, 2,5-diacetate" "(2-acetyloxy-5-bicyclo[2.2.1]heptanyl) acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -806170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     441.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-485020.0
 }

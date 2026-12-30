@@ -35,6 +35,7 @@ groups
 aliases     ( "(1s)-1-(4-methylphenyl)ethanamine" "(s)-(-)-1-(p-tolyl)ethylamine" "(s)-(-)-alpha,4-dimethylbenzylamine" "(r)-(+)-1-(p-tolyl)ethylamine" "(s)-(-)-4-(1-aminoethyl)toluene" "(s)-1-(p-tolyl)ethylamine" "(1s)-1-(4-methylphenyl)ethan-1-amine" "(s)-(+)-1-(4-methylphenyl)ethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   24480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     436.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=191690.0
 }

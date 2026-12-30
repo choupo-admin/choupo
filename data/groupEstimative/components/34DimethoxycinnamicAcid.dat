@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-3-(3,4-dimethoxyphenyl)prop-2-enoic acid" "caffeic acid dimethyl ether" "dimethyl caffeic acid" "dimethylcaffeic acid" "3,4-dimethoxy cinnamic acid" "(2e)-3-(3,4-dimethoxyphenyl)acrylic acid" "3-(3,4-dimethoxyphenyl)acrylic acid" "trans-3,4-dimethoxycinnamic acid" "(2e)-3-(3,4-dimethoxyphenyl)prop-2-enoic acid" "3-(3,4-dimethoxyphenyl)propenoic acid" "cinnamic acid,4-dimethoxy-" "(e)-3-(3,4-dimethoxyphenyl)-2-propenoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -554270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     534.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-338800.0
 }

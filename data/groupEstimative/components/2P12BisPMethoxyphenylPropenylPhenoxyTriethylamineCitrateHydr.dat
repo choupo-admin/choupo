@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[4-[(z)-1,2-bis(4-methoxyphenyl)prop-1-enyl]phenoxy]-n,n-diethyl-ethanamine" "triethylamine, 2-(p-(1,2-bis(p-methoxyphenyl)propenyl)phenoxy)-, citrate, monohydrate" "2-[4-[(z)-1,2-bis(4-methoxyphenyl)prop-1-enyl]phenoxy]-n,n-diethylethanamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -198200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     982.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=360540.0
 }

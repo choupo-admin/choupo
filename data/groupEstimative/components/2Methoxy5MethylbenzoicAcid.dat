@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxy-5-methyl-benzoic acid" "2-methoxy-5-methylbenxoic acid" "benzoic acid,2-methoxy-5-methyl-" "2-methyl-5-methoxybenzoic acid" "o-anisicacid, 5-methyl- (6ci,7ci,8ci);2-methoxy-5-methylbenzoic acid;5-methyl-2-methoxybenzoic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -497990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     452.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-330860.0
 }

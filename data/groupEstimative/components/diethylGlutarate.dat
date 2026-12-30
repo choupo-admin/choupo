@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl pentanedioate" "pentanedioic acid, diethyl ester" "glutaric acid diethyl ester" "ethyl glutarate" "glutaric acid, diethyl ester" "pentanedioic acid, 1,5-diethyl ester" "pentanedioic acid, c18-28-alkyl esters" "pentanedioic acid, di-c8-26-alkyl esters" "pentanedioic acid diethyl ester" "glutaric acid, diethyl ester (8ci)" "(c8-c26) alkylalcohol glutarate diester" "o394" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -863650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     609.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-595840.0
 }

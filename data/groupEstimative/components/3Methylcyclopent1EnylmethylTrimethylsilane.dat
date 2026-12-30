@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethyl-[(3-methylcyclopenten-1-yl)methyl]silane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -254560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     578.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-14560.0
 }

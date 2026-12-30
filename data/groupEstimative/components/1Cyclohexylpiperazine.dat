@@ -35,6 +35,7 @@ groups
 aliases     ( "n-cyclohexylpiperazine" "1-cyclohexyl-piperazine" "cyclohexylpiperazine" "1-cyclohexylpiperazin" "(piperazin-1-yl)cyclohexane" "1-cyclohexylpiperizine" "n-cyclohexyl piperazine" "piperazine,1-cyclohexyl-" "4-cyclohexylpiperazine;n-cyclohexylpiperazine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -9250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     516.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=300520.0
 }

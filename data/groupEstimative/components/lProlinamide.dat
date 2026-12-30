@@ -35,6 +35,7 @@ groups
 aliases     ( "(2s)-pyrrolidine-2-carboxamide" "prolinamide" "h-pro-nh2" "(s)-prolinamide" "(s)-pyrrolidine-2-carboxamide" "l-proline amide" "l-(-)-prolinamide" "(2s)-2-carbamoylpyrrolidine" "2-pyrrolidinecarboxamide,(s)-" "(s)-pyrrolidine-2-carboxylic acid amide" "(s)-2-pyrrolidinecarboxamide" "(2s)pyrrolidine-2-carboxamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -127030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     372.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=53010.0
 }

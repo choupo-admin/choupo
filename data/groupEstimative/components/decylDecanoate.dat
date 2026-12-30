@@ -35,6 +35,7 @@ groups
 aliases     ( "decanoic acid, decyl ester" "decanoic acid, decylester" "decanoic acid decyl ester" "we(10:0/10:0)" "1-decyldecanoate; capryl caprate; decyl caprate; decyl decanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -773410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     986.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-192850.0
 }

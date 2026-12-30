@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl 3-sulfanylpropanoate" "butyl mercaptopropionate" "propanoic acid, 3-mercapto-, butyl ester" "beta-mercaptopropionic acid, butyl ester" "propanoic acid,3-mercapto-, butyl ester" ".beta.-mercaptopropionic acid, butyl ester" "propionic acid, 3-mercapto-, butyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -466610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     542.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-272920.0
 }

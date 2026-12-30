@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopropyl-(4-methoxyphenyl)-phenyl-methanol" "cyclopropyl(4-methoxyphenyl)phenylmethanol" "cyclopropyl-(4-methoxyphenyl)-phenylmethanol" "methanol, (cyclopropyl)(4-methoxyphenyl)phenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -153020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     532.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=129220.0
 }

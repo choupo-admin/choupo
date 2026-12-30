@@ -35,6 +35,7 @@ groups
 aliases     ( "octan-3-yl ethanoate" "3-octanol, acetate" "3-octanol acetate" "oct-3-yl ethanoate" "1-ethyl hexyl acetate" "3-octanol, 3-acetate" "amyl ethyl carbinyl acetate" "3-octyl acetate (natural)" "octan-3-yl acetate" "3-octanyl acetate" "agn-pc-00c9wc" "[(3r)-octan-3-yl] acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -572290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     587.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-279490.0
 }

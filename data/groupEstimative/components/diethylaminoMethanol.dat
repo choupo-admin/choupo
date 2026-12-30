@@ -35,6 +35,7 @@ groups
 aliases     ( "diethylaminomethanol" "methanol, (diethylamino)-" "methanol, 1-(diethylamino)-" "methanol,1-(diethylamino)-" "methanol,(diethylamino)- (8ci,9ci); (diethylamino)methanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -231230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     417.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-34820.0
 }

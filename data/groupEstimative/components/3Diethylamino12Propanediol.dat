@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(diethylamino)propane-1,2-diol" "1,2-propanediol, 3-(diethylamino)-" "3-(diethylamino)propan-1,2-diol" "3-diethylamino-1,2-propanediol" "3-diethylaminopropane-1,2-diol" "ltacqvchvauokn-uhfffaoysa-" "3-(n,n-diethylamino)-1,2-propanediol" "u344" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -430020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     536.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-157240.0
 }

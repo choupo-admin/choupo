@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2,4,5-tris(chloranyl)phenoxy]ethanoic acid" "fortex" "2,4,5-t" "(2,4,5-trichlorophenoxy)acetic acid" "trioxon" "fence rider" "bcf-bushkiller" "verton 2t" "trioxone" "tippontormona" "arbokan" "crossbow" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -536040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     507.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-384700.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "galantamine" "reminyl" "lycoremine" "(-)-galanthamine" "lycoremin" "jilkon" "nivalin" "razadyne" "galantamina" "galanthaminum" "galantamin" "galantaminum" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -255750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     501.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=153240.0
 }

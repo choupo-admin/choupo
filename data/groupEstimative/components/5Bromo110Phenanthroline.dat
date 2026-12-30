@@ -35,6 +35,7 @@ groups
 aliases     ( "5-bromanyl-1,10-phenanthroline" "1,10-phenanthroline, 5-bromo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   396630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     363.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=525030.0
 }

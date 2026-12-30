@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-6-(hydroxymethyl)-4-(2,4,4-trimethylpentan-2-yl)phenol" "benzyl alcohol, 3-chloro-2-hydroxy-5-(1,1,3,3-tetramethylbutyl)-" "2-chloro-6-(hydroxymethyl)-4-(2,4,4-trimethylpentan-2-yl)phenol" "3-chloro-2-hydroxy-5-(1,1,3,3-tetramethylbutyl)benzenemethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -502120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     654.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-129120.0
 }

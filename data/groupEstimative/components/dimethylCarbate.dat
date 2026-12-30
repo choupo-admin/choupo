@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethyl bicyclo[2.2.1]hept-5-ene-2,3-dicarboxylate" "methyl 3-(methoxycarbonyl)bicyclo[2.2.1]hept-5-ene-2-carboxylate" "dimethyl-5-norbornene-2,3-dicarboxylate" "compound 3,916" "dimethyl carbate [iso]" "dimethyl bicyclo[2.2.1]-5-heptene-2,3-dicarboxylate" "5-norbornene-2, dimethyl ester" "5-norbornene-2, dimethyl ester, cis-" "2-norbornene, 5,6-bis(methoxycarbonyl)-" "bicyclo[2.2.1]hept-5-ene-2, dimethyl ester" "dimethyl cis-bicyclo[2,1]-5-heptene-2,3-dicarboxylate" "dimethyl cis-bicyclo[2.2.1]-5-heptene-2,3-dicarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -748390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     404.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-455060.0
 }

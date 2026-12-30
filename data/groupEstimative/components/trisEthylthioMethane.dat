@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(ethylsulfanyl)methylsulfanylethane" "ethyl orthotrithioformate" "triethyl orthothioformate" "triethyl trithioorthoformate" "ethane, 1,1',1''-[methylidynetris(thio)]tris-" "ethane, 1,1',1''-(methylidynetris(thio))tris-" "tris(ethyl thio)methane" "orthoformic acid, trithio-, triethyl ester" "ethane,1',1''-[methylidynetris(thio)]tris-" "orthoformic acid, trithio-, triethyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -67480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     603.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=104980.0
 }

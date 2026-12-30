@@ -35,6 +35,7 @@ groups
 aliases     ( "spiro[3.4]octane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -39590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     438.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=116000.0
 }

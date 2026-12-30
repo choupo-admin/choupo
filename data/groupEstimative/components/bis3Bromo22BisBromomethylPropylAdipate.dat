@@ -35,6 +35,7 @@ groups
 aliases     ( "bis[3-bromanyl-2,2-bis(bromomethyl)propyl] hexanedioate" "bis[3-bromo-2,2-bis(bromomethyl)propyl] hexanedioate" "hexanedioic acid, bis(3-bromo-2,2-bis(bromomethyl)propyl) ester" "hexanedioic acid, bis[3-bromo-2,2-bis(bromomethyl)propyl] ester" "hexanedioic acid, 1,6-bis(3-bromo-2,2-bis(bromomethyl)propyl) ester" "hexanedioic acid, 1,6-bis[3-bromo-2,2-bis(bromomethyl)propyl] ester" "hexanedioic acid, bis(2,2,2-tris(bromomethyl)ethyl) ester" "hexanedioic acid bis[3-bromo-2,2-bis(bromomethyl)propyl] ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -867650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1110.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-445300.0
 }

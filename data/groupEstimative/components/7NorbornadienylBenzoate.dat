@@ -35,6 +35,7 @@ groups
 aliases     ( "7-bicyclo[2.2.1]hepta-2,5-dienyl benzoate" "7-benzoyloxynorbornadiene" "7-benzoyloxybicyclo[2.2.1]hepta-2,5-diene" "bicyclo[2.2.1]hepta-2,5-dien-7-yl benzoate" "ntelhpjrbbsuij-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -178380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     368.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=30650.0
 }

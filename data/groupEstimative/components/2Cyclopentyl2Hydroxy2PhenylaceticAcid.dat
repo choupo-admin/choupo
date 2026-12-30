@@ -35,6 +35,7 @@ groups
 aliases     ( "2-cyclopentyl-2-oxidanyl-2-phenyl-ethanoic acid" "cyclopentylphenylglycolic acid" "cyclopentyl(hydroxy)phenylacetic acid" "alpha-cyclopentylmandelic acid" "alpha-cyclopentyl-dl-mandelic acid" "cyclopentyl-hydroxy-phenyl-acetic acid" "cyclopentyl mandelic acid" "mandelic acid, alpha-cyclopentyl" "st039" "427-49-6 2-cyclopentyl-2-hydroxy-2-phenylacetic acid" "cyclopentylphenylglycolic acid; 2-cyclopentyl-2-hydroxy-2-phenylacetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -525890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     570.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-270350.0
 }

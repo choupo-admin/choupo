@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopentyl prop-2-enoate" "2-propenoic acid, cyclopentyl ester" "2-propenoic acid,cyclopentyl ester" "acrylicacid, cyclopentyl ester (8ci); cyclopentyl acrylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -339820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     463.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-169500.0
 }

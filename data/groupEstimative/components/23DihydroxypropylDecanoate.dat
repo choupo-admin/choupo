@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-bis(oxidanyl)propyl decanoate" "monocaprin" "decanoic acid, 2,3-dihydroxypropyl ester" "decanoin, 1-mono-" "1-monodecanoyl glycerol" "decanoic acid, monoester with 1,2,3-propanetriol" "glyceryl caprate" "triglycerol trioctanoate decanoate" "glyceryl monocaprate" "1-decanoyl-rac-glycerol" "decanoic acid, ester with triglycerol trioctanoate" "glycerol 1-monocaprinate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -938670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     805.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-527870.0
 }

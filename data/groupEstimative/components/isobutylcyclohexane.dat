@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylpropylcyclohexane" "cyclohexane, isobutyl-" "cyclohexane, (2-methylpropyl)-" "agn-pc-0ckty1" "(2-methylpropyl)cyclohexane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -200690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     505.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=55330.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3-azanylphthalic acid" "3-amino-1,2-benzenedicarboxylic acid" "3-amino-phthalic acid" "phthalic acid, 3-amino-" "1,2-benzenedicarboxylic acid, 3-amino-" "3-amino-1,2-benzenedicarboxylicacid" "3-aminobenzene-1,2-dicarboxylic acid" "3-aminophthalicacid" "1,2-benzenedicarboxylic acid, amino-" "1,2-benzenedicarboxylic acid,3-amino-" "1,2-benzenedicarboxylic acid, diisooctyl ester_gurudeeban & satyavani" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -661610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     506.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-511740.0
 }

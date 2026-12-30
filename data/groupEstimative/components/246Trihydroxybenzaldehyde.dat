@@ -40,6 +40,7 @@ groups
 aliases     ( "2,4,6-tris(oxidanyl)benzaldehyde" "phloroglucinaldehyde" "phloroglucinolcarboxaldehyde" "formylphloroglucinal" "phloroglucinol aldehyde" "benzaldehyde, 2,4,6-trihydroxy-" "2,4,6-trihydroxybenzaldehyd" "formylphloroglucinol" "benzaldehyde,4,6-trihydroxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -406760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-299430.0
 }

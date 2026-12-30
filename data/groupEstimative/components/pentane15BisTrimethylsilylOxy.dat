@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethyl(5-trimethylsilyloxypentoxy)silane" "3,9-dioxa-2,10-disilaundecane, 2,2,10,10-tetramethyl-" "2,2,10,10-tetramethyl-3,9-dioxa-2,10-disilaundecane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -758050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     859.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-377780.0
 }

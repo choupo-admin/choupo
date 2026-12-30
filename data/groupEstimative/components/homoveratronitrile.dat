@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3,4-dimethoxyphenyl)ethanenitrile" "3,4-dimethoxyphenylacetonitrile" "(3,4-dimethoxyphenyl)acetonitrile" "3,4-dimethoxybenzyl cyanide" "veratryl cyanide" "3,4-dimethoxybenzeneacetonitrile" "benzeneacetonitrile, 3,4-dimethoxy-" "2-(3,4-dimethoxyphenyl)acetonitrile" "acetonitrile, 3,4-dimethoxyphenyl-" "acetonitrile, (3,4-dimethoxyphenyl)-" "acetonitrile, 3,4-(dimethoxyphenyl)-" "3,4-dimethoxyphenyl acetonitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -135700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     455.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=49650.0
 }

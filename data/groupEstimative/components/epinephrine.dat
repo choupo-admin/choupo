@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[(1r)-2-(methylamino)-1-oxidanyl-ethyl]benzene-1,2-diol" "l-adrenaline" "adrenaline" "adrenalin" "l-epinephrine" "levoepinephrine" "epinefrina" "twinject" "adrenal" "epifrin" "epipen" "medihaler-epi" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -451220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     535.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-221800.0
 }

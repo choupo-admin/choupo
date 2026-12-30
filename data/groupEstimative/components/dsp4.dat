@@ -35,6 +35,7 @@ groups
 aliases     ( "n-[(2-bromophenyl)methyl]-2-chloranyl-n-ethyl-ethanamine" "az-dsp 4" "n-(2-chloroethyl)-n-ethyl-2-bromobenzylamine" "n-(2-bromobenzyl)-2-chloro-n-ethylethanamine" "2-bromo-n-(2-chloroethyl)-n-ethylbenzenemethanamine" "benzenemethanamine, 2-bromo-n-(2-chloroethyl)-n-ethyl-" "40616-75-9 (hydrochloride)" "n-(2-chloroethyl)-n-ethyl-2-bromo benzylamine" "n-[(2-bromophenyl)methyl]-2-chloro-n-ethylethanamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   32810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     572.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=257690.0
 }

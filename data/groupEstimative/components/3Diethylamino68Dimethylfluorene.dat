@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-diethyl-6,8-dimethyl-9h-fluoren-3-amine" "9h-fluoren-3-amine, n,n-diethyl-6,8-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   153210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     580.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=489210.0
 }

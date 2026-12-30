@@ -35,6 +35,7 @@ groups
 aliases     ( "thiophene, 2-methoxy-" "2-methoxy-thiophene" "s815" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -48580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     323.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=20630.0
 }

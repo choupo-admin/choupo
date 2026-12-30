@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(3,4-dimethoxyphenyl)but-3-en-2-one" "(e)-4-(3,4-dimethoxyphenyl)but-3-en-2-one" "4-(3,4-dimethoxyphenyl)-3-buten-2-one" "3-buten-2-one, 4-(3,4-dimethoxyphenyl)-, (3e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -337220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     547.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-115390.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3-iodanylthiophene" "thiophene, 3-iodo-" "3-iodothiophene, stab. with copper" "3-thienyl iodide" "thien-3-yl iodide" "agn-pc-00e9xq" "3-thienyl iodide;3-iodthiophen;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   181150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     328.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=175330.0
 }

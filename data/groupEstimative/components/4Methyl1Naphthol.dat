@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methylnaphthalen-1-ol" "1-naphthalenol, 4-methyl-" "1-naphthol, 4-methyl-" "1-naphthalenol,4-methyl-" "1-naphthalenol, 4-ethyl-" "1-naphthol,4-methyl- (7ci,8ci); 1-hydroxy-4-methylnaphthalene; 4-methyl-1-naphthol;4-methylnaphthalen-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -31550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     389.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=96550.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethyl-2-[3-(1-pyridin-2-ylethyl)-1h-inden-2-yl]ethanamine" "dimethindene" "forhistal" "dimethpyrindene" "fenistil" "foristal" "triten" "dimetindeno" "dimetindenum" "pecofenil" "fengel" "dimetindene [inn:ban]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   228480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     637.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=597260.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-piperidin-1-ylethanamine" "1-(2-aminoethyl)piperidine" "1-piperidineethanamine" "2-(piperidin-1-yl)ethanamine" "n-aminoethylpiperidine" "2-piperidinoethylamine" "2-(1-piperidinyl)ethanamine" "2-piperidylethylamine" "2-(1-piperidino)ethylamine" "2-piperidin-1-yl-ethylamine" "cjnrgshemcmuoe-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -5670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     488.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=229550.0
 }

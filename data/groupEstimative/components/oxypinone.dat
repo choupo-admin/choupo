@@ -35,6 +35,7 @@ groups
 aliases     ( "4,6,6-trimethyl-4-oxidanyl-bicyclo[3.1.1]heptan-3-one" "camphostene" "oxypinocamphone" "2-hydroxypinocamphone" "3-hydroxypinocamphone" "2-hydroxy-3-pinanone" "3-pinanone, 2-hydroxy-" "2-hydroxy-2,6,6-trimethylbicyclo(3.1.1)heptan-3-one" "4-hydroxy-4,6,6-trimethylbicyclo[3.1.1]heptan-3-one" "bicyclo(3.1.1)heptan-3-one, 2-hydroxy-2,6,6-trimethyl-" "bicyclo[3.1.1]heptan-3-one,2-hydroxy-2,6,6-trimethyl-" "(1r,2s,5r)-2-hydroxy-2,6,6-trimethylbicyclo[3.1.1]heptan-3-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -410420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     411.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-143090.0
 }

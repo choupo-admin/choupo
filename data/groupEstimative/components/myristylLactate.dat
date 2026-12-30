@@ -35,6 +35,7 @@ groups
 aliases     ( "tetradecyl 2-oxidanylpropanoate" "tetradecyl lactate" "tetradecyl 2-hydroxypropanoate" "propanoic acid, 2-hydroxy-, tetradecyl ester" "lactic acid tetradecyl ester" "tetradecyl 2-hydroxypropionate" "lactic acid, n-tetradecyl ester" "2-hydroxypropanoic acid, tetradecyl ester" "propanoic acid,2-hydroxy-, tetradecyl ester" "lacticacid, tetradecyl ester (8ci);cegesoft c 17;ceraphyl 50;crodamol ml;dermolml;myristyl lactate;tetradecyl lactate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -869000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     910.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-357370.0
 }

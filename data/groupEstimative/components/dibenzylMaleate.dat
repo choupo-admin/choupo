@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(phenylmethyl) but-2-enedioate" "dibenzyl but-2-enedioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -459130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     740.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-215020.0
 }

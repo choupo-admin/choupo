@@ -35,6 +35,7 @@ groups
 aliases     ( "thiophene, 2-(2-phenylethenyl)-" "(e)-2-styrylthiophene" "2-((1e)-2-phenylvinyl)thiophene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   292910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     471.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=377200.0
 }

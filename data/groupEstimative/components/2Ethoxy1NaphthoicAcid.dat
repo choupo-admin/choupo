@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethoxynaphthalene-1-carboxylic acid" "1-naphthalenecarboxylic acid, 2-ethoxy-" "2-ethoxynaphthalenecarboxylic acid" "1-naphthalenecarboxylicacid, 2-ethoxy-" "1-naphthoicacid, 2-ethoxy- (7ci,8ci);2-ethoxy-1-naphthoic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -389480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     499.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-190530.0
 }

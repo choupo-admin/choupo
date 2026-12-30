@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanylbutanoic acid" "2-bromobutanoic acid" "alpha-bromobutyric acid" "butanoic acid, 2-bromo-" ".alpha.-bromobytyric acid" "a-bromobutyric acid" "2-bromo-;butyric acid" "butyric acid, 2-bromo-" ".alpha.-bromobutyric acid" "butyric acid, alpha-bromo-" "butyric acid, .alpha.-bromo-" "butyric acid, 2-bromo- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -455110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     406.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-349230.0
 }

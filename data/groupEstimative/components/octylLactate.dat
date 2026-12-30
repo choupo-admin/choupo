@@ -35,6 +35,7 @@ groups
 aliases     ( "octyl 2-oxidanylpropanoate" "octyl 2-hydroxypropanoate" "propanoic acid, 2-hydroxy-, octyl ester" "octyl (2s)-2-hydroxypropanoate" "propanoic acid, 2-hydroxy-, octyl ester, (s)-" "propanoic acid,2-hydroxy-, octyl ester, (2s)-" "propanoicacid, 2-hydroxy-, octyl ester, (s)-; octyl (-)-lactate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -745160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     677.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-407890.0
 }

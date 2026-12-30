@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methyloxane" "2h-pyran, tetrahydro-3-methyl-" "tetrahydro-3-methyl-2h-pyran" "2h-pyran,tetrahydro-3-methyl-" "pyran,tetrahydro-3-methyl- (7ci);3-methyloxane;3-methyltetrahydropyran;tetrahydro-3-methylpyran;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -244850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     307.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-62030.0
 }

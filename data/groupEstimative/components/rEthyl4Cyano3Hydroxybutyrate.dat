@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl (3r)-4-cyano-3-oxidanyl-butanoate" "ethyl (r)-(-)-4-cyano-3-hydroxybutyate" "ethyl (r)-(-)-4-cyano-3-hydroxybutyrate" "ethyl (3r)-4-cyano-3-hydroxybutanoate" "ethyl-(r)-(+)-4-cyano-3-hydroxybutanoate" "(r)-4-cyano-3-hydroxybutyric acid ethyl ester" "(r)-4-cyano-3-hydroxy-butyricacidethylester" "(r)-(-)-4-cyano-3-hydroxybutyric acid ethyl ester" "(r)-(-)-4-cyano-3-hydroxybutyratic acid, ethyl ester" "ats-5" "ethyl (r)-4-cyano-3-hydroxybutyrate" "ethyl ((r)-4-cyano-3-hydroxybutyrate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -497720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     527.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-308390.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "[dimethyl(trimethylsilyl)silyl]-[[dimethyl(trimethylsilyl)silyl]-dimethyl-silyl]-dimethyl-silane" "tetradecamethylhexasilane" "[dimethyl(trimethylsilyl)silyl]-[[dimethyl(trimethylsilyl)silyl]-dimethylsilyl]-dimethylsilane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1002010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1460.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-561560.0
 }

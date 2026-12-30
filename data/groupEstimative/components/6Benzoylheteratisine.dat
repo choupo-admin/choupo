@@ -35,6 +35,7 @@ groups
 aliases     ( "6-o-benzoylheteratisine" "heteratisine 6-benzoate" "heteratisan-14-one, 6-(benzoyloxy)-20-ethyl-8-hydroxy-1-methoxy-4-methyl-, (1alpha,6beta)-" "8h-13,3,6a-ethanylylidene-7,10-methanooxepino(3,4-i)-1-benzazocin-8-one, tetradecahydro-14-(benzoyloxy)-1-ethyl-12a-hydroxy-6-methoxy-3-methyl-, (3r-(3-alpha,6-beta,6a-alpha,7-beta,7a-alpha,10-beta,12a-alpha,13-alpha,13a-beta,14s*,15r*))-" "heteratisan-14-one, 6-(benzoyloxy)-2-o-ethyl-8-hydroxy-1-methoxy-4-methyl-, (1-alpha,6-beta)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -869860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     795.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-124490.0
 }

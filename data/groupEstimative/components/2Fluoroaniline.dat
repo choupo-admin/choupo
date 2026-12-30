@@ -35,6 +35,7 @@ groups
 aliases     ( "2-fluoranylaniline" "o-fluoroaniline" "benzenamine, 2-fluoro-" "1-amino-2-fluorobenzene" "2-fluoro-phenylamine" "fluoroaniline-2" "2-fluorobenzenamine" "aniline, o-fluoro-" "2-fluoro-benzenamine" "2-fluoranilin" "ortho fluoro aniline" "2-fluorophenylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -104430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     360.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-25940.0
 }

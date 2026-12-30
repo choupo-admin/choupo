@@ -35,6 +35,7 @@ groups
 aliases     ( "4-azanyl-3-methyl-benzoic acid" "4-amino-m-toluic acid" "3-methyl-4-aminobenzoic acid" "4-amino-3-methyl benzoic acid" "benzoic acid, 3-methyl-4-amino" "benzoic acid, 4-amino-3-methyl-" "4-amino-3-methyl benzoate" "3-methyl-4-aminobenzoicacid" "4-amino-3-methylbenzoicacid" "4-amino-3-methylbenzenecarboxylic acid" "4-amino-3-methylbenzoic" "2-amino-5-carboxytoluene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -311340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     453.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-167830.0
 }

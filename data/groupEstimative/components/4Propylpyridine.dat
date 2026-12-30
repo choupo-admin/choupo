@@ -35,6 +35,7 @@ groups
 aliases     ( "4-n-propylpyridine" "pyridine, 4-propyl-" "4-n-propylpylpyridine" "1-(pyridin-4-yl)propane" "tpc-py085" "jawzaoncxmjlft-uhfffaoysa-" "1-(4-pyridyl)propane;4-n-propylpyridine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   60870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     373.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=205940.0
 }

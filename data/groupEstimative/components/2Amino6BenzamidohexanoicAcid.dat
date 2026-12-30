@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-6-benzamido-hexanoic acid" "2-amino-6-(benzoylamino)hexanoic acid" "n~6~-(phenylcarbonyl)lysine" "2-amino-6-(phenylcarbonylamino)hexanoic acid" "n-l-benzoyl lysine" "n6-benzoyl-d-lysine" "nepsilon-benzoyllysine" "2-amino-6-benzamido-hexanoic acid" "2-amino-6-(phenylformamido)hexanoic acid" "n6-benzoyllysine;2-amino-6-(benzoylamino)hexanoic acid;2-amino-6-benzamidohexanoic acid;n6-(phenylcarbonyl)lysine;nepsilon-benzoyllysine;n6-benzoyl-dl-lysine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -455990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     718.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-148440.0
 }

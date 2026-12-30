@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(hexadecyloxy)ethanol" "ethanol, 2-(hexadecyloxy)-" "ethylene glycol monohexadecyl ether" "hexadecylglycol" "poe-ihde" "2-hexadecyloxyethanol" "polyethylene glycol monoisohexadecyl ether" "ethanol,2-(hexadecyloxy)-" "1-(2-hydroxyethoxy)hexadecane" "polyoxyethylene isohexadecyl ether" "c16e1" "alpha-isohexadecyl-omega-hydroxypoly(oxy-1,2-ethanediyl)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -699300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     919.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-141140.0
 }

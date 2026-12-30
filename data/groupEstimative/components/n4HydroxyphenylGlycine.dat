@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(4-hydroxyphenyl)amino]ethanoic acid" "photoglycine" "hydroxyphenyl glycine" "p-hydroxyanilinoacetic acid" "iconyl" "p-hydroxyphenylglycine" "4-(carboxymethylamino)phenol" "p-hydroxyphenyl glycine" "p-hydroxyphenylaminoacetic acid" "glitsin" "monazol" "glycine, n-(4-hydroxyphenyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -446030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-280250.0
 }

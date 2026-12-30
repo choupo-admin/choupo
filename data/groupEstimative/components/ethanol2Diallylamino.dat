@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[bis(prop-2-enyl)amino]ethanol" "diallylethanolamine" "ethanol, 2-(di-2-propenylamino)-" "n,n-diallylaminoethanol" "n,n-diallylethanolamine" "2-(diallylamino)ethanol" "ethanol,2-(di-2-propen-1-ylamino)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -42290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     525.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=166120.0
 }

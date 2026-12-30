@@ -35,6 +35,7 @@ groups
 aliases     ( "1-bromanyldodecane" "dodecyl bromide" "lauryl bromide" "n-dodecyl bromide" "dodecane, 1-bromo-" "bromododecane" "1-bromo-dodecane" "1-bromo-n-dodecane" "dodecane, 1-bromo-;lauryl bromide;1-bromo-dodecane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -264680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     674.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=64480.0
 }

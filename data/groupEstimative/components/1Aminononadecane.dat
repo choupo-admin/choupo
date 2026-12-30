@@ -35,6 +35,7 @@ groups
 aliases     ( "nonadecan-1-amine" "n-nonadecylamine" "nonadecylamine" "1-nonadecanamine" "amines, c16-22-alkyl" "(c16-c22)alkylamine" "nonadecylamine(6ci,7ci,8ci);1-nonadecylamine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -401700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     947.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=175550.0
 }

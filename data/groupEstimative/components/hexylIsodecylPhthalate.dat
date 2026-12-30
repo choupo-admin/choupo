@@ -35,6 +35,7 @@ groups
 aliases     ( "o1-hexyl o2-(8-methylnonyl) benzene-1,2-dicarboxylate" "hexyl 8-methylnonyl benzene-1,2-dicarboxylate" "1,2-benzenedicarboxylic acid, 1-hexyl 2-isodecyl ester" "1,2-benzenedicarboxylic acid, hexyl isodecyl ester" "1,2-benzenedicarboxylic acid hexyl isodecyl ester" "1-o-hexyl 2-o-(8-methylnonyl) benzene-1,2-dicarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -953470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1071.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-369200.0
 }

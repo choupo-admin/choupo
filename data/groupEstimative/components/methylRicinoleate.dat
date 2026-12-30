@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 12-oxidanyloctadec-9-enoate" "methyl 12-hydroxyoctadec-9-enoate" "ricinoleic acid methyl ester" "methyl ricinelaidate" "ricinelaidic acid methyl ester" "9-octadecenoic acid, 12-hydroxy-, methyl ester" "agn-pc-00gw1k" "9-octadecenoic acid, 12-hydroxy-, methyl ester, (9z,12r)-" "9-octadecenoic acid, 12-hydroxy-, methyl ester, [r-(z)]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -793060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     982.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-260310.0
 }

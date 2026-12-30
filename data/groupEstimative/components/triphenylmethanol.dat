@@ -35,6 +35,7 @@ groups
 aliases     ( "trityl alcohol" "triphenylcarbinol" "tritanol" "methanol, triphenyl-" "triphenyl-methanol" "triphenylmethyl alcohol" "benzenemethanol, .alpha.,.alpha.-diphenyl-" "triphenylmethan-1-ol" "triphenyl methanol" "tri(phenyl)methanol" "methanol, triphenyl- (8ci)" "lztrcelojrdymq-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   113120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     588.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=312350.0
 }

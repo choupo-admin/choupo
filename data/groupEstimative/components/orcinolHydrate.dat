@@ -40,6 +40,7 @@ groups
 aliases     ( "5-methylbenzene-1,3-diol;hydrate" "5-methylresorcinol monohydrate" "5-methylbenzene-1,3-diol hydrate" "3,5-dihydroxytoluene monohydrate" "orcinol monohydrate" "3,5-dihydroxytoluene hydrate" "5-methylresorcinol, monohydrate" "resorcinol, 5-methyl-, monohydrate" "5-methylbenzene-1,3-diol, oxamethane" "p769" "5-(1/4)x>>u(1/4)a+/-(1/2) paragraph signthorn.o" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -305900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     608.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-188770.0
 }

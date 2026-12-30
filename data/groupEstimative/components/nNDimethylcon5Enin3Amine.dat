@@ -35,6 +35,7 @@ groups
 aliases     ( "conessin" "konessin" "con-5-enine, 3.beta.-(dimethylamino)-" "3.beta.-(dimethylamino)con-5-ene" "con-5-enin-3-amine,n-dimethyl-, (3.beta.)-" "con-5-enin-3-amine, n,n-dimethyl-, (3.beta.)-" "(3beta,9beta,10alpha,14beta,20alpha)-n,n-dimethylcon-5-enin-3-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -48500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     719.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=614330.0
 }

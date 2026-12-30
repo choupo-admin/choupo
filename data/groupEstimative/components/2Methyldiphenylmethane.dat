@@ -35,6 +35,7 @@ groups
 aliases     ( "1-methyl-2-(phenylmethyl)benzene" "2-benzyltoluene" "o-benzyltoluene" "benzene, 1-methyl-2-(phenylmethyl)-" "methane, phenyl-o-tolyl-" "o-tolylphenylmethane" "phenyl-o-tolylmethane" "1-benzyl-2-methylbenzene" "1-methyl-2-benzylbenzene" "monobenzyl toluene" "methyldiphenylmethane" "alpha-phenyl-o-xylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   129300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=282190.0
 }

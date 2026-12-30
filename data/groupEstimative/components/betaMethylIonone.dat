@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-1-(2,6,6-trimethylcyclohexen-1-yl)pent-1-en-3-one" ".beta.-ionone, methyl-" "1-penten-3-one, 1-(2,6,6-trimethyl-1-cyclohexen-1-yl)-" "beta-iraldeine" "beta-methylionone" ".beta.-iraldeine" "cetone, beta-" "beta-methyl ionone" "methyl-beta-ionone" "beta-ionone, methyl-" "methyl-.beta.-ionone" "(e)-1-(2,6,6-trimethyl-1-cyclohexen-1-yl)pent-1-en-3-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -223250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     710.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=47960.0
 }

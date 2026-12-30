@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(docosyloxy)ethanol" "ethanol, 2-(docosyloxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -823140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1153.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-90620.0
 }

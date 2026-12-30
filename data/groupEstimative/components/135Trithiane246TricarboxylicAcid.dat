@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4,6-tricarboxy-1,3,5-trithiane" "1,3,5-trithiane-2,4,6-tricarboxylicacid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1068560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     584.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-903480.0
 }

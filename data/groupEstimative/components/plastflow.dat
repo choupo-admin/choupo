@@ -35,6 +35,7 @@ groups
 aliases     ( "n-[2-(octadecanoylamino)ethyl]octadecanamide" "n,n'-ethylenebis(stearamide)" "abril wax 10ds" "advawax" "acrowax c" "acrawax ct" "lubrol ea" "ethylenedistearamide" "ethylenebisstearoamide" "ethylenebis(stearamide)" "ethylenebis(stearylamide)" "n,n'-ethylenedistearamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -945870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1770.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=190020.0
 }

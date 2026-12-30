@@ -35,6 +35,7 @@ groups
 aliases     ( "6-methylheptyl 3-chloranylpropanoate" "6-methylheptyl 3-chloropropanoate" "3-chloropropanoic acid 6-methylheptyl ester" "propanoic acid, 3-chloro-, 6-methylheptyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -608670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     659.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-283000.0
 }

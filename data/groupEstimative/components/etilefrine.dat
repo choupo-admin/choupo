@@ -35,6 +35,7 @@ groups
 aliases     ( "3-[2-(ethylamino)-1-oxidanyl-ethyl]phenol" "effortil" "ethyladrianol" "etilefrin" "ethylphenylephrine" "phetanol" "ethyl adrianol" "etilephrine" "ethyl noradrianol" "racemic etilefrine" "(+-)-etilefrine" "circupon" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -294550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     547.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-58760.0
 }

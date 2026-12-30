@@ -40,6 +40,7 @@ groups
 aliases     ( "n,n-bis(triethoxysilylmethyl)prop-2-en-1-amine" "2-propen-1-amine, n,n-bis((triethoxysilyl)methyl)-" "2-propen-1-amine, n,n-bis[(triethoxysilyl)methyl]-" "n,n-bis[(triethoxysilyl)methyl]prop-2-en-1-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1217810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1150.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-548640.0
 }

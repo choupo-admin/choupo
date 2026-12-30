@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methoxyprop-1-yne" "methyl 2-propynyl ether" "3-methoxypropyne" "3-methoxy-propyne" "methylpropargylether" "3-methoxyprop-1-in" "3-methoxy-1-propyne" "1-propyne, 3-methoxy-" "ghl.pd_mitscher_leg0.442" "propyne,3-methoxy   methylpropargylether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   33790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     292.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=100870.0
 }

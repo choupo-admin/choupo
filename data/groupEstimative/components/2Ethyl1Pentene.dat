@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylidenehexane" "1-pentene, 2-ethyl-" "3-methylene-hexane" "hexane, 3-methylene-" "1-pentene,2-ethyl- (6ci,7ci,8ci); 2-ethyl-1-pentene; 2-ethylpent-1-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -72170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     419.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=87350.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(11h-dibenzo[1,2-a:1',2'-e][7]annulen-11-yl)-n-methyl-propan-1-amine" "vivactil" "amimetilina" "triptil" "protryptyline" "protriptilina" "protriptylinum" "novopramine" "rhotrimine" "vivactyl" "impril" "apo-imipramine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   198680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     583.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=494760.0
 }

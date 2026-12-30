@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(2-chlorophenyl)methylidene]propanedioic acid" "agn-pc-00fbjt" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -633520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     561.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-491980.0
 }

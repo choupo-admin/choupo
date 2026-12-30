@@ -40,6 +40,7 @@ groups
 aliases     ( "p-butoxybenzaldehyde" "benzaldehyde, 4-butoxy-" "4-n-butoxybenzaldehyde" "4-butoxy-benzaldehyde" "p-n-butoxybenzaldehyde" "4-n-butyloxybenzaldehyde" "benzaldehyde, p-butoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -101080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     564.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=83480.0
 }

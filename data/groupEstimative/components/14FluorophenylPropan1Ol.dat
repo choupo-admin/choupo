@@ -35,6 +35,7 @@ groups
 aliases     ( "alpha-ethyl-4-fluorobenzyl alcohol" "alpha-ethyl-p-fluorobenzyl alcohol" ".alpha.-ethyl-4-fluorobenzyl alcohol" "1-(4-fluorophenyl)-1-hydroxypropane" "benzenemethanol, .alpha.-ethyl-4-fluoro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -357650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     467.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-206390.0
 }

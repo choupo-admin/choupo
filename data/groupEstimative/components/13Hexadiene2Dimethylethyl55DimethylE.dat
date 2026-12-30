@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-2,2,6,6-tetramethyl-5-methylidene-hept-3-ene" "(e)-2,2,6,6-tetramethyl-5-methylidenehept-3-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -75650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     530.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=215350.0
 }

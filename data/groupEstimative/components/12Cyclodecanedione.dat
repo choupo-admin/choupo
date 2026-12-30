@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclodecane-1,2-dione" "cyclodecane-1,2-quinone" "1,2-cyclodecanedione (8ci)(9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -475110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     479.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-228100.0
 }

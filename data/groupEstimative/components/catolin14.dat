@@ -35,6 +35,7 @@ groups
 aliases     ( "2-tert-butyl-6-[(3-tert-butyl-5-methyl-2-oxidanyl-phenyl)methyl]-4-methyl-phenol" "bisalkofen bp" "antioxidant bkf" "antioxidant 1" "anti ox" "2,2'-methylenebis(6-tert-butyl-p-cresol)" "chemanox 21" "nocrac ns 6" "ao 1 (antioxidant)" "vulkanox bkf" "alterungsschutzmittel bkf" "bisaklofen bp" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -462990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     789.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=25520.0
 }

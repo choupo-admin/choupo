@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(3,4-dihydro-1h-isoquinolin-2-yl)octan-1-one" "1,2,3,4-tetrahydro-2-(1-oxooctyl)isoquinoline" "isoquinoline, 1,2,3,4-tetrahydro-2-octanoyl-" "isoquinoline, 1,2,3,4-tetrahydro-2-(1-oxooctyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -121060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     700.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=245360.0
 }

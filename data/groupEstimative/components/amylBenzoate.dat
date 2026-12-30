@@ -35,6 +35,7 @@ groups
 aliases     ( "pentyl benzoate" "n-pentyl benzoate" "benzoic acid, pentyl ester" "n-amyl benzoate" "benzoic acid amyl ester" "amylbenzoate; pentyl benzoate; n-amyl benzoate; n-pentyl benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -371760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     568.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-147800.0
 }

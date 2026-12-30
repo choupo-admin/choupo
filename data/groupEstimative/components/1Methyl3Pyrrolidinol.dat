@@ -35,6 +35,7 @@ groups
 aliases     ( "1-methylpyrrolidin-3-ol" "n-methyl-3-pyrrolidinol" "3-hydroxy-1-methylpyrrolidine" "3-hydroxy-n-methylpyrrolidine" "3-pyrrolidinol, 1-methyl-" "3-hydroxy-n-methyl pyrrolidine" "n-methyl-3-hydroxy pyrrolidine" "n-methyl-3-hydroxypyrrolidine" "1-methyl-3-hydroxypyrrolidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -164590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     347.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=13830.0
 }

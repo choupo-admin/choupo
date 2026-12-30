@@ -40,6 +40,7 @@ groups
 aliases     ( "piperidine, 1,1'-methylenebis-, polymer with carbon disulfide" "methanedithione; 1-(piperidin-1-ylmethyl)piperidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   168470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     688.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=488520.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-methyl-4-(2-oxidanylpropan-2-yl)cyclohexan-1-ol" "p-menthane-1,8-diol" "trans-terpin" "1,8-terpin" "terpin monohydrate" "cyclohexanemethanol, 4-hydroxy-.alpha.,.alpha.,4-trimethyl-" "4-(2-hydroxyisopropyl)-1-methylcyclohexanol" "4-(2-hydroxypropan-2-yl)-1-methylcyclohexanol" "terpin, trans-" "cis-terpin hydrate" "terpin (van)" "terpin [ban]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -513720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     605.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-226230.0
 }

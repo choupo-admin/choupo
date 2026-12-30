@@ -35,6 +35,7 @@ groups
 aliases     ( "octadec-17-enal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -375000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     871.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=89000.0
 }

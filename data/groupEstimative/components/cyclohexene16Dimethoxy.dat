@@ -35,6 +35,7 @@ groups
 aliases     ( "1,6-dimethoxycyclohexene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -372260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     416.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-148740.0
 }

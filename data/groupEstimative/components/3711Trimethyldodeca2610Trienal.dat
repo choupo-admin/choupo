@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6,10-dodecatrienal, 3,7,11-trimethyl-, (2e,6e)-" "2,6,10-dodecatrienal, 3,7,11-trimethyl-, (2z,6e)-" "agn-pc-00po48" "2,6,10-dodecatrienal,3,7,11-trimethyl-" "farnesal(6ci); 3,7,11-trimethyl-2,6,10-dodecatrienal; farnesone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -116220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     726.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=190910.0
 }

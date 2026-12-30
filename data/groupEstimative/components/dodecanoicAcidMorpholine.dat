@@ -35,6 +35,7 @@ groups
 aliases     ( "dodecanoic acid, compd. with morpholine(1:1)" "lauric acid, compound with morpholine (1:1)" "dodecanoic acid, compd. with morpholine (1:1)" "dodecanoic acid; morpholine" "dodecanoic acid - morpholine (1:1)" "lauric acid, compound with morpholine (1:1);dodecanoic acid, compd. with morpholine;dodecanoic acid,compd. with morpholine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -854990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     894.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-331080.0
 }

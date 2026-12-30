@@ -35,6 +35,7 @@ groups
 aliases     ( "1-phenylpentane" "amylbenzene" "benzene, pentyl-" "phenylpentane" "n-amylbenzene" "n-pentylbenzene" "1-phenyl-n-pentane" "pentane, 1-phenyl-" "1-pentylbenzene" "pentyl-benzene" "pentane, phenyl-" "agn-pc-03eb7n" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -33840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     478.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=154150.0
 }

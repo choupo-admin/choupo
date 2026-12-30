@@ -35,6 +35,7 @@ groups
 aliases     ( "4-phenyl-1-azabicyclo[2.2.2]octane" "1-azabicyclo[2.2.2]octane, 4-phenyl-" "1-azabicyclo(2.2.2)octane, 4-phenyl-" "1-azabicyclo[2.2.2]octane,4-phenyl-" "4-phenyl-1-aza-bicyclo[2.2.2]octane" "quinuclidine,4-phenyl- (6ci); 4-phenyl-1-azabicyclo[2.2.2]octane; 4-phenylquinuclidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   167430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     523.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=393390.0
 }

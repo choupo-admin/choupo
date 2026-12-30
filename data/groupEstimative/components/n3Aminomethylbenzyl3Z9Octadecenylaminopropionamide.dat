@@ -35,6 +35,7 @@ groups
 aliases     ( "n-[[3-(aminomethyl)phenyl]methyl]-3-(octadec-9-enylamino)propanamide" "propanamide, n-[[3-(aminomethyl)phenyl]methyl]-3-[(9z)-9-octadecen-1-ylamino]-" "propanamide, n-[[3-(aminomethyl)phenyl]methyl]-3-[(9z)-9-octadecenylamino]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -271460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1326.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=492610.0
 }

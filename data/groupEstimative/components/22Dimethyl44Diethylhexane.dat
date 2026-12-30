@@ -35,6 +35,7 @@ groups
 aliases     ( "4,4-diethyl-2,2-dimethyl-hexane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -308510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     545.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=55840.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethyl-n-(3-ethylhexyl)-n-methyl-hexan-1-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -337240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     815.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=198160.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "diethylene glycol monoethyl ether" "carbitol" "dioxitol" "transcutol" "ethanol, 2-(2-ethoxyethoxy)-" "solvolsol" "ethoxy diglycol" "ethyl carbitol" "ethyl digol" "carbitol solvent" "losungsmittel apv" "dowanol de" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -583840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     463.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-347180.0
 }

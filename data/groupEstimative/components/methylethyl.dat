@@ -32,6 +32,7 @@ groups
 aliases     ( "propane isopropyl radical" "i-propyl" "iso-c3h7" "methyl-ethyl" "propan-2-yl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -46640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     269.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=14490.0
 }

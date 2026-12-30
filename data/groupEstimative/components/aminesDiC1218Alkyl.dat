@@ -35,6 +35,7 @@ groups
 aliases     ( "n-pentadecylpentadecan-1-amine" "(c12-c18)dialkylamine" "(c12-c18) dialkylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -609060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1365.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=291110.0
 }

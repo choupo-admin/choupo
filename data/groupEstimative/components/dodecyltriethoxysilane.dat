@@ -40,6 +40,7 @@ groups
 aliases     ( "dodecyl(triethoxy)silane" "silane, dodecyltriethoxy-" "lauryl triethoxy silane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -923130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1017.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-319080.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-4,5-dimethyl-phenol" "phenol, 2-chloro-4,5-dimethyl-" "banol phenol" "2-chloro-4,5-xylenol" "6-chloro-3,4-xylenol" "3,4-dimethyl-6-chlorophenol" "3, 6-chloro-" "3,4-xylenol, 6-chloro-" "3,4-dimethyl-6-chlorophenol;" "phenol,2-chloro-4,5-dimethyl-" "phenol, 2-chloro-4,5-dimethyl- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -187910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     408.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-56920.0
 }

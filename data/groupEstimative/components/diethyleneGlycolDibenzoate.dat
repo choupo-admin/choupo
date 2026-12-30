@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-(phenylcarbonyloxy)ethoxy]ethyl benzoate" "diglycol dibenzoate" "di(ethylene glycol) dibenzoate" "benzo flex 2-45" "oxydiethylene dibenzoate" "ethanol, 2,2'-oxybis-, dibenzoate" "benzoyloxyethoxyethyl benzoate" "dibenzoyldiethyleneglycol ester" "polyoxyethylene (2) dibenzoate" "polyethylene glycol 100 dibenzoate" "diethylene glycol, dibenzoate" "benzoic acid, diester with diethylene glycol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -708570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     758.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-400240.0
 }

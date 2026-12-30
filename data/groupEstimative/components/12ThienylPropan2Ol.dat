@@ -35,6 +35,7 @@ groups
 aliases     ( "1-thiophen-2-ylpropan-2-ol" "1-thiophen-2-yl-propan-2-ol" "agn-pc-01ze2w" "alpha-methylthiophen-2-ethanol" "2-thiopheneethanol, a-methyl-" "1-(thiophen-2-yl)propan-2-ol" "2-thiopheneethanol, alpha-methyl-" "(2s)-1-thiophen-2-ylpropan-2-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -115150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     431.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=3210.0
 }

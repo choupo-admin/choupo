@@ -40,6 +40,7 @@ groups
 aliases     ( "triethoxy(phenyl)silane" "triethoxyphenylsilane" "silane, triethoxyphenyl-" "benzeneorthosiliconic acid, triethyl ester" "silane, phenyltriethoxy-" "benzene, (triethoxysilyl)-" "triethoxyfenylsilan" "triethoxy-phenylsilane" "phenyl triethoxysilane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -562760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     677.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-257190.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "[2-tert-butyl-6-[(3-tert-butyl-5-methyl-2-oxidanyl-phenyl)methyl]-4-methyl-phenyl] prop-2-enoate" "2-tert-butyl-6-(3-tert-butyl-2-hydroxy-5-methylbenzyl)-4-methylphenyl acrylate" "sumilizer gm" "2-propenoic acid, 2-(1,1-dimethylethyl)-6-[[3-(1,1-dimethylethyl)-2-hydroxy-5-methylphenyl]methyl]-4-methylphenyl ester" "2-propenoic acid, 2-(1,1-dimethylethyl)-6-((3-(1,1-dimethylethyl)-2-hydroxy-5-methylphenyl)methyl)-4-methylphenyl ester" "[2-tert-butyl-6-[(3-tert-butyl-2-hydroxy-5-methylphenyl)methyl]-4-methylphenyl] prop-2-enoate" "2,2'-methylenebis(4-methyl-6-tert-butylphenol)monoacrylate; 2,2'-methylenebis(6-tert-butyl-4-methylphenol) monoacrylate;2-(2-hydroxy-3-tert-butyl-5-methylbenzyl)-4-methyl-6-tert-butylphenyl acrylate;2-tert-butyl-6-(3-tert-butyl-2-hydroxy-5-methylbenzyl)-4-methylphenyl acrylate;2-tert-butyl-6-(3-tert-butyl-5-methyl-2-hydroxybenzyl)-4-methylphenyl acrylate;bis(2-hydroxy-3-tert-butyl-5-methyl)phenylmethane monoacrylate; gm; irganox3052; irganox 3052ff; sumilizer gm" "2-(1,1-dimethylethyl)-6-((3-(1,1-dimethylethyl)-2-hydroxy-5-methylphenyl)methyl)-4-methylphenyl acrylate" "2-propenoic acid,2-(1,1-dimethylethyl)-6-[[3-(1,1-dimethylethyl)-2-hydroxy-5-methylphenyl]methyl]-4-methylphenylester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -550920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     920.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-26760.0
 }

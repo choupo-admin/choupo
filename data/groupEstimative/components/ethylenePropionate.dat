@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propanoyloxyethyl propanoate" "1,2-ethanediol, dipropanoate" "ethylene glycol, dipropionate" "ethylene dipropionate" "ethylene glycol dipropionate" "ethane-1,2-diyl dipropanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -843010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     570.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-604260.0
 }

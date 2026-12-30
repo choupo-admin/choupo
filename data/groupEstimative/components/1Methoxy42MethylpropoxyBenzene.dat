@@ -35,6 +35,7 @@ groups
 aliases     ( "benzene,1-methoxy-4-(2-methylpropoxy)-" "benzene, 1-methoxy-4-(2-methylpropoxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -315030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     484.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-67920.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[1-(4-aminophenyl)-2,2,2-tris(chloranyl)ethyl]aniline" "p,p'-amino-ddt" "p,p'-nh2-ddt" "p,p'-diaminodiphenyltrichloroethane" "2,2-bis(p-aniline)-1,1,1-trichloroethane" "2,2-bis(p-aminophenyl)-1,1,1-trichloroethane" "aniline, 4,4'-(2,2,2-trichloroethylidene)di-" "benzenamine, 4,4'-(2,2,2-trichloroethylidene)bis-" "2,2-bis(p-aminophenyl)-1,1,1-trichloro ethane" "ethane, 2,2-bis(p-aminophenyl)-1,1,1-trichloro-" "p,p'-(2,2,2-trichloroethylidene)dianiline" "aniline,4'-(2,2,2-trichloroethylidene)di-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   124160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     631.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=370070.0
 }

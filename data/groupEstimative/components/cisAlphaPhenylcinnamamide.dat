@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-2,3-diphenylprop-2-enamide" "alpha-phenyl-trans-cinnamamide" "(2e)-2,3-diphenyl-2-propenamide" "(2e)-2,3-diphenylprop-2-enamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   148770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     595.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=309440.0
 }

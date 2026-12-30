@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(2-bromoethyloxy)butane" "1-(2-bromoethoxy)butane" "2-(n-butoxy)ethyl bromide" "bromoethoxybutane" "2-bromo-1-butoxyethane" "butane,1-(2-bromoethoxy)-" "ether,2-bromoethyl butyl (7ci,8ci);1-(2-bromoethoxy)butane;1-butoxy-2-bromoethane;2-bromoethyl butyl ether;2-butoxyethyl bromide;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -273060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     452.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-91040.0
 }

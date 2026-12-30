@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohexane, methyl-" "cyclohexylmethane" "hexahydrotoluene" "toluene hexahydride" "hexahydroxytoluene" "sextone b" "toluene, hexahydro-" "metylocykloheksan" "methyl-cyclohexane" "metylocykloheksan [polish]" "methylcyclohexan" "methyl cyclohexane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -133490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     398.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=32510.0
 }

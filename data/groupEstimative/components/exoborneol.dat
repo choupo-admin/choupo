@@ -35,6 +35,7 @@ groups
 aliases     ( "(1s,3r,4r)-4,7,7-trimethylbicyclo[2.2.1]heptan-3-ol" "isocamphol" "isobomeol" "isobornyl alcohol" "isoborneol, dl-" "2-bornanol, exo-" "2-camphanol, exo-" "2-exo-bornyl alcohol" "isoborneol" "exo-2-hydroxy-1,7,7-trimethylnorbornane" "exo-1,7,7-trimethylbicyclo(2.2.1)heptan-2-ol" "1,7,7-trimethylbicyclo(2.2.1)heptan-2-ol, exo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -272720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     490.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-20500.0
 }

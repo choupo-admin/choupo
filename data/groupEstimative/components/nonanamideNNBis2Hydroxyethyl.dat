@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-bis(2-hydroxyethyl)nonanamide" "pelargonic acid, diethanolamine soap" "pelargonic diethanolamide" "pelargonic acid, diethanolamine amide" "n,n-bis(2-hydroxyethyl)nonan-1-amide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -661160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     806.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-233200.0
 }

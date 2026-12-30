@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethylhex-2-enal" "2-ethyl-2-hexen-1-al" "2-ethyl-3-propylacrolein" "2-hexenal, 2-ethyl-" "3-formylhept-3-ene" "ckb 1364" "α-ethyl-2-hexenal" "α-ethyl-β-propylacrolein" "2-ethyl-2-hex-enal" "CHEMBL3181995" "SB85342" "SY051350" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -186600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     475.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-11370.0
 }

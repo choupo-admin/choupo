@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[3,5-bis(chloranyl)phenyl]propan-2-ol" "2-(3,5-dichlorophenyl)propan-2-ol" "benzenemethanol, 3,5-dichloro-alpha,alpha-dimethyl-" "2-(3,5-dichlorophenyl)-2-propanol;" "benzenemethanol,3,5-dichloro-a,a-dimethyl-" "benzenemethanol, 3,5-dichloro-.alpha.,.alpha.-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -207960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     466.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-39790.0
 }

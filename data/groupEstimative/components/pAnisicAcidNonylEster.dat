@@ -35,6 +35,7 @@ groups
 aliases     ( "nonyl 4-methoxybenzoate" "benzoic acid, 4-methoxy-, nonyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -618650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     768.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-220330.0
 }

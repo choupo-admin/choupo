@@ -35,6 +35,7 @@ groups
 aliases     ( "(4r,4ar,7s,7ar,12bs)-3-methyl-9-phenylmethoxy-2,4,4a,7,7a,13-hexahydro-1h-4,12-methanobenzofuro[3,2-e]isoquinoline-7-ol" "o3-benzylmorphine" "morphine, benzyl-" "3-o-benzylmorphine" "3-benzyloxy-4,5alpha-epoxy-17-methyl-7-morphinen-6alpha-ol" "morphinan-6-alpha-ol, 3-(benzyloxy)-7,8-didehydro-4,5-alpha-epoxy-17-methyl-" "3-benzyloxy- 4,5" "a-epoxy- 17-methyl- 7-morphinen-6" "a-ol" "morphinan-6-ol, 7,8-didehydro-4,5-epoxy-17-methyl-3-(phenylmethoxy)-, (5-alpha,6-alpha)-" "morphinan-6-ol, 7,8-didehydro-4,5-epoxy-17-methyl-3-(phenylmethoxy)-, (5-alpha,6-alpha)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -98920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     495.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=401830.0
 }

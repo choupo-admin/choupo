@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(diethylamino)ethyl pyridine-3-carboxylate;2-oxidanylpropane-1,2,3-tricarboxylic acid" "euclidan" "manlate" "provasan" "soclidan" "eucast" "euclidan, citrate" "nicametate dihydrogen citrate" "2-diethylaminoethyl nicotinate citrate" "2-(diethylamino)ethyl nicotinate 2-hydroxypropane-1,2,3-tricarboxylate" "53-11 c" "nicotinic acid, 2-(diethylamino)ethyl ester, citrate (1:1)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1718690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1109.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1179920.0
 }

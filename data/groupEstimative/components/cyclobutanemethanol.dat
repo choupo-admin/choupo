@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclobutylmethanol" "cyclobutylcarbinol" "hydroxymethylcyclobutane" "cyclobutyl methanol" "cyclobutanecarbinol" "cyclobutyl-methanol" "(hydroxymethyl)cyclobutane" "wpopopfnzypkav-uhfffaoysa-" "(hydroxymethyl)cyclobutane;cyclobutylcarbinol;cyclobutylmethyl alcohol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -232120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     331.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-96950.0
 }

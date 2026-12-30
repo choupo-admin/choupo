@@ -35,6 +35,7 @@ groups
 aliases     ( "dodec-6-ene" "6-dodecene" "trans-6-dodecene" "6-dodecene, (6e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -173790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     616.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=130380.0
 }

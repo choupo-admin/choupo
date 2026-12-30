@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenoxyethyl prop-2-enoate" "ethylene glycol phenyl ether acrylate" "2-propenoic acid, 2-phenoxyethyl ester" "light ester po-a" "phenoxyethyl acrylate" "2-phenoxyethanol acrylate" "phenyl cellosolve acrylate" ".beta.-phenoxyethyl acrylate" "acrylic acid, 2-phenoxyethyl ester" "ethanol, 2-phenoxy-, acrylate" "acrylic acid 2-phenoxyethyl ester" "2-propenoic acid 2-phenoxyethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -357910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     536.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-173380.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3-prop-2-ynylsulfanylprop-1-yne" "3-(2-propynylsulfanyl)-1-propyne" "1-propyne,3,3'-thiobis-" "2-propynylsulfide (6ci,7ci,8ci); bis-2-propynyl sulfide; bispropargyl sulfide;dipropargyl sulfide; dipropargyl thioether; propargyl sulfide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   458500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     390.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=478900.0
 }

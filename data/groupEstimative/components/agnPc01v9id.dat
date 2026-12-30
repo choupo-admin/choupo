@@ -35,6 +35,7 @@ groups
 aliases     ( "butane-1,4-diol;ethane-1,2-diol" "polytetrahydrofuran, linear-chain polymer with oxirane" "a-hydro-" "o-hydroxypoly(oxy-1,4-butanediyl, oxy-1,2-ethanediyl)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -887710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     700.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-652400.0
 }

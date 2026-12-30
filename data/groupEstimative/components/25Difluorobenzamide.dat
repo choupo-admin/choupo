@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-bis(fluoranyl)benzamide" "benzamide, 2,5-difluoro-" "benzamide,2,5-difluoro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -445230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-350880.0
 }

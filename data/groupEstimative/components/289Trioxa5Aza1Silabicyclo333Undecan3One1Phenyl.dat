@@ -40,6 +40,7 @@ groups
 aliases     ( "5-phenyl-4,6,11-trioxa-1-aza-5-silabicyclo[3.3.3]undecan-3-one" "2,8,9-trioxa-5-aza-1-silabicyclo[3.3.3]undecan-3-one, 1-phenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -499730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     532.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-189200.0
 }

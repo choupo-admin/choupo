@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-2-azanyl-3-methyl-3-oxidanyl-butanoic acid" "(2r)-2-amino-3-hydroxy-3-methylbutanoic acid" "d-b-hydroxyvaline" "d-threonine, 3-methyl-" "(r)-(-)-2-amino-3-hydroxy-3-methylbutanoic acid" "(r)-2-amino-3-hydroxy-3-methylbutanoic acid;d-b-hydroxyvaline;d-valine,3-hydroxy- (9ci);valine, 3-hydroxy-, d- (8ci);" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -629270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     457.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-422660.0
 }

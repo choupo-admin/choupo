@@ -35,6 +35,7 @@ groups
 aliases     ( "1-phenylethenyl ethanoate" "1-phenylvinyl acetate" "a-acetoxystyrene" "ethenol, acetate" "alpha-acetoxystyrene" ".alpha.-acetoxystyrene" "alpha-methylenebenzyl acetate" "ethenol, 1-phenyl-, acetate" "benzyl alcohol, alpha-methylene-, acetate" "benzenemethanol, " "a-methylene-, 1-acetate" "benzenemethanol, alpha-methylene-, acetate" "benzenemethanol, .alpha.-methylene-, acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -214840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-85350.0
 }

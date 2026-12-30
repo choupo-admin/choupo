@@ -35,6 +35,7 @@ groups
 aliases     ( "piperidine-3-carboxamide" "3-piperidinecarboxamide" "nipecotic acid amide" "hexahydronicotinamide" "3-piperidinecarboxamide, (s)-" "3-carbamoylpiperidin" "3-carbamoylpiperidine" "i535" "piperidine-3-carboxylic acid amide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -153830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     431.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=49330.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(e)-3-oxidanyl-3-oxidanylidene-prop-1-enyl]benzoic acid" "2-(2-carboxyethenyl)benzoic acid" "2-[(e)-2-carboxyvinyl]benzoicacid" "2-[(e)-2-carboxyethenyl]benzoic acid" "2-[(e)-3-hydroxy-3-oxoprop-1-enyl]benzoic acid" "2-((1e)-2-carboxyvinyl)benzoic acid" "trans-2-carboxycinnamic acid" "(e)-2-(2-carboxyvinyl)benzoic acid" "2-carboxycinnamic acid (predominantly trans)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -607990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     532.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-471500.0
 }

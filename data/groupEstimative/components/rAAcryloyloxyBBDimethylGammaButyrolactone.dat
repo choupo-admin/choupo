@@ -35,6 +35,7 @@ groups
 aliases     ( "[(3r)-4,4-dimethyl-2-oxidanylidene-oxolan-3-yl] prop-2-enoate" "(r)-" "a-acryloyloxy-" "a," "a-dimethyl-" "a-butyrolactone" "(r)-4,4-dimethyl-2-oxotetrahydrofuran-3-yl acrylate" "[(3r)-4,4-dimethyl-2-oxooxolan-3-yl] prop-2-enoate" "(r)-alpha-acryloyloxy-beta,beta-dimethyl-gamma-butyrolactone" "(r)-()-alpha-acryloyl-oxy-beta,beta-dimethyl-gamma-butyrolactone" "(r)-(+)-alpha-acryloyl-oxy-beta,beta-dimethyl-gamma-butyrolactone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -670520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     541.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-460450.0
 }

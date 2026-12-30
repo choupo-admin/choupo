@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-bis(4-hydroxyphenyl)ethanoic acid" "2,2-bis(4-hydroxyphenyl)acetic acid" "benzeneacetic acid,4-hydroxy-a-(4-hydroxyphenyl)-" "benzeneacetic acid, 4-hydroxy-alpha-(4-hydroxyphenyl)-" "benzeneacetic acid, 4-hydroxy-.alpha.-(4-hydroxyphenyl)-" "aceticacid, bis(p-hydroxyphenyl)- (6ci,7ci); 2,2-bis(p-hydroxyphenyl)acetic acid;bis(4-hydroxyphenyl)acetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -569400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     585.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-363770.0
 }

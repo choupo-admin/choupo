@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 3-(4-chloranyl-3,5-dimethyl-phenoxy)propanoate" "ethyl 3-(4-chloro-3,5-dimethyl-phenoxy)propanoate" "ethyl 3-(4-chloro-3,5-dimethylphenoxy)propanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -574770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     633.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-285200.0
 }

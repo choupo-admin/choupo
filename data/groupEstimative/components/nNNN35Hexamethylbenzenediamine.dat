@@ -35,6 +35,7 @@ groups
 aliases     ( "n1,n1,n2,n2,3,6-hexamethylbenzene-1,2-diamine" "1-n,1-n,2-n,2-n,3,6-hexamethylbenzene-1,2-diamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   46170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     530.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=355240.0
 }

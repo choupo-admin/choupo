@@ -35,6 +35,7 @@ groups
 aliases     ( "3-ethyl-2-methyl-pent-1-ene" "2-methyl-3-ethyl-1-pentene" "3-ethyl-2-methyl-1-pentene" "3-ethyl-2-methylpent-1-ene" "1-pentene,3-ethyl-2-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -98090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     449.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=93330.0
 }

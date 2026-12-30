@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohexylmorpholine" "morpholine, 4-cyclohexyl-" "n-cyclohexylmorpholine" "n-(1-cyclohexenyl)morpholine" "n-cyclohexylmorpholine aerosol" "morpholine, 4-cyclohexyl-, (aerosol)" "morpholine, (aerosol)" "4-cyclohexyl-morpholine" "n-cyclohexyl morpholine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -179060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     471.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=126690.0
 }

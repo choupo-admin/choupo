@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-octadec-9-enal" "9-octadecenal" "9z-octadecenal" "cis-9-octadecenal" "9-octadecenal, (z)-" "9-octadecanal (cis)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -383210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     869.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=81380.0
 }

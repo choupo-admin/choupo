@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,3-tris(chloranyl)butanoic acid" "2,3-trichlorobutyric acid" "3-chloro-2,2-bis-chloromethyl-propionic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -537410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     416.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-396500.0
 }

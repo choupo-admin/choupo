@@ -35,6 +35,7 @@ groups
 aliases     ( "13-docosenamide, n-(13z)-13-docosenyl-, (13z)-" "13-docosenamide, n-(13z)-13-docosen-1-yl-, (13z)-" "(z)-n-[(z)-docos-13-enyl]docos-13-enamide" "13-docosenamide,n-(13z)-13-docosen-1-yl-, (13z)-" "13-docosenamide,n-(13z)-13-docosenyl-, (13z)- (9ci); 13-docosenamide, n-13-docosenyl-, (z,z)-;erucyl erucamide; kemamide e 221; n-erucyl erucamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -776160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1924.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=440510.0
 }

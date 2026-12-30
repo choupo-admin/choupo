@@ -35,6 +35,7 @@ groups
 aliases     ( "n-[3-[methyl-[3-(octadecanoylamino)propyl]amino]propyl]octadecanamide" "octadecanamide, n,n'-((methylimino)di-3,1-propanediyl)bis-" "octadecanamide, n,n'-[(methylimino)di-3,1-propanediyl]bis-" "n,n'-((methylimino)bis(trimethylene))bis(stearamide)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -981540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1981.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=342900.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "naphthalene-1,4-diamine" "1,4-diaminonaphthalene" "1,4-naphthylenediamine" "1,4-naphthalene diamine" "1,4-diaminonaphthalene;naphthalene-1,4-diamine;(4-amino-1-naphthyl)amine;1,4-naphthylenediamine;1,4-naphthalene diamine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   222510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     421.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=366020.0
 }

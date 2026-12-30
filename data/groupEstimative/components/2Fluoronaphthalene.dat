@@ -35,6 +35,7 @@ groups
 aliases     ( "2-fluoranylnaphthalene" "naphthalene, 2-fluoro-" ".beta.-fluoronaphthalene" "2-fluoro-naphthalene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -29710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     355.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=47940.0
 }

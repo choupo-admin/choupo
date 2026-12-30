@@ -35,6 +35,7 @@ groups
 aliases     ( "thian-3-ol" "tetrahydrothiopyran-3-ol" "3-thia-1-cyclohexanol" "2h-thiopyran-3-ol,tetrahydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -199180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     421.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-81290.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(2,4-dimethoxyphenyl)acetone" "2,4-dimethoxyphenylacetone" "1-(2,4-dimethoxyphenyl)acetone" "1-(2,4-dimethoxyphenyl)-2-propanone" "1-(2,4-dimethoxyphenyl)-propan-2-one" "q278" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -433800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     514.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-204030.0
 }

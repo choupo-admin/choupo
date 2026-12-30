@@ -35,6 +35,7 @@ groups
 aliases     ( "(2,6-dimethylcyclohexyl)methanol" "cyclohexanemethanol, 2,6-dimethyl-," "2,6-dimethylcyclohexylmethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -367680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     442.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-102890.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-ethenylpyridine" "pyridine, 4-ethenyl-" "pyridine, 4-vinyl-" "gamma-vinylpyridine" "poly(4-vinylpyridine)" "4vp" "4-vinylpyridine homopolymer" "pyridine, 4-ethenyl-, homopolymer" "4-ethenylpyridine, homopolymer" "u040" "poly(4-vinylpyridine-co-ethylvinylbenzene), cross-linked" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   206940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     330.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=285360.0
 }

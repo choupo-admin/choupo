@@ -35,6 +35,7 @@ groups
 aliases     ( "n-butylpiperazine" "1-(1-butyl)piperazine" "1-(n-butyl)piperazine" "butylpiperazine" "1-n-butylpiperazine" "1-n-butyl piperazine" "1-n-butyl-piperazine" "piperazine, 1-butyl-" "1-(1-butyl)-piperazine" "1-butylpiperazine;n-butylpiperazine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -22290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     469.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=259230.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "benzamide, n-(2-chloroethyl)-" "fyqjuycgplfwqr-uhfffaoysa-" "n-(2-chloroethyl)benzenecarboxamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -67410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     500.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=85850.0
 }

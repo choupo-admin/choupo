@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 5-acetyloxyhexanoate" "methyl hexanoate, 5-acetoxy" "methyl 5-acetoxyhexanoate" "(+/-)-methyl 5-acetoxyhexanoate" "delta-acetoxycaproic acid methyl ester" "(+/-)-methyl 5-acetoxyhexanoate [fhfi]" "hexanoic acid,5-(acetyloxy)-, methyl ester" "hexanoic acid, 5-(acetyloxy)-, methyl ester" "methyl5-acetoxyhexanoate; d-acetoxycaproic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -868930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     599.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-598280.0
 }

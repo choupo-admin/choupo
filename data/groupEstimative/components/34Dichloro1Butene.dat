@@ -35,6 +35,7 @@ groups
 aliases     ( "3,4-bis(chloranyl)but-1-ene" "1-butene, 3,4-dichloro-" "3,4-dichlorobut-1-ene" "1,2-dichloro-3-butene" "3,4-dichlorobutene-1" "1-butene, 3,4-dichloro-, (+-)-" "3,4-dichlorobutene-1 (racemic mixture)" "1,2-dichloro-3-butene (racemic mixture)" "1-butene, 3,4-dichloro- (racemic mixture)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -37220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     364.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=44340.0
 }

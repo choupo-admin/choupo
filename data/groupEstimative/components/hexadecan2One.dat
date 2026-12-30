@@ -35,6 +35,7 @@ groups
 aliases     ( "2-hexadecanone" "methyl tetradecyl ketone" "cetan-2-one" "methyltetradecylketone" "2-hexadecanone;ketone, methyl tetradecyl;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -486150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     805.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-45080.0
 }

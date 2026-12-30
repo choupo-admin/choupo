@@ -36,6 +36,7 @@ groups
 aliases     ( "6,7,8,9,10,10-hexachloro-3-methyl-1,5,5a,6,9,9a-hexahydro-6,9-methano-2,4-benzodioxepine" "6,9-methano-2,4-benzodioxepin, 6,7,8,9,10,10-hexachloro-1,5,5a,6,9,9a-hexahydro-3-methyl-" "6,7,8,9,10,10-hexachloro-1,5,5a,6,9,9a-hexahydro-3-methyl-6,9-methano-2,4-benzdioxepin" "2,4-benzodioxepin, 6,7,8,9,10,10-hexachloro-1,5,5a,6,9,9a-hexahydro-6,9-methano-3-methyl-" "6,7,8,9,10,10-hexachloro-1,5,5a,6,9,9a-hexahydro-3-methyl-6,9-methano-2,4-benzodioxepin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -409350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     503.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-85030.0
 }

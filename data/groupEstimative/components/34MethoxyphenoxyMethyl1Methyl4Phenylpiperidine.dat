@@ -35,6 +35,7 @@ groups
 aliases     ( "3-[(4-methoxyphenoxy)methyl]-1-methyl-4-phenyl-piperidine" "femoxetine [inn]" "femoxetinum [inn-latin]" "femoxitine" "(3r)-3-[(4-methoxyphenoxy)methyl]-1-methyl-4-phenylpiperidine" "(+)-trans-3-((p-methoxyphenoxy)methyl)-1-methyl-4-phenylpiperidine" "piperidine, 3-[(4-methoxyphenoxy)methyl]-1-methyl-4-phenyl-, cis-" "piperidine, 3-((4-methoxyphenoxy)methyl)-1-methyl-4-phenyl-, (3r-trans)-" "trans-3-((4-methoxyphenoxy)methyl)-1-methyl-4-phenylpiperidine" "trans-(+)-3-((4-methoxyphenoxy)methyl)-1-methyl-4-phenylpiperidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -151310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     661.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=262330.0
 }

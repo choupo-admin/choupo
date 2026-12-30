@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-bis(phenylmethyl)ethanamine" "n,n-dibenzylethanamine" "benzenemethanamine, n-ethyl-n-(phenylmethyl)-" "dibenzyl(ethyl)amine" "agn-pc-01zdnv" "n,n-dibenzyl ethyl amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   167020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     582.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=419440.0
 }

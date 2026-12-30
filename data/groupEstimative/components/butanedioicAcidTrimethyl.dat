@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,3-trimethylbutanedioic acid" "trimethyl butanedioic acid" "agn-pc-03vopm" "benzenepropanoic acid,.beta.-dicyano-.beta.-phenyl-.alpha.-(phenylmethyl)-" "benzenepropanoic acid, .alpha., .beta.-dicyano-.beta.-phenyl-.alpha.-(phenylmethyl)-" "benzenepropanoic acid, .alpha.,.beta.-dicyano-.beta.-phenyl-.alpha.-(phenylmethyl)-" "2,2,3-trimethylsuccinic acid; 2,3-butanedicarboxylic acid, 2-methyl-; benzenepropanoic acid, .alpha., .beta.-dicyano-.beta.-phenyl-.alpha.-(phenylmethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -902380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     486.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-679360.0
 }

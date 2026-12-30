@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-di(tetradecyl)tetradecan-1-amine" "1-tetradecanamine,n,n-ditetradecyl-" "tritetradecylamine(8ci); ttda; trimyristylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -842680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1808.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=413540.0
 }

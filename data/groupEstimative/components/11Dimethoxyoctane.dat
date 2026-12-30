@@ -35,6 +35,7 @@ groups
 aliases     ( "octane, 1,1-dimethoxy-" "octanal dimethyl acetal" "n-octanal dimethyl acetal" "c-8 dimethylacetal" "1,1-dimethoxy-octane" "octaldehyde dimethyl acetal" "caprylaldehyde dimethyl acetal" "bzoockafkvyaoz-uhfffaoysa-" "n-octyl aldehyde dimethyl acetal" "s997" "octanal,dimethyl acetal (7ci,8ci);1,1-dimethoxyoctane;octaldehyde dimethyl acetal;n-octylaldehyde dimethyl acetal;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -519450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     558.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-179120.0
 }

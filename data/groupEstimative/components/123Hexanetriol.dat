@@ -35,6 +35,7 @@ groups
 aliases     ( "hexane-1,2,3-triol" "1,2,3-hexanetriol solution" "1,2,3-hexanetriol 1 m solution" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -634420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     523.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-415700.0
 }

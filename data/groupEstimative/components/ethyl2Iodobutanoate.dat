@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-iodanylbutanoate" "butanoic acid, 2-iodo-, ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -412860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     487.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-255050.0
 }

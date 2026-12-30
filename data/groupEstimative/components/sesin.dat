@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2,4-bis(chloranyl)phenoxy]ethyl benzoate" "2-(2,4-dichlorophenoxy)ethyl benzoate" "2,4-dichlorophenoxyethyl benzoate" "2,4-deb" "ethanol, 2-(2,4-dichlorophenoxy)-, benzoate" "ethanol,4-dichlorophenoxy)-, benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -383790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     644.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-158250.0
 }

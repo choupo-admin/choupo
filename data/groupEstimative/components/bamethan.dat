@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[2-(butylamino)-1-oxidanyl-ethyl]phenol" "butylsympathol" "bamethane" "butedrine" "butyl-nor-sympatol" "n-dutylnorsympathol" "n-butylnorsynephrine" "bamethan [inn:ban]" "bamethanum [inn-latin]" "2-butylamino-1-p-hydroxyphenylethanol" "1-(p-hydroxyphenyl)-2-butylaminoethanol" "4-[2-(butylamino)-1-hydroxyethyl]phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -335830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     625.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-41920.0
 }

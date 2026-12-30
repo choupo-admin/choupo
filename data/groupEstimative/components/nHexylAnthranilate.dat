@@ -35,6 +35,7 @@ groups
 aliases     ( "hexyl 2-azanylbenzoate" "hexyl 2-aminobenzoate" "anthranilic acid, hexyl ester" "n-hexyl o-aminobenzoate" "benzoic acid, 2-amino-, hexyl ester" "hexyl anthranilate" "anthranilic acid, hexyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -370080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     652.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-82560.0
 }

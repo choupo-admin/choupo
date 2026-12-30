@@ -35,6 +35,7 @@ groups
 aliases     ( "n-ethyl-2-methyl-prop-2-en-1-amine" "n-ethylmethallylamine" "n-ethylmethacrylamine" "2-propen-1-amine, n-ethyl-2-methyl-" "n-ethyl methallylamine" "n-ethylmethylallylamine" "n-ethyl-2-methylprop-2-en-1-amine" "n-ethyl-2-methyl-2-propen-1-amine" "allylamine, n-ethyl-2-methyl-" "allylamine, n-ethyl-2-methyl- (6ci,8ci)" "n-ethyl-2-methyl allylamine" "allylamine,n-ethyl-2-methyl- (6ci,8ci);n-2-methylallyl-n-ethylamine;n-ethyl-2-methylallylamine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   1940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     421.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=168320.0
 }

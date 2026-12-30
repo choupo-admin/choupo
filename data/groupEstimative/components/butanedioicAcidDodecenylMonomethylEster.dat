@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methoxycarbonylpentadec-10-enoic acid" "butanedioic acid, 2-(dodecen-1-yl)-, monomethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -949820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     906.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-484240.0
 }

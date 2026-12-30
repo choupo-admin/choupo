@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[[4-(dimethylamino)phenyl]-phenyl-methyl]-n,n-dimethyl-aniline" "leuco malachite green" "malachite green leuco" "malachite green leuco base" "4,4'-bis(dimethylamino)triphenylmethane" "p,p'-benzylidenebis(n,n-dimethylaniline)" "tetramethyldiaminotriphenylmethane" "4,4'-benzylidenebis(n,n-dimethylaniline)" "c.i. basic green 4, leuco base" "bis(p-dimethylaminophenyl)phenylmethane" "n,n,n',n'-tetramethyl-4,4'-benzylidenedianiline" "4,4'-benzylidene bis(n,n-dimethylaniline)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   298380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     742.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=679870.0
 }

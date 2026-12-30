@@ -35,6 +35,7 @@ groups
 aliases     ( "decyl 2-chloranylpropanoate" "2- chloropropionic acid, decyl ester" "propanoic acid, 2-chloro-, decyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -649950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     737.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-266160.0
 }

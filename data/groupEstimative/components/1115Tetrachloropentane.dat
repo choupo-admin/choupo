@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1,1,5-tetrakis(chloranyl)pentane" "pentane, 1,1,1,5-tetrachloro-" "1,1,5-tetrachloropentane" "pentane,1,1,5-tetrachloro-" "pentane,1,1,1,5-tetrachloro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -218240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     445.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-53660.0
 }

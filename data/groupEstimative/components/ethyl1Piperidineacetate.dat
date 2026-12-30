@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-piperidin-1-ylethanoate" "ethyl piperidine-1-acetate" "ethyl 2-piperidylacetate" "ethyl piperidin-1-ylacetate" "ethyl 2-piperidin-1-ylacetate" "ethyl (piperidin-1-yl)acetate" "ethyl 2-(piperidin-1-yl)acetate" "1-[(ethoxycarbonyl)methyl]piperidine" "1-piperidineacetic acid, ethyl ester" "ethyl1-piperidineacetate; ethyl n-piperidinylacetate; ethyl piperidinoacetate;piperidin-1-ylacetic acid ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -398020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     565.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-130430.0
 }

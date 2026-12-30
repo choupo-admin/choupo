@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-2-ynylsulfanylbenzene" "phenyl2-propynylsulfide" "prop-2-ynylthiobenzene" "2-(phenylthio)-1-propyne" "bis(3-phenylprop-2-ynyl)sulfane" "(prop-2-yn-1-ylsulfanyl)benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   341210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     431.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=393500.0
 }

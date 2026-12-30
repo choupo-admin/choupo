@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(chloromethyl)-1,3-bis(fluoranyl)benzene" "2-(chloromethyl)-1,3-difluorobenzene" "2,6-difluorobenzylchloride" "alpha-chloro-2,6-difluorotoluene" "2, 6-difluorobenzyl chloride" "2-(chlormethyl)-1,3-difluorbenzol" "benzene, 2-(chloromethyl)-1,3-difluoro-" "697-73-4 2,6-difluorobenzyl chloride" "1-chloromethyl-2,6-difluorobenzene" "2,6-difluoro benzyl chloride" "d194" "p359" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -382180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     406.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-300340.0
 }

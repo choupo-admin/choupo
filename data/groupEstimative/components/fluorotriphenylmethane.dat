@@ -35,6 +35,7 @@ groups
 aliases     ( "[fluoranyl(diphenyl)methyl]benzene" "trityl fluoride" "triphenylmethyl fluoride" "methane, fluorotriphenyl-" "benzene, 1,1',1''-(fluoromethylidyne)tris-" "fluoro-triphenylmethane" "[fluoro(diphenyl)methyl]benzene" "1,1',1''-(fluoromethylidyne)trisbenzene" "benzene,1',1''-(fluoromethylidyne)tris-" "benzene,1,1',1''-(fluoromethylidyne)tris-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   69240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     569.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=254360.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3-ethylpentan-3-ylbenzene" "benzene, (1,1-diethylpropyl)-" "benzene,(1,1-diethylpropyl)-" "(1,1-diethylpropyl)benzene;3-ethyl-3-phenylpentane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -83870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     517.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=173830.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n,n',n'-tetramethylbutane-1,4-diamine" "n,n,n',n'-tetramethyl-1,4-butanediamine" "1,4-bis(dimethylamino)butane" "1,4-butanediamine, n,n,n',n'-tetramethyl-" "tetramethyldiaminobutane" "n,n,n',n'-tetramethyl-1,4-diaminobutane" "n,n,n',n'-tetramethyltetramethylenediamine" "alpha,delta-(tetramethyldiamino)butane" ".alpha.,.delta.-(tetramethyldiamino)butane" "n,n,n',n'-tetramethyl-1,4'-butanediamine" "1,4-butanediamine, n1,n1,n4,n4-tetramethyl-" "[4-(dimethylamino)butyl]dimethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -73390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     499.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=238040.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "pentaerythritol diformal" "pentaerythritol bisformal" "5,5'-spirobi-m-dioxane" "formaldehyde, cyclic diacetal with pentaerythritol" "pentaerythritol, dimethylene-" "2,4,8,10-tetraoxaspiro(5.5)undecane" "pentaerythritol cyclic diformal" "2,8,10-tetraoxaspiro[5.5]undecane" "pentaerythritol, bis(cyclic acetal) with formaldehyde-" "5,5'-spirobi-1,3-dioxane" "pentaerythritol, bis(cyclic acetal) with formaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -565430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     254.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-273200.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4a,4b,8a,8b-tetrahydrobiphenylene" "anti-tricyclo[6.4.0.02,7]dodecatetraene" "anti-tricyclo[6.4.0.0]dodecatetraene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   119690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     220.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=308240.0
 }

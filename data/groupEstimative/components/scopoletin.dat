@@ -35,6 +35,7 @@ groups
 aliases     ( "6-methoxy-7-oxidanyl-chromen-2-one" "gelseminic acid" "chrysatropic acid" "6-methylesculetin" "murrayetin" "scopoletine" "scopoletol" "7-hydroxy-6-methoxycoumarin" "escopoletin" "6-o-methylesculetin" "6-methoxyumbelliferone" "6-methoxy-7-hydroxycoumarin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -505870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     410.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-333000.0
 }

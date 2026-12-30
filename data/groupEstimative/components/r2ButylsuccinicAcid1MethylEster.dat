@@ -35,6 +35,7 @@ groups
 aliases     ( "(3r)-3-methoxycarbonylheptanoic acid" "butanedioic acid,2-butyl-, 1-methyl ester, (2r)-" "butanedioicacid, butyl-, 1-methyl ester, (2r)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -901920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     601.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-631820.0
 }

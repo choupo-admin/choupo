@@ -35,6 +35,7 @@ groups
 aliases     ( "4-acetyloxybut-2-enyl ethanoate" "4-acetyloxybut-2-enyl acetate" "trans-1,4-diacetoxy-2-butene" "2-butene-1,4-diol,1,4-diacetate, (2z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -725790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     563.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-524040.0
 }

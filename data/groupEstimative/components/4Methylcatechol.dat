@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methylbenzene-1,2-diol" "3,4-dihydroxytoluene" "homocatechol" "4-methyl-1,2-benzenediol" "homopyrocatechol" "p-methylcatechol" "4-methylpyrocatechol" "p-methylpyrocatechol" "toluene-3,4-diol" "1,2-dihydroxy-4-methylbenzene" "1,2-benzenediol, 4-methyl-" "4-methyl-1,2-dihydroxybenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -305900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     375.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-188770.0
 }

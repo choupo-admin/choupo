@@ -35,6 +35,7 @@ groups
 aliases     ( "pyrrolidine,1-(2-methylpropyl)-" "pyrrolidine, 1-(2-methylpropyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -59220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     446.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=181180.0
 }

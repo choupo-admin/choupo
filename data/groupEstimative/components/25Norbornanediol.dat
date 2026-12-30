@@ -35,6 +35,7 @@ groups
 aliases     ( "bicyclo[2.2.1]heptane-2,5-diol" "bicyclo(2.2.1)heptane-2,5-diol" "norbornane-2,5-diol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -393510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     285.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-171600.0
 }

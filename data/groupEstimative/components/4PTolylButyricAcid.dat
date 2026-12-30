@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(4-methylphenyl)butanoic acid" "4-(p-tolyl)butanoic acid" "4-(para-tolyl)-butyric acid" "4-p-tolylbutyric acid" "benzenebutanoic acid, 4-methyl-" "ixwovmrdyffxgi-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -395580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     525.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-199390.0
 }

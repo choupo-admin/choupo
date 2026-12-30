@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-hydroxyethyl-(3-methylphenyl)amino]ethanol" "mtdea" "2,2'-(m-tolylimino)diethanol" "m-tolydiethanolamine" "n,n-di(hydroxyethyl)-m-toluidine" "n-(m-tolyl)-diethanolamine" "diethanol-m-toluidine" "n,n-bis(2-hydroxyethyl)-m-toluidine" "2,2'-(m-tolylazanediyl)diethanol" "n,n-bis(2-hydroxyethyl)-3-methylaniline" "ethanol, 2,2'-(m-tolylimino)di-" "n,n-bis-(hydroxyethyl)-m-toluidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -282240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     589.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-18340.0
 }

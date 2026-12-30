@@ -35,6 +35,7 @@ groups
 aliases     ( "pyrrolidine, 1- (1-butenyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   63280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     449.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=263840.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[bis(2-chloroethyl)amino]benzoic acid" "4-n-bis(2-chloroethyl)aminobenzoic acid" "4-(bis(2-chloroethyl)amino)benzoic acid" "p-n,n-bis(2-chloroethyl)aminobenzoic acid" "benzoic acid, 4-(bis(2-chloroethyl)amino)-" "benzoic acid, p-(bis(2-chloroethyl)amino)-" "benzoic acid, 4-[bis(2-chloroethyl)amino]-" "benzoic acid, p-[bis(2-chloroethyl)amino]-" "benzoic acid, 4-(bis(2-chloroethyl)amino)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -359530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     607.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-112470.0
 }

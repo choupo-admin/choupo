@@ -40,6 +40,7 @@ groups
 aliases     ( "pentyl methanoate" "pentyl formate" "formic acid, pentyl ester" "n-pentyl formate" "n-amyl formate" "n-pentyl methanoate" "amyl methanoate" "m-pentyl formate" "formic acid amyl ester" "formic acid n-amyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -90720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     573.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=43600.0
 }

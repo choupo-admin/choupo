@@ -35,6 +35,7 @@ groups
 aliases     ( "6,7-dihydro-5h-cyclopenta[b]pyridine" "5h-1-pyrindine, 6,7-dihydro-" "6,7-dihydro-5h-cyclopenta(b)pyridine" "2,3-cyclopentapyridine" "tpc-i140" "5h,6h,7h-cyclopenta[b]pyridine" "6,7-dihydro-5h-cyclopanta[b]pyridine" "5h-cyclopenta[b]pyridine,6,7-dihydro-" "5h-cyclopenta[b]pyridine, 6,7-dihydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   142540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     319.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=264770.0
 }

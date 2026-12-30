@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[4-[bis(2-chloroethyl)amino]phenyl]-n-ethyl-ethanamide" "2-(p-(bis(2-chloroethyl)amino)phenyl)-n-ethylacetamide" "2-{4-[bis(2-chloroethyl)amino]phenyl}-n-ethylacetamide" "benzeneacetamide, 4-(bis(2-chloroethyl)amino)-n-ethyl-" "acetamide, 2-(p-(bis(2-chloroethyl)amino)phenyl)-n-ethyl-" "2-[4-[bis(2-chloroethyl)amino]phenyl]-n-ethylacetamide" "2-[p-[bis(2-chloroethyl)amino]phenyl]-n-ethylacetamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -130290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     739.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=217170.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranylprop-1-enylbenzene" "benzene, (2-chloro-1-propenyl)-" "benzene, [(1z)-2-chloro-1-propenyl]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   99130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     422.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=197050.0
 }

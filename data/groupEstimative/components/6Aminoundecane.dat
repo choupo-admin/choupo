@@ -35,6 +35,7 @@ groups
 aliases     ( "undecan-6-amine" "6-undecylamine" "6-undecanamine" "hexylamine,1-pentyl- (8ci); 6-aminoundecane; 6-undecylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -241860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     626.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=105750.0
 }

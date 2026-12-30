@@ -35,6 +35,7 @@ groups
 aliases     ( "1-phenylethyl propanoate" "styrallyl propionate" "styralyl propionate" "alpha-methylbenzyl propionate" "methylphenylcarbinyl propionate" "alpha-methylbenzyl alcohol, propionate" "alpha-methylbenzyl propanoate" "1-phenyl-1-ethyl propionate" "phenylmethylcarbinyl propionate" ".alpha.-methylbenzyl propionate" "alpha-methylbenzenemethanol propanoate" "propionic acid, alpha-methylbenzyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -356400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     519.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-158660.0
 }

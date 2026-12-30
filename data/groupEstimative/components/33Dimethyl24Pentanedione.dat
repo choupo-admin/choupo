@@ -35,6 +35,7 @@ groups
 aliases     ( "3,3-dimethylpentane-2,4-dione" "3,3-dimethyl-2,4-pentane dione" "2,4-pentanedione, 3,3-dimethyl-" "3,4-pentanedione" "dimethylacetylacetone" "2, 3,3-dimethyl-" "3,3-dimethylacetylacetone" "2,4-pentanedione,3,3-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -421720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     443.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-246940.0
 }

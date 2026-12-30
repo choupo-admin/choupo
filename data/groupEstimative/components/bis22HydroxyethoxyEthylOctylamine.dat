@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[2-(2-hydroxyethyloxy)ethyl-octyl-amino]ethoxy]ethanol" "ethanol, 2,2'-((octylimino)bis(2,1-ethanediyloxy))bis-" "ethanol, 2,2'-[(octylimino)bis(2,1-ethanediyloxy)]bis-" "2-(2-{[2-(2-hydroxyethoxy)ethyl]octylamino}ethoxy)ethan-1-ol" "2,2'-[(octylimino)bis(2,1-ethanediyloxy)]bisethanol" "2-[2-[2-(2-hydroxyethoxy)ethyl-octylamino]ethoxy]ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -874940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     919.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-289020.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-2-methylpiperazine" "(r)-2-methylpiperazine" "r-mp" "r-2-methylpiperazine" "(r)-2-methyl-piperazine" "piperazine, 2-methyl-, (2r)-" "(r)-3-methylpiperazine" "(+)-2-methylpiperazine" "r-(-)-2-methylpiperazine" "2-methylpiperazine, (r)-" "r-(+)-2-methylpiperazine" "r-(-)-2-methyl piperazine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -16590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     307.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=191090.0
 }

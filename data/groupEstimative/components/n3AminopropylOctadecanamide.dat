@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(3-azanylpropyl)octadecanamide" "octadecanamide, n-(3-aminopropyl)-" "n-(3-aminopropyl)stearamide" "octadecanoic acid, 1,3-propylenediamine monoamide" "3-(4-methoxy-phenyl)-3-oxo-propionitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -502090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1092.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=152860.0
 }

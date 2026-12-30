@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 1-methyl-6-oxidanylidene-benzo[c]chromene-4-carboxylate" "6h-dibenzo(b,d)pyran-4-carboxylic acid, 1-methyl-6-oxo-, methyl ester" "6h-dibenzo[b,d]pyran-4-carboxylic acid, 1-methyl-6-oxo-, methyl ester" "methyl 1-methyl-6-oxo-6h-dibenzopyran-4-carboxylate" "methyl 1-methyl-6-oxobenzo[c]chromene-4-carboxylate" "methyl 1-methyl-6-oxo-6h-dibenzo(b,d)pyran-4-carboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -469330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     536.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-245840.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-bromanyl-2-ethyl-benzene" "o-bromoethylbenzene" "benzene, 1-bromo-2-ethyl-" "2-ethylbromobenzene" "1-bromo-2-ethyl benzene" "1-bromo-2-ethyl-benzene" "benzene,1-bromo-2-ethyl-" "2-ethylbromobenzene;1-bromo-2-ethylbenzene;1-ethyl-2-bromobenzene;2-bromo-1-ethylbenzene;o-bromoethylbenzene;o-ethylbromobenzene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   42940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     406.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=133580.0
 }

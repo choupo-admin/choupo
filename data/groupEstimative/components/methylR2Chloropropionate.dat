@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl (2r)-2-chloranylpropanoate" "(r)-(+)-2-chloropropionic acid methyl ester" "(r)-2-chloropropanoic acid methyl ester" "(r)-(+)-methyl (r)-2-chloropropionate" "methyl (r)-2-chloropropionate" "methyl(r)-(+)-2-chloropropionate" "(r)-methyl 2-chloropropanoate" "methyl (2r)-2-chloropropanoate" "methyl (r)-()-2-chloropropionate" "(+)-methyl (r)-2-chloropropionate" "(r)-methyl 2-chloro-propionate" "(2r)-2-chloropropanoic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -464190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     386.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-341940.0
 }

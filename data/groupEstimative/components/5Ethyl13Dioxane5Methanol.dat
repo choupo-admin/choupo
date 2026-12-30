@@ -35,6 +35,7 @@ groups
 aliases     ( "(5-ethyl-1,3-dioxan-5-yl)methanol" "1,3-dioxane-5-methanol, 5-ethyl-" "1,3-dioxane-5-methanol,5-ethyl-" "m-dioxane-5-methanol,5-ethyl- (7ci,8ci);(5-ethyl[1,3]dioxan-5-yl)methanol;5-(hydroxymethyl)-5-ethyl-1,3-dioxane;5-ethyl-1,3-dioxan-5-methanol;5-ethyl-1,3-dioxane-5-methanol;5-ethyl-5-(hydroxymethyl)-1,3-dioxane;5-ethyl-m-dioxane-5-methanol;formaldehyde mono(1,1,1-trimethylolpropane)acetal;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -534480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     415.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-282040.0
 }

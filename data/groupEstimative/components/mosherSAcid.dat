@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-3,3,3-tris(fluoranyl)-2-methoxy-2-phenyl-propanoic acid" "(r)-(+)-a-methoxy-a-trifluoromethylphenylacetic acid" "(2r)-3,3,3-trifluoro-2-methoxy-2-phenylpropanoic acid" "(+)-mtpa" "(r)-(+)-alpha-methoxy-alpha-(trifluoromethyl)phenylacetic acid" "(r)-(+)-alpha-methoxy-alpha-trifluoromethylphenylacetic acid" "(r)-3,3,3-trifluoro-2-methoxy-2-phenylpropanoic acid" "(+)-alpha-methoxy-alpha-(trifluoromethyl)phenylacetic acid" "(+)-alpha-methoxy-alpha-trifluoromethylphenyl-acetic acid" "(+)-a-methoxy-a-trifluoromethylphenylacetic acid" "(+)-a-methoxy-a-(trifluoromethyl)phenylacetic acid" "(r)-(+)-1-methoxy-1-(trifluoromethyl)phenylacetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1101520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     520.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-881930.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethylsilyl propanoate" "silanol, trimethyl-, propanoate" "silanol, trimethyl-, propionate" "trimethylsilanol propanoate" "silanol,1,1,1-trimethyl-, 1-propanoate" "silanol,trimethyl-, propanoate (9ci);silanol, trimethyl-, propionate (7ci,8ci);trimethylpropionoxysilane;trimethylsilyl propanoate;trimethylsilyl propionate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -596070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     567.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-415490.0
 }

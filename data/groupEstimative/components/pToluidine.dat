@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methylaniline" "4-toluidine" "benzenamine, 4-methyl-" "4-aminotoluene" "p-aminotoluene" "p-tolylamine" "4-methylbenzenamine" "p-toluidin" "p-methylbenzenamine" "p-methylaniline" "1-amino-4-methylbenzene" "naphtol as-kg" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   71040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     367.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=177290.0
 }

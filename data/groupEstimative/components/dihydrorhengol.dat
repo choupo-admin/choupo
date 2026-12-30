@@ -35,6 +35,7 @@ groups
 aliases     ( "3-pentadecylbenzene-1,2-diol" "3-pentadecylcatechol" "hydroureshiol" "tetrahydrourushiol" "3-n-pentadecylcatechol" "3-n-pentadecylpyrocatechol" "3-pentadecacatechol" "hydrourushiol" "pyrocatechol, 3-pentadecyl-" "3-pentadecylpyrocatechol" "1, 3-pentadecyl-" "3-pdc" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -594860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     920.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-70890.0
 }

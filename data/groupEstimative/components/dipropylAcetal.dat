@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(1-propoxyethoxy)propane" "acetaldehyde, dipropyl acetal" "n-propyl acetal" "1,1-dipropoxyethane" "propane, 1,1'-[ethylidenebis(oxy)]bis-" "acetaldehyde dipropyl acetal" "acetaldehyde-di-n-propyl acetal" "1,1'-(ethylidenebis(oxy))bispropane" "propane, 1,1'-(ethylidenebis(oxy))bis-" "propane,1,1'-[ethylidenebis(oxy)]bis-" "acetaldehyde,dipropyl acetal (6ci,7ci,8ci); ethane, 1,1-dipropoxy- (6ci);1,1-dipropoxyethane; 1,1'-[ethylidenebis(oxy)]bis[propane]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -478170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     480.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-195960.0
 }

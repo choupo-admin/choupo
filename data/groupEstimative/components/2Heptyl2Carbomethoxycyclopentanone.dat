@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 1-heptyl-2-oxidanylidene-cyclopentane-1-carboxylate" "methyl 1-heptyl-2-oxocyclopentanecarboxylate" "cyclopentanecarboxylic acid, 1-heptyl-2-oxo-, methyl ester" "methyl 1-heptyl-2-oxocyclopentane-1-carboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -711550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     692.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-334900.0
 }

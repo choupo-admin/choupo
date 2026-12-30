@@ -35,6 +35,7 @@ groups
 aliases     ( "ethenyl octadecanoate" "octadecanoic acid, ethenyl ester" "stearic acid, vinyl ester" "stearic acid vinyl ester" "stearic acid, vinyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -647980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     981.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-105010.0
 }

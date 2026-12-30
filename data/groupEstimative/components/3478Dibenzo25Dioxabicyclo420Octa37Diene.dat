@@ -35,6 +35,7 @@ groups
 aliases     ( "benzo(b)benzo(3,4)cyclobuta(1,2-e)(1,4)dioxin, 4b,10a-dihydro-" "benzo[b]benzo[3,4]cyclobuta[1,2-e][1,4]dioxin, 4b,10a-dihydro-" "4b,10a-dihydrobenzo[b]benzo[3,4]cyclobuta[1,2-e][1,4]dioxine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   11750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     153.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=246020.0
 }

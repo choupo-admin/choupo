@@ -35,6 +35,7 @@ groups
 aliases     ( "n-methyl-2-phenyl-propan-1-amine" "methyl(2-phenylpropyl)amine" "n-methyl-2-phenylpropan-1-amine" "fenprometamina" "phenpromethadrine" "phenpromethaminum" "1-phenyl-1-methyl-2-methylamino-aethan" "benzeneethanamine, n,beta-dimethyl- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   34990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     470.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=232680.0
 }

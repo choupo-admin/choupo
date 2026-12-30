@@ -35,6 +35,7 @@ groups
 aliases     ( "pentacyclo[18.2.2.2(9,12).0(4,15).0(6,17)]hexacosa-4,6(17),9,11,15,20,22,23,25-nonane" "pentacyclo[19.2.2.19,13.04,16.06,18]hexacosa-1(23),4(16),5,9(26),10,12,17,21,24-nonaene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   246230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     762.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=569840.0
 }

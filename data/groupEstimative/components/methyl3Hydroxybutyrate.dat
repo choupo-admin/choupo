@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 3-oxidanylbutanoate" "methyl-3-hydroxybutyrate" "methyl 3-hydroxybutanoate" "butyric acid, 3-hydroxy-, methyl ester" "(r)-methyl3-hydroxybutanoate" "(s)-methyl3-hydroxybutanoate" "butanoic acid, 3-hydroxy-, methyl ester" "butanoic acid, 3-hydroxy-, methyl ester, (s)-" "formyl 3-hydroxy-butanoate" "methyl (s)-3-hydroxybutyrate" "methyl (r)-3-hydroxybutanoate" "ldldjeavrnaebw-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -621320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     443.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-458410.0
 }

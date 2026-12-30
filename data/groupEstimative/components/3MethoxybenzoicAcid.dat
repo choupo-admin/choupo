@@ -35,6 +35,7 @@ groups
 aliases     ( "m-anisic acid" "m-methoxybenzoic acid" "benzoic acid, 3-methoxy-" "3-anisic acid" "meta-anisic acid" "m-methylsalicylic acid" "3-carboxyanisole" "3-methoxy-benzoic acid" "benzoic acid,3-methoxy" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -465880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     419.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-329650.0
 }

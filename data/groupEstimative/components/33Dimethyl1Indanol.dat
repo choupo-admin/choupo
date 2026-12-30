@@ -35,6 +35,7 @@ groups
 aliases     ( "3,3-dimethyl-1,2-dihydroinden-1-ol" "1-indanol, 3,3-dimethyl-" "1h-inden-1-ol, 2,3-dihydro-3,3-dimethyl-" "1h-inden-1-ol,2,3-dihydro-3,3-dimethyl-" "1-indanol,3,3-dimethyl- (7ci); 3,3-dimethyl-1-indanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -129840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     459.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=55250.0
 }

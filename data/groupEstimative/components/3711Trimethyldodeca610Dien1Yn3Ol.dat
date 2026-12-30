@@ -35,6 +35,7 @@ groups
 aliases     ( "6,10-dodecadien-1-yn-3-ol, 3,7,11-trimethyl-" "3,7,11-trimethyl-6,10-dodecadien-1-yn-3-ol" "6,10-dodecadien-1-yn-3-ol, 3,7,11-trimethyl-, (e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -7150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     700.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=307850.0
 }

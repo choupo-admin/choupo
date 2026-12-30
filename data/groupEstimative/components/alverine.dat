@@ -35,6 +35,7 @@ groups
 aliases     ( "n-ethyl-3-phenyl-n-(3-phenylpropyl)propan-1-amine" "phenopropamine" "phenpropamine" "spasmaverine" "profenil" "dipropyline" "sestron" "di(phenylpropyl)ethylamine" "alverina" "alverinum" "dipropylin" "bis(gamma-phenylpropyl)ethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   84460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     738.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=453120.0
 }

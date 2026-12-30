@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methyl-n,n-bis(2-methylbutyl)butan-1-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -301240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     727.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=178880.0
 }

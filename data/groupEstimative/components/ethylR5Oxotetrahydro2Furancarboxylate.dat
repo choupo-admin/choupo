@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl (2r)-5-oxidanylideneoxolane-2-carboxylate" "mjqgwrvdifbmnw-uhfffaoysa-" "ethyl (2r)-5-oxooxolane-2-carboxylate" "(r)-(-)-" "a-ethoxycarbonyl-" "a-butyrolactone" "(r)-(-)-gamma-ethoxycarbonyl-gamma-butyrolactone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -749570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     440.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-551930.0
 }

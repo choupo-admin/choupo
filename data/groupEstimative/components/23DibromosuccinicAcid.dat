@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-bis(bromanyl)butanedioic acid" "2,3-dibromobutanedioic acid" "butanedioic acid, 2,3-dibromo-" "2,3-dibromosuccinicacid" "sym.-dibromosuccinic acid" "succinic acid,3-dibromo-" "2,3-dibromo succinic acid" "butanedioic acid,3-dibromo-" "2,3-dibromo-butanedioic acid" "alpha,beta-dibromosuccinic acid" "succinic acid, 2,3-dibromo-" "butanedioicacid, 2,3-dibromo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -784330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     501.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-681260.0
 }

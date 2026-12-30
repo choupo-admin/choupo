@@ -35,6 +35,7 @@ groups
 aliases     ( "oct-3-ene" "3-octene" "3-octene, (3e)-" "3-octene, (3z)-" "cis-3-octene, 96%" "3-octene,(z)- (8ci); 3-octene, cis- (4ci); (z)-3-octene; cis-3-octene; g-cis-octene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -91230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     461.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=96700.0
 }

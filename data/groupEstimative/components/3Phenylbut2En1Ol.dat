@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-3-phenyl-but-2-en-1-ol" "2-buten-1-ol, 3-phenyl-" "2-buten-1-ol, 3-phenyl-, (e)-" "1-hydroxy-3-phenyl-2-butene;3-methyl-3-phenyl-2-propenol; 3-methyl-3-phenylprop-2-en-1-ol;3-phenyl-2-buten-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -58000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     479.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=80580.0
 }

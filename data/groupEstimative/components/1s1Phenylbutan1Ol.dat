@@ -35,6 +35,7 @@ groups
 aliases     ( "(s)-(-)-1-phenyl-1-butanol" "(1s)-1-phenyl-1-butanol" "(s)-(-)-" "a-propylbenzyl alcohol" "(s)-(-)-alpha-propylbenzyl alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -170710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     480.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=6470.0
 }

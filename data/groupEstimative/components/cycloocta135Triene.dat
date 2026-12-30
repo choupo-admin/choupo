@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclooctatriene;cycloocta-1,3,5-triene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   27230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     407.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=114320.0
 }

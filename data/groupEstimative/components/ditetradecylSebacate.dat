@@ -35,6 +35,7 @@ groups
 aliases     ( "ditetradecyl decanedioate" "di-n-tetradecylsebacate" "decanedioic acid, ditetradecyl ester" "decanedioic acid,1,10-ditetradecyl ester" "decanedioicacid, ditetradecyl ester (9ci); sebacic acid, ditetradecyl ester (8ci);1-tetradecanol, sebacate (2:1) (8ci); bis(tetradecyl) sebacate; ditetradecylsebacate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1462210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1738.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-351660.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "hydroxycyclopropane" "cyclopropyl alcohol" "cyclopropyl alcohol;hydroxycyclopropane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -184680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     233.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-101690.0
 }

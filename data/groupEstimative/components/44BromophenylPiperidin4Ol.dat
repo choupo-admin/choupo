@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(4-bromophenyl)-4-piperidinol" "4-(4'-bromophenyl)-4-hydroxypiperidine" "4-(4-bromophenyl)-4-hydroxy piperidine" "4-piperidinol,4-(4-bromophenyl)-" "4-piperidinol, 4-(4-bromophenyl)-" "4-(4-bromophenyl)-4-hydroxypiperidine" "n807" "4-(p-bromophenyl)-4-hydroxypiperidine" "4-(4-bromophenyl)-4-hydroxypiperidine;4-(4-bromophenyl)-4-piperidinol;4-(4'-bromophenyl)-4-hydroxypiperidine;4-(p-bromophenyl)-4-hydroxypiperidine;4-hydroxy-4-(4-bromophenyl)piperidine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -63840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     606.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=128690.0
 }

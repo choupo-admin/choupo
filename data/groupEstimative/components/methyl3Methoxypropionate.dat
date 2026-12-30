@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 3-methoxypropanoate" "propanoic acid, 3-methoxy-, methyl ester" "3-methoxypropionic acid methyl ester" "beta-methoxypropionic acid, methyl ester" "methyl beta-methoxypropionate" "methyl .beta.-methoxypropionate" "propanoic acid, 3-methoxy-, methyl ether" "propionic acid, 3-methoxy-, methyl ester" "propanoic acid, methyl ether" "3-methoxypropanoic acid methyl ester" "3-methoxy-propionic acid methyl ester" "methylester kyseliny 3-methoxypropionove" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -596030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     413.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-424150.0
 }

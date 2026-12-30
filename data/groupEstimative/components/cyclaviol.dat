@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methyl-3-(4-propan-2-ylphenyl)propanal" "cyclamal" "cymal" "aldehyde b" "cyclamen aldehyde" "2-methyl-3-(p-isopropylphenyl)propionaldehyde" "3-(4-isopropylphenyl)isobutyraldehyde" "4-isopropyl-alpha-methylhydrocinnamaldehyde" "isopropylmethylhydrocinnamaldehyde" ".alpha.-methyl-p-isopropylhydrocinnamic aldehyde" "3-p-cumenyl-2-methylpropionaldehyde" "hydrocinnamaldehyde, isopropylmethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -182730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     549.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=56960.0
 }

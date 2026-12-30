@@ -40,6 +40,7 @@ groups
 aliases     ( "4-(chloromethyl)-2,2-dimethyl-1,3,2-dioxasilolane" "4-(chloromethyl)-2,2-dimethyl-1,3-dioxa-2-silacyclopentane" "1,3-dioxa-2-silacyclopentane, 4-(chloromethyl)-2,2-dimethyl-" "soc" "1,3-dioxa-2-silacyclopentane,4-(chloromethyl)-2,2-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -471250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     337.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-249060.0
 }

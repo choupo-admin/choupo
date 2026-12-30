@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl 2-methylbutanoate" "n-butyl 2-methylbutyrate" "n-butyl-2-methylbutyrate" "butanoic acid, 2-methyl-, butyl ester" "alpha-butyl 2-methylbutylate" "n-butyl-2-methylbutyrate (natural)" "butyric acid, 2-methyl-, butyl ester" "butyl 2-methyl-butanoate" "butyl-2-methylbutyrate" "butanoic acid,2-methyl-, butyl ester" "we(4:0/4:0(2me))" "butyricacid, 2-methyl-, butyl ester (8ci);butyl 2-methylbutanoate;n-butyl 2-methylbutyrate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -551650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     548.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-287910.0
 }

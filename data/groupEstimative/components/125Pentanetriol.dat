@@ -35,6 +35,7 @@ groups
 aliases     ( "pentane-1,2,5-triol" "1,4,5-pentanetriol" "1,5-pentanetriol" "agn-pc-01ynwc" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -608500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     493.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-421680.0
 }

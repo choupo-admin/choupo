@@ -35,6 +35,7 @@ groups
 aliases     ( "3-chloranyl-2-methyl-pent-1-ene" "agn-pc-00k7sa" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -72550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     404.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=64560.0
 }

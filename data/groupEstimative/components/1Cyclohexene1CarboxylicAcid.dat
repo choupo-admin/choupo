@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohexene-1-carboxylic acid" "1-cyclohexenecarboxylic acid" "cyclohex-1-enecarboxylic acid" "cyclohexenecarboxylic acid" "1-cyclohexenylcarboxylicacid;" "3,4,5,6-tetrahydrobenzoic acid" "h392" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -417110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     450.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-283360.0
 }

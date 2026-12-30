@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-methanoylbicyclo[2.2.1]hept-5-ene-3-carboxylate" "bicyclo[2.2.1]hept-5-ene-2-carboxylic acid, 3-formyl-, ethyl ester" "bicyclo(2.2.1)hept-5-ene-2-carboxylic acid, 3-formyl-, ethyl ester" "agn-pc-00e9w4" "ethyl 2-formylbicyclo[2.2.1]hept-5-ene-3-carboxylate" "3-formylbicyclo[2.2.1]hept-5-ene-2-carboxylic acid ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -516690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     371.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-244210.0
 }

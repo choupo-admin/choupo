@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylbutyl 2-phenyl-2-(2-pyrrolidin-1-ylethylamino)ethanoate" "sanaspasmina" "camiverinum [inn-latin]" "fc 4/58" "isopentyl 2-phenyl-2-(2-(1-pyrrolidinyl)ethylamino)acetat" "2-phenyl-n-(2-(1-pyrrolidinyl)ethyl)glycine isopentyl ester" "glycine, 2-phenyl-n-(2-(1-pyrrolidinyl)ethyl)-, isopentyl ester" "camiverina" "camiverinum" "camiverine [inn]" "3-methylbutyl 2-phenyl-2-(2-pyrrolidin-1-ylethylamino)acetate" "estere isoamilico dell'acido alpha-(n-(pirrolidinoetil))-aminofenilacetico" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -318820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     850.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=162790.0
 }

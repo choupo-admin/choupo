@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methylpentan-2-one" "methyl isobutyl ketone" "isopropylacetone" "isobutyl methyl ketone" "2-pentanone, 4-methyl-" "hexone" "mibk" "isohexanone" "2-methyl-4-pentanone" "4-methyl-2-oxopentane" "hexon" "2-methylpropyl methyl ketone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -285030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     406.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-131720.0
 }

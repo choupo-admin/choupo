@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propenoic acid,octahydro-4,7-methano-1h-inden-5-yl ester" "acrylicacid, hexahydro-4,7-methanoindan-5-yl ester (7ci,8ci); 4,7-methanoindan-5-ol,hexahydro-, acrylate (8ci); dicyclopentanyl acrylate; fa 513a; fa 513as;fancryl 513a; fancryl fa 513a; mpl 209s; tetrahydrodicyclopentadienyl acrylate;tricyclo[5.2.1.02,6]decanyl acrylate; tricyclodecanyl acrylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -331940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     373.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-9220.0
 }

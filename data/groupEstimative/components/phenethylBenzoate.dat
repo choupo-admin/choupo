@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylethyl benzoate" "phenylethyl benzoate" "benzoic acid, 2-phenylethyl ester" "benzylcarbinyl benzoate" "phenethylbenzoate" "benzoic acid, phenethyl ester" "phenethyl alcohol, benzoate" "benzyl carbinyl benzoate" "benzoic acid phenethyl ester" "phenylethylbenzoate" ".beta.-phenethyl benzoate" ".beta.-phenylethyl benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -197150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     578.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-10130.0
 }

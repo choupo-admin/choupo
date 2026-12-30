@@ -35,6 +35,7 @@ groups
 aliases     ( "octadecyl 3-sulfanylpropanoate" "propanoic acid, 3-mercapto-, octadecyl ester" "stearyl 3-mercaptopropionate" "3-mercaptopropionic acid stearyl ester" "3-mercaptopropionic acid octadecyl ester" "propanoic acid,3-mercapto-, octadecyl ester" "propionicacid, 3-mercapto-, octadecyl ester (8ci);octadecyl 3-mercaptopropionate;octadecyl b-mercaptopropionate;stearyl3-mercaptopropionate;stearyl b-mercaptopropionate;b-mercaptopropionic acid stearyl ester;octadecyl 3-sulfanylpropanoate;propanoic acid, 3-mercapto-, octadecyl ester;octadecyl 3-sulfanylpropanoate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -755570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1087.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-155040.0
 }

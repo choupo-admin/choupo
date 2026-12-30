@@ -35,6 +35,7 @@ groups
 aliases     ( "pentane-1,2-diol" "1,2-pentanediol, (2r)-" "(s)-1,2-pentanediol" "1,2-dihydroxypentane" "wcvrqhfdjllwfe-uhfffaoysa-" "pentane-1,2-diol;1,2 pentandiol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -456270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     443.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-284860.0
 }

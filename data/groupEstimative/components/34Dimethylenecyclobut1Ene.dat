@@ -35,6 +35,7 @@ groups
 aliases     ( "3,4-dimethylidenecyclobutene" "cyclobutene,3,4-bis(methylene)-" "cyclobutene, 3,4-bis(methylene)-" "cyclobutene,3,4-dimethylene- (6ci,7ci,8ci); cyclobutene, bis(methylene)- (9ci);3,4-bis(methylene)cyclobutene; 3,4-dimethylenecyclobutene;dimethylenecyclobutene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   146070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     272.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=192120.0
 }

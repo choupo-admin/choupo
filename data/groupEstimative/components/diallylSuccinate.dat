@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(prop-2-enyl) butanedioate" "butanedioic acid, di-2-propenyl ester" "succinic acid, diallyl ester" "butanedioic acid, 1,4-di-2-propen-1-yl ester" "butanoic acid, di-2-propenyl ester" "butanedioic acid bis(prop-2-enyl) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -633430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     638.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-411740.0
 }

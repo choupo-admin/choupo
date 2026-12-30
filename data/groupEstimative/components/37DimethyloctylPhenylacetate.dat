@@ -35,6 +35,7 @@ groups
 aliases     ( "3,7-dimethyloctyl 2-phenylethanoate" "benzeneacetic acid, 3,7-dimethyloctyl ester" "3,7-dimethyloctanyl phenylacetate" "3,7-dimethyloctyl 2-phenylacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -506160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     782.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-102160.0
 }

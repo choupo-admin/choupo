@@ -40,6 +40,7 @@ groups
 aliases     ( "pyridine-2,6-dicarbaldehyde" "2,6-diformylpyridine" "2,6-pyridine dialdehyde" "2,6-pyridinedicarbaldehyde" "2,6-pyridinedicarboxadehyde" "wt671" "5431-44-7               2,6-pyridinedicarboxaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   222940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     490.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=275810.0
 }

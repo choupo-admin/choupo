@@ -35,6 +35,7 @@ groups
 aliases     ( "hexan-3-amine" "3-aminohexane" "butylamine, 1-ethyl-" "butylamine,1-ethyl- (8ci); 3-aminohexane; 3-hexylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -138660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     431.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=63650.0
 }

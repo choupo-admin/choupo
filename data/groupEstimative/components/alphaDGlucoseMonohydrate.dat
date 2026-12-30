@@ -40,6 +40,7 @@ groups
 aliases     ( "(2s,3r,4s,5s,6r)-6-(hydroxymethyl)oxane-2,3,4,5-tetrol;hydrate" "delflex neutral ph" "dextrose (usp)" "a-glucose hydrate" "cartose (tn)" "dextrose 25%" "dextrose 60%" "dextrose 5% in plastic container" "dextrose 10% in plastic container" "dextrose 20% in plastic container" "dextrose 30% in plastic container" "dextrose 40% in plastic container" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1087360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     626.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-776970.0
 }

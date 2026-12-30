@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(2-butoxyethyl) decanedioate" "dibutyoxyethyl sebacate" "decanedioic acid, bis(2-butoxyethyl) ester" "decanedioic acid, 1,10-bis(2-butoxyethyl) ester" "decanedioic acid,1,10-bis(2-butoxyethyl) ester" "decanedioicacid, bis(2-butoxyethyl) ester (9ci); sebacic acid, bis(2-butoxyethyl) ester(7ci,8ci); bis(2-butoxyethyl) sebacate; di(ethylene glycol butyl ether)sebacate; hallco c 504; plasthall 207; plasthall dbes; staflex dbes" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1396410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1138.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-696380.0
 }

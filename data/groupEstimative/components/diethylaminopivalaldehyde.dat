@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(diethylamino)-2,2-dimethyl-propanal" "3-(diethylamino)-2,2-dimethylpropanal" "3-diethylamino-2,2-dimethylpropionaldehyde" "3-diethylamino-2,2-dimethyl-propionaldehyde" "propanal,2-dimethyl-" "propanal, 3-(diethylamino)-2,2-dimethyl-" "3-(diethylamino)-2,2-dimethylpropionaldehyde" "propionaldehyde,2-dimethyl-" ".alpha.,.alpha.-dimethyl-.beta.-diethylaminopropionaldehyde" ".alpha.-dimethyl-.beta.-diethylaminopropionaldehyde" "propanal,3-(diethylamino)-2,2-dimethyl-" "alpha-dimethyl-beta-diethylaminopropionaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -255890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     502.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=39000.0
 }

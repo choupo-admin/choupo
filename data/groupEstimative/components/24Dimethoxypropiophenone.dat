@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(2,4-dimethoxyphenyl)propan-1-one" "propiophenone, 2',4'-dimethoxy-" "1-propanone, 1-(2,4-dimethoxyphenyl)-" "1-propanone,1-(2,4-dimethoxyphenyl)-" "brd-k60578973-001-01-8" "2 inverted exclamation marka,4 inverted exclamation marka-dimethoxypropiophenone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -433800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     514.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-204030.0
 }

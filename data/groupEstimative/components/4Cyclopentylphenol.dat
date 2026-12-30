@@ -35,6 +35,7 @@ groups
 aliases     ( "phenol, 4-cyclopentyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -150670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     454.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=36080.0
 }

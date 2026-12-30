@@ -35,6 +35,7 @@ groups
 aliases     ( "heptadeca-1,8,11,14-tetraene" "(z,z,z)-heptadeca-1,8,11,14-tetraene" "1,8,11,14-heptadecatetraene,(8z,11z,14z)-" "(8e,11e,14e)-heptadeca-1,8,11,14-tetraene;" "1,8,11,14-heptadecatetraene,(z,z,z)-; aplotaxene (6ci,7ci); (z,z,z)-1,8,11,14-heptadecatetraene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   82880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     793.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=420760.0
 }

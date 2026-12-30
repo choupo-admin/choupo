@@ -35,6 +35,7 @@ groups
 aliases     ( "4-hexen-3-one, 6-(2,2,3-trimethyl-3-cyclopenten-1-yl)-, (4e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -225960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     654.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=61980.0
 }

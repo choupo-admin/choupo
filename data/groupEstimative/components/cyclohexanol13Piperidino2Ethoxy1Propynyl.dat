@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(2-piperidin-1-ylethoxy)-1-prop-1-ynyl-cyclohexan-1-ol" "3-(2-piperidin-1-ylethoxy)-1-prop-1-ynylcyclohexan-1-ol" "1-cyclohexanol, 3-[2-(1-piperidinyl)ethoxy]-1-(1-propynyl)-" "3-[2-(piperidin-1-yl)ethoxy]-1-(prop-1-yn-1-yl)cyclohexanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -188150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     817.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=211110.0
 }

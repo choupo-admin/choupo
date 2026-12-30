@@ -35,6 +35,7 @@ groups
 aliases     ( "tricyclo[6.2.0.03,6]deca-1(8),2,6-triene" "tricyclo[6.2.0.03,6]deca-1,3(6),7-triene" "tricyclo[6.2.0.0~3,6~]deca-1(8),2,6-triene" "tricyclo[6.2.0.0~3,6~]deca-1,3(6),7-triene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   150990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     284.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=277960.0
 }

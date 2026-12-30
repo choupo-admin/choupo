@@ -35,6 +35,7 @@ groups
 aliases     ( "n-prop-2-enylcyclohexanamine" "n-allylcyclohexanamine" "cyclohexylprop-2-enylamine" "n-allylcyclohexylamine" "cyclohexanamine, n-2-propenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   4130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     512.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=226580.0
 }

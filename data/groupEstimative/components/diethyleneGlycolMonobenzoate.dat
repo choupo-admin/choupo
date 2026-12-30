@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-hydroxyethyloxy)ethyl benzoate" "diethylene glycol benzoate" "2-(2-hydroxyethoxy)ethyl benzoate" "diethylene glycol, monobenzoate" "ethanol, 2-[2-(benzoyloxy)ethoxy]-" "ethanol, 2-(2-(benzoyloxy)ethoxy)-" "ethanol, 2,2'-oxybis-, monobenzoate" "ethanol,2'-oxybis-, monobenzoate" "ethanol,2-[2-(benzoyloxy)ethoxy]-" "diethylene glycol monobenzoate; 2,2-(benzoyloxy)ethoxy-ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -635570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     591.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-398040.0
 }

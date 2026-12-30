@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[2-(trifluoromethyl)phenyl]ethanol" "1-(2-(trifluoromethyl)phenyl)ethanol" "1-[2-(trifluoromethyl)phenyl]ethan-1-ol" "alpha-methyl-2-(trifluoromethyl)benzyl alcohol" "1-(o-trifluoromethylphenyl)-ethanol" "alpha-methyl-2-trifluoromethylbenzyl alcohol" "benzyl alcohol, .alpha.-methyl-o-(trifluoromethyl)-" "benzenemethanol, .alpha.-methyl-2-(trifluoromethyl)-" "1-(2-trifluoromethyl-phenyl)-ethanol" "a-methyl-2-trifluoromethylbenzyl alcohol" "alpha-methyl-2-(trifluoromethyl)benzylalcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -758620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     491.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-593170.0
 }

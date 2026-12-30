@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[(3,4-dimethoxyphenyl)methyl]-6-methoxy-2-methyl-3,4-dihydro-1h-isoquinolin-7-ol" "codamine" "1,2,3,4-tetrahydro-6-methoxy-2-methyl-1-veratryl-7-isoquinolinol" "1-(3,4-dimethoxybenzyl)-6-methoxy-2-methyl-1,2,3,4-tetrahydroisoquinolin-7-ol" "codamine, dl-" "(s)-1-((3,4-dimethoxyphenyl)methyl)-1,2,3,4-tetrahydro-6-methoxy-2-methylisoquinolin-7-ol" "(s)-1-[(3,4-dimethoxyphenyl)methyl]-1,2,3,4-tetrahydro-6-methoxy-2-methylisoquinolin-7-ol" "codamine, (rs)-" "(+/-)-codamine" "(.+-.)-codamine" "codamine dl-form [mi]" "codamine, (+/-)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -462590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     683.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=5730.0
 }

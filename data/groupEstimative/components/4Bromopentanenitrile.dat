@@ -35,6 +35,7 @@ groups
 aliases     ( "4-bromanylpentanenitrile" "pentanenitrile, 4-bromo-" "4-bromovaleronitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   39400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     398.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=136280.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1,4-dioxaspiro[4.4]non-8-ene" "2-cyclopenten-1-one ethylene ketal" "6,9-dioxaspiro[4.4]non-3-ene" "2-cyclopenten-1-one ethyl ene ketal" "cyclopent-2-en-1-one-ethyleneacetal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -231330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     279.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-46800.0
 }

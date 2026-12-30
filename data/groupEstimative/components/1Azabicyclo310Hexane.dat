@@ -35,6 +35,7 @@ groups
 aliases     ( "5-azabicyclo[3.1.0]hexane" "1-azabicyclo(3.1.0)hexane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   93100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     208.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=243310.0
 }

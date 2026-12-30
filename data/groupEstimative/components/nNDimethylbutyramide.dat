@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethylbutanamide" "butanamide, n,n-dimethyl-" "n,n-dimethyl-n-butyramide" "butyramide, n,n-dimethyl-" "nn-dimethylbutyramide" "butanamide,n-dimethyl-" "butanamide,n,n-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -212220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     432.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-18500.0
 }

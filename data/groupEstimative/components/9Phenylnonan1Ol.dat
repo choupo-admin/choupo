@@ -35,6 +35,7 @@ groups
 aliases     ( "9-phenyl-1-nonanol" "benzenenonanol" "1-nonanol,9-phenyl- (7ci,8ci);9-phenyl-1-nonanol;9-phenylnonanol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -268630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     684.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=51010.0
 }

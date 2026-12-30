@@ -35,6 +35,7 @@ groups
 aliases     ( "pentadecane-1-thiol" "pentadecyl mercaptan" "pentadecanethiol;pentadecane-1-thiol;n-pentadecyl mercaptan;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -314450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     802.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=104810.0
 }

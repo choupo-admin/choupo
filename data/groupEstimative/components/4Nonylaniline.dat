@@ -35,6 +35,7 @@ groups
 aliases     ( "p-nonylaniline" "p-n-nonylaniline" "4-n-nonylaniline" "benzenamine, 4-nonyl-" "1-amino-4-n-nonylbenzene" "aniline,p-nonyl- (6ci,7ci);4-nonylphenylamine;4-n-nonylaniline;p-nonylaniline;p-n-nonylaniline;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -94080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     679.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=244650.0
 }

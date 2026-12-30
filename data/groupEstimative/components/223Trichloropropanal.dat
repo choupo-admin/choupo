@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,3-tris(chloranyl)propanal" "propionaldehyde, 2,2,3-trichloro-" "2,2,3-trichloropropionaldehyde" "propanal, 2,2,3-trichloro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -246800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     352.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-158090.0
 }

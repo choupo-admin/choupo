@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4'-methoxyphenoxy)ethanol" "2-(4-methoxyphenoxy)ethan-1-ol" "4-(2-hydroxyethoxy)anisole" "methoxyphenoxyethanol" "ethanol,2-(4-methoxyphenoxy)-" "1-(2-hydroxyethoxy)-4-methoxybenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -420700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     467.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-219140.0
 }

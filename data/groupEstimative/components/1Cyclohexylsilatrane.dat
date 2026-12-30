@@ -40,6 +40,7 @@ groups
 aliases     ( "5-cyclohexyl-4,6,11-trioxa-1-aza-5-silabicyclo[3.3.3]undecane" "1-cyclohexyl-2,8,9-trioxa-5-aza-1-silabicyclo[3.3.3]undecane" "1-cyclohexyl-2,8,9-trioxa-5-aza-1-silabicyclo(3.3.3)undecane" "2,8,9-trioxa-5-aza-1-silabicyclo(3.3.3)undecane, 1-cyclohexyl-" "2,8,9-trioxa-5-aza-1-silabicyclo[3.3.3]undecane,1-cyclohexyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -508980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     545.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-77110.0
 }

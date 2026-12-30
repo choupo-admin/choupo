@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopropaneethanol" "2-cyclopropylethan-1-ol" "2-cyclopropyl-ethanol" "(2-hydroxyethyl)cyclopropane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -225960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     311.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-84850.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-ethyl-2-methyl-cyclopentane" "1-ethyl-2-methylcyclopentane" "cyclopentane, 1-ethyl-2-methyl-, cis-" "cis-1-ethyl-2-methylcyclopentane" "agn-pc-03cz57" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -168310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     374.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=45320.0
 }

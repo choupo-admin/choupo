@@ -40,6 +40,7 @@ groups
 aliases     ( "n,n-diethylmethanamide" "diethylformamide" "formamide, n,n-diethyl-" "formyldiethylamine" "n-formyldiethylamine" "diethyl formamide" "n,n-diethylcarboxamide" "formamide, diethyl-" "formamide,n-diethyl-" "n,n-diethyl-formamide" "diethylamid kyseliny mravenci" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     447.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=145960.0
 }

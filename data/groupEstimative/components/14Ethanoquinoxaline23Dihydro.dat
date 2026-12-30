@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-dihydro-1,4-ethanoquinoxaline" "benzo[b]-1,4-diazabicyclo[2.2.2]octane" "1,4-ethanoquinoxaline,2,3-dihydro-" "1,8-diazatricyclo[6.2.2.0<2,7>]dodeca-2(7),3,5-triene" "2,3-dihydro-1,4-ethanoquinoxaline;benzo[b]-1,4-diazabicyclo[2.2.2]octane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   308990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     329.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=518780.0
 }

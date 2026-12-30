@@ -35,6 +35,7 @@ groups
 aliases     ( "(8r,9s,10r,13s,14s)-10,13-dimethyl-2,6,7,8,9,11,12,14,15,16-decahydro-1h-cyclopenta[a]phenanthrene-3,17-dione" "androst-4-ene-3,17-dione" "4-androstene-3,17-dione" "4-androstenedione" "androtex" "3,17-dioxoandrost-4-ene" "fecundin" "delta-4-androstenedione" "17-ketotestosterone" "androstendione" "delta-4-androsten-3,17-dione" "d4-androstenedione" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -394040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     530.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=48060.0
 }

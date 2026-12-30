@@ -35,6 +35,7 @@ groups
 aliases     ( "propanal, 3-methoxy-" "3-methoxy-propionaldehyde" "3-methoxy propionaldehyde" "propionaldehyde,3-methoxy- (7ci,8ci); 3-methoxypropanal; 3-methoxypropionaldehyde; b-methoxypropionaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -343690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     341.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-221720.0
 }

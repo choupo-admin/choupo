@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[4-(2-oxidanyl-3-sulfanyl-propoxy)butoxy]-3-sulfanyl-propan-2-ol" "2-propanol, 1,1'-(1,4-butanediylbis(oxy))bis(3-mercapto-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -752230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     775.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-396420.0
 }

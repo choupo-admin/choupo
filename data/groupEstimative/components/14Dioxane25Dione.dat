@@ -35,6 +35,7 @@ groups
 aliases     ( "glycolide" "glycollide" "p-dioxane-2,5-dione" "agn-pc-0czefe" "1,4-dioxan-2,5-dione" "p-dioxane-2,5-dione (8ci)" "acetic acid, bimol. cyclic ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -661150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     346.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-557380.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[4-(2,4,4-trimethylpentan-2-yl)phenoxy]ethoxy]ethanol" "synperonic op" "alkasurf op" "charger e" "ethylan cp" "octoxynol-1" "ethylan cpx" "igepal ca" "octoxynol-16" "octoxynol-20" "octoxynol-30" "cemulsol p 9" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -623960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     740.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-137680.0
 }

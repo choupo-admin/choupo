@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[2-[2-(diethylamino)ethoxy]phenyl]-3-phenyl-propan-1-one" "etafenone hcl" "etafenonum" "etafenon" "etafenona" "etafenone (inn)" "etafenonum [inn-latin]" "2192-21-4 (hydrochloride)" "2'-(2-(diethylamino)ethoxy)-3-phenylpropiophenone" "1-[2-(2-diethylaminoethyloxy)phenyl]-3-phenylpropan-1-one" "1-{2-[2-(diethylamino)ethoxy]phenyl}-3-phenylpropan-1-one" "1-[2-[2-(diethylamino)ethoxy]phenyl]-3-phenyl-1-propanone; 2'-[2-(diethylamino)ethoxy]-3-phenylpropiophenone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -192450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     809.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=217990.0
 }

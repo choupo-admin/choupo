@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r,4s)-1-methyl-4-prop-1-en-2-yl-cyclohex-2-en-1-ol" "1-methyl-4-(1-methylethenyl)-2-cyclohexen-1-ol cis-" "2-cyclohexen-1-ol, 1-methyl-4-(1-methylethenyl)-, cis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -179320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     546.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=17000.0
 }

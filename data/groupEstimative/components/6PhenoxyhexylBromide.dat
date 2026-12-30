@@ -35,6 +35,7 @@ groups
 aliases     ( "6-bromanylhexoxybenzene" "6-bromohexyl phenyl ether" "benzene, ((6-bromohexyl)oxy)-" "benzene, [(6-bromohexyl)oxy]-" "6-bromohexoxybenzene" "1-bromo-6-phenoxyhexane" "benzene,[(6-bromohexyl)oxy]-" "aurora ka-3137;1-bromo-6-phenoxyhexane;6-phenoxyhexyl bromide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -160370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     579.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=71890.0
 }

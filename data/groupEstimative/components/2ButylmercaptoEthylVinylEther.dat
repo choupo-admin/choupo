@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(2-ethenoxyethylsulfanyl)butane" "vinyl 2-(butylmercaptoethyl) ether" "ether, 2-(butylthio)ethyl vinyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -173370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     535.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=32440.0
 }

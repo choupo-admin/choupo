@@ -35,6 +35,7 @@ groups
 aliases     ( "benzaldehyde propylene glycol acetal" "1,3-dioxolane, 4-methyl-2-phenyl-" "benzaldehyde propylene glycolacetal" "4-methyl-2-phenyl-[1,3]dioxolane" "m013" "benzaldehyde propylene glycol acetal, mixture of isomers" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -237060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     243.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=2330.0
 }

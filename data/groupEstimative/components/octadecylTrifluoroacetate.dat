@@ -35,6 +35,7 @@ groups
 aliases     ( "octadecyl 2,2,2-tris(fluoranyl)ethanoate" "octadecyl 2,2,2-trifluoroacetate" "trifluoroacetic acid, n-octadecyl ester" "acetic acid, trifluoro-, octadecyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1370490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1042.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-774440.0
 }

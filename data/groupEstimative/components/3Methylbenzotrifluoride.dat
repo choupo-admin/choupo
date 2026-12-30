@@ -35,6 +35,7 @@ groups
 aliases     ( "1-methyl-3-(trifluoromethyl)benzene" "3-trifluoromethyltoluene" "benzene, 1-methyl-3-(trifluoromethyl)-" "3-(trifluoromethyl)toluene" "1-methyl-3-trifluoromethyl-benzene" "alpha,alpha,alpha-trifluoro-m-xylene" "m-methylbenzotrifluoride" "3-methyl-1-(trifluoromethyl)benzene" "3-trifluoromethyl toluene" "3-trifluoromethyltoluene," "agn-pc-00giuu" "3-methylbenzotrifluoride 98%" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -580470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     411.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-462330.0
 }

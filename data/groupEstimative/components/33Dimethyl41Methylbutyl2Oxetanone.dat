@@ -35,6 +35,7 @@ groups
 aliases     ( "3,3-dimethyl-4-pentan-2-yl-oxetan-2-one" "3,3-dimethyl-4-pentan-2-yloxetan-2-one" "2-oxetanone, 3,3-dimethyl-4-(1-methylbutyl)-" "heptanoic acid, 2,2,4-trimethyl-3-hydroxy-, beta-lactone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -498430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     504.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-219840.0
 }

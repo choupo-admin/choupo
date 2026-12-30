@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-1-phenyl-butan-1-ol" "usaf cs-7" "2-amino-1-phenyl-1-butanol" "1-butanol, 2-amino-1-phenyl-" "2-amino-1-phenyl-butanol" "beta-amino-alpha-phenylbutyl alcohol" "alpha-(1-aminopropyl)benzenemethanol" "1-phenyl-1-hydroxy-2-amino-n-butane" "alpha-(alpha-aminopropyl)benzyl alcohol" "benzenemethanol, alpha-(1-aminopropyl)-" "benzyl alcohol, alpha-(1-aminopropyl)-" "agn-pc-02yobl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -142200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     522.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=70480.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 4-trifluoromethylbenzoate" "methyl-4-(trifluoromethyl)benzoate" "methyl-4-trifluoromethylbenzoate" "4-(trifluoromethyl)benzoic acid methyl ester" "methyl p-(trifluoromethyl)benzoate" "methyl alpha,alpha,alpha-trifluoro-p-toluate" "methyl p-trifluoromethylbenzoate" "3-cf3-c6h4-cooch3" "4-(trifluoromethyl)benzoic acid methyl ester; methyl 4-(trifluoromethyl)benzoate" "p-toluicacid, a,a,a-trifluoro-, methyl ester (6ci,8ci);4-trifluoromethylbenzoic acid methylester;methyl 4-(trifluoromethyl)benzoate;methyl p-(trifluoromethyl)benzoate;methyl 4-(trifluoromethyl)benzoate;benzoic acid, 4-(trifluoromethyl)-, methyl ester;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -918390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     501.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-764280.0
 }

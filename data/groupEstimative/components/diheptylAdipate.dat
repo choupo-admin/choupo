@@ -35,6 +35,7 @@ groups
 aliases     ( "diheptyl hexanedioate" "hexanedioic acid, diheptyl ester" "hexanedioic acid, 1,6-diheptyl ester" "diheptyl hexane-1,6-dioate" "hexanedioic acid,1,6-diheptyl ester" "adipicacid, diheptyl ester (7ci,8ci); hexanedioic acid, diheptyl ester (9ci);di-n-heptyl adipate; diheptyl adipate; diheptyl hexanedioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1090690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1037.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-503220.0
 }

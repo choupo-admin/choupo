@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(1s,3s)-3-ethanoyl-2,2-dimethyl-cyclobutyl]ethanenitrile" "2-[(1s,3s)-3-acetyl-2,2-dimethylcyclobutyl]acetonitrile" "2-((1s,3s)-3-acetyl-2,2-dimethylcyclobutyl)ethanenitrile" "(1s,3s)-3-acetyl-2,2-dimethyl cyclobutane acetonitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -156230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     492.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=65320.0
 }

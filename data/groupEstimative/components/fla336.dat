@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(1-azanylpropyl)-n,n,3-trimethyl-aniline" "4-(dimethylamino)-alpha,2-dimethylphenethylamine" "benzeneethanamine, 4-(dimethylamino)-alpha,2-dimethyl-" "amiflamin" "55875-51-9 (di-hydrochloride)" "4-dimethylamino-alpha,2-dimethylphenethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   18620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     562.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=318100.0
 }

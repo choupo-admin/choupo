@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxyethanenitrile" "acetonitrile, methoxy-" "acetonitrile, 2-methoxy-" "2-methoxyacetonitrile" "2-methoxy-acetonitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -72590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     290.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=2560.0
 }

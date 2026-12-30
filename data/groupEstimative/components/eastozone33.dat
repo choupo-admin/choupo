@@ -35,6 +35,7 @@ groups
 aliases     ( "n1,n4-bis(5-methylhexan-2-yl)benzene-1,4-diamine" "eastozone" "tenamene 4" "elastozone 33" "flexzone 4l" "santoflex 77" "1,4-benzenediamine, n,n'-bis(1,4-dimethylpentyl)-" "n,n'-bis(1,4-dimethylpentyl)-p-phenylenediamine" "p-phenylenediamine, n,n'-bis(1,4-dimethylpentyl)-" "n,n-di(1,4-dimethylpentyl)-p-phenylenediamine" "n,n'-bis-(1,4 dimethylpentyl)-p-phenylenediamine" "1,4-benzenediamine, n1,n4-bis(1,4-dimethylpentyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -145250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     865.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=389320.0
 }

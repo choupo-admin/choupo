@@ -35,6 +35,7 @@ groups
 aliases     ( "heptyl 4-oxidanylbenzoate" "heptylparaben" "heptyl p-hydroxybenzoate" "heptyl paraben" "nipaheptyl" "n-heptyl p-hydroxybenzoate" "staypro ws 7" "n-heptyl 4-hydroxybenzoate" "benzoic acid, 4-hydroxy-, heptyl ester" "p-hydroxybenzoic acid heptyl ester" "4-hydroxybenzoic acid heptyl ester" "p-oxybenzoesaureheptylester [german]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -590350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     672.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-285580.0
 }

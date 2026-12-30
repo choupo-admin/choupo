@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[bis(2-methylpropyl)amino]butan-1-ol" "1-butanol, 4-diisobutylamino-" "1-butanol, 4-diisobutylamino-," );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -386270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     671.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=19240.0
 }

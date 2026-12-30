@@ -35,6 +35,7 @@ groups
 aliases     ( "benzenamine, n,n,2,6-tetramethyl-" "2,6-xylidine, n,n-dimethyl-" "2,6-dimethyl-n,n-dimethylaniline" "n,6-dimethylaniline" "2, n,n-dimethyl-" "n,2,6-tetramethylaniline" "benzenamine,n,2,6-tetramethyl-" "n,n-dimethyl-2,6-dimethylaniline" "2,6-xylidine, n,n-dimethyl- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   31390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     442.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=237250.0
 }

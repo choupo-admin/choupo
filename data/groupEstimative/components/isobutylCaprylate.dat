@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylpropyl octanoate" "octanoic acid, 2-methylpropyl ester" "isobutyl n-octanoate" "isobutyl octanoate" "iso-butyl caprylate" "octanoic acid, isobutyl ester" "n-caprylic acid isobutyl ester" "isobutyl caprylate (natural)" "n-octanoic acid isobutyl ester" "octanoic acid,2-methylpropyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -613570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     665.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-262650.0
 }

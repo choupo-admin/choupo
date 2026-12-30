@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-dimethyl-3-pyrroline" "2,5-dimethyl-3-pyrroline, mixture of cis and trans" "1h-pyrrole,2,5-dihydro-2,5-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -31440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     253.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=146150.0
 }

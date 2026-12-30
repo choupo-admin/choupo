@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-phenylethyl)pyridine" "pyridine, 2-(2-phenylethyl)-" "pyridine, 2-phenethyl-" "phenethyl pyridine" "2-phenethyl-pyridine" "2-picoline, alpha-benzyl-" "2-picoline, .alpha.-benzyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   194200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     462.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=360450.0
 }

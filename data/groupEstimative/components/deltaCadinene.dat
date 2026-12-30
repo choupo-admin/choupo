@@ -35,6 +35,7 @@ groups
 aliases     ( "(1s,8ar)-4,7-dimethyl-1-propan-2-yl-1,2,3,5,6,8a-hexahydronaphthalene" "delta-cadinene" "cadina-1(10),4-diene" "delta-amorphene" "(1s,8ar)-delta-cadinene" "(1s,8ar)-1-isopropyl-4,7-dimethyl-1,2,3,5,6,8a-hexahydronaphthalene" "(1s,8ar)-4,7-dimethyl-1-(propan-2-yl)-1,2,3,5,6,8a-hexahydronaphthalene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -156100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     536.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=177110.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethyl (2r)-2-oxidanylbutanedioate" "dimethyl d-malate" "(r)-dimethyl 2-hydroxysuccinate" "dimethyl (r)-2-hydroxysuccinate" "d-(+)-malic acid dimethyl ester" "dimethyl d-(+)-malate" "d-malic acid dimethyl ester" "d-(+)-apple acid dimethyl ester" "1,4-dimethyl (2r)-2-hydroxybutanedioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -959240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     533.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-760360.0
 }

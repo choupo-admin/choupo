@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethylbutane-1,3-diol" "2-aethylbutanediol-1,3 [german]" "1,3-butanediol, 2-ethyl-" "2-aethylbutanediol-1,3" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -482190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     472.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-278880.0
 }

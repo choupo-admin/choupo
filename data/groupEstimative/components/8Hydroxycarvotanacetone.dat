@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methyl-5-(2-oxidanylpropan-2-yl)cyclohex-2-en-1-one" "s-(+)-5-(1-hydroxy-1-methylethyl)-2-methyl-2-cyclohexen-1-one" "5-(1-hydroxy-1-methylethyl)-2-methyl-2-cyclohexen-1-one" "5-(2-hydroxypropan-2-yl)-2-methylcyclohex-2-en-1-one" "(s)-(+)-5-(1-hydroxy-1-methylethyl)-2-methyl-2-cyclohexen-1-one" "5-(1-hydroxy-1-methylethel)-2-methyl-2-cyclohexen-1-one" "2-cyclohexen-1-one, 5-(1-hydroxy-1-methylethyl)-2-methyl-" "2-cyclohexen-1-one,5-(1-hydroxy-1-methylethyl)-2-methyl-, (s)-; (s)-(+)-5-(1-hydroxy-1-methylethyl)-2-methyl-2-cyclohexen-1-one;(s)-(+)-5-(1-hydroxy-1-methylethyl)-2-methyl-2-cyclohexene-1-one;(s)-8-hydroxy-p-menth-1-en-6-one; d-8-hydroxycarvotanacetone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -447780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     404.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-178470.0
 }

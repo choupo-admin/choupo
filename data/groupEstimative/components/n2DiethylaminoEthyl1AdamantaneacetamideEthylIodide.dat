@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(1-adamantyl)-n-[2-(diethylamino)ethyl]ethanamide;iodanylethane" "1-adamantaneacetamide, n-(2-(diethylamino)ethyl)-, ethyl iodide" "ethanaminium, n,n,n-triethyl-2-((tricyclo(3.3.1.1(sup 3,7))dec-1-ylacetyl)amino)-, iodide" "2-(1-adamantyl)-n-(2-diethylaminoethyl)acetamide; iodoethane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -275320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     958.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=299080.0
 }

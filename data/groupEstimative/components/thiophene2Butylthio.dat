@@ -35,6 +35,7 @@ groups
 aliases     ( "2-butylsulfanylthiophene" "2-(butylsulfanyl)thiophene" "2-butylsulfanyl-thiophene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   63590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     490.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=184010.0
 }

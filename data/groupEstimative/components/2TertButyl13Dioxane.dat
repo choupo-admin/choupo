@@ -35,6 +35,7 @@ groups
 aliases     ( "m-dioxane, 2-tert-butyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -426880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     295.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-128470.0
 }

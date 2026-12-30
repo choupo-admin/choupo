@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethylsilyl hexadecanoate" "hexadecanoic acid, trimethylsilyl ester" "palmitic acid trimethylsilyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -864390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1073.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-306030.0
 }

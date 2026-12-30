@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanyl-5-(trifluoromethyl)aniline" "3-amino-4-bromobenzotrifluoride" "2-bromo-5-trifluoromethylaniline" "2-amino-4-trifluoromethylbromobenzene" "3-amino-4-bromo(trifluoromethyl)benzene" "2-amino-1-bromo-4-trifluoromethylbenzene" "2-bromo-5-trifluoromethylphenylamine" "2-bromo-5-trifluoromethyl-phenylamine" "2-bromo-5-(trifluoromethyl)benzenamine" "6-bromo-.alpha.,.alpha.,.alpha.-trifluoro-m-toluidine" "2-bromo-5-(trifluoromethyl)phenylamine" "zr be exfff" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -511180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     468.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-399610.0
 }

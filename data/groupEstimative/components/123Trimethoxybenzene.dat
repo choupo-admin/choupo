@@ -35,6 +35,7 @@ groups
 aliases     ( "methylsyringol" "pyrogallol trimethyl ether" "benzene, 1,2,3-trimethoxy-" "tri-o-methylpyrogallol" "3,4,5-trimethoxybenzene" "trimethoxybenzene" "benzene, trimethoxy-" "methylsyringol (van)" "1,3-trimethoxybenzene" "cruilbnaqilvhz-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -412160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     421.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-196950.0
 }

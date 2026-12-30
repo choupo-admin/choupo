@@ -35,6 +35,7 @@ groups
 aliases     ( "4-ethynyl-2-fluoranyl-1-methoxy-benzene" "4-ethynyl-2-fluoro-1-methoxybenzene" "benzene,4-ethynyl-2-fluoro-1-methoxy-" "3-f-4-ch3o-c6h3-cch" "4-ethynyl-2-fluoro-1-methoxy-benzene" "3-fluoro-4-methoxyphenylacetylene;4-ethynyl-2-fluoro-1-methoxybenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -51930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     400.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=41310.0
 }

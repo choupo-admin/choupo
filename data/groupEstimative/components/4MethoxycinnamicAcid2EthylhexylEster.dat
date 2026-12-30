@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethylhexyl 3-(4-methoxyphenyl)prop-2-enoate" "2-ethylhexyl 4-methoxycinnamate" "2-ethylhexyl-4-methoxycinnamate" "2-ethylhexyl trans-4-methoxycinnamate" "2-propenoicacid, 3-(4-methoxyphenyl)-, 2-ethylhexyl ester, (e)-;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -527350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     791.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-134130.0
 }

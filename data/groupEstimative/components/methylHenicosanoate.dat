@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl heneicosanoate" "heneicosanoic acid methyl ester" "heneicosanoic acid, methyl ester" "methyl henicosaneate" "heneicosanoic acid methylester" "heneicosanoic acid,methyl ester" "paragraph signthorne(r)o>>ea(1/4)xo yen" "dd756147-0a3c-49ea-824f-44c57adee745" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -814690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1064.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-176010.0
 }

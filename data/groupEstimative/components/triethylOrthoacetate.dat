@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1,1-triethoxyethane" "ethyl orthoacetate" "ethane, 1,1,1-triethoxy-" "orthoacetic acid, triethyl ester" "1,1-triethoxyethane" "ethane,1,1-triethoxy-" "triethyl orthoacetate(teoa)" "triethyl ortho acetate" "orthoacetic acid triethyl ester" "orthoacetic acid, triethyl ester (8ci)" "ethane,1,1,1-triethoxy   orthoacetic acid,triethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -613860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     462.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-295680.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "n-methyl-n-propan-2-yl-propan-2-amine" "n-methyldiisopropylamine" "n-methyl-n-propan-2-ylpropan-2-amine" "diethylamine, n,1,1'-trimethyl-" "diisopropylmethylamine" "diisopropyl(methyl)amine" "2-propanamine,n-methyl-n-(1-methylethyl)-" "2-propanamine, n-methyl-n-(1-methylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -130840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     425.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=113960.0
 }

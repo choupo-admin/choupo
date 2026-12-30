@@ -35,6 +35,7 @@ groups
 aliases     ( "2,7-bis(bromanyl)bicyclo[4.4.1]undeca-1,3,5,7,9-pentaene" "2,7-dibromo-1,6-methano[10]annulene" "1,5-dibromo-1,6-methano[10]annulene" "gzzqnarjthehtj-uhfffaoysa-" "2,7-dibromobicyclo[4.4.1]undeca-1,3,5,7,9-pentaene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   180790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     478.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=258080.0
 }

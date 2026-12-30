@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-methoxyphenoxy)ethanal" "(4-methoxyphenoxy)acetaldehyde" "acetaldehyde, (4-methoxyphenoxy)-" "acetaldehyde, 2-(4-methoxyphenoxy)-" "2-(4-methoxyphenoxy)acetaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -354050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     435.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-181840.0
 }

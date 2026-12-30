@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-oxidanylidenebutanoate" "butanoic acid, 2-oxo-, ethyl ester" "ethyl acetoacetate, sodium salt" "2-oxo-butyric acid ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -597030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     467.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-439650.0
 }

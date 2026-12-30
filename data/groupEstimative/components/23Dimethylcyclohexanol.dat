@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-dimethylcyclohexan-1-ol" "cyclohexanol, 2,3-dimethyl-" "agn-pc-00hohg" "2,3-dimethylcyclohexanol, mixture of isomers" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -347040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     403.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-111310.0
 }

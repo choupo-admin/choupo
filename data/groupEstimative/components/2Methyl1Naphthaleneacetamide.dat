@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-methylnaphthalen-1-yl)ethanamide" "1-naphthaleneacetamide, 2-methyl-" "2-methylnaphthalene-1-acetamide" "2-(2-methylnaphthalen-1-yl)acetamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   14220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     513.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=195910.0
 }

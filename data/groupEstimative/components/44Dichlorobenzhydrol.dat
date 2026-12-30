@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(4-chlorophenyl)methanol" "bis(4-chlorphenyl)methanol" "benzenemethanol, 4-chloro-.alpha.-(4-chlorophenyl)-" "bis(4-chlorophenyl)methan-1-ol" "p,p'-dichlorobenzhydrol" "bis(4-chlorophenyl)-methanol" "4,4'-dichloro-alpha-phenylbenzylic alcohol" "benzenemethanol, 4-chloro-alpha-(4-chlorophenyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -50520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     545.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=101020.0
 }

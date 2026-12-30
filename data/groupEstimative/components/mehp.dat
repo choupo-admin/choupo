@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-ethylhexoxycarbonyl)benzoic acid" "mono(2-ethylhexyl) phthalate" "mono(2-ethylhexyl)phthalate" "2-ethylhexyl hydrogen phthalate" "mono-(2-ethylhexyl)phthalate" "monoethylhexyl phthalate" "mono-2-ethylhexyl phthalate" "phthalic acid mono-2-ethylhexyl ester" "2-(((2-ethylhexyl)oxy)carbonyl)benzoic acid" "(2-ethylhexyl) hydrogen phthalate" "1,2-benzenedicarboxylic acid, mono(2-ethylhexyl) ester" "bar 1" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -821340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     761.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-470100.0
 }

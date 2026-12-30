@@ -35,6 +35,7 @@ groups
 aliases     ( "1-methyl-n-phenyl-n-(phenylmethyl)piperidin-4-amine" "piperamine" "bamipinum [inn-latin]" "soventol" "4-(n-benzyl-n-phenylamino)-1-methylpiperidine" "piperidine, 4-(n-benzyl-n-phenylamino)-1-methyl-" "1-methyl-n-phenyl-n-(phenylmethyl)-4-piperidinamine" "4-piperidinamine, 1-methyl-n-phenyl-n-(phenylmethyl)-" "n-phenyl-n-benzyl-4-amino-1-methyl-piperidin [german]" "bamipina" "bamipinum" "bamipine (inn)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   233110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     665.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=592030.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranylaniline" "o-chloroaniline" "benzenamine, 2-chloro-" "1-amino-2-chlorobenzene" "2-chlorobenzenamine" "2-chlorophenylamine" "o-aminochlorobenzene" "o-chloroaminobenzene" "aniline, o-chloro-" "benzenamine, chloro-" "fast yellow gc base" "o-chloraniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   75940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     362.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=156940.0
 }

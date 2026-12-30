@@ -35,6 +35,7 @@ groups
 aliases     ( "benzo[b]pyren-6-ylmethyl benzoate" "benzo(a)pyrene, 6-benzoyloxymethyl-" "6-benzoyloxymethylbenzo[a]pyrene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   207470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     622.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=481650.0
 }

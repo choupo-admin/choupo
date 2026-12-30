@@ -35,6 +35,7 @@ groups
 aliases     ( "2-fluoranyl-4-(3-fluoranyl-4-oxidanyl-phenyl)phenol" "p,p'-biphenol, 2,2'-difluoro-" "3,3'-difluoro-[1,1'-biphenyl]-4,4'-diol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -587730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     514.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-443140.0
 }

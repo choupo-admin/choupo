@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(4-chlorphenyl)piperazin" "1-(4-chloro-phenyl)-piperazine" "piperazine, 1-(4-chlorophenyl)-" "(4-chlorophenyl)piperazine" "4-chlorophenyl-piperazine" "para-chlorophenylpiperazine" "1-(4-chlorophenyl) piperazine" "1-(4-chlorophenyl)-piperazine" "1-(para-chlorophenyl)piperazine" "1-(4-chloro phenyl) piperazine" "piperazine,1-(4-chlorophenyl)-" "4-(piperazin-1-yl)chlorobenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   145750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     468.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=366920.0
 }

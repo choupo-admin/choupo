@@ -40,6 +40,7 @@ groups
 aliases     ( "tert-butyl methanoate" "t-butyl formate" "formic acid, 1,1-dimethylethyl ester" "formate, t-butyl-" "formic acid, tert-butyl ester" "tert-butyloxycarbonyl group" "formic acid tert-butylester" "1,1-dimethylethyl ester" "tet.-butyl formate" "formic acid tert-butyl ester" "formic acid,1,1-dimethylethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -78830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     495.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=38020.0
 }

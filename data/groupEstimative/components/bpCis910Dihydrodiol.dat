@@ -35,6 +35,7 @@ groups
 aliases     ( "(9r,10s)-9,10-dihydrobenzo[a]pyrene-9,10-diol" "cis-benzo(a)pyrene-9,10-dihydrodiol" "(z)-9,10-dihydrobenzo(a)pyrene-9,10-diol" "benzo(a)pyrene, 9,10-dihydro-9,10-dihydroxy-, (z)-" "benzo(a)pyrene-9,10-diol, 9,10-dihydro- (z)-" "benzo(a)pyrene-cis-9,10-dihydrodiol" "benzo[a]pyrene-cis-9,10-dihydrodiol" "cis-9,10-dihydro-9,10-benzo(a)pyrenediol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   61890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     426.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=302860.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "benzenamine, n-ethyl-n-(2-(octyloxy)ethyl)-" "benzenamine, n-ethyl-n-[2-(octyloxy)ethyl]-" "n-phenyl-n-ethylethanolamine, octyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -243010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     778.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=218870.0
 }

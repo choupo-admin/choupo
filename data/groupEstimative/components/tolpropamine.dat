@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethyl-3-(4-methylphenyl)-3-phenyl-propan-1-amine" "benzenepropanamine, n,n,4-trimethyl-.gamma.-phenyl-" "n,n-dimethyl-3-(4-methylphenyl)-3-phenylpropan-1-amine" "pragman" "tolpropamina" "tolpropaminum" "tolpropamine (inn)" "tolpropaminum [inn-latin]" "3339-11-5 (hydrochloride)" "n,n-4-trimethyl-gamma-phenylbenzenepropanamine" "[3-(4-methylphenyl)-3-(2-pyridyl)propyl]dimethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   108990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     644.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=424210.0
 }

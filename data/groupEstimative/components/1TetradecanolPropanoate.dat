@@ -35,6 +35,7 @@ groups
 aliases     ( "tetradecyl propanoate" "tetradecyl propionate" "myristyl propionate" "1-tetradecanol, 1-propanoate" "propanoic acid, tetradecyl ester" "1-tetradecanol,1-propanoate" "we(14:0/3:0)" "1-tetradecanol,propanoate (9ci);1-tetradecanol, propionate (7ci,8ci);myristyl propionate;tetradecyl propanoate;tetradecyl propionate;n-tetradecyl propionate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -711490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     869.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-218110.0
 }

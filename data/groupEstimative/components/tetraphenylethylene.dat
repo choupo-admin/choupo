@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2,2-triphenylethenylbenzene" "tetraphenylethene" "ethylene, tetraphenyl-" "benzene, 1,1',1'',1'''-(1,2-ethenediylidene)tetrakis-" "1,1,2,2-tetraphenylethene" "1,1,2,2-tetraphenylethylene" "(1,2,2-triphenylvinyl)benzene" "1,2,2-tetraphenylethylene" "benzene,1',1'',1'''-(1,2-ethenediylidene)tetrakis-" "tetraphenylethyl ene" "tetraphenyl ethylene(tpe)" "ethylene, tetraphenyl- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   463790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     728.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=680800.0
 }

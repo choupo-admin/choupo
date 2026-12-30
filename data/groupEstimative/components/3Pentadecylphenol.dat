@@ -35,6 +35,7 @@ groups
 aliases     ( "phenol, 3-pentadecyl-" "hydroginkgol" "3-n-pentadecylphenol" "phenol, m-pentadecyl-" "hydrocardanol" "cyclogallipharaol" "m-pentadecylphenol" "tetrahydroanacardol" "anacardol, tetrahydro-" "5-pentadecylphenol" "3-pentadecyl-phenol" "3-pentadecyl phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -417550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     894.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=83730.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethyl-n'-(phenylmethyl)-n'-pyridin-2-yl-ethane-1,2-diamine" "pyribenzamine" "tripelennamin" "piribenzil" "resistamine" "benzoxale" "cizaron" "tonaril" "pyrinamine base" "tripelennamina" "pyribenzamin" "tripelannamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   267340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     611.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=607270.0
 }

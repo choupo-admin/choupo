@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranylnaphthalen-1-ol" "4-chloronaphthalen-1-ol" "1-naphthalenol, 4-chloro-" "1-naphthol, 4-chloro-" "1-chloro-4-hydroxynaphthalene" "4-chloronaphthol" "4-chloro-alpha-naphthol" "4-chloro-1-naphthalenol" "4-chloro-naphthalen-1-ol" "4-chloro-.alpha.-naphthol" "4-chloro-1-hydroxynaphthalene" "4-chloro-1-naphthol solution" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -26650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     383.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=76200.0
 }

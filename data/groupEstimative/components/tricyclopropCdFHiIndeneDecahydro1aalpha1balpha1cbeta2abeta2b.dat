@@ -35,6 +35,7 @@ groups
 aliases     ( "tricycloprop[cd,f,hi]indene,decahydro-,(1a.alpha.,1b.alpha.,1c.beta.,2a.beta.,2b.alpha.,2c.alpha.,2d.alpha.,2e.alpha.)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   84050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     -132.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=374440.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "5-butylbicyclo[2.2.1]hept-2-ene" "bicyclo[2.2.1]hept-2-ene, 5-butyl-" "bicyclo(2.2.1)hept-2-ene, 5-butyl-" "5-butyl-2-norbornene" "agn-pc-03dhwr" "5-butylbicyclo(2.2.1)-2-heptene" "bicyclo[2.2.1]hept-2-ene,5-butyl-" "2-norbornene,5-butyl- (6ci,8ci); 5-butyl-2-norbornene; 5-butylbicyclo[2.2.1]hept-2-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -93490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     344.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=173390.0
 }

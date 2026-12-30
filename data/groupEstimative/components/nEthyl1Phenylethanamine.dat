@@ -35,6 +35,7 @@ groups
 aliases     ( "n-ethyl-1-phenyl-ethanamine" "n-ethyl-alpha-methylbenzylamine" "benzylamine, n-ethyl-alpha-methyl-" "(1r)-n-ethyl-1-phenylethanamine" "(1s)-n-ethyl-1-phenylethanamine" "ethyl(phenylethyl)amine" "benzylamine, n-ethyl-" "a-methyl-" "benzenemethanamine,n-ethyl-a-methyl-" "benzylamine,n-ethyl-a-methyl- (6ci,7ci,8ci);(rs)-n-ethyl-n-(1-phenylethyl)amine; (?a'a a'a currency)-n-ethyl-a-methylbenzenemethanamine; (?a'a a'a currency)-n-ethyl-a-methylbenzylamine;1-ethylamino-1-phenylethane; n-ethyl-a-methylbenzenemethanamine; n-ethyl-a-methylbenzylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   34990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     470.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=232680.0
 }

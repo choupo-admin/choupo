@@ -35,6 +35,7 @@ groups
 aliases     ( "o1-methyl o4-(phenylmethyl) butanedioate" "1-benzyl 4-methyl succinate" "methyl benzyl succinate" "4-o-benzyl 1-o-methyl butanedioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -689040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     619.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-458170.0
 }

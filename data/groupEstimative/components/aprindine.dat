@@ -35,6 +35,7 @@ groups
 aliases     ( "n'-(2,3-dihydro-1h-inden-2-yl)-n,n-diethyl-n'-phenyl-propane-1,3-diamine" "aprindin" "aprinidine" "fibocil" "aprindina" "aprindinum" "aprindinum [inn-latin]" "aspenon" "1,3-propanediamine, n-(2,3-dihydro-1h-inden-2-yl)-n',n'-diethyl-n-phenyl-" "aprindine (usan/inn)" "aprindine [usan:ban:inn]" "n-(3-(diethylamino)propyl)-n-phenyl-2-indanamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   172040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     735.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=631860.0
 }

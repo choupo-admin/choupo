@@ -40,6 +40,7 @@ groups
 aliases     ( "n,n-dimethyl-2-trimethylsilyl-ethanamine" "(ch3)3si(ch2)2n(ch3)2" "n,n-dimethyl-2-trimethylsilylethanamine" "ethanamine, n,n-dimethyl-2-(trimethylsilyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -231900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     571.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=14080.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(phenylmethyl)hexadecanamide" "hexadecanamide, n-(phenylmethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -340630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1012.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=215660.0
 }

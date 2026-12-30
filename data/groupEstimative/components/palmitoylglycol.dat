@@ -35,6 +35,7 @@ groups
 aliases     ( "2-hydroxyethyl hexadecanoate" "glycol palmitate" "palmitic acid, 2-hydroxyethyl ester" "ethylene glycol monopalmitate" "hexadecanoic acid, 2-hydroxyethyl ester" "2-hydroxyethyl palmitate" "peg-6 palmitate" "peg-18 palmitate" "peg-20 palmitate" "mono-c16-eg" "polyethyleneglycol palmitate" "1-monopalmitoylethylene glycol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -884360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     959.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-346510.0
 }

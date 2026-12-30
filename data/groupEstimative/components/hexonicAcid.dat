@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3,4,5,6-pentakis(oxidanyl)hexanoic acid" "gluconic acid" "2,3,4,5,6-pentahydroxyhexanoic acid" "gluconic acid, technical" "(2r,3s,4s,5r)-2,3,4,5,6-pentahydroxyhexanoic acid" "gluconic acid, 50% soln" "2,4,5,6-pentahydroxyhexanoic acid" "2ae9dbcc-aa23-41df-a72a-3d31b8b4b1a1" "calcium galactonate;d-galactonic acid hemicalcium" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1299710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     659.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1038130.0
 }

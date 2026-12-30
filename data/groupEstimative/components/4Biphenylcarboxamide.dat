@@ -35,6 +35,7 @@ groups
 aliases     ( "4-phenylbenzamide" "biphenyl-4-carboxamide" "[1,1'-biphenyl]-4-carboxamide" "4-biphenylcarboxamide(6ci,7ci,8ci);4-phenylbenzamide;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   71150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     521.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=211300.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-n-propyl-1,3-propanediol" "2-propyl-1,3-propanediol;" "1,1-bis(hydroxymethyl)butane" "2-n-propylpropane-1,3-diol" "2-propyl-1,3-propanediol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -476910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-276440.0
 }

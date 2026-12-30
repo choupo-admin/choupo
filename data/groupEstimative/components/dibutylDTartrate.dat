@@ -35,6 +35,7 @@ groups
 aliases     ( "dibutyl (2s,3s)-2,3-bis(oxidanyl)butanedioate" "(2s,3s)-dibutyl 2,3-dihydroxysuccinate" "(2s,3s)-2,3-dihydroxybutanedioic acid dibutyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1240590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     808.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-849100.0
 }

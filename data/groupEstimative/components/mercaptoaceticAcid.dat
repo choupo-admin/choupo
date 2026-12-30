@@ -35,6 +35,7 @@ groups
 aliases     ( "2-sulfanylethanoic acid" "thioglycolic acid" "acetic acid, mercapto-" "2-thioglycolic acid" "sulfanylacetic acid" "thioglycolate" "2-mercaptoacetic acid" "thiovanic acid" "mercaptoessigsaeure" "glycolic acid, thio-" "2-mercaptoacetate" "glycolic acid, 2-thio-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -396400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     349.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-348560.0
 }

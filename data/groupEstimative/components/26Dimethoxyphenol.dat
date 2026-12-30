@@ -35,6 +35,7 @@ groups
 aliases     ( "syringol" "pyrogallol 1,3-dimethyl ether" "phenol, 2,6-dimethoxy-" "1,3-dimethyl pyrogallate" "2-hydroxy-1,3-dimethoxybenzene" "1,3-di-o-methylpyrogallol" "aldrich" "1,3-dimethoxy-2-hydroxybenzene" "2,6-dimethoxy-phenol" "pyrogallol dimethylether" "2,6-dwumetoksyfenol [polish]" "3dm" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -425140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     404.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-245360.0
 }

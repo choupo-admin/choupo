@@ -35,6 +35,7 @@ groups
 aliases     ( "phenol, 4-(butylamino)-" "p-(butylamino)phenol" "n-n-butyl-p-aminophenol" "phenol, p-(butylamino)-" "tenamene 1" "4-butylaminophenol" "p-hydroxyphenyl-n-butylamine" "n-butylated-para-aminophenol" "n-butyl-p-aminophenol" "du pont gasoline antioxidant no. 5" "phenol, p-(butylamino)- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -137040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     506.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=80500.0
 }

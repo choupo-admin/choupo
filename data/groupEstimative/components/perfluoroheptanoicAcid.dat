@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,3,3,4,4,5,5,6,6,7,7,7-tridecakis(fluoranyl)heptanoic acid" "tridecafluoroheptanoic acid" "perfluoro-n-heptanoic acid" "perfluoroenanthic acid" "tridecafluoro-1-heptanoic acid" "2,2,3,3,4,4,5,5,6,6,7,7,7-tridecafluoroheptanoic acid" "heptanoic acid, 2,2,3,3,4,4,5,5,6,6,7,7,7-tridecafluoro-" "n-perfluoroheptanoic acid" "tridecafluoroenanthic acid" "ipc-pffa-7" "ipc-pffa-7 hg" "heptanoic acid, tridecafluoro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -3140010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     660.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-2851340.0
 }

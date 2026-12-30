@@ -40,6 +40,7 @@ groups
 aliases     ( "5-methyl-4,6-dioxa-1-aza-5-silabicyclo[3.3.3]undecane" "2,8-dioxa-5-aza-1-silabicyclo(3.3.3)undecane, 1-methyl-" "2,8-dioxa-5-aza-1-silabicyclo[3.3.3]undecane, 1-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -348740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     471.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-49120.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "o-propoxybenzamide" "2-n-propoxybenzamide" "benzamide, o-propoxy-" "propenzamide" "reuprosal" "o-propoxybenazamide" "benzamide, 2-propoxy-" "benzamide,o-propoxy- (6ci,7ci); 2-propoxybenzamide; probenzamide; propenzamide;reuprosal; o-propoxybenazamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -235680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     522.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-31370.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "anti-7,14-dihydro-7,14-bis(2-propylidene)-1,6:8,13-bismethano(14)annulene" "anti-7,14-dihydro-7,14-bis(2-propylidene)-1,6:8,13-bismethano[14]annulene" "syn-7,14-dihydro-7,14-bis(2-propylidene)-1,6:8,13-bismethano[14]annulene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   172170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     695.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=470100.0
 }

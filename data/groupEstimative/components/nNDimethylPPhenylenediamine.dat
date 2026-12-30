@@ -35,6 +35,7 @@ groups
 aliases     ( "n4,n4-dimethylbenzene-1,4-diamine" "p-aminodimethylaniline" "n,n-dimethyl-1,4-phenylenediamine" "4-(dimethylamino)aniline" "dmpd" "p-amino-n,n-dimethylaniline" "4-amino-n,n-dimethylaniline" "p-(dimethylamino)aniline" "dimethyl-p-phenylenediamine" "1,4-benzenediamine, n,n-dimethyl-" "4-aminodimethylaniline" "p-dimethylaminophenylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   117930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     422.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=296490.0
 }

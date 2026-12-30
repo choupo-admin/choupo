@@ -35,6 +35,7 @@ groups
 aliases     ( "(1-oxidanyl-1-phenyl-ethyl) ethanoate" "agn-pc-02p4fv" "(1-hydroxy-1-phenylethyl) acetate" "acetic acid,2-hydroxy-, 2-phenylethyl ester" "aceticacid, hydroxy-, 2-phenylethyl ester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -491460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     502.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-298620.0
 }

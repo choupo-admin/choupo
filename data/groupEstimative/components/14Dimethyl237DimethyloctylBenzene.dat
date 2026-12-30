@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3,7-dimethyloctyl)-1,4-dimethyl-benzene" "octane, 3,7-dimethyl-1-(2,5-xylyl)-" "1,7-dimethyloctyl)benzene" "octane,7-dimethyl-1-(2,5-xylyl)-" "2-(3,7-dimethyloctyl)-1,4-dimethylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -211820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     719.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=188950.0
 }

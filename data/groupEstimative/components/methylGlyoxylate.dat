@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-oxidanylideneethanoate" "methyl 2-oxoacetate" "methyl oxoacetate" "acetic acid, oxo-, methyl ester" "methyl oxoethanoate" "glyoxylic acid, methyl ester" "acetic acid, 2-oxo-, methyl ester" "oxoacetic acid methyl ester" "2-oxo-acetic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -508110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     342.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-435510.0
 }

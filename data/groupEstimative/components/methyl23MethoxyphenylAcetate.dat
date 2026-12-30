@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-(3-methoxyphenyl)ethanoate" "methyl 3-methoxyphenylacetate" "benzeneacetic acid, 3-methoxy-, methyl ester" "acetic acid, (m-methoxyphenyl)-, methyl ester" "sdccgmls-0065871.p001" "3-methoxyphenylacetic acid methyl ester" "2-(3-methoxyphenyl)acetic acid methyl ester" "benzeneacetic acid,3-methoxy-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -474170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     495.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-279270.0
 }

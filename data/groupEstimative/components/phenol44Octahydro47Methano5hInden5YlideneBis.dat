@@ -35,6 +35,7 @@ groups
 aliases     ( "4,4'-tricyclo[5.2.1.02,6]decane-8,8-diyldiphenol" "p,p'-(octahydro-4,7-methano-5h-inden-5-ylidene)bisphenol" "5,7-methanoindan" "agn-pc-00hz0r" "4,4'-octahydro-1h-4,7-methanoindene-5,5-diyldiphenol" "phenol,4'-(octahydro-4,7-methano-5h-inden-5-ylidene)bis-" "phenol,4'-(tetrahydro-4,7-methanoindan-5(4h)-ylidene)di-" "phenol,4,4'-(octahydro-4,7-methano-5h-inden-5-ylidene)bis-" "4-[8-(4-hydroxyphenyl)tricyclo[5.2.1.0<2,6>]dec-8-yl]phenol" "phenol,4,4'-(tetrahydro-4,7-methanoindan-5(4h)-ylidene)di- (7ci,8ci);4,4'-(hexahydro-4,7-methanoindan-5-ylidene)diphenol;4,4'-(hexahydro-4,7-methyleneindan-5-ylidene)diphenol;4,4'-(hexahydro-4,7-methylidenindane-5-ylidene)bisphenol;4,4'-(octahydro-4,7-methano-5h-inden-5-ylidene)bisphenol;5,5-bis(p-hydroxyphenyl)hexahydro-4,7-methanoindan" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -192170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     586.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=199180.0
 }

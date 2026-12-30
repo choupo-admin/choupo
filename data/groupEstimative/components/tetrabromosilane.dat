@@ -40,6 +40,7 @@ groups
 aliases     ( "tetrakis(bromanyl)silane" "silicon tetrabromide" "silane, tetrabromo-" "silicon(iv) bromide" "sibr4" "silicon bromide" "siliconbromide (sibr4) (6ci,8ci);perbromosilane;silicon bromide;silicontetrabromide;tetrabromosilane;silicon bromide; silicon bromide (sibr4); silicon tetrabromide;silicon tetrabromide;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -49630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     486.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-98360.0
 }

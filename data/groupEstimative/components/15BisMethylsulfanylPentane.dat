@@ -35,6 +35,7 @@ groups
 aliases     ( "pentane, 1,5-bis(methylthio)-" "pentane,5-bis(methylthio)-" "pentane, 1,5-bis (methylthio)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -104070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     551.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=74300.0
 }

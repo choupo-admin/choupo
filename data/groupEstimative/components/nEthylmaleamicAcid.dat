@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(ethylamino)-4-oxidanylidene-but-2-enoic acid" "4-(ethylamino)-4-oxobut-2-enoic acid" "2-butenoic acid, 4-(ethylamino)-4-oxo-, (2z)-" "2-butenoic acid,4-(ethylamino)-4-oxo-, (2z)-" "2-butenoicacid, 4-(ethylamino)-4-oxo-, (z)-;maleamic acid, n-ethyl- (6ci,7ci,8ci);maleic acid ethylamide;n-ethylmaleamic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -459330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     503.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-303580.0
 }

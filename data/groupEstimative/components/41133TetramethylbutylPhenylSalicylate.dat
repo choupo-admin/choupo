@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-(2,4,4-trimethylpentan-2-yl)phenyl] 2-oxidanylbenzoate" "4-(2,4,4-trimethylpentan-2-yl)phenyl salicylate" "benzoic acid, 2-hydroxy-, 4-(1,1,3,3-tetramethylbutyl)phenyl ester" "4-(2,4,4-trimethylpentan-2-yl)phenyl 2-hydroxybenzoate" "[4-(2,4,4-trimethylpentan-2-yl)phenyl] 2-hydroxybenzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -527270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     755.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-118180.0
 }

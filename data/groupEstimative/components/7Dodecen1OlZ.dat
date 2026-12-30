@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-dodec-7-en-1-ol" "cis-7-dodecen-1-ol" "looplure inhibitor" "(z)-dodec-7-enol" "7z-dodecen-1-ol" "z-7-ddol" "(z)-7-ddol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -326020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     667.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-6440.0
 }

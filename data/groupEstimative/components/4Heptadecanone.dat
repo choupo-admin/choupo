@@ -35,6 +35,7 @@ groups
 aliases     ( "heptadecan-4-one" "n-propyl n-tridecyl ketone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -506790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     844.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-36660.0
 }

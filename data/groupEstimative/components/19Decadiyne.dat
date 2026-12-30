@@ -35,6 +35,7 @@ groups
 aliases     ( "deca-1,9-diyne" "timtec-bb sbb008879;decadiyne;deca-1,9-diyne;1,9-decadiyne, 97+%;1,9-decadiyne (6ci, 7ci, 8ci, 9ci);" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   334070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     484.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=479460.0
 }

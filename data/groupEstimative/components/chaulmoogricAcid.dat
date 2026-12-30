@@ -35,6 +35,7 @@ groups
 aliases     ( "13-cyclopent-2-en-1-yltridecanoic acid" "hydnocarpylacetic acid" "13-(cyclopent-2-enyl)tridecanoic acid" "2-cyclopentene-1-tridecanoic acid" "2-cyclopentene-1-tridecanoic acid, (s)-" "(s)-2-cyclopentene-1-tridecanoic acid" "chaulmoograsaeure" "chaulmoogrylsaeure" "acido chaulmogrico" "acide chaulmoogrique" "13-(2-cyclopenten-1-yl)tridecanoic acid" "sdccgmls-0066625.p001" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -646860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     822.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-176720.0
 }

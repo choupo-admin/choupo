@@ -35,6 +35,7 @@ groups
 aliases     ( "6-(hydroxymethyl)oxane-2,3,4,5-tetrol" "d-galactose" "d-mannose" "dextrose" ".beta.-d-glucopyranose" ".alpha.-d-glucose" "d-mannopyranose" ".alpha.-d-glucopyranose" "d(+)glucose, anhydrous" "hexose" "d-allose" "galactopyranose" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1087360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     392.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-776970.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "dimethyl-[(e)-2-phenylethenyl]-trimethylsilyl-silane" "dimethyl-[(e)-2-phenylethenyl]-trimethylsilylsilane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -181140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     802.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=41690.0
 }

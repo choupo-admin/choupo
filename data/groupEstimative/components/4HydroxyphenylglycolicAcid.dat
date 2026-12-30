@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-hydroxyphenyl)-2-oxidanyl-ethanoic acid" "4-hydroxymandelic acid" "2-hydroxy-2-(4-hydroxyphenyl)acetic acid" "p-hydroxymandelic acid" "4-hydroxymandelate" "dl-4-hydroxymandelic acid" "hydroxy(4-hydroxyphenyl)acetic acid" "alpha,4-dihydroxybenzeneacetic acid" "4-hydroxymandelic acid hydrate" "hydroxy(4-hydroxyphenyl)acetate" "d-p-hydroxymandelate" "l-p-hydroxymandelate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -657010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-508900.0
 }

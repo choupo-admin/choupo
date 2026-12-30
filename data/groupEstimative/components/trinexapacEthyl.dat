@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 4-[cyclopropyl(oxidanyl)methylidene]-3,5-bis(oxidanylidene)cyclohexane-1-carboxylate" "cimectacarb" "moddus" "primo" "trinexapac-ethyl [iso]" "cyclohexanecarboxylic acid, 4-(cyclopropylhydroxymethylene)-3,5-dioxo-, ethyl ester" "ethyl 4-(cyclopropylhydroxymethylene)-3,5-dioxocyclohexanecarboxylate" "ethyl 4-(cyclopropyl(hydroxy)methylene)-3,5-dioxocyclohexanecarboxylate" "4-(cyclopropyl-alpha-hydroxymethylene)-3,5-dioxocyclohexanecarboxylic acid ethyl ester" "ethyl 4-[cyclopropyl(hydroxy)methylidene]-3,5-dioxocyclohexanecarboxylate" "ethyl 4-[cyclopropyl(hydroxy)methylidene]-3,5-dioxocyclohexane-1-carboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -863200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     453.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-511680.0
 }

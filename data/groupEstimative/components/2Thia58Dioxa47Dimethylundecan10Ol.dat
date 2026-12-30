@@ -35,6 +35,7 @@ groups
 aliases     ( "(2s)-1-[(2s)-1-[(2r)-1-methylsulfanylpropan-2-yl]oxypropan-2-yl]oxypropan-2-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -640370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     651.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-287700.0
 }

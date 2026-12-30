@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dipropylpyridine-3-carboxamide" "nicotinamide, n,n-dipropyl-" "nicotinamide, n,n-dipropyl-," "3-pyridinecarboxamide,n,n-dipropyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -66740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     572.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=221480.0
 }

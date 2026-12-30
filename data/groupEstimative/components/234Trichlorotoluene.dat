@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2,3-tris(chloranyl)-4-methyl-benzene" "1,2,3-trichloro-4-methylbenzene" "benzene, 1,2,3-trichloro-4-methyl-" "benzene,1,2,3-trichloro-4-methyl-" "toluene,2,3,4-trichloro- (7ci,8ci); 2,3,4-trichlorotoluene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -32910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     404.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=55790.0
 }

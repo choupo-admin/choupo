@@ -35,6 +35,7 @@ groups
 aliases     ( "2-butoxyethyl 4-[2,4-bis(chloranyl)phenoxy]butanoate" "2,4-db 2-butoxyethyl ester" "2,4-dichlorophenoxybutyric acid, butoxyethyl ester" "butanoic acid, 4-(2,4-dichlorophenoxy)-, 2-butoxyethyl ester" "2-butoxyethyl 4-(2,4-dichlorophenoxy)butyrate" "butoxyethanol 4-(2,4-dichlorophenoxy)butyrate" "4-(2,4-dichlorophenoxy)butyric acid butoxyethanol ester" "butoxyethyl 4-(2,4-dichlorophenoxy)butyrate" "2-butoxyethyl 4-(2,4-dichlorophenoxy)butanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -773180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     801.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-367240.0
 }

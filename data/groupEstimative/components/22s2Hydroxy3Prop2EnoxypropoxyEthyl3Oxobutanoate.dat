@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(2s)-2-oxidanyl-3-prop-2-enoxy-propoxy]ethyl 3-oxidanylidenebutanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1017390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     760.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-650550.0
 }

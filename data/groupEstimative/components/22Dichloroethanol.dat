@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-bis(chloranyl)ethanol" "dichloroethanol" "ethanol, 2,2-dichloro-" "2,2-dichloro-ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -273600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     342.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-197160.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "thiophene, 2-phenyl-" "thiophene, phenyl-" "phenylthiophene" "5-phenylthiophene" "2-phenyl-thiophene" "thiophene, 2-phenyl" "agn-pc-0dbfyj" "pjrgdkflfayrbv-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   216970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     400.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=280140.0
 }

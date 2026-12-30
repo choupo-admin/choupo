@@ -40,6 +40,7 @@ groups
 aliases     ( "n-[bis(butylamino)-methyl-silyl]butan-1-amine" "tris(butylamino)methylsilane" "silanetriamine, n,n',n''-tributyl-1-methyl-" "1-methyl-n,n',n''-tributylsilanetriamine" "n-[bis(butylamino)-methylsilyl]butan-1-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -262860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     910.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=221990.0
 }

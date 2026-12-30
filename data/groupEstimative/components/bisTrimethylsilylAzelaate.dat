@@ -40,6 +40,7 @@ groups
 aliases     ( "bis(trimethylsilyl) nonanedioate" "azelaic acid, bis(trimethylsilyl) ester" "nonanedioic acid, bis(trimethylsilyl) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1210730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1095.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-754840.0
 }

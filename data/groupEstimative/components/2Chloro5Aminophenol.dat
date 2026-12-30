@@ -35,6 +35,7 @@ groups
 aliases     ( "5-azanyl-2-chloranyl-phenol" "5-amino-2-chlorophenol" "phenol, 5-amino-2-chloro-" "3-amino-6-chlorophenol" "4-chloro-3-hydroxyaniline" "jscncrwpxotddz-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -101370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     388.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=2320.0
 }

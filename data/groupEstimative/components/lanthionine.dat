@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-2-azanyl-3-[(2r)-2-azanyl-3-oxidanyl-3-oxidanylidene-propyl]sulfanyl-propanoic acid" "l-lanthionine" "3,3'-thiobis-l-alanine" "beta,beta'-thiodi-l-alanine" "alanine, 3,3'-thiodi-, l-" "lanthionine l-" "alanine, 3,3'-thiobis-, l-" "alanine, 3,3'-thiodi-, dl-" "alanine, 3,3'-thiodi-, l- (8ci)" "cysteine, s-(2-amino-2-carboxyethyl)-" "s-(2-amino-2-carboxyethyl)-dl-cysteine" "(r,r)-bis(2-amino-2-carboxyethyl)sulfide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -768820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     641.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-527040.0
 }

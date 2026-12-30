@@ -35,6 +35,7 @@ groups
 aliases     ( "n-ethyl-1-phenyl-cyclohexan-1-amine" "eticyclidine" "ethylphencyclidine" "cyclohexanamine, n-ethyl-1-phenyl-" "eticyclidine [inn]" "eticyclidinum [latin]" "cyclohexylamine, n-ethyl-1-phenyl-" "eticyclidinum [inn-latin]" "n-ethyl-1-phenylcyclohexanamine" "(1-phenylcyclohexyl)ethylamine" "n-ethyl-1-phenylcyclohexylamine" "n-(1-phenylcyclohexyl)ethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   27270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     674.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=287760.0
 }

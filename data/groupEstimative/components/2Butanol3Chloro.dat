@@ -35,6 +35,7 @@ groups
 aliases     ( "3-chloranylbutan-2-ol" "3-chlorobutan-2-ol" "3-chloro-2-butanol" ".beta.-butylene chlorohydrin" "2-butanol, 3-chloro-, threo-" "2-butanol, 3-chloro-, erythro-" "2-butanol, 3-chloro-, (r*,r*)-" "2-butanol, 3-chloro-, (r*,s*)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -304420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     377.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-170830.0
 }

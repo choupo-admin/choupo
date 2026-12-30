@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohexaneethanol" "cyclohexylethyl alcohol" "ethanol, 2-cyclohexyl-" "cyclohexylethanol" "hexahydrophenylethyl alcohol" ".beta.-cyclohexylethyl alcohol" "(2-hydroxyethyl)cyclohexane" "cyclohexane-ethanol" "2-cyclohexyl-ethanol" "2-cyclohexylethan-1-ol" "qjqzrlxdlorina-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -306360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     488.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-95890.0
 }

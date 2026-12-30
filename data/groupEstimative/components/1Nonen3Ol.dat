@@ -35,6 +35,7 @@ groups
 aliases     ( "non-1-en-3-ol" "hexylvinylcarbinol" "1-vinylheptanol" "hexyl vinyl carbinol" "1-vinylheptanol;" "delta1-nonen-3-ol" "dwupjmhapoqkgj-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -261170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     543.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-26520.0
 }

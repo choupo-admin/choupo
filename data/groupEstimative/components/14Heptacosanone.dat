@@ -35,6 +35,7 @@ groups
 aliases     ( "heptacosan-14-one" "myristone" "di-n-tridecyl ketone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -713190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1234.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=47540.0
 }

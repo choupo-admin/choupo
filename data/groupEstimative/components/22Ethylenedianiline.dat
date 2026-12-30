@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-(2-aminophenyl)ethyl]aniline" "2,2'-ethane-1,2-diyldianiline" "2-[2-(2-aminophenyl)ethyl]phenylamine" "2,2'-diaminobibenzyl" "alpha,alpha'-bi-o-toluidine" "zyhqgitxijddkc-uhfffaoysa-" "2,2'-diamino-1,2-diphenylethane" "benzenamine,2,2'-(1,2-ethanediyl)bis-" "benzenamine, 2,2'-(1,2-ethanediyl)bis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   185410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     579.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=405460.0
 }

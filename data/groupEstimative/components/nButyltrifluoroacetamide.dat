@@ -35,6 +35,7 @@ groups
 aliases     ( "n-butyl-2,2,2-tris(fluoranyl)ethanamide" "n-butyl-2,2,2-trifluoroacetamide" "acetamide, n-butyl-2,2,2-trifluoro-" "n-butyl-2,2,2-trifluoro-acetamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -823360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     513.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-621480.0
 }

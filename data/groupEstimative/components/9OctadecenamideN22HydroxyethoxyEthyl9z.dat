@@ -35,6 +35,7 @@ groups
 aliases     ( "n-[2-(2-hydroxyethyloxy)ethyl]octadec-9-enamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -723750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1135.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-66770.0
 }

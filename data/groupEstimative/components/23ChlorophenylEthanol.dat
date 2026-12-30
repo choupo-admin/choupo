@@ -35,6 +35,7 @@ groups
 aliases     ( "benzeneethanol, 3-chloro-" "3-chlorophenethyl alcohol" "3-chlorophenethylalcohol" "2-(3-chlorophenyl)ethan-1-ol" "phenethyl alcohol, m-chloro-" "m-chlorophenethyl alcohol" "m-chlorophenethylic alcohol" "3-chloro-benzeneethanol" "3-chloro-beta-phenethyl alcohol" "2-(3-chlorophenyl)ethanol;2-(3-chlorophenyl)ethyl alcohol;3-chlorophenethyl alcohol;phenethylalcohol, m-chloro- (6ci,7ci,8ci);ac1l2w3v;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -151360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     439.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-29490.0
 }

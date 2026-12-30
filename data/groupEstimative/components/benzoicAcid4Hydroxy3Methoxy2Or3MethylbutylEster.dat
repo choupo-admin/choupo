@@ -35,6 +35,7 @@ groups
 aliases     ( "[(2r)-2-methylbutyl] 3-methoxy-4-oxidanyl-benzoate" "[(2r)-2-methylbutyl] 4-hydroxy-3-methoxybenzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -718680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     629.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-411070.0
 }

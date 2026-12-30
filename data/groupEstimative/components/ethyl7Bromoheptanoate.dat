@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 7-bromanylheptanoate" "7-bromoheptanoic acid ethyl ester" "oobfndgmagsnka-uhfffaoysa-" "heptanoic acid, 7-bromo-, ethyl ester" "7-bromoheptanoicacid ethyl ester;heptanoic acid, 7-bromo-, ethyl ester;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -520040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     608.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-271150.0
 }

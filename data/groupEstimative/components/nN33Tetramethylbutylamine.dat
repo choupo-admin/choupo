@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n,3,3-tetramethylbutan-1-amine" "1-butanamine,n,n,3,3-tetramethyl-" "1-butanamine, n,n,3,3-tetramethyl-" "butylamine,n,n,3,3-tetramethyl- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -149670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     444.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=130100.0
 }

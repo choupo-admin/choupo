@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[bis(2-hydroxyethyl)amino]ethanol;2-oxidanylbenzoic acid" "triethanolamine salicylate" "tea-salicylate" "arthricream (tn)" "salicylic acid trolamine" "trolamine salicylate (usp)" "salicylic acid triethanolamine" "2-[bis(2-hydroxyethyl)amino]ethanol; 2-hydroxybenzoic acid" "2-hydroxybenzoic acid, 2-[bis(2-hydroxyethyl)amino]ethan-1-ol" "salicylic acid, compound with 2,2',2''-nitrilotriethanol (1:1)" "salicylic acid, compound with 2,2',2''-nitrilotriethanol (1:1);" "2-hydroxybenzoic acid, compd. with 2,2',2''-nitrilotris(ethanol) (1:1)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1103480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     911.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-731980.0
 }

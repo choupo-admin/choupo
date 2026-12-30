@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[4-[(e)-1,2-diphenylbut-1-enyl]phenoxy]-n,n-dimethyl-ethanamine" "tamoxifen (e)" "(e)-tamoxifen" "ethanamine, 2-(4-(1,2-diphenyl-1-butenyl)phenoxy)-n,n-dimethyl-, (e)-" "ethylamine, n,n-dimethyl-2-(p-(1,2-diphenyl-1-butenyl)phenoxy)-, (e)-" "upcmld-dp027:001" "brd-k43744935-048-01-6" "{2-[4-(1,2-diphenylbut-1-en-1-yl)phenoxy]ethyl}dimethylamine" "2-[4-[(e)-1,2-diphenylbut-1-enyl]phenoxy]-n,n-dimethylethanamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   151100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     855.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=564540.0
 }

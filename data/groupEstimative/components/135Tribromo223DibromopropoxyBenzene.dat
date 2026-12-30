@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2,3-bis(bromanyl)propoxy]-1,3,5-tris(bromanyl)benzene" "benzene, 1,3,5-tribromo-2-(2,3-dibromopropoxy)-" "2,3-dibromopropyl 2,4,6-tribromophenyl ether" "propane, 1-(2,4,6-tribromophenoxy)-2,3-dibromo-" "bromkal 73-5pe" "2,4,6-tribromophenyl 2,3-dibromopropyl ether" "benzene,1,3,5-tribromo-2-(2,3-dibromopropoxy)-" "2,3-dibromopropyl2,4,6-tribromophenyl ether; 2,4,6-tribromophenyl 2,3-dibromopropyl ether;bromkal 73-5pe" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -32820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     638.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=72580.0
 }

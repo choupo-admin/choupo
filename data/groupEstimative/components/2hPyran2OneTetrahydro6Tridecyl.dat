@@ -35,6 +35,7 @@ groups
 aliases     ( "6-tridecyloxan-2-one" "octadecanoic acid, 5-hydroxy-, .delta.-lactone" "5-octadecanolide" "delta-stearolactone" "delta-octadecalactone" "(+-)-delta-octadecalactone" "delta-octadecalactone, (+-)-" "octadecanoic acid, 5-hydroxy-, delta-lactone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -665490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     838.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-161040.0
 }

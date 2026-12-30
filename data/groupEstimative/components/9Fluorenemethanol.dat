@@ -35,6 +35,7 @@ groups
 aliases     ( "9h-fluoren-9-ylmethanol" "9-fluorenylmethanol" "9h-fluorene-9-methanol" "fluorene-9-methanol" "9-fluorenyl methanol" "(fluoren-9-yl)methanol" "fluoren-9-ylmethan-1-ol" "hofm" "fluorenylmethanol" "fmoc-oh" "9-fluorenmethanol" "9-fluorene methanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   50720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     396.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=220690.0
 }

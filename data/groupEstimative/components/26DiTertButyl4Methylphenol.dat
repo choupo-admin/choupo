@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-ditert-butyl-4-methyl-phenol" "butylated hydroxytoluene" "butylhydroxytoluene" "2,6-di-tert-butyl-p-cresol" "dibunol" "ionol" "dbpc" "bht" "2,6-di-t-butyl-4-methylphenol" "impruvol" "topanol" "dalpac" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -334150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     570.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=19630.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[cyclohexyl(phenyl)methyl]-n,n,n',n'-tetraethyl-propane-1,3-diamine" "fecleminum" "feclemina" "fenetamin" "spasmexan" "fecleminum [inn-latin]" "2-[cyclohexyl(phenyl)methyl]-n,n,n',n'-tetraethylpropane-1,3-diamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -123340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     967.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=504740.0
 }

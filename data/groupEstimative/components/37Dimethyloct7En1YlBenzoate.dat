@@ -35,6 +35,7 @@ groups
 aliases     ( "3,7-dimethyloct-7-enyl benzoate" "7-octen-1-ol, 3,7-dimethyl-, benzoate, (-)-" "7-octen-1-ol, 3,7-dimethyl-, 1-benzoate, (-)-" "(-)-3,7-dimethyloct-7-enyl benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -364600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     744.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-28850.0
 }

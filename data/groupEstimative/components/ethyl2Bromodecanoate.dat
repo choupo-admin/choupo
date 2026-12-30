@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-bromanyldecanoate" "decanoic acid, 2-bromoethyl ester" "ethyl 2-bromocaprate" "ethyl alpha-bromocaprate" "2-bromodecanoic acid ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -587240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     716.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-248330.0
 }

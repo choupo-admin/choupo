@@ -35,6 +35,7 @@ groups
 aliases     ( "spiro(bicyclo(2.2.1)hepta-2,5-diene-7,1'-cyclopropane)" "spiro[bicyclo[2.2.1]heptane-7,1'-cyclopropane]-2,5-diene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   120110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     230.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=261580.0
 }

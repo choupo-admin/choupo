@@ -35,6 +35,7 @@ groups
 aliases     ( "valeric acid, 2-methyl-, methyl ester" "pentanoic acid, 2-methyl-, methyl ester" "methyl 2-methylvalerate" "pentanoic acid, 2-methyl-, methyl ester, (2s)-" "pentanoic acid,2-methyl-, methyl ester" "valericacid, 2-methyl-, methyl ester (7ci,8ci); 2-methylpentanoic acid methyl ester;methyl 2-methylpentanoate; methyl 2-methylvalerate; a-methylpentanoic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -510370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     470.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-304750.0
 }

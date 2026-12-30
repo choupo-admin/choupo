@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl but-3-enoate" "3-butenoic acid, ethyl ester" "but-3-enoic acid ethyl ester" "3-butenoic acid, ethylester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -359020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     436.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-222890.0
 }

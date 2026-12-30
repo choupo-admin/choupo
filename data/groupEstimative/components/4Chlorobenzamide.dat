@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranylbenzamide" "p-chlorobenzamide" "benzamide, 4-chloro-" "benzamide, p-chloro-" "p-chlorobenzoic acid amide" "4-chloro-benzamide" "benzamide, p-chloro- (6ci,7ci,8ci)" "p-chloro benzamide" "i648" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -57280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     427.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=36440.0
 }

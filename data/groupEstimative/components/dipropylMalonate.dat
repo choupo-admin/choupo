@@ -35,6 +35,7 @@ groups
 aliases     ( "dipropyl propanedioate" "di-n-propyl malonate" "propanedioic acid, dipropyl ester" "malonic acid dipropyl ester" "dipropyl propane-1,3-dioate" "propanedioic acid dipropyl ester" "t258" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -863650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     609.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-595840.0
 }

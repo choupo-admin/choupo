@@ -35,6 +35,7 @@ groups
 aliases     ( "octadec-6-ene" "6-octadecene, (z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -297630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     850.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=180900.0
 }

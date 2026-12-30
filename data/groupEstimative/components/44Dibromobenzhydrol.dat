@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(4-bromophenyl)methanol" "methanol, bis(4-bromophenyl)-" "4,4-dibromobezhydrol" "ambap29334-18-7" "benzenemethanol,4-bromo-a-(4-bromophenyl)-" "benzhydrol,4,4'-dibromo- (6ci,8ci); 4,4'-dibromobenzhydrol; bis(4-bromophenyl)methanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   33620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     580.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=153520.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanylbutanal" "2-bromo-butyraldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -190420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     371.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-104840.0
 }

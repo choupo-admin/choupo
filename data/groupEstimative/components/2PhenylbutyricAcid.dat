@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylbutanoic acid" "butyric acid, 2-phenyl-" "alpha-ethylphenylacetic acid" "benzeneacetic acid, .alpha.-ethyl-" "alpha-phenylbutyric acid" "alpha-phenyl butyric acid" "phenylbutyric acid" "butanoic acid, phenyl-" "(+/-)-2-phenylbutyric acid" "alpha-toluic acid, alpha-ethyl-" "benzeneacetic acid, alpha-ethyl-" "a-phenylbutyrate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -368750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-200620.0
 }

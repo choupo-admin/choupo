@@ -35,6 +35,7 @@ groups
 aliases     ( "chloromethyl 11-chloranylundecanoate" "11-chloroundecanoic acid, chloromethyl ester" "undecanoic acid, 11-chloro-, chloromethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -639770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     741.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-284070.0
 }

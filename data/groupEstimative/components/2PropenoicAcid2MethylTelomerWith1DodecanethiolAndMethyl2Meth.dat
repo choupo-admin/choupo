@@ -35,6 +35,7 @@ groups
 aliases     ( "dodecane-1-thiol;methyl 2-methylprop-2-enoate;2-methylprop-2-enoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1097800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1338.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-549890.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-oxidanyl-3-phenyl-benzoic acid" "2-hydroxy-3-phenylbenzoic acid" "usaf do-59" "m-phenylsalicylic acid" "salicylic acid, 3-phenyl-" "2-hydroxybiphenyl-3-carboxylic acid" "[1, 2-hydroxy-" "(1,1'-biphenyl)-3-carboxylic acid, 2-hydroxy-" "3-biphenylcarboxylic acid, 2-hydroxy- (7ci,8ci)" "3-biphenylcarboxylic acid, 2-hydroxy-" "[1,1'-biphenyl]-3-carboxylic acid, 2-hydroxy-" "2-hydroxy-3-biphenylcarboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -377640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     522.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-224760.0
 }

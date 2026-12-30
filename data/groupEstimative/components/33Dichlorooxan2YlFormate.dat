@@ -40,6 +40,7 @@ groups
 aliases     ( "[3,3-bis(chloranyl)oxan-2-yl] methanoate" "2h-pyran-2-ol,3,3-dichlorotetrahydro-, 2-formate" "3,3-dichloro-2h-3,4,5,6-tetrahydropyran-2-yl formate" "3,3-dichloro-2-formoxytetrahydropyran" "3,3-dichlorotetrahydro-2h-pyran-2-yl formate" "2h-pyran-2-ol,3,3-dichlorotetrahydro-, formate (9ci); 3,3-dichloro-2-(formoxy)tetrahydropyran" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -204980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     585.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-55130.0
 }

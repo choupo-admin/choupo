@@ -35,6 +35,7 @@ groups
 aliases     ( "hexanedioic acid;hexane-1,6-diol;[4-(hydroxymethyl)cyclohexyl]methanol" "adipic acid, 1,6-hexanediol, 1,4-cyclohexanedimethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1954850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1387.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1310360.0
 }

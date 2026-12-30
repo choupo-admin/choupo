@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propan-2-yl-1,3-dithiolane" "1,3-dithiolane, 2-isopropyl-" "2-isopropyl-[1,3]dithiolane" "2-(propan-2-yl)-1,3-dithiolane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -21450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     430.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=113470.0
 }

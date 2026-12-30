@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxyethyl ethanoate" "methyl glycol acetate" "ethanol, 2-methoxy-, acetate" "mecsac" "acetic acid 2-methoxyethyl ester" "ethylene glycol monomethyl ether acetate" "methyl cellosolve acetate" "methylglycolacetate" "egmea" "methylcellosolveacetate" "2-methyoxyethylacetate" "acetyl methyl cellosolve" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -596030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     413.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-424150.0
 }

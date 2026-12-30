@@ -35,6 +35,7 @@ groups
 aliases     ( "[acetyloxy(phenyl)methyl] ethanoate" "benzylidene diacetate" "methanediol, phenyl-, diacetate" "phenylmethylene diacetate" "alpha,alpha-diacetoxytoluene" "acetyloxyphenylmethyl acetate" "(acetyloxy-phenylmethyl) acetate" "[acetyloxy(phenyl)methyl] acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -673680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     571.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-469030.0
 }

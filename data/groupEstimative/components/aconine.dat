@@ -35,6 +35,7 @@ groups
 aliases     ( "aconitane-3,8,13,14,15-pentol, 20-ethyl-4-(methoxymethyl)-1,16,16-trimethoxy-, (1-alpha,3-alpha,6-alpha,14-alpha,15-alpha,16-beta)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1467130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     800.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-560550.0
 }

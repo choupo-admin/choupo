@@ -35,6 +35,7 @@ groups
 aliases     ( "3-azanyl-1,2,3,4,4a,5,6,7,8,8a-decahydronaphthalen-2-ol" "3-aminodecahydronaphthalen-2-ol" "3-amino-1,2,3,4,4a,5,6,7,8,8a-decahydronaphthalen-2-ol" "2-naphthalenol, 3-aminodecahydro-, (2alpha,3beta,4aalpha,8abeta)-" "2-naphthalenol, 3-aminodecahydro-, (2.alpha.,3.beta.,4a.alpha.,8a.beta.)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -287890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     462.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=20630.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(phenylmethyl) hexadecanoate" "benzyl hexadecanoate" "palmitic acid benzyl ester" "hexadecanoic acid benzyl ester" "hexadecanoic acid, phenylmethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -598800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     996.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-55180.0
 }

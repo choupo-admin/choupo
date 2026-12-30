@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-acetyloxyphenyl) ethanoate" "hydroquinone diacetate" "p-diacetoxybenzene" "1,4-benzenediol, diacetate" "hydroquinone, diacetate" "1,4-phenylene diacetate" "(4-acetyloxyphenyl) acetate" "4-(acetyloxy)phenyl acetate" "1,4-benzenediol, 1,4-diacetate" "4-acetyloxyphenyl acetate" "p-phenylene di(acetate)" "benzene-1,4-diyl diacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -659230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     535.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-484640.0
 }

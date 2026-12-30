@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2,4-bis(chloranyl)phenoxy]ethanoic acid" "2,4-d" "hedonal" "(2,4-dichlorophenoxy)acetic acid" "agrotect" "fernesta" "fernimine" "netagrone" "tributon" "vergemaster" "amoxone" "dicopur" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -508830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     480.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-363140.0
 }

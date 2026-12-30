@@ -35,6 +35,7 @@ groups
 aliases     ( "(2s,5s)-hexane-2,5-diol" "(2s,5s)-2,5-hexanediol" "(2s,5s)-hexanediol" "(2s,5s)-2,5-dihydroxyhexane" "(+)-2,5-hexanediol" "(s,s)-2,5-hexanediol" "(2s,5s)-(+)-2,5-hexanediol" "[s-(r*,r*)]-2,5-hexanediol" "1,3,4,6-tetradeoxy-l-threo-hexitol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -482190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     472.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-278880.0
 }

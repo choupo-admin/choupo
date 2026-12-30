@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylvaleric acid" "pentanoic acid, 2-methyl-" "valeric acid, 2-methyl-" "methylpropylacetic acid" "2-pentanecarboxylic acid" "2-methyl valeric acid" "alpha-methylvaleric acid" "(+/-)-2-methylvaleric acid" "2-methyl-pentanoic acid" "pentanoic acid, methyl-" "kyselina 2-methylvalerova" ".alpha.-methylvaleric acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -522720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     433.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-346710.0
 }

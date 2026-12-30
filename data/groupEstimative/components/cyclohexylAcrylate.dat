@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohexyl prop-2-enoate" "2-propenoic acid, cyclohexyl ester" "acrylic acid cyclohexyl ester" "kblwlmpsvybvdk-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -366620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     522.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-173180.0
 }

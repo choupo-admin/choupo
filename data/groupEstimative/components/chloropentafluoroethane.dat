@@ -35,6 +35,7 @@ groups
 aliases     ( "1-chloranyl-1,1,2,2,2-pentakis(fluoranyl)ethane" "ethane, chloropentafluoro-" "pentafluoroethyl chloride" "1-chloro-1,1,2,2,2-pentafluoroethane" "chloroperfluoroethane" "pentafluorochloroethane" "perfluoroethyl chloride" "monochloropentafluoroethane" "(mono)chloropentafluoroethane" "chloropentafluorethane [french]" "ethane, 1-chloro-1,1,2,2,2-pentafluoro-" "chloropentafluoretano" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1098400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     348.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1014340.0
 }

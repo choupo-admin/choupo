@@ -35,6 +35,7 @@ groups
 aliases     ( "n-prop-2-ynylprop-2-yn-1-amine" "di-2-propynylamine" "2-propyn-1-amine, n-2-propynyl-" "n-2-propynyl-2-propyn-1-amine" "n-prop-2-ynyl-2-propyn-1-amine" "2-propyn-1-amine,n-2-propyn-1-yl-" "2-propyn-1-amine, n-2-propynyl- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   470100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     369.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=535170.0
 }

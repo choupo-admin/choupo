@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(phenylmethyl)aniline" "o-aminodiphenylmethane" "2-aminodiphenylmethane" "benzenamine, 2-(phenylmethyl)-" "2-benzylbenzenamine" "2-benzylphenylamine" "2-(phenylmethyl)benzenamine" "benzenamine,2-(phenylmethyl)-" "o700" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   183730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     494.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=340220.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "octadecyl benzoate" "benzoic acid, octadecyl ester" "benzoic acid, stearyl ester" "1-octadecanol,benzoate (6ci);finsolv ppg 15;octadecyl benzoate;stearyl benzoate;benzoic acid, stearyl ester;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -640080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1074.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-38340.0
 }

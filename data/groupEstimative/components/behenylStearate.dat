@@ -35,6 +35,7 @@ groups
 aliases     ( "docosyl octadecanoate" "docosyl stearate" "docosanyl octadecanoate" "octadecanoic acid, docosyl ester" "stearic acid behenyl ester" "stearic acid, docosyl ester" "octadecanoic acid,docosyl ester" "octadecanoic acid docosyl ester" "we(22:0/18:0)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1186210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1765.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-24450.0
 }

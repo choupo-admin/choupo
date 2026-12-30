@@ -35,6 +35,7 @@ groups
 aliases     ( "3,3-diethoxypropan-1-amine" "3,3-diethoxypropylamine" "3-aminopropionaldehyde diethylacetal" "3-aminopropionaldehyde diethyl acetal" "propionaldehyde, 3-amino-, diethyl acetal" "pxxmshbzyaohbd-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -423740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     493.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-137930.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "poly(1,2-butylene glycol) monobutyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -782040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     718.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-501180.0
 }

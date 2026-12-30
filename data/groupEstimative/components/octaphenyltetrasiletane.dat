@@ -40,6 +40,7 @@ groups
 aliases     ( "1,1,2,2,3,3,4,4-octakis-phenyl-1,2,3,4-tetrasiletane" "cyclotetrasilane, octaphenyl-" "octaphenylcyclotetrasilane" "cyclotetrasilane, 1,1,2,2,3,3,4,4-octaphenyl-" "1,1,2,2,3,3,4,4-octakis-phenyltetrasiletane" "cyclotetrasilane,1,1,2,2,3,3,4,4-octaphenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   523330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1572.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=938280.0
 }

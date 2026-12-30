@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-heptoxyethoxy)ethanol" "2-(2-(heptyloxy)ethoxy)ethanol" "diethylene glycol monoheptyl ether" "2-[2-(heptyloxy)ethoxy]ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -687040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     657.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-305080.0
 }

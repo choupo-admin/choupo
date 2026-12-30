@@ -35,6 +35,7 @@ groups
 aliases     ( "[(e)-pent-2-en-2-yl]cyclopropane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -28220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     366.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=148900.0
 }

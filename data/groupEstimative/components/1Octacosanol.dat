@@ -35,6 +35,7 @@ groups
 aliases     ( "octacosan-1-ol" "octacosanol" "montanyl alcohol" "octacosyl alcohol" "cluytyl alcohol" "n-octacosanol" "octacosanol-1" "octacosyl" "polycosanol" "octanosol" "67905-27-5 (aluminum[1:3]salt)" "k972" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -773480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1297.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=48060.0
 }

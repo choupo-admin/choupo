@@ -35,6 +35,7 @@ groups
 aliases     ( "(7r,8r,9s,10r,13s,14s,17s)-7,10,13,17-tetramethyl-17-oxidanyl-2,6,7,8,9,11,12,14,15,16-decahydro-1h-cyclopenta[a]phenanthren-3-one" "myagen" "7alpha,17alpha-dimethyltestosterone" "17beta-hydroxy-7alpha,17-dimethylandrost-4-en-3-one" "7" "a,17" "a-dimethyltestosterone" "bolasterona" "bolasteronum" "androst-4-en-3-one,17-dimethyl-" "bolasterone (usan/inn)" "bolasterone [usan:inn]" "bolasteronum [inn-latin]" "7a,17a-dimethyltestosterone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -475290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     722.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=29760.0
 }

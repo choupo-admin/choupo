@@ -40,6 +40,7 @@ groups
 aliases     ( "pentan-3-yl methanoate" "pentan-3-yl formate" "agn-pc-00oayg" "3-amyl formate;3-pentyl formate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -96000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     563.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=41160.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "heptaldehyde" "enanthaldehyde" "n-heptaldehyde" "enanthal" "heptyl aldehyde" "heptanaldehyde" "oenanthaldehyde" "enanthole" "oenanthal" "oenanthol" "n-heptylaldehyde" "enanthic aldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -273390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     447.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-91460.0
 }

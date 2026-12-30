@@ -35,6 +35,7 @@ groups
 aliases     ( "tridecan-2-ylbenzene" "2-phenyltridecane" "benzene, (1-methyldodecyl)-" "benzene,(1-methyldodecyl)-" "tridecane,2-phenyl- (6ci,7ci,8ci); (1-methyldodecyl)benzene; 2-phenyltridecane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -204240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     780.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=219070.0
 }

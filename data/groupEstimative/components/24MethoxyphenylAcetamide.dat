@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-methoxyphenyl)ethanamide" "p-methoxyphenylacetamide" "4-methoxyphenylacetamide" "benzeneacetamide, 4-methoxy-" "4-methoxyphenoxyphenylacetamide" "benzeneacetamide,4-methoxy-" "zhz" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -215040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     483.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-39790.0
 }

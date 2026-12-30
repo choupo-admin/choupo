@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylpropyl 4-azanylbenzoate" "isobutyl 4-aminobenzoate" "isocaine" "isobutyl p-aminobenzoate" "isobutylcaine" "benzamelid" "cicloforme" "cyclocaine" "cyclogesin" "isobutyl keloform" "cycloform" "2-methylpropyl 4-aminobenzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -334080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     565.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-101840.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "adamantan" "tricyclo[3.3.1.13,7]decane" "tricyclo[3.3.1.1~3,7~]decane" "tricyclo[3.3.1.1(3,7)]decane" "tricyclo(3.3.1.13,7)decane" "adamantine" "adamantane (8ci)" "tricyclo[3.3.1.1]decane" "ambap281-23-2" "tricyclo[3.3.1.13,7]decane;tricyclo[3.3.1.1(3,7)]decane;adamantane (8ci);tricyclo[3.3.1.1~3,7~]decane;tricyclo(3.3.1.13,7)decane;tricyclo[3.3.1.13.7]decan-1-amine (amantadine);" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -57830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     252.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=195760.0
 }

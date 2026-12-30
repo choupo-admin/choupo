@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-ethanoylhexanoate" "ethyl 2-butylacetoacetate" "ethyl .alpha.-butylacetoacetate" "hexanoic acid, 2-acetyl-, ethyl ester" "ethyl 2-n-butylacetoacetate" "2-acetylhexanoic acid ethyl ester" "2-acetyl-hexanoic acid ethyl ester" "2-butylacetoacetic acid ethyl ester" "s830" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -684870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     613.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-408410.0
 }

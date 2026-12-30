@@ -35,6 +35,7 @@ groups
 aliases     ( "phenanthrene, 2,4,5,7-tetramethyl-" "2,5,7-tetramethyphenanthrene" "2,4,5,7-tetramethyphenanthrene" "phenanthrene,4,5,7-tetramethyl-" "phenanthrene, 2,4,5,7-tetramethyl- (8ci)(9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   146470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     502.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=378240.0
 }

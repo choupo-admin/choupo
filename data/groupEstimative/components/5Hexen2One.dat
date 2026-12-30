@@ -35,6 +35,7 @@ groups
 aliases     ( "hex-5-en-2-one" "allylacetone" "5-hexene-2-one" "1-hexen-5-one" "3-buten-1-yl methyl ketone" "allyl acetone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -154320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     411.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-41440.0
 }

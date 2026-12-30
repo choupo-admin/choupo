@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-2-chloranyl-3-(chloromethyl)-4-oxidanylidene-but-2-enoic acid" "2-butenoic acid, 2-chloro-3-(chloromethyl)-4-oxo-, (2z)-" "(z)-2-chloro-3-(chloromethyl)-4-oxobut-2-enoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -516220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     474.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-412950.0
 }

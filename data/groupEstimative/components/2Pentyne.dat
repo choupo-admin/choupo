@@ -35,6 +35,7 @@ groups
 aliases     ( "pent-2-yne" "ethylmethylacetylene" "1-ethyl-2-methylacetylene" "2-pentyne(6ci,7ci,8ci,9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   125770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     322.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=194020.0
 }

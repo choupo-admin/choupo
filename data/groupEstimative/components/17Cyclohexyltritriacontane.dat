@@ -35,6 +35,7 @@ groups
 aliases     ( "tritriacontan-17-ylcyclohexane" "cyclohexane, (1-hexadecylheptadecyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -799250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1635.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=299510.0
 }

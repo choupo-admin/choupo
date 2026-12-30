@@ -35,6 +35,7 @@ groups
 aliases     ( "hexanoic acid, cyclohexyl ester" "cyclohexyl caproate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -553970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     644.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-235760.0
 }

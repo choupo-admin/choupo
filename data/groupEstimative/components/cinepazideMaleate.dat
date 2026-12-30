@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-but-2-enedioic acid;(e)-1-[4-(2-oxidanylidene-2-pyrrolidin-1-yl-ethyl)piperazin-1-yl]-3-(3,4,5-trimethoxyphenyl)prop-2-en-1-one" "cinepazide maleate (jan)" "piperazine,4,5-trimethoxycinnamoyl)-, maleate" "piperazine,4,5-trimethoxyphenyl)-2-propenyl]-, (z)-2-butenedioate (1:1)" "(z)-but-2-enedioic acid; (e)-1-[4-(2-oxo-2-pyrrolidin-1-ylethyl)piperazin-1-yl]-3-(3,4,5-trimethoxyphenyl)prop-2-en-1-one" "1-(1-pyrrolidinylcarbonyl)methyl)-4-(3 inverted exclamation mark ,4 inverted exclamation mark ,5 inverted exclamation mark -trimethoxycinnamoyl); 1-[(1-pyrrolidinylcarbonyl)methyl]-4-(3,4,5-trimethoxycinnamoyl)piperazine maleate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1200840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1324.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-508360.0
 }

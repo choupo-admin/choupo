@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-dihydro-1h-benzo(hi)chrysene" "1h-benzo(hi)chrysene, 2,3-dihydro-" "5:10-trimethylene-1:2-benzanthracene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   380230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     468.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=588240.0
 }

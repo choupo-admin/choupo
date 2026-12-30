@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(4-methylphenyl)sulfanylpropanoic acid" "3-(p-tolylthio)propionic acid" "3-p-tolylsulfanyl-propionic acid" "3-[(4-methylphenyl)thio]propanoic acid" "3-[(4-methylphenyl)sulfanyl]propanoic acid" "3-((4-methylphenyl)thio)propionic acid" "3-(4-methylphenylthio)propanoic acid" "propanoic acid, 3-[(4-methylphenyl)thio]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -333070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     547.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-174690.0
 }

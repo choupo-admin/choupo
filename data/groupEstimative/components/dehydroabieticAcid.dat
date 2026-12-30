@@ -35,6 +35,7 @@ groups
 aliases     ( "1,4a-dimethyl-7-propan-2-yl-2,3,4,9,10,10a-hexahydrophenanthrene-1-carboxylic acid" "podocarpa-8,11,13-trien-15-oic acid, 13-isopropyl-" "1-phenanthrenecarboxylic acid, 1,2,3,4,4a,9,10,10a-octahydro-1,4a-dimethyl-7-(1-methylethyl)-, (1r,4as,10ar)-" "podocarpa-8,11,13-trien-16-oic acid, 13-isopropyl-" "1,4a-dimethyl-7-(methylethyl)-1,2,3,4,9,10,10a,4a-octahydrophenanthrenecarboxy lic acid" "(1r,4as)-7-isopropyl-1,4a-dimethyl-1,2,3,4,4a,9,10,10a-octahydrophenanthrene-1-carboxylic acid" "1-phenanthrenecarboxylic acid, 1,2,3,4,4a,9,10,10a-octahydro-1,4a-dimethyl-7-(1-methylethyl)-, [1r-(1.alpha.,4a.beta.,10a.alpha.)]-" "1-phenanthrenecarboxylic acid, 1,2,3,4,4a,9,10,10a-octahydro-1,4a-dimethyl-7-(1-methylethyl)-, [1s-(1.alpha.,4a.alpha.,10a.beta.)]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -454670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     815.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-57070.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-bis(chloranyl)propanoic acid" "2,3-dichloropropanoic acid" "propanoic acid, 2,3-dichloro-" "propionic acid, 2,3-dichloro-" "alpha,beta-dichloropropionic acid" "propionic acid, 2,3-dichloro" "propionic acid,3-dichloro" "propanoic acid,3-dichloro-" "propionic acid,3-dichloro-" "propanoic acid,2,3-dichloro-" "gkfwnppzhdyvli-uhfffaoysa-" ".alpha.,.beta.-dichloropropionic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -492280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     383.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-395830.0
 }

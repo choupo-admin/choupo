@@ -35,6 +35,7 @@ groups
 aliases     ( "1,4-dimethylpiperazine" "lupetazine" "piperazine, 1,4-dimethyl-" "1,4-dimethylpiperazin" "texacat dmp" "1,4-dimethylpyrazine" "piperazine,4-dimethyl-" "1,4-dimethyl-piperazin" "1,4-dimethyl-piperazine" "trans-1,4-dimethylpiperazine" "agn-pc-03ix31" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   54870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     393.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=277560.0
 }

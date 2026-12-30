@@ -35,6 +35,7 @@ groups
 aliases     ( "(1-ethynylcyclohexyl) ethanoate" "cyclohexanol, 1-ethynyl-, acetate" "1-ethynylcyclohexanol acetate" "1-acetoxy-1-ethynylcyclohexane" "(1-ethynylcyclohexyl) acetate" "cyclohexanol, 1-ethynyl-, 1-acetate" "acetic acid 1-ethynyl-cyclohexyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -205550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     605.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-35020.0
 }

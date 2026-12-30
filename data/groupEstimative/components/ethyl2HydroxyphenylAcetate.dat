@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-(2-hydroxyphenyl)ethanoate" "ethyl 2-hydroxyphenylacetate" "ethyl 2-(2-hydroxyphenyl)acetate" "benzeneacetic acid, 2-hydroxy-, ethyl ester" "2-hydroxy-benzeneacetic acid ethyl ester" "benzeneacetic acid,2-hydroxy-, ethyl ester" "2-(2-hydroxyphenyl)acetic acid ethyl ester" "2-(2-hydroxyphenyl)aceticacid ethyl ester; ethyl (2-hydroxyphenyl)acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -507790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     516.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-319260.0
 }

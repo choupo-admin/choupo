@@ -35,6 +35,7 @@ groups
 aliases     ( "[(z)-1-phenylprop-1-en-2-yl]benzene" "1-phenylprop-1-en-2-ylbenzene" "trans-" "a-methylstilbene" "alpha-methyl-cis-stilbene" ".alpha.-methyl-cis-stilbene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   227560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     516.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=371910.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-methoxyphenyl)methyl 2-phenylethanoate" "anisyl phenylacetate" "anisyl alpha-toluate" "benzeneacetic acid, (4-methoxyphenyl)methyl ester" "phenylacetic acid, p-methoxybenzyl ester" "p-methoxybenzyl phenylacetate" "(4-methoxyphenyl)methyl benzeneacetate" "(4-methoxyphenyl)methyl 2-phenylacetate" "benzeneacetic acid,(4-methoxyphenyl)methyl ester" "aceticacid, phenyl-, p-methoxybenzyl ester (8ci); benzyl alcohol, p-methoxy-,phenylacetate; 4-methoxybenzyl phenylacetate; anisyl phenylacetate;phenylacetic acid, p-methoxybenzyl ester; p-methoxybenzyl phenylacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -361480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     622.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-116340.0
 }

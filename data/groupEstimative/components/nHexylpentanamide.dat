@@ -35,6 +35,7 @@ groups
 aliases     ( "valeramide, n-hexyl-" "pentanamide, n-hexyl-" "n-hexylvaleramide" "ai3-35716-agb" "agn-pc-0civ8e" "valeramide,n-hexyl- (7ci,8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -329480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     651.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=2210.0
 }

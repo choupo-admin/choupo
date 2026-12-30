@@ -35,6 +35,7 @@ groups
 aliases     ( "3-bicyclo[2.2.1]heptanyl prop-2-enoate" "acrylic acid, 2-norbornyl ester" "bicyclo[2.2.1]hept-2-yl prop-2-enoate" "2-propenoic acid,bicyclo[2.2.1]hept-2-yl ester" "acrylicacid, 2-norbornyl ester (8ci); 2-norbornyl acrylate; acrylic acidnorbornan-2-yl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -322480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     389.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-87520.0
 }

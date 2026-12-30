@@ -35,6 +35,7 @@ groups
 aliases     ( "7-methylchromen-2-one" "2h-1-benzopyran-2-one, 7-methyl-" "coumarin, 7-methyl-" "7-methyl coumarin" "7-methyl-2h-chromen-2-one" "7-methyl-2h-1-benzopyran-2-one" "7-methylcumarin" "7-methyl-coumarin" "2h-1-benzopyran-2-one,7-methyl-" "7-methyl-2h-chromen-2-one; 2h-1-benzopyran-2-one, 7-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -196340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     372.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-73380.0
 }

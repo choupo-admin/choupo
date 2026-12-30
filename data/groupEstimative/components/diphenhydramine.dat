@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(diphenylmethyl)oxy-n,n-dimethyl-ethanamine" "benadryl" "alledryl" "diphenylhydramine" "benzhydramine" "dihidral" "probedryl" "antistominum" "benzhydraminum" "benzhydroamina" "diphantine" "allerdryl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   8880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     623.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=320420.0
 }

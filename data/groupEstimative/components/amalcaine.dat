@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(pentylamino)ethyl 4-azanylbenzoate" "amylcain" "amylcaine" "amylsin" "amylsine" "naepaine" "naopaine" "2-n-amylaminoethyl p-aminobenzoate" "2-n-pentylaminoethyl p-aminobenzoate" "2-(pentylamino)ethyl 4-aminobenzoate" "p-aminobenzoic acid 2-n-amylaminoethyl ester" "p-aminobenzoic acid 2-n-pentylaminoethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -337250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     732.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=15250.0
 }

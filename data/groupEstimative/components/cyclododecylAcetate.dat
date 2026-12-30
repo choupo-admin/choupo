@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclododecyl ethanoate" "cyclododecanol, acetate" "cyclododecanol, 1-acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -632210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     841.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-291520.0
 }

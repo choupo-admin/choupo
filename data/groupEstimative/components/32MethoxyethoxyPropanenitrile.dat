@@ -35,6 +35,7 @@ groups
 aliases     ( "propanenitrile, 3-(2-methoxyethoxy)-" "methoxyethoxypropionitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -266730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     418.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-77180.0
 }

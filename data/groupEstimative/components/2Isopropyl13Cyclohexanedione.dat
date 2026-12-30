@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propan-2-ylcyclohexane-1,3-dione" "1,3-cyclohexanedione,2-(1-methylethyl)-" "1,3-cyclohexanedione, 2-(1-methylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -455450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     308.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-198270.0
 }

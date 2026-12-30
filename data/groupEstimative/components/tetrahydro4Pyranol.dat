@@ -35,6 +35,7 @@ groups
 aliases     ( "oxan-4-ol" "tetrahydro-2h-pyran-4-ol" "4-hydroxytetrahydropyran" "tetrahydro-4h-pyran-4-ol" "4-hydroxytetrahydropyan" "tetrahydro-pyran-4-ol" "2h-pyran-4-ol, tetrahydro-" "bh769" "ht175" "4-hydroxytetrahydro-2h-pyran" "2h-3,4,5,6-tetrahydropyran-4-ol" "2081-44-9 tetrahydro-2h-pyran-4-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -376440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     319.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-207270.0
 }

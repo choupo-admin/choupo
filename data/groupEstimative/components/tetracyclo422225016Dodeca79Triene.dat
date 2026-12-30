@@ -35,6 +35,7 @@ groups
 aliases     ( "tetracyclo[4.2.2.22,5.01,6]dodeca-7,9-diene(9ci)" "tetracyclo[4.2.2.22,5.01,6]dodeca-7,9-triene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   146230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     326.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=342100.0
 }

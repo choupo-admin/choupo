@@ -35,6 +35,7 @@ groups
 aliases     ( "2-naphthalen-2-ylethanenitrile" "2-naphthyl acetonitrile" "2-naphthaleneacetonitrile" "2-(naphthalen-2-yl)acetonitrile" "2-naphthalen-2-ylacetonitrile" "2-(2-naphthyl)ethanenitrile" "2-naphthylmethylcyanide" ".beta.-naphthyleneacetonitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   290000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     408.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=392770.0
 }

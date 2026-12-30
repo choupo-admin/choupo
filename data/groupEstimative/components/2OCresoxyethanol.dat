@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-methylphenoxy)ethanol" "2-(o-tolyloxy)ethanol" "phenoxyethanol, o-methyl-" "ether, 2-(hydroxyethyl) o-tolyl" "ethyl alcohol, 2-(o-tolyloxy)-" "beta-hydroxyethyl ether of o-cresol" "ethanol, 2-(2-methylphenoxy)-" "ethanol, 2-(o-tolyloxy)-" ".beta.-hydroxyethyl ether of o-cresol" "ethanol, 2-(2-methylphenoxy)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -288480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     456.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-114140.0
 }

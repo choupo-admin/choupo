@@ -35,6 +35,7 @@ groups
 aliases     ( "octan-4-ylbenzene" "benzene, (1-propylpentyl)-" "4-phenyloctane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -101040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     585.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=176970.0
 }

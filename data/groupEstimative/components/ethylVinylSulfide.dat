@@ -35,6 +35,7 @@ groups
 aliases     ( "ethenylsulfanylethane" "ethylvinyl sulfide" "vinyl ethyl thioether" "ch2=chsc2h5" "(ethylthio)ethene" "(ethylsulfanyl)ethene" "ethene, (ethylthio)-" "sulfide, ethyl vinyl" "ethene, (ethylthio)-(9cl)" "sulfide, ethyl vinyl (8ci)" "ethene, (ethylthio)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   41410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     368.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=103760.0
 }

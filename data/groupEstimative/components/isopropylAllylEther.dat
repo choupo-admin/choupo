@@ -35,6 +35,7 @@ groups
 aliases     ( "2-prop-2-enoxypropane" "3-propan-2-yloxyprop-1-ene" "1-propene, 3-(1-methylethyl)oxy" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -179240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     386.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-19960.0
 }

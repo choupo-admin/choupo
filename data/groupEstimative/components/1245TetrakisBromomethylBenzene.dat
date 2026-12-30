@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2,4,5-tetra(bromomethyl)benzene" "benzene, 1,2,4,5-tetrakis(bromomethyl)-" "alpha,alpha',alpha'',alpha'''-tetrabromodurene" "tetrabromodurene;benzene,1,2,4,5-tetrakis(bromomethyl)-;" "a," "a inverted exclamation marka," "a inverted exclamation marka inverted exclamation marka," "a inverted exclamation marka inverted exclamation marka inverted exclamation marka-tetrabromodurene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   57710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     624.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=174120.0
 }

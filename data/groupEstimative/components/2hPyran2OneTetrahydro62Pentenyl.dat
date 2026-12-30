@@ -35,6 +35,7 @@ groups
 aliases     ( "6-pent-2-enyloxan-2-one" "(z)-tetrahydro-6-(2-pentenyl)-2h-pyran-2-one" "2h-pyran-2-one, tetrahydro-6-(2-penten-1-yl)-" "2h-pyran-2-one, tetrahydro-6-(2z)-2-pentenyl-" "2h-pyran-2-one, tetrahydro-6-(2z)-2-penten-1-yl-" "agn-pc-00jlva" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -383150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     519.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-148180.0
 }

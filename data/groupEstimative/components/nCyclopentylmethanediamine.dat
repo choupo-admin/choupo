@@ -35,6 +35,7 @@ groups
 aliases     ( "n'-cyclopentylmethanediamine" "methanediamine, n-cyclopentyl-" "aminomethyl cyclopentylamine" "n-cyclopentylmethylenediamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -19430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     431.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=192030.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(3-methylbutyl) (2r,3r)-2,3-bis(oxidanyl)butanedioate" "diisopentyl tartrate" "bis(3-methylbutyl) (2r,3r)-2,3-dihydroxybutanedioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1292430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     867.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-837140.0
 }

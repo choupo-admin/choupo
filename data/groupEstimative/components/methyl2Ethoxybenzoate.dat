@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethoxybenzoic acid methyl ester" "methyl o-ethoxybenzoate" "r 172 (the insectifuge)" "methyl-o-ethoxybenzoate" "qayqkapotvswls-uhfffaoysa-" "benzoic acid,2-ethoxy-, methyl ester" "o-ethoxy benzoic acid methyl ester" "p676" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -474170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     495.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-279270.0
 }

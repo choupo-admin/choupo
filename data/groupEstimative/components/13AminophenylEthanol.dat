@@ -35,6 +35,7 @@ groups
 aliases     ( "m-(1-hydroxyethyl)aniline" "3-(1-hydroxyethyl)aniline" "(m-aminophenyl)methyl carbinol" "m-amino-alpha-methylbenzyl alcohol" "(3-aminophenyl)-1-ethanol" "3-(.alpha.-hydroxyethyl)-aniline" "3-amino-alpha-methylbenzyl alcohol" "benzyl alcohol, m-amino-alpha-methyl-" "benzenemethanol, 3-amino-alpha-methyl-" "1-(3-aminophenyl)ethan-1-ol" "m-amino-.alpha.-methylbenzyl alcohol" "3-amino-.alpha.-methylbenzyl alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -107110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     447.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=46450.0
 }

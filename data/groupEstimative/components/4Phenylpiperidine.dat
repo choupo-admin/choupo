@@ -35,6 +35,7 @@ groups
 aliases     ( "4-phenyl-piperidine" "4-phenyl piperidine" "piperidine, 4-phenyl-" "utbulqcheuwjnv-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   58290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     441.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=266310.0
 }

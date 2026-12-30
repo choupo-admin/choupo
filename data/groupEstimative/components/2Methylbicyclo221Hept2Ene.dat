@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methyl-2-norbornene" "2-methylnorbornene" "2-norbornene, 2-methyl-" "bicyclo[2.2.1]hept-2-ene, 2-methyl-" "Bicyclo(2.2.1)hept-2-ene, 2-methyl-" "2-Methylbicyclo(2.2.1)heptene" "2-methylbicyclo[2.2.1]heptene" "2-methylnorborn-2-ene" "NSC135006" "DB-217492" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -22700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     263.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=146210.0
 }

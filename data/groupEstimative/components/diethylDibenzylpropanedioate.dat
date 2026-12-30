@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl 2,2-bis(phenylmethyl)propanedioate" "diethyl 2,2-dibenzylpropanedioate" "2,2-dibenzyl-malonic acid diethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -647020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     824.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-267140.0
 }

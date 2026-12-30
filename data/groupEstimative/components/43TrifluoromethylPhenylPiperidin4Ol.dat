@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[3-(trifluoromethyl)phenyl]-4-piperidinol" "4- pound 3-trifluoromethylphenyl)-4-piperidinol" "4-(3-trifuoromethyl)phenyl-4-piperidinol" "4-(3-trifluoromethylphenyl)-4-piperidinol" "4-piperidinol,4-[3-(trifluoromethyl)phenyl]-" "4-(3-trifluoromethylphenyl)-4-hydroxypiperidine" "4-hydroxy-4-[(3-trifluoromethyl)phenyl]piperidine" "4-(alpha,alpha,alpha-trifluoro-m-tolyl)piperidin-4-ol" "4-hydroxy-4-(3-trifluoromethylphenyl)piperidine;4-[m-(trifluoromethyl)phenyl]-4-piperidinol;4-(m-trifluoromethylphenyl)-4-hydroxypiperidine;4-(3-trifluoromethylphenyl)-4-hydroxypiperidine;4-piperidinol,4-(a,a,a-trifluoro-m-tolyl)- (7ci);" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -707890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     650.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-458800.0
 }

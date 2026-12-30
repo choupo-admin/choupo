@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl cyclopropane carboxylate" "cyclopropanecarboxylic acid methyl ester" "cyclopropanecarboxylic acid, methyl ester" "methylcyclopropanecarboxylate" "mcpc" "1-methylcyclopropanecarboxylate" "methyl cyclopropane-1-carboxylate" "pkahqjnjpdvtdp-uhfffaoysa-" "methyl cyclopropane carboxylic acid" "cyclopropanoicacid methyl ester;methylcyclopropylcarboxylate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -391010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     311.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-258400.0
 }

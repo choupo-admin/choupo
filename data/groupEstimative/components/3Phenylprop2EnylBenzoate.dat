@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propen-1-ol, 3-phenyl-, benzoate" "2-propen-1-ol, 3-phenyl-, 1-benzoate" "2-propen-1-ol,3-phenyl-, 1-benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -100570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     611.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=78510.0
 }

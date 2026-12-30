@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2,5-tris(chloranyl)-3-methyl-benzene" "benzene, 1,2,5-trichloro-3-methyl-" "agn-pc-00nu5e" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -32910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     404.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=55790.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-tert-butylthiirane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -57860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     310.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=103090.0
 }

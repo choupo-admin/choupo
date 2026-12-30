@@ -35,6 +35,7 @@ groups
 aliases     ( "(1e,6e,8s)-1-methyl-5-methylidene-8-propan-2-yl-cyclodeca-1,6-diene" "germacrene d" "(1e,6e,8s)-1-methyl-5-methylidene-8-(propan-2-yl)cyclodeca-1,6-diene" "(-)-(s)-germacrene d" "(-)-(7s)-germacrene-d" "1-methyl-5-methylene-8-(1-methylethyl)-1,6-cyclodecadiene" "1(10),4(14),5-germacratriene" "(1e,5e)-germacra-1(10),4(15),5-triene" "(1e,6e,8s)-8-isopropyl-1-methyl-5-methylenecyclodeca-1,6-diene" "(1e,6e,8s)-1-methyl-5-methylidene-8-propan-2-ylcyclodeca-1,6-diene" "(1e,6e,8s)-1-methyl-8-(1-methylethyl)-5-methylidenecyclodeca-1,6-diene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -140200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     672.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=152400.0
 }

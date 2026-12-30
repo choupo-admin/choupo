@@ -35,6 +35,7 @@ groups
 aliases     ( "cis-1,1,3,4-tetramethylcyclopentane" "trans-1,1,3,4-tetramethylcyclopentane" "cyclopentane, 1,1,3,4-tetramethyl-, cis-" "cyclopentane, 1,1,3,4-tetramethyl-, trans-" "1,1,3,4-tetramethyl cyclopentane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -194050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     440.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=40540.0
 }

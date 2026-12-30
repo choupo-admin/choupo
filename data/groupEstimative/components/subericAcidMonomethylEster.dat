@@ -35,6 +35,7 @@ groups
 aliases     ( "8-methoxy-8-oxidanylidene-octanoic acid" "8-methoxy-8-oxooctanoic acid" "mono-methyl suberate" "methyl hydrogen suberate" "octanedioic acid monomethyl ester" "mono-methyl suberate; methyl hydrogen suberate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -896640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     610.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-629380.0
 }

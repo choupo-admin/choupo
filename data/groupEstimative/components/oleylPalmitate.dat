@@ -35,6 +35,7 @@ groups
 aliases     ( "octadec-9-enyl hexadecanoate" "palmitic acid oleyl ester" "hexadecanoic acid, (9z)-9-octadecen-1-yl ester" "hexadecanoic acid,(9z)-9-octadecen-1-yl ester" "hexadecanoicacid, (9z)-9-octadecenyl ester (9ci); hexadecanoic acid, 9-octadecenyl ester,(z)-; palmitic acid, 9-octadecenyl ester, (z)- (8ci); palmitic acid,cis-9-octadecenyl ester (7ci); 9-octadecen-1-ol, palmitate, (z)- (8ci); oleylpalmitate; palmitic acid oleyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -945150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1525.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=5250.0
 }

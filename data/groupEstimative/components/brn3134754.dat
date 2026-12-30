@@ -35,6 +35,7 @@ groups
 aliases     ( "10-methyl-1',9-methylene-1,2-benzanthracene" "6-methyl-11h-cyclopenta[pqr]tetraphene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   401720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     383.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=594390.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "n-octadec-9-enyloctadec-9-enamide" "9-octadecenamide, n-(9z)-9-octadecenyl-, (9z)-" "9-octadecenamide, n-(9z)-9-octadecen-1-yl-, (9z)-" "(e)-n-[(e)-octadec-9-enyl]octadec-9-enamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -611040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1612.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=373150.0
 }

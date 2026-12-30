@@ -35,6 +35,7 @@ groups
 aliases     ( "1-ethenyl-2-methyl-benzene; 2-methylpropyl 2-methylprop-2-enoate; octadecyl 2-methylprop-2-enoate" "1-ethenyl-2-methylbenzene; 2-methylpropyl 2-methylprop-2-enoate; octadecyl 2-methylprop-2-enoate" "2-propenoic acid, 2-methyl-, 2-methylpropyl ester, polymer with ethenylmethylbenzene and octadecyl 2-methyl-2-propenoate;iso-butyl methacrylate, vinyltoluene, stearyl methacrylate polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1129600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1848.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-206000.0
 }

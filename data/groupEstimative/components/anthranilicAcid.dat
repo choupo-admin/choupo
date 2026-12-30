@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanylbenzoic acid" "2-aminobenzoic acid" "o-aminobenzoic acid" "anthranilate" "o-carboxyaniline" "2-carboxyaniline" "vitamin l1" "benzoic acid, 2-amino-" "o-anthranilic acid" "1-amino-2-carboxybenzene" "carboxyaniline" "ortho-aminobenzoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -279230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     420.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-166620.0
 }

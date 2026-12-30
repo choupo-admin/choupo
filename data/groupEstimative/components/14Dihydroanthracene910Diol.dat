@@ -35,6 +35,7 @@ groups
 aliases     ( "9,10-anthracenediol, 1,4-dihydro-" "1,4-dihydro-9,10-anthracenediol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -137490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     461.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=43880.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloroethyl prop-2-enoate" "acrylic acid, 2-chloroethyl ester" "2-propenoic acid, 2-chloroethyl ester" "chloroethyl acrylate" "beta-chloroethyl acrylate" "ethanol, 2-chloro-, acrylate" "acrylic acid beta-chloroethyl ester" ".beta.-chloroethyl acrylate" "acrylic acid .beta.-chloroethyl ester" "2-chloroethylacrylate" "2-chlorethylester kyseliny akrylove" "2-propenoic acid,2-chloroethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -354120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     430.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-243240.0
 }

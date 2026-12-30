@@ -35,6 +35,7 @@ groups
 aliases     ( "[2,4,6-tris(chloranyl)phenyl] 2-methylprop-2-enoate" "methacrylic acid, 2,4,6-trichlorophenyl ester" "agn-pc-0d8zr5" "(2,4,6-trichlorophenyl) 2-methylprop-2-enoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -296470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     563.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-150030.0
 }

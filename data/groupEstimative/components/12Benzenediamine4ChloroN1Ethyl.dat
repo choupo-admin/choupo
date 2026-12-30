@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranyl-n1-ethyl-benzene-1,2-diamine" "5-chloro-2-(ethylamino)aniline" "4-chloro-1-n-ethylbenzene-1,2-diamine" "(2-amino-4-chlorophenyl)ethylamine" "4-chloro-n-ethylbenzene-1,2-diamine" "1,2-benzenediamine,4-chloro-n1-ethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   76660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     474.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=253540.0
 }

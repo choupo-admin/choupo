@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(2-hydroxyethyl)-12-oxidanyl-octadec-9-enamide" "9-octadecenamide, 12-hydroxy-n-(2-hydroxyethyl)-, (9z,12r)-" "(z,12r)-12-hydroxy-n-(2-hydroxyethyl)octadec-9-enamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -707760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1088.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-117870.0
 }

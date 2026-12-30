@@ -35,6 +35,7 @@ groups
 aliases     ( "2-piperazin-1-ylethanol" "1-piperazineethanol" "1-(2-hydroxyethyl)piperazine" "2-piperazinoethanol" "2-hydroxyethylpiperazine" "1-piperazinethanol" "2-(1-piperazinyl)ethanol" "hydroxyethylpiperazine" "2-piperazin-1-yl-ethanol" "usaf do-22" "4-(2-hydroxyethyl)piperazine" "ethanol, 2-(1-piperazinyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -133240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     442.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=105570.0
 }

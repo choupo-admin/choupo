@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-diphenylpropanoic acid" "2,3-diphenyl-propionic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -235420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     571.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-46110.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1,3-dihydro-2-benzothiophene" "1,3-dihydrobenzo[c]thiophene" "benzo[c]thiophene, 1,3-dihydro-" "dihydroisobenzothiophene" "benzo(c)thiophene, 1,3-dihydro-" "1,3-dihydro-benzo[c]thiophene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   155010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     357.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=227580.0
 }

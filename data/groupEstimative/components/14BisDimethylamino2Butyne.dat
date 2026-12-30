@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n,n',n'-tetramethylbut-2-yne-1,4-diamine" "2-butyne-1,4-diamine, n,n,n',n'-tetramethyl-" "n,n,n',n'-tetramethylbut-2-ynylenediamine" "n,n,n',n'-tetramethyl-2-butyne-1,4-diamine" "2-butyne-1,4-diamine, n1,n1,n4,n4-tetramethyl-" "2-butyne-1, n,n,n',n'-tetramethyl-" "4-dimethylaminobut-2-ynyl-dimethyl-amine" "[4-(dimethylamino)but-2-yn-1-yl]dimethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   198910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     471.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=440840.0
 }

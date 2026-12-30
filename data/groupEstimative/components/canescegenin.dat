@@ -35,6 +35,7 @@ groups
 aliases     ( "(3s,5s,8r,10r,13s,14s)-10-methyl-3,5,11,14-tetrakis(oxidanyl)-17-(5-oxidanylidene-2h-furan-3-yl)-2,3,4,6,7,8,9,11,12,15,16,17-dodecahydro-1h-cyclopenta[a]phenanthrene-13-carbaldehyde" "canescegenine" "nigrescigenin" "sarmentosigenin a" "sarmentosigenin a (6ci)" "5-beta-card-20(22)-enolide, 3-beta,5,11-alpha,14-tetrahydroxy-19-oxo-" "5-beta-card-20(22)-enolide, 3-beta,5,11-alpha,14-tetrahydroxy-19-oxo- (8ci)" "card-20(22)-enolide, 3,5,11,14-tetrahydroxy-19-oxo-, (3-beta,5-beta,11-alpha)-" "card-20(22)-enolide, 3,5,11,14-tetrahydroxy-19-oxo-, (3-beta,5-beta,11-alpha)- (9ci)" "(3s,5s,8r,10r,13s,14s)-3,5,11,14-tetrahydroxy-10-methyl-17-(5-oxo-2h-furan-3-yl)-2,3,4,6,7,8,9,11,12,15,16,17-dodecahydro-1h-cyclopenta[a]phenanthrene-13-carbaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1170720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1038.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-603610.0
 }

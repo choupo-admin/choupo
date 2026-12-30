@@ -35,6 +35,7 @@ groups
 aliases     ( "heptacos-1-ene" "heptacosene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -475180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1203.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=264300.0
 }

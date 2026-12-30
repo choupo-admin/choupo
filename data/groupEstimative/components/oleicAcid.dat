@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-octadec-9-enoic acid" "cis-9-octadecenoic acid" "cis-oleic acid" "elaidoic acid" "metaupon" "oelsauere" "glycon wo" "wecoline oo" "glycon ro" "vopcolene 27" "groco 5l" "groco 2" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -647900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     903.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-163010.0
 }

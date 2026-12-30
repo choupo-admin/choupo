@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-methoxyphenyl)ethanamine" "2-(4-methoxyphenyl)ethylamine" "homoanisylamine" "benzeneethanamine, 4-methoxy-" "p-methoxyphenethylamine" "o-methyltyramine" "p-methoxyphenylethylamine" "4-methoxybenzeneethanamine" "phenethylamine, p-methoxy-" "4-methoxy-2-phenethylamine" "tyramine, o-methyl-" "2-(p-methoxyphenyl)ethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -102460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     456.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=89130.0
 }

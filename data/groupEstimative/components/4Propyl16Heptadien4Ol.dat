@@ -35,6 +35,7 @@ groups
 aliases     ( "4-propylhepta-1,6-dien-4-ol" "1,6-heptadien-4-ol, 4-propyl-" "1, 4-propyl-" "agn-pc-00l5i1" "1,6-heptadien-4-ol,4-propyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -159850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     548.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=75020.0
 }

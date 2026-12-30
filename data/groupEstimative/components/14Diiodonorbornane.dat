@@ -35,6 +35,7 @@ groups
 aliases     ( "1,4-bis(iodanyl)bicyclo[2.2.1]heptane" "1,4-diiodobicyclo[2.2.1]heptane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   135850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     518.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=222720.0
 }

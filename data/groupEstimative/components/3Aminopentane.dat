@@ -35,6 +35,7 @@ groups
 aliases     ( "pentan-3-amine" "3-pentanamine" "1-ethylpropylamine" "3-pentylamine" "propylamine, 1-ethyl-" "pent-3-ylamine" "1-ethyl-propylamine" "propylamine, 1-ethyl- (8ci)" "pqpffkcjenszkl-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -118020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     392.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=55230.0
 }

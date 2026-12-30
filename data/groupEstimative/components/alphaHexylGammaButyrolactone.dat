@@ -35,6 +35,7 @@ groups
 aliases     ( "3-hexyloxolan-2-one" "2(3h)-furanone, 3-hexyldihydro-" "3-hexyldihydro-2(3h)-furanone" "alpha-decalactone" "a-hexyl-gamma-butyrolactone" "3-hexyldihydrofuran-2(3h)-one" "ibvdlvuxsdsvqf-uhfffaoysa-" "2(3h)-furanone,3-hexyldihydro-" "octanoicacid, 2-(2-hydroxyethyl)-, g-lactone (6ci,7ci);a'a" "afa-hexyl-g-butyrolactone;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -494210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     506.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-216300.0
 }

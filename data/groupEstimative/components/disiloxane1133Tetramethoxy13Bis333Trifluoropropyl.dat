@@ -40,6 +40,7 @@ groups
 aliases     ( "[dimethoxy-[3,3,3-tris(fluoranyl)propyl]silyl]oxy-dimethoxy-[3,3,3-tris(fluoranyl)propyl]silane" "disiloxane, 1,3-bis(3,3,3-trifluoropropyl)-1,1,3,3-tetramethoxy-" "[dimethoxy(3,3,3-trifluoropropyl)silyl]oxy-dimethoxy-(3,3,3-trifluoropropyl)silane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2328230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     967.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1864380.0
 }

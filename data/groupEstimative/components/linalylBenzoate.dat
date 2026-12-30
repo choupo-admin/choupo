@@ -35,6 +35,7 @@ groups
 aliases     ( "3,7-dimethylocta-1,6-dien-3-yl benzoate" "linalol benzoate" "linalool, benzoate" "benzoic acid linalool ester" "benzoic acid, linalyl ester" "1,6-octadien-3-ol, 3,7-dimethyl-, benzoate" "1,5-dimethyl-1-vinyl-4-hexen-1-yl benzoate" "3,7-dimethyl-1,6-octadien-3-yl benzoate" "1,6-octadien-3-ol, 3,7-dimethyl-, 3-benzoate" "4-hexen-1-ol, 1,5-dimethyl-1-vinyl-, benzoate" "linalylbenzoate" "3,6-octadien-3-yl benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -250850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     708.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=56650.0
 }

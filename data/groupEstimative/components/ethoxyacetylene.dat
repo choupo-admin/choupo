@@ -35,6 +35,7 @@ groups
 aliases     ( "ethynoxyethane" "ethoxyethyne" "ethyl ethynyl ether" "ethyne, ethoxy-" "ethoxy-ethyne" "ether, ethyl ethynyl" "ethyne, ethoxy- (9ci)" "1-ethoxyacetylene" "ethoxyacetylene solution" "ethoxyacetylene 927-80-0" "ethyl ethynyl ether (50% by wt.in hexane)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   33790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     292.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=100870.0
 }

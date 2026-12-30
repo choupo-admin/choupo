@@ -35,6 +35,7 @@ groups
 aliases     ( "2-butylpropanedioic acid" "2-butylmalonic acid" "butylmalonate" "2-butylmalonate" "propanedioic acid, butyl-" "n-butylmalonic acid" "2-n-butylmalonic acid" "1,1-pentanedicarboxylic acid" "butyl malonate" "n-butyl malonate" "2-n-butylmalonate" "malonic acid, butyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -893630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     525.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-682200.0
 }

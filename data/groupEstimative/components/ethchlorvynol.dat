@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-1-chloranyl-3-ethyl-pent-1-en-4-yn-3-ol" "ethchlorovynol" "placidyl" "alvinol" "ethchlorvinol" "etchlorvinolo" "ethchlorvinyl" "ethclorvynol" "ethochlorvynol" "ethychlorvynol" "normonson" "normosan" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   44590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     437.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=165440.0
 }

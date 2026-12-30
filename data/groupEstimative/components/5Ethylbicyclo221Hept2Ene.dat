@@ -35,6 +35,7 @@ groups
 aliases     ( "6-ethyl-2-norbornene" "5-ethyl bicyclo[2.2.1]-2-heptene" "5-ethyl bicyclo(2.2.1)-2-heptene" "5-ethylnorbornene" "bicyclo(2.2.1)hept-2-ene, 5-ethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -52210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     266.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=156550.0
 }

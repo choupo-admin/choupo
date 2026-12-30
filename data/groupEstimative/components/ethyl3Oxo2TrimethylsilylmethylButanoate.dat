@@ -40,6 +40,7 @@ groups
 aliases     ( "ethyl 3-oxidanylidene-2-(trimethylsilylmethyl)butanoate" "butanoic acid,3-oxo-2-[(trimethylsilyl)methyl]-, ethyl ester" "acetoaceticacid, 2-[(trimethylsilyl)methyl]-, ethyl ester (8ci); ethyl2-(trimethylsilylmethyl)acetoacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -796490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     740.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-513170.0
 }

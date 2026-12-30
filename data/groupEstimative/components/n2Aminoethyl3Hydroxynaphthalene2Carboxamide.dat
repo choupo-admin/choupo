@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(2-azanylethyl)-3-oxidanyl-naphthalene-2-carboxamide" "2-naphthalenecarboxamide, n-(2-aminoethyl)-3-hydroxy-" "n-(2-aminoethyl)(3-hydroxy(2-naphthyl))carboxamide" "n-(2-aminoethyl)-3-hydroxy-2-naphthamide" "2-naphthalenecarboxamide,n-(2-aminoethyl)-3-hydroxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -98150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     586.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=140310.0
 }

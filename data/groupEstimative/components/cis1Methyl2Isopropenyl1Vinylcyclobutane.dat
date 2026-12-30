@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r,2s)-1-ethenyl-1-methyl-2-prop-1-en-2-yl-cyclobutane" "cyclobutane, 1-ethenyl-1-methyl-2-(1-methylethenyl)-, (1r,2s)-rel-" "(1r,2s)-1-ethenyl-1-methyl-2-prop-1-en-2-ylcyclobutane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   52880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     488.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=235900.0
 }

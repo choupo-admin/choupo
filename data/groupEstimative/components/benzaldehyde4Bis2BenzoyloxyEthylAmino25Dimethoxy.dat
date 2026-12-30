@@ -40,6 +40,7 @@ groups
 aliases     ( "2-[(4-methanoyl-2,5-dimethoxy-phenyl)-[2-(phenylcarbonyloxy)ethyl]amino]ethyl benzoate" "benzaldehyde, 4-(bis(2-(benzoyloxy)ethyl)amino)-2,5-dimethoxy-" "4-[bis[2-(benzoyloxy)ethyl]amino]-2,5-dimethoxybenzaldehyde" "2-[n-(2-benzoyloxyethyl)-4-formyl-2,5-dimethoxyanilino]ethyl benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -680450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1092.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-191200.0
 }

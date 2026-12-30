@@ -35,6 +35,7 @@ groups
 aliases     ( "methanamine" "monomethylamine" "aminomethane" "carbinamine" "mercurialin" "n-methylamine" "methylamine solutions" "anhydrous methylamine" "methylaminen" "metilamine" "metyloamina" "methylamine solution" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -30180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     246.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=23990.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "7-thiabicyclo[4.1.0]heptane" "1,2-epithiocyclohexane" "1,2-cyclohexylene sulfide" "cyclohexane, 1,2-epithio-" "cyclohexene, sulfide" "cyclohexene episulfide" "7-thiabicyclo(4.1.0)heptane" "cyclohexane,2-epithio-" "7-thiabicyclo(4.1.0)heptane (8ci)(9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   17530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     279.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=148900.0
 }

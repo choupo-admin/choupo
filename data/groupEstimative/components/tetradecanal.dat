@@ -35,6 +35,7 @@ groups
 aliases     ( "myristaldehyde" "myristic aldehyde" "n-tetradecanal" "tetradecyl aldehyde" "myristylaldehyde" "1-tetradecanal" "tetradecylaldehyde" "aldehyde c-14" "aldehyde c-14, myristic" "c-14 aldehyde, myristic" "tetradecanaldehyde" "myristyl aldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -417870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     719.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-32520.0
 }

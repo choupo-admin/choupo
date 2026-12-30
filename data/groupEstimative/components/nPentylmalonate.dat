@@ -35,6 +35,7 @@ groups
 aliases     ( "2-pentylpropanedioic acid" "malonic acid, pentyl-" "heptanoic acid, carboxy-" "2-pentylmalonate" "n-pentylmalonic acid" "2-pentylmalonic acid" "2-pentyl-propanedioic acid" "propanedioic acid, pentyl-" "1,1-hexanedicarboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -914270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     564.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-673780.0
 }

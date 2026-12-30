@@ -35,6 +35,7 @@ groups
 aliases     ( "hexyl ethanoate" "n-hexyl acetate" "1-hexyl acetate" "acetic acid hexyl ester" "n-hexyl ethanoate" "hexylacetat" "hexyl alcohol, acetate" "l-hexyl acetate" "hexyl acetate (natural)" "hexanol, acetate, branched and linear" "hexylester kyseliny octove" "acetic acid, hexyl esters mixture" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -525730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     518.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-293890.0
 }

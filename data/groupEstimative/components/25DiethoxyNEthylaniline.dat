@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-diethoxy-n-ethyl-aniline" "n-ethyl-2,5-diethoxyaniline" "benzenamine, 2,5-diethoxy-n-ethyl-" "benzenamine,2,5-diethoxy-n-ethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -288390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     567.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=22700.0
 }

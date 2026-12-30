@@ -35,6 +35,7 @@ groups
 aliases     ( "9,10-bis(oxidanyl)-2,3-dihydroanthracene-1,4-dione" "2,3-dihydro-9,10-dihydroxy-1,4-anthracenedione" "leuco-1,4-dihydroxyanthraquinone" "2,3-dihydro-9,10-dihydroxyanthracene-1,4-dione" "1,4-anthracenedione, 2,3-dihydro-9,10-dihydroxy-" "2,3-dihydro-1,4-dihydroxyanthraquinone" "leucoquinazarin" "2,4-dihydroxyanthraquinone" "9, 2,3-dihydro-1,4-dihydroxy-" "anthraquinone,3-dihydro-1,4-dihydroxy" "anthraquinone, 2,3-dihydro-1,4-dihydroxy" "9,10-dihydroxy-2,3-dihydro-anthracene-1,4-dione" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -470670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     341.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-231260.0
 }

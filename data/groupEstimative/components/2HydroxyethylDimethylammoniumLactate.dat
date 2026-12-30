@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(dimethylamino)ethanol;2-oxidanylpropanoic acid" "propanoic acid, 2-hydroxy-, compd. with 2-(dimethylamino)ethanol (1:1)" "n,n-dimethylaminoethanol lactate" "2-(dimethylamino)ethanol; 2-hydroxypropanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -891910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     697.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-605910.0
 }

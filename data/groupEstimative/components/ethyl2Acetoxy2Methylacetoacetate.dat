@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-acetyloxy-2-methyl-3-oxidanylidene-butanoate" "ethyl 2-acetyllactate acetate" "ethyl 2-acetyloxy-2-methyl-3-oxobutanoate" "butanoic acid, 2-(acetyloxy)-2-methyl-3-oxo-, ethyl ester" "butanoic acid,2-(acetyloxy)-2-methyl-3-oxo-, ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -984980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     596.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-721920.0
 }

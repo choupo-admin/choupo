@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-tert-butylcyclohexen-1-yl) hexanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -598970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     717.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-178910.0
 }

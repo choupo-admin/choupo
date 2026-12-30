@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylbut-3-yn-2-ol" "methylphenylethynylcarbinol" "3-butyn-2-ol, 2-phenyl-" "3-hydroxy-3-phenyl-1-butyne" "3-phenyl-butin-1-ol-(3) [german]" "alpha-ethynyl-alpha-methylbenzyl alcohol" "alpha-ethynyl-alpha-methylbenzenemethanol" "benzenemethanol, alpha-ethynyl-alpha-methyl-" "benzyl alcohol, alpha-ethynyl-alpha-methyl-" "benzenemethanol, .alpha.-ethynyl-.alpha.-methyl-" "3-phenyl-butin-1-ol-(3)" "kslsobuaifeglt-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   117720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     420.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=234820.0
 }

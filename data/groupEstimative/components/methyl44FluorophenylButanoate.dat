@@ -35,6 +35,7 @@ groups
 aliases     ( "butyric acid, 4-(p-fluorophenyl)-, methyl ester" "4-(4-fluorophenyl)butanoic acid methyl ester" "4-(p-fluorophenyl)butyric acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -558700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     554.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-360660.0
 }

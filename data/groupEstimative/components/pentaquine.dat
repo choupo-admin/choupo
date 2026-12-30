@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(6-methoxyquinolin-8-yl)-n'-propan-2-yl-pentane-1,5-diamine" "pentachinum" "pentachina [dcit]" "pentaquine [inn:ban]" "pentaquinum [inn-latin]" "1,5-pentanediamine, n-(6-methoxy-8-quinolinyl)-n'-(1-methylethyl)-" "pentachina" "pentaquina" "pentaquinum" "5428-64-8 (phosphate[1:1])" "n-(6-methoxyquinolin-8-yl)-n'-propan-2-ylpentane-1,5-diamine" "n-(6-methoxyquinolin-8-yl)-n'-(propan-2-yl)pentane-1,5-diamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -7960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     725.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=448870.0
 }

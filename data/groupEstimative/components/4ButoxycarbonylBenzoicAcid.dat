@@ -35,6 +35,7 @@ groups
 aliases     ( "4-butoxycarbonylbenzoic acid" "1,4-benzenedicarboxylic acid, monobutyl ester" "1,4-benzenedicarboxylic acid, 1-butyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -733500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     615.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-501340.0
 }

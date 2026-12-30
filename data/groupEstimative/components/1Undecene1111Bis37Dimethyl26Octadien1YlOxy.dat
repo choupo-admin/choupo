@@ -35,6 +35,7 @@ groups
 aliases     ( "11,11-bis(3,7-dimethylocta-2,6-dienoxy)undec-1-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -397740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1328.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=372220.0
 }

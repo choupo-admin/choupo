@@ -35,6 +35,7 @@ groups
 aliases     ( "cis-p-2-menthen-1-ol" "2-cyclohexen-1-ol, 4-(1,1-dimethylethyl)-" "2-cyclohexen-1-ol,4-(1,1-dimethylethyl)-trans-" "2-cyclohexen-1-ol, 4-(1,1-dimethylethyl)-, trans-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -318950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     447.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-53960.0
 }

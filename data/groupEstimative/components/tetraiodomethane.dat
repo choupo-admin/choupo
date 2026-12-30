@@ -35,6 +35,7 @@ groups
 aliases     ( "tetrakis(iodanyl)methane" "carbon tetraiodide" "methane, tetraiodo-" "carbon iodide" "periodomethane" "tetraiodo methane" "carbontetraiodide (6ci,8ci);carbon iodide (ci4);tetraiodomethane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   234760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     378.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=192860.0
 }

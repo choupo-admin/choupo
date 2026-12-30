@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloro-alpha-methylphenylacetic acid" "dl-4-chloro-alpha-methylphenylacetic acid" "dl-p-chloro-.alpha.-methylphenylacetic acid" "benzeneacetic acid, 4-chloro-.alpha.-methyl-" "dl-2-(4-chlorophenyl)propanoic acid" "4-chloro methylphenylacetic acid" "yozilqvniwnpfp-uhfffaoysa-" "4-chloro-a-methylphenylacetic acid" "2-(4-chlorophenyl)-propionic acid" "4-chloro phenyl propionic acid" "dl-4-chloro-" "a-methylphenylacetic acid" "k708" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -375320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     471.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-230600.0
 }

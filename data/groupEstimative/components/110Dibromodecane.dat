@@ -35,6 +35,7 @@ groups
 aliases     ( "1,10-bis(bromanyl)decane" "decamethylene dibromide" "decane, 1,10-dibromo-" "1,10-dibromo-decan" "1,10-decamethylene bromide" "1,10-dibromodecan" "decane,10-dibromo-" "1,10-dibromo-decane" "1,10-decamethylene dibromide" "i610" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -197070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     647.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=61960.0
 }

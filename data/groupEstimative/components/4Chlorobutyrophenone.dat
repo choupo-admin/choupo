@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranyl-1-phenyl-butan-1-one" "4-chloro-1-phenylbutan-1-one" "gamma-chlorobutyrophenone" ".gamma.-chlorobutyrophenone" "4-chloro-1-oxo-1-phenylbutane" "4-chloro-1-phenyl-1-butanone" "1-butanone, 4-chloro-1-phenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -141520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     499.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=4880.0
 }

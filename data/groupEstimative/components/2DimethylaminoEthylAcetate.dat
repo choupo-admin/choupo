@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(dimethylamino)ethyl ethanoate" "2-dimethylaminoethyl acetate" "dimethylaminoethanol acetate" "dimethylaminoethyl acetate" "2-dimethylaminoethanol acetate" "agn-pc-0cynu0" "2-dimethylaminoethyl acrylate" "golsfpmyaslxjc-uhfffaoysa-" "acetic acid,2-(dimethylamino)ethyl ester" "acetic acid 2-(dimethylamino)ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -416920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     457.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-199950.0
 }

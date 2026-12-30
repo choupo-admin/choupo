@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(2-sulfanylethyl) pentanedioate" "pentanedioic acid, bis(2-mercaptoethyl) ester" "pentanedioic acid, 1,5-bis(2-mercaptoethyl) ester" "bis(2-mercaptoethyl) glutarate" "pentanedioic acid,1,5-bis(2-mercaptoethyl) ester" "pentanedioicacid, bis(2-mercaptoethyl) ester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -786690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     734.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-537060.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(2e,4e)-octadeca-2,4-dienoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1129650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1745.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-219460.0
 }

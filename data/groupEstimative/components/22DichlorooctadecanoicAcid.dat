@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-bis(chloranyl)octadecanoic acid" "dihydrooctadecanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -805350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     938.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-264250.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[2-(2-ethylbutanoyloxy)ethoxy]ethoxy]ethyl 2-ethylbutanoate" "triglycol dihexoate" "triglycol dicaproate" "flexol plasticizer 3gh" "triethylene glycol bis(2-ethylbutyrate)" "triethyleneglycol diethyl butyrate" "triethylene glycol di-2-ethylbutyrate" "butanoic acid, 2-ethyl-, 1,2-ethanediylbis(oxy-2,1-ethanediyl) ester" "triethylene glycol di(2-ethyl butyrate)" "triethylene glycol bis(2-ethyl butyrate)" "butyric acid, 2-ethyl-, diester with triethylene glycol" "triglycol di-(2-ethylbutyrate)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1324410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     963.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-734940.0
 }

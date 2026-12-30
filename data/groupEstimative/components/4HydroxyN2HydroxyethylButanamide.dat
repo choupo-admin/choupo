@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(2-hydroxyethyl)-4-oxidanyl-butanamide" "butanamide, 4-hydroxy-n-(2-hydroxyethyl)-" "etoxybamide" "etoxybamide [inn]" "butyramide, 4-hydroxy-n-(2-hydroxyethyl)-" "4-hydroxy-n-(2-hydroxyethyl)butyramide" "n-(2-hydroxyethyl)-4-hydroxybutyramide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -530740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     558.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-313530.0
 }

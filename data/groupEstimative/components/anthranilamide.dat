@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanylbenzamide" "2-aminobenzamide" "benzamide, 2-amino-" "o-aminobenzamide" "benzamide, o-amino-" "anthranilimidic acid" "aminobenzamide" "2-carbamoylaniline" "anthranilamide (van)" "anthranilic acid amide" "o-aminobenzamide (van)" "2-aminobenzamide (van)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -7750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     445.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=114820.0
 }

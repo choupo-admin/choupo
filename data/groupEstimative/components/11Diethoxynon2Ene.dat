@@ -35,6 +35,7 @@ groups
 aliases     ( "2-nonene, 1,1-diethoxy-" "trans-2-nonene-1-al diethyl acetal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -464150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     668.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-73640.0
 }

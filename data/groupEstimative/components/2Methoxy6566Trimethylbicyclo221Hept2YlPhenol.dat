@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxy-6-(2,3,3-trimethyl-5-bicyclo[2.2.1]heptanyl)phenol" "phenol, 2-methoxy-6-(5,6,6-trimethylbicyclo(2.2.1)hept-2-yl)-" "phenol, 2-methoxy-6-(5,6,6-trimethylbicyclo[2.2.1]hept-2-yl)-" "2-methoxy-6-(5,6,6-trimethyl-2-norbornyl)phenol" "phenol, 2-methoxy-6-(5,6,6-trimethyl-2-norbornyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -385020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     525.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=16200.0
 }

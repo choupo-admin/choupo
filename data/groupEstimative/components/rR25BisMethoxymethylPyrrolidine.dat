@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r,5r)-2,5-bis(methoxymethyl)pyrrolidine" "(r,r)-(-)-2,5-bis(methoxymethyl)pyrrolidine" "[(2r,5r)-5-(methoxymethyl)pyrrolidin-2-yl]methoxymethane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -394940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     391.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-76970.0
 }

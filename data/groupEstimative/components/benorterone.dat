@@ -35,6 +35,7 @@ groups
 aliases     ( "(3s,3as,5as,5br,10ar,10bs)-3,3a,5b-trimethyl-3-oxidanyl-1,2,4,5,5a,6,7,10,10a,10b-decahydrocyclopenta[a]fluoren-8-one" "benorterone [usan:inn]" "benorteronum [inn-latin]" "benorterona" "benorteronum" "17-alpha-methyl-b-nortestosterone" "17beta-hydroxy-17-methyl-b-norandrost-4-en-3-one" "benorterone (usan/inn)" "17-beta-hydroxy-17-methyl-b-norandrost-4-en-3-one" "b-norandrost-4-en-3-one, 17-beta-hydroxy-17-methyl-" "b-norandrost-4-en-3-one, 17-hydroxy-17-methyl-, (17beta)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -407510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     667.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=32730.0
 }

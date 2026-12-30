@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-but-2-enedioic acid;n,n-dimethyl-2-[3-(1-pyridin-2-ylethyl)-1h-inden-2-yl]ethanamine" "fenistil-retard" "forhistal maleate" "dimethinden maleate" "dimetindene maleate" "fenistil" "dimethpyrindene maleate" "forthistal maleate" "dimetindene hydrogen maleate" "triten" "dimethindene malenate" "forhistal maleate (tn)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -549020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1000.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-81420.0
 }

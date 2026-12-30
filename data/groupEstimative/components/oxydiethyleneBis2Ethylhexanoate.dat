@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-(2-ethylhexanoyloxy)ethoxy]ethyl 2-ethylhexanoate" "hexanoic acid, 2-ethyl-, oxydi-2,1-ethanediyl ester" "hexanoic acid, 2-ethyl-, 1,1'-(oxydi-2,1-ethanediyl) ester" "peg-2 dioctanoate" "diethylene glycol dioctanoate" "hexanoic acid,2-ethyl-, 1,1'-(oxydi-2,1-ethanediyl) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1233470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1029.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-613100.0
 }

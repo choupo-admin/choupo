@@ -35,6 +35,7 @@ groups
 aliases     ( "p-butoxyaniline" "benzenamine, 4-butoxy-" "p-butyloxyaniline" "4-n-butoxyaniline" "aniline, p-butoxy-" "4-butyloxybenzenamine" "aminophenyl-n-butyl ether" "p-aminophenol n-butyl ether" "4-butoxyphenylamine" "4-butyloxyaniline" "4-(butyloxy)aniline" "(4-butoxyphenyl)amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -123100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     495.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=97550.0
 }

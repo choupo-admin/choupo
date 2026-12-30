@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylsulfanylphenol" "2-(methylthio)phenol" "phenol, 2-(methylthio)-" "2-(methylsulfanyl)phenol" "phenol, o-(methylthio)-" "o-hydroxythioanisole" "o-(methylthio)phenol" "(2-hydroxy)thioanisole" "methyl(2-hydroxyphenyl)sulfide" "2-methylmercaptophenol" "hydroxythioanisole, o-" "2-(hydroxy)thioanisole" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -86720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     410.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1030.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "n-octadecyl-1-oxidanyl-naphthalene-2-carboxamide" "1-hydroxy-n-octadecyl-2-naphthamide" "2-naphthamide, 1-hydroxy-n-octadecyl-" "2-naphthalenecarboxamide,1-hydroxy-n-octadecyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -462180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1157.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=208580.0
 }

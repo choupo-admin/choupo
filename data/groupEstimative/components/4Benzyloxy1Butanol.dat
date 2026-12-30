@@ -35,6 +35,7 @@ groups
 aliases     ( "4-phenylmethoxybutan-1-ol" "4-(benzyloxy)butan-1-ol" "tetramethylene glycol monobenzyl ether" "1-butanol, 4-(benzyloxy)-" "4-benzyl-oxy-1-butanol" "1-butanol,4-(phenylmethoxy)-" "1-butanol, 4-(phenylmethoxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -318290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     540.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-87670.0
 }

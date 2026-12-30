@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylsulfanylpropyl ethanoate" "1-propanol, 3-(methylthio)-, acetate" "3-(methylsulfanyl)propyl acetate" "3-methylthiopropyl acetate" "3-methylsulfanylpropyl acetate" "3-(methylthio)-1-propanol acetate" "r583" "1-propanol,3-(methylthio)-, acetate (8ci,9ci);3-acetoxypropyl methyl sulfide;acetic acid 3-(methylthio)propyl ester;methionyl acetate;3-(methylthio)-propyl acetate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -442580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     502.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-277610.0
 }

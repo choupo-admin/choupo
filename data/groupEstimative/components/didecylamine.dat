@@ -35,6 +35,7 @@ groups
 aliases     ( "n-decyldecan-1-amine" "di-n-decylamine" "1-decanamine, n-decyl-" "amines, di-c10-25-alkyl" "didecyl amine" "didecylamine;" "bis(decyl)amine" "di(c10-c25)alkyl" "n-decyl-1-decanamine" "di-n-decylamine, pract" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -402660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     975.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=206910.0
 }

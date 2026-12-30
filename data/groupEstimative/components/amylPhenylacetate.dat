@@ -35,6 +35,7 @@ groups
 aliases     ( "pentyl 2-phenylethanoate" "pentyl phenylacetate" "benzeneacetic acid, pentyl ester" "amylphenyl acetate" "pentyl 2-phenylacetate" "n-amyl phenylacetate" "benzeneacetic acid,pentyl ester" "acetic acid, phenyl-, pentyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -392400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     607.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-139380.0
 }

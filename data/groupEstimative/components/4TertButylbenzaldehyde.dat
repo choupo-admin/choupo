@@ -40,6 +40,7 @@ groups
 aliases     ( "p-t-butylbenzaldehyde" "p-tertbutyl benzaldehyde" "4-(tert-butyl)benzaldehyde" "benzaldehyde, 4-(1,1-dimethylethyl)-" "p-tert-butylbenzaldehyde" "4-tert-butyl benzaldehyde" "4-tert-butyl-benzaldehyde" "p-tert-butylbenzaldehyde, g" "benzaldehyde, p-tert-butyl-" "p-tertiary-butyl benzaldehyde" "4-(1,1-dimethylethyl)-benzaldehyde" "o223" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   22390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     513.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=191320.0
 }

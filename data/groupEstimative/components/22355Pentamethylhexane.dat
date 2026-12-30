@@ -35,6 +35,7 @@ groups
 aliases     ( "hexane, 2,2,3,5,5-pentamethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -293150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     497.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=44980.0
 }

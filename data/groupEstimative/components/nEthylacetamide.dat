@@ -35,6 +35,7 @@ groups
 aliases     ( "n-ethylethanamide" "acetamidoethane" "acetamide, n-ethyl-" "acetoethylamide" "ethylacetamide" "n-acetylethylamine" "n-aethylacetamid [german]" "n-aethylacetamid" "n-acetyl-2-arylethylamine" "n-acetyl-2-arylethylamines" "m760" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -185000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     379.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-56730.0
 }

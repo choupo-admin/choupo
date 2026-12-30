@@ -35,6 +35,7 @@ groups
 aliases     ( "1-ethoxy-4-methyl-benzene" "p-ethoxytoluene" "benzene, 1-ethoxy-4-methyl-" "ethyl p-tolyl ether" "phenetole, p-methyl-" "1-ethoxy-4-methylbenzene" "p-methylphenetole" "4-ethoxy-1-methylbenzene" "benzene,1-ethoxy-4-methyl-" "phenetole, p-methyl- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -136250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     405.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=22680.0
 }

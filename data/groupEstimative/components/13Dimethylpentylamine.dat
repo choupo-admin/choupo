@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methylhexan-2-amine" "methylhexaneamine" "2-amino-4-methylhexane" "forthan" "forthane" "1,3-dimethylamylamine" "4-methyl-2-hexylamine" "2-hexanamine, 4-methyl-" "methylhexanamine" "dimethylamylamine" "pentylamine, 1,3-dimethyl-" "4-methyl-2-hexanamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -164580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     461.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=69630.0
 }

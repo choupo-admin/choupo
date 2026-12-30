@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-chloranyl-3-methyl-phenoxy)ethanol" "ethanol, 2-(4-chloro-m-tolyl)-," "2-(4-chloro-3-methylphenoxy)ethanol" "2-(4-chloro-meta-tolyl-oxy)-ethanol" "2-(4-chloro-3-methylphenoxy)ethan-1-ol" "ethanol, 2-(4-chloro-3-methylphenoxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -315690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     483.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-135700.0
 }

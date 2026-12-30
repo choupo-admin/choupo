@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-morpholin-4-ylethoxy)ethanamine" "2-[2-(Morpholin-4-yl)ethoxy)ethylamine" "2-[2-(morpholin-4-yl)ethoxy]ethan-1-amine" "4-[2-(2-Aminoethoxy)ethyl]morpholine" "Ethanamine, 2-[2-(4-morpholinyl)ethoxy]-" "Morpholine, 4-[2-(2-aminoethoxy)ethyl]-" "4-((2-Aminoethoxy)ethyl)morpholine" "2-(2-Morpholin-4-yl-ethoxy)-ethylamine" "2-(2-Morpholinoethoxy)ethanamine" "4-[(2-AMINOETHOXY)ETHYL]MORPHOLINE" "2-(2-Morpholin-4-yl)ethoxy)ethylamine" "Ethanamine, 2-(2-(4-morpholinyl)ethoxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -290530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     487.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=46850.0
 }

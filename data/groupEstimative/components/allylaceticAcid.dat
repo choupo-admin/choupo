@@ -35,6 +35,7 @@ groups
 aliases     ( "pent-4-enoic acid" "4-pentenoic acid" "3-vinylpropionic acid" "delta 4-pentenoic acid" ".delta.4-pentenoic acid" "allylessigsaeure" "4-pentensaeure" "4-pentenic acid" "4-penten-1-oic acid" "delta(4)-pentenoic acid" "hvamzgadvcbiti-uhfffaoysa-" "c5:1n-1" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -371370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     399.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-264850.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(naphthalen-1-ylmethyl)ethanamide" "n-(1-naphthylmethyl)acetamide" "n-(naphthalen-1-ylmethyl)acetamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   45370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     508.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=228480.0
 }

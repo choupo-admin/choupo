@@ -35,6 +35,7 @@ groups
 aliases     ( "7-bromanyl-6-methoxy-2,7-dimethyl-octan-1-ol" "7-bromo-6-methoxy-2,7-dimethyloctan-1-ol" "1-octanol, 7-bromo-6-methoxy-2,7-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -547800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     639.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-187800.0
 }

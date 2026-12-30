@@ -35,6 +35,7 @@ groups
 aliases     ( "n-[[4-[2-(dimethylamino)ethoxy]phenyl]methyl]-3,4,5-trimethoxy-benzamide" "tigan" "tribenzagan" "benzacot" "stemetic" "tebamide" "trimetobenzamida" "trimethobenzamidum" "trimazide" "trimethobenzamidum [inn-latin]" "trimethobenzamide [inn]" "trimethobenzamide (inn)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -570050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     865.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-36510.0
 }

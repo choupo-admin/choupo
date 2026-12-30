@@ -35,6 +35,7 @@ groups
 aliases     ( "1-chloranyl-2-(chloromethyl)-3-fluoranyl-benzene" "1-chloro-2-(chloromethyl)-3-fluorobenzene" "benzene, 1-chloro-2-(chloromethyl)-3-fluoro-" "1-chloro-2-chloromethyl-3-fluoro-benzene" "2,alpha-dichloro-6-fluorotoluene" "alpha,2-dichloro-6-fluorotoluene" "3-chloro-2-(chloromethyl)-1-fluorobenzene" "oxcl1" "a-chloro-o-xylene" "2-chloro-6-fluorobenzylchloride" "mjgolnnlnqqihr-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -201810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     408.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-117460.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-(2-methylbutyl)phenyl] 4-(4-heptylphenyl)benzoate" "(1,1'-biphenyl)-4-carboxylic acid, 4'-heptyl-, 4-((2s)-2-methylbutyl)phenyl ester" "[1,1'-biphenyl]-4-carboxylic acid, 4'-heptyl-, 4-(2-methylbutyl)phenyl ester" "[1,1'-biphenyl]-4-carboxylic acid, 4'-heptyl-, 4-[(2s)-2-methylbutyl]phenyl ester" "(s)-4-(2-methylbutyl)phenyl 4'-heptyl(1,1'-biphenyl)-4-carboxylate" "[4-[(2s)-2-methylbutyl]phenyl] 4-(4-heptylphenyl)benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -330550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1067.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=205670.0
 }

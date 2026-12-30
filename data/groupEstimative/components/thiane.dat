@@ -35,6 +35,7 @@ groups
 aliases     ( "pentamethylene sulfide" "tetrahydrothiopyran" "2h-thiopyran, tetrahydro-" "tetrahydro-2h-thiopyran" "thiacyclohexane" "tetrahydrothiopyrane" "penthiophane" "tetrahydrothiapyran" "tetrahydro-thiopyran" "pentamethyl ene sulfide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -26610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     412.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=63240.0
 }

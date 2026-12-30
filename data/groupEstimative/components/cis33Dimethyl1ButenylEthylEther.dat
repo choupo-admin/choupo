@@ -35,6 +35,7 @@ groups
 aliases     ( "1-ethoxy-3,3-dimethyl-but-1-ene" "1-ethoxy-3,3-dimethylbut-1-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -232200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     433.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-5460.0
 }

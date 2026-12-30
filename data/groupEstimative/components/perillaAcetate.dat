@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-prop-1-en-2-ylcyclohexen-1-yl)methyl ethanoate" "perillyl acetate" "1-cyclohexene-1-methanol, 4-(1-methylethenyl)-, acetate" "dihydrocuminyl acetate" "menthadien-7-carbinyl acetate" "1,8-p-menthadien-7-yl acetate" "p-mentha-1,8-dien-7-yl acetate" "p-mentha-1,8-dien-7-ol, acetate" "4-isopropenyl-1-cyclohexene carbinyl acetate" "(4-isopropenyl-1-cyclohexen-1-yl)methyl acetate" "4-(1-methylvinyl)cyclohex-1-ene-1-methyl acetate" "4-(1-methylethenyl)-1-cyclohexene-1-methyl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -392020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     591.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-136140.0
 }

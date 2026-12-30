@@ -35,6 +35,7 @@ groups
 aliases     ( "13h-dibenzo(a,c)fluorene" "1,2,3,4-dibenzfluorene" "13h-indeno(1,2-l)phenanthrene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   438010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     430.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=618200.0
 }

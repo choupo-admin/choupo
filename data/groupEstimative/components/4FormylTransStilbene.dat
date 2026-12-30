@@ -40,6 +40,7 @@ groups
 aliases     ( "4-(2-phenylethenyl)benzaldehyde" "benzaldehyde, 4-[(1e)-2-phenylethenyl]-" "4-stilbenecarboxaldehyde(6ci,8ci); 4-(2-phenylethenyl)benzaldehyde; 4-formylstilbene;4-styrylbenzaldehyde; p-formylstilbene; p-styrylbenzaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   302330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     595.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=414790.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-methylphenyl) 2-chloranylbenzoate" "(4-methylphenyl) 2-chlorobenzoate" "(4-methylphenyl)2-chlorobenzoate" "2-chlorobenzoic acid, 4-tolyl ester" "benzoic acid,2-chloro-, 4-methylphenyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -215190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     560.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-49740.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[1-(4-hydroxyphenyl)cyclohexyl]phenol" "bisphenol z" "1,1-bis(4-hydroxyphenyl)cyclohexane" "4,4'-cyclohexane-1,1-diyldiphenol" "4,4'-(cyclohexane-1,1-diyl)diphenol" "phenol,4'-cyclohexylidenebis-" "4-[(4-hydroxyphenyl)cyclohexyl]phenol" "i099" "brd-k26589290-001-01-4" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -226850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     736.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=35220.0
 }

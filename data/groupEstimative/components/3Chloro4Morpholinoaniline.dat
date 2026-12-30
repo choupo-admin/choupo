@@ -35,6 +35,7 @@ groups
 aliases     ( "3-chloranyl-4-morpholin-4-yl-aniline" "3-chloro-4-morpholin-4-yl-phenylamine" "n-(4-amino-2-chlorophenyl)morpholine" "benzenamine, 3-chloro-4-(4-morpholinyl)-" "3-chloro-4-(morpholin-4-yl)aniline" "3-chloro-4-morpholin-4-ylphenylamine" "3-chloro-4-morpholin-4-ylaniline" "3-chloro-4-(4-morpholinyl)aniline" "n-(2-chloro-4-aminophenyl)morpholine" "3-chloro-4-(4-morpholinyl)phenylamine" "sdccgmls-0024661.p002" "aniline, 3-chloro-4-(morpholin-4-yl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     468.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=249910.0
 }

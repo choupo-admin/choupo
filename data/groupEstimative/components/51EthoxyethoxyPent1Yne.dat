@@ -35,6 +35,7 @@ groups
 aliases     ( "1-pentyne, 5-(1-ethoxyethoxy)-" "5-(1-ethoxyethoxy)-1-pentyne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -206910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     489.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=35530.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(phenylmethylidene)octanal" "2-benzylideneoctanal" "octanal, 2-(phenylmethylene)-" ".alpha.-hexylcinnamaldehyde" "alpha-hexylcinnamic aldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -94550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     641.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=159980.0
 }

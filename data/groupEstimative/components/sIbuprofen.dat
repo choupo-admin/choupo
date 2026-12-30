@@ -35,6 +35,7 @@ groups
 aliases     ( "(2s)-2-[4-(2-methylpropyl)phenyl]propanoic acid" "dexibuprofen" "s(+)-ibuprofen" "seractil" "(s)-2-(4-isobutylphenyl)propanoic acid" "(s)-(+)-2-(4-isobutylphenyl)propionic acid" "(+)-(s)-p-isobutylhydratropic acid" "(s)-(+)-4-isobutyl-alpha-methylphenylacetic acid" "neoprofen" "benzeneacetic acid, alpha-methyl-4-(2-methylpropyl)-, (s)-" "dexibuprofene" "dexibuprofeno" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -447420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     583.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-187430.0
 }

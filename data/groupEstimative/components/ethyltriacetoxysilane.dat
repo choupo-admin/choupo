@@ -40,6 +40,7 @@ groups
 aliases     ( "[diacetyloxy(ethyl)silyl] ethanoate" "triacetoxy(ethyl)silane" "silanetriol, ethyl-, triacetate" "ethylsilanetriyl triacetate" "(triacetoxy)ethylsilane" "silanetriol, 1-ethyl-, 1,1,1-triacetate" "[diacetyloxy(ethyl)silyl] acetate" "silanetriol,ethyl-, triacetate (6ci,7ci,8ci,9ci);ac 3034;e 6345;ethylsilanetrioltriacetate;ethyltriacetoxysilane;triacetoxyethylsilane;tris(acetyloxy)ethylsilane;ethylsilanetriyl triacetate;silanetriol, 1-ethyl-, triacetate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1271910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     747.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1019390.0
 }

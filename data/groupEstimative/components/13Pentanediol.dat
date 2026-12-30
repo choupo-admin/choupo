@@ -35,6 +35,7 @@ groups
 aliases     ( "pentane-1,3-diol" "(?a'a a'a currency)-1,4-pentanediol;3-hydroxy-1-pentanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -456270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     443.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-284860.0
 }

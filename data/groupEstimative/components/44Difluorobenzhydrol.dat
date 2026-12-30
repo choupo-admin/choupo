@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(4-fluorophenyl)methanol" "bis-(4-fluorophenyl)-methanol" "4,4'-diflurobenzylmethanol" "bis-(4-fluoro-phenyl)-methanol" "bis(4-fluorophenyl)methan-1-ol" "4,4'-difluoro benzhydrol" "4,4'-difluorobenzylmethanol" "bis(4-fluorophenyl) carbinol" "bis(4-fluorophenyl)-methanol" "bis-(4-fluorophenyl)methanol" "4,4'-difluorobenzhydryl alcohol" "benzenemethanol, 4-fluoro-alpha-(4-fluorophenyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -411260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     541.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-264740.0
 }

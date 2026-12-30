@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylpropoxymethanol" "methanol, (2-methylpropoxy)-" "methanol, 1-(2-methylpropoxy)-" "methanol,1-(2-methylpropoxy)-" "methanol,(2-methylpropoxy)- (9ci); methanol, isobutoxy- (8ci); formit ib; isobutylhemiformal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -436260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     403.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-253040.0
 }

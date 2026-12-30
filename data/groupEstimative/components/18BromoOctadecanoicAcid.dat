@@ -35,6 +35,7 @@ groups
 aliases     ( "18-bromanyloctadecanoic acid" "octadecanoic acid, 18-bromo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -738790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     961.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-228910.0
 }

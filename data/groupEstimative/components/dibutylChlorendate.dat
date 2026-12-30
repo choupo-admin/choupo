@@ -36,6 +36,7 @@ groups
 aliases     ( "dibutyl 1,2,3,4,7,7-hexakis(chloranyl)bicyclo[2.2.1]hept-2-ene-5,6-dicarboxylate" "chlorendic acid dibutyl ester" "dibutyl 1,4,5,6,7,7-hexachlorobicyclo(2.2.1)hept-5-ene-2,3-dicarboxylate" "dibutyl 1,4,5,6,7,7-hexachlorobicyclo[2.2.1]hept-5-ene-2,3-dicarboxylate" "bicyclo(2.2.1)hept-5-ene-2,3-dicarboxylic acid, 1,4,5,6,7,7-hexachloro-, dibutyl ester" "bicyclo[2.2.1]hept-5-ene-2,3-dicarboxylic acid, 1,4,5,6,7,7-hexachloro-, dibutyl ester" "bicyclo(2.2.1)hept-5-ene-2,3-dicarboxylic acid, 1,4,5,6,7,7-hexachloro-, 2,3-dibutyl ester" "bicyclo[2.2.1]hept-5-ene-2,3-dicarboxylic acid, 1,4,5,6,7,7-hexachloro-, 2,3-dibutyl ester" "5-norbornene-2, 1,4,5,6,7,7-hexachloro-, dibutyl ester" "bicyclo[2.2.1]hept-5-ene-2, 1,4,5,6,7,7-hexachloro-, dibutyl ester" "5-norbornene-2,3-dicarboxylic acid, 1,4,5,6,7,7-hexachloro-, dibutyl ester" "5-norbornene-2,3-dicarboxylic acid, 1,4,5,6,7,7-hexachloro-, dibutyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -964230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     992.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-519560.0
 }

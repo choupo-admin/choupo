@@ -40,6 +40,7 @@ groups
 aliases     ( "hexoxy(trimethyl)silane" "silane, (hexyloxy)trimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -472930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     644.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-184860.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopropyl(phenyl)methanol" "cyclopropylphenylcarbinol" "cyclopropyl phenyl carbinol" "cyclopropyl phenylmethanol" "cyclopropylphenylmethan-1-ol" "a-cyclopropylbenzyl alcohol" "cyclopropyl-phenyl-methanol" "(1)-alpha-cyclopropylbenzyl alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -97910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     390.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=67220.0
 }

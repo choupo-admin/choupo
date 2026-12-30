@@ -35,6 +35,7 @@ groups
 aliases     ( "(3-methoxyphenyl)methanamine" "m-methoxybenzylamine" "1-(3-methoxyphenyl)methanamine" "benzenemethanamine, 3-methoxy-" "methoxybenzylamine, 3-" "(3-methoxyphenyl)methylamine" "benzylamine, m-methoxy-" "sz4" "3-(aminomethyl)anisole" "3-(aminomethyl)phenyl methyl ether" "benzenemethanamine, 3-methoxy- (9ci)" "(3-methoxyphenyl)methanamine;3-methoxy-benzenemethanamin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -81820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     417.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=80710.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(1,1-diphenylethoxy)-n,n-dimethyl-ethanamine" "mephenhydramine" "theadrylettae" "moxastin" "therdryl" "mephenhydraminum" "moxastinum [inn-latin]" "2-(1,1-diphenylethoxy)-n,n-dimethylethanamine" "substanz nr. 1934 [german]" "2-(1,1-diphenylethoxy)-n,n-dimethylethylamine" "ethylamine, n,n-dimethyl-2-(1,1-diphenylethoxy)-" "ethylamine, 2-(1,1-diphenylethoxy)-n,n-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -15230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     632.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=334120.0
 }

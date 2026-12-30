@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl octadeca-9,12-dienoate" "9,12-octadecadienoic acid, ethyl ester" "9,12-octadecadienoic acid (9z,12z)-, ethyl ester" "9,12-octadecadienoic acid, ethyl ester, (e,e)-" "9,12-octadecadienoicacid (9z,12z)-, ethyl ester" "9,12-octadecadienoicacid (z,z)-, ethyl ester; linoleic acid, ethyl ester (6ci,8ci); ethyl(z,z)-9,12-octadecadienoate; ethyl cis,cis-9,12-octadecadienoate; ethyllinolate; ethyl linoleate; mandenol; nikkol vf-e" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -538970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     973.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-32410.0
 }

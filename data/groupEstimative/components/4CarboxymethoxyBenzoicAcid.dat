@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(2-hydroxy-2-oxoethyloxy)benzoic acid" "4-carboxyphenoxyacetic acid" "p-carboxyphenoxyacetic acid" "a-carboxy-p-anisic acid" "4-(carboxymethyloxy)benzoic acid" "benzoic acid,4-(carboxymethoxy)-" "benzoic acid, 4-(carboxymethoxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -836790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     511.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-665140.0
 }

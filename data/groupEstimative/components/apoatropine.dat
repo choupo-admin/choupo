@@ -35,6 +35,7 @@ groups
 aliases     ( "(8-methyl-8-azabicyclo[3.2.1]octan-3-yl) 2-phenylprop-2-enoate" "apoatropin" "apohyoscyamin" "apohyoscyamine" "atropamine" "atropyltropeine" "atropamin" "tropine, atropate (ester)" "1-.alpha.-h,5-.alpha.-h-tropan-3-.alpha.-ol, atropate" "1-alpha-h,5-alpha-h-tropan-3-alpha-ol, atropate (ester)" "benzeneacetic acid, .alpha.-methylene-, 8-methyl-8-azabicyclo[3.2.1]oct-3-yl ester, endo-" "benzeneacetic acid, alpha-methylene-, (3-endo)-8-methyl-8-azabicyclo(3.2.1)oct-3-yl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -172690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     567.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=186060.0
 }

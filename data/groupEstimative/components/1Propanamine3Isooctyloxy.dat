@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(6-methylheptoxy)propan-1-amine" "3-[(6-methylheptyl)oxy]propan-1-amine" "3-isooctoxypropylamine" "3-isooctyloxy propylamine" "3-(isooctyloxy)propylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -374080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     637.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=750.0
 }

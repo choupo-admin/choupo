@@ -35,6 +35,7 @@ groups
 aliases     ( "7,14-dihydro-7,14-ethanodibenz(a,b)anthracene-15,16-dicarboxylic acid" "7,14-ethanodibenz(a,b)anthracene-15,16-dicarboxylic acid, 7,14-dihydro-" "7,14-dihydro-7,14-ethanobenzo[k]tetraphene-15,16-dicarboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -353950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     514.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=10100.0
 }

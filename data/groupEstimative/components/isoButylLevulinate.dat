@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylpropyl 4-oxidanylidenepentanoate" "isobutyl 4-oxovalerate" "pentanoic acid, 4-oxo-, 2-methylpropyl ester" "2-methylpropyl 4-oxopentanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -664230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     575.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-416830.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylpentylbenzene" "benzene, (2-methylpentyl)-" "agn-pc-0d31fe" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -59760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     507.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=160130.0
 }

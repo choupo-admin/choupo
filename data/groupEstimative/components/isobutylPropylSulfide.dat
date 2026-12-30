@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methyl-1-propylsulfanyl-propane" "sulfide, isobutyl propyl" "propane, 2-methyl-1-(propylthio)-" "propyl 2-methylpropylsulfide" "2-methyl-1-propylsulfanylpropane" "propane,2-methyl-1-(propylthio)-" "2-methyl-1-(propylsulfanyl)propane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -151220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     480.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=38740.0
 }

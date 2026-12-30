@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl (2s)-2-chloranylpropanoate" "(s)-(-)-methyl 2-chloropropionate" "(s)-2-chloropropanoic acid methyl ester" "methyl (s)-2-chloropropionate" "methyl (s)-(-)-2-chloropropionate" "(-)-methyl (s)-2-chloropropionate" "(s)-(-)-2-chloropropionic acid methyl ester" "propanoic acid, 2-chloro-, methyl ester, (2s)-" "methyl(s)-(-)-2-chloropropionate" "methyl(2s)-2-chloropropanoate" "methyl (2s)-2-chloropropanoate" "methyl (s)-(-)-chloropropionate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -464190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     386.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-341940.0
 }

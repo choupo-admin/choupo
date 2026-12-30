@@ -35,6 +35,7 @@ groups
 aliases     ( "(1z)-cyclooct-1-en-3-yne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   196290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     413.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=281400.0
 }

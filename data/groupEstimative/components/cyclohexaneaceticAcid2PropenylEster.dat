@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-2-enyl 2-cyclohexylethanoate" "allyl cyclohexylacetate" "allyl cyclohexaneacetate" "allyl hexahydrophenylacetate" "2-propenyl cyclohexaneacetate" "cyclohexylacetic acid allyl ester" "2-propen-1-yl cyclohexaneacetate" "cyclohexaneacetic acid, allyl ester" "acetic acid, cyclohexyl-, allyl ester" "cyclohexaneacetic acid, 2-propen-1-yl ester" "allylcyclohexane acetate" "agn-pc-03jfe5" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -407900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     600.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-156340.0
 }

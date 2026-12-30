@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-lutidine" "pyridine, 2,5-dimethyl-" "2,5-dimethyl-pyridine" "5-methyl-2-methylpyridine" "NSC5089" "2,5lutidine" "pyridine, 2,5dimethyl" "2,5-lutidine, 95%" "wln: t6nj b1 e1" "ls-13280" "DB-053300" "l0065" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   70040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     328.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=187890.0
 }

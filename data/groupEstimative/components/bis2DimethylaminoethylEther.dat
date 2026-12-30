@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-(dimethylamino)ethoxy]-n,n-dimethyl-ethanamine" "niax catalyst al" "kalpur pc" "niax a 1" "toyocat ets" "texacat zf 20" "dabco bl 19i" "bis(2-dimethylaminoethyl)ether" "dabco bl 11" "dabco bl 19" "niax a 4" "niax a 99" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -205610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     511.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=133040.0
 }

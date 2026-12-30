@@ -35,6 +35,7 @@ groups
 aliases     ( "thiophen-3-ylmethanol" "3-thiophenemethanol" "thiophene-3-methanol" "thien-3-ylmethanol" "3-thiophene methanol" "3-thienylmethan-1-ol" "3-hydroxymethylthiophene" "3-thiophenylmethanol" "(thien-3-yl)methanol" "thiophen-3-yl-methanol" "3-(hydroxymethyl)thiophene" "thiophene-3-yl methanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -68590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     362.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-11190.0
 }

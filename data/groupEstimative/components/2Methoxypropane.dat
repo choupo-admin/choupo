@@ -35,6 +35,7 @@ groups
 aliases     ( "propane, 2-methoxy-" "methyl isopropyl ether" "ether, isopropyl methyl" "isopropyl methyl ether" "isopryl" "agn-pc-00ldty" "i-c3h7och3" "propane, 2-methoxy- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -263390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     313.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-124640.0
 }

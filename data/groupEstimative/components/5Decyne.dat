@@ -35,6 +35,7 @@ groups
 aliases     ( "dec-5-yne" "dibutylacetylene" "1,2-dibutylacetylene" "5-decyne (8ci)(9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   22570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     517.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=236120.0
 }

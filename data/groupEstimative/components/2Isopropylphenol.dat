@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propan-2-ylphenol" "o-isopropylphenol" "phenol, o-isopropyl-" "phenol, 2-(1-methylethyl)-" "o-hydroxycumene" "o-cumenol" "1-hydroxy-2-isopropylbenzene" "2-(1-methylethyl)phenol" "cumenol, o-" "1-hydroxy-3-isopropylbenzene" "isopropylphenol, ortho" "isopropylphenol, o-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -175150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     417.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-19750.0
 }

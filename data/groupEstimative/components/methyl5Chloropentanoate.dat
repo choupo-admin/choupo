@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 5-chloranylpentanoate" "methyl 5-chlorovalerate" "methyl .delta.-chlorovalerate" "clch2(ch2)3c(o)och3" "5-chloropentanoic acid methyl ester" "pentanoicacid, 5-chloro-, methyl ester" "q721" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -500190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     474.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-322660.0
 }

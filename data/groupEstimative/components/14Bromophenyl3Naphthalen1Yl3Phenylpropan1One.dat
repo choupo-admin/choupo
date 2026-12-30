@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(4-bromophenyl)-3-naphthalen-1-yl-3-phenyl-propan-1-one" "beta-phenyl, beta-1-naphthyl p-bromopropiophenone" "1-(4-bromophenyl)-3-naphthalen-1-yl-3-phenylpropan-1-one" "1-propanone,1-(4-bromophenyl)-3-(1-naphthalenyl)-3-phenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   226860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     757.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=467200.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-9-oxidanyl-fluorene-9-carboxylic acid" "chlorflurecol" "chloroflurenol" "9h-fluorene-9-carboxylic acid, 2-chloro-9-hydroxy-" "chlorflurecol [bsi:iso]" "2-chloro-9-hydroxyfluorene-9-carboxylic acid" "chloroflurenol [iso-french]" "2-chloro-9-hydroxy-9h-fluorene-9-carboxylic acid" "2-chloro-9-hydroxyflurene-9-carboxylic acid" "fluorene-9-carboxylic acid, 2-chloro-9-hydroxy-" "o684" "2-chloro-9-hydroxy-9-fluorenecarboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -311520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     546.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-150270.0
 }

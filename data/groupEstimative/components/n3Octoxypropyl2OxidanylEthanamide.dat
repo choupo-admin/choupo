@@ -35,6 +35,7 @@ groups
 aliases     ( "acetamide, 2-hydroxy-n-(3-(octyloxy)propyl)-" "acetamide, 2-hydroxy-n-[3-(octyloxy)propyl]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -655210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     791.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-222770.0
 }

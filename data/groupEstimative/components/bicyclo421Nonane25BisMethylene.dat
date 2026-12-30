@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-dimethylidenebicyclo[4.2.1]nonane" "bicyclo(4.2.1)nonane, 2,5-bis(methylene)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   25230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     411.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=233100.0
 }

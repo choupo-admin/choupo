@@ -35,6 +35,7 @@ groups
 aliases     ( "1-acetyloxyethyl ethanoate" "ethylidene diacetate" "1,1-ethanediol, diacetate" "ethylidene acetate" "ethane-1,1-diyl diacetate" "1,1-ethanediol, 1,1-diacetate" "polyoxymethylenes" "delrin" "ethylidene di(acetate)" "1-acetyloxyethyl acetate" "1,1-ethanediol,1,1-diacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -807010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-623540.0
 }

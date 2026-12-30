@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-3-cyano-propanoic acid" "alanine, 3-cyano-" "beta-cyanoalanine" "beta-cyanolalanine" "bcna" "2-amino-3-cyanopropanoic acid" "beta-cyano-l-alanine" ".beta.-cyanoalanine" ".beta.-cyanolalanine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -282770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     413.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-163920.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-heptanone, 4,6-dimethyl-" "4,6-dimethyl-2-heptanone" "4,6-dimethyl-2-heptanon" "4,6-dimethyl-2-heptanone;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -352230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     514.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-108900.0
 }

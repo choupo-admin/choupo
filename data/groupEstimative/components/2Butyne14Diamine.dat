@@ -35,6 +35,7 @@ groups
 aliases     ( "but-2-yne-1,4-diamine" "1,4-diamino-2-butyne" "1,4-diamino-2-butyne;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   213990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     386.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=318500.0
 }

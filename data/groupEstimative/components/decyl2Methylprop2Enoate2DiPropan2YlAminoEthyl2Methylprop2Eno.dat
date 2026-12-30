@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(dipropan-2-ylamino)ethyl 2-methylprop-2-enoate- decyl 2-methylprop-2-enoate(1:1)" "2-propenoic acid, 2-methyl-, 2-(bis(1-methylethyl)amino)ethyl ester, polymer with decyl 2-methyl-2-propenoate" "2-(dipropan-2-ylamino)ethyl 2-methylprop-2-enoate - decyl 2-methylprop-2-enoate (1:1)" "decyl 2-methylprop-2-enoate; 2-[di(propan-2-yl)amino]ethyl 2-methylprop-2-enoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1037900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1358.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-292980.0
 }

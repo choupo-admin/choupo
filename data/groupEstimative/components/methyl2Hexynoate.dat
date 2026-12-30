@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl hex-2-ynoate" "methyl2-hexynoate;" "methyl-2-hexynoate" "2-hexynoic acid methyl ester" "2-hexynoicacid, methyl ester" "hex-2-ynoic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -232790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-99510.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "pentane, 2,4-dimethyl-" "diisopropylmethane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -198370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     409.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=3180.0
 }

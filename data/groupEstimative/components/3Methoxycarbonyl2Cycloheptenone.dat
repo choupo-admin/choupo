@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 3-oxidanylidenecycloheptene-1-carboxylate" "methyl 3-oxocycloheptene-1-carboxylate" "methyl 3-oxocyclohept-1-ene-1-carboxylate" "3-oxo-cycloheptene-1-carboxylic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -569260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     467.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-367670.0
 }

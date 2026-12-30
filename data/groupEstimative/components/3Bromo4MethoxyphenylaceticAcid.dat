@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3-bromanyl-4-methoxy-phenyl)ethanoic acid" "2-(3-bromo-4-methoxyphenyl)acetic acid" "(3-bromo-4-methoxyphenyl)acetic acid" "3-bromo-4-methoxy-phenyl acetic acid" "(3-bromo-4-methoxy-phenyl)-acetic acid" "3-bromo-4-methoxyphenylaceticacid" "3-bromo-4-methyloxyphenylacetic acid" "2-(3-bromo-4-methoxyphenyl)acetic acid;2-(3-bromo-4-methoxy-phenyl)acetic acid" "aceticacid, (3-bromo-4-methoxyphenyl)- (6ci,7ci,8ci);2-(3-bromo-4-methoxyphenyl)acetic acid;3-bromo-4-methoxyphenylacetic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -471660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     503.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-316540.0
 }

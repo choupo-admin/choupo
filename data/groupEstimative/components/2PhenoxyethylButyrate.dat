@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenoxyethyl butanoate" "butyric acid, 2-phenoxyethyl ester" "butanoic acid, 2-phenoxyethyl ester" "butanoic acid,2-phenoxyethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -503980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     579.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-252800.0
 }

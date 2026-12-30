@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenoxyethyl 3-methylbutanoate" "butanoic acid, 3-methyl-, 2-phenoxyethyl ester" "2-phenoxyethyl isovalerate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -529900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     609.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-246820.0
 }

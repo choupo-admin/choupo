@@ -35,6 +35,7 @@ groups
 aliases     ( "pentadecane-1,15-diol" "pentadeca methylene glycol" "1,15-dihydroxypentadecane;a,w-pentadecanediol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -657390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     842.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-198220.0
 }

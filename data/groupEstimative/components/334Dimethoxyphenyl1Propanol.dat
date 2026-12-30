@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(3,4-dimethoxyphenyl)propan-1-ol" "benzenepropanol, 3,4-dimethoxy-" "benzenepropanol,3,4-dimethoxy-" "3-(3,4-dimethoxyphenyl)propanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -473450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     539.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-211930.0
 }

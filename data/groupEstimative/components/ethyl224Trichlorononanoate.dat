@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2,2,4-tris(chloranyl)nonanoate" "ethyl 2,2,4-trichlorononan-1-oate" "nonanoic acid, 2,2,4-trichloro-, ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -648900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     687.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-304020.0
 }

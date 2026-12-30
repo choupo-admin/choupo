@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propenoic acid, 2-methyl-, 1,1'-(1,2-ethanediyl) ester, polymer with 2-propen-1-yl 2-methyl-2-propenoate" "2-propenoic acid, 2-methyl-, 1,2-ethanediyl ester, polymer with 2-propenyl 2-methyl-2-propenoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -985320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1048.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-617900.0
 }

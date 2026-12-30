@@ -32,6 +32,7 @@ groups
 aliases     ( "2,2-dimethylpropane" "2,2-di-methylpropyl" "2,2-dimethylpropyl" "(ch3)3cch2" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -88460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     310.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=41790.0
 }

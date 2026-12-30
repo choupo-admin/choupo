@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[4-(4-ethanoylphenyl)phenyl]ethanone" "4,4'-diacetyl biphenyl" "1-(4'-acetyl[1,1'-biphenyl]-4-yl)ethanone" "1-[4-(4-acetylphenyl)phenyl]ethanone" "1-acetyl-4-(4-acetylphenyl)benzene" "4',4''-biacetophenone" "1,1'-biphenyl-4,4'-diyldiethanone" "1-[4-(4-acetyl-phenyl)-phenyl]-ethanone" "bim-0004844.p001" "[1,1'-biphenyl-4,4'-diyl]diethan-1-one" "4,4'-diacetylbiphenyl 98%;1-[4-(4-acetylphenyl)cyclohexyl]ethanone;1-[4-(4-acetylphenyl)phenyl]ethanone;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -148610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     607.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=31560.0
 }

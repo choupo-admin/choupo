@@ -35,6 +35,7 @@ groups
 aliases     ( "4-fluoranylbenzo[a]anthracene" "4-fluorobenz(a)anthracene" "benz(a)anthracene, 4-fluoro-" "4'-fluoro-1,2-benzanthracene" "4-fluorobenzo[a]anthracene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   164370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     437.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=309340.0
 }

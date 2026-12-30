@@ -35,6 +35,7 @@ groups
 aliases     ( "(phenylmethyl) prop-2-enoate" "2-propenoic acid, phenylmethyl ester" "benzylacrylate" "phenylmethyl prop-2-enoate" "benzyl prop-2-enoate" "acrylic acid, benzyl ester" "benzyl-acrylate" "acrylicacidbenzylester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -205050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     485.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-76800.0
 }

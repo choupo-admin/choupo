@@ -35,6 +35,7 @@ groups
 aliases     ( "1-cyclohexylethylcyclohexane" "ethane, 1,1-dicyclohexyl-" "1,1-dicyclohexylethane" "ethane,1-dicyclohexyl-" "cyclohexane,1'-ethylidenebis-" "cyclohexane,1,1'-ethylidenebis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -228930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     630.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=113460.0
 }

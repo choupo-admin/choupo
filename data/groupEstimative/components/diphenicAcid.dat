@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-carboxyphenyl)benzoic acid" "2,2'-biphenyldicarboxylic acid" "biphenyl-2,2'-dicarboxylic acid" "2,2'-bibenzoic acid" "2,2'-dicarboxybiphenyl" "[1,1'-biphenyl]-2,2'-dicarboxylic acid" "2,2'-diphenic acid" "o,o'-diphenic acid" "o,o'-bibenzoic acid" "2,2'-diphenyldicarboxylic acid" "(1,1'-biphenyl)-2,2'-dicarboxylic acid" "diphenic acid (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -582710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     582.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-415260.0
 }

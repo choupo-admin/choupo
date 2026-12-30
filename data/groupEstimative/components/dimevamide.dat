@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(dimethylamino)-2,2-diphenyl-pentanamide" "aminopentamide" "dimevamida" "dimevamidum" "valeramide-om" "dl-aminopentamide" "dimevamide [inn]" "dimevamidum [inn-latin]" "35144-63-9 (unspecified sulfate)" "4-dimethylamino-2,2-diphenylvaleramide" "4-(dimethylamino)-2,2-diphenylpentanamide" "valeramide, 4-(dimethylamino)-2,2-diphenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   12280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     729.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=382630.0
 }

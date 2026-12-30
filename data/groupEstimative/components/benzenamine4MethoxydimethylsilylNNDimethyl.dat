@@ -40,6 +40,7 @@ groups
 aliases     ( "4-[methoxy(dimethyl)silyl]-n,n-dimethyl-aniline" "4-[methoxy(dimethyl)silyl]-n,n-dimethylaniline" "benzenamine, 4-(methoxydimethylsilyl)-n,n-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -221620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     625.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=45540.0
 }

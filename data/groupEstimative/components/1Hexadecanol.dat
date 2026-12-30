@@ -35,6 +35,7 @@ groups
 aliases     ( "hexadecan-1-ol" "cetyl alcohol" "cetanol" "hexadecanol" "palmityl alcohol" "n-cetyl alcohol" "hexadecyl alcohol" "ethal" "ethol" "n-1-hexadecanol" "cetaffine" "cetylol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -525800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     830.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-52980.0
 }

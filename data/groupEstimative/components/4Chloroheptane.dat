@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranylheptane" "heptane, 4-chloro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -208830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     452.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-6310.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-di(propanoyloxy)propyl propanoate" "propionin, tri-" "glycerol tripropionate" "glyceryl tripropionate" "tripropionine" "1,2,3-propanetriol, tripropanoate" "glycerine tripropionate" "tripropionylglycerol" "glyceryl tripropanoate" "propionic acid triglyceride" "1,2,3-propanetriol, 1,2,3-tripropanoate" "propionin, tri- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1248130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     767.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-883390.0
 }

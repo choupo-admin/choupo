@@ -35,6 +35,7 @@ groups
 aliases     ( "dec-3-en-2-one" "heptylideneacetone; oenanthylidene acetone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -245090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     565.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-15380.0
 }

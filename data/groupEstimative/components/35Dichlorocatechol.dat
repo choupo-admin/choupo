@@ -35,6 +35,7 @@ groups
 aliases     ( "3,5-bis(chloranyl)benzene-1,2-diol" "3,5-dichlorobenzene-1,2-diol" "1,2-benzenediol, 3,5-dichloro-" "3,5-dichloro-benzene-1,2-diol" "35c" "3,5-dichloropyrocatechol" "35-dichlorocatechol" "3,5-dichloro-1,2-benzenediol" "3,5-dichloro-1,2-dihydroxybenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -328210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     396.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-230680.0
 }

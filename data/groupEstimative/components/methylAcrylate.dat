@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl prop-2-enoate" "2-propenoic acid, methyl ester" "acrylic acid methyl ester" "methyl propenoate" "methyl 2-propenoate" "methoxycarbonylethylene" "methylacrylaat" "metilacrilato" "methyl-acrylat" "acrylic acid, methyl ester" "acrylate de methyle" "acrylsaeuremethylester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -317740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     358.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-239730.0
 }

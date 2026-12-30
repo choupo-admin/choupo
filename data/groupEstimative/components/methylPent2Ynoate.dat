@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl2-pentynoate" "methyl pent-2-yn-1-oate" "methyl 2-pentynoate" "2-pentynoic acid,methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -212150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     412.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-107930.0
 }

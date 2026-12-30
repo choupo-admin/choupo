@@ -35,6 +35,7 @@ groups
 aliases     ( "tert-butyl ethyl ketone" "3-pentanone, 2,2-dimethyl-" "2,2-dimethyl-3-pentanone" "ethyl tert-butyl ketone" "3-pentanone,2-dimethyl-" "2,2-dimethyl-3-oxopentane" "3-pentanone,2,2-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -309140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     416.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-118020.0
 }

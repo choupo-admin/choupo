@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenyl-2,3-dihydro-1h-indene" "2-phenylindane" "1h-indene,2,3-dihydro-2-phenyl-" "1h-indene, 2,3-dihydro-2-phenyl-" "indan,2-phenyl- (7ci,8ci); 2-phenylindan" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   181460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     431.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=351360.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-methoxy-2-(2-methoxyprop-2-enyl)benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -194110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     485.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=13810.0
 }

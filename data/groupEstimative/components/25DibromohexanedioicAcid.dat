@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-bis(bromanyl)hexanedioic acid" "2,5-dibromoadipic acid" "hexanedioic acid,2,5-dibromo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -825610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     579.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-664420.0
 }

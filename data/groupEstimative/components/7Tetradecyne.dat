@@ -35,6 +35,7 @@ groups
 aliases     ( "tetradec-7-yne" "7-c14h26" "7-c14h26;7-tetadecyne;tetradec-7-yne;tetradecyne;7-tetradecyne;timtec-bb sbb008952;7-tetradecyne 97%;7-tetradecyne 96+%" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -59990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     673.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=269800.0
 }

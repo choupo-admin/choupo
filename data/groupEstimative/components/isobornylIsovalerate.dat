@@ -35,6 +35,7 @@ groups
 aliases     ( "(4,7,7-trimethyl-3-bicyclo[2.2.1]heptanyl) 3-methylbutanoate" "(-)-bornyl isovalerate" "bornyl isovalerate" "1,7,7-trimethylbicyclo[2.2.1]hept-2-yl 3-methylbutanoate" "isobornyl 3-methylbutanoate" "agn-pc-02mpcp" "butanoic acid, 3-methyl-, (1r,2r,4r)-1,7,7-trimethylbicyclo[2.2.1]hept-2-yl ester, rel-" "butanoic acid, 3-methyl-, 1,7,7-trimethylbicyclo[2.2.1]hept-2-yl ester, endo-" "butanoic acid, 3-methyl-, 1,7,7-trimethylbicyclo[2.2.1]hept-2-yl ester, exo-" "(1,7,7-trimethyl-6-bicyclo[2.2.1]heptanyl) 3-methylbutanoate" "(1s,2r,4r)-1,7,7-trimethylbicyclo[2.2.1]hept-2-yl 3-methylbutanoate" "3-methylbutanoic acid (4,7,7-trimethyl-3-bicyclo[2.2.1]heptanyl) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -546250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     675.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-154390.0
 }

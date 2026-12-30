@@ -35,6 +35,7 @@ groups
 aliases     ( "piperidin-4-ylmethanamine" "4-piperidinemethanamine" "4-aminomethylpiperidine" "4-piperidylmethylamine" "4-aminomethyl piperidine" "4-(amionomethyl)piperidine" "piperidine, 4-(aminomethyl)-" "4-(aminomethyl)-1-piperidine" "1-(piperidin-4-yl)methanamine" "(piperidin-4-yl)methanamine" "(piperidin-4-yl)methylamine" "4-amp" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -41250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     404.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=178250.0
 }

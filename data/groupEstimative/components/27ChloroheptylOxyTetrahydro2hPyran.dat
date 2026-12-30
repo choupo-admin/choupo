@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(7-chloranylheptoxy)oxane" "2h-pyran, 2-((7-chloroheptyl)oxy)tetrahydro-" "2h-pyran, 2-[(7-chloroheptyl)oxy]tetrahydro-" "2-(7-chloroheptoxy)oxane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -516650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     586.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-128440.0
 }

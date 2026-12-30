@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3-hydroxyphenyl)ethanoic acid" "3-hydroxyphenylacetate" "(3-hydroxyphenyl)acetic acid" "3-hydroxybenzeneacetic acid" "m-hydroxyphenylacetic acid" "(m-hydroxyphenyl)acetic acid" "2-(3-hydroxyphenyl)acetic acid" "metahydroxy phenylacetic acid" "benzeneacetic acid, 3-hydroxy-" "acetic acid, (m-hydroxyphenyl)-" "(3-hydroxy-phenyl)-acetic acid" "3-hydroxyphenylaceticacid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -499500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     440.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-369640.0
 }

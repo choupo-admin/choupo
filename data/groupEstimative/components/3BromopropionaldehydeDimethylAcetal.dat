@@ -35,6 +35,7 @@ groups
 aliases     ( "3-bromanyl-1,1-dimethoxy-propane" "3-bromo-1,1-dimethoxypropane" "1-bromo-3,3-dimethoxypropane" "propane, 3-bromo-1,1-dimethoxy-" "1-bromo-3,3-dimethoxypropane;3,3-dimethoxypropyl bromide; 3-bromo-1,1-dimethoxypropane; 3-bromopropanaldimethyl acetal; 3-bromopropionaldehyde dimethylacetal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -389920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     414.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-206900.0
 }

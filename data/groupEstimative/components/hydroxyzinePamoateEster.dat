@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[[3-[2-[2-[4-[(4-chlorophenyl)-phenyl-methyl]piperazin-1-yl]ethoxy]ethoxycarbonyl]-2-oxidanyl-naphthalen-1-yl]methyl]-3-oxidanyl-naphthalene-2-carboxylic acid" "2-naphthoic acid, 4,4'-methylenebis(3-hydroxy-, ester with 2-(2-(4-(p-chloro-alpha-phenylbenzyl)-1-piperazinyl)-ethoxy)ethanol" "4-[(3-{[2-(2-{4-[(4-chlorophenyl)(phenyl)methyl]piperazin-1-yl}ethoxy)ethoxy]carbonyl}-2-hydroxynaphthalen-1-yl)methyl]-3-hydroxynaphthalene-2-carboxylic acid" "4-[[3-[2-[2-[4-[(4-chlorophenyl)-phenylmethyl]piperazin-1-yl]ethoxy]ethoxycarbonyl]-2-hydroxynaphthalen-1-yl]methyl]-3-hydroxynaphthalene-2-carboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -633950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1392.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=129420.0
 }

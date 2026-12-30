@@ -35,6 +35,7 @@ groups
 aliases     ( "4,5-bis(chloranyl)benzene-1,2-diol" "1,2-benzenediol, 4,5-dichloro-" "4,5-dichlorobenzene-1,2-diol" "4,5-dichloropyrocatechol" "pyrocatechol, 4,5-dichloro-" "4,5-dichloro-1,2-benzenediol" "1,2-benzenediol,4,5-dichloro-" "4,5-dichloro-1,2-dihydroxybenzene" "45c" "pyrocatechol,4,5-dichloro- (7ci,8ci); 4,5-dichloro-1,2-benzenediol;4,5-dichloro-1,2-dihydroxybenzene; 4,5-dichlorocatechol; 4,5-dichloropyrocatechol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -328210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     396.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-230680.0
 }

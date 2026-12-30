@@ -35,6 +35,7 @@ groups
 aliases     ( "2-thiophen-2-ylethanenitrile" "2-thienylacetonitrile" "thiophene-2-acetonitrile" "2-(cyanomethyl)thiophene" "2-thiophene-acetonitrile" "2-thiophen-2-ylacetonitrile" "2-(thiophen-2-yl)acetonitrile" "2-(2-thienyl)ethanenitrile" "2-cyanomethylthiophene" "thien-2-ylacetonitrile" "thiophen-2-ylacetonitrile" "thiophen-2-yl-acetonitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   227880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     357.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=267230.0
 }

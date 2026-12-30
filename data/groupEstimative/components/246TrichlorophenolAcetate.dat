@@ -35,6 +35,7 @@ groups
 aliases     ( "[2,4,6-tris(chloranyl)phenyl] ethanoate" "2,4,6-trichlorophenyl acetate" "2,4,6-trichlorophenyl-acetate" "phenol, 2,4,6-trichloro-, acetate" "phenol, 2,4,6-trichloro-, acetate (8ci,9ci)" "2,6-trichlorophenol acetate" "2,6-trichlorophenyl acetate" "phenol,4,6-trichloro-, acetate" "(2,4,6-trichlorophenyl) acetate" "2,4,6-trichlorfenylester kyseliny octove" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -370830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     494.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-246160.0
 }

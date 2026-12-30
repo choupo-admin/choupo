@@ -35,6 +35,7 @@ groups
 aliases     ( "piperazine, 2,3-dimethyl-" "2,3-dimethyl-piperazine" "agn-pc-00nvau" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -57570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     304.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=191800.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3-thiophen-2-ylpropanoic acid" "3-(2-thienyl)propanoic acid" "3-(2-thienyl)propionic acid" "3-thiophen-2-yl-propionic acid" "2-thiophenepropanoic acid" "3-(2-thienyl)propionic pound inverted question markacid" "2-thiophenepropionic acid" "3-thien-2-ylpropanoic acid" "3-(2-thienyl)propoinic acid" "3-thiophen-2-yl-propanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -307910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     442.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-201440.0
 }

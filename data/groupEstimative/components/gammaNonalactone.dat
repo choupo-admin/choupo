@@ -35,6 +35,7 @@ groups
 aliases     ( "5-pentyloxolan-2-one" "gamma-nonanolactone" "gamma-nonanolide" "2(3h)-furanone, dihydro-5-pentyl-" "aldehyde c-18" "apricolin" "prunolide" "coconut aldehyde" "4-nonalactone" "4-nonanolide" "gamma-nonylactone" "gamma-nonyllactone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -473570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     467.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-224720.0
 }

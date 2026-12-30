@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromoethyl prop-2-enoate" "acrylic acid, 2-bromoethyl ester" "2-propenoic acid, 2-bromoethyl ester" "2-propenoic acid,2-bromoethyl ester" "2-propenoic acid, 2-bromoethyl ester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -312050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     448.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-216990.0
 }

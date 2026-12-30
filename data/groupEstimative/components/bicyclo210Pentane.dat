@@ -35,6 +35,7 @@ groups
 aliases     ( "housane" "bicyclo(2.1.0)pentane" "agn-pc-0d7b18" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   5230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     150.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=124820.0
 }

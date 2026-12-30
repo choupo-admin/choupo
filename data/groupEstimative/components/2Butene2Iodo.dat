@@ -35,6 +35,7 @@ groups
 aliases     ( "2-iodanylbut-2-ene" "agn-pc-00n60x" "2-butene, 2-iodo-, (e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   58410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     356.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=112590.0
 }

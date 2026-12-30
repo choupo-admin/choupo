@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyladamantane" "adamantane, 2-chloro" "ambap7346-41-0" "2-chlorotricyclo(3.3.1.13,7)decane" "adamantane,2-chloro- (6ci,7ci,8ci);2-adamantyl chloride;2-chloradamantane;tricyclo[3.3.1.13,7]decane,2-chloro-;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -93910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     243.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=176120.0
 }

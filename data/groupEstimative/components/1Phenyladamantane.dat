@@ -35,6 +35,7 @@ groups
 aliases     ( "(adamantyl-1)benzene" "adamantanylbenzene" "tricyclo[3.3.1.1(3,7)]decane, 1-phenyl-" "adamant-1-ylbenzene" "ambap780-68-7" "k378" "1-phenyltricyclo[3.3.1.1~3,7~]decane" "upcmld0enat0501-8663:001" "tricyclo[3.3.1.13,7]decane,phenyl- (9ci)" "adamantane,phenyl- (6ci,7ci);phenyladamantane;phenyltricyclo[3.3.1.13,7]decane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   70100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     449.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=353200.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "mesitylenic acid" "benzoic acid, 3,5-dimethyl-" "3,5-dimethyl benzoic acid" "3,5-dimethyl-benzoic acid" "sym.-m-xylylic acid" "sym-m-xylylic acid" "m-xylene-5-carboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -365770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     440.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-225860.0
 }

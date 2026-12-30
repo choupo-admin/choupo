@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-4-methyl-benzoic acid" "4-methylanthranilic acid" "p-toluic acid, 2-amino-" "benzoic acid, 2-amino-4-methyl-" "3-amino-4-carboxytoluene" "2-carboxy-5-methylaniline" "benzoicacid, 2-amino-4-methyl-" "wt039" "p383" "2305-36-4 2-amino-4-methylbenzoic acid" "benzoic acid, 2-amino-4-methyl- (9ci);2-amino-p-toluic acid" "4m0" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -311340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     453.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-167830.0
 }

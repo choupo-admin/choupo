@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylsulfanylethanenitrile" "(methylthio)-acetonitrile" "acetonitrile, (methylthio)-" "methylthioacetonitrile" "2-methylsulfanylacetonitrile" "2-(methylsulfanyl)acetonitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   101500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     340.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=140680.0
 }

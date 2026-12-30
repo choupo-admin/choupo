@@ -35,6 +35,7 @@ groups
 aliases     ( "hex-3-ene-2,5-dione" "(e)-hex-3-ene-2,5-dione" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -275110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     436.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-177980.0
 }

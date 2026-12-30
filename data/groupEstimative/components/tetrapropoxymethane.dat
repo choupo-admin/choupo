@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(tripropoxymethoxy)propane" "tetra-n-propoxymethane" "tetrapropyl orthocarbonate" "propane, 1,1',1'',1'''-[methanetetrayltetrakis(oxy)]tetrakis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -849280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     668.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-358580.0
 }

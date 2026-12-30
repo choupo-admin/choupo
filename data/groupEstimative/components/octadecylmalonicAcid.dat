@@ -35,6 +35,7 @@ groups
 aliases     ( "2-octadecylpropanedioic acid" "stearylmalonic acid" "propanedioic acid, octadecyl-" "malonic acid, octadecyl-" "1,1-nonadecanedicarboxylic acid" "propanedioic acid, 2-octadecyl-" "octadecylpropanedioic acid" "2-octadecylmalonic acid; 1, 1-nonadecanedicarboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1182590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1070.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-564320.0
 }

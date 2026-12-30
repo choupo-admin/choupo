@@ -35,6 +35,7 @@ groups
 aliases     ( "1-hexoxy-4-(4-pentylphenyl)benzene" "4-(hexyloxy)-4'-pentyl-1,1'-biphenyl" "1,1'-biphenyl, 4-(hexyloxy)-4'-pentyl-" "4-n-pentyl-4'-n-hexoxybiphenyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -200150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     838.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=243340.0
 }

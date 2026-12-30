@@ -35,6 +35,7 @@ groups
 aliases     ( "4-propylcyclohexene" "4-propyl-1-cyclohexene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -116990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     438.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=79310.0
 }

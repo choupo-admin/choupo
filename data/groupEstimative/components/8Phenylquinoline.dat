@@ -35,6 +35,7 @@ groups
 aliases     ( "quinoline, 8-phenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   332520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     425.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=474310.0
 }

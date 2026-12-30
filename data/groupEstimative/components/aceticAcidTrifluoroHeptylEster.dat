@@ -35,6 +35,7 @@ groups
 aliases     ( "heptyl 2,2,2-tris(fluoranyl)ethanoate" "heptyl trifluoroacetate" "heptyl 2,2,2-trifluoroacetate" "acetic acid, trifluoro-, heptyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1143450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     614.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-867060.0
 }

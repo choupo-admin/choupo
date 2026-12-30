@@ -35,6 +35,7 @@ groups
 aliases     ( "pentanedial" "glutaral" "glutaric dialdehyde" "cidex" "glutardialdehyde" "1,5-pentanedial" "glutarol" "sonacide" "glutaric aldehyde" "glutaric acid dialdehyde" "1,5-pentanedione" "glutaraldehyd" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -317690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     388.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-207820.0
 }

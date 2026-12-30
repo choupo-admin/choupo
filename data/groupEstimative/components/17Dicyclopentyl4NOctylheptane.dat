@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(3-cyclopentylpropyl)dodecylcyclopentane" "dodecane, 1-cyclopentyl-4-(3-cyclopentylpropyl)-" "[4-(3-cyclopentylpropyl)dodecyl]cyclopentane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -443650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1019.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=230280.0
 }

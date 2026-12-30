@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propan-2-ylcyclopentan-1-one" "agn-pc-0cxaq0" "2-(propan-2-yl)cyclopentan-1-one" "cyclopentanone, 2-(1-methylethyl)-" "s802" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -290950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     328.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-72000.0
 }

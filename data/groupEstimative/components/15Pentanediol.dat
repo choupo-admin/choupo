@@ -35,6 +35,7 @@ groups
 aliases     ( "pentane-1,5-diol" "pentamethylene glycol" "pentylene glycol" "1,5-dihydroxypentane" "1,5-pentylene glycol" "1,5-pentamethylene glycol" ".alpha.,.omega.-pentanediol" "alpha,omega-pentanediol" ".omega.-pentanediol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -450990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     452.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-282420.0
 }

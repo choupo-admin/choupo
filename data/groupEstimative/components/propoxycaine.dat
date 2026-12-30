@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(diethylamino)ethyl 4-azanyl-2-propoxy-benzoate" "pravocaine" "propoxicainum" "ranocaine" "blockain" "propoxycaine [inn]" "propossicaina [dcit]" "propoxycainum [inn-latin]" "4-amino-2-propoxybenzoic acid, 2-(diethylamino)ethyl ester" "2-diethylaminoethyl 4-amino-2-propoxybenzoate" "2-(diethylamino)ethyl 4-amino-2-propoxybenzoate" "benzoic acid, 4-amino-2-propoxy-, 2-(diethylamino)ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -508160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     790.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-61150.0
 }

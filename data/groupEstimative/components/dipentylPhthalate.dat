@@ -35,6 +35,7 @@ groups
 aliases     ( "dipentyl benzene-1,2-dicarboxylate" "diamyl phthalate" "di-n-pentyl phthalate" "amyl phthalate" "amoil" "phthalic acid, dipentyl ester" "di-n-pentylphthalate" "phthalic acid diamyl ester" "1,2-benzenedicarboxylic acid, dipentyl ester" "phthalic acid dipentyl ester" "di-n-amyl phthalate" "dpnp" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -824350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     847.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-417280.0
 }

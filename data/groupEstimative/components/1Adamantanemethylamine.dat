@@ -35,6 +35,7 @@ groups
 aliases     ( "1-adamantylmethanamine" "adamantan-1-ylmethanamine" "1-(aminomethyl)adamantane" "1-(1-adamantyl)methanamine" "1-aminomethyladamantane" "1-(aminomethyl)-adamantane" "1-adamantan-1-ylmethanamine" "c-adamantan-1-yl-methylamine" "tricyclo[3.3.1.1(3,7)-]decane-1-methanamine" "1-adma" "adamantan-1-yl-methanamine" "1-adamentinemethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -29440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     412.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=265140.0
 }

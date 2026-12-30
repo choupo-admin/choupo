@@ -35,6 +35,7 @@ groups
 aliases     ( "3-[(1r,2s)-2-azanyl-1-oxidanyl-propyl]phenol" "pressonex" "l-metaraminol" "hydroxynorephedrine" "m-hydroxypropadrine" "metaraminolum" "metaradrine" "pressorol" "1-metaraminol" "m-hydroxy norephedrine" "icoral b" "m-hydroxynorephedrine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -298870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     510.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-92560.0
 }

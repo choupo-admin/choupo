@@ -35,6 +35,7 @@ groups
 aliases     ( "3-hydroxybenzo(a)pyrene" "3-hydroxybenzo[a]pyrene" "benzo(a)pyren-3-ol" "bp-3-hydroxy" "8-hydroxy-3,4-benzpyrene" "benzo(a)pyrene, 3-hydroxy-" "3-hydroxy benzopyrene" "benzo[def]chrysen-3-ol" "3-hydroxy benzo[a]pyrene" "benzo[pqr]tetraphen-3-ol" "3-hydroxy-3,4-benzo[a]pyrene" "3-hydroxy-3,4-benzo[a]pyrene;3-hydroxybenzo[a]pyrene; 3-hydroxybenzopyrene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   287500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     398.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=467260.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2-bis(chloranyl)-3,4,5,6-tetrakis(fluoranyl)benzene" "benzene, 1,2-dichlorotetrafluoro-" "benzene, dichlorotetrafluoro-" "benzene, 1,2-dichloro-3,4,5,6-tetrafluoro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -803910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     446.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-739200.0
 }

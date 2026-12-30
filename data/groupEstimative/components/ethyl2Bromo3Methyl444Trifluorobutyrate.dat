@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-bromanyl-4,4,4-tris(fluoranyl)-3-methyl-butanoate" "ethyl 2-bromo-4,4,4-trifluoro-3-methylbutanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1086400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     568.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-874460.0
 }

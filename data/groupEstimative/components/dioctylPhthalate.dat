@@ -35,6 +35,7 @@ groups
 aliases     ( "dioctyl benzene-1,2-dicarboxylate" "di-n-octyl phthalate" "dinopol nop" "n-octyl phthalate" "vinicizer 85" "dnop" "phthalic acid, dioctyl ester" "phthalic acid di-n-octyl ester" "bis(n-octyl) phthalate" "dioctyl 1,2-benzenedicarboxylate" "1,2-benzenedicarboxylic acid, dioctyl ester" "dioctyl o-benzenedicarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -948190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1080.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-366760.0
 }

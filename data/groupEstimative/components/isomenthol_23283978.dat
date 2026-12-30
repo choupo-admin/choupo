@@ -35,6 +35,7 @@ groups
 aliases     ( "(1s,2r,5r)-5-methyl-2-propan-2-yl-cyclohexan-1-ol" "d-isomenthol" "menthol, trans-1,3,cis-1,4-, (+)-" "()-isomenthol" "cyclohexanol, 5-methyl-2-(1-methylethyl)-, (1s,2r,5r)-" "noolisfmxdjskh-bbblolivsa-" "(1s,2r,5r)-5-methyl-2-propan-2-ylcyclohexan-1-ol" "(1s-(1alpha,2beta,5beta))-5-methyl-(1-isopropyl)cyclohexan-2-ol" "cyclohexanol, 5-methyl-2-(1-methylethyl)-, [1s-(1?,2ss,5ss)]-" "cyclohexanol, 5-methyl-2-(1-methylethyl)-, (1s-(1alpha,2beta,5beta))-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -393600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     471.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-96910.0
 }

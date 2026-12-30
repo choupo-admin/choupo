@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-octan-2-amine" "(r)-2-octylamine" "(r)-octan-2-amine" "2-octanamine, (2r)-" "(r)-(-)-2-aminooctane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -179940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     509.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=80490.0
 }

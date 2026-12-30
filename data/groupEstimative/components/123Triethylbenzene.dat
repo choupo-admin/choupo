@@ -35,6 +35,7 @@ groups
 aliases     ( "benzene, 1,2,3-triethyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -77420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     504.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=143310.0
 }

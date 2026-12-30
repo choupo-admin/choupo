@@ -35,6 +35,7 @@ groups
 aliases     ( "hexyl 2-oxidanyl-2-phenyl-ethanoate" "mandelic acid, hexyl ester" "hexylester kyseliny mandlove" "hexyl 2-hydroxy-2-phenylacetate" "benzeneacetic acid, alpha-hydroxy-, hexyl ester" "benzeneacetic acid, alpha-hydroxy-, hexyl ester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -570550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     687.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-270220.0
 }

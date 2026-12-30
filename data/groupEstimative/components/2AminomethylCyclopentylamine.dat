@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(aminomethyl)cyclopentan-1-amine" "cyclopentanemethanamine, 2-amino-" "2-aminocyclopentanemethylamine" "cyclopentanemethylamine, 2-amino-" "cyclopentylamine, 2-(aminomethyl)-" "1-(aminomethyl)-2-aminocyclopentane" "1-amino-2-(aminomethyl)cyclopentane" "cyclopentanemethanamine,2-amino-" "cyclopentanemethylamine, 2-amino- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -59450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     400.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=161380.0
 }

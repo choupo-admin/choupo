@@ -35,6 +35,7 @@ groups
 aliases     ( "3-prop-2-ynoxyprop-1-yne" "dipropargyl ether" "2-propynyl ether" "1-propyne, 3,3'-oxybis-" "dipropynyl ether" "1-prop-2-ynyloxyprop-2-yne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   284410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     339.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=340780.0
 }

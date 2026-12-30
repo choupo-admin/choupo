@@ -35,6 +35,7 @@ groups
 aliases     ( "heptan-3-amine" "3-aminoheptane" "1-ethylpentylamine" "1-ethyl-n-pentylamine" "pentylamine,1-ethyl- (6ci,8ci);(?a'a a'a currency)-3-aminoheptane;1-ethylpentanamine;1-ethylpentylamine;3-aminoheptane;3-heptylamine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -159300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     470.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=72070.0
 }

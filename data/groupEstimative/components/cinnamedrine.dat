@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[methyl-[(e)-3-phenylprop-2-enyl]amino]-1-phenyl-propan-1-ol" "cinamedrina" "cinnamedrinum" "cinnamylephedrin" "cinnamedrine (usan/inn)" "cinnamedrine [usan:inn]" "cinnamedrinum [inn-latin]" "2-(cinnamylmethylamino)-1-phenylpropanol" "alpha-(1-(cinnamylmethylamino)ethyl)benzyl alcohol" "2-[methyl-[(e)-3-phenylprop-2-enyl]amino]-1-phenylpropan-1-ol" "benzenemethanol, .alpha.-[1-[methyl(3-phenyl-2-propenyl)amino]ethyl]-" "benzenemethanol, alpha-(1-(methyl(3-phenyl-2-propenyl)amino)ethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   59530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     724.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=383220.0
 }

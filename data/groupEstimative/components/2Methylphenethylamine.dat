@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-methylphenyl)ethanamine" "2-(o-tolyl)ethanamine" "2-(2-methylphenyl)ethylamine" "2-(2-methylphenyl)ethan-1-amine" "2-methylphenethylamine hydrochloride" "2-o-tolyl-ethylamine" "2-(o-tolyl)ethylamine" "benzeneethanamine, 2-methyl-" "s579" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   29760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     445.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=194130.0
 }

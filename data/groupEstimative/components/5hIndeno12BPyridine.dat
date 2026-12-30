@@ -35,6 +35,7 @@ groups
 aliases     ( "4-azafluorene" "5h-indeno(1,2-b)pyridine" "indeno[3,2-b]pyridine" "fwehzhrucqrsjp-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   297360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     323.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=425430.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "tetradecan-1-amine" "myristylamine" "1-tetradecylamine" "1-tetradecanamine" "1-aminotetradecane" "tetradecanamine" "n-tetradecylamine" "armeen 14" "monotetradecylamine" "alamine 5d" "amines, c14-18-alkyl" "tetradecyl amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -298500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     752.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=133450.0
 }

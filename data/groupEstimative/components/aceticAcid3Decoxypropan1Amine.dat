@@ -35,6 +35,7 @@ groups
 aliases     ( "3-decoxypropan-1-amine;ethanoic acid" "1-propanamine, 3-(decyloxy)-, acetate" "3-(decyloxy)-1-propanamine acetate" "1-propanamine, 3-(decyloxy)-, acetate (1:1)" "3-(decyloxy)propylammonium acetate" "3-decoxypropane-1-amine acetate" "3-decyloxypropanamine acetate" "acetic acid, 3-decyloxypropylamine salt" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -913250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     963.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-411800.0
 }

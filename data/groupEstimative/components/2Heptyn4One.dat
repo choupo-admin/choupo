@@ -35,6 +35,7 @@ groups
 aliases     ( "hept-2-yn-4-one" "2-heptyne-4-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -28090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     427.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=81940.0
 }

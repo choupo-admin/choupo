@@ -35,6 +35,7 @@ groups
 aliases     ( "hexane, 2,2-dimethyl-" "pentane, trimethyl-" "hexane,2-dimethyl-" "2,2-dimethyl hexane" "agn-pc-0cpwmc" "hexane, 2,2-dimethyl- (8ci)(9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -217200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     428.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=19320.0
 }

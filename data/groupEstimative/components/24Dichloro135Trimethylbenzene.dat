@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-bis(chloranyl)-1,3,5-trimethyl-benzene" "2,4-dichloromesitylene" "1,3-dichloro mesitylene" "2,4-dichloro mesitylene" "benzene, 2,4-dichloro-1,3,5-trimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -69920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     442.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=74930.0
 }

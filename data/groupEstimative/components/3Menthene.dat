@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methyl-1-propan-2-yl-cyclohexene" "cyclohexene, 4-methyl-1-(1-methylethyl)-" "p-menth-3-ene" "menthomenthene" "3-p-menthene" "delta1-p-menthene" "p-menth-3-ene, (r)-(+)-" "4-methyl-1-propan-2-ylcyclohexene" "cyclohexene, 4-methyl-1-(1-methylethyl)-, (r)-" "1-isopropyl-4-methyl-1-cyclohexene" "4-methyl-1-(1-methylethyl)cyclohexene" "3-cyclohexen-1-ol,1-methyl-4-(1-methylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -154380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     461.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=75660.0
 }

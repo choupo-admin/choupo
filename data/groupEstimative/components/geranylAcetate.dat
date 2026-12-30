@@ -35,6 +35,7 @@ groups
 aliases     ( "[(2e)-3,7-dimethylocta-2,6-dienyl] ethanoate" "geraniol acetate" "acetic acid, geraniol ester" "geranyl acetate, cis-" "bay pine (oyster) oil" "acetic acid, geranyl ester" "3,7-dimethylocta-2,6-dien-1-yl acetate" "neryl acetate" "2,6-octadien-1-ol, 3,7-dimethyl-, acetate" "trans-3,7-dimethyl-2,6-octadien-1-yl acetate" "2,6-octadien-1-ol, 3,7-dimethyl-, acetate, (e)-" "[(2e)-3,7-dimethylocta-2,6-dienyl] acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -393430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     653.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-116870.0
 }

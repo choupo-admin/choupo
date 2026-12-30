@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[3-phenyl-1-(2-phenylethyl)propyl]pyridine" "4-(3-phenyl-1-(2-phenylethyl)propyl)pyridine" "pyridine, 4-(3-phenyl-1-(2-phenylethyl)propyl)-" "pyridine, 4-[3-phenyl-1-(2-phenylethyl)propyl]-" "4-(1-phenethyl-3-phenylpropyl)pyridine" "4-(1-phenethyl-3-phenyl-propyl)pyridine" "4-(1-phenethyl-3-phenyl-propyl)-pyridine" "pyridine,4-[3-phenyl-1-(2-phenylethyl)propyl]-" "pyridine,4-(1-phenethyl-3-phenylpropyl)- (7ci,8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   239690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     696.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=546200.0
 }

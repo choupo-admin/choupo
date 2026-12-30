@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(3-methylbutyl)benzene-1,3-diol" "4-isoamylresorcinol" "4-isopentylresorcinol" "resorcinol, 4-isopentyl-" "4-(3-methylbutyl)-1,3-benzenediol" "4-(3-methylbutyl)resorcinol" "1,3-benzenediol,4-(3-methylbutyl)-" "1,3-benzenediol, 4-(3-methylbutyl)-" "1,3-benzenediol, 4-(3-methylbutyl)- (9ci)" "resorcinol,4-isopentyl- (6ci,7ci,8ci); 4-isoamylresorcinol; 4-isopentyl resorcinol; nko 9" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -393740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     521.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-157530.0
 }

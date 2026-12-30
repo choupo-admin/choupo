@@ -35,6 +35,7 @@ groups
 aliases     ( "8,8-dimethoxynon-3-yne" "8,8-dimethoxy-3-nonyne" "6-nonyn-2-one dimethyl ketal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -271260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     539.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=37380.0
 }

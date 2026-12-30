@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[bis(2-hydroxyethyl)amino]ethanol;tetradecyl 2-azanylpropanoate" "tea-myristaminopropionate" "n-myristyl-beta-aminopropionic acid, triethanolamine salt" "2-[bis(2-hydroxyethyl)amino]ethanol; tetradecyl 2-aminopropanoate" "n-tetradecyl-beta-alanine, compound with 2,2',2''-nitrilotriethanol (1:1)" "beta-alanine, n-tetradecyl-, compd. with 2,2',2''-nitrilotris(ethanol) (1:1)" "n-tetradecyl-beta-alanine, compd. with 2,2',2''-nitrilotris(ethanol) (1:1)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1307600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1421.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-508020.0
 }

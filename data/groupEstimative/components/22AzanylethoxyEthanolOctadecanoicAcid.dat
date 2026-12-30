@@ -35,6 +35,7 @@ groups
 aliases     ( "octadecanoic acid compd. with 2-(2-aminoethoxy)ethanol (1:1)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1209960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1287.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-489680.0
 }

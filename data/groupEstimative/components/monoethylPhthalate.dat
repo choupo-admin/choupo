@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethoxycarbonylbenzoic acid" "phthalic acid, monoethyl ester" "2-(ethoxycarbonyl)benzoic acid" "1,2-benzenecarboxylic acid, monoethyl ester" "ethyl 2-carboxybenzoate" "phthalic acid monoethyl ester" "1,2-benzenedicarboxylic acid, monoethyl ester" "metp" "2-(ethoxycarbonyl)benzoate" "1,2-benzenedicarboxylic acid 1-ethyl ester" "1,2-benzenedicarboxylic acid monoethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -692220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     537.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-518180.0
 }

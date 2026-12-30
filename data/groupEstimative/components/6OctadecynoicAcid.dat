@@ -35,6 +35,7 @@ groups
 aliases     ( "octadec-6-ynoic acid" "tariric acid" "taririnsaeure" "telfairiasaeure" "6-stearolic acid" "octadec-6-insaeure" "6,7-stearolic acid" "6-odya" "delta(6)-octadecynoic acid" "6-oda" "heptadecin-(5)-carbonsaeure" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -492820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     882.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-40430.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "undecane, 2,2-dimethyl-" "2,2-dimethyl-undecane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -320400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     623.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=61420.0
 }

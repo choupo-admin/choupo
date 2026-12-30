@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-but-2-enedioic acid" "trans-butenedioic acid" "2-butenedioic acid" "allomaleic acid" "lichenic acid" "boletic acid" "fumarate" "tumaric acid" "2-butenedioic acid (e)-" "trans-1,2-ethylenedicarboxylic acid" "(2e)-but-2-enedioic acid" "allomalenic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -709210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     411.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-624800.0
 }

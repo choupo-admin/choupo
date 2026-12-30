@@ -35,6 +35,7 @@ groups
 aliases     ( "(3s,3ar,6r,6ar)-2,3,3a,5,6,6a-hexahydrofuro[3,2-b]furan-3,6-diol" "devicoran" "hydronol" "ismotic" "isobide" "sorbid" "vascardin dinitrate" "(+)-d-isosorbide" "1,4-dianhydrosorbitol" "dianhydrosorbitol" "hydronol (van)" "1,4:3,6-dianhydrosorbitol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -643030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     163.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-364360.0
 }

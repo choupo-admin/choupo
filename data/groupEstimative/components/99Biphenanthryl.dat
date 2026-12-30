@@ -35,6 +35,7 @@ groups
 aliases     ( "9-phenanthren-9-ylphenanthrene" "9,9'-biphenanthrene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   570210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     573.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=797780.0
 }

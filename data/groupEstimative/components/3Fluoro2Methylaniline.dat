@@ -35,6 +35,7 @@ groups
 aliases     ( "3-fluoranyl-2-methyl-aniline" "3-fluoro-o-toluidine" "6-amino-2-fluorotoluene" "2-amino-6-fluorotoluene" "2-fluoro-6-aminotoluene" "3-fluoro-2-methyl-aniline" "3-fluor-2-methylanilin" "3-fluoro-2-methylphenylamine" "flm" "2-methyl-3-fluoroaniline" "benzenamine, 3-fluoro-2-methyl-" "wt147" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -136540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     393.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-27150.0
 }

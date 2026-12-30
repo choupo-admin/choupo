@@ -35,6 +35,7 @@ groups
 aliases     ( "5-[3,5-di(butan-2-yl)cyclopenten-1-yl]-2,3,5-tris(oxidanyl)pentanoic acid" "indoleacetic acids" "5-(3,5-dibutan-2-yl-1-cyclopentenyl)-2,3,5-trihydroxy-pentanoic acid" "5-[3,5-di(butan-2-yl)cyclopenten-1-yl]-2,3,5-trihydroxypentanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1161760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     878.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-616720.0
 }

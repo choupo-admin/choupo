@@ -35,6 +35,7 @@ groups
 aliases     ( "bromanyl-chloranyl-fluoranyl-methane" "methane, bromochlorofluoro-" "methane, bromochlorofluoro-, (s)-" "bromo-chloro-fluoromethane" "agn-pc-03zyrm" "r 21b1" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -254770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     301.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-237320.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylpentyl ethanoate" "acetic acid 2-methylpentyl ester" "1-pentanol, 2-methyl-, acetate" "2-methylamyl acetate" "acetic acid, 2-methylamyl ester" "1-pentanol, 2-methyl-, 1-acetate" "2-methylamylester kyseliny octove" "1-pentanol, 2-methyl-,1-acetate" "1-pentanol,2-methyl-, acetate (8ci,9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -531010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     509.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-296330.0
 }

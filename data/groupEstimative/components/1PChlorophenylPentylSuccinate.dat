@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[5-(4-chlorophenyl)pentoxy]-4-oxidanylidene-butanoic acid" "alpha-butyl-p-chlorobenzyl ester of succinic acid" "succinic acid, alpha-butyl-p-chlorobenzyl ester" "succinato acido di 1-p-clorofenilpentile" "4-[5-(4-chlorophenyl)pentoxy]-4-oxobutanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -811160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     765.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-488010.0
 }

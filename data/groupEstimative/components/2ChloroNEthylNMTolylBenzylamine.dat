@@ -35,6 +35,7 @@ groups
 aliases     ( "n-[(2-chlorophenyl)methyl]-n-ethyl-3-methyl-aniline" "benzenemethanamine, 2-chloro-n-ethyl-n-(3-methylphenyl)-" "m-toluidine, n-(o-chlorobenzyl)-n-ethyl-" "n-[(2-chlorophenyl)methyl]-n-ethyl-3-methylaniline" "benzenemethanamine,2-chloro-n-ethyl-n-(3-methylphenyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   128340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     603.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=388250.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "octadecanoic acid" "stearophanic acid" "n-octadecanoic acid" "pearl stearic" "stearex beads" "cetylacetic acid" "octadecansaeure" "stearinsaeure" "vanicol" "industrene r" "glycon dp" "glycon tp" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -765120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     910.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-243230.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2,4-dichlorophenyl)ethanenitrile" "2,4-dichlorobenzyl cyanide" "2-(2,4-dichlorophenyl)acetonitrile" "benzeneacetonitrile, 2,4-dichloro-" "(2,4-dichlorphenyl)acetonitril" "(2,4-dichlorophenyl)acetonitrile" "acetonitrile, (2,4-dichlorophenyl)-" "2,4-dccn" "2,4-dichlorobenzeneacetonitrile" "benzeneacetonitrile,4-dichloro-" "acetonitrile,4-dichlorophenyl)-" "vjaribgmdpjlcl-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   138540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     421.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=218950.0
 }

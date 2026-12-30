@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopenta-1,4-dien-1-ol" "agn-pc-00o0ug" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -113850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     312.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-51050.0
 }

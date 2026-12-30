@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3-aminophenyl)ethanenitrile" "m-aminobenzyl cyanide" "3-aminophenylacetonitrile" "(3-aminophenyl)acetonitrile" "benzeneacetonitrile,3-amino-" "(3-aminophenyl)-acetonitrile" "3-aminophenylacetic acid nitrile" "3-amino-benzeneacetonitrile" "(3-amino-phenyl)-acetonitrile" "acetonitrile,(m-aminophenyl)- (7ci,8ci); (3-aminophenyl)acetonitrile;3-aminobenzeneacetonitrile; m-aminophenylacetonitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   215280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     412.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=318890.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranylethanal" "2-chloroacetaldehyde" "chloroethanal" "2-chloroethanal" "acetaldehyde, chloro-" "chloroaldehyde" "monochloroacetaldehyde" "2-chloro-1-ethanal" "acetaldehyde, 2-chloro-" "chloroacetaldehyde monomer" "clach" "chloroacetaldehyde solution" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -185930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     285.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-145490.0
 }

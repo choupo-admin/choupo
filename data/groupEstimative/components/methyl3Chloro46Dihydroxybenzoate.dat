@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 5-chloranyl-2,4-bis(oxidanyl)benzoate" "methyl 5-chloro-4-hydroxysalicylate" "benzoic acid, 5-chloro-2,4-dihydroxy-, methyl ester" "methyl 5-chloro-2,4-dihydroxybenzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -671030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     492.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-512280.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylbutyl nonanoate" "isoamyl nonoate" "nonanoic acid, 3-methylbutyl ester" "nonanoic acid, isopentyl ester" "isoamyl nonylate" "isopentyl nonylate" "isoamyl pelargonate" "isopentyl nonanoate" "isopentyl pelargonate" "3-methylbutyl pelargonate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -654850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     743.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-245810.0
 }

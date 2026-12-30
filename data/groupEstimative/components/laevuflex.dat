@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(hydroxymethyl)oxane-2,3,4,5-tetrol" "2-hexulopyranose" "fructose, (d)" "hex-2-ulopyranose" "beta-d -(-)-levulose" "beta-d-(-)-fructose" "(2r,3s,4r,5r)-2-(hydroxymethyl)oxane-2,3,4,5-tetrol" "(2r,3s,4s,5r)-2-(hydroxymethyl)oxane-2,3,4,5-tetrol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1051780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     504.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-774750.0
 }

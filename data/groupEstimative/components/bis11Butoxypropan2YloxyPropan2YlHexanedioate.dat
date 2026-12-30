@@ -35,6 +35,7 @@ groups
 aliases     ( "hexanedioic acid, bis(2-(2-butoxy-1-methylethoxy)-1-methylethyl) ester" "hexanedioic acid, bis[2-(2-butoxy-1-methylethoxy)-1-methylethyl] ester" "hexanedioic acid, 1,6-bis(2-(2-butoxy-1-methylethoxy)-1-methylethyl) ester" "hexanedioic acid, 1,6-bis[2-(2-butoxy-1-methylethoxy)-1-methylethyl] ester" "hexanedioic acid bis[2-(2-butoxy-1-methylethoxy)-1-methylethyl] ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1764530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1278.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-882460.0
 }

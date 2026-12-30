@@ -35,6 +35,7 @@ groups
 aliases     ( "2-pentoxyethanol" "c5e1" "pentylglycol" "2-(pentyloxy)ethanol" "ethylene glycol monopentyl ether" "pentylglycol;n-pentylmonooxyethylene;2-(pentyloxy)ethanol;ethyleneglycolmonopentyl ether;c5e1;2-(pentyloxy)ethanol,  c5e1,  pentylglycol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -472260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     490.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-233760.0
 }

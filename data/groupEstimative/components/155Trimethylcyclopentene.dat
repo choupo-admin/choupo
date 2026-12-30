@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1,2-trimethylcyclopenta-2-ene" "isolaurolene" "cyclopentene, 1,5,5-trimethyl-" "1,5,5-trimethyl-cyclopentene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -86420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     443.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=67870.0
 }

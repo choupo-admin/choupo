@@ -35,6 +35,7 @@ groups
 aliases     ( "temgesic" "buprenex" "buprenorfina" "buprenorphinum" "probuphine" "buprenophine" "(-)-buprenorphine" "subutex" "butrans" "buprenorphinum [inn-latin]" "buprel" "norspan" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -497530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     727.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=284870.0
 }

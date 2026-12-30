@@ -35,6 +35,7 @@ groups
 aliases     ( "8-(acetyloxy)-13-hydroxy-1,6,16-trimethoxy-4-(methoxymethyl)-20-methylaconitan-14-yl benzoate" "aconitane-8,13,14-triol, 1,6,16-trimethoxy-4-(methoxymethyl)-20-methyl-, 8-acetate 14-benzoate, (1.alpha.,6.alpha.,14.alpha.,16.beta.)-" "aconitane-8,10,11-triol, 1,6,19-trimethoxy-4-(methoxymethyl)-16-methyl-, 8-acetate 10-benzoate, (1.alpha.,6.alpha.,10.alpha.,19.beta.)-" "aconitane-8,11-triol, 1,6,19-trimethoxy-4-(methoxymethyl)-16-methyl-, 8-acetate 10-benzoate, (1.alpha.,6.alpha.,10.alpha.,19.beta.)-" "aconitane-8,14-triol, 1,6,16-trimethoxy-4-(methoxymethyl)-20-methyl-, (1.alpha.,6.alpha.,14.alpha.,16.beta.)-" "aconitane-8,14-triol, 1,6,16-trimethoxy-4-(methoxymethyl)-20-methyl-, 8-acetate 14-benzoate, (1.alpha.,6.alpha.,14.alpha.,16.beta.)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1380680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     989.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-438820.0
 }

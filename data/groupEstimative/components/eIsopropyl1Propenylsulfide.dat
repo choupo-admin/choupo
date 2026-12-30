@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-1-propan-2-ylsulfanylprop-1-ene" "(e)-isopropyl-1-propenylsulfide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -13360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     435.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=110540.0
 }

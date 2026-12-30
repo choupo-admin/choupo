@@ -35,6 +35,7 @@ groups
 aliases     ( "hexadecyl ethanoate" "hexadecyl acetate" "cetyl acetate" "1-hexadecanol, acetate" "acetic acid, hexadecyl ester" "n-hexadecyl ethanoate" "1-acetoxyhexadecane" "1-hexadecanol acetate" "1-hexadecanol, 1-acetate" "1-hexadecanol,1-acetate" "acetic acid hexadecyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -732130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     908.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-209690.0
 }

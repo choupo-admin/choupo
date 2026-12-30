@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-chlorophenyl) 2-oxidanylbenzoate" "4-chlorophenyl 2-hydroxybenzoate" "(4-chlorophenyl) 2-hydroxybenzoate" "salicylic acid, p-chlorophenyl ester" "2-hydroxy-benzoic acid (4-chlorophenyl) ester" "benzoic acid,2-hydroxy-, 4-chlorophenyl ester" "salicylicacid, p-chlorophenyl ester (7ci,8ci); phenol, p-chloro-, salicylate;4-chlorophenyl salicylate; p-chlorophenyl salicylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -360390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     554.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-203150.0
 }

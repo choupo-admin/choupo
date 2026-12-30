@@ -35,6 +35,7 @@ groups
 aliases     ( "piperidine, 3,3-dimethyl-" "3,3-dimethyl-piperidine" "3,3-dimethyl piperidine" "piperidine, 3,3-dimethyl-;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -80440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     461.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=114730.0
 }

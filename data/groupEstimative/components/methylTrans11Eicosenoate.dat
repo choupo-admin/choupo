@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl icos-11-enoate" "11-eicosenoic acid,methyl ester, (11z)-" "11-eicosenoicacid, methyl ester, (z)- (8ci); methyl (z)-11-eicosenoate; methyl11(z)-eicosenoate; methyl 11-cis-eicosenoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -676830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1018.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-104210.0
 }

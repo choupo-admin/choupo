@@ -35,6 +35,7 @@ groups
 aliases     ( "n,3-dimethylbutan-2-amine" "2-butanamine, n,3-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -124260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     411.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=84150.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "benzene, 1,1'-(1,2-cyclobutanediyl)bis-, trans-" "benzene, 1,1'-(1,2-cyclobutanediyl)bis-" "trans-1,2-diphenylcyclobutane" "benzene, 1,1'-(1,2-cyclobutanediyl)bis-, cis-" "agn-pc-00iocw" "cyclobutane, 1,2-diphenyl-" "1,2-diphenylcyclobutane, trans-" "1,1'-cyclobutane-1,2-diyldibenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   145790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     453.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=349600.0
 }

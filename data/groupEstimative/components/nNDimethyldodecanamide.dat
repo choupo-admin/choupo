@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethyllauramide" "hallcomid m 12" "dodecanamide, n,n-dimethyl-" "n,n-dimethyldodecamide" "lauryl n,n-dimethylamide" "lauric acid n,n-dimethylamide" "nn-dimethyldodecanamide" "dodecanamide,n-dimethyl-" "n,n-dimethyl dodecanamide" "dodecanamide,n,n-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -377340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     744.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=48860.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-octadecoxybenzoic acid" "4-(octadecyloxy)benzoic acid" "4-octadecyloxybenzoicacid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -816760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1081.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-186510.0
 }

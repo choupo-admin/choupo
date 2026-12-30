@@ -35,6 +35,7 @@ groups
 aliases     ( "[2,4,6-tris(bromanyl)phenyl] prop-2-enoate" "2-propenoic acid, 2,4,6-tribromophenyl ester" "2,4,6-tribromophenyl acrylate, tribromophenyl acrylate" "(2,4,6-tribromophenyl) prop-2-enoate" "l047" "2-propenoic acid (2,4,6-tribromophenyl) ester" "acrylicacid, 2,4,6-tribromophenyl ester (7ci,8ci);phenol, 2,4,6-tribromo-, acrylate(8ci);fire lord a;newfrontier br 30;sr803;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -139830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     581.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-71150.0
 }

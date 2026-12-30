@@ -35,6 +35,7 @@ groups
 aliases     ( "4,6-dimethyl-6-(4-methylpent-3-enyl)bicyclo[3.1.1]hept-3-ene" "bicyclo[3.1.1]hept-2-ene, 2,6-dimethyl-6-(4-methyl-3-pentenyl)-" "2-norpinene, 2,6-dimethyl-6-(4-methyl-3-pentenyl)" "2-norpinene, 2,6-dimethyl-6-(4-methyl-3-pentenyl)-" "2,6-dimethyl-6-(4-methyl-3-pentenyl)bicyclo[3.1.1]hept-2-ene" "2,6-dimethyl-6-(4-methyl-3-pentenyl)bicyclo(3.1.1)hept-2-ene" "bicyclo(3.1.1)hept-2-ene, 2,6-dimethyl-6-(4-methyl-3-pentenyl)-" ".alpha.-trans-bergamotene" "trans-.alpha.-bergamotene" "agn-pc-00ocg5" "2,6-dimethyl-6-(4-methylpent-3-en-1-yl)bicyclo[3.1.1]hept-2-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -64850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     552.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=263620.0
 }

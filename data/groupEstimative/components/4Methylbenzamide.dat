@@ -35,6 +35,7 @@ groups
 aliases     ( "p-toluamide" "benzamide, 4-methyl-" "p-methylbenzamide" "4-methyl-benzamide" "4-carbamoyltoluene" "1/c8h9no/c1-6-2-4-7(5-3-6)8(9)10/h2-5h,1h3,(h2,9,10;4-methylbenzamide;p-toluamide;benzamide, 4-methyl-;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -62180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     433.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=56790.0
 }

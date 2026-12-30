@@ -40,6 +40,7 @@ groups
 aliases     ( "nonyl methanoate" "formic acid, nonylester" "formic acid, nonyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -173280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     728.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=77280.0
 }

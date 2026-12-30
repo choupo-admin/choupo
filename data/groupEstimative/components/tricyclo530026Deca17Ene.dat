@@ -35,6 +35,7 @@ groups
 aliases     ( "tricyclo(5.3.0.0(2.6))deca-1(7)-ene" "agn-pc-03e9q7" "cyclobuta[1,2:3,4]dicyclopentene, 1,2,3,3a,4,5,6,6b-octahydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   17690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     287.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=221880.0
 }

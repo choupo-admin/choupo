@@ -35,6 +35,7 @@ groups
 aliases     ( "icosan-4-ylbenzene" "benzene, (1-propylheptadecyl)-" "4-phenyleicosane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -348720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1052.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=278010.0
 }

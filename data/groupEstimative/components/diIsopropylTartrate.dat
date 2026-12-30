@@ -35,6 +35,7 @@ groups
 aliases     ( "dipropan-2-yl 2,3-bis(oxidanyl)butanedioate" "tartaric acid, diisopropyl ester" "diisopropyl tartrate" "diisopropyl tartarate" "butanedioic acid, 2,3-dihydroxy-, bis(1-methylethyl) ester, [s-(r*,r*)]-" "(-)-diisopropyl d-tartrate" "(+)-diisopropyl tartrate" "diisopropyl l-(+)-tartarate" "butanedioic acid, 2,3-dihydroxy-, bis(1-methylethyl) ester, (2s,3s)-" "d-tartaric acid diisopropyl ester" "l-tartaric acid diisopropyl ester" "butanedioic acid, 2,3-dihydroxy-, 1,4-bis(1-methylethyl) ester, (2s,3s)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1209870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     711.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-870820.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-2-enylidenecyclohexane" "2-propenylidenecyclohexane" "cyclohexane,2-propen-1-ylidene-" "cyclohexane,2-propenylidene- (9ci); cyclohexane, allylidene- (8ci);3-(cyclohexylidene)-1-propene; allylidenecyclohexane; prop-2-enylidenecyclohexane;propenylidenecyclohexane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   47030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     485.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=190360.0
 }

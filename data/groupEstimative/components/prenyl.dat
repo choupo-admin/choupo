@@ -32,6 +32,7 @@ groups
 aliases     ( "3-methylbut-1-ene" "3-methyl-1-buten-3-yl radical" "3-methyl-2-butenyl" "3-methyl-but-2-enyl" "(ch3)2cch=ch2" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   27720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     338.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=110620.0
 }

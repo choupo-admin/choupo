@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-dodec-2-enedioic acid" "trans-2-dodecenedioic acid" "dodec-2-enedioic acid" "trans-traumatic acid" "2e-dodecenedioic acid" "dodecanedioic acid-2-ene" "2-dodecenedioic acid" "traumatate" "1-decene-1,10-dicarboxylic acid" "2-dodecendioate" "trans-traumatate" "2-dodecenedioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -874330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     723.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-557440.0
 }

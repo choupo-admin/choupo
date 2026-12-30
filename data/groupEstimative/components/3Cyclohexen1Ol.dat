@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohex-3-en-1-ol" "cyclohex-3-enol" "1-hydroxy-3-cyclohexene" "cyclohex-1-en-4-ol" "agn-pc-04y29l" "3-cyclohexen-1-ol,(?a'a a'a currency)-;1-cyclohexen-4-ol;3-cyclohexenol;4-hydroxycyclohexene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -207300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     372.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-82770.0
 }

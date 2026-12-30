@@ -35,6 +35,7 @@ groups
 aliases     ( "(2s)-2-azanyl-5-oxidanyl-4-oxidanylidene-pentanoic acid" "5-hydroxy-4-oxo-norvaline" "norvaline, 5-hydroxy-4-oxo-" "2-amino-5-hydroxylevulinic acid" "l-norvaline, 5-hydroxy-4-oxo-" "delta-hydroxy-gamma-oxo-l-norvaline" "levulinic acid, 2-amino-5-hydroxy-" "2-amino-5-hydroxy-4-oxopentanoic acid" "pentanoic acid, 2-amino-5-hydroxy-4-oxo-" "(s)-2-amino-5-hydroxy-4-oxopentanoic acid" "hon" "5-hydroxy-4-oxonorvaline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -733100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     523.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-554420.0
 }

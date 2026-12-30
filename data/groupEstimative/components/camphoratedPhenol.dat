@@ -35,6 +35,7 @@ groups
 aliases     ( "phenol;4,7,7-trimethylbicyclo[2.2.1]heptan-3-one" "campho-phenique" "carbol camphor" "carbolated camphor" "phenolated camphor" "phenol, camphorated" "phenol; 4,7,7-trimethylbicyclo[2.2.1]heptan-3-one" "bicyclo(2.2.1)heptan-2-one, 1,7,7-trimethyl-, mixt. with phenol" "bicyclo(2.2.1)heptan-2-one, 1,7,7-trimethyl-, mixt. with phenol (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -402620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     670.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-85380.0
 }

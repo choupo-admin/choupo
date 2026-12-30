@@ -35,6 +35,7 @@ groups
 aliases     ( "n-[2-(diethylamino)-2-oxidanylidene-ethyl]-3,4,5-trimethoxy-benzamide" "trimeglamide" "trimethobenzglycin" "tricetamide (usan)" "tricetamide [usan]" "n-((diethylcarbamoyl)methyl)-3,4,5-trimethoxybenzamide" "n-3,4,5-trimethoxybenzoylglycin-diethylamid" "n-(3,4,5-trimethoxybenzoyl)glycine diethylamide" "benzamide, n-((diethylcarbamoyl)methyl)-3,4,5-trimethoxy-" "benzamide, n-(2-(diethylamino)-2-oxoethyl)-3,4,5-trimethoxy-" "n-[2-(diethylamino)-2-oxoethyl]-3,4,5-trimethoxybenzamide" "benzamide,n-[2-(diethylamino)-2-oxoethyl]-3,4,5-trimethoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -672270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     798.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-205310.0
 }

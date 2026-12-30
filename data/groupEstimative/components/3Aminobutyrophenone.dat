@@ -35,6 +35,7 @@ groups
 aliases     ( "3-azanyl-1-phenyl-butan-1-one" "1-butanone,1-(3-aminophenyl)-" "butyrophenone,3'-amino- (6ci,7ci,8ci); 3-butanoylaniline; m-aminobutyrophenone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -97270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     507.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=80820.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "o1-[4-[4-(4-methylpentoxy)-4-oxidanylidene-but-2-enoyl]oxybutyl] o4-(4-methylpentyl) but-2-enedioate" "2-butenedioic acid (2e)-, mono(4-methylpentyl) ester, diester with butanediol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1583930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1263.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-934720.0
 }

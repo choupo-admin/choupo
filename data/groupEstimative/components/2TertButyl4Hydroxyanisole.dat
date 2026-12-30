@@ -35,6 +35,7 @@ groups
 aliases     ( "3-tert-butyl-4-methoxy-phenol" "3-tert-butyl-4-methoxyphenol" "2-bha" "phenol, 3-(1,1-dimethylethyl)-4-methoxy-" "phenol, 3-tert-butyl-4-methoxy-" "butylated hydroxyanisole ii (d)" "3-butyl-4-hydroxyanisole" "4-methoxy-3-tert-butyl-phenol" "4-methoxy-3-tert-butylphenol" "3-tert-butylated hydroxyanisole" "2-tert-butyl-4-hydroxy anisole" "3-(tert-butyl)-4-methoxyphenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -363590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     470.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-112260.0
 }

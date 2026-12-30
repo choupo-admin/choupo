@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-4-chloranyl-benzoic acid" "4-chloroanthranilic acid" "4-chloro anthranilic acid" "2-carboxy-5-chloroaniline" "4-chloroanthranil acid" "2,4-acba" "benzoic acid, 2-amino-4-chloro-" "4-chloro-2-aminobenzoic acid" "anthranilic acid, 4-chloro- (6ci,7ci,8ci)" "2-amino-4-chlorobenzoic" "anthranilic acid, 4-chloro-" "2-amino-4-chloro benzoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -306440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     448.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-188180.0
 }

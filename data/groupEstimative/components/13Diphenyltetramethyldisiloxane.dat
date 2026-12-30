@@ -40,6 +40,7 @@ groups
 aliases     ( "[dimethyl(phenyl)silyl]oxy-dimethyl-phenyl-silane" "1,1,3,3-tetramethyl-1,3-diphenyldisiloxane" "bis(dimethylphenylsilyl)ether" "bis(phenyldimethylsilyl)oxide" "diphenyltetramethyldisiloxane" "bis(dimethylphenylsilyl)oxide" "1,3-diphenyl-1,1,3,3-tetramethyldisiloxane" "disiloxane, 1,1,3,3-tetramethyl-1,3-diphenyl-" "disiloxane, 1,3-diphenyl-1,1,3,3-tetramethyl-" "sym-tetramethyl-diphenyl-disiloxane" "tetramethyl-1,3-diphenyldisiloxane" "1,3,3-tetramethyl-1,3-diphenyldisiloxane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -255970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     830.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-5860.0
 }

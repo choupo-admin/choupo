@@ -35,6 +35,7 @@ groups
 aliases     ( "benzene-1,3-dicarboxamide" "1,3-benzenedicarboxamide" "isophthaldiamide" "m-phthalamide" "m-carbamoylbenzamide" "isophthalic acid diamide" "zvr cvz" "1,3-benzene dicarboxamide" "qzuptxgvpynuit-uhfffaoysa-" "isophthalamide(6ci,7ci,8ci);isophthalic acid diamide;m-carbamoylbenzamide;m-phthalamide;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -140970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     511.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-5680.0
 }

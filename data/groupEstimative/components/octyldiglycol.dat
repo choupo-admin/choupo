@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-octoxyethoxy)ethanol" "2-(2-octyloxyethoxy)ethanol" "c8e2" "diethylene glycol monooctyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -707680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     696.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-296660.0
 }

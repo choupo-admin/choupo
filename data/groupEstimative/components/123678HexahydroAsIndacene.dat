@@ -35,6 +35,7 @@ groups
 aliases     ( "as-indacene,1,2,3,6,7,8-hexahydro-" "cgipswgaiqvcny-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   97390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     402.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=270600.0
 }

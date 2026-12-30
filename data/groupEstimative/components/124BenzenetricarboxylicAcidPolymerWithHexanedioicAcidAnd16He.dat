@@ -35,6 +35,7 @@ groups
 aliases     ( "benzene-1,2,4-tricarboxylic acid;hexanedioic acid;hexane-1,6-diol" "adipic acid, trimellitic acid, 1,6-hexanediol polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2542230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1437.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1983620.0
 }

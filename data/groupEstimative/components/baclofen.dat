@@ -35,6 +35,7 @@ groups
 aliases     ( "4-azanyl-3-(4-chlorophenyl)butanoic acid" "lioresal" "baclon" "kemstro" "4-amino-3-(4-chlorophenyl)butanoic acid" "lioresal intrathecal" "pms-baclofen" "dl-baclofen" "atrofen" "baclofene" "baclofeno" "baclofenum" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -362170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     561.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-155730.0
 }

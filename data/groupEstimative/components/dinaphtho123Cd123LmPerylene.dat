@@ -35,6 +35,7 @@ groups
 aliases     ( "dinaphtho[1,2,3-cd:1',2',3'-lm]perylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   848790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     454.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=1122080.0
 }

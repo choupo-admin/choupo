@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl 2-ethylidenepropanedioate" "propanedioic acid, ethylidene-, diethyl ester" "diethyl 2-ethylidenemalonate" "diethyl ethylidenepropanedioate" "1,3-diethyl 2-ethylidenepropanedioate" "1-propylidene-1, diethyl ester" "diethyl 2-ethylidenepropane-1,3-dioate" "2-ethylidene-propanedioic acid diethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -756220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     598.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-524170.0
 }

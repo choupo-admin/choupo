@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranyl-2,5-dimethyl-phenol" "4-chloro-2,5-dimethylphenol" "2,5-dimethyl-4-chlorophenol" "phenol,4-chloro-2,5-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -187910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     408.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-56920.0
 }

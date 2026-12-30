@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxyethyl 12-acetyloxyoctadecanoate" "2-methoxyethyl 12-acetoxyoctadecanoate" "2-methoxyethyl 12-(acetyloxy)stearate" "octadecanoic acid, 12-(acetyloxy)-, 2-methoxyethyl ester" "acetylated ethylene glycol monomethylether hydroxystearate" "octadecanoic acid,12-(acetyloxy)-, 2-methoxyethyl ester" "octadecanoicacid, 12-hydroxy-, 2-methoxyethyl ester, acetate (6ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1290110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1156.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-585400.0
 }

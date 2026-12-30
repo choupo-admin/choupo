@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methylcyclohexane-1-carboxylic acid" "4-methylcyclohexanecarboxylic acid" "trans-4-methyl-1-cyclohexanecarboxylic acid" "trans-4-methyl hexahydrobenzoic acid" "4-methyl-1-cyclohexanecarboxylic acid" "trans-4-methylcyclohexane carboxylic acid" "4-methyl cyclohexanecarboxylic acid" "4-methyl-cyclohexanecarboxylic acid" "cyclohexanecarboxylicacid, 4-methyl-" "cis-4-methylcyclohexanecarboxylic acid" "cyclohexanecarboxylic acid, 4-methyl-" "cyclohexanecarboxylic acid, 4-methyl-, cis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -524740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     447.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-310690.0
 }

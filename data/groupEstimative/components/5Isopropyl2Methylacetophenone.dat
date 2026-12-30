@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(2-methyl-5-propan-2-yl-phenyl)ethanone" "1-(2-methyl-5-propan-2-ylphenyl)ethanone" "5'-isopropyl-2'-methylacetophenone" "1-(5-isopropyl-2-methylphenyl)ethanone" "ethanone, 1-(2-methyl-5-(1-methylethyl)phenyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -195280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     521.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=11950.0
 }

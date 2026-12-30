@@ -35,6 +35,7 @@ groups
 aliases     ( "9-aminobenzonorbornene" "1,4-methanonaphthalen-9-amine, 1,2,3,4-tetrahydro-, stereoisomer (van)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   119900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     280.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=336860.0
 }

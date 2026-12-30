@@ -35,6 +35,7 @@ groups
 aliases     ( "propyl 2,2,2-tris(fluoranyl)ethanoate" "propyl trifluoroacetate" "propyl 2,2,2-trifluoroacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1060890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     458.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-900740.0
 }

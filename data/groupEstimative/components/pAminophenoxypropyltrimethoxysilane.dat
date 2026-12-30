@@ -40,6 +40,7 @@ groups
 aliases     ( "4-(3-trimethoxysilylpropoxy)aniline" "4-[3-(trimethoxysilyl)propoxy]aniline" "benzenamine, 4-(3-(trimethoxysilyl)propoxy)-" "benzenamine, 4-[3-(trimethoxysilyl)propoxy]-" "3-(4-aminophenoxy)propyltrimethoxysilane" "4-(3-trimethoxysilylpropoxy)aniline;p-aminophenoxypropyltrimethoxysilane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -672660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     734.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-305370.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-2-methoxy-4-methyl-pent-2-ene" "(e)-2-methoxy-4-methylpent-2-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -217880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     419.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-27710.0
 }

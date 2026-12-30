@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r,8r)-7-(hydroxymethyl)-2,3,5,8-tetrahydro-1h-pyrrolizin-1-ol" "retronecin" "senecifolinene" "( )-retronecine" "(+)-retronecine" "(1r,7ar)-7-(hydroxymethyl)-2,3,5,7a-tetrahydro-1h-pyrrolizin-1-ol" "1h-pyrrolizine-7-methanol, 2,3,5,7a-beta-tetrahydro-1-alpha-hydroxy-" "1h-pyrrolizine-7-methanol, 2,3,5,7a-tetrahydro-1-hydroxy-, trans-" "1h-pyrrolizine-7-methanol, 2,3,5,7a-tetrahydro-1-hydroxy-, (1r-trans)-" "1h-pyrrolizine-7-methanol, 2,3,5,7a-tetrahydro-1-hydroxy-, (1r-trans)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -259630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     381.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-16650.0
 }

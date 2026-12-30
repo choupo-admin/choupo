@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 15-methylhexadecanoate" "methyl 15-methylpalmitate" "hexadecanoic acid, 15-methyl-, methyl ester" "15-methylpalmitic acid methyl ester" "15-methylhexadecanoic acid methyl ester" "hexadecanoic acid,15-methyl-, methyl ester" "021412ee-6df4-4e02-a06d-81daa198dffd" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -737410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     898.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-212130.0
 }

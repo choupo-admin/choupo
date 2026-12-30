@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-fluorophenyl)methanethiol" "4-fluoro benzyl mercaptan" "benzenemethanethiol, 4-fluoro-" "4-fluorobenzylmercaptan" "4-fluorobenzenemethanethiol" "4-fluorobenzylthiol" "4-fluorobenzyl thiol" "agn-pc-0ckfre" "p-fluorobenzenemethanethiol" "p-fluorotoluene-alpha-thiol" "4-fluoro-alpha-toluenethiol" "i342" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -120380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     410.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-54580.0
 }

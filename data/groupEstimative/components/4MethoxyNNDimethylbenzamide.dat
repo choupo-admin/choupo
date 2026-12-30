@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methoxy-n,n-dimethyl-benzamide" "n,n-dimethyl-p-anisamide" "n,n-dimethyl-p-methoxybenzamide" "p-anisamide, n,n-dimethyl-" "n,n-dimethyl 4-methoxybenzamide" "n,n-dimethyl-4-methoxybenzamide" "benzamide, 4-methoxy-n,n-dimethyl-" "(4-methoxyphenyl)-n,n-dimethylcarboxamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -201940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     486.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=12960.0
 }

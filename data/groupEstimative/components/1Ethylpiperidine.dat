@@ -35,6 +35,7 @@ groups
 aliases     ( "piperidine, 1-ethyl-" "n-ethylpiperidine" "n-aethylpiperidin" "n-ethyl piperidine" "ethylpiperidine" "1-ethyl-piperidine" "n-aethylpiperidin [german]" "n-ethyl-piperidine" "piperidine, ethyl-" "agn-pc-0cpu6x" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -39460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     436.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=163100.0
 }

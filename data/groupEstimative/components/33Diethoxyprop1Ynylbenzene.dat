@@ -35,6 +35,7 @@ groups
 aliases     ( "phenylpropiolaldehyde diethyl acetal" "phenylpropargyl aldehyde diethyl acetal" "(3,3-diethoxyprop-1-yn-1-yl)benzene" "phenylpropiolic aldehyde diethyl acetal" "benzene, (3,3-diethoxy-1-propynyl)-" "propiolaldehyde, phenyl-, diethyl acetal" "1,1-diethoxy-3-phenylprop-2-yne" "3-phenylpropynal diethyl acetal" "propiolaldehyde, diethyl acetal" "benzene,3-diethoxy-1-propynyl)-" "dehydrocinnamaldehyde-diethylacetal" "(3,3-diethoxy-1-propynyl)benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -72540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     540.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=161350.0
 }

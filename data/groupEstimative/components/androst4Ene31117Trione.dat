@@ -35,6 +35,7 @@ groups
 aliases     ( "10,13-dimethyl-1,2,6,7,8,9,12,14,15,16-decahydrocyclopenta[a]phenanthrene-3,11,17-trione" "agn-pc-00bph0" "(8alpha,9beta,13alpha)-androst-4-ene-3,11,17-trione" "2,15-dimethyltetracyclo[8.7.0.0<2,7>.0<11,15>]heptadec-6-ene-5,14,17-trione" "(8s,9r,10r,13s,14r)-10,13-dimethyl-1,2,6,7,8,9,12,14,15,16-decahydrocyclopenta[a]phenanthrene-3,11,17-trione" "10,13-dimethyl-2,3,6,7,8,9,10,11,12,13,14,15,16,17-tetradecahydro-1h-cyclopenta[a]phenanthrene-3,11,17-trione" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -531740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-74530.0
 }

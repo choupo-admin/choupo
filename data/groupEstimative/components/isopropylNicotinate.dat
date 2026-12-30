@@ -35,6 +35,7 @@ groups
 aliases     ( "propan-2-yl pyridine-3-carboxylate" "nipyl" "3-pyridinecarboxylic acid, 1-methylethyl ester" "nicotinic acid, isopropyl ester" "iso-propyl nicotinate" "nicotinic acidisopropyl ester" "nicotinic acid, isopropyl ester (8ci)" "u511" "3-pyridinecarboxylicacid, 1-methylethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -282330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     454.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-98450.0
 }

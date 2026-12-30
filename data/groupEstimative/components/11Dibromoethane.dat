@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1-bis(bromanyl)ethane" "ethane, 1,1-dibromo-" "ethylidene dibromide" "ethylidene bromide" "1,1-dibromoethane;ethylidene dibromide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -37230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     326.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-7840.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "n1,n1,n3,n3-tetramethylpentalene-1,3-diamine" "rqplyyiivpbzei-uhfffaoysa-" "1-n,1-n,3-n,3-n-tetramethylpentalene-1,3-diamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   203250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     425.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=465760.0
 }

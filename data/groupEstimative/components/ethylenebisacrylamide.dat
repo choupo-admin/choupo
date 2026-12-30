@@ -35,6 +35,7 @@ groups
 aliases     ( "n-[2-(prop-2-enoylamino)ethyl]prop-2-enamide" "ethylene bis acrylamide" "n,n-ethylenebisacrylamide" "n,n'-ethylenebisacrylamide" "ethylene bisacrylamide" "n,n'-ethylenebis(acrylamide)" "n,n'-dimethylenebis(acrylamide)" "n,n'-bisacryloyl-1,2-diaminoethane" "n,n'-bis(acryloyl)-1,2-diaminoethane" "2-propenamide,n,n'-1,2-ethanediylbis-" "2-propenamide, n,n'-1,2-ethanediylbis-" "n,n'-(ethane-1,2-diyl)diacrylamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -75810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     593.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=113100.0
 }

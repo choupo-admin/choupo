@@ -35,6 +35,7 @@ groups
 aliases     ( "dodecane, 1-ethoxy-" "alcohols, c12-16, ethoxylated propoxylated" "alcohols, c12-19, ethoxylated" "ethyl dodecyl ether" "oxirane, methyl-, polymer with oxirane, (c12-c16) alkyl ethers" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -464510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     712.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-38000.0
 }

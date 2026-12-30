@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxy-1-phenylmethoxy-4-prop-1-enyl-benzene" "benzyl isoeugenol" "benzene, 2-methoxy-1-(phenylmethoxy)-4-(1-propen-1-yl)-" "2-methoxy-1-phenylmethoxy-4-prop-1-enylbenzene" "2-methoxy-1-(phenylmethoxy)-4-[(z)-prop-1-enyl]benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -91310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     608.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=168040.0
 }

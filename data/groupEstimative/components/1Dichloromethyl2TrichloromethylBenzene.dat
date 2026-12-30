@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[bis(chloranyl)methyl]-2-(trichloromethyl)benzene" "benzene, 1-(dichloromethyl)-2-(trichloromethyl)-" "o-xylene,.alpha.,.alpha.,.alpha.',.alpha.'-pentachloro-" "alpha,alpha,alpha,alpha',alpha'-pentachloro-o-xylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -76120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     473.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=60010.0
 }

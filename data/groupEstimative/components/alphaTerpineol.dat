@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-methylcyclohex-3-en-1-yl)propan-2-ol" "terpineol" "p-menth-1-en-8-ol" "dl-alpha-terpineol" "1-p-menthen-8-ol" "1-alpha-terpineol" "1-menthene-8-ol" "terpineol schlechthin" "carvomenthenol" "terpenol" ".alpha.-terpineol" "terpilenol, alpha-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -310080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     483.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-55880.0
 }

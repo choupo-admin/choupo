@@ -35,6 +35,7 @@ groups
 aliases     ( "5-fluoranyl-2-oxidanyl-benzoic acid" "5-fluoro-2-hydroxybenzoic acid" "2-hydroxy-5-fluorobenzoic acid" "345-16-4 5-fluorosalicylic acid" "2-carboxy-4-fluorophenol" "5-fluoro-2-hydroxybenzoicacid" "5-fluoro-2-hydroxy-benzoic acid" "buttpark 34\01-09" "wt418" "benzoic acid, 5-fluoro-2-hydroxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -686440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     427.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-582500.0
 }

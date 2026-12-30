@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenoxyethyl phenylstearate" "benzeneoctadecanoic acid, 2-phenoxyethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -680250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1252.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=28010.0
 }

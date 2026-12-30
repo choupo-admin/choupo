@@ -35,6 +35,7 @@ groups
 aliases     ( "myristoleic acid methyl ester" "9-tetradecenoic acid, methyl ester" "methyl myristelaidate" "9-tetradecenoicacid, methyl ester, (e)-" "9-tetradecenoicacid, methyl ester, (z)-; methyl (z)-9-tetradecenoate; methylcis-9-tetradecenoate; methyl myristoleate; myristoleic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -552990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     784.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-154730.0
 }

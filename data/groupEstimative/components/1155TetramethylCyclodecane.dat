@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1,5,5-tetramethylcyclodecane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -292470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     847.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=24360.0
 }

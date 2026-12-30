@@ -35,6 +35,7 @@ groups
 aliases     ( "octyl 2-phenylethanoate" "benzeneacetic acid, octyl ester" "octyl 2-phenylacetate" "octyl alpha-toluate" "octyl benzeneacetate" "benzeneacetic acid,octyl ester" "acetic acid, phenyl-, octyl ester" "aceticacid, phenyl-, octyl ester (7ci,8ci); octyl phenylacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -454320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     724.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-114120.0
 }

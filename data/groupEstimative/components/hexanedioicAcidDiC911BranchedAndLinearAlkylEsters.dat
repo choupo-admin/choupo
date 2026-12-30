@@ -35,6 +35,7 @@ groups
 aliases     ( "o1-[(3r)-3-ethylheptyl] o6-(3-propylhexyl) hexanedioate" "1-o-[(3r)-3-ethylheptyl] 6-o-(3-propylhexyl) hexanedioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1183810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1174.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-474420.0
 }

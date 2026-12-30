@@ -40,6 +40,7 @@ groups
 aliases     ( "2,2-dimethyl-4,4,6,6-tetraphenyl-1,3,5,2,4,6-trioxatrisilinane" "cyclotrisiloxane,2,2-dimethyl-4,4,6,6-tetraphenyl-" "1,1-dimethyl-3,3,5,5-tetraphenylcyclotrisiloxane;2,2-dimethyl-4,4,6,6-tetraphenylcyclotrisiloxane; dimethyltetraphenylcyclotrisiloxane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -271570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     920.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=113500.0
 }

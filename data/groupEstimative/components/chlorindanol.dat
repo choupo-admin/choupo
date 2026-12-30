@@ -35,6 +35,7 @@ groups
 aliases     ( "7-chloranyl-2,3-dihydro-1h-inden-4-ol" "clorindanol" "7-chloro-4-indanol" "7-chloro-2,3-dihydro-1h-inden-4-ol" "lanesta" "4-indanol, 7-chloro-" "clorindanolum [inn-latin]" "1h-inden-4-ol, 7-chloro-2,3-dihydro-" "2,3-dihydro-7-chloro-1h-inden-4-ol" "clorindanolum" "component of lanesta" "chlorindanol [usan]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -115410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     399.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=19960.0
 }

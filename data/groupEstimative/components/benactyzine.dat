@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(diethylamino)ethyl 2-oxidanyl-2,2-diphenyl-ethanoate" "benzactyzine" "benactyzin" "benactizina [dcit]" "benzilic acid, 2-(diethylamino)ethyl ester" "diethylaminoethyl benzilate" "benactyzinum [inn-latin]" "2-(diethylamino)ethyl benzilate" "2-(diethylamino)ethyl diphenylglycolate" "benzilic acid beta-diethylaminoethyl ester" "diphenylglycolic acid 2-(diethylamino)ethyl ester" "amizyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -393800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     801.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=8770.0
 }

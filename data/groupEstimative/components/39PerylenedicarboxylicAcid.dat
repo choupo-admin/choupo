@@ -35,6 +35,7 @@ groups
 aliases     ( "perylene-3,9-dicarboxylic acid" "3,9-perylenedicarboxylicacid" "perylene-3, 9-dicarboxylic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -299950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     543.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-68360.0
 }

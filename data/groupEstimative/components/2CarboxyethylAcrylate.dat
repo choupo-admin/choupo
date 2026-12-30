@@ -35,6 +35,7 @@ groups
 aliases     ( "3-prop-2-enoyloxypropanoic acid" "2-propenoic acid, 2-carboxyethyl ester" "3-(Acryloyloxy)propionic acid" "3-acryloyloxypropanoic acid" "acrylic acid 2-carboxyethyl ester" "acrylic acid dimer" "aronix m 566" "c 800" "c 800 (acrylate)" "hydracrylic acid, acrylate" "miramer cea" "β-(acryloyloxy)propionic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -709290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     489.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-566800.0
 }

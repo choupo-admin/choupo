@@ -35,6 +35,7 @@ groups
 aliases     ( "hepta-1,6-diene" "ch2=ch(ch2)3ch=ch2" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   63050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     419.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=183740.0
 }

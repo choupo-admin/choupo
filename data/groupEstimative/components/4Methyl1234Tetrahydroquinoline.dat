@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2,3,4-tetrahydro-4-methylquinoline" "quinoline, 1,2,3,4-tetrahydro-4-methyl-" "1,2,3,4-tetrahydrolepidine" "lepidine, 1,2,3,4-tetrahydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   79780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     356.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=272460.0
 }

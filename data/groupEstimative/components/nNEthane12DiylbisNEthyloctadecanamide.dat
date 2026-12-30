@@ -35,6 +35,7 @@ groups
 aliases     ( "n-ethyl-n-[2-[ethyl(octadecanoyl)amino]ethyl]octadecanamide" "octadecanamide, n,n'-1,2-ethanediylbis(n-ethyl-" "octadecanamide, n,n'-1,2-ethanediylbis[n-ethyl-" "n,n'-ethane-1,2-diylbis(n-ethylstearamide)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1000310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1877.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=266480.0
 }

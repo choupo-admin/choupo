@@ -35,6 +35,7 @@ groups
 aliases     ( "nonacosan-1-ol" "nonacosanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -794120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1336.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=56480.0
 }

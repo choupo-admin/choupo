@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3,4,5-tetrakis(chloranyl)phenol" "tetrachlorophenol" "phenol, 2,3,4,5-tetrachloro-" "phenol, tetrachloro-" "2,3,4,5-tetrachlorophenate" "tetrachlorophenols" "tetrachlorophenol, isomer" "rulkyxxcczzkdz-uhfffaoysa-" "tetrachlorophenol, isomer unspecified" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -205320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     424.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-119180.0
 }

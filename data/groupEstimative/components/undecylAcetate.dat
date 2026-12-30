@@ -35,6 +35,7 @@ groups
 aliases     ( "undecyl ethanoate" "1-undecanol, acetate" "n-undecyl acetate" "1-undecanol, 1-acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -628930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     713.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-251790.0
 }

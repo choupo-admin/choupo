@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(cyclohexylamino)-1-phenyl-ethanol" "2-(cyclohexylamino)-1-phenylethanol" "ethanol, 2-cyclohexylamino-1-phenyl-" "benzenemethanol, .alpha.-[(cyclohexylamino)methyl]-" "2-(cyclohexylamino)-1-phenylethan-1-ol" "benzyl alcohol, alpha-(cyclohexylamino)methyl-" "benzenemethanol," "a-[(cyclohexylamino)methyl]-" "2-cyclohexylamino-1-phenylethanol, 98%" "benzenemethanol, alpha-((cyclohexylamino)methyl)-" "benzyl alcohol, .alpha.-[(cyclohexylamino)methyl]-" "benzenemethanol, alpha-((cyclohexylamino)methyl)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -145480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     646.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=153990.0
 }

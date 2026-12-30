@@ -35,6 +35,7 @@ groups
 aliases     ( "n-methyl-4-pyridin-3-yl-but-3-en-1-amine" "n-methyl-4-pyridin-3-ylbut-3-en-1-amine" "n-methyl-4-(pyridin-3-yl)but-3-en-1-amine" "methyl[4-(pyridin-3-yl)but-3-en-1-yl]amine" "(e)-n-methyl-4-(3-pyridinyl)-3-butene-1-amine" "3-buten-1-amine, n-methyl-4-(3-pyridinyl)-, (3z)-" "3-buten-1-amine,n-methyl-4-(3-pyridinyl)-, (e)-; pyridine, 3-[4-(methylamino)-1-butenyl]-, (e)-(8ci); (3e)-n-methyl-4-(3-pyridinyl)-3-buten-1-amine; (e)-metanicotine; rjr2403; rivanicline; trans-metanicotine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   190280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     485.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=392390.0
 }

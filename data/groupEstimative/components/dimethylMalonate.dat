@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethyl propanedioate" "dimethyl 1,3-propanedioate" "malonic acid, dimethyl ester" "methyl malonate" "propanedioic acid, 1,3-dimethyl ester" "propanedioic acid, dimethyl ester" "malonic acid dimethyl ester" "1,3-dimethyl propanedioate" "CCRIS 8981" "methyl malonate [MI]" "dimethyl ester of malonic acid" "EC 203-597-8" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -781090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     453.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-629520.0
 }

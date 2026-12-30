@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl caprate" "decanoic acid, butyl ester" "n-capric acid n-butyl ester" "decanoic acid, butylester" "decanoic acid butyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -649570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     752.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-243370.0
 }

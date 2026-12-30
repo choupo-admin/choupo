@@ -35,6 +35,7 @@ groups
 aliases     ( "non-2-ynamide" "amide hexylpropiolique [french]" "amide hexylpropiolique" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -35580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     556.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=165230.0
 }

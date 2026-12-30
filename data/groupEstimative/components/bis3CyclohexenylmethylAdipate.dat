@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(cyclohex-3-en-1-ylmethyl) hexanedioate" "bis(cyclohex-3-enylmethyl) adipate" "adipic acid, bis(3-cyclohexenylmethyl) ester" "adipic acid, 3-cyclohexenylmethanol diester" "hexanedioic acid, bis(3-cyclohexen-1-ylmethyl) ester" "hexanedioic acid, 1,6-bis(3-cyclohexen-1-ylmethyl) ester" "hexanedioic acid,1,6-bis(3-cyclohexen-1-ylmethyl) ester" "hexanedioicacid, bis(3-cyclohexen-1-ylmethyl) ester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -866490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     901.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-394400.0
 }

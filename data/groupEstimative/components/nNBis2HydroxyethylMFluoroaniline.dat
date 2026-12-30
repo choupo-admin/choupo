@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(3-fluorophenyl)-(2-hydroxyethyl)amino]ethanol" "ethanol,2,2'-[(3-fluorophenyl)imino]bis-" "2,2'-[(3-fluorophenyl)imino]diethanol" "2-[3-fluoro-n-(2-hydroxyethyl)anilino]ethanol" "2-[(3-fluorophenyl)(2-hydroxyethyl)amino]ethan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -457710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     582.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-221570.0
 }

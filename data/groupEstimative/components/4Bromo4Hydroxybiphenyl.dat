@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(4-bromophenyl)phenol" "4'-bromobiphenyl-4-ol" "4'-bromo-(1,1'-biphenyl)-4-ol" "4'-bromo-[1,1'-biphenyl]-4-ol" "4-bromo-4 -hydroxybiphenyl" "(1,1'-biphenyl)-4-ol, 4'-bromo-" "[1,1'-biphenyl]-4-ol, 4'-bromo-" "4'-bromo[1,1'-biphenyl]-4-ol" "4-hydroxy-4'-bromobiphenyl" "4-hydroxyl-4'-bromobiphenyl" "l659" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   19600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=125050.0
 }

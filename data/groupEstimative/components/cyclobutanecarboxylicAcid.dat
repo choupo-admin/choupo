@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclobutylcarboxylic acid" "cyclo-butyl formic acid" "cyclobutancecarboxylic acid" "cyclobutane carboxylic acid" "cyclobutancarbons&#xe4;ure" "cyclobutance carboxylic acid" "wt579" "3721-95-7 cyclobutanecarboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -430160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     333.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-304040.0
 }

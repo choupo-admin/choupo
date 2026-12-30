@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-(3-oxidanylidenebutyl)phenyl] butanoate" "butanoic acid, 4-(3-oxobutyl)phenyl ester" "[4-(3-oxobutyl)phenyl] butanoate" "4-(4-(butyryloxy)phenyl)-2-butanone" "butanoic acid,4-(3-oxobutyl)phenyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -537090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     666.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-269510.0
 }

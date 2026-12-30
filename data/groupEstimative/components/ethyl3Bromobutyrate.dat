@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 3-bromanylbutanoate" "ethyl 3-bromobutanoate" "butanoic acid, 3-bromo-, ethyl ester" "beta-bromobutyric acid ethyl ester" "3-bromobutanoic acid ethyl ester" ".beta.-bromobutyric acid ethyl ester" "butanoic acid,3-bromo-, ethyl ester" "butyric acid, 3-bromo-, ethyl ester" "3-bromobutyric acid ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -463400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-298850.0
 }

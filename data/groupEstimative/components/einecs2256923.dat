@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methyl-2,6-di(octadecan-2-yl)phenol" "2,6-bis(1-methylheptadecyl)-p-cresol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -905130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1719.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=244830.0
 }

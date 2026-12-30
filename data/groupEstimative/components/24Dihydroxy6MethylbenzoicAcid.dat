@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methyl-4,6-bis(oxidanyl)benzoic acid" "orsellinic acid" "orsellic acid" "o-orsellinic acid" "orcinolcarboxylic acid" "4,6-dihydroxy-o-toluic acid" "benzoic acid, 2,4-dihydroxy-6-methyl-" "orsellinsaeure" "6-methyl-a-resorcylic acid" "ambap480-64-8" "c8-h8-o4" ".beta.-resorcylic acid, 6-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -688280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     461.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-533890.0
 }

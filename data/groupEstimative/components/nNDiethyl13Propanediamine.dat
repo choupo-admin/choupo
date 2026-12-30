@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n'-diethylpropane-1,3-diamine" "n1,n3-diethylpropane-1,3-diamine" "1,3-propanediamine, n,n'-diethyl-" "1,3-propanediamine, n1,n3-diethyl-" "1,3-bis(ethylamino)propane" "ethyl[3-(ethylamino)propyl]amine" "n,n'-diethyl trimethylene diamine" "n,n'-diethyl-1,3-propanediamine;ethyl-[3-(ethylamino)propyl]amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -80870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     510.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=186840.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[2,2,2-tris(fluoranyl)ethanoylamino]ethanoylamino]ethanoic acid" "n-(n-(trifluoroacetyl)glycylglycine" "2-[[2-[(2,2,2-trifluoroacetyl)amino]acetyl]amino]acetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1232740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     633.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1004920.0
 }

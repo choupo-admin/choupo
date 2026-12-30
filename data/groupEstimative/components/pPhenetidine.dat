@@ -35,6 +35,7 @@ groups
 aliases     ( "4-ethoxyaniline" "phenetidine" "4-aminophenetole" "benzenamine, 4-ethoxy-" "p-phenetidin" "p-ethoxyaniline" "phenethidine" "p-aminophenetole" "aniline, p-ethoxy-" "1-amino-4-ethoxybenzene" "4-ethoxybenzenamine" "ethyl p-aminophenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -81820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     417.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=80710.0
 }

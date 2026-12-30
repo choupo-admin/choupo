@@ -40,6 +40,7 @@ groups
 aliases     ( "(e,z)-trimethyl(9,11-tetradecadienyloxy)silane" "silane, trimethyl[(9z,11e)-9,11-tetradecadienyloxy]-" "silane, trimethyl[(9z,11e)-9,11-tetradecadien-1-yloxy]-" "trimethyl-[(9e,11e)-tetradeca-9,11-dienoxy]silane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -403610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     942.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=42940.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "phthalic acid, 4-methyl-" "4-methyl phthalic acid" "1,2-benzenedicarboxylic acid, 4-methyl-" "4-methylbenzene-1,2-dicarboxylic acid" "4-methyl-o-phthalate" "4-methyl-phthalic acid" "phthalic acid, 4-methyl- (8ci)" "4-methyl-1,2-benzenedicarboxylic acid" "1,2-benzenedicarboxylicacid, 4-methyl-" "s715" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -716040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     494.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-569770.0
 }

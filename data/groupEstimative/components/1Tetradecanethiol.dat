@@ -35,6 +35,7 @@ groups
 aliases     ( "tetradecane-1-thiol" "myristyl mercaptan" "tetradecyl mercaptan" "tetradecanethiol" "n-tetradecyl mercaptan" "1-mercaptotetradecane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -293810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     763.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=96390.0
 }

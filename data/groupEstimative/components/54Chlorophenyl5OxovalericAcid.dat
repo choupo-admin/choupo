@@ -35,6 +35,7 @@ groups
 aliases     ( "5-(4-chlorophenyl)-5-oxidanylidene-pentanoic acid" "5-(4-chlorophenyl)-5-oxopentanoic acid" "10.14272/bvlilromufykgh-uhfffaoysa-n" "doi:10.14272/bvlilromufykgh-uhfffaoysa-n" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -523900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     585.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-340240.0
 }

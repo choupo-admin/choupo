@@ -35,6 +35,7 @@ groups
 aliases     ( "methanamine, n,n-dimethyl-, compd. with (chloromethyl)ethenylbenzene polymer with diethenylbenzene" "1,2-bis(ethenyl)benzene; 1-(chloromethyl)-2-ethenylbenzene; n,n-dimethylmethanamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   157550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1038.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=492770.0
 }

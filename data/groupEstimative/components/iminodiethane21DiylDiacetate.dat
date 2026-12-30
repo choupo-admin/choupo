@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-acetyloxyethylamino)ethyl ethanoate" "ethanol, 2,2'-iminobis-, 1,1'-diacetate" "ethanol, 2,2'-iminobis-, diacetate (ester)" "2,2'-iminobisethyl diacetate" "2-(2-acetyloxyethylamino)ethyl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -789540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     610.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-514870.0
 }

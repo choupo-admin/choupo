@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-bromanylethanoate" "antol" "ethyl 2-bromoacetate" "acetic acid, bromo-, ethyl ester" "ethyl bromacetate" "ethoxycarbonylmethyl bromide" "ethyl monobromoacetate" "bromoacetic acid ethyl ester" "bromoacetic acid, ethyl ester" "ethyl alpha-bromoacetate" "acetic acid, 2-bromo-, ethyl ester" "ethyl bromo acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -416840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     414.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-313250.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "hexanedioic acid, 2,5-dimethyl-" "hexanedioic acid,2,5-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -919550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     554.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-676220.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "5-(trifluoromethyl)benzene-1,3-diamine" "5-(trifluoromethyl)-1,3-phenylenediamine" "3,5-benzotrifluorodiamine" "5-(trifluoromethyl)-1,3-benzenediamine" "5-trifluoromethyl-benzene-1,3-diamine" "1,3-benzenediamine, 5-(trifluoromethyl)-" "alpha,alpha,alpha-trifluorotoluene-3,5-diamine" "1,3-benzeneamine, 5-((trifluoromethyl)-" "1,3-benzeneamine, 5-[(trifluoromethyl)-" "3, 5-diaminobenzotrifluoride" "3,5-diamino benzotrifluoride" "5-trifluoromethyl-1,3-phenylenediamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -503720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     469.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-347480.0
 }

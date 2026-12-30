@@ -35,6 +35,7 @@ groups
 aliases     ( "5-ethoxybenzene-1,3-diol" "1,3-benzenediol, 5-ethoxy-" "1,3-benzenediol,5-ethoxy-" "resorcinol,5-ethoxy- (8ci); 1-ethoxy-3,5-dihydroxybenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -458760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     425.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-285350.0
 }

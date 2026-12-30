@@ -35,6 +35,7 @@ groups
 aliases     ( "dicyclohexyl ethanedioate" "oxalic acid, dicyclohexyl ester" "ethanedioic acid, dicyclohexyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -858210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     742.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-504840.0
 }

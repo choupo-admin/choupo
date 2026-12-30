@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1-bis(fluoranyl)cyclopropa[b]naphthalene" "cyclopropa(b)naphthalene, 1,1-difluoro-" "1,1-difluorocyclopropa[b]naphthalene" "1,1-difluoro-1h-cyclopropa[b]naphthalene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -157570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     359.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-68620.0
 }

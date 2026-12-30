@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethenylthiophene" "thiophene, 2-ethenyl-" "2-vinyl-thiophene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   188430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     346.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=221890.0
 }

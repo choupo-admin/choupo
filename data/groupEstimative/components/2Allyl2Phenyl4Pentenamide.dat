@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenyl-2-prop-2-enyl-pent-4-enamide" "phenyldiallylacetamide [french]" "4-pentenamide, 2-allyl-2-phenyl-" "amid kwasu fenylo-dwuallilo-octowego [polish]" "phenyldiallylacetamide" "amid kwasu fenylo-dwuallilo-octowego" "2-phenyl-2-prop-2-enylpent-4-enamide" "benzeneacetamide, alpha,alpha-di-2-propenyl-" "benzeneacetamide, alpha,alpha-di-2-propenyl- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   67560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     625.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=295460.0
 }

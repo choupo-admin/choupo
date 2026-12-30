@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl 4-chloranylbenzoate" "4-chlorobenzoic acid, butyl ester" "benzoic acid, 4-chloro-, butyl ester" "4-chlorobenzoic acid butyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -378330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     556.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-177780.0
 }

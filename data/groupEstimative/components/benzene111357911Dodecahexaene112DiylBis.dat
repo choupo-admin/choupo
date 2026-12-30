@@ -35,6 +35,7 @@ groups
 aliases     ( "[(1e,3e,5e,7e,9e,11e)-12-phenyldodeca-1,3,5,7,9,11-hexaenyl]benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   637690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     838.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=857340.0
 }

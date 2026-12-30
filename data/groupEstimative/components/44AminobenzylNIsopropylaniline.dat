@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[[4-(propan-2-ylamino)phenyl]methyl]aniline" "n-isopropylmethylenedianiline" "benzenamine, 4-((4-aminophenyl)methyl)-n-(1-methylethyl)-" "benzenamine, 4-[(4-aminophenyl)methyl]-n-(1-methylethyl)-" "n-isopropyl-4,4'-methylenedianiline" "aniline, n-isopropyl-4,4'-methylenedi-" "4-(4-aminobenzyl)-n-(propan-2-yl)aniline" "benzenamine,4-[(4-aminophenyl)methyl]-n-(1-methylethyl)-" "aniline,n-isopropyl-4,4'-methylenedi- (8ci); n-isopropyl-4,4'-methylenedianiline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   158530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     636.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=442800.0
 }

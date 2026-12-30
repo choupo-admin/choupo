@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3-methylphenyl)ethanol" "benzeneethanol, 3-methyl-" "phenethyl alcohol, m-methyl-" "2-(m-tolyl)ethanol" "3-methylbenzeneethanol" "2-(3-methylphenyl)ethan-1-ol" "hawthanol" "benzeneethanol,3-methyl-" "2-(m-tolyl)ethan-1-ol" "2-(3-methylphenyl)ethyl alcohol" "o,m,p-methyl phenyl ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -156260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     444.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-9140.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3-ethylsulfanylbutanal" "3-(ethylthio)butanal" "beta-(ethylthio)butyraldehyde" "3-(ethylthio)butyraldehyde" "3-(ethylsulfanyl)butanal" "butyraldehyde, 3-(ethylthio)-" "butyraldehyde, 3-(ethylthio)- (6ci)" "butyraldehyde,3-(ethylthio)- (6ci); 3-(ethylthio)butanal; 3-(ethylthio)butyraldehyde; b-(ethylthio)butyraldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -216160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     460.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-69200.0
 }

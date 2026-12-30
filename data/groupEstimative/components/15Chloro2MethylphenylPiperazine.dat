@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(5-chloranyl-2-methyl-phenyl)piperazine" "(5-chloro-2-methylphenyl)piperazine" "n-(5-chloro-2-methylphenyl)piperazine" "piperazine,1-(5-chloro-2-methylphenyl)-" "1-(5-chloro-2-methylphenyl)piperazine;1-(5-chloro-o-tolyl)piperazine; 4-(2-methyl-5-chlorophenyl)piperazine; n-(5-chloro-2-methylphenyl)piperazine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   113640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     500.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=365710.0
 }

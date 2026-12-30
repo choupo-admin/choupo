@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r,3s,4r,5r)-2,3,4,5-tetrakis(oxidanyl)hexanal" "6og" "d-qui" "d-glucose, 6-deoxy-" "(2r,3s,4r,5r)-2,3,4,5-tetrahydroxyhexanal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -882790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     573.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-656920.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(z,e)-9,12-tetradecadien-1-ol" "9,12-tetradecadien-1-ol, (9e,12z)-" "9,12-tetradecadien-1-ol, (e,z)-" "9,12-tetradecadien-1-ol,(z,e)-;" "9,12-tetradecadien-1-ol,(9e,12z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -250080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     739.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=90620.0
 }

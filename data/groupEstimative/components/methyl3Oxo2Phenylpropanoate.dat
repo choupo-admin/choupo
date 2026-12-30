@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 3-oxidanylidene-2-phenyl-propanoate" "benzeneacetic acid, alpha-formyl-, methyl ester" "malonaldehydic acid, phenyl-, methyl ester" "methyl formylphenylacetate" "benzeneacetic acid, .alpha.-formyl-, methyl ester" "malonaldehydicacid, phenyl-, methyl ester (7ci,8ci);methyl formylphenylacetate;methyl a-formylbenzeneacetate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -421340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     499.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-266600.0
 }

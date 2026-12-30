@@ -35,6 +35,7 @@ groups
 aliases     ( "3-[(2-chlorophenyl)amino]propanenitrile" "propanenitrile, 3-((2-chlorophenyl)amino)-" "propanenitrile, 3-[(2-chlorophenyl)amino]-" "3-((2-chlorophenyl)amino)propanenitrile" "3-(o-chloroanilino)propiononitrile" "3-[(2-chlorophenyl)amino]-propionitrile" "2-(methylamino)-n'-(p-tolylsulfonyl)benzohydrazide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   198580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     474.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=338320.0
 }

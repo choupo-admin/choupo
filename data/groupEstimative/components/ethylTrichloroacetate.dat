@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2,2,2-tris(chloranyl)ethanoate" "acetic acid, trichloro-, ethyl ester" "ethyl 2,2,2-trichloroacetate" "acetic acid, 2,2,2-trichloro-, ethyl ester" "trichloroacetic acid ethyl ester" "acetic acid,2,2-trichloroethyl ester" "2,2,2-trichloroacetic acid ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -499140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     424.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-360520.0
 }

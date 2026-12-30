@@ -35,6 +35,7 @@ groups
 aliases     ( "dioctadecyl butanedioate" "dioctadecyl succinate" "agn-pc-03r6ee" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1503490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1816.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-334820.0
 }

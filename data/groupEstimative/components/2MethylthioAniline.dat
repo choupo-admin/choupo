@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylsulfanylaniline" "2-aminothioanisole" "o-aminothioanisole" "2-(methylmercapto)aniline" "2-methylmercaptoaniline" "o-thioanisidine" "2-amino thioanisole" "o-(methylthio)aniline" "2-(methylsulfanyl)aniline" "2-aminothioanisol" "2-(methylthio)aniline 96%" "(2-methylsulfanyl-phenyl)-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   112910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     429.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=210410.0
 }

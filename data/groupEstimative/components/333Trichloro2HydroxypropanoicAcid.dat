@@ -35,6 +35,7 @@ groups
 aliases     ( "3,3,3-tris(chloranyl)-2-oxidanyl-propanoic acid" "3,3,3-trichlorolactic acid" "propanoic acid,3,3,3-trichloro-2-hydroxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -669000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     428.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-541740.0
 }

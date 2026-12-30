@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(bromomethyl)-1,2-bis(fluoranyl)benzene" "4-(bromomethyl)-1,2-difluorobenzene" "alpha-bromo-3,4-difluorotoluene" "3,4-difluorobenzylbromide" "fr bf d1e" "3, 4-difluorobenzyl bromide" "3 4-difluorobenzyl bromide" ".alpha.-bromo-3,4-difluorotoluene" "a-bromo-3,4-difluorotoluene" "alpha-bromo-3,4-difluorotoluen" "benzene, 4-(bromomethyl)-1,2-difluoro-" "l425" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -340110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     424.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-274090.0
 }

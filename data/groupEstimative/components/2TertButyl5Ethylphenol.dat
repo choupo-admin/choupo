@@ -35,6 +35,7 @@ groups
 aliases     ( "2-tert-butyl-5-ethyl-phenol" "phenol, 2-(1,1-dimethylethyl)-5-ethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -252010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     498.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=1160.0
 }

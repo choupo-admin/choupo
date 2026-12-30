@@ -35,6 +35,7 @@ groups
 aliases     ( "caprylonitrile" "arneel 8" "caprylnitrile" "octanonitrile" "1-cyanoheptane" "heptyl cyanide" "n-heptyl cyanide" "q532" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -43570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     473.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=149660.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "7-butyloxepan-2-one" "epsilon-decalactone" "6-butylhexanolide" "6-hydroxydecanoic acid epsilon-lactone" "a-decalactone" "decanoicacid, 6-hydroxy-, e-lactone (6ci,7ci);(?a'a a'a currency)-e-decalactone;e-decalactone;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -506530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     546.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-240500.0
 }

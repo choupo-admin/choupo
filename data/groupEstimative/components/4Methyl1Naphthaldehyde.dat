@@ -40,6 +40,7 @@ groups
 aliases     ( "4-methylnaphthalene-1-carbaldehyde" "1-naphthalenecarboxaldehyde, 4-methyl-" "4-methylnaphthalenecarbaldehyde" "1-naphthalenecarboxaldehyde,4-methyl-" "1-naphthaldehyde,4-methyl- (6ci,8ci);1-methyl-4-formylnaphthalene;4-methyl-1-naphthaldehyde;4-methylnaphthalene-1-carboxaldehyde;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   190100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     476.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=293920.0
 }

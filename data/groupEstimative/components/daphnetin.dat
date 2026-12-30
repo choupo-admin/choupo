@@ -35,6 +35,7 @@ groups
 aliases     ( "7,8-bis(oxidanyl)chromen-2-one" "7,8-dihydroxycoumarin" "daphnetol" "7,8-dihydroxy-2h-1-benzopyran-2-one" "7,8-dihydroxychromen-2-one" "7,8-dihydroxy-2h-chromen-2-one" "daphnetin, 486-35-1" "2h-1-benzopyran-2-one, 7,8-dihydroxy-" "coumarin, 7,8-dihydroxy-" "7,8-dihydroxy-coumarin" "78-dihydroxycoumarin" "7,8-dihydroxy-1-benzopyran-2-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -518850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     393.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-381410.0
 }

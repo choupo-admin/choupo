@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-(diethylamino)ethoxy]ethyl 1-phenylcyclopentane-1-carboxylate" "pentoxyverine" "pentoxiverin" "pentoxiverinum" "pentoxyverin" "atussil" "pentoxyverinum [inn-latin]" "1-phenyl-1-cyclopentanecarboxylate" "sedotussin (tn)" "1-phenylcyclopentanecarboxylic acid,2-(2-(diethylamino)ethoxy)ethyl ester" "2-(2-diethylaminoethoxy)ethyl 1-phenylcyclopentanecarboxylate" "2-(diethylaminoethoxy)ethyl 1-phenyl-1-cyclopentanecarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -525850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     926.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-43600.0
 }

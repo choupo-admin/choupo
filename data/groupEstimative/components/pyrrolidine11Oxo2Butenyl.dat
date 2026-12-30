@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-1-pyrrolidin-1-ylbut-2-en-1-one" "pyrrolidine, 1-(1-oxo-2-butenyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -49300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     475.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=134920.0
 }

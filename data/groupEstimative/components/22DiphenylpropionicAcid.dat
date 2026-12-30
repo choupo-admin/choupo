@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-diphenylpropanoic acid" "alpha,alpha-diphenylpropionic acid" "a,a-diphenylpropionic acid" "2,2-diphenyl propionic acid" "2,2-di(phenyl)propanoic acid" "odelfxjuovnefz-uhfffaoysa-" ".alpha.,.alpha.-diphenylpropionic acid" "benzeneacetic acid, a-methyl-a-phenyl-" "brd-k73372112-001-01-3" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -238890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     541.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-40830.0
 }

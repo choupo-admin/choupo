@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(2,6,6-trimethyl-1-cyclohexen-1-yl)acrylaldehyde" "2-propenal,3-(2,6,6-trimethyl-1-cyclohexen-1-yl)-" "2-propenal, 3-(2,6,6-trimethyl-1-cyclohexen-1-yl)-, (e)-" "1-cyclohexene-1-acrolein,2,6,6-trimethyl- (7ci,8ci); 3-(2,6,6-trimethyl-1-cyclohexen-1-yl)propenal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -154970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     624.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=60520.0
 }

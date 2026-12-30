@@ -35,6 +35,7 @@ groups
 aliases     ( "2,7-dimethyloctane-2,7-diol" "2,7-octanediol, 2,7-dimethyl-" "2,7-octanediol,2,7-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -571690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     569.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-234640.0
 }

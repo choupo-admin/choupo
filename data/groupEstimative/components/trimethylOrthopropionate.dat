@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1,1-trimethoxypropane" "propane, 1,1,1-trimethoxy-" "methyl orthopropionate" "zgmnaiodrdomek-uhfffaoysa-" "orthopropionic acid trimethyl ester" "orthopropionicacid, trimethyl ester (6ci,7ci);1,1,1-trimethoxypropane;trimethylorthopropanoate;1,1,1-trimethoxypropane;propane, 1,1,1-trimethoxy-;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -572580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     384.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-312520.0
 }

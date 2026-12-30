@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-di(propan-2-yl)-1,3-dioxane" "trans-2,5-diisopropyl-1,3-dioxane" "2,5-dipropan-2-yl-1,3-dioxane" "1,3-dioxane,2,5-bis(1-methylethyl)-, cis-" "1,3-dioxane,2,5-bis(1-methylethyl)-, trans-" "m-dioxane,2,5-diisopropyl-, cis- (8ci); cis-2,5-diisopropyl-1,3-dioxane" "m-dioxane,2,5-diisopropyl-, trans- (8ci); trans-2,5-diisopropyl-1,3-dioxane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -490310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     350.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-127060.0
 }

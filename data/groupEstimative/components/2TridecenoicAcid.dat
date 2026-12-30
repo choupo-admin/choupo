@@ -35,6 +35,7 @@ groups
 aliases     ( "tridec-2-enoic acid" "2-tridecenoic acid, (2z)-" "tridecenoic acid" "2-tridecenoic acid,(2e)-" "2-tridecenoicacid, (e)- (8ci); (e)-2-tridecenoic acid; trans-2-tridecenoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -544700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     708.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-205110.0
 }

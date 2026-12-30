@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethoxymethylbenzene" "(dimethoxymethyl)benzene" "alpha,alpha-dimethoxytoluene" "benzene, (dimethoxymethyl)-" "dimethoxyphenylmethane" "benzaldehyde, dimethyl acetal" "toluene, alpha,alpha-dimethoxy-" "benzaldehyde dimethylacetal" "benzaldehyde dimethyl acetal (natural)" "dimethoxymethyl-benzene" "a," "a-dimethoxytoluene" ".alpha.,.alpha.-dimethoxytoluene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -262280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     413.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-75130.0
 }

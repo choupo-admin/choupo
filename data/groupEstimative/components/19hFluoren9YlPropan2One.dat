@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propanone, 1-fluoren-9-yl-" "2-propanone, 1-fluoren-9-yl-," );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   49090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     450.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=245430.0
 }

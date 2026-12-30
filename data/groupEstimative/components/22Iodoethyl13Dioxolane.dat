@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-iodanylethyl)-1,3-dioxolane" "2-(2-iodo-ethyl)-[1,3]dioxolane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -273180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     253.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-86350.0
 }

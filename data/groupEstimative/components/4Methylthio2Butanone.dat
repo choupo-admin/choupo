@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methylsulfanylbutan-2-one" "4-(methylthio)-2-butanone" "2-butanone, 4-(methylthio)-" "4-(methylthio)butan-2-one" "4-(methylmercapto)-2-butanone" "l760" "4-(methylthio)-2-butanone;4-methylsulfanylbutan-2-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -217240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     438.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-104580.0
 }

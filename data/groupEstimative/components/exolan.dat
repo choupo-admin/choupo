@@ -35,6 +35,7 @@ groups
 aliases     ( "(8,9-diacetyloxyanthracen-1-yl) ethanoate" "triacetyldithranol" "1,8,9-triacetoxyanthracene" "anthralin triacetate" "dianthrol triacetate" "anthralin, triacetate" "anthracene, 1,8,9-triacetoxy-" "1,8,9-tris(acetyloxy)anthracene" "1,8,9-anthracenetriol, triacetate" "triacetoxyanthrene" "(8,9-diacetyloxyanthracen-1-yl) acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -835180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     740.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-526400.0
 }

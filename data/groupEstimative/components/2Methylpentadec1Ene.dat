@@ -35,6 +35,7 @@ groups
 aliases     ( "1-pentadecene, 2-methyl-" "2-methyl-1-pentadecene" "pentadecene, 2-methyl-" "2-methyl pentadecene-1" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -257930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     770.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=163130.0
 }

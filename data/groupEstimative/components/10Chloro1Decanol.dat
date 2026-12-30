@@ -35,6 +35,7 @@ groups
 aliases     ( "10-chloranyldecan-1-ol" "1-decanol, 10-chloro-" "10-chlorodecan-1-ol" "10-chloro-1-decanol;10-chlorodecanol;w-chlorodecanol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -417700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     629.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-115430.0
 }

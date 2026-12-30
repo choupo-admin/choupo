@@ -35,6 +35,7 @@ groups
 aliases     ( "ethanol, 2-(2-propoxyethoxy)-" "dp solvent" "diethylene glycol monopropyl ether" "propyl carbitol" "ethanol,2-(2-propoxyethoxy)-" "2-(2-propoxyethoxy)ethanol;diethylene glycol monopropyl ether; propyl carbitol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -604480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     502.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-338760.0
 }

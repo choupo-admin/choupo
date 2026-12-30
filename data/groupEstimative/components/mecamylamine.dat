@@ -35,6 +35,7 @@ groups
 aliases     ( "n,2,2,3-tetramethylbicyclo[2.2.1]heptan-3-amine" "versamine" "mecamine" "mekamine" "mevasine" "revertina" "mecamilamina" "mecamylaminum" "2-methylaminoisocamphane" "3-methylaminoisocamphane" "mecamilamina [dcit]" "mecamylaminum [inn-latin]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -87660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     518.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=214130.0
 }

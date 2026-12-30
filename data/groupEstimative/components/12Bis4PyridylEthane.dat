@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(2-pyridin-4-ylethyl)pyridine" "4,4'-ethylenedipyridine" "4,4'-ethane-1,2-diyldipyridine" "1,2-di(4-pyridyl)ethane" "pyridine, 4,4'-(1,2-ethanediyl)bis-" "4-(2-(4-pyridyl)ethyl)pyridine" "1,2-di(pyridin-4-yl)ethane" "4-[2-(pyridin-4-yl)ethyl]pyridine" "pyridine,4'-(1,2-ethanediyl)bis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   247630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     435.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=429080.0
 }

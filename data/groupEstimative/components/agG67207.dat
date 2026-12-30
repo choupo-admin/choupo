@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(diethylamino)ethanol;octadecanoic acid" "octadecanoic acid compd. with 2-(diethylamino)ethanol (1:1)" "octadecanoic acid, compd. with 2-(diethylamino)ethanol (1:1)" "octadecanoic acid, compd. with 2-(n,n-diethylamino)ethanol (1:1)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1085280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1318.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-323510.0
 }

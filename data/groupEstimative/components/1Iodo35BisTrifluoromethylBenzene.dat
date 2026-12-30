@@ -35,6 +35,7 @@ groups
 aliases     ( "1-iodanyl-3,5-bis(trifluoromethyl)benzene" "3,5-bis(trifluoromethyl)iodobenzene" "1,3-bis(trifluoromethyl)-5-iodobenzene" "3,5-bis(trifluoromethyl)-1-iodo benzene" "1-iodo-3,5-di(trifluoromethyl)benzene" "3-5-di(trifluoromethyl)iodobenzene" "mbt-i" "3,5-bis(trifluoromethyl) iodobenzene" "n607" "benzene, 1-iodo-3,5-bis(trifluoromethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1112150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     516.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-995430.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(2-methylphenyl)ethanone" "2-methylacetophenone" "o-methylacetophenone" "2-acetyltoluene" "1-(o-tolyl)ethanone" "o-acetyltoluene" "ethanone, 1-(2-methylphenyl)-" "acetophenone, 2'-methyl-" "methyl o-tolyl ketone" "2'-methylacetylphenone" "1-(2-tolyl)ethanone" "1-acetyl-2-methylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -116610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     420.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1240.0
 }

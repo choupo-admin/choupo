@@ -35,6 +35,7 @@ groups
 aliases     ( "3,3-bis(chloranyl)-2,2-bis(oxidanyl)cyclohexan-1-one" "3,3-dichloro-2,2-dihydroxycyclohexanone" "cyclohexanone,3,3-dichloro-2,2-dihydroxy-" "3,3-dichloro-2,2-dihydroxycyclohexanone;3,3-dichloro-2,2-dihydroxycyclohexan-1-one;3,3-dichloro-2,2-dihydroxycyclohexanone 95+%" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -576350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     545.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-414690.0
 }

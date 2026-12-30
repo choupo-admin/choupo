@@ -35,6 +35,7 @@ groups
 aliases     ( "9-azabicyclo(4.2.1)non-7-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   14260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     303.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=219350.0
 }

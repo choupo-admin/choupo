@@ -35,6 +35,7 @@ groups
 aliases     ( "ethane-1,2-diamine;(z)-octadec-9-enoic acid" "9-octadecenoic acid (z)-, reaction products with ethylenediamine" "ethane-1,2-diamine; (z)-octadec-9-enoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -733220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1192.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-118030.0
 }

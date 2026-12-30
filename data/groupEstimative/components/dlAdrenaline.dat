@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[2-(methylamino)-1-oxidanyl-ethyl]benzene-1,2-diol" "racepinefrine" "racepinephrine" "(+-)-adrenaline" "(+-)-epinephrine" "epinephrine racemic" "racepinefrina" "racepinefrinum" "dl-epinephrine" "epinephrine dl-" "l-(+)-adrenaline" "racepinefrinum [inn-latin]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -451220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     535.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-221800.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "5,5-dimethyl-2,4-di(propan-2-yl)-1,3-dioxane" "1,3-dioxane, 5,5-dimethyl-2,4-bis(1-methylethyl)-" "1,3-dioxane, 2,4-diisopropyl-5,5-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -536690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     456.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-123420.0
 }

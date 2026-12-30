@@ -35,6 +35,7 @@ groups
 aliases     ( "decyl propanoate" "propanoic acid, decyl ester" "n-decyl propanoate" "propionic acid, decyl ester" "propanoic acid, decylester" "propionic acid, decyl ester (8ci)" "we(10:0/3:0)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -628930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     713.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-251790.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[[2-[2-[2-[bis(2-hydroxy-2-oxoethyl)amino]phenoxy]ethoxy]phenyl]-(2-hydroxy-2-oxoethyl)amino]ethanoic acid" "bapeta" "ca(ii)-bapta" "1,2-bis(2-aminophenoxy)ethane-n,n,n',n'-tetraacetic acid" "5f-bapta" "1,2-bis(o-aminophenoxy)ethane-n,n,n',n'-tetraacetic acid" "1,2-bis-(2-aminophenoxy)ethane n,n,n',n'-tetraacetic acid" "glycine, n,n'-(1,2-ethanediylbis(oxy-2,1-phenylene)bis(n-(carboxymethyl)-" "glycine, n,n'-(1,2-ethanediylbis(oxy-2,1-phenylene))bis(n-(carboxymethyl)-,tetrapotassium salt" "ethylenedioxybis(o-phenylenenitrilo)tetraacetic acid" "bapta tetrasodium salt hydrate" "1,2-bis-(2-amino-phenoxy)ethane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1577750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1054.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1024160.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-naphthalen-2-ylethanoic acid" "2-naphthaleneacetic acid" "betoxan" "beta-naphthaleneacetic acid" "2-(naphthalen-2-yl)acetic acid" "2-(2-naphthyl)acetic acid" "beta-naphthaleneacetate" "beta-naphthylacetic acid" "2-naphthalene acetic acid" ".beta.-naphthaleneacetic acid" "naphthalen-2-ylacetic acid" "acide beta-naphthylacetique [french]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -225150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     455.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-84320.0
 }

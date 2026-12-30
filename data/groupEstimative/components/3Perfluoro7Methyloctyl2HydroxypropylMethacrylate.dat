@@ -35,6 +35,7 @@ groups
 aliases     ( "[4,4,5,5,6,6,7,7,8,8,9,9,10,11,11,11-hexadecakis(fluoranyl)-2-oxidanyl-10-(trifluoromethyl)undecyl] 2-methylprop-2-enoate" "2-propenoic acid,2-methyl-,4,4,5,5,6,6,7,7,8,8,9,9,10,11,11,11-hexadecafluoro-2-hydroxy-10-(trifluoromethyl)undecylester" "[4,4,5,5,6,6,7,7,8,8,9,9,10,11,11,11-hexadecafluoro-2-hydroxy-10-(trifluoromethyl)undecyl] 2-methylprop-2-enoate" "2-methyl-2-propenoic acid [4,4,5,5,6,6,7,7,8,8,9,9,10,11,11,11-hexadecafluoro-2-hydroxy-10-(trifluoromethyl)undecyl] ester" "4,4,5,5,6,6,7,7,8,8,9,9,10,11,11,11-hexadecafluoro-2-hydroxy-10-(trifluoromethyl)undecyl 2-methylprop-2-enoate" "4,4,5,5,6,6,7,7,8,8,9,9,10,11,11,11-hexadecafluoro-2-hydroxy-10-(trifluoromethyl)undecyl methacrylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -4537560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1115.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-3962330.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(4,7,7-trimethyl-3-bicyclo[2.2.1]heptanyl) 2-methylprop-2-enoate" "methacrylic acid isobornyl ester" "2-propenoic acid, 2-methyl-, (1r,2r,4r)-1,7,7-trimethylbicyclo(2.2.1)hept-2-yl ester, rel-" "2-propenoic acid, 2-methyl-, (1r,2r,4r)-1,7,7-trimethylbicyclo[2.2.1]hept-2-yl ester, rel-" "(1r,2s)-1,7,7-trimethylbicyclo[2.2.1]hept-2-yl 2-methylprop-2-enoate" "methacrylic acid, isobornyl ester" "o797" "exo-1,7,7-trimethylbicyclo(2.2.1)hept-2-yl methacrylate" "(1,7,7-trimethyl-6-bicyclo[2.2.1]heptanyl) 2-methylprop-2-enoate" "1,7,7-trimethylbicyclo[2.2.1]hept-2-yl 2-methylprop-2-enoate" "(1s,2s,4r)-1,7,7-trimethylbicyclo[2.2.1]hept-2-yl 2-methylprop-2-enoate" "2-propenoic acid, 2-methyl-, 1,7,7-trimethylbicyclo(2.2.1)hept-2-yl ester, exo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -404690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     637.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-81080.0
 }

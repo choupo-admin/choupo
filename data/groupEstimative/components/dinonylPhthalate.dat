@@ -35,6 +35,7 @@ groups
 aliases     ( "dinonyl benzene-1,2-dicarboxylate" "dinonylphthalate" "phthalic acid, dinonyl ester" "nonyl phthalate" "bisoflex dnp" "unimoll dn" "bisolflex 91" "bisoflex 91" "di-n-nonyl phthalate" "1,2-benzenedicarboxylic acid, dinonyl ester" "ditrimethylhexyl phthalate" "di-n-nonylphthalate (dnnp)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -989470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1158.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-349920.0
 }

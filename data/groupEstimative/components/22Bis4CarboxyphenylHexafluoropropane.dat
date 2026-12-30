@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[2-(4-carboxyphenyl)-1,1,1,3,3,3-hexakis(fluoranyl)propan-2-yl]benzoic acid" "2,2-bis[4-carboxyphenyl]hexafluoropropane" "4-[2-(4-carboxyphenyl)-1,1,1,3,3,3-hexafluoropropan-2-yl]benzoic acid" "4,4'-(hexafluoroisopropylidene)bis(benzoic acid)" "4,4'-(perfluoropropane-2,2-diyl)dibenzoic acid" "benzoic acid, 4,4'-(2,2,2-trifluoro-1-(trifluoromethyl)ethylidene)bis-" "benzoic acid, 4,4'-[2,2,2-trifluoro-1-(trifluoromethyl)ethylidene]bis-" "2,2-bis-(4-carboxyphenyl)hexafluoropropane" "4,4'-(1,1,1,3,3,3-hexafluoropropane-2,2-diyl)dibenzoic acid" "benzoic acid,4,4'-[2,2,2-trifluoro-1-(trifluoromethyl)ethylidene]bis-" "4-[1-(4-carboxyphenyl)-2,2,2-trifluoro-1-(trifluoromethyl)ethyl]benzoic acid" "benzoicacid, 4,4'-[2,2,2-trifluoro-1-(trifluoromethyl)ethylidene]di- (7ci);benzoicacid, 4,4'-[trifluoro-1-(trifluoromethyl)ethylidene]di- (8ci);2,2-bis(4-carboxyphenyl)hexafluoropropane;2,2-bis(p-carboxyphenyl)hexafluoropropane;4,4'-(1,1,1,3,3,3-hexafluoropropane-2,2-diyl)dibenzoic acid;4,4'-(hexafluoroisopropylidene)bis(benzoic acid);4,4'-(hexafluoroisopropylidene)dibenzoic acid;4,4'-hexafluoroisopropylidenediphenyl-1,1'-dicarboxylic acid;hexafluoro-2,2-bis(4-carboxyphenyl)propane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1847540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     772.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1550340.0
 }

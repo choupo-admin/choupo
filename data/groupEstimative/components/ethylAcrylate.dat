@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl prop-2-enoate" "acrylic acid ethyl ester" "2-propenoic acid, ethyl ester" "ethyl propenoate" "ethyl 2-propenoate" "ethylacrylat" "ethylacrylaat" "ethylakrylat" "etil acrilato" "ethyl acrylate, inhibited" "acrylic acid, ethyl ester" "acrylate d'ethyle" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -338380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     397.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-231310.0
 }

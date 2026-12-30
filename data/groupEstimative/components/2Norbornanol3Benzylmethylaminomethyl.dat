@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[[methyl-(phenylmethyl)amino]methyl]bicyclo[2.2.1]heptan-3-ol" "2-norbornanol, 3-[(benzylmethylamino)methyl]-" "3-(n-benzyl-n-methylaminomethyl)-2-norbornanol" "bicyclo(2.2.1)heptan-2-ol, 3-((methyl(phenylmethyl)amino)methyl)-" "bicyclo[2.2.1]heptan-2-ol, 3-[[methyl(phenylmethyl)amino]methyl]-" "2-[[benzyl(methyl)amino]methyl]bicyclo[2.2.1]heptan-3-ol" "3-{[benzyl(methyl)amino]methyl}bicyclo[2.2.1]heptan-2-ol" "bicyclo(2.2.1)heptan-2-ol, 3-((methyl(phenylmethyl)amino)methyl)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -122980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     494.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=264190.0
 }

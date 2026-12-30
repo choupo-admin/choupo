@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylideneoctahydro-1,2-methanodicyclopropa[cd,gh]pentalene" "1,2-methanodicyclopropa(cd,gh)pentalene, octahydro-3-methylene-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   174450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     -178.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=439620.0
 }

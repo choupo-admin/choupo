@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-[2-[3-(diethylamino)propylamino]-2-oxidanylidene-ethoxy]-6-methyl-3-propan-2-yl-benzoate" "p-cymene-2-carboxylic acid, 3-(3-(diethylamino)propylcarbamoylmethoxy)-, methyl ester" "methyl 2-(2-{[3-(diethylamino)propyl]amino}-2-oxoethoxy)-6-methyl-3-(propan-2-yl)benzoate" "methyl 2-[2-[3-(diethylamino)propylamino]-2-oxoethoxy]-6-methyl-3-propan-2-ylbenzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -721010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     985.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-137100.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-cyclohexylpropyl ethanoate" "1-cyclohexylpropyl acetate" "[(1s)-1-cyclohexylpropyl] acetate" "cyclohexanemethanol, alpha-ethyl-, acetate" "cyclohexanemethanol, .alpha.-ethyl-, acetate" "cyclohexanemethanol, alpha-ethyl-, 1-acetate" "cyclohexanemethanol, .alpha.-ethyl-, 1-acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -538610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     595.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-246620.0
 }

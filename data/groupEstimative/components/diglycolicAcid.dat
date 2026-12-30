@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-hydroxy-2-oxoethyloxy)ethanoic acid" "oxydiacetic acid" "2,2'-oxydiacetic acid" "acetic acid, 2,2'-oxybis-" "oxybisacetic acid" "oxydiethanolic acid" "acetic acid, oxydi-" "diglycolicacid" "bis(carboxymethyl) ether" "oxodiacetic acid" "oxydi(acetic acid)" "3-oxapentanedioic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -958650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     429.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-810020.0
 }

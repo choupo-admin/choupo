@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranyl-2-hexyl-phenol" "2-hexyl-4-chlorophenol" "phenol, 4-chloro-2-hexyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -259000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     570.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-13610.0
 }

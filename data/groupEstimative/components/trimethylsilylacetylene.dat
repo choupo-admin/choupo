@@ -40,6 +40,7 @@ groups
 aliases     ( "ethynyl(trimethyl)silane" "ethynyltrimethylsilane" "(trimethylsilyl)acetylene" "silane, ethynyltrimethyl-" "ethynyl-trimethyl-silane" "trimethylsilyl acetylene" "ethynyltrimethyl silane" "trimethylsilyl-acetylene" "tms acetylene" "agn-pc-0d7cfa" "silane, ethynyltrimethyl-;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   33750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     446.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=109530.0
 }

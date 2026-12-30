@@ -35,6 +35,7 @@ groups
 aliases     ( "1-butylcyclohexan-1-ol" "1-n-butylcyclohexanol" "1-butylcyclohexanol" "1-butyl-cyclohexan-1-ol" "agn-pc-03v8po" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -332400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     635.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-84540.0
 }

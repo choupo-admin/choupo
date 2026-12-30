@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethyl 2-(octadecylamino)butanedioate" "l-aspartic acid, n-octadecyl-, 1,4-dimethyl ester" "dimethyl n-octadecylaspartate" "dimethyl n-octadecyl-l-aspartate" "dimethyl (2s)-2-(octadecylamino)butanedioate" "l-aspartic acid, n-octadecyl-, dimethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1125060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1224.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-382590.0
 }

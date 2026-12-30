@@ -35,6 +35,7 @@ groups
 aliases     ( "bicyclo[3.2.0]hept-2-en-6-ol,7-phenyl" "7-phenylbicyclo[3.2.0]hept-2-en-6-ol" "bicyclo(3.2.0)hept-2-en-6-ol, 7-phenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -70810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     324.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=158110.0
 }

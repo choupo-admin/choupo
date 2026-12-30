@@ -35,6 +35,7 @@ groups
 aliases     ( "o-diethylbenzene" "benzene, 1,2-diethyl-" "benzene, diethyl-" "diethylbenzol" "benzene, o-diethyl-" "diethylbenzene" "1,2-diethyl-benzene" "diethylbenzenes (mixed isomer)" "1,x-diethylbenzene" "benzene,o-diethyl- (8ci);1,2-diethylbenzene;o-diethylbenzene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -24670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     432.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=136100.0
 }

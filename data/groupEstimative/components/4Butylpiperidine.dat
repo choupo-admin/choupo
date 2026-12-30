@@ -35,6 +35,7 @@ groups
 aliases     ( "piperidine, 4-butyl-" "4-n-butylpiperidine;" "4-n-butylpiperidine" "agn-pc-00luy2" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -136960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     469.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=137060.0
 }

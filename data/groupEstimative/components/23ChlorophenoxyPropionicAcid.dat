@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3-chloranylphenoxy)propanoic acid" "cloprop" "2-(3-chlorophenoxy)propanoic acid" "metachlorphenprop" "fruitone cpa" "2-(3-chlorophenoxy)-propionic acid" "amchem 3-cp" "propanoic acid, 2-(3-chlorophenoxy)-" "cloprop [iso:prop]" "2-(3-chlorphenoxy)propans" "propionic acid, 2-(m-chlorophenoxy)-" "2-(m-chlorophenoxy)propionic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -507540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-335600.0
 }

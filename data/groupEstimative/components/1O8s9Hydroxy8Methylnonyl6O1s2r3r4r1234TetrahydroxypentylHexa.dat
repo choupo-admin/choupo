@@ -35,6 +35,7 @@ groups
 aliases     ( "o1-[(8s)-8-methyl-9-oxidanyl-nonyl] o6-[(1s,2r,3r,4r)-1,2,3,4-tetrakis(oxidanyl)pentyl] hexanedioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1898880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1283.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1191100.0
 }

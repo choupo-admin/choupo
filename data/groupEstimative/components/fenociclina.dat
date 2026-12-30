@@ -35,6 +35,7 @@ groups
 aliases     ( "1-ethyl-7-methoxy-2-methyl-3,4-dihydro-1h-phenanthrene-2-carboxylic acid" "fenocyclin" "fenocycline" "fenocylin" "phenocyclin" "surestrine" "surestryl" "doisynoestrol" "bdda me" "dehydrofolliculinic acid" "dl-cis-bisdehydrodoisynolic acid methyl ether" "7-methylbisdehydrodoisynolic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -463250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     683.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-114190.0
 }

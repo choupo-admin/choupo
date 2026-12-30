@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r,2r)-2-methylcyclohexan-1-amine" "trans-2-methylcyclohexanamine" "trans-2-methyl cyclohexylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -120040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     407.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=91250.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-iodanylpropanoic acid" "2-iodopropionic acid" "propanoic acid, 2-iodo-" "propionic acid, 2-iodo- (6ci,7ci,8ci)" "alpha-iodo propionic acid" "propionicacid, 2-iodo- (6ci,7ci,8ci); propionic acid, a-iodo- (3ci); (rs)-2-iodopropionic acid; (?a'a a'a currency)-2-iodopropionic acid;2-iodopropionic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -383930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     372.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-313850.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "8-hydroxy-1,1,7,7-tetramethyljulolidine-9-carboxaldehyde" "9-formyl-8-hydroxy-1,1,7,7-tetramethyljulolidine" "8-hydroxy-1,1,7,7-tetramethyl-2,3,6,7-tetrahydro-1h,5h-pyrido[3,2,1-ij]quinoline-9-carbaldehyde" "8-hydroxy-1,1,7,7-tetramethyljulolidine-9-carbaldehyde" "8-hydroxy-1,1,7,7-tetramethyljulolidine-9- carboxaldehyde" "2,3,6,7-tetrahydro-8-hydroxy-1,1,7,7-tetramethyl-1h,5h-benzo[ij]quinolizine-9-carboxaldehyde" "6-hydroxy-4,4,10,10-tetramethyl-1-azatricyclo[7.3.1.0^{5,13}]trideca-5,7,9(13)-triene-7-carbaldehyde" "8-hydroxy-1,1,7,7-tetramethyl-2,3,6,7-tetrahydro-1h,5h-pyrido[3,2,1-ij]quinoline-9-carboxaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -49340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     775.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=286420.0
 }

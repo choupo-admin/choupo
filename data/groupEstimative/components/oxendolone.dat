@@ -35,6 +35,7 @@ groups
 aliases     ( "(8r,9s,10r,13s,14s,16s,17s)-16-ethyl-13-methyl-17-oxidanyl-2,6,7,8,9,10,11,12,14,15,16,17-dodecahydro-1h-cyclopenta[a]phenanthren-3-one" "prostetin" "oxendolonum [inn-latin]" "oxendolone [usan:inn:jan]" "oxendolona" "oxendolonum" "16-beta-ethyl-19-nortestosterone" "oxendlone" "16-ethyl-17-hydroxyester-4-en-3-one" "prostetin (tn)" "16beta-ethyl-17beta-hydroxyestr-4-en-3-one" "16-beta-ethyl-17-beta-hydroxyestr-4-en-3-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -485130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     544.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=32320.0
 }

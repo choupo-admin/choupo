@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl icosanoate" "arachidic acid ethyl ester" "eicosanoic acid, ethyl ester" "ethyl eicosanoate" "icosanoic acid ethyl ester" "arachidicacid, ethyl ester (4ci);ethyl arachate;ethyl arachidate;ethyl eicosanoate;ethyl icosanoate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -814690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1064.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-176010.0
 }

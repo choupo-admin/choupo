@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[bis(3,7-dimethylocta-2,6-dienoxy)methyl]hept-1-enylbenzene" "benzene, [2-[bis[(3,7-dimethyl-2,6-octadien-1-yl)oxy]methyl]-1-hepten-1-yl]-" "[(z)-2-[bis[(2e)-3,7-dimethylocta-2,6-dienoxy]methyl]hept-1-enyl]benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -241130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1333.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=493720.0
 }

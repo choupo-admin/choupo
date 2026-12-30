@@ -40,6 +40,7 @@ groups
 aliases     ( "3-methanoyl-4-oxidanyl-benzoic acid" "4-hydroxy-5-formylbenzoic acid" "ambap584-87-2" "3-formyl-4-hydroxy-benzoic acid" "1,5-cyclohexadiene-1-carboxylic acid, 3-(hydroxymethylene)-4-oxo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -434520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     515.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-335310.0
 }

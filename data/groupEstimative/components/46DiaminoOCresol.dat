@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-bis(azanyl)-6-methyl-phenol" "2,4-diamino-6-methylphenol" "phenol, 2,4-diamino-6-methyl-" "2,4-diamino-o-cresol" "4,6-diamino-2-cresol" "o-cresol, 4,6-diamino-" "2-methyl-4,6-diaminophenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -83950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     439.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=79490.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "7,7-bis(bromanyl)bicyclo[2.2.1]heptane" "7,7-dibromobicyclo[2.2.1]heptane" "dibromobicycloheptane (mixed isomers)" "norbornane, dibromo-" "agn-pc-03i4ja" "norbornane, dibromo- (8ci)" "7,7-dibromobicyclo[2.2.1]hepta-1,3,5-triene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     397.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=132900.0
 }

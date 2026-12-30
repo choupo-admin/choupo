@@ -35,6 +35,7 @@ groups
 aliases     ( "5-methylhexan-2-ol" "2-hexanol, 5-methyl-" "2-hexanol,5-methyl-" "(+-)-5-methyl-2-hexanol" "zdvjgwxfxgjsiu-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -350600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     460.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-133640.0
 }

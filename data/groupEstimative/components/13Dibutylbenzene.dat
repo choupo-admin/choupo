@@ -35,6 +35,7 @@ groups
 aliases     ( "m-dibutylbenzene" "metadibutylbenzene" "benzene, m-dibutyl-" "benzene, 1,3-dibutyl-" "1,3-dibutyl-benzene" "benzene, 1,3-dibutyl- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -107230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     588.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=169780.0
 }

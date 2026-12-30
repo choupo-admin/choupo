@@ -40,6 +40,7 @@ groups
 aliases     ( "2,5-bis(chloranyl)benzaldehyde" "2,5-dichlorobenzaldehdye" "2,5-dichloro-benzaldehyde" "6334-18-5 3,6-dichlorobenzaldehyde" "6361-23-5 2,5-dichlorobenzaldehyde" "r381" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   70750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     457.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=121310.0
 }

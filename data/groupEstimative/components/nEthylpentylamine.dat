@@ -35,6 +35,7 @@ groups
 aliases     ( "n-ethylpentan-1-amine" "1-pentanamine, n-ethyl-" "pentylamine, n-ethyl-" "ethyl ((pentyl)amine" "pentylamine,n-ethyl- (6ci,8ci); ethylamylamine; n-ethylpentylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -134340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     469.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=97450.0
 }

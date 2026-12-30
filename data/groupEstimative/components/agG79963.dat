@@ -35,6 +35,7 @@ groups
 aliases     ( "o2-(2-methylbutyl) o1-(phenylmethyl) benzene-1,2-dicarboxylate" "2-methylbutyl benzyl phthalate" "1,2-benzenedicarboxylic acid, 1-(2-methylbutyl) 2-(phenylmethyl) ester" "1-o-benzyl 2-o-(2-methylbutyl) benzene-1,2-dicarboxylate" "1,2-benzenedicarboxylic acid 2-methylbutyl benzyl ester" "1,2-benzenedicarboxylicacid, 1-(2-methylbutyl) 2-(phenylmethyl) ester" "1,2-benzenedicarboxylicacid, 2-methylbutyl phenylmethyl ester (9ci); 2-methylbutyl benzyl phthalate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -634380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     809.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-290470.0
 }

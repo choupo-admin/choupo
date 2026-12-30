@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopropylmethylbenzene" "(cyclopropylmethyl)benzene" "benzene, (cyclopropylmethyl)-" "benzylcyclopropane" "benzene,(cyclopropylmethyl)-" "methane,cyclopropylphenyl- (6ci,7ci,8ci); (cyclopropylmethyl)benzene;benzylcyclopropane; cyclopropylphenylmethane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   59600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     348.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=206480.0
 }

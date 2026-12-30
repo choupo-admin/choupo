@@ -40,6 +40,7 @@ groups
 aliases     ( "3,4-bis(fluoranyl)benzaldehyde" "34036-07-2 3,4-difluorobenzaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -289990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     454.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-244450.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-cyanobutanoicacid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -331920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     410.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-219510.0
 }

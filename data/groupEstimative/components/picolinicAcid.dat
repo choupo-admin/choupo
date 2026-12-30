@@ -35,6 +35,7 @@ groups
 aliases     ( "pyridine-2-carboxylic acid" "2-pyridinecarboxylic acid" "2-picolinic acid" "2-carboxypyridine" "picolinate" "alpha-picolinic acid" "o-pyridinecarboxylic acid" "pyridinecarboxylic acid" "alpha-pyridinecarboxylic acid" "nicogamol" "nikogamol" "acide picolique" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -248120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     349.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-154810.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(2-hydroxyphenyl)carbonylamino]ethanoic acid" "salicylurate" "salicyloylglycine" "o-hydroxyhippuric acid" "2-hydroxyhippuric acid" "n-salicyloylglycine" "hippuric acid, o-hydroxy-" "o-hydroxy-hippuric acid" "n-o-hydroxybenzoylglycine" "glycine, n-(2-hydroxybenzoyl)-" "n-(2-hydroxybenzoyl)glycine" "n-(2-hydroxybenzoyl)-glycine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -579250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     547.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-400750.0
 }

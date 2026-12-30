@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(5-methyl-2-oxidanyl-phenyl)ethanone" "2'-hydroxy-5'-methylacetophenone" "1-(2-hydroxy-5-methylphenyl)ethanone" "ethanone, 1-(2-hydroxy-5-methylphenyl)-" "1-hydroxy-2-acetyl-4-methylbenzene" "2-hydroxy-5-methylacetophenone" "2-acetyl-4-methylphenol" "1-(2-hydroxy-5-methyl-phenyl)-ethanone" "2-hydroxy-5-methyl acetophenone" "2 -hydroxy-5 -methylacetophenone" "1-acetyl-2-hydroxy-5-methylbenzene" "acetophenone, 2'-hydroxy-5'-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -293920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     447.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-155860.0
 }

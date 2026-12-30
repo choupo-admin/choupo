@@ -36,6 +36,7 @@ groups
 aliases     ( "dimethyl-(phenylmethyl)silicon" "dimethyl(phenylmethyl)silane" "benzyl(dimethyl)silane" "silane, dimethyl(phenylmethyl)-" "benzene, ((dimethylsilyl)methyl)-" "benzene, [(dimethylsilyl)methyl]-" "benzyldimethylsilyl" "benzyl(dimethyl)silicon" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -48370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     472.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=84930.0
 }

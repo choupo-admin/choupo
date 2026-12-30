@@ -35,6 +35,7 @@ groups
 aliases     ( "4-bromanylbutan-1-ol" "4-bromobutan-1-ol" "1-butanol, 4-bromo-" "tetramethylene bromohydrin" "1-bromo-4-butanol" "4-bromo-butan-1-ol" "1-bromo-4-hydroxybutane" "1-bromo-4-butanol;1-bromo-4-hydroxybutane;4-bromobutan-1-ol;4-bromobutanol;tetramethylene bromohydrin;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -251790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     413.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-139700.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-butan-2-ol" "(r)-2-butanol" "(r)-(-)-sec-butanol" "(r)-(-)-sec-butyl alcohol" "(-)-2-butanol" "r-2-butanol" "(r)-butan-2-ol" "(r)(-)-2-butanol" "2-butanol, (2r)- (9ci)" "dc85de0f-332e-491e-bc2e-35febd70f756" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -283400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     353.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-156460.0
 }

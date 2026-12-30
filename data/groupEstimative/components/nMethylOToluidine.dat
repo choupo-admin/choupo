@@ -35,6 +35,7 @@ groups
 aliases     ( "n,2-dimethylaniline" "o,n-dimethylaniline" "o-toluidine, n-methyl-" "n,o-dimethylaniline" "2-(methylamino)toluene" "2-methyl-n-methylaniline" "benzenamine, n,2-dimethyl-" "n-methyl-2-toluidine" "methyl-(o-tolyl)-amine" "n-methyl-o-methylaniline" "benzenamine,2-dimethyl-" "methyl(2-methylphenyl)amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   70080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     395.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=208650.0
 }

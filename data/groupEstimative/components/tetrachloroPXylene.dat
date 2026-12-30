@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2,4,5-tetrakis(chloranyl)-3,6-dimethyl-benzene" "1,2,4,5-tetrachloro-3,6-dimethylbenzene" "2,3,5,6-tetrachloro-p-xylene" "1,2,4,5-tetrachlorodimethylbenzene" "1,2,4,5-tetrachloroxylene" "2,5,6-tetrachloro-p-xylene" "p-xylene,3,5,6-tetrachloro-" "1,4,5-tetrachlorodimethylbenzene" "p-xylene, 2,3,5,6-tetrachloro" "1,4,5-tetrachloro-3,6-dimethylbenzene" "benzene,2,4,5-tetrachloro-3,6-dimethyl-" "p-xylene, 2,3,5,6-tetrachloro- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -92230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     464.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=33020.0
 }

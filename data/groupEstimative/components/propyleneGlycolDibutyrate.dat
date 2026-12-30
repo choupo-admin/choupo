@@ -35,6 +35,7 @@ groups
 aliases     ( "2-butanoyloxypropyl butanoate" "butanoic acid, 1,1'-(1-methyl-1,2-ethanediyl) ester" "propane-1,2-diyl dibutyrate" "propyleneglycol di-n-butyrate" "rwnoitvztgqirg-uhfffaoysa-" "1-butanoyloxypropan-2-yl butanoate" "butanoic acid, 1-methyl-1,2-ethanediyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -910210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     677.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-581440.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "octanoic acid, 2-hexyl-" "2-hexyloctanoicacid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -687840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     744.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-279350.0
 }

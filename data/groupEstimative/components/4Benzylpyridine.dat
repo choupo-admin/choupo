@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(phenylmethyl)pyridine" "pyridine, 4-(phenylmethyl)-" "pyridine, 4-benzyl-" "gamma-benzylpyridine" "4-benzyl-pyridine" ".gamma.-benzylpyridine" "3qo" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   214840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     423.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=352030.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "hexadecyl pyridine-3-carboxylate" "nicotinic acid, hexadecyl ester" "3-pyridinecarboxylic acid, hexadecyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -545370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     970.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=13450.0
 }

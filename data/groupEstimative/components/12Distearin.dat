@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-octadecanoyloxy-3-oxidanyl-propyl) octadecanoate" "distearoylglycerol" "1,2-dioctadecanoyl-rac-glycerol" "dg(18:0/18:0/0:0)[rac]" "dl-1,2-distearin" "rac-1,2-distearoylglycerol" "rac-glycerol 1,2-distearate" "1,2-dioctadecanoylglycerol" "1,2-distearoyl-rac-glycerol" "1,2-distearoylglycerol" "(rs)-1,2-distearin" "glycerol 1,2-distearate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1640360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1819.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-482500.0
 }

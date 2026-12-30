@@ -35,6 +35,7 @@ groups
 aliases     ( "(2z,7z)-nona-2,7-diene" "(2z,7z)-2,7-nonadiene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   5350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     493.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=185340.0
 }

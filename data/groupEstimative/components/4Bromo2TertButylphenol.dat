@@ -35,6 +35,7 @@ groups
 aliases     ( "4-bromanyl-2-tert-butyl-phenol" "4-bromo-2-(tert-butyl)phenol" "4-bromo-2-t-butyl phenol" "phenol, 4-bromo-2-tert-butyl-" "4-bromo-2-(1,1-dimethylethyl)phenol" "phenol, 4-bromo-2-(1,1-dimethylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -184400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     471.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1360.0
 }

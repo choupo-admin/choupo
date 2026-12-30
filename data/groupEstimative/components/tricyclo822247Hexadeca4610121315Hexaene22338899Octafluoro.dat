@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,3,3,8,8,9,9- octafluorotricyclo[8.2.2.2;{4,7}]hexadeca- 1(12),4,6,10,13,15-hexaene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1425750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     888.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1265520.0
 }

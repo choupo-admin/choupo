@@ -35,6 +35,7 @@ groups
 aliases     ( "diethylaniline" "benzenamine, n,n-diethyl-" "n,n-diethyl aniline" "diethylphenylamine" "n,n-diethylanilin" "phenyldiethylamine" "aniline, n,n-diethyl-" "diaethylanilin" "n,n-diethylaminobenzene" "n-phenyldiethylamine" "n,n-diethylbenzenamine" "diaethylanilin [german]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   54330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     455.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=256510.0
 }

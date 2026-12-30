@@ -35,6 +35,7 @@ groups
 aliases     ( "(1e,3z,6e,10e)-3,7,11-trimethyl-14-propan-2-yl-cyclotetradeca-1,3,6,10-tetraene" "cembrene c" "(+)-cembrene" "thunbergen" "(+)-thunbergen" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -259660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     886.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=133680.0
 }

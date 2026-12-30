@@ -35,6 +35,7 @@ groups
 aliases     ( "1-methylpyrrolidin-2-one" "n-methyl-2-pyrrolidone" "m-pyrol" "n-methylpyrrolidone" "1-methyl-2-pyrrolidone" "2-pyrrolidinone, 1-methyl-" "n-methyl-2-pyrrolidinone" "methylpyrrolidone" "1-methylpyrrolidinone" "1-methylazacyclopentan-2-one" "1-methyl-5-pyrrolidinone" "1-methylpyrrolidone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -129720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     260.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=35770.0
 }

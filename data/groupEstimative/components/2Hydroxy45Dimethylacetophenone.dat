@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(4,5-dimethyl-2-oxidanyl-phenyl)ethanone" "1-(2-hydroxy-4,5-dimethylphenyl)ethanone" "2-hydroxy-4,5-dimethylacetophenone" "4'5'-dimethyl-2'-hydroxyacetophenone" "4',5'-dimethyl-2'-hydroxyacetophenone" "1-acetyl-2-hydroxy-4,5-dimethylbenzene" "2-acetyl-4,5-dimethylphenol" "ethanone,1-(2-hydroxy-4,5-dimethylphenyl)-" "acetophenone,2'-hydroxy-4',5'-dimethyl- (6ci,7ci);2-acetyl-4,5-dimethylphenol;2'-hydroxy-4',5'-dimethylacetophenone;4',5'-dimethyl-2'-hydroxyacetophenone;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -326030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     479.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-157070.0
 }

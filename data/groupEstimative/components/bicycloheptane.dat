@@ -35,6 +35,7 @@ groups
 aliases     ( "cycloheptylcycloheptane" "bicycloheptyl" "1,1'-bicycloheptyl" "arukytasoalxfg-uhfffaoysa-" "bicycloheptyl(6ci,7ci,8ci); cycloheptylcycloheptane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -235970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     680.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=91700.0
 }

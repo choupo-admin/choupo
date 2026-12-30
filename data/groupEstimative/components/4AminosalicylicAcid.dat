@@ -35,6 +35,7 @@ groups
 aliases     ( "4-azanyl-2-oxidanyl-benzoic acid" "4-amino-2-hydroxybenzoic acid" "aminosalicylic acid" "pamisyl" "rezipas" "p-aminosalicylic acid" "parasalindon" "aminopar" "deapasil" "ferrosan" "paser" "gabbropas" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -456540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     447.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-321240.0
 }

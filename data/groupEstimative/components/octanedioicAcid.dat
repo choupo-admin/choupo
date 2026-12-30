@@ -35,6 +35,7 @@ groups
 aliases     ( "suberic acid" "cork acid" "1,8-octanedioic acid" "1,6-hexanedicarboxylic acid" "hexamethylenedicarboxylic acid" "octanedioc acid" "suberate" "1,6-dicarboxyhexane" "carboxylic acids, di-, c4-11" "octane-1,8-dioic acid" "korksaeure" "oktandisaeure" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -908990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     573.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-671340.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "anthracene-1,4,9,10-tetrol" "anthracene-1,4,9,10-tetraol" "1,4,9,10-tetrahydroxyanthracene" "1,4,9,10-anthracenetetraol" "1,4-dihydroxy-9,10-anthraquinol" "leuco-quinizarin" "1,9,10-anthracenetetrol" "1,4-dihydroxyanthrahydroquinone" "1,9,10-tetrahydroxyanthracene" "2,3-dihydro-9,10-dihydroxy-1,4-anthraquinone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -434330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     476.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-235400.0
 }

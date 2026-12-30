@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n'-bis(phenylmethyl)ethane-1,2-diamine;ethanoic acid" "n,n'-dibenzylethylenediamine diacetate" "n,n'-dibenzyl ethylenediamine diacetate" "benzathine diacetate" "n1,n2-dibenzylethane-1,2-diamine diacetate" "1,2-di(benzylamino)ethane diacetate" "n,n'-dibenzylethylenediammonium di(acetate)" "ethylenediamine, n,n'-dibenzyl-, diacetate" "1,2-ethanediamine, n,n'-bis(phenylmethyl)-, diacetate" "140-28-3 (parent)" "1,2-ethanediamine, n1,n2-bis(phenylmethyl)-, acetate (1:2)" "bis(acetic acid); benzathine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -799910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1125.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-376220.0
 }

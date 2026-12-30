@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-methyl-4-oxidanylidene-3-prop-2-enyl-cyclopent-2-en-1-yl) 2,2-dimethyl-3-(2-methylprop-1-enyl)cyclopropane-1-carboxylate" "bioallethrin" "esbiothrin" "pyrethrin" "pynamin" "pallethrine" "allethrine" "pyresin" "pyresyn" "trans-allethrin" "d-allethrin" "allyl cinerin i" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -514930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     647.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-77260.0
 }

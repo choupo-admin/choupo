@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethyl-(2-methyl-1,3-dihydro-2-benzosilol-2-yl)silane" "2-silaindan, 2-methyl-2-(trimethylsilyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -189890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     695.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=23980.0
 }

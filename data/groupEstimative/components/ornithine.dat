@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-bis(azanyl)pentanoic acid" "2,5-diaminopentanoic acid" "dl-ornithine" "ornithine, dl-" "2,5-diaminopentanoate" "l-ornithine, monohydrochloride" "2,5-diaminovaleric acid" "ornithine dl-form" "l-ornithine-[2,3-3h" "agn-pc-00pns9" "2,5-diamino-pentanoic acid" "l-ornithine-[2,3-3h]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -434500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     497.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-222230.0
 }

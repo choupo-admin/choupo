@@ -40,6 +40,7 @@ groups
 aliases     ( "7-[8-methanoyl-3-methyl-1,6,7-tris(oxidanyl)-5-propan-2-yl-naphthalen-2-yl]-6-methyl-2,3,8-tris(oxidanyl)-4-propan-2-yl-naphthalene-1-carbaldehyde" "(-)-gossypol" "(+)-gossypol" "tash 1" "pogosin" "racemic-gossypol" "(r)-gossypol" "(+-)-gossypol" "(+/-)-gossypol" "at101" "(r)-(-)-gossypol" "r-(-)-gossypol acetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -820610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1146.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-281880.0
 }

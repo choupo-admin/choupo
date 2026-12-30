@@ -35,6 +35,7 @@ groups
 aliases     ( "5-oct-2-enyloxolan-2-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -418270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     577.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-119240.0
 }

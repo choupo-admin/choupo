@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(4-methoxyphenyl)propanenitrile" "3-(p-methoxyphenyl)propionitrile" "p-methoxyhydrocinnamonitrile" "4-methoxybenzenepropanenitrile" "4-methoxy-benzenepropanenitrile" "hydrocinnamonitrile, p-methoxy-" "beta-(4-methoxyphenyl)propionitrile" ".beta.(p-methoxyphenyl)propionitrile" "b-(p-methoxyphenyl)propionitrile" "benzenepropanenitrile,4-methoxy-" "3-(p methoxyphenyl)propionitrile" "benzenepropanenitrile, 4-methoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   7990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     450.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=164280.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3-hexylcyclopentene" "3-hexyl-1-cyclopentene" "cyclopentene, 3-hexyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -152110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     496.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=108250.0
 }

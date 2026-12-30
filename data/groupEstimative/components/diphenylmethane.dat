@@ -35,6 +35,7 @@ groups
 aliases     ( "(phenylmethyl)benzene" "benzylbenzene" "ditan" "benzene, 1,1'-methylenebis-" "ditane" "benzene, benzyl-" "methane, diphenyl-" "1,1'-dimethylenebis(benzene)" "benzyl benzene" "diphenyl methane" "benzene, (phenylmethyl)-" "methylenedibenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   161410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     449.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=283400.0
 }

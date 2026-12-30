@@ -35,6 +35,7 @@ groups
 aliases     ( "trioctan-2-yl benzene-1,2,4-tricarboxylate" "1,2,4-benzenetricarboxylic acid, 1,2,4-tris(1-methylheptyl) ester" "1,2,4-benzenetricarboxylic acid, tris(1-methylheptyl) ester" "1,2,4-benzenetricarboxylic acid, tricapryl ester" "tris(1-methylheptyl) benzene-1,2,4-tricarboxylate" "1,2,4-benzenetricarboxylicacid, 1,2,4-tris(1-methylheptyl) ester" "1,2,4-benzenetricarboxylicacid, tris(1-methylheptyl) ester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1478540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1447.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-618300.0
 }

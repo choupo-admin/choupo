@@ -35,6 +35,7 @@ groups
 aliases     ( "pyridin-4-ylmethanamine" "4-pyridylmethylamine" "4-picolylamine" "4-pyridinemethaneamine" "4-pyridinemethanamine" "4-picolinylamine" "4-aminomethylpyridine" "4-pyridinemethylamine" "4-picolinamine" "1-pyridin-4-ylmethanamine" "c-pyridin-4-yl-methylamine" "(pyridin-4-yl)methylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   135940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     347.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=255550.0
 }

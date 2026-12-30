@@ -35,6 +35,7 @@ groups
 aliases     ( "diphenyl ethanedioate" "oxalic acid diphenyl ester" "ethanedioic acid, diphenyl ester" "oxalic acid, diphenyl ester" "cyalume" "diphenylethandioate" "oxalic acid diphenyl estee" "diphenyl ethanedioat" "ethanedioic acid, diphenyl ester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -493790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     591.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-328920.0
 }

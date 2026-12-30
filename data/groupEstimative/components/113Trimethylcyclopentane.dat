@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopentane, 1,1,3-trimethyl-" "1,3-trimethylcyclopentane" "cyclopentane,1,3-trimethyl-" "agn-pc-0d749b" "1,1,3-trimethyl cyclopentane" "cyclopentane,1,1,3-trimethyl-" "cyclopentane, 1,1,3-trimethyl- (8ci)(9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -153070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     444.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=39830.0
 }

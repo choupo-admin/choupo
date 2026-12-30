@@ -35,6 +35,7 @@ groups
 aliases     ( "octadecyl 2-chloranylpropanoate" "2- chloropropionic acid, octadecyl ester" "propanoic acid, 2-chloro-, octadecyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -815070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1049.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-198800.0
 }

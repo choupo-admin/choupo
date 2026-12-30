@@ -35,6 +35,7 @@ groups
 aliases     ( "n-methyl-2-phenyl-ethanamine" "phenethylamine, n-methyl-" "n-methyl-2-phenylethanamine" "n-methyl-2-phenylethylamine" "benzeneethanamine, n-methyl-" "n-methyl-phenethylamine" "1-phenyl-2-methylaminoethane" "methyl-phenethyl-amine" "n-methyl-n-(2-phenylethyl)amine" "methyl(2-phenylethyl)amine" "n-methyl-beta-phenylethylamine" "1-phenyl-2-methylamino-aethan" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   60910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     440.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=226700.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "hexan-2-yl ethanoate" "1-methylpentyl acetate" "hexan-2-yl acetate" "2-hexyl acetate" "[(2r)-hexan-2-yl] acetate" "2-pentanol, 4-methyl-,2-acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -531010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     509.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-296330.0
 }

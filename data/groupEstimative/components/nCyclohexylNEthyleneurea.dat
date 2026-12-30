@@ -35,6 +35,7 @@ groups
 aliases     ( "n-cyclohexylaziridine-1-carboxamide" "cyclohexyl-n-carbamoylaziridine" "n-cyclohexyl-n-carbamoylaziridine" "n-cyclohexyl-1-aziridinecarboxamide" "1-aziridinecarboxamide, n-cyclohexyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -67050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     491.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=201160.0
 }

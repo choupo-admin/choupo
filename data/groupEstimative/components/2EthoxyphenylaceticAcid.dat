@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-ethoxyphenyl)ethanoic acid" "2-(2-ethoxyphenyl)acetic acid" "benzeneacetic acid, 2-ethoxy-" "o-ethoxy phenyl acetic acid" "acetic acid, o-ethoxyphenyl-" "benzeneacetic acid,2-ethoxy-" "acetic acid, o-ethoxyphenyl-," "(2-ethoxy-phenyl)-acetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -507160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     497.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-312810.0
 }

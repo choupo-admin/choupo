@@ -35,6 +35,7 @@ groups
 aliases     ( "n-methyl-n-propyl-cyclopropanamine" "cyclopropanamine, n-methyl-n-propyl-" "n-methyl-n-propylcyclopropanamine" "n-methyl-n-propylcyclopropylamine" "n-propyl cyclopropyl methyl amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -47480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     354.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=179590.0
 }

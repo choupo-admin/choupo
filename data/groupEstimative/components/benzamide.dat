@@ -35,6 +35,7 @@ groups
 aliases     ( "benzoic acid amide" "benzoylamide" "phenylcarboxyamide" "phenylcarboxamide" "benzenecarboxamide" "amid kyseliny benzoove" "phenyl carboxyamide" "benzoic acid,amide" "phenyl carboxamide" "a-toluimidic acid" "phc(o)nh2" "phc(=o)nh2" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -30070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     400.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=58000.0
 }

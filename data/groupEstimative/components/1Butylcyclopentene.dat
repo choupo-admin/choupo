@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopentene, 1-butyl-" "1-butyl-1-cyclopentene;1-butylcyclopentene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -101960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     454.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=89490.0
 }

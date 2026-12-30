@@ -35,6 +35,7 @@ groups
 aliases     ( "phenyl ethanoate" "phenol acetate" "acetylphenol" "acetic acid, phenyl ester" "acetic acid phenyl ester" "acetyl phenol" "acetic acid,phenyl ester" "acetoxybenzene" "acetates" "(acetyloxy)benzene" "(4-acetoxy)polystyrene" "fenylester kyseliny octove" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -289200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     412.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-181480.0
 }

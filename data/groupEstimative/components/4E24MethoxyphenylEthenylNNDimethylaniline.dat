@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[(e)-2-(4-methoxyphenyl)ethenyl]-n,n-dimethyl-aniline" "(e)-4-(2-(4-methoxyphenyl)ethenyl)benzenamine, n,n-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   108440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     613.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=383820.0
 }

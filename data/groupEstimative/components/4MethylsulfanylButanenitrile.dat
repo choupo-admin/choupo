@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methylsulfanylbutanenitrile" "butanenitrile, 4-(methylthio)-" "4-methylthiobutanenitrile" "4-(methylthio)butylnitrile" "butanenitrile, 4-methylthio-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   60220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     418.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=157520.0
 }

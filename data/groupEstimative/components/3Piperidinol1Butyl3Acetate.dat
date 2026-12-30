@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(1-butylpiperidin-3-yl)ethanoic acid" "2-(1-butyl-3-piperidyl)acetic acid" "acetic acid, 1-butyl-3-piperidyl ester" "2-(1-butylpiperidin-3-yl)acetic acid" "2-(1-butyl-piperidin-3-yl)acetic acid" "3-piperidinol,1-butyl-, acetate (ester) (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -492630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     603.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-154840.0
 }

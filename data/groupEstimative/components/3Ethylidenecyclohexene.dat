@@ -35,6 +35,7 @@ groups
 aliases     ( "(3e)-3-ethylidenecyclohexene" "e,z-3-ethylidenecyclohexene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   20.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     413.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=124060.0
 }

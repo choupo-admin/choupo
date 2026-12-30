@@ -40,6 +40,7 @@ groups
 aliases     ( "chloromethyl-decyl-dimethyl-silane" "(chloromethyl)(decyl)dimethylsilane" "silane, (chloromethyl)decyldimethyl-" "chloromethyl-decyl-dimethylsilane" "silane,(chloromethyl)decyldimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -439010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     822.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-58110.0
 }

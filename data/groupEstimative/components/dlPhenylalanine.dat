@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-3-phenyl-propanoic acid" "phenylalanine" "dl-3-phenylalanine" "phenylalanine, dl-" "2-amino-3-phenylpropanoic acid" "phenylalanin" "dl-.beta.-phenylalanine" "dl-2-amino-3-phenylpropanoic acid" "alpha-amino-beta-phenylpropionic acid" "phenylalanine dl-form" "h-dl-phe-oh" "alanine, phenyl-, dl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -314320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     495.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-142590.0
 }

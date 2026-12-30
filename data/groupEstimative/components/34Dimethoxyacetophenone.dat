@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(3,4-dimethoxyphenyl)ethanone" "acetoveratrone" "3,4-dimethoxyacetophenone" "ethanone, 1-(3,4-dimethoxyphenyl)-" "acetophenone, 3',4'-dimethoxy-" "3,4-dimethoxyphenyl methyl ketone" "1-(3,4-dimethoxyphenyl)-ethanone" "1-(3,4-dimethoxyphenyl)ethan-1-one" "acetophenone,4'-dimethoxy-" "ethanone,4-dimethoxyphenyl)-" "1-acetyl-3,4-dimethoxybenzene" "4-acetylveratrole" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -413160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     476.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-212450.0
 }

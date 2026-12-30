@@ -35,6 +35,7 @@ groups
 aliases     ( "squalidin" "inegerrimine" "intergerrimine" "squalidine" "(15e)-12-hydroxysenecionan-11,16-dione" "senecionine, (15e)-isomer" "senecionan-11,16-dione, 12-hydroxy-, (15e)-" "senecionan-11,16-dione, 12-hydroxy-, (15e)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -816950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     771.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-347560.0
 }

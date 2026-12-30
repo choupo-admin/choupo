@@ -35,6 +35,7 @@ groups
 aliases     ( "remergil" "remeron" "zispin" "remergon" "rexer" "promyrtil" "norset" "remeron soltab" "6-azamianserin" "mirtazapinum" "mepirzepine" "mirtazapina" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   395860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     479.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=737740.0
 }

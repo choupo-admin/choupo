@@ -40,6 +40,7 @@ groups
 aliases     ( "(4-methanoylphenyl) pentanoate" "(4-formylphenyl) pentanoate" "(4-formylphenyl)pentanoate" "pentanoic acid 4-formylphenyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -306780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     642.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-113470.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethenylbenzene;(4r)-1-methyl-4-prop-1-en-2-yl-cyclohexene;prop-1-en-2-ylbenzene" "benzene, ethenyl-, polymer with (1-methylethenyl)benzene and (4r)-1-methyl-4-(1-methylethenyl)cyclohexene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   106550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1114.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=482960.0
 }

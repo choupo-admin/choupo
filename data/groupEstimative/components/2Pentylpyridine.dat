@@ -35,6 +35,7 @@ groups
 aliases     ( "2-amylpyridine" "pyridine, 2-pentyl-" "2-n-pentylpyridine" "2-amyl pyridine" "2-amyl pyridine; 1-(2-pyridyl)pentane" "s154" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   19590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=222780.0
 }

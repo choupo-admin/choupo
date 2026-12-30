@@ -35,6 +35,7 @@ groups
 aliases     ( "thiophene-2-carboxamide" "2-thienylamide" "2-thenamide" "thiophenecarboxamide" "2-thienylamide [french]" "2-(aminocarbonyl)thiophene" "thiophen-2-carboxamide" "thiophene-2-carboxylic acid amide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   4850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     390.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=63160.0
 }

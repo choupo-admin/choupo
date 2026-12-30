@@ -35,6 +35,7 @@ groups
 aliases     ( "dodecane-1,12-diol" "dodecamethylene glycol" "1,12-dihydroxydodecane" "1,12-dihydroxy dodecane" "k837" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -595470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     725.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-223480.0
 }

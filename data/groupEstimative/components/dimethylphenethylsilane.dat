@@ -36,6 +36,7 @@ groups
 aliases     ( "dimethyl(2-phenylethyl)silicon" "agn-pc-03zffi" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -69010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     511.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=93350.0
 }

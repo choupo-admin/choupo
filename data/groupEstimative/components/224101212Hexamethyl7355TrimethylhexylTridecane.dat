@@ -35,6 +35,7 @@ groups
 aliases     ( "tridecane, 2,2,4,10,12,12-hexamethyl-7-(3,5,5-trimethylhexyl)-" "2,4,10,12,12-hexamethyl-7-(3,5,5-trimethylhexyl)tridecane" "tridecane,2,2,4,10,12,12-hexamethyl-7-(3,5,5-trimethylhexyl)-" "tridecane,2,4,10,12,12-hexamethyl-7-(3,5,5-trimethylhexyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -668620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1091.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=183640.0
 }

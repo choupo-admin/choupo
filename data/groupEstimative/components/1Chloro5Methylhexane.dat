@@ -35,6 +35,7 @@ groups
 aliases     ( "1-chloranyl-5-methyl-hexane" "hexane, 1-chloro-5-methyl-" "isoheptyl chloride" "1-chloro-5-methylhexane;" "hexane,1-chloro-5-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -208830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     452.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-6310.0
 }

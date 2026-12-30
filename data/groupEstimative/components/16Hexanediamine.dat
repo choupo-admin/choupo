@@ -35,6 +35,7 @@ groups
 aliases     ( "hexane-1,6-diamine" "hexamethylenediamine" "1,6-diaminohexane" "hmda" "1,6-hexylenediamine" "1,6-diamino-n-hexane" "1,6-hexamethylenediamine" "hexamethylene diamine" "1,6-hexanediamine (solution)" "hexane, 1,6-diamino-" "hexamethylenediamine solution" "16d" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -99590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     492.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=132540.0
 }

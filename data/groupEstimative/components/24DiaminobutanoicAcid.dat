@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-bis(azanyl)butanoic acid" "2,4-diaminobutyric acid" "2,4-diamino-butyric acid" "alpha,gamma-diaminobutyric acid" "butanoic acid, 2,4-diamino-" "2,4-diamino-butanoic acid" "dl-2,4-diaminobutyric acid" "butyric acid, 2,4-diamino-" "2,4-diaminobutanoate" "l-2,4-diaminobutyric acid hydrobromine" "?-cyano-l-alanine" "2,4-diaminobutyrate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -413860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     458.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-230650.0
 }

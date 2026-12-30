@@ -35,6 +35,7 @@ groups
 aliases     ( "1-ethenyl-4-phenyl-benzene" "biphenyl, 4-vinyl-" "4-phenylstyrene" "1,1'-biphenyl, 4-ethenyl-" "p-phenylstyrene" "p-vinylbiphenyl" "4-vinyl-biphenyl" "1, 4-ethenyl-" "poly(4-vinylbiphenyl)" "1-phenyl-4-vinylbenzene" "1-ethenyl-4-phenylbenzene" "1,1'-biphenyl, 4-ethenyl- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   254730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     477.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=370030.0
 }

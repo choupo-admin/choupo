@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methylidene-1-propan-2-yl-cyclohexene" "cyclohexene, 4-methylene-1-(1-methylethyl)-" "b-terpinene" "4-methylidene-1-propan-2-ylcyclohexene" "4-methylidene-1-(propan-2-yl)cyclohexene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -49800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     478.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=136450.0
 }

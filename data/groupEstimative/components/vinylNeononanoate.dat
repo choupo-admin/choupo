@@ -35,6 +35,7 @@ groups
 aliases     ( "ethenyl 6,6-dimethylheptanoate" "neononanoic acid, ethenyl ester" "vv 9; veova9" "neononanoic acid,ethenyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -470970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     592.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-177950.0
 }

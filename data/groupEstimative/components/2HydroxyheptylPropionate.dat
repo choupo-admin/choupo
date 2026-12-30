@@ -35,6 +35,7 @@ groups
 aliases     ( "2-oxidanylheptyl propanoate" "2-hydroxyheptyl propanoate" "1,2-heptanediol, 1-propanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -724520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     638.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-416310.0
 }

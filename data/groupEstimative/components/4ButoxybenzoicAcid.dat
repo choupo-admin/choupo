@@ -35,6 +35,7 @@ groups
 aliases     ( "p-butoxybenzoic acid" "4-n-butoxybenzoic acid" "benzoic acid, 4-butoxy-" "p-butyloxybenzoic acid" "4-butoxy-benzoic acid" "4-butyloxybenzoic acid" "p-n-butoxybenzoic acid" "p-n-butyloxybenzoic acid" "benzoic acid, p-butoxy-" "4-n-butyloxybenzoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -527800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     536.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-304390.0
 }

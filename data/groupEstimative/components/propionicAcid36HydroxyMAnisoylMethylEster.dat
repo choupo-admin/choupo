@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 4-(5-methoxy-2-oxidanyl-phenyl)-4-oxidanylidene-butanoate" "methyl 4-(2-hydroxy-5-methoxyphenyl)-4-oxobutanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -805340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     626.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-545970.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "phenol, 2,4-dioctyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -449660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     926.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=82520.0
 }

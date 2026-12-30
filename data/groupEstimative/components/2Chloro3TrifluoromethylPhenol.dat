@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-3-(trifluoromethyl)phenol" "2-chloro-3-hydroxybenzotrifluoride" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -752880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     432.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-637300.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "hepta-1,3-diene" "1,3-heptadiene, (3e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   54840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     417.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=176120.0
 }

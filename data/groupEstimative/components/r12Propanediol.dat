@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-propane-1,2-diol" "r-1,2-propanediol" "(r)-propane-1,2-diol" "(2r)-propan-1,2-diol" "(r)-propylene glycol" "(r)-1,2-propanediol" "(2r)-1,2-propanediol" "1,2-propanediol, (r)-" "(r)-(-)-propylene glycol" "(r)-(-)-1,2-dihydroxypropane" "(r)-(-)-propylene glycerol" "pgr" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -414990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     365.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-301700.0
 }

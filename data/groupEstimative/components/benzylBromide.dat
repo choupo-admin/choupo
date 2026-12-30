@@ -35,6 +35,7 @@ groups
 aliases     ( "bromomethylbenzene" "alpha-bromotoluene" "(bromomethyl)benzene" "benzene, (bromomethyl)-" "bromophenylmethane" "benzene, bromomethyl-" "1-bromotoluene" "cyclite" "phenylmethyl bromide" "bromotoluene" "toluene, alpha-bromo-" "benzylbromide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   75050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     373.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=134790.0
 }

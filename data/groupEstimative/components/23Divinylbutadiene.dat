@@ -35,6 +35,7 @@ groups
 aliases     ( "3,4-dimethylidenehexa-1,5-diene" "ch2=chc(=ch2)c(=ch2)ch=ch2" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   273690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     440.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=350740.0
 }

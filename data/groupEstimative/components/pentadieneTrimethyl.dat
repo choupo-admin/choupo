@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-dimethylhexa-2,4-diene" "(4e)-2,3-dimethyl-2,4-hexadiene" "(4z)-2,3-dimethylhexa-2,4-diene" "agn-pc-0d5vkc" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   6410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     446.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=159820.0
 }

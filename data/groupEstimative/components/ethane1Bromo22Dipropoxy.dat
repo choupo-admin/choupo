@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(2-bromanyl-1-propoxy-ethoxy)propane" "1,1'-((2-bromoethylidene)bis(oxy))bispropane" "1,1'-[(2-bromoethylidene)bis(oxy)]bispropane" "1-(2-bromo-1-propoxyethoxy)propane" "propane,1-(2-bromo-1-propoxyethoxy)-" "propane,1,1'-[(2-bromoethylidene)bis(oxy)]bis- (9ci); bromoacetaldehyde dipropyl acetal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -451840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     531.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-181640.0
 }

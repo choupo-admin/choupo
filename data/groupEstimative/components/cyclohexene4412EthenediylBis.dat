@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(2-cyclohex-3-en-1-ylethenyl)cyclohexene" "4,4'-(vinylene-1,2-diyl)biscyclohexene" "cyclohexene,4,4'-(1,2-ethenediyl)bis-" "4-(2-cyclohex-3-enylvinyl)cyclohex-1-ene" "ethylene,1,2-di-3-cyclohexen-1-yl- (8ci);(e)-1,2-bis(3-cyclohexen-1-yl)ethylene;(z)-1,2-bis(3-cyclohexen-1-yl)ethylene;bce;trans-1,2-bis(3-cyclohexen-1-yl)ethylene;trans-1,2-di-3-cyclohexen-1-ylethylene;4,4'-(e)-ethene-1,2-diyldicyclohexene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   9130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     559.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=256040.0
 }

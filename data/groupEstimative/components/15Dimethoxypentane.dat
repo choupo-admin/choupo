@@ -35,6 +35,7 @@ groups
 aliases     ( "pentane, 1,5-dimethoxy-" "1,5-pentanediol dimethyl ether" "pentamethylene glycol dimethyl ether" "pentane,5-dimethoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -452250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-201940.0
 }

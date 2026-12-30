@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[4-[bis(2-chloroethyl)amino]phenyl]ethanoic acid" "chlorphenacyl" "khlorfenatsil" "phenacid" "phenylacetic mustard" "paam" "phenylacetic acid mustard" "p-n,n-(dichloroethyl)aminophenylacetic acid" "n,n-bis(chloroethyl)-p-aminophenylacetic acid" "n,n-bis(2-chloroethyl)-p-aminophenylacetic acid" "2-{4-[di(2-chloroethyl)amino]phenyl}acetic acid" "4-(bis(2-chloroethyl)amino)benzeneacetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -380170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     646.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-104050.0
 }

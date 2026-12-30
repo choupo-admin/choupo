@@ -35,6 +35,7 @@ groups
 aliases     ( "n-[[(2s)-pyrrolidin-2-yl]methyl]aniline" "(s)-2-(anilinomethyl)pyrrolidine" "(s)-(+)-n-(2-pyrrolidinomethyl)aniline" "(s)-n-(pyrrolidin-2-ylmethyl)aniline" "(s)-phenyl-pyrrolidin-2-ylmethyl-amine" "2-pyrrolidinemethanamine,n-phenyl-, (2s)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   117920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     462.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=367800.0
 }

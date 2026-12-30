@@ -35,6 +35,7 @@ groups
 aliases     ( "propane-1,2-diamine" "1,2-diaminopropane" "1,2-propanediamine" "propylene diamine" "2,3-diaminopropane" "1,2-propylenediamine" "(r)-1,2-propanediamine" "2-aminopropylamine" "1,2 diaminopropane" "1,2-trimethylenediamine" "1,2-diamino-n-propane" "propane, 1,2-diamino-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -42950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     366.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=104840.0
 }

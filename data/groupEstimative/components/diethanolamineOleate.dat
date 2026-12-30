@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-hydroxyethylamino)ethanol;(z)-octadec-9-enoic acid" "diethanolammonium oleate" "oleic acid diethanolamine salt" "oleic acid diethanolamine (1:1)" "ethanol, 2,2'-iminodi-, oleate (salt)" "oleic acid diethanolamine condensate (1:1)" "oleic acid, compound with diethanolamine (1:1)" "oleic acid, compd with 2,2'-iminodiethanol (1:1)" "ethanol, 2,2'-imino-, (9z)-9-octadecenoate (salt)" "oleic acid, compound with 2,2'-iminodiethanol (1:1)" "ethanol, 2,2'-iminobis-, (z)-9-octadecenoate (salt)" "9-octadecenoic acid (z)-, compd. with 2,2'-iminobis(ethanol) (1:1)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1093070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1309.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-418340.0
 }

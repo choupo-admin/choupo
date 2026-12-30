@@ -35,6 +35,7 @@ groups
 aliases     ( "2-heptan-3-yloxyethanol" "2-(1-ethylamyloxy)ethanol" "ethanol, 2-((1-ethylpentyl)oxy)-" "2-((1-ethylpentyl)oxy)ethanol" "2-(heptan-3-yloxy)ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -518820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     559.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-219360.0
 }

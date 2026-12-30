@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(2-butoxyethyl) hexanedioate" "staflex dbea" "adipol bca" "di(2-butoxyethyl) adipate" "dibutoxyethyl adipate" "hexanedioic acid, bis(2-butoxyethyl) ester" "dibutyl cellosolve adipate" "adipic acid, dibutoxyethyl ester" "di(butoxyethyl)adipate" "adipic acid, bis(2-butoxyethyl) ester" "bis(ethylene glycol monobutyl ether) adipate" "adipic acid, bis(2-butyoxyethyl) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1313850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     982.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-730060.0
 }

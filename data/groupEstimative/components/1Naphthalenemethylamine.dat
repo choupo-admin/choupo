@@ -35,6 +35,7 @@ groups
 aliases     ( "naphthalen-1-ylmethanamine" "1-naphthalenemethanamine" "1-naphthalenemethyl amine" "1-(aminomethyl)naphthalene" "naphthylmethylamine" "1-naphthylmethylamine" "naphthalene-1-methylamine" "(naphth-1-yl)methylamine" "naphthalen-1-yl-methyl-amine" "c-naphthalen-1-yl-methylamine" "1-aminomethylnaphthalene" "nvsyanrbxpurrq-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   179550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     414.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=317620.0
 }

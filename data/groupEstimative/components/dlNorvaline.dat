@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanylpentanoic acid" "2-aminopentanoic acid" "2-aminovaleric acid" "dl-2-aminopentanoic acid" "alpha-dl-aminopentanoic acid" "d-(-)-norvaline" ".alpha.-dl-aminopentanoic acid" "dl-2-aminovaleric acid" "dl-alpha-aminovaleric acid" "(+/-)-2-aminopentanoic acid" "valeric acid, 2-amino-, dl-" "nva" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -468290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     445.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-288680.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n'-bis(3-azanylpropyl)butane-1,4-diamine" "gerontine" "musculamine" "neuridine" "spermin" "4,9-diaza-1,12-dodecanediamine" "diaminopropyltetramethylenediamine" "spermine, puriss" "n,n'-bis(3-aminopropyl)-1,4-butanediamine" "spermine dihydrate" "4,9-diazadodecamethylenediamine" "1,4-butanediamine, n,n'-bis(3-aminopropyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -75210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     730.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=345000.0
 }

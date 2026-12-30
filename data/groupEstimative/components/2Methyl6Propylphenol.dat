@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methyl-6-propyl-phenol" "phenol, 2-methyl-6-propyl-" "phenol,2-methyl-6-propyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -201980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     459.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-18520.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(3s,4s,5s,9r,10s,13r,14r,17r)-4,10,13-trimethyl-17-[(2r)-6-methylheptan-2-yl]-2,3,4,5,6,9,11,12,14,15,16,17-dodecahydro-1h-cyclopenta[a]phenanthren-3-ol" "4alpha-methyl-5alpha-cholest-7-en-3beta-ol" "4-methylcholest-7-en-3-ol" "lophenol" "cholest-7-en-3-ol, 4-methyl-, (3beta,4alpha,5alpha)-" "4" "a-methyl-5" "a-cholesta-7-en-3" "a-ol" "4-alpha-methyl-5-alpha-cholest-7-en-3-beta-ol" "4-alpha-methyl-5-alpha" "4alpha-methyl-cholest-7-en-3beta-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -528210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     943.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=204190.0
 }

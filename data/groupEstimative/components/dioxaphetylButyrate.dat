@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 4-morpholin-4-yl-2,2-diphenyl-butanoate" "spasmoxal" "amidalgon" "4-morpholinebutanoic acid, .alpha.,.alpha.-diphenyl-, ethyl ester" "dioxaphetyli butyras" "butyrate de dioxaphetyl [inn-french]" "diossafetile butirrato" "butirato de dioxafetilo" "butyrate de dioxaphetyl" "diossafetile butirrato [dcit]" "dioxaphetyli butyras [inn-latin]" "ethyl 4-morpholin-4-yl-2,2-diphenylbutanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -334030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     769.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=120570.0
 }

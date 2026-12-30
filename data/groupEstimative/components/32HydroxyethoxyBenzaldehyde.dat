@@ -40,6 +40,7 @@ groups
 aliases     ( "3-(2-hydroxyethyloxy)benzaldehyde" "3-(2-hydroxy-ethoxy)-benzaldehyde" "benzaldehyde, 3-(2-hydroxyethoxy)-" "benzaldehyde,3-(2-hydroxyethoxy)-" "3-(2-hydroxyethoxy)benzaldehyde;m-(2-hydroxyethoxy)benzaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -212030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     537.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-70180.0
 }

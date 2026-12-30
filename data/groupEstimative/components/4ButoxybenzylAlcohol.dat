@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-butoxyphenyl)methanol" "p-butoxybenzyl alcohol" "4-n-butoxybenzyl alcohol" "(4-butoxy-phenyl)-methanol" "benzenemethanol,4-butoxy-" "benzenemethanol, 4-butoxy-" "(4-butoxyphenyl)methan-1-ol" "4-n-butyloxybenzyl alcohol" "q180" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -329760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     534.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-97300.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethenoxyethane" "ethene, ethoxy-" "ethoxyethene" "ethoxyethylene" "ether, ethyl vinyl" "vinamar" "1-ethoxyethene" "ethene, ethoxy" "1-ethoxyethylene" "vinyl ethyl ether" "ether, vinyl ethyl" "ethyl ethenyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -132680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     318.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-34360.0
 }

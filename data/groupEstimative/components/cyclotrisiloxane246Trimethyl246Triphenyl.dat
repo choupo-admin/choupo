@@ -40,6 +40,7 @@ groups
 aliases     ( "2,4,6-trimethyl-2,4,6-triphenyl-1,3,5,2,4,6-trioxatrisilinane" "cis-2,4,6-trimethyl-2,4,6-triphenylcyclotrisiloxane" "2,4,6-trimethyl-2,4,6-triphenylcyclotrisiloxane" "cyclotrisiloxane, 2,4,6-trimethyl-2,4,6-triphenyl-, (z)-" "1,3,5-trimethyl-1,3,5-triphenylcyclotrisiloxane" "(z)-2,4,6-trimethyl-2,4,6-triphenylcyclotrisiloxane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -404900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     832.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-41010.0
 }

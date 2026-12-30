@@ -35,6 +35,7 @@ groups
 aliases     ( "(2,2,6-trimethylpiperidin-4-yl) benzoate" "eucaine" "eucaine b" "eucain b" ".beta.-eucaine" "beta-eucaine" "eukain b" "2,2,6-trimethylpiperidin-4-yl benzoate" "2,2,6-trimethyl-4-piperidinol benzoate (ester)" "4-piperidinol, 2,2,6-trimethyl-, benzoate (ester)" "b-eucaine" "4-piperidinol,2,2,6-trimethyl-, 4-benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -366990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     633.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-31290.0
 }

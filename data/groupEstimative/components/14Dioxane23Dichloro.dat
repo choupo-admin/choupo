@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-bis(chloranyl)-1,4-dioxane" "2,3-dichloro-1,4-dioxane" "p-dioxane, 2,3-dichloro-" "2,3-dichloro-p-dioxane" "trans-2,3-dichloro-1,4-dioxane" "(2s)-2,3-dichloro-1,4-dioxane" "(2r,3r)-rel-2,3-dichloro-1,4-dioxane" "1,4-dioxane, 2,3-dichloro-, (2r,3r)-rel-" "p-dioxane,3-dichloro-" "2,5-dichloro-p-dioxane" "agn-pc-03fb5m" "zozuxfqyiyuind-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -387390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     203.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-196560.0
 }

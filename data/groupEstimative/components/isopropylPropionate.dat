@@ -35,6 +35,7 @@ groups
 aliases     ( "propan-2-yl propanoate" "propanoic acid, 1-methylethyl ester" "propionic acid isopropyl ester" "propionic acid, isopropyl ester" "methylethyl propanoate" "isopropyl propanoate" "1-methylethyl propanoate" "propionicacid, isopropyl ester (6ci,7ci,8ci);1-methylethyl propanoate;2-propylpropionate;isopropyl propionate;iso-propyl propionate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -489730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     431.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-313170.0
 }

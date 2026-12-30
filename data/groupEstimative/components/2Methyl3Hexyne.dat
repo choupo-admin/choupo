@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylhex-3-yne" "3-hexyne, 2-methyl-" "1-ethyl-2-isopropylacetylene;2-methyl-3-hexyne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   79210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     390.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=208420.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(4r,4ar,7ar,12bs)-9-methoxy-3-methyl-1,2,4,4a,5,6,7a,13-octahydro-4,12-methanobenzofuro[3,2-e]isoquinoline-7-one;(2r,3r)-2,3-bis(oxidanyl)butanedioic acid" "biocodone" "dicodrine" "dicotrate" "hydrokon" "robidone" "stodcodon" "synkonin" "codone" "hycon" "brocodid longum" "dihydrocodeinone tartrate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1444260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     770.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-806540.0
 }

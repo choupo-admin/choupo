@@ -35,6 +35,7 @@ groups
 aliases     ( "4,7,7-trimethyl-4-(3-methylbut-2-enyl)bicyclo[4.1.0]heptan-3-one" "4,7,7-trimethyl-4-(3-methyl-2-butenyl)bicyclo(4.1.0)heptan-3-one" "bicyclo(4.1.0)heptan-3-one, 4,7,7-trimethyl-4-(3-methyl-2-butenyl)-" "bicyclo[4.1.0]heptan-3-one,4,7,7-trimethyl-4-(3-methyl-2-buten-1-yl)-" "bicyclo(4.1.0)heptan-3-one, 4,7,7-trimethyl-4-(3-methyl-2-buten-1-yl)-" "bicyclo[4.1.0]heptan-3-one,4,7,7-trimethyl-4-(3-methyl-2-butenyl)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -253960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     544.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=107500.0
 }

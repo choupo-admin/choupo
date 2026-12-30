@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-5-oxidanyl-benzoic acid" "2-amino-5-hydroxybenzoic acid" "5-hydroxyanthranillicacid" "2-amino-5-hydroxy benzoic acid" "benzoic acid, 2-amino-5-hydroxy-" "diabeton" "4-amino-3-carboxyphenol" "2-carboxy-4-hydroxyaniline" "anthranilicacid, 5-hydroxy- (8ci);2-amino-5-hydroxybenzoic acid;benzoic acid, 2-amino-5-hydroxy-;diabeton;glyklaside;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -456540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     447.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-321240.0
 }

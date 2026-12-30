@@ -35,6 +35,7 @@ groups
 aliases     ( "7-butyl-1-hexyl-naphthalene" "naphthalene, 7-butyl-1-hexyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -51470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     707.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=317320.0
 }

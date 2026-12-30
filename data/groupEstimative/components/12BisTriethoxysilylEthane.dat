@@ -40,6 +40,7 @@ groups
 aliases     ( "triethoxy(2-triethoxysilylethyl)silane" "4,4,7,7-tetraethoxy-3,8-dioxa-4,7-disiladecane" "3,8-dioxa-4,7-disiladecane, 4,4,7,7-tetraethoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1348850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1021.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-772520.0
 }

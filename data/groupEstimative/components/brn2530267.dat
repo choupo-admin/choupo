@@ -35,6 +35,7 @@ groups
 aliases     ( "10-methylbenzo[b]triphenylene" "dibenz(a,c)anthracene, 10-methyl-" "benzo(b)triphenylene, 10-methyl-" "10-methylbenzo[f]tetraphene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   436880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     485.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=643270.0
 }

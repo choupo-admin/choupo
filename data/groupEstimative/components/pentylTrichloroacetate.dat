@@ -35,6 +35,7 @@ groups
 aliases     ( "pentyl 2,2,2-tris(chloranyl)ethanoate" "trichloroacetic acid, pentyl ester" "pentyl 2,2,2-trichloroacetate" "acetic acid, trichloro-, pentyl ester" "acetic acid,2,2,2-trichloro-, pentyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -561060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     541.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-335260.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethylsilyl 3-trimethylsilyloxybutanoate" "butanoic acid, 3-[(trimethylsilyl)oxy]-, trimethylsilyl ester" "agn-pc-00npt1" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -927750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     851.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-594010.0
 }

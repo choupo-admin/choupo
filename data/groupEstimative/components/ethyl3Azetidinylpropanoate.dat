@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 3-(azetidin-1-yl)propanoate" "1-azetidinepropanoic acid, ethyl ester" "1-(2-carbethoxyethyl)azetidine" "ethyl 3-azetidin-1-ylpropanoate" "ethyl 3-(1-azetidinyl)propionate" "ethyl 3-(azetidin-1-yl)propionate" "ethyl azetidine-1-propionate" "1-(2-ethoxycarbonylethyl)azetidine" "3-(azetidin-1-yl)-propionic acid ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -365060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     487.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-114650.0
 }

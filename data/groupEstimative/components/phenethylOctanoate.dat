@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylethyl octanoate" "octanoic acid, 2-phenylethyl ester" "octanoic acid, phenethyl ester" "phenylethyl octanoate" "phenethyl caprylate" "2-phenethyl octanoate" "phenylethyl caprylate" "benzylcarbinyl octanoate" "2-phenylethyl caprylate" "octanoic acid,2-phenylethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -454320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     724.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-114120.0
 }

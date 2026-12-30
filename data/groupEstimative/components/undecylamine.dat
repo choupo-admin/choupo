@@ -35,6 +35,7 @@ groups
 aliases     ( "undecan-1-amine" "1-undecanamine" "n-undecylamine" "1-aminoundecane" "hendecylamine" "1-undecylamine" "monoundecylamine" "undecyl-amine" "n-undecylamin" "1-amino-undecane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -236580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     636.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=108190.0
 }

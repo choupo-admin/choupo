@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methyl-6-propan-2-ylidene-cyclohexene" "p-mentha-2,4(8)-diene" "cyclohexene, 3-methyl-6-(1-methylethylidene)-" "3-methyl-6-(1-methylethylidene)cyclohexene" "isoterpinolene" "2,4(8)-p-menthadiene" "3-methyl-6-propan-2-ylidenecyclohexene" "cyclohexene,3-methyl-6-(1-methylethylidene)-" "p-mentha-2,4(8)-diene(8ci); 2,4(8)-p-menthadiene; isoterpinolene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -71390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     445.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=124640.0
 }

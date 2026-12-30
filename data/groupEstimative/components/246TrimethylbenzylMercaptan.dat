@@ -35,6 +35,7 @@ groups
 aliases     ( "(2,4,6-trimethylphenyl)methanethiol" "mesitylmethanethiol" "benzenemethanethiol,2,4,6-trimethyl-" "(2,4,6-trimethylphenyl)methane-1-thiol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -9130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     483.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=146230.0
 }

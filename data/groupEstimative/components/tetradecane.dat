@@ -35,6 +35,7 @@ groups
 aliases     ( "cactus normal paraffin n 14" "linpar 14" "linpar 14-99" "n 14" "parafol 14-97" "rubitherm rt 2" "ts 4" "ts paraffin ts 4" "n-tetradecane" "tetradecane, n-" "CCRIS 715" "tetradekan" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -332290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     701.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=67000.0
 }

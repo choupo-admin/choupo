@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[2-(4-aminophenyl)-1,1,1,3,3,3-hexakis(fluoranyl)propan-2-yl]aniline" "4,4'-(hexafluoroisopropylidene)dianiline" "4-[2-(4-aminophenyl)-1,1,1,3,3,3-hexafluoropropan-2-yl]aniline" "4-[1-(4-aminophenyl)-2,2,2-trifluoro-1-(trifluoromethyl)ethyl]phenylamine" "bekfrnozjsywkz-uhfffaoysa-" "l582" "4,4'-(perfluoropropane-2,2-diyl)dianiline" "4,4'-(1,1,1,3,3,3-hexafluoropropane-2,2-diyl)dianiline" "benzenamine,4,4'-[2,2,2-trifluoro-1-(trifluoromethyl)ethylidene]bis-" "aniline,4,4'-[2,2,2-trifluoro-1-(trifluoromethyl)ethylidene]di- (7ci);aniline,4,4'-[trifluoro-1-(trifluoromethyl)ethylidene]di- (8ci);2,2-bis(4-aminophenyl)hexafluoropropane;4,4'-(hexafluoroisopropylidene)dianiline;bis-a-af;hexafluoroisopropylidiene-4,4'-dianiline;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1038140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     691.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-746460.0
 }

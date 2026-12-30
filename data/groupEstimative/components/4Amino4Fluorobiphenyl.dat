@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(4-fluorophenyl)aniline" "4'-fluoro-4-aminobiphenyl" "4'-fluoro-4-aminodiphenyl" "4-amino-4'-fluorodiphenyl" "4'-fluoro-biphenyl-4-ylamine" "4-(p-fluorophenyl)aniline" "4'-fluoro-4-biphenylamine" "4'-fluorobiphenyl-4-amine" "4-biphenylamine, 4'-fluoro-" "4'-fluorobiphenyl-4-ylamine" "4'-fluoro-[1,1'-biphenyl]-4-amine" "4-(4-fluorophenyl)phenylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -3210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=127360.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-bis(bromanyl)hexa-1,5-diene" "2,5-dibromohexa-1,5-diene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   116770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     474.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=186860.0
 }

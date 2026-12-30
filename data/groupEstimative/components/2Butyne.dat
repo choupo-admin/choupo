@@ -35,6 +35,7 @@ groups
 aliases     ( "but-2-yne" "dimethylacetylene" "crotonylene" "1,2-dimethylvinylene" "1-methyl-1-propynyl" "agn-pc-03ddnz" "2-butine(3ci); dimethylacetylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   146410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     283.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=185600.0
 }

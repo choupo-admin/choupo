@@ -35,6 +35,7 @@ groups
 aliases     ( "tris(4-ethenoxybutyl) benzene-1,2,4-tricarboxylate" "tris[4-(vinyloxy)butyl]-1,2,4-benzenetricarboxylate" "tris(4-(vinyloxy)butyl) trimellitate" "1,2,4-benzenetricarboxylic acid, 1,2,4-tris(4-(ethenyloxy)butyl) ester" "1,2,4-benzenetricarboxylic acid, 1,2,4-tris[4-(ethenyloxy)butyl] ester" "vectomer&reg; 5015 vinyl ether" "vectomer(tm) 5015 vinyl ether" "1,2,4-benzenetricarboxylic acid, tris(4-(ethenyloxy)butyl) ester" "1,2,4-benzenetricarboxylicacid, 1,2,4-tris[4-(ethenyloxy)butyl] ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1359230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1262.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-712980.0
 }

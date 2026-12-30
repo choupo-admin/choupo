@@ -35,6 +35,7 @@ groups
 aliases     ( "naphtho[1,2-b]phenanthren-2-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   291680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     478.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=489860.0
 }

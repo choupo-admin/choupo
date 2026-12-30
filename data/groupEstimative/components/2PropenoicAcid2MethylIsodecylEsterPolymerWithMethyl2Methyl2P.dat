@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-methylprop-2-enoate;8-methylnonyl 2-methylprop-2-enoate" "methyl methacrylate, isodecyl methacrylate polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -955670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1079.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-460260.0
 }

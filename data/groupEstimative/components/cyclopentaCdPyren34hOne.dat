@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopenta(cd)pyren-3(4h)-one" "3-oxo-3,4-dihydrocyclopenta[cd]pyrene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   265150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     250.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=446730.0
 }

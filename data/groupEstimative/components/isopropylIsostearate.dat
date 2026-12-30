@@ -35,6 +35,7 @@ groups
 aliases     ( "propan-2-yl 16-methylheptadecanoate" "isopropyl 16-methylheptadecanoate" "nikkol ipis" "isostearic acid, isopropyl ester" "2-propyl isooctadecanoate" "1-methylethyl isooctadecanoate" "isooctadecanoic acid, 1-methylethyl ester" "isopropyl 16-methylheptadecanoate;" "heptadecanoic acid,16-methyl-, 1-methylethyl ester" "heptadecanoic acid, 16-methyl-, 1-methylethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -804610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1006.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-189310.0
 }

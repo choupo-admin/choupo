@@ -35,6 +35,7 @@ groups
 aliases     ( "3-ethenoxyprop-1-ene" "ether, allyl vinyl" "vinyl allyl ether" "1-propene, 3-(ethenyloxy)-" "allyl ethenyl ether" "3-ethenoxy-1-propene" "1-propene, 3-(ethenyloxy)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -27890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     352.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=61900.0
 }

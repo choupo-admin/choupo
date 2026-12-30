@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[2,4-bis(oxidanyl)phenyl]-2-phenyl-ethanone" "benzyl 2,4-dihydroxyphenyl ketone" "2',4'-dihydroxy-2-phenylacetophenone" "2,4-dihydroxyphenylbenzyl ketone" "1-(2,4-dihydroxyphenyl)-2-phenylethan-1-one" "bim-0026207.p001" "ethanone,1-(2,4-dihydroxyphenyl)-2-phenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -326430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     568.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-146340.0
 }

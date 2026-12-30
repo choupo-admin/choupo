@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-methoxyphenyl)methanol" "anise alcohol" "anisyl alcohol" "benzenemethanol, 4-methoxy-" "p-anisyl alcohol" "p-methoxybenzyl alcohol" "anisic alcohol" "benzyl alcohol, p-methoxy-" "p-anisol alcohol" "4-methoxybenzenemethanol" "anis alcohol" "anisalcohol, p-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -267840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     417.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-122560.0
 }

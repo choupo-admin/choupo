@@ -35,6 +35,7 @@ groups
 aliases     ( "n'-(2-imidazolidin-1-ylethyl)ethane-1,2-diamine" "1,2-ethanediamine, n-(2-(1-imidazolidinyl)ethyl)-" "1,2-ethanediamine, n-[2-(1-imidazolidinyl)ethyl]-" "1,2-ethanediamine, n1-(2-(1-imidazolidinyl)ethyl)-" "1,2-ethanediamine, n1-[2-(1-imidazolidinyl)ethyl]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   91770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     502.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=418750.0
 }

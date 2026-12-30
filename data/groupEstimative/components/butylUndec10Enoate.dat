@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl 10-undecenoate" "butyl 10-undecylenate" "10-undecenoic acid,butyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -544780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     786.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-147110.0
 }

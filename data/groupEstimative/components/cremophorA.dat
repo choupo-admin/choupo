@@ -35,6 +35,7 @@ groups
 aliases     ( "2-hydroxyethyl octadecanoate" "polyethylene glycol monostearate" "cerasynt m" "clearate g" "cerasynt mn" "cithrol ps" "cithrol 10ms" "lactine" "polystate" "glycol stearate" "myrj" "polyoxyl 40 stearate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -925640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1037.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-329670.0
 }

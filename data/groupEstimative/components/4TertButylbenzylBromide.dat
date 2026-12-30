@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(bromomethyl)-4-tert-butyl-benzene" "p-tert-butylbenzyl bromide" "1-(bromomethyl)-4-tert-butylbenzene" "4-tert-butylbenzylbromide" "4-(tert-butyl)benzylbromide" "1-(bromomethyl)-4-(tert-butyl)benzene" "1-(bromomethyl)-4-(1,1-dimethylethyl)benzene" "1-(tert-butyl)-4-(bromomethyl)benzene" "qznqsihcdagzia-uhfffaoysa-" "1-bromomethyl-4-tert-butylbenzene" "alpha-bromo-4-(tert-butyl)toluene" "q495" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -27730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     484.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=161680.0
 }

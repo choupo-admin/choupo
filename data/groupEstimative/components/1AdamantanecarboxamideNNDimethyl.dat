@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethyladamantane-1-carboxamide" "tricyclo[3.3.1.13,7]decane-1-carboxamide, n,n-dimethyl-" "n,n-dimethyl-1-adamantylcarboxamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -149560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=197390.0
 }

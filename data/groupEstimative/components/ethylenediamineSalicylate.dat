@@ -35,6 +35,7 @@ groups
 aliases     ( "ethane-1,2-diamine;2-oxidanylbenzoic acid" "agn-pc-02sbkc" "ethylenediamine disalicylate" "ethylenediamine; bis(salicyclic acid)" "ethane-1,2-diamine;2-hydroxybenzoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1111330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1044.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-765020.0
 }

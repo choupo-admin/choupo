@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylethyl prop-2-enoate" "2-propenoic acid, 2-phenylethyl ester" "phenethyl acrylate" "phenethyl prop-2-enoate" "acrylic acid, 2-phenylethyl ester" "2-propenoic acid,2-phenylethyl ester" "(hydroxymethyl)-cyclopentane;cyclopentylmethyl alcohol" "acrylicacid, phenethyl ester (7ci,8ci);phenethyl alcohol, acrylate (5ci);2-phenylethyl acrylate;phenethyl acrylate;2-phenylethyl prop-2-enoate;acrylic acid, 2-phenylethyl ester;acrylic acid phenethyl ester;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -225690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     524.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-68380.0
 }

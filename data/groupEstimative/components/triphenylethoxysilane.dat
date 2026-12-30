@@ -40,6 +40,7 @@ groups
 aliases     ( "ethoxy(triphenyl)silane" "silane, ethoxytriphenyl-" "ethoxytriphenylsilane" "ethyl triphenylsilyl ether" "benzene, 1,1',1''-(ethoxysilylidyne)tris-" "ethoxytriphenyl silane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   9620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     753.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=244990.0
 }

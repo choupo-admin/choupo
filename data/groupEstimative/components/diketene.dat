@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methylideneoxetan-2-one" "2-oxetanone, 4-methylene-" "4-methylene-2-oxetanone" "ethenone, dimer" "ketene dimer" "4-methyleneoxetan-2-one" "ketene, dimer" "but-3-en-3-olide" "3-buteno-beta-lactone" "vinylaceto-beta-lactone" "ethenone, dimer (van)" "3-butenoic acid, 3-hydroxy-, beta-lactone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -259630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     269.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-193930.0
 }

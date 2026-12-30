@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-(naphthalen-1-ylamino)ethoxy]ethanol" "2-[2-(1-naphthylamino)ethoxy]ethanol" "ethanol, 2-(2-(1-naphthalenylamino)ethoxy)-" "ethanol, 2-[2-(1-naphthalenylamino)ethoxy]-" "2-(2-(1-naphthalenylamino)ethoxy)ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -147140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     582.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=124000.0
 }

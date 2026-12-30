@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(2-oxidanylpropyl)undec-10-enamide" "10-undecenamide, n-(2-hydroxypropyl)-" "10-undecylenic acid isopropanolamide" "n-(2-hydroxypropyl)-10-undecenamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -423480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     805.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-23950.0
 }

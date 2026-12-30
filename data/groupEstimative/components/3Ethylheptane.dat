@@ -35,6 +35,7 @@ groups
 aliases     ( "heptane, 3-ethyl-" "3-ethylhepane" "3-ethyl heptane" "3-ethyl-heptane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -234370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     497.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=22460.0
 }

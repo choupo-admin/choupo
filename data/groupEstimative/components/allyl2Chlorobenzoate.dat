@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-2-enyl 2-chloranylbenzoate" "2-chlorobenzoic acid, allyl ester" "prop-2-enyl 2-chlorobenzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -232260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     513.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-98360.0
 }

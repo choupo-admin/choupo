@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n,2-trimethylprop-2-en-1-amine" "trimethylamine, isopropylidene-" "allylamine, n,n,2-trimethyl-" "2-propen-1-amine, n,n,2-trimethyl-" "2-propen-1-amine, n,n,2-trimethyl- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   16000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     397.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=189710.0
 }

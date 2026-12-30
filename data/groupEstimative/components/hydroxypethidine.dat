@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 4-(3-hydroxyphenyl)-1-methyl-piperidine-4-carboxylate" "oxipethidine" "hydropetidine" "oxipethidinum" "oxydolantin" "oxypetidin" "bemidon" "bemidone" "demidone" "hoechst no. 10,446" "idrossipetidina [dcit]" "hoechst 10,446" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -467740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     746.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-135320.0
 }

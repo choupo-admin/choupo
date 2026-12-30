@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-pentylphenyl) 4-(4-pentylphenyl)benzoate" "(1,1'-biphenyl)-4-carboxylic acid, 4'-pentyl-, 4-pentylphenyl ester" "[1,1'-biphenyl]-4-carboxylic acid, 4'-pentyl-, 4-pentylphenyl ester" "4-pentylphenyl 4'-pentyl(1,1'-biphenyl)-4-carboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -283990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     999.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=191270.0
 }

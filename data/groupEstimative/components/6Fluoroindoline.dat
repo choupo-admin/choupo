@@ -35,6 +35,7 @@ groups
 aliases     ( "6-fluoranyl-2,3-dihydro-1h-indole" "6-fluoro-2,3-dihydro-1h-indole" "6-fluorindolin" "indoline, 6-fluoro-" "1h-indole,6-fluoro-2,3-dihydro-" "6-fluoro-2,3-dihydro-1h-indole 1hcl salt" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -60020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     326.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=70990.0
 }

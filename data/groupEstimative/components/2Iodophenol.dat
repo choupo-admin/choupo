@@ -35,6 +35,7 @@ groups
 aliases     ( "2-iodanylphenol" "o-iodophenol" "phenol, 2-iodo-" "phenol, o-iodo-" "o-jodphenol" "o-jodfenol" "2-jodphenol" "2-iodo-phenol" "2-jodfenol" "phenol, iodo-" "1-hydroxy-2-iodobenzene" "533-58-4 2-iodophenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -31080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     365.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=15550.0
 }

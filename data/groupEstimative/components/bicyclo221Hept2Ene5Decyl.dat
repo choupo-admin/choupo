@@ -35,6 +35,7 @@ groups
 aliases     ( "5-decylbicyclo[2.2.1]hept-2-ene" "bicyclo(2.2.1)hept-2-ene, 5-decyl-" "agn-pc-00g8d8" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -217330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     577.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=223910.0
 }

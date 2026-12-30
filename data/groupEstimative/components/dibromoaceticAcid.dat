@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-bis(bromanyl)ethanoic acid" "acetic acid, dibromo-" "2,2-dibromoacetic acid" "dibromoacetate" "acetic acid, 2,2-dibromo-" "dbaa" "2,2-dibromoethanoic acid" "water disinfection byproducts(dibromoacetic acid)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -387500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     379.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-351750.0
 }

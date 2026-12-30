@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-non-2-en-4-one" "(2e)-2-nonen-4-one" "non-2-en-4-one" "2-nonen-4-one, (e)-" "2-nonenone-4" "trans-2-nonen-4-one" "(e)-2-nonen-4-one" "2-nonen-4-one, (2e)-" "trans-2-nonen-4-one [fhfi]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -224450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     526.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-23800.0
 }

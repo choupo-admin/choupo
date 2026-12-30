@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl prop-2-enoate;cyclohexane-1,2-diamine;prop-2-enoic acid" "butyl acrylate, acrylic acid, 1,2-diaminocyclohexane polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -911940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1120.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-454640.0
 }

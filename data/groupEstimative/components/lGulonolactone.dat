@@ -35,6 +35,7 @@ groups
 aliases     ( "(3s,4r,5r)-5-[(1s)-1,2-bis(oxidanyl)ethyl]-3,4-bis(oxidanyl)oxolan-2-one" "l-gulono-1,4-lactone" "gamma-gulonolactone" "l-gulonic acid gamma-lactone" "l-gulono-gamma-lactone" "l-(+)-gulono-1,4-lactone" "(3s,4r,5r)-5-((s)-1,2-dihydroxyethyl)-3,4-dihydroxydihydrofuran-2(3h)-one" "reduced ascorbic acid" "gulonic acid-1,4-lactone" "reduced ascorbate" "l-gulonic gamma-lactone" "l-gulono-1-4-lactone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1066530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     460.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-815120.0
 }

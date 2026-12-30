@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4,4-trimethyl-3-(3-oxidanylidenebut-1-enyl)cyclohex-2-en-1-one" "(e)-2,4,4-trimethyl-3-(3-oxo-1-butenyl)cyclohex-2-en-1-one" "2-cyclohexen-1-one,2,4,4-trimethyl-3-(3-oxo-1-buten-1-yl)-" "2-cyclohexen-1-one,2,4,4-trimethyl-3-[(1e)-3-oxo-1-buten-1-yl]-" "2-cyclohexen-1-one,2,4,4-trimethyl-3-(3-oxo-1-butenyl)- (8ci,9ci);2,4,4-trimethyl-3-(3-oxo-1-butenyl)-2-cyclohexen-1-one; 3-keto-b-ionone" "2-cyclohexen-1-one,2,4,4-trimethyl-3-(3-oxo-1-butenyl)-, (e)- (8ci); 2-cyclohexen-1-one, 2,4,4-trimethyl-3-[(1e)-3-oxo-1-butenyl]-(9ci); (e)-3-oxo-b-ionone;3-oxo-b-ionone; trans-3-oxo-b-ionone; trans-3-keto-b-ionone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -340310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     593.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-83050.0
 }

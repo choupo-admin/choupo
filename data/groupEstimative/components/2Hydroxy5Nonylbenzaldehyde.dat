@@ -40,6 +40,7 @@ groups
 aliases     ( "5-nonyl-2-oxidanyl-benzaldehyde" "benzaldehyde, 2-hydroxy-5-nonyl-" "5-nonylsalicylaldehyde" "2-hydroxy-5-nonylbenzaldehyde;2-hydroxy-5-nonyl-benzaldehyde;63753-10-6;5-nonylsalicylaldehyde;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -249370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     773.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=75960.0
 }

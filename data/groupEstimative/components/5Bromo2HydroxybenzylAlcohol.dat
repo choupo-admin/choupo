@@ -35,6 +35,7 @@ groups
 aliases     ( "4-bromanyl-2-(hydroxymethyl)phenol" "4-bromo-2-(hydroxymethyl)phenol" "5-bromosalicyl alcohol" "bromosaligenin" "bromsalizol" "5-bromosaligenin" "benzenemethanol, 5-bromo-2-hydroxy-" "2-hydroxymethyl-4-bromophenol" "4-bromo-2-hydroxymethylphenol" "benzyl alcohol, 5-bromo-2-hydroxy-" "5-bromosalicyl  alcohol" "agn-pc-0cri4i" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -265960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     444.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-166280.0
 }

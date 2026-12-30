@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(5,6,7,8-tetrahydronaphthalen-2-yl)ethanal" "2-naphthaleneacetaldehyde, 5,6,7,8-tetrahydro-" "5,6,7,8-tetrahydronaphthalen-2-acetaldehyde" "5,6,7,8-tetrahydronaphthalen-2-ylacetaldehyde" "2-(5,6,7,8-tetrahydronaphthalen-2-yl)acetaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -76020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     495.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=100150.0
 }

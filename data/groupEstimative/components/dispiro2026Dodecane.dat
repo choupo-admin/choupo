@@ -35,6 +35,7 @@ groups
 aliases     ( "dispiro[2.0.2^{4}.6^{3}]dodecane" "dispiro(2.0.2.6)dodecane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -40270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     593.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=192840.0
 }

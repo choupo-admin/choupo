@@ -35,6 +35,7 @@ groups
 aliases     ( "3h-furan-2-one" "furanone" ".alpha.-crotonolactone" "alpha-crotonolactone" "alpha-furanone" "2-furanone" "furan-2(3h)-one" "beta,gamma-crotonolactone" "2-oxo-2,3-dihydrofuran" "4-hydroxy-3-butenoic acid gamma-lactone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -292250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     277.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-229150.0
 }

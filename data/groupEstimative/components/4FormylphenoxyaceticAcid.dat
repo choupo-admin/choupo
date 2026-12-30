@@ -40,6 +40,7 @@ groups
 aliases     ( "2-(4-methanoylphenoxy)ethanoic acid" "(4-formylphenoxy)acetic acid" "acetic acid, (4-formylphenoxy)-" "2-(4-formylphenoxy)acetic acid" "acetic acid, 2-(4-formylphenoxy)-" "p-formylphenoxyacetic acid" "(p-formylphenoxy)acetic acid" "acetic acid,2-(4-formylphenoxy)-" "4-formyl phenoxy acetic acid" "upcmld0enat5799832:001" "aceticacid, (4-formylphenoxy)- (9ci); acetic acid, (p-formylphenoxy)- (6ci,7ci,8ci);(4-formylphenoxy)acetic acid; (p-formylphenoxy)acetic acid;2-(4-formylphenoxy)acetic acid; 4-(carboxymethoxy)benzaldehyde;4-(carboxymethyloxy)benzaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -410070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     539.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-277270.0
 }

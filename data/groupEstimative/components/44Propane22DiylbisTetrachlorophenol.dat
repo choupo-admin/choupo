@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3,5,6-tetrakis(chloranyl)-4-[2-[2,3,5,6-tetrakis(chloranyl)-4-oxidanyl-phenyl]propan-2-yl]phenol" "phenol, 4,4'-(1-methylethylidene)bis(2,3,5,6-tetrachloro-" "phenol, 4,4'-(1-methylethylidene)bis[2,3,5,6-tetrachloro-" "isopropylidene bis-tetrachlorophenol" "2,3,5,6-tetrachloro-4-[2-(2,3,5,6-tetrachloro-4-hydroxyphenyl)propan-2-yl]phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -460920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     759.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-178640.0
 }

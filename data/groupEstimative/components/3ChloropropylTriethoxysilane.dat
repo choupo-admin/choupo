@@ -40,6 +40,7 @@ groups
 aliases     ( "3-chloranylpropyl(triethoxy)silane" "3-chloropropyltriethoxysilane" "silane, (3-chloropropyl)triethoxy-" "(3-chloropropyl)(triethoxy)silane" "(chloropropyl)triethoxysilane" "triethoxy(gamma-chloropropyl)silane" "3-(chloropropyl)triethoxysilane" "3-chloropropyl(triethoxy)silane" "gamma-chloropropyltriethoxysilane" "gama-chloropropyl triethoxy silane" "3-(triethoxysilyl)propyl chloride" "triethoxy-(3-chloro-propyl)-silane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -753110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     700.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-406790.0
 }

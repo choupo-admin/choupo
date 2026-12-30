@@ -35,6 +35,7 @@ groups
 aliases     ( "propyl pentanoate" "pentanoic acid, propyl ester" "valeric acid, propyl ester" "n-propyl n-valerate" "n-propyl valerate" "pentanoic acid, propylester" "ethyl-2-methyl pentanoate" "valeric acid, propyl ester (8ci)" "pentanoic acid, propyl ester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -525730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     518.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-293890.0
 }

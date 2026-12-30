@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohexyl ethanoate" "acetic acid, cyclohexyl ester" "hexalin acetate" "cyclohexanyl acetate" "acetic acid cyclohexyl ester" "cyclohexanol, acetate" "adronal acetate" "cyclohexanolazetat" "cyclohexane acetate" "cyclohexanolazetat [german]" "cyclohexylester kyseliny octove" "u361" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -471410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     488.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-269440.0
 }

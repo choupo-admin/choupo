@@ -35,6 +35,7 @@ groups
 aliases     ( "dibutoxymethylbenzene" "benzaldehyde, dibutyl acetal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -386120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     646.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-24610.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "icosyl ethanoate" "icosyl acetate" "eicosanyl acetate" "1-eicosanol acetate" "1-eicosanol, acetate" "acetic acid, c19-alkyl esters" "aliphatic alcohols, acetate ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -814690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1064.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-176010.0
 }

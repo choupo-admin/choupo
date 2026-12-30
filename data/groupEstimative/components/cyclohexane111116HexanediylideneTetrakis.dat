@@ -35,6 +35,7 @@ groups
 aliases     ( "1,6,6-tricyclohexylhexylcyclohexane" "1,1,6,6-(tetracyclohexyl)hexane" "1,6,6-(tetracyclohexyl)hexane" "1,1',1'',1'''-hexane-1,1,6,6-tetrayltetracyclohexane" "cyclohexane,1',1'',1'''-(1,6-hexanediylidene)tetrakis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -455810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1183.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=294640.0
 }

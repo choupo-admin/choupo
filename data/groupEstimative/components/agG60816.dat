@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(2-ethylhexoxycarbonyl)benzene-1,3-dicarboxylic acid" "4-{[(2-ethylhexyl)oxy]carbonyl}isophthalic acid" "1,2,4-benzenetricarboxylic acid, 1(or 2)-(2-ethylhexyl) ester" "trimellitic anhydride, mono-2-ethylhexyl ester" "1,2,4-benzenetricarboxylic acid 2-ethylhexyl ester" "1(or 2)-(2-ethylhexyl) dihydrogen benzene-1,2,4-tricarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1203720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     847.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-815220.0
 }

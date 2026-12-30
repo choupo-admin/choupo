@@ -35,6 +35,7 @@ groups
 aliases     ( "5-oxidanyl-3h-1-benzofuran-2-one" "homogentisic lactone" "5-hydroxy-2(3h)-benzofuranone" "2,3-dihydro-5-hydroxybenzofuran-2-one" "homogentisic acid gamma-lactone" "5-hydroxybenzofuran-2(3h)-one" "2,5-dihydroxyphenylacetic acid lactone" "5-hydroxy-3-hydrobenzo[b]furan-2-one" "homogenestic acid lactone" "homogentisic acid lactone" "5-hydroxybenzofuran-2-one" "homogentisic acid " "a-lactone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -372520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     345.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-253070.0
 }

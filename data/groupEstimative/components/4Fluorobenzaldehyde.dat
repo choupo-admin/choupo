@@ -40,6 +40,7 @@ groups
 aliases     ( "4-fluoranylbenzaldehyde" "p-fluorobenzaldehyde" "benzaldehyde, 4-fluoro-" "p-fluorbenzaldehyde" "4-fluoro-benzaldehyde" "fluorobenzaldehyde(4-)" "benzaldehyde, p-fluoro-" "pfad" "4-fluorobenzal dehyde" "para fluoro benzaldehyde" "4-fluorbenzaldehyde" "p-fluoro benzaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -82410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     428.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-40010.0
 }

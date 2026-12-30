@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-4-methylsulfanyl-butanoic acid" "methionine" "racemethionine" "acimetion" "banthionine" "cynaron" "lobamine" "meonine" "mertionin" "metione" "urimeth" "dyprin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -426420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     507.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-255560.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-3-(4-ethoxyphenyl)prop-2-enoic acid" "3-(4-ethoxyphenyl)acrylic acid" "(2e)-3-(4-ethoxyphenyl)acrylic acid" "(2e)-3-(4-ethoxyphenyl)prop-2-enoic acid" "(e)-3-(4-ethoxyphenyl)-2-propenoic acid" "3-(4-ethoxyphenyl)prop-2-enoic acid" "ethoxyphenylacrylicacid" "3-(4-ethoxy-phenyl)-acrylic acid" "2-propenoic acid,3-(4-ethoxyphenyl)-" "4-ethoxycinnamic acid, predominantly trans" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -410580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     529.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-224170.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl 2-oxidanylideneethanoate" "butyl oxoacetate" "acetic acid, oxo-, butyl ester" "butyl 2-oxoacetate" "butyl glyoxalate" "glyoxylic acid, butyl ester" "acetic acid, 2-oxo-, butyl ester" "agn-pc-03gpw3" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -570030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     459.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-410250.0
 }

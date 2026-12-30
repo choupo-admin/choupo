@@ -35,6 +35,7 @@ groups
 aliases     ( "trans-3-pentenoic acid" "3-pentenoic acid, (3e)-" "3-pentenoic acid, (3z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -379580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     397.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-272470.0
 }

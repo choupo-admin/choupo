@@ -35,6 +35,7 @@ groups
 aliases     ( "delta-3-chromene" "2h-1-benzopyran" "1,2-benzopyran" "benzopyran" "3-chromene" "1,2-chromene" "chromene" "benzopyran (6ci)" "1,3-benzopyran(4ci); benzopyran (6ci); 1,2-benzopyran; 1,2-chromene; 2h-chromene; 3-chromene;d-3-chromene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   8730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     277.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=127880.0
 }

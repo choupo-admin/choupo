@@ -35,6 +35,7 @@ groups
 aliases     ( "(6,7-dimethoxy-1,2,3,4-tetrahydroisoquinolin-1-yl)methanol" "(6,7-dimethoxy-1,2,3,4-tetrahydro-isoquinolin-1-yl)-methanol" "(+)-calycotomine" "aa277" "(6,7-dimethoxy-1,2,3,4-tetrahydroisoquinolyl)methan-1-ol" "1,2,3,4-tetrahydro-6,7-dimethoxy-1-isoquinolinemethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -401110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     495.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-76780.0
 }

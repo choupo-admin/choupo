@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-bis(oxidanyl)propyl benzoate" "1-monobenzoylglycerol" "agn-pc-04y271" "1,2,3-propanetriol,1-benzoate" "[(2r)-3-deuterio-2,3-dihydroxypropyl] benzoate" "glycerol,1-benzoate (6ci,7ci,8ci); 1-o-benzoylglycerol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -640220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     582.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-440720.0
 }

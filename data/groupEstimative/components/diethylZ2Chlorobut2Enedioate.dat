@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl (z)-2-chloranylbut-2-enedioate" "2-butenedioic acid, 2-chloro-, diethyl ester, (z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -751320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     592.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-544520.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2,5-dimethylphenyl)ethanol" "2-(2,5-dimethylphenyl)ethan-1-ol" "benzeneethanol,2,5-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -188370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     477.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-10350.0
 }

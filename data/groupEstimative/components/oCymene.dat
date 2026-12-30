@@ -35,6 +35,7 @@ groups
 aliases     ( "1-methyl-2-propan-2-yl-benzene" "2-isopropyltoluene" "1-isopropyl-2-methylbenzene" "o-cymol" "o-isopropyltoluene" "benzene, 1-methyl-2-(1-methylethyl)-" "cymene, ortho" "1-methyl-2-isopropylbenzene" "1-methyl-2-isopropylbenzol" "benzene, methyl(1-methylethyl)-" "1-methyl-2-(1-methylethyl)benzene" "methylisopropylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -29950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     423.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=133660.0
 }

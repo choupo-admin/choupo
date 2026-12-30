@@ -35,6 +35,7 @@ groups
 aliases     ( "(3-methyl-2-pentyl-cyclopentyl) ethanoate" "cyclopentanol, 3-methyl-2-pentyl-, acetate" "cyclopentanol, 3-methyl-2-pentyl-, 1-acetate" "(3-methyl-2-pentylcyclopentyl) acetate" "cyclopentanol,3-methyl-2-pentyl-, 1-acetate" "cyclopentanol,3-methyl-2-pentyl-, acetate (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -609130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     578.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-230660.0
 }

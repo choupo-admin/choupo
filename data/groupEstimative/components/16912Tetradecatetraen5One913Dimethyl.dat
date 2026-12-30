@@ -35,6 +35,7 @@ groups
 aliases     ( "9,13-dimethyltetradeca-1,6,9,12-tetraen-5-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -28640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     773.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=266320.0
 }

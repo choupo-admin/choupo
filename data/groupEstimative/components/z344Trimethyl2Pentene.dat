@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-3,4,4-trimethylpent-2-ene" "(2z)-3,4,4-trimethyl-2-pentene" "trans-3,4,4-trimethyl-2-pentene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -109770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     418.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=90990.0
 }

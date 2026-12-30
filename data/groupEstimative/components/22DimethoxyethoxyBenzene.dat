@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-dimethoxyethoxybenzene" "benzene, (2,2-dimethoxyethoxy)-" "phenoxyacetaldehyde dimethyl acetal" "benzene,(2,2-dimethoxyethoxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -415140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     463.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-171710.0
 }

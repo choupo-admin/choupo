@@ -35,6 +35,7 @@ groups
 aliases     ( "hex-5-enylbenzene" "hex-5-enyl-benzene" "benzene, 5-hexenyl-" "6-phenyl-1-hexene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   70950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     512.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=250410.0
 }

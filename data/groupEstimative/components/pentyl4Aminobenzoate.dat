@@ -35,6 +35,7 @@ groups
 aliases     ( "pentyl 4-azanylbenzoate" "n-pentyl 4-aminobenzoate" "n-amyl 4-aminobenzoate" "4-aminobenzoic acid n-pentyl ester" "benzoic acid, 4-amino-, pentyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -349440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     613.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-90980.0
 }

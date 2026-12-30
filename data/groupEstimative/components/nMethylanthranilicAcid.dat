@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(methylamino)benzoic acid" "n-methyl-2-aminobenzoic acid" "benzoic acid, 2-(methylamino)-" "anthranilic acid, n-methyl-" "o-(methylamino)benzoic acid" "n-methyl-o-aminobenzoic acid" "2-methylamino-benzoic acid" "kyselina n-methylanthranilova" "n-methylanthranilic" "kyselina 2-methylaminobenzoova" "sdccgmls-0066851.p001" "brd-k06439119-001-02-3" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -280190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     448.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-135260.0
 }

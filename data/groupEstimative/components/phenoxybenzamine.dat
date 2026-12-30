@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(2-chloroethyl)-1-phenoxy-n-(phenylmethyl)propan-2-amine" "dibenyline" "dibenzyran" "bensylyt" "benzylyt" "dibenylene" "dibenylin" "fenoxibenzamina" "dibenziran" "dibenzylin" "fenossibenzamina" "phenoxybenzaminum" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -27500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     695.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=316910.0
 }

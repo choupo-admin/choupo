@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-dihexylhexanediamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -582990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     994.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-29140.0
 }

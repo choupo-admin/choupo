@@ -35,6 +35,7 @@ groups
 aliases     ( "4-tert-butyl-1,2-dimethyl-benzene" "4-t-butyl-o-xylene" "4-tert-butyl-1,2-dimethylbenzene" "4-(tert-butyl)-1,2-dimethylbenzene" "benzene, 4-(1,1-dimethylethyl)-1,2-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -86170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     465.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=146150.0
 }

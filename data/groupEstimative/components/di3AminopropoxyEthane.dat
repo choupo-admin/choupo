@@ -35,6 +35,7 @@ groups
 aliases     ( "3-[2-(3-azanylpropoxy)ethoxy]propan-1-amine" "ethylene glycol bis(3-aminopropyl) ether" "3,3'-(ethylenedioxy)bispropylamine" "3,3'-ethylenedioxybis(propylamine)" "1-propanamine, 3,3'-[1,2-ethanediylbis(oxy)]bis-" "propylamine, 3,3'-(ethylenedioxy)bis-" "1-propanamine, 3,3'-(1,2-ethanediylbis(oxy))bis-" "1,2-bis(3-aminopropoxy)ethane" "ethylene glycol bis(3-aminopropyl)ether" "1,2-bis-(3-aminopropoxy)ethane" "3-[2-(3-aminopropoxy)ethoxy]propan-1-amine" "3,3'-(ethane-1,2-diylbis(oxy))bis(propan-1-amine)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -405310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     593.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-60620.0
 }

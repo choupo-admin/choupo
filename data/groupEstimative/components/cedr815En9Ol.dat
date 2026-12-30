@@ -35,6 +35,7 @@ groups
 aliases     ( "cedrenol" "1h-3a,7-methanoazulen-5-ol, octahydro-3,8,8-trimethyl-6-methylene-" "1h-3a,7-methanoazulen-5-ol, octahydro-6-methylene-3,8,8-trimethyl-" "octahydro-3,8,8-trimethyl-6-methylene-1h-3a,7-methanoazulen-5-ol" "octahydro-6-methylene-3,8,8-trimethyl-1h-3a,7-methanoazulen-5-ol" "cedrenol (6ci)" "agn-pc-00ijty" ".beta.-cedren-9-.alpha.-ol" "cedr-8(15)-en-9-ol (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -245380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     546.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=115620.0
 }

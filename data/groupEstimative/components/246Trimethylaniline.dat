@@ -35,6 +35,7 @@ groups
 aliases     ( "mesidine" "aminomesitylene" "mesitylamine" "benzenamine, 2,4,6-trimethyl-" "aniline, 2,4,6-trimethyl-" "mesidin" "2-amino-1,3,5-trimethylbenzene" "2-aminomesitylene" "2,4,6-trimethylbenzenamine" "mesitylene, 2-amino-" "2,4,6-trimethyl aniline" "2,4,6-trimethylphenylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   6820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     433.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=174870.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3,3,5-trimethylhexyl propanoate" "1-hexanol, 3,3,5-trimethyl-, propanoate" "1-hexanol, 3,3,5-trimethyl-, 1-propanoate" "1-hexanol,3,3,5-trimethyl-, 1-propanoate" "1-hexanol,3,3,5-trimethyl-, propanoate (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -622320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     626.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-259810.0
 }

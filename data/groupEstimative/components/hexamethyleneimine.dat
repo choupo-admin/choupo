@@ -35,6 +35,7 @@ groups
 aliases     ( "azepane" "1h-azepine, hexahydro-" "homopiperidine" "perhydroazepine" "hexahydroazepine" "hexahydro-1h-azepine" "hexamethylenimine" "azacycloheptane" "hexamethylene imine" "azepine, hexahydro-" "cyclohexamethylenimine" "azepan" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -60860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     415.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=107410.0
 }

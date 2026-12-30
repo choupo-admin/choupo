@@ -35,6 +35,7 @@ groups
 aliases     ( "(1s)-1-phenylethanol" "(s)-1-phenylethanol" "(s)-1-phenethyl alcohol" "(-)-methyl phenyl carbinol" "(s)-(-)-1-phenylethyl alcohol" "(s)-(-)-sec-phenylethyl alcohol" "(s)-(-)-alpha-methylbenzyl alcohol" "beta-phenethyl alcohol" "alpha-phenethyl alcohol" "1-phenyl ethyl alcohol" "ss1" "dl-sec-phenethyl alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -129430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     402.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-10370.0
 }

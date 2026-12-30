@@ -35,6 +35,7 @@ groups
 aliases     ( "(17-ethanoyl-10,13-dimethyl-2,3,4,7,8,9,11,12,14,15,16,17-dodecahydro-1h-cyclopenta[a]phenanthren-3-yl) ethanoate" "pregn-5-en-20-one, 3.beta.-hydroxy-, acetate" "antofin" "artivis" "enescorb" "previsone" "sharmone" "pregn-5-en-20-one, 3-(acetyloxy)-, (3.beta.)-" "pregenolone acetate" "pregnenolone-3-acetate" "17-acetyl-10,13-dimethyl-2,3,4,7,8,9,10,11,12,13,14,15,16,17-tetradecahydro-1h-cyclopenta[a]phenanthren-3-yl acetate" "3beta-acetoxy-5-pregnen-20-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -671740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     836.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-127790.0
 }

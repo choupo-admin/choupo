@@ -35,6 +35,7 @@ groups
 aliases     ( "5-chloranylquinolin-8-ol" "cloxyquin" "5-chloro-8-quinolinol" "cloxiquine" "8-quinolinol, 5-chloro-" "5-chloroquinolin-8-ol" "dermofongin" "5-chlorooxine" "chlorisept" "chloroxychinolin" "dermofongin a" "monochlorohydroxyquinoline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   26780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     357.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=144830.0
 }

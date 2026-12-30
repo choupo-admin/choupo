@@ -35,6 +35,7 @@ groups
 aliases     ( "o-ethylaniline" "benzenamine, 2-ethyl-" "aniline, o-ethyl-" "2-ethylbenzenamine" "o-aminoethylbenzene" "aniline, 2-ethyl-" "2-ethyl aniline" "2-ethylphenylamine" "(2-ethyl-phenyl)-amine" "aniline, o-ethyl- (8ci)" "benzene,1-amino,2-ethyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   50400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     406.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=185710.0
 }

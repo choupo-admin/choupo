@@ -35,6 +35,7 @@ groups
 aliases     ( "3-dimethylaminobenzoic acid" "benzoic acid, 3-(dimethylamino)-" "m-(dimethylamino)benzoic acid" "m-(dimethylamino)-benzoic acid" "n,n-dimethyl-m-aminobenzoic acid" "m-dimethylaminobenzoic acid" "benzoic acid, m-(dimethylamino)-" "3-dimethylamino benzoic acid" "3-dimethylamino-benzoic acid" "benzoic acid, m-(dimethylamino)- (8ci)" "o783" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -286770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     463.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-105450.0
 }

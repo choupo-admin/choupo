@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-bis(chloranyl)-1-(chloromethyl)benzene" "2,4-dichloro-1-(chloromethyl)benzene" "alpha,2,4-trichlorotoluene" "2,4-dichlorobenzylchloride" "benzene, 2,4-dichloro-1-(chloromethyl)-" "2,4-dichloro-1-chloromethyl-benzene" "toluene, .alpha.2,4-trichloro-" "toluene,4-trichloro-" "alpha2,4-trichlorotoluene" ".alpha.2,4-trichlorotoluene" "2,4-dcbc" "2,4,a-trichlorotoluene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -21440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     410.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=65420.0
 }

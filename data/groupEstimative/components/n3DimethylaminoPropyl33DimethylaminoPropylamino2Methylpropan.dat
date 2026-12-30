@@ -35,6 +35,7 @@ groups
 aliases     ( "n-[3-(dimethylamino)propyl]-3-[3-(dimethylamino)propylamino]-2-methyl-propanamide" "n-[3-(dimethylamino)propyl]-3-{[3-(dimethylamino)propyl]amino}-2-methylpropanamide" "n-[3-(dimethylamino)propyl]-3-[[3-(dimethylamino)propyl]amino]-2-methylpropionamide" "n-(3-(dimethylamino)propyl)-3-((3-(dimethylamino)propyl)amino)-2-methylpropionamide" "propanamide, n-(3-(dimethylamino)propyl)-3-((3-(dimethylamino)propyl)amino)-2-methyl-" "propanamide, n-[3-(dimethylamino)propyl]-3-[[3-(dimethylamino)propyl]amino]-2-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -208150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     831.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=335980.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methyl-1,3-thiazolidine" "thiazolidine, 2-methyl-" "methyl-2 thiazolidine [french]" "methyl-2 thiazolidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   17660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     305.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=146920.0
 }

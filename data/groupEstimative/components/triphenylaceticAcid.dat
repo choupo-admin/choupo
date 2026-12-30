@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,2-triphenylethanoic acid" "2,2,2-triphenylacetic acid" "benzeneacetic acid, .alpha.,.alpha.-diphenyl-" "tritylformic acid" "acetic acid, triphenyl-" "2,2,2-triphenyl-acetic acid" "acetic acid, triphenyl- (8ci)" "benzeneacetic acid, a,a-diphenyl-" "benzeneacetic acid,.alpha.-diphenyl-" ".alpha.-toluic acid,.alpha.-diphenyl-" "alpha-toluic acid, alpha,alpha-diphenyl-" "benzeneacetic acid, alpha,alpha-diphenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -105560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     630.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=113680.0
 }

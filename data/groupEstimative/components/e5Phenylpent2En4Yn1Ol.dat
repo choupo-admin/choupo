@@ -35,6 +35,7 @@ groups
 aliases     ( "2-penten-4-yn-1-ol, 5-phenyl-, (e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   203450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     494.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=300350.0
 }

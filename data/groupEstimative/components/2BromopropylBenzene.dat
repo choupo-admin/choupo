@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanylpropylbenzene" "2-bromo-1-phenylpropane" "2-bromopropylbenzene" "benzene, (2-bromopropyl)-" "nvyocaozcsnihr-uhfffaoysa-" "(2-bromopropyl)benzene;(?a'a a'a currency)-2-bromo-1-phenylpropane;1-bromo-1-methyl-2-phenylethane; 1-phenyl-2-bromopropane;2-bromo-1-phenylpropane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   28490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     441.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=149190.0
 }

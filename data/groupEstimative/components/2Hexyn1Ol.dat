@@ -35,6 +35,7 @@ groups
 aliases     ( "hex-2-yn-1-ol" "2-hexynol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -47100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     412.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=65620.0
 }

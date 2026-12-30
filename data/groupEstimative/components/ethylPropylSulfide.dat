@@ -35,6 +35,7 @@ groups
 aliases     ( "1-ethylsulfanylpropane" "propane, 1-(ethylthio)-" "sulfide, ethyl propyl" "ethyl n-propyl sulfide" "1-(ethylthio)propane" "propyl ethyl sulfide" "3-thiahexane" "ethyl propyl sulphide" "ethyl propyl thio ether" "r576" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -104660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     412.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=24340.0
 }

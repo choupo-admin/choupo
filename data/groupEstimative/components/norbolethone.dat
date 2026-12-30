@@ -35,6 +35,7 @@ groups
 aliases     ( "(8r,9s,10r,13s,14s,17s)-13,17-diethyl-17-oxidanyl-1,2,6,7,8,9,10,11,12,14,15,16-dodecahydrocyclopenta[a]phenanthren-3-one" "genabol" "dl-norbolethone" "norbalethone" "norboletone" "norboletone [inn]" "norbolethone [usan]" "norboletonum [inn-latin]" "norbolethone (usan)" "3-ethyl-17-hydroxy-18,19-dinor-pregn-4-en-3-one" "dl-13-beta,17-alpha-diethyl-17-beta-hydroxygon-4-en-3-one" "13-ethyl-17-hydroxy-18,19-dinor-17-alpha-pregn-4-en-3-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -470190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     695.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=42960.0
 }

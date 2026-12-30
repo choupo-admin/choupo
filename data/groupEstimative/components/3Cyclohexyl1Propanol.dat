@@ -35,6 +35,7 @@ groups
 aliases     ( "3-cyclohexylpropan-1-ol" "cyclohexanepropanol" "cyclohexanepropanol-" "cyclohexylpropanol" "3-hydroxypropylcyclohexane" "clyaqfsqlqtvno-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -327000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     526.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-87470.0
 }

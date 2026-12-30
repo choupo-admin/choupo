@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl cyclohex-3-ene-1-carboxylate" "3-cyclohexene-1-carboxylic acid, ethyl ester" "ethyl 3-cyclohexene-1-carboxylate" "3-cyclohexene-1-carboxylic acid ethyl ester" "ethyl cyclohex-3-enecarboxylate" "3-cyclhexene-1-carboxylic acid, ethyl ester" "3-cyclohexene-1-carboxylicacid, ethyl ester" "ethyl3-cyclohexene-1-carboxylate; ethyl cyclohex-3-enecarboxylate; ethyl d3-cyclohexenecarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -434270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     489.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-231060.0
 }

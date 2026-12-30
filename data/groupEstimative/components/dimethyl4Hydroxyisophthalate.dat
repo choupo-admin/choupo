@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethyl 4-oxidanylbenzene-1,3-dicarboxylate" "4-hydroxyisophthalic acid dimethyl ester" "4-hydroxy-isophthalic acid dimethyl ester" "1,3-benzenedicarboxylic acid, 4-hydroxy-, dimethyl ester" "1,3-benzenedicarboxylic acid, 4-hydroxy-, 1,3-dimethyl ester" "dimethyl4-hydroxyisophthalate" "1, 4-hydroxy-, dimethyl ester" "dimethyl 4-hydroxybenzene-1,3-dicarboxylate" "isophthalic acid, 4-hydroxy-, dimethyl ester (8ci)" "1,3-benzenedicarboxylicacid, 4-hydroxy-, 1,3-dimethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -836540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     561.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-639260.0
 }

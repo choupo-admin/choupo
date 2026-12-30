@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-6-chloranyl-benzoic acid" "6-chloroanthranilic acid" "benzoic acid, 2-amino-6-chloro-" "2-carboxy-3-chloroaniline" "6-amino-2-chlorobenzoic acid" "anthranilicacid, 6-chloro- (6ci,7ci,8ci);6-chloroanthranilic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -306440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     448.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-188180.0
 }

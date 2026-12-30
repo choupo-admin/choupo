@@ -35,6 +35,7 @@ groups
 aliases     ( "5-methylhexan-2-one" "isoamyl methyl ketone" "2-hexanone, 5-methyl-" "methyl isoamyl ketone" "miak" "isopentyl methyl ketone" "isobutylacetone" "2-methyl-5-hexanone" "ketone, methyl isoamyl" "methyl isopentyl ketone" "methyl isoamyl ketone, 5-methylhexan-2-one, 2-methyl-5-hexanone, isopentyl methyl ketone" "2-methyl-5-hexanone;3-methylbutyl methyl ketone;isoamyl methyl ketone;isopentyl methyl ketone;miak;methyl isoamyl ketone;methyl isopentyl ketone;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -305670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     445.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-123300.0
 }

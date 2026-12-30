@@ -40,6 +40,7 @@ groups
 aliases     ( "3-prop-2-enylsulfonylprop-1-ene" "allyl sulfone" "1-propene, 3,3'-sulfonylbis-" "diallylsulfone" "3-(allylsulfonyl)-1-propene" "3,3'-sulfonylbis(prop-1-ene)" "1-propene,3-(2-propen-1-ylsulfonyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -411530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     639.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-326340.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3-bromo-alpha-methylbenzyl alcohol" "3-bromophenyl methyl carbinol" "1-(3-bromophenyl)ethan-1-ol" "1-(3'-bromophenyl)-1-hydroxyethane" "3-bromo-a-methylbenzyl alcohol" "3-bromo-alpha-methylbenzene alcohol" "3-bromo-" "a-methylbenzyl alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -114570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     447.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-5680.0
 }

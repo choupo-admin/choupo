@@ -35,6 +35,7 @@ groups
 aliases     ( "nonan-2-ol" "2-nonyl alcohol" "1-methyl-1-octanol" "methyl heptyl carbinol" "heptyl methyl carbinol" "methyloctanol" "sec-nonanol" "heptylmethylcarbinol" "methylheptylcarbinol" "1-octanol, methyl-" "2-nonanol (natural)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -386600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     547.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-114360.0
 }

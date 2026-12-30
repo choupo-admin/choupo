@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[(1r,6r)-2,2,6-trimethylcyclohexyl]ethanone" "(1r-cis)-1-(2,2,6-trimethylcyclohexyl)ethanone" "cis-1-(2,2,6-trimethylcyclohexyl)ethanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -354070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     565.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-83640.0
 }

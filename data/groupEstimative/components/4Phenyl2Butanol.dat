@@ -35,6 +35,7 @@ groups
 aliases     ( "4-phenylbutan-2-ol" "methyl phenethyl carbinol" "(s)-(+)-4-phenylbutan-2-ol" "1-phenyl-3-butanol" "methylphenethylcarbinol" "4-phenyl-butan-2-ol" "2-butanol, 4-phenyl-" "a-methyl-benzenepropanol" "2-hydroxy-4-phenylbutane" "alpha-methylbenzenepropanol" "agn-pc-0cqa2z" "phenylethyl methyl carbinol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -170710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     480.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=6470.0
 }

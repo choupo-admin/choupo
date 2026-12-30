@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranyl-2-methoxy-benzoic acid" "4-chloro-o-anisic acid" "4-chloro-ortho-anisic acid" "4-chloro-2-methoxybenzoicacid" "2-methoxy-4-chloro benzoic acid" "2-methoxy-4-chlorobenzoic acid" "benzoic acid, 4-chloro-2-methoxy-" "l681" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -493090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     446.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-351210.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(6e,8e,10e,12e,14e,16e,18e,20e,22e,24e,26e)-2,6,10,14,19,23,27,31-octamethyldotriaconta-2,6,8,10,12,14,16,18,20,22,24,26,30-tridecaene" "all-trans-lycopene" "psi,psi-carotene" "trans-lycopene" "lycopene 7" "lycopene (van)" "lycopene, all-trans-" ".psi.,.psi.-carotene" "lyc" "lyco vit" "lycopene all-trans-" "ambotz502-65-8" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   576610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1595.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=1260380.0
 }

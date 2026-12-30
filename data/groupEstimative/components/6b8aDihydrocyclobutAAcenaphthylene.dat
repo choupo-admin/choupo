@@ -35,6 +35,7 @@ groups
 aliases     ( "6b,8a-dihydrocyclobuta[a]acenaphthylene" "6b,8a-dihydrocyclobut(a)acenaphthylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   288070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     215.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=442460.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 4-chloranylbenzoate" "ethyl p-chlorobenzoate" "benzoic acid, 4-chloro-, ethyl ester" "ethyl-4-chlorobenzoate" "p-(ethoxycarbonyl)phenyl chloride" "4-chlorobenzoic acid ethyl ester" "ethyl-p-chlorobenzoate" "p-chlorobenzoic acid ethyl ester" "benzoic acid, p-chloro-, ethyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -337050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     478.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-194620.0
 }

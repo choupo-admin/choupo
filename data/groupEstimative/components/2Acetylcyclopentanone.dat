@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethanoylcyclopentan-1-one" "cyclopentanone, 2-acetyl-" "2-acetylcyclopentan-1-one" "acetylcyclopentanone" "o-acetylcyclopentanone" "alpha-acetylcyclopentanone" "1-acetyl-2-oxocyclopentane" ".alpha.-acetylcyclopentanone" "2-acetyl cyclopentanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -377610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     326.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-206900.0
 }

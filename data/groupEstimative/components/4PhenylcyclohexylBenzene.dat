@@ -35,6 +35,7 @@ groups
 aliases     ( "trans-1,4-diphenylcyclohexane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   92190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     571.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=342240.0
 }

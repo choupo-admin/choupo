@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-1-ethoxybut-1-en-3-yne" "(1e)-1-ethoxy-1-buten-3-yne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   109730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     363.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=197930.0
 }

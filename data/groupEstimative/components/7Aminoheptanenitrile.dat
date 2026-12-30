@@ -35,6 +35,7 @@ groups
 aliases     ( "7-azanylheptanenitrile" "7-aminoheptanonitrile" "heptanenitrile,7-amino-" "7-aminoheptanenitrile;7-aminoheptanonitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   10860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     486.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=207690.0
 }

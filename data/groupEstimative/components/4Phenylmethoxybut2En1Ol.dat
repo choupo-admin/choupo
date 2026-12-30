@@ -35,6 +35,7 @@ groups
 aliases     ( "2-buten-1-ol, 4-(phenylmethoxy)-, (e)-" "2-buten-1-ol,4-(phenylmethoxy)-, (2z)-" "2-buten-1-ol,4-(phenylmethoxy)-, (z)-;(2z)-4-(phenylmethoxy)-2-buten-1-ol;(z)-4-benzyloxy-2-buten-1-ol;o-monobenzyl cis-2-butenediol;o-monobenzylcis-2-butenediol;z-4-benzyloxy-2-butene-1-ol;cis-4-benzyloxy-2-buten-1-ol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -201070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     533.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-7450.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4,4-dimethylcyclohexan-1-one" "cyclohexanone, 4,4-dimethyl-" "4,4-dimethyl cyclohexanone" "4,4-dimethyl-1-cyclohexanone" "1,1-dimethyl-4-oxocyclohexane" "4,4-dimethyl-cyclohexan-1-one" "4,4-dimethyl-1-cyclohexanone;4,4-dimethylcyclohexanone;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -276590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     427.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-87150.0
 }

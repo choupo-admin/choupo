@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenyl-1-butanol" ".beta.-ethylphenethyl alcohol" "benzeneethanol, .beta.-ethyl-" "2-phenylbutane-1-ol" "b-ethylphenethyl alcohol" "a-ethylphenethyl alcohol" "beta-ethylphenethyl alcohol" "benzeneethanol, beta-ethyl-" "dl-" "a-ethylphenethyl alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -170710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     480.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=6470.0
 }

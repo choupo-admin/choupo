@@ -35,6 +35,7 @@ groups
 aliases     ( "1-phenylethenylbenzene" "benzene, 1,1'-ethenylidenebis-" "1,1-diphenylethene" "(1-phenylvinyl)benzene" "ethylene, 1,1-diphenyl-" "alpha-phenylstyrene" "as-diphenylethylene" ".alpha.-phenylstyrene" "ethylene,1-diphenyl-" "1-phenyl-vinyl-benzene" "ethene-1,1-diyldibenzene" "alpha,alpha-diphenylethylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   256410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     479.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=371110.0
 }

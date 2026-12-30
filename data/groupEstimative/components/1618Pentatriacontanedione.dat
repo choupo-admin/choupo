@@ -35,6 +35,7 @@ groups
 aliases     ( "pentatriacontane-16,18-dione" "palmitoyl stearoyl methane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -990890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1572.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-14020.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(tert-butyl)pyridine" "pyridine, 2-(1,1-dimethylethyl)-" "pyridine, (1,1-dimethylethyl)-" "2-tert-butyl-pyridine" "2-(t-butyl)-pyridine" "2-(1,1-dimethylethyl)-pyridine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   31480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     373.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=217200.0
 }

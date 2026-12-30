@@ -35,6 +35,7 @@ groups
 aliases     ( "(8r,9s,10r,13s,14s,17s)-4-chloranyl-10,13-dimethyl-17-oxidanyl-1,2,6,7,8,9,11,12,14,15,16,17-dodecahydrocyclopenta[a]phenanthren-3-one" "4-chlorotestosterone" "clostebolum" "clostebol[inn]" "clostebol (inn)" "4-chlor-testosteron" "clostebolum [inn-latin]" "4-chloro-17beta-hydroxyandrost-4-en-3-one" "(8r,9s,10r,13s,14s,17s)-4-chloro-17-hydroxy-10,13-dimethyl-1,2,6,7,8,9,11,12,14,15,16,17-dodecahydrocyclopenta[a]phenanthren-3-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -456120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     644.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=4560.0
 }

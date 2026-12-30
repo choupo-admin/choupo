@@ -35,6 +35,7 @@ groups
 aliases     ( "5-methylphenanthroline" "1,10-phenanthroline, 5-methyl-" "1,10-phenanthroline,5-methyl-" "5-methyl-[1,10]phenanthroline" "ujaqyozroifqho-uhfffaoysa-" "5-methylpyridino[3,2-h]quinoline" "5-methyl-1,10-phenanthroline monohydrate" "iron(+2) cation; 5-methyl-1,10-phenanthroline; sulfate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   349660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     351.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=519130.0
 }

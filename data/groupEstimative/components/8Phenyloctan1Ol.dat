@@ -35,6 +35,7 @@ groups
 aliases     ( "8-phenyl-1-octanol" "8-phenyl-n-octanol" "benzeneoctanol" "8-phenyloctanol;8-phenyloctylalcohol;1-octanol,8-phenyl- (6ci,7ci,8ci);8-phenyl-1-octanol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -247990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     645.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=42590.0
 }

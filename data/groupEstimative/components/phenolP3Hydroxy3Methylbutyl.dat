@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(3-methyl-3-oxidanyl-butyl)phenol" "benzenepropanol, 4-hydroxy-.alpha.,.alpha.-dimethyl-" "4-(3-hydroxy-3-methylbutyl)phenol" "phenol, p-(3-hydroxy-3-methyl-butyl)-" "2-butanol, 4-(p-hydroxyphenyl)-2-methyl-" "benzenepropanol, 4-hydroxy-alpha,alpha-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -372130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     516.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-134450.0
 }

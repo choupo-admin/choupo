@@ -35,6 +35,7 @@ groups
 aliases     ( "oct-3-en-2-ol" "trans-3-octen-2-ol" "(e)-oct-3-en-2-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -248740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     502.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-42560.0
 }

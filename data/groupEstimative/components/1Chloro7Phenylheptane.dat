@@ -35,6 +35,7 @@ groups
 aliases     ( "7-chloranylheptylbenzene" "7-phenyl-1-heptyl chloride" "7-chloroheptylbenzene" "(7-chloroheptyl)benzene" "benzene, (7-chloroheptyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -90860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     589.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=159060.0
 }

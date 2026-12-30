@@ -35,6 +35,7 @@ groups
 aliases     ( "(2s)-2-azanyl-3-(4-hydroxyphenyl)propanamide" "l-tyrosinamide" "tyrosinamide" "h-tyr-nh2" "(2s)-2-amino-3-(4-hydroxyphenyl)propanamide" "(s)-2-amino-3-(4-hydroxyphenyl)propanamide" "benzenepropanamide, alpha-amino-4-hydroxy-, (s)-" "benzenepropanamide,a-amino-4-hydroxy-, (s)-;tyrosinamide (6ci);tyrosinamide, l- (8ci);l-tyrosinamide;l-tyrosine amide;" "tyc" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -220150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     546.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-15770.0
 }

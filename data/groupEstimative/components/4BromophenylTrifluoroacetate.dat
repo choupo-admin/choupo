@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-bromophenyl) 2,2,2-tris(fluoranyl)ethanoate" "p-bromophenyl trifluoroacetate" "acetic acid, trifluoro-, 4-bromophenyl ester" "acetic acid, trifluoro-, p-bromophenyl ester (7ci,8ci)" "(4-bromophenyl) 2,2,2-trifluoroacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -871420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     513.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-758380.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "alcohols, c10-secondary, beta-(dimethylamino)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -406910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     710.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=27660.0
 }

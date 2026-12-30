@@ -35,6 +35,7 @@ groups
 aliases     ( "n',n'-diethyl-1-pyridin-2-yl-propane-1,3-diamine" "1,3-propanediamine, n,n-diethyl-3-(2-pyridyl)-," "n',n'-diethyl-1-(2-pyridinyl)propane-1,3-diamine" "n',n'-diethyl-1-pyridin-2-ylpropane-1,3-diamine" "n3,n3-diethyl-1-(pyridin-2-yl)propane-1,3-diamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   74350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     587.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=414410.0
 }

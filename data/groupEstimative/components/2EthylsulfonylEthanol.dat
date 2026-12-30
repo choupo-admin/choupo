@@ -40,6 +40,7 @@ groups
 aliases     ( "2-ethylsulfonylethanol" "ethylsulfonylethanol" "ethylsulfonylethyl alcohol" "ethanol, 2-(ethylsulfonyl)-" "ese" "2-(ethanesulfonyl)ethanol" "ethyl hydroxyethyl sulfone" "ethanol,2-(ethylsulfonyl)-" "ethyl 2-hydroxyethyl sulfone" "1-(ethylsulfonyl)ethan-2-ol" "ethyl-2-hydroxy ethyl sulfone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -773340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     621.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-655680.0
 }

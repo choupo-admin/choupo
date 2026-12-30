@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4,11,11-trimethyl-8-bicyclo[7.2.0]undeca-4,7-dienyl)ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -323480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     689.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=35480.0
 }

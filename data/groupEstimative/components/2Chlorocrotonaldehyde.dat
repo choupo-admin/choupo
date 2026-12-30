@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-2-chloranylbut-2-enal" "2-chloro-2-butenal" "2-butenal, 2-chloro-" "alpha-chlorocrotonaldehyde" "crotonaldehyde, 2-chloro-" "(2z)-2-chloro-2-butenal" "(z)-2-chloro-2-butenal" "(z)-2-chlorobut-2-enal" "(z)-2-chlorocrotonaldehyde" ".alpha.-chlorocrotonaldehyde" "(z)-2-chloro-but-2-enal" "2-butenal, 2-chloro- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -119780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     353.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-56980.0
 }

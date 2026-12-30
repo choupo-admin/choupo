@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopentane, undecyl-" "undecane, 1-cyclopentyl-" "n-undecylcyclopentane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -313090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     728.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=120390.0
 }

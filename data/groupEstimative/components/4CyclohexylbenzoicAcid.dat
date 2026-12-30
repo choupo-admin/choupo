@@ -35,6 +35,7 @@ groups
 aliases     ( "4-cyclohexyl-benzoic acid" "(4-carboxyphenyl)cyclohexane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -382540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     572.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-158100.0
 }

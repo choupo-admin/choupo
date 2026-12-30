@@ -35,6 +35,7 @@ groups
 aliases     ( "(4r,7ar,12bs)-7,9-dimethoxy-3-methyl-2,4,7a,13-tetrahydro-1h-4,12-methanobenzofuro[3,2-e]isoquinoline" "paramorphine" "3-o-methyl-oripavin" "thebain" "4,5alpha-epoxy-3,6-dimethoxy-17-methyl-6,8-morphinadien" "(5r,9r,13s)-4,5-epoxy-3,6-dimethoxy-9alpha-methyl-6,8-morphinadien" "morphinan, 6,7,8,14-tetradehydro-4,5-alpha-epoxy-3,6-dimethoxy-17-methyl-" "3,6-dimethoxy-17-methyl-6,7,8,14-tetradehydro-4,5-epoxymorphinan" "3,6-dimethoxy-17-methyl-6,7,8,14-tetradehydro-4,5alpha-epoxymorphinan" "morphinan, 6,7,8,14-tetradehydro-4,5-epoxy-3,6-dimethoxy-17-methyl-" "(5alpha)-6,7,8,14-tetradehydro-4,5-epoxy-3,6-dimethoxy-17-methylmorphinan" "morphinan, 6,7,8,14-tetradehydro-4,5-epoxy-3,6-dimethoxy-17-methyl-, (5alpha)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -136720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     402.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=305260.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopentene, 3-methyl-" "(rs)-3-methylcyclopentene;3-methyl-1-cyclopentene;3-methylcyclopentene;r,s-3-methylcyclopentene;cyclopentene,3-methyl-;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -48910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     301.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=66150.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3,3,4,4,4-pentakis(fluoranyl)butane-1-thiol" "perfluoroalkyl (c2-c8)ethyl mercaptan" "thiols, c4-10, gamma-omega-perfluoro" "thiols, c4-20, gamma-omega-perfluoro" "1,1,2,2-tetrahydroperfluoroalkyl (c4-c20) mercaptan" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1085460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     455.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-956180.0
 }

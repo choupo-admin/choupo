@@ -35,6 +35,7 @@ groups
 aliases     ( "4-bromanyl-2-ethyl-aniline" "4-bromo-2-ethylphenylamine" "benzenamine, 4-bromo-2-ethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   65260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=190400.0
 }

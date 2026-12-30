@@ -35,6 +35,7 @@ groups
 aliases     ( "1-bromanyl-3-(bromomethyl)benzene" "m-bromobenzyl bromide" "1-bromo-3-(bromomethyl)benzene" "alpha,3-dibromotoluene" "benzene, 1-bromo-3-(bromomethyl)-" "3-bromobenzylbromide" "alpha,m-dibromotoluene" "a,3-dibromotoluene" "alpha-3-dibromotoluene" "3-bromo benzyl bromide" "1-bromo-3-bromomethyl-benzene" "823-78-9 3-bromobenzyl bromide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   89910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     418.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=139480.0
 }

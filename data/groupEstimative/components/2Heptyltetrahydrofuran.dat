@@ -35,6 +35,7 @@ groups
 aliases     ( "2-heptyloxolane" "florane" "furan, 2-heptyltetrahydro-" "2-heptyl tetrahydrofuran" "2-heptyl-tetrahydrofuran" "furan, tetrahydro-2-heptyl-" "heptyltetrahydrofuran" "furan, heptyltetrahydro-" "agn-pc-0dai6x" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -341890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-7830.0
 }

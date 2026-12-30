@@ -35,6 +35,7 @@ groups
 aliases     ( "(1-chloranyl-2-methyl-propan-2-yl)benzene" "1-chloro-2-methyl-2-phenylpropane" "(1-chloro-2-methylpropan-2-yl)benzene" "2-methyl-2-phenylpropyl chloride" "(2-chloro-1,1-dimethylethyl)benzene" "beta-chloro-tert-butylbenzene" "benzene, (2-chloro-1,1-dimethylethyl)-" "2-chloromethyl-2-phenylpropane" ".beta.-chloro-tert-butylbenzene" "(.beta.-chloro-tert-butyl)benzene" ".beta.,.beta.-dimethylphenethyl chloride" "(.beta.-chloro-.alpha.,.alpha.-dimethyl)ethylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -37690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     433.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=136640.0
 }

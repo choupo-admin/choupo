@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxybutane" "butane, 2-methoxy-" "ether, sec-butyl methyl" "2-butyl methyl ether" "methyl sec-butyl ether" "methyl 1-methylpropyl ether" "s-butyl methyl ether" "agn-pc-0d67k4" "butane, 2-methoxy- (9ci)" "ether,sec-butyl methyl (6ci,7ci,8ci);butane, 2-methoxy- (9ci);2-butyl methyl ether;2-methoxybutane;methyl1-methylpropyl ether;methyl sec-butyl ether;sec-butyl methyl ether;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -284030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     352.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-116220.0
 }

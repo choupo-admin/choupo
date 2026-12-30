@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-bis(oxidanyl)propyl octanoate" "monoctanoin" "glyceryl monooctanoate" "capmul" "2,3-dihydroxypropyl octanoate" "moctanin" "glycerol-1-monooctanoate" "1-octanoyl-rac-glycerol" "1-capryloyl-rac-glycerol" "octanoic acid 2,3-dihydroxypropyl ester" "octanoic acid, monoester with 1,2,3-propanetriol" "1-monocaprylin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -897390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     728.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-544710.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethyl-2,2-diphenyl-but-3-ynamide" "n,n-dimethyl-alpha-ethynyl-alpha-phenylbenzeneacetamide" "benzeneacetamide, alpha-ethynyl-n,n-dimethyl-alpha-phenyl-" "benzeneacetamide, n,n-dimethyl-alpha-ethynyl-alpha-phenyl-" "n,n-dimethyl-2,2-diphenylbut-3-ynamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   296310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     617.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=533270.0
 }

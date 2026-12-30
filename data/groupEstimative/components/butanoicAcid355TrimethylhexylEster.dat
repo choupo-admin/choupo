@@ -35,6 +35,7 @@ groups
 aliases     ( "3,5,5-trimethylhexyl butanoate" "butanoic acid, 3,5,5-trimethylhexyl ester" "3,5,5-trimethylhexyl butyrate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -642960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     665.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-251390.0
 }

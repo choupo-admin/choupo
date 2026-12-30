@@ -35,6 +35,7 @@ groups
 aliases     ( "6-(dimethylamino)-4,4-diphenyl-hexan-3-one" "phenyldimazone" "dacartil" "eucopon" "mepidon" "noramidone" "normedon" "isomethadone i" "isoamidone i" "desmethylmethadone" "normetadone [dcit]" "normethadonum [inn-latin]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -36870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     726.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=327040.0
 }

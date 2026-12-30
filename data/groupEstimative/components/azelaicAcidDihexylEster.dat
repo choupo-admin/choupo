@@ -35,6 +35,7 @@ groups
 aliases     ( "dihexyl nonanedioate" "dihexyl azelaate" "nonanedioic acid, dihexyl ester" "di-n-hexyl azelate" "dihexyl azelate" "dnha" "plastolein 9051 dhnz" "nonanedioic acid, 1,9-dihexyl ester" "di-n-hexylester kyseliny azelaove" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1111330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1076.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-494800.0
 }

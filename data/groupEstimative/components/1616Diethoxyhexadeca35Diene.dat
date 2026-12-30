@@ -35,6 +35,7 @@ groups
 aliases     ( "(z,z)-11,13-hexadecadienal diethyl acetal" "3,5-hexadecadiene, 16,16-diethoxy-, (3z,5z)-" "agn-pc-00le39" "(3z,5z)-16,16-diethoxyhexadeca-3,5-diene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -491410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     934.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=65520.0
 }

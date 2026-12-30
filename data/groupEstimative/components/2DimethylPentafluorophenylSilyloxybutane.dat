@@ -40,6 +40,7 @@ groups
 aliases     ( "butan-2-yloxy-dimethyl-[2,3,4,5,6-pentakis(fluoranyl)phenyl]silane" "sec-butoxy(dimethyl)(2,3,4,5,6-pentafluorophenyl)silane" "silane, dimethyl(1-methylpropoxy)(pentafluorophenyl)-" "butan-2-yloxy-dimethyl-(2,3,4,5,6-pentafluorophenyl)silane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1341500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     772.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1071830.0
 }

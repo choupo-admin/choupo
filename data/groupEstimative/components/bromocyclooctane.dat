@@ -35,6 +35,7 @@ groups
 aliases     ( "bromanylcyclooctane" "cyclooctyl bromide" "cyclooctane, bromo-" "kfklbmqlklkhlu-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -140120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     528.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=31050.0
 }

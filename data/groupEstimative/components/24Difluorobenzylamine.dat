@@ -35,6 +35,7 @@ groups
 aliases     ( "[2,4-bis(fluoranyl)phenyl]methanamine" "(2,4-difluorophenyl)methanamine" "1-(2,4-difluorophenyl)methanamine" "2,4-difluorobenzyl amine" "(2,4-difluorophenyl)methylamine" "benzenemethanamine, 2,4-difluoro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -332650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     424.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-221960.0
 }

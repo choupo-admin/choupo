@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[(4-chlorophenyl)-phenyl-methyl]piperazine" "norchlorcyclizine" "n-(p-chlorobenzhydryl)piperazine" "4-(4-chlorobenzhydryl)piperazine" "n-(4-chlorobenzhydryl)piperazine" "1-[(4-chlorophenyl)phenylmethyl]piperazine" "1-[(4-chlorophenyl)(phenyl)methyl]piperazine" "1-(" "a-phenyl-4-chlorobenzyl)piperazine" "1-((4-chlorophenyl)(phenyl)methyl)piperazine" "piperazine, 1-[(4-chlorophenyl)phenylmethyl]-" "(-)-1-[(4-chlorophenyl)phenylmethyl]piperazine" "1-(4-chlorobenzhydryl) piperazine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   232520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     624.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=535830.0
 }

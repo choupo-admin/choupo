@@ -35,6 +35,7 @@ groups
 aliases     ( "4-vinylpyrene" "pyrene, 4-vinyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   440450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     398.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=586230.0
 }

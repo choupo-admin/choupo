@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2,3-dimethoxyphenyl)ethanoic acid" "o-homoveratric acid" "(2,3-dimethoxyphenyl)acetic acid" "2,3-dimethoxy phenyl acetic acid" "2-(2,3-dimethoxyphenyl)acetic acid" "acetic acid, (2,3-dimethoxyphenyl)-" "benzeneacetic acid,3-dimethoxy-" "acetic acid,3-dimethoxyphenyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -650850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     502.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-427440.0
 }

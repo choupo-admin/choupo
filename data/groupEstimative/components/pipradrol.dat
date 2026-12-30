@@ -35,6 +35,7 @@ groups
 aliases     ( "diphenyl(piperidin-2-yl)methanol" "alertol" "detaril" "pipralon" "piridrol" "pyridrol" "pyridrole" "alpha-pipradol" "pipradrolo [dcit]" "pipradrol [inn:ban]" "pipradrolum [inn-latin]" "alpha-(2-piperidyl)benzhydrol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -10640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     619.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=303680.0
 }

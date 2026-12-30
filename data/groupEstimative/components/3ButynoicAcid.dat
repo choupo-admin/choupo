@@ -35,6 +35,7 @@ groups
 aliases     ( "but-3-ynoic acid" "3-butynoate" "but-3-insaeure" "ch.equiv.cch2cooh" "ch#cch2cooh" "ch.$.cch2cooh" "2-ethynylaceticacid;3-butynoate;ethynylacetic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -184260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     334.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-138040.0
 }

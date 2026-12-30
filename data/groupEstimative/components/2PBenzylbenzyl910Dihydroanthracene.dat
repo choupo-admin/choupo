@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[[4-(phenylmethyl)phenyl]methyl]-9,10-dihydroanthracene" "9,10-dihydro-2-((p-benzylphenyl)methyl)anthracene" "9,10-dihydro-2-[(p-benzylphenyl)methyl]anthracene" "anthracene, 9,10-dihydro-2-((4-(phenylmethyl)phenyl)methyl)-" "anthracene, 9,10-dihydro-2-[[4-(phenylmethyl)phenyl]methyl]-" "2-[(4-benzylphenyl)methyl]-9,10-dihydroanthracene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   378290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     728.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=676560.0
 }

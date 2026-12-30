@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethoxycyclohexan-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -424050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     369.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-186660.0
 }

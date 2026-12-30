@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-oxidanylphenoxy)propanoic acid" "2-(4-hydroxyphenoxy)propionic acid" "2-(4-hydroxyphenoxy)propanoicacid" "(r)-2-(4-hydrophenoxy)propionicacid" "(2r)-2-(4-hydroxyphenoxy)propanoic acid" "propanoic acid, 2-(4-hydroxyphenoxy)-, (2s)-" "2-(4-hydroxy-phenoxy)-propanoic acid" "propanoic acid,2-(4-hydroxyphenoxy)-" "propanoic acid, 2-(4-hydroxyphenoxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -657640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-468660.0
 }

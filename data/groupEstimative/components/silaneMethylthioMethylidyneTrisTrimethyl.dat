@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethyl-[methylsulfanyl-bis(trimethylsilyl)methyl]silane" "silane, ((methylthio)methylidyne)tris(trimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -572110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     986.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-236580.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-1,4-diethoxy-benzene" "1-chloro-2,5-diethoxybenzene" "2,5-diethoxychlorobenzene" "chloro-2,5-diethoxybenzene" "2,5-diethoxy-1-chlorobenzene" "benzene, 2-chloro-1,4-diethoxy-" "zimkmiaivorssx-uhfffaoysa-" "benzene,2-chloro-1,4-diethoxy-" "6-chloro-1,4-dithoxybenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -316320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-95460.0
 }

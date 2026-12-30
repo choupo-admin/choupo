@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-methylsulfanylpyridin-3-yl) ethanoate" "3-pyridinol, 2-(methylthio)-, acetate (ester)" "(2-methylsulfanylpyridin-3-yl) acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -226010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     480.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-80940.0
 }

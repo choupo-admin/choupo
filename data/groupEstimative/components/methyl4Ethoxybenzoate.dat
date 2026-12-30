@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl p-ethoxybenzoate" "4-ethoxybenzoic acid methyl ester" "methyl-p-ethoxy benzoate" "benzoic acid, 4-ethoxy-, methyl ester" "p234" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -474170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     495.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-279270.0
 }

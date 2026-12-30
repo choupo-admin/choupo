@@ -35,6 +35,7 @@ groups
 aliases     ( "1,12-dodecanedioic acid" "1,10-decanedicarboxylic acid" "decamethylenedicarboxylic acid" "1,10-dicarboxydecane" "decane-1,10-dicarboxylic acid" "n-dodecanedioate" "corfree m 2" "n-dodecanedioic acid" "1,12-dodecanedioate" "n-dodecane-a,w-dioate" "sl-ah" "decamethylenedicarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -991550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     729.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-637660.0
 }

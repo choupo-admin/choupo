@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-dimethylheptan-4-one" "diisobutyl ketone" "isovalerone" "isobutyl ketone" "s-diisopropylacetone" "diisobutylketone" "4-heptanone, 2,6-dimethyl-" "diisobutilchetone" "di-isobutylcetone" "dibk" "2,6-dimetil-eptan-4-one" "2,6-dimethyl-heptan-4-on" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -352230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     514.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-108900.0
 }

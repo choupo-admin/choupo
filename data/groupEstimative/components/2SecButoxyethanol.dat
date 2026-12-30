@@ -35,6 +35,7 @@ groups
 aliases     ( "2-butan-2-yloxyethanol" "ethylene glycol mono-sec-butyl ether" "ethanol, 2-sec-butoxy-" "2-(1-methylpropoxy)ethanol" "ethanol, 2-(1-methylpropoxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -456900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     442.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-244620.0
 }

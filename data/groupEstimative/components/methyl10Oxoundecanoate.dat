@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 10-oxidanylideneundecanoate" "undecanoic acid, 10-oxo-, methyl ester" "10-oxo-undecanoic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -720870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     701.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-389130.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-azanylethanoylamino)ethanoic acid" "n-glycylglycine" "diglycine" "glycine, n-glycyl-" "glycine dipeptide" "gly-gly" "glycyl-glycine" "glycine, glycyl-" "alpha-glycylglycine" "gly2" "glygly" "2-(aminoacetamido)acetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -501480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     483.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-334190.0
 }

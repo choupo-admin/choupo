@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethylheptadecan-1-amine" "n,n-dimethylheptadecylamine" "n,n-dimethyl-1-heptadecanamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -367960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     912.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=219880.0
 }

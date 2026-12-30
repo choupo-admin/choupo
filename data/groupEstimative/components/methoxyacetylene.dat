@@ -35,6 +35,7 @@ groups
 aliases     ( "methoxyethyne" "hc.equiv.coch3" "ethyne, methoxy-" "ethyne, methoxy- (9ci)" "ether,ethynyl methyl (6ci,7ci,8ci); 1-methoxyethyne; ethynyl methyl ether;methoxyacetylene; methoxyethyne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   54430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     253.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=92450.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopropylmethylcyclopropane" "cyclopropane, 1,1'-methylenebis-" "dicyclopropylmethane" "1,1'-methylenebiscyclopropane" "cyclopropane,1,1'-methylenebis-" "methane,dicyclopropyl- (6ci,7ci,8ci);" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -42210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     248.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=129560.0
 }

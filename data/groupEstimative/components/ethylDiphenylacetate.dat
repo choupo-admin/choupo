@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2,2-diphenylethanoate" "ethyl 2,2-diphenylacetate" "diphenyl-acetic acid ethyl ester" "acetic acid, diphenyl-, ethyl ester" "diphenylacetic acid, ethyl ester" "diphenylacetic acid ethyl ester" "diphenylacetic acid ethyl ester [mi]" "benzeneacetic acid, a-phenyl-, ethyl ester" "benzeneacetic acid, .alpha.-phenyl-, ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -223070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     608.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-4150.0
 }

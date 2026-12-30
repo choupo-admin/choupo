@@ -35,6 +35,7 @@ groups
 aliases     ( "cis-7-tetradecenal" "7-tetradecenal, (7e)-" "7-tetradecenal, (7z)-" "z-7-tdal" "7-tetradecenal,(z)-;(z)-7-tetradecenal;cis-7-tetradecenal;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -300650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     713.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=47700.0
 }

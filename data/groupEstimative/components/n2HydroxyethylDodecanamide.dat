@@ -35,6 +35,7 @@ groups
 aliases     ( "amisol lde" "n-lauroylethanolamine" "dodecanamide, n-(2-hydroxyethyl)-" "laurylethanolamide" "copramyl" "vistalan" "ultrapole h" "comperlan lm" "cyclomide lm" "lauramide mea" "lauridit lm" "laurylamidoethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -543630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     819.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-109350.0
 }

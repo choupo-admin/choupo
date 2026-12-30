@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-4-cyclohexyloxy-2-methyl-4-oxidanylidene-butanoic acid" "cyclohexyl 2(or 3)-methylbutyrate" "butanoic acid, 2(or 3)-methyl-, cyclohexyl ester" "(2r)-4-cyclohexyloxy-2-methyl-4-oxobutanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -888880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     648.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-590530.0
 }

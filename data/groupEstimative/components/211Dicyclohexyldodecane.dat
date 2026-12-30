@@ -35,6 +35,7 @@ groups
 aliases     ( "11-cyclohexyldodecan-2-ylcyclohexane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -440610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1010.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=195220.0
 }

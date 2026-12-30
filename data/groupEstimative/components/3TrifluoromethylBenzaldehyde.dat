@@ -40,6 +40,7 @@ groups
 aliases     ( "3-trifluoromethylbenzaldehyde" "m-trifluoromethylbenzaldehyde" "alpha,alpha,alpha-trifluoro-m-tolualdehyde" "benzaldehyde, 3-(trifluoromethyl)-" "a,a,a-trifluoro-m-tolualdehyde" "alpha,alpha,alpha-trifluoro-3-tolualdehyde" "mtf-bad" "3-formylbenzotrifluoride" "alpha,alpha,alpha-trifluoro-m-toluylaldehyde" "alpha, alpha, alpha-trifluoro-m-tolualdehyde" "benzotrifluoride-3-carbaldehyde" "3-(trifluoro methyl)benzaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -504020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     492.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-418370.0
 }

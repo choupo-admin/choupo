@@ -35,6 +35,7 @@ groups
 aliases     ( "butane-2,3-diol" "2,3-butylene glycol" "2,3-dihydroxybutane" "dimethylene glycol" "dimethylethylene glycol" "pseudobutylene glycol" "dl-2,3-butanediol" "sym-dimethylethylene glycol" "levo-butane-2,3-diol" "2,3-butanediol, [r-(r*,r*)]-" "2,3-butanediol, [s-(r*,r*)]-" "2,3-butanediol, (r*,r*)-(.+/-.)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -440910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     394.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-295720.0
 }

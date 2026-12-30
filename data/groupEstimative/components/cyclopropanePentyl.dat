@@ -35,6 +35,7 @@ groups
 aliases     ( "pentylcyclopropane" "1-cyclopropylpentane" "pentane, 1-cyclopropyl-" "pentane,1-cyclopropyl- (6ci,7ci,8ci); 1-cyclopropylpentane; pentylcyclopropane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -135650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     377.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=77230.0
 }

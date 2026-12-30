@@ -35,6 +35,7 @@ groups
 aliases     ( "2-cycloheptylethanamine" "cycloheptaneethanamine" "cycloheptaneethylamine(8ci); 2-cycloheptylethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -147140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     547.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=103700.0
 }

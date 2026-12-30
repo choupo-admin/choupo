@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(2-methoxyethyl) benzene-1,2-dicarboxylate" "kesscoflex mcp" "dimethylglycol phthalate" "di(2-methoxyethyl)phthalate" "methyl glycol phthalate" "dimethoxyethyl phthalate" "methox" "2-methoxyethyl phthalate" "dimethoxy ethyl phthalate" "bis(methoxyethyl) phthalate" "di(2-methoxyethyl) phthalate" "phthalic acid, di(methoxyethyl) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1006230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     713.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-660960.0
 }

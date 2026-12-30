@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[2-(2-ethoxyethoxy)ethoxy]ethoxy]ethanol" "tetraethylene glycol monoethyl ether" "tetraethylene glycol, monoethyl ether" "ethanol,2-[[2-(2-ethoxyethoxy)ethoxy]ethoxy]- (6ci); ethyltetraglycol; tetraethyleneglycol ethyl ether; tetraethylene glycol monoethyl ether; tetraethylene glycolmonoethyl ether, monoethyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -930840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     641.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-523500.0
 }

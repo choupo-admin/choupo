@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl pentacosa-10,12-diynoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -352650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1163.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=263270.0
 }

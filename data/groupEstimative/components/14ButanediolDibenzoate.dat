@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(phenylcarbonyloxy)butyl benzoate" "4-(benzoyloxy)butyl benzoate" "1,4-butylene glycol dibenzoate" "benzoic acid, butylene ester" "4-benzoyloxybutyl benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -576350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     746.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-295240.0
 }

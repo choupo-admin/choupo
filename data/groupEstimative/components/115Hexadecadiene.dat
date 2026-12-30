@@ -35,6 +35,7 @@ groups
 aliases     ( "hexadeca-1,15-diene" "hexadecadiene-1,15" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -122710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     770.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=259520.0
 }

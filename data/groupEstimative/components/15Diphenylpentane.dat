@@ -35,6 +35,7 @@ groups
 aliases     ( "5-phenylpentylbenzene" "(5-phenylpentyl)benzene" "1,1'-pentane-1,5-diyldibenzene" "benzene, 1,1'-(1,5-pentanediyl)bis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   78850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     605.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=317080.0
 }

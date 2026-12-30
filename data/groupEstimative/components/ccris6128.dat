@@ -35,6 +35,7 @@ groups
 aliases     ( "trans-10,11-dihydrodibenz(a,e)aceanthrylene-10,11-diol" "dibenz(a,e)aceanthrylene-10,11-diol, 10,11-dihydro-, trans-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   158930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     467.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=433560.0
 }

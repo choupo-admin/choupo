@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylpropan-1-ol" "hydratropic alcohol" "beta-methylphenethyl alcohol" "hydratropyl alcohol" "2-phenylpropanol-1" "2-phenylpropyl alcohol" "benzeneethanol, .beta.-methyl-" "1-propanol, 2-phenyl-" "1-hydroxy-2-phenylpropane" "beta-methylbenzeneethanol" "phenethyl alcohol, .beta.-methyl-" "beta-phenylpropyl alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -150070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     441.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1950.0
 }

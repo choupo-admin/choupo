@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxybenzoic acid" "o-methoxybenzoic acid" "benzoic acid, 2-methoxy-" "o-methylsalicylic acid" "2-anisic acid" "salicylic acid methyl ether" "2-methoxy-benzoic acid" "2-methoxybenzoicacid" "ortho-methoxybenzoic acid" "o-methoxy benzoic acid" "2-carboxyanisole" "2-methoxy benzoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -465880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     419.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-329650.0
 }

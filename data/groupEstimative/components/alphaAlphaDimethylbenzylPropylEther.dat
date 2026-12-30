@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propoxypropan-2-ylbenzene" "benzene, (1-methyl-1-propoxyethyl)-" "(1-methyl-1-propoxyethyl)benzene" "benzene,(1-methyl-1-propoxyethyl)-" "alpha,alpha-dimethylbenzyl propyl ether" "ether, .alpha.,.alpha.-dimethylbenzyl propyl" "ether, a,a-dimethylbenzyl propyl (6ci,8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -195450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     489.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=60410.0
 }

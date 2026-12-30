@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethyl benzene-1,4-dicarboxylate" "dimethyl p-phthalate" "methyl terephthalate" "1,4-benzenedicarboxylic acid, dimethyl ester" "terephthalic acid, dimethyl ester" "di-me terephthalate" "dimethyl 4-phthalate" "dimethyl p-benzenedicarboxylate" "dimethyl 1,4-benzenedicarboxylate" "methyl 4-carbomethoxybenzoate" "terephthalic acid methyl ester" "terephthalic acid dimethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -659230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     535.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-484640.0
 }

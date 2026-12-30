@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-ethanoyl-3-oxidanylidene-decanoate" "decanoic acid, 2-acetyl-3-oxo-, ethyl ester" "ethyl alpha-acetyl-3-oxodecanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -880010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     796.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-503650.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1'-[hexane-1,6-diylbis(oxy)]dibenzene" "benzene,1,1'-[1,6-hexanediylbis(oxy)]bis-" "benzene, 1,1'-(1,6-hexanediylbis(oxy))bis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -206230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     666.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=115500.0
 }

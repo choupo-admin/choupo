@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-2-bromanylpropanoic acid" "(r)-2-bromopropanoic acid" "(r)-()-2-bromopropionic acid" "(r)-(+)-2-bromopropionicacid" "propanoic acid,2-bromo-, (2r)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -434470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     367.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-357650.0
 }

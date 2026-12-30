@@ -35,6 +35,7 @@ groups
 aliases     ( "octadeca-9,11-dien-1-amine" "(9z,11z)-octadeca-9,11-dien-1-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -146620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     895.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=327570.0
 }

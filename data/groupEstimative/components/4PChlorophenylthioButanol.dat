@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(4-chlorophenyl)sulfanylbutan-1-ol" "4-(p-chlorophenyl)thio-1-butanol" "4-((4-chlorophenyl)thio)-1-butanol" "4-(p-chlorphenylthio)-butanol [german]" "1-butanol, 4-(p-chlorophenyl)thio-" "4-(p-chlorphenylthio)-butanol" "1-butanol, 4-((4-chlorophenyl)thio)-" "1-butanol, 4-((4-chlorophenyl)thio)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -150770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     578.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=20470.0
 }

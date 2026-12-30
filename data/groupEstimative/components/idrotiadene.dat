@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(6,11-dihydrobenzo[c][1]benzothiepin-11-yl)-n,n-dimethyl-propan-1-amine" "hydrothiadene" "d,l-11-(3-dimethylaminopropyl)-6,11-dihydrodibenzo(b,d)thiepin" "3-(6,11-dihydrobenzo[c][1]benzothiepin-11-yl)-n,n-dimethylpropan-1-amine" "3-(6,11-dihydrodibenzo[b,e]thiepin-11-yl)-n,n-dimethylpropan-1-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   200220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     646.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=526050.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3,7-dimethylocta-2,6-dienyl 2-phenylethanoate" "(z)-3,7-dimethylocta-2,6-dienyl phenylacetate" "benzeneacetic acid, (2e)-3,7-dimethyl-2,6-octadien-1-yl ester" "benzeneacetic acid,(2e)-3,7-dimethyl-2,6-octadien-1-yl ester" "benzeneacetic acid,(2z)-3,7-dimethyl-2,6-octadien-1-yl ester" "aceticacid, phenyl-, (z)-3,7-dimethyl-2,6-octadienyl ester (8ci); benzeneacetic acid,(2z)-3,7-dimethyl-2,6-octadienyl ester (9ci); benzeneacetic acid,3,7-dimethyl-2,6-octadienyl ester, (z)-; 2,6-octadien-1-ol, 3,7-dimethyl-,phenylacetate, (z)- (8ci); (z)-3,7-dimethylocta-2,6-dienyl phenylacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -280740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     780.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=46060.0
 }

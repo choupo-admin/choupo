@@ -35,6 +35,7 @@ groups
 aliases     ( "heptanoic acid;nonanoic acid;phthalic acid" "heptanoic acid; nonanoic acid; phthalic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1937950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1406.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1331180.0
 }

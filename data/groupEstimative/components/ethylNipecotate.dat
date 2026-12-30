@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl piperidine-3-carboxylate" "ethyl 3-piperidinecarboxylate" "nipecotic acid ethyl ester" "(r)-ethyl piperidine-3-carboxylate" "3-piperidinecarboxylic acid ethyl ester" "piperidine-3-carboxylic acid ethyl ester" "(r)-piperidine-3-carboxylicacidethylester" "nipecotinic acid ethyl ester" "3-(ethoxycarbonyl)piperidine" "ethylpiperidine-3-carboxylate" "ethyl piperidine-3-carboxylate (+-)-" "m396" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -433600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-181730.0
 }

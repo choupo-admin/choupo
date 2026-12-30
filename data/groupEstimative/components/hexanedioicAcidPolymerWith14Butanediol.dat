@@ -35,6 +35,7 @@ groups
 aliases     ( "butane-1,4-diol;hexanedioic acid" "poly(1,4-butylene adipate)" "butane-1,4-diol; hexanedioic acid" "poly(1,4-butylene adipate), diol end-capped" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1366350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     861.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1032900.0
 }

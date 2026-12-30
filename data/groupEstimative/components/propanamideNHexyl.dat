@@ -35,6 +35,7 @@ groups
 aliases     ( "n-hexylpropanamide" "propionamide, n-hexyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -288200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     573.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-14630.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "phenyl pyridine-3-carboxylate" "3-pyridinecarboxylic acid, phenyl ester" "nicotinic acid phenyl ester" "phenyl 3-pyridinecarboxylate" "nicotinic acid, phenyl ester" "qejposaiulndlu-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -102440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     474.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=41660.0
 }

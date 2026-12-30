@@ -35,6 +35,7 @@ groups
 aliases     ( "eicosylamine" "1-eicosanamine" "icosylamine" "1-icosanamine" "1-aminoeicosane" "eicosylamine(6ci,7ci,8ci); 1-aminoeicosane; arachidylamine; eicosanylamine; n-eicosylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -422340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     986.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=183970.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[4-[(4-chlorophenyl)-phenyl-methyl]piperazin-1-yl]ethoxy]ethanol" "hydroxine" "hydroxizine" "hydroxycine" "hydroxyzin" "vistaril" "atarax" "hychotine" "hydroxizinum" "traquizine" "ataraxoid" "atarazoid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -98610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     845.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=362860.0
 }

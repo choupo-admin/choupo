@@ -35,6 +35,7 @@ groups
 aliases     ( "2-butenedioic acid (2e)-, polymer with 3a,4,7,7a-tetrahydro-4,7-methano-1h-indene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -719770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     540.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-423000.0
 }

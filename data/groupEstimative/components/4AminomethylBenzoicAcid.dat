@@ -35,6 +35,7 @@ groups
 aliases     ( "pamba" "styptopur" "4-aminomethylbenzoic acid" "4-carboxybenzylamine" "gumbix" "benzoic acid, 4-(aminomethyl)-" "p-(aminomethyl)benzoic acid" "benzylamine-4-carboxylic acid" "aminomethylbenzoic acid" "alpha-amino-p-toluic acid" "4-(aminomethyl)benzoesaeure" "p-aminomethylbenzoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -299870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     459.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-158200.0
 }

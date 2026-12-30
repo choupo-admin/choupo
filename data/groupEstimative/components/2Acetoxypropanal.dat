@@ -35,6 +35,7 @@ groups
 aliases     ( "1-oxidanylidenepropan-2-yl ethanoate" "1-formylethyl acetate" "propanal,2-(acetyloxy)-" "1-oxopropan-2-yl acetate" "propanal, 2-(acetyloxy)-" "lactaldehyde,acetate (6ci,7ci,8ci); (?a'a a'a currency)-2-acetoxypropanal; 1-methyl-2-oxoethyl acetate; 2-acetoxypropanal;2-acetoxypropionaldehyde; a-acetoxypropanal; a-acetoxypropionaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -554670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     411.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-421110.0
 }

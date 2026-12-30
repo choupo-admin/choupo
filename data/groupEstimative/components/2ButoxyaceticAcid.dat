@@ -35,6 +35,7 @@ groups
 aliases     ( "2-butoxyethanoic acid" "butoxyacetic acid" "n-butoxyacetic acid" "acetic acid, butoxy-" "acetic acid, 2-butoxy-" "ajqoasgwdcbkcj-uhfffaoysa-" "56637-93-5 (hydrochloride salt)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -649660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     454.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-449270.0
 }

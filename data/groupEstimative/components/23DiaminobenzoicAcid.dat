@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-bis(azanyl)benzoic acid" "diaminobenzoic acid" "benzoic acid, diamino-" "3-carboxy-1,2-diaminobenzene" "2,3-diaminobenzoic acid hydrochloride" "diaminobenzoicacid" "2,3-diaminobenzonic acid" "benzoic acid, 2,3-diamino- hydrochloride" "3-carboxy-1,2-diaminobenzene;2,3-bis(azanyl)benzoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -256910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     466.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-109800.0
 }

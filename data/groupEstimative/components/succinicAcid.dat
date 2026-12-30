@@ -35,6 +35,7 @@ groups
 aliases     ( "butanedioic acid" "asuccin" "amber acid" "katasuccin" "bernsteinsaure" "dihydrofumaric acid" "wormwood acid" "1,2-ethanedicarboxylic acid" "succinate" "1,4-butanedioic acid" "ethylenesuccinic acid" "wormwood" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -826430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     418.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-705020.0
 }

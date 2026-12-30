@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl hexadecanoate" "palmitic acid ethyl ester" "hexadecanoic acid, ethyl ester" "palmitic acid, ethyl ester" "hexadecanoic acid ethyl ester" "ethyl cetylate" "ethyl palmitate (natural)" "hexadecanoic acid,ethyl ester" "palmitic acid, ethyl ester (8ci)" "we(2:0/16:0)" "hexadecanoic acid,ethyl ester  mfc18 h36 o2" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -732130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     908.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-209690.0
 }

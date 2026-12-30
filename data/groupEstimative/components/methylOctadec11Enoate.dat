@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl vaccenate" "cis-vaccenic acid methyl ester" "trans-vaccenic acid methyl ester" "11-cis -octadecenoic acid methyl ester" "11-octadecenoicacid, methyl ester, (e)- (8ci); vaccenic acid, methyl ester (6ci); methyltrans-11-octadecenoate; methyl trans-vaccenate; methyl vaccenate;trans-11-octadecenoic acid methyl ester; trans-d11-octadecenic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -635550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     940.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-121050.0
 }

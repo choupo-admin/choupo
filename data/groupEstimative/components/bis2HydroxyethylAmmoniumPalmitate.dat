@@ -35,6 +35,7 @@ groups
 aliases     ( "hexadecanoic acid;2-(2-hydroxyethylamino)ethanol" "hexadecanoic acid; 2-(2-hydroxyethylamino)ethanol" "palmitic acid, diethanolamine salt" "hexadecanoic acid, compd. with 2,2'-iminobis(ethanol) (1:1)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1169010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1238.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-515400.0
 }

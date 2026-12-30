@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(3,4-dimethoxyphenyl)butanoic acid" "benzenebutanoic acid,3,4-dimethoxy-" "4-(3,4-dimethoxyphenyl)-butyric acid" "4-phenylbutyric acid, 4',5'-dimethoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -692130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     580.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-410600.0
 }

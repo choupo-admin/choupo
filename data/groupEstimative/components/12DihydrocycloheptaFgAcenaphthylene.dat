@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohept(fg)acenaphthylene, 1,2-dihydro-" "cyclohept[fg]acenaphthylene, 1,2-dihydro-" "cyclohept[fg]acenaphthylene,1,2-dihydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   309990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     368.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=461220.0
 }

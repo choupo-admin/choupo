@@ -35,6 +35,7 @@ groups
 aliases     ( "dodec-11-enal" "11-dodecenal" "11-dodecen-1-al" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -251160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     637.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=38480.0
 }

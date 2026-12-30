@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-bis[bis(2-chloroethyl)aminomethyl]benzene-1,4-diol" "hydroquinone mustard" "cwm 97a" "2,5-bis(bis-(2-chloroethyl)aminomethyl)hydroquinone" "2,5-bis{[bis(2-chloroethyl)amino]methyl}benzene-1,4-diol" "hydroquinone," "2,5-bis[[bis(2-chloroethyl)amino]methyl]hydroquinone" "hydroquinone, 2,5-bis((bis(2-chloroethyl)amino)methyl)-" "1,4-benzenediol, 2,5-bis((bis(2-chloroethyl)amino)methyl)-" "1,4-benzenediol, 2,5-bis((bis(2-chloroethyl)amino)methyl)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -431030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     885.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=51220.0
 }

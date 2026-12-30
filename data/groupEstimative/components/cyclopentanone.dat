@@ -35,6 +35,7 @@ groups
 aliases     ( "adipic ketone" "ketocyclopentane" "ketopentamethylene" "adipinketon" "dumasin" "cyclopentanon" "cyclopentyloxy" "cyclopentan-1-one" "oxocyclopentane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -203410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     263.92;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-87110.0
 }

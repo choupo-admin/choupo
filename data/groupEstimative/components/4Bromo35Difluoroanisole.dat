@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanyl-1,3-bis(fluoranyl)-5-methoxy-benzene" "2-bromo-1,3-difluoro-5-methoxybenzene" "3,5-difluoro-4-bromoanisole" "4-bromo-3,5-difluorophenyl methyl ether" "q244" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -483800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     429.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-388720.0
 }

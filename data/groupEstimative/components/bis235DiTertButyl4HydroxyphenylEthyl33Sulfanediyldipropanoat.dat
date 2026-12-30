@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3,5-ditert-butyl-4-oxidanyl-phenyl)ethyl 3-[3-[2-(3,5-ditert-butyl-4-oxidanyl-phenyl)ethoxy]-3-oxidanylidene-propyl]sulfanylpropanoate" "propanoic acid, 3,3'-thiobis-, 1,1'-bis(2-(3,5-bis(1,1-dimethylethyl)-4-hydroxyphenyl)ethyl) ester" "propanoic acid, 3,3'-thiobis-, 1,1'-bis[2-[3,5-bis(1,1-dimethylethyl)-4-hydroxyphenyl]ethyl] ester" "propanoic acid, 3,3'-thiobis-, bis(2-(3,5-bis(1,1-dimethylethyl)-4-hydroxyphenyl)ethyl) ester" "propanoic acid, 3,3'-thiobis-, bis[2-[3,5-bis(1,1-dimethylethyl)-4-hydroxyphenyl]ethyl] ester" "bis(2-(3,5-bis(1,1-dimethylethyl)-4-hydroxyphenyl)ethyl) 3,3'-thiobispropionate" "2-(3,5-ditert-butyl-4-hydroxyphenyl)ethyl 3-[3-[2-(3,5-ditert-butyl-4-hydroxyphenyl)ethoxy]-3-oxopropyl]sulfanylpropanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1382780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1460.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-430120.0
 }

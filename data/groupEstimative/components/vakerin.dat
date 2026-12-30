@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(hydroxymethyl)-9-methoxy-3,4,8,10-tetrakis(oxidanyl)-3,4,4a,10b-tetrahydro-2h-pyrano[3,2-c]isochromen-6-one" "bengenin" "3,4,8,10-tetrahydroxy-2-(hydroxymethyl)-9-methoxy-3,4,4a,10b-tetrahydropyrano[3,2-c]isochromen-6(2h)-one" "(2r,3s,4s,4ar,10bs)-3,4,8,10-tetrahydroxy-2-(hydroxymethyl)-9-methoxy-3,4,4a,10b-tetrahydropyrano[3,2-c]isochromen-6(2h)-one" "brd-a15034104-002-03-6" "3,4,4a,10b-tetrahydro-3,4,8,10-tetrahydroxy-2-(hydroxymethyl)-9-methoxypyrano[3,2-c][2]benzopyran-6h-one" "3,4,8,10-tetrahydroxy-2-(hydroxymethyl)-9-methoxy-3,4,4a,10b-tetrahydro-2h-pyrano[3,2-c]isochromen-6-one" "pyrano[3,2-c][2]benzopyran-6(2h)-one, 3,4,4a,10b-tetrahydro-3,4,8,10-tetrahydroxy-2-(hydroxymethyl)-9-methoxy-, [2r-(2.alpha.,3.beta.,4.alpha.,4a.alpha.,10b.beta.)]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1426930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     491.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-962670.0
 }

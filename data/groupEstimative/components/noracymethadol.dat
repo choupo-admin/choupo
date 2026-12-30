@@ -35,6 +35,7 @@ groups
 aliases     ( "[6-(methylamino)-4,4-diphenyl-heptan-3-yl] ethanoate" "paracymethadol" "noracimetadolo [dcit]" "noracymethadol [inn:ban]" "noracymethadolum [inn-latin]" "nor-laam" "alpha-ethyl-beta-(2-(methylamino)propyl)-beta-phenylbenzeneethanol, acetate (ester)" "benzeneethanol, .alpha.-ethyl-.beta.-[2-(methylamino)propyl]-.beta.-phenyl-, acetate (ester)" "l-alpha-noracetylmethadol" "noracimetadol" "noracimetadolo" "noracymethadolum" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -307470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     834.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=136160.0
 }

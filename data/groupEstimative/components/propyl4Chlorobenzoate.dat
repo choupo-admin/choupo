@@ -35,6 +35,7 @@ groups
 aliases     ( "propyl 4-chloranylbenzoate" "4-chlorobenzoic acid, propyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -357690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     517.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-186200.0
 }

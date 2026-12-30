@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[4-(2-hydroxyethyloxy)phenoxy]ethanol" "hydroquinone bis(2-hydroxyethyl) ether" "hydroquinone diethylol ether" "hydroquinone di(2-hydroxyethyl) ether" "2,2'-(1,4-phenylenedioxy)diethanol" "2,2'-(phenylenedioxy)diethanol" "2,2'-(p-phenylenedioxy)diethanol" "bis(beta-hydroxyethyl) hydroquinone ether" "2,2'-p-phenylenedioxydiethanol" "ethanol, 2,2'-(1,4-phenylenebis(oxy))bis-" "ethanol, 2,2'-[1,4-phenylenebis(oxy)]bis-" "1,4-bis(beta-hydroxyethoxy)benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -593570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     557.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-347540.0
 }

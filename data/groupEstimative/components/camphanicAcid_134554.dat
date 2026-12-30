@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r,4s)-1,7,7-trimethyl-2-oxidanylidene-3-oxabicyclo[2.2.1]heptane-4-carboxylic acid" "(1s)-(-)-camphanic acid" "camphanic acid" "(1s,4r)-4,7,7-trimethyl-3-oxo-2-oxabicyclo[2.2.1]heptane-1-carboxylic acid" "(1s)-3-oxo-4,7,7-trimethyl-2-oxabicyclo[2.2.1]heptane-1-carboxylic acid" "ambap13429-83-9" "am726" "k793" "2-oxabicyclo[2.2.1]heptane-1-carboxylic acid, 4,7,7-trimethyl-3-oxo-, (1s,4r)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -740140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     615.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-511540.0
 }

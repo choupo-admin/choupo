@@ -35,6 +35,7 @@ groups
 aliases     ( "pentanedioic acid" "1,5-pentanedioic acid" "glutarate" "1,3-propanedicarboxylic acid" "pentandioic acid" "n-pyrotartaric acid" "carboxylic acids, di-, c4-6" "(c4-c6) dibasic acids" "carboxylic acids, c6-18 and c5-15-di-" "propane-1,3-dicarboxylic acid" "glutarsaeure" "pentandioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -847070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     457.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-696600.0
 }

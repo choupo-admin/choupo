@@ -35,6 +35,7 @@ groups
 aliases     ( "4-pipecoline" "piperidine, 4-methyl-" "gamma-pipecoline" "4-methylpiperidin" ".gamma.-pipecoline" "4-methyl piperidine" "hexahydro-g-picoline" "4-methyl-piperidine" "4-pipecoline (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -75040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     353.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=111800.0
 }

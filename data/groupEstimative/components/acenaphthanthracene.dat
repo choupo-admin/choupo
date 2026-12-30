@@ -35,6 +35,7 @@ groups
 aliases     ( "benz(k)acephenanthrene" "3:4-dimethylene-1:2-benzanthracene" "benz(k)acephenanthrylene, 4,5-dihydro-" "4,5-dihydrocyclopenta[de]tetraphene" "cyclopenta[de]benz[a]anthracene,4,5-dihydro-" "benz[k]acephenanthrylene,4,5-dihydro- (6ci,8ci,9ci); 3,4'-ace-1,2-benzanthracene; benz[k]acephenanthrene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   407030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     409.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=591920.0
 }

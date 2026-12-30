@@ -35,6 +35,7 @@ groups
 aliases     ( "n-pentylpentan-1-amine" "diamylamine" "di-n-amylamine" "1-pentanamine, n-pentyl-" "pentylamine, pentyl-" "di-n-pentylamine" "diamyl amine" "amine, dipentyl" "jacmpvxhearcbo-uhfffaoysa-" "dipentylamine, mixture of isomers" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -196260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     586.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=122710.0
 }

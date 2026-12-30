@@ -35,6 +35,7 @@ groups
 aliases     ( "5-n-butyl-4-nonene" "4-nonene, 5-butyl-" "5-butyl-non-4-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -204220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     651.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=130250.0
 }

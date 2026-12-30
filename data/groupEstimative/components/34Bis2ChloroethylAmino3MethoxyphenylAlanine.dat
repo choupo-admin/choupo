@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-3-[4-[bis(2-chloroethyl)amino]-3-methoxy-phenyl]propanoic acid" "p-bis(2-chloroethyl)amino-o-methoxyphenylalanine" "3p" "alanine, 3-(4-(bis(2-chloroethyl)amino)-3-methoxyphenyl)-" "2-amino-3-[4-[bis(2-chloroethyl)amino]-3-methoxyphenyl]propanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -536630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     771.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-137830.0
 }

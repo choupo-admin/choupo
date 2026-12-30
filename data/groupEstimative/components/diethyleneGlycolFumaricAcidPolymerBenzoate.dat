@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-but-2-enedioic acid;2-(2-hydroxyethyloxy)ethyl benzoate" "2-butenedioic acid (2e)-, polymer with 2,2'-oxybis(ethanol), benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1413070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     954.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1076720.0
 }

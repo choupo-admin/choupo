@@ -35,6 +35,7 @@ groups
 aliases     ( "3-phenoxypropanoic acid" "propanoic acid, 3-phenoxy-" "phenoxypropionic acid" "beta-phenoxypropionic acid" "b-phenoxypropionate" "3-phenoxypropionate" "3-phenoxy-propanoate" "beta-phenoxypropionate" "b-phenoxypropionic acid" "a-phenoxypropionic acid" "3-phenoxy-propanoic acid" "propionicacid, 3-phenoxy- (6ci,7ci,8ci); 3-phenoxypropanoic acid; 3-phenoxypropionicacid; phenoxy-b-propionicacid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -475050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     464.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-311600.0
 }

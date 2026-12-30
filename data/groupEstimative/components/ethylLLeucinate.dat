@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl (2s)-2-azanyl-4-methyl-pentanoate" "(s)-ethyl 2-amino-4-methylpentanoate" "l-leucine, ethyl ester" "(s)-ethyl-2-amino-4-methylpentanoate" "ethyl (2s)-2-amino-4-methylpentanoate" "leucine,ethyl ester, l- (8ci); (+)-l-leucine ethyl ester; ethyl l-leucinate; ethylleucinate; leucine ethyl ester; o-ethyl-l-leucine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -502500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     551.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-232320.0
 }

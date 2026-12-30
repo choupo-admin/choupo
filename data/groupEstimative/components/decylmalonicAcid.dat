@@ -35,6 +35,7 @@ groups
 aliases     ( "2-decylpropanedioic acid" "2-decyl-malonic acid" "2-decylmalonic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1017470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     759.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-631680.0
 }

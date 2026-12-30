@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(phenylmethyl)piperidine" "piperidine, 2-benzyl-" "2-benzyl-piperidine" "piperidine, 2-(phenylmethyl)-" "(2r)-2-benzylpiperidine" "(2s)-2-benzylpiperidine" "piperidine,2-(phenylmethyl)-" "piperidine, 2-(phenylmethyl)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   37650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     480.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=274730.0
 }

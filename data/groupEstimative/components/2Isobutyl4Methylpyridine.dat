@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methyl-2-(2-methylpropyl)pyridine" "4-methyl-2-(2-methyl-propyl)-pyridine" "pyridine, 4-methyl-2-(2-methylpropyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   2840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     436.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=210710.0
 }

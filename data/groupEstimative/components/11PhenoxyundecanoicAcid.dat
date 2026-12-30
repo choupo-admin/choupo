@@ -35,6 +35,7 @@ groups
 aliases     ( "undecanoic acid, 11-phenoxy-" "undecanoic acid,11-phenoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -640170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     776.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-244240.0
 }

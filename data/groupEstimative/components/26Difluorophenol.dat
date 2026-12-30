@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-bis(fluoranyl)phenol" "phenol, 2,6-difluoro-" "2,6- difluorophenol" "2,6-difluoro-phenol" "ckkovfgibxceij-uhfffaoysa-" "s123" "ffp" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -511640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     366.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-441820.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3-fluoranyl-2-methoxy-aniline" "3-fluoro-o-anisidine" "3-fluoro-2-methoxy-phenylamine" "2-amino-6-fluoroanisole" "3-fluoro-2-methoxy-benzenamine" "3-fluoro-2-methoxyphenylamine" "benzenamine, 3-fluoro-2-methoxy-" "3-fluoro-2-methoxybenzenenamine" "zr cf bo1" "3-fuloro-2-methoxyaniline" "437-83-2 3-fluoro-2-methoxyaniline" "n664" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -268760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     404.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-132150.0
 }

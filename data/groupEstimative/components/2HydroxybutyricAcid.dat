@@ -35,6 +35,7 @@ groups
 aliases     ( "2-oxidanylbutanoic acid" "2-hydroxybutanoic acid" "alpha-hydroxybutyrate" "alpha-hydroxybutyric acid" "butanoic acid, 2-hydroxy-" "2-hydroxy-butanoic acid" "alpha-hydroxybutanoic acid" "butyric acid, 2-hydroxy-" "alpha-hydroxy-n-butyric acid" "alpha-hydroxybutanoate" "2-hydroxybutyrate" "s-2-hydroxybutyric acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -633670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     406.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-500370.0
 }

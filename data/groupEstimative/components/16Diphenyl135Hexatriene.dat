@@ -35,6 +35,7 @@ groups
 aliases     ( "6-phenylhexa-1,3,5-trienylbenzene" "1,6-diphenyl-1,3,5-hexatriene, scint" "benzene, 1,1'-(1e,3z,5e)-1,3,5-hexatriene-1,6-diylbis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   409870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     624.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=566160.0
 }

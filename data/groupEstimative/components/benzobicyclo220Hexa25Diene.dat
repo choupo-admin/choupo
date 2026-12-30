@@ -35,6 +35,7 @@ groups
 aliases     ( "benzobicyclo[2.2.0]hexa-2,5-diene" "tricyclo[4.4.0.02,5]deca-1(10),3,6,8-tetraene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   191030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     175.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=311760.0
 }

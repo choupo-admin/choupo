@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-7-[(1s,2s,3s,5r)-2-[(e,3s)-4-(3-chloranylphenoxy)-3-oxidanyl-but-1-enyl]-3,5-bis(oxidanyl)cyclopentyl]hept-5-enoic acid" "dalmazin [veterinary] (tn)" "(z)-7-[(1s,2s,3s,5r)-2-[(e,3s)-4-(3-chlorophenoxy)-3-hydroxybut-1-enyl]-3,5-dihydroxycyclopentyl]-5-heptenoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -998650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     950.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-462740.0
 }

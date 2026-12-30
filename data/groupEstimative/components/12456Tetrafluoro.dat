@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4,5,6-tetrakis(fluoranyl)benzene-1,3-diamine" "1,3-diaminotetrafluorobenzene" "tetrafluoro-meta-phenylenediamine" "2,4,5,6-tetrafluorobenzene-1,3-diamine" "1,3-diamino-2,4,5,6-tetrafluorobenzene" "2,4,5,6-tetrafluoro-1,3-phenylenediamine" "tetrafluoro-m-phenylenediamine" "1,3-benzenediamine, 2,4,5,6-tetrafluoro-" "2,4,5,6-tetrafluoro-m-phenylene diamine" "2,4,5,6-tetrafluorophenylene-1,3-diamine" "tetrafluorobenzene-1,3-diamine" "m-phenylenediamine,4,5,6-tetrafluoro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -704850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-582440.0
 }

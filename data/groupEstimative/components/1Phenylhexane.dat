@@ -35,6 +35,7 @@ groups
 aliases     ( "hexylbenzene" "benzene, hexyl-" "n-hexylbenzene" "hexane, 1-phenyl-" "hexane, 1-phenyl- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -54480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     517.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=162570.0
 }

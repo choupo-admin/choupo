@@ -35,6 +35,7 @@ groups
 aliases     ( "5-methylbicyclo[2.2.1]hept-2-ene-5-carboxamide" "2-methylbicyclo[2.2.1]hept-5-ene-2-carboxamide" "5-endo-methyl-2-norbornene-5-exo-carboxamide" "5-exo-methyl-2-norbornene-5-endo-carboxamide" "2-norbornene-5-exo-carboxamide, 5-endo-methyl-" "(1r,4r,5s)-5-methylbicyclo[2.2.1]hept-2-ene-5-carboxamide" "bicyclo(2.2.1)hept-5-ene-2-carboxamide, 2-methyl-, endo-" "bicyclo(2.2.1)hept-5-ene-2-carboxamide, 2-methyl-, endo- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -115760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     414.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=88590.0
 }

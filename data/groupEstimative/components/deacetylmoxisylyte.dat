@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[2-(dimethylamino)ethoxy]-2-methyl-5-propan-2-yl-phenol" "deacetylthymoxamine" "desacetylthymoxamine" "carvacrol, 5-(2-(dimethylamino)ethoxy)-" "phenol, 4-(2-(dimethylamino)ethoxy)-5-isopropyl-2-methyl-" "(2-(4-hydroxy-2-isopropyl-5-methylphenoxy)ethyl)dimethylamine" "phenol, 4-(2-(dimethylamino)ethoxy)-2-methyl-5-(1-methylethyl)-" "16809-53-3 (hydrochloride)" "4-(2-dimethylaminoethyloxy)-2-methyl-5-propan-2-ylphenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -365980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     626.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=8870.0
 }

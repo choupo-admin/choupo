@@ -35,6 +35,7 @@ groups
 aliases     ( "cryptand 21" "1,4,10-trioxa-7,13-diaza-cyclopentadecane" "kryptofix 21" "kryptofix(r) 21" "kryptofix&reg; 21" "4,10-diaza-15-crown 5-ether" "4,7,13-trioxa-1,10-diazacyclopentadecane" "4,7,13-trioxa-1,10-diazacyclopentadecane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -550890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     570.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-126360.0
 }

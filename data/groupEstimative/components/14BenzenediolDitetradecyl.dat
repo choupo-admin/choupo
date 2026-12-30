@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-di(tetradecyl)benzene-1,4-diol" "hydroquinone, ditetradecyl-" "ditetradecylhydroquinone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -874650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1420.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=28940.0
 }

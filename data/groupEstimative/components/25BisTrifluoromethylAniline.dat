@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-di(trifluoromethyl)aniline" "2,5-bis(trifluoromethyl)-aniline" "benzenamine, 2,5-bis(trifluoromethyl)-" "1-amino-2,5-bis(trifluoromethyl)benzene" "2,5-bis-(trifluoromethyl)aniline" "2,5-bis(trifluoromethyl)phenylamine" "alpha,alpha,alpha,alpha',alpha',alpha'-hexafluoro-2,5-xylidine" "2,5-bis(trifluoromethyl)benzenamine" "a,a,a,a',a',a'-hexafluoro-2,5-xylidine" "2,5-ditrifluoromethylaniline" "2,5-bis-trifluoromethylaniline" "2,5-bis(trifluoromethyl) aniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1155230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     512.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-987100.0
 }

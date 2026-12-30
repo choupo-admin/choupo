@@ -40,6 +40,7 @@ groups
 aliases     ( "4-prop-2-enoxybenzaldehyde" "p-(allyloxy)benzaldehyde" "p-allyloxybenzaldehyde" "4-(allyloxy)benzaldehyde" "benzaldehyde, 4-(2-propenyloxy)-" "4-(prop-2-en-1-yloxy)benzaldehyde" "4-prop-2-enyloxybenzaldehyde" "4-allyloxy benzaldehyde" "4-allyl-oxybenzaldehyde" "benzaldehyde,4-(2-propen-1-yloxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   44990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     520.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=162900.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethanoic acid;1-phenyl-n-(phenylmethyl)methanamine" "benzenemethanamine, n-(phenylmethyl)-, acetate" "n-(phenylmethyl)benzenemethanamide acetate" "benzenemethanamide, n-(phenylmethyl)-, acetate" "103-49-1 (parent)" "acetic acid; dibenzyl amine" "benzenemethanamine, n-(phenylmethyl)-, acetate (1:1)" "dibenzylamine monoacetate" "acetic acid; n-benzyl-1-phenylmethanamine" "n-benzyl-1-phenylmethanamine acetate (1:1)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -308930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     767.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-50620.0
 }

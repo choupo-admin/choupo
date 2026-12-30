@@ -35,6 +35,7 @@ groups
 aliases     ( "1-cyclopentyl-n-methyl-propan-2-amine" "cyclopentadrin" "cyclonarol" "cyclopentamin" "cyklosan" "sinos" "cyclopentaminum [inn-latin]" "cyclopentamine (pharmacetical)" "1-cyclopentyl-n-methylpropan-2-amine" "2-cyclopentyl-n,1-dimethylethylamine" "n,alpha-dimethylcyclopentaneethylamine" "cyclopentaneethanamine, n,.alpha.-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -120420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     487.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=148400.0
 }

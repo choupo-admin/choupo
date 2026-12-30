@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2,4-bis(bromanyl)butanoate" "ethyl 2,4-dibromobutyrate" "ethyl-2,4-dibrombutanoat" "butanoic acid, 2,4-dibromo-, ethyl ester" "butanoic acid,4-dibromo-, ethyl ester" "butanoic acid,2,4-dibromo-, ethyl ester" "2,4-dibromo-butyric acid ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -437070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     533.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-284530.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r,2s)-cyclohex-4-ene-1,2-dicarboxylic acid" "cis-4-cyclohexene-1,2-dicarboxylic acid" "(1r,2s)-rel-cyclohex-4-ene-1,2-dicarboxylic acid" "4-cyclohexene-1,2-dicarboxylicacid, cis- (8ci);1-cyclohexene-4,5-cis-dicarboxylic acid;cis-4-cyclohexene-1,2-dicarboxylic acid;cis-cyclohexene-4,5-dicarboxylic acid;cis-d4-cyclohexene-1,2-dicarboxylicacid;cis-d4-tetrahydrophthalic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -817230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     463.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-624640.0
 }

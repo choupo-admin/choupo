@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(7-methyloctyl) hexanedioate" "hexanedioic acid, diisononyl ester" "bis(7-methyloctyl) adipate" "diisononyl hexanedioate" "adipic acid, diisononyl ester" "bis(7-methyloctyl)adipate" "hexanedioic acid,1,6-diisononyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1183810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1174.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-474420.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[1-(4-azanyl-3-methyl-phenyl)cyclohexyl]-2-methyl-aniline" "4-[1-(4-amino-3-methylphenyl)cyclohexyl]-2-methylphenylamine" "4,4'-cyclohexane-1,1-diylbis(2-methylaniline)" "benzenamine, 4,4'-cyclohexylidenebis(2-methyl-" "benzenamine, 4,4'-cyclohexylidenebis[2-methyl-" "4-[1-(4-amino-3-methylphenyl)cyclohexyl]-2-methylaniline" "aniline, 4,4'-cyclohexylidenebis(2-methyl-" "o-toluidine,4,4'-cyclohexylidenedi- (8ci);" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   108190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     839.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=455680.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "styrene, .alpha.-ethyl-" "alpha-ethylstyrene" "2-phenyl-1-butene" "(1-ethylvinyl)benzene" "(1-methylenepropyl)benzene" "benzene,(1-methylenepropyl)-" "a-ethylstyrene;styrene, a-ethyl- (7ci,8ci);" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   102440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     430.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=225020.0
 }

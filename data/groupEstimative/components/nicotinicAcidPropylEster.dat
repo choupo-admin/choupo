@@ -35,6 +35,7 @@ groups
 aliases     ( "propyl pyridine-3-carboxylate" "propyl nicotinate" "nicodan percutan" "nicotinic acid, propyl ester (8ci)" "3-pyridinecarboxylic acid, propyl ester" "3-pyridinecarboxylic acid, propyl ester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -277050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     464.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-96010.0
 }

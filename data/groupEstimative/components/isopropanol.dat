@@ -35,6 +35,7 @@ groups
 aliases     ( "propan-2-ol" "2-propanol" "isopropyl alcohol" "sec-propyl alcohol" "2-hydroxypropane" "alkolave" "avantine" "hartosol" "dimethylcarbinol" "takineocol" "alcojel" "avantin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -262760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     314.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-164880.0
 }

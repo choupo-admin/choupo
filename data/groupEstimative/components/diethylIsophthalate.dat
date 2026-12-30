@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl benzene-1,3-dicarboxylate" "1,3-benzenedicarboxylic acid, diethyl ester" "diethyl m-phthalate" "isophthalic acid, diethyl ester" "1,3-benzenedicarboxylic acid, 1,3-diethyl ester" "diethyl isophthlate" "k004" "benzene-1,3-dicarboxylic acid diethyl ester" "1,3-benzenedicarboxylicacid, 1,3-diethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -700510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     613.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-467800.0
 }

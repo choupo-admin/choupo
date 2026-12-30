@@ -35,6 +35,7 @@ groups
 aliases     ( "tributyl orthopropionate" "butane, 1,1',1''-(propylidynetris(oxy))tris-" "butane, 1,1',1''-[propylidynetris(oxy)]tris-" "tributyl ortho propionate" "1,1',1''-(propylidynetris(oxy))tributane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -758340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     735.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-236740.0
 }

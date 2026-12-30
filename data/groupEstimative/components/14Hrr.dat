@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r,3e,5e,7e,9e)-3,7-dimethyl-9-(2,6,6-trimethylcyclohex-2-en-1-ylidene)nona-3,5,7-triene-1,2-diol" "14(r)-hydroxy-retro-vitamin a" "(14r)-14-hydroxy-4,14-retro-retinol" "4,14-retro-retinol, 14-hydroxy-, (14r)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -241890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     966.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=149750.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(6as)-1,10-dimethoxy-6-methyl-5,6,6a,7-tetrahydro-4h-dibenzo[de,g]quinoline-2,9-diol" "uniboldina" "boldin" "boldine chloroform" "(s)-boldine" "1,10-dimethoxy-2,9-dihydroxyaporphine" "1,10-dimethoxy-6a-alpha-aporphine-2,9-diol" "6a-alpha-aporphine-2,9-diol, 1,10-dimethoxy-" "4h-dibenzo(de,g)quinoline-2,9-diol, 5,6,6a,7-tetrahydro-1,10-dimethoxy-6-methyl-, (6as)-" "4h-dibenzo(de,g)quinoline-2,9-diol, 5,6,6a,7-tetrahydro-1,10-dimethoxy-6-methyl-, (s)-" "aprophine alkaloid" "2,9-dihydroxy-1,10-dimethoxyaporphine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -393050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     565.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=30720.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-ditert-butyl-4-[(dimethylamino)methyl]phenol" "2,6-di-tert-butyl-4-(dimethylaminomethyl)phenol" "f 1 (antioxidant)" "2,6-di-tert-butyl-4-(dimethylamino)methylphenol" "n-(3,5-di-tert-butyl-4-hydroxybenzyl)dimethylamine" "phenol, 4-[(dimethylamino)methyl]-2,6-bis(1,1-dimethylethyl)-" "2,6-di-tert-butyl-4-dimethylaminomethylphenol" "2,6-di-tert-butyl-alpha-dimethylamino-p-cresol" "2,6-ditert-butyl-4-(dimethylaminomethyl)phenol" "2,6-di-tert-butyl-alpha-(dimethylamino)-p-cresol" "2,6-di-tert-butyl-.alpha.-(dimethylamino)-p-cresol" "n,n-dimethyl-3,5-di-tert-butyl-4-hydroxybenzylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -307900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     664.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=147250.0
 }

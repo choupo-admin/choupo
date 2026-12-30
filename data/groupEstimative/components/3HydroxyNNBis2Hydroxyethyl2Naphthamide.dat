@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-bis(2-hydroxyethyl)-3-oxidanyl-naphthalene-2-carboxamide" "3-hydroxy-n,n-bis(2-hydroxyethyl)naphthalene-2-carboxamide" "2-naphthalenecarboxamide, 3-hydroxy-n,n-bis(2-hydroxyethyl)-" "2-hydroxynaphthalene-3-carbonyldiethanolamide" "2-hydroxy-3-naphthoic acid diethanolamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -463620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     689.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-161550.0
 }

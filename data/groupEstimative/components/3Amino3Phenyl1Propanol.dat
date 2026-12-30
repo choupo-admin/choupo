@@ -35,6 +35,7 @@ groups
 aliases     ( "3-azanyl-3-phenyl-propan-1-ol" "3-amino-3-phenylpropan-1-ol" "dl-beta-phenylalaninol" "3-phenyl-dl-beta-alaninol" "3-amino-3-phenyl-propan-1-ol" "1-propanol, 3-amino-3-phenyl-" "(1-amino-3-hydroxyprop-1-yl)benzene" "dl-a-phenylalaninol" "(r)-?phenylalaninol" "1-propanol, 3-amino-3-phenyl" "aa260" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -116280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     493.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=64500.0
 }

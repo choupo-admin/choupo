@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(propan-2-ylamino)propanenitrile" "propionitrile, 3-(isopropylamino)-" "propanenitrile, 3-[(1-methylethyl)amino]-" "propanenitrile, 3-((1-methylethyl)amino)-" "3-(isopropylamino)propionitrile" "propanenitrile,3-[(1-methylethyl)amino]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   45900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     426.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=219770.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-diacetyloxypropyl dodecanoate" "dodecanoic acid, ester with 1,2,3-propanetriol diacetate" "dodecanoic acid, ester with 1,2,3 propanetriol diacetate" "dodecanoic acid, 2,3-bis(acetyloxy)propyl ester" "lauric acid, ester with hydroxypropanediyl diacetate" "dodecanoic acid, esterwith 1,2,3-propanetriol diacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1392610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1040.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-824450.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethyl-4,6-dimethyl-aniline" "2-ethyl-4,6-dimethylaniline" "2,4-xylidine, 6-ethyl-" "benzenamine,2-ethyl-4,6-dimethyl-" "2,4-xylidine,6-ethyl- (6ci); 2,4-dimethyl-6-ethylaniline; 2-ethyl-4,6-dimethylaniline;6-ethyl-2,4-xylidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -13820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     472.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=183290.0
 }

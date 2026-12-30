@@ -35,6 +35,7 @@ groups
 aliases     ( "1-chloranyl-3,7,11-trimethyl-dodeca-2,6,10-triene" "2,6,10-dodecatriene, 1-chloro-3,7,11-trimethyl-" "2,6,10-dodecatriene, 1-chloro-3,7,11-trimethyl-, (z,e)-" "2,6,10-dodecatriene, 1-chloro-3,7,11-trimethyl-, (2e,6e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -46380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     741.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=278500.0
 }

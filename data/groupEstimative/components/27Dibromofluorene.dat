@@ -35,6 +35,7 @@ groups
 aliases     ( "2,7-bis(bromanyl)-9h-fluorene" "2,7-dibromo-9h-fluorene" "fluorene, 2,7-dibromo-" "9h-fluorene, 2,7-dibromo-" "fluorene,7-dibromo-" "9h-fluorene,7-dibromo-" "2,7-dibromo-9h-fluorene," "l136" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   273650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     439.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=366180.0
 }

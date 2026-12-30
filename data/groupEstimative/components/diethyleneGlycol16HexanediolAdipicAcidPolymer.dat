@@ -35,6 +35,7 @@ groups
 aliases     ( "hexanedioic acid;hexane-1,6-diol;2-(2-hydroxyethyloxy)ethanol" "adipic acid, 1,6-hexanediol, diethylene glycol polyester" "hexanedioic acid, polymer with 1,6-hexanediol and 2,2'-oxybis(ethanol)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2038490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1315.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1465780.0
 }

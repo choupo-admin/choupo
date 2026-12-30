@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1-bis(hydroxymethyl)-3-octadecyl-urea" "urea, n,n-bis(hydroxymethyl)-n'-octadecyl-" "n,n-bis(hydroxymethyl)-n'-octadecylurea" "1,1-bis(hydroxymethyl)-3-octadecylurea" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -772810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1159.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-76450.0
 }

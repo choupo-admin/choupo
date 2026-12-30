@@ -35,6 +35,7 @@ groups
 aliases     ( "tridecan-2-one" "methyl undecyl ketone" "mathyl undecyl kepoje" "tridecanone" "hendecyl methyl ketone" "2-tridecanone (natural)" "2-tridecankje" "tridec-12-en-2-one" "h645" "methylundecyl ketone;tridecan-2-one;tridecanone-2;" "2td" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -424230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     689.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-70340.0
 }

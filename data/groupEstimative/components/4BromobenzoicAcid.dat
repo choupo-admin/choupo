@@ -35,6 +35,7 @@ groups
 aliases     ( "4-bromanylbenzoic acid" "p-bromobenzoic acid" "benzoic acid, 4-bromo-" "benzoic acid, p-bromo-" "p-carboxybromobenzene" "p-bromobenzenecarboxylic acid" "4-bromo-benzoic acid" "z82" "4-brom-benzoesaeure" "4-carboxybromobenzene" "para bromo benzoic acid" "'lgc' (4008)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -286690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     420.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-218750.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "2-fluoranyl-3-(trifluoromethyl)benzaldehyde" "2-fluoro-3-trifluoromethylbenzaldehyde" "2-fluoro-3-trifluoromethyl-benzaldehyde" "a, a, a,2-tetrafluoro-m-tolualdehyde" "benzaldehyde,2-fluoro-3-(trifluoromethyl)-" "alpha,alpha,alpha,2-tetrafluoro-m-tolualdehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -711600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     517.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-622810.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(4-carboxyphenyl)benzoic acid" "4,4'-biphenyldicarboxylic acid" "4,4'-bibenzoic acid" "4,4'-diphenic acid" "p,p'-diphenic acid" "4,4'-dicarboxybiphenyl" "[1,1'-biphenyl]-4,4'-dicarboxylic acid" "usaf do-69" "bibenzoic acid" "4,4'-dibenzoic acid" "4,4'-biphenyl dicarboxylic acid" "(1,1'-biphenyl)-4,4'-dicarboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -582710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     582.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-415260.0
 }

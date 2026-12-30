@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[[2,4,6-tris(iodanyl)-3-oxidanyl-phenyl]methyl]butanoic acid" "teridax" "acido iofenoico" "triiodoethionic acid" "acide iophenoique [inn-french]" "acidum iophenoicum [inn-latin]" "alpha-ethyl-3-hydroxy-2,4,6-triiodohydrocinnamic acid" "alpha-(2,4,6-triiodo-3-hydroxybenzyl)butyric acid" "alpha-ethyl-3-hydroxy-2,4,6-triiodobenzenepropanoic acid" "alpha-ethyl-beta-(3-hydroxy-2,4,6-triiodophenyl)propionic acid" "hydrocinnamic acid, alpha-ethyl-3-hydroxy-2,4,6-triiodo-" "acide iophenoique" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -370500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     696.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-201350.0
 }

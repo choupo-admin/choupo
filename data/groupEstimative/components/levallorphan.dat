@@ -35,6 +35,7 @@ groups
 aliases     ( "naloxiphan" "lorfan" "levallorphane" "levallorphanum" "levalorfano" "levallofano [dcit]" "17-allylmorphinan-3-ol" "levallorphane [inn-french]" "levallorphanum [inn-latin]" "levallofano" "levallorphan [inn:ban]" "n-allyl-3-hydroxymorphinan" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   32700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     640.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=420540.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-diethylbut-2-yn-1-amine" "n,n-diethyl-2-butyn-1-amine" "but-2-ynyldiethylamine" "diethylamino-2-butyn" "2-butyn-1-amine,n,n-diethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   131380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     455.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=330060.0
 }

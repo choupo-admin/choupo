@@ -35,6 +35,7 @@ groups
 aliases     ( "1-bromanyl-3,5-dimethyl-benzene" "1-bromo-3,5-dimethylbenzene" "benzene, 1-bromo-3,5-dimethyl-" "3,5-dimethylbromobenzene" "m-xylene, 5-bromo-" "5-bromo-1,3-dimethylbenzene" "5-bromo-1,3-xylene" "5-bromo-3,5-dimethylbenzene" "1-bromo-3,5-dimethyl benzene" "5-bromo-meta-xylene" "1-bromo-3, 5-dimethylbenzene" "1-bromo-3,5-dimethyl-benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   31470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     399.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=123950.0
 }

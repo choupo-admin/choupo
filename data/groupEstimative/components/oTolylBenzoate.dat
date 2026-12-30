@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-methylphenyl) benzoate" "2-methylphenyl benzoate" "benzoic acid, o-tolyl ester" "benzoic acid, 2-methylphenyl ester" "benzoic acid o-tolyl ester" "benzoic acid, methylphenyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -187980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     533.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-28180.0
 }

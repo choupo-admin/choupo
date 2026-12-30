@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2,4,4-trimethylpentan-2-yl)benzene-1,4-diol" "1,4-benzenediol, 2-(1,1,3,3-tetramethylbutyl)-" "1,4-benzenediol,2-(1,1-dimethylhexyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -467880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     570.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-124150.0
 }

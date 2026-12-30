@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(3,4,5-trimethoxyphenyl)propionic acid" "3,4,5-trimethoxyhydrocinnamic acid" "3,4,5-trimethoxydihydrocinnamic acid" "3,4,5-trimethoxyphenylpropionic acid" "benzenepropanoic acid, 3,4,5-trimethoxy-" "beta-(3,4,5-trimethoxy phenyl)propionic acid" "3-(3',4',5'-trimethoxyphenyl)propionic acid" "brd-k95734889-001-01-9" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -835820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     585.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-525230.0
 }

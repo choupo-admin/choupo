@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(2-azanylethyl)phenol" "4-(2-aminoethyl)phenol" "p-tyramine" "uteramine" "4-hydroxyphenethylamine" "tocosine" "systogene" "tyrosamine" "tyramin" "2-(4-hydroxyphenyl)ethylamine" "phenol, 4-(2-aminoethyl)-" "p-hydroxyphenylethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -115440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     439.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=40720.0
 }

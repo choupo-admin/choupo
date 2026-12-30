@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-bis(chloranyl)-3-methyl-aniline" "benzenamine, 2,4-dichloro-3-methyl-" "2,4-dichloro-3-methylphenylamine" "2,4-dichloro-m-toluidine" "2,4-dichloro-3-methyl-phenylamine" "2,6-dichloro-3-aminotoluene" "benzenamine,2,4-dichloro-3-methyl-" "m-toluidine,2,4-dichloro- (8ci);2,4-dichloro-3-methylaniline;2,6-dichloro-3-aminotoluene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   16620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     422.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=134170.0
 }

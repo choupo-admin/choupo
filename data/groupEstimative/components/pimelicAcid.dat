@@ -35,6 +35,7 @@ groups
 aliases     ( "heptanedioic acid" "pimelate" "pileric acid" "heptandioic acid" "1,5-pentanedicarboxylic acid" "6-carboxyhexanoate" "heptane-1,7-dioic acid" "6-carboxyhexanoic acid" "1,7-heptanedioic acid" "pml" "pimelic acids" "heptandioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -888350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     534.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-679760.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-octadecoxyethanenitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -423470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     952.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=145700.0
 }

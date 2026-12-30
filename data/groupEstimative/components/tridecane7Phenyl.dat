@@ -35,6 +35,7 @@ groups
 aliases     ( "tridecan-7-ylbenzene" "7-phenyltridecane" "benzene, (1-hexylheptyl)-" "tridecane, 7-phenyl- (8ci)" "benzene, (1-hexylheptyl)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -204240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     780.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=219070.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(ch3och2)-pyridine" "pyridine, 2-(methoxymethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -50710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     346.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=92520.0
 }

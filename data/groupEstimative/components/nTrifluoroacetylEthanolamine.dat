@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,2-tris(fluoranyl)-n-(2-hydroxyethyl)ethanamide" "n-(2-hydroxyethyl)trifluoroacetamide" "2,2,2-trifluoro-n-(2-hydroxyethyl)acetamide" "n-(trifluoroacetyl)ethanolamine" "n-(2-hydroxyethyl)-2,2,2-trifluoroacetamide" "n-trifluoroacetyl-2-aminoethanol" "npsvcxhbjvbbad-uhfffaoysa-" "acetamide,2,2,2-trifluoro-n-(2-hydroxyethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -934310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     486.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-775140.0
 }

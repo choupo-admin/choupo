@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranyl-1-thiophen-2-yl-butan-1-one" "4-chloro-2'-butyrothienone" "4-chloro-1-(2-thienyl)butan-1-one" "3-chloropropyl 2-thienyl ketone" "4-chlorobutyrothiophene" ".gamma.-chloro-2-butyrothienone" "4-chloro-1-(thiophen-2-yl)butan-1-one" "4-chloro-1-(2-thienyl)-1-butanone" "4-chloro-1-thiophen-2-ylbutan-1-one" "1-butanone, 4-chloro-1-(2-thienyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -106600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     488.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=10040.0
 }

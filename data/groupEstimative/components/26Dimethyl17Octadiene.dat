@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-dimethylocta-1,7-diene" "1,7-octadiene, 2,6-dimethyl-" "2,6-dimethyl-1,7-octadiene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -13940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     522.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=198010.0
 }

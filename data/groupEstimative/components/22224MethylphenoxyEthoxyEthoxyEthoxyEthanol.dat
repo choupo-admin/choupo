@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[2-[2-(4-methylphenoxy)ethoxy]ethoxy]ethoxy]ethanol" "ethanol, 2-(2-(2-(2-(methylphenoxy)ethoxy)ethoxy)ethoxy)-" "ethanol, 2-[2-[2-[2-(methylphenoxy)ethoxy]ethoxy]ethoxy]-" "tetraethylene oxide monocresylate" "2-(2-(2-(2-(methylphenoxy)ethoxy)ethoxy)ethoxy)ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -808980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     723.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-378620.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-3-(9-octadecenylamino)propiononitrile" "propanenitrile, 3-[(9z)-9-octadecen-1-ylamino]-" "propanenitrile,3-[(9z)-9-octadecen-1-ylamino]-" "propanenitrile,3-(9-octadecenylamino)-, (z)-; propanenitrile, 3-[(9z)-9-octadecenylamino]-(9ci); propionitrile, 3-(9-octadecenylamino)-, (z)- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -141200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1014.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=428730.0
 }

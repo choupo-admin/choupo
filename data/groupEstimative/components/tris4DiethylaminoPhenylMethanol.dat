@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(diethylamino)-" "a," "a-bis(4-(diethylamino)phenyl)benzenemethanol" "p,p',p''-tris(diethylamino)trityl alcohol" "4-(diethylamino)-alpha,alpha-bis(4-(diethylamino)phenyl)benzenemethanol" "benzenemethanol, 4-(diethylamino)-alpha,alpha-bis(4-(diethylamino)phenyl)-" "benzenemethanol, 4-(diethylamino)-.alpha.,.alpha.-bis[4-(diethylamino)phenyl]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   33620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1086.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=716840.0
 }

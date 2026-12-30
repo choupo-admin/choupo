@@ -35,6 +35,7 @@ groups
 aliases     ( "tricos-1-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -392620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1047.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=230620.0
 }

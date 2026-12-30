@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 3-chloranylbut-2-enoate" "2-butenoic acid, 3-chloro-, ethyl ester, (e)-" "2-butenoic acid, 3-chloro-, ethyl ester, (z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -392760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     463.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-250990.0
 }

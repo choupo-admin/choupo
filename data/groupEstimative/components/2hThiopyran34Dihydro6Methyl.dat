@@ -35,6 +35,7 @@ groups
 aliases     ( "6-methyl-3,4-dihydro-2h-thiopyran" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     408.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=91990.0
 }

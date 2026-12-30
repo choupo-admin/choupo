@@ -35,6 +35,7 @@ groups
 aliases     ( "nonanedioic acid, bis(2,2,4-trimethylpentyl) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1221950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1135.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-460320.0
 }

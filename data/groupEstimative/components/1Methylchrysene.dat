@@ -35,6 +35,7 @@ groups
 aliases     ( "chrysene, 1-methyl-" "1-methyl chrysene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   339840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     444.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=512570.0
 }

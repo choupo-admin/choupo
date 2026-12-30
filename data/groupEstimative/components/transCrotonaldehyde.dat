@@ -35,6 +35,7 @@ groups
 aliases     ( "(E)-but-2-enal" "(2E)-2-Butenal" "(E)-2-Butenal" "(E)-But-2-en-1-al" "(E)-Crotonaldehyde" "2(E)-Butenal" "2-Butenal, (2E)-" "2-Butenal, (E)-" "Crotonaldehyde, (E)-" "Crotonaldehyde, (E)- (8CI)" "topanel ca" "trans-2-buten-1-al" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -94250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     323.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-36500.0
 }

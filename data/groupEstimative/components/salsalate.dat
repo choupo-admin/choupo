@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-hydroxyphenyl)carbonyloxybenzoic acid" "sasapyrine" "disalcid" "salicylsalicylic acid" "disalicylic acid" "saloxium" "sasapyrinum" "diacesal" "diplosal" "disalyl" "nobacid" "salical" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -715560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     613.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-526710.0
 }

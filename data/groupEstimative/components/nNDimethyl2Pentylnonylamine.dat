@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethyl-2-pentyl-nonan-1-amine" "n,n-dimethyl-2-pentylnonan-1-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -311320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     785.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=192180.0
 }

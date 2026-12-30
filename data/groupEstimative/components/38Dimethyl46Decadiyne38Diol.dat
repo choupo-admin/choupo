@@ -35,6 +35,7 @@ groups
 aliases     ( "3,8-dimethyldeca-4,6-diyne-3,8-diol" "4,6-decadiyne-3,8-diol, 3,8-dimethyl-" "4,6-decadiyne-3,8-diol,3,8-dimethyl-" "3,8-dimethyl-4,6-decadiyn-3,8-diol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -68370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     590.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=187800.0
 }

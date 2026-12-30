@@ -35,6 +35,7 @@ groups
 aliases     ( "n-propylnaphthalen-2-amine" "n-propyl-2-naphthalenamine" "2-naphthalenamine, n-propyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   157950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=357400.0
 }

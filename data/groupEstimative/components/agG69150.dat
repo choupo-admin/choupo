@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-bis(oxidanyl)propyl 2-methylprop-2-enoate;2-oxidanyloctadecanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1690110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1466.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-935470.0
 }

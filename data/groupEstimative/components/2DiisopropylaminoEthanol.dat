@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[di(propan-2-yl)amino]ethanol" "(diisopropylamino)ethanol" "2-diisopropylaminoethanol" "n,n-diisopropylethanolamine" "n,n-diisopropyl ethanolamine" "diisopropylethanolamine" "ethanol, 2-[bis(1-methylethyl)amino]-" "ethanol, 2-(diisopropylamino)-" "diisopropyl ethanolamine" "n,n-diisopropylaminoethanol" "(n,n-diisopropylamino)ethanol" "2-(diisopropylamino)ethyl alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -303710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     515.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-14440.0
 }

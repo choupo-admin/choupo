@@ -35,6 +35,7 @@ groups
 aliases     ( "7-(ethylamino)-4,6-dimethyl-chromen-2-one" "4,6-dimethyl-7-(ethylamino)coumarin" "7-ethylamino-4,6-dimethyl coumarin" "2h-1-benzopyran-2-one, 7-(ethylamino)-4,6-dimethyl-" "7-(ethylamino)-4,6-dimethylchromen-2-one" "7-(ethylamino)-4,6-dimethyl-2h-chromen-2-one" "4,6-dimethyl-7-ethylamino coumarin" "4,6-dimethyl-7-ethylaminocoumarin" "7-ethylamino-4,6-dimethyl-chromen-2-one" "coumarin, 7-(ethylamino)-4,6-dimethyl-" "7-(ethylamino)-4,6-dimethyl-2-benzopyrone" "6-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -227730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     518.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=22010.0
 }

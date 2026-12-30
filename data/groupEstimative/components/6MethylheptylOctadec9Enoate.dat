@@ -35,6 +35,7 @@ groups
 aliases     ( "9-octadecenoic acid (9z)-, isooctyl ester" "agn-pc-03ldps" "6-methylheptyl (e)-octadec-9-enoate" "9-octadecenoic acid(9z)-, isooctyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -785310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1203.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-64550.0
 }

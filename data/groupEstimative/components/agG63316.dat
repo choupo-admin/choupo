@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(2-azanylethyl)-n-(2-hydroxyethyl)-16-methyl-heptadecanamide" "n-(2-aminoethyl)-n-(2-hydroxyethyl)-16-methylheptadecanamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -666180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1148.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=43410.0
 }

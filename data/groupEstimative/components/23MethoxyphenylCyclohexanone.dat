@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3-methoxyphenyl)cyclohexan-1-one" "cyclohexanone, 2-(3-methoxyphenyl)-" "cyclohexanone,2-(3-methoxyphenyl)-" "2-(3-methoxyphenyl)-cyclohexan-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -302190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-41780.0
 }

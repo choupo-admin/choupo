@@ -35,6 +35,7 @@ groups
 aliases     ( "n'-[2-(3-azanylpropylamino)ethyl]propane-1,3-diamine" "1,5,8,12-tetraazadodecane" "1,2-bis(3-aminopropylamino)ethane" "n,n'-bis(gamma-aminopropyl)diaminoethane" "n,n'-bis(3-aminopropyl)-1,2-diaminoethane" "n,n'-di(3-aminopropyl)-1,2-ethylenediamine" "1,3-propanediamine, n,n''-1,2-ethanediylbis-" "1,3-propanediamine, n,n''-ethylenebis-" "1,3-propanediamine, n1,n1'-1,2-ethanediylbis-" "n1,n1'-(ethane-1,2-diyl)bis(propane-1,3-diamine)" "1,8,12-tetraazadodecane" "1, n,n''-ethylenebis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -33930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     652.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=328160.0
 }

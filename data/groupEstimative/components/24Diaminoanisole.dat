@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methoxybenzene-1,3-diamine" "1,3-benzenediamine, 4-methoxy-" "4-methoxy-m-phenylenediamine" "m-diaminoanisole" "2,4-diaminoanisol" "m-phenylenediamine, 4-methoxy-" "pelagol l" "pelagol da" "pelagol grey l" "furro l" "4-methoxy-3-phenylenediamine" "2,4-diamineanisole" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -38860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     424.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=129110.0
 }

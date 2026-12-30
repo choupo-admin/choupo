@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,2-tris(chloranyl)-1-(2-chlorophenyl)-1-(4-chlorophenyl)ethanol" "2,2,2-trichloro-1-(2-chlorophenyl)-1-(4-chlorophenyl)ethanol" "benzenemethanol, 2-chloro-.alpha.-(4-chlorophenyl)-.alpha.-(trichloromethyl)-" "benzenemethanol, 4-chloro-.alpha.-(2-chlorophenyl)-.alpha.-(trichloromethyl)-" "2,4'-dichloro-" "a-(trichloromethyl)benzhydrol" "2-chloro-" "a-(4-chlorophenyl)-" "a-(trichloromethyl)benzenemethanol" "4-chloro-alpha-(2-chlorophenyl)-alpha-(trichloromethyl)benzenemethanol" "benzenemethanol, 4-chloro-alpha-(2-chlorophenyl)-alpha-(trichloromethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -130600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     616.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=81770.0
 }

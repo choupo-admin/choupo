@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-chlorophenyl)-2-methyl-propanoic acid" "2-(4-chlorophenyl)-2-methylpropionic acid" "2-(p-chlorophenyl)-2-methylpropionic acid" "4-chloro-alpha,alpha-dimethylphenylacetic acid" "4-chloro-.alpha.,.alpha.-dimethylphenylacetic acid" "4-chloro-a,a-dimethylphenylacetic acid" "hydratropicacid, p-chloro-a-methyl-(6ci,7ci); hydratropic acid, a-methyl-p-chloro- (8ci); 2-(4-chlorophenyl)-2-methylpropanoic acid;2-(4-chlorophenyl)-2-methylpropionic acid; 2-(p-chlorophenyl)-2-methylpropionicacid; 4-chloro-a,a-dimethylbenzeneacetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -399430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     480.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-216900.0
 }

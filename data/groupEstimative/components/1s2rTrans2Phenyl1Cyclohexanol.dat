@@ -35,6 +35,7 @@ groups
 aliases     ( "(1s,2r)-2-phenylcyclohexan-1-ol" "(1s,2r)-2-phenylcyclohexanol" "(1s,2r)-trans-2-phenyl-1-cyclohexanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -172730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     495.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=42490.0
 }

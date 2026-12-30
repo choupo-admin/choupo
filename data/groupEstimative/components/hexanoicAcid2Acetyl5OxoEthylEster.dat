@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-ethanoyl-5-oxidanylidene-hexanoate" "2-acetyl-5-oxo-hexanoic acid ethyl ester" "ethyl2-acetyl-5-oxohexanoate" "ethyl 2-acetyl-5-oxohexanoate" "hexanoic acid,2-acetyl-5-oxo-, ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -797450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     640.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-537330.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 3-(4-hydroxyphenyl)propanoate" "benzenepropanoic acid, 4-hydroxy-, methyl ester" "hydrocinnamic acid, p-hydroxy-, methyl ester" "methyl p-hydroxyhydrocinnamate" "4-hydroxyhydrocinnamic acid methyl ester" "4-[(3s)-3-hydroxy-3-methoxypropyl]phenol" "3-(4-hydroxyphenyl)propionic acid methyl ester" "benzenepropanoic acid,4-hydroxy-, methyl ester" "5k3" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -507790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     516.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-319260.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r,3r,4s,5s)-2,3,4,5-tetrakis(oxidanyl)hexanal" "6-deoxy-l-mannose" "l-rha" "locaose" "l-mannomethylose" "(2r,3r,4s,5s)-2,3,4,5-tetrahydroxyhexanal" "rhamnose, l-" "isodulcitol" "rns" "l-mannopyranose, 6-deoxy-" "alpha-l-rhamnoside" "rhamnose (van)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -882790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     573.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-656920.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "5-butyl-2-methyl-phenol" "5-butyl-o-cresol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -222620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     498.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-10100.0
 }

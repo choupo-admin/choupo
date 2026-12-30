@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(phenylmethyl)butan-1-amine" "butylbenzylamine" "n-benzyl-n-butylamine" "n-benzylbutylamine" "benzenemethanamine, n-butyl-" "n-benzylbutan-1-amine" "benzylbutylamine" "benzyl(butyl)amine" "benzylamine, n-butyl-" "n-n-butylbenzylamine" "n-(n-butyl)benzylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   19630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     518.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=243540.0
 }

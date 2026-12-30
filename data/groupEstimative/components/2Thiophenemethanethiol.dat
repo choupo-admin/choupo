@@ -35,6 +35,7 @@ groups
 aliases     ( "thiophen-2-ylmethanethiol" "thenyl mercaptan" "2-thenylmercaptan" "2-thienylmethanethiol" "thiophene-2-methanethiol" "2-thienylmethane-1-thiol" "2-(mercaptomethyl)thiophene" "(thiophen-2-yl)methanethiol;2-(mercaptomethyl)thiophene;2-thienylmethanethiol;2-thienylmethyl mercaptan;thenyl mercaptan;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   122120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     374.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=155020.0
 }

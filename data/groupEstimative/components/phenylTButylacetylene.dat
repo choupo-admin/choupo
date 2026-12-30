@@ -35,6 +35,7 @@ groups
 aliases     ( "3,3-dimethylbut-1-ynylbenzene" "(3,3-dimethyl-but-1-ynyl)-benzene" "phenyl-tert-butyl-acetylene" "(3,3-dimethyl-1-butynyl)benzene" "(3,3-dimethylbut-1-yn-1-yl)benzene" "benzene, (3,3-dimethyl-1-butynyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   209070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     449.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=368210.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(phenylmethyl)-1,3-dioxane" "2-phenylmethyl-1,3-dioxane" "1,3-dioxane, 2-(phenylmethyl)-" "phenyl acetaldehyde cyclic acetal with trimethylene glycol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -243520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     344.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=6360.0
 }

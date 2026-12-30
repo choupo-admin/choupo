@@ -35,6 +35,7 @@ groups
 aliases     ( "4,4-dimethylcyclopent-2-en-1-one" "4,4-dimethylcyclopent-2-enone" "4,4-dimethyl-cyclopent-2-en-1-one" "2-cyclopenten-1-one,4,4-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -192010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     331.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-53510.0
 }

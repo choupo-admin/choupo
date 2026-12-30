@@ -40,6 +40,7 @@ groups
 aliases     ( "2,2,6,6-tetramethyl-1,3,5,7-tetrahydrosilolo[3,4-f][2]benzosilole" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -154810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     693.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=102120.0
 }

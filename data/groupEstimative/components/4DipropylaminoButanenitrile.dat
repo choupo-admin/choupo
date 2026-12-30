@@ -35,6 +35,7 @@ groups
 aliases     ( "4-di-n-propylaminobutyronitrile" "4-(di-n-propylamino)butyronitrile" "butanenitrile, 4-(dipropylamino)-" "4-dipropylaminobutyronitrile" "4-(n,n-dipropylamino)butyronitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -17320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     567.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=277280.0
 }

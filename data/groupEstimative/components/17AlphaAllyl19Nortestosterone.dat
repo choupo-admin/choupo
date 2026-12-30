@@ -35,6 +35,7 @@ groups
 aliases     ( "(8r,9s,10r,13s,14s,17r)-13-methyl-17-oxidanyl-17-prop-2-enyl-1,2,6,7,8,9,10,11,12,14,15,16-dodecahydrocyclopenta[a]phenanthren-3-one" "17-alpha-allyl-17-beta-hydroxyestr-4-en-3-one" "estr-4-en-3-one, 17-alpha-allyl-17-beta-hydroxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -344760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     690.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=130800.0
 }

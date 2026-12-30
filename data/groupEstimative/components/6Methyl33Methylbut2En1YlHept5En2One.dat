@@ -35,6 +35,7 @@ groups
 aliases     ( "6-methyl-3-(3-methylbut-2-enyl)hept-5-en-2-one" "2,7-nonadiene,2,8-dimethyl-5-acetyl-" "5-hepten-2-one, 6-methyl-3-(3-methyl-2-butenyl)-" "5-hepten-2-one, 6-methyl-3-(3-methyl-2-buten-1-yl)-" "3-(3-methyl-2-butenyl)-6-methyl-5-hepten-2-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -214650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     658.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=70560.0
 }

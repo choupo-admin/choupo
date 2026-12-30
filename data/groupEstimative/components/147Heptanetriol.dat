@@ -35,6 +35,7 @@ groups
 aliases     ( "heptane-1,4,7-triol" "1,7-heptanetriol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -649780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     571.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-404840.0
 }

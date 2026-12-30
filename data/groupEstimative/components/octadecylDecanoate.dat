@@ -35,6 +35,7 @@ groups
 aliases     ( "decanoic acid, octadecyl ester" "decanoic acid,octadecyl ester" "decanoic acid octadecyl ester" "we(18:0/10:0)" "octadecylcaprate; octadecyl decanoate; stearyl caprate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -938530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1297.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-125490.0
 }

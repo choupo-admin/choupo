@@ -35,6 +35,7 @@ groups
 aliases     ( "piperidine-2-carboxylic acid" "pipecolinic acid" "dl-pipecolinic acid" "2-piperidinecarboxylic acid" "homoproline" "pipecolate" "dihydrobaikiane" "dl-pipecolic acid" "hexahydropicolinic acid" "piperolinic acid" "l-pipecolicacid" ".alpha.-pipecolinic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -425310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     406.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-232110.0
 }

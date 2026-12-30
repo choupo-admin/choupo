@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethylhex-2-en-1-ol" "2-hexen-1-ol, 2-ethyl-, (e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -253250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     507.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-48670.0
 }

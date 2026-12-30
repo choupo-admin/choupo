@@ -35,6 +35,7 @@ groups
 aliases     ( "(4.2.2)-propella-2,4,7,9-tetraene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   244450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     326.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=320040.0
 }

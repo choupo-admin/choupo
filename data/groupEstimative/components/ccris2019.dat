@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r,2r)-1,2-dihydrochrysene-1,2-diol" "trans-1,2-dihydro-1,2-dihydroxychrysene" "trans-1,2-dihydroxy-1,2-dihydrochrysene" "1,2-chrysenediol, 1,2-dihydro-, (e)-" "trans-(+-)-1,2-dihydro-1,2-chrysenediol" "1,2-chrysenediol, 1,2-dihydro-, trans-(+-)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -30970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     466.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=194760.0
 }

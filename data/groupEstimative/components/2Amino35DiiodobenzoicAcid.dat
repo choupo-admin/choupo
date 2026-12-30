@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-3,5-bis(iodanyl)benzoic acid" "3,5-diiodoanthranilic acid" "benzoic acid, 2-amino-3,5-diiodo-" "anthranilic acid, 3,5-diiodo-" "anthranilic acid,5-diiodo-" "2-amino-3,5-diiodo-benzoic acid" "3,5-diiodoanthranillic acid" "benzoic acid,2-amino-3,5-diiodo-" "3,5-diiodo-2-aminobenzoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -148430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     519.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-69640.0
 }

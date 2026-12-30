@@ -35,6 +35,7 @@ groups
 aliases     ( "3-thiophenecarboxylic acid" "3-thenoic acid" "3-thiophenezoic acid" "beta-thiophenic acid" "3-carboxythiophene" "3-thiophenic acid" "3-thiophenoic acid" "3-thienylcarboxylic acid" "thiophene-3-carboxylicacid" "beta-thiophenecarboxylic acid" ".beta.-thiophenecarboxylic acid" "3-thiophene carboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -266630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     365.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-218280.0
 }

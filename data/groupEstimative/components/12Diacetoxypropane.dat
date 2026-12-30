@@ -35,6 +35,7 @@ groups
 aliases     ( "2-acetyloxypropyl ethanoate" "propylene glycol diacetate" "propylene diacetate" "1,2-propanediol, diacetate" "propylene acetate" "1,2-propanediol diacetate" "methylethylene acetate" "methylethylene diacetate" "1,2-propylene glycol diacetate" "propane-1,2-diyl diacetate" "1,2-propylene diacetate" "propyleneglycol diacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -827650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     521.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-615120.0
 }

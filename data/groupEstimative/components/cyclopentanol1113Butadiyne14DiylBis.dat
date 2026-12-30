@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[4-(1-oxidanylcyclopentyl)buta-1,3-diynyl]cyclopentan-1-ol" "cyclopentanol,(1,3-butadiyne-1,4-diyl)bis- (9ci)" "1-[4-(hydroxycyclopentyl)buta-1,3-diynyl]cyclopentan-1-ol" "1,1'-buta-1,3-diyne-1,4-diyldicyclopentanol" "1,4-bis(1-hydroxycyclopentyl)-1,3-butadiyne" "1-[4-(1-hydroxycyclopentyl)buta-1,3-diynyl]cyclopentan-1-ol" "1,4bis(1hydroxycyclopentyl)1,3butadiyne;1,4bis(1hydroxycyclopentyl)butadiyne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   59290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     784.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=261080.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(diphenylmethyl)oxy-8-methyl-8-azabicyclo[3.2.1]octane" "3-(diphenylmethoxy)-8-methyl-8-azabicyclo[3.2.1]octane" "3-benzhydryloxy-8-methyl-8-azabicyclo[3.2.1]octane" "benzatropina" "benzatropine" "benzatropinum" "cogentinol" "cogentine" "benzatropine [inn]" "tropine benzohydryl ether" "nk 02" "8-azabicyclo[3.2.1]octane, 3-(diphenylmethoxy)-8-methyl-, endo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   45420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     576.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=455790.0
 }

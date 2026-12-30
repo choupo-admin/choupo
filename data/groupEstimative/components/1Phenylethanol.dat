@@ -35,6 +35,7 @@ groups
 aliases     ( "methylphenyl carbinol" "alpha-methylbenzyl alcohol" "styrallyl alcohol" "1-phenethyl alcohol" "1-phenylethan-1-ol" "styralyl alcohol" "(1-hydroxyethyl)benzene" "alpha-phenylethanol" "methylphenylcarbinol" "phenylmethylcarbinol" "benzenemethanol, .alpha.-methyl-" "ethanol, 1-phenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -129430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     402.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-10370.0
 }

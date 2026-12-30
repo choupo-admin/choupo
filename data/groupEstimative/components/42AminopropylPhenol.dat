@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(2-azanylpropyl)phenol" "hydroxyamphetamine" "norpholedrine" "hydroxyamfetamine" "paredrine" "oksamfetamin" "oxamfetamin" "oxamphetamine" "oxamphetaminium" "norveritol" "paradrine" "paredrinex" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -141360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     468.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=46700.0
 }

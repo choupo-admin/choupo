@@ -35,6 +35,7 @@ groups
 aliases     ( "methylsulfanylethyne" "ch3sc.equiv.ch" "(methylsulfanyl)ethyne" "ethyne, (methylthio)-" "agn-pc-0d9h0v" "ethyne, (methylthio)-(9ci)" "sulfide,ethynyl methyl (6ci,7ci,8ci); (methylthio)ethyne; 1-(methylthio)ethyne; ethynylmethyl sulfide; methyl ethynyl sulfide; methylthioacetylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   228520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     303.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=230570.0
 }

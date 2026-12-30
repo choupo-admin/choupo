@@ -37,6 +37,7 @@ groups
 aliases     ( "1-fluoranyl-4-$l^{1}-oxidanyl-benzene" "4-f-phenoxy" "1-fluoro-4-" "(4-fluorophenyl)oxidanyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -82410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     357.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-40010.0
 }

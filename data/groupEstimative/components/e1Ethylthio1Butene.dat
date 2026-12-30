@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-1-ethylsulfanylbut-1-ene" "(e)-1-ethylthio-1-butene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -8080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     444.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=112980.0
 }

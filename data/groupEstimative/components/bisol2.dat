@@ -35,6 +35,7 @@ groups
 aliases     ( "ethanedioic acid;n,n,n',n'-tetramethylmethanediamine" "n,n,n',n'-tetramethylmethanediamine ethanedioate" "methanediamine, n,n,n',n'-tetramethyl-, ethanedioate" "oxalic acid; n,n,n',n'-tetramethylmethanediamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -864910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     674.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-562960.0
 }

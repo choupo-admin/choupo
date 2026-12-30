@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propan-2-ylaniline" "o-isopropylaniline" "o-aminoisopropylbenzene" "o-cumidine" "benzenamine, 2-(1-methylethyl)-" "2-aminocumene" "2-(propan-2-yl)aniline" "o-isopropyl aniline" "2-isopropyl aniline" "2-aminoisopropylbenzene" "aniline, o-isopropyl-" "2-(1-methylethyl)benzenamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   24480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     436.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=191690.0
 }

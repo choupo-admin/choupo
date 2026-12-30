@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-but-2-en-1-ol" "2-buten-1-ol, (z)-" "2-buten-1-ol, (2z)-" "2-buten-1-ol" "(cis)-2-butenol" "(cis)-but-2-enol" "(cis)-crotyl alcohol" "(z)-but-2-enol" "(cis)-2-buten-1-ol" "(cis)-2-butenyl alcohol" "(2z)-but-2-en-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -160900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     356.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-73800.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-(2-sulfanylethoxy)ethoxy]ethanethiol" "triglycol dimercaptan" "1,2-bis(2-mercaptoethoxy)ethane" "2,2'-(ethylenedioxy)diethanethiol" "3,6-dioxa-1,8-octane-dithiol" "triethyleneglycol dimercaptan" "2-[2-(2-sulfanylethoxy)ethoxy]ethane-1-thiol" "ethanethiol, 2,2'-(1,2-ethanediylbis(oxy))bis-" "ethanethiol, 2,2'-[1,2-ethanediylbis(oxy)]bis-" "1,8-dimercapto-3,6-dioxaoctane" "ethanethiol,2'-(ethylenedioxy)di-" "ethanethiol, 2,2'-(ethylenedioxy)di-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -354650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     537.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-151580.0
 }

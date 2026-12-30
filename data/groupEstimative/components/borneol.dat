@@ -35,6 +35,7 @@ groups
 aliases     ( "4,7,7-trimethylbicyclo[2.2.1]heptan-3-ol" "isoborneol" "(+/-)-borneol" "d-borneol" "(+)-borneol" "(-)-borneol" "1,7,7-trimethylbicyclo[2.2.1]heptan-2-ol" "bicyclo[2.2.1]heptan-2-ol, 1,7,7-trimethyl-" "sumatra camphor" "dl-isoborneol" "endo-2-bornanol" "(+/-)-isoborneol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -272720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     490.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-20500.0
 }

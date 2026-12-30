@@ -40,6 +40,7 @@ groups
 aliases     ( "diethynyl-bis[(4-methoxyphenyl)methyl]silane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   201730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     797.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=454460.0
 }

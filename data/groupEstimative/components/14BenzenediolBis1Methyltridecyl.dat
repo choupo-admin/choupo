@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-di(tetradecan-2-yl)benzene-1,4-diol" "1,4-benzenediol, 2,5-di-sec-tetradecyl-" "bis(1-methyltridecyl)hydroquinone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -885210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1401.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=24060.0
 }

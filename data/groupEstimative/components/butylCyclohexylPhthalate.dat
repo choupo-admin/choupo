@@ -35,6 +35,7 @@ groups
 aliases     ( "o1-butyl o2-cyclohexyl benzene-1,2-dicarboxylate" "phthalic acid, butyl cyclohexyl ester" "cyclohexyl butyl phthalate" "1,2-benzenedicarboxylic acid, butyl cyclohexyl ester" "butyl cyclohexyl benzene-1,2-dicarboxylate" "1,2-benzenedicarboxylic acid, 1-butyl 2-cyclohexyl ester" "1, butyl cyclohexyl ester" "phthalic acid, butyl cyclohexyl ester (8ci)" "1-o-butyl 2-o-cyclohexyl benzene-1,2-dicarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -770030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     816.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-392830.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-(methoxymethyl)cyclohexyl]methanol" "agn-pc-02pt4g" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -479560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     495.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-200180.0
 }

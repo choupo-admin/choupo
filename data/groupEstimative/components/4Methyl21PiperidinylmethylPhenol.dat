@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methyl-2-(piperidin-1-ylmethyl)phenol" "phenol, 4-methyl-2-(1-piperidinylmethyl)-" "4-methyl-2-(piperidylmethyl)phenol" "alpha2-piperidino-2,4-xylenol" "4-methyl-2-(piperidinomethyl)phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -115550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     584.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=161780.0
 }

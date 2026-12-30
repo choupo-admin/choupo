@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-5-(4-methoxyphenyl)phenol" "3-hydroxy-4'-methoxy-4-aminodiphenyl" "4-amino-4'-methoxy-3-biphenylol" "2-amino-5-(4-methoxyphenyl)phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -137270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     526.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=70970.0
 }

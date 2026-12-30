@@ -35,6 +35,7 @@ groups
 aliases     ( "aniline, 2,4-dimethyl-6-tert-butyl-" "2-(tert-butyl)-4,6-dimethylphenylamine" "benzenamine, 2-(1,1-dimethylethyl)-4,6-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -63850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     511.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=202970.0
 }

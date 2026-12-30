@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxy-4-methyl-pentane" "agn-pc-01m6dy" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -330590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     420.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-101820.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-bis(fluoranyl)benzoic acid" "benzoic acid, 2,6-difluoro-" "2,6-difluorobenzoicacid" "qvr bf ff" "benzoic acid,6-difluoro-" "2,6-difluoro-benzoic acid" "wt029" "385-00-2 2,6-difluorobenzoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -716710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     426.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-632320.0
 }

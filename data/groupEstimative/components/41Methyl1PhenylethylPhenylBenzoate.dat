@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-(2-phenylpropan-2-yl)phenyl] benzoate" "phenol, 4-(1-methyl-1-phenylethyl)-, benzoate" "phenol, 4-(1-methyl-1-phenylethyl)-, 1-benzoate" "p-cumylphenyl benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -125320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     699.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=154430.0
 }

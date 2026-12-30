@@ -35,6 +35,7 @@ groups
 aliases     ( "1-phenyl-4-(phenylmethyl)benzene" "benzylbiphenyl" "1,1'-biphenyl, 4-(phenylmethyl)-" "4-benzyl-biphenyl" "4-phenyldiphenylmethane" "1-benzyl-4-phenylbenzene" "1-phenyl-4-benzylbenzene" "1, 4-(phenylmethyl)-" "agplqtqfizboli-uhfffaoysa-" "4-(phenylmethyl)-1,1'-biphenyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   262630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     570.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=436700.0
 }

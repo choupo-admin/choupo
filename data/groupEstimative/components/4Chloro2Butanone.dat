@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranylbutan-2-one" "4-chlorobutan-2-one" "2-butanone, 4-chloro-" "1-chloro-3-butanone" "4-chloro-butan-2-one" "2-chloroethyl methyl ketone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -254210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     371.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-158050.0
 }

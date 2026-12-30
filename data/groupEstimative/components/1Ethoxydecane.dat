@@ -35,6 +35,7 @@ groups
 aliases     ( "alcohols, c10-12, ethoxylated propoxylated" "decyl ethyl ether" "ethyl decyl ether" "alcohols, c1o-12, ethoxylated propoxylated" "(c10-c12) alkyl alcohol, ethoxylate, propoxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -423230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     634.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-54840.0
 }

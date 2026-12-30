@@ -35,6 +35,7 @@ groups
 aliases     ( "(3s)-3-(4-bromophenyl)-n,n-dimethyl-3-pyridin-2-yl-propan-1-amine;(z)-but-2-enedioic acid" "(+)-brompheniramine maleate" "disomer" "disomer maleate" "drixoral" "disophrol" "d-brompheniramine maleate" "brompheniramine d-form maleate" "dimegan" "halin" "alahist  ir" "alahist  pe" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -568110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     993.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-179940.0
 }

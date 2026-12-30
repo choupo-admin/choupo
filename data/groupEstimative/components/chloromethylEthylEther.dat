@@ -35,6 +35,7 @@ groups
 aliases     ( "chloromethyloxyethane" "chloromethoxyethane" "ethane, (chloromethoxy)-" "(chloromethoxy)ethane" "ether, chloromethyl ethyl" "ethoxychloromethane" "ethoxymethyl chloride" "ethoxy methyl chloride" "ethyl chloromethyl ether" "ether,chloromethyl ethyl (6ci,7ci,8ci);chloromethoxyethane;ethoxychloromethane;ethoxymethyl chloride;ethyl chloromethyl ether;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -253210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     317.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-142550.0
 }

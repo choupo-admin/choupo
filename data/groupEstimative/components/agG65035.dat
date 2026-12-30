@@ -35,6 +35,7 @@ groups
 aliases     ( "4,6-bis(ethoxycarbonyl)benzene-1,3-dicarboxylic acid" "4,6-bis(ethoxycarbonyl)isophthalic acid" "1,2,4,5-benzenetetracarboxylic acid, 1,5-diethyl ester" "1,2,4,5-benzenetetracarboxylic acid 1,5-diethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1465270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     785.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1158040.0
 }

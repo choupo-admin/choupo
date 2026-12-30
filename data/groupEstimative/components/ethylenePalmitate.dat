@@ -35,6 +35,7 @@ groups
 aliases     ( "2-hexadecanoyloxyethyl hexadecanoate" "palmitic acid, ethylene ester" "hexadecanoic acid, 1,2-ethanediyl ester" "ethylene dipalmitate" "ethylene glycol dipalmitate" "ethane-1,2-diyl palmitate" "ethylene glycol dihexadecanoate" "1,2-di-o-hexadecanoylethanediol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1379650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1582.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-385340.0
 }

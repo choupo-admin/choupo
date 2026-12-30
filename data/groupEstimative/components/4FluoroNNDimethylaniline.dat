@@ -35,6 +35,7 @@ groups
 aliases     ( "4-fluoranyl-n,n-dimethyl-aniline" "n,n-dimethyl-4-fluoroaniline" "p-fluoro-n,n-dimethylaniline" "benzenamine,4-fluoro-n,n-dimethyl-" "n-(4-fluorophenyl)-n,n-dimethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -111970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     402.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=35230.0
 }

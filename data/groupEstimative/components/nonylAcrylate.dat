@@ -35,6 +35,7 @@ groups
 aliases     ( "nonyl prop-2-enoate" "n-nonyl acrylate" "acrylic acid, nonyl ester" "2-propenoic acid, nonyl ester" "2-propenoic acid, nonylester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -482860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     670.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-172370.0
 }

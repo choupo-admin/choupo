@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methyl-2-propan-2-yl-cyclopent-2-en-1-one" "2-isopropyl-3-methylcyclopent-2-en-1-one" "3-methyl-2-propan-2-ylcyclopent-2-en-1-one" "2-cyclopenten-1-one, 3-methyl-2-(1-methylethyl)-" "2-cyclopenten-1-one,3-methyl-2-(1-methylethyl)-" "2-cyclopenten-1-one,2-isopropyl-3-methyl- (7ci,8ci); 2-isopropyl-3-methyl-2-cyclopentenone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -256410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     360.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-45170.0
 }

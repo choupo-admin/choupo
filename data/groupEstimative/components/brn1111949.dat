@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methyl-5-phenyl-2-(trifluoromethyl)-1,3-oxazolidine" "4-methyl-5-phenyl-2-trifluoromethoxazolidine" "oxazolidine, 4-methyl-5-phenyl-2-trifluoromethyl-" "oxazolidine, 4-methyl-5-phenyl-2-(trifluoromethyl)-" "agn-pc-00sppe" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -705310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     341.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-404720.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-phenylbutan-1-amine" "benzenebutanamine" "1-amino-4-phenylbutane" "4-phenylbutylammonium chloride" "4-phenyl-butylamine" "phenylbutylamine, 4-" "4-phenyl-1-butylamine" "agnfwizbeatiak-uhfffaoysa-" "butylamine, 4-phenyl-, hydrochloride" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   20590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     490.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=212180.0
 }

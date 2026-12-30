@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-diethylhepta-2,6-dienal" "(2e,4s)-2,4-diethylhepta-2,6-dienal;(2e)-2,4-diethylhepta-2,6-dienal;2,4-diethylhepta-2,6-dienal;(2e,4r)-2,4-diethylhepta-2,6-dienal;(e)-2,4-diethylhepta-2,6-dienal;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -128370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     578.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=99290.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3-pentadecylphenoxy)butanoic acid" "butanoic acid, 2-(3-pentadecylphenoxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -822040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1072.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-188950.0
 }

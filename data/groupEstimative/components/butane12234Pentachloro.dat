@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2,2,3,4-pentakis(chloranyl)butane" "agn-pc-00kvb8" "1,2,2,3,4-pentachlorobutane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -218620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     430.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-76450.0
 }

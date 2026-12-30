@@ -35,6 +35,7 @@ groups
 aliases     ( "5-butan-2-yl-2,2-dimethyl-oxolane" "furan, tetrahydro-2,2-dimethyl-5-(1-methylpropyl)-" "5-butan-2-yl-2,2-dimethyloxolane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -331630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     461.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-31890.0
 }

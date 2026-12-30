@@ -40,6 +40,7 @@ groups
 aliases     ( "2-hexadecylsulfonyl-3-methyl-butanoic acid" "butanoic acid, 2-(hexadecylsulfonyl)-3-methyl-" "2-hexadecylsulfonyl-3-methylbutanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1332820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1266.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-724510.0
 }

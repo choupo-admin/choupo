@@ -35,6 +35,7 @@ groups
 aliases     ( ""4',4""(5"")-di-tert-butyldicyclohexano-18-crown-6"" "4 inverted exclamation marka,4 inverted exclamation marka(5 inverted exclamation marka)-di-tert-butyldicyclohexano-18-crown-6" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1378090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     801.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-372740.0
 }

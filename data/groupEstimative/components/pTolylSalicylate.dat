@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-methylphenyl) 2-oxidanylbenzoate" "p-cresyl salicylate" "4-methylphenyl salicylate" "salicylic acid, p-tolyl ester" "benzoic acid, 2-hydroxy-, 4-methylphenyl ester" "4-methylphenyl 2-hydroxybenzoate" "salicylic acid p-tolyl ester" "(4-methylphenyl) 2-hydroxybenzoate" "salicylic acid 4-methylphenyl ester" "benzoic acid,2-hydroxy-, 4-methylphenyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -365290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     560.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-182800.0
 }

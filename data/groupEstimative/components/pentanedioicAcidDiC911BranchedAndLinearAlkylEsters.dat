@@ -35,6 +35,7 @@ groups
 aliases     ( "o5-[(3r)-nonan-3-yl] o1-[(2r)-2-propylhexyl] pentanedioate" "5-o-[(3r)-nonan-3-yl] 1-o-[(2r)-2-propylhexyl] pentanedioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1163170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1135.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-482840.0
 }

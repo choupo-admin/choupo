@@ -35,6 +35,7 @@ groups
 aliases     ( "1-ethenoxydodecane" "dodecyl vinyl ether" "lauryl vinyl ether" "dodecane, 1-(ethenyloxy)-" "1-(vinyloxy)dodecane" "1-(ethenyloxy)dodecane" "dodecane,1-(ethenyloxy)-" "r835" "ether,dodecyl vinyl (6ci,7ci,8ci); dodecyl vinyl ether; lauryl vinyl ether; rapi-cureddve" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -339080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     708.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=49840.0
 }

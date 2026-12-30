@@ -35,6 +35,7 @@ groups
 aliases     ( "naphthalene, 1-propyl-" "propylnaphthalene" "naphthalene, propyl-" "1-n-propylnaphthalene" "agn-pc-03d4et" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   104480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     440.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=268010.0
 }

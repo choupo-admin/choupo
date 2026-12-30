@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2-bis(chloranyl)-1,1,2,2-tetrakis(fluoranyl)ethane" "1,2-dichlorotetrafluoroethane" "cryofluorane" "ethane, 1,2-dichloro-1,1,2,2-tetrafluoro-" "1,2-dichloro-1,1,2,2-tetrafluoroethane" "frigiderm" "arcton 33" "cryofluoranum [latin]" "f 114 (halocarbon)" "r 114 (halocarbon)" "cryofluoranum [inn-latin]" "ethane, dichlorotetrafluoro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -918030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     349.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-831460.0
 }

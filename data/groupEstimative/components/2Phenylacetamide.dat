@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylethanamide" "benzeneacetamide" "phenylacetamide" "alpha-toluamide" "alpha-phenylacetamide" "acetamide, 2-phenyl-" "phenylacetic acid amide" "phenyl-beta-acetylamine" "alpha-toluimidic acid" "2-phenyl-acetamide" "phenyl acetamide" ".alpha.-toluamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -50710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     439.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=66420.0
 }

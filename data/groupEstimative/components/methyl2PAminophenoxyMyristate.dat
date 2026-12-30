@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-(4-azanylphenoxy)tetradecanoate" "methyl 2-(4-aminophenoxy)tetradecanoate" "tetradecanoic acid, 2-(4-aminophenoxy)-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -672700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     966.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-122640.0
 }

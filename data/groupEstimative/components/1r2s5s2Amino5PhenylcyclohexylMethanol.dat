@@ -35,6 +35,7 @@ groups
 aliases     ( "[(1r,2s,5s)-2-azanyl-5-phenyl-cyclohexyl]methanol" "((2s,5s,1r)-2-amino-5-phenylcyclohexyl)methan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -179920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     543.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=109650.0
 }

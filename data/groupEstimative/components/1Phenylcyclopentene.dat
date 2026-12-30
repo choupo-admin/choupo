@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopenten-1-ylbenzene" "benzene, 1-cyclopenten-1-yl-" "1-cyclopentenyl-benzene" "cyclopent-1-enylbenzene" "1-cyclopentenylbenzene" "benzene,1-cyclopenten-1-yl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   93290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     426.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=218740.0
 }

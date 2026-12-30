@@ -35,6 +35,7 @@ groups
 aliases     ( "tritriacont-1-ene" "tritriacontene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -599020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1436.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=314820.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[tert-butyl(2-hydroxyethyl)amino]ethanol" "tert-butyldiethanolamine" "2,2'-(tert-butylimino)diethanol" "2,2-(tert-butylimino)diethanol" "ethanol, 2,2'-(tert-butylimino)di-" "ethanol, 2,2'-((1,1-dimethylethyl)imino)bis-" "ethanol, 2,2'-[(1,1-dimethylethyl)imino]bis-" "2,2'-((1,1-dimethylethyl)imino)bisethanol" "ethanol, 2,2'-(tert-butylimino)di- (6ci,7ci,8ci)" "n-tert-butyl diethanolamine" "xhjgxooomkcjpp-uhfffaoysa-" "[2,2-(tert-butylimino)diethanol]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -454130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     546.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-143540.0
 }

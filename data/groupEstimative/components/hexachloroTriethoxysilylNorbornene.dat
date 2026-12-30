@@ -41,6 +41,7 @@ groups
 aliases     ( "triethoxy-[1,2,3,4,7,7-hexakis(chloranyl)-5-bicyclo[2.2.1]hept-2-enyl]silane" "triethoxy(1,4,5,6,7,7-hexachloro-5-norbornen-2-yl)silane" "silane, triethoxy(1,4,5,6,7,7-hexachlorobicyclo[2.2.1]hept-5-en-2-yl)-" "silane, triethoxy(1,4,5,6,7,7-hexachlorobicyclo(2.2.1)hept-5-en-2-yl)-" "silane,triethoxy(1,4,5,6,7,7-hexachloro-5-norbornen-2-yl)- (8ci)" "silane,triethoxy(1,4,5,6,7,7-hexachlorobicyclo[2.2.1]hept-5-en-2-yl)-" "triethoxy(1,4,5,6,7,7-hexachlorobicyclo[2.2.1]hept-5-en-2-yl)silane" "triethoxy-(1,2,3,4,7,7-hexachloro-5-bicyclo[2.2.1]hept-2-enyl)silane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -735050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     936.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-344550.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "methylbenzylglyoxal" "2,3-butanedione, 1-phenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -238360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     492.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-112110.0
 }

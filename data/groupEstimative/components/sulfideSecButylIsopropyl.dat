@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propan-2-ylsulfanylbutane" "butane, 2-[(1-methylethyl)thio]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -156500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     471.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=36300.0
 }

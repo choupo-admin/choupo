@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(dimethylamino)-n,n-dimethyl-propanamide" "3-(dimethylamino)-n,n-dimethylpropionamide" "3-dimethylamino-n,n-dimethylpropionamide" "3-(dimethylamino)-n,n-dimethylpropanamide" "propionamide, 3-dimethylamino-n,n-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -165330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     487.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=100700.0
 }

@@ -36,6 +36,7 @@ groups
 aliases     ( "bromanyl-chloranyl-bis(iodanyl)methane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   91610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     351.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=79010.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "icosylbenzene" "1-phenyleicosane" "eicosane, 1-phenyl-" "eicosylbenzene" "n-eicosylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -343440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1062.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=280450.0
 }

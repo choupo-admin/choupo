@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(4-hydroxyphenyl)but-3-en-2-one" "4-hydroxybenzilidene acetone" "3-buten-2-one,4-(4-hydroxyphenyl)-, (3e)-" "3-buten-2-one,4-(4-hydroxyphenyl)-, (e)-;3-buten-2-one, 4-(p-hydroxyphenyl)-, (e)- (8ci);(e)-4-(4-hydroxyphenyl)-3-buten-2-one;4-(4-hydroxyphenyl)-(3e)-buten-2-one;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -185870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     485.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-57590.0
 }

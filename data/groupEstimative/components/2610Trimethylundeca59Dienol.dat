@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6,10-trimethylundeca-5,9-dien-1-ol" "5,9-undecadien-1-ol, 2,6,10-trimethyl-" "2,6,10-trimethyl-5,9-undecadien-1-ol" "(e)-2,6,10-trimethylundeca-5,9-dienol" "5,9-undecadien-1-ol, 2,6,10-trimethyl-, (e)-" "apofarnesol,dihydro-; dihydroapofarnesol" "5,9-undecadien-1-ol,2,6,10-trimethyl-" "5,9-undecadien-1-ol,2,6,10-trimethyl-, (e)-; (e)-2,6,10-trimethyl-5,9-undecadien-1-ol.;(e)-dihydroapofarnesol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -274940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     721.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=71080.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "heptadecanoic acid, 2-ethyl-" "2-ethylheptadecanoicacid" "heptadecanoic acid,2-ethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -791040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     939.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-237250.0
 }

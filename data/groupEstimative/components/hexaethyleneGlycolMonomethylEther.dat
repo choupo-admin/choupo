@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[2-[2-[2-(2-methoxyethoxy)ethoxy]ethoxy]ethoxy]ethoxy]ethanol" "3,6,9,12,15,18-hexaoxanonadecan-1-ol" "hexaethyleneglycol monomethyl ether" "2,5,8,11,14,17-hexaoxanonadecan-19-ol(8ci,9ci);hexaethylene glycol methyl ether;hexaethylene glycol, monomethylether;methoxyhexaethylene glycol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1257200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     780.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-708240.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(3e,6e)-3,7,11-trimethyldodeca-1,3,6,10-tetraene" "farnesene" ".alpha.-farnesene" "(e)-alpha-farnesene" "(e,e)-alpha-farnesene" "2,6,10-trimethyldodeca-2,6,9,11-tetraene" "3,7,11-trimethyl-1,3,6,10-dodecatetraene" "1,3,6,10-dodecatetraene, 3,7,11-trimethyl-" "3,7,11-trimethyldodeca-1,3,6,10-tetraene" "alpha-farnesene (natural)" "trans,trans-alpha-farnesene" "(3e,6e)-alpha-farnesene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   94790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     703.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=378270.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "benzo[a]pyren-9-ol" "9-hydroxybenzo(a)pyrene" "benzo(a)pyren-9-ol" "benzo(a)pyrene, 9-hydroxy-" "9-hydroxy benzopyrene" "benzo[def]chrysen-9-ol" "benzo[pqr]tetraphen-9-ol" "9-hydroxy benzo[a]pyrene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   287500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     398.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=467260.0
 }

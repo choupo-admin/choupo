@@ -37,6 +37,7 @@ groups
 aliases     ( "trideuterio($l^{1}-oxidanyl)methane" "cd3o" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -255770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     254.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-240910.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "octadecanedioic acid, diethyl ester" "octadecanedioic acid,1,18-diethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1131970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1115.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-486380.0
 }

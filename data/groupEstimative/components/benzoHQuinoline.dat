@@ -35,6 +35,7 @@ groups
 aliases     ( "7,8-benzoquinoline" "4-azaphenanthrene" "alpha-naphthoquinoline" ".alpha.-benzoquinoline" "benzo(h)quinoline" "alpha-benzoquinoline" "7,8-bnzoquinoline" "7,8-benoz(h)quinoline" "1-naphthoquinoline" ".alpha.-naphthoquinoline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   328340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     344.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=451710.0
 }

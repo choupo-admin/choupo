@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(pyridin-2-ylmethylamino)propan-2-ol" "2-propanol, 1-((2-pyridinylmethyl)amino)-" "2-propanol, 1-[(2-pyridinylmethyl)amino]-" "1-[(2-pyridinylmethyl)amino]-2-propanol" "n-(2-hydroxypropyl)-2-picolylamine;2-propanol, 1-((2-pyridinylmethyl)amino)-;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -63810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     494.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=164490.0
 }

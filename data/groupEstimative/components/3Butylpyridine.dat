@@ -35,6 +35,7 @@ groups
 aliases     ( "3-n-butylpyridine" "pyridine, 3-butyl-" "1-(3-pyridyl)butane" "3- butylpyridine" "qsnmfwfdofqasv-uhfffaoysa-" "1-(3-pyridyl)butane;3-n-butylpyridine;pyridine, 3-butyl-;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   40230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     412.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=214360.0
 }

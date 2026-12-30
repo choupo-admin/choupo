@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylideneoxolane" "tetrahydrofuranylmethyl" "furan, tetrahydro-2-methylene-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -113470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     265.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=2440.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "[2-(phenylmethyl)-1,3-dioxolan-4-yl]methanol" "1,3-dioxolane-4-methanol, 2-(phenylmethyl)-" "2-benzyl-4-methanol-1,3-dioxane" "2-benzyl-1,3-dioxolan-4-ylmethanol" "2-benzyl-4-hydroxymethyl-1,3-dioxane" "(2-benzyl-1,3-dioxolan-4-yl)methanol" "2-benzyl-4-hydroxymethyl-1,3-dioxolane" "1,3-dioxolane, 2-benzyl-4-hydroxymethyl-" "4-(hydroxymethyl)-2-benzyl-1,3-dioxolane" "1,3-dioxolane-4-methanol, 2-benzyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -409930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     333.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-126070.0
 }

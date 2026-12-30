@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-oxidanylidene-1-oxaspiro[4.5]decane-4-carboxylate" "1-oxaspiro[4.5]decane-4-carboxylic acid, 2-oxo-, methyl ester" "methyl 3-oxo-4-oxaspiro[4.5]decane-1-carboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -756410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     615.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-487190.0
 }

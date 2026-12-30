@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylethyl 2-phenylethanoate" "2-phenylethyl phenylacetate" "benzeneacetic acid, 2-phenylethyl ester" "phenylethyl phenylacetate" "phenethyl 2-phenylacetate" "phenethyl alpha-toluate" "phenylacetic acid, phenethyl ester" "benzylcarbinyl phenylacetate" "benzylcarbinyl alpha-toluate" "2-phenylethyl alpha-toluate" "2-phenylethyl benzeneacetate" "phenethyl .alpha.-toluate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -217790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     617.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1710.0
 }

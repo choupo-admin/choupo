@@ -35,6 +35,7 @@ groups
 aliases     ( "cycloheptanemethanol" "bmcqffxpecpdps-uhfffaoysa-" "(hydroxymethyl)cycloheptane;cycloheptylmethanol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -312520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     507.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-107990.0
 }

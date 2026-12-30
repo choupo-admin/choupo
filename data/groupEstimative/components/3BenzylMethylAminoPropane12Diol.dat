@@ -35,6 +35,7 @@ groups
 aliases     ( "3-[methyl-(phenylmethyl)amino]propane-1,2-diol" "3-(n-benzyl-n-methylamino)-1,2-propanediol" "3-[methylbenzylamino]propane-1,2-diol" "3-(n-benzyl-n-methylamino)propane-1,2-diol" "1,2-propanediol,3-[methyl(phenylmethyl)amino]-" "1,2-propanediol, 3-[methyl(phenylmethyl)amino]-" "3-(n-benzyl-n-methylamino)-1,2-propanediol;3-(n-benzyl-n-methylamino)propane-1,2-diol;3-(n-benzyl-n-methylamino)-1,2-propanediol 96%;3-(n-benzyl-n-methylamino)-1,2-propanediol 96+%" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -276050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     586.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-11150.0
 }

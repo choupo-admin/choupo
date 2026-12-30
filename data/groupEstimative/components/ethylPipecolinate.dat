@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl piperidine-2-carboxylate" "ethyl 2-piperidinecarboxylate" "ethyl pipecolate" "2-piperidinecarboxylic acid, ethyl ester" "ethyl (r)-piperidine-2-carboxylate" "ethyl (s)-piperidine-2-carboxylate" "pipecolic acid ethyl ester" "pipecolinic acid ethyl ester" "szikrghfztytit-uhfffaoysa-" "2-piperidinecarboxylic acid ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -433600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-181730.0
 }

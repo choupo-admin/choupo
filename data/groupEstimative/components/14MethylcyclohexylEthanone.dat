@@ -35,6 +35,7 @@ groups
 aliases     ( "ethanone, 1-(4-methylcyclohexyl)-" "ketone, methyl 4-methylcyclohexyl" "4-methylcyclohexyl methyl ketone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -307690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     460.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-87280.0
 }

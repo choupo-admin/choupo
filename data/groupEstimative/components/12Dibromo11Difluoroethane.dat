@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2-bis(bromanyl)-1,1-bis(fluoranyl)ethane" "dibromodifluoroethane" "genetron 132b-b2" "ethane, dibromodifluoro-" "difluorodibromoethane" "ethane, 1,2-dibromo-1,1-difluoro-" "1,1-difluoro-1,2-dibromoethane" "sgpbabjpta\shicup@" "dpozwtrvxpuoqw-uhfffaoysa-" "ethane,1,2-dibromo-1,1-difluoro-" "1,1-difluoro-1,2-dibromoethane;1,2-dibromo-1,1-difluoroethane; genetron 132b-b2" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -432920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     360.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-392180.0
 }

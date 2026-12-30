@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-methylphenyl)ethanoic acid" "2-methylphenylacetic acid" "(2-methylphenyl)acetic acid" "2-(2-methylphenyl)acetic acid" "2-tolylacetic acid" "o-methylphenylacetic acid" "2-(carboxymethyl)toluene" "2-methyl phenylacetic acid" "2-methylphenyl acetic acid" "rzwgtxhsyzgxkf-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -354300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     447.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-216230.0
 }

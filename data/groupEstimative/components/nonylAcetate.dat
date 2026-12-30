@@ -35,6 +35,7 @@ groups
 aliases     ( "nonyl ethanoate" "acetic acid, nonyl ester" "n-nonyl acetate" "n-nonanyl acetate" "nonanol acetate" "pelargonyl acetate" "n-nonyl ethanoate" "acetate c-9" "1-acetoxynonane" "acetic acid n-nonyl ester" "1-nonyl acetate" "nonyl alcohol, acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -587650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     635.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-268630.0
 }

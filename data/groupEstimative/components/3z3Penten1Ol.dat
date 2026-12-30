@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-pent-3-en-1-ol" "cis-3-penten-1-ol" "3-penten-1-ol, (z)-" "pent-3-en-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -181540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     395.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-65380.0
 }

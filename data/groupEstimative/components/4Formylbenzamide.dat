@@ -40,6 +40,7 @@ groups
 aliases     ( "4-methanoylbenzamide" "benzamide, 4-formyl-" "4-formyl-benzamide" "benzamide,4-formyl-" "agn-pc-00faet" "terephthalaldehydamide(8ci); 4-aminocarbonylbenzaldehyde; 4-carbamoylbenzaldehyde; 4-formylbenzamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   14270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     514.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=100750.0
 }

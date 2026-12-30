@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1-dibutoxy-n,n-dimethyl-methanamine" "n,n-dimethylformamide dibutyl acetal" "1,1-dibutoxy-n,n-dimethylmethanamine" "1,1-dibutoxy-n,n-dimethylmethylamine" "gsffxkgtgpmvlm-uhfffaoysa-" "n,n-dimethylformamide di-n-butylacetal" "n,n-dimethylformamide di-n-butyl acetal" "methanamine,1,1-dibutoxy-n,n-dimethyl-" "m716" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -472560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     613.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-59920.0
 }

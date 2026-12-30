@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 16-methylheptadecanoate" "isooctadecanoic acid, methyl ester" "heptadecanoic acid, 16-methyl-, methyl ester" "16-methylheptadecanoic acid methyl ester" "methyl isooctadecanoate" "heptadecanoic acid,16-methyl-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -758050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     937.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-203710.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methyl-2-propyl-pentan-1-ol" "4-methyl-2-propylpentan-1-ol" "1-pentanol, 4-methyl-2-propyl-" "1-pentanol,4-methyl-2-propyl-" "4-methyl-2-propyl-1-pentanol;4-methyl-2-propylpentanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -391880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     538.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-116800.0
 }

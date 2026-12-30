@@ -35,6 +35,7 @@ groups
 aliases     ( "butan-2-ylcyclopropane" "cyclopropane, sec-butyl-" "sec-butylcyclopropane" "agn-pc-0d749d" "cyclopropane,(1-methylpropyl)-" "cyclopropane, (1-methylpropyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -120290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     328.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=66370.0
 }

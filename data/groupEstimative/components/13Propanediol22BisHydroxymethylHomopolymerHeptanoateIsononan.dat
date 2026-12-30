@@ -35,6 +35,7 @@ groups
 aliases     ( "[2-(heptanoyloxymethyl)-2-(hydroxymethyl)-3-oxidanyl-propyl] 7-methyloctanoate" "polypentaerythritol, esters with enanthylic acid, isononanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1429820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1129.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-768040.0
 }

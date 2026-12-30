@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5,8,11,14,17-hexaoxabicyclo[16.4.0]docosane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1118530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     609.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-504980.0
 }

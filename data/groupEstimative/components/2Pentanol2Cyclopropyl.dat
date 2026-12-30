@@ -35,6 +35,7 @@ groups
 aliases     ( "2-cyclopropylpentan-2-ol" "cyclopropanemethanol, .alpha.-methyl-.alpha.-propyl-" "2-cyclopropyl-2-pentanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -296630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     389.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-56750.0
 }

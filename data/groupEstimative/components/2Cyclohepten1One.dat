@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohept-2-en-1-one" "tropilene" "2-cycloheptenone" "cyclohept-2-enone" "(z)-cyclohept-2-enone" "2-cyclohepten-1-one, (z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -199230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     344.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-64510.0
 }

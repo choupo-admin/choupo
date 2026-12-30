@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(1-methylpiperidin-2-yl)propan-2-one" "1-(1-methyl-2-piperidinyl)acetone" "n-methylpelletierine" "methyl-isopelletierin" "1-(1-methyl-2-piperidyl)acetone" "acetone, (1-methyl-2-piperidyl)-" "2-propanone, (1-methyl-2-piperidinyl)-" "2-propanone,1-(1-methyl-2-piperidinyl)-" "2-propanone, 1-(1-methyl-2-piperidinyl)-, (.+-.)-" "2-propanone, 1-(1-methyl-2-piperidinyl)-, (.+/-.)-" "1-(1-methyl-2-piperidinyl)acetone;isopelletierine, n-methyl- (7ci);1-(1-methylpiperidin-2-yl)propan-2-one;acetone, (1-methyl-2-piperidyl)-;methylisopunicine;n-methylisopelletierine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -213660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     498.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=43310.0
 }

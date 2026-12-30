@@ -35,6 +35,7 @@ groups
 aliases     ( "phenol, 2,6-dipropyl-" "2,6-dipropyl-phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -243260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     537.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1680.0
 }

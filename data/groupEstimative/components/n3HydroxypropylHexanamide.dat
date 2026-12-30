@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(3-oxidanylpropyl)hexanamide" "amides, c6-16, n-(hydroxypropyl)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -440430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     624.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-151450.0
 }

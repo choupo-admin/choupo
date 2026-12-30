@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-2-azanyl-2-phenyl-ethanoic acid" "d-2-phenylglycine" "d-(-)-alpha-phenylglycine" "(r)-(-)-2-phenylglycine" "(r)-phenylglycine" "h-d-phg-oh" "(r)-2-amino-2-phenylacetic acid" "(2r)-2-amino-2-phenylacetic acid" "(r)-(-)-alpha-aminophenylacetic acid" "phenylglycine" "d-(-)-alpha-aminophenylacetic acid" "benzeneacetic acid, alpha-amino-, (alphar)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -293680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     456.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-151010.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-azanyl-n,n-dimethyl-benzamide" "4-(dimethylcarbamyl)aniline" "n,n-dimethyl 4-aminobenzamide" "4-amino-n,n-dimethyl-benzamide" "benzamide, 4-amino-n,n-dimethyl-" "(4-aminophenyl)-n,n-dimethylcarboxamide" "4-(dimethylcarbamoyl)aniline" "benzamide,4-amino-n,n-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -15290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     488.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=175990.0
 }

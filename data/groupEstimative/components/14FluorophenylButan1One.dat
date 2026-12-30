@@ -35,6 +35,7 @@ groups
 aliases     ( "butyrophenone, 4'-fluoro-" "4'-fluorobutyrophenone" "1-butanone, 1-(4-fluorophenyl)-" "1-butanone,1-(4-fluorophenyl)-" "st031" "582-83-2 4'-fluorobutyrophenone" "1-(4-fluorophenyl)-butan-1-one" "butyrophenone,4'-fluoro- (7ci,8ci);4'-fluorobutyrophenone;p-fluorobutyrophenone;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -333360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     491.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-187630.0
 }

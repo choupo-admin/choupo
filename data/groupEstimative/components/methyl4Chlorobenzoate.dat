@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 4-chloranylbenzoate" "methyl p-chlorobenzoate" "4-chlorobenzoic acid methyl ester" "benzoic acid, 4-chloro-, methyl ester" "benzoic acid, p-chloro-, methyl ester" "p-chlorobenzoic acid methyl ester" "methyl-p-chlorobenzoate" "methyl-4-chlorobenzoate" "4-chloro-benzoic acid methyl ester" "benzoic acid, p-chloro-, methyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -316410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     439.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-203040.0
 }

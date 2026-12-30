@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethoxy-1,3-dimethoxy-benzene" "benzene, 2-ethoxy-1,3-dimethoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -432800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     460.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-188530.0
 }

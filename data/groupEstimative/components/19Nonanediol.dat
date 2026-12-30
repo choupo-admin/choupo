@@ -35,6 +35,7 @@ groups
 aliases     ( "nonane-1,9-diol" "nonamethylene glycol" "1,9-dihydroxynonane" ".alpha.,.omega.-nonanediol" "alpha,omega-nonanediol" "r903" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -533550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     608.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-248740.0
 }

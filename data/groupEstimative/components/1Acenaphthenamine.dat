@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2-dihydroacenaphthylen-1-amine" "1,2-dihydroacenaphthylen-1-amine hydrochloride" "1-acenaphthylenamine,1,2-dihydro-" "1-acenaphthenamine(7ci);acenaphthen-1-ylamine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   226400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     337.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=389260.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-decyldodecylcyclohexane" "heneicosane, 11-(cyclohexylmethyl)-" "1-cyclohexyl-2-n-decyldodecane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -572210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1206.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=206890.0
 }

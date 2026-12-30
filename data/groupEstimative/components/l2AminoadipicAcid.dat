@@ -35,6 +35,7 @@ groups
 aliases     ( "(2s)-2-azanylhexanedioic acid" "(s)-2-aminohexanedioic acid" "l-homoglutamic acid" "(2s)-2-aminohexanedioic acid" "l-alpha-aminoadipate" "l-a-aminoadipic acid" "l-alpha-aminoadipic acid" "l-2-amino adipic acid" "l-2-aminoadipate" "l-2-aminohexanedioate" "aminoadipate" "l-2-aminoadipicacid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -839200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     538.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-624170.0
 }

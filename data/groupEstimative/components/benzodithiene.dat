@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-dihydro-1,4-benzodithiine" "1,4-benzodithiene" "2,3-dihydro-1,4-benzodithiin" "1,4-benzodithiin,2,3-dihydro-" "2,3-dihydro-[1,4]benzodithiine" "1,4-benzodithian(8ci);benzodithiene;2,3-dihydro-1,4-benzodithiin;2,3-dihydrobenzo[b][1,4]dithiine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   194110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     427.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=255340.0
 }

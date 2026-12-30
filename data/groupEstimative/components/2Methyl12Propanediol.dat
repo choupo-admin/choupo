@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylpropane-1,2-diol" "1,1-dimethyl-1,2-ethanediol" "1,1-dimethylethylene glycol" "1,2-dihydroxy-2-methylpropane" "1,2-dihydroxyisobutane" "1,2-propanediol, 2-methyl-" "2-hydroxy-2-methyl-1-propyl alcohol" "2-hydroxy-2-methylpropanol" "2-methyl-2-hydroxy-1-propanol" "2-methyl-2-hydroxy-1-propyl alcohol" "2-methyl-2-hydroxypropanol" "isobutene glycol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -439100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     374.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-288000.0
 }

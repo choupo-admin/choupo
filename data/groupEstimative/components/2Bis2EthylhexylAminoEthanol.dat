@@ -35,6 +35,7 @@ groups
 aliases     ( "2-di-(2-ethylhexyl)aminoethanol" "2-(bis(2-ethylhexyl)amino)ethanol" "ethanol, 2-[bis(2-ethylhexyl)amino]-" "ethanol, 2-(bis(2-ethylhexyl)amino)-" "ethanol,2-[bis(2-ethylhexyl)amino]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -510110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     905.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=69760.0
 }

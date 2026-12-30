@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranylbenzene-1,3-diol" "resorcinol, 4-chloro-" "1,3-benzenediol, 4-chloro-" "4-chlorobenzene-1,3-diol" "p-chlororesorcinol" "4-chlororesorcin" "4-chloro-1,3-benzenediol" "6-chlororesorcinol" "1,3-dihydroxy-4-chlorobenzene" "4-chloro-1,3-dihydroxybenzene" "2,4-dihydroxychlorobenzene" "agn-pc-00jg6u" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -301000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     369.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-209120.0
 }

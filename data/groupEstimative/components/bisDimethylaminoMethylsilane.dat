@@ -36,6 +36,7 @@ groups
 aliases     ( "bis(dimethylamino)-methyl-silicon" "silanediamine, n,n,n',n',1-pentamethyl-" "bis(dimethylamino)-methylsilicon" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -67280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     455.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=160400.0
 }

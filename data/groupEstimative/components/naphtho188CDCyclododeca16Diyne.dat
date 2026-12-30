@@ -35,6 +35,7 @@ groups
 aliases     ( "naphtho[1,8',8:c,d]cyclododeca-1,6-diyne" "7,8,14,15-tetradehydro-10,11,12,13-tetrahydro-9h-cyclododeca[de]naphthalene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   594590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     603.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=758760.0
 }

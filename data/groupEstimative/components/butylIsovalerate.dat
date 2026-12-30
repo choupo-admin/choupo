@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl 3-methylbutanoate" "isovaleric acid, butyl ester" "n-butyl isovalerate" "1-butyl isovalerate" "butyl 3-methylbutyrate" "butanoic acid, 3-methyl-, butyl ester" "n-butyl 3-methylbutanoate" "butyl isopentanoate" "butyl isovalerianate" "n-butyl isopentanoate" "butyl isovalerate (natural)" "isovaleric acid butyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -551650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     548.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-287910.0
 }

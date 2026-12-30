@@ -35,6 +35,7 @@ groups
 aliases     ( "hexyl 2-chloranylethanoate" "hexyl 2-chloroacetate" "chloroacetic acid, hexyl ester" "acetic acid, 2-chloro-,hexyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -541470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     552.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-305820.0
 }

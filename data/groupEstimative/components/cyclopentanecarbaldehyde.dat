@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopentanecarboxaldehyde" "cyclopentanealdehyde" "cyclopentancarbaldehyd" "1-formylcyclopentane" "cyclopentylformaldehyde" "formylcyclopentane" "cyclopentyl aldehyde" "cyclopentylmethanal" "cyclopentane-1-carboxaldehyde" "cyclopentyl carboxaldehyde" "s963" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -192270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     357.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-63330.0
 }

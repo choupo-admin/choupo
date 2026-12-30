@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 4-[(e)-2-(4-methoxycarbonylphenyl)ethenyl]benzoate" "(e)-dimethyl 4,4'-(ethene-1,2-diyl)dibenzoate" "methyl 4-{(1e)-2-[4-(methoxycarbonyl)phenyl]vinyl}benzoate" "trans-stilbene-4,4'-dicarboxylic acid dimethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -482070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     727.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-234280.0
 }

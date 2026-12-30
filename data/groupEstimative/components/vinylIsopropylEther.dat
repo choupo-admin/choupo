@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethenoxypropane" "propane, 2-(ethenyloxy)-" "isopropyl vinyl ether" "ether, isopropyl vinyl" "2-(vinyloxy)propane" "2-(ethenyloxy)propane" "gnugvecarvkiph-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -158600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     347.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-28380.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethyl-[1-(3-methylphenyl)ethenyl]silane" "3-ch3-c6h4-c(si(ch3)3)=ch2" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -61930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     628.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=127470.0
 }

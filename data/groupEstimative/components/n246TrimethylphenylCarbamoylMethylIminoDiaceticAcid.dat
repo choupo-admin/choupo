@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[[2-azanyl-2-oxidanylidene-1-(2,4,6-trimethylphenyl)ethyl]-(2-hydroxy-2-oxoethyl)amino]ethanoic acid" "agn-pc-02n3hg" "2-[[2-amino-2-oxo-1-(2,4,6-trimethylphenyl)ethyl]-(carboxymethyl)amino]acetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -867890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     806.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-483010.0
 }

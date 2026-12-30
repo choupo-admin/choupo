@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethyldodecan-1-amine;(z)-octadec-9-enoic acid" "9-octadecenoic acid (9z)-, compd. with n,n-dimethyl-1-dodecanamine (1:1)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -980950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1572.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-39110.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4,6-ditert-butylbenzene-1,2,3-triol" "4,6-di-t-butylpyrogallol" "4,6-di(tert-butyl)benzene-1,2,3-triol" "4,6-bis(tert-butyl)benzene-1,2,3-triol" "4,6-di-tert-butylbenzene-1,2,3-triol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -656660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     590.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-288400.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "benzenamine, n-ethyl-n-(2-phenoxyethyl)-" "benzenamine,n-ethyl-n-(2-phenoxyethyl)-" "n-ethyl-n-(2-phenoxyethyl)aniline;n-ethyl-n-phenoxyethylaminobenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   34800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     593.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=314440.0
 }

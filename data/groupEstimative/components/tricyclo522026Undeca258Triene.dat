@@ -35,6 +35,7 @@ groups
 aliases     ( "tricyclo[5.2.2.02,6]undeca-2,5,8-triene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   106450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     271.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=278120.0
 }

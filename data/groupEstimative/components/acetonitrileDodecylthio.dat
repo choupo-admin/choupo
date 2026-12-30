@@ -35,6 +35,7 @@ groups
 aliases     ( "2-dodecylsulfanylethanenitrile" "acetonitrile, (dodecylthio)-" "acetonitrile, 2-(dodecylthio)-" "(dodecylthio)acetonitrile" "2-dodecylsulfanylacetonitrile" "dodecylthioacetonitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -125540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     768.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=233300.0
 }

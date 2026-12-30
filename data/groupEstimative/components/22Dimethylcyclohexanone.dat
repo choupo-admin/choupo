@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-dimethylcyclohexan-1-one" "cyclohexanone, 2,2-dimethyl-" "dimethylcyclohexanone" "cyclohexanone, dimethyl-" "cyclohexanone,2-dimethyl-" "agn-pc-04y21n" "2,2-dimethyl-cyclohexan-1-one" "2,2-dimethyl cyclohexan-1-one" "2,2-dimethyl cyclohexanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -276590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     427.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-87150.0
 }

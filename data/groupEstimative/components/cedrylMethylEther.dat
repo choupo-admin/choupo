@@ -35,6 +35,7 @@ groups
 aliases     ( "cedramber" "cedrol methyl ether" "methyl cedryl ether" "1h-3a,7-methanoazulene, octahydro-6-methoxy-3,6,8,8-tetramethyl-, (3r,3as,6r,7r,8as)-" "(3r-(3alpha,3abeta,6alpha,7beta,8aalpha))-octahydro-6-methoxy-3,6,8,8-tetramethyl-1h-3a,7-methanoazulene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -315010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     641.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=97290.0
 }

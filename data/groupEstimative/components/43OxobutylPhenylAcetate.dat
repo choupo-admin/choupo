@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-(3-oxidanylidenebutyl)phenyl] ethanoate" "4-(p-acetoxyphenyl)-2-butanone" "4-(4-acetoxyphenyl)-2-butanone" "cue-lure" "p-(3-oxobutyl)phenyl acetate" "pherocon qff" "q-lure" "para-(2-acetylethyl)phenyl acetate" "4-(4-(acetyloxy)phenyl)-2-butanone" "acetate of 4-(hydroxyphenyl)-2-butanone" "hydroxyphenylbutanone acetate, p-" "4-(4-acetyloxyphenyl)-2-butanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -495810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     588.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-286350.0
 }

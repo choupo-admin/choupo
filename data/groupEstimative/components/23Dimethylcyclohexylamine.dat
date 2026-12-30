@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-dimethylcyclohexan-1-amine" "cyclohexanamine, 2,3-dimethyl-" "agn-pc-00hohi" "(1s,2r,3s)-2,3-dimethylcyclohexan-1-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -161020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     404.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=91960.0
 }

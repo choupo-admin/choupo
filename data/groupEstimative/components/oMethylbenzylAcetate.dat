@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-methylphenyl)methyl ethanoate" "benzenemethanol, 2-methyl-, acetate" "methylbenzyl acetate" "(2-methylphenyl)methyl acetate" "2-methylbenzyl acetate" "benzyl alcohol, o-methyl-, acetate" "acetic acid (2-methylphenyl)methyl ester" "acetic acid, (2-methylphenyl)methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -341950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     484.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-174270.0
 }

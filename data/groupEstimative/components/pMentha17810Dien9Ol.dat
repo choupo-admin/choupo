@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-methylidenecyclohexyl)prop-2-en-1-ol" "2-(4-methylenecyclohexyl)-2-propen-1-ol" "cyclohexaneethanol, b,4-bis(methylene)-" "beta,4-bis(methylene)cyclohexaneethanol" "p-mentha-1(7),8(10)-dien-9-ol(7ci,8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -147760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     530.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=53320.0
 }

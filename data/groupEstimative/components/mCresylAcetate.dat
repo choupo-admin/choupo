@@ -35,6 +35,7 @@ groups
 aliases     ( "(3-methylphenyl) ethanoate" "m-tolyl acetate" "m-acetoxytoluene" "cresatin" "3-methylphenyl acetate" "acetic acid m-tolyl ester" "acetic acid, 3-methylphenyl ester" "m-cresol acetate" "acetic acid, m-tolyl ester" "3-methylphenylacetate" "kresatin" "metacresol acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -321310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     445.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-182690.0
 }

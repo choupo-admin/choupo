@@ -35,6 +35,7 @@ groups
 aliases     ( "tetramethylenesebacate" "butyleneglycol sebacate" "1,6dioxa-cyclohexadecane-7,16-dione" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -929150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     935.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-594180.0
 }

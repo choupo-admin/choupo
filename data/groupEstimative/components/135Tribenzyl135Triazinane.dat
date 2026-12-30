@@ -35,6 +35,7 @@ groups
 aliases     ( "1,3,5-tris(phenylmethyl)-1,3,5-triazinane" "1,3,5-tribenzylhexahydro-1,3,5-triazine" "1,3,5-trisbenzyl-1,3,5-triazaperhydroine" "1,3,5-triazine,hexahydro-1,3,5-tris(phenylmethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   466630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     771.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=889230.0
 }

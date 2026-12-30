@@ -35,6 +35,7 @@ groups
 aliases     ( "2-nonoxyethanol" "ethylene glycol mono-n-nonyl ether" "nonyl alcohol, ethoxylated" "ethyleneglycol mono-n-nonyl ether" "poly(oxy-1,2-ethanediyl), alpha-nonyl-omega-hydroxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -554820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     646.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-200080.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "6,10,14-trimethylpentadeca-5,9-dien-2-one" "6,10,14-trimethylpentadeca-5,9-diene-2-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -317850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     852.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=112660.0
 }

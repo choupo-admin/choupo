@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-2-[(1s)-1,2-bis(oxidanyl)ethyl]-3,4-bis(oxidanyl)-2h-furan-5-one" "l-ascorbic acid" "vitamin c" "ascorbate" "ascorbicap" "ascoltin" "l(+)-ascorbic acid" "cebione" "cevalin" "hybrin" "cecon" "cevex" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -991010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     495.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-789000.0
 }

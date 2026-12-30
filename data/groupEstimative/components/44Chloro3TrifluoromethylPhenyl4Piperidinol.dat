@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[4-chloranyl-3-(trifluoromethyl)phenyl]piperidin-4-ol" "piperidine alcohol" "4-(4-chloro-3-(trifluoromethyl)phenyl)-4-piperidinol" "4-[4-chlor-3-(trifluormethyl)phenyl]piperidin-4-ol" "4-[4-chloro-3-(trifluoromethyl)phenyl]piperidin-4-ol" "4-(4-chloro-3-(trifluoromethyl)phenyl)piperidin-4-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -735100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     678.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-480360.0
 }

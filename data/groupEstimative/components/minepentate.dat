@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-(dimethylamino)ethoxy]ethyl 1-phenylcyclopentane-1-carboxylate" "minepentatum [inn-latin]" "2-[2-(dimethylamino)ethoxy]ethyl 1-phenylcyclopentanecarboxylate" "2-(2-(dimethylamino)ethoxy)ethyl 1-phenylcyclopentanecarboxylate" "2-(2-dimethylaminoethoxy)ethanol-1-phenyl-cyclopentylcarboxylate" "cyclopentanecarboxylic acid, 1-phenyl-, 2-(2-(dimethylamino)ethoxy) ethyl ester" "minepentato" "minepentatum" "minepentate [ban:inn]" "2-(2-dimethylaminoethyloxy)ethyl 1-phenylcyclopentane-1-carboxylate" "cyclopentanecarboxylicacid, 1-phenyl-, 2-[2-(dimethylamino)ethoxy]ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -484570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     848.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-60440.0
 }

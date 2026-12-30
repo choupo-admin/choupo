@@ -35,6 +35,7 @@ groups
 aliases     ( "pentyl 3-methyl-2-butenoate" "2-butenoic acid, 3-methyl-, pentyl ester" "3-methyl-2-butenoic acid, pentyl ester" "2-butenoic acid,3-methyl-, pentyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -459580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     586.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-205380.0
 }

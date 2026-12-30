@@ -35,6 +35,7 @@ groups
 aliases     ( "2-butoxyethyl 2-methylprop-2-enoate" "2-n-butoxyethyl methacrylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -583590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     599.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-302760.0
 }

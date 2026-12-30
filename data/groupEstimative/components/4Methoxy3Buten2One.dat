@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methoxybut-3-en-2-one" "3-buten-2-one, 4-methoxy-, (3z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -274110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     382.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-162480.0
 }

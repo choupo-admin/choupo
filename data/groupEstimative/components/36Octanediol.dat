@@ -35,6 +35,7 @@ groups
 aliases     ( "octane-3,6-diol" "3,6-octanediol,(3s,6s)-" "(3s,6s)-3,6-octanediol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -523470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     550.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-262040.0
 }

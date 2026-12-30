@@ -35,6 +35,7 @@ groups
 aliases     ( "naphthalen-2-yl octanoate" "2-naphthyl caprylate" "octanoic acid, 2-naphthalenyl ester" "beta-naphthyl caprylate" "octanoic acid,2-naphthalenyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -316000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     686.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-260.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl hexadecanoate" "hexadecanoic acid, butyl ester" "n-butyl palmitate" "palmitic acid, butyl ester" "n-butyl hexadecanoate" "palmitic acid butyl ester" "hexadecanoic acid,butyl ester" "palmitic acid n-butyl ester" "palmitic acid, butyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -773410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     986.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-192850.0
 }

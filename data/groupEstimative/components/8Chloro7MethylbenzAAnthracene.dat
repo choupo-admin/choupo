@@ -35,6 +35,7 @@ groups
 aliases     ( "8-chloranyl-7-methyl-benzo[a]anthracene" "5-chloro-10-methyl-1,2-benzanthracene" "benz(a)anthracene, 8-chloro-7-methyl-" "benz[a]anthracene, 8-chloro-7-methyl-" "8-chloro-7-methylbenzo[a]anthracene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   312630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     471.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=491010.0
 }

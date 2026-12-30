@@ -35,6 +35,7 @@ groups
 aliases     ( "f-norsteranthrene" "1,2,5,6-tetrahydrobenzo(j)cyclopent(fg)aceanthrylene" "benzo(j)cyclopent(fg)aceanthrylene, 1,2,5,6-tetrahydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   442110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     407.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=670060.0
 }

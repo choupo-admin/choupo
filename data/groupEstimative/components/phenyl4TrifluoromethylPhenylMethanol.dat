@@ -35,6 +35,7 @@ groups
 aliases     ( "phenyl-[4-(trifluoromethyl)phenyl]methanol" "4-(trifluoromethyl)benzhydrol" "benzhydrol, 4-trifluoromethyl-," "phenyl-(4-trifluoromethyl-phenyl)-" "phenyl(4-(trifluoromethyl)phenyl)methanol" "phenyl[4-(trifluoromethyl)phenyl]methan-1-ol" "4-trifluoromethylbenzhydrol" "4-[hydroxy(phenyl)methyl]benzotrifluoride" "phenyl 4-(trifluoromethyl)phenyl carbinol" "phenyl-(4-trifluoromethyl-phenyl)-methanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -625290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     579.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-438660.0
 }

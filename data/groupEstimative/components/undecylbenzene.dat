@@ -35,6 +35,7 @@ groups
 aliases     ( "benzene, undecyl-" "undecane, 1-phenyl-" "undecanylbenzene" "n-undecylbenzene" "undecyl-benzene" "benzene, c10-13-alkyl derivs." "benzene, mono-c10-13-alkyl derivs." "undecane, 1-phenyl- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -157680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     711.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=204670.0
 }

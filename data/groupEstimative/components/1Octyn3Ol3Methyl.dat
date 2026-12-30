@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methyloct-1-yn-3-ol" "3-methyl-1-octyn-3-ol" "(?a'a a'a currency)-3-methyl-1-octyn-3-ol;2-ethynyl-2-heptanol;2-pentyl-3-butyn-2-ol;3-hydroxy-3-methyl-1-octyne;3-methyl-1-octyn-3-ol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -98170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     488.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=113990.0
 }

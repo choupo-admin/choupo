@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-dimethylpenta-1,4-diene" "2,4-dimethyl 1,4-pentadiene" "agn-pc-0d8fiu" "1,4-pentadiene, 2,4-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   43470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     411.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=166640.0
 }

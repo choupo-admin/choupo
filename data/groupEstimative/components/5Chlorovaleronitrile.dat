@@ -35,6 +35,7 @@ groups
 aliases     ( "5-chloranylpentanenitrile" "5-chloropentanenitrile" "5-chloro-n-valeronitrile" "pentanenitrile, 5-chloro-" "snxhfhaiuzjp@" "5-chlorovaieronitrile" "4-chlorobutyl cyanide" "valeronitrile, 5-chloro-" ".delta.-chlorovaleronitrile" "jsawfgsxrpcfsw-uhfffaoysa-" "l818" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   2610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     390.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=112470.0
 }

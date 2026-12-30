@@ -35,6 +35,7 @@ groups
 aliases     ( "pimelic ketone" "ketohexamethylene" "sextone" "anon" "cyclohexyl ketone" "nadone" "anone" "ketocyclohexane" "oxocyclohexane" "hexanon" "hytrol o" "cyclohexanon" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -230210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     322.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-90790.0
 }

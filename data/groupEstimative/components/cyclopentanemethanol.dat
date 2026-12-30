@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopentylmethanol" "cyclopentyl-methanol" "cyclopentylcarbinol" "cyclopentyl carbinol" "cyclopentylmethan-1-ol" "(hydroxymethyl)cyclopentane" "(hydroxymethyl)cyclopentane; cyclopentyl carbinol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -258920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     390.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-100630.0
 }

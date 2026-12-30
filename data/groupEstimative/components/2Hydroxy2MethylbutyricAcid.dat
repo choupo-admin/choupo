@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methyl-2-oxidanyl-butanoic acid" "2-hydroxy-2-methylbutanoic acid" "butanoic acid, 2-hydroxy-2-methyl-" "2-hydroxy-2-methyl-butyric acid" "2-hydroxy-2-methyl butyric acid" "2-hydroxy-2-methyl-butanoic acid" "2-hydroxy-2-methyl-n-butyric acid" "(r)-2-hydroxy-2-methylbutyric acid" "(s)-2-hydroxy-2-methylbutyric acid" "2-hydroxy-2-methylbutyrate" "2-hydroxy-2-methyl-butyrate" "2-hydroxy-2-methyl butyrate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -657780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     415.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-486670.0
 }

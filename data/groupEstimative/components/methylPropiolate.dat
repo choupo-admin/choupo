@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl prop-2-ynoate" "methyl acetylenecarboxylate" "2-propynoic acid, methyl ester" "propiolic acid, methyl ester" "methyl propynoate" "methyl ethynecarboxylate" "propynoic acid methyl ester" "propynoic acid, methyl ester" "propargylic acid methyl ester" "acetylenecarboxylic acid methyl ester" "methyl propiolate," "propiolic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -151270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     332.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-104500.0
 }

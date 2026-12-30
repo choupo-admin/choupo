@@ -36,6 +36,7 @@ groups
 aliases     ( "1,2,2,3,3,4,7,7-octakis(chloranyl)-5,5-dimethyl-6-methylidene-bicyclo[2.2.1]heptane" "1,2,2,3,3,4,7,7-octachloro-5,5-dimethyl-6-methylenebicyclo[2.2.1]heptane" "bicyclo(2.2.1)heptane, 2,2-dimethyl-3-methylene-, octachloro deriv." "bicyclo[2.2.1]heptane, 2,2-dimethyl-3-methylene-, octachloro deriv." "norbornane, 2,2-dimethyl-3-methylene-, octachloro deriv" "norbornane, 2,2-dimethyl-3-methylene-, octachloro deriv." "bicyclo(2.2.1)heptane, 2,2-dimethyl-3-methylene-, octachloro deriv" "1,2,2,3,3,4,7,7-octachloro-5,5-dimethyl-6-methylidenebicyclo[2.2.1]heptane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -141890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     873.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=36580.0
 }

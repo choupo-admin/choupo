@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3-chloranylpropyl)-2-methyl-1,3-dioxolane" "2,2-(ethylenedioxy)-5-chloropentane" "5-chloro-2-pentanone ethylene ketal" "1,3-dioxolane, 2-(3-chloropropyl)-2-methyl-" "oferirwchsojjt-uhfffaoysa-" "1, 2-(3-chloropropyl)-2-methyl-" "5-chloro-2-pentanone ethyl ene ketal" "1,3-dioxolane,2-(3-chloropropyl)-2-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -391830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     378.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-145050.0
 }

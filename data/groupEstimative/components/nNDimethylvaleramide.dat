@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethylpentanamide" "pentanamide, n,n-dimethyl-" "valeramide, n,n-dimethyl-" "nn-dimethylvaleramide" "agn-pc-03d6du" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -232860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     471.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-10080.0
 }

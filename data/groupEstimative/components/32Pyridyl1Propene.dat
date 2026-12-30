@@ -35,6 +35,7 @@ groups
 aliases     ( "2-prop-2-enylpyridine" "2-allyl-pyridine" "ethenylmethylpyridine" "pyridine, ethenylmethyl-" "pyridine, 2-(2-propenyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   186300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     369.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=293780.0
 }

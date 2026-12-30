@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopropane, 1,1,2,2-tetramethyl-" "jchucgkeguaheh-uhfffaoysa-" "1,1,2,2-tetramethyl cyclopropane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -104870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     435.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=50120.0
 }

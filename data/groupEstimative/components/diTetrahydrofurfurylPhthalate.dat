@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(oxolan-2-ylmethyl) benzene-1,2-dicarboxylate" "1,2-benzenedicarboxylic acid, 1,2-bis((tetrahydro-2-furanyl)methyl) ester" "1,2-benzenedicarboxylic acid, 1,2-bis[(tetrahydro-2-furanyl)methyl] ester" "phthalic acid, di(tetrahydrofurfuryl) ester" "bis(tetrahydrofurfuryl) phthalate" "bis((tetrahydrofuran-2-yl)methyl) phthalate" "1,2-benzenedicarboxylic acid, bis((tetrahydro-2-furanyl)methyl) ester" "1,2-benzenedicarboxylicacid, 1,2-bis[(tetrahydro-2-furanyl)methyl] ester" "1,2-benzenedicarboxylicacid, bis[(tetrahydro-2-furanyl)methyl] ester (9ci); phthalic acid,bis(tetrahydrofurfuryl) ester (6ci,7ci,8ci); furfuryl alcohol, tetrahydro-,phthalate (2:1) (8ci); ditetrahydrofurfuryl phthalate; furfuryl alcohol,tetrahydro-, phthalate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -967390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     643.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-516420.0
 }

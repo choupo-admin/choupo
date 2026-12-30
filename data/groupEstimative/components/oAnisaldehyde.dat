@@ -40,6 +40,7 @@ groups
 aliases     ( "2-methoxybenzaldehyde" "benzaldehyde, 2-methoxy-" "2-anisaldehyde" "o-methoxybenzaldehyde" "6-methoxybenzaldehyde" "salicylaldehyde methyl ether" "2-methoxybenzenecarboxaldehyde" "benzaldehyde, o-methoxy-" "2-methoxyphenylformaldehyde" "formylanisole, o-" "o-anisaldehyde," "o-formylanisole" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -39160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     447.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=58220.0
 }

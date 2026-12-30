@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 4-propan-2-ylbenzoate" "methyl 4-isopropylbenzoate" "methyl p-isopropylbenzoate" "4-isopropylmethyl benzenecarboxylate" "benzoic acid, p-isopropyl-, methyl ester" "benzoic acid, 4-(1-methylethyl)-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -367870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     513.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-168290.0
 }

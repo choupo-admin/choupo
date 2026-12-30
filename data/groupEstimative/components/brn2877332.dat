@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(6-methoxy-3,4-dihydronaphthalen-2-yl)-2,2-dimethyl-hexanoic acid" "hexanoic acid, 2,2-dimethyl-3-(6-methoxy-3,4-dihydro-2-naphthyl)-" "2-naphthalenepropionic acid, 3,4-dihydro-alpha,alpha-dimethyl-6-methoxy-beta-propyl-" "3,4-dihydro-6-methoxy-alpha,alpha-dimethyl-beta-propyl-2-naphthalenepropanoic acid" "alpha,alpha-dimethyl-6-methoxy-beta-propyl-3,4-dihydro-2-naphthalenepropionic acid" "3-(6-methoxy-3,4-dihydronaphthalen-2-yl)-2,2-dimethylhexanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -585130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     721.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-169570.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylbutyl 2-phenylethanoate" "benzeneacetic acid, 3-methylbutyl ester" "isopentyl phenylacetate" "3-methylbutyl phenylacetate" "isopentyl 2-phenylacetate" "3-methylbutyl 2-phenylacetate" "isopentylphenylacetate" "phenylacetic acid isoamyl ester" "isoamyl alpha-toluate" "phenylacetic acid, isopentyl ester" "3-methylbutyl benzeneacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -397680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     597.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-141820.0
 }

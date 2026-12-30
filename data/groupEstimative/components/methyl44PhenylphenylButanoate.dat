@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(4-biphenylyl)butanoic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -249900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     650.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-2920.0
 }

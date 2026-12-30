@@ -35,6 +35,7 @@ groups
 aliases     ( "aniline, p-(2'-methylamino)propyl-" "1-(p-aminophenyl)-2-methylaminopropane" "s-15" "s 15 (van)" "p-amino-n,alpha-dimethylphenethylamine" "1-(p-aminophenyl)-2-methylaminopropan" "d-1-(p-aminophenyl)-2-methylaminopropane" "phenethylamine, p-amino-n,alpha-dimethyl-" "aniline, p-(2'-methylamino)propyl-, (+)-" "alpha-(4-aminophenyl)-beta-methylamino-propane" "1-(p-aminophenyl)-2-methylaminopropan [german]" "phenethylamine, p-amino-n,alpha-dimethyl-, (+)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   57310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     515.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=289500.0
 }

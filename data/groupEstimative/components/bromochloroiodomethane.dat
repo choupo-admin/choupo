@@ -35,6 +35,7 @@ groups
 aliases     ( "bromanyl-chloranyl-iodanyl-methane" "methane, bromochloroiodo-" "methane, bromochloroiodo-, (s)-" "bromo(chloro)iodomethane" "bromo-chloro-iodomethane" "bromo-chloro-iodo-methane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   18210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     325.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=15610.0
 }

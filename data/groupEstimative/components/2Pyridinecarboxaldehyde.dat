@@ -40,6 +40,7 @@ groups
 aliases     ( "pyridine-2-carbaldehyde" "picolinaldehyde" "pyridine-2-aldehyde" "picolinal" "2-formylpyridine" "2-pyridaldehyde" "o-nicotinaldehyde" "picolinic aldehyde" "pyridine-2-carboxaldehyde" "2-picolinaldehyde" "2-pyridylaldehyde" "2-picolinealdehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   178600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     376.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=233060.0
 }

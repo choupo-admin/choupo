@@ -35,6 +35,7 @@ groups
 aliases     ( "heptan-2-one" "methyl pentyl ketone" "butylacetone" "amyl methyl ketone" "methyl n-amyl ketone" "n-amyl methyl ketone" "methyl amyl ketone" "n-pentyl methyl ketone" "pentyl methyl ketone" "methyl n-pentyl ketone" "ketone, methyl pentyl" "amyl-methyl-cetone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -300390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     455.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-120860.0
 }

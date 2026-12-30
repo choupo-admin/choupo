@@ -35,6 +35,7 @@ groups
 aliases     ( "[(8r,9s,10r,13s,14s,17r)-17-ethynyl-13-methyl-3-oxidanylidene-1,2,6,7,8,9,10,11,12,14,15,16-dodecahydrocyclopenta[a]phenanthren-17-yl] ethanoate" "norethindrone acetate" "19-norethindrone acetate" "enta" "orlutate" "norlutin acetate" "primolut-nor" "norethindrone 17-acetate" "19-norethisterone acetate" "norethisteron acetate" "norethysterone acetate" "gestakadin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -363980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     704.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=100900.0
 }

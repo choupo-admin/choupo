@@ -35,6 +35,7 @@ groups
 aliases     ( "3-bromanyl-n,n-dimethyl-aniline" "(3-bromophenyl)dimethylamine" "benzenamine, 3-bromo-n,n-dimethyl-" "n,n-dimethyl-3-bromoaniline" "m-bromodimethyl aniline" "n,n-dimethyl 3-bromoaniline," "n652" "n-(3-bromophenyl)dimethylamine;n,n-dimethyl-3-bromoaniline;aniline,m-bromo-n,n-dimethyl- (6ci,7ci,8ci);(3-bromophenyl)dimethylamine;m-bromo-n,n-dimethylaniline;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   110470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     422.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=244360.0
 }

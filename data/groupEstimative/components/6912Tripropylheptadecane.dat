@@ -35,6 +35,7 @@ groups
 aliases     ( "heptadecane, 6,9,12-tripropyl-" "heptadecane, 6,9,12-tripropyl-," );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -595810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1140.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=160720.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(2,4-dimethylphenyl)ethanone" "2,4-dimethylacetophenone" "4-acetyl-m-xylene" "ethanone, 1-(2,4-dimethylphenyl)-" "acetophenone, 2',4'-dimethyl-" "1-acetyl-2,4-dimethylbenzene" "acetyl-m-xylene" "acetophenone,4'-dimethyl-" "methyl 2,4-dimethylphenyl ketone" "1-(2,4-dimethyl-phenyl)-ethanone" "1-(2,4-dimethylphenyl)ethan-1-one" "acetophenone, 2',4'-dimethyl- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -148720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     453.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-2450.0
 }

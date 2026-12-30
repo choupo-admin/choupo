@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(4-bromophenyl)-phenyl-methoxy]-n,n-dimethyl-ethanamine" "bromazine" "bromdiphenhydramine" "bromdiphenhydraminum" "bromazinum" "bromazina" "bromazine [inn:ban]" "bromazinum [inn-latin]" "bromanautine" "histabromamine" "amodryl" "bromazin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   23740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     668.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=325110.0
 }

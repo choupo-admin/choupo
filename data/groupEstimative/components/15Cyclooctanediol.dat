@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclooctane-1,5-diol" "cis-1,5-cyclooctanediol" "1,5-cyclooctanediol,cis-" "cis-cyclooctane-1,5-diol" "1,5-cyclooctanediol, cis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -491250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     536.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-264620.0
 }

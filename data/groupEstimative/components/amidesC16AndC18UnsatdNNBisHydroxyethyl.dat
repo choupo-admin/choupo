@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-hydroxyethyl-[(e)-octadec-13-enyl]amino]ethanol" "(c16 and c18)unsaturated alkylcarboxylic acid, diethanolamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -617120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1124.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=51720.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1,5,5-trimethylcyclopenta-1,3-diene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -28640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     405.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=97830.0
 }

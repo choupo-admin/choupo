@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(2-hydroxyethyl)propanamide" "n-(2-hydroxyethyl)propionamide" "propanamide, n-(2-hydroxyethyl)-" ".beta.-hydroxyethylpropionamide" "propionamide, n-(2-hydroxyethyl)-" "beta-hydroxyethylpropionamide" "n-(beta-hydroxyethyl)propionamide" "n-(.beta.-hydroxyethyl)propionamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -357870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     469.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-185130.0
 }

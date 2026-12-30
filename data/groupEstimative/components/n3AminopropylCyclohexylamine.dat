@@ -35,6 +35,7 @@ groups
 aliases     ( "n'-cyclohexylpropane-1,3-diamine" "n-cyclohexyl-1,3-propanediamine" "n1-cyclohexylpropane-1,3-diamine" "n-cyclohexylpropylene 1,3-diamine" "3-cyclohexylaminopropylamin" "n-cyclohexyltrimethylendiamin" "3-(aminopropyl)cyclohexylamine" "cyclohexyl-1,3-propanediamine" "3-cyclohexylamino-1-propylamine" "n-cyclohexyl-1,3-diaminopropane" "n-cyclohexyl-1,3-propylenediamine" "3-(cyclohexylamino)-1-propylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -87510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     568.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=205190.0
 }

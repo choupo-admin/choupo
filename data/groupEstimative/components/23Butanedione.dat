@@ -35,6 +35,7 @@ groups
 aliases     ( "butane-2,3-dione" "diacetyl" "biacetyl" "dimethylglyoxal" "2,3-diketobutane" "dimethyl glyoxal" "dimethyl diketone" "2,3-dioxobutane" "butanedione" "2,3-butadione" "glyoxal, dimethyl-" "diacetyl (natural)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -351050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     365.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-275040.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-propan-2-yloxyoctane" "1-isopropoxyoctane" "1-isopropoxy-octane" "agn-pc-00poig" "octane, 1-(1-methylethoxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -407870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     586.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-65700.0
 }

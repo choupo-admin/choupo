@@ -35,6 +35,7 @@ groups
 aliases     ( "1-cyclohexyl-1-cyclopentyl-cyclohexane" "agn-pc-03et64" "1-cyclohexyl-1-cyclopentylcyclohexane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -209850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     776.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=172220.0
 }

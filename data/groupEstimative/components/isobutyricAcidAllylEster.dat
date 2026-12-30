@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-2-enyl 2-methylpropanoate" "propanoic acid, 2-methyl-, 2-propenyl ester" "allyl isobutyrate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -384940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     465.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-216910.0
 }

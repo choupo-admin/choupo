@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl but-3-enoate" "3-butenoic acid, methyl ester" "methyl vinylacetate" "ch2=chch2c(o)och3" "3-butenoic acid, methylester" "but-3-enoic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -338380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     397.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-231310.0
 }

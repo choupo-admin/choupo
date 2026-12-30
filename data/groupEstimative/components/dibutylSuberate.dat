@@ -35,6 +35,7 @@ groups
 aliases     ( "dibutyl octanedioate" "suberic acid, dibutyl ester" "octanedioic acid, dibutyl ester" "octanedioic acid,1,8-dibutyl ester" "octanedioicacid, dibutyl ester (9ci);suberic acid, dibutyl ester (8ci);di-n-butylsuberate;dibutyl suberate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1008130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     881.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-536900.0
 }

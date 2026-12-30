@@ -35,6 +35,7 @@ groups
 aliases     ( "4,5-dimethylbenzo[a]anthracene" "benz(a)anthracene, 4,5-dimethyl-" "3,4'-dimethyl-1,2-benzanthracene" "4,5-dimethyltetraphene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   307730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     477.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=511360.0
 }

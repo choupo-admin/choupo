@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[4-[3,4-bis(oxidanyl)phenyl]-2,3-dimethyl-butyl]benzene-1,2-diol" "ndga" "dihydronorguaiaretic acid" "norhydroguaiaretic acid" "nordihydroguairaretic acid" "norguaiaretic acid, dihydro-" "dinorguaiaretic acid, dihydro-" "4,4'-(2,3-dimethyltetramethylene)dipyrocatechol" "ndga, larrea divaricata" "1,2-benzenediol, 4,4'-(2,3-dimethyl-1,4-butanediyl)bis-" "nordihydroguaiaretic acid (unspecified)" "2,3-bis(3,4-dihydroxyphenylmethyl)butane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -661590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     731.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-297860.0
 }

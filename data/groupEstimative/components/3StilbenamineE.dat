@@ -35,6 +35,7 @@ groups
 aliases     ( "3-[(e)-2-phenylethenyl]aniline" "benzenamine, 3-(2-phenylethenyl)-, (e)-" "(e)-3-styrylaniline" "stndihavrcibcc-mdzdmxlpsa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   280310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     527.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=428860.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "dibenzo-1,2,7,8-anthracene" "dibenzo(aj)anthracene" "3,4,5,6-dibenzanthracene" "dibenz(a,j)anthracene" "dibenzo(a,j)anthracene" "1,2:7,8-dibenzanthracene" "dibenzo[a,j]anthracene" "1,8-dibenzanthracene" "3,5,6-dibenzanthracene" "dibenzo-1,7,8-anthracene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   468990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     452.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=644480.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2-bis(bromanyl)propane" "propylene dibromide" "propane, 1,2-dibromo-" "propylene bromide" "2,3-dibromopropane" "propane, 1,2-dibromo-, (r)-" "propane, 1,2-dibromo-, (s)-" "2,3-dibromopropane;propylene dibromide;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -57870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     365.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=580.0
 }

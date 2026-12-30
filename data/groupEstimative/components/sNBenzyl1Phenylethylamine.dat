@@ -35,6 +35,7 @@ groups
 aliases     ( "(1s)-1-phenyl-n-(phenylmethyl)ethanamine" "(s)-(-)-n-benzyl-alpha-methylbenzylamine" "s-(-)-n-benzyl-1-phenylethylamine" "(s)-n-benzyl-1-phenylethylamine" "(s)-n-benzyl-1-phenylethanamine" "benzyl[(1s)-1-phenylethyl]amine" "(1s)-n-benzyl-1-phenylethanamine" "s(-)-n-benzyl-alpha-phenethylamine" "s(-)-n-benzyl-alpha-phenylethylamine" "(s)(-)-n-benzyl-alpha-phenethylamine" "(s)-(-)-n-benzyl-a-phenylethylamine" "(s)-(-)-n-benzyl-a-methylbenzylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   168320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     558.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=387190.0
 }

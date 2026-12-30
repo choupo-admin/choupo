@@ -35,6 +35,7 @@ groups
 aliases     ( "1-chloranyl-2-ethynyl-benzene" "2-chlorophenylacetylene" "2'-chlorophenyl acetylene" "1-chlor-2-ethinylbenzol" "2'-chlorophenylacetylene" "1-chloro-2-ethynyl-benzene" "(2-chlorophenyl)acetylene" "benzene, 1-chloro-2-ethynyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   292770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     357.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=330400.0
 }

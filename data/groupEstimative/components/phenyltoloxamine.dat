@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethyl-2-[2-(phenylmethyl)phenoxy]ethanamine" "phenoxadrin" "phenoxadrine" "phentoloxamine" "bistrimin" "bristamin" "histionex" "antin" "feniltolossamina [dcit]" "phenyltoloxaminum [inn-latin]" "ethanamine, n,n-dimethyl-2-[2-(phenylmethyl)phenoxy]-" "n,n-dimethyl-2-(2-(phenylmethyl)phenoxy)ethanamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   2690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     626.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=313230.0
 }

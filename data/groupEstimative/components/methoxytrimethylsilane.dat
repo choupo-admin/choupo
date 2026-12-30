@@ -40,6 +40,7 @@ groups
 aliases     ( "methoxy(trimethyl)silane" "trimethylmethoxysilane" "silane, methoxytrimethyl-" "methyl trimethylsilyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -369730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     449.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-226960.0
 }

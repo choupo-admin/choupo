@@ -35,6 +35,7 @@ groups
 aliases     ( "dibutyl (2s)-2-[6-[[(2s)-1,4-dibutoxy-1,4-bis(oxidanylidene)butan-2-yl]amino]hexylamino]butanedioate" "aspartic acid, n,n'-1,6-hexanediylbis-, 1,1',4,4'-tetrabutyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1835270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1591.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-865860.0
 }

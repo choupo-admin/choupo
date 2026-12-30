@@ -35,6 +35,7 @@ groups
 aliases     ( "nonanoic acid, 2-butoxyethyl ester" "nonanoic acid 2-butoxyethyl ester" "2-butoxyethyl nonan-1-oate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -802430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     802.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-339950.0
 }

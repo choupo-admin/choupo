@@ -35,6 +35,7 @@ groups
 aliases     ( "(8r,9s,14s,16r,17r)-13-ethyl-6,7,8,9,11,12,14,15,16,17-decahydrocyclopenta[a]phenanthrene-3,16,17-triol" "18-homo-estriol" "18-homo-oestriol" "gona-1,3,5(10)-triene-3,16-alpha,17-beta-triol, 13-ethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -531900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     623.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-86950.0
 }

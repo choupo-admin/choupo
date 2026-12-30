@@ -35,6 +35,7 @@ groups
 aliases     ( "(phenylmethyl) 2-oxidanylpropanoate" "benzyl 2-hydroxypropanoate" "benzyl (s)-2-hydroxypropionate" "benzyl-lactate" "2-hydroxy-propionic acid benzyl ester" "propanoic acid, 2-hydroxy-, phenylmethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -487990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     531.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-303900.0
 }

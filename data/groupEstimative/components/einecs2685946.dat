@@ -35,6 +35,7 @@ groups
 aliases     ( "[2-(heptanoyloxymethyl)-2-(3-methylbutanoyloxymethyl)-3-octanoyloxy-propyl] dodecanoate" "decanoic acid, mixed esters with heptanoic acid, isovaleric acid, octanoic acid and pentaerythritol" "decanoic acid mixed esters with heptanoic acid isovaleric acid octanoic acid and pentaerythritol" "[2-(heptanoyloxymethyl)-2-(3-methylbutanoyloxymethyl)-3-octanoyloxypropyl] dodecanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2090160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1753.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-980420.0
 }

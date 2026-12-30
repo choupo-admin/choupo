@@ -35,6 +35,7 @@ groups
 aliases     ( "hex-5-ynoic acid" "5-hexyn-1-oic acid" "5-hexyn-1-oic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -225540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     412.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-121200.0
 }

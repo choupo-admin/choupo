@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylbutanamide" "normosterolo" "phenetamide" "eusterol" "geriapan" "geristerol" "hyposterol" "lipilisol" "nivonorm" "phenetamid" "phenexan" "redusterol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -97270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     507.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=80820.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-5-(trifluoromethyl)phenol" "4-chloro-3-hydroxybenzotrifluoride" "2-chloro-5-trifluoromethylphenol" "3-hydroxy-4-chlorobenzotrifluoride" "m-cresol, 6-chloro-.alpha.,.alpha.,.alpha.-trifluoro-," "2-chloro-5-trifluoromethyl-phenol" "4-chloro-3-hydroxybenzotrifluoride 98%" "phenol, 2-chloro-5-(trifluoromethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -752880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     432.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-637300.0
 }

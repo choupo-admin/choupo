@@ -35,6 +35,7 @@ groups
 aliases     ( "3-butoxypropan-1-ol" "1-propanol, 3-butoxy-" "dowanol 37b" "n-butoxy-1-propanol" "n-butoxypropanol (mixed isomer)" "propanol, butoxy- (mixed isomers)" "propylene glycol mono-n-butyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -472260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     490.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-233760.0
 }

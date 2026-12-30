@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxy-4-propyl-cyclohexan-1-ol" "cyclohexanol, 2-methoxy-4-propyl-" "cyclohexanol,2-methoxy-4-propyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -520540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     492.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-199470.0
 }

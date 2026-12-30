@@ -35,6 +35,7 @@ groups
 aliases     ( "n-methyl-2-(3,4,5-trimethoxyphenyl)ethanamine" "benzeneethanamine,3,4,5-trimethoxy-n-methyl-" "benzenethanamine, 3,4,5-trimethoxy-n-methyl-" "n-methylmescaline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -432080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     572.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-91930.0
 }

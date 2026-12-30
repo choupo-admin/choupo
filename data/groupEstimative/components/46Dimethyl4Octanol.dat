@@ -35,6 +35,7 @@ groups
 aliases     ( "4,6-dimethyloctan-4-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -415990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     548.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-103100.0
 }

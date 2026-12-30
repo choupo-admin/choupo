@@ -35,6 +35,7 @@ groups
 aliases     ( "n1,n1,n3,n3-tetrakis(phenylmethyl)benzene-1,3-diamine" "1,3-benzenediamine, n,n,n',n'-tetrakis(phenylmethyl)-" "1,3-benzenediamine, n1,n1,n3,n3-tetrakis(phenylmethyl)-" "n,n,n',n'-tetrabenzyl-m-phenylenediamine" "1-n,1-n,3-n,3-n-tetrabenzylbenzene-1,3-diamine" "n,n,n',n'-tetrakis(phenylmethyl)-1,3-benzenediamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   561150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     974.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=1009380.0
 }

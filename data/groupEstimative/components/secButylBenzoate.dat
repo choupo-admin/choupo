@@ -35,6 +35,7 @@ groups
 aliases     ( "butan-2-yl benzoate" "benzoic acid, 1-methylpropyl ester" "s-butyl benzoate" "lslwnaoqpplhsw-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -356400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     519.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-158660.0
 }

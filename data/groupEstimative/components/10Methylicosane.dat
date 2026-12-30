@@ -35,6 +35,7 @@ groups
 aliases     ( "eicosane, 10-methyl-" "10-methyleicosane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -482050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     964.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=123500.0
 }

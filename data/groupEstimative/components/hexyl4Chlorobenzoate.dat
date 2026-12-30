@@ -35,6 +35,7 @@ groups
 aliases     ( "hexyl 4-chloranylbenzoate" "4-chlorobenzoic acid, hexyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -419610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     634.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-160940.0
 }

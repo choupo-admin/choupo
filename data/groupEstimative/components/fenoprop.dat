@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2,4,5-tris(chloranyl)phenoxy]propanoic acid" "silvex" "2-(2,4,5-trichlorophenoxy)propionic acid" "double strength" "fenormone" "propon" "kuran" "color-set" "aqua-vex" "sta-fast" "2,4,5-tp" "fruitone t" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -561960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     536.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-378720.0
 }

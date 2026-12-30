@@ -35,6 +35,7 @@ groups
 aliases     ( "undec-10-enoic acid" "undecenoic acid" "desenex" "10-hendecenoic acid" "renselin" "declid" "sevinon" "9-undecylenic acid" "10-undecylenic acid" "undecyl-10-enic acid" "desenex solution" "undecenoic acid, omega-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -495210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     633.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-214330.0
 }

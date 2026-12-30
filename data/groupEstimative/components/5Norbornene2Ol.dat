@@ -35,6 +35,7 @@ groups
 aliases     ( "bicyclo[2.2.1]hept-2-en-5-ol" "5-norbornen-2-ol" "bicyclo[2.2.1]hept-5-en-2-ol" "exo-2-norbornenol" "bicyclo(2.2.1)hept-5-en-2-ol" "5-exo-norbornenol" "endo-2-norbornenol" "exo-dehydronorborneol" "5-norbornen-2-ol, mixture of endo and exo" "endo-dehydronorborneol" "agn-pc-00gilj" "5-norbornen-2-ol, exo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -163160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     239.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=2890.0
 }

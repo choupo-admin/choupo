@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methyl-2,6-bis[(5-methyl-2-oxidanyl-phenyl)methyl]phenol" "2,6-bis[(2-hydroxy-5-methylphenyl)methyl]-4-methylphenol" "phenol, 2,6-bis[(2-hydroxy-5-methylphenyl)methyl]-4-methyl-" "2,6-bis(2-hydroxy-5-methylbenzyl)-4-methylphenol" "2,6-bis-(2-hydroxy-5-methyl-benzyl)-4-methyl-phenol" "phenol, 2,6-bis((2-hydroxy-5-methylphenyl)methyl)-4-methyl-" "agn-pc-0d6rkr" "2alpha,6alpha-bis(6-hydroxy-m-tolyl)mesitol" "2,6-bis((2-hydroxy-5-methylphenyl)methyl)p-cresol" "phenol,2,6-bis[(2-hydroxy-5-methylphenyl)methyl]-4-methyl-" "2,2'-((2-hydroxy-5-methyl-1,3-phenylene)bis(methylene))bis(4-methylphenol)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -386270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     787.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-22370.0
 }

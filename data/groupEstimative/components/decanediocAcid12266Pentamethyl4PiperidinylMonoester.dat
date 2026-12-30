@@ -35,6 +35,7 @@ groups
 aliases     ( "10-oxidanylidene-10-(1,2,2,6,6-pentamethylpiperidin-4-yl)oxy-decanoic acid" "decanedioic acid, 1-(1,2,2,6,6-pentamethyl-4-piperidinyl) ester" "decanedioic acid, mono(1,2,2,6,6-pentamethyl-4-piperidinyl) ester" "10-oxo-10-(1,2,2,6,6-pentamethylpiperidin-4-yl)oxydecanoic acid" "10-oxo-10-[(1,2,2,6,6-pentamethyl-4-piperidyl)oxy]decanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1005870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1059.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-415830.0
 }

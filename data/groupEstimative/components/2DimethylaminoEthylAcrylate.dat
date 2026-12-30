@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(dimethylamino)ethyl prop-2-enoate" "dimethylaminoethyl acrylate" "2-propenoic acid, 2-(dimethylamino)ethyl ester" "adame" "n,n-dimethylaminoethyl acrylate" "acrylic acid, 2-(dimethylamino)ethyl ester" "2-dimethylaminoethyl prop-2-enoate" "dpbjavghaccnrl-uhfffaoysa-" "u811" "acrylic acid 2-(dimethylamino)ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -312130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     491.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-103690.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(3-methoxyphenyl) ethanoate" "1-acetoxy-3-methoxybenzene" "phenol, 3-methoxy-, acetate" "phenol, m-methoxy-, acetate" "m-acetoxyanisole" "m-methoxyphenyl acetate" "(3-methoxyphenyl) acetate" "phenol, 3-methoxy-,1-acetate" "acetic acid (3-methoxyphenyl) ester" "3-methoxyphenyl acetate;m-acetanisole;m-acetoxyanisole;m-anisylacetate;m-methoxyphenyl acetate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -453530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     456.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-287690.0
 }

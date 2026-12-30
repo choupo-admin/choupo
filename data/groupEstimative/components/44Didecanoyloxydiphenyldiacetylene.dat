@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-[4-(4-decanoyloxyphenyl)buta-1,3-diynyl]phenyl] decanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -426210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1379.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=242660.0
 }

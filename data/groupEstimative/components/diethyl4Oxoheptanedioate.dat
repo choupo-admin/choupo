@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl 4-oxidanylideneheptanedioate" "diethyl 4-oxopimelate" "diethyl4-oxoheptanedioate" "diethyl .gamma.-ketopimelate" "heptanedioic acid, 4-oxo-, diethyl ester" "1,7-diethyl 4-oxoheptanedioate" "4-oxo-heptanedioic acid diethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1017510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     713.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-707920.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-azanylpropanoylamino)ethanoic acid" "dl-alanylglycine" "l-alanylglycine" "n-l-alanylglycine" "n-dl-alanylglycine" "ala-gly" "glycine, n-l-alanyl-" "dl-ala-gly" "glycine, n-dl-alanyl-" "2-[(2-aminopropanoyl)amino]acetic acid" "2-(2-aminopropanoylamino)acetic acid" "d-alanylglycine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -527400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     513.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-328210.0
 }

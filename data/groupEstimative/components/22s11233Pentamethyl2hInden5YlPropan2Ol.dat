@@ -35,6 +35,7 @@ groups
 aliases     ( "1h-indene-5-methanol, 2,3-dihydro-alpha,alpha,1,1,2,3,3-heptamethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -279000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     675.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=85780.0
 }

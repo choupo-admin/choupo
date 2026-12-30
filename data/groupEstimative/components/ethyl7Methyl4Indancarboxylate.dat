@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 7-methyl-2,3-dihydro-1h-indene-4-carboxylate" "1h-indene-4-carboxylic acid, 2,3-dihydro-7-methyl-, ethyl ester" "7-methyl-2,3-dihydro-1h-indene-4-carboxylic acid ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -333670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     540.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-99810.0
 }

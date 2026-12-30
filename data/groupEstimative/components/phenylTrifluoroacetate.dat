@@ -35,6 +35,7 @@ groups
 aliases     ( "phenyl 2,2,2-tris(fluoranyl)ethanoate" "phenyl 2,2,2-trifluoroacetate" "acetic acid, trifluoro-, phenyl ester" "acetic acid, 2,2,2-trifluoro-, phenyl ester" "dvcmyaiusosiqp-uhfffaoysa-" "trifluoroacetic acid phenyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -886280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     468.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-763070.0
 }

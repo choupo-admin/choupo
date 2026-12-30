@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3,4,5,6,7,8-heptakis(fluoranyl)naphthalen-1-ol" "2,3,4,5,6,7,8-heptafluoro-1-naphthalenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1452500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     535.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1333320.0
 }

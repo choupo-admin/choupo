@@ -35,6 +35,7 @@ groups
 aliases     ( "n-ethyl-n-methyl-butan-1-amine" "1-butanamine, n-ethyl-n-methyl-" "methylethylbutylamine" "n-ethyl-n-methylbutan-1-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -120280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     444.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=118840.0
 }

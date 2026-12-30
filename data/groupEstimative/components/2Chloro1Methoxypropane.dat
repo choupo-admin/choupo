@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-1-methoxy-propane" "2-chloro-1-methoxy propane" "ether, 2-chloropropyl methyl" "propane, 2-chloro-1-methoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -279130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     346.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-136570.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-hydroxyethyloxy)ethanol;nonanedioic acid;propane-1,2,3-triol" "2-(2-hydroxyethoxy)ethanol; nonanedioic acid; propane-1,2,3-triol" "nonanedioic acid, polymer with 2,2'-oxybis(ethanol) and 1,2,3-propanetriol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2196000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1357.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1605040.0
 }

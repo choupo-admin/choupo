@@ -35,6 +35,7 @@ groups
 aliases     ( "6-methyl-1,2,3,4-tetrahydrobenzo[a]anthracene" "4-methyl-1',2',3',4'-tetrahydro-1,2-benzanthracene" "benz(a)anthracene, 6-methyl-1,2,3,4-tetrahydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   224280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     519.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=452650.0
 }

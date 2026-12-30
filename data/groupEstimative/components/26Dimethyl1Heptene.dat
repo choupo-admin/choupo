@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-dimethylhept-1-ene" "1-heptene, 2,6-dimethyl-" "1-heptene,2,6-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -118730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     488.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=101750.0
 }

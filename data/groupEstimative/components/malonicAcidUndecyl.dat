@@ -35,6 +35,7 @@ groups
 aliases     ( "2-undecylpropanedioic acid" "propanedioic acid, undecyl-" "1,1-dodecanedicarboxylic acid" "2-undecylmalonic acid" "undecylpropanedioic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1038110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     798.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-623260.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-bromanyltetradecane" "myristyl bromide" "tetradecane, 1-bromo-" "tetradecyl bromide" "n-tetradecyl-1-bromide" "n-tetradecyl bromide" "1-tetradecyl bromide" "bromotetradecane" "1-bromo-n-tetradecane" "i869" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -305960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     752.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=81320.0
 }

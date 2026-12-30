@@ -35,6 +35,7 @@ groups
 aliases     ( "6-[(e)-2-phenylethenyl]benzo[a]pyrene" "benzo(a)pyrene, 6-styryl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   641970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     564.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=872240.0
 }

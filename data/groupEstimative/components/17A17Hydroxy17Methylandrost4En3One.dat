@@ -35,6 +35,7 @@ groups
 aliases     ( "(8r,9s,10r,13s,14s,17r)-10,13,17-trimethyl-17-oxidanyl-2,6,7,8,9,11,12,14,15,16-decahydro-1h-cyclopenta[a]phenanthren-3-one" "(8r,9s,10r,13s,14s,17r)-17-hydroxy-10,13,17-trimethyl-2,6,7,8,9,11,12,14,15,16-decahydro-1h-cyclopenta[a]phenanthren-3-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -434310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     726.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=29050.0
 }

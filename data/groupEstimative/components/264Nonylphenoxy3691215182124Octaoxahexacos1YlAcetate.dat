@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[2-[2-[2-[2-[2-[2-[2-(4-nonylphenoxy)ethoxy]ethoxy]ethoxy]ethoxy]ethoxy]ethoxy]ethoxy]ethoxy]ethyl ethanoate" "3,6,9,12,15,18,21,24-octaoxahexacosan-1-ol, 26-(4-nonylphenoxy)-, 1-acetate" "3,6,9,12,15,18,21,24-octaoxahexacosan-1-ol, 26-(4-nonylphenoxy)-, acetate" "26-(4-nonylphenoxy)-3,6,9,12,15,18,21,24-octaoxahexacosan-1-yl acetate" "2-[2-[2-[2-[2-[2-[2-[2-[2-(4-nonylphenoxy)ethoxy]ethoxy]ethoxy]ethoxy]ethoxy]ethoxy]ethoxy]ethoxy]ethyl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2047930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1559.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-908770.0
 }

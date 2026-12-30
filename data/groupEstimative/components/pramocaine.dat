@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[3-(4-butoxyphenoxy)propyl]morpholine" "pramoxine" "pramocainum" "proxazocain" "tronopthane" "tronothane" "morpholine, 4-(3-(p-butoxyphenoxy)propyl)-" "pramocainum [inn-latin]" "p-butoxyphenyl gamma-morpholinopropyl ether" "gamma-morpholinopropyl 4-n-butoxyphenyl ether" "4-(3-(p-butoxyphenoxy)propyl)morpholine" "morpholine, 4-[3-(4-butoxyphenoxy)propyl]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -417240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     684.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=53960.0
 }

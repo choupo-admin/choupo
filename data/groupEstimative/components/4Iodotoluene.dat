@@ -35,6 +35,7 @@ groups
 aliases     ( "1-iodanyl-4-methyl-benzene" "1-iodo-4-methylbenzene" "p-iodotoluene" "benzene, 1-iodo-4-methyl-" "toluene, p-iodo-" "p-tolyl iodide" "iodotoluene(4-)" "p-methyliodobenzene" "1-methyl-4-iodobenzene" "4-iodo-toluene" "1-iodo-4-methyl-benzene" "agn-pc-00pnws" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   114120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     371.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=168960.0
 }

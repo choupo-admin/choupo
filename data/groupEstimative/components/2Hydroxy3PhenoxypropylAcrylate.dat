@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-oxidanyl-3-phenoxy-propyl) prop-2-enoate" "2-hydroxy-3-phenoxypropyl prop-2-enoate" "(2-hydroxy-3-phenoxypropyl) prop-2-enoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -536060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     616.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-304220.0
 }

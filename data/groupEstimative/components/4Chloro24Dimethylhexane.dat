@@ -36,6 +36,7 @@ groups
 aliases     ( "4-chloranyl-2,4-dimethyl-hexane" "54059766-2,4-dimethylhexane" "4-chloro-2,4-dimethyl hexane" "hexane,4-chloro-2,4-dimethyl-" "54059766-2,4-dimethylhexane;4-chloro-2,4-dimethylhexane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -238220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     452.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=4950.0
 }

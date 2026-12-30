@@ -35,6 +35,7 @@ groups
 aliases     ( "4-azanyl-2,6-bis(chloranyl)phenol" "phenol, 4-amino-2,6-dichloro-" "2,6-dichloro-p-aminophenol" "2,6-dichloro-4-aminophenol" "3,5-dichloro-4-hydroxyaniline" "4-amino-2,6-dichloro-phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -128580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     415.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-19240.0
 }

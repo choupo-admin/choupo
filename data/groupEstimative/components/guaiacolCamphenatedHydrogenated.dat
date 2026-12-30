@@ -35,6 +35,7 @@ groups
 aliases     ( "3,3-dimethyl-2-methylidene-bicyclo[2.2.1]heptane;2-methoxyphenol" "3,3-dimethyl-2-methylidenebicyclo[2.2.1]heptane; 2-methoxyphenol" "phenol, 2-methoxy-, reaction products with 2,2-dimethyl-3-methylenebicyclo(2.2.1)heptane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -360250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     697.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-10430.0
 }

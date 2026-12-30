@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r)-3,5,5-trimethyl-4-[(1e,3e,5e,7e,9e,11e,13e,15e,17e)-3,7,12,16-tetramethyl-18-(2,6,6-trimethylcyclohexen-1-yl)octadeca-1,3,5,7,9,11,13,15,17-nonaenyl]cyclohex-3-en-1-ol" "cryptoxanthin" "cryptoxanthine" "beta-caroten-3-ol" "beta,beta-caroten-3-ol, (3r)-" "caricaxanthin" "cryptoxanthol" "kryptoxanthin" "xanthrophyll 1" "a-cryptoxanthin" "trans-cryptoxanthin" "hydroxy-" "a-carotene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   183120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1625.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=888490.0
 }

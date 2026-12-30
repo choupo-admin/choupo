@@ -35,6 +35,7 @@ groups
 aliases     ( "2-butenal, 3-phenyl-, (2e)-" "2-butenal, 3-phenyl-, (2z)-" "cinnamaldehyde,b-methyl- (6ci,7ci,8ci);3-methyl-3-phenyl-2-propenal; 3-phenyl-2-butenal; b-methyl cinnamic aldehyde; b-methylcinnamaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   8650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     447.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=117880.0
 }

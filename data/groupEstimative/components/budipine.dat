@@ -35,6 +35,7 @@ groups
 aliases     ( "1-tert-butyl-4,4-diphenyl-piperidine" "budipin [german]" "1-tert-butyl-4,4-diphenylpiperidine" "budipine [inn]" "budipinum [inn-latin]" "budipine hydrochloride" "piperidine, 1-(1,1-dimethylethyl)-4,4-diphenyl-" "budipine (inn)" "1-(tert-butyl)-4,4-diphenylpiperidine" "1-(1,1-dimethylethyl)-4,4-diphenylpiperidine" "budipin" "budipina" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   130790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     757.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=495440.0
 }

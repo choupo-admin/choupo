@@ -35,6 +35,7 @@ groups
 aliases     ( "spiro[2.4]hept-6-ene" "spiro[2,4]hept-4-ene" "spiro[2.4]hept-4-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   44990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     342.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=149640.0
 }

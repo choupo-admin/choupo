@@ -35,6 +35,7 @@ groups
 aliases     ( "4-aminophenylacetylene" "1-amino-4-ethynylbenzene" "p-apac" "benzenamine, 4-ethynyl-" "(4-ethynyl-phenyl)-amine" "4-h2n-c6h4-cch" "e104" "aniline,p-ethynyl- (6ci,7ci,8ci);(4-ethynylphenyl)amine;1-amino-4-ethynylbenzene;4-amino-1-ethynylbenzene;4-aminophenylacetylene;p-ethynylaniline;4-ethynylbenzenamine;p-apac;p-aminophenylacetylene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   342300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     376.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=408780.0
 }

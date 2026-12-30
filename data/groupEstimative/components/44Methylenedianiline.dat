@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[(4-aminophenyl)methyl]aniline" "4,4'-diaminodiphenylmethane" "dadpm" "dianilinomethane" "methylenedianiline" "p,p'-methylenedianiline" "benzenamine, 4,4'-methylenebis-" "tonox" "p,p'-diaminodiphenylmethane" "bis(p-aminophenyl)methane" "bis(4-aminophenyl)methane" "di-(4-aminophenyl)methane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   206050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     540.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=397040.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "mild aconitine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1746460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1045.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-719460.0
 }

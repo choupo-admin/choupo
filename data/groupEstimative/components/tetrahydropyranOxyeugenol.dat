@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-dimethoxy-n1,n1-dimethyl-benzene-1,4-diamine" "2,5-dimethoxy-n,n-dimethylbenzene-1,4-diamine" "1,4-benzenediamine, 2,5-dimethoxy-n,n-dimethyl-" "1,4-benzenediamine, 2,5-dimethoxy-n1,n1-dimethyl-" "n,n-dimethyl-2,5-dimethoxy-1,4-benzenediamine" "1,4-benzenediamine,2,5-dimethoxy-n1,n1-dimethyl-" "2,5-dimethoxy-1-n,1-n-dimethylbenzene-1,4-diamine" "1,4-benzenediamine,2,5-dimethoxy-n,n-dimethyl- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -210730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     510.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=84070.0
 }

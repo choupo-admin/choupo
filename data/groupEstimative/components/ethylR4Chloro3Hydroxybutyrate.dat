@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl (3r)-4-chloranyl-3-oxidanyl-butanoate" "ethyl (r)-(+)-4-chloro-3-hydroxybutyrate" "(r)-ethyl 4-chloro-3-hydroxybutanoate" "ethyl (3r)-4-chloro-3-hydroxybutanoate" "(r)-4-chloro-3-hydroxybutyric acid ethyl ester" "(s)-4-chloro-3-hydroxy-butyric acid ethyl ester" "(r)-4-chloro-3-hydroxy-n-butyric acid ethyl ester" "n108" "(r)-(+)-ethyl-4-chloro-3-hydroxybutyrate" "(r)-(+)-ethyl-4-chloro 3-hydroxybutanoate" "4-chloro-3-hydroxybutyric acid ethyl ester;(r)-methyl 4-chloro-3-hydroxybutanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -657700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     515.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-461920.0
 }

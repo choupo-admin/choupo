@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 3-(3-methylpiperidin-1-yl)propanoate" "ethyl 3-methylpiperidine-1-propionate" "1-piperidinepropanoicacid, 3-methyl-, ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -459640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     601.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-121300.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "hexadecyl 2,2-dimethyloctanoate" "hexadecyl neodecanoate" "neodecanoic acid, hexadecyl ester" "octanoic acid, 2,2-dimethyl-, hexadecyl ester" "octanoic acid, dimethyl-, hexadecyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -906000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1181.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-139490.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,3,3,4,4-hexakis(fluoranyl)pentanedioic acid" "hexafluoroglutaric acid" "hexafluoropentanedioic acid" "pentanedioic acid, hexafluoro-" "2,2,3,3,4,4-hexafluoropentanedioic acid" "pentanedioic acid, 2,2,3,3,4,4-hexafluoro-" "perfluoropentanedioic acid" "glutaric acid, hexafluoro-" "glutaric acid, hexafluoro- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2049980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     530.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1856940.0
 }

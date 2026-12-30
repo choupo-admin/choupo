@@ -35,6 +35,7 @@ groups
 aliases     ( "3-phenylprop-2-enyl butanoate" "butanoic acid 3-phenyl-2-propenyl ester" "butanoic acid, 3-phenyl-2-propen-1-yl ester" "butyric acid cinnamyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -275180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     600.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-59160.0
 }

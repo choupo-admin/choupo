@@ -35,6 +35,7 @@ groups
 aliases     ( "(4z)-4-pentadecylidene-3-tetradecyl-oxetan-2-one" "4-pentadecylidene-3-tetradecyloxetan-2-one" "(4z)-4-pentadecylidene-3-tetradecyloxetan-2-one" "2-oxetanone 3-c12-16-alkyl-4-c13-17-alkylidene derivatives" "2-oxetanone, 3-c12-16-alkyl-4-c13-17-alkylidene derivs." );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -866100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1315.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=26500.0
 }

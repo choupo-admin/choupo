@@ -35,6 +35,7 @@ groups
 aliases     ( "bis[2,4,6-tris(chloranyl)phenyl] ethanedioate" "tcpo" "oxalic acid bis(2,4,6-trichlorophenyl) ester" "bis(2,4,6-trichlorophenyl)oxalate" "bis(2,4,6-trichlorophenyl)ethanedioate" "2,4,6-trichlorophenyl oxalate" "bis[2,4,6-trichlorophenyl]oxalate" "bis-tcpo" "gevpiwpywjzspr-uhfffaoysa-" "bis(2,4,6-trichlorophenyl) ethanedioate" "o485" "oxalic acid, bis(2,4,6-trichlorophenyl) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -657050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     754.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-458280.0
 }

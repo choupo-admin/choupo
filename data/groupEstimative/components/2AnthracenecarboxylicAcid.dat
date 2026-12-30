@@ -35,6 +35,7 @@ groups
 aliases     ( "anthracene-2-carboxylic acid" "2-anthroic acid" "2-anthracenecarboxylicacid" "2-anthracene carboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -107470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     456.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=37960.0
 }

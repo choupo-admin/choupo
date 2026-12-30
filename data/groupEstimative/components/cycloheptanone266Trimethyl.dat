@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6,6-trimethylcycloheptan-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -344370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     483.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-90120.0
 }

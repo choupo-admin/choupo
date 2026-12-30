@@ -35,6 +35,7 @@ groups
 aliases     ( "4-decyl-1,2,3,6,7,8-hexahydropyrene" "4-n-decyl-(1,2,3,6,7,8-hexahydropyrene)" "4-n-decyl-[1,3,6,7,8-hexahydropyrene]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -23440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     826.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=475870.0
 }

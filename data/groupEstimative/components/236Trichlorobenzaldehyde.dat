@@ -40,6 +40,7 @@ groups
 aliases     ( "2,3,6-tris(chloranyl)benzaldehyde" "benzaldehyde, 2,3,6-trichloro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   43540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     484.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=99750.0
 }

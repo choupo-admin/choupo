@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5,5-trimethyl-2-propyl-1,3-dioxane" "1,3-dioxane, 2,5,5-trimethyl-2-propyl-" "m-dioxane,5,5-trimethyl-2-propyl-" "m-dioxane, 2,5,5-trimethyl-2-propyl- (8ci)" "methylpropyl ketone,2-dimethyl-1,3-propanediol ketal" "methylpropyl ketone, 2,2-dimethyl-1,3-propanediol ketal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -449270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     509.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-133160.0
 }

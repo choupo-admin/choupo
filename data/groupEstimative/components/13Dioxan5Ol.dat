@@ -35,6 +35,7 @@ groups
 aliases     ( "5-m-dioxanol" "1,3-formalglycerol" "5-hydroxy-1,3-dioxane" "meta-dioxan-5-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -487800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     229.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-301810.0
 }

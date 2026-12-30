@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethyl 4-methylbenzene-1,2-dicarboxylate" "dimethyl 4-methyl-1,2-benzenedicarboxylate" "phthalic acid, 4-methyl-, dimethyl ester (8ci)" "1,2-benzenedicarboxylic acid, 4-methyl-, dimethyl ester" "1,2-benzenedicarboxylic acid, 4-methyl-, 1,2-dimethyl ester" "1, 4-methyl-, dimethyl ester" "phthalic acid, 4-methyl-, dimethyl ester" "4-methyl-benzene-1,2-dicarboxylic acid dimethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -691340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     568.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-485850.0
 }

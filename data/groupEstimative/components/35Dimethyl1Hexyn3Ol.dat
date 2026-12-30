@@ -35,6 +35,7 @@ groups
 aliases     ( "3,5-dimethylhex-1-yn-3-ol" "surfynol" "1-hexyn-3-ol, 3,5-dimethyl-" "surfynol 61" "(3s)-3,5-dimethylhex-1-yn-3-ol" "surfynol (van)" "1-hexyn-3-ol,5-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -82810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     439.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=103130.0
 }

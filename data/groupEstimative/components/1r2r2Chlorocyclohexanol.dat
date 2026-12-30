@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r,2r)-2-chloranylcyclohexan-1-ol" "trans-2-chlorocyclohexanol" "(1r,2r)-2-chlorocyclohexan-1-ol" "cyclohexanol,2-chloro-, (1r,2r)-rel-" "cyclohexanol, 2-chloro-, trans- (8ci)(9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -301160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     401.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-132370.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(phenylmethyl) benzene-1,4-dicarboxylate" "terephthalic acid, dibenzyl ester" "dibenzyl benzene-1,4-dicarboxylate" "phenylmethyl 4-[benzyloxycarbonyl]benzoate" "1,4-benzendicarboxylicacidbis(phenylmethyl)ester;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -433850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     790.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-158780.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(2-chlorophenyl)-n-methyl-methanamine" "n-(2-chlorobenzyl)-n-methylamine" "2-chloro-n-methylbenzylamine" "(2-chlorophenyl)-n-methylmethanamine" "(2-chloro-benzyl)-methyl-amine" "benzenemethanamine, 2-chloro-n-methyl-" "[(2-chlorophenyl)methyl]methylamine" "n-methyl-2-chlorobenzylamine" "(2-chlorobenzyl)-methylamine" "n(o-chlorobenzyl)methylamine" "o-chloro-n-methylbenzylamine" "(2-chlorophenyl)-n-methylmethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   54340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     429.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=196720.0
 }

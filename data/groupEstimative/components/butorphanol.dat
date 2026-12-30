@@ -35,6 +35,7 @@ groups
 aliases     ( "butorfanol" "beforal" "moradol" "stadol" "butorphanol tartrate" "butorphanolum [inn-latin]" "stadol ns" "17-(cyclobutylmethyl)morphinan-3,14-diol" "butorphanolum" "(-)-17-(cyclobutylmethyl)morphinan-3,14-diol" "morphinan-3,14-diol, 17-(cyclobutylmethyl)-" "(-)-butorphanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -204360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     772.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=255880.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-methoxyphenyl)ethanamine" "2-(2-methoxyphenyl)ethylamine" "2-(2-aminoethyl)anisole" "wswpcnmlevzgsm-uhfffaoysa-" "2-(2-methoxy-phenyl)-ethylamine" "2-(2-methoxyphenyl)ethan-1-amine" "l296" "2-methoxyphenethylamine hydrochloride;2-methoxyphenethylamine hcl;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -102460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     456.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=89130.0
 }

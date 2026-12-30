@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopropane, 1,1-dimethyl-" "gem-dimethylcyclopropane" "cyclopropane,1,1-dimethyl-" "1,1-dimethylcyclopropane;gem-dimethylcyclopropane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -58490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     330.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=46480.0
 }

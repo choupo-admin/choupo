@@ -35,6 +35,7 @@ groups
 aliases     ( "2-cyclohexylcyclohexan-1-ol" "[1,1'-bicyclohexyl]-2-ol" "cyclohexanol, 2-cyclohexyl-" "(1,1'-bicyclohexyl)-2-ol" "[bicyclohexyl]-2-ol" "(bicyclohexyl)-2-ol (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -354940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     570.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-45470.0
 }

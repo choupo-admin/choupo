@@ -35,6 +35,7 @@ groups
 aliases     ( "benzoic acid, 3,4-diethoxy-" "3,4-diethoxy benzoic acid" "3,4-diethoxy benzoic acid;3,4-diethoxybenzoate;1/c11h14o4/c1-3-14-9-6-5-8(11(12)13)7-10(9)15-4-2/h5-7h,3-4h2,1-2h3,(h,12,13;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -671490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     541.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-419020.0
 }

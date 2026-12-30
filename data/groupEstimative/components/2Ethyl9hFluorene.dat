@@ -35,6 +35,7 @@ groups
 aliases     ( "9h-fluorene, 2-ethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   191180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     421.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=364010.0
 }

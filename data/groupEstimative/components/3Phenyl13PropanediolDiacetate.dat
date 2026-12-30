@@ -35,6 +35,7 @@ groups
 aliases     ( "(3-acetyloxy-3-phenyl-propyl) ethanoate" "(3-acetyloxy-3-phenylpropyl) acetate" "1,3-propanediol, 1-phenyl-, diacetate" "1,3-propanediol, 1-phenyl-, 1,3-diacetate" "1-phenylpropane-1,3-diyl diacetate" "(3-acetyloxy-1-phenylpropyl) acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -714960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     649.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-452190.0
 }

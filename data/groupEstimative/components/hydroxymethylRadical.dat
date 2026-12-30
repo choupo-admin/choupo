@@ -32,6 +32,7 @@ groups
 aliases     ( "methanol" "hydroxymethyl" "ch2oh" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -149380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     244.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-131550.0
 }

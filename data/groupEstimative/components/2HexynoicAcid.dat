@@ -35,6 +35,7 @@ groups
 aliases     ( "hex-2-ynoic acid" "akyaubwotzjubi-uhfffaoysa-" "2-hexynoic acid, 96%" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -245140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     414.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-141470.0
 }

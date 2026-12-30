@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-iodophenyl)ethanoic acid" "2-(4-iodophenyl)acetic acid" "4-iodophenylaceticacid" "(4-iodophenyl)acetic acid" "benzeneaceticacid, 4-iodo-" "(4-iodo-phenyl)-acetic acid" "1798-06-7 4-iodophenylacetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -256790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     463.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-166530.0
 }

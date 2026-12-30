@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 3-[4-[2-oxidanyl-3-(propan-2-ylamino)propoxy]phenyl]propanoate" "(+-)-esmolol" "esmolol [inn:ban]" "esmolol (inn)" "81161-17-3 (hydrochloride)" "methyl 4-(2-hydroxy-3-((1-methylethyl)amino)propoxy)benzenepropanoate" "methyl 3-{4-[2-hydroxy-3-(propan-2-ylamino)propoxy]phenyl}propanoate" "benzenepropanoic acid, 4-(2-hydroxy-3-((1-methylethyl)amino)propoxy)-, methyl ester" "methyl p-(2-hydroxy-3-(isopropylamino)propoxy)hydrocinnamate" "methyl p-[2-hydroxy-3-(isopropylamino)propoxy]hydrocinnamate" "(+-)-methyl p-(2-hydroxy-3-(isopropylamino)propoxy)hydrocinnamate" "methyl 3-[4-[2-hydroxy-3-(propan-2-ylamino)propoxy]phenyl]propanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -707330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     801.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-281060.0
 }

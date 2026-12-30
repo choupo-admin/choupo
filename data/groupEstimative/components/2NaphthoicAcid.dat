@@ -35,6 +35,7 @@ groups
 aliases     ( "naphthalene-2-carboxylic acid" "2-naphthalenecarboxylic acid" "isonaphthoic acid" "2-maythic acid" "beta-naphthoic acid" "2-carboxynaphthalene" "ne-2-carboxylic acid" "naphthalene-beta-carboxylic acid" "a-naphthoic acid" ".beta.-naphthoic acid" "naphthalene-.beta.-carboxylic acid" "l316" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -204510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     416.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-92740.0
 }

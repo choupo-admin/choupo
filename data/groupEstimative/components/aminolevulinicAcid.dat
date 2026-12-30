@@ -35,6 +35,7 @@ groups
 aliases     ( "5-azanyl-4-oxidanylidene-pentanoic acid" "5-aminolevulinic acid" "5-amino-4-oxopentanoic acid" "5-aminolevulinate" "delta-aminolevulinic acid" "aminolevulinate" "kerastick" "aladerm" "pentanoic acid, 5-amino-4-oxo-" "5-amino-4-oxovaleric acid" "5-amino-levulinate" "aminolevulinic" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -575590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-415160.0
 }

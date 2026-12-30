@@ -35,6 +35,7 @@ groups
 aliases     ( "n-hexylethanamide" "acetamide, n-hexyl-" "n-hexyl-acetamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -267560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     534.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-23050.0
 }

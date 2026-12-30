@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 7-(diethylamino)-2-oxidanylidene-chromene-3-carboxylate" "ethyl 7-(diethylamino)coumarin-3-carboxylate" "ethyl 7-(diethylamino)-2-oxo-2h-chromene-3-carboxylate" "ethyl 7-(diethylamino)-2-oxochromene-3-carboxylate" "2h-1-benzopyran-3-carboxylic acid, 7-(diethylamino)-2-oxo-, ethyl ester" "7-(diethylamino)coumarin-3-carboxylic acid ethyl ester" "2h-1-benzopyran-3-carboxylicacid, 7-(diethylamino)-2-oxo-, ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -581400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     667.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-232080.0
 }

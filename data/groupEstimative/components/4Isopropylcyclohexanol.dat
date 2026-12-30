@@ -35,6 +35,7 @@ groups
 aliases     ( "4-propan-2-ylcyclohexan-1-ol" "cyclohexanol, 4-(1-methylethyl)-" "cyclohexanol, 4-isopropyl-" "trans-4-isopropylcyclohexanol" "p-isopropylcyclohexanol" "4-iso-propylcyclohexanol" "cyclohexanol, p-isopropyl-" "cyclohexanol, cis-4-(1-methylethyl)" "isopropyl cyclohexanol" "cyclohexanol, trans-4-(1-methylethyl)" "4-(methylethyl)cyclohexan-1-ol" "4-isopropylcyclohexan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -352620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     475.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-97620.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "propanedioic acid, (3,3,4,4,5,5,6,6,7,7,8,8,8-tridecafluorooctyl)-, bis[4-(ethenyloxy)butyl] ester" "propanedioic acid, 2-(3,3,4,4,5,5,6,6,7,7,8,8,8-tridecafluorooctyl)-, 1,3-bis[4-(ethenyloxy)butyl] ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -3773400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1337.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-3030210.0
 }

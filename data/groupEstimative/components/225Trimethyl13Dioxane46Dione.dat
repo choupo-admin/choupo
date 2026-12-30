@@ -35,6 +35,7 @@ groups
 aliases     ( "cycl-isopropylidene methylmalonate" "methyl meldrum's acid" "methylmalonic acid cyclic isopropylidene ester" "kjmcaxyhypdrav-uhfffaoysa-" "i137" "1,3-dioxane-4,6-dione,2,2,5-trimethyl-" "methyl meldrum inverted exclamation mark s acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -748510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     448.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-553030.0
 }

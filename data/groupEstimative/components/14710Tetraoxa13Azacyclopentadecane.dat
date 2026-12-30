@@ -35,6 +35,7 @@ groups
 aliases     ( "aza-15-crown-5" "1-aza-15-crown-5" "1-aza-15-crown-5-ether" "1-aza-15-crown 5-ether" "1-aza-4,7,10,13-tetraoxacyclopentadecane;1-aza-15-crown-5;13-aza-15-crown-5;aza-15-crown-5;monoaza-15-crown-5;1,4,7,10-tetraoxa-15-azacyclopentadecane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -720700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     525.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-300190.0
 }

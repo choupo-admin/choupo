@@ -35,6 +35,7 @@ groups
 aliases     ( "nonanophenone" "n-octyl phenyl ketone" "n-nonanophenone" "1-phenyl-nonan-1-one" "1-nonanone, 1-phenyl-" "nonanophenone(6ci,7ci,8ci); pelargonophenone (4ci); 1-phenyl-1-nonanone; nonanoylbenzene;octyl phenyl ketone; pelargonylbenzene; n-octyl phenyl ketone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -228980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     660.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=58910.0
 }

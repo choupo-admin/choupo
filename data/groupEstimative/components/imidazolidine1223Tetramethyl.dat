@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2,2,3-tetramethylimidazolidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   35290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     440.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=284880.0
 }

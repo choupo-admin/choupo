@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-methylphenyl)-phenyl-methanol" "o-methylbenzhydrol" "(2-methylphenyl)phenylmethanol" "benzhydrol, 2-methyl-" "phenyl(o-tolyl)methanol" "phenyl-o-tolyl-methanol" "benzenemethanol, 2-methyl-.alpha.-phenyl-" "(2-methylphenyl)-phenylmethanol" "(2-methylphenyl)phenylmethan-1-ol" "2-methyl benzhydrol" "2-methyl-benzhydrol" "2-methyldiphenylmethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -28210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     523.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=142930.0
 }

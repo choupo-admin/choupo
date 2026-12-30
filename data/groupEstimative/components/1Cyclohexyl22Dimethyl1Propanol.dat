@@ -35,6 +35,7 @@ groups
 aliases     ( "1-cyclohexyl-2,2-dimethyl-propan-1-ol" "1-cyclohexyl-2,2-dimethylpropan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -382310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     556.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-70230.0
 }

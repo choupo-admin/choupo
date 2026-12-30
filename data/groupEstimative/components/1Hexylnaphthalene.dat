@@ -35,6 +35,7 @@ groups
 aliases     ( "naphthalene, 1-hexyl-" "hexylnaphthalene" "naphthalene, hexyl-" "naphthalene, hexyl" "naphthalene, ar-hexyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   42560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     557.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=293270.0
 }

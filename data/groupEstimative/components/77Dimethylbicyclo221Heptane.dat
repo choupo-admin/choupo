@@ -35,6 +35,7 @@ groups
 aliases     ( "7,7-dimethyl-bicyclo(2.2.1)heptane" "7,7-dimethyl-bicyclo[2.2.1]heptane" "7,7-dimethylnorbornane" "agn-pc-01m4cv" "bicyclo[2.2.1]heptane, 7,7-dimethyl-" "7,7-dimethylbicyclo[2.2.1]hepta-1,3,5-triene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -94750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     373.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=121100.0
 }

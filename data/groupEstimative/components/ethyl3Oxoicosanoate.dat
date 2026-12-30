@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 3-oxidanylideneicosanoate" "ethyl stearoylacetate" "eicosanoic acid, 3-oxo-, ethyl ester" "eicosanoic acid,3-oxo-, ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -927270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1090.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-304930.0
 }

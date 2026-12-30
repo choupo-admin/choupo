@@ -35,6 +35,7 @@ groups
 aliases     ( "5-iodanylbenzene-1,3-dicarboxylic acid" "1,3-benzenedicarboxylic acid, 5-iodo-" "5-iodoisophthalicacid" "qmdfyawuwiiqfm-uhfffaoysa-" "5-iodobenzene-1,3-dicarboxylic acid" "1,3-benzenedicarboxylicacid, 5-iodo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -618530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     510.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-520070.0
 }

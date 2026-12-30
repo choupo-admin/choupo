@@ -35,6 +35,7 @@ groups
 aliases     ( "4,4-bis(dodecylsulfanyl)pentanoic acid" "4,4-bis(dodecylthio)valeric acid" "4,4-bis(dodecylthio)pentanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -917170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1422.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-81530.0
 }

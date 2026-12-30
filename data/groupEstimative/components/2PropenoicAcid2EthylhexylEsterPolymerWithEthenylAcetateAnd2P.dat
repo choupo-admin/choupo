@@ -35,6 +35,7 @@ groups
 aliases     ( "ethenyl ethanoate;2-ethylhexyl prop-2-enoate;prop-2-enamide" "vinyl acetate, 2-ethylhexyl acrylate, acrylamide polymer" "ethenyl acetate; 2-ethylhexyl prop-2-enoate; prop-2-enamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -980430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1230.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-530970.0
 }

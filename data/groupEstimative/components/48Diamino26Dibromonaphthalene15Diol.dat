@@ -35,6 +35,7 @@ groups
 aliases     ( "4,8-bis(azanyl)-2,6-bis(bromanyl)naphthalene-1,5-diol" "1,5-naphthalenediol, 4,8-diamino-2,6-dibromo-" "1,5-naphthalenediol,4,8-diamino-2,6-dibromo-" "2,6-dibromo-4,8-diamino-1,5-dihydroxynaphthalene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -102390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     563.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=66160.0
 }

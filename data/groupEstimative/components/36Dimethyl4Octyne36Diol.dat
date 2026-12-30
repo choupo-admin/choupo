@@ -35,6 +35,7 @@ groups
 aliases     ( "3,6-dimethyloct-4-yne-3,6-diol" "surfynol 82" "3,6-dimethyl-4-octyn-3,6-diol" "surfynol 85" "4-octyne-3,6-diol, 3,6-dimethyl-" "3,6-dihydroxy-3,6-dimethyl-4-octyne" "3,6-diol" "3,6-dimethyl-octin-4-diol-(3,6) [german]" "4-octyne-3, 3,6-dimethyl-" "3,6-dimethyl-octin-4-diol-(3,6)" "k389" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -299390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     541.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-31840.0
 }

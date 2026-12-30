@@ -35,6 +35,7 @@ groups
 aliases     ( "[3-(diethylamino)-2,2-dimethyl-propyl] 3-oxidanyl-2-phenyl-propanoate" "benzeneacetic acid, " "a-(hydroxymethyl)-, 3-(diethylamino)-2,2-dimethylpropyl ester" "134-53-2 (po4)" "[3-(diethylamino)-2,2-dimethylpropyl] 3-hydroxy-2-phenylpropanoate" "3-(diethylamino)-2,2-dimethylpropyl 3-hydroxy-2-phenylpropanoate" "benzeneacetic acid, alpha-(hydroxymethyl)-, 3-(diethylamino)-2,2-dimethylpropyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -594330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     820.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-122920.0
 }

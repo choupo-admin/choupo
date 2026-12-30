@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(dimethylamino)ethyl 2-(1-oxidanylcyclopentyl)-2-phenyl-ethanoate" "ciclopentolato" "cyclopentolatum" "cyclogyl" "mydrilate" "cylate" "ocu-pentolate" "cyclopentolatum [inn-latin]" "cyclopentoiate" "cyclopentylate" "diopentolate" "bell pentolate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -489220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     839.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-103120.0
 }

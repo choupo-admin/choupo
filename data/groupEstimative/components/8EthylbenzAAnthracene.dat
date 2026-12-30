@@ -35,6 +35,7 @@ groups
 aliases     ( "8-ethylbenzo[a]anthracene" "5-ethyl-1,2-benzanthracene" "benz(a)anthracene, 8-ethyl-" "benz[a]anthracene, 8-ethyl-" "8-ethyltetraphene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   319200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     483.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=520990.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "o2-(8-methylnonyl) o1-tridecyl benzene-1,2-dicarboxylate" "8-methylnonyl tridecyl benzene-1,2-dicarboxylate" "1,2-benzenedicarboxylic acid, 1-isodecyl 2-tridecyl ester" "1,2-benzenedicarboxylic acid, mixed isodecyl and tridecyl diesters" "tridecyl isodecyl phthalate" "phthalic acid mixed isodecyl and tridecyl diesters" "mixed isodecyl, tridecyl phthalates" "1,2-benzenedicarboxylic acid, isodecyl tridecyl ester" "1,2-benzenedicarboxylicacid, 1-isodecyl 2-tridecyl ester" "2-o-(8-methylnonyl) 1-o-tridecyl benzene-1,2-dicarboxylate" "1,2-benzenedicarboxylicacid, isodecyl tridecyl ester (9ci); isodecyl tridecyl phthalate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1097950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1343.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-310260.0
 }

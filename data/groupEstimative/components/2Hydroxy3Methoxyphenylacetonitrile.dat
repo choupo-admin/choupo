@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3-methoxy-2-oxidanyl-phenyl)ethanenitrile" "2-(2-hydroxy-3-methoxyphenyl)acetonitrile" "benzeneacetonitrile,2-hydroxy-3-methoxy-" "hydroxy-3-methoxyphenylacetonitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -148680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     437.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=1240.0
 }

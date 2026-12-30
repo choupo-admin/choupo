@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-1-[1-[(e)-but-2-enoxy]propoxy]but-2-ene" "propionaldehyde, di-2-butenyl acetate (7ci,8ci)" "2-butene, 1,1'-(propylidenebis(oxy))bis-" "2-butene, 1,1'-(propylidenebis(oxy))bis- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -305650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     584.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-10260.0
 }

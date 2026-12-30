@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2-bis(bromanyl)ethenylbenzene" "((e)-1,2-dibromo-vinyl)-benzene" "benzene, (1,2-dibromoethenyl)-" "benzene,(1,2-dibromoethenyl)-" "styrene, a,b-dibromo- (6ci,7ci,8ci); 1,2-dibromo-2-phenylethylene;1,2-dibromostyrene; a,b-dibromostyrene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   188170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     452.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=229200.0
 }

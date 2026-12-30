@@ -29,6 +29,7 @@ groups
 aliases     ( "$l^{2}-azanylmethane" "ch3nh" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   85540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     215.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=129580.0
 }

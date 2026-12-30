@@ -35,6 +35,7 @@ groups
 aliases     ( "[3-[2-[3-(2-methylprop-2-enoyloxy)-2-oxidanyl-propoxy]ethoxy]-2-oxidanyl-propyl] 2-methylprop-2-enoate" "1,2-ethanediylbis(oxy(2-hydroxy-3,1-propanediyl)) methacrylate" "1,2-ethanediylbis[oxy(2-hydroxy-3,1-propanediyl)] methacrylate" "2-propenoic acid, 2-methyl-, 1,1'-(1,2-ethanediylbis(oxy(2-hydroxy-3,1-propanediyl))) ester" "2-propenoic acid, 2-methyl-, 1,1'-[1,2-ethanediylbis[oxy(2-hydroxy-3,1-propanediyl)]] ester" "ethylenebis(oxy(2-hydroxypropane-1,3-diyl)) dimethacrylate" "1,2-ethanediol, bis(2-hydroxy-3-((2-methyl-2-propenoyl)oxy)propyl) ether" "2-propenoic acid, 2-methyl-, 1,2-ethanediylbis(oxy(2-hydroxy-3,1-propanediyl)) ester" "[2-hydroxy-3-[2-[2-hydroxy-3-(2-methylprop-2-enoyloxy)propoxy]ethoxy]propyl] 2-methylprop-2-enoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1356310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     969.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-866840.0
 }

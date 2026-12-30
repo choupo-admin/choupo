@@ -35,6 +35,7 @@ groups
 aliases     ( "2-nonyl-1,3-thiazolidine" "2-nonylthiazolidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -147460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     616.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=214280.0
 }

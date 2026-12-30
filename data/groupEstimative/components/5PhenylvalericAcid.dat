@@ -35,6 +35,7 @@ groups
 aliases     ( "5-phenylpentanoic acid" "benzenepentanoic acid" "5-phenylvalerate" "phenylvaleric acid" "phenylpentanoic acid" "valeric acid, 5-phenyl-" "5-phenyl-pentanoic acid" "5pv" "phenylpentanoate" "benzenepentanoate" "5-phenylpentanoate" "5-phenyl-pentanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -384110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     531.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-189760.0
 }

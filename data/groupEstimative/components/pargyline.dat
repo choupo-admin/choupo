@@ -35,6 +35,7 @@ groups
 aliases     ( "n-methyl-n-(phenylmethyl)prop-2-yn-1-amine" "eudatin" "n-methyl-n-propargylbenzylamine" "paragyline" "pargylamine" "supirdyl" "eutonyl" "benzenemethanamine, n-methyl-n-2-propynyl-" "pargylinum" "pargilina" "pargylin" "eutron" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   325590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     463.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=488000.0
 }

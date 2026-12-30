@@ -35,6 +35,7 @@ groups
 aliases     ( "phenol, 2-ethoxy-" "guaethol" "guethol" "phenol, o-ethoxy-" "pyrocatechol monoethyl ether" "catechol monoethyl ether" "o-ethoxyphenol" "2-ethyloxyphenol" "guaiethol" "phenol, ethoxy-" "agn-pc-0d5ruz" "phenol, o-ethoxy- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -281450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     398.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-130730.0
 }

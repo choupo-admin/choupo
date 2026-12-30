@@ -35,6 +35,7 @@ groups
 aliases     ( "7h-cyclopenta(1,2-b:3,4-b')dithiophene" "7h-cyclopenta[1,2-b:3,4-b']bisthiophene" "7h-cyclopenta[1,2-b:3,4-b']dithiophene(8ci,9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   313770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     328.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=367120.0
 }

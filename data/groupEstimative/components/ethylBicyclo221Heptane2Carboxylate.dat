@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl bicyclo[2.2.1]heptane-3-carboxylate" "2,5-endomethylene cyclohexanecarboxylic acid, ethyl ester (mixed formyl isomers)" "2-norbornanecarboxylic acid, ethyl ester, endo-" "agn-pc-00s8kl" "ethyl (1s,3s,4r)-bicyclo[2.2.1]heptane-3-carboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -447910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     393.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-175360.0
 }

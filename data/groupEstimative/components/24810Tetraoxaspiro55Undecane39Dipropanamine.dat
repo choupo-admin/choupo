@@ -35,6 +35,7 @@ groups
 aliases     ( "3-[3-(3-azanylpropyl)-2,4,8,10-tetraoxaspiro[5.5]undecan-9-yl]propan-1-amine" "3,9-bis(3-aminopropyl)-2,4,8,10-tetraoxaspiro[5.5]undecane" "3,9-bis(3-aminopropyl)-2,4,8,10-tetroxaspiro[5.5]undecane" "2,4,8,10-tetraoxaspiro(5.5)undecane-3,9-dipropanamine" "3,9-bis(3-aminopropyl)-2,4,8,10-tetraoxaspiro(5,5)undecane" "3,3'-(2,4,8,10-tetraoxaspiro(5.5)undecan-3,9-ylene)bis(propylamine)" "3-[9-(3-aminopropyl)-2,4,8,10-tetraoxaspiro[5.5]undecan-3-yl]propan-1-amine" "2,4,8,10-tetraoxaspiro[5.5]undecane-3,9-bis(propylamine)(8ci); 3,9-bis(3-aminopropyl)-2,4,8,10-tetraoxaspiro[5.5]undecane; atu; atv;ajicure b 001; b 002; b 002w; epomate atu; epomate b 001; epomate b 001w;epomate b 002; epomate b 002w; epomate f 100; epomate lx 1n; epomate rx 3" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -662370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     506.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-105200.0
 }

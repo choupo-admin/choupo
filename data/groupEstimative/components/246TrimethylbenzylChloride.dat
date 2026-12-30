@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(chloromethyl)-1,3,5-trimethyl-benzene" "2-(chloromethyl)-1,3,5-trimethylbenzene" "alpha-2-chloroisodurene" "alpha2-chloroisodurene" "2,4,6-trimethyl benzyl chloride" "2-chloromethyl-1,3,5-trimethylbenzene" "benzene, 2-(chloromethyl)-1,3,5-trimethyl-" ".alpha.2-chloroisodurene" "2, 4, 6-trimethylbenzyl chloride" "r066" "benzene,2-(chloromethyl)-1,3,5-trimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -63350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     454.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=104910.0
 }

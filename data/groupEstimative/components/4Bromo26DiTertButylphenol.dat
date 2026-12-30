@@ -35,6 +35,7 @@ groups
 aliases     ( "4-bromanyl-2,6-ditert-butyl-phenol" "2,6-di-tert-butyl-4-bromophenol" "phenol, 4-bromo-2,6-bis(1,1-dimethylethyl)-" "4-bromo-2,6-ditert-butylphenol" "2,6-bis(tert-butyl)-4-bromophenol" "4-bromo-2,6-di(tert-butyl)phenol" "4-bromo-2,6-di-t-butylphenol" "4-bromo-2,6-di-tert-putylphenol" "5-bromo,1,3-ditert.butyl,2-hydroxy-benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -287180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     582.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=25530.0
 }

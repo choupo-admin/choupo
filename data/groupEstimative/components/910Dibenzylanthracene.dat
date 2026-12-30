@@ -35,6 +35,7 @@ groups
 aliases     ( "9,10-bis(phenylmethyl)anthracene" "anthracene, 9,10-bis(phenylmethyl)-" "fmvrrcdbaluubi-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   436070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     691.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=706520.0
 }

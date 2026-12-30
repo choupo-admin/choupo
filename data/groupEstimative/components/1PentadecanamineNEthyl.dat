@@ -35,6 +35,7 @@ groups
 aliases     ( "n-ethylpentadecan-1-amine" "agn-pc-00l51h" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -340740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     858.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=181650.0
 }

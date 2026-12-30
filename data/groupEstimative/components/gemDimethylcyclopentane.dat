@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1-dimethylcyclopentane" "cyclopentane, 1,1-dimethyl-" "cyclopentane,1-dimethyl-" "1,1-dimethyl-cyclopentane" "ghl.pd_mitscher_leg0.791" "cyclopentane, 1,1-dimethyl- (8ci)(9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -112090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     447.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=39120.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methylbenzyl mercaptan" "p-xylene-alpha-thiol" "alpha-mercapto-p-xylene" "4-methylbenzenemethanethiol" "benzenemethanethiol, 4-methyl-" "(4-methylphenyl)methane-1-thiol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   55090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     417.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=148650.0
 }

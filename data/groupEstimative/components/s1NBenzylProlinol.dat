@@ -35,6 +35,7 @@ groups
 aliases     ( "[(2s)-1-(phenylmethyl)pyrrolidin-2-yl]methanol" "n-benzyl-l-prolinol" "(s)-(-)-1-benzylpyrrolidine-2-methanol" "[(2s)-1-benzylpyrrolidin-2-yl]methanol" "(s)-(-)-1-benzyl-2-pyrrolidinemethanol" "(s)-(1-benzyl-pyrrolidin-2-yl)-methanol" "(s)-(1-benzylpyrrolidin-2-yl)methanol" "2-pyrrolidinemethanol,1-(phenylmethyl)-, (2s)-" "(s)-1-(phenylmethyl)-2-pyrrolidinemethanol" "2-pyrrolidinemethanol, 1-(phenylmethyl)-, (2s)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -72540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     513.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=185180.0
 }

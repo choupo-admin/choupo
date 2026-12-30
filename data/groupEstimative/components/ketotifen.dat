@@ -35,6 +35,7 @@ groups
 aliases     ( "10-(1-methylpiperidin-4-ylidene)-5h-benzo[1,2]cyclohepta[3,4-b]thiophen-4-one" "ketotifene" "ketotifenum" "ketotiphene" "ketotifeno" "ketotiphen" "ketotifene [inn-french]" "ketotifenum [inn-latin]" "zaditen" "zaditor" "ketotifin" "ketotifene fumarate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   146900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     570.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=448270.0
 }

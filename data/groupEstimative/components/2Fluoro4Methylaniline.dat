@@ -35,6 +35,7 @@ groups
 aliases     ( "2-fluoranyl-4-methyl-aniline" "4-amino-3-fluorotoluene" "2-fluoro-p-toluidine" "2-fluoro-4-methyaniline" "p-toluidine, 2-fluoro-" "benzenamine, 2-fluoro-4-methyl-" "2-fluor-4-methylanilin" "2-fluoro-4-methyl-phenylamine" "2-fluoro-4-methylphenylamine" "2-fluoro-4-methyl aniline" "2-fluoro-4-methylbenzenamine" "tpc-i103" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -136540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     393.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-27150.0
 }

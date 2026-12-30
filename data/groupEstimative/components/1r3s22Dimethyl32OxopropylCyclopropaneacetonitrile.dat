@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(1r,3s)-2,2-dimethyl-3-(2-oxidanylidenepropyl)cyclopropyl]ethanenitrile" "2-[(1r,3s)-2,2-dimethyl-3-(2-oxopropyl)cyclopropyl]acetonitrile" "2-[(3s,1r)-2,2-dimethyl-3-(2-oxopropyl)cyclopropyl]ethanenitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -150070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     472.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=77420.0
 }

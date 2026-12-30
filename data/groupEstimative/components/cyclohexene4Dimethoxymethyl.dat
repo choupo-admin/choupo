@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(dimethoxymethyl)cyclohexene" "4-(dimethoxymethyl)cyclohex-1-ene" "4-(dimethoxymethyl)-1-cyclohexene" "3-cyclohexene-1-carboxaldehyde, dimethyl acetal" "3-cyclohexene-1-carboxaldehyde,dimethyl acetal (7ci,8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -386710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-133130.0
 }

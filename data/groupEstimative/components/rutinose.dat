@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r,3s,4s,5s)-6-[[(2r,3r,4r,5r,6s)-6-methyl-3,4,5-tris(oxidanyl)oxan-2-yl]oxymethyl]oxane-2,3,4,5-tetrol" "(5xi)-6-o-(6-deoxy-" "a-l-mannopyranosyl)-" "a-d-lyxo-hexopyranose" "6-o-(alpha-l-rhamnosyl)-d-glucose" "6-o-(alpha-l-rhamnopyranosyl)-d-glucopyranose" "(2r,3s,4s,5s)-6-[[(2r,3r,4r,5r,6s)-3,4,5-trihydroxy-6-methyloxan-2-yl]oxymethyl]oxane-2,3,4,5-tetrol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1806920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     488.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1197600.0
 }

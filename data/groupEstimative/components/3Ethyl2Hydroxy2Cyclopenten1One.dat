@@ -35,6 +35,7 @@ groups
 aliases     ( "3-ethyl-2-oxidanyl-cyclopent-2-en-1-one" "2-cyclopenten-1-one, 3-ethyl-2-hydroxy-" "3-ethyl-2-hydroxycyclopent-2-en-1-one" "3-ethyl-2-hydroxycyclopent-2-enone" "3-ethyl-2-cyclopenten-2-ol-1-one" "2-hydroxy-3-ethyl-2-cyclopenten-1-one" "2-hydroxy-3-ethyl-2-cyclopentene-1-one" "3-ethyl-2-hydroxy-2-cyclopenten-1-one solution" "o301" "2-cyclopenten-1-one,3-ethyl-2-hydroxy-;2-hydroxy-3-ethyl-2-cyclopenten-1-one;2-hydroxy-3-ethyl-2-cyclopentenone;3-ethyl-2-cyclopenten-2-ol-1-one;ethylcyclotene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -362080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     342.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-196390.0
 }

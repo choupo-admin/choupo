@@ -35,6 +35,7 @@ groups
 aliases     ( "6-bromanylbenzo[a]pyrene" "benzo(a)pyrene, 6-bromo-" "6-bromobenzo[a]pyrene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   479670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     416.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=626570.0
 }

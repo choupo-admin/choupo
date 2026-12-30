@@ -35,6 +35,7 @@ groups
 aliases     ( "ethanoic acid;n'-[(e)-octadec-9-enyl]propane-1,3-diamine" "1,3-propanediamine, n-(9z)-9-octadecenyl-, diacetate" "1,3-propanediamine, n1-(9z)-9-octadecen-1-yl-, acetate (1:2)" "(z)-1-(octadec-9-enylammonio)propane-3-ammonium diacetate" "acetic acid; n'-[(e)-octadec-9-enyl]propane-1,3-diamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1278630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1537.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-501660.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(8r,9s,10r,13s,14s,17r)-10,13-dimethyl-17-oxidanyl-1,2,6,7,8,9,11,12,14,15,16,17-dodecahydrocyclopenta[a]phenanthren-3-one" "isotestosterone" "cis-testosterone" "17-epitestosterone" "17-alpha-testosterone" "alpha epitestosterone" "17alpha-testosterone" "17alpha-hydroxyandrost-4-en-3-one" "androst-4-en-3-one, 17-hydroxy-, (17alpha)-" "17-alpha-hydroxyandrost-4-en-3-one" "(17-alpha)-17-hydroxyandrost-4-en-3-one" "androst-4-en-3-one, 17-alpha-hydroxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -428910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     617.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=26120.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(3-methylphenyl)propan-1-one" "3-methylpropiophenone" "m-methylpropiophenone" "3-methylphenyl ethyl ketone" "1-(m-tolyl)propan-1-one" "1-propanone,1-(3-methylphenyl)-" "1-propanone, 1-(3-methylphenyl)-" "propiophenone,3'-methyl- (7ci);3'-methylpropiophenone;m-methylpropiophenone;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -137250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     459.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=7180.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(3-methylbutyl) ethanedioate" "di-iso-amyl oxalate" "bis(3-methylbutyl) oxalate" "diisopentyl oxalate" "ethanedioic acid,1,2-bis(3-methylbutyl) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -936130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     706.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-575460.0
 }

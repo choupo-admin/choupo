@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanylheptanoic acid" "2-aminoenanthic acid" "(+/-)-2-aminoheptanedioic acid" "2-amino-heptanoic acid" "n-amylglycine" "dl-homonorleucine" "alpha-aminoenanthic acid" "heptanoic acid, amino-" "(1)-2-aminoheptanoic acid" "alpha-dl-aminoheptanoic acid" "heptanoic acid, 2-amino-, dl-" "heptanoic acid, 2-amino-, (1)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -509570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     523.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-271840.0
 }

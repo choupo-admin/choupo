@@ -40,6 +40,7 @@ groups
 aliases     ( "methanoic acid" "formylic acid" "aminic acid" "hydrogen carboxylic acid" "bilorin" "formisoton" "formira" "myrmicyl" "collo-bueglatt" "collo-didax" "add-f" "acide formique" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -358430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     259.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-333990.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethenyl but-2-enoate" "2-butenoic acid, ethenyl ester, (2e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -241800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     429.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-142670.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-naphthalen-1-ylbutan-1-one" "1-butanone,1-(1-naphthalenyl)-" "1'-butyronaphthone(6ci,7ci,8ci); 1-(1-naphthalenyl)-1-butanone; 1-butyrylnaphthalene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -28740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     506.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=147510.0
 }

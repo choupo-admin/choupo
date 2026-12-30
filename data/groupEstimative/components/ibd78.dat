@@ -35,6 +35,7 @@ groups
 aliases     ( "(3e)-3-(4,5-dihydrobenzo[1,2]cyclohepta[3,4-b]thiophen-10-ylidene)-n-methyl-propan-1-amine" "4-(3'-methylaminopropylidene)-9,10-dihydro-4h-benzo(4,5)cyclohepta(1,2-b)thiophen" "4h-benzo(4,5)cyclohepta(1,2-b)thiophene, 9,10-dihydro-4-(3-methylaminopropylidene)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   272190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     625.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=523130.0
 }

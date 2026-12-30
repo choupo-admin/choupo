@@ -35,6 +35,7 @@ groups
 aliases     ( "[2,2-bis(chloranyl)cyclopropyl]sulfanylbenzene" "[(2,2-dichlorocyclopropyl)sulfanyl]benzene" "1,1-dichloro-2-phenylthiocyclopropane" "2,2-dichlorocyclopropyl phenyl sulphide" "(2,2-dichlorocyclopropyl)sulfanylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   85530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     465.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=194120.0
 }

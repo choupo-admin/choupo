@@ -35,6 +35,7 @@ groups
 aliases     ( "(2,4-dimethylphenyl)methyl 2,2-dimethyl-3-(2-methylprop-1-enyl)cyclopropane-1-carboxylate" "dimetrin" "dimethrine" "dimethrin [ansi]" "2,4-dimethylbenzylchrysanthemumate" "cyclopropanecarboxylic acid, 2,2-dimethyl-3-(2-methyl-1-propenyl)-, (2,4-dimethylphenyl)methyl ester" "chrysanthemumic acid 2,4-dimethylbenzyl ester" "chrysanthemumic acid, 2,4-dimethylbenzyl ester" "2,4-dimethylbenzyl-(i)-cis-trans-chrysanthemumate" "2,4-dimethylbenzyl ester of cis,trans-chrysanthemumic acid" "2,4-dimethylbenzyl 2,2-dimethyl-3-(2-methylpropenyl)cyclopropanecarboxylate" "(2,4-dimethylphenyl)methyl 2,2-dimethyl-3-(2-methyl-1-propenyl)cyclopropanecarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -384390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     712.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=3390.0
 }

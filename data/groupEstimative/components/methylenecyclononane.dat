@@ -35,6 +35,7 @@ groups
 aliases     ( "methylidenecyclononane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -109310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     590.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=82260.0
 }

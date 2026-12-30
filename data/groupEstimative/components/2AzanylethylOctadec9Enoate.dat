@@ -35,6 +35,7 @@ groups
 aliases     ( "monoethanolamine oleate;9-octadecenoic acid (9z)-, compd. with 2-aminoethanol (1:1);oleic acid, 2-aminoethanol salt (6ci);9-octadecenoic acid (z)-, compd. with 2-aminoethanol;cis-9-octadecenoic acid, ethanolamine salt;oleic acid, ethanolamine salt" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -622400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1031.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-46180.0
 }

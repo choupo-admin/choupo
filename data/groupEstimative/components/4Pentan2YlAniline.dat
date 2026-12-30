@@ -35,6 +35,7 @@ groups
 aliases     ( "4-pentan-2-ylaniline" "benzenamine, 4-(1-methylbutyl)-" "p-sec-amylaniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -16800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     513.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=208530.0
 }

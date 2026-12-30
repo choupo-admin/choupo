@@ -35,6 +35,7 @@ groups
 aliases     ( "1-fluoranyl-5-methyl-chrysene" "chrysene, 1-fluoro-5-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   132260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     470.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=308130.0
 }

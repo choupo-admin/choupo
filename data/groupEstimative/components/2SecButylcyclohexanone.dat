@@ -35,6 +35,7 @@ groups
 aliases     ( "2-butan-2-ylcyclohexan-1-one" "cyclohexanone, 2-(1-methylpropyl)-" "2-(sec-butyl)cyclohexanone" "cyclohexanone, 2-sec-butyl-" "2-(1-methylpropyl)cyclohexanone" "butylcyclohexanone, o-sec-" "2-sec-butylcyclohexan-1-one" "cyclohexanone, 2-sec-butyl- (7ci,8ci)" "2-sec.-butylcyclohexanone" "2-(methylpropyl)cyclohexan-1-one" "cyclohexanone,2-(1-methylpropyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -338390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     426.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-67260.0
 }

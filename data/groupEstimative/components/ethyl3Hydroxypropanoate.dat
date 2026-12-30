@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 3-oxidanylpropanoate" "propanoic acid, 3-hydroxy-, ethyl ester" "agn-pc-00jv5i" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -616040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     452.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-455970.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethenyl propanoate" "propanoic acid, ethenyl ester" "propionic acid, vinyl ester" "propionic acid vinyl ester" "vinyl propanoate" "propanoic acid, ethenyl ester, homopolymer" "vinylester kyseliny propionove" "poly(vinyl propionate) solution" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -338380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     397.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-231310.0
 }

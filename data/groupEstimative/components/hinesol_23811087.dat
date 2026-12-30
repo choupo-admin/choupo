@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(3r,6s)-6,10-dimethylspiro[4.5]dec-9-en-3-yl]propan-2-ol" "2-[(2r,10s)-6,10-dimethylspiro[4.5]dec-6-en-2-yl]propan-2-ol" "spiro(4.5)dec-6-ene-2-methanol, alpha,alpha,6,10-tetramethyl-, (2r-(2alpha,5alpha(s*)))-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -351740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     635.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=21670.0
 }

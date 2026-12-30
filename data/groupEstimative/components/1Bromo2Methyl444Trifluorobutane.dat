@@ -35,6 +35,7 @@ groups
 aliases     ( "4-bromanyl-1,1,1-tris(fluoranyl)-3-methyl-butane" "4-bromo-1,1,1-trifluoro-3-methylbutane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -722560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     448.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-578490.0
 }

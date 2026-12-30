@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-dimethylpropanedial" "dimethylmalondialdehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -326440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     349.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-204980.0
 }

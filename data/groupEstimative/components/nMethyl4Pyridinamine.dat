@@ -35,6 +35,7 @@ groups
 aliases     ( "n-methylpyridin-4-amine" "4-methylaminopyridine" "4-(methylamino)pyridine" "4-pyridinamine, n-methyl-" "4-mamp" "jandajel(tm)-4-methylaminopyridine" "m114" "u971" "inverted exclamation markadimethylaminopyridine inverted exclamation marka on polystyrene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   155620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     336.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=278490.0
 }

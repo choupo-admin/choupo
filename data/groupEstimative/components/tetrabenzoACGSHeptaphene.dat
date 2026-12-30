@@ -35,6 +35,7 @@ groups
 aliases     ( "tetrabenzo[a,c,g,s]heptaphene" "tetrabenzo[a,c,q,s]heptaphene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   1051230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     696.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=1428680.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethanone, 1-(1,2,2(or 1,5,5)-trimethyl-3-cyclohexen-1-yl)-" "ethanone, 1-[1,2,2(or 1,5,5)-trimethyl-3-cyclohexen-1-yl]-" "1-(1,2,2(or 1,5,5)-trimethyl-3-cyclohexen-1-yl)ethan-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -260710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     640.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-51460.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "pentacyclo[10.4.4.44,9.05,21.016,20]tetracosa-1(17),4,6,8,12,14,16(20),18,21,23-decaene, chiral stereoisomer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   357610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     607.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=607160.0
 }

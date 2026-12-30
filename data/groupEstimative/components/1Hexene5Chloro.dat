@@ -35,6 +35,7 @@ groups
 aliases     ( "5-chloranylhex-1-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -62760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     409.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=73110.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "8-(2,2-diethoxyethoxy)-2,6-dimethyl-oct-2-ene" "2-octene, 8-(2,2-diethoxyethoxy)-2,6-dimethyl-" "citronellyloxyacetaldehyde diethylacetal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -673360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     783.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-164370.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl 2-propylpropanedioate" "diethyl 2-propylmalonate" "diethylpropylmalonate" "diethyl n-propylmalonate" "1,3-diethyl 2-propylpropanedioate" "malonic acid, propyl-, diethyl ester" "propylmalonic acid diethyl ester" "grrsdghtsmjicm-uhfffaoysa-" "m290" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -889570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     638.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-589860.0
 }

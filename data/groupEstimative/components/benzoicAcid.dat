@@ -35,6 +35,7 @@ groups
 aliases     ( "dracylic acid" "benzeneformic acid" "benzenecarboxylic acid" "phenylformic acid" "carboxybenzene" "benzenemethanoic acid" "phenylcarboxylic acid" "retardex" "benzoesaeure gk" "benzoesaeure gv" "retarder ba" "tenn-plas" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -301550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     375.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-223440.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "hex-5-enenitrile" "5-cyano-1-pentene" "4-pentenyl cyanide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   123140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     391.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=220660.0
 }

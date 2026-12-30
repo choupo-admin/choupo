@@ -35,6 +35,7 @@ groups
 aliases     ( "5-methylidene-6-prop-1-en-2-yl-cyclohex-2-en-1-ol" "o-mentha-1(7),4,8-trien-3-ol, (2r,3s)-" "2-cyclohexen-1-ol, 5-methylene-6-(1-methylethenyl)-, (1s-cis)-" "5-methylidene-6-prop-1-en-2-ylcyclohex-2-en-1-ol" "(1s,6r)-5-methylidene-6-prop-1-en-2-ylcyclohex-2-en-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -110320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=75570.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-nonyl-piperidine" "piperidine, 1-nonyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -183940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     709.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=222040.0
 }

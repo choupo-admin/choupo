@@ -35,6 +35,7 @@ groups
 aliases     ( "2-piperazin-1-ylethanamine" "n-aminoethylpiperazine" "n-(2-aminoethyl)piperazine" "1-(2-aminoethyl)piperazine" "aminoethylpiperazine" "1-aminoethylpiperazine" "2-(piperazin-1-yl)ethanamine" "piperazine, 1-(2-aminoethyl)-" "1-piperazineethylamine" "2-piperazin-1-ylethylamine" "usaf do-46" "2-piperazinoethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   52780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     443.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=308840.0
 }

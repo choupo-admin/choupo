@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(1,3-dioxolan-4-ylmethoxymethyl)-1,3-dioxolane" "4,4'-oxi-(bismethyl)-bis-1,3-dioxolan" "4,4'-(oxybis(methylene))bis-1,3-dioxolone" "4,4'-[oxybis(methylene)]bis(1,3-dioxolane)" "1,3-dioxolane, 4,4'-(oxybis(methylene))bis-" "1,3-dioxolone, 4,4'-(oxybis(methylene))bis-" "1,3-dioxolane, 4,4'-[oxybis(methylene)]bis-" "1,3-dioxolane,4,4'-[oxybis(methylene)]bis-" "4,4'-(oxy-(bismethylene))-bis-1,3-dioxolane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -747710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     172.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-359900.0
 }

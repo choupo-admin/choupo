@@ -35,6 +35,7 @@ groups
 aliases     ( "(3-hydroxyphenyl) ethanoate" "3-hydroxyphenyl acetate" "resorcitate" "euresol" "remonol" "acetylresorcinol" "1,3-benzenediol, monoacetate" "m-hydroxyphenyl acetate" "resorcinol, monoacetate" "resorcin acetate" "3-acetoxyphenol" "resorcinol acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -466510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     438.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-336100.0
 }

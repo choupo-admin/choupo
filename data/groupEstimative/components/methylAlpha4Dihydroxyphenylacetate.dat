@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-(4-hydroxyphenyl)-2-oxidanyl-ethanoate" "methyl " "a,4-dihydroxyphenylacetate" "benzeneacetic acid, .alpha.,4-dihydroxy-, methyl ester" "methyl hydroxy(4-hydroxyphenyl)acetate" "methyl 2-hydroxy-2-(4-hydroxyphenyl)acetate" "benzeneacetic acid, alpha,4-dihydroxy-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -644660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     519.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-466940.0
 }

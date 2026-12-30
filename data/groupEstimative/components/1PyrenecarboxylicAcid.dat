@@ -35,6 +35,7 @@ groups
 aliases     ( "pyrene-1-carboxylic acid" "pyrenecarboxylic acid" "1-pyrenecarboxylicacid" "3-pyrenecarboxylicacid;" "lowicryl k4m reagent kit" "lowicryl(r) k4m reagent kit" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -14610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     417.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=146060.0
 }

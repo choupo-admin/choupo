@@ -35,6 +35,7 @@ groups
 aliases     ( "chloranylcyclododecane" "cyclododecane, chloro-" "cyclododecyl chloride" "1-chlorocyclododecane;chlorocyclododecane;cyclododecyl chloride;monochlorocyclododecane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -289390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     745.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-9920.0
 }

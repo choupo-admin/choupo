@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-methoxyphenyl)methyl 2-oxidanylbenzoate" "p-anisyl salicylate" "(4-methoxyphenyl)methyl 2-hydroxybenzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -518150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     610.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-279380.0
 }

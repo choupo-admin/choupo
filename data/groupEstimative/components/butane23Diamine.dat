@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-diaminobutane" "2,3-butanediamine" "agn-pc-0cqhku" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -68870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     395.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=110820.0
 }

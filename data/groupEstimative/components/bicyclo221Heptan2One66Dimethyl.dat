@@ -35,6 +35,7 @@ groups
 aliases     ( "3,3-dimethylbicyclo[2.2.1]heptan-5-one" "6,6-dimethylbicyclo[2.2.1]heptan-2-one" "bicyclo[2.2.1]heptan-2-one, 6,6-dimethyl-, (1r)-" "bicyclo[2.2.1]heptan-2-one,6,6-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -232450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     294.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1490.0
 }

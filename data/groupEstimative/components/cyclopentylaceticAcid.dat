@@ -35,6 +35,7 @@ groups
 aliases     ( "2-cyclopentylethanoic acid" "cyclopentaneacetic acid" "2-cyclopentylacetic acid" "(carboxymethyl)cyclopentane" "0pa" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -477600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     431.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-299300.0
 }

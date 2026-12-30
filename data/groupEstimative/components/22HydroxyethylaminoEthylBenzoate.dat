@@ -35,6 +35,7 @@ groups
 aliases     ( "ethanol, 2-((2-(benzoyloxy)ethyl)amino)-" "ethanol, 2-[[2-(benzoyloxy)ethyl]amino]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -449880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     620.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-203650.0
 }

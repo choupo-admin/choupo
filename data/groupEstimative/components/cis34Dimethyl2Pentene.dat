@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-3,4-dimethylpent-2-ene" "(z)-3,4-dimethyl-2-pentene" "2-pentene, 3,4-dimethyl-, (z)-" "3,4-dimethyl-cis-2-pentene" "(2z)-3,4-dimethylpent-2-ene" "2-pentene, 3,4-dimethyl-, (2z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -85660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     408.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=77290.0
 }

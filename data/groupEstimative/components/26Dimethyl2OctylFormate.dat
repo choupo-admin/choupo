@@ -40,6 +40,7 @@ groups
 aliases     ( "2,6-dimethyloctan-2-yl methanoate" "2,6-dimethyloctan-2-yl formate" "2-octanol, 2,6-dimethyl-, formate" "2-octanol, 2,6-dimethyl-, 2-formate" "2-octanol,2,6-dimethyl-, 2-formate" "2-octanol,2,6-dimethyl-, formate (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -207950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     719.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=86100.0
 }

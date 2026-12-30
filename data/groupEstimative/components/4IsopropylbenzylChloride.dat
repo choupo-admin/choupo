@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(chloromethyl)-4-propan-2-yl-benzene" "p-cymene, 7-chloro-" "p-isopropylbenzyl chloride" "7-chloro-p-cymene" "p-isopropyl benzyl chloride" "benzene, 1-(chloromethyl)-4-(1-methylethyl)-" "1-(chloromethyl)-4-isopropylbenzene" "1-(chloromethyl)-4-(propan-2-yl)benzene" "benzene, 1-(chloromethyl)-4-(methylethyl)-" "4-iso-propylbenzyl chloride" "1-(chloromethyl)-4-propan-2-ylbenzene" "4-(chloromethyl)-1-(methylethyl)benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -45690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     456.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=121730.0
 }

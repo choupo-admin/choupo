@@ -35,6 +35,7 @@ groups
 aliases     ( "4,10-dioxa-1,7-dithiacyclododecane" "1,7-dithia-12-crown-4" "1,7-dithia-12-crown-4;1,7-dithia-12-crown-4 ether" "1,7-dioxa-4,10-dithiacyclododecane(6ci,7ci,8ci,9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -344230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     596.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-116480.0
 }

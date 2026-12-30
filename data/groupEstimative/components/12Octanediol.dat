@@ -35,6 +35,7 @@ groups
 aliases     ( "octane-1,2-diol" "1,2-dihydroxyoctane" "1,2-octylene glycol" "(s)-1,2-octanediol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -518190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     559.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-259600.0
 }

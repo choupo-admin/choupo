@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-cycloheptene" "cyclohept-1-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -61530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     423.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=58080.0
 }

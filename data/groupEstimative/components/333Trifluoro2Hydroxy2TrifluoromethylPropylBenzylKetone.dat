@@ -35,6 +35,7 @@ groups
 aliases     ( "5,5,5-tris(fluoranyl)-4-oxidanyl-1-phenyl-4-(trifluoromethyl)pentan-2-one" "5,5,5-trifluoro-4-hydroxy-1-phenyl-4-(trifluoromethyl)pentan-2-one" "2-pentanone, 4-hydroxy-1-phenyl-5,5,5-trifluoro-4-(trifluoromethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1522200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     668.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1263510.0
 }

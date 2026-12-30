@@ -40,6 +40,7 @@ groups
 aliases     ( "benzaldehyde, 2-ethyl-" "o-ethylbenzaldehyde" "2-ethyl-benzaldehyd" "2-ethyl benzaldehyde" "6-ethyl benzaldehyde" "2-ethyl-benzaldehyde" "22927-13-5 2-ethylbenzaldehyde" "benzaldehyde,o-ethyl- (6ci,7ci,8ci);o-ethylbenzaldehyde;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   72420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     474.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=171640.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "benzo(pqr)picene" "naphtho(2,1-a)pyrene" "naphthol[2,1-a]pyrene" "naphtho(3',4':3,4)pyrene" "naphtho[2,1-a]pyrene;naphtho[3',4':3,4]pyrene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   561850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     412.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=752580.0
 }

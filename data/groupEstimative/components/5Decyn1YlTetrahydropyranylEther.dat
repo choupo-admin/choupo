@@ -35,6 +35,7 @@ groups
 aliases     ( "2-dec-5-ynoxyoxane" "2-(5-decynyloxy)tetrahydro-2h-pyran" "2h-pyran, 2-(5-decynyloxy)tetrahydro-" "2h-pyran, 2-(5-decyn-1-yloxy)tetrahydro-" "2h-pyran,2-(5-decyn-1-yloxy)tetrahydro-" "2h-pyran,2-(5-decynyloxy)tetrahydro- (9ci); 5-decyn-1-yl 2-tetrahydropyranyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -290530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     641.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=111550.0
 }

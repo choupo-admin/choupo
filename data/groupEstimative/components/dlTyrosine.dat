@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-3-(4-hydroxyphenyl)propanoic acid" "tyrosin" "h-dl-tyr-oh" "poly-l-tyrosine" "tyrosine, dl-" "2-amino-3-(4-hydroxyphenyl)propanoic acid" "l-tyrosine, free base" "l-tryosine" "3-(4-hydroxyphenyl)-dl-alanine" "benzenepropanoic acid, (s)-" "tyrosine, d-" "(.+-.)-tyrosine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -491630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     521.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-297210.0
 }

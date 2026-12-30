@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[2,2,2-tris(chloranyl)-1-(4-hydroxyphenyl)ethyl]phenol" "hpte" "p,p'-hydroxy-ddt" "2,2-bis(4-hydroxyphenyl)-1,1,1-trichloroethane" "p,p'-ho-ddt" "1,1,1-trichloro-2,2-bis(4-hydroxyphenyl)ethane" "4,4'-(2,2,2-trichloroethylidene)diphenol" "1,1-bis(4-hydroxyphenyl)-2,2,2-trichloroethane" "1,1-bis(p-hydroxyphenyl)-2,2,2-trichloroethane" "2,2-bis(p-hydroxyphenyl)-1,1,1-trichloroethane" "p,p'-(2,2,2-trichloroethylidene)diphenol" "1,1,1-trichloro-2,2-bis(p-hydroxyphenyl)ethane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -275100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     593.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-52810.0
 }

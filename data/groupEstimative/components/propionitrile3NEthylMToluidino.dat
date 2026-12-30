@@ -35,6 +35,7 @@ groups
 aliases     ( "3-[ethyl-(3-methylphenyl)amino]propanenitrile" "n-(2-cyanoethyl)-n-ethyl-m-toluidine" "3-(n-ethyl-m-toluidino)propiononitrile" "n-ethyl-n-cyanoethyl-m-toluidine" "m-toluidine, n-cyanoethyl-n-ethyl-" "3-(n-ethyl-m-toluidino)propionitrite" "3-(ethyl(m-tolyl)amino)propanenitrile" "n-ethylcyano-n-ethyl-m-toluidine" "propanenitrile, 3-[ethyl(3-methylphenyl)amino]-" "3-(ethyl(3-methylphenyl)amino)propanenitrile" "propanenitrile, 3-(ethyl(3-methylphenyl)amino)-" "3-(ethyl-m-tolyl-amino)-propionitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   166460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     533.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=396900.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-methylphenyl)propan-2-ol" "8-hydroxy-p-cymene" "cymen-8-ol, p-" "2-(4-methylphenyl)-2-propanol" "2-p-tolyl-2-propanol" "dimethyl-p-tolyl carbinol" "p,alpha,alpha-trimethylbenzyl alcohol" "2-(p-methylphenyl)-2-propanol" "1-methyl-4-(1-hydroxy-1-methylethyl)benzene" "benzenemethanol, .alpha.,.alpha.,4-trimethyl-" "alpha,alpha,4-trimethylbenzyl alcohol" "alpha,alpha,4-trimethylbenzenemethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -185650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     444.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=2120.0
 }

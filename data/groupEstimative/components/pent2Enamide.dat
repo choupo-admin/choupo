@@ -35,6 +35,7 @@ groups
 aliases     ( "2-pentenamide" "2-pentenamide, (2e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -108100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     422.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=8970.0
 }

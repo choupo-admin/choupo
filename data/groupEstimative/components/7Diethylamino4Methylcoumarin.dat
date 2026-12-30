@@ -35,6 +35,7 @@ groups
 aliases     ( "7-(diethylamino)-4-methyl-chromen-2-one" "coumarin 1" "4-methyl-7-diethylaminocoumarin" "coumarin 47" "coumarin, 7-(diethylamino)-4-methyl-" "7-(diethylamino)-4-methyl-2h-chromen-2-one" "blancophor aw" "blancophor ffg" "4-methyl-7-(diethylamino)coumarin" "hakkol p" "uvitex wgs" "calcofluor white rw" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -222840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     538.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=61450.0
 }

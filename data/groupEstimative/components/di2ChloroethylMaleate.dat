@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(2-chloroethyl) (z)-but-2-enedioate" "bis(3-chloroethyl) fumarate" "maleic acid, di(2-chloroethyl) ester" "fumaric acid, bis(2-chloroethyl) ester" "fumaric acid, bis(2-chlorethyl) ester" "fumaric acid, bis(2-chlorethyl) ester (8ci)" "2-butenedioic acid (e)-, bis(2-chloroethyl) ester" "2-butenedioic acid (e)-, bis(2-chloroethyl) ester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -757270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     630.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-547900.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propan-2-ylcyclohexan-1-ol" "cyclohexanol, 2-isopropyl-" "2-isopropylcyclohexan-1-ol" "cyclohexanol, cis-2-(1-methylethyl)" "2-isopropylcyclohexanol" "2-(propan-2-yl)cyclohexan-1-ol" "cyclohexanol, 2-(1-methylethyl)-, cis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -352620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     475.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-97620.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 4-iodanylbenzoate" "4-iodobenzoic acid methyl ester" "methyl p-iodobenzoate" "benzoic acid, 4-iodo-, methyl ester" "4-iodo-benzoic acid methyl ester" "benzoic acid, p-iodo-, methyl ester" "methyl-p-iodobenzoate" "619-44-3 methyl 4-iodobenzoate" "methyl 4-iodobenzenecarboxylate" "m660" "benzoic acid, p-iodo-, methyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -223800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     461.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-132990.0
 }

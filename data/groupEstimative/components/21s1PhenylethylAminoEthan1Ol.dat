@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[[(1s)-1-phenylethyl]amino]ethanol" "(s)-2-((1-phenylethyl)amino)ethanol" "(s)-n-(2-hydroxyethyl)-a-phenylethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -117240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     521.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=95860.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3,4-dihydrophenanthrene-3,4-diol" "phenanthrene-3,4-dihydrodiol" "3,4-dihydro-3,4-phenanthrenediol" "3,4-phenanthrenediol, 3,4-dihydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -128010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     425.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=64060.0
 }

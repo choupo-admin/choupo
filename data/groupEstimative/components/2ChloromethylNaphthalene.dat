@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloromethylnaphthalene" "2-(chloroethyl)naphthalene" "2-(chloromethyl)-naphthalene" "naphthalene, 2-(chloromethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   130020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     396.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=239240.0
 }

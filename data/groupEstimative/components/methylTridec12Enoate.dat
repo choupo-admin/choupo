@@ -35,6 +35,7 @@ groups
 aliases     ( "12-tridecenoic acid,methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -524140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     748.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-155530.0
 }

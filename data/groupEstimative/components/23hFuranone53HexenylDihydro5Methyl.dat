@@ -35,6 +35,7 @@ groups
 aliases     ( "5-hex-3-enyl-5-methyl-oxolan-2-one" "2(3h)-furanone, 5-(3z)-3-hexen-1-yldihydro-5-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -382390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     608.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-133150.0
 }

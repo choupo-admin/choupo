@@ -35,6 +35,7 @@ groups
 aliases     ( "2-pentylcyclopent-2-en-1-one" "2-cyclopenten-1-one, 2-pentyl-" "amyl cyclopentenone" "2-pentyl-2-cyclopentene-1-one" "2-pentylcyclopent-2-enone" "2-pentyl-cyclopent-2-en-1-one" "2-cyclopenten-1-one,2-amyl- (4ci); 2-(1-pentyl)-2-cyclopenten-1-one; 2-pentyl-1-cyclopenten-3-one;2-pentyl-2-cyclopenten-1-one; 2-pentyl-2-cyclopentenone;3-oxo-2-pentyl-1-cyclopentene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -260300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     415.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-24680.0
 }

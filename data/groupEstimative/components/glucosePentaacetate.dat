@@ -35,6 +35,7 @@ groups
 aliases     ( "[(2r,3r,4s,5r,6r)-3,4,5,6-tetraacetyloxyoxan-2-yl]methyl ethanoate" "penta-o-acetyl-alpha-d-glucopyranose" "alpha-d(+)-glucose pentaacetate" "1,2,3,4,6-penta-o-acetyl-alpha-d-glucopyranose" "pentaacetyl-alpha-d-glucose" "alpha-d-glucopyranose pentaacetate" "a-d-glucopyranose pentaacetate" "alpha-d-(+)-glucose pentaacetate" "1,2,3,4,6-ia-o-ooo pound>>u-" "a-d-ssaa<<aeiinic" "[(2r,3r,4s,5r,6r)-3,4,5,6-tetraacetyloxyoxan-2-yl]methyl acetate" "[(2r,3r,4s,5r,6r)-3,4,5,6-tetrakis(acetyloxy)oxan-2-yl]methyl acetate" "acetic acid [(2r,3r,4s,5r,6r)-3,4,5,6-tetraacetyloxy-2-oxanyl]methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2119010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     784.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1560520.0
 }

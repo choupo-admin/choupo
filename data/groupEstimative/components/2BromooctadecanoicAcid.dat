@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanyloctadecanoic acid" "2-bromostearic acid" "bromonucleic acid" "octadecanoic acid, 2-bromo-" "alpha-bromostearic acid" "2-bromo-octadecanoic acid" ".alpha.-bromostearic acid" "dl-alpha-bromostearic acid" "octadecanoic acid,2-bromo-" "alpha-bromostearic acid, pract" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -744070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     951.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-231350.0
 }

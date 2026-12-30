@@ -35,6 +35,7 @@ groups
 aliases     ( "bromanyl-chloranyl-bis(fluoranyl)methane" "bromochlorodifluoromethane" "daiflon 12b1" "freon 12b1" "chlorodifluoromonobromomethane" "flugex 12b1" "dwufluorochlorobromometan [polish]" "r 12b1" "bcf" "chlorodifluobromometano" "dwufluorochlorobromometan" "bromo(chloro)difluoromethane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -454350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     303.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-426850.0
 }

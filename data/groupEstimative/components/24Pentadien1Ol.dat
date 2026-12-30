@@ -35,6 +35,7 @@ groups
 aliases     ( "penta-2,4-dien-1-ol" "agn-pc-01ls8y" "2,4-pentadien-1-ol, (2e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -56110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     390.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=22460.0
 }

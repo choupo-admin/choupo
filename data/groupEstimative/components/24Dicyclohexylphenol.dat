@@ -35,6 +35,7 @@ groups
 aliases     ( "phenol, 2,4-dicyclohexyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -258460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     710.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=97740.0
 }

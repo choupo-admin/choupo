@@ -35,6 +35,7 @@ groups
 aliases     ( "hexadec-9-en-1-amine" "(z)-hexadec-9-en-1-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -222560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     824.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=230510.0
 }

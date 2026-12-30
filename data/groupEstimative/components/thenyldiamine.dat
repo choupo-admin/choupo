@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethyl-n'-pyridin-2-yl-n'-(thiophen-3-ylmethyl)ethane-1,2-diamine" "tenfidil" "thefanil" "thenfadil" "dethylandiamine" "thenyldiaminum [inn-latin]" "thenyldiamine (pharmaceutical)" "1,2-ethanediamine, n,n-dimethyl-n'-2-pyridinyl-n'-(3-thienylmethyl)-" "2-((2-dimethylaminoethyl)-3-thenylamino)pyridine" "2-((2-(dimethylamino)ethyl)-3-thenylamino)pyridine" "n-(2-dimethylaminoethyl)-n-2-pyridyl-3-thenylamine" "pyridine, 2-((2-(dimethylamino)ethyl)-3-thenylamino)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   302260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     600.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=612430.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-oxidanylethanal" "hydroxyacetaldehyde" "glycolic aldehyde" "glycollaldehyde" "diose" "methylol formaldehyde" "glycoaldehyde" "monomethylolformaldehyde" "acetaldehyde, hydroxy-" "2-hydroxyethanal" "2-oh-acetaldehyde" "2-hydroxyacetaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -322420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     303.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-270380.0
 }

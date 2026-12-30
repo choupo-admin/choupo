@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[4-(2-methylpropyl)phenyl]butanoic acid" "butilopan" "butibufene [inn-french]" "butibufenum [inn-latin]" "2-(p-isobutylphenyl)butyrate" "2-(4-isobutylphenyl)buttersaeure" "2-(4-isobutylphenyl)butyric acid" "2-(4-isobutylphenyl)butanoic acid" "butyric acid, 2-(4-isobutylphenyl)-" "alpha-ethyl-4-(2-methylpropyl)benzeneacetic acid" "butibufene" "butibufeno" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -468060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     622.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-179010.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[3-chloranyl-4-(2,5-dihydropyrrol-1-yl)phenyl]propanoic acid" "rengasil" "pirprofene [inn-french]" "pirprofenum [inn-latin]" "hydratropic acid, 3-chloro-4-(3-pyrrolin-1-yl)-" "3-chloro-4-(3-pyrrolin-1-yl)hydratropic acid" "2-[3-chloro-4-(2,5-dihydro-1h-pyrrol-1-yl)phenyl]propanoic acid" "pirprofene" "pirprofeno" "pirprofenum" "pirprofen[usan:ban:inn]" "pirprofen (usan/inn)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -257060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     571.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-9450.0
 }

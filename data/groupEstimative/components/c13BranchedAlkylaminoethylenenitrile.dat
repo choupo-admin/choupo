@@ -35,6 +35,7 @@ groups
 aliases     ( "11-methyl-n-propyl-dodecan-1-amine" "propanenitrile, 3-(tridecylamino)-, branched" "11-methyl-n-propyldodecan-1-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -325380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     810.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=170790.0
 }

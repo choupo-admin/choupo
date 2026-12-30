@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-methoxyethyl)pyridine" "methyridine" "mintic" "pyridine, 2-(2-methoxyethyl)-" "emthyridine" "methydrine" "prominthic" "farmintic" "metiridin" "minthic" "2-pyridyl-2-methoxyethane" "2-(2-pyridyl)ethyl methyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -71350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     385.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=100940.0
 }

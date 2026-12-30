@@ -35,6 +35,7 @@ groups
 aliases     ( "7-ethoxy-7-oxidanylidene-heptanoic acid" "pimelic acid monoethyl ester" "7-ethoxy-7-oxoheptanoic acid" "monoethyl pimelate" "ethyl hydrogen heptane-1,7-dioate" "heptandioic acid monoethyl ester" "heptanedioic acid monoethyl ester" "heptanedioic acid, 1-ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -896640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     610.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-629380.0
 }

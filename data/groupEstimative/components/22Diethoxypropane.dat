@@ -35,6 +35,7 @@ groups
 aliases     ( "acetone diethyl acetal" "propane, 2,2-diethoxy-" "acetone, diethyl acetal" "acetone diethyl ketal" "usaf do-44" "propane,2-diethoxy-" "fgqlgybgtrhodr-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -461000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     412.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-199100.0
 }

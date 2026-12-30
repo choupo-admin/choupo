@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethylhexyl 2-(dimethylamino)benzoate" "benzoic acid, 2-(dimethylamino)-, 2-ethylhexyl ester" "2-(dimethylamino)benzoic acid 2-ethylhexyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -424180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     763.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-6990.0
 }

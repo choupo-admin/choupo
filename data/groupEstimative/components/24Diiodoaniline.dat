@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-bis(iodanyl)aniline" "benzenamine, 2,4-diiodo-" "aniline,4-diiodo-" "2,4-diiodophenylamine" "benzenamine,4-diiodo-" "benzenamine,2,4-diiodo-" "2,4-diiodoaniline [mi]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   233950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     433.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=275480.0
 }

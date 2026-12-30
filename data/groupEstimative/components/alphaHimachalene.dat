@@ -35,6 +35,7 @@ groups
 aliases     ( "(4as,9ar)-3,5,5-trimethyl-9-methylidene-2,4a,6,7,8,9a-hexahydro-1h-benzo[7]annulene" "alpha-cis-himachalene" "himachal-4,11-diene" "alpha-himachalene, (-)-" "(-)-2,7(14)-himachaladiene" "(4as,9ar)-3,5,5-trimethyl-9-methylene-2,4a,5,6,7,8,9,9a-octahydro-1h-benzo[7]annulene" "(4as,9ar)-3,5,5-trimethyl-9-methylidene-2,4a,5,6,7,8,9,9a-octahydro-1h-benzo[7]annulene" "1h-benzocycloheptene, 2,4a,5,6,7,8,9,9a-octahydro-3,5,5-trimethyl-9-methylene-, (4as,9ar)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -112680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     616.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=196630.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(3r,6r)-6,10-dimethyl-3-prop-1-en-2-yl-spiro[4.5]dec-9-en-8-one" "(2r,10r)-6,10-dimethyl-2-(prop-1-en-2-yl)spiro[4.5]dec-6-en-8-one" "katahdinone" "(-)-solavetivone" "(3r,6r)-6,10-dimethyl-3-prop-1-en-2-ylspiro[4.5]dec-9-en-8-one" "spiro(4.5)dec-6-en-8-one, 6,10-dimethyl-2-(1-methylethenyl)-, (2r,5s,10r)-" "spiro[4.5]dec-6-en-8-one,6,10-dimethyl-2-(1-methylethenyl)-, (2r,5s,10r)-" "spiro[4.5]dec-6-en-8-one,6,10-dimethyl-2-(1-methylethenyl)-, [2r-[2a,5a(r*)]]-; (-)-solavetivone; katahdinone; solavetivone;spirovetiva-1(10),11-dien-2-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -212820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     535.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=112350.0
 }

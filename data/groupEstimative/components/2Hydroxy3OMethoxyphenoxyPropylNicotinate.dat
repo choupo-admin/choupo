@@ -35,6 +35,7 @@ groups
 aliases     ( "[3-(2-methoxyphenoxy)-2-oxidanyl-propyl] pyridine-3-carboxylate" "methoxyphenoxy hydroxypropyl nicotinate" "3-(o-methoxyphenoxy)-2-hydroxypropyl-1-nicotinate" "nicotinic acid, 2-hydroxy-3-(o-methoxyphenoxy)propyl ester" "3-pyridinecarboxylic acid, 2-hydroxy-3-(2-methoxyphenoxy)propyl ester" "nicotinic acid, monoester with 3-(o-methoxyphenoxy)-1,2-propanediol" "h-1" "[2-hydroxy-3-(2-methoxyphenoxy)propyl] pyridine-3-carboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -618420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     688.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-283550.0
 }

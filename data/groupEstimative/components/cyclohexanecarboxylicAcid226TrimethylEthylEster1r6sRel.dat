@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl (1r,6s)-2,2,6-trimethylcyclohexane-1-carboxylate" "cyclohexanecarboxylic acid, 2,2,6-trimethyl-, ethyl ester, (1r,6s)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -579410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     629.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-256670.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethyl 2-chloranylbenzene-1,4-dicarboxylate" "dimethyl chloroterephthalate" "1,4-dimethyl 2-chlorobenzene-1,4-dicarboxylate" "1,4-benzenedicarboxylic acid, 2-chloro-, dimethyl ester" "dimethyl 2-chlorobenzene-1,4-dicarboxylate" "1,4-benzenedicarboxylicacid, 2-chloro-, 1,4-dimethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -686440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     562.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-506200.0
 }

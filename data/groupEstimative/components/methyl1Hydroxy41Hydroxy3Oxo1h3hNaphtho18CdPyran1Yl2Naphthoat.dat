@@ -35,6 +35,7 @@ groups
 aliases     ( "2-naphthalenecarboxylic acid, 1-hydroxy-4-(1-hydroxy-3-oxo-1h,3h-naphtho(1,8-cd)pyran-1-yl)-, methyl ester" "2-naphthalenecarboxylic acid, 1-hydroxy-4-(1-hydroxy-3-oxo-1h,3h-naphtho[1,8-cd]pyran-1-yl)-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -593110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     754.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-281920.0
 }

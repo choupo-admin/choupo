@@ -35,6 +35,7 @@ groups
 aliases     ( "butan-2-yl but-2-enoate" "s-butyl crotonate" "sec-butyl (2e)-2-butenoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -413790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     502.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-216110.0
 }

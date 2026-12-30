@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanylethanamide" "bromoacetamide" "acetamide, 2-bromo-" "2-bromo-acetamide" "sjyhcabiktp@" "juikuqoumzufqt-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -137070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     363.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-82190.0
 }

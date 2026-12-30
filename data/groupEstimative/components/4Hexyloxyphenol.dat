@@ -35,6 +35,7 @@ groups
 aliases     ( "4-hexoxyphenol" "phenol, 4-(hexyloxy)-" "4-(hexyloxy)phenol" "4-n-hexyloxyphenol" "4-(hexyloxy)benzenol" "hydroquinone monohexyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -364010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     554.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-97050.0
 }

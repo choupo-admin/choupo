@@ -35,6 +35,7 @@ groups
 aliases     ( "4-prop-1-en-2-ylcyclohexene-1-carboxylic acid" "(-)-perillic acid" "perillic acid(-)" "4-isopropenylcyclohex-1-enecarboxylic acid" "4-isopropenyl-1-cyclohexene-1-carboxylic acid" "4-(prop-1-en-2-yl)cyclohex-1-ene-1-carboxylic acid" "4-(1-methylethenyl)-1-cyclohexene-1-carboxylic acid" "4-isopropenylcyclohex-1-ene carboxylic acid" "4-(2-propenyl)-1-cyclohexane-1-carboxylic acid" "1-cyclohexene-1-carboxylicacid, 4-(1-methylethenyl)-" "(s)-(-)-4-isopropenyl-1-cyclohexene-1-carboxylic acid" "1-cyclohexene-1-carboxylic acid, 4-(1-methylethenyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -383730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     515.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-186520.0
 }

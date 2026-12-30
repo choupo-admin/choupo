@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(4-fluorophenyl)-4-oxidanylidene-butanoic acid" "4-(4-fluorophenyl)-4-oxobutanoic acid" "haloperidol metabolite iii" "3-(4-fluorobenzoyl)propanoic acid" "a-(4-fluorobenzoyl)propionic acid" "3-(4'-fluorobenzoyl)propionic acid" "4-(4-fluoro-phenyl)-4-oxo-butyric acid" "3-(4-fluorobenzoyl]propionic acid" "3-(p-fluorobenzoyl)-propionic acid" "3-(4-fluorobenzoyl) propionic acid" "beta-(4-fluorobenzoyl)propionic acid" "l569" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -683630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     544.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-531540.0
 }

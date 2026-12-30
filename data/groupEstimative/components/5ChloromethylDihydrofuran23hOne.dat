@@ -35,6 +35,7 @@ groups
 aliases     ( "5-(chloromethyl)oxolan-2-one" "agn-pc-00l1nk" "gamma-chloromethyl-gamma-butyrolactone" "5-(chloromethyl)-tetrahydro-furan-2-one" "5-(chloromethyl)dihydro-2(3h)-furanone" "2(3h)-furanone, 5-(chloromethyl)dihydro-" "5-(chloromethyl)-3,4,5-trihydrofuran-2-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -406750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     345.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-270330.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(z,z)-3,13-octadecadienyl acetate" "(3z,13e)-octadeca-3,13-dienyl acetate" "3,13-octadecadien-1-ol, acetate, (3e,13e)-" "3,13-octadecadien-1-ol, acetate, (3z,13e)-" "3,13-octadecadien-1-ol, 1-acetate, (3e,13e)-" "3,13-octadecadien-1-ol, 1-acetate, (3e,13z)-" "3,13-octadecadien-1-ol, 1-acetate, (3z,13e)-" "3,13-octadecadien-1-ol, 1-acetate, (3z,13z)-" "trans,cis-3,13-octadecadienyl acetate" "trans,trans-3,13-octadecadienyl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -538970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     973.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-32410.0
 }

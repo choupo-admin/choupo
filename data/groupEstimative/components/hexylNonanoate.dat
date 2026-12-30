@@ -35,6 +35,7 @@ groups
 aliases     ( "hexyl nonan-1-oate" "hexylnonanoate" "hexyl pelargonate" "nonanoic acid, hexylester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -670210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     791.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-234950.0
 }

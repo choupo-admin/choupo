@@ -35,6 +35,7 @@ groups
 aliases     ( "(1-methylpiperidin-3-yl) 2-oxidanyl-2,2-diphenyl-ethanoate" "1-methyl-3-piperidyl benzilate" "benzilic acid, 1-methyl-3-piperidyl ester" "alpha-hydroxy-alpha-phenylbenzeneacetic acid, 1-methyl-3-piperidinyl ester" "benzeneacetic acid, .alpha.-hydroxy-.alpha.-phenyl-, 1-methyl-3-piperidinyl ester" "1-methylpiperidin-3-yl 2-hydroxy-2,2-diphenylacetate" "(1-methylpiperidin-3-yl) 2-hydroxy-2,2-diphenylacetate" "benzeneacetic acid, a-hydroxy-a-phenyl-, 1-methyl-3-piperidinylester" "benzeneacetic acid, alpha-hydroxy-alpha-phenyl-, 1-methyl-3-piperidinyl ester" "benzeneacetic acid, alpha-hydroxy-alpha-phenyl-, 1-methyl-3-piperidinyl ester (9ci)" "benzilicacid, 1-methyl-3-piperidyl ester (6ci,7ci,8ci); 3-piperidinol, 1-methyl-,benzilate (ester) (8ci); 1-methyl-3-piperidyl benzilate; 3-npb; jb 336;n-methyl-3-hydroxypiperidine benzilate; n-methyl-3-piperidyl benzilate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -333320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     751.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=45320.0
 }

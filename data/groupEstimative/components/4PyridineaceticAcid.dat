@@ -35,6 +35,7 @@ groups
 aliases     ( "2-pyridin-4-ylethanoic acid" "4-pyridylacetic acid" "2-(pyridin-4-yl)acetic acid" "4-pyridineaceticacid" "pyridine-4-acetic acid" "2-(4-pyridyl)acetic acid" "pyridin-4-ylacetic acid" "pyridin-4-yl-acetic acid" "2-pyridin-4-ylacetic acid" "pyridine-4-acetic acid; 4-pyridylacetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -268760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     388.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-146390.0
 }

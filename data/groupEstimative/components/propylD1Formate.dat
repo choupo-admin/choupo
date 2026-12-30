@@ -40,6 +40,7 @@ groups
 aliases     ( "propan-2-yl deuteriomethanoate" "propan-2-yl (2h)formate" "propan-2-yl deuterioformate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -54720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     485.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=24320.0
 }

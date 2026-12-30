@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(2-azanyl-2-oxidanylidene-ethyl)-(2-hydroxy-2-oxoethyl)amino]ethanoic acid" "carbamoylmethylaminodiacetic acid" "ada" "n-(carbamoylmethyl)iminodiacetic acid" "2,2'-((2-amino-2-oxoethyl)azanediyl)diacetic acid" "2,2'-[(2-amino-2-oxoethyl)imino]diacetic acid" "n-carbamoylmethyliminodi(acetic acid)" "glycine, n-(2-amino-2-oxoethyl)-n-(carboxymethyl)-" "(carbamoylmethyl-carboxymethyl-amino)-acetic acid" "mha" "2-[(carbamoylmethyl)(carboxymethyl)amino]acetic acid" "n-[2-acetamido]-2-iminodiacetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -878970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     590.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-639870.0
 }

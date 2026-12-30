@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-phenylmethoxyethoxy)ethanol" "diethylene glycol monobenzyl ether" "di(ethylene glycol) benzyl ether" "ethanol, 2-[2-(benzyloxy)ethoxy]-" "ethanol, 2-[2-(phenylmethoxy)ethoxy]-" "2-(2-(benzyloxy)ethoxy)ethanol" "ethanol,2-[2-(phenylmethoxy)ethoxy]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -450510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     551.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-192670.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-methylsulfanylbenzoate" "methyl 2-(methylsulfanyl)benzoate" "benzoic acid, 2-(methylthio)-, methyl ester" "2-methylthiobenzoic acid, methyl ester" "methyl 2-methylthiobenzoate" "benzoic acid,2-(methylthio)-, methyl ester" "benzoic acid,2-methylthio,methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -279440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     506.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-149570.0
 }

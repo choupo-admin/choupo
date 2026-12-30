@@ -35,6 +35,7 @@ groups
 aliases     ( "2-octoxypyridine" "pyridine, 2-(octyloxy)-" "octyl 2-pyridyl ether" "2-octyloxypyridine" "octyl pyridin-2-yl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -174550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     579.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=143040.0
 }

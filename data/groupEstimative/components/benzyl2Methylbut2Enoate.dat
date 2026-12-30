@@ -35,6 +35,7 @@ groups
 aliases     ( "(phenylmethyl) 2-methylbut-2-enoate" "2-butenoic acid, 2-methyl-, phenylmethyl ester" "2-butenoic acid, 2-methyl-, phenylmethyl ester, (2e)-" "benzyl (2e)-2-methylbut-2-enoate" "2-butenoic acid, 2-methyl-, phenylmethyl ester, (z)-" "2-butenoic acid,2-methyl-, phenylmethyl ester, (2e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -264330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     557.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-76130.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ditert-butyl butanedioate" "di(tert-butyl) succinate" "di-tert-butyl succinate [mi]" "bis(1,1-dimethylethyl) succinate" "butanedioic acid ditert-butyl ester" "butanedioic acid, bis(1,1-dimethylethyl) ester" "butanedioic acid, 1,4-bis(1,1-dimethylethyl) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -943070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     648.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-564900.0
 }

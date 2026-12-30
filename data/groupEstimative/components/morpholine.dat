@@ -35,6 +35,7 @@ groups
 aliases     ( "tetrahydro-1,4-oxazine" "diethylene oximide" "diethylenimide oxide" "1-oxa-4-azacyclohexane" "p-isoxazine, tetrahydro-" "diethylene imidoxide" "tetrahydro-p-oxazine" "diethyleneimide oxide" "drewamine" "tetrahydro-2h-1,4-oxazine" "tetrahydro-1,4-isoxazine" "2h-1,4-oxazine, tetrahydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -145420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     266.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=16550.0
 }

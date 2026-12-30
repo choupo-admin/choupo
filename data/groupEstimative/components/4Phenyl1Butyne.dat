@@ -35,6 +35,7 @@ groups
 aliases     ( "but-3-ynylbenzene" "3-butynylbenzene" "benzene, 3-butynyl-" "but-3-yn-1-ylbenzene" "2-phenylethylacetylene" "phenethylacetylene" "agn-pc-00b8ma" "[(2s)-2-deuteriobut-3-ynyl]benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   278700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     408.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=368800.0
 }

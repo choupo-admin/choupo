@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-(2-carboxyphenyl)-2-oxidanylidene-ethyl]benzoic acid" "2,2'-(1-oxo-1,2-ethanediyl)bisbenzoic acid" "benzoic acid, 2,2'-(1-oxo-1,2-ethanediyl)bis-" "acide (carboxy-2-benzoyl)-alpha ortho-toluique [french]" "benzoic acid, 2,2'-(oxoethylene)di-" "benzoic acid, 2,2'-(oxoethylene)di- (8ci)" "acide (carboxy-2-benzoyl)-alpha ortho-toluique" "2-[2-(2-carboxyphenyl)-2-oxoethyl]benzoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -736570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     687.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-527340.0
 }

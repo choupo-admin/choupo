@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-oxidanylidenecyclohexyl) ethanoate" "(2-oxocyclohexyl) acetate" "2-(acetyloxy)cyclohexanone" "cyclohexanone, 2-(acetyloxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -609110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     409.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-392030.0
 }

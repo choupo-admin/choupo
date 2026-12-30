@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranyl-2-(phenylmethyl)phenol" "clorophene" "chlorophene" "clorofene" "o-benzyl-p-chlorophenol" "neosabenyl" "septiphene" "benzylchlorophenol" "bio-clave" "santophen 1" "4-chloro-2-benzylphenol" "santophen i germicide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -43110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     503.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=107220.0
 }

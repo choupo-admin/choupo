@@ -35,6 +35,7 @@ groups
 aliases     ( "heptyl 2-(diethylamino)-2-oxidanylidene-ethanoate" "heptyl n,n-diethyloxamate" "acetic acid, (diethylamino)oxo-, heptyl ester" "heptyl 2-(diethylamino)-2-oxoacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -673980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     756.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-269930.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "n-dodecyl-amino ethanol" "amides, c12-18, n-(hydroxyethyl)" "2-(dodecylamino)ethan-1-ol" "n-(2-hydroxyethyl)(c12-18)alkylcarboxylic acid amide" "2-dodecylamino-ethanol" "ethanol,2-(dodecylamino)-" "ethanol, 2-(dodecylamino)-" "(2-hydroxyethyl)laurylamine;2-(dodecylamino)ethanol; 2-(laurylamino)ethanol; 2-(n-dodecylamino)ethanol;dodecyl(2-hydroxyethyl)amine; dodecylethanolamine;n-(2-hydroxyethyl)dodecylamine; n-dodecyl-n-(2-hydroxyethyl)amine;n-dodecylethanolamine; n-laurylethanolamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -431050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     792.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=19570.0
 }

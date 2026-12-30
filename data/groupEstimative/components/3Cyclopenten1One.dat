@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopent-3-en-1-one" "3-cyclopentene-1-one" "cyclopent-3-enone" "1-cyclopenten-4-one;3-cyclopentenone;d3-cyclopentenone;cyclopent-3-enone;cyclopent-3-en-1-one;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -145630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     226.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-57150.0
 }

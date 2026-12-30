@@ -40,6 +40,7 @@ groups
 aliases     ( "terephthalaldehyde mono(diethyl acetal)" "terephthalaldehyde diethyl acetal" "terephthaldialdehyde monodiethyl acetal" "terephthalaldehyde mono-(diethyl acetal)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -259220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     604.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-15540.0
 }

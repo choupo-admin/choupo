@@ -35,6 +35,7 @@ groups
 aliases     ( "(2,4,6-trimethylphenyl)methanol" "mesitylcarbinol" "benzenemethanol, 2,4,6-trimethyl-" "2,4,6-trimethylbenzylic alcohol" "benzyl alcohol, 2,4,6-trimethyl-" "(2,4,6-trimethylphenyl)methan-1-ol" "mesitylmethanol" "2,4,6-trimethylbenzenemethanol" "2,4,6-trimethyl-benzenemethanol" "2,4,6-trimethyl-benzyl alcohol" "2, 4, 6-trimethylbenzyl alcohol" "benzenemethanol,2,4,6-trimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -199840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     471.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-19980.0
 }

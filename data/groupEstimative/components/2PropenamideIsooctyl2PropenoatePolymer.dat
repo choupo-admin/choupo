@@ -35,6 +35,7 @@ groups
 aliases     ( "6-methylheptyl prop-2-enoate;prop-2-enamide" "2-propenoic acid, isooctyl ester, polymer with 2-propenamide" "6-methylheptyl prop-2-enoate; prop-2-enamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -594400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     919.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-237360.0
 }

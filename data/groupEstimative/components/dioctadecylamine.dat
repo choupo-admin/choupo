@@ -35,6 +35,7 @@ groups
 aliases     ( "n-octadecyloctadecan-1-amine" "distearylamine" "1-octadecanamine, n-octadecyl-" "doda" "dioctadecyl amine" "n-octadecyl-1-octadecanamine" "1-octadecanamine,n-octadecyl-" "1-octadecanamine, n -octadecyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -732900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1598.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=341630.0
 }

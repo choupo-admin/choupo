@@ -35,6 +35,7 @@ groups
 aliases     ( "hexadecyl 4-azanylbutanoate" "cetyl gamma-aminobutyrate" "hexadecyl 4-aminobutanoate" "gamma-aminobutyric acid cetyl ester" "butanoic acid, 4-amino-, hexadecyl ester" "butanoic acid,4-amino-, hexadecyl ester" "cetyl gaba;cetyl g-aminobutyrate; gaba cetyl ester;g-aminobutyric acid cetyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -739620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1037.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-126400.0
 }

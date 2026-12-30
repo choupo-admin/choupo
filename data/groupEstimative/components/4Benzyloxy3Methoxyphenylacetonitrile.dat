@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3-methoxy-4-phenylmethoxy-phenyl)ethanenitrile" "2-(4-(benzyloxy)-3-methoxyphenyl)acetonitrile" "2-(3-methoxy-4-phenylmethoxyphenyl)acetonitrile" "2-[4-(benzyloxy)-3-methoxyphenyl]acetonitrile" "agn-pc-04y22e" "4-benzyl-oxy-3-methoxyphenylacetonitrile" "benzeneacetonitrile,3-methoxy-4-(phenylmethoxy)-" "benzeneacetonitrile, 3-methoxy-4-(phenylmethoxy)-" "2-[3-methoxy-4-(phenylmethoxy)phenyl]ethanenitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -23010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     582.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=212580.0
 }

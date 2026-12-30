@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,2-tris(fluoranyl)ethylsulfanylmethylbenzene" "(2,2,2-trifluoroethylthio)methylbenzene" "benzyl 2,2,2-trifluoroethyl sulphide" "2,2,2-trifluoroethylsulfanylmethylbenzene" "benzyl 2,2,2-trifluoroethyl sulphide 97%" "2,2,2-trifluoro-1-(phenylmethylthio)ethane" "benzene,[[(2,2,2-trifluoroethyl)thio]methyl]-" "benzyl 2,2,2-trifluoroethyl sulfide;{[(2,2,2-trifluoroethyl)sulfanyl]methyl}benzene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -547770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     517.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-411160.0
 }

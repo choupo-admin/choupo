@@ -35,6 +35,7 @@ groups
 aliases     ( "2-n-nonyl-1,3-dioxolane" "1,3-dioxolane, 2-nonyl-" "2-nonyldioxolane" "decanal ethylene acetal" "1,3-dioxolane,2-nonyl-;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -494530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     470.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-85530.0
 }

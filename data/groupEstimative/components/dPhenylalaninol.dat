@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-2-azanyl-3-phenyl-propan-1-ol" "(r)-2-amino-3-phenylpropan-1-ol" "(2r)-2-amino-3-phenylpropan-1-ol" "d(+)-phenylalaninol" "(r)-(+)-2-amino-3-phenyl-1-propanol" "(+)-d-phenylalaninol" "(r)-2-amino-3-phenyl-1-propanol" "(2r)-2-amino-1-hydroxy-3-phenylpropane" "d(+)-2-amino-3-phenyl-1-propanol" "phenylalaninol" "d-penylalaninol" "d-phenylalaniol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -116280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     493.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=64500.0
 }

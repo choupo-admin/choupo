@@ -35,6 +35,7 @@ groups
 aliases     ( "3-[4-[4-(aminomethyl)cyclohexyl]carbonyloxyphenyl]propanoic acid" "cetraxate [inn]" "cetraxatum [inn-latin]" "cetraxate (inn)" "3-[4-({[4-(aminomethyl)cyclohexyl]carbonyl}oxy)phenyl]propanoic acid" "p-hydroxyhydrocinnamic acid trans-(4-aminomethyl)cyclohexanecarboxylate" "trans-4-(((4-(aminomethyl)cyclohexyl)carbonyl)oxy)benzenepropanoic acid" "3-(4-(trans-4-(aminomethyl)cyclohexylcarbonyl)phenyl)propiosaeure" "3-(4-((trans-4-(aminomethyl)cyclohexanecarbonyl)oxy)phenyl)propanoic acid" "3-[4-({[trans-4-(aminomethyl)cyclohexyl]carbonyl}oxy)phenyl]propanoic acid" "benzenepropanoic acid, 4-(((4-(aminomethyl)cyclohexyl)carbonyl)oxy)-, trans-" "hydrocinnamic acid, p-hydroxy-, 4-(aminomethyl)cyclohexanecarboxylate, trans-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -768930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     788.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-376050.0
 }

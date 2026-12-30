@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethyl 2,2,3,3,4,4-hexakis(fluoranyl)pentanedioate" "dimethyl hexafluoropentanedioate" "hexafluoroglutaric acid dimethyl ester" "hfgde" "dimethyl perfluoroglutarate" "perfluoroglutaric acid dimethyl ester" "hexafluoropentanedioic acid dimethyl ester" "dimethyl 2,2,3,3,4,4-hexafluoropentanedioate" "pentanedioic acid, hexafluoro-, dimethyl ester" "1,5-dimethyl 2,2,3,3,4,4-hexafluoropentanedioate" "2,2,3,3,4,4-hexafluoropentanedioic acid dimethyl ester" "2,2,3,3,4,4-hexafluoro-pentanedioic acid dimethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2025280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     604.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1773020.0
 }

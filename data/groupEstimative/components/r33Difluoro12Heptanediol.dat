@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-3,3-bis(fluoranyl)heptane-1,2-diol" "(r)-3,3-difluoro-1,2-heptanediol" "1,2-heptanediol,3,3-difluoro-, (r)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -898520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     545.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-654800.0
 }

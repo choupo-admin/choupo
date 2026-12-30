@@ -35,6 +35,7 @@ groups
 aliases     ( "4-thiabicyclo[3.2.1]oct-2-ene" "2-thiabicyclo(3.2.1)oct-3-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   48510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     300.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=175180.0
 }

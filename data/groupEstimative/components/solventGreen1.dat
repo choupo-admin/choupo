@@ -35,6 +35,7 @@ groups
 aliases     ( "malachite green carbinol base" "bis[4-(dimethylamino)phenyl]-phenyl-methanol" "malachite green carbinol" "carbinolbase des malachitgruen [german]" "bis(p-(dimethylamino)phenyl)phenylmethanol" "methanol, bis(p-(dimethylamino)phenyl)phenyl)-" "alpha,alpha-bis(p-dimethylaminophenyl)benzyl alcohol" "benzyl alcohol, alpha,alpha-bis(p-dimethylaminophenyl)-" "benzenemethanol, 4-(dimethylamino)-.alpha.-[4-(dimethylamino)phenyl]-.alpha.-phenyl-" "benzenemethanol, 4-(dimethylamino)-alpha-(4-(dimethylamino)phenyl)-alpha-phenyl-" "bis[4-(dimethylamino)phenyl]phenylmethan-1-ol" "4-(dimethylamino)-alpha-(4-(dimethylamino)phenyl)-alpha-phenyl-benzenemethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   142680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     764.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=548330.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "benzo[a]pyren-11-ol" "benzo(a)pyrene, 11-hydroxy-" "11-hydroxy benzo[a]pyrene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   287500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     398.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=467260.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2,2,3,3-tetrakis(chloranyl)propanoate" "propanoic acid, 2,2,3,3-tetrachloro-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -520160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     448.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-374890.0
 }

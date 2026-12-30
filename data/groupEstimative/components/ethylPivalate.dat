@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2,2-dimethylpropanoate" "ethyl 2,2-dimethylpropionate" "ethyl trimethylacetate" "pivalic acid, ethyl ester" "propanoic acid, 2,2-dimethyl-, ethyl ester" "ethylpivalate" "2,2-dimethylpropanoic acid ethyl ester" "ethyltrimethylacetate" "trimethylacetic acid, ethyl ester" "pivalic acid ethyl ester" "2,2-dimethyl-propionic acid ethyl ester" "pivalic acid ethyl ester [MI]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -513840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     441.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-299470.0
 }

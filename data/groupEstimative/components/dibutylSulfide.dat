@@ -35,6 +35,7 @@ groups
 aliases     ( "1-butylsulfanylbutane" "butyl sulfide" "n-butyl sulfide" "butylthiobutane" "di-n-butyl sulfide" "butane, 1,1'-thiobis-" "butyl monosulfide" "dibutyl thioether" "thiononane-5" "n-dibutyl sulfide" "1,1'-thiodibutane" "5-thianonane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -166580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     529.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=49600.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 4-phenyl-1-(3-phenylazanylpropyl)piperidine-4-carboxylate" "anopridine" "alvodine" "cimadon" "pimadin" "pimadine" "pimadin (analgesic)" "piminodine [inn:ban]" "piminodinum [inn-latin]" "piminodine dihydrochloride" "4-phenyl-1-(3-(phenylamino)propyl)-4-piperidinecarboxylic acid ethyl ester" "isonipecotic acid, 1-(3-anilinopropyl)-4-phenyl-, ethyl ester (7ci,8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -165550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     966.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=288460.0
 }

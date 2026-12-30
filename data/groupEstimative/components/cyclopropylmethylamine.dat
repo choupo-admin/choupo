@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopropylmethanamine" "cyclopropanemethylamine" "cyclopropanemethanamine" "1-cyclopropylmethanamine" "aminomethylcyclopropane" "(aminomethyl)cyclopropane" "aminomethyl cyclopropane" "(aminomethyl)?cyclopropane" "integrase inhibitor, r3{1}" "(aminomethyl)cyclopropane hydrate" "igskhxtuvxsomb-uhfffaoysa-" "cyclopropyl-methanamine hydrochloride" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -19300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     273.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=110000.0
 }

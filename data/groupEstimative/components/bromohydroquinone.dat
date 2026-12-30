@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanylbenzene-1,4-diol" "2-bromohydroquinone" "1,4-benzenediol, 2-bromo-" "2-bromobenzene-1,4-diol" "2-bromoquinol" "2-bromo-1,4-benzenediol" "hydroquinone, bromo-" "bromoquinol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -258930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     387.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-182870.0
 }

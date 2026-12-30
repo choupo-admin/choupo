@@ -35,6 +35,7 @@ groups
 aliases     ( "butanoic acid, 1,1-dimethylethyl ester" "ch3ch2ch2c(o)oc(ch3)3" "tert-butyl butyrate" "butyric acid tert-butyl ester" "butanoic acid,1,1-dimethylethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -534480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     480.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-291050.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(c8-c18) fatty acids, diethanolamide" "amides, c8-18, n,n-bis(hydroxyethyl)" "n,n-bis(hydroxyethyl)c8-18 amides" "amides, c8-18,n,n-bis(hydroxyethyl)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -537320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     573.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-283720.0
 }

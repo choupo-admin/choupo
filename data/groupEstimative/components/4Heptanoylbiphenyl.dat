@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(4-phenylphenyl)heptan-1-one" "1-heptanone, 1-[1,1'-biphenyl]-4-yl-" "p-heptanoylbiphenyl" "1-heptanone, 1-(1,1'-biphenyl)-4-yl-" "4-enanthoylbiphenyl" "4-heptanoyldiphenyl" "1-[1,1'-biphenyl]-4-yl-1-heptanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -86480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     703.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=195370.0
 }

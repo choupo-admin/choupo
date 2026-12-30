@@ -35,6 +35,7 @@ groups
 aliases     ( "perhydrodurene" "cyclohexane, 1,2,4,5-tetramethyl-" "cyclohexane, 1,2,4,5-tetramethyl" "1,4,5-tetramethylcyclohexane" "cyclohexane,2,4,5-tetramethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -256430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     387.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=34640.0
 }

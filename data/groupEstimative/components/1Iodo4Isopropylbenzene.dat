@@ -35,6 +35,7 @@ groups
 aliases     ( "1-iodanyl-4-propan-2-yl-benzene" "2-(4'-iodophenyl)propane" "4-iodoisopropylbenzene" "p-iodocumene" "4-iodocumene" "p-iodoisopropylbenzene" "4-isopropyliodobenzene" "1-iodo-4-propan-2-ylbenzene" "4-iodo-1-(methylethyl)benzene" "2-(4-iodophenyl)propane" "benzene,1-iodo-4-(1-methylethyl)-" "1-iodo-4-(propan-2-yl)benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   67560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     440.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=183360.0
 }

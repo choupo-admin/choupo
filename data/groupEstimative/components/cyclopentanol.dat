@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopentyl alcohol" "hydroxycyclopentane" "1-cyclopentanol" "mfw" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -238280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     351.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-109050.0
 }

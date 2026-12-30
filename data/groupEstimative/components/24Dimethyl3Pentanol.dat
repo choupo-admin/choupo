@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-dimethylpentan-3-ol" "diisopropylcarbinol" "3-pentanol, 2,4-dimethyl-" "diisopropylmethanol" "2,4-dimethyl-3-hydroxypentane" "di-iso-propylcarbinol" "g00025-watson-int" "ethyl tert-butyl carbinol" "tert-butylethylcarbinol" "2,4-dimethyl-4-pentanol" "3-hydroxy-2,2-dimethylpentane" "2,2-dimethylpentan-3-ol;2,2-dimethyl-3-pentanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -355880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     450.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-136080.0
 }

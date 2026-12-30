@@ -35,6 +35,7 @@ groups
 aliases     ( "dicyclopropa[cd,gh]pentalene,octahydro-1-methylene-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   130310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     -45.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=353960.0
 }

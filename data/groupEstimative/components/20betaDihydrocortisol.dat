@@ -35,6 +35,7 @@ groups
 aliases     ( "(8s,9s,10r,11s,13s,14s,17r)-17-[(1r)-1,2-bis(oxidanyl)ethyl]-10,13-dimethyl-11,17-bis(oxidanyl)-2,6,7,8,9,11,12,14,15,16-decahydro-1h-cyclopenta[a]phenanthren-3-one" "reichstein's substance e" "20beta-hydroxycortisol" "reichstein's compound e" "4-pregnene-11beta,17alpha,20beta,21-tetrol-3-one" "4-pregnene-11beta,17alpha,20beta,21-tetrol-3-one [mi]" "delta4-pregnene-11beta,17alpha,20beta,21-tetraol-3-one" "11,17,20,21-tetrahydroxypregn-4-en-3-one, (11beta,20r)-" "pregn-4-en-3-one, 11,17,20,21-tetrahydroxy-, (11beta,20r)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -937260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     865.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-383140.0
 }

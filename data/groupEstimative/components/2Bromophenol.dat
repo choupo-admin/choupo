@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanylphenol" "o-bromophenol" "phenol, 2-bromo-" "phenol, o-bromo-" "bromophenol" "2-bromfenol" "2-bromo phenol" "2-bromo-phenol" "phenol, bromo-" "bromophenol, 2-" "2-bromo-1-hydroxybenzene" "2br" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -81620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     360.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-28250.0
 }

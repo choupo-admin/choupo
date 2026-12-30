@@ -35,6 +35,7 @@ groups
 aliases     ( "but-3-enoic acid" "vinylacetic acid" "vinyl acetic acid" ".beta.-butenoic acid" "beta-butenoic acid" "acetic acid, ethenyl-" "allylic acid" "vinylessigsaeure" "ethenylacetic acid" "3-buten-1-oic acid" "2-propenylcarboxylic acid" "c4:1n-1" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -350730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     360.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-273270.0
 }

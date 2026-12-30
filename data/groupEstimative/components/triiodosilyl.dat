@@ -37,6 +37,7 @@ groups
 aliases     ( "tris(iodanyl)silicon" "sii3" "triiodosilicon" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   131470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     395.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=71100.0
 }

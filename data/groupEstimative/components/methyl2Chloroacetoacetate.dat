@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-chloranyl-3-oxidanylidene-butanoate" "methyl 2-chloro-3-oxobutanoate" "butanoic acid, 2-chloro-3-oxo-, methyl ester" "gyqriavrklrqkp-uhfffaoysa-" "2-chloroacetoacetic acid methyl ester" "2-chloro-3-oxo-butyric acid methyl ester" "butanoic acid,2-chloro-3-oxo-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -597410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     452.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-462440.0
 }

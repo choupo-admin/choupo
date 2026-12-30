@@ -35,6 +35,7 @@ groups
 aliases     ( "decane-1,10-diol" "1,10-decamethylene glycol" "1,10-decamethylenediol" "1,10-decyleneglycol" "1,10-dihydroxydecane" "d 0014" "decamethylene glycol" "decamethylenediol" "speziol c 10/2" "α,ω-decanediol" "1,10-decamethylene diol" "1,6-Bis(2-hydroxyethyl)hexane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -554190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     647.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-240320.0
 }

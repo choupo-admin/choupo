@@ -35,6 +35,7 @@ groups
 aliases     ( "6-tert-butyl-3-(chloromethyl)-2,4-dimethyl-phenol" "2,4-dimethyl-3-(chloromethyl)-6-tert-butylphenol" "phenol, 3-(chloromethyl)-6-(1,1-dimethylethyl)-2,4-dimethyl-" "6-tert-butyl-3-(chloromethyl)-2,4-dimethylphenol" "3-(chloromethyl)-6-(1,1-dimethylethyl)-2,4-dimethylphenol" "phenol, 6-tert-butyl-3-(chloromethyl)-2,4-dimethyl-" "6-tert-butyl-3-(chloromethyl)-2,4-xylenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -311330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     558.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-21610.0
 }

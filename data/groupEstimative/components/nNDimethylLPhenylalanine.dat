@@ -35,6 +35,7 @@ groups
 aliases     ( "(2s)-2-(dimethylamino)-3-phenyl-propanoic acid" "(2s)-2-(dimethylamino)-3-phenylpropanoic acid" "l-phenylalanine,n,n-dimethyl-" "(s)-2-(dimethylamino)-3-phenylpropanoic acid" "alanine,n,n-dimethyl-3-phenyl-, l- (8ci);n,n-dimethylphenylalanine;n,n-dimethyl-l-phenylalanine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -321860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     537.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-81420.0
 }

@@ -36,6 +36,7 @@ groups
 aliases     ( "methyl(diphenyl)silicon" "methyldiphenylsilane" "silane, methyldiphenyl-" "methyl(diphenyl)silane" "methyl-di(phenyl)silicon" "benzene, 1,1'-(methylsilylene)bis-" "fulsrcpeouatid-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   105600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     522.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=231020.0
 }

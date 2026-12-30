@@ -35,6 +35,7 @@ groups
 aliases     ( "dipropyl hexanedioate" "adipic acid, dipropyl ester" "hexanedioic acid, dipropyl ester" "di-n-propyl adipate" "adipic acid, di-n-propyl ester" "hexanedioic acid, 1,6-dipropyl ester" "dipropyl hexane-1,6-dioate" "adipic acid dipropyl ester" "i808" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -925570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     726.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-570580.0
 }

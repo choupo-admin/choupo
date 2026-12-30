@@ -35,6 +35,7 @@ groups
 aliases     ( "5-iodanylquinolin-8-ol" "5-iodoquinolin-8-ol" "8-quinolinol, 5-iodo-" "8-hydroxy-5-iodoquinoline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   119390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     379.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=214880.0
 }

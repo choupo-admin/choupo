@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(6-methylheptyl) hexanedioate" "bis(6-methylheptyl) adipate" "hexanedioic acid, diisooctyl ester" "diiosoctyl adipate" "diisoctyl adipate" "adipic acid, di-isooctyl ester" "hexanedioic acid, 1,6-diisooctyl ester" "hexanedioic acid,1,6-bis(6-methylheptyl) ester" "adipicacid, bis(6-methylheptyl) ester (8ci); hexanedioic acid, bis(6-methylheptyl)ester (9ci); 1-heptanol, 6-methyl-, adipate; bis(6-methylheptyl) adipate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1142530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1096.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-491260.0
 }

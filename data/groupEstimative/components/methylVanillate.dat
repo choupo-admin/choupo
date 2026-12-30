@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 3-methoxy-4-oxidanyl-benzoate" "methyl 4-hydroxy-3-methoxybenzoate" "vanillic acid, methyl ester" "4-hydroxy-3-methoxybenzoic acid methyl ester" "vanillic acid methyl ester" "methyl 3-methoxy-4-hydroxybenzoate" "benzoic acid, 4-hydroxy-3-methoxy-, methyl ester" "vxx" "methylvanillate" "vanillic acid, methyl ester (8ci)" "methyl 4-hydroxy-3-methoxybenzoate," "methyl (3-methoxy-4-hydroxy)benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -630840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     483.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-442310.0
 }

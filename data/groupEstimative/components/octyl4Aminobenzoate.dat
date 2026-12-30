@@ -35,6 +35,7 @@ groups
 aliases     ( "octyl 4-azanylbenzoate" "benzoic acid, 4-amino-, octyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -411360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     730.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-65720.0
 }

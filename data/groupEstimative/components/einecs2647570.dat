@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[2-[2-(3-dodecylsulfanylpropanoyloxy)ethoxy]ethoxy]ethoxy]ethyl 3-dodecylsulfanylpropanoate" "oxybis(ethane-2,1-diyloxyethane-2,1-diyl) bis(3-(dodecylthio)propionate)" "propanoic acid, 3-(dodecylthio)-, 3,6,9-trioxaundecane-1,11-diyl ester" "propanoic acid, 3-(dodecylthio)-, 1,1'-(oxybis(2,1-ethanediyloxy-2,1-ethanediyl)) ester" "propanoic acid, 3-(dodecylthio)-, 1,1'-[oxybis(2,1-ethanediyloxy-2,1-ethanediyl)] ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1775130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1895.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-600420.0
 }

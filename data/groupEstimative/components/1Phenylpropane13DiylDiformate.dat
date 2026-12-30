@@ -40,6 +40,7 @@ groups
 aliases     ( "(3-methanoyloxy-3-phenyl-propyl) methanoate" "1,3-propanediol, 1-phenyl-, diformate" "1,3-propanediol, 1-phenyl-, 1,3-diformate" "1-phenyl-1,3-propanediol diformate" "(3-formyloxy-3-phenylpropyl) formate" "1,3-propanediol,1-phenyl-, 1,3-diformate" "1,3-propanediol,1-phenyl-, diformate (9ci); 1-phenyl-1,3-propanediol diformate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   113780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     835.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=239630.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-hexoxyethyl 2,2-dimethylpropanoate" "propanoic acid, 2,2-dimethyl-, 2-(hexyloxy)ethyl ester" "hexoxyethyl neopentanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -769900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     686.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-353950.0
 }

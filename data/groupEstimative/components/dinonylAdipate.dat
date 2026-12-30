@@ -35,6 +35,7 @@ groups
 aliases     ( "dinonyl hexanedioate" "adimoll dn" "hexanedioic acid, dinonyl ester" "plastomoll na" "bisoflex dna" "adipic acid, dinonyl ester" "di-n-nonyl adipate" "hexanedioic acid, 1,6-dinonyl ester" "di-c9-11-alkyl adipates" "bisoflex dinonyl adipate" "hexanedioic acid, di-c9-11-alkyl esters" "bis((c9-11)alkyl) adipate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1173250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1193.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-469540.0
 }

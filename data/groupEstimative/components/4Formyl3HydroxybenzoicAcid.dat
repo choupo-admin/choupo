@@ -40,6 +40,7 @@ groups
 aliases     ( "4-methanoyl-3-oxidanyl-benzoic acid" "benzoic acid,4-formyl-3-hydroxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -434520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     515.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-335310.0
 }

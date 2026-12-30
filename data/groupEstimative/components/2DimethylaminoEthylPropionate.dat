@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(dimethylamino)ethyl propanoate" "propanoic acid, 2-(dimethylamino)ethyl ester" "agn-pc-0cqxke" "2-dimethylaminoethyl propanoate" "propanoicacid, 2-(dimethylamino)ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -437560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     496.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-191530.0
 }

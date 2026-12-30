@@ -35,6 +35,7 @@ groups
 aliases     ( "5-chloranyl-1,10-phenanthroline" "1,10-phenanthroline, 5-chloro-" "5-chloropyridino[3,2-h]quinoline" "1,10-phenanthroline,5-chloro-" "5-chloro-[1,10]phenanthroline" "5-chloro-1, 10-phenanthroline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   354560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     345.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=498780.0
 }

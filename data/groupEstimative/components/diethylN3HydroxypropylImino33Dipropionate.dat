@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 3-[(3-ethoxy-3-oxidanylidene-propyl)-(3-oxidanylpropyl)amino]propanoate" "diethyl 3,3'-[(3-hydroxypropyl)imino]dipropanoate(non-preferred name)" "beta-alanine, n-(3-ethoxy-3-oxopropyl)-n-(3-hydroxypropyl)-, ethyl ester" "ethyl 3-[(3-ethoxy-3-oxopropyl)-(3-hydroxypropyl)amino]propanoate" "diethyl 3,3'-[(3-hydroxypropyl)imino]dipropanoate (non-preferred name)" ".beta.-alanine, n-(3-ethoxy-3-oxopropyl)-n-(3-hydroxypropyl)-, ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1030910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     831.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-588200.0
 }

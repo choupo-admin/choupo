@@ -35,6 +35,7 @@ groups
 aliases     ( "1,4-dimethylpiperidine" "1,4-dimethyl-piperidine" "agn-pc-0cj6ld" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -59800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     394.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=155390.0
 }

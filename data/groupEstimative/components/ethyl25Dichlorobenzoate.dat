@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2,5-bis(chloranyl)benzoate" "2,5-dichlorobenzoic acid ethyl ester" "ethyl-2,5-dichlorobenzoate" "ethyl 2,5-dichlorobenzoate;" "jszywiknizkjan-uhfffaoysa-" "benzoic acid,2,5-dichloro-, ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -364260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     505.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-216180.0
 }

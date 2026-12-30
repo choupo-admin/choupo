@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-[(1r,2r)-3-oxidanylidene-2-[(z)-pent-2-enyl]cyclopentyl]ethanoate" "methyl cis-jasmonate" "methyl (-)-jasmonate" "(-)-methyl jasmonate" "jasmonic acid methyl ester" "(-)-jasmonic acid, methyl ester (trans)" "methyl (2-pent-2-enyl-3-oxo-1-cyclopentyl)acetate" "methyl dl-jasmonate" "methyl 2-((1r,2r)-3-oxo-2-((z)-pent-2-en-1-yl)cyclopentyl)acetate" "methyl (1r-(1alpha,2beta(z)))-3-oxo-2-(pent-2-enyl)cyclopentaneacetate" "methyl 3-oxo-2-(2-pentenyl)cyclopentaneacetate, (1r-(1alpha,2beta(z)))-" "cyclopentaneacetic acid, 3-oxo-2-(2-pentenyl)-, methyl ester, (1theta-(1alpha,2beta(z)))-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -609270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     535.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-265320.0
 }

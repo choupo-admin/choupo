@@ -40,6 +40,7 @@ groups
 aliases     ( "2,2,2-trideuterioethanol" "ethyl alcohol-2,2,2-d3" "ethanol-d3" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -236840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     284.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-170860.0
 }

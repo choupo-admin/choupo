@@ -35,6 +35,7 @@ groups
 aliases     ( "[(5r,8r,9s,10s,13s,14r,17s)-10,13-dimethyl-3-oxidanylidene-1,2,4,5,6,7,8,9,11,12,14,15,16,17-tetradecahydrocyclopenta[a]phenanthren-17-yl] prop-2-enoate" "5-beta,14-beta-androstan-3-one, 17-beta-hydroxy-, acrylate" "[(5r,8r,9s,10s,13s,14r,17s)-10,13-dimethyl-3-oxo-1,2,4,5,6,7,8,9,11,12,14,15,16,17-tetradecahydrocyclopenta[a]phenanthren-17-yl] prop-2-enoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -597100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     731.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-62370.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "[(8r,9s,10r,13s,14s,17s)-4-chloranyl-13-methyl-3-oxidanylidene-2,6,7,8,9,10,11,12,14,15,16,17-dodecahydro-1h-cyclopenta[a]phenanthren-17-yl] ethanoate" "4-chloro-17beta-hydroxyestr-4-en-3-one 17-acetate" "estr-4-en-3-one,17-(acetyloxy)-4-chloro-, (17b)-" "[(8r,9s,10r,13s,14s,17s)-4-chloro-13-methyl-3-oxo-2,6,7,8,9,10,11,12,14,15,16,17-dodecahydro-1h-cyclopenta[a]phenanthren-17-yl] acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -657050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     614.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-155080.0
 }

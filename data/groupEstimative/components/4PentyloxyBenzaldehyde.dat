@@ -40,6 +40,7 @@ groups
 aliases     ( "4-pentoxybenzaldehyde" "4-amyloxybenzaldehyde" "4-pentyloxybenzaldehyde" "benzaldehyde, 4-(pentyloxy)-" "p-pentyloxybenzaldehyde" "p-amyloxy benzaldehyde" "p-(pentyloxy)benzaldehyde" "benzaldehyde, p-(pentyloxy)-" "4-n-amyloxybenzaldehyde" "4-pentyl-oxybenzaldehyde" "4-n-pentyloxybenzaldehyde" "benzaldehyde,4-(pentyloxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -121720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     602.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=91900.0
 }

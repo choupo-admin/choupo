@@ -35,6 +35,7 @@ groups
 aliases     ( "cyanomethyl ethanoate" "acetoxyacetonitrile" "glycolonitrile, acetate" "glycolonitrile, acetate (ester)" "acetonitrile, (acetyloxy)-" "acetyloxyacetonitrile" "2-acetoxyacetonitrile" "acetic acid cyanomethyl ester" "(acetyloxy)acetonitrile" "kyanmethylester kyseliny octove" "acetonitrile, (acetyloxy)- (9ci)" "glycolonitrile, acetate (ester) (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -278290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     369.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-194390.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylhex-1-ene" "1-hexene, 2-methyl-" "isohexenes" "hexene, 2-methyl-" "agn-pc-0cwspy" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -72170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     419.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=87350.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "dodec-5-enal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -259370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     635.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=30860.0
 }

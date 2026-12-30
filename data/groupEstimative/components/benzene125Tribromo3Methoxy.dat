@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2,5-tris(bromanyl)-3-methoxy-benzene" "agn-pc-00mapd" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -38920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     468.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=29540.0
 }

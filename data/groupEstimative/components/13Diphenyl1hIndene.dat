@@ -35,6 +35,7 @@ groups
 aliases     ( "1h-indene, 1,3-diphenyl-" "1,3-diphenylindene" "1,3-diphenyl-1h-inden" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   340460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     514.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=534620.0
 }

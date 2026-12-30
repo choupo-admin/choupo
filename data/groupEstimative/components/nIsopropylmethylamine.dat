@@ -35,6 +35,7 @@ groups
 aliases     ( "n-methylpropan-2-amine" "n-methylisopropylamine" "2-propanamine, n-methyl-" "2-methylaminopropane" "methylisopropylamine" "n-methylisopropyylamine" "ethylamine, n,1-dimethyl-" "ethylamine,1-dimethyl-" "agn-pc-0d5wdx" "methyl(propan-2-yl)amine" "2-propanamine, n-methyl- (9ci)" "ethylamine, n,1-dimethyl- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -77700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     342.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=69750.0
 }

@@ -4569,6 +4569,26 @@ flowsheet in which the component is conserved and liquid.  Gate
 \code{check\_assumed\_enthalpy\_datum}: the plant residual and every unit row are
 unchanged when $h_i^\ast$ is moved by $-400$ and $+1000$\,kJ/mol.
 
+\subsubsection{A predicted formation datum}\label{sec:predicted-formation-datum}
+A formation enthalpy estimated from the structure of the molecule is marked in
+the record: \code{standardThermochemistry \{ origin predictive; \dots\ \}}.  A
+measured datum carries no \code{origin}.  The error $\delta$ of the reaction
+enthalpy enters the two uses of the datum differently.  A heat of reaction is
+wrong by $\delta$ itself; an equilibrium constant is wrong by the factor
+\begin{equation}
+  \frac{K_\mathrm{predicted}}{K} = \exp\!\left(-\frac{\delta}{RT}\right),
+\end{equation}
+which for $|\delta| = 14$\,kJ/mol at 298.15\,K is a factor of 280.  The engine
+therefore (i) prices a heat of reaction with a predicted datum and warns,
+naming the species; (ii) uses the heat the case declares (\code{dH\_rxn} or
+\code{heatOfReaction}) in its place whenever there is one; and (iii) refuses,
+by name, every reading of the species' Gibbs energy of formation.  Balances
+written on the formation route itself (steady reactors that are not isothermal,
+the adiabatic gas batch, the dynamic vessel) cannot take a declared heat, so
+there the two together are refused.  A steady isothermal reactor takes its duty
+from the enthalpies of its streams: it warns that a declared heat is not used.
+Gate \code{check\_predicted\_formation}.
+
 \subsection{The reference leaf and the liquid branch}\label{sec:liquid-density-reference-leaf}
 
 \paragraph{\code{referenceEquation}, by the fact.}  A Helmholtz record in

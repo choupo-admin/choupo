@@ -35,6 +35,7 @@ groups
 aliases     ( "dodecan-5-one" "butyl heptyl ketone" "n-butyl n-heptyl ketone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -403590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     650.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-78760.0
 }

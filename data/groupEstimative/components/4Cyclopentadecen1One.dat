@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopentadec-4-en-1-one" "cis-4-cyclopentadecen-1-one" "musk z4" "agn-pc-02ws6b" "4-cyclopentadecen-1-one,(4z)-" "4-cyclopentadecen-1-one,(z)- (8ci); exaltenone; cis-4-cyclopentadecenone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -413630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     815.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-93950.0
 }

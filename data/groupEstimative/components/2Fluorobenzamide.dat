@@ -35,6 +35,7 @@ groups
 aliases     ( "2-fluoranylbenzamide" "o-fluorobenzamide" "benzamide, 2-fluoro-" "ortho-fluorobenzamide" "benzamide, o-fluoro-" "o-fluorobenzoic acid amide" "kgghwikboiqeaj-uhfffaoysa-" "r426" "benzamide,o-fluoro- (6ci,7ci,8ci);2-carbamoyl-1-fluorobenzene;2-fluorobenzamide;o-fluorobenzamide;o-fluorobenzoic acid amide;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -237650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     426.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-146440.0
 }

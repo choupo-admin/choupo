@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl non-2-enoate" "nonenoic acid, methyl ester" "methyl-2-nonenoate" "2-nonenoic acid, methyl ester, (2e)-" "agn-pc-03eaxd" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -449790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     590.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-196830.0
 }

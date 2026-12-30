@@ -35,6 +35,7 @@ groups
 aliases     ( "hexane-1,6-dithiol" "1,6-dimercaptohexane" "hexamethylene dimercaptan" "usaf uctl-72" "1,6-hexanedimercaptan" "1,6-hexamethylenedithiol" "srzxcowfgpicga-uhfffaoysa-" "k905" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -90210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     514.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=58420.0
 }

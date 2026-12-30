@@ -35,6 +35,7 @@ groups
 aliases     ( "2-hexene, 4-ethyl-" "trans-4-ethyl-2-hexene" "4-ethyl-2-hexene, cis-trans" "3-ethyl-4-hexene;4-ethyl-2-hexene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -96510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=94260.0
 }

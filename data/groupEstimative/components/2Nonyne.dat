@@ -35,6 +35,7 @@ groups
 aliases     ( "non-2-yne" "2-c9h16" "hexylmethylacetylene" "2-c9h16;n-hexylmethylacetylene;2-nonyne;methyl n-hexyl acetylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   43210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     478.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=227700.0
 }

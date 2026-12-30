@@ -35,6 +35,7 @@ groups
 aliases     ( "o1-hexyl o6-octyl hexanedioate" "hexanedioic acid, mixed decyl and hexyl and octyl esters" "hexyl octyl hexanedioate" "1-o-hexyl 6-o-octyl hexanedioate" "hexanedioic acid, hexyl octyl ester" "hexanedioic acid,1-hexyl 6-octyl ester" "hexanedioic acid, mixed hexyl, octyl and decyl esters" "hexanedioicacid, hexyl octyl ester (9ci); hexyl octyl adipate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1090690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1037.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-503220.0
 }

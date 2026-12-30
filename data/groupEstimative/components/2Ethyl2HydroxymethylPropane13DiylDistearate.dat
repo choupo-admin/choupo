@@ -35,6 +35,7 @@ groups
 aliases     ( "[2-(hydroxymethyl)-2-(octadecanoyloxymethyl)butyl] octadecanoate" "octadecanoic acid, 2-ethyl-2-(hydroxymethyl)-1,3-propanediyl ester" "octadecanoic acid, 1,1'-(2-ethyl-2-(hydroxymethyl)-1,3-propanediyl) ester" "octadecanoic acid, 1,1'-[2-ethyl-2-(hydroxymethyl)-1,3-propanediyl] ester" "2-(hydroxymethyl)-2-[(octadecanoyloxy)methyl]butyl octadecanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1705750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1906.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-451960.0
 }

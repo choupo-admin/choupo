@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(2r,6s)-1-methyl-6-[(2s)-2-oxidanyl-2-phenyl-ethyl]piperidin-2-yl]-1-phenyl-ethanone" "alpha-lobeline" "(-)-lobeline" "lobron" "alpha-lobeline hcl" "inflatine" "lobelina" "lobelinum" "lobeline (inn)" "2-{(2r,6s)-6-[(2s)-2-hydroxy-2-phenylethyl]-1-methylpiperidin-2-yl}-1-phenylethanone" "2-[(2r,6s)-6-[(2s)-2-hydroxy-2-phenylethyl]-1-methylpiperidin-2-yl]-1-phenylethanone" "brd-k66206289-003-03-1" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -186770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     791.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=230620.0
 }

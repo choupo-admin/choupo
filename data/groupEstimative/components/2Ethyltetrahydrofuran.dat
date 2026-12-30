@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethyloxolane" "furan, 2-ethyltetrahydro-" "agn-pc-0d14yi" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -238690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     287.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-49930.0
 }

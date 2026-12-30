@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-diethyl-4-methyl-piperazine-1-carboxamide" "carbamazine" "hetrazan" "notezine" "cypip" "carbilazine" "banocide" "caricide" "ethodryl" "spatonin" "bitirazine" "caracide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -72740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     592.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=293100.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "undecane-1,11-diamine" "1,11-undecanediamine" "undecamethylenediamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -202790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     687.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=174640.0
 }

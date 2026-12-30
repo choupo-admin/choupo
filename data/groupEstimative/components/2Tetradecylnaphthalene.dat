@@ -35,6 +35,7 @@ groups
 aliases     ( "tetradecane, naphthalenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -122560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     869.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=360630.0
 }

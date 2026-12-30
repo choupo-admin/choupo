@@ -35,6 +35,7 @@ groups
 aliases     ( "(8s,13s,14s,17r)-17-ethynyl-13-methyl-17-oxidanyl-1,2,6,7,8,14,15,16-octahydrocyclopenta[a]phenanthren-3-one" "ogyline" "planor" "ethynyl trienolone" "17alpha-ethynyltrienolone" "norgestrienonum [inn-latin]" "17-alpha-ethynyl-17-beta-hydroxyestra-4,9,11-trien-3-one" "17-hydroxy-19-nor-17-alpha-pregna-4,9,11-trien-20-yn-3-one" "17-hydroxy-19-nor-17alpha-pregna-4,9,11-trien-20-yn-3-one" "19-nor-17-alpha-pregna-4,9,11-trien-20-yn-3-one, 17-hydroxy-" "norgestrienona" "norgestrienonum" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -24350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     623.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=313690.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[(4-methoxyphenyl)carbonylamino]butanoic acid" "4-[(4-methoxybenzoyl)amino]butanoic acid" "4-((4-methoxybenzoyl)amino)butanoic acid" "butanoic acid, 4-((4-methoxybenzoyl)amino)-" "4-(4-methoxy-benzoylamino)-butyric acid" "4-{[(4-methoxyphenyl)carbonyl]amino}butanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -607550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     642.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-335500.0
 }

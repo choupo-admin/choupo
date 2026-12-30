@@ -35,6 +35,7 @@ groups
 aliases     ( "fluoranthene, 1,2,3,10b-tetrahydro-" "1,3,4-tetrahydrofluoranthene" "1,3,10b-tetrahydrofluoranthene" "fluoranthene,2,3,10b-tetrahydro-" "fluoranthene, 1,2,3,10b-tetrahydro- (8ci)(9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   243340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     369.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=433180.0
 }

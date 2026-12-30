@@ -35,6 +35,7 @@ groups
 aliases     ( "5-(dimethylamino)-4,4-dimethyl-1,5-bis(4-methylphenyl)pentan-1-one" "ketone, 3,3-dimethyl-4-(dimethylamino)-4-(p-tolyl)butyl p-tolyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -127010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     821.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=330600.0
 }

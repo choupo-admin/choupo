@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-2-en-1-amine" "2-propen-1-amine" "monoallylamine" "3-amino-1-propene" "3-aminopropylene" "3-aminopropene" "2-propenamine" "2-propenylamine" "allyl amine" "2-propen-1-ylamine" "poly(allylamine) solution" "prop-2-en-1-amine hydrochloride" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   53970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     319.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=128670.0
 }

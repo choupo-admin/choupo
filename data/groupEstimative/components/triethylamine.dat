@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-diethylethanamine" "ethanamine, n,n-diethyl-" "(diethylamino)ethane" "triaethylamin" "triethylamin" "triethyl amine" "diethylaminoethane" "n,n,n-triethylamine" "net3" "triaethylamin [german]" "triethyl-amine" "(c2h5)3n" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -99640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     405.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=110420.0
 }

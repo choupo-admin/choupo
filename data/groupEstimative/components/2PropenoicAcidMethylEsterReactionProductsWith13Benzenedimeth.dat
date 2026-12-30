@@ -35,6 +35,7 @@ groups
 aliases     ( "[3-(aminomethyl)phenyl]methanamine;methyl prop-2-enoate;(z)-octadec-9-en-1-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -633970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1622.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=152020.0
 }

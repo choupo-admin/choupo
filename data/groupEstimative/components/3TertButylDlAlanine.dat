@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-4,4-dimethyl-pentanoic acid" "2-amino-4,4-dimethylpentanoic acid" "neopentylglycine" "4-methyl-leucine" "2-amino-3-tert-butylpropionic acid" "dl-neopentylglycine" "a-methyl-dl-leucine" "dl-" "a-neopentylglycine" "dl-alpha-neopentylglycine" "3-tert-butyl dl-alanine" "a-tert-butyl-dl-alanine" "dl-2-amino-4,4-dimethyl pentanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -518320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     485.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-269000.0
 }

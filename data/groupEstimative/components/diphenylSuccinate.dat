@@ -35,6 +35,7 @@ groups
 aliases     ( "diphenyl butanedioate" "succinic acid, diphenyl ester" "butanedioic acid, diphenyl ester" "butanedioic acid diphenyl ester" "butanedioic acid, 1,4-diphenyl ester" "butanedioic acid,1,4-diphenyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -535070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     668.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-312080.0
 }

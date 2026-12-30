@@ -35,6 +35,7 @@ groups
 aliases     ( "6-octadec-9-enoyloxyhexyl octadec-9-enoate" "9-octadecenoic acid (9z)-, 1,6-hexanediyl ester" "9-octadecenoic acid (9z)-, 1,1'-(1,6-hexanediyl) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1310330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1881.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-157540.0
 }

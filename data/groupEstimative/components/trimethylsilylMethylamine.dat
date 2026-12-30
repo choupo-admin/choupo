@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethylsilylmethanamine" "(aminomethyl)trimethylsilane" "trimethylsilylmethylamine" "(trimethylsilyl)methanamine" "1-(trimethylsilyl)methanamine" "1-(trimethylsilyl)methylamine" "methylamine, 1-(trimethylsilyl)-," "u651" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -203720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     489.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-55510.0
 }

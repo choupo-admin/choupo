@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethyltricosan-12-amine" "n,n-dimethyl-1-undecyl-1-dodecanamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -497080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1136.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=267960.0
 }

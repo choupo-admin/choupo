@@ -35,6 +35,7 @@ groups
 aliases     ( "heptane-3,5-dione" "dipropionylmethane" "3,5-heptandione" "dipropionylmethane;heptane-3,5-dione;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -412970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-249780.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "dibenzo(def,p)chrysene, 8-methyl-" "12-methylnaphtho[1,2,3,4-pqr]tetraphene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   529740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     445.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=751370.0
 }

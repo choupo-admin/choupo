@@ -35,6 +35,7 @@ groups
 aliases     ( "4-oxidanylbutanamide" "4-hydroxybutyramide" "4-hydroxybutanamide" "4-hydroxy-butyramide" "butyramide, 4-hydroxy-" "4-hydroxybutyric acid amide" "hydroxybutyramide" "4-hydroxybutryamide" "gamma-hydroxybutyramide" ".gamma.-hydroxybutyramide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -356910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     440.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-216490.0
 }

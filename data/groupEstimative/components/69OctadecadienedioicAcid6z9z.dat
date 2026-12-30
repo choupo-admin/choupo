@@ -35,6 +35,7 @@ groups
 aliases     ( "(6z,9z)-octadeca-6,9-dienedioic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -880950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     950.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-426700.0
 }

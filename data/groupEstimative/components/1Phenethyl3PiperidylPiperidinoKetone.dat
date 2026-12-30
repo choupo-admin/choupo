@@ -35,6 +35,7 @@ groups
 aliases     ( "[1-(2-phenylethyl)piperidin-3-yl]-piperidin-1-yl-methanone" "[1-(2-phenylethyl)piperidin-3-yl](piperidin-1-yl)methanone" "ketone, 1-phenethyl-3-piperidyl piperidino" "1-phenethyl-3-(piperidinocarbonyl)piperidine" "piperidine, 1-((1-(2-phenylethyl)-3-piperidinyl)carbonyl)-" "(1-phenethylpiperidin-3-yl)-piperidin-1-ylmethanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -35180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     790.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=394960.0
 }

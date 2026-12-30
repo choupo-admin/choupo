@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-ethanoyl-3-oxidanylidene-butanoate" "methyl diacetoacetate" "methyl diacetylacetate" "methyl 2-acetylacetoacetate" "methylester kyseliny diacetoctove" "2-acetyl-3-oxo-butyric acid methyl ester" "butanoic acid, 2-acetyl-3-oxo-, methyl ester" "butanoic acid, 2-acetyl-3-oxo-, methyl ester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -735530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     523.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-562590.0
 }

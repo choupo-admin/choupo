@@ -35,6 +35,7 @@ groups
 aliases     ( "4-azanylphthalic acid" "4-amino-1,2-benzenedicarboxylic acid" "4-aminobenzene-1,2-dicarboxylic acid" "1,2-benzenedicarboxylic acid, 4-amino-" "4-amino phthalic acid" "l643" "4-amino-1,2-benzenedicarboxylic acid;1,2-benzenedicarboxylic acid, 4-amino-;1,2 benzenedicarboxylicacid, 4-amino-;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -661610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     506.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-511740.0
 }

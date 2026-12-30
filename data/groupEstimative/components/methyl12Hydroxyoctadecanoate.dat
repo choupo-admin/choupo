@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 12-oxidanyloctadecanoate" "methyl 12-hydroxystearate" "octadecanoic acid, 12-hydroxy-, methyl ester" "cenwax me" "methyl-12-hydroxystearate" "12-hydroxystearic acid, methyl ester" "methyl-12-hydroxyoctadecanoate" "12-hydroxystearic acid methyl ester" "stearic acid, 12-hydroxy-, methyl ester" "12-hydroxyoctadecanoic acid, methyl ester" "octadecanoic acid,12-hydroxy-, methyl ester" "octadecanoic acid, 12-hydroxy-, (r-(z))-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -910280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     988.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-340530.0
 }

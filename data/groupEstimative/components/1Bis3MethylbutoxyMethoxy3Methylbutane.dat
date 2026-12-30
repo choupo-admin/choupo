@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[bis(3-methylbutoxy)methoxy]-3-methyl-butane" "orthoformic acid, triisopenyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -791350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     774.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-240920.0
 }

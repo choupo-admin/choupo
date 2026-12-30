@@ -35,6 +35,7 @@ groups
 aliases     ( "3-chloranyl-4,7,7-trimethyl-bicyclo[2.2.1]heptane" "2-chlorobornane" "2-chlorocamphane" "turpentine camphor" "terpene hydrochloride" "endo-2-chlorobornane" "bornane, 2-chloro-, endo-" "2-chloro-1,7,7-trimethylbicyclo[2.2.1]heptane" "endo-2-chloro-1,7,7-trimethylbicyclo(2.2.1)heptane" "bicyclo[2.2.1]heptane, 2-chloro-1,7,7-trimethyl-, endo-" "bicyclo(2.2.1)heptane, 2-chloro-1,7,7-trimethyl-, endo-" "bornane, 2-chloro-, exo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -136230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     472.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=104390.0
 }

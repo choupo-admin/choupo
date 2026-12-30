@@ -35,6 +35,7 @@ groups
 aliases     ( "4-iodanylbenzoic acid" "p-iodobenzoic acid" "benzoic acid, 4-iodo-" "benzoic acid, p-iodo-" "4-iodo-benzoic acid" "p-iodobenzenecarboxylic acid" "4-jodbenzoesaeure [german]" "4-jodbenzoesaeure" "4-iodo benzoic acid" "agn-pc-00e068" "619-58-9 4-iodobenzoic acid" "t346" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -236150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     424.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-174950.0
 }

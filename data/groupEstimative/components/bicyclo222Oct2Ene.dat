@@ -35,6 +35,7 @@ groups
 aliases     ( "bicyclo[2.2.2]octene" "bicyclo(2.2.2)oct-2-ene" "2,2,2-bicyclo-2-octene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -17390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     289.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=143740.0
 }

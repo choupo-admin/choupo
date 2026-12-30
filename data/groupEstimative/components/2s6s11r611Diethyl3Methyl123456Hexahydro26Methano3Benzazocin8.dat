@@ -35,6 +35,7 @@ groups
 aliases     ( "nih-7856 (( inverted exclamation marka)-form)gpa-208 ((-)-form)gpa-2087 ((-)-form)nih-8178 ((-)-form)fda-0487 ((-)-form)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -138430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     594.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=259500.0
 }

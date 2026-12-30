@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propenoic acid, cyclohexyl 2-propenoate, octadecyl 2-propenoate polymer" "cyclohexyl prop-2-enoate; octadecyl prop-2-enoate; prop-2-enoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1501910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1768.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-659220.0
 }

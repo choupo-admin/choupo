@@ -35,6 +35,7 @@ groups
 aliases     ( "10-(2-butoxyethoxy)-10-oxidanylidene-decanoic acid" "10-(2-butoxyethoxy)-10-oxodecanoic acid" "decanedioic acid 2-butoxyethyl ester" "sebacic acid, butyl cellosolve reaction product" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1173340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     894.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-675440.0
 }

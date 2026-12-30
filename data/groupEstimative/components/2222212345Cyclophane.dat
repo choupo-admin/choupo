@@ -35,6 +35,7 @@ groups
 aliases     ( "(2.2.2.2.2)(1,2,3,4,5)cyclophane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   268770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     519.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=580180.0
 }

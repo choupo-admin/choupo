@@ -35,6 +35,7 @@ groups
 aliases     ( "solanidin" "solatubin" "solatubine" "22r,25s-solanidanine" "22r,25s-solanidine" "solanid-5-en-3beta-ol" "solanid-5-en-3-beta-ol" "3-beta-solanid-5-en-3-ol" "solanid-5-en-3.beta.-ol" "solanid-5-en-3-ol, (3.beta.)-" "solanid-5-en-3-ol" "solanid-5-en-3b-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -304220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     716.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=425220.0
 }

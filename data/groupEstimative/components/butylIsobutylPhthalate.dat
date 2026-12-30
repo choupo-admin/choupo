@@ -35,6 +35,7 @@ groups
 aliases     ( "o1-butyl o2-(2-methylpropyl) benzene-1,2-dicarboxylate" "phthalic acid, butyl isobutyl ester" "1,2-benzenedicarboxylic acid, butyl 2-methylpropyl ester" "2-methylpropyl butyl benzene-1,2-dicarboxylate;" "1-o-butyl 2-o-(2-methylpropyl) benzene-1,2-dicarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -788350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     759.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-436560.0
 }

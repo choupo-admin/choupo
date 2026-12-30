@@ -35,6 +35,7 @@ groups
 aliases     ( "6-chloranyl-5-cyclohexyl-2,3-dihydro-1h-indene-1-carboxylic acid" "indanal" "britai" "dl-clidanac" "(+-)-clidanac" "clidanacum [inn-latin]" "6-chloro-5-cyclohexyl-2,3-dihydro-1h-indene-1-carboxylic acid" "6-chloro-5-cyclohexyl-1-indancarboxylic acid" "1-indancarboxylic acid, 6-chloro-5-cyclohexyl-" "clidanacum" "clidanaco" "clidanac (jan/inn)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -410340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     620.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-103280.0
 }

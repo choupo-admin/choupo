@@ -35,6 +35,7 @@ groups
 aliases     ( "2-butylphenol" "phenol, o-butyl-" "o-butylphenol" "2-n-butylphenol" "1-hydroxy-2-n-butylbenzene" "butylphenol" "phenol, butyl-" "phenol, 2-butyl- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -190510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     465.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-8890.0
 }

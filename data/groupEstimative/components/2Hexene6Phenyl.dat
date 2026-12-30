@@ -35,6 +35,7 @@ groups
 aliases     ( "[(e)-hex-4-enyl]benzene" "benzene, 4-hexenyl-" "trans-6-phenyl-2-hexene" "[(e)-hex-4-enyl]-benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   62740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     510.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=242790.0
 }

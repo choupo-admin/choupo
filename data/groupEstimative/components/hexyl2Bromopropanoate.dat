@@ -35,6 +35,7 @@ groups
 aliases     ( "hexyl 2-bromanylpropanoate" "2- bromopropionic acid, hexyl ester" "propanoic acid, 2-bromo-, hexyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -525320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     599.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-273590.0
 }

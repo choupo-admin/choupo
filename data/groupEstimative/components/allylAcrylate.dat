@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-2-enyl prop-2-enoate" "acrylic acid, allyl ester" "2-propenoic acid, 2-propenyl ester" "2-propenoic acid, 2-propen-1-yl ester" "acrylic acid allyl ester" "acrylic acid, allyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -233590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     431.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-135050.0
 }

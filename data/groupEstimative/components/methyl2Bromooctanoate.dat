@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-bromanyloctanoate" "octanoic acid, 2-bromo-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -525320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     599.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-273590.0
 }

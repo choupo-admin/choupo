@@ -35,6 +35,7 @@ groups
 aliases     ( "[2,5-bis(chloranyl)phenyl]methanol" "(2,5-dichlorophenyl)methanol" "benzenemethanol, 2,5-dichloro-" "2,5-dichlorobenzylic alcohol" "2,5-dichloro-benzyl alcohol" "benzenemethanol,2,5-dichloro-" "(2,5-dichlorophenyl)methan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -157930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     427.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-59470.0
 }

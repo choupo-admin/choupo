@@ -35,6 +35,7 @@ groups
 aliases     ( "3,4-diethylhexane-3,4-diol" "aethylpinakon [german]" "propiopinacol" "3,4-diethyl-3,4-hexanediol" "propiopinakon [german]" "3,4-hexanediol, 3,4-diethyl-" "propiopinakon" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -571690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     569.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-234640.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-tert-butylcyclohexan-1-ol" "cyclohexanol, 2-(1,1-dimethylethyl)-" "trans-2-tert-butylcyclohexanol" "2-tert-butylcyclohexanol, mixture of isomers" "cyclohexanol, 2-(1,1-dimethylethyl)-, (1r,2s)-rel-" "o-tert-butylcyclohexanol" "cyclohexanol, 2-(1,1-dimethylethyl)-, (1r,2s)-" "cyclohexanol, 2-(1,1-dimethylethyl)-, (1r,2r)-rel-" "ortho-tert-butylcyclohexanol" "cyclohexanol, 2-tert-butyl-" "2-(tert-butyl)cyclohexan-1-ol" "2-tert-butyl cyclohexanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -376730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     484.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-83920.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-naphthalen-2-ylethanol" "2-naphthyl ethanol" "naphthalen-2-ethanol" "2-(2-naphthyl)ethanol" "2-(naphthalen-2-yl)ethanol" "2-naphthalene ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -27110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     452.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=122770.0
 }

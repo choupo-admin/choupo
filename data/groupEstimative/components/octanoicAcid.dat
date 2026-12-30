@@ -35,6 +35,7 @@ groups
 aliases     ( "caprylic acid" "n-octanoic acid" "n-caprylic acid" "octylic acid" "n-octylic acid" "octoic acid" "n-octoic acid" "neo-fat 8" "1-heptanecarboxylic acid" "enantic acid" "octic acid" "capryloate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -558720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     520.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-327430.0
 }

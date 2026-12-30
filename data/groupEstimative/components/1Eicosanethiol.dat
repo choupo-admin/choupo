@@ -35,6 +35,7 @@ groups
 aliases     ( "icosane-1-thiol" "icosyl mercaptan" "eicosyl mercaptan" "n-eicosylmercaptan;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -417650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     997.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=146910.0
 }

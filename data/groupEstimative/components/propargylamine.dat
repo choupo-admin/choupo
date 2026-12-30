@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-2-yn-1-amine" "2-propynylamine" "2-propyn-1-amine" "2-propyn-1-thiol" "3-amino-1-propyne" "jkanavgodyycqf-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   220440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     293.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=263900.0
 }

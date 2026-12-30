@@ -35,6 +35,7 @@ groups
 aliases     ( "9-octadecenamide,n-[3-(dimethylamino)propyl]-12-hydroxy-, (9z,12r)-" "9-octadecenamide,n-[3-(dimethylamino)propyl]-12-hydroxy-, [r-(z)]-; ricinoleamide, n-[3-(dimethylamino)propyl]-(8ci); mackine 201; ricinoleic acid-g-dimethylaminopropylamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -549920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1170.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=154990.0
 }

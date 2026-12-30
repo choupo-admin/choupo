@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-diethylethanamine;ethanoic acid" "triethylammonium acetate solution" "teaa" "acetic acid, compd. with n,n-diethylethanamine (1:1)" "acetic acid - triethylamine solution 1:1" "acetic acid - triethylamine solution 2:1" "triethylamine : acetic acid 1:1 solution" "triethylamine : acetic acid 1:2 solution" "buffer solution 1 m ph 7.0 (volatile)" "acetic acid; n,n-diethylethanamine" "ethanamine, n,n-diethyl-, acetate" "n,n-diethylethanamine acetate (1:1)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -602810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     644.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-321410.0
 }

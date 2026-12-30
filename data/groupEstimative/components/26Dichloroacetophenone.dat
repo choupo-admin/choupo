@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[2,6-bis(chloranyl)phenyl]ethanone" "1-(2,6-dichlorophenyl)ethanone" "2,6-dichloroacetophenone" "2,6-dichloro acetophenone" "ethanone, 1-(2,6-dichlorophenyl)-" "1-(2,6-dichlorophenyl)ethan-1-one" "1-acetyl-2,6-dichlorobenzene" "2,6-dichloro-acetophenone" "2',6'-dichloro acetophenone" "1-(2,6-dichloro-phenyl)-ethanone" "u475" "2',6'-dichloroacetophenone1-(2,6-dichlorophenyl)ethan-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -138920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     442.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-43150.0
 }

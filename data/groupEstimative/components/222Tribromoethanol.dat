@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,2-tris(bromanyl)ethanol" "tribromoethanol" "tribromethanol" "bromethol" "ethobrome" "avertin" "tribromoethyl alcohol" "basibrol" "ethobrom" "narcolan" "narcotyl" "narkolan" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -166600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     399.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-125060.0
 }

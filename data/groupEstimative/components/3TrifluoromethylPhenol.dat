@@ -35,6 +35,7 @@ groups
 aliases     ( "3-hydroxybenzotrifluoride" "3-trifluoromethylphenol" "m-hydroxybenzotrifluoride" "m-trifluoromethylphenol" "phenol, 3-(trifluoromethyl)-" "alpha,alpha,alpha-trifluoro-m-cresol" "m-(trifluoromethyl)phenol" "a,a,a-trifluoro-m-cresol" "phenol, 3-(trifluoromethyl)" "5-trifluoromethylphenol" "3-hydroxy-alpha,alpha,alpha-trifluorotoluene" "m-cresol, alpha,alpha,alpha-trifluoro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -725670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     404.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-615740.0
 }

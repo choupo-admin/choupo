@@ -35,6 +35,7 @@ groups
 aliases     ( "(3r)-3-(cyclohexylmethyl)-4-methoxy-4-oxidanylidene-butanoic acid" "butanedioic acid,2-(cyclohexylmethyl)-, 1-methyl ester, (2r)-" "(3r)-3-(cyclohexylmethyl)-4-methoxy-4-oxobutanoic acid" "butanedioicacid, (cyclohexylmethyl)-, 1-methyl ester, (2r)- (9ci); butanedioic acid,(cyclohexylmethyl)-, 1-methyl ester, (r)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -909520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     687.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-582110.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-bromanylaniline" "p-bromoaniline" "4-bromobenzenamine" "benzenamine, 4-bromo-" "aniline, p-bromo-" "p-bromophenylamine" "4-bromo-aniline" "4-bromobenzenamide" "para bromo aniline" "bromoaniline(4-)" "4-bromobenzeneamine" "4-bromo-phenylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   118010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     379.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=183190.0
 }

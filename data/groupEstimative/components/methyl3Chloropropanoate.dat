@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 3-chloranylpropanoate" "methyl 3-chloropropionate" "usaf do-7" "propanoic acid, 3-chloro-, methyl ester" "3-chloropropionic acid methyl ester" "methyl-3-chloropropionate" "propionic acid, 3-chloro-, methyl ester" "methyl beta-chloropropionate" "methyl(or ethyl) (s)-(-)-2-chloropropionate" "methyl-beta-chloropropionate" "3-chloropropanoic acid methyl ester" "3-chloro-propionic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -458910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     396.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-339500.0
 }

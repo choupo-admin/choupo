@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-ethyl-5-methyl-2,3-dihydrofuran-4-carboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -603690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     445.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-315920.0
 }

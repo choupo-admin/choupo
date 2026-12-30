@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(2r,6s)-1-methyl-6-phenacyl-piperidin-2-yl]-1-phenyl-ethanone" "ethanone, 2,2'-(1-methyl-2,6-piperidinediyl)bis(1-phenyl-, cis-" "2-[(2r,6s)-1-methyl-6-phenacyl-2-piperidinyl]-1-phenylethanone" "2-[(2s,6r)-1-methyl-6-phenacylpiperidin-2-yl]-1-phenylethanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -141840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     776.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=240960.0
 }

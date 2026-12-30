@@ -35,6 +35,7 @@ groups
 aliases     ( "oct-2-yn-1-ol" "2-octyn 1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -88380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     490.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=82460.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "acetaldehyde ethyl amyl acetal" "pentane, 1-(1-ethoxyethoxy)-" "1-ethoxy-1-pentyloxyethane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -498810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     519.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-187540.0
 }

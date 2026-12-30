@@ -35,6 +35,7 @@ groups
 aliases     ( "4,11,11-trimethyl-8-methylidene-bicyclo[7.2.0]undec-3-en-5-ol" "bicyclo[7.2.0]undec-3-en-5-ol, 4,11,11-trimethyl-8-methylene-, (1r,3e,5r,9s)-" "bicyclo[7.2.0]undec-3-en-5-ol, 4,11,11-trimethyl-8-methylene-, (1r,3e,5s,9s)-" "bicyclo[7.2.0]undec-3-en-5-ol, 4,11,11-trimethyl-8-methylene-, (1r,3z,5s,9s)-rel-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -285250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     625.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=52100.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(8r,9s,10r,13s,14s)-10,13-dimethyl-3-pyrrolidin-1-yl-1,2,7,8,9,11,12,14,15,16-decahydrocyclopenta[a]phenanthren-17-one" "3-pyrrolidin-1-ylandrosta-3,5-dien-17-one" "3-(1-pyrrolidinyl)androsta-3,5-dien-17-one" "androsta-3,5-dien-17-one, 3-(1-pyrrolidinyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -138080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     709.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=391800.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethylcyclooctane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -207730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     554.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=33570.0
 }

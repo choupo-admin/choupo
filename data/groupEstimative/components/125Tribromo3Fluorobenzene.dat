@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2,5-tris(bromanyl)-3-fluoranyl-benzene" "2,3,5-tribromofluorobenzene" "1-fluoro-2,3,5-tribromobenzene" "benzene,1,2,5-tribromo-3-fluoro-" "2,3,5-tribromo-1-fluorobenzene" "2,3,5-tribromo-1-fluorobenzene;1,2,5-tribromo-3-fluorobenzene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -82170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     449.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-68690.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-bromanyl-2-chloranyl-benzoic acid" "4-bromo-2-chlorobenzoicacid" "2-chloro-4-bromobenzoic acid" "benzoic acid, 4-bromo-2-chloro-" "2-chloro-4-bromobenzoicacid;" "4-bromo-2-chloro-benzoic acid" "benzoicacid, 4-bromo-2-chloro-" "javzwsofjkysdy-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -313900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     447.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-240310.0
 }

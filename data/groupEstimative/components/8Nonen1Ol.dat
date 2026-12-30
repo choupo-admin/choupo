@@ -35,6 +35,7 @@ groups
 aliases     ( "non-8-en-1-ol" "8-nonene-1-ol;8-nonen-1-ol97+%;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -255890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     552.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-24080.0
 }

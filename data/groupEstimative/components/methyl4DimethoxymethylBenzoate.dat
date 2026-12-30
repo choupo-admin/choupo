@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 4-formylbenzoate dimethylacetal" "benzoic acid, 4-(dimethoxymethyl)-, methyl ester" "methyl-4-formylbenzoatedimethylacetal" "methyl-4-formylbenzoate dimethylacetal" "methyl p-formylbenzoate dimethyl acetal" "4-(dimethoxymethyl)benzoic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -632310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     536.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-378290.0
 }

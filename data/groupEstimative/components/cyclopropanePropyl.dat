@@ -35,6 +35,7 @@ groups
 aliases     ( "propylcyclopropane" "propane, 1-cyclopropyl-" "propane,1-cyclopropyl- (6ci,7ci,8ci); propylcyclopropane; n-propylcyclopropane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -94370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     299.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=60390.0
 }

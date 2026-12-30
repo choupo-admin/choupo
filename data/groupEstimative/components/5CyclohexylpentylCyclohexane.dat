@@ -35,6 +35,7 @@ groups
 aliases     ( "5-cyclohexylpentylcyclohexane" "cyclohexane, 1,1'-(1,5-pentanediyl)bis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -285570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     757.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=141160.0
 }

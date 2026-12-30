@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-di-n-propylaniline" "dipropylaniline" "dipropylamine, n-phenyl-" "benzenamine, n,n-dipropyl-" "phenyldipropylamine" "aniline,n-dipropyl-" "n-phenyldipropylamine" "benzenamine,n-dipropyl-" "n,n-di-(n-propyl)benzenamine" "aniline, n,n-dipropyl- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   13050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     533.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=273350.0
 }

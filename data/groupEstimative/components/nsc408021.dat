@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(prop-2-enyl) cyclohexane-1,2-dicarboxylate" "cyclohexane-1,2-dicarboxylic acid, diallyl ester, (e)-" "1,2-cyclohexanedicarboxylic acid, 1,2-di-2-propen-1-yl ester" "1,2-cyclohexanedicarboxylic acid, di-2-propenyl ester, trans-" "diallyl hexahydrophthalate" "1, di-2-propenyl ester, trans-" "cyclohexane-1, diallyl ester, (e)-" "1,2-cyclohexanedicarboxylic acid, di-2-propenyl ester, trans- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -682010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     721.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-361320.0
 }

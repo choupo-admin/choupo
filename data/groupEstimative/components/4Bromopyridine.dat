@@ -35,6 +35,7 @@ groups
 aliases     ( "4-bromanylpyridine" "pyridine, 4-bromo-" "4-bromopyridinehydrochloride" "4-pyridyl bromide" "4-bromo-pyridine" "pyridin-4-yl bromide;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   149120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     308.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=195000.0
 }

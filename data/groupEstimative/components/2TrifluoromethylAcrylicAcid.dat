@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(trifluoromethyl)prop-2-enoic acid" "2-(trifluoromethyl)propenoic acid" "tfmaa" "2-trifluoromethylacrylic acid" "2-trifluoromethyl-acrylic acid" "vlsrkcibhnjfha-uhfffaoysa-" "tfmaa; 2-(trifluoromethyl)propenoic acid" "acrylicacid, 2-(trifluoromethyl)- (8ci);2-trifluoromethylpropenoic acid;a-(trifluoromethyl)acrylic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -957600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     412.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-863410.0
 }

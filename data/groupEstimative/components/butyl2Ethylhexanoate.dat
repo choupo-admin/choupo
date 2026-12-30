@@ -35,6 +35,7 @@ groups
 aliases     ( "hexanoic acid, 2-ethyl-, butyl ester" "uspadfubvagyoj-uhfffaoysa-" "2-ethylhexanoic acid butyl ester" "2-ethyl hexanoic acid n-butyl ester" "2-ethylhexanoic acid n-butyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -613570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     665.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-262650.0
 }

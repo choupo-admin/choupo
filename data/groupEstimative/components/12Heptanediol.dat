@@ -35,6 +35,7 @@ groups
 aliases     ( "heptane-1,2-diol" "1,2-dihydroxyheptane" "agn-pc-0cqhsg" "gcxzdakfjkcpgk-uhfffaoysa-" "(?a'a a'a currency)-1,2-heptanediol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -497550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     520.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-268020.0
 }

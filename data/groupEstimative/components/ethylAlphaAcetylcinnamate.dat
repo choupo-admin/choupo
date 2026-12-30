@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 3-oxidanylidene-2-(phenylmethylidene)butanoate" "butanoic acid, 3-oxo-2-(phenylmethylene)-, ethyl ester, (e)-" "butanoic acid, 3-oxo-2-(phenylmethylene)-, ethyl ester, (z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -397550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     623.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-196630.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "4-fluoranyl-3-methyl-benzaldehyde" "4-fluoro-3-methyl benzaldehyde" "tpc-i120" "4-fluoro-3-methylbenzaldehyde," "4-fluoro-m-tolualdehyde" "benzaldehyde, 4-fluoro-3-methyl-" "3-methyl-4-fluorobenzaldehyde" "4-fluoro-3- methylbenzaldehyde" "u370" "135427-08-6 4-fluoro-3-methylbenzaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -114520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     461.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-41220.0
 }

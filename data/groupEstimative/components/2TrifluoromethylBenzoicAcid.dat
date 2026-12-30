@@ -35,6 +35,7 @@ groups
 aliases     ( "2-trifluoromethylbenzoic acid" "alpha,alpha,alpha-trifluoro-o-toluic acid" "o-trifluoromethylbenzoic acid" "2-carboxybenzotrifluoride" "o-carboxybenzotrifluoride" "2-(trifluoromethyl)benzoate" "(trifluoromethyl)benzoic acid" "otf-boa" "a,a,a-trifluoro-o-toluic acid" "2-trifluromethylbenzoic acid" "o-(trifluoromethyl)benzoic acid" ".alpha.,.alpha.,.alpha.-trifluoro-o-toluic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -930740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     464.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-806240.0
 }

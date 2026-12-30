@@ -35,6 +35,7 @@ groups
 aliases     ( "[2-[3-[1-[3-(3-tert-butyl-5-methyl-4-oxidanyl-phenyl)propanoyloxy]-2-methyl-propan-2-yl]-2,4,8,10-tetraoxaspiro[5.5]undecan-9-yl]-2-methyl-propyl] 3-(3-tert-butyl-5-methyl-4-oxidanyl-phenyl)propanoate" "benzenepropanoic acid, 3-(1,1-dimethylethyl)-4-hydroxy-5-methyl-, 1,1'-(2,4,8,10-tetraoxaspiro(5.5)undecane-3,9-diylbis(2,2-dimethyl-2,1-ethanediyl)) ester" "benzenepropanoic acid, 3-(1,1-dimethylethyl)-4-hydroxy-5-methyl-, 1,1'-[2,4,8,10-tetraoxaspiro[5.5]undecane-3,9-diylbis(2,2-dimethyl-2,1-ethanediyl)] ester" "benzenepropanoic acid, 3-(1,1-dimethylethyl)-4-hydroxy-5-methyl-, 2,4,8,10-tetraoxaspiro(5.5)undecane-3,9-diylbis(2,2-dimethyl-2,1-ethanediyl) ester" "benzenepropanoic acid, 3-(1,1-dimethylethyl)-4-hydroxy-5-methyl-, 2,4,8,10-tetraoxaspiro[5.5]undecane-3,9-diylbis(2,2-dimethyl-2,1-ethanediyl) ester" "sumilizer ga 80" "o827" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1946150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1334.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-717820.0
 }

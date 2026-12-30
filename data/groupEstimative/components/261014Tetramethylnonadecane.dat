@@ -35,6 +35,7 @@ groups
 aliases     ( "nonadecane, 2,6,10,14-tetramethyl-" "nonadecane,2,6,10,14-tetramethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -539170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1013.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=133020.0
 }

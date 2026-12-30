@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(chloromethyl)-1,2-dimethoxy-benzene" "veratryl chloride" "4-(chloromethyl)-1,2-dimethoxybenzene" "veratryl chlorid [german]" "alpha-chloro-3,4-dimethoxytoluene" "3,4-bis(methoxy)-benzyl chloride" "toluene, alpha-chloro-3,4-dimethoxy-" "4-(chloromethyl)-1,2-dimethoxy benzene" "benzene, 4-(chloromethyl)-1,2-dimethoxy-" "veratryl chlorid" "i260" "4-chloromethyl-1,2-dimethoxy benzene; 3,4-bis(methoxy)-benzyl chloride" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -295680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     443.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-103880.0
 }

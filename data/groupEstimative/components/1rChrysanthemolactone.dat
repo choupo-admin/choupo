@@ -35,6 +35,7 @@ groups
 aliases     ( "(1s,6r)-3,3,7,7-tetramethyl-4-oxabicyclo[4.1.0]heptan-5-one" "(6s,1r)-4,4,7,7-tetramethyl-3-oxabicyclo[4.1.0]heptan-2-one" "olean-12-en-28-oic acid, 3-(beta-d-glucopyranosyloxy)-16,23-dihydroxy-, o-6-deoxy-alpha-l-mannopyranosyl-(1.3)-o-beta-d-xylopyranosyl-(1.4)-o-6-deoxy-alpha-l-mannopyranosyl-(1.2)-beta-d-xylopyranosyl ester, (3beta,4alpha,16alpha)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -425450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     450.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-169850.0
 }

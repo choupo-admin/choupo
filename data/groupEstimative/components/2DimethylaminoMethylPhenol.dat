@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(dimethylamino)methyl]phenol" "2-(dimethylaminomethyl)phenol" "2-dimethylaminomethylphenol" "o-(dimethylaminomethyl)phenol" "(2-hydroxybenzyl)dimethylamine" "dmp-10" "n,n-dimethyl-2-hydroxybenzylamine" "phenol, 2-[(dimethylamino)methyl]-" "phenol, ((dimethylamino)methyl)-" "phenol, [(dimethylamino)methyl]-" "phenol, 2-((dimethylamino)methyl)-" "dimethylaminomethylphenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -102340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     442.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=93470.0
 }

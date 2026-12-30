@@ -35,6 +35,7 @@ groups
 aliases     ( "benzo[xyz]heptaphene(7ci,8ci,9ci)" "dinaphtho[2',3',3,4][2'',3'',9,10]pyrene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   755930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     494.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=1013980.0
 }

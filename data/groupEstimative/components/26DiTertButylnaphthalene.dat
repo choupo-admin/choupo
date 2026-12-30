@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-ditert-butylnaphthalene" "naphthalene, 2,6-di-tert-butyl-" "naphthalene, 2,6-bis(1,1-dimethylethyl)-" "naphthalene,6-di-tert-butyl-" "naphthalene,6-bis(1,1-dimethylethyl)-" "naphthalene,2,6-bis(1,1-dimethylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -27690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     551.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=306160.0
 }

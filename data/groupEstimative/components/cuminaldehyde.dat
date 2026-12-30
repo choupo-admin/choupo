@@ -40,6 +40,7 @@ groups
 aliases     ( "4-propan-2-ylbenzaldehyde" "4-isopropylbenzaldehyde" "cumaldehyde" "cuminic aldehyde" "cuminal" "p-cumic aldehyde" "cumic aldehyde" "cuminyl aldehyde" "benzaldehyde, 4-(1-methylethyl)-" "benzaldehyde, p-isopropyl-" "p-isopropylbenzaldehyde" "p-isopropyl benzaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   46500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     504.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=177620.0
 }

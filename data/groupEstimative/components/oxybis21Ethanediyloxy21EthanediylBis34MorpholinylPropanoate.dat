@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[2-[2-(3-morpholin-4-ylpropanoyloxy)ethoxy]ethoxy]ethoxy]ethyl 3-morpholin-4-ylpropanoate" "oxybis(2,1-ethanediyloxy-2,1-ethanediyl) bis(3-(4-morpholinyl)propionate" "oxybis(2,1-ethanediyloxy-2,1-ethanediyl) bis[3-(4-morpholinyl)propionate" "4-morpholinepropanoic acid, 4,4'-(oxybis(2,1-ethanediyloxy-2,1-ethanediyl)) ester" "4-morpholinepropanoic acid, 4,4'-[oxybis(2,1-ethanediyloxy-2,1-ethanediyl)] ester" "4-morpholinepropanoic acid, oxybis(2,1-ethanediyloxy-2,1-ethanediyl) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1495930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1062.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-663540.0
 }

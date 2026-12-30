@@ -40,6 +40,7 @@ groups
 aliases     ( "3-[4,6,8-tris(3-azanylpropyl)-2,4,6,8-tetramethyl-1,3,5,7,2,4,6,8-tetraoxatetrasilocan-2-yl]propan-1-amine" "3-[4,6,8-tris(3-aminopropyl)-2,4,6,8-tetramethyl-1,3,5,7,2,4,6,8-tetraoxatetrasilocan-2-yl]propan-1-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1125910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1258.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-357520.0
 }

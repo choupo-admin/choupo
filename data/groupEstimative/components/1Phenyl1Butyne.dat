@@ -35,6 +35,7 @@ groups
 aliases     ( "but-1-ynylbenzene" "1-butyne, 1-phenyl-" "1-butynylbenzene" "benzene, 1-butynyl-" "but-1-ynyl-benzene" "but-1-yn-1-ylbenzene" "1-(but-1-ynyl)benzene" "1-ethyl-2-phenylacetylene" "benzene, 3-butyn-1-yl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   259100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     410.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=348530.0
 }

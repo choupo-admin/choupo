@@ -35,6 +35,7 @@ groups
 aliases     ( "3-octylundecylbenzene" "benzene, (3-octylundecyl)-" "(3-octylundecyl)benzene" "9-(2-phenylethyl)heptadecane" "9-(2'-phenylethyl)heptadecane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -328080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1013.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=269590.0
 }

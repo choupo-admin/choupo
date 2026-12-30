@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r,2s)-cyclopentane-1,2-diol" "(1s,2r)cyclopentane-1,2-diol" "(1s,2r)-cyclopentane-1,2-diol" "1,2-cyclopentanediol,(1r,2s)-rel-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -410850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     359.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-253580.0
 }

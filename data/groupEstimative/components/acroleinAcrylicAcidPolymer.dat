@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-2-enal;prop-2-enoic acid" "2-propenoic acid, polymer with 2-propenal" "prop-2-enal; prop-2-enoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -463780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     559.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-372870.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-decane-1,2-diol" "1,2-decanediol, (2r)-" "o013" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -559470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     637.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-242760.0
 }

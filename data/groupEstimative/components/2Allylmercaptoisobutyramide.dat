@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methyl-2-prop-2-enylsulfanyl-propanamide" "alpha-allylmercaptoisobutyramide" "propionamide, 2-(allylthio)-2-methyl-" "2-methyl-2-prop-2-enylsulfanylpropanamide" "propanamide, 2-methyl-2-(2-propenylthio)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -108050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     524.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=69390.0
 }

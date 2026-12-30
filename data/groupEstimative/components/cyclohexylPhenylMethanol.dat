@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohexylphenylmethanol" "methanol, cyclohexylphenyl-" "cyclohexanemethanol, alpha-phenyl-" "cyclohexylphenylmethan-1-ol" "ar-cyclohexylbenzenemethanol" "benzyl alcohol, cyclohexyl-" "cyclohexylhydroxymethylbenzene" "benzenemethanol, ar-cyclohexyl-" "benzenemethanol, alpha-cyclohexyl-" "benzenemethanol, .alpha.-cyclohexyl-" "benzenemethanol, alpha-cyclohexyl- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -178310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     566.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=56180.0
 }

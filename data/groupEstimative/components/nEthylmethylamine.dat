@@ -35,6 +35,7 @@ groups
 aliases     ( "n-methylethanamine" "methylethylamine" "ethanamine, n-methyl-" "n-methylethylamine" "ethyl(methyl)amine" "ethylamine, n-methyl-" "(ethyl)methylamine" "n-methyl,n-ethylamine" "n-methyl-n-ethylamine" "ethyl-methyl-amine" "(methylamino)ethane" "n-ethyl methylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -51780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     313.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=63770.0
 }

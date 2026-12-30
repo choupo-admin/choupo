@@ -36,6 +36,7 @@ groups
 aliases     ( "7$l^{2}-silabicyclo[2.2.1]heptane" "7-silabicyclo(2.2.1)heptane" "7-silanorbornane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -21570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     228.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=121140.0
 }

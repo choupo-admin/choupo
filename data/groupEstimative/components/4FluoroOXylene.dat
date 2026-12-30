@@ -35,6 +35,7 @@ groups
 aliases     ( "4-fluoranyl-1,2-dimethyl-benzene" "4-fluoro-1,2-dimethylbenzene" "1,2-dimethyl-4-fluorobenzene" "3,4-dimethylfluorobenzene" "4-fluoro-1,2-xylene" "1-fluoro-3,4-dimethylbenzene" "o-xylene, 4-fluoro-" "agn-pc-0d5lfg" "3,4-dimethyl fluorobenzene" "wt093" "benzene, 4-fluoro-1,2-dimethyl-" "i344" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -190970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     380.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-85180.0
 }

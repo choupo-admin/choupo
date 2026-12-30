@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3,5-dinaphthalen-2-ylphenyl)naphthalene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   675610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     775.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=973680.0
 }

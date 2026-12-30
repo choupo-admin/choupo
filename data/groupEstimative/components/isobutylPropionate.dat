@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylpropyl propanoate" "propionic acid, isobutyl ester" "propanoic acid, 2-methylpropyl ester" "2-methylpropyl propionate" "isobutyl propanoate" "propionic acid isobutyl ester" "isobutyl propionate (natural)" "2-methyl-1-propyl propanoate" "methyl isobutyl acetate" "we(3:0(2me)/3:0)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -510370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     470.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-304750.0
 }

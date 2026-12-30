@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 9,10-bis(oxidanyl)octadecanoate" "methyl 9,10-dihydroxyoctadecanoate" "octadecanoic acid, 9,10-dihydroxy-, methyl ester" "octadecanoic acid,10-dihydroxy-, methyl ester" "octadecanoic acid, 9,10-dihydroxy-, methyl ester, threo-" "octadecanoic acid, 9,10-dihydroxy-, methyl ester, (r*,r*)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1067790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1030.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-479790.0
 }

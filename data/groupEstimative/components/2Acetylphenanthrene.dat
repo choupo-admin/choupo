@@ -35,6 +35,7 @@ groups
 aliases     ( "1-phenanthren-2-ylethanone" "ethanone, 1-(2-phenanthrenyl)-" "1-(2-phenanthryl)ethanon" "1-(2-phenanthryl)ethanone" "methyl 2-phenanthryl ketone" "1-(phenanthren-2-yl)ethanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   109580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     469.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=261370.0
 }

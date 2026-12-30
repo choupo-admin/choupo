@@ -35,6 +35,7 @@ groups
 aliases     ( "4-piperidin-1-ylpiperidine-4-carboxamide" "(1,4'-bipiperidine)-4'-carboxamide" "[1,4']bipiperidinyl-4'-carboxylic acid amide" "[1,4'-bipiperidine]-4'-carboxamide" "4-piperidylpiperidine-4-carboxamide" "1,4'-bipiperidinyl-4'-carboxamide" "4-carbamoyl-4-(1-piperidinyl)piperidine" "4-(1-piperidino)-4-piperidinecarboxamide" "4-(1-piperidinyl)piperidine-4-carboxamide" "4-[4-(1-piperidinyl)]piperidinecarboxamide" "4-(1-piperidinyl)-4-(aminocarbonyl)piperidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -93440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     703.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=240980.0
 }

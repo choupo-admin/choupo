@@ -35,6 +35,7 @@ groups
 aliases     ( "bicyclo[2.2.2]octan-3-one" "bicyclo[2.2.2]octanone" "bicyclo(2.2.2)octanone" "agn-pc-02jg5f" "ghl.pd_mitscher_leg0.105" "bicyclo[2.2.2]octan-7-one" "bicyclo[2.2.2]octa-1,3,5-trien-8-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -212870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     248.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-8810.0
 }

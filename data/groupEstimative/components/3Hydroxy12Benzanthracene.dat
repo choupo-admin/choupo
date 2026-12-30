@@ -35,6 +35,7 @@ groups
 aliases     ( "benzo[a]anthracen-5-ol" "benz(a)anthracen-5-ol" "benz[a]anthracen-5-ol" "5-hydroxybenz(a)anthracene" "5-hydroxybenz[a]anthracene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   194640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     438.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=359160.0
 }

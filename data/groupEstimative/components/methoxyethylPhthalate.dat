@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-methoxyethoxycarbonyl)benzoic acid" "mono(2-methoxyethyl) phthalate" "monomethoxyethyl phthalate" "usaf ke-3" "phthalic acid, methoxyethyl ester" "phthalic acid, monomethoxyethyl ester" "phthalic acid, mono(2-methoxyethyl) ester" "1,2-benzenedicarboxylic acid, 1-(2-methoxyethyl) ester" "1,2-benzenedicarboxylic acid, mono(2-methoxyethyl) ester" "2-[(2-methoxyethoxy)carbonyl]benzoic acid" "phthalic acid, mono(2-methoxyethyl) ester (8ci)" "1,2-benzenedicarboxylicacid, 1-(2-methoxyethyl) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -845080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     587.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-614760.0
 }

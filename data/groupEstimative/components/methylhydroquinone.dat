@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylbenzene-1,4-diol" "2-methylhydroquinone" "2,5-dihydroxytoluene" "p-toluhydroquinone" "toluhydroquinone" "1,4-benzenediol, 2-methyl-" "hydroquinone, methyl-" "toluquinol" "p-toluquinol" "tolylhydroquinone" "p-toluhydroquinol" "2,5-toluenediol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -305900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     375.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-188770.0
 }

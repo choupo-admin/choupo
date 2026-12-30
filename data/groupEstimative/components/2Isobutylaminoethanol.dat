@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-methylpropylamino)ethanol" "2-(isobutylamino)ethanol" "ethanol, 2-(isobutyl)amino-" "ethanol, 2-((2-methylpropyl)amino)-" "ethanol, 2-[(2-methylpropyl)amino]-" "ethanol, 2-(isobutylamino)-" "ethanol,2-[(2-methylpropyl)amino]-" "ethanol, 2-((2-methylpropyl)amino)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -271210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     471.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-50230.0
 }

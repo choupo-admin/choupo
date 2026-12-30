@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(2-phenylethyl)bicyclo[2.2.1]heptan-3-amine" "agn-pc-0cqrq0" "n-phenethylbicyclo[2.2.1]heptan-3-amine" "n-(2-phenylethyl)bicyclo[2.2.1]heptan-2-amine" "bicyclo[2.2.1]heptan-2-amine, n-(2-phenylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   56170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     471.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=378910.0
 }

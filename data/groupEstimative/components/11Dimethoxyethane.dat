@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethyl acetal" "ethane, 1,1-dimethoxy-" "dimethylacetal" "acetaldehyde dimethyl acetal" "acetaldehyde, dimethyl acetal" "methyl formyl" "ethylidene dimethyl ether" "dimethoxy ethane" "dimethyl aldehyde" "acetaldehyde methyl acetal" "3-methyl-2,4-dioxapentane" "dimethoxyethan" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -395610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     324.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-229640.0
 }

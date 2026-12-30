@@ -35,6 +35,7 @@ groups
 aliases     ( "1-methyl-3-[2-(3-methylphenoxy)ethoxy]benzene" "1,2-bis(3-methylphenoxy)ethane" "benzene, 1,1'-[1,2-ethanediylbis(oxy)]bis[3-methyl-" "1,1'-[ethane-1,2-diylbis(oxy)]bis(3-methylbenzene)" "benzene, 1,1'-(1,2-ethanediylbis(oxy))bis(3-methyl-" "3-methyl-1-[2-(3-methylphenoxy)ethoxy]benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -187890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     576.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=79400.0
 }

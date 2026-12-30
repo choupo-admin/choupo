@@ -35,6 +35,7 @@ groups
 aliases     ( "3,5-dimethyl-4-oxidanyl-benzoic acid" "3,5-dimethyl-4-hydroxybenzoic acid" "omnhttwqssuzho-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -543080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     467.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-380480.0
 }

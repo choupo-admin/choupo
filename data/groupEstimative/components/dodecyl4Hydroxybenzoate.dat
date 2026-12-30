@@ -35,6 +35,7 @@ groups
 aliases     ( "dodecyl 4-oxidanylbenzoate" "dodecyl p-hydroxybenzoate" "p-hydroxybenzoic acid dodecyl ester" "n-dodecyl 4-hydroxybenzoate" "4-hydroxybenzoic acid dodecyl ester" "p-oxybenzoesaureduodecylester [german]" "benzoic acid, p-hydroxy-, dodecyl ester" "dodecylparaben" "laurylparaben" "lauryl 4-hydroxybenzoate" "p-oxybenzoesaureduodecylester" "4-hydroxybenzoic acid lauryl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -693550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     867.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-243480.0
 }

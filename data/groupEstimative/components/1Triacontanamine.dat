@@ -35,6 +35,7 @@ groups
 aliases     ( "triacontan-1-amine" "1-triacontylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -628740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1376.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=268170.0
 }

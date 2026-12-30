@@ -35,6 +35,7 @@ groups
 aliases     ( "[3-methyl-4-(methylamino)-1,2-diphenyl-butan-2-yl] propanoate" "1,2-diphenyl-3-methyl-4-(methylamino)-2-butanol propionate (ester)" "1,2-diphenyl-4-(methylamino)-3-methyl-2-butanol propionate (ester)" "2-butanol, 1,2-diphenyl-4-(methylamino)-3-methyl-, propionate (ester)" "2-butanol, 1,2-diphenyl-3-methyl-4-(methylamino)-, propionate (ester)" "[3-methyl-4-(methylamino)-1,2-diphenylbutan-2-yl] propanoate" "1,2-diphenyl-4-(methylamino)-3-methyl-2-butanol propionate" "3-methyl-4-(methylamino)-1,2-diphenylbutan-2-yl propanoate" "2-butanol, 1,2-diphenyl-4-(methylamino)-3-methyl-, propionate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -281550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     804.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=130180.0
 }

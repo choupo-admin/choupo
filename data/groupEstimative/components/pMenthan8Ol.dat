@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-methylcyclohexyl)propan-2-ol" "2-(4-methylcyclohexyl)-2-propanol" "dihydro-alpha-terpineol" "trans-p-menthan-8-ol" "alpha,alpha,4-trimethylcyclohexanemethanol" "cyclohexanemethanol, .alpha.,.alpha.,4-trimethyl-" "1-methyl-4-isopropylcyclohexane-8-ol" "trans-2-(4-methylcyclohexyl)isopropanol" "cis-alpha,alpha,4-trimethylcyclohexanemethanol" "cyclohexanemethanol, alpha,alpha,4-trimethyl-" "cyclohexanemethanol, .alpha.,.alpha.,4-trimethyl-, cis-" "cyclohexanemethanol, .alpha.,.alpha.,4-trimethyl-, trans-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -376730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     484.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-83920.0
 }

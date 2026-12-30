@@ -35,6 +35,7 @@ groups
 aliases     ( "3,5,9-undecatrien-2-one, 6,10-dimethyl-, (z,e)-" "(3e,5e)-6,10-dimethyl-3,5,9-undecatrien-2-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -92150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     661.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=153220.0
 }

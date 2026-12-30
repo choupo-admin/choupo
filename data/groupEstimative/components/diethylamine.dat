@@ -35,6 +35,7 @@ groups
 aliases     ( "n-ethylethanamine" "ethanamine, n-ethyl-" "n,n-diethylamine" "diethamine" "diethyl-amine" "n-ethyl-ethanamine" "2,2'-diethylamine" "diaethylamin [german]" "dwuetyloamina [polish]" "diethylamin" "diethyl amine" "diaethylamin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -72420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     352.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=72190.0
 }

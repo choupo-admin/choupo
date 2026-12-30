@@ -35,6 +35,7 @@ groups
 aliases     ( "isoquinolin-5-amine" "5-isoquinolinamine" "isoquinoline, 5-amino-" "isoquinolin-5-ylamine" "5-isoquinolylamine" "5iq" "5-aminoisoquinolin" "isoquinol-5-ylamine" "5-amino isoquinoline" "5-amino-isoquinoline" "isoquinoline, 5-amino- (8ci)" "u223" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   253620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     349.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=377830.0
 }

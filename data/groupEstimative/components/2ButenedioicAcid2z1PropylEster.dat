@@ -35,6 +35,7 @@ groups
 aliases     ( "4-oxidanylidene-4-propoxy-but-2-enoic acid" "2-butenedioic acid (2z)-, monopropyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -738140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     526.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-566000.0
 }

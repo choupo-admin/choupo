@@ -35,6 +35,7 @@ groups
 aliases     ( "3-[ethyl(phenyl)amino]propanenitrile" "propanenitrile, 3-(ethylphenylamino)-" "propionitrile, 3-(n-ethylanilino)-" "n-(cyanoethyl)-n-ethylaniline" "3-(n-ethylanilino)propionitrile" "3-(ethylphenylamino)propionitrile" "3-(n-ethylanilino)propiononitrile" "n-ethyl-n-(2-cyanoethyl)aniline" "3-(ethylphenylamino)propanenitrile" "aniline, n-ethyl-n-(2-cyanoethyl)-" "n-ethyl-n,beta-cyanoethylaniline" "n-(2-cyanoethyl)-2-phenylethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   198570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     500.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=398110.0
 }

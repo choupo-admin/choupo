@@ -35,6 +35,7 @@ groups
 aliases     ( "benzamide, n,n-diethyl-" "rebemid" "benzoic acid diethylamide" "benzoyldiethylamine" "rebemide" "r 2 (insect repellant)" "r 2 (insect repellent)" "benzoic acid n,n-diethylamide" "r 2 (van)" "r 2" "r2" "benzamide,n-diethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -78890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     520.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=136010.0
 }

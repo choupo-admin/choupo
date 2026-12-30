@@ -35,6 +35,7 @@ groups
 aliases     ( "(8r,9s,10r,13s,14s,17r)-6-chloranyl-17-ethanoyl-10,13-dimethyl-17-oxidanyl-2,8,9,11,12,14,15,16-octahydro-1h-cyclopenta[a]phenanthren-3-one" "chlormadinon" "6-chloro-17-hydroxypregna-4,6-diene-3,20-dione" "clormadinone [dcit]" "chlormadinone [inn:ban]" "chlormadinonum [inn-latin]" "pregna-4,6-diene-3,20-dione, 6-chloro-17-hydroxy-" "chlormadinonum" "clormadinona" "clormadinone" "chlormadinone (inn)" "m167" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -536960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     781.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-83050.0
 }

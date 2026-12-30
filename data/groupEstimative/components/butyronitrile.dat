@@ -35,6 +35,7 @@ groups
 aliases     ( "butanenitrile" "propyl cyanide" "1-cyanopropane" "n-butyronitrile" "n-propyl cyanide" "butyrylonitrile" "butyric acid nitrile" "butane nitrile" "n-butanenitrile" "propylkyanid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   38990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     317.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=115980.0
 }

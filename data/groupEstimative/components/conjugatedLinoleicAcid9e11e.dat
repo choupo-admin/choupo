@@ -35,6 +35,7 @@ groups
 aliases     ( "octadeca-9,11-dienoic acid" "9,11-octadecadienoic acid, (9z,11e)-" "9,11-octadecadienoicacid" "9,11-octadecadienoic acid, (9z,11z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -530680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     897.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-82790.0
 }

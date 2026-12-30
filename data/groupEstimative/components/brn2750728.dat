@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(5-chloranyl-2-ethoxy-phenyl)-3-methyl-n,n-di(propan-2-yl)pentan-1-amine" "phenethylamine, beta-(sec-butyl)-5-chloro-2-ethoxy-n,n-diisopropyl-" "phenethylamine,b-sec-butyl-5-chloro-2-ethoxy-n,n-diisopropyl-(8ci)" "2-(5-chloro-2-ethoxyphenyl)-3-methyl-n,n-di(propan-2-yl)pentan-1-amine" "benzeneethanamine,5-chloro-2-ethoxy-n,n-bis(1-methylethyl)-b-(1-methylpropyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -344090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     838.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=194760.0
 }

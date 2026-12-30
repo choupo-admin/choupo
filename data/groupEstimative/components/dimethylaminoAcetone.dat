@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(dimethylamino)propan-2-one" "1-dimethylaminoacetone" "1-(dimethylamino)-2-propanone" "2-propanone, 1-(dimethylamino)-" "n,n-dimethylaminoacetone" "1-(dimethylamino)acetone" "(dimethylamino)-acetone" "dimethylamino-2-propanone" "dimethylaminoacetone" "1-dimethylamino-2-propanone" "2-propanone,1-(dimethylamino)-" "2-propanone, 1-(dimethylamino)- (8ci)(9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -191580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     393.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-26920.0
 }

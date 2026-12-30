@@ -35,6 +35,7 @@ groups
 aliases     ( "bicyclo[4.2.1]nona-2,4-dien-9-ol, syn-" "bicyclo(4.2.1)nona-2,4-dien-9-ol, anti-" "bicyclo(4.2.1)nona-2,4-dien-9-ol, syn-" "bicyclo[4.2.1]nona-2,4-dien-9-ol, anti-" "bicyclo[4.2.1]nona-2,4-dien-9-ol(anti-)" "bicyclo[4.2.1]nona-2,4-dien-9-ol(syn-)" "bicyclo[4.2.1]nona-2,4-dien-9-ol,anti- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -158980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     319.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=25490.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(3-bromophenyl) ethanoate" "phenol, 3-bromo-, acetate" "3-bromo-phenyl acetate" "3-bromo-phenylacetate" "(3-bromophenyl) acetate" "phenol, 3-bromo-,1-acetate" "(3-bromo-phenyl)-acetic acid" "phenol,3-bromo-, acetate (9ci); phenol, m-bromo-, acetate (6ci); 3-bromophenylacetate; m-acetoxybromobenzene; m-bromophenyl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -274340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     457.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-176790.0
 }

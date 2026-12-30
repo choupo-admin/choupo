@@ -35,6 +35,7 @@ groups
 aliases     ( "6,7,8-trimethoxychromen-2-one" "6,7,8-trimethoxy-2h-chromen-2-one" "dimethylfraxetin" "fraxidin methyl ether" "fraxetin dimethyl ether" "6,7,8,-trimethoxycoumarin" "sdccgmls-0066335.p001" "2h-benzopyran-2-one, 6,7,8-trimethoxy-" "brd-k66944906-001-01-8" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -657220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     472.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-390800.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[3-[4-(phenoxymethyl)phenyl]propyl]morpholine" "fomocain" "4-{3-[4-(phenoxymethyl)phenyl]propyl}morpholine" "4-(3-(4-(phenoxymethyl)phenyl)propyl)morpholine" "fomocainum" "fomocaina" "fomocaina [dcit]" "fomocainum [inn-latin]" "56583-43-8 (hydrochloride)" "4-(3-(alpha-phenoxy-p-tolyl)propyl)morpholine" "brd-k44942188-001-01-8" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -110410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     684.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=296630.0
 }

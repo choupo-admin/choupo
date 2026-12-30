@@ -35,6 +35,7 @@ groups
 aliases     ( "4-fluoranyl-2-(trifluoromethyl)aniline" "2-amino-5-fluorobenzotrifluoride" "alpha,alpha,alpha,4-tetrafluoro-o-toluidine" "4-fluoro-2-trifluoromethyl-phenylamine" "benzenamine, 4-fluoro-2-(trifluoromethyl)-" "4-fluoro-2-trifluoromethylaniline" "4-fluoro-2-(trifluoromethyl)phenylamine" "393-39-5 2-amino-5-fluorobenzotrifluoride" "zr df bxfff" "5-fluoro-2-aminobenzotrifluoride" "a,a,a-4-tetrafluoro-o-toluidine" "lrcqlcwuubsuoy-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -733620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     449.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-608740.0
 }

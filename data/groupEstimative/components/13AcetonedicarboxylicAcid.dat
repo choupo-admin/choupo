@@ -35,6 +35,7 @@ groups
 aliases     ( "3-oxidanylidenepentanedioic acid" "3-oxopentanedioic acid" "3-oxoglutaric acid" "acetonedicarboxylic acid" "3-ketoglutaric acid" "pentanedioic acid, 3-oxo-" "1,3-acetonedicarboxylic acid; 3-ketoglutaric acid" "b-ketoglutaric acid" "glutaric acid, 3-oxo-" "beta-ketoglutaric acid" "3-oxopentane-1,5-dioic acid" "3-oxoglutaric acid; 3-ketoglutaric acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -959650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     483.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-825520.0
 }

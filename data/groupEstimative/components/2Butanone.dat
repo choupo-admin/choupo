@@ -35,6 +35,7 @@ groups
 aliases     ( "butan-2-one" "methyl ethyl ketone" "butanone" "ethyl methyl ketone" "methylethyl ketone" "meetco" "methyl acetone" "methylethylketone" "ethylmethylketone" "3-butanone" "mek" "methylacetone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -238470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     338.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-146120.0
 }

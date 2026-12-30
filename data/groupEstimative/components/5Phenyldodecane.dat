@@ -35,6 +35,7 @@ groups
 aliases     ( "dodecan-5-ylbenzene" "benzene, (1-butyloctyl)-" "dodecane, 5-phenyl-" "benzene,(1-butyloctyl)-" "dodecane,5-phenyl- (6ci,7ci,8ci); (1-butyloctyl)benzene; 5-phenyldodecane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -183600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     741.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=210650.0
 }

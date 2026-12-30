@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[2-(2-methylprop-2-enoyloxy)ethoxy]-4-oxidanylidene-but-2-enoic acid" "4-[2-(2-methylprop-2-enoyloxy)ethoxy]-4-oxobut-2-enoic acid" "4-{2-[(2-methylacryloyl)oxy]ethoxy}-4-oxobut-2-enoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1001700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     685.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-771820.0
 }

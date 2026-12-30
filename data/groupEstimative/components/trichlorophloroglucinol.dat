@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4,6-tris(chloranyl)benzene-1,3,5-triol" "trichloro-1,3,5-trihydroxybenzene" "phloroglucinol, trichloro-" "2,4,6-trichlorobenzene-1,3,5-triol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -532730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     450.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-406860.0
 }

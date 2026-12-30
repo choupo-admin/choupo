@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloromethyl-1,3-dioxolane" "chloroacetaldehyde ethylene acetal" "1,3-dioxolane, 2-(chloromethyl)-" "2-(chloromethyl)-m-dioxane" "ikzomjgrwioedp-uhfffaoysa-" "2-chloromethyl-[1,3]-dioxolane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -345150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     192.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-164820.0
 }

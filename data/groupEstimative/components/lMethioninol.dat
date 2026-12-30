@@ -35,6 +35,7 @@ groups
 aliases     ( "(2s)-2-azanyl-4-methylsulfanyl-butan-1-ol" "(s)-(-)-methioninol" "d-(s)-(-)-methionanol" "l-(-)-methioninol" "(2s)-2-amino-4-(methylsulfanyl)butan-1-ol" "(2s)-2-amino-4-methylthiobutan-1-ol" "h-methioninol" "(s)-2-amino-4-methylmercapto-1-butanol" "l-(-)-2-amino-4-methylthio-1-butanol" "(2s)-2-amino-4-methylsulfanylbutan-1-ol" "(s)-2-amino-4-methylsulfanyl-butan-1-ol" "(s)-(-)-2-amino-4-methylthio-1-butanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -228380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     505.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-48470.0
 }

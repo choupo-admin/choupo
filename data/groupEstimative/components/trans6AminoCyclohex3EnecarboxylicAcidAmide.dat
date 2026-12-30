@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r,6r)-6-azanylcyclohex-3-ene-1-carboxamide" "(1r,6r)-6-aminocyclohex-3-ene-1-carboxamide" "aa081" "(1r,6r)-rel-6-aminocyclohex-3-enecarboxamide" "trans-2-amino-4-cyclohexene-1-carboxamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -141050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     448.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=58740.0
 }

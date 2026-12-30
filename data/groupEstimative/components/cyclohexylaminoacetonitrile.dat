@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(cyclohexylamino)ethanenitrile" "(cyclohexylamino)acetonitrile" "2-(cyclohexylamino)acetonitrile" "2-(cyclohexylamino)-acetonitrile" "acetonitrile, (cyclohexylamino)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   64220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     483.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=263500.0
 }

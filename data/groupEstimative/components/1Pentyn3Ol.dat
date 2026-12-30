@@ -35,6 +35,7 @@ groups
 aliases     ( "pent-1-yn-3-ol" "ethylethynylcarbinol" "ethyl ethynyl carbinol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -12140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     361.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=75030.0
 }

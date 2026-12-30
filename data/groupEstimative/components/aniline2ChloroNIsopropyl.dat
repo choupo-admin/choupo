@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-n-propan-2-yl-aniline" "2-chloro-n-propan-2-ylaniline" "benzenamine, 2-chloro-n-(1-methylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   28420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     458.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=202700.0
 }

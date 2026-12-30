@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(2-methylphenyl)propanoic acid" "2-methylhydrocinnamic acid" "benzenepropanoic acid, 2-methyl-" "3-o-tolylpropanoic acid" "3-[2-methylphenyl]propionic acid" "3-(o-tolyl)propanoic acid" "benzenepropanoic acid,2-methyl-" "hydrocinnamicacid, o-methyl- (7ci,8ci);2-methyl-b-phenylpropionic acid;3-(2-methylphenyl)propan-1-oicacid;3-(2-methylphenyl)propanoic acid;3-(2-methylphenyl)propionic acid;o-methylhydrocinnamic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -374940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     486.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-207810.0
 }

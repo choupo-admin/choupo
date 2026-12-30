@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-2-yn-1-ol" "2-propyn-1-ol" "ethynyl carbinol" "propynyl alcohol" "1-propyn-3-ol" "2-propynol" "2-propynyl alcohol" "ethynylcarbinol" "methanol, ethynyl-" "1-hydroxy-2-propyne" "3-hydroxy-1-propyne" "acetylenylcarbinol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   34420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     293.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=60630.0
 }

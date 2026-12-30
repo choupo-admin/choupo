@@ -35,6 +35,7 @@ groups
 aliases     ( "2-butenoic acid, 2-methyl-, propyl ester" "2-butenoic acid,2-methyl-, propyl ester, (2e)-" "2-butenoic acid,2-methyl-, propyl ester, (2z)-" "2-butenoicacid, 2-methyl-, propyl ester, (e)-;propyl tiglate;" "2-butenoicacid, 2-methyl-, propyl ester, (z)-; propyl angelate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -418300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     508.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-222220.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(4e,6z)-2,6-dimethylocta-2,4,6-triene" "gqvmhmfbvwsspf-daihkbmksa-" "(4e,6z)-2,6-dimethyl-2,4,6-octatriene" "2,4,6-octatriene, 2,6-dimethyl-, (e,z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   82350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     517.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=256880.0
 }

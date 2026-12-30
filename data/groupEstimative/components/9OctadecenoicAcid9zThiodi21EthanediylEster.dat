@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-octadec-9-enoyloxyethylsulfanyl)ethyl octadec-9-enoate" "9-octadecenoic acid (9z)-, 1,1'-(thiodi-2,1-ethanediyl) ester" "2-[2-[(e)-octadec-9-enoyl]oxyethylsulfanyl]ethyl (e)-octadec-9-enoate" "2-[2-[(z)-octadec-9-enoyl]oxyethylsulfanyl]ethyl (z)-octadec-9-enoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1227180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1864.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-141260.0
 }

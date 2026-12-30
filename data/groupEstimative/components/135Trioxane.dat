@@ -35,6 +35,7 @@ groups
 aliases     ( "formaldehyde, trimer" "t 0505" "triformol" "trioxan" "trioxane" "trioxymethylene" "s-trioxane" "sym-trioxane" "metaformaldehyde" "1,3,5-trioxacyclohexane" "aldeform" "formagene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -426590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     130.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-251820.0
 }

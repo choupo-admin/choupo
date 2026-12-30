@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(4-methoxynaphthalen-1-yl)-4-oxidanylidene-butanoic acid" "sintobilina" "epanaftol" "genabil" "genabilin" "menbuton" "naftobil" "genabilic acid" "nafto-epatina" "ido-genabil" "3-(4-methoxy-1-naphthoyl)propionic acid" "fel-bis" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -543340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     603.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-302610.0
 }

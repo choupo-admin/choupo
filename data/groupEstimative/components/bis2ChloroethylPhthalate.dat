@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(2-chloroethyl) benzene-1,2-dicarboxylate" "di-2-chloroethyl phthalate" "1,2-benzenedicarboxylic acid, bis(2-chloroethyl) ester" "bis(2-chloroethyl) 1,2-benzenedicarboxylate" "phthalic acid, bis(2-chloroethyl) ester (7ci,8ci)" "phthalic acid, di(2-chloroethyl) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -731990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     680.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-491660.0
 }

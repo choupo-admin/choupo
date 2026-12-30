@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclodecyl alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -372280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     645.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-127450.0
 }

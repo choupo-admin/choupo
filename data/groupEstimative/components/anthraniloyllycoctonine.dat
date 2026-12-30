@@ -35,6 +35,7 @@ groups
 aliases     ( "monoanthraniloyllycoctonine" "(+)-anthranoyllycoctonine" "o(sup 14)-methyldelectine" "inuline" "lycoctonine, anthraniloyl- (6ci,7ci)" "aconitane-7,8-diol, 4-(((2-aminobenzoyl)oxy)methyl)-20-ethyl-1,6,14,16-tetramethoxy-, (1-alpha,6-beta,14-alpha,16-beta)-" "lycoctonine, monoanthranilate (ester)" "lycoctonine, monoanthranilate (ester) (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1172670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     995.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-216870.0
 }

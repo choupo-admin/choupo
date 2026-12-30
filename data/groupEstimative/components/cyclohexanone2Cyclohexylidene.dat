@@ -35,6 +35,7 @@ groups
 aliases     ( "2-cyclohexylidenecyclohexan-1-one" "bicyclohexyliden-2-one" "dianon" "cyclohexylidenecyclohexanone" "2-cyclohexylidenecyclohexanone" "cyclohexanone, cyclohexylidene-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -244550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     518.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=2590.0
 }

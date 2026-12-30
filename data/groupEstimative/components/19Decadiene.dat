@@ -35,6 +35,7 @@ groups
 aliases     ( "deca-1,9-diene" "decadiene-1,9" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   1130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     536.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=209000.0
 }

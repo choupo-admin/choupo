@@ -35,6 +35,7 @@ groups
 aliases     ( "octadecyl 3-(3-octadecoxy-3-oxidanylidene-propyl)sulfanylpropanoate" "dioctadecyl 3,3'-thiodipropionate" "plastanox stdp" "antioxidant stdp" "cyanox-stdp" "distearyl 3,3'-thiodipropionate" "sumilizer tps" "antiok s" "dioctadecyl thiodipropionate" "arbestab dstdp" "lusmit ss" "plastanox stdp antioxidant" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1502900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1955.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-284860.0
 }

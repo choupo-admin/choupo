@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 3-[4-(3-ethoxy-3-oxidanylidene-prop-1-enyl)phenyl]prop-2-enoate" "diethyl 1,4-phenylenediacrylate" "2-propenoic acid, 3,3'-(1,4-phenylene)bis-, 1,1'-diethyl ester" "diethyl 3,3'-(1,4-phenylene)bisacrylate" "2-propenoic acid, 3,3'-(1,4-phenylene)bis-, diethyl ester" "ethyl 3-[4-(3-ethoxy-3-oxoprop-1-enyl)phenyl]prop-2-enoate" "2-propenoic acid,3,3'-(1,4-phenylene)bis-, 1,1'-diethyl ester" "2-propenoicacid, 3,3'-(1,4-phenylene)bis-, diethyl ester (9ci); p-benzenediacrylic acid,diethyl ester (8ci); 1,4-bis(2-ethoxycarbonylethenyl)benzene; diethylp-phenylenediacrylate; p-bis(ethoxycarbonylvinyl)benzene; p-phenylenediacrylicacid diethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -548630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     756.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-273680.0
 }

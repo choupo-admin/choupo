@@ -35,6 +35,7 @@ groups
 aliases     ( "fluoranthene, 8-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   335660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     364.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=489970.0
 }

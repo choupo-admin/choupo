@@ -35,6 +35,7 @@ groups
 aliases     ( "5-chloranyl-1,2-dihydroacenaphthylene" "acenaphthene, 5-chloro-" "acenaphthene, 5-chloro- (8ci)" "5-chloro-1,2-dihydroacenaphthylene" "acenaphthylene, 5-chloro-1,2-dihydro- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   185740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     355.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=308960.0
 }

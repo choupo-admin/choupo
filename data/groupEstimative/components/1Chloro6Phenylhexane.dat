@@ -35,6 +35,7 @@ groups
 aliases     ( "6-chloranylhexylbenzene" "(6-chlorohexyl)benzene" "6-phenylhexylchloride" "6-chlorohexylbenzene" "6-phenyl-n-hexylchloride;6-phenylhexylchloride;(6-chlorohexyl)benzene;1-chloro-6-phenylhexane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -70220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     550.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=150640.0
 }

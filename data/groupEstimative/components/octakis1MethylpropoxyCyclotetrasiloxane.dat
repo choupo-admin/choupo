@@ -40,6 +40,7 @@ groups
 aliases     ( "2,2,4,4,6,6,8,8-octa(butan-2-yloxy)-1,3,5,7,2,4,6,8-tetraoxatetrasilocane" "cyclotetrasiloxane, octakis(1-methylpropoxy)-" "cyclotetrasiloxane, 2,2,4,4,6,6,8,8-octakis(1-methylpropoxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2691310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1689.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1348120.0
 }

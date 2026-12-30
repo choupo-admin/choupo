@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclooctyl ethanoate" "cyclooctanol, acetate" "cyclooctanol, 1-acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -525010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     606.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-276800.0
 }

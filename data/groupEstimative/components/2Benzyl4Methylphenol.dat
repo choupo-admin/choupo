@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methyl-2-(phenylmethyl)phenol" "2-benzyl-p-cresol" "benzyl-p-cresol" "4-methyl-2-benzylphenol" "phenol,4-methyl-2-(phenylmethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -48010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     508.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=127570.0
 }

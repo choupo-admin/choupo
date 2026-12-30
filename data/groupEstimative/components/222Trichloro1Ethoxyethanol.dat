@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,2-tris(chloranyl)-1-ethoxy-ethanol" "chloral alcoholate" "chloral semiacetal" "chloral ethylalcoholate" "chloral, ethyl hemiacetal" "ethanol chloral hemiacetal" "ethanol, 2,2,2-trichloro-1-ethoxy-" "trichloroacetaldehyde monoethylacetal" "1-ethoxy-2,2,2-trichloroethanol" "ethanol, 1-ethoxy-2,2,2-trichloro-" "chloralalkoholat" "2,2-trichloro-1-ethoxyethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -471590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     425.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-294410.0
 }

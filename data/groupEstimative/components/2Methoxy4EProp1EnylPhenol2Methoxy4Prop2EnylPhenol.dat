@@ -35,6 +35,7 @@ groups
 aliases     ( "isoeugenol resin" "phenol, 2-methoxy-4-(1-propen-1-yl)-, polymer with 2-methoxy-4-(2-propen-1-yl)phenol" "phenol, 2-methoxy-4-(1-propenyl)-, polymer with 2-methoxy-4-(2-propenyl)phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -494040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     881.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-132860.0
 }

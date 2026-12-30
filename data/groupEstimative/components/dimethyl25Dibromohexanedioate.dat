@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethyl 2,5-bis(bromanyl)hexanedioate" "dimethyl 2,2'-dibromoadipate" "dimethyl 2,5-dibromohexane-1,6-dioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -800910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     653.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-580500.0
 }

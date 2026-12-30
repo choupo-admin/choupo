@@ -35,6 +35,7 @@ groups
 aliases     ( "5-methyl-2-prop-1-en-2-yl-cyclohexan-1-ol" "p-menth-8-en-3-ol" "cyclohexanol, 5-methyl-2-(1-methylethenyl)-" "neo-isopulegol" "iso-pulegol" "l-isopulegol" "8(9)-p-menthen-3-ol" "(-)-l-isopulegol" "isopulegol (natural)" "p-menth-8-en-3-ol, (1r,3r,4s)-(-)-" "1-methyl-4-isopropenylcyclohexan-3-ol" "p-8(9)-menthen-3-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -272680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     472.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-15180.0
 }

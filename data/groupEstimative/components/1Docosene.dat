@@ -35,6 +35,7 @@ groups
 aliases     ( "docos-1-ene" "alkenes, c20-24 .alpha.-" "alkenes, c24-54-branched and linear alpha-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -371980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1008.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=222200.0
 }

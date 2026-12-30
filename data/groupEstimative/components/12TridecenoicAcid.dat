@@ -35,6 +35,7 @@ groups
 aliases     ( "tridec-12-enoic acid" "ambap6006-06-0" "c13:1n-1" "(10-undecenyl)aceticacid;w-tridecenoic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -536490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     710.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-197490.0
 }

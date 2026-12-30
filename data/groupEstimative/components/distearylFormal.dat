@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(octadecoxymethoxy)octadecane" "octadecane, 1,1'-(methylenebis(oxy))bis-" "octadecane, 1,1'-[methylenebis(oxy)]bis-" "1,1'-(methylenebis(oxy))bisoctadecane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1071450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1619.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=50660.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl 2,2-bis(chloranyl)ethanoate" "dichloroacetic acid butyl ester" "acetic acid, dichloro-, butyl ester" "bu4yl dichloroacetate" "butyl 2,2-dichloroacetate" "acetic acid,2,2-dichloro-, butyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -521210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     498.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-337030.0
 }

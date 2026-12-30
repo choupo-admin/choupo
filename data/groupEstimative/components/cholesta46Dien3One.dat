@@ -35,6 +35,7 @@ groups
 aliases     ( "10,13-dimethyl-17-(6-methylheptan-2-yl)-1,2,8,9,11,12,14,15,16,17-decahydrocyclopenta[a]phenanthren-3-one" "4,6-cholestadien-3-one" "agn-pc-00htiw" "(9beta,17alpha)-cholesta-4,6-dien-3-one" "(14beta,17alpha)-cholesta-4,6-dien-3-one" "(9beta,14beta,17alpha)-cholesta-4,6-dien-3-one" "(8s,9r,10r,13r,14s,17r)-10,13-dimethyl-17-[(2r)-6-methylheptan-2-yl]-1,2,8,9,11,12,14,15,16,17-decahydrocyclopenta[a]phenanthren-3-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -394580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     821.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=255380.0
 }

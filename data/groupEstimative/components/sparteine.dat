@@ -35,6 +35,7 @@ groups
 aliases     ( "pachycarpine" "d-sparteine" "lupinidine" "sparteine" "sparteina [dcit]" "sparteine, d-isomer" "sparteinum [inn-latin]" "l-sparteine" "beta-isosparteine" "actospar" "6-alpha,7-beta,9-beta,11-beta-sparteine" "6-beta,7-alpha,9-alpha,11-alpha-pachycarpine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   54850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     471.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=503680.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(1-ethylpiperidin-3-yl) 2,2-diphenylethanoate" "dactil" "piperidolate [inn:ban]" "piperidolatum [inn-latin]" "n-ethyl-3-piperidyl diphenylacetate" "1-ethyl-3-piperidyl diphenylacetate" "1-ethylpiperidin-3-yl 2,2-diphenylacetate" "diphenylacetic acid, 1-ethyl-3-piperidyl ester" "3-piperidinol, 1-ethyl-, diphenylacetate (ester)" "benzeneacetic acid, .alpha.-phenyl-, 1-ethyl-3-piperidinyl ester" "piperidolato" "piperidolatum" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -198260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     768.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=185280.0
 }

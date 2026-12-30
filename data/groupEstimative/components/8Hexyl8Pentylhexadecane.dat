@@ -35,6 +35,7 @@ groups
 aliases     ( "8-hexyl-8-pentyl-hexadecane" "hexadecane, 8-hexyl-8-pentyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -609360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1168.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=179300.0
 }

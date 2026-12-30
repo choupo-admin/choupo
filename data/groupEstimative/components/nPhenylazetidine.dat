@@ -35,6 +35,7 @@ groups
 aliases     ( "1-phenylazetidine" "azetidine, 1-phenyl-" "1-phenyl-azetidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   168110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     368.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=316550.0
 }

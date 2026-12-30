@@ -35,6 +35,7 @@ groups
 aliases     ( "dispiro[2.0.2^{4}.4^{3}]deca-1,5-diene" "dispiro[2.0.2.4]deca-1,5-diene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   128890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     401.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=260120.0
 }

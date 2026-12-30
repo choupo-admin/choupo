@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2,5-bis(bromanyl)pentanoate" "2,5-dibromopentanoic acid ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -457710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     572.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-276110.0
 }

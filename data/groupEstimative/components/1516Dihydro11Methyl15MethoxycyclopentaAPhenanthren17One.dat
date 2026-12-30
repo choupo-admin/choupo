@@ -35,6 +35,7 @@ groups
 aliases     ( "15-methoxy-11-methyl-15,16-dihydrocyclopenta[a]phenanthren-17-one" "17h-cyclopenta(a)phenanthren-17-one, 15,16-dihydro-11-methyl-15-methoxy-" "15,16-dihydro-11-methyl-15-methoxycyclopenta[a]phenanthren-17-one" "17h-cyclopenta[a]phenanthren-17-one,15,16-dihydro-15-methoxy-11-methyl- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -59820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     389.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=229450.0
 }

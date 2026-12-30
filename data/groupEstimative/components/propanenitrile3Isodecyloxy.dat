@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(8-methylnonoxy)propanenitrile" "3-isodecoxypropionitrile" "propanenitrile, 3-(decyloxy)-, branched" "3-(isodecyloxy)propylnitrile" "3-(isodecyloxy)propiononitrile" "3-(decyloxy)propiononitrile, branched" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -284270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     670.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=84320.0
 }

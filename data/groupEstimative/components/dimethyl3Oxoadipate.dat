@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethyl 3-oxidanylidenehexanedioate" "dimethyl 3-oxohexanedioate" "hexanedioic acid, 3-oxo-, dimethyl ester" "dimethyl " "a-ketoadipate" "dimethyl beta-ketoadipate" "3-oxo-hexanedioic acid dimethyl ester" "hexanedioic acid,3-oxo-, 1,6-dimethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -955590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     596.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-733180.0
 }

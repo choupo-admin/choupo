@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-bis(azanyl)propanoic acid" "2,3-diaminopropionic acid" "alanine, 3-amino-" "diaminopropionic acid" "2,3-diaminopropanoate" "2,3-diaminopropionate" "3-aminoalanine" "d-2,3-diaminopropionic acid" "alpha,beta-diaminopropionic acid" "beta-aminoalanine" "dl-3-aminoalanine" "2-amino-beta-alanine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -393220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     419.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-239070.0
 }

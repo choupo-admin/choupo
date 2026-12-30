@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[4-(diphenylmethyl)piperazin-1-yl]ethoxy]ethanol" "hydroxydiethylphenamine" "decloxizine [inn]" "2-(2-(4-benzhydrylpiperazin-1-yl)ethoxy)ethanol" "decloxizinehydrochloride" "decloxizinum [inn-latin]" "1-benzhydryl-4-(2-(2-hydroxyethoxy)ethyl)piperazine" "2-(2-(4-benzhydryl-1-piperazinyl)ethoxy)ethanol" "1-benzhydryl-4-[2-(2-hydroxyethoxy)ethyl]piperazine" "2-2-(4-(diphenylmethyl)-1-piperazinyl)ethoxyethanol" "2-(2-((4-diphenylmethyl)-1-piperazinyl)ethoxy)ethanol" "2-{2-(4-(diphenylmethyl)-1-piperazinyl)ethoxy}ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -71400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     817.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=384420.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 4-oxidanylidenepentanoate" "ethyl 4-oxopentanoate" "levulinic acid, ethyl ester" "ethyl levulate" "ethyl laevulinate" "ethyl 4-oxovalerate" "ethyl 4-ketovalerate" "pentanoic acid, 4-oxo-, ethyl ester" "ethyl 3-acetylpropionate" "ethyl levulinate (natural)" "ethyl-4-oxovalerate" "levulinic acid ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -617670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     506.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-431230.0
 }

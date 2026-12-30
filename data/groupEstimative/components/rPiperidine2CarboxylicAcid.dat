@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-piperidine-2-carboxylic acid" "d-pipecolic acid" "d-pipecolinic acid" "d-homoproline" "d(+)-pipecolinic acid" "(r)-(+)-2-piperidinecarboxylic acid" "(d)-pipecolic acid" "d-piperidine-2-carboxylic acid" "(+)-pipecolic acid" "d-(+)-pipecolic acid" "(r)-(+)-pipecolic acid" "6-carboxypiperidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -425310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     406.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-232110.0
 }

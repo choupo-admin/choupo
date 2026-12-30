@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(4-acetyloxy-3-methoxy-phenyl)prop-2-enoic acid" "3-(4-acetyloxy-3-methoxyphenyl)prop-2-enoic acid" "2-propenoicacid, 3-[4-(acetyloxy)-3-methoxyphenyl]-" "(2e)-3-[4-(acetyloxy)-3-methoxyphenyl]acrylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -759970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     613.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-535750.0
 }

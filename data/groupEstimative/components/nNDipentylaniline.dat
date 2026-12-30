@@ -35,6 +35,7 @@ groups
 aliases     ( "benzenamine,n,n-dipentyl-" "aniline,n,n-dipentyl- (6ci,8ci); n,n-diamylaniline; n,n-dipentylaniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -69510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     688.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=307030.0
 }

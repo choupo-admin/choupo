@@ -35,6 +35,7 @@ groups
 aliases     ( "3-chloranylbicyclo[2.2.1]hepta-2,5-diene" "2-chlorobicyclo[2.2.1]hepta-2,5-diene" "3-chlorobicyclo[2.2.1]hepta-2,5-diene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   39980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     220.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=155820.0
 }

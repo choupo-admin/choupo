@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3,4,5-tetrakis(fluoranyl)aniline" "2,3,4,5-tetrafluoro-phenylamine" "benzenamine, 2,3,4,5-tetrafluoro-" "aniline, 2,3,4,5-tetrafluoro-" "2,4,5-tetrafluoroaniline" "aniline,3,4,5-tetrafluoro-" "2,3,4,5-tetrafluoro aniline" "2,3,4,5-tetrafluorophenylamine" "benzenamine,3,4,5-tetrafluoro-" "l017" "aniline, 2,3,4,5-tetrafluoro- (8ci)" "benzenamine, 2,3,4,5-tetrafluoro- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -727170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     437.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-639260.0
 }

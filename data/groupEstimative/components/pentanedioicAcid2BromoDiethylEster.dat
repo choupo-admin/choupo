@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl 2-bromanylpentanedioate" "diethyl 2-bromopentanedioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -842600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     650.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-583960.0
 }

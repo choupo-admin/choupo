@@ -35,6 +35,7 @@ groups
 aliases     ( "2-acetyloxybenzoic acid;2-[4-[3-(trifluoromethyl)phenyl]piperazin-1-yl]ethanol" "1-piperazineethanol, 4-(3-(trifluoromethyl)phenyl)-, mono(2-(acetyloxy)benzoate) (salt)" "4-(3-(trifluoromethyl)phenyl)-1-piperazineethanol mono(2-(acetyloxy)benzoate) (salt)" "benzoic acid, 2-(acetyloxy)-, compd. with 4-(3-(trifluoromethyl)phenyl)-1-piperazineethanol" "2-acetyloxybenzoic acid; 2-[4-[3-(trifluoromethyl)phenyl]piperazin-1-yl]ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1353730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1111.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-859610.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methyl-3-propan-2-yl-hex-2-en-4-yne" "2-methyl-3-propan-2-ylhex-2-en-4-yne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   114930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     492.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=296800.0
 }

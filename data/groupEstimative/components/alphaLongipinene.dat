@@ -35,6 +35,7 @@ groups
 aliases     ( ".alpha.-longipinene" "3,3,7,9-tetramethyltricyclo(5.4.0.0(2,8))undec-9-ene" "tricyclo[5.4.0.0(2,8)]undec-9-ene, 2,6,6,9-tetramethyl-" "2,6,6,9-tetramethyltricyclo[5.4.0.0(2,8)]undec-9-ene" "tricyclo(5.4.0.0(2,8))undec-9-ene, 3,3,7,9-tetramethyl-" "tricyclo[5.4.0.02,8]undec-9-ene, 2,6,6,9-tetramethyl-" "tricyclo[5.4.0.0^2^,^8]undec-9-ene, 2,6,6,9-tetramethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -110740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     520.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=227400.0
 }

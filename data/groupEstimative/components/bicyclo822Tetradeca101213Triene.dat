@@ -35,6 +35,7 @@ groups
 aliases     ( "bicyclo[8.2.2]tetradeca-1(12),10,13-triene" "bicyclo[8.2.2]tetradeca-10,12,13-triene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -44890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     640.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=177740.0
 }

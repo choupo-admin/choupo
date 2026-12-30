@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methyl-4-(2,6,6-trimethylcyclohexen-1-yl)but-3-en-2-ol" "3-methyl-4-(2,6,6-trimethyl-1-cyclohexen-1-yl)-3-buten-2-ol" "3-buten-2-ol, 3-methyl-4-(2,6,6-trimethyl-1-cyclohexen-1-yl)-" "iso-methyl ionol alpha" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -277970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     721.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=29070.0
 }

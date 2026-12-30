@@ -36,6 +36,7 @@ groups
 aliases     ( "hexylsilicon" "silane, hexyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -111360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     354.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=52020.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-pent-2-ene" "2-pentene, (e)-" "(e)-2-pentene" "trans-beta-amylene" "trans-pent-2-ene" "trans-beta-n-amylene" "2-pentene" "2-pentene, (2e)-" "3-pentene" ".beta.-n-amylene" "sym-methylethylethylene" "hydrocarbons, c5-unsatd." );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -29310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     344.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=71440.0
 }

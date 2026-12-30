@@ -35,6 +35,7 @@ groups
 aliases     ( "3-[2,4,6-tris(chloranyl)phenoxy]propanoic acid" "3-(2,4,6-trichlorophenoxy)propionic acid" "propionic acid, 2-(2,4,6-trichlorophenoxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -556680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     546.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-376280.0
 }

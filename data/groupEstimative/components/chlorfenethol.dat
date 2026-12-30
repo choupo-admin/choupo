@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1-bis(4-chlorophenyl)ethanol" "micasin" "mikazene" "quickron" "qikron" "dimit" "4,4'-dichloro-alpha-methylbenzhydrol" "bcpe" "dcpc" "dcpe" "dimite" "dichlorodiphenylethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -74630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     555.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=114720.0
 }

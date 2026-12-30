@@ -35,6 +35,7 @@ groups
 aliases     ( "[2,2-di(propan-2-yl)-1,3-dioxolan-4-yl]methanol" "dimethylane" "dimethylyn" "meproxol" "promoxol" "promoxolum" "telvol" "promoxolanum [inn-latin]" "2,2-diisopropyl-1,3-dioxolane-4-methanol" "2,2-diisopropyl-4-methanol-1,3-dioxolane" "2,2-diisopropyl-4-hydroxymethyl-1,3-dioxolane" "1,3-dioxolane-4-methanol, 2,2-bis(1-methylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -621140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-257270.0
 }

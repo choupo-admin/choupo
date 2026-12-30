@@ -35,6 +35,7 @@ groups
 aliases     ( "octadeca-10,12-diynoic acid" "10,12-octadecadiynoicacid" "octadeca-10,12-diinsaeure" "10,12octadecadiynoic" "10a12a-18:2" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -220520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     853.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=162370.0
 }

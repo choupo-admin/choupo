@@ -35,6 +35,7 @@ groups
 aliases     ( "heptyl 2-methylprop-2-enoate" "n-heptyl methacrylate" "methacrylic acid, heptyl ester" "2-propenoic acid, 2-methyl-, heptyl ester" "2-propenoic acid,2-methyl-, heptyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -472010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     627.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-189340.0
 }

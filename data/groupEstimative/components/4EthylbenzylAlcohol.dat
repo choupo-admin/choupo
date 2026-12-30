@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-ethylphenyl)methanol" "benzenemethanol, 4-ethyl-" "4-ethylbenzylalcohol" "benzyl alcohol, p-ethyl-" "4-ethyl benzyl alcohol" "4-ethyl-benzyl alcohol" "(4-ethylphenyl)methan-1-ol" "4-ethylbenzyl-alcohol" "benzylalcohol, p-ethyl- (7ci,8ci);2-ethylbenzyl alcohol;4-ethylbenzyl alcohol;p-ethylbenzyl alcohol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -156260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     444.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-9140.0
 }

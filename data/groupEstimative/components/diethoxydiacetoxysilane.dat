@@ -40,6 +40,7 @@ groups
 aliases     ( "[acetyloxy(diethoxy)silyl] ethanoate" "acetic acid, dianhydride with silicic acid (h4sio4) diethyl ester" "acetic acid, 1,1'-dianhydride with silicic acid (h4sio4) diethyl ester" "diacetoxydiethoxysilane" "diacetyl diethyl orthosilicate" "[acetyloxy(diethoxy)silyl] acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1219070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     719.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-919020.0
 }

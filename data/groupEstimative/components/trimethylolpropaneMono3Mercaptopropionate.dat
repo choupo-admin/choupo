@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-bis(hydroxymethyl)butyl 3-sulfanylpropanoate" "2,2-bis(hydroxymethyl)butyl 3-mercaptopropionate" "propanoic acid, 3-mercapto-, 2,2-bis(hydroxymethyl)butyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -821100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     683.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-526880.0
 }

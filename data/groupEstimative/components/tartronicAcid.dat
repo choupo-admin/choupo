@@ -35,6 +35,7 @@ groups
 aliases     ( "2-oxidanylpropanedioic acid" "hydroxymalonic acid" "2-hydroxypropanedioic acid" "2-tartronic acid" "propanedioic acid, hydroxy-" "2-hydroxymalonic acid" "hydroxypropanedioic acid" "malonic acid, hydroxy-" "2-hydroxymalonate" "tartronicacid" "propanedioic acid, hydroxy- (9ci)" "m568" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -963300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     420.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-852700.0
 }

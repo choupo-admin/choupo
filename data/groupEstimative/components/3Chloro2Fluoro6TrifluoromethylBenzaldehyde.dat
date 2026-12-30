@@ -40,6 +40,7 @@ groups
 aliases     ( "3-chloranyl-2-fluoranyl-6-(trifluoromethyl)benzaldehyde" "5-chloro-6,alpha,alpha,alpha-tetrafluoro-o-tolualdehyde" "vhr cg bf fxfff" "4-chloro-3-fluoro-2-formylbenzotrifluoride" "3-chloro-2-fluoro-6-trifluoromethyl-benzaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -738810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     544.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-644370.0
 }

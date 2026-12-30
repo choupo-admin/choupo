@@ -35,6 +35,7 @@ groups
 aliases     ( "pyren-1-amine" "1-pyrenamine" "3-aminopyrene" "pyrene, amino-" "alpha-aminopyrene" "pyren-1-ylamine" "pyrenylamine" "n-1-aminopyrene" "yzvwkhvrbdqpmq-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   390090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     376.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=548000.0
 }

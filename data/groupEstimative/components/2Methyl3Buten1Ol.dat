@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylbut-3-en-1-ol" "3-buten-1-ol, 2-methyl-" "3-buten-1-ol, 2-methyl-, (2s)-" "nvgoatmuhkiqqg-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -178610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     387.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-60200.0
 }

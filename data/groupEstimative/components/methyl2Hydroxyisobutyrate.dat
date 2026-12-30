@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-methyl-2-oxidanyl-propanoate" "methyl 2-methyllactate" "methyl 2-hydroxy-2-methylpropanoate" "methyl alpha-hydroxyisobutyrate" "methyl .alpha.-hydroxyisobutyrate" "propanoic acid, 2-hydroxy-2-methyl-, methyl ester" "methyl " "a-hydroxyisobutyrate" "methyl 2-hydroxy-2-methylpropionate" "2-hydroxyisobutyric acid methyl ester" "xyvqfujdgobpqi-uhfffaoysa-" "alpha-hydroxy-isobutyric acid, methyl ester" "lactic acid, 2-methyl-, methyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -624790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     414.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-453130.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "6-methyl-8-quinolinol" "6-methyl-oxine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   21880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     363.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=165180.0
 }

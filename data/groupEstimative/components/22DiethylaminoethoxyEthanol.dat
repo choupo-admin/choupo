@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-(diethylamino)ethoxy]ethanol" "diethylaminoethoxyethanol" "2-(2-diethylaminoethoxy)-ethanol" "6-ethyl-3-oxa-6-azaoctanol" "diethylamine, ethoxylated" "n,n-diethylethoxyethanolamine" "2-(2-(diethylamino)ethoxy)ethanol" "2-(2-n,n-diethylaminoethoxy)ethanol" "2-(beta-(diethylamino)ethoxy)ethanol" "polyoxyethylene-n,n-diethylethanolamine" "2-[2-(diethylamino)ethoxy]ethan-1-ol" "ethanol, 2-(2-(diethylamino)ethoxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -425370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     545.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-114560.0
 }

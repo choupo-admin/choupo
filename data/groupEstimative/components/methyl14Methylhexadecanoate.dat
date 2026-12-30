@@ -35,6 +35,7 @@ groups
 aliases     ( "hexadecanoic acid, 14-methyl-, methyl ester" "methyl 14-methyl-8-hexadecenoate" "hexadecanoicacid, 14-methyl-, methyl ester" "we(1:0/16:1(8)(14me))" "palmiticacid, n-methyl-, methyl ester (4ci); 14-methylhexadecadecanoic acid methyl ester;methyl 14-methylhexadecanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -737410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     898.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-212130.0
 }

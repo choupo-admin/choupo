@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(6-methylheptoxy)propanenitrile" "propanenitrile, 3-(isooctyloxy)-" "3-isooctyloxypropionitrile" "3-(isooctyloxy)propiononitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -242990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     592.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=67480.0
 }

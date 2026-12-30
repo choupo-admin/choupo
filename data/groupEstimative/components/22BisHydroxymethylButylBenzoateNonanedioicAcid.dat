@@ -35,6 +35,7 @@ groups
 aliases     ( "nonanedioic acid, polymer with 2-ethyl-2-(hydroxymethyl)-1,3-propanediol, benzoate" "2,2-bis(hydroxymethyl)butyl benzoate; nonanedioic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1703530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1234.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1126980.0
 }

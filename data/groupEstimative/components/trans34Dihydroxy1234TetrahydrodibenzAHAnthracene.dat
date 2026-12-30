@@ -35,6 +35,7 @@ groups
 aliases     ( "(3s,4s)-1,2,3,4-tetrahydronaphtho[1,2-b]phenanthrene-3,4-diol" "trans-3,4-dihydroxy-1,2,3,4-tetrahydrodibenzo(a,h)anthracene" "dibenz(a,h)anthracene, 1,2,3,4-tetrahydro-3,4-dihydroxy-, (e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   8290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     544.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=295500.0
 }

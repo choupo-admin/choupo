@@ -35,6 +35,7 @@ groups
 aliases     ( "o1-methyl o3-(phenylmethyl) propanedioate" "methyl benzyl malonate" "benzyl methyl propanedioate" "1-benzyl 3-methyl malonate" "phenylmethyl methyl propanedioate" "iauzdbfoewaqfe-uhfffaoysa-" "malonic acid benzyl methyl ester" "3-o-benzyl 1-o-methyl propanedioate" "52267-39-7 benzyl methyl malonate" "m317" "propanedioicacid, methyl phenylmethyl ester (9ci);benzyl methyl malonate;methyl benzylmalonate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -668400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     580.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-466590.0
 }

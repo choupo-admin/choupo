@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-chloranyl-3-methyl-butanoate" "agn-pc-00mboj" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -531390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     494.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-319120.0
 }

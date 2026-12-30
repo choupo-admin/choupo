@@ -35,6 +35,7 @@ groups
 aliases     ( "1-heptoxy-4-methoxy-benzene" "benzene,1-(heptyloxy)-4-methoxy-" "1-heptoxy-4-methoxybenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -371670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     611.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-40220.0
 }

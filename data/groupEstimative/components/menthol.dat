@@ -35,6 +35,7 @@ groups
 aliases     ( "5-methyl-2-propan-2-yl-cyclohexan-1-ol" "dl-menthol" "2-isopropyl-5-methylcyclohexanol" "menthyl alcohol" "cyclohexanol, 5-methyl-2-(1-methylethyl)-" "(+)-neo-menthol" "hexahydrothymol" "d-neomenthol" "d-p-menthan-3-ol" "menthol, (+)-neo-" "racementhol" "menthol, (.+/-.)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -393600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     471.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-96910.0
 }

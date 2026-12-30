@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methyl-3-hexanone" "3-hexanone, 4-methyl-" "sec-butyl ethyl ketone" "(?a'a a'a currency)-4-methyl-3-hexanone;4-methyl-3-hexanone; ethyl sec-butyl ketone; sec-butyl ethyl ketone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -305670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     445.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-123300.0
 }

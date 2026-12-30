@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methyl-1-(2,4,6-trimethoxy-3,5-dimethyl-phenyl)butan-1-one" "torquatone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -708910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     692.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-298260.0
 }

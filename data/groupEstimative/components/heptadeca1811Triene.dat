@@ -35,6 +35,7 @@ groups
 aliases     ( "(z,z)-heptadeca-1,8,11-triene" "1,8,11-heptadecatriene,(8z,11z)-" "1,8,11-heptadecatriene,(z,z)-; 1,8(cis),11(cis)-heptadecatriene; dihydroaplotaxene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -34340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     800.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=340540.0
 }

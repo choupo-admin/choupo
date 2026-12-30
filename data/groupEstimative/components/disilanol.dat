@@ -40,6 +40,7 @@ groups
 aliases     ( "oxidanyl(silanyl)silane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -139750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     517.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-135320.0
 }

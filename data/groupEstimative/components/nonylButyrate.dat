@@ -35,6 +35,7 @@ groups
 aliases     ( "nonyl butanoate" "butanoic acid, nonyl ester" "butanoic acid, nonylester" "we(9:0/4:0)" "butyricacid, nonyl ester (7ci,8ci); nonyl butanoate; nonyl butyrate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -628930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     713.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-251790.0
 }

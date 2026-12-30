@@ -35,6 +35,7 @@ groups
 aliases     ( "3-azanylbenzoic acid" "m-aminobenzoic acid" "m-carboxyaniline" "benzoic acid, 3-amino-" "gabaculine" "3-carboxyaniline" "benzoic acid, m-amino-" "maba" "aniline-3-carboxylic acid" "3-aminobenzoicacid" "3-aminobenzoate" "meta-aminobenzoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -279230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     420.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-166620.0
 }

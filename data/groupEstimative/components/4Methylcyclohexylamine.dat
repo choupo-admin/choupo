@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methylcyclohexan-1-amine" "trans-4-methylcyclohexylamine" "4-methylcyclohexanamine" "cyclohexanamine, 4-methyl-" "trans-4-methyl-cyclohexylamine" "4-methylcyclohexyl amine" "cis-4-methylcyclohexylamine" "4-methylcyclohexanamin" "p-methylcyclohexylamine" "4-methyl-cyclohexylamine" "cyclohexylamine, 4-methyl-" "trans-4-methylcyclohexyl amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -120040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     407.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=91250.0
 }

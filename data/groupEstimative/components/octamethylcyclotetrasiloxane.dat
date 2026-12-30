@@ -40,6 +40,7 @@ groups
 aliases     ( "2,2,4,4,6,6,8,8-octamethyl-1,3,5,7,2,4,6,8-tetraoxatetrasilocane" "cyclotetrasiloxane, octamethyl-" "oktamethylcyklotetrasiloxan" "omcts" "cyclic dimethylsiloxane tetramer" "oktamethylzyklotetrasiloxan" "2,2,4,4,6,6,8,8-octamethyl-1,3,5,7,2,4,6,8-tetroxatetrasilocane" "cyclotetrasiloxane, 2,2,4,4,6,6,8,8-octamethyl-" "agn-pc-03w6nd" "dimethylsiloxane cyclic tetramer" "hmmgmwaxvfquoa-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1095950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     740.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-690680.0
 }

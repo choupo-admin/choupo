@@ -35,6 +35,7 @@ groups
 aliases     ( "n-ethylnaphthalen-2-amine" "2-naphthalenamine, n-ethyl-" "ethyl(2-naphthyl)amine" "ethyl-.beta.-naphthylamine" "ethyl-2-naphthylamine" "ethyl (2-naphthyl)amine" "2-naphthylamine, n-ethyl-" "n-ethyl-.beta.-naphthylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   178590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     442.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=348980.0
 }

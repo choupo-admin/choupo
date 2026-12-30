@@ -35,6 +35,7 @@ groups
 aliases     ( "propan-2-yl butanoate" "butyric acid, isopropyl ester" "butanoic acid, 1-methylethyl ester" "isopropyl butanoate" "methylethyl butanoate" "isopropyl n-butyrate" "1-methylethyl butanoate" "iso propyl butyrate" "butyric acid isopropyl ester" "butanoic acid, 2-methylethyl ester" "we(2:0(1me)/4:0)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -510370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     470.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-304750.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-bis(chloranyl)pentanoic acid" "pentanoicacid, 2,2-dichloro-" "valericacid, 2,2-dichloro- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -537030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     431.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-373710.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "6-butyloxan-2-one" "2h-pyran-2-one, 6-butyltetrahydro-" ".delta. nonalactone" "5-hydroxynonanoic acid, lactone" "5-nonalactone" "a-nonalactone" "5-nonanolide" "hydroxynonanoic acid delta-lactone" "delta-nonanolactone" "delta-pelargonolactone" "2h-pyran-2-one, 6-butyltetrahydro-, (r)-" "2h-pyran-2-one, 6-butyltetrahydro-, (s)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -479730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     487.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-236820.0
 }

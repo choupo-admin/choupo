@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(4-methyl-5-oxidanyl-oxolan-3-yl)ethanone" "cytostipin" "antibiotic psx 1" "ethanone, 1-(tetrahydro-5-hydroxy-4-methyl-3-furanyl)-" "2-hydroxy-3-methyl-4-acetyltetrahydrofuran" "2-hydroxy-3-methyl-4-acetyltetrahydrofurane" "methyltetrahydro-5-hydroxy-4-methyl-3-furyl-ketone" "1-(tetrahydro-5-hydroxy-4-methyl-3-furanyl)ethanone" "ketone, methyl tetrahydro-5-hydroxy-4-methyl-3-furyl" "botrydiplodin" "botryodipolodin" "botyrodiplodin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -564820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     319.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-322670.0
 }

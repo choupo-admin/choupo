@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-dimethylbutane-2,3-diol" "pinacone" "tetramethylethylene glycol" "2,3-butanediol, 2,3-dimethyl-" "2,3-dimethyl-2,3-butanediol" "1,1,2,2-tetramethylethylene glycol" "2,3-dimethyl-butane-2,3-diol" "agn-pc-00kbys" "bm567" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -489130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     413.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-268320.0
 }

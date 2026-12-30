@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1-dimethyl-2-(2-methylprop-1-enyl)cyclopropane" "cyclopropane, 1,1-dimethyl-2-(2-methyl-1-propenyl)-" "1,1-dimethyl-2-(2-methyl-propenyl)-cyclopropane" "1,1-dimethyl-2-(2-methyl-prop-1-enyl)-cyclopropane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -53960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     432.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=144120.0
 }

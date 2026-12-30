@@ -35,6 +35,7 @@ groups
 aliases     ( "morpholine, 4-(2-(1-methyl-2-(4-morpholinyl)ethoxy)ethyl)-" "morpholine, 4-[2-[1-methyl-2-(4-morpholinyl)ethoxy]ethyl]-" "4-(2-(1-methyl-2-(4-morpholinyl)ethoxy)ethyl)morpholine" "4-[2-[1-methyl-2-(4-morpholinyl)ethoxy]ethyl]-morpholine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -416450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     577.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=88980.0
 }

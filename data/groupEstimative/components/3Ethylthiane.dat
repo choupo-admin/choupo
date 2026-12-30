@@ -35,6 +35,7 @@ groups
 aliases     ( "3-ethyltetrahydro-2h-thiopyran" "2h-thiopyran, 3-ethyltetrahydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -88230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     448.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=72370.0
 }

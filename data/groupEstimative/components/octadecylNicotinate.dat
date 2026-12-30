@@ -35,6 +35,7 @@ groups
 aliases     ( "octadecyl pyridine-3-carboxylate" "nicotinic acid, octadecyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -586650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1048.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=30290.0
 }

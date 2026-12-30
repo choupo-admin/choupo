@@ -35,6 +35,7 @@ groups
 aliases     ( "5-butyl-3-ethanoyl-oxolan-2-one" "2(3h)-furanone, 3-acetyl-5-butyldihydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -627130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     490.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-352930.0
 }

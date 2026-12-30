@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-methylphenyl)-phenyl-methanol" "p-methylbenzhydrol" "4-methyldiphenylmethanol" "benzhydrol, 4-methyl-" "phenyl(p-tolyl)methanol" "phenyl-p-tolyl-methanol" "benzenemethanol, 4-methyl-.alpha.-phenyl-" "(4-methylphenyl)(phenyl)methanol" "4-methylbenzhydryl alcohol, polymer-bound" "(4-methylphenyl)phenylmethan-1-ol" "4-methyl-benzhydrol" "phneyl-p-tolylcarbinol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -28210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     523.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=142930.0
 }

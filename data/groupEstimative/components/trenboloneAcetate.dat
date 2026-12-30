@@ -35,6 +35,7 @@ groups
 aliases     ( "[(8s,13s,14s,17s)-13-methyl-3-oxidanylidene-2,6,7,8,14,15,16,17-octahydro-1h-cyclopenta[a]phenanthren-17-yl] ethanoate" "finaplix" "component t-s" "17-beta-(acetyloxy)estra-4,9,11-trien-3-one" "3-oxo-17beta-acetoxyestra-4,9,11-triene" "17-beta-acetoxy-delta-4,9,11-estratrien-3-one" "17-beta-hydroxyestra-4,9,11-trien-3-one acetate" "17beta-hydroxyestra-4,9,11-trien-3-one 17-acetate" "finaplix h" "estra-4,9,11-trien-3-one, 17-beta-hydroxy-, acetate" "estra-4,9,11-trien-3-one, 17-(acetyloxy)-, (17beta)-" "trenbolone 17-acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -496540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     585.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-77440.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(bromomethyl)-4-iodanyl-benzene" "1-(bromomethyl)-4-iodobenzene" "4-iodobenzylbromide" "p-iodobenzyl bromide" "1-bromomethyl-4-iodo-benzene" "alpha-bromo-4-iodotoluene" "4-(bromomethyl)-1-iodobenzene" "4-iodo benzyl bromide" "p-odobenzyl bromide;a-bromo-4-iodotoluene" "benzene, 1-(bromomethyl)-4-iodo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   140450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     422.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=183280.0
 }

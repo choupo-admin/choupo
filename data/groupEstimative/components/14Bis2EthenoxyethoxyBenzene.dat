@@ -35,6 +35,7 @@ groups
 aliases     ( "benzene, 1,4-bis(2-(ethenyloxy)ethoxy)-" "benzene, 1,4-bis[2-(ethenyloxy)ethoxy]-" "benzene,1,4-bis[2-(ethenyloxy)ethoxy]-" "1,4-bis[2-(vinyloxy)ethoxy]benzene" "1,4-bis(2-vinyloxyethoxy)benzene;1,4-bis(2'-vinyloxyethoxy)benzene; 1,4-di(vinyloxyethoxy)benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -385250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     624.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-74540.0
 }

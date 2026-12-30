@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-(3-azabicyclo[2.2.1]heptan-3-yl)ethoxy]ethanol" "ethanol, 2-(2-(2-azabicyclo(2.2.1)hept-2-yl)ethoxy)-" "agn-pc-02l1gh" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -321050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     443.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=23780.0
 }

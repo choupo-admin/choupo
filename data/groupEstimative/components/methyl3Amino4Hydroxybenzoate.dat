@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 3-azanyl-4-oxidanyl-benzoate" "orthoform" "orthocaine" "aminobenz" "orthoderm" "3-amino-4-hydroxybenzoic acid methyl ester" "benzoic acid, 3-amino-4-hydroxy-, methyl ester" "methyl m-amino-p-hydroxybenzoate" "methyl 4-hydroxy-3-aminobenzoate" "methyl 3-amino-4-hydroxybenzenecarboxylate" "methyl-3-amino-4-hydroxybenzoate" "2-amino-4-(methoxycarbonyl)phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -444190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     484.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-279280.0
 }

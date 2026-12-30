@@ -35,6 +35,7 @@ groups
 aliases     ( "pentatriacont-1-ene" "1-pentatriacontene" "agn-pc-00o5om" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -640300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1514.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=331660.0
 }

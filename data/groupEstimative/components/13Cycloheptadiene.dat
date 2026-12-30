@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohepta-1,3-diene" "cycloheptadiene" "1,3-cycloheptadiene, (e,z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -3750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     385.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=88040.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "triethyl prop-1-ene-1,2,3-tricarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1135420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     766.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-809280.0
 }

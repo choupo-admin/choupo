@@ -35,6 +35,7 @@ groups
 aliases     ( "decanoic acid, dodecyl ester" "decanoicacid, dodecyl ester" "decanoic acid dodecyl ester" "we(12:0/10:0)" "dodecanyldecanoate;dodecyl caprate;dodecyl decanoate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -814690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1064.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-176010.0
 }

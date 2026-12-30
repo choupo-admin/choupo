@@ -35,6 +35,7 @@ groups
 aliases     ( "4h-cyclopenta[1,2-b:5,4-b']dithiophene" "4h-cyclopenta(2,1-b:3,4-b')dithiophene" "cpdt;" "3,4-dithia-7h-cyclopenta[a]pentalene" "4h-cyclopenta[1,2-b:5,4-b']bisthiophene" "4h-cyclopenta[2,1-b:3,4-b']dithiophene;3,4-b']dithiophene;4h-cyclopenta[2,1-b;dtcpp;4h-cyclopenta[1,2-b:5,4-b']bisthiophene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   313770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     328.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=367120.0
 }

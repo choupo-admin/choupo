@@ -40,6 +40,7 @@ groups
 aliases     ( "3-trimethylsilylpropane-1,2-diol" "1,2-propanediol,3-(trimethylsilyl)-" "1,2-propanediol, 3-(trimethylsilyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -588530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     608.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-381200.0
 }

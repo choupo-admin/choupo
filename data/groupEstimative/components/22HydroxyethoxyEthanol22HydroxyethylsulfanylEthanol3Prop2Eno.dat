@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-hydroxyethyloxy)ethanol;2-(2-hydroxyethylsulfanyl)ethanol;3-prop-2-enoxypropane-1,2-diol" "1,2-propanediol, 3-(2-propen-1-yloxy)-, polymer with 2,2'-oxybis(ethanol) and 2,2'-thiobis(ethanol)" "1,2-propanediol, 3-(2-propenyloxy)-, polymer with 2,2'-oxybis(ethanol) and 2,2'-thiobis(ethanol)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1571330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1291.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1054920.0
 }

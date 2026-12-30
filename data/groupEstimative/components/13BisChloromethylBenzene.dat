@@ -35,6 +35,7 @@ groups
 aliases     ( "m-xylylene dichloride" "alpha,alpha'-dichloro-m-xylene" "benzene, 1,3-bis(chloromethyl)-" "m-bis(chloromethyl)benzene" "m-xylylene chloride" "m-xylene, alpha,alpha'-dichloro-" "m-xylene, .alpha.,.alpha.'-dichloro-" "m-dichloroxylene" ",'-dichloro-m-xylene" "?,?'-dichloro-m-xylene" "benzene,3-bis(chloromethyl)-" "m-xylene,.alpha.'-dichloro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -14870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     421.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=95400.0
 }

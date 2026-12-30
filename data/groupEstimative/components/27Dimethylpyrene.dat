@@ -35,6 +35,7 @@ groups
 aliases     ( "pyrene, 2,7-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   303550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     396.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=488760.0
 }

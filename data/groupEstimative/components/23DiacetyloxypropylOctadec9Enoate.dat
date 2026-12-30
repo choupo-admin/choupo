@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-diacetyloxypropyl (z)-octadec-9-enoate" "9-octadecenoic acid (9z)-, 2,3-bis(acetyloxy)propyl ester" "9-octadecenoic acid (9z)-, ester with 1,2,3-propanetriol diacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1399230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1267.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-693710.0
 }

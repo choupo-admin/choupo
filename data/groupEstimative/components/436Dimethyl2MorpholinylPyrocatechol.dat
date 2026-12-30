@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(3,6-dimethylmorpholin-2-yl)benzene-1,2-diol" "pyrocatechol, 4-(3,6-dimethyl-2-morpholinyl)-" "1,2-benzenediol,4-(3,6-dimethyl-2-morpholinyl)-" "pyrocatechol,4-(3,6-dimethyl-2-morpholinyl)- (6ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -489650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     397.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-136050.0
 }

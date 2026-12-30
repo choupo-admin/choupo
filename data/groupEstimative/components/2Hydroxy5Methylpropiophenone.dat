@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(5-methyl-2-oxidanyl-phenyl)propan-1-one" "propiophenone, 2'-hydroxy-5'-methyl-" "1-(2-hydroxy-5-methylphenyl)propan-1-one" "1-propanone, 1-(2-hydroxy-5-methylphenyl)-" "2 inverted exclamation marka-hydroxy-5 inverted exclamation marka-methylpropiophenone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -314560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     486.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-147440.0
 }

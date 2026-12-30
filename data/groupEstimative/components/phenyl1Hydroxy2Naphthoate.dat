@@ -35,6 +35,7 @@ groups
 aliases     ( "phenyl 1-oxidanylnaphthalene-2-carboxylate" "1-hydroxy-2-naphthoic acid phenyl ester" "phenyl 1-hydroxynaphthalene-2-carboxylate" "phenyl 1-hydroxy-2-naphthalenecarboxylate" "2-naphthalenecarboxylic acid, 1-hydroxy-, phenyl ester" "2-naphthoic acid, phenyl ester" "qhdyimwkscjtim-uhfffaoysa-" "m820" "1-hydroxy-2-naphthalenecarboxylic acid phenyl ester" "2-naphthoic acid, 1-hydroxy-, phenyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -236140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     568.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-50890.0
 }

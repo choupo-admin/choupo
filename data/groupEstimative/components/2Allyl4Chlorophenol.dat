@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranyl-2-prop-2-enyl-phenol" "phenol, 4-chloro-2-(2-propenyl)-" "4-chloro-2-allylphenol" "phenol, 2-allyl-4-chloro-" "4-chloro-2-prop-2-enylphenol" "phenol, 2-allyl-4-chloro- (8ci)" "phenol,4-chloro-2-(2-propen-1-yl)-" "phenol, 4-chloro-2-(2-propenyl)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -71650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     449.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=48970.0
 }

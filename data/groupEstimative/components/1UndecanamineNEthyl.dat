@@ -35,6 +35,7 @@ groups
 aliases     ( "n-ethylundecan-1-amine" "agn-pc-02k8uy" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -258180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     703.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=147970.0
 }

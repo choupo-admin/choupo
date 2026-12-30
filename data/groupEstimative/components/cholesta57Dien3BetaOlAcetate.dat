@@ -35,6 +35,7 @@ groups
 aliases     ( "[10,13-dimethyl-17-(6-methylheptan-2-yl)-2,3,4,9,11,12,14,15,16,17-decahydro-1h-cyclopenta[a]phenanthren-3-yl] ethanoate" "cholesta-5,7-dien-3-ol, acetate, (3.beta.)-" "cholesta-5, acetate" "3.beta.-acetoxychoesta-5,7-diene" "cholesta-5, acetate, (3.beta.)" "cholesta-5, acetate, (3.beta.)-" "cholest-5,7-dien-3.beta.-yl acetate" "cholesta-5,7-dien-3.beta.-ol acetate" "cholesta-5,7-dien-3.beta.-yl acetate" "(3beta)-cholesta-5,7-dien-3-yl acetate" "[10,13-dimethyl-17-(6-methylheptan-2-yl)-2,3,4,9,11,12,14,15,16,17-decahydro-1h-cyclopenta[a]phenanthren-3-yl] acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -626910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1023.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=74810.0
 }

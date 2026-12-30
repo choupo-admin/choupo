@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohexen-1-ylbenzene" "1-phenylcyclohexene" "benzene, 1-cyclohexen-1-yl-" "benzene, cyclohexenyl-" "cyclohexene, 1-phenyl-" "phenylcyclohexene" "cyclohexenylbenzene" "1-cyclohexenylbenzene" "1-phenylcyclohex-1-ene" "trans-1-phenylcyclohexene" "cyclohex-1-enylbenzene" "1-cyclohexenyl-benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   66490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     485.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=215060.0
 }

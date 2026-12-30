@@ -35,6 +35,7 @@ groups
 aliases     ( "5,5-dimethylhexan-3-ol" "3-hexanol, 5,5-dimethyl-" "agn-pc-02pp37" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -374710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     470.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-119940.0
 }

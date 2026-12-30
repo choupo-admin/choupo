@@ -40,6 +40,7 @@ groups
 aliases     ( "2-chloranyl-4-oxidanyl-benzaldehyde" "benzaldehyde, 2-chloro-4-hydroxy-" "2-chloro-4-hydroxy-benzaldehyde" "2 -chloro-4-hydroxybenzaldehyde" "q280" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -79350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     456.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-11750.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylazanylethanol" "2-(phenylamino)ethanol" "n-phenylethanolamine" "n-(2-hydroxyethyl)aniline" "ethanol, 2-(phenylamino)-" "ethanol, 2-anilino-" "beta-anilinoethanol" "2-(phenylamino)ethan-1-ol" "phenyl ethanolamine" "n-(2-hydroxyethyl)phenylamine" "aniline, n-(2-hydroxyethyl)-" "n-hydroxyethyl aniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -70680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     452.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=81460.0
 }

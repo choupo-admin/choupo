@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylethyl (e)-2-methylbut-2-enoate" "phenylethyl tiglate" "phenyl ethyl tiglate" "benzylcarbinyl tiglate" "2-phenylethyl tiglate" "benzyl carbinyl tiglate" "phenethyl 2-methylcrotonate" "2-butenoic acid, 2-methyl-, 2-phenylethyl ester, (e)-" "phenylethyl-alpha-methylbutenoate" "2-phenylethyl trans-2-methylbutenoate" "2-phenylethyl trans-2,3-dimethylacrylate" "2-phenylethyl 2-methyl-2-butenoate, (e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -284970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     596.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-67710.0
 }

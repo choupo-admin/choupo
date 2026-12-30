@@ -35,6 +35,7 @@ groups
 aliases     ( "butane-1,2,3-triol" "1,2,3-butanetril" "1,2,3-trihydroxybutane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -593140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     445.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-432540.0
 }

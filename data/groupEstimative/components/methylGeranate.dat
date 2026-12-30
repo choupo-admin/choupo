@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 3,7-dimethylocta-2,6-dienoate" "2,6-octadienoic acid, 3,7-dimethyl-, methyl ester, (2e)-" "2,6-octadienoic acid, 3,7-dimethyl-, methyl ester, (2z)-" "2,6-octadienoic acid,3,7-dimethyl-, methyl ester, (2e)-" "2,6-octadienoicacid, 3,7-dimethyl-, methyl ester, (e)- (8ci); 2,6-octadienoic acid,3,7-dimethyl-, methyl ester, trans- (7ci); geranic acid methyl ester (6ci);methyl (e)-geranate; methyl geranate; methyl trans-geranate; trans-geranic acidmethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -372790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     614.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-125290.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylpropyl 2-bromanylpropanoate" "propanoic acid, 2-bromo-, 2-methylpropyl ester" "isobutyl 2-bromopropionate" "isobutyl2-bromopropionate" "2-methylpropyl 2-bromopropanoate" "2-bromopropanoic acid isobutyl ester" "2-bromopropionic acid isobutyl ester" "propanoic acid,2-bromo-, 2-methylpropyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -489320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     511.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-292870.0
 }

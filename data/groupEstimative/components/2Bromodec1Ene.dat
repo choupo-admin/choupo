@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanyldec-1-ene" "2-bromo-1-decene" "1-decene, 2-bromo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -107760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     587.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=126930.0
 }

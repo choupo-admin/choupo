@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethyl-1,3,5-trimethoxy-benzene" "benzene, 2-ethyl-1,3,5-trimethoxy-" "ethylphloroglucinol trimethyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -464910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     493.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-189740.0
 }

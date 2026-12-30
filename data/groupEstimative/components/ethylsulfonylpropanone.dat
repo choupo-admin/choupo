@@ -40,6 +40,7 @@ groups
 aliases     ( "1-ethylsulfonylpropan-2-one" "1-(ethanesulfonyl)propan-2-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -754330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     636.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-639360.0
 }

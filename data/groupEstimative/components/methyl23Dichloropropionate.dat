@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2,3-bis(chloranyl)propanoate" "methyl 2,3-dichloropropanoate" "propanoic acid, 2,3-dichloro-, methyl ester" "methyl-2,3-dichloropropioate" "methyl alpha,beta-dichloropropionate" "propionic acid, 2,3-dichloro-, methyl ester" "methyl .alpha.,.beta.-dichloropropionate" "propanoic acid,3-dichloro-, methyl ester" "propionic acid,3-dichloro-, methyl ester" "methyl-2,3-dichloropropionate" "2,3-dichloropropionic acid methyl ester" "propanoic acid,2,3-dichloro-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -479930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     420.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-353870.0
 }

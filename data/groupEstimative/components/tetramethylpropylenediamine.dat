@@ -35,6 +35,7 @@ groups
 aliases     ( "n1,n1,n2,n2-tetramethylpropane-1,2-diamine" "n,n,n',n'-tetramethyl-1,2-diaminopropane" "1,2-propanediamine, n,n,n',n'-tetramethyl-" "n(sup 1),n(sup 1),n(sup 2),n(sup 2)-tetramethyl-1,2-propanediamine" "1,2-bis(dimethylamino)propane" "n,n,n',n'-tetramethylpropylenediamine" "n,n,n',n'-tetramethyl-1,2-propanediamine" "1,2-propanediamine,n1,n1,n2,n2-tetramethyl-" "1-n,1-n,2-n,2-n-tetramethylpropane-1,2-diamine" "n(sup 1),n(sup 2),n(sup 2)-tetramethyl-1,2-propanediamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -58030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=227180.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-pyrrolidin-1-ylethanamine" "1-pyrrolidineethanamine" "n-(2-aminoethyl)pyrrolidine" "pyrrolidinoethylamine" "2-pyrrolidinoethylamine" "2-(pyrrolidin-1-yl)ethanamine" "pyrrolidinoethanamine" "2-(1-pyrrolidinyl)ethanamine" "2-pyrrolidinoethyl amine" "n-(2-aminoethylpyrrolidine)" "2-pyrrolidin-1-yl-ethylamine" "2-(1-pyrrolidinyl)ethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   21130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     429.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=233230.0
 }

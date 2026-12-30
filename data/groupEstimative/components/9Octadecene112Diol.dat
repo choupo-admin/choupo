@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-octadec-9-ene-1,12-diol" "octadec-9-ene-1,12-diol" "12-hydroxy-cis-9-octadecenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -607370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     942.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-95180.0
 }

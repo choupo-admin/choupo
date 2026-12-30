@@ -35,6 +35,7 @@ groups
 aliases     ( "royline" "roylin" "lycoctonine" "(+)-lycoctonine" "delsine (6ci,7ci)" "aconitane-7,8-diol, 20-ethyl-4-(hydroxymethyl)-1,6,14,16-tetramethoxy-, (1-alpha,6-beta,14-alpha,16-beta)-" "lycoctonine (8ci)" "agn-pc-00j0r3" "20-ethyl-4-(hydroxymethyl)-1,6,14,16-tetramethoxyaconitane-7,8-diol" "aconitane-7, 20-ethyl-4-(hydroxymethyl)-1,6,14,16-tetramethoxy-, (1.alpha.,6.beta.,14.alpha.,16.beta.)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1121990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     783.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-271490.0
 }

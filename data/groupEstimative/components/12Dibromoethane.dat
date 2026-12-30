@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2-bis(bromanyl)ethane" "ethylene dibromide" "ethylene bromide" "sym-dibromoethane" "ethane, 1,2-dibromo-" "alpha,beta-dibromoethane" "glycol bromide" "bromuro di etile" "1,2-ethylene dibromide" "1,2-dibromaethan" "1,2-dibroomethaan" "dibromure d'ethylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -31950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     335.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-5400.0
 }

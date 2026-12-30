@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(3-butoxypropyl)-2-methyl-piperidine" "1-(3'-butoxy)propyl-2-methylpiperidine" "piperidine, 1-(3'-butoxy)propyl-2-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -315860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     639.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=100910.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1h,3h-naphtho[1,8-cd]thiopyran" "1h,3h-naphtho(1,8-cd)thiopyran" "1h,8-cd]thiopyran" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   252050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     398.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=358280.0
 }

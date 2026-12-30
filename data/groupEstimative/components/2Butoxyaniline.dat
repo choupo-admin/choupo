@@ -35,6 +35,7 @@ groups
 aliases     ( "2-butoxy-phenylamine" "2-butoxyphenylamine" "aniline, o-butoxy-" "(2-butoxyphenyl)amine" "aniline, o-butoxy-," "(2-butoxy-phenyl)-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -123100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     495.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=97550.0
 }

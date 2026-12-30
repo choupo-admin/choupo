@@ -35,6 +35,7 @@ groups
 aliases     ( "(3,4-dichlorophenyl)methanamine" "benzenemethanamine, 3,4-dichloro-" "benzylamine, 3,4-dichloro-" "3,4-dichloro-benzylamine" "integrase inhibitor, r1{1}" "benzylamine, 3,4-dichloro- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   28090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     428.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=143800.0
 }

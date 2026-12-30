@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-1-(chloromethyl)-4-fluoranyl-benzene" "2-chloro-1-(chloromethyl)-4-fluorobenzene" "2-chloro-4-fluorochlorobenzyl" "2-chloro-4-fluorobenzylchloride" "alpha,2-dichloro-4-fluorotoluene" "2-chloro-4-fluoro benzyl chloride" "2-chloro-4-fluoro-benzylchloride" "c135" "n616" "93286-22-7 2-chloro-4-fluorobenzyl chloride" "benzene, 2-chloro-1-(chloromethyl)-4-fluoro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -201810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     408.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-117460.0
 }

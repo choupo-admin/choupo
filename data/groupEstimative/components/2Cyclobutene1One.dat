@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclobut-2-en-1-one" "2-cyclobutenone" "2-cyclobuten-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -118830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     167.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-53470.0
 }

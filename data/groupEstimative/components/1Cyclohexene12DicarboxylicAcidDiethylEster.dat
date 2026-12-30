@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl cyclohexene-1,2-dicarboxylate" "agn-pc-02q4ft" "diethyl 1-cyclohexene-1,2-dicarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -816070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     688.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-527720.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(phenylmethyl)propanedioic acid" "2-benzylmalonic acid" "2-benzylmalonate" "benzomalonate acid" "2-benzylpropanedioic acid" "malonic acid, 2-benzyl-" "propanedioic acid, (phenylmethyl)-" "usaf xr-36" "malonic acid, benzyl-" "benzylpropanedioic acid" "1,1-ethanedicarboxylic acid, 2-phenyl-" "beta-phenylisosuccinic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -719020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     535.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-544530.0
 }

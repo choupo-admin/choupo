@@ -35,6 +35,7 @@ groups
 aliases     ( "hexyl 2-oxidanylpropanoate" "propanoic acid, 2-hydroxy-, hexyl ester" "hexyl lactate" "kdpxogycoouwos-uhfffaoysa-" "propanoic acid,2-hydroxy-, hexyl ester" "2-hydroxy-propanoic acid hexyl ester" "ethanol,2-butoxy-, lactate (5ci);lactic acid, hexyl ester (8ci);hexyl dl-lactate;hexyl lactate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -703880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     599.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-424730.0
 }

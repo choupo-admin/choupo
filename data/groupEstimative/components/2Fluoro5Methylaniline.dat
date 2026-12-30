@@ -35,6 +35,7 @@ groups
 aliases     ( "2-fluoranyl-5-methyl-aniline" "3-amino-4-fluorotoluene" "6-fluoro-m-toluidine" "2-fluoro-5-methylphenylamine" "2-fluoro-5-methylbenzenamine" "benzenamine, 2-fluoro-5-methyl-" "2-fluoro-5-methylbenzeneamine" "2-fluoro-5-methyl-phenylamine" "qzuxmxznvajnse-uhfffaoysa-" "wt094" "452-84-6 2-fluoro-5-methylaniline" "i224" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -136540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     393.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-27150.0
 }

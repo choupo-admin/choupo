@@ -35,6 +35,7 @@ groups
 aliases     ( "nona-2,6-dien-1-ol" "trans,cis-2,6-nonadien-1-ol" "agn-pc-00lion" "2,6-nonadien-1-ol,trans- (7ci)" "2,6-nonadien-1-ol,(e,e)- (8ci,9ci)" "2,6-nonadienol;cucumber alcohol;violet-leaf alcohol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -146880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     544.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=48520.0
 }

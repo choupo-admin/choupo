@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl 2-pentan-2-yl-2-prop-2-enyl-propanedioate" "malonic acid, allyl-1-methylbutyl-, diethyl ester" "agn-pc-03g35d" "diethyl 2-pentan-2-yl-2-prop-2-enylpropanedioate" "diethyl 2-[(2r)-pentan-2-yl]-2-prop-2-enylpropanedioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -876090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     789.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-457080.0
 }

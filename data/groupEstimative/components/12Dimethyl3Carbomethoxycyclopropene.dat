@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2,3-dimethylcycloprop-2-ene-1-carboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -397450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     339.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-230860.0
 }

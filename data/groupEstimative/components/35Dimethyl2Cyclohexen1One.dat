@@ -35,6 +35,7 @@ groups
 aliases     ( "3,5-dimethylcyclohex-2-en-1-one" "2-cyclohexen-1-one, 3,5-dimethyl-" "2-cyclohexen-1-one,5-dimethyl-" "3,5-dimethyl-2-cyclohexene-1-one" "3,5-dimethyl-cyclohex-2-en-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -245520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     314.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-61330.0
 }

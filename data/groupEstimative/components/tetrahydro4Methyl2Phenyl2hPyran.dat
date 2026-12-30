@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methyl-2-phenyl-oxane" "4-methyl-2-phenyloxane" "agn-pc-00q1ds" "2h-pyran, tetrahydro-4-methyl-2-phenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -152500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     392.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=93190.0
 }

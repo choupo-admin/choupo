@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2,2,5-trimethylhept-4-enoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -488970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     586.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-194120.0
 }

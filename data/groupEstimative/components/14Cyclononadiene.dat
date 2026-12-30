@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclonona-1,4-diene" "1,4-cyclononadiene,(1z,4z)-" "1,4-cyclononadiene,(z,z)- (8ci,9ci); cis,cis-1,4-cyclononadiene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -57350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     503.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=80680.0
 }

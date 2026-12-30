@@ -35,6 +35,7 @@ groups
 aliases     ( "1-propan-2-yloxyprop-1-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -187450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     384.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-27580.0
 }

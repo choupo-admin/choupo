@@ -35,6 +35,7 @@ groups
 aliases     ( "hexadecyl 2-chloranylpropanoate" "2- chloropropionic acid, hexadecyl ester" "propanoic acid, 2-chloro-, hexadecyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -773790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     971.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-215640.0
 }

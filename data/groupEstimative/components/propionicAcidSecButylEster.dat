@@ -35,6 +35,7 @@ groups
 aliases     ( "butan-2-yl propanoate" "propanoic acid, 1-methylpropyl ester" "methylpropyl propanoate" "sec-butyl propionate" "agn-pc-00asha" "propanoic acid,1-methylpropyl ester" "propanoic acid, 1-methylpropyl ester, (+)-" "sec-butyl propionate;2-butylpropanoate;1-methylpropyl propanoate;propionicacid, sec-butyl ester (6ci,7ci,8ci);" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -510370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     470.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-304750.0
 }

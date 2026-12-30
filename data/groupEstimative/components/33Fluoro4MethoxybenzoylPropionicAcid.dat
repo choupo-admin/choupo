@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(3-fluoranyl-4-methoxy-phenyl)-4-oxidanylidene-butanoic acid" "4-(3-fluoro-4-methoxyphenyl)-4-oxobutanoic acid" "3-(3-fluoro-para-anisoyl)-propionic acid" "3-(3-fluoro-4-methoxybenzoyl)propanoic acid" "benzenebutanoic acid,3-fluoro-4-methoxy-g-oxo-" "4-(3-fluoro-4-methoxyphenyl)-4-oxobutyric acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -847960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     588.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-637750.0
 }

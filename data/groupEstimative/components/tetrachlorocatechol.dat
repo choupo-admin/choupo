@@ -35,6 +35,7 @@ groups
 aliases     ( "3,4,5,6-tetrakis(chloranyl)benzene-1,2-diol" "tetrachloropyrocatechol" "tetrachloro-1,2-benzenediol" "3,4,5,6-tetrachlorobenzene-1,2-diol" "pyrocatechol, tetrachloro-" "3,4,5,6-tetrachlorocatechol" "3,4,5,6-tetrachloro-1,2-benzenediol" "1,2-benzenediol, 3,4,5,6-tetrachloro-" "benzenediol, tetrachloro-" "3,4,5,6-tetrachloro-benzene-1,2-diol" "tetrachlorpyrokatechin" "tetrachlorpyrokatechol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -382630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-273800.0
 }

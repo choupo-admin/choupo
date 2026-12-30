@@ -35,6 +35,7 @@ groups
 aliases     ( "3-azanyl-3-(4-methoxyphenyl)propan-1-ol" "3-amino-3-(4-methoxyphenyl)propan-1-ol" "3-amino-3-(4-methoxy-phenyl)-propan-1-ol" "3-(4-methoxyphenyl)-dl-beta-alaninol" "3-amino-3-(4-methoxyphenyl)-1-propanol" "3-amino-3-(p-methoxyphenyl)-1-propanol" "(s)-2-amino-3-(4-methoxyphenyl)propan-1-ol" "(r)-?(4-methoxyphenyl)alaninol" "aa261" "3-amino-3-(4-methoxyphenyl)-propan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -280610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     537.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-41710.0
 }

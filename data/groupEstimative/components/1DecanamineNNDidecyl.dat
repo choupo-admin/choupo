@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-didecyldecan-1-amine" "tris(decyl)amine" "tri-n-decylamine" "tridecanitrile (mixed isomers)" "tri-n-decylamine (tertiary amine)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -595000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1340.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=312500.0
 }

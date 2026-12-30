@@ -35,6 +35,7 @@ groups
 aliases     ( "o4-ethyl o1-methyl butanedioate" "ethyl methyl ester of butanedioic acid" "butanedioic acid, 1-ethyl 4-methyl ester" "4-o-ethyl 1-o-methyl butanedioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -822370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     531.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-612680.0
 }

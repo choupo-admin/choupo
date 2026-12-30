@@ -35,6 +35,7 @@ groups
 aliases     ( "hexanediamide" "adipic diamide" "adipic acid amide" "adipic acid diamide" "1,4-butanedicarboxamide" "butane-1,4-dicarboxamide" "hexanedioic diamide" "hexanedoic acid, diamide" "gvnwzkbfmfuvnx-uhfffaoysa-" "d4733c63-3c78-4f1e-b531-6c2c98ec3f28" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -324750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     546.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-125300.0
 }

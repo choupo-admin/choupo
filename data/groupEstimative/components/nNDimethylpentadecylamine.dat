@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethylpentadecan-1-amine" "n,n-dimethyl-1-pentadecanamine" "dimethyl-pentadecyl-amine" "1-pentadecanamine,n,n-dimethyl-" "1-pentadecanamine, n,n-dimethyl-" "pentadecylamine,n,n-dimethyl- (8ci); n,n-dimethylpentadecanamine; n,n-dimethylpentadecylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -326680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     834.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=203040.0
 }

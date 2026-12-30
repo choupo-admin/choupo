@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(chloromethyl)-3,3,3-tris(fluoranyl)prop-1-ene" "2-(chloromethyl)-3,3,3-trifluoroprop-1-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -623070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     392.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-531430.0
 }

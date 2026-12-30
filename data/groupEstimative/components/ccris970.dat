@@ -35,6 +35,7 @@ groups
 aliases     ( "(7s,8s)-3-methyl-1,2,7,8-tetrahydrobenzo[j]aceanthrylene-7,8-diol" "trans-3-methyl-7,8-dihydrocholanthrene-7,8-diol" "trans-7,8-dihydro-7,8-dihydroxy-3-methylcholanthrene" "cholanthrene-7,8-diol, 7,8-dihydro-3-methyl-, (e)-" "trans-1,2-dihydro-3-methylcholanthrene-7,8-dihydrodiol" "trans-1,2,7,8-tetrahydro-3-methylbenz(j)aceanthrylene-7,8-diol" "benz(j)aceanthrylene-7,8-diol, 1,2,7,8-tetrahydro-3-methyl-, trans-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -28000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     496.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=271690.0
 }

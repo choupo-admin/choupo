@@ -35,6 +35,7 @@ groups
 aliases     ( "3-azanyl-4-methyl-benzamide" "3-amino-p-toluamide" "benzamide, 3-amino-4-methyl-" "benzamide,3-amino-4-methyl-" "o052" "p-toluamide,3-amino- (8ci);benzamide, 3-amino-4-methyl-;3-amino-p-toluamide;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -39860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     478.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=113610.0
 }

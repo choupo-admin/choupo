@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-dimethylpropanedioic acid" "2,2-dimethylmalonic acid" "dimethyl-propanedioic acid" "propanedioic acid, dimethyl-" "propanedioic acid dimethyl" "2,2-propanedicarboxylic acid" "propanedioic acid, 2,2-dimethyl-" "dimethyl-malonic acid" "dimethyl malonic acid" "2,2-dimethylmalonate" "dimethylpropanedioic acid" "malonic acid, dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -855820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     418.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-693760.0
 }

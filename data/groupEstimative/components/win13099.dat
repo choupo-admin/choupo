@@ -35,6 +35,7 @@ groups
 aliases     ( "n-[[4-[[2,2-bis(chloranyl)ethanoyl-ethyl-amino]methyl]phenyl]methyl]-2,2-bis(chloranyl)-n-ethyl-ethanamide" "n,n'-bis(dichloroacetyl)-n,n'-diethyl-1,4-xylylenediamine" "n,n'-bis(dichloroacetyl)-n,n'-diethyl-1,4-xylenediamine" "n,n'-(p-phenylenedimethylene)bis(2,2-dichloro-n-ethylacetamide)" "n,n'-diethyl-1,4-xylylenediamine" "acetamide,n'-(p-phenylenedimethylene)bis[2,2-dichloro-n-ethyl-" "acetamide, n,n'-(1,4-phenylenebis(methylene))bis(2,2-dichloro-n-ethyl-" "acetamide,n'-[1,4-phenylenebis(methylene)]bis[2,2-dichloro-n-ethyl-" "acetamide, n,n'-(1,4-phenylenebis(methylene))bis(2,2-dichloro-n-ethyl- (9ci)" "acetamide,n,n'-[1,4-phenylenebis(methylene)]bis[2,2-dichloro-n-ethyl- (9ci)" "2,2-dichloro-n-[[4-[[(2,2-dichloroacetyl)-ethylamino]methyl]phenyl]methyl]-n-ethylacetamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -312130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     866.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=97740.0
 }

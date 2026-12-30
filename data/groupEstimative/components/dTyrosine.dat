@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-2-azanyl-3-(4-hydroxyphenyl)propanoic acid" "h-d-tyr-oh" "d-tyr" "3-(4-hydroxyphenyl)-d-alanine" "(2r)-2-amino-3-(4-hydroxyphenyl)propanoic acid" "d-3-[4-hydroxyphenyl]alanine" "(r)-2-amino-3-(4-hydroxyphenyl)propionic acid" "tyrosine, d-" "(.+-.)-tyrosine" "d-p-tyrosine" "d-tyrosin" "d-(+)-tyrosine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -491630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     521.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-297210.0
 }

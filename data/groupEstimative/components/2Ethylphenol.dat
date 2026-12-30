@@ -35,6 +35,7 @@ groups
 aliases     ( "o-ethylphenol" "phenol, 2-ethyl-" "phenol, o-ethyl-" "phlorol" "o-ethyl phenol" "phenol, ethyl-" "ethylphenol" "1-ethyl-2-hydroxybenzene" "1-hydroxy-2-ethylbenzene" "benzene, 1-ethyl-2-hydroxy-" "florol" "2-ethyl-phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -149230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     387.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-25730.0
 }

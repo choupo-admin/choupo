@@ -40,6 +40,7 @@ groups
 aliases     ( "butyl(trimethoxy)silane" "silane, butyltrimethoxy-" "n-butyltrimethoxysilane" "silane,butyltrimethoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -696090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     588.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-411700.0
 }

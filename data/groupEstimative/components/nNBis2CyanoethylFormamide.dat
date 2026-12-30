@@ -40,6 +40,7 @@ groups
 aliases     ( "n,n-bis(2-cyanoethyl)methanamide" "formamide, n,n-bis(2-cyanoethyl)-" "nn-bis(2-cyanoethyl)formamide" "myrfnycequrxpt-uhfffaoysa-" "3,3'-formyliminodipropiononitrile" "n,n-bis(2-cyanoethyl)carboxamide" "formamide,n,n-bis(2-cyanoethyl)-" "n-formylimino-3,3'-dipropionitrile" "t753" "3,3'-(formylimino)dipropionitrile" "bis(2-cyanoethyl)formamide;glyezin pfd;luprintan;n,n-bis(2-cyanoethyl)formamide;n,n-bis(cyanoethyl)formamide;n,n'-bis(2-cyanoethyl)formamide;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   285930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     537.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=429160.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "6-bromanyl-3-ethanoyl-chromen-2-one" "3-acetyl-6-bromo-2h-chromen-2-one" "3-acetyl-6-bromochromen-2-one" "3-acetyl-6-bromo-chromen-2-one" "3-acetyl-6-bromo-2-oxochromene" "3-acetyl-6-bromocoumarin 98%;" "3-acetyl-6-bromo-1-benzopyran-2-one" "2h-1-benzopyran-2-one,3-acetyl-6-bromo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -314700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     483.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-189190.0
 }

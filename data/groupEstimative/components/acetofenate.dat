@@ -35,6 +35,7 @@ groups
 aliases     ( "[2,2,2-tris(chloranyl)-1-(3,4-dichlorophenyl)ethyl] ethanoate" "penfenate" "plifenate" "baygon meb" "2,2,2-trichloro-1-(3,4-dichlorophenyl)ethyl acetate" "3,4-dichloro-alpha-(trichloromethyl)benzyl acetate" "2,2,2-trichloro-1-(3,4-dichlorophenyl)ethanol acetate" "ethanol, 1-(3,4-dichlorophenyl)-2,2,2-trichloro-, acetate" "benzenemethanol, 3,4-dichloro-alpha-(trichloromethyl)-, acetate" "[2,2,2-trichloro-1-(3,4-dichlorophenyl)ethyl] acetate" "3,4-dichloro-alpha-(trichloromethyl)benzenemethyl acetate" "3,4-dichloro-alpha-(trichloromethyl)benzyl acetate (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -446150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     596.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-243150.0
 }

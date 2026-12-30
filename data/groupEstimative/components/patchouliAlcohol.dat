@@ -35,6 +35,7 @@ groups
 aliases     ( "patchoulol" "1,6-methanonaphthalen-1(2h)-ol, octahydro-4,8a,9,9-tetramethyl-, [1r-(1?,4ss,4a? ,6ss,8a?)]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -314380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     641.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=57050.0
 }

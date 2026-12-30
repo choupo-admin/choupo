@@ -35,6 +35,7 @@ groups
 aliases     ( "3-[2-[1-(5,6-dimethylhept-3-en-2-yl)-7a-methyl-2,3,3a,5,6,7-hexahydro-1h-inden-4-ylidene]ethylidene]-4-methylidene-cyclohexan-1-ol" "mykostin" "d-arthin" "ergocalciferol: vitamin d" "calciferol, u.s.p." "calciferol in a gelatin matrix" "vitamin d2 water dispersable u.s.p." "agn-pc-00fe4w" "cyclohexanol, 4-methylene-3-[(2e)-2-[(1r,3as,7ar)-octahydro-7a-methyl-1-[(1r,2e,4r)-1,4,5-trimethyl-2-hexen-1-yl]-4h-inden-4-ylidene]ethylidene]-, (1s,3z)-" "(1s,3z)-3-[(2e)-2-[(1r,3as,7ar)-1-[(e,2r)-5,6-dimethylhept-3-en-2-yl]-7a-methyl-2,3,3a,5,6,7-hexahydro-1h-inden-4-ylidene]ethylidene]-4-methylidenecyclohexan-1-ol" "3-[2-[1-(5,6-dimethylhept-3-en-2-yl)-7a-methyl-2,3,3a,5,6,7-hexahydro-1h-inden-4-ylidene]ethylidene]-4-methylidenecyclohexan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -259460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1055.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=361410.0
 }

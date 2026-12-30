@@ -35,6 +35,7 @@ groups
 aliases     ( "decan-3-ylbenzene" "benzene, (1-ethyloctyl)-" "decane, 3-phenyl-" "benzene,(1-ethyloctyl)-" "decane,3-phenyl- (7ci,8ci); (1-ethyloctyl)benzene; (3-decyl)benzene; 3-phenyldecane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -142320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     663.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=193810.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[2-[1-(4-chlorophenyl)-1-phenyl-ethoxy]ethyl]pyrrolidine" "pyrrolidine, 1-(2-(alpha-(p-chlorophenyl)-alpha-methylbenzyloxy)ethyl)-" "1-[2-[1-(4-chlorophenyl)-1-phenylethoxy]ethyl]pyrrolidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   3260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     709.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=385760.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "4-[diethoxy(methyl)silyl]butan-1-amine" "butylamine, 4-(diethoxymethylsilyl)-" "4-aminobutylmethyldiethoxysilane" "4-(diethoxymethylsilyl)butylamine" "(4-aminobutyl)diethoxymethylsilane" "silane, (4-aminobutyl)diethoxymethyl-" "delta-aminobutylmethyldiethoxysilane" "4-(diethoxy(methyl)silyl)butylamine" "4-aminobutyl(methyl)diethoxysilane" "aminobutylmethyldiethoxysilane" "(.delta.-aminobutyl)methyldiethoxysilane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -571360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     707.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-223410.0
 }

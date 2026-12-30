@@ -35,6 +35,7 @@ groups
 aliases     ( "2-dodecoxy-3-tetradecoxy-propan-1-ol" "1-propanol, 2-dodecyloxy-3-tetradecyloxy-" "1-propanol, 2-dodecyloxy-3-tetradecyloxy-," "2-(dodecyloxy)-3-(tetradecyloxy)propan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1063840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1349.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-155960.0
 }

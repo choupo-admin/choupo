@@ -40,6 +40,7 @@ groups
 aliases     ( "ethyl methanoate" "areginal" "formic acid, ethyl ester" "ethyl formic ester" "aethylformiat" "ethylformiaat" "formic ether" "formic acid ethyl ester" "ethylformiat" "mrowczan etylu" "carboxylic acid oxaethane" "ethylformiaat [dutch]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -28800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     456.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=18340.0
 }

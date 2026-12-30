@@ -35,6 +35,7 @@ groups
 aliases     ( "melissic acid" "n-triacontanoic acid" "1-triacontanoic acid" "myricic acid" "triacontansaeure" "mellisic acid" "triacontoic acid" "eye(r)ieea" "melissic acid,synthetic" "ch3-[ch2]28-cooh" "c30:0" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1012800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1377.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-142190.0
 }

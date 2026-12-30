@@ -35,6 +35,7 @@ groups
 aliases     ( "4,4-dimethyl-6-oxidanylidene-heptanoic acid" "agn-pc-00po6x" "6-keto-4,4-dimethyl-enanthic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -700690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     547.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-445090.0
 }

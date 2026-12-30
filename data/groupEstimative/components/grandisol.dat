@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(1-methyl-2-prop-1-en-2-yl-cyclobutyl)ethanol" "2-[1-methyl-2-(prop-1-en-2-yl)cyclobutyl]ethanol" "2-(1-methyl-2-prop-1-en-2-ylcyclobutyl)ethanol" "cyclobutaneethanol, 1-methyl-2-(1-methylethenyl)-, trans-" "cyclobutaneethanol, 2-isopropenyl-1-methyl-, stereoisomer" "cyclobutaneethanol, 1-methyl-2-(1-methylethenyl)-, (1r,2s)-" "cyclobutaneethanol, 1-methyl-2-(1-methylethenyl)-, (1r-cis)-" "grandlure i" "(+)-gandisol" "cis-1-methyl-2-isopropenylcyclobutaneethanol" "cyclobutaneethanol, 2-isopropenyl-1-methyl-, cis-(+)-" "cyclobutaneethanol, 1-methyl-2-(1-methylethenyl)-, (1r,2s)-rel-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -224780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     544.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=11240.0
 }

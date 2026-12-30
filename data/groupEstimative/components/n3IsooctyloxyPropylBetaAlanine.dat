@@ -35,6 +35,7 @@ groups
 aliases     ( "3-[3-(6-methylheptoxy)propylamino]propanoic acid" "beta-alanine, n-(3-(isooctyloxy)propyl)-" ".beta.-alanine, n-[3-(isooctyloxy)propyl]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -766590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     796.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-294960.0
 }

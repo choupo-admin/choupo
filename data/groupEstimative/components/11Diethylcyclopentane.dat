@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopentane, 1,1-diethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -153370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     525.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=55960.0
 }

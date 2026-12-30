@@ -35,6 +35,7 @@ groups
 aliases     ( "(3s,4s)-1-(phenylmethyl)pyrrolidine-3,4-diol" "(3s,4s)-1-benzylpyrrolidine-3,4-diol" "(3s,4s)-(+)-1-benzyl-3,4-pyrrolidindiol" "(3s,4s)-(+)-1-benzyl-3,4-pyrrolidinediol" "(3s,4s)-(-)-1-benzyl-3,4-pyrrolidindiol" "(3s,4s)-()-1-benzyl-3,4-pyrrolidinediol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -224470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     483.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=32230.0
 }

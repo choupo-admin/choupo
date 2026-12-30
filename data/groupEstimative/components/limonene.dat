@@ -35,6 +35,7 @@ groups
 aliases     ( "(4s)-1-methyl-4-prop-1-en-2-yl-cyclohexene" "l-limonene" "(-)-(s)-limonene" "(-)-(4s)-limonene" "(s)-limonene" "(s)-(-)-limonene" "(s)-p-mentha-1,8-diene" "(-)-p-mentha-1,8-diene" "(-)-carvene" "beta-limonene" "d-limonene" "limonene, l-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -33460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     462.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=157390.0
 }

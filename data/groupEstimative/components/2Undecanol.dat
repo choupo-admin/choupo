@@ -35,6 +35,7 @@ groups
 aliases     ( "undecan-2-ol" "sec-undecyl alcohol" "methyl nonyl carbinol" "2-hendecanol" "2-hydroxyundecane" "undecylic alcohol, sec-" "methylnonylcarbinol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -427880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     625.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-97520.0
 }

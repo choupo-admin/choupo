@@ -35,6 +35,7 @@ groups
 aliases     ( "3-azanylbutanoic acid" "3-aminobutyric acid" "beta-aminobutyric acid" "dl-3-aminobutyric acid" "butanoic acid, 3-amino-" "dl-beta-homo-alanine" "3-amino-butyric acid" "(+/-)-3-aminobutyric acid" "dl-beta-amino-n-butyric acid" "butyric acid, 3-amino-" "dl-3-aminobutyric" "baba" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -447650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     407.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-297100.0
 }

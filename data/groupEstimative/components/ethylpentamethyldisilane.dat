@@ -40,6 +40,7 @@ groups
 aliases     ( "ethyl-dimethyl-trimethylsilyl-silane" "disilane, ethylpentamethyl-" "1-ethyl-1,1,2,2,2-pentamethyldisilane" "ethyl-dimethyl-trimethylsilylsilane" "disilane,ethylpentamethyl- (8ci,9ci)" "disilane,1-ethyl-1,1,2,2,2-pentamethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -411050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     681.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-201460.0
 }

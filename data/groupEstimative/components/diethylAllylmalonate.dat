@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl 2-prop-2-enylpropanedioate" "ethyl allylmalonate" "allylmalonic acid diethyl ester" "diethyl 2-allylmalonate" "propanedioic acid, 2-propenyl-, diethyl ester" "diethyl prop-2-enylpropanedioate" "diethyl 2-(prop-2-enyl)malonate" "propanedioic acid, 2-(2-propen-1-yl)-, 1,3-diethyl ester" "allyl malonic acid" "allylmalonic acid, diethyl ester" "diethyl prop-2-en-1-ylpropanedioate" "malonic acid, allyl-, diethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -764140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     633.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-502020.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "solanid-5-ene-3beta,18-diol (8ci)" "solanid-5-ene-3,18-diol, (3beta)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -456450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     767.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=288400.0
 }

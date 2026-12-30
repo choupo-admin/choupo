@@ -35,6 +35,7 @@ groups
 aliases     ( "7-oxidanylidene-7-phenyl-heptanoic acid" "7-oxo-7-phenylheptanoic acid" "benzeneheptanoic acid, z-oxo-" "6-benzoyl hexanoic acid" "benzeneheptanoic acid, " "ae-oxo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -537970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     635.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-301840.0
 }

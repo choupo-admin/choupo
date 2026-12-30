@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethyl(pyrrolidin-1-yl)silane" "1-(trimethylsilyl)pyrrolidine" "pyrrolidine, 1-(trimethylsilyl)-" "pyrrolidinotrimethylsilane" "n-trimethylsilylpyrrolidine" "1-trimethylsilylmethylpyrrolidine" "pyrrolidine,1-(trimethylsilyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -144920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     543.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=70440.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-cyclohexyl-2-methyl-pentan-2-yl)cyclohexane" "1,1'-(2-methylpentane-2,4-diyl)dicyclohexane" "cyclohexane, 1,1'-(1,1,3-trimethyl-1,3-propanediyl)bis-" "(4-cyclohexyl-2-methylpentan-2-yl)cyclohexane" "1,1'-(1,1,3-trimethyl-1,3-propanediyl)biscyclohexane" "1,1'-(1,1,3-trimethylpropane-1,3-diyl)bis(cyclohexane)" "1,1 inverted exclamation marka-(1,1,3-trimethyl-1,3-propanediyl)biscyclohexane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -320240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     747.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=149980.0
 }

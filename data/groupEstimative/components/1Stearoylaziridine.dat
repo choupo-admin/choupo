@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(aziridin-1-yl)octadecan-1-one" "stearoyl ethyleneimine" "aziridine, 1-stearoyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -401880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     910.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=179940.0
 }

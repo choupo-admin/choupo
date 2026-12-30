@@ -35,6 +35,7 @@ groups
 aliases     ( "(phenylmethyl) 4-(phenylcarbonyloxy)benzoate" "4-[benzyloxycarbonyl]phenyl benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -413210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     751.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-167200.0
 }

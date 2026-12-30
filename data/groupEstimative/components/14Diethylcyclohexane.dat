@@ -35,6 +35,7 @@ groups
 aliases     ( "diethylcyclohexane (mixed isomers)" "cyclohexane, 1,4-diethyl" "cyclohexane, diethyl- (mixed isomers)" "trans-1,4-diethylcyclohexane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -215750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     472.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=50060.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "chloranyl-bis(iodanyl)methane" "methane, chlorodiiodo-" "chloro(diiodo)methane" "methane, chlorodiiodo-(6ci,9ci)" "chlorodiiodomethane;diiodochloromethane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   68750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     330.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=59410.0
 }

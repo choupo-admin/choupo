@@ -35,6 +35,7 @@ groups
 aliases     ( "2-mercaptoethyl 3-mercaptopropionate" "propanoic acid, 3-mercapto-, 2-mercaptoethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -386850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     527.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-260370.0
 }

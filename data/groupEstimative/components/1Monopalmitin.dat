@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-bis(oxidanyl)propyl hexadecanoate" "monopalmitin" "glycerol 1-palmitate" "palmitin, 1-mono-" "1-monopalmitoylglycerol" "alpha-monopalmitin" "1-palmitoylglycerol" "glycerol 3-palmitate" "2,3-dihydroxypropyl palmitate" "hexadecanoic acid, 2,3-dihydroxypropyl ester" "glycerol 1-monopalmitate" "glyceryl palmitate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1062510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1039.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-477350.0
 }

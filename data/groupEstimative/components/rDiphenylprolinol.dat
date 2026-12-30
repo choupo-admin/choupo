@@ -35,6 +35,7 @@ groups
 aliases     ( "diphenyl-[(2r)-pyrrolidin-2-yl]methanol" "(r)-(+)-alpha,alpha-diphenyl-2-pyrrolidinemethanol" "(r)-(+)-2-(diphenylhydroxymethyl)pyrrolidine" "alpha,alpha-diphenyl-d-prolinol" "(r)-diphenyl(pyrrolidin-2-yl)methanol" "(r)-diphenylpyrrolidinemethanol" "diphenyl-pyrrolidin-2-yl-methanol" "diphenyl(2r)-pyrrolidin-2-ylmethanol" "(r)-2-(diphenylhydroxymethyl)pyrrolidine" "(r)-(+)-alpha,alpha-diphenyl-2-pyrrolidine" "(r)-(+)-?,?-diphenyl-2-pyrrolidinemethanol" "(r)-(+)- alpha,alpha-diphenyl-2-pyrrolidine methanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   16160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     560.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=307360.0
 }

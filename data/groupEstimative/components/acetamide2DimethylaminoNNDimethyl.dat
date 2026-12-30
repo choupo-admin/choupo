@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(dimethylamino)-n,n-dimethyl-ethanamide" "n,n-dimethyl-2-(dimethylamino)acetamide" "2-(dimethylamino)-n',n-dimethyl-acetamide" "acetamide, n,n-dimethyl-2-(dimethylamino)-" "n,n,n2,n2-tetramethylglycinamide" "2-(dimethylamino)-n,n-dimethylacetamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -144690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     448.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=92280.0
 }

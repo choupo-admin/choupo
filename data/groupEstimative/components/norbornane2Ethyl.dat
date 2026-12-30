@@ -35,6 +35,7 @@ groups
 aliases     ( "3-ethylbicyclo[2.2.1]heptane" "bicyclo[2.2.1]heptane, 2-ethyl-" "2-ethylbicyclo[2.2.1]heptane" "bicyclo(2.2.1)heptane, 2-ethyl-" "5-ethylnorbornane" "agn-pc-00c60i" "2-ethyl bicyclo(2.2.1)heptane" "bicyclo[2.2.1]heptane,2-ethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -109990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     303.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=126590.0
 }

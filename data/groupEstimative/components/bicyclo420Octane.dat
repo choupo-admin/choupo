@@ -35,6 +35,7 @@ groups
 aliases     ( "cis-bicyclo[4.2.0]octane" "bicyclo(4.2.0)octane" "cis-bicyclo(4.2.0)octane" "agn-pc-03e96r" "1,2-dihydrobenzocyclobutene;1,2-dihydrocyclobutabenzene;benzocyclobutane;benzocyclobutene, 1,2-dihydro-;bicyclo[4.2.0]octa-2,4,6-triene;cyclobutabenzene;bicyclo(4.2.0)octa-1,3,5-triene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -75170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     326.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=113780.0
 }

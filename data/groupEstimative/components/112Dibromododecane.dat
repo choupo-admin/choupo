@@ -35,6 +35,7 @@ groups
 aliases     ( "1,12-bis(bromanyl)dodecane" "dodecamethylene dibromide" "dodecane, 1,12-dibromo-" "alpha,omega-dibromododecane" "a,w-dibromododecane;" "agn-pc-04uhfj" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -238350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     725.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=78800.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methyl-1-(2-methylbut-3-en-2-yloxy)but-2-ene" "1-butene, 3-methyl-3-((3-methyl-2-butenyl)oxy)-" "1-butene, 3-methyl-3-((3-methyl-2-buten-1-yl)oxy)-" "1-butene, 3-methyl-3-[(3-methyl-2-buten-1-yl)oxy]-" "gamma,gamma-dimethylallyl alpha,alpha-dimethylallyl ether" "3-methyl-3-((3-methyl-2-butenyl)oxy)but-1-ene" "1,1-dimethyl-2-propenyl 3-methyl-2-butenyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -157840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     502.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=90670.0
 }

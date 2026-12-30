@@ -35,6 +35,7 @@ groups
 aliases     ( "9-octadecenoic acid (9z)-, 2-ethyl-2-(hydroxymethyl)-1,3-propanediyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1471310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1893.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-291520.0
 }

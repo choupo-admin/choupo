@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-bis(bromanyl)naphthalene" "naphthalene, 2,3-dibromo-" "2,3-dibromonaphthalene;" "pbn-10" "2,3-dibromo-naphthalene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   207590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     419.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=261760.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "decan-5-one" "n-pentyl n-butyl ketone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -362310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     572.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-95600.0
 }

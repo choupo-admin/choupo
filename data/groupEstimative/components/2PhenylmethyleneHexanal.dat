@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(phenylmethylidene)hexanal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -53270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     563.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=143140.0
 }

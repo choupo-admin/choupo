@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-3-(2-methoxyphenyl)-2-phenyl-prop-2-enoic acid" "cinnamic acid, o-methoxy-alpha-phenyl- (e)-" "trans-3-(o-methoxyphenyl)-2-phenylacrylic acid" "acide alpha phenyl-ortho-methoxycinnamique [french]" "(2e)-3-(2-methoxyphenyl)-2-phenylprop-2-enoic acid" "acide alpha phenyl-ortho-methoxycinnamique" "(e)-3-(2-methoxyphenyl)-2-phenylprop-2-enoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -287040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     613.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-78210.0
 }

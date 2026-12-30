@@ -35,6 +35,7 @@ groups
 aliases     ( "(2,4,6-trimethylcyclohexyl)methyl ethanoate" "2,4,6-trimethylcyclohexylmethyl acetate" "cyclohexanemethanol, 2,4,6-trimethyl-, acetate" "cyclohexanemethanol, 2,4,6-trimethyl-, 1-acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -614990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     517.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-258890.0
 }

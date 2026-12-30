@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxyphenol" "o-methoxyphenol" "phenol, 2-methoxy-" "2-hydroxyanisole" "guaicol" "phenol, o-methoxy-" "pyrocatechol monomethyl ether" "methylcatechol" "guaiastil" "guaicolina" "anastil" "catechol monomethyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -260810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     359.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-139150.0
 }

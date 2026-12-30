@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-dimethylbutyraldehyde" "2,3-dimethyl-butyraldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -263310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     389.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-104760.0
 }

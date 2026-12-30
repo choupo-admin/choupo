@@ -35,6 +35,7 @@ groups
 aliases     ( "tetradeca-6,8-diyne" "6,8-tetradecadiyne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   212310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     644.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=472600.0
 }

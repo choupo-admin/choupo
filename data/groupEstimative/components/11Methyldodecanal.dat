@@ -35,6 +35,7 @@ groups
 aliases     ( "dodecanal, 11-methyl-" "dodecanal, 11(or 12)-methyl-" "isotridecan-1-al" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -402510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     671.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-43380.0
 }

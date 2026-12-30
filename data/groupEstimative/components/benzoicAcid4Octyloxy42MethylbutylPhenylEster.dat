@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-(2-methylbutyl)phenyl] 4-octoxybenzoate" "benzoic acid, 4-(octyloxy)-, 4-((2s)-2-methylbutyl)phenyl ester" "benzoic acid, 4-(octyloxy)-, 4-[(2s)-2-methylbutyl]phenyl ester" "4-(2-methylbutyl)phenyl (1)-4-octyloxybenzoate" "4-(2-methylbutyl)phenyl (s)-4-(octyloxy)benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -584630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     996.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-44210.0
 }

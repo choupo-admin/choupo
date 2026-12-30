@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 1-methyl-4-phenyl-azepane-4-carboxylate" "zactane" "ethyl heptazine" "ethyl 1-methyl-4-phenylazepane-4-carboxylate" "ethoheptazine [ban]" "ethoheptazinum [inn-latin]" "1h-azepine-4-carboxylic acid, hexahydro-1-methyl-4-phenyl-, ethyl ester" "4-carbethoxy-1-methyl-4-phenylazacycloheptane" "1-methyl-4-carbethoxy-4-phenylhexamethyleneimine" "1-methyl-4-carbethoxy-4-phenylhexamethylenimine" "4-carbethoxy-1-methyl-4-phenylhexamethylenimine" "ethyl hexahydro-1-methyl-4-phenyl-azepine-4-carboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -317230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     779.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=15620.0
 }

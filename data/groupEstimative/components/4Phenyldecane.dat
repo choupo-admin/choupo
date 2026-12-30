@@ -35,6 +35,7 @@ groups
 aliases     ( "decan-4-ylbenzene" "benzene, (1-propylheptyl)-" "decane, 4-phenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -142320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     663.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=193810.0
 }

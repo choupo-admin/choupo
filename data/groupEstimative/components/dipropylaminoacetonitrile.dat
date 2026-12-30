@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(dipropylamino)ethanenitrile" "(dipropylamino)acetonitrile" "di-n-propylaminoacetonitrile" "2-(dipropylamino)acetonitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   23960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     489.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=260440.0
 }

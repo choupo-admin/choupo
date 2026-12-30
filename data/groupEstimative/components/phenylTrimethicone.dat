@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethyl-[phenyl-bis(trimethylsilyloxy)silyl]oxy-silane" "phenyltris(trimethylsiloxy)silane" "phenyl-tris(trimethylsiloxy)silane" "polyphenylmethyl siloxane" "methyl phenyl polysiloxane" "trisiloxane, 1,1,1,5,5,5-hexamethyl-3-phenyl-3-((trimethylsilyl)oxy)-" "trisiloxane, 1,1,1,5,5,5-hexamethyl-3-phenyl-3-[(trimethylsilyl)oxy]-" "dow 556 fluid" "phenyl trimethyl siloxane" "phenyl trimethicone [inci]" "phenyl trimethicone [who-dd]" "tris(trimethylsiloxy)phenylsilane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -959540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1173.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-546210.0
 }

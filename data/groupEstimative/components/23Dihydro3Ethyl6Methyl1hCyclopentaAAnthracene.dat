@@ -35,6 +35,7 @@ groups
 aliases     ( "3-ethyl-6-methyl-2,3-dihydro-1h-cyclopenta[a]anthracene" "1h-cyclopent(a)anthracene, 3-ethyl-2,3-dihydro-6-methyl-" "1h-cyclopent[a]anthracene,3-ethyl-2,3-dihydro-6-methyl-" "2,3-dihydro-3-ethyl-6-methyl-cyclopenta[a]-anthracene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   189460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     495.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=465460.0
 }

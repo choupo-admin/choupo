@@ -35,6 +35,7 @@ groups
 aliases     ( "ethanol, 2,2'-[(octahydro-4,7-methano-5h-inden-5-ylidene)bis(4,1-phenyleneoxy)]bis-" "agn-pc-01vv2h" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -511950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     801.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=39200.0
 }

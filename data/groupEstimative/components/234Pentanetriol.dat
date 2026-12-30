@@ -35,6 +35,7 @@ groups
 aliases     ( "pentane-2,3,4-triol" "agn-pc-0cnier" "pentitol, 1,5-dideoxy-" "dl-arabinitol, 1,5-dideoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -619060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     474.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-426560.0
 }

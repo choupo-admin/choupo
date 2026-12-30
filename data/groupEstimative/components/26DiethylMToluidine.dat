@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-diethyl-3-methyl-aniline" "m-toluidine, 2,6-diethyl-" "2,6-diethyl-3-methylaniline" "benzenamine, 2,6-diethyl-3-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -34460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     511.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=191710.0
 }

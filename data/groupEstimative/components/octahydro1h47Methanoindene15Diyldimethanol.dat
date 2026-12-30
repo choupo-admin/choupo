@@ -35,6 +35,7 @@ groups
 aliases     ( "octahydro-4,7-methano-1h-indene-5,-dimethanol" "tricyclo(5.2.1.0'2,7)decane-4,8-dimethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -444250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     347.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-76460.0
 }

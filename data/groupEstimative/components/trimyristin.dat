@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-di(tetradecanoyloxy)propyl tetradecanoate" "glycerol trimyristate" "glyceryl trimyristate" "myristin" "myristic acid triglyceride" "propane-1,2,3-triyl tritetradecanoate" "1,2,3-tritetradecanoylglycerol" "tetradecanoic acid, 1,2,3-propanetriyl ester" "1,2,3-tritetradecanoyl-rac-glycerol" "tetradecanoic acid, 1,1',1''-(1,2,3-propanetriyl) ester" "myristin, tri-" "myristin, tri- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1929250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     2053.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-605530.0
 }

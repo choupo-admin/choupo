@@ -35,6 +35,7 @@ groups
 aliases     ( "3,3-dimethylpentan-2-one" "agn-pc-0d1hwn" "2-pentanone,3,3-dimethyl-" "c2h5c(ch3)2coch3" "2-pentanone, 3,3-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -309140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     416.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-118020.0
 }

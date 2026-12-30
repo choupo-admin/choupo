@@ -35,6 +35,7 @@ groups
 aliases     ( "anthracene-1,2,10-triol" "desoxyalizarin" "1,2,10-trihydroxyanthracene" "leucoalizarin" "leukoalizarin" "3,4-dihydroxyanthranol" "1,2,10-anthratriol" "3,4,9-trihydroxyanthracene" "1,2,10-anthracenetriol" "1,10-anthratriol" "1,10-anthracenetriol" "3,9,-trihydroxyanthracene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -257020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     450.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-80780.0
 }

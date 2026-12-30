@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(phenylcarbonyl)piperidin-4-one" "1-benzoylpiperidin-4-one" "1-benzoyl-4-piperidone" "4-piperidinone, 1-benzoyl-" "1-benzoyl-4-oxopiperidine" "1-benzoyl-4-piperidinone" "4-piperidone, 1-benzoyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -156410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     472.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=66100.0
 }

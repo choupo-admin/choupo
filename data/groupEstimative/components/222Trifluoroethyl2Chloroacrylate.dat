@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,2-tris(fluoranyl)ethyl 2-chloranylprop-2-enoate" "2-propenoic acid, 2-chloro-, 2,2,2-trifluoroethyl ester, homopolymer" "2,2,2-trifluoroethyla-chloroacrylate" "2,2,2-trifluoroethyl 2-chloroprop-2-enoate" "2-propenoic acid,2-chloro-, 2,2,2-trifluoroethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -960990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-833380.0
 }

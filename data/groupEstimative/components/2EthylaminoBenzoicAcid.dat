@@ -35,6 +35,7 @@ groups
 aliases     ( "n-ethylanthranilic acid" "benzoic acid, 2-(ethylamino)-" "2-ethylamino-benzoic acid" "anthranilic acid, n-ethyl-" "benzoic acid,2-(ethylamino)-" "anthranilic acid, n-ethyl- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -300830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     487.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-126840.0
 }

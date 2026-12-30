@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclobutylidenecyclobutane" "dicyclobutylidene" "bicyclobutylidine" "cyclobutylidinecyclobutane" "delta-1,1'-bicyclobutyl" "1,1'-bi(cyclobutylidene)" ".delta.-1,1'-bicyclobutyl" "cyclobutane, cyclobutylidine-" "cyclobutane, cyclobutylidine- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     361.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=139900.0
 }

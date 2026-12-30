@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 3-(4-methoxyphenyl)-2-oxidanyl-propanoate" "ethyl 2-hydroxy-3-(4-methoxyphenyl)propanoate" "lactic acid, 3-(p-methoxyphenyl)-, ethyl ester, d-" "2-hydroxy-3-(4-methoxy-phenyl)-propionic acid ethyl ester;benzenepropanoic acid, alpha-hydroxy-4-methoxy-, methyl ester;methyl 2-hydroxy-3-(4-methoxyphenyl)propanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -672960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     614.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-401690.0
 }

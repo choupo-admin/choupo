@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 3-[(1s)-1-methyl-2-oxidanylidene-cyclohexyl]propanoate" "(-)-methyl (s)-1-methyl-2-oxocyclohexanepropanoate" "methyl 3-[(1s)-1-methyl-2-oxocyclohexyl]propanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -655790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     596.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-372260.0
 }

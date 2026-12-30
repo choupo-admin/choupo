@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2-bis(ethylsulfanyl)ethane" "1,2-bis(ethylthio)ethane" "ethane, 1,2-bis(ethylthio)-" "ethane,2-bis(ethylthio)-" "dimethylenebis[ethyl sulfide]" "ethane,1,2-bis(ethylthio)-" "dcxdvgktbdnyrx-uhfffaoysa-" "ethyl 2-(ethylthio)ethyl sulfide" "1,2-diethyl mercapto ethane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -83430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     512.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=65880.0
 }

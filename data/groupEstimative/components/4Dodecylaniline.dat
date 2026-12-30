@@ -35,6 +35,7 @@ groups
 aliases     ( "p-dodecylaniline" "benzenamine, 4-dodecyl-" "p-dodecyl aniline" "4-dodecylphenylamine" "p-dodecylaniline, tech" "q234" "aniline,p-dodecyl- (6ci,7ci,8ci);(p-aminododecyl)benzene;1-(p-aminophenyl)dodecane;4-dodecylbenzenamine;4-dodecylphenylamine;4-n-dodecylaniline;p-dodecylaniline;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -156000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     796.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=269910.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(octan-2-ylamino)ethanol" "ethanol, 2-[(1-methylheptyl)amino]-" "ethanol, 2-((1-methylheptyl)amino)-" "2-((1-methylheptyl)amino)ethanol" "ethanol,2-[(1-methylheptyl)amino]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -353770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     627.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-16550.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-dimethylbut-2-ene" "tetramethylethylene" "2-butene, 2,3-dimethyl-" "1,1,2,2-tetramethylethylene" "2,3-dimethylbutene-2" "2-butene,3-dimethyl-" "1,2,2-tetramethylethylene" "2,3-dimethyl-2-butene solution" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -69530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     374.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=62760.0
 }

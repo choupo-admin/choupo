@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[(4-azanyl-3-ethyl-phenyl)methyl]-2-ethyl-aniline" "4,4'-methylenebis(2-ethylaniline)" "4,4'-methylenebis(2-ethylbenzenamine)" "bis(4-amino-3-ethylphenyl)methane" "4,4'-methylenebis(o-ethylaniline)" "aniline, 4,4'-methylenebis(o-ethyl-" "benzenamine, 4,4'-methylenebis(2-ethyl-" "benzenamine, 4,4'-methylenebis[2-ethyl-" "4,4'-methylene-bis(2-ethylbenzeneamine) [me-ddm]" "4,4'-methylene-bis(2-ethylaniline)" "4-[(4-amino-3-ethylphenyl)methyl]-2-ethylaniline" "aniline,4,4'-methylenebis[2-ethyl- (8ci);3,3'-diethyl-4,4'-diaminodiphenylmethane;4,4'-diamino-3,3'-diethyldiphenylmethane;4,4'-methylenebis(2-ethylaniline);4,4'-methylenebis(o-ethylaniline);4,4'-methylenebis[2-ethylbenzamine];araldite hy 350;c 100s (amine);h 256 (amine);hy 450;kayaharda-a;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   100550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     683.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=411460.0
 }

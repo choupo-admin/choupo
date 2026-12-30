@@ -40,6 +40,7 @@ groups
 aliases     ( "dibenzo(def,mno)chrysene-12-carboxaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   602010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     446.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=772730.0
 }

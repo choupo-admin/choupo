@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-(2,6-dimethylheptan-4-yloxy)ethoxy]ethanol" "2-(2-(1-isobutyl-3-methylbutoxy)ethoxy)ethanol" "ethanol, 2-(2-(1-isobutyl-3-methylbutoxy)ethoxy)-" "2-{2-[(2,6-dimethylheptan-4-yl)oxy]ethoxy}ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -744160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     707.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-295560.0
 }

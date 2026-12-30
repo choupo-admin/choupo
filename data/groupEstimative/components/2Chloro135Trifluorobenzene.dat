@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-1,3,5-tris(fluoranyl)benzene" "1-chloro-2,4,6-trifluorobenzene" "2-chloro-1,3,5-trifluoro-benzene" "2,4,6-trifluorochlorobenzene" "benzene,2-chloro-1,3,5-trifluoro-" "c146" "k946" "1-chloro-2,4,6-trifluorobenzene;2-chloro-1,3,5-trifluorobenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -569120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     393.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-513200.0
 }

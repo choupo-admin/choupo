@@ -35,6 +35,7 @@ groups
 aliases     ( "4-cyclododecyl-2,6-dimethyl-morpholine;ethanoic acid" "mehltaumittel" "cyclomorph" "meltox" "milban" "basf mehltaumittel" "dodemorfe [french]" "dodemorph acetate [bsi:iso]" "bas 238f" "acetate de dodemorphe [french]" "4-cyclododecyl-2,6-dimethylmorpholine acetate" "cyclododecyl-2,6-dimethylmorpholine acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -924990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1056.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-325800.0
 }

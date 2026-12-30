@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r)-2,3-dihydro-1h-inden-1-amine" "(r)-(-)-1-aminoindan" "(r)-(-)-1-aminoindane" "(r)-(-)-1-indanamine" "(r)-2,3-dihydro-1h-inden-1-amine" "(r)-1-aminoindan" "(1r)indanylamine" "r-ai" "rasagiline intermediate" "(r)-indan-1-ylamine" "(1r)-indan-1-amine" "(r)-(-)-indanamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   102560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     355.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=254880.0
 }

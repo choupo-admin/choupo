@@ -35,6 +35,7 @@ groups
 aliases     ( "3-azanyl-5-chloranyl-benzoic acid" "3-amino-5-chlorobenzoicacid" "3-amino-5-chloro-benzoic acid" "benzoic acid, 3-amino-5-chloro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -306440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     448.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-188180.0
 }

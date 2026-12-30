@@ -35,6 +35,7 @@ groups
 aliases     ( "tetrahydroisoquinoline" "1,2,3,4-tetrahydro-isoquinoline" "isoquinoline, 1,2,3,4-tetrahydro-" "1,2,3,4-tetrahydro isoquinoline" "tetrahydroisoquinolin" "thiq 6" "1,3,4-tetrahydroisoquinoline" "1,2,3,4-tetrahydroleucoline" "14099-81-1 (hydrochloride)" "1,2,3,4-tetrahydro-2-isoquinoline" "1,2,3,4-tetrahydro-2-azanaphthalene" "brd-k18436203-001-01-4" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   120760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     359.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=271750.0
 }

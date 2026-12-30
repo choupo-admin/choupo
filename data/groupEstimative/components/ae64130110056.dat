@@ -35,6 +35,7 @@ groups
 aliases     ( "6,11-dihydrobenzo[c][1]benzothiepine" "dibenzo[b,e]thiepin,6,11-dihydro-" "dibenzo(b,e)thiepin, 6,11-dihydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   256230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     478.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=380880.0
 }

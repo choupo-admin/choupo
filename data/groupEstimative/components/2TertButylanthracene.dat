@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(tert-butyl)anthracene" "anthracene, 2-(1,1-dimethylethyl)-" "anthracene,2-(1,1-dimethylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   172130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=409970.0
 }

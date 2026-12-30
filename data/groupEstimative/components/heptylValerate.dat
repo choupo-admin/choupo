@@ -35,6 +35,7 @@ groups
 aliases     ( "heptyl pentanoate" "pentanoic acid, heptyl ester" "valeric acid, heptyl ester" "pentanoic acid, heptylester" "valeric acid, heptyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -608290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     674.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-260210.0
 }

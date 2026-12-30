@@ -35,6 +35,7 @@ groups
 aliases     ( "n-cyclohexylcyclohexanamine" "cyclohexanamine, n-cyclohexyl-" "dicha" "n,n-dicyclohexylamine" "dodecahydrodiphenylamine" "dcha" "dicyklohexylamin" "n-cyclohexyl-cyclohexylamine" "n,n-diclohexylamine" "dicyclohexylammonium" "dicyclohexylamine nitrite" "di-cha" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -128900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     603.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=188450.0
 }

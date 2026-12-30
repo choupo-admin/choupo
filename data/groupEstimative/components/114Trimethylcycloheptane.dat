@@ -35,6 +35,7 @@ groups
 aliases     ( "cycloheptane, 1,1,4-trimethyl-" "agn-pc-00q3tx" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -206670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     562.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=32470.0
 }

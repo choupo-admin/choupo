@@ -35,6 +35,7 @@ groups
 aliases     ( "o-tolyl methylcarbinol" "methyl m-tolyl carbinol" "1-(2-methylphenyl)ethan-1-ol" "o-tolylmethylcarbinol" "alpha-2-dimethylbenzyl alcohol" "benzenemethanol, alpha,2-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -161540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     435.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-11580.0
 }

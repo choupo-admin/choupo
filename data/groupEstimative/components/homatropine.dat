@@ -35,6 +35,7 @@ groups
 aliases     ( "[(1r,5s)-8-methyl-8-azabicyclo[3.2.1]octan-3-yl] 2-oxidanyl-2-phenyl-ethanoate" "homatropin" "homoatropine" "homotropine" "mandelytropeine" "mandelyltropeine" "methylhomatropinum" "homatropine [ban]" "omatropina [dcit]" "3alpha-tropylmandelat" "tropinmandelsaeureester" "dl-mandelsaeure-tropylester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -425200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     578.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-40910.0
 }

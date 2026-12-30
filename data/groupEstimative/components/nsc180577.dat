@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-(dimethylamino)ethyl]-5-methyl-2-naphthalen-1-yl-hex-4-enamide" "alpha-prenyl-alpha-(2-dimethylaminoethyl)-1-naphthylacetamide" "acetamide, 2-(2-dimethylaminoethyl)-2-(3-methyl-2-butenyl)-2-(1-naphthyl)-" "1-naphthaleneacetamide, alpha-(2-dimethylaminoethyl)-alpha-(3-methyl-2-butenyl)-" "1-allyl-2-(2-hydroxyethyl)thiourea" "2-(2-dimethylaminoethyl)-5-methyl-2-naphthalen-1-ylhex-4-enamide" "1-naphthaleneacetamide, .alpha.-[2-(dimethylamino)ethyl]-.alpha.-(3-methyl-2-butenyl)-" "azocane-2-carboxylic acid;azepane-2-carboxylic acid;hexahydro-1h-azepine-2-carboxylic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   26780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     797.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=458190.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1,4-dimethyl-7-propan-2-ylidene-2,3,4,5,6,8-hexahydro-1h-azulene" "guaiene, beta-" "guaiene" "guaia-1(5),7(11)-diene" "azulene, 1,2,3,4,5,6,7,8-octahydro-1,4-dimethyl-7-(1-methylethylidene)-, (1s-cis)-" "1,4-dimethyl-7-(propan-2-ylidene)-1,2,3,4,5,6,7,8-octahydroazulene" "azulene, 1,2,3,4,5,6,7,8-octahydro-1,4-dimethyl-7-(1-methylethylidene)-, (1s,4s)-" "(1s-cis)-1,2,3,4,5,6,7,8-octahydro-7-isopropylidene-1,4-dimethylazulene" "1,2,3,4,5,6,7,8-octahydro-1,4-dimethyl-7-(1-methylethylidene)-azulene, (1s,cis)" "agn-pc-00po7l" "azulene, 1,2,3,4,5,6,7,8-octahydro-1,4-dimethyl-7-(1-methylethylidene)-" "azulene,1,2,3,4,5,6,7,8-octahydro-1,4-dimethyl-7-(1-methylethylidene)-, (1s,4s)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -130890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     557.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=196130.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-tert-butylcyclohexane-1-carboxylic acid" "trans-4-tert-butylcyclohexanecarboxylic acid" "cis-4-tert-butylcyclohexanecarboxylic acid" "trans-4-(tert-butyl)cyclohexanecarboxylic acid" "cyclohexanecarboxylic acid, 4-tert-butyl-, cis-" "cyclohexanecarboxylic acid, 4-tert-butyl-, trans-" "cyclohexanecarboxylic acid, 4-(1,1-dimethylethyl)-, cis-" "cyclohexanecarboxylic acid, 4-(1,1-dimethylethyl)-, trans-" "4-(tert-butyl)cyclohexanecarboxylic acid" "4-tert-butylcyclohexane carboxylic acid" "4-tert-butyl-1-cyclohexanecarboxylic acid" "u024" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -595410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     525.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-282590.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenyl-1,3-oxazinane" "1,3-oxazine, tetrahydro-2-phenyl-" "(2h)1,3-oxazine, tetrahydro-2-phenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -53070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     351.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=171770.0
 }

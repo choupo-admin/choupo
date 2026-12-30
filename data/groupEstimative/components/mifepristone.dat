@@ -35,6 +35,7 @@ groups
 aliases     ( "(8s,11r,13s,14s,17s)-11-[4-(dimethylamino)phenyl]-13-methyl-17-oxidanyl-17-prop-1-ynyl-1,2,6,7,8,11,12,14,15,16-decahydrocyclopenta[a]phenanthren-3-one" "mifegyne" "mifeprex" "corlux" "mifepriston" "mifepristona" "mifepristonum" "korlym" "mifepristonum [latin]" "ru486" "pictovir" "mifeprex (tn)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -15240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     874.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=545090.0
 }

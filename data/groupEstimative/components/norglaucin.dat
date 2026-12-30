@@ -35,6 +35,7 @@ groups
 aliases     ( "(6as)-1,2,9,10-tetramethoxy-5,6,6a,7-tetrahydro-4h-dibenzo[de,g]quinoline" "norglaucine" "d-n-norglaucine" "(+)-n-norglaucine" "o,o-dimethyllaurelliptine" "1,2,9,10-tetramethoxy-6a-alpha-noraporphine" "6a-alpha-noraporphine, 1,2,9,10-tetramethoxy-" "4h-dibenzo(de,g)quinoline, 5,6,6a,7-tetrahydro-1,2,9,10-tetramethoxy-, (s)-" "laurelliptine, o,o'-dimethyl-" "laurelliptine, o,o'-dimethyl- (7ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -382330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     559.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=83950.0
 }

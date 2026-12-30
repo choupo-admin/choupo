@@ -35,6 +35,7 @@ groups
 aliases     ( "3-prop-2-enoxypropanenitrile" "2-cyanoethyl allyl ether" "allyl 2-cyanoethyl ether" "propionitrile, 3-allyloxy-" "allyl beta-cyanoethyl ether" "propionitrile, beta-allyloxy-" "propanenitrile, 3-(2-propenyloxy)-" "3-allyloxypropannitril" "3-(allyloxy)propionitrile" "allyl .beta.-cyanoethyl ether" "beta-allyloxypropionitrile" "propionitrile, 3-(allyloxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -9080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     402.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=115660.0
 }

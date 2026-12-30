@@ -35,6 +35,7 @@ groups
 aliases     ( "tetradecyl ethanoate" "myristyl acetate" "1-tetradecanol, acetate" "1-tetradecanol, 1-acetate" "1-tetradecanol,1-acetate" "1-tetradecanol,acetate (7ci,8ci,9ci); 1-tetradecyl acetate; acetic acid tetradecan-1-yl ester;myristyl acetate; tetradecanol acetate; tetradecyl acetate; n-tetradecylacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -690850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     830.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-226530.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "bicyclo[2.2.1]hept-2-ene-5-carbaldehyde" "bicyclo[2.2.1]hept-5-ene-2-carboxaldehyde" "5-formylbicyclohept-2-ene" "5-norbornane-2-carboxaldehyde" "bicyclo[2.2.1]hept-5-en-2-carbaldehyd" "bicyclo[2.2.1]hept-5-ene-2-carbaldehyde" "bicyclo(2.2.1)hept-5-ene-2-carbaldehyde" "bicyclo(2.2.1)hept-5-ene-2-carboxaldehyde" "5-norbornene-2-carbaldehyde" "5-norbornene-2-carboxaldehyde, endo + exo" "5-norbornene-2-carboxaldehyde,endo and exo" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -117150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     245.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=48610.0
 }

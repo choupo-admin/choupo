@@ -35,6 +35,7 @@ groups
 aliases     ( "[(1r)-2-oxidanyl-1,2,2-triphenyl-ethyl] ethanoate" "(r)-(+)-1,1,2-triphenyl-1,2-ethanediol 2-acetate" "n506" "(2-hydroxy-1,2,2-triphenyl-ethyl) acetate" "(1r)-2-hydroxy-1,2,2-triphenylethyl acetate" "[(1r)-2-hydroxy-1,2,2-triphenylethyl] acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -271360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     747.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=24800.0
 }

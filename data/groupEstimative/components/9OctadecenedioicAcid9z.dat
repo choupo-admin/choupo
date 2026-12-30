@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-octadec-9-enedioic acid" "octadec-9-ene-1,18-dioic-acid" "9z-octadecenedioic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -998170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     956.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-506920.0
 }

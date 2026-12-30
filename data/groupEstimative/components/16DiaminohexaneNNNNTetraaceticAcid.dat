@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[6-[bis(2-hydroxy-2-oxoethyl)amino]hexyl-(2-hydroxy-2-oxoethyl)amino]ethanoic acid" "hexamethylenediaminetetraacetic acid" "hexamethylenedinitrilotetraacetic acid" "hexamethylenediamine-n,n,n',n'-tetraacetic acid" "2,2',2'',2'''-(hexane-1,6-diyldinitrilo)tetraacetic acid" "hdta" "2-({6-[bis(carboxymethyl)amino]hexyl}(carboxymethyl)amino)acetic acid" "2-[{6-[bis(carboxymethyl)amino]hexyl}(carboxymethyl)amino]acetic acid" "glycine,n,n'-1,6-hexanediylbis[n-(carboxymethyl)-" "2,2',2'',2'''-(hexane-1,6-diylbis(azanetriyl))tetraacetic acid" "2-[6-[bis(carboxymethyl)amino]hexyl-(carboxymethyl)amino]acetic acid" "1,6-diaminohexane-n,n,n inverted exclamation marka,n inverted exclamation marka-tetraacetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1598310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     946.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1087080.0
 }

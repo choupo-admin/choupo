@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethylhexan-1-amine" "1-dimethylaminohexane" "n,n-dimethyl-n-hexylamine" "hexyldimethylamine" "hexyl-dimethyl-amine" "1-hexanamine, n,n-dimethyl-" "hexylamine,n,n-dimethyl- (6ci,7ci,8ci);1-(dimethylamino)hexane;hexyldimethylamine;n,n-dimethyl-1-hexanamine;n,n-dimethyl-n-hexylamine;n,n-dimethylhexylamine;n-hexyldimethylamine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -140920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     483.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=127260.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "6-phenylhexan-1-ol" "benzenehexanol" "6-phenyl-n-hexanol" "6-phenylhexanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -206710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     567.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=25750.0
 }

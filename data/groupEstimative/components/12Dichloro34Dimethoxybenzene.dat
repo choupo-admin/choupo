@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2-bis(chloranyl)-3,4-dimethoxy-benzene" "1,2-dimethoxy-3,4-dichloro-benzene" "benzene, dichlorodimethoxy-" "benzene, dichloro-1,2-dimethoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -302250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     432.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-133860.0
 }

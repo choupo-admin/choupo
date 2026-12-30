@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-1-[3-(trifluoromethyl)phenyl]ethanol" "alpha-aminomethyl-m-trifluoromethylbenzyl alcohol" "benzyl alcohol, alpha-aminomethyl-m-trifluoromethyl-" "3-trifluoromethylphenylethanolamine" "benzenemethanol, a-(aminomethyl)-3-(trifluoromethyl)-" "benzylalcohol, a-(aminomethyl)-m-(trifluoromethyl)-(8ci); 2-amino-1-[3-(trifluoromethyl)phenyl]ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -724830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     543.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-526720.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "benzamide, 3-ethoxy-" "m-ethoxybenzamide" "3-ethoxy-benzamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -215040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     483.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-39790.0
 }

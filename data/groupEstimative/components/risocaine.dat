@@ -35,6 +35,7 @@ groups
 aliases     ( "propyl 4-azanylbenzoate" "propyl 4-aminobenzoate" "propaesin" "propazyl" "propesine" "propylcain" "raythesin" "keloform p" "propesin" "propyl p-aminobenzoate" "4-(propoxycarbonyl)aniline" "propyl-p-aminobenzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -308160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     535.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-107820.0
 }

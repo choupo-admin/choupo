@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-octadecanoyloxyethoxy)ethyl octadecanoate" "octadecanoic acid, oxydi-2,1-ethanediyl ester" "octadecanoic acid, 1,1'-(oxydi-2,1-ethanediyl) ester" "witconol cad" "oxydiethylene stearate" "oxydiethane-1,2-diyl distearate" "stearic acid, oxydiethylene ester" "oxydi-2,1-ethanediyl dioctadecanoate" "oxydiethane-2,1-diyl dioctadecanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1635710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1827.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-439820.0
 }

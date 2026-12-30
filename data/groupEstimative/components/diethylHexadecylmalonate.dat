@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl 2-hexadecylpropanedioate" "diethyl 2-hexadecylmalonate" "hexadecyl-malonic acid, diethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1157890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1144.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-480400.0
 }

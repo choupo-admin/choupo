@@ -35,6 +35,7 @@ groups
 aliases     ( "pentyl 2-chloranylethanoate" "chloroacetic acid, pentyl ester" "pentyl 2-chloroacetate" "pentyl chloroacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -520830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     513.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-314240.0
 }

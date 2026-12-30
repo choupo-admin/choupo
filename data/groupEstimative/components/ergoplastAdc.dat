@@ -35,6 +35,7 @@ groups
 aliases     ( "dicyclohexyl hexanedioate" "dicyclohexyl adipate" "adipic acid, dicyclohexyl ester" "hexanedioic acid, dicyclohexyl ester" "adipic acid dicyclohexyl ester" "hexanedioic acid, 1,6-dicyclohexyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -940770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     898.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-471160.0
 }

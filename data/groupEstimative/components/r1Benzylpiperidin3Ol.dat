@@ -35,6 +35,7 @@ groups
 aliases     ( "(3r)-1-(phenylmethyl)piperidin-3-ol" "(3r)-1-benzylpiperidin-3-ol" "(r)-1-benzyl-3-hydroxypiperidine" "(r)-1-benzyl-3-piperidinol" "(r)-1-n-benzyl-3-hydroxy-piperidine" "(r)-(-)-1-benzyl-3-hydroxypiperidine" "(r)-( pound inverted question mark)-1-benzyl-3-hydroxypiperidinol" "n-bz-3-r-piperidinol" "(r)-n-benzyl-3-hydroxypiperidine" "(r)-1-benzyl-3-hydroxyl-piperidine" "3-piperidinol, 1-(phenylmethyl)-, (3r)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -78700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     533.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=173080.0
 }

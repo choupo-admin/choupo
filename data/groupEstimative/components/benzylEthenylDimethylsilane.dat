@@ -40,6 +40,7 @@ groups
 aliases     ( "ethenyl-dimethyl-(phenylmethyl)silane" "benzyl(dimethyl)vinylsilane" "vinyldimethylbenzylsilane" "benzyl-ethenyl-dimethylsilane" "benzene,[(ethenyldimethylsilyl)methyl]-" "silane,benzyldimethylvinyl- (7ci,8ci); silane, ethenyldimethyl(phenylmethyl)- (9ci);benzyldimethylvinylsilane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -20030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     599.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=137230.0
 }

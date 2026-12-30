@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl 2-tert-butylpropanedioate" "diethyl tert-butylmalonate" "diethyl (1,1-dimethylethyl)malonate" "diethyl 2-tert-butylmalonate" "2-tert-butyl-propanedioic acid diethyl ester" "propanedioic acid,2-(1,1-dimethylethyl)-, 1,3-diethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -918960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     638.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-578600.0
 }

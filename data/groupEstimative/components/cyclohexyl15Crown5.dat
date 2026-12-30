@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5,8,11,14-pentaoxabicyclo[13.4.0]nonadecane" "tetradecahydro-1,4,7,10,13-benzopentaoxacyclopentadecine" "cyclohexano-15-crown-5" "monocyclohexyl-15-crown-5" "tetradecahydro-1,4,7,10,13-benzopentaoxacyclopentadecin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -926770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     523.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-399400.0
 }

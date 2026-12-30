@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-azanyl-3,4,5-trimethoxy-benzoate" "methyl 3,4,5-trimethoxyanthranilate" "benzoic acid, 2-amino-3,4,5-trimethoxy-, methyl ester" "anthranilic acid, 3,4,5-trimethoxy-, methyl ester" "benzoic acid,2-amino-3,4,5-trimethoxy-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -759870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     590.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-443290.0
 }

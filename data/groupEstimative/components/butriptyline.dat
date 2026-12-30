@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(6,11-dihydro-5h-dibenzo[1,2-a:1',2'-e][7]annulen-11-yl)-n,n,2-trimethyl-propan-1-amine" "butriptylene" "evadyne" "butriptyline [inn:ban]" "butriptylinum [inn-latin]" "butriptyline hydrochloride" "evadene" "(.+-.)-evadyne" "butriptylene hydrochloride" "10,11-dihydro-n,n,beta-trimethyl-5h-dibenzo(a,d)cycloheptene-5-propylamine" "3-(10,11-dihydro-5h-dibenzo[a,d][7]annulen-5-yl)-n,n,2-trimethylpropan-1-amine" "5h-dibenzo(a,d)cycloheptene-5-propanamine, 10-11-dihydro-n,n,beta-trimethyl-, (+-)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   108400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     665.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=500590.0
 }

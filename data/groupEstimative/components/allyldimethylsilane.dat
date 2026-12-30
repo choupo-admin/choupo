@@ -36,6 +36,7 @@ groups
 aliases     ( "dimethyl(prop-2-enyl)silicon" "silane, dimethyl-2-propenyl-" "silane, dimethyl-2-propen-1-yl-" "allyl(dimethyl)silane" "allyl-dimethyl-silane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -76910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     418.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=26680.0
 }

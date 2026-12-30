@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-(1-oxidanylbutan-2-ylamino)ethylamino]butan-1-ol" "tibutol" "ethambutol, racemic mixture" "aethambutolum" "diambutol" "d-ethambutol" "1-butanol, 2,2'-(1,2-ethanediyldiimino)bis-" "etambutolo [dcit]" "ethambutolum [inn-latin]" "miambutol" "ethambutol [inn:ban]" "1-butanol, 2,2'-(1,2-ethanediyldiimino)bis-, (r)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -457810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     709.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-66420.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(ethylsulfanylmethyl)thiirane" "ethylthiothiiran-2-ylmethane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   13400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     372.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=124950.0
 }

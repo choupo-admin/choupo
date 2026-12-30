@@ -35,6 +35,7 @@ groups
 aliases     ( "3,3-bis[3,4-bis(oxidanyl)phenyl]-2-benzofuran-1-one" "pyrocatecholphthalein" "phthalide, 3,3-bis(3,4-dihydroxyphenyl)-" "1(3h)-isobenzofuranone, 3,3-bis(3,4-dihydroxyphenyl)-" "phthalide,3-bis(3,4-dihydroxyphenyl)-" "3,3-bis(3,4-dihydroxyphenyl)-2-benzofuran-1-one" "1(3h)-isobenzofuranone,3-bis(3,4-dihydroxyphenyl)-" "3,3-bis(3,4-dihydroxyphenyl)isobenzofuran-1(3h)-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -684170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     706.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-404270.0
 }

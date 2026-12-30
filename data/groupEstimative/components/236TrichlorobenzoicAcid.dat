@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3,6-tris(chloranyl)benzoic acid" "benzabar" "trysben" "tribac" "fen-all" "benzoic acid, 2,3,6-trichloro-" "tcba" "benzac 1,281" "2,3,6-tcba" "2,3,6-tba" "2,3,6-trichloro-benzoic acid" "2,3,6-tba(the herbicide)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -383180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     457.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-288120.0
 }

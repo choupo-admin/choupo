@@ -35,6 +35,7 @@ groups
 aliases     ( "5-ethenyl-2-methyl-pyridine" "5-ethenyl-2-methylpyridine" "2-picoline, 5-vinyl-" "pyridine, 5-ethenyl-2-methyl-" "2-methyl-5-vinyl-pyridine" "2-mvp" "pyridine, 2-methyl-5-vinyl-" "pyridine, 2-methyl-5-vinyl" "mvp" "5-vinyl-2-methylpyridine homopolymer" "pyridine, 5-ethenyl-2-methyl-, homopolymer" "poly(2-methyl-5-vinylpyridine)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   174830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     363.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=284150.0
 }

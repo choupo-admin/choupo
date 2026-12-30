@@ -35,6 +35,7 @@ groups
 aliases     ( "6-methoxy-7,8-bis(oxidanyl)chromen-2-one" "7,8-dihydroxy-6-methoxycoumarin" "7,8-dihydroxy-6-methoxy-2h-chromen-2-one" "2h-1-benzopyran-2-one, 7,8-dihydroxy-6-methoxy-" "7,8-dihydroxy-6-methoxychromen-2-one" "coumarin, 7,8-dihydroxy-6-methoxy-" "7,8-dihydroxy-6-methoxy-2-benzopyrone" "brd-k76587808-001-03-8" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -683180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     437.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-487620.0
 }

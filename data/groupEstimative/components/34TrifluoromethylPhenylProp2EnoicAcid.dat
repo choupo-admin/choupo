@@ -35,6 +35,7 @@ groups
 aliases     ( "agn-pc-00bzl3" "trans-4-(trifluoromethyl)cinnamic acid;3-(4-trifluoromethylphenyl)acrylyc acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -854800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     535.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-709180.0
 }

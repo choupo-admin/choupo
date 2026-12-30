@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-dimethylhexa-1,3,5-triene" "1,3,5-hexatriene, 2,5-dimethyl-, (z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   140050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     443.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=255280.0
 }

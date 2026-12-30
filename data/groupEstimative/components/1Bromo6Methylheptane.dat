@@ -35,6 +35,7 @@ groups
 aliases     ( "1-bromanyl-6-methyl-heptane" "heptane, 1-bromo-6-methyl-" "bromo-iso-octane" "bromo-iso-octane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -187400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     509.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=28360.0
 }

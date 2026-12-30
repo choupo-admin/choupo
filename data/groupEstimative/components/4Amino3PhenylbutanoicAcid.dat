@@ -35,6 +35,7 @@ groups
 aliases     ( "4-azanyl-3-phenyl-butanoic acid" "phenibut" "phenylgamma" "fenibut" "fenigam" "fenigama" "phenigam" "phenigama" "phenylgam" "pgaba" "phgaba" "4-amino-3-phenylbutyric acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -334960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     534.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-134170.0
 }

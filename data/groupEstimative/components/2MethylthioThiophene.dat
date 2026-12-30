@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylsulfanylthiophene" "thiophene, 2-(methylthio)-" "2-(methylsulfanyl)thiophene" "2-methylthiothiophene" "2-methylthio-thiophene" "thiophene,2-(methylthio)-" "2-(methylthio)thiophene;methyl 2-thienyl sulfide;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   125510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     373.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=158750.0
 }

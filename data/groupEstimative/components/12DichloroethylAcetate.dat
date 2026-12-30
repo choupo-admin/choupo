@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2-bis(chloranyl)ethyl ethanoate" "acetic acid 1,2-dichloroethyl ester" "ethanol, 1,2-dichloro-, acetate" "ethanol,1,2-dichloro-, acetate" "ethanol, 1,2-dichloro-,1-acetate" "1,2-dichlorethylester kyseliny octove" "1,2-dichloroethylester kyseliny octove" "ethanol,1,2-dichloro-, acetate (6ci,7ci,8ci,9ci); 1,2-dichloroethanol acetate;1,2-dichloroethyl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -479930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     420.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-353870.0
 }

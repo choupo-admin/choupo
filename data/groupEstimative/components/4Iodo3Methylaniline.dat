@@ -35,6 +35,7 @@ groups
 aliases     ( "4-iodanyl-3-methyl-aniline" "4-iodo-3-methylaniline," "ambap4949-69-3" "benzenamine,4-iodo-3-methyl-" "m-toluidine,4-iodo- (7ci,8ci); 4-iodo-3-methylaniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   136440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     417.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=225780.0
 }

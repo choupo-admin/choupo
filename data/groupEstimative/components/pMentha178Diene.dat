@@ -35,6 +35,7 @@ groups
 aliases     ( "1-methylidene-4-prop-1-en-2-yl-cyclohexane" "trans-p-mentha-1(7),8-diene" "1-methylene-4-(1-methylvinyl)cyclohexane" "1-methylidene-4-prop-1-en-2-ylcyclohexane" "cyclohexane, 1-methylene-4-(1-methylethenyl)-" "cyclohexane,1-methylene-4-(1-methylethenyl)-" "p-mentha-1(7),8-diene(8ci); 1(7),8-p-menthadiene; 1-isopropenyl-4-methylenecyclohexane;pseudolimonen; pseudolimonene; y-limonene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   4470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     480.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=190140.0
 }

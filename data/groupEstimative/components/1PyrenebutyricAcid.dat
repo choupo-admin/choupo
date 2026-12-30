@@ -35,6 +35,7 @@ groups
 aliases     ( "4-pyren-1-ylbutanoic acid" "1-pyrenebutanoic acid" "4-(pyren-1-yl)butanoic acid" "1-pyrenylbutyric acid" "pyrene-3-butyric acid" "4-(1-pyrenyl)butyric acid" "4-pyrenylbutanoic acid" "pyrenebutanoic acid" "1-pyrenebutyrate" "pyrene-1-butyric acid" "gamma-(3-pyrenyl)butyric acid" "qxyrrcojhnzvdj-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -76530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     534.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=171320.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "7-(ethylamino)-6-methyl-4-(trifluoromethyl)chromen-2-one" "7-(ethylamino)-6-methyl-4-(trifluoromethyl)-2h-chromen-2-one" "2h-1-benzopyran-2-one, 7-(ethylamino)-6-methyl-4-(trifluoromethyl)-" "bim-0005339.p001" "7-(ethylamino)-6-methyl-4-(trifluoromethyl)-2-benzopyrone" "2h-1-benzopyran-2-one,7-(ethylamino)-6-methyl-4-(trifluoromethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -824810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     574.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-559580.0
 }

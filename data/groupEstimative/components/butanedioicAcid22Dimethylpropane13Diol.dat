@@ -35,6 +35,7 @@ groups
 aliases     ( "butanedioicacid,polymerwith2,2-dimethyl-1,3-propanediol;succinate neopentylglycol polyester;poly(neopentyl glycol succinate);neopentyl glycol succinate polyester;poly(neopentyl glycol succinate) [liquid phase for gc]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1354460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     783.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1038480.0
 }

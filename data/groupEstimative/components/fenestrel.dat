@@ -35,6 +35,7 @@ groups
 aliases     ( "5-ethyl-6-methyl-4-phenyl-cyclohex-3-ene-1-carboxylic acid" "demethoxyhoggolic acid" "fenestrelum [inn-latin]" "2-methyl-3-ethyl-4-phenyl-4-cyclohexene carboxylic acid" "5-ethyl-6-methyl-4-phenyl-3-cyclohexene-1-carboxylic acid" "5-ethyl-6-methyl-4-phenylcyclohex-3-ene-1-carboxylic acid" "3-cyclohexene-1-carboxylic acid, 5-ethyl-6-methyl-4-phenyl-" "2-methyl-3-ethyl-4-phenyl-delta(sup 4)-cyclohexenecarboxylic acid" "fenestrelo" "fenestrelum" "fenestrel (usan)" "fenestrel [usan:inn]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -427360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     567.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-118300.0
 }

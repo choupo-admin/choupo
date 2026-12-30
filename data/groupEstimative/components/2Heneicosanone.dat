@@ -35,6 +35,7 @@ groups
 aliases     ( "henicosan-2-one" "heneicosa-2-one" "heneicosan-2-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -589350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1000.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-2980.0
 }

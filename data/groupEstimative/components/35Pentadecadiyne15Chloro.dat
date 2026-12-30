@@ -35,6 +35,7 @@ groups
 aliases     ( "15-chloranylpentadeca-3,5-diyne" "15-chloropentadeca-3,5-diyne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   175930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     717.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=469090.0
 }

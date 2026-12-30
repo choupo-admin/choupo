@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 3-methylpentanoate" "valeric acid, 3-methyl-, methyl ester" "pentanoic acid, 3-methyl-, methyl ester" "methyl (3r)-3-methylpentanoate" "pentanoic acid,3-methyl-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -510370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     470.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-304750.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "5-bromanylnaphthalen-1-amine" "5-bromo-naphthalen-1-ylamine" "1-amino-5-bromonaphthalene" "5-bromo-1-naphthylamine" "1-naphthalenamine, 5-bromo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   215050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     420.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=313890.0
 }

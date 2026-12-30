@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2,2,3,3,3-pentakis(fluoranyl)propanoate" "methyl perfluoropropionate" "methyl 2,2,3,3,3-pentafluoropropanoate" "pentafluoropropionic acid methyl ester" "methylpentafluoropropionate" "methyl pentafluoropropanoate" "2,2,3,3,3-pentafluoro-propionic acid methyl ester" "propanoic acid, pentafluoro-, methyl ester" "perfluoropropionic acid, methyl ester" "propionic acid, pentafluoro-, methyl ester" "propanoic acid, 2,2,3,3,3-pentafluoro-, methyl ester" "methyl perfluoropropanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1441220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     443.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1295940.0
 }

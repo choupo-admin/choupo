@@ -35,6 +35,7 @@ groups
 aliases     ( "2-oxidanylidenepentanedioic acid" "2-oxopentanedioic acid" "alpha-ketoglutaric acid" "2-oxoglutaric acid" "2-oxoglutarate" "oxoglutaric acid" "alpha-ketoglutarate" "2-ketoglutarate" "alphaketoglutaric acid" "2-oxo-1,5-pentanedioic acid" "glutaric acid, alpha keto" "pentanedioic acid, 2-oxo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -959650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     483.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-825520.0
 }

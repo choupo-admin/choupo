@@ -35,6 +35,7 @@ groups
 aliases     ( "6-ethyl-3-methyl-oct-6-en-1-ol" "supermuguet" "6-octen-1-ol, 6-ethyl-3-methyl-" "agn-pc-00paup" "6-octen-1-ol,6-ethyl-3-methyl-" "(z)-6-ethyl-3-methyloct-6-en-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -320450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     615.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-25850.0
 }

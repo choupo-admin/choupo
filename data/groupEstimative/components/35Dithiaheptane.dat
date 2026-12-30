@@ -35,6 +35,7 @@ groups
 aliases     ( "ethylsulfanylmethylsulfanylethane" "bis(ethylthio)methane" "methane, bis(ethylthio)-" "formaldehyde diethyl mercaptal" "ethane, 1,1'-[methylenebis(thio)]bis-" "di(ethylthio)methane" "methylenebis[ethyl sulfide]" "formaldehyde diethyl dithioacetal" "ethane,1'-[methylenebis(thio)]bis-" "1,1'-[methylenebis(thio)]bis-ethane" "{[(ethylsulfanyl)methyl]sulfanyl}ethane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -62790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     473.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=57460.0
 }

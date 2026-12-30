@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(4-methoxycarbonylphenyl)prop-2-enoic acid" "benzoic acid, 4-(2-carboxyethenyl)-, 1-methyl ester" "1-methyl 4-(2-carboxyvinyl)benzoate" "4-(2-carboxy-vinyl)benzoic acid methyl ester" "(z)-3-[4-(methoxycarbonyl)phenyl]-2-propenoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -595640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     569.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-429540.0
 }

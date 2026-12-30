@@ -35,6 +35,7 @@ groups
 aliases     ( "5-(chloromethyl)-1,2,3-trimethoxy-benzene" "5-(chloromethyl)-1,2,3-trimethoxybenzene" "benzene, 5-(chloromethyl)-1,2,3-trimethoxy-" "5-(chloromethyl)pyrogallol trimethyl ether" "3,4,5-trimethoxybenzylchloride" "1-(chloromethyl)-2,4,5-trimethoxybenzene" "benzene,5-(chloromethyl)-1,2,3-trimethoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -460010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     487.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-210090.0
 }

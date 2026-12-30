@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(2-azanyl-3-methyl-butanoyl)amino]ethanoic acid" "l-valylglycine" "2-[(2-amino-3-methylbutanoyl)amino]acetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -573960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     581.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-313810.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(2s,3r,4s,5r)-3,4,5,6-tetrakis(oxidanyl)oxane-2-carboxylic acid" "pectate" "d-(+)-galacturonic acid monohydrate" "(2s,3r,4s,5r)-3,4,5,6-tetrahydroxyoxane-2-carboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1285400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     395.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-984060.0
 }

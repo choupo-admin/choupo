@@ -35,6 +35,7 @@ groups
 aliases     ( "4-azanyl-2-oxidanyl-benzoic acid;quinolin-8-ol" "di-8-oxyquinoline-n-aminosalicylic acid" "salicylic acid, (bis(8-hydroxyquinolyl)amino)-" "benzoic acid, 4-amino-2-hydroxy-, compd. with 8-quinolinol (1:2)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -485140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1011.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-96220.0
 }

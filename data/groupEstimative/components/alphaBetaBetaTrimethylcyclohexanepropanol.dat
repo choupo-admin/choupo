@@ -35,6 +35,7 @@ groups
 aliases     ( "4-cyclohexyl-3,3-dimethyl-butan-2-ol" "4-cyclohexyl-3,3-dimethylbutan-2-ol" "cyclohexanepropanol, alpha,beta,beta-trimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -402950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     595.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-61810.0
 }

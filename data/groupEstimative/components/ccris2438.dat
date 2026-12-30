@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methylbenzo[a]pyrene" "4-methylbenzo(a)pyrene" "4-methyl-benzo[a]pyrene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   432700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     404.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=620670.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "5-oxidanylidene-5-thiophen-2-yl-pentanoic acid" "5-oxo-5-thien-2-ylpentanoic acid" "5-oxo-5-(2-thienyl)pentanoic acid" "4-(2-thienoyl)butyric acid" "2-thiophenepentanoicacid, d-oxo-" "5-oxo-5-thiophen-2-ylpentanoic acid" "5-oxo-5-(thiophen-2-yl)pentanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -461770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     547.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-313520.0
 }

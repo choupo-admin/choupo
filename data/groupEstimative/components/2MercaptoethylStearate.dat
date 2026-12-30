@@ -35,6 +35,7 @@ groups
 aliases     ( "2-sulfanylethyl octadecanoate" "2-sulfanylethyl stearate" "octadecanoic acid, 2-mercaptoethyl ester" "2-mercaptoethyl octadecanoate" "octadecanoic acid,2-mercaptoethyl ester" "stearicacid, 2-mercaptoethyl ester (8ci); ethanol, 2-mercapto-, 1-stearate (8ci);2-mercaptoethyl stearate; mercaptoethyl stearate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -734930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1048.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-163460.0
 }

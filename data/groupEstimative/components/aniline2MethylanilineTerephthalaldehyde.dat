@@ -40,6 +40,7 @@ groups
 aliases     ( "aniline;2-methylaniline;terephthalaldehyde" "1,4-benzenedicarboxaldehyde, polymer with benzeneamine and 2-methylbenzeneamine, maleated" "1,4-benzenedicarboxaldehyde, polymer with benzenamine and 2-methylbenzenamine, maleated" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   207120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1122.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=455210.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(phenylsulfanylmethyl)cyclopent-2-en-1-one" "2-(phenylthiomethyl)cyclopent-2-en-1-one" "2-((phenylthio)methyl)-2-cyclopenten-1-one" "2-cyclopenten-1-one,2-[(phenylthio)methyl]-" "2-[(phenylsulfanyl)methyl]-2-cyclopenten-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -23180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     448.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=137690.0
 }

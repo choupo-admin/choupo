@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[3,5-bis(trifluoromethyl)phenyl]ethanoic acid" "2-(3,5-bis(trifluoromethyl)phenyl)acetic acid" "fxffr c1vq exfff" "mbt-paa" "2-[3,5-di(trifluoromethyl)phenyl]acetic acid" "2-[3,5-bis(trifluoromethyl)phenyl]acetic acid" "3,5-di(trifluoromethyl) phenylacetic acid" "[3,5-bis(trifluoromethyl)phenyl]acetic acid" "benzeneacetic acid, 3,5-bis(trifluoromethyl)-" "3,5-di(trifluoromethyl)phenylacetic acid" "3,5-bis(trifluoromethyl)phenylaceticacid" "3,5-bis-trifluoromethylphenylacetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1580570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     592.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1380620.0
 }

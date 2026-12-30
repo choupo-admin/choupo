@@ -35,6 +35,7 @@ groups
 aliases     ( "picolinaldehyde, cyclic ethylene acetal" "pyridine, 2-(1,3-dioxolan-2-yl)-" "2-(1,3-dioxalan-2-yl)pyridine" "pyridine,3-dioxolan-2-yl)-" "2-pyridinecarboxaldehyde,2-ethanediyl acetal" "2-pyridinecarboxaldehyde, cyclic 1,2-ethanediyl acetal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -142650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     220.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=70250.0
 }

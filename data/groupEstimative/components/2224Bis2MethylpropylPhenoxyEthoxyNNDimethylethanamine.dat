@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[2,4-bis(2-methylpropyl)phenoxy]ethoxy]-n,n-dimethyl-ethanamine" "ethanamine, 2-(2-(bis(2-methylpropyl)phenoxy)ethoxy)-n,n-dimethyl-" "ethanamine, 2-[2-[bis(2-methylpropyl)phenoxy]ethoxy]-n,n-dimethyl-" "2-[2-[2,4-bis(2-methylpropyl)phenoxy]ethoxy]-n,n-dimethylethanamine" "diisobutylphenoxyethoxyethyldimethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -450010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     835.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=106570.0
 }

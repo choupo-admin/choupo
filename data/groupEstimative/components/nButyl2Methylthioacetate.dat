@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl 2-methylsulfanylethanoate" "acetic acid, (methylthio)-, butyl ester" "acetic acid, 2-(methylthio)-, butyl ester" "butyl (methylthio)acetate" "butyl 2-methylsulfanylacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -463220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     541.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-269190.0
 }

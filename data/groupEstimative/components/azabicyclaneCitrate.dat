@@ -35,6 +35,7 @@ groups
 aliases     ( "(1s,5r)-9-methoxy-3-methyl-9-phenyl-3-azabicyclo[3.3.1]nonane;2-oxidanylpropane-1,2,3-tricarboxylic acid" "(1r,5s)-9-methoxy-3-methyl-9-phenyl-3-azabicyclo[3.3.1]nonane 2-hydroxypropane-1,2,3-tricarboxylate(1:1)" "9-beta-methoxy-9-alpha-phenyl-3-methyl-3-azabicyclo(3.3.1)nonane citrate" "3-azabicyclo(3.3.1)nonane, 9-methoxy-3-methyl-9-phenyl-, citrate (1:1), stereoisomer" "4-beta-methoxy-1-methyl-4-alpha-phenyl-3-alpha,5-alpha-propanopiperidine hydrogen citrate" "3-azabicyclo(3.3.1)nonane, 9-methoxy-3-methyl-9-phenyl-, syn-, 2-hydroxy-1,2,3-propanetricarboxylate (1:1)" "9-methoxy-3-methyl-9-phenyl-3-azabicyclo(3.3.1)nonane syn-, 2-hydroxy-1,2,3-propanetricarboxylate (1:1)" "2-hydroxypropane-1,2,3-tricarboxylic acid; (1s,5r)-9-methoxy-3-methyl-9-phenyl-3-azabicyclo[3.3.1]nonane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1520800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1099.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-933820.0
 }

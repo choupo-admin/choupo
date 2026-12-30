@@ -35,6 +35,7 @@ groups
 aliases     ( "1,4-bis(bromanyl)butane" "tetramethylene dibromide" "butane, 1,4-dibromo-" "tetramethylene bromide" "1,4-dibrombutan" "tetramethylenebromide" "1,4-butylene bromide" "alpha,omega-dibromobutane" "1,4-dibrombutan [german]" "dbb" "butane,4-dibromo-" "1,4-dibromo-butane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -73230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     413.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=11440.0
 }

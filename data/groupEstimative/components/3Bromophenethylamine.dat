@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3-bromophenyl)ethanamine" "2-(3-bromo-phenyl)-ethylamine" "2-(3-bromophenyl)ethylamine" "2-(3-bromo-phenyl)-ethylamine hydrochloride" "3-bromophenethylaime" "3-bromobenzeneethylamine" "3-bromo-benzeneethanamine" "2-(3-bromophenyl)ethan-1-amine" "benzeneethanamine, 3-bromo-" "2-(3-bromophenyl)ethanamine;2-(3-bromophenyl)ethylamine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   76730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     457.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=200030.0
 }

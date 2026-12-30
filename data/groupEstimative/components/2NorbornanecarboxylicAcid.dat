@@ -35,6 +35,7 @@ groups
 aliases     ( "bicyclo[2.2.1]heptane-3-carboxylic acid" "bicyclo[2.2.1]heptane-2-carboxylic acid" "norbornane-2-carboxylic acid" "bicyclo(2.2.1)heptane-2-carboxylic acid" "2-norbornanecarboxylic acid, endo-" "bicyclo(2.2.1)heptane-2-carboxylic acid, endo-" "bicyclo[2.2.1]heptane-2-carboxylic acid, endo-" "(1s,2s,4s)-bicyclo[2.2.1]heptane-2-carboxylic acid" "bicyclo[2.2.1]heptane-2-carboxylic acid, (1s,2s,4s)-" "agn-pc-00h0r9" "bicyclo[2.2.1]heptane-2-carboxylicacid" "2-norbornanecarboxylicacid (6ci,7ci,8ci);2-norcamphanecarboxylic acid (4ci);" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -439620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     317.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-225740.0
 }

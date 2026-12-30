@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(1-ethoxy-1-oxidanylidene-propan-2-yl) but-2-enedioate" "bis(1-ethoxy-1-oxopropan-2-yl) but-2-enedioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1494750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     880.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1099140.0
 }

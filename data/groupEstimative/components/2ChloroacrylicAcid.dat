@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranylprop-2-enoic acid" "2-propenoic acid, 2-chloro-" "chloroacrylic acid" "acrylic acid, 2-chloro-" ".alpha.-chloroacrylic acid" "2-chloroprop-2-enoic acid" "2-chloro-2-propenoic acid" "2-chloroacrylate" "alpha-chloroacrylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -355620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     350.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-302170.0
 }

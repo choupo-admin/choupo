@@ -35,6 +35,7 @@ groups
 aliases     ( "morpholine, 4-(2-chloroethyl)-" "morpholinoethyl chloride" "beta-chloroethylmorpholine" "n-(chloroethyl)morpholine" "2-morpholinoethyl chloride" "n-(2-chloroethyl)morpholine" "4-(2-chloro-ethyl)-morpholine" "2-(4-morpholinyl)ethyl chloride" "4-(2-chloroethyl)morpholine, hydrochloride" "1-chloro-2-morpholinoethane;1-morpholino-2-chloroethane;2-(4-morpholinyl)ethyl chloride;2-morpholino-1-chloroethane;2-morpholinoethyl chloride;4-(2-chloroethyl)morpholine;morpholinoethyl chloride;n-(2-chloroethyl)morpholine;n-(chloroethyl)morpholine;b-chloroethylmorpholine;b-morpholinoethyl chloride;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -166560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     379.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=56630.0
 }

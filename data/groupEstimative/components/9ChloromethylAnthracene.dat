@@ -35,6 +35,7 @@ groups
 aliases     ( "9-chloromethylanthracene" "9-chloromethyanthracene" "9-anthracenylmethyl chloride" "anthracene, 9-(chloromethyl)-" "anthracene, 9-chloromethyl-" "9-chloromethyl anthracene" "pcvrsxxpgxrvez-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   227060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     437.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=369940.0
 }

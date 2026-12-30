@@ -35,6 +35,7 @@ groups
 aliases     ( "hexadec-9-enoic acid" "palmitelaidic acid" "9-hexadecenoic acid, (9z)-" "9-hexadecenoicacid, (e)- (8ci); (e)-9-hexadecenoic acid; (e)-hexadec-9-enoic acid;9-trans-hexadecenoic acid; palmitelaidic acid; trans-9-hexadecenoic acid;trans-palmitoleic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -606620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     825.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-179850.0
 }

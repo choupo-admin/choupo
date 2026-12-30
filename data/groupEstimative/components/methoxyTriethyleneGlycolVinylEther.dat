@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-[2-(2-ethenoxyethoxy)ethoxy]ethanoate" "methyl 2-[2-(2-ethenoxyethoxy)ethoxy]acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -817600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     587.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-512630.0
 }

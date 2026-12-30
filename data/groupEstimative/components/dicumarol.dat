@@ -35,6 +35,7 @@ groups
 aliases     ( "4-oxidanyl-3-[(4-oxidanyl-2-oxidanylidene-chromen-3-yl)methyl]chromen-2-one" "dicoumarol" "bishydroxycoumarin" "dicoumarin" "melitoxin" "antitrombosin" "baracoumin" "acadyl" "acavyl" "dicoumal" "dicumarine" "dufalone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -683330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     603.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-413540.0
 }

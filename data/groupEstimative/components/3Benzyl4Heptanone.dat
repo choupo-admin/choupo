@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(phenylmethyl)heptan-4-one" "benzyl dipropyl ketone" "morellone" "4-heptanone, 3-(phenylmethyl)-" "3-(phenylmethyl)-4-heptanone" "1-benzyldipropyl ketone" "1-benzyl dipropyl ketone" "4-heptanone, 3-benzyl-" "3-benzylheptan-4-one" "4-heptanone, 3-benzyl- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -213620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     612.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=48050.0
 }

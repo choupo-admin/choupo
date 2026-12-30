@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[(3-aminophenyl)-oxidanyl-methyl]-2-methoxycarbonyl-benzoic acid" "monomethyl 4-((3-aminophenyl)hydroxymethyl)phthalate" "monomethyl 4-[(3-aminophenyl)hydroxymethyl]phthalate" "1,2-benzenedicarboxylic acid, 4-((3-aminophenyl)hydroxymethyl)-, 2-methyl ester" "1,2-benzenedicarboxylic acid, 4-((3-aminophenyl)hydroxymethyl)-, monomethyl ester" "1,2-benzenedicarboxylic acid, 4-[(3-aminophenyl)hydroxymethyl]-, 2-methyl ester" "1,2-benzenedicarboxylic acid, 4-[(3-aminophenyl)hydroxymethyl]-, monomethyl ester" "phthalic acid, 4-(m-amino-alpha-hydroxybenzyl)-, monomethyl ester" "4-[(3-aminophenyl)-hydroxymethyl]-2-methoxycarbonylbenzoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -726190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     745.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-447320.0
 }

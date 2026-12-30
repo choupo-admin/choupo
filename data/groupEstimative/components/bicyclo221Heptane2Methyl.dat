@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylbicyclo[2.2.1]heptane" "norbornane, 2-methyl-" "norbornane, 2-methyl-, exo-" "bicyclo[2.2.1]heptane, 2-methyl-, exo-" "endo-2-methylnorbornane" "bicyclo(2.2.1)heptane, 2-methyl-, exo-" "agn-pc-01nhss" "2-methylbicyclo[2.2.1]heptane" "(2r)-2-methylbicyclo[2.2.1]heptane" "3-methylbicyclo[2.2.1]hepta-1,3,5-triene" "(1s,2r,4r)-2-methylbicyclo[2.2.1]heptane" "(1s,2s,4r)-2-methylbicyclo[2.2.1]heptane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -89350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     264.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=118170.0
 }

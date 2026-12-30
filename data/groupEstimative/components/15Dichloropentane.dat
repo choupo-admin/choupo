@@ -35,6 +35,7 @@ groups
 aliases     ( "1,5-bis(chloranyl)pentane" "pentamethylene dichloride" "pentamethylene chloride" "pentane, 1,5-dichloro-" "amylene chloride" "pentane,5-dichloro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -178010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     417.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-32640.0
 }

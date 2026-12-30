@@ -35,6 +35,7 @@ groups
 aliases     ( "3-[bis(2-chloroethyl)amino]-4-methyl-benzoic acid" "iob 82" "3-bis(2-chloroethyl)amino-p-toluic acid" "p-toluic acid, 3-bis(2-chloroethyl)amino-" "3-bis(2-chloroethyl)amino-4-methylbenzoic acid" "4-methyl-3-bis(2-chloroethyl)aminobenzoic acid" "3-(bis(2-chloroethyl)amino)-4-methylbenzoic acid" "3-[bis(2-chloroethyl)amino]-4-methylbenzoic acid" "benzoic acid, 3-bis(2-chloroethyl)amino-4-methyl-" "benzoic acid, 3-(bis(2-chloroethyl)amino)-4-methyl-" "benzoic acid, 3-[bis(2-chloroethyl)amino]-4-methyl-" "52616-25-8 (hydrochloride salt)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -391640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     640.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-113680.0
 }

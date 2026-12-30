@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2,2-diethoxyethanoate" "ethyl 2,2-diethoxyacetate" "acetic acid, diethoxy-, ethyl ester" "glyoxylic acid ethyl ester diethyl acetal" "acetic acid, 2,2-diethoxy-, ethyl ester" "diethoxyacetic acid ethyl ester" "ethyl glyoxylate diethyl acetal" "p298" "aceticacid, diethoxy-, ethyl ester (9ci); glyoxylic acid, ethyl ester, 2-(diethylacetal) (8ci); glyoxylic acid, ethyl ester, diethyl acetal (6ci,7ci); ethyl2,2-diethoxyacetate; ethyl diethoxyacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -795450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     531.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-506330.0
 }

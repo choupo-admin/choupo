@@ -35,6 +35,7 @@ groups
 aliases     ( "13,14-bis(oxidanyl)docosanoic acid" "docosanoic acid, 13,14-dihydroxy-" "13,14-dihydroxy-docosanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1162700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1148.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-488070.0
 }

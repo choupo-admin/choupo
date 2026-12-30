@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1,4,4-tetraethoxybut-2-yne" "2-butyne,1,1,4,4-tetraethoxy-" "acetylenedicarboxaldehyde,bis(diethyl acetal) (6ci,7ci,8ci); 1,1,4,4-tetraethoxy-2-butyne; 2-butynedial,bis(diethyl acetal); acetylenedialdehyde tetraethyl diacetal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -558150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     621.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-171920.0
 }

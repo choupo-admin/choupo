@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3,5-dimethoxyphenyl)ethanoic acid" "2-(3,5-dimethoxyphenyl)acetic acid" "(3,5-dimethoxyphenyl)acetic acid" "benzeneacetic acid, 3,5-dimethoxy-" "3,5-(dimethoxyphenyl)acetic acid" "(3,5-dimethoxy-phenyl)acetic acid" "q031" "aceticacid, (3,5-dimethoxyphenyl)- (6ci,7ci,8ci);(3,5-dimethoxyphenyl)acetic acid;2-(3,5-dimethoxyphenyl)acetic acid;3,5-dimethoxybenzeneacetic acid;3,5-dimethoxyphenylacetic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -650850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     502.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-427440.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-ditert-butylpyridine" "2,6-di(tert-butyl)pyridine" "2,6-bis(tert-butyl)pyridine" "dibutylpyridine" "2,6-di-t-butylpyridine" "pyridine,6-di-tert-butyl-" "uwkqjzctqgmhkd-uhfffaoysa-" "2,6-di-t-butyl pyridine" "pyridine,6-bis(1,1-dimethylethyl)-" "pyridine, 2,6-bis(1,1-dimethylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -71300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     484.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=244090.0
 }

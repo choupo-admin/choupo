@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methyl-4-methylsulfanyl-phenol" "4-(methylthio)-m-cresol" "methylthiomethylphenol" "mmtp" "phenol, 3-methyl-4-(methylthio)-" "3-methyl-4-(1-methylthio)phenol" "m-cresol, 4-(methylthio)-" "3-methyl-4-methylthiophenol" "usaf ma-17" "4-(methylthio)-3-methylphenol" "3-methyl-4-(methylsulfanyl)phenol" "3-methyl-4-methylsulfanylphenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -118830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     442.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-2240.0
 }

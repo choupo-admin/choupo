@@ -35,6 +35,7 @@ groups
 aliases     ( "6,10-dimethylundeca-3,9-dien-2-one" "3,9-undecadien-2-one, 6,10-dimethyl-, (e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -204860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     662.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=79110.0
 }

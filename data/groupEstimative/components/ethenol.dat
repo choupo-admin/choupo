@@ -35,6 +35,7 @@ groups
 aliases     ( "polyvinyl alcohol" "hydroxyethene" "hydroxyethylene" "vinyl alcohol" "elvanol" "ethenol, homopolymer" "polyviol" "alkenols" "enol" "enols" "vinylalcohol" "alkotex" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -111410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     280.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-83020.0
 }

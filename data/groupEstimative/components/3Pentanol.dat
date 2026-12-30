@@ -35,6 +35,7 @@ groups
 aliases     ( "pentan-3-ol" "diethyl carbinol" "sec-pentanol" "pentanol-3" "3-pentyl alcohol" "isoamyl alcohol (primary/secondary)" "sec-inact.-pentyl alcohol" "diethylcarbinol" "3-hydroxypentane" "agn-pc-0d692k" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -304040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     392.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-148040.0
 }

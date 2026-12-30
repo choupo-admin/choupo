@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-bis(chloranyl)tetradecanal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -458100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     747.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-53540.0
 }

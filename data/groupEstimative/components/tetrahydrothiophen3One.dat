@@ -35,6 +35,7 @@ groups
 aliases     ( "thiolan-3-one" "3-thiophanone" "dihydrothiophen-3(2h)-one" "3-oxotetrahydrothiophene" "3-thiacyclopentanone" "dihydro-3(2h)-thiophenone" "3(2h)-thiophenone, dihydro-" "3-tetrahydrothiophenone" "4,5-dihydro-3(2h)-thiophenone" "tetrahydrothiophene-3-one" "dihydro-3-(2h)-thiophenone" "4,5-dihydro-3(2h)thiophenone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -137510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     275.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-55670.0
 }

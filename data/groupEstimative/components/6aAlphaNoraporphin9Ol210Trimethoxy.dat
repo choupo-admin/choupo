@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2,10-trimethoxy-5,6,6a,7-tetrahydro-4h-dibenzo[de,g]quinoline-9-ol" "1,2,10-trimethoxy-5,6,6a,7-tetrahydro-4h-dibenzo[de,g]quinolin-9-ol" "4h-dibenzo[de, 5,6,6a,7-tetrahydro-1,2,10-trimethoxy-, (s)-" "(6as)-1,2,10-trimethoxy-5,6,6a,7-tetrahydro-4h-dibenzo[de,g]quinolin-9-ol" "4h-dibenzo[de,g]quinolin-9-ol,5,6,6a,7-tetrahydro-1,2,10-trimethoxy-, (6as)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -395310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     542.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=35540.0
 }

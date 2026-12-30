@@ -35,6 +35,7 @@ groups
 aliases     ( "2-octynal diethyl acetal" "1,1-diethoxy-2-octyne" "2-octyne, 1,1-diethoxy-" "1,1-diethoxy-oct-2-yne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -288430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     608.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=40520.0
 }

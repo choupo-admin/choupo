@@ -35,6 +35,7 @@ groups
 aliases     ( "2-cyclopentyl-2-phenyl-ethanoic acid" "cyclopentyl(phenyl)acetic acid" "2-cyclopentyl-2-phenylacetic acid" "benzeneacetic acid, .alpha.-cyclopentyl-" "alpha-phenylcyclopentaneacetic acid" ".alpha.-phenylcyclopentaneacetic acid" "acetic acid, cyclopentyphenyl-" "acetic acid, cyclopentylphenyl-" "alpha-cyclopentylphenylacetic acid" "alpha-phenylcyclopentylacetic acid" "a-cyclopentylphenylacetic acid" "a-phenylcyclopentaneacetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -370190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     549.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-138810.0
 }

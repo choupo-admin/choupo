@@ -35,6 +35,7 @@ groups
 aliases     ( "non-1-en-4-ol" "1-nonen-4-ol, (4s)-" "allyl n-pentyl carbinol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -261170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     543.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-26520.0
 }

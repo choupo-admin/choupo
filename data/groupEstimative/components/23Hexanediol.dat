@@ -35,6 +35,7 @@ groups
 aliases     ( "hexane-2,3-diol" "(ss)- or (rr)-2,3-hexanediol" "rs-2,3-hexanediol" "agn-pc-00h0o7" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -482190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     472.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-278880.0
 }

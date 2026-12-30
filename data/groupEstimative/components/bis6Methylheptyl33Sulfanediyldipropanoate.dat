@@ -35,6 +35,7 @@ groups
 aliases     ( "6-methylheptyl 3-[3-(6-methylheptoxy)-3-oxidanylidene-propyl]sulfanylpropanoate" "propanoic acid, 3,3'-thiobis-, diisooctyl ester" "propanoic acid, 3,3'-thiobis-, 1,1'-diisooctyl ester" "diisooctyl 3,3'-thiobispropionate" "propanoic acid,3,3'-thiobis-, 1,1'-diisooctyl ester" "6-methylheptyl 3-[3-(6-methylheptoxy)-3-oxopropyl]sulfanylpropanoate" "propanoicacid, 3,3'-thiobis-, diisooctyl ester (9ci); propionic acid, 3,3'-thiodi-,diisooctyl ester (8ci); isooctyl alcohol, 3,3'-thiodipropionate (2:1) (8ci);diisooctyl 3,3'-thiodipropionate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1100660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1157.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-458140.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[(1r)-2-azanyl-1-oxidanyl-ethyl]benzene-1,2-diol" "noradrenaline" "levarterenol" "arterenol" "levophed" "(-)-norepinephrine" "l-noradrenaline" "l-arterenol" "l-norepinephrine" "levonor" "levonorepinephrine" "adrenor" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -450260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     507.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-253160.0
 }

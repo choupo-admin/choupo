@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[4-azanyl-3,5-bis(chloranyl)phenyl]-2-oxidanyl-ethanoic acid" "glycolic acid, (4-amino-3,5-dichlorophenyl)-" "benzeneacetic acid, 4-amino-3,5-dichloro-alpha-hydroxy-" "benzeneacetic acid,4-amino-3,5-dichloro-a-hydroxy-" "2-(4-amino-3,5-dichlorophenyl)-2-hydroxyacetic acid" "m7" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -511800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     555.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-340580.0
 }

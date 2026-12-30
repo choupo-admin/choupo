@@ -40,6 +40,7 @@ groups
 aliases     ( "2,4,6,8-tetramethyl-2,4,6,8-tetrakis[3,3,3-tris(fluoranyl)propyl]-1,3,5,7,2,4,6,8-tetraoxatetrasilocane" "2,4,6,8-tetramethyl-2,4,6,8-tetrakis(3,3,3-trifluoropropyl)-1,3,5,7,2,4,6,8-tetraoxatetrasilocane" "tetramethyl tetra-3-trifluoropropyl cyclotetrasiloxane" "2,4,6,8-tetramethyl-2,4,6,8-tetrakis(3,3,3-trifluoropropyl)cyclotetrasiloxane" "cyclotetrasiloxane,2,4,6,8-tetramethyl-2,4,6,8-tetrakis(3,3,3-trifluoropropyl)-" "(3,3,3-trifluoropropyl)methylsiloxanecyclic tetramer; 1,3,5,7-tetrakis(3,3,3-trifluoropropyl)-1,3,5,7-tetramethylcyclotetrasiloxane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -3649390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1276.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-2949680.0
 }

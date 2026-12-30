@@ -35,6 +35,7 @@ groups
 aliases     ( "[(1s,5s)-3,3,5-trimethylcyclohexyl] ethanoate" "(1s,5s)-3,3,5-trimethylcyclohexyl acetate" "[(1s,5s)-3,3,5-trimethylcyclohexyl] acetate" "acetic acid cis-3,3,5-trimethylcyclohexyl ester" "cyclohexanol, 3,3,5-trimethyl-, acetate, cis-" "cyclohexanol, 3,3,5-trimethyl-, acetate, (1r,5r)-rel-" "cyclohexanol, 3,3,5-trimethyl-, 1-acetate, (1r,5r)-rel-" "cyclohexanol, 3,3,5-trimethyl-, acetate, cis- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -558770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     590.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-265090.0
 }

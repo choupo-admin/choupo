@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanylethanoic acid" "2-bromoacetic acid" "monobromoacetic acid" "acetic acid, bromo-" "bromoethanoic acid" "to ntu" "bromoacetate ion" "acetic acid, 2-bromo-" ".alpha.-bromoacetic acid" "acide bromacetique" "2-bromoacetyl group" "alpha-bromoacetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -408550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     338.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-363630.0
 }

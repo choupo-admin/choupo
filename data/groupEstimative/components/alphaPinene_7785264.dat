@@ -35,6 +35,7 @@ groups
 aliases     ( "(1s,5s)-4,6,6-trimethylbicyclo[3.1.1]hept-3-ene" "(1s,5s)-2,6,6-trimethylbicyclo[3.1.1]hept-2-ene" "(1s)-(-)-alpha-pinene" "bicyclo[3.1.1]hept-2-ene, 2,6,6-trimethyl-, (1s,5s)-" "(1s,5s)-2-pinene" "bicyclo(3.1.1)hept-2-ene, 2,6,6-trimethyl-, (1s,5s)-" "2-pinene, (1s,5s)-(-)-" "2,6,6-trimethyl-bicyclo[3.1.1]hept-2-ene" "alpha-pinene, (-)-" "(-)-2-pinene" "(1s)-2,6,6-trimethylbicyclo[3.1.1]hept-2-ene" "(1s,5s)-alpha-pinene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -69080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     368.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=149850.0
 }

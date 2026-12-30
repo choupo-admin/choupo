@@ -35,6 +35,7 @@ groups
 aliases     ( "(3s)-3-methyl-4-morpholin-4-yl-2,2-diphenyl-1-pyrrolidin-1-yl-butan-1-one" "dextromoramida" "dextromoramidum" "palfium" "palphium" "(3s)-3-methyl-4-(morpholin-4-yl)-2,2-diphenyl-1-(pyrrolidin-1-yl)butan-1-one" "dextromoramide (ban)" "(+)-3-methyl-4-morpholino-2,2-diphenyl-1-(pyrrolidin-1-yl)butanone" "(3s)-3-methyl-4-morpholin-4-yl-2,2-diphenyl-1-pyrrolidin-1-ylbutan-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -42020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     840.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=491980.0
 }

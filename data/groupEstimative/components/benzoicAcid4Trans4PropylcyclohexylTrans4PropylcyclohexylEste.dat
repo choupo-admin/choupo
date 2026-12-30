@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-propylcyclohexyl) 4-(4-propylcyclohexyl)benzoate" "4-(4-propyl-cyclohexyl)-benzoic acid 4-propyl-cyclohexyl ester" "trans-4-propylcyclohexyl 4-trans-(4-propylcyclohexyl)benzoate" "4-propylcyclohexyl (trans(trans))-4-(4-propylcyclohexyl)benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -583590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     922.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-14490.0
 }

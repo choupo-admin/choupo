@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r,2s,3s,4r,5r)-6,8-dioxabicyclo[3.2.1]octane-2,3,4-triol" "levoglucosan" "1,6-anhydro-beta-d-glucose" "1,6-anhydro-beta-d-glucopyranose" "1,6-anhydro-beta-glucopyranose" "1,6-anhydroglucose" "glucosan" "1,6-anhydro-d-glucose" "anhydro-d-mannosan" "1,6-anhydro-d-glucopyranose" "beta-d-glucopyranose, 1,6-anhydro-" "levoglucosan (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -815600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     171.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-508890.0
 }

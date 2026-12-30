@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-(4-chlorophenyl)piperazin-1-yl]-(3,4,5-trimethoxyphenyl)methanone" "4-(p-chlorophenyl)piperazinyl 3,4,5-trimethyoxyphenyl ketone" "piperazine, 1-(p-chlorophenyl)-4-(3,4,5-trimethoxybenzoyl)-" "[4-(4-chlorophenyl)piperazin-1-yl](3,4,5-trimethoxyphenyl)methanone" "ketone, 4-(p-chlorophenyl)piperazinyl 3,4,5-trimethoxyphenyl" "1-(4-chlorophenyl)-4-(3,4,5-trimethoxybenzoyl)piperazine" "4-(4-chlorophenyl)piperazinyl 3,4,5-trimethoxyphenyl ketone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -331890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     795.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=125890.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[4-(2-chloroethyl)phenyl]ethanone" "4'-(2-chloroethyl)acetophenone" "4'-(beta-chloroethyl)acetophenone" "4'-(.beta.-chloroethyl)acetophenone" "p-(beta-chloroethyl)acetophenone" "1-acetyl-4-(2-chloroethyl)benzene" "1-(4-(2-chloroethyl)phenyl)ethanone" "p-(b-chloroethyl)acetophenone" "4-(2-chloroethyl)acetophenone" "4'-(?chloroethyl)acetophenone" "4'-(b-chloroethyl)acetophenone" "ethanone,1-[4-(2-chloroethyl)phenyl]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -152990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     493.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-4750.0
 }

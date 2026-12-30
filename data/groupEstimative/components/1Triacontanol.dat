@@ -35,6 +35,7 @@ groups
 aliases     ( "triacontan-1-ol" "melissyl alcohol" "myricyl alcohol" "n-triacontanol" "triacontyl alcohol" "triacontanol" "triacontanol-1" "miraculan" "1-hydroxytriacontane" "myricyl alcohol (van)" "prosopol" "tomatex" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -814760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1375.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=64900.0
 }

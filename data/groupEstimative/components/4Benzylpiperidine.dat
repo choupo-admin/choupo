@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(phenylmethyl)piperidine" "piperidine, 4-(phenylmethyl)-" "4-benzyl-piperidine" "piperidine, 4-benzyl-" "phenyl(4-piperidyl)methane" "alpha-(4-piperidyl)toluene" "4-benzyl piperidine" "4-(phenylmethyl)-piperidin" "alpha-(piperidin-4-yl)toluene" "4npa-0-0" "phenyl(piperidin-4-yl)methane" "q677" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   37650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     480.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=274730.0
 }

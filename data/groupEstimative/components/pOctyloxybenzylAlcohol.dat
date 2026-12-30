@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-octoxyphenyl)methanol" "[4-(octyloxy)phenyl]methanol" "(4-octyloxyphenyl)methan-1-ol" "4-octyloxybenzyl alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -412320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     689.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-63620.0
 }

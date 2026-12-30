@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-2-enoxybenzene" "allyloxybenzene" "(allyloxy)benzene" "ether, allyl phenyl" "benzene, (2-propenyloxy)-" "3-phenoxypropene" "allyl phenoxylate" "phenyl allyl ether" "phenylpropenyl ether" "phenyl 2-propenyl ether" "usaf do-23" "benzene, (2-propen-1-yloxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     406.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=120150.0
 }

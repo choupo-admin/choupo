@@ -35,6 +35,7 @@ groups
 aliases     ( "3-[9-(2-cyanoethyl)fluoren-9-yl]propanenitrile" "9,9'-fluorenedipropionitrile" "9,9-bis(2-cyanoethyl)fluorene" "fluorene-9,9-bis(propionitrile)" "9h-fluorene-9,9-dipropanenitrile" "fluorene-9,9-dipropionitrile" "9h-fluorene-9,9-dipropiononitrile" "propionitrile, 3,3'-fluoren-9-ylidenedi-" "propionitrile,3'-fluoren-9-ylidenedi-" "9h-fluorene-9,9-dipropanenitrile (9ci)" "3-[9-(2-cyanoethyl)-9h-fluoren-9-yl]propanenitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   444750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     622.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=660480.0
 }

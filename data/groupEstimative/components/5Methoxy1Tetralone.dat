@@ -35,6 +35,7 @@ groups
 aliases     ( "5-methoxy-3,4-dihydro-2h-naphthalen-1-one" "5-methoxy-3,4-dihydronaphthalenone" "1(2h)-naphthalenone, 3,4-dihydro-5-methoxy-" "alpha-tetralone, 5-methoxy-" "5-methoxy-1,2,3,4-tetrahydronaphthalen-1-one" "5-methoxy-2,3,4-trihydronaphthalen-1-one" "3,4-dihydro-5-methoxy-1(2h)-naphthalenone" "5-methoxy-3,4-dihydronaphthalen-1(2h)-one" "3-bromo-2-methyl-propene" "am918" "1(2h)-naphthalenone,4-dihydro-5-methoxy-" "5-methoxy-3,4-dihydro-1(2h)-naphthalenone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -239720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     370.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-36340.0
 }

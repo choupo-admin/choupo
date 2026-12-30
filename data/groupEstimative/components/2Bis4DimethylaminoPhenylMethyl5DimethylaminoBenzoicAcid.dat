@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[bis[4-(dimethylamino)phenyl]methyl]-5-(dimethylamino)benzoic acid" "2-(bis(4-(dimethylamino)phenyl)methyl)-5-(dimethylamino)benzoic acid" "benzoic acid, 2-(bis(4-(dimethylamino)phenyl)methyl)-5-(dimethylamino)-" "benzoic acid, 2-[bis[4-(dimethylamino)phenyl]methyl]-5-(dimethylamino)-" "benzoic acid, 2-(bis(4-dimethylamino)phenyl)methyl)-5-(dimethylamino)-" "2-(4,4'-(dimethylamino)benzhydryl)-5-(dimethylamino)benzoic acid" "2-[bis(4-dimethylaminophenyl)methyl]-5-(dimethylamino)benzoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -69220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     916.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=452740.0
 }

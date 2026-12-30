@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(2-azanyl-3-oxidanyl-phenyl)ethanone" "2'-amino-3'-hydroxyacetophenone" "2-amino-3-hydroxyacetophenone" "2-amino-3-hydroxyphenyl methyl ketone" "ethanone,1-(2-amino-3-hydroxyphenyl)-" "acetophenone,2'-amino-3'-hydroxy- (6ci,7ci,8ci); 2-amino-3-hydroxyphenyl methyl ketone;2'-amino-3'-hydroxyacetophenone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -239490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     459.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-97830.0
 }

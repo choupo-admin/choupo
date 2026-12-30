@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-dimethylpyrrolidine" "agn-pc-03ecxz" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -89220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     290.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=116190.0
 }

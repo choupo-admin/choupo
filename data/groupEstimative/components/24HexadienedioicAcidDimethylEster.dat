@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethyl hexa-2,4-dienedioate" "2,4-hexadienedioic acid, dimethyl ester, (e,z)-" "2,4-hexadienedioic acid, dimethyl ester, (z,z)-" "agn-pc-00gpvz" "2,4-hexadienedioicacid, 1,6-dimethyl ester, (2e,4e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -608570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     557.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-443820.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(diphenylmethyl)oxy-1-methyl-piperidine" "allergen" "belfene" "hispril" "lyssipoll" "mepiben" "neargal" "histyn" "lergobine" "dayfen" "histryl" "diphenylpyrilene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   28080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     650.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=373810.0
 }

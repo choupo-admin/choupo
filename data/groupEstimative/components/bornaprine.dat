@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(diethylamino)propyl 3-phenylbicyclo[2.2.1]heptane-3-carboxylate" "kr 339 [german]" "bornaprinum [inn-latin]" "2-phenylbicyclo(2.2.1)heptane-2-carboxylic acid, 3-(diethylamino)propyl ester" "sormodren" "2-norbornanecarboxylic acid, 2-phenyl-, 3-(diethylamino)propyl ester" "2-phenyl-2-(gamma-diethylaminocarbopropoxy)-bicyclo(2.2.1)heptane" "2-phenylbicyclo(2.2.1)heptan-2-carbonsaeure-(gamma-diaethylaminopropyl) ester [german]" "bornaprino" "bornaprinum" "bornaprine (inn)" "bornaprine [ban:inn]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -355650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     801.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=134960.0
 }

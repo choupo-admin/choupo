@@ -35,6 +35,7 @@ groups
 aliases     ( "(3,4-dichlorophenyl)methanethiol" "3,4-dichlorobenzenemethanethiol" "benzenemethanethiol, 3,4-dichloro-" "3,4-dichlorotoluene-alpha-thiol" "(3,4-dichlorophenyl)methane-1-thiol" "a-toluenethiol, 3,4-dichloro-(6ci); (3,4-dichlorophenyl)methanethiol; 3,4-dichlorobenzenemethanethiol;3,4-dichlorobenzylmercaptan" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   32780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     439.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=106740.0
 }

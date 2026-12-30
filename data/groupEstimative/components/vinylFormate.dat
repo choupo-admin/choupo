@@ -40,6 +40,7 @@ groups
 aliases     ( "ethenyl methanoate" "formic acid, vinyl ester" "formic acid, ethenyl ester" "vinyl methanoate" "ethenyl formate" "vinylester kyseliny mravenci" "gfjvxxwopwlrnu-uhfffaoysa-" "formic acid, ethenylester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   96630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=106180.0
 }

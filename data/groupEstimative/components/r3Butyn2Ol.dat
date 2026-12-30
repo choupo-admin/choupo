@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-but-3-yn-2-ol" "(r)-(+)-1-butyn-3-ol" "(r)-3-butyn-2-ol" "(2r)-3-butyn-2-ol" "(r)-3-butyn-2-ol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   8500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     322.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=66610.0
 }

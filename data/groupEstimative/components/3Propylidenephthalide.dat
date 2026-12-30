@@ -35,6 +35,7 @@ groups
 aliases     ( "3-propylidene-2-benzofuran-1-one" "1(3h)-isobenzofuranone,3-propylidene-" "phthalide,3-propylidene- (6ci,8ci); 3-propylidenephthalide; celeriax;propylidenephthalide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -181100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     407.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-27730.0
 }

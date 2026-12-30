@@ -35,6 +35,7 @@ groups
 aliases     ( "2-oxidanylidenepropanal" "pyruvaldehyde" "2-oxopropanal" "acetylformaldehyde" "pyruvic aldehyde" "acetylformyl" "propanal, 2-oxo-" "2-ketopropionaldehyde" "propanedione" "propanolone" "alpha-ketopropionaldehyde" "pyroracemic aldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -303410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     318.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-254060.0
 }

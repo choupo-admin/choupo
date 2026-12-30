@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1-diethoxyhexadecane" "hexadecanal diethyl acetal" "hexadecane,1,1-diethoxy-" "palmitaldehyde,diethyl acetal (7ci,8ci); 1,1-diethoxyhexadecane; hexadecanal diethyl acetal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -725850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     948.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-94920.0
 }

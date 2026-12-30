@@ -35,6 +35,7 @@ groups
 aliases     ( "tert-butyl ethanoate" "t-butyl acetate" "acetic acid, tert-butyl ester" "acetic acid, 1,1-dimethylethyl ester" "texaco lead appreciator" "acetic acid tert-butyl ester" "1,1-dimethyl acetate" "1,1-dimethylethyl acetate" "tert-butylacetat" "tert butyl acetate" "tert.-butyl acetate" "t-butylacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -493200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     402.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-307890.0
 }

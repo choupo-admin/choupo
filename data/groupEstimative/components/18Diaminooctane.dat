@@ -35,6 +35,7 @@ groups
 aliases     ( "octane-1,8-diamine" "octamethylenediamine" "1,8-octanediamine" "1,8-octylenediamine" "1,8-octamethylenediamine" "octane 1,8-diamine" "1,8-diaminooctane 1 m solution" "diaminooctane" "alpha,omega-diaminooctane" "octane, 1,8-diamino-" "1,8-diaminooctane solution" "1,8-diaminooctane  solution" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -140870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     570.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=149380.0
 }

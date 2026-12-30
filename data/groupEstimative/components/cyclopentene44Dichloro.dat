@@ -35,6 +35,7 @@ groups
 aliases     ( "4,4-bis(chloranyl)cyclopentene" "4,4-dichlorocyclopentene" "cyclopentene, 4,4-dichloro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -44510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     399.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=28380.0
 }

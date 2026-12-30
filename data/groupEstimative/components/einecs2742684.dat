@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-azanylethylamino)ethanol;methyl prop-2-enoate;(z)-octadec-9-enoic acid" "2-(2-aminoethylamino)ethanol; methyl prop-2-enoate; (z)-octadec-9-enoic acid" "9-octadecenoic acid (9z)-, reaction products with 2-((2-aminoethyl)amino)ethanol and methyl acrylate, saponified" "9-octadecenoic acid (z)-, reaction products with 2-((2-aminoethyl)amino)ethanol and methyl acrylate, saponified" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1293080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1620.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-508680.0
 }

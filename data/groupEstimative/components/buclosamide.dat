@@ -35,6 +35,7 @@ groups
 aliases     ( "n-butyl-4-chloranyl-2-oxidanyl-benzamide" "n-butyl-4-chloro-2-hydroxybenzamide" "n-butyl-4-chlorosalicylamide" "buclosamida" "buclosamidum" "buclosamidum [inn-latin]" "n-butyl-4-chlorsalicylamide" "buclosamide [inn:ban:dcf]" "n-butyl-4-chlor-2-hydroxybenzamid" "benzamide, n-butyl-4-chloro-2-hydroxy-" "u488" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -297470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     599.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-61560.0
 }

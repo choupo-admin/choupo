@@ -40,6 +40,7 @@ groups
 aliases     ( "5-methanoyl-2-oxidanyl-benzoic acid" "5-formyl-2-hydroxybenzoic acid" "2-hydroxy-5-formylbenzoic acid" "5-formylsalicylic acide" "5-formyl salicylic acid" "benzoic acid, 5-formyl-2-hydroxy-" "5-formyl-2-hydroxy-benzoic acid;5-formyl-2-hydroxy-benzoate;5-formylsalicy acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -434520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     515.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-335310.0
 }

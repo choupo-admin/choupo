@@ -35,6 +35,7 @@ groups
 aliases     ( "hexanedioic acid, polymer with n,n,n',n'-tetramethyl-1,4-benzenediamine and 2,2,4-trimethyl-1,3-pentanediol mono(2-methylpropanoate)" "hexanedioic acid, polymer with n1,n1,n4,n4-tetramethyl-1,4-benzenediamine and 2,2,4-trimethyl-1,3-pentanediol mono(2-methylpropanoate)" "2-methylpropanoic acid, 2,2,4-trimethyl-1,3-pentanediol monoester, 1,4-bis(dimethylamino)benzene, adipic acid polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1679010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1522.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-839790.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3,3-dimethoxypropionitrile" "3,3-dimethoxy-propionitrile" "3,3-dimethoxypropiononitrile" "propanenitrile,3,3-dimethoxy-" "propanenitrile, 3,3-dimethoxy-" "cyanoacetaldehyde dimethyl acetal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -251370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     369.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-88040.0
 }

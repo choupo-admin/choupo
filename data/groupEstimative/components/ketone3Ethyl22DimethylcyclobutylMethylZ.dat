@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[(1r,3s)-3-ethyl-2,2-dimethyl-cyclobutyl]ethanone" "cyclobutane, 1-acetyl-2,2-dimethyl-3-ethyl-, (cis)-" "1-[(1r,3s)-3-ethyl-2,2-dimethylcyclobutyl]ethanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -321110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     486.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-67860.0
 }

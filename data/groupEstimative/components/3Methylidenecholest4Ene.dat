@@ -35,6 +35,7 @@ groups
 aliases     ( "10,13-dimethyl-17-(6-methylheptan-2-yl)-3-methylidene-1,2,6,7,8,9,11,12,14,15,16,17-dodecahydrocyclopenta[a]phenanthrene" "agn-pc-00kqs1" "(8s,9s,10r,13r,14s,17r)-10,13-dimethyl-17-[(2r)-6-methylheptan-2-yl]-3-methylidene-1,2,6,7,8,9,11,12,14,15,16,17-dodecahydrocyclopenta[a]phenanthrene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -251060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     950.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=409510.0
 }

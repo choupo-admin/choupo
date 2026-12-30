@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(4-methylphenyl)aniline" "4'-methylbiphenylamine" "4-biphenylamine, 4'-methyl-" "4-amino-4'-methylbiphenyl" "4'-methylbiphenyl-4-amine" "4-(4-methylphenyl)phenylamine" "4'-methyl[1,1'-biphenyl]-4-amine" "4'-methyl-biphenyl-4-ylamine" "4'-methyl-[1,1'-biphenyl]-4-amine" "4'-methyl [1,1'-biphenyl]-4-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   172260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     488.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=330590.0
 }

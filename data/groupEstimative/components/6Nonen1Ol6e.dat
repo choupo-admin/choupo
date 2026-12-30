@@ -35,6 +35,7 @@ groups
 aliases     ( "non-6-en-1-ol" "6-nonen-1-ol, (6z)-" "(z)-6-nonen-1-ol;" "6-nonen-1-ol,(e)- (8ci); (e)-6-nonen-1-ol; (e)-6-nonenol; trans-6-nonen-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -264100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     550.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-31700.0
 }

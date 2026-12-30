@@ -35,6 +35,7 @@ groups
 aliases     ( "4-nonoxybenzoic acid" "4-(nonyloxy)benzoic acid" "4-n-nonyloxybenzoic acid" "4-(n-nonyloxy)benzoic acid" "4-nonyloxybenzoic acid" "benzoic acid,4-(nonyloxy)-" "benzoicacid, p-(nonyloxy)- (6ci,8ci); 4-nonyloxybenzoic acid; 4-n-nonyloxybenzoicacid; p,n-nonyloxybenzoic acid; p-(nonyloxy)benzoic acid; p-(n-nonoxy)benzoicacid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -631000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     731.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-262290.0
 }

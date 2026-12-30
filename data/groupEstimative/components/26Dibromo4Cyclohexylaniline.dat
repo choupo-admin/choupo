@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-bis(bromanyl)-4-cyclohexyl-aniline" "benzenamine,2,6-dibromo-4-cyclohexyl-" "buttpark 97\\50-08;2,6-dibromo-4-cyclohexylaniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   51880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     621.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=253220.0
 }

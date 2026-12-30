@@ -40,6 +40,7 @@ groups
 aliases     ( "2,3,4-tris(oxidanyl)benzaldehyde" "benzaldehyde, 2,3,4-trihydroxy-" "pyrogallol-4-carboxaldehyde" "2,4-trihydroxybenzaldehyde" "benzaldehyde,3,4-trihydroxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -406760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-299430.0
 }

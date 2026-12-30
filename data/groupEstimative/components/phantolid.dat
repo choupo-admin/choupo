@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(1,1,2,3,3,6-hexamethyl-2h-inden-5-yl)ethanone" "phantolide" "ethanone, 1-(2,3-dihydro-1,1,2,3,3,6-hexamethyl-1h-inden-5-yl)-" "5-acetyl-1,1,2,3,3,6-hexamethylindan" "1-(1,1,2,3,3,6-hexamethyl-2,3-dihydro-1h-inden-5-yl)ethanone" "ketone, 1,1,2,3,3,6-hexamethyl-5-indanyl methyl" "ketone, 1,1,2,3,3,6-hexamethylindan-5-yl methyl" "acetyl hexamethyl indan" "phantolide (van)" "5-acetyl-1,2,3,3,6-hexamethylindan" "6-acetyl-1,2,3,3,5-hexamethylindan" "5-acetyl-1,1,2,3,3,6-hexamethylindane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -242070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     684.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=81210.0
 }

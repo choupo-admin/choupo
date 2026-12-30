@@ -35,6 +35,7 @@ groups
 aliases     ( "1-chloranyl-3,3-bis(fluoranyl)-2-methoxy-cyclopropene" "agn-pc-03en2g" "cyclopropene, 1-chloro-3,3-difluoro-2-methoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -543190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     349.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-457790.0
 }

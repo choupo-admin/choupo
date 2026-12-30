@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethylhexyl octadecanoate" "octadecanoic acid, 2-ethylhexyl ester" "ethylhexyl stearate" "agn-pc-00l26c" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -902530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1210.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-144770.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "benzene-1,2,3,5-tetracarboxylic acid" "1,2,3,5-benzene-tetracarboxylic acid" "1,2,3,5-tetracarboxybenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1448690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     633.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1258800.0
 }

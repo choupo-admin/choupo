@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-3-methyl-benzoic acid" "2-chloro-m-toluic acid" "2-chloro-3-methyl-benzoic acid" "2-chloro-3-methylbenzoicacid" "2-chloro-3-methyl benzoic acid" "lwoklxmngxxorn-uhfffaoysa-" "m-toluicacid, 2-chloro- (6ci,7ci,8ci);" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -360870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     435.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-246210.0
 }

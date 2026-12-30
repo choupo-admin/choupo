@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-bis(4-chlorophenyl)ethanoic acid" "2,2-bis(4-chlorophenyl)acetic acid" "p,p'-dda" "bis(p-chlorophenyl)acetic acid" "dichlorodiphenylacetic acid" "p,p'-dichlorodiphenylacetic acid" "di(p-chlorophenyl)acetic acid" "acetic acid, bis(p-chlorophenyl)-" "2,2-bis(p-chlorophenyl)acetic acid" "bis(p-chlorphenyl)essigsaeure" "dda (degradation product)" "benzeneacetic acid, 4-chloro-.alpha.-(4-chlorophenyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -269200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     586.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-97650.0
 }

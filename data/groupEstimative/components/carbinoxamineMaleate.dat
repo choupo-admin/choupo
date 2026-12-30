@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-but-2-enedioic acid;2-[(4-chlorophenyl)-pyridin-2-yl-methoxy]-n,n-dimethyl-ethanamine" "lergefin" "ciberon" "cliston" "p-carbinoxamine maleate" "paracarbinoxamine maleate" "allergefon maleate" "hislosine" "ziriton" "rondec" "carbinoxamine maleate salt" "histine sirup" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -742400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     987.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-311190.0
 }

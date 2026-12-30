@@ -35,6 +35,7 @@ groups
 aliases     ( "1-methyl-n-phenyl-n-(thiophen-2-ylmethyl)piperidin-4-amine" "sanbosten" "thenaldine" "thenophenopiperidine" "tenalidina" "thenalidinum" "thenalidinum [inn-latin]" "1-methyl-4-n-2-thenylanilinopiperidine" "1-methyl-4-amino-n-phenyl-n-(2-thenyl)piperidine" "4-piperidinamine, 1-methyl-n-phenyl-n-(2-thienylmethyl)-" "piperidine, 1-methyl-4-(n-2-thenylanilino)-" "sandostene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   268030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     654.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=597190.0
 }

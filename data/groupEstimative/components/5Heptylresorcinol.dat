@@ -35,6 +35,7 @@ groups
 aliases     ( "5-heptylbenzene-1,3-diol" "1,3-benzenediol, 5-heptyl-" "1,3-benzenediol,5-heptyl-" "resorcinol,5-heptyl- (7ci,8ci);spherophorol (6ci);5-heptylresorcinol;sphaeropherol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -429740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     608.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-138250.0
 }

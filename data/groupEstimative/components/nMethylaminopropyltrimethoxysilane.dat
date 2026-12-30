@@ -40,6 +40,7 @@ groups
 aliases     ( "n-methyl-3-trimethoxysilyl-propan-1-amine" "n-methyl-3-(trimethoxysilyl)propan-1-amine" "n-methyl-3-(trimethoxysilyl)propylamine" "trimethoxy[3-(methylamino)propyl]silane" "(3-methylaminopropyl)-trimethoxysilane" "1-propanamine, n-methyl-3-(trimethoxysilyl)-" "methyl[3-(trimethoxysilyl)propyl]amine" "n-methyl-3-aminopropyltrimethoxysilane" "[3-(methylamino)propyl]trimethoxysilane" "n-methyl-3-trimethoxysilylpropan-1-amine" "u751" "n-methyl-3-aminopropyl-trimethoxysilane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -642620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     629.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-322310.0
 }

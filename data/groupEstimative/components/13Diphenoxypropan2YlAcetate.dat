@@ -35,6 +35,7 @@ groups
 aliases     ( "1,3-diphenoxypropan-2-yl ethanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -508150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     669.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-205730.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-oxidanylpropyl dodecanoate" "2-hydroxypropyl laurate" "1,2-propanediol, 1-laurate" "lauric acid, 2-hydroxypropyl ester" "dodecanoic acid, 2-hydroxypropyl ester" "dodecanoic acid, monoester with 1,2-propanediol" "emalex pgml" "propyleneglycol monolaurate" "propylene glycol, monolaurate" "1,2-propanediol, monolaurate" "propylene glycol monododecanoate" "dodecanoic acid,2-hydroxypropyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -827720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     832.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-374210.0
 }

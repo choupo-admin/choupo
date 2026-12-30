@@ -35,6 +35,7 @@ groups
 aliases     ( "5-hexyl-5-methyl-oxolan-2-one" "2(3h)-furanone, 5-hexyldihydro-5-methyl-" "dihydrojasmone lactone" "gamma-methyl-gamma-decanolactone" "gamma-methyldecalactone" "gamma-methyl decalactone" "5-hexyl-5-methyldihydrofuran-2(3h)-one" "5-hexyldihydro-5-methyl-2(3h)-furanone" "5-hexyldihydro-5-methylfuran-2(3h)-one" "4-hydroxy-4-methyldecanoic acid gamma-lactone" "decanoic acid, 4-hydroxy-4-methyl-, gamma-lactone" ".gamma.-methyldecalactone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -499610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     615.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-213370.0
 }

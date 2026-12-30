@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethylpyridin-4-amine" "dmap" "4-(dimethylamino)pyridine" "4-pyridinamine, n,n-dimethyl-" "pyridine, 4-(dimethylamino)-" "4-dimethylamino pyridine" "n,n-dimethyl-4-pyridinamine" "p-dimethylaminopyridine" "4-(dimethylamino)-pyridine" "n-(4-pyridyl)dimethylamine" "gamma-(dimethylamino)pyridine" "4-(n,n-dimethylamino)pyridine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   149040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     351.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=308300.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3,4-tris(oxidanyl)benzoic acid" "pyrogallolcarboxylic acid" "4-pyrogallolcarboxylic acid" "2,3,4-trihydroxybenzoate" "pyrogallol-4-carboxylic acid" "benzoic acid, 2,3,4-trihydroxy-" "2,3,4-trihydroxybenzene carboxylic acid" "2,4-trihydroxybenzoate" "benzoic acid, trihydroxy-" "2,4-trihydroxybenzoic acid" "benzoic acid,3,4-trihydroxy-" "2,3,4-trihydroxy-benzoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -833480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     454.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-687300.0
 }

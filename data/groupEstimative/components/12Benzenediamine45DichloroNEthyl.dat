@@ -35,6 +35,7 @@ groups
 aliases     ( "4,5-bis(chloranyl)-n2-ethyl-benzene-1,2-diamine" "1,2-benzenediamine, 4,5-dichloro-n1-ethyl-" "4,5-dichloro-n-ethylbenzene-1,2-diamine" "4,5-dichloro-2-n-ethylbenzene-1,2-diamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   49450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     501.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=231980.0
 }

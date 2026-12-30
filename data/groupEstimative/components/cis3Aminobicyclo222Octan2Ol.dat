@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanylbicyclo[2.2.2]octan-3-ol" "cis-3-aminobicyclo[2.2.2]octan-2-ol" "trans-3-aminobicyclo(2.2.2)octan-2-ol" "trans-3-aminobicyclo[2.2.2]octan-2-ol" "bicyclo[2.2.2]octan-2-ol, 3-amino-, cis-" "2-aminobicyclo[2.2.2]octan-3-ol" "3-aminobicyclo[2.2.2]octan-2-ol" "(2r,3s)-2-aminobicyclo[2.2.2]octan-3-ol" "bicyclo[2.2.2]octan-2-ol, 3-amino-, trans-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -234290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     344.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=27990.0
 }

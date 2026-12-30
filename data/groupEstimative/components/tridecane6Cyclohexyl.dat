@@ -35,6 +35,7 @@ groups
 aliases     ( "tridecan-6-ylcyclohexane" "(1-pentyloctyl)cyclohexane" "cyclohexane, (1-pentyloctyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -386450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     856.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=131110.0
 }

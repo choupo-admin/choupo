@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethyl-4-methyl-pentan-1-ol" "2-ethyl-4-methylpentan-1-ol" "2-ethylisohexanol" "2-ethyl-4-methylpentanol" "2-ethyl-4-methyl-1-pentanol" "qchsjpkdwofacc-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -371240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     499.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-125220.0
 }

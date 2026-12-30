@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 3-[2-(phenylmethyl)-1,3-dioxolan-2-yl]propanoate" "methyl 3-(2-benzyl-1,3-dioxolan-2-yl)propanoate" "1,3-dioxolane-2-propanoic acid, 2-(phenylmethyl)-, methyl ester" "methyl-4-ethylenedioxy-5-phenylvalerate" "methyl 2-benzyl-1,3-dioxolane-2-propionate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -601320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     562.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-272140.0
 }

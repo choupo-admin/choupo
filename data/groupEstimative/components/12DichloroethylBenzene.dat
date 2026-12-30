@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2-bis(chloranyl)ethylbenzene" "benzene, (1,2-dichloroethyl)-" "phenyldichloroethane" "1,2-dichloroethylbenzene" "benzene,(1,2-dichloroethyl)-" "benzene, (a,b-dichloroethyl)- (3ci); (1,2-dichloroethyl)benzene;1,2-dichloro-1-phenylethane; 1,2-dichloro-2-phenylethane; 1-phenyl-1,2-dichloroethane;styrene dichloride; a,b-dichloroethylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -8680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     418.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=102590.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "butane-1,4-diamine" "1,4-diaminobutane" "1,4-butanediamine" "tetramethylenediamine" "putrescin" "butylenediamine" "1,4-butylenediamine" "tetramethyldiamine" "1,4-tetramethylenediamine" "put" "putrescina" "putreszin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -58310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     415.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=115700.0
 }

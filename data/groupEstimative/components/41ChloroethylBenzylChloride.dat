@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(1-chloroethyl)-4-(chloromethyl)benzene" "benzene, 1-(1-chloroethyl)-4-(chloromethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -40790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=101380.0
 }

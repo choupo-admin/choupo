@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylcyclohexan-1-amine" "3-methylcyclohexanamine" "(3-methylcyclohexyl)amine" "3-methylcyclohexylamine,c&t" "1-amino-3-methylcyclohexane" "cyclohexanamine, 3-methyl-, trans-" "3-methyl cyclohexanamine" "cyclohexanamine, 3-methyl-" "agn-pc-03cz3l" "3-methylcyclohexylamine, mixed isomers" "3-methylcyclohexylamine (cis- and trans- mixture)" "3-aminophenylmethane;3-aminotoluen;m-aminotoluene;3-amino-1-methylbenzene;1-amino-3-methylbenzene;3-methylbenzenamine;meta toluidine;3-methylalanine;meta toluidine (mt);benzenamine, 3-methyl-;3-methylaniline;m-tolylamine;m-methylaniline;m-methylbenzenamine;aniline, 3-methyl-;3-toluidine;3-aminotoluene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -120040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     407.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=91250.0
 }

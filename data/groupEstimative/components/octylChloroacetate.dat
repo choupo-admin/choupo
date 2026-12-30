@@ -35,6 +35,7 @@ groups
 aliases     ( "octyl 2-chloranylethanoate" "chloroacetic acid, octyl ester" "octyl 2-chloroacetate" "n-octyl chloroacetate" "acetic acid, chloro-, c8-18-alkyl esters" "acetic acid, 2-chloro-, c8-18-alkyl esters" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -582750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     630.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-288980.0
 }

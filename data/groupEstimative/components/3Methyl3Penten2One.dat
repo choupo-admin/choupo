@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylpent-3-en-2-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -172320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     405.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-57610.0
 }

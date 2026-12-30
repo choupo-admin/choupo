@@ -36,6 +36,7 @@ groups
 aliases     ( "chlorindan" "chlordan" "cis-chlordane" "trans-chlordane" "dowchlor" "oktaterr" "synklor" "topiclor" "cortilan-neu" "dichlorochlordene" "octa-klor" "tat chlor 4" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -164210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     551.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=71420.0
 }

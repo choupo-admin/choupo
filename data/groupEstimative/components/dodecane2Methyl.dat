@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methyldodecane" "11-methyldodecane" "alkanes, c12-14-iso-" "2-methyl dodecane" "11-methyldodecane;2-methyl-n-dodecane; 2-methyldodecane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -316930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     652.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=56140.0
 }

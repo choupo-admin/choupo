@@ -35,6 +35,7 @@ groups
 aliases     ( "o6-cyclohexyl o1-hexyl hexanedioate" "hexanedioic acid, 1-cyclohexyl 6-hexyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -995090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     929.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-495610.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "glyceraldehyde acetonide" "2,2-dimethyl-1,3-dioxolane-4-carboxaldehyde" "1,3-dioxolane-4-carboxaldehyde, 2,2-dimethyl-, (r)-" "acetone d-glyceraldehyde" "(s)-2,2-dimethyl-1,3-dioxolane-4-carbaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -461370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     282.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-248770.0
 }

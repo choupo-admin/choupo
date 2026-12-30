@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(4-chlorophenyl)-3-phenyl-1-[4-(2-phenylethyl)piperazin-1-yl]propan-1-one" "1-(3-(p-chlorophenyl)-3-phenylpropionyl)-4-phenethylpiperazine" "ketone, beta-(p-chlorophenyl)phenethyl 4-phenethylpiperazinyl" "piperazine, 1-(3-(p-chlorophenyl)-3-phenylpropionyl)-4-phenethyl-" "3-(4-chlorophenyl)-1-(4-phenethylpiperazin-1-yl)-3-phenylpropan-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   185950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     937.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=638690.0
 }

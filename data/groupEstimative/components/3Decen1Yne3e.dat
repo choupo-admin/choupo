@@ -35,6 +35,7 @@ groups
 aliases     ( "dec-3-en-1-yne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   159390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     508.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=336610.0
 }

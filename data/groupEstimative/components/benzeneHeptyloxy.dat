@@ -35,6 +35,7 @@ groups
 aliases     ( "heptoxybenzene" "heptoxy-benzene" "(heptyloxy)benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -207340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     567.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=65990.0
 }

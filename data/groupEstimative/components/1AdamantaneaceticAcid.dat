@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(1-adamantyl)ethanoic acid" "1-adamantylacetic acid" "adamantan-1-ylacetic acid" "2-(1-adamantyl)acetic acid" "1-(carboxymethyl)adamantane" "2-(adamantan-1-yl)acetic acid" "2-adamantanylacetic acid" "tricyclo[3.3.1.13,7]decane-1-acetic acid" "tricyclo[3.3.1.1(3,7)-]decane-1-acetic acid" "tricyclo(3.3.1.13,7)dec-1-ylacetic acid" "tricyclo[3.3.1.13,7]dec-1-ylacetic acid" "tricyclo[3.3.1.1~3,7~]dec-1-ylacetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -434140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     452.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-136800.0
 }

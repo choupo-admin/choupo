@@ -35,6 +35,7 @@ groups
 aliases     ( "heptane-1,7-diol" "heptamethylene glycol" "1,7-dihydroxyheptane" "alpha,omega-heptanediol" ".alpha.,.omega.-heptanediol" "p195" "alpha,omega-heptanediol;heptane-1,7-diol;omega-heptanediol;?,?-heptanediol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -492270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     530.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-265580.0
 }

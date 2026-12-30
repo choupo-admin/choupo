@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 10-bromanyldecanoate" "decanoic acid,10-bromo-, methyl ester" "decanoic acid, 10-bromo-, methyl ester" "capricacid, i-bromo-, methyl ester (4ci);10-bromodecanoic acid methyl ester; methyl 10-bromodecanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -561320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     686.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-254310.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "butane, 2,2-diethoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -481640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-190680.0
 }

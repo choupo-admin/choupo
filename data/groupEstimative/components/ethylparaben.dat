@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 4-oxidanylbenzoate" "ethyl 4-hydroxybenzoate" "ethyl paraben" "ethyl p-hydroxybenzoate" "easeptol" "mycocten" "ethyl parasept" "benzoic acid, 4-hydroxy-, ethyl ester" "ethyl butex" "aseptoform e" "tegosept e" "bonomold oe" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -487150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     477.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-327680.0
 }

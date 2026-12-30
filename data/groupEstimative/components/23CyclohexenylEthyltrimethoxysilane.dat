@@ -40,6 +40,7 @@ groups
 aliases     ( "2-cyclohex-3-en-1-ylethyl(trimethoxy)silane" "silane, (2-(3-cyclohexen-1-yl)ethyl)trimethoxy-" "silane, [2-(3-cyclohexen-1-yl)ethyl]trimethoxy-" "(2-(3-cyclohexenyl)ethyl)trimethoxysilane" "(2-(3-cyclohexen-1-yl)ethyl)trimethoxysilane" "2-(1-cyclohex-3-enyl)ethyl-trimethoxy-silane;(2-(3-cyclohexen-1-yl)ethyl)trimethoxysilane;(2-(3-cyclohexenyl)ethyl)trimethoxysilane;silane, (2-(3-cyclohexen-1-yl)ethyl)trimethoxy-;cyclohexene, 4-[2-(trimethoxysilyl)ethyl]-;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -666550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     676.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-323610.0
 }

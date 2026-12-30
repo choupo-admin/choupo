@@ -35,6 +35,7 @@ groups
 aliases     ( "morpholin-4-yl-(1-oxidanylnaphthalen-2-yl)methanone" "methanone, (1-hydroxy-2-naphthalenyl)-4-morpholinyl-" "morpholine, 4-((1-hydroxy-2-naphthalenyl)carbonyl)-" "morpholine, 4-[(1-hydroxy-2-naphthalenyl)carbonyl]-" "1-hydroxy-2-naphthoic acid morpholide" "4-(1-hydroxy-2-naphthoyl)morpholine" "(1-hydroxynaphthalen-2-yl)-morpholin-4-ylmethanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -210340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     528.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=70230.0
 }

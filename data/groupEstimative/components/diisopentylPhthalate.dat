@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(3-methylbutyl) benzene-1,2-dicarboxylate" "diisoamyl phthalate" "bis(3-methylbutyl) phthalate" "isoamyl phthalate" "disoamyl phthalate" "phthalic acid, diisopentyl ester" "1,2-benzenedicarboxylic acid, bis(3-methylbutyl) ester" "3-methylbutyl 2-[(3-methylbutyl)oxycarbonyl]benzoate" "palatinol dipp" "1, bis(3-methylbutyl) ester" "phthalic acid diisopentyl ester" "1,2-benzenedicarboxylic acid 1,2-bis(3-methylbutyl) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -834910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     828.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-422160.0
 }

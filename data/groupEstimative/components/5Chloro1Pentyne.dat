@@ -35,6 +35,7 @@ groups
 aliases     ( "5-chloranylpent-1-yne" "5-chloropent-1-yne" "1-pentyne, 5-chloro-" "4-pentynyl chloride" "pent-4-ynyl chloride" "(3-chloropropyl)acetylene;1-chloro-4-pentyne;4-pentynyl chloride;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   129630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     353.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=202360.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "cis-bicyclo[6.1.0]nonane" "bicyclo(6.1.0)nonane" "cis-bicyclo(6.1.0)nonane" "trans-(+)-bicyclo-(6.1.0)nonane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -101970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     385.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=110100.0
 }

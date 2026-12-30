@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-1,1,3-triethoxy-propane" "propane,1,3-triethoxy-" "propionaldehyde, 2-chloro-3-ethoxy-, diethyl acetal" "2-chloro-1,3-triethoxy propane" "2-chloro-1,1,3-triethoxypropane" "propane, 2-chloro-1,1,3-triethoxy-" "propane, 2-chloro-1,1,3-triethoxy- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -652050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     554.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-306910.0
 }

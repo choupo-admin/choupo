@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3,4,5-tetrakis(oxidanyl)hexanedioic acid" "tetrahydroxyadipic acid" "hexaric acid" "galactaric-acid-" "saccharolactic acid" "galactaric acid, d-" "2,3,4,5-tetrahydroxyhexanedioic acid" "schleimsaure" "schleimsaure [german]" "tetrahydroxyhexanedioic acid" "2,3,4,5-tetrahydroxyadipic acid" "galacteric acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1497750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     661.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1245220.0
 }

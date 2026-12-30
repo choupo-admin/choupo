@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[4-(2-oxidanylpropyl)piperazin-1-yl]propan-2-ol" "alpha,alpha'-dimethylpiperazine-1,4-diethanol" "1,4-piperazinediethanol, alpha,alpha'-dimethyl-," "1,4-piperazinediethanol, .alpha.,.alpha.'-dimethyl-" "1-[4-(2-hydroxypropyl)piperazin-1-yl]propan-2-ol" "(2r,2'r)-1,1'-piperazine-1,4-diyldipropan-2-ol" "(2r,2's)-1,1'-piperazine-1,4-diyldipropan-2-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -342710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     632.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=32720.0
 }

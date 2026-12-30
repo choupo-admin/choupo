@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclodecene" "cyclodecene, (1e)-" "(1z)-cyclodecene;1-cyclodecene;cyclodecene, (1z)-;cyclodecene, (z)-;(z)-cyclodecene;cis-cyclodecene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -141930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     599.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=47040.0
 }

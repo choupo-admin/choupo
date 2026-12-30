@@ -35,6 +35,7 @@ groups
 aliases     ( "octane, 1-methoxy-" "n-octyl methyl ether" "methoxyoctane" "octyl methyl ether" "agn-pc-0cpvsa" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -361310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     517.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-80100.0
 }

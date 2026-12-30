@@ -35,6 +35,7 @@ groups
 aliases     ( "montanic acid" "octacosoic acid" "n-octacosanoic acid" "montanate" "n-octacosanoate" "octacosoate" "octacosansaeure" "octaeicosanoic acid" "octacosancarbonsaeure" "1-octacosanoic acid" "n-octaeicosanoic acid" "masculineoa masculineea" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -971520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1299.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-159030.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(2-phenylethyl)phenol" "3-phenethylphenol" "phenol, m-phenethyl-" "phenol, 3-(2-phenylethyl)-" "phenol,3-(2-phenylethyl)-" "1-(3-hydroxyphenyl)-2-phenylethane" "phenol,m-phenethyl- (8ci);1-m-hydroxyphenyl-2-phenylethane;3-phenethylphenol;3-(2-phenylethyl)phenol;1-(3-hydroxyphenyl)-2-phenylethane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -36540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     514.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=137200.0
 }

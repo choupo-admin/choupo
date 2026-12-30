@@ -35,6 +35,7 @@ groups
 aliases     ( "1-bromanyl-3,7,11-trimethyl-dodeca-2,6,10-triene" "1-bromo-3,7,11-trimethyldodeca-2,6,10-triene" "2,6,10-dodecatriene, 1-bromo-3,7,11-trimethyl-" "2,6,10-dodecatriene,1-bromo-3,7,11-trimethyl-, (e,e)- (8ci);(2e,6e)-1-bromo-3,7,11-trimethyl-2,6,10-dodecatriene;(2e,6e)-3,7,11-trimethyldodeca-2,6,10-trienyl bromide; (2e,6e)-farnesylbromide; (e,e)-farnesyl bromide; all-trans-farnesyl bromide;trans,trans-farnesyl bromide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -4310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     759.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=304750.0
 }

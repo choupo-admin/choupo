@@ -35,6 +35,7 @@ groups
 aliases     ( "heptadecan-1-amine" "heptadecylamine" "1-aminoheptadecane" "margarylamine" "n-heptadecylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -360420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     869.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=158710.0
 }

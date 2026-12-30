@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(Methoxycarbonyl)toluene" "4-methylbenzoic acid methyl ester" "benzoic acid, 4-methyl-, methyl ester" "methyl 4-toluate" "methyl p-methylbenzoate" "methyl p-toluate" "methyl p-toluenecarboxylate" "p-(Methoxycarbonyl)toluene" "p-carbomethoxytoluene" "p-toluic acid, methyl ester" "methyl-p-toluate" "cladribine impurity g" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -321310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     445.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-182690.0
 }

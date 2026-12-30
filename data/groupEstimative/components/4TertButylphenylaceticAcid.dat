@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-tert-butylphenyl)ethanoic acid" "(4-tert-butylphenyl)acetic acid" "2-(4-tert-butylphenyl)acetic acid" "4-t-butylphenylacetic acid" "benzeneacetic acid, 4-(1,1-dimethylethyl)-" "tb2" "4-(tert-butyl)phenylacetic acid" "(4-tert-butyl-phenyl)-acetic acid" "acetic acid, (p-tert-butylphenyl)-" "2-(4-(tert-butyl)phenyl)acetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -424970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     525.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-188130.0
 }

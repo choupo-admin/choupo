@@ -35,6 +35,7 @@ groups
 aliases     ( "o1,o1-ditert-butyl o2,o3-diethyl propane-1,1,2,3-tetracarboxylate" "1-o,1-o-ditert-butyl 2-o,3-o-diethyl propane-1,1,2,3-tetracarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1732670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1004.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1131580.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-chloranyl-2-(2-chlorophenyl)benzene" "biphenyl, 2,2'-dichloro-" "1,1'-biphenyl, 2,2'-dichloro-" "o,o'-dichlorobiphenyl" "2,2'-dichlorodiphenyl" "pcb 4" "2,2'-dichloro-1,1'-biphenyl" "pcb no 4" "2,2'-dichlorbiphenyl [german]" "1-chloro-2-(2-chlorophenyl)benzene" "2,2'-pcb" "2,2'-dichlorbiphenyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   127630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     465.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=231860.0
 }

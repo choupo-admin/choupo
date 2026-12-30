@@ -35,6 +35,7 @@ groups
 aliases     ( "3-phenylbicyclo[2.2.1]heptane" "2-phenylnorbornane" "agn-pc-02vl0t" "3-phenylbicyclo[2.2.1]hepta-1,3,5-triene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   43980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     353.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=272680.0
 }

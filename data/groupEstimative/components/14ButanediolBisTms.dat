@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethyl(4-trimethylsilyloxybutoxy)silane" "3,8-dioxa-2,9-disiladecane, 2,2,9,9-tetramethyl-" "1,4-butanediol bis(trimethylsilyl)ether" "2,2,9,9-tetramethyl-3,8-dioxa-2,9-disiladecane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -737410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     821.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-386200.0
 }

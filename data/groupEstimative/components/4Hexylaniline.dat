@@ -35,6 +35,7 @@ groups
 aliases     ( "p-hexylaniline" "4-n-hexylaniline" "4-hexylbenzenamine" "aniline, (p-hexyl)-" "benzenamine, 4-hexyl-" "4-hexylphenylamine" "benzenamine, 4-hexyl- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -32160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     562.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=219390.0
 }

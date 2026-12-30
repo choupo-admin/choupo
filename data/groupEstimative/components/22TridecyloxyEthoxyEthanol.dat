@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-tridecoxyethoxy)ethanol" "ethanol, 2-(2-(tridecyloxy)ethoxy)-" "ethanol, 2-[2-(tridecyloxy)ethoxy]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -810880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     891.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-254560.0
 }

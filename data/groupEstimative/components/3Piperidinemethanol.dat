@@ -35,6 +35,7 @@ groups
 aliases     ( "piperidin-3-ylmethanol" "3-(hydroxymethyl)piperidine" "piperidin-3-yl-methanol" "3-hydroxymethylpiperidine" "3-piperidinylmethanol" "piperidine-3-methanol" "3-piperidine methanol" "(3-piperidinyl)methanol" "3-piperidinemethanol,(3s)-" "((r)-piperidin-3-yl)methanol" "3-hydroxypiperidine," "3-piperidine-methanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -227270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     403.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-25020.0
 }

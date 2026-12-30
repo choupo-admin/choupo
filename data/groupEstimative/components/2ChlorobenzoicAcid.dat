@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranylbenzoic acid" "o-chlorobenzoic acid" "benzoic acid, 2-chloro-" "benzoic acid, o-chloro-" "2-cba" "kyselina o-chlorbenzoova" "ocba" "2-chloro-benzoic acid" "chlorobenzoate" "oo-chlorobenzoic acid" "2-cba; 2-chlorobenzoic acid" "benzoic acid, o-chloro- (7ci,8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -328760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     402.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-245000.0
 }

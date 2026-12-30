@@ -35,6 +35,7 @@ groups
 aliases     ( "buta-1,3-dien-1-ol" "(1e)-buta-1,3-dien-1-ol" "1,3-butadien-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -35470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     351.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=14040.0
 }

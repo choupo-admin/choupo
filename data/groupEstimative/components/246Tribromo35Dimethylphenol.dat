@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4,6-tris(bromanyl)-3,5-dimethyl-phenol" "tribromodimethylphenol" "phenol, tribromodimethyl-" "2,4,6-tribromo-3,5-dimethyl-phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -116120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     516.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-21290.0
 }

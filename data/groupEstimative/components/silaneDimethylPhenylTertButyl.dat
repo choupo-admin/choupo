@@ -40,6 +40,7 @@ groups
 aliases     ( "tert-butyl-dimethyl-phenyl-silane" "tert-butyl-dimethyl-phenylsilane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -174850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     604.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=60650.0
 }

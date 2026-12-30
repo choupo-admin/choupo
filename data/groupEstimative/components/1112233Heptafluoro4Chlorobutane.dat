@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranyl-1,1,1,2,2,3,3-heptakis(fluoranyl)butane" "4-chloro-1,1,1,2,2,3,3-heptafluorobutane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1540650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     450.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1384280.0
 }

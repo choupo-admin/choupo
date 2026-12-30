@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3-methylbutoxy)ethylbenzene" "anther" "green ether" "isoamyl phenylethyl ether" "2-phenylethyl isopentyl ether" "phenylethyl isoamyl ether" "(2-(3-methylbutoxy)ethyl)benzene" "benzene, (2-(3-methylbutoxy)ethyl)-" "benzene, [2-(3-methylbutoxy)ethyl]-" "bhqbqwozhyuvtl-uhfffaoysa-" "benzene,[2-(3-methylbutoxy)ethyl]-" "2-phenylethylisoamyl ether; anther; anther (ether); isoamyl phenethyl ether; phenylethylisoamyl ether; [2-(3-methylbutoxy)ethyl]benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -212620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     557.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=63550.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "didecyl nonanedioate" "nonanedioic acid, didecyl ester" "nonanedioic acid, 1,9-didecyl ester" "didecyl azelate" "nonanedioic acid,1,9-didecyl ester" "azelaicacid, didecyl ester (7ci,8ci); nonanedioic acid, didecyl ester (9ci);di-n-decyl azelate; didecyl azelate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1276450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1388.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-427440.0
 }

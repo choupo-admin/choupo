@@ -35,6 +35,7 @@ groups
 aliases     ( "fluoranthen-3-amine" "3-fluoranthenamine" "4-aminofluoranthene" "fluoranthen-3-ylamine" "fluoranthene-3-ylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   390090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     376.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=548000.0
 }

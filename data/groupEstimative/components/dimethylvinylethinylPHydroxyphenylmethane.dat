@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(5-methylhex-4-en-1-yn-3-yl)phenol" "alpha-(2,2-dimethylvinyl)-alpha-ethynyl-p-cresol" "p-cresol, alpha-(2,2-dimethylvinyl)-alpha-ethynyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   141620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     531.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=308670.0
 }

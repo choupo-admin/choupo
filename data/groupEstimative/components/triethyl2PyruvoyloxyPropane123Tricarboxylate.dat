@@ -35,6 +35,7 @@ groups
 aliases     ( "triethyl 2-(2-oxidanylidenepropanoyloxy)propane-1,2,3-tricarboxylate" "triethyl 2-(1,2-dioxopropoxy)propane-1,2,3-tricarboxylate" "1,2,3-propanetricarboxylic acid, 2-(1,2-dioxopropoxy)-, triethyl ester" "1,2,3-propanetricarboxylic acid, 2-(1,2-dioxopropoxy)-, 1,2,3-triethyl ester" "triethyl 2-(2-oxopropanoyloxy)propane-1,2,3-tricarboxylate" "1,2,3-propanetricarboxylicacid, 2-(1,2-dioxopropoxy)-, 1,2,3-triethyl ester" "1,2,3-propanetricarboxylicacid, 2-(1,2-dioxopropoxy)-, triethyl ester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1743380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     933.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1292140.0
 }

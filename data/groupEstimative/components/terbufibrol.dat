@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[3-(4-tert-butylphenoxy)-2-oxidanyl-propoxy]benzoic acid" "terbufibrolum [inn-latin]" "k-11,267" "4'-(3-(4'-t-butylphenoxy)-2-hydroxypropoxy)benzoic acid" "p-(3-(p-tert-butylphenoxy)-2-hydroxypropoxy)benzoic acid" "4-(3-(4-(1,1-dimethylethyl)phenoxy)-2-hydroxypropoxy)benzoic acid" "benzoic acid, p-(3-(p-tert-butylphenoxy)-2-hydroxypropoxy)-" "benzoic acid, 4-(3-(4-(1,1-dimethylethyl)phenoxy)-2-hydroxypropoxy)-" "terbufibrolum" "terbufibrol [inn]" "4-[3-(4-tert-butylphenoxy)-2-hydroxypropoxy]benzoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -786980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     788.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-367250.0
 }

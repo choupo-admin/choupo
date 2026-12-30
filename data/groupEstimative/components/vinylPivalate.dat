@@ -35,6 +35,7 @@ groups
 aliases     ( "ethenyl 2,2-dimethylpropanoate" "pivalic acid vinyl ester" "trimethylacetic acid vinyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -388410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     436.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-211630.0
 }

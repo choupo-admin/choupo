@@ -35,6 +35,7 @@ groups
 aliases     ( "2-cyclopentylidenecyclopentan-1-one" "2-cyclopentylidene-1-cyclopentanone" "cyclopentanone, 2-cyclopentylidene-" "2-cyclopentylidenecyclopentanone" "cyclopentylidenecyclopentan-2-one" "nysynxrpxjzyfy-uhfffaoysa-" "2-cyclopentylidencyclopentan-1-on" "cyclopentanone,2-cyclopentylidene-" "[.delta.1,1'-bicyclopentan]-2-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -190950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     400.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=9950.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-azanyl-n-[2-(4-pyridin-2-ylpiperazin-1-yl)ethyl]benzamide" "4-amino-n-(2-(4-(2-pyridinyl)-1-piperazinyl)ethyl)benzamide" "benzamide, 4-amino-n-(2-(4-(2-pyridinyl)-1-piperazinyl)ethyl)-" "4-amino-n-[2-(4-pyridin-2-ylpiperazin-1-yl)ethyl]benzamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   276250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     773.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=697760.0
 }

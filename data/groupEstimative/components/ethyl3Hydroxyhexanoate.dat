@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 3-oxidanylhexanoate" "hexanoic acid, 3-hydroxy-, ethyl ester" "3-hydroxyhexanoic acid ethyl ester" "hexanoic acid,3-hydroxy-, ethyl ester, (3s)-" "ethyl 3-hydroxy-hexanoate" "ethyl beta-hydroxycaproate" "3-hydroxy-hexanoic acid ethyl ester" "s581" "we(2:0/6:0(3oh))" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -683240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     560.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-433150.0
 }

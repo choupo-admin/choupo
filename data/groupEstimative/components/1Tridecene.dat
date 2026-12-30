@@ -35,6 +35,7 @@ groups
 aliases     ( "tridec-1-ene" "n-tridec-1-ene" "tridecylene" "undecylethylene" "alpha-tridecene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -186220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     657.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=146420.0
 }

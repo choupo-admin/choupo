@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-2-(methylamino)butanedioic acid" "nmda" "n-methyl-d-aspartate" "n-methylaspartate" "methyl aspartic acid" "n-methyl aspartic acid" "n-me-d-asp-oh" "d-aspartic acid, n-methyl-" "(r)-2-(methylamino)succinic acid" "n-methyl-d-aspartic acid, hydrate" "aspartic acid, n-methyl-" "n-methyl-<scp" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -798880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     488.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-609650.0
 }

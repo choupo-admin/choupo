@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(3-methoxy-4-oxidanyl-phenyl)but-3-en-2-one" "agn-pc-0cpr3t" "3-buten-2-one, 4-(4-hydroxy-3-methoxyphenyl)-, (3e)-" "3-buten-2-one,4-(4-hydroxy-3-methoxyphenyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -350200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     529.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-163800.0
 }

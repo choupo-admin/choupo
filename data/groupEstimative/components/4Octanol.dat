@@ -35,6 +35,7 @@ groups
 aliases     ( "octan-4-ol" "n-octan-4-ol" "butyl propyl carbinol" "4-octanol, (s)-" "4-octyl alcohol" "butylpropylcarbinol" "agn-pc-04y29w" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -365960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     508.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-122780.0
 }

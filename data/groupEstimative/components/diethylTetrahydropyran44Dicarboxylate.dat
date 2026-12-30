@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl oxane-4,4-dicarboxylate" "diethyl tetrahydro-4h-pyran-4,4-dicarboxylate" "ilumjwcfqofdma-uhfffaoysa-" "oxane-4,4-dicarboxylic acid diethyl ester" "diethyl dihydro-2h-pyran-4,4(3h)-dicarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -967370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     674.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-646160.0
 }

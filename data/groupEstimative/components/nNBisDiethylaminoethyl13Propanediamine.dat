@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n'-bis[2-(diethylamino)ethyl]propane-1,3-diamine" "1,3-propanediamine, n,n'-bis(2-(diethylamino)ethyl)-" "1,3-propanediamine, n,n'-bis[2-(diethylamino)ethyl]-" "1,3-propanediamine, n1,n3-bis(2-(diethylamino)ethyl)-" "1,3-propanediamine, n1,n3-bis[2-(diethylamino)ethyl]-" "n,n'-bis(2-diethylaminoethyl)propane-1,3-diamine" "n,n'-bis(2-(diethylamino)ethyl)propane-1,3-diamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -110930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     853.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=475760.0
 }

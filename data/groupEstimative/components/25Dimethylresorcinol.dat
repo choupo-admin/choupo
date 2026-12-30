@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-dimethylbenzene-1,3-diol" "p-xylene-2,6-diol" "2,5-dimethyl resorcinol" "2,5-dimethyl-1,3-benzenediol" "1,3-benzenediol,2,5-dimethyl-" "1,3-benzenediol, 2,5-dimethyl-" "1,3-dihydroxy-2,5-dimethylbenzene" "resorcinol,2,5-dimethyl- (6ci,7ci,8ci);2,5-dimethyl-1,3-benzenediol;2,5-dimethyl-1,3-dihydroxybenzene;2,5-dimethylresorcin;2,5-dimethylresorcinol;4-methylorcinol;p-xylorcinol;b-orcinol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -338010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     407.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-189980.0
 }

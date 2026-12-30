@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethylpent-2-yn-1-amine" "dimethylpent-2-ynylamine" "2-pentyn-1-amine,n,n-dimethyl-" "2-pentynylamine,n,n-dimethyl- (6ci,7ci,8ci); 1-(dimethylamino)pent-2-yne;n,n-dimethyl(2-pentynyl)amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   152020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     416.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=321640.0
 }

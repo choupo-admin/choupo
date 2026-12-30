@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(4-bromophenyl)octan-1-one" "p-bromophenyl heptyl ketone" "1-(4-bromophenyl)-octan-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -193480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     666.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=55180.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-ethenyl-4-ethoxy-benzene" "p-ethoxystyrene" "p-vinylphenetole" "1-ethoxy-4-vinylbenzene" "1-ethenyl-4-ethoxybenzene" "benzene,1-ethenyl-4-ethoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -31460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     439.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=118940.0
 }

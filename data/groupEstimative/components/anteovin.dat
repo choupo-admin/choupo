@@ -35,6 +35,7 @@ groups
 aliases     ( "(8r,9s,10r,13s,14s,17r)-13-ethyl-17-ethynyl-17-oxidanyl-1,2,6,7,8,9,10,11,12,14,15,16-dodecahydrocyclopenta[a]phenanthren-3-one;(8r,9s,13s,14s,17r)-17-ethynyl-13-methyl-7,8,9,11,12,14,15,16-octahydro-6h-cyclopenta[a]phenanthrene-3,17-diol" "eugynon" "gravistat" "gynatrol" "minisiston" "rigevidon" "sequostat" "trigynon" "trikvilar" "triquilar" "trisiston" "adepal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -319410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1309.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=495730.0
 }

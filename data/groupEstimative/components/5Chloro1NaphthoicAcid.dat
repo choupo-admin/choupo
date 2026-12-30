@@ -35,6 +35,7 @@ groups
 aliases     ( "5-chloranylnaphthalene-1-carboxylic acid" "5-chloronaphthalene-1-carboxylic acid" "5-chloronaphthalenecarboxylic acid" "5-chloro-naphthalene-1-carboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -231720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     443.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-114300.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-carboethoxydithiolane" "1,3-dithiolane-2-carboxylic acid ethyl ester" "omcshthliqohdd-uhfffaoysa-" "glyoxylic acid ethyl ester ethylene mercaptal" "1,3-dithiolane-2-carboxylicacid, ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -333450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     490.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-194460.0
 }

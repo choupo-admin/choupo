@@ -35,6 +35,7 @@ groups
 aliases     ( "benzenamine, 4-propoxy-" "p-propoxyaniline" "4-propoxyphenylamine" "4-propoxybenzenamine" "(4-propoxyphenyl)amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -102460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     456.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=89130.0
 }

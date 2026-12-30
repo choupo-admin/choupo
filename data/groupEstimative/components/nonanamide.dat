@@ -35,6 +35,7 @@ groups
 aliases     ( "nonamide" "pelargonamide" "nonan-1-amide" "nonanoic acid amide" "nonanamide (8ci)(9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -307880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     584.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-37570.0
 }

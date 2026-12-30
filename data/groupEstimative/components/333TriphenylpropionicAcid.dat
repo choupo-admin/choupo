@@ -35,6 +35,7 @@ groups
 aliases     ( "3,3,3-triphenylpropanoic acid" "tritylacetic acid" "2-tritylacetic acid" "2-triphenylmethylacetic acid" "3,3 3-triphenyl propionic acid" "3,3,3-triphenyl propanoic acid" "3,3,3-triphenyl propionic acid" "3, 3, 3-triphenylpropionic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -126200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     669.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=122100.0
 }

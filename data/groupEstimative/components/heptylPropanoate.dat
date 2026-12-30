@@ -35,6 +35,7 @@ groups
 aliases     ( "propanoic acid, heptyl ester" "propionic acid, heptyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -567010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     596.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-277050.0
 }

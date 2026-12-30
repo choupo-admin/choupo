@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-2-azanyl-3-(4-iodophenyl)propanoic acid" "4-iodo-d-phenylalanine" "p-iodo-d-phenylalanine" "h-d-phe(4-i)-oh" "4-iodophenylalanine" "(2r)-2-amino-3-(4-iodophenyl)propanoic acid" "ioy" "d-4-iodophe" "h-p-iodo-d-phe-oh" "d-phe(4-i)-oh" "d-4-iodo phenylalanine" "(d)-4-iodophenyl alanine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -248920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     544.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-94100.0
 }

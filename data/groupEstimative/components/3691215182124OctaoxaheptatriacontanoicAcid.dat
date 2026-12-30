@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[2-[2-[2-[2-[2-(2-tridecoxyethoxy)ethoxy]ethoxy]ethoxy]ethoxy]ethoxy]ethoxy]ethanoic acid" "3,6,9,12,15,18,21,24-octaoxaheptatriacontan-1-oic acid" "tridecyl hepta(oxyethylene) methylcarboxylic acid" "2-[2-[2-[2-[2-[2-[2-(2-tridecoxyethoxy)ethoxy]ethoxy]ethoxy]ethoxy]ethoxy]ethoxy]acetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2049920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1428.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-990610.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 3-methylbut-2-enoate" "ethyl senecioate" "ethyl 3-methylcrotonate" "ethyl isobutenoate" "ethyl 3-methyl-2-butenoate" "2-butenoic acid, 3-methyl-, ethyl ester" "ethyl isopropylideneacetate" "3,3-dimethylacrylic acid ethyl ester" "crotonic acid, 3-methyl-, ethyl ester" "ethyl beta-methylcrotonate" "ethyl isopropylidene acetate" "ethyl beta,beta-dimethylacrylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -397660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     469.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-230640.0
 }

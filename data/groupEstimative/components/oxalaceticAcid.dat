@@ -35,6 +35,7 @@ groups
 aliases     ( "2-oxidanylidenebutanedioic acid" "oxaloacetic acid" "ketosuccinic acid" "2-oxobutanedioic acid" "2-oxosuccinic acid" "oxosuccinic acid" "oxaloacetate" "2-ketosuccinic acid" "oxobutanedioic acid" "butanedioic acid, oxo-" "oxalacetate" "oxalacetic acetic" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -939010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     444.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-833940.0
 }

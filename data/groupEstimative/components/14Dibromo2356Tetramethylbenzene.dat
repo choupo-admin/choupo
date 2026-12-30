@@ -35,6 +35,7 @@ groups
 aliases     ( "1,4-bis(bromanyl)-2,3,5,6-tetramethyl-benzene" "3,6-dibromodurene" "benzene, 1,4-dibromo-2,3,5,6-tetramethyl-" "benzene,4-dibromo-2,3,5,6-tetramethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -17890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     510.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=126220.0
 }

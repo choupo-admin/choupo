@@ -35,6 +35,7 @@ groups
 aliases     ( "4-ethenylphenol" "4-hydroxystyrene" "p-vinylphenol" "p-hydroxystyrene" "phenol, 4-ethenyl-" "phenol, p-vinyl-" "poly(4-vinylphenol)" "poly(4-hydroxystyrene)" "phenol, polymers" "4-vinyl-phenol" "phenol, homopolymer" "4-vinylphenol solution" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -23800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     383.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=62110.0
 }

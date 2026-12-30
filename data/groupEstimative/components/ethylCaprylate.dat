@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl octanoate" "octanoic acid, ethyl ester" "ethyl n-octanoate" "ethyl octoate" "ethyl octylate" "caprylic acid ethyl ester" "octanoic acid ethyl ester" "ethyl octanoate (natural)" "caprylic acid ethylester" "n-octanoic acid ethyl ester" "we(2:0/8:0)" "octanoic acid, ethyl ester;ethyl octanoate;ethyl n-octanoate;ethyl octoate;ethyl octylate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -567010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     596.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-277050.0
 }

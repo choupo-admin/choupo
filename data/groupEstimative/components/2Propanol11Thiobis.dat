@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(2-oxidanylpropylsulfanyl)propan-2-ol" "1,1'-thiobis(2-propanol)" "sulfide, bis(2-hydroxypropyl)" "beta-hydroxypropyl sulfide" "2-propanol,1'-thiodi-" "2-propanol,1'-thiobis-" "1,1'-thiodipropan-2-ol" "agn-pc-00faf9" ".beta.-hydroxypropyl sulfide" "2-propanol, 1,1'-thiodi-" "bis(beta-hydroxypropyl) sulfide" "bis(.beta.-hydroxypropyl) sulfide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -440320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     533.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-245760.0
 }

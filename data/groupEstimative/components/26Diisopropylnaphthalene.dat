@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-di(propan-2-yl)naphthalene" "naphthalene, 2,6-bis(1-methylethyl)-" "2,6-dipn" "naphthalene, 2,6-diisopropyl-" "2,6-bis(1-methylethyl)naphthalene" "naphthalene,6-diisopropyl-" "2,6-di-iso-propylnaphthalene" "2,6-bis(methylethyl)naphthalene" "naphthalene,6-bis(1-methylethyl)-" "l124" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   20530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     532.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=278760.0
 }

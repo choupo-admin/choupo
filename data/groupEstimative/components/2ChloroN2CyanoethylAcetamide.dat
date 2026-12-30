@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-n-(2-cyanoethyl)ethanamide" "ceca" "udankor" "udonkor" "nf 21" "acetamide, 2-chloro-n-(2-cyanoethyl)-" "n-(beta-cyanoethyl)chloroacetamide" "n-(beta-cyanoethyl)monochloroacetamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -56500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     457.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=72940.0
 }

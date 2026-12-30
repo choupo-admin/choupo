@@ -35,6 +35,7 @@ groups
 aliases     ( "4-ethylbenzene-1,3-diol" "1,3-benzenediol, 4-ethyl-" "resorcinol, 4-ethyl-" "4-ethyl resorcinol" "6-ethylresorcinol" "2,4-dihydroxy-1-ethylbenzene" "1,3-dihydroxy-4-ethylbenzene" "4-ethyl-resorcinol" "2,4-dihydroxyethylbenzene" "4-ethyl-benzene-1,3-diol" "resorcinol, 4-ethyl- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -326540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     414.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-180350.0
 }

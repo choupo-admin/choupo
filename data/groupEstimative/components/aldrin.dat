@@ -36,6 +36,7 @@ groups
 aliases     ( "hhdn" "aldocit" "aldrine" "aldrite" "aldrosol" "kortofin" "seedrin" "soilgrin" "tatuzinho" "aldron" "algran" "tipula" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -16930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     457.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=222640.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(3z)-3-ethylidenecyclopentene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   26820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     355.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=127740.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-pentylcyclopenten-1-yl) ethanoate" "1-cyclopenten-1-ol, 2-pentyl-, acetate" "1-cyclopenten-1-ol, 2-pentyl-, 1-acetate" "(2-pentylcyclopenten-1-yl) acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -492630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     616.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-205250.0
 }

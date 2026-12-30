@@ -35,6 +35,7 @@ groups
 aliases     ( "vinylcyclopropane" "cyclopropane,ethenyl-" "cyclopropane, ethenyl-" "yiwfbnmyfyinad-uhfffaoysa-" "cyclopropane,ethenyl-;cyclopropyl-;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   51700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     255.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=139810.0
 }

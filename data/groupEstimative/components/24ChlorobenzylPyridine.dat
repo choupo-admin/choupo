@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(4-chlorophenyl)methyl]pyridine" "2-(para-chlorobenzyl)-pyridine" "2-(p-chlorobenzyl)pyridine" "2-(4'-chlorobenzyl)pyridine" "xsvwmimfdmjqrl-uhfffaoysa-" "pyridine,2-[(4-chlorophenyl)methyl]-" "k984" "pyridine,2-(p-chlorobenzyl)- (7ci,8ci);2-(p-chlorobenzyl)pyridine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   187630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     450.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=330470.0
 }

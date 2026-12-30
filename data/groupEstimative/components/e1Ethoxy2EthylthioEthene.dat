@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-1-ethoxy-2-ethylsulfanyl-ethene" "(e) 1-ethoxy-2-(ethylthio)ethene" "(e)-1-ethoxy-2-ethylsulfanylethene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -140300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     455.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=7980.0
 }

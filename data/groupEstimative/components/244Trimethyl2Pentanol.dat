@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4,4-trimethylpentan-2-ol" "2-hydroxy-2,4,4-trimethylpentane" "2-pentanol, 2,4,4-trimethyl-" "2-pentanol,4,4-trimethyl-" "2-pentanol,2,4,4-trimethyl-" "bsyjhylammjnrc-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -378180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     440.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-114660.0
 }

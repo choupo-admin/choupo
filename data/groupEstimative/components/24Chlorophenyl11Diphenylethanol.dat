@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-chlorophenyl)-1,1-diphenyl-ethanol" "benzeneethanol,4-chloro-a,a-diphenyl-" "2-(4-chlorophenyl)-1,1-diphenylethan-1-ol" "ethanol,2-(p-chlorophenyl)-1,1-diphenyl- (6ci); 2-(4-chlorophenyl)-1,1-diphenylethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   65270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     655.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=299210.0
 }

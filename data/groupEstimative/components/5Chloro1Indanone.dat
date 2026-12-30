@@ -35,6 +35,7 @@ groups
 aliases     ( "5-chloranyl-2,3-dihydroinden-1-one" "5-chloro-2,3-dihydroinden-1-one" "5-chloroindan-1-one" "5-chloro-2,3-dihydro-1h-inden-1-one" "1h-inden-1-one, 5-chloro-2,3-dihydro-" "5-chloroindanone" "5-chloro indanone" "st038" "42348-86-7 5-chloro-1-indanone" "1-indanone,5-chloro- (7ci);5-chloro-2,3-dihydro-1h-inden-1-one;5-chloro-2,3-dihydroinden-1-one;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -75800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     294.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=51990.0
 }

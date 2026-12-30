@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxy-1-pentoxy-4-prop-1-enyl-benzene" "benzene, 2-methoxy-1-(pentyloxy)-4-(1-propen-1-yl)-" "2-methoxy-1-pentoxy-4-[(z)-prop-1-enyl]benzene" "benzene,2-methoxy-1-(pentyloxy)-4-(1-propen-1-yl)-" "benzene,2-methoxy-1-(pentyloxy)-4-(1-propenyl)- (9ci); benzene,2-methoxy-1-(pentyloxy)-4-propenyl- (8ci); 2-pentyloxy-5-prop-1-enylanisole;amyloxyisoeugenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -286560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     637.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=38790.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r,4z,9s)-4,11,11-trimethyl-8-methylidene-bicyclo[7.2.0]undec-4-ene" "caryophyllene" "l-caryophyllene" "beta-caryophyllen" "caryophyllene (van)" "beta-caryophyllene (natural)" "gamma-caryophyllene" "a-e oni(c)" "2-methylene-6,10,10-trimethylbicyclo(7.2.0)undec-5-ene" "8-methylene-4,11,11-(trimethyl)bicyclo(7.2.0)undec-4-ene" "(1r,9s)-4,11,11-trimethyl-8-methylidenebicyclo[7.2.0]undec-4-ene" "4,11,11-trimethyl-8-methylenebicyclo(7.2.0)undec-4-ene, (1r-(1r*,4e,9s))-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -112680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     616.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=196630.0
 }

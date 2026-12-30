@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-bis(bromanyl)pyridine" "pyridine, 2,6-dibromo-" "2,6-dibromo-pyridine" "2,6-dibromo pyridine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   163980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     352.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=199690.0
 }

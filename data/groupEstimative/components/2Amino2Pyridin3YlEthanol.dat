@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-2-pyridin-3-yl-ethanol" "1-(3-pyridinyl)-2-hydroxyethylamine" "2-amino-2-(pyridin-3-yl)ethanol" "2-amino-2-pyridin-3-ylethanol" "b-amino-3-pyridineethanol" "beta-amino-3-pyridineethanol" "3-pyridineethanol, beta-amino-" "2-amino-2-(3-pyridyl)ethan-1-ol" "2-amino-2-(pyridin-3-yl)ethan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -42210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     427.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=124710.0
 }

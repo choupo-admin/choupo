@@ -35,6 +35,7 @@ groups
 aliases     ( "4-fluoranylbenzoic acid" "p-fluorobenzoic acid" "benzoic acid, 4-fluoro-" "4-fluoro-benzoic acid" "benzoic acid, p-fluoro-" "para-fluorobenzoic acid" "c456-22-4[rn]" "4-fluorobenzoatd" "pfba" "p-fluoro-benzoic acid" "p-fluoro- (8ci)" "benzoic acid, p-fluoro- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -509130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     400.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-427880.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclooctylcyclooctane" "1,1'-bicyclooctyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -289570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     797.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=84340.0
 }

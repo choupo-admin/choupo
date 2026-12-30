@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(methylamino)ethanoic acid" "n-methylglycine" "sarcosinic acid" "methylglycine" "n-methylaminoacetic acid" "sarcosin" "glycine, n-methyl-" "(methylamino)acetic acid" "(methylamino)ethanoic acid" "methylaminoacetic acid" "sargosine hydrochloride" "n-methyl glycine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -402050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     366.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-280140.0
 }

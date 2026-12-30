@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethyl nonanedioate" "methyl azelate" "nonanedioic acid, dimethyl ester" "azelaic acid dimethyl ester" "azelaic acid, dimethyl ester" "nonanedioic acid, 1,9-dimethyl ester" "dimethyl nonane-1,9-dioate" "1,9-dimethyl nonanedioate" "nonanedioic acid dimethyl ester" "azelaic acid, dimethyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -904930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     687.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-579000.0
 }

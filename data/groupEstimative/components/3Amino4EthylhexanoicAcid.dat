@@ -35,6 +35,7 @@ groups
 aliases     ( "3-azanyl-4-ethyl-hexanoic acid" "3-amino-4-ethyl-hexanoic acid" "aminoethylhexanoicacid" "aa019" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -535490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     553.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-265860.0
 }

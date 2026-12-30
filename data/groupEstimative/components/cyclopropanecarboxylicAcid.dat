@@ -35,6 +35,7 @@ groups
 aliases     ( "carboxycyclopropane" "cyclopropylcarboxylic acid" "cpc-acid" "cyclopropionic acid" "cyclopropane carboxylic acid" "trimethylenecarboxylic acid" "cyclopropanecarboxylicacid" "cyclopropane carboylic acid" "cyclopropyl carboxylic acid" "cyclopropane-carboxylic acid" "ymgubtxcndtfji-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -403360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     274.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-300360.0
 }

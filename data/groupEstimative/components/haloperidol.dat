@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[4-(4-chlorophenyl)-4-oxidanyl-piperidin-1-yl]-1-(4-fluorophenyl)butan-1-one" "haldol" "eukystol" "serenace" "aloperidin" "aloperidol" "brotopon" "linton" "einalon s" "aloperidolo" "galoperidol" "halopoidol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -360060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     926.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=860.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranyl-n,n-diethyl-aniline" "n-(4-chlorophenyl)-n,n-diethylamine" "benzenamine, 4-chloro-n,n-diethyl-" "(4-chlorophenyl)diethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   27120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=234950.0
 }

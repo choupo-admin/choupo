@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl butanoate" "n-butyl butyrate" "butanoic acid, butyl ester" "1-butyl butyrate" "butyric acid, butyl ester" "butyl butylate" "n-butyl butanoate" "butyric acid butyl ester" "n-butyl n-butyrate" "butyl butyrate (natural)" "butryl butyrate" "n-butyl butanoate," );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -525730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     518.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-293890.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 3-oxidanyladamantane-1-carboxylate" "tricyclo(3.3.1.13,7)decane-3-ol-1-carboxylic acid, methyl ester" "tricyclo[3.3.1.13,7decane-3-ol-1-carboxylic acid, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -538140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     571.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-245570.0
 }

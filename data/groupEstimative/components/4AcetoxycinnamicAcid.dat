@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(4-acetyloxyphenyl)prop-2-enoic acid" "2-propenoic acid, 3-(4-(acetyloxy)phenyl)-" "2-propenoic acid, 3-[4-(acetyloxy)phenyl]-" "trans-4-acetoxycinnamic acid" "cinnamic acid, p-hydroxy-, acetate" "2-propenoic acid,3-[4-(acetyloxy)phenyl]-" "2-propenoic acid, 3-[4-(acetyloxy)phenyl]-, (e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -595640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     569.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-429540.0
 }

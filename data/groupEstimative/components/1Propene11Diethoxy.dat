@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1-diethoxyprop-1-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -344820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     440.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-130270.0
 }

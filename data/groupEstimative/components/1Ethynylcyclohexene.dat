@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohexene, 1-ethynyl-" "cyclohexene,1-ethynyl-" "1-ethynylcyclohex-1-ene" "1-ethynyl-cyclohexene" "cyclohexenyl-acetylene" "cyclohexene, ethynyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   204420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     405.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=292040.0
 }

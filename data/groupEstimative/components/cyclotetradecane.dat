@@ -35,6 +35,7 @@ groups
 aliases     ( "annulenes,alkyl-bridged [14]; [14] annulenes; [14]annulene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -306910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     872.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=2360.0
 }

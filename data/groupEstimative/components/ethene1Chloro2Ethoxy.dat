@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-1-chloranyl-2-ethoxy-ethene" "cis-2-chlorovinyl ethyl ether" "(z)-1-chloro-2-ethoxyethene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -156630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     349.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-53910.0
 }

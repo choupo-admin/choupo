@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(aminomethyl)-3,5,5-trimethyl-cyclohexan-1-ol" "cyclohexanol, 3-(aminomethyl)-3,5,5-trimethyl-" "3-aminomethyl-3,5,5-trimethylcyclohexan-1-ol" "3-(aminomethyl)-3,5,5-trimethylcyclohexan-1-ol" "cyclohexanol,3-(aminomethyl)-3,5,5-trimethyl-" "1-hydroxy-3-(aminomethyl)-3,5,5-trimethylcyclohexane;3,3,5-trimethyl-5-aminomethyl-1-cyclohexanol; 3-(aminomethyl)-3,5,5-trimethylcyclohexanol;3-(aminomethyl)-3,5,5-trimethylcyclohexyl alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -324050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     671.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-39000.0
 }

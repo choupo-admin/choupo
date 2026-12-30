@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-bromanyl-3-methyl-butanoate" "methyl 2-bromo-3-methylbutanoate" "methyl2-bromoisovalerate" "methyl 2-bromoisovalerate?" "q133" "butanoic acid,2-bromo-3-methyl-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -468680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     472.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-301290.0
 }

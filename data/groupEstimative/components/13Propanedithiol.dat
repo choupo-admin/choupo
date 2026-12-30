@@ -35,6 +35,7 @@ groups
 aliases     ( "propane-1,3-dithiol" "1,3-dimercaptopropane" "dithiotrimethyleneglycol" "trimethylene dimercaptan" "trimethylenedithiol" "trimethylenedithioglycol" "1,3-propanedimercaptan" "trimethylene dithiol" "1,3-dithiolpropane;1,3-propanedimercaptan;1,3-trimethylenedithiol;3-mercaptopropanethiol;dithiotrimethyleneglycol;trimethylene dimercaptan;trimethylenedithioglycol;trimethylenedithiol;1,3-propanedithiol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -28290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     397.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=33160.0
 }

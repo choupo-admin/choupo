@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylethyl but-2-enoate" "2-butenoic acid, 2-phenylethyl ester" "2-butenoic acid, 2-phenylethyl ester, (2e)-" "phenethyl but-2-enoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -254540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     561.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-67580.0
 }

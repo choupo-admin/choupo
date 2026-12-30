@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylpentan-2-ylbenzene" "benzene, (1,1-dimethylbutyl)-" "benzene,1-dimethylbutyl)-" "2-methyl-2-phenyl pentane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -63230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     478.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=165410.0
 }

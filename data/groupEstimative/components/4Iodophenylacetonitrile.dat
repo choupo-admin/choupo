@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-iodophenyl)ethanenitrile" "4-iodobenzyl cyanide" "2-(4-iodophenyl)acetonitrile" "(4-iodophenyl)acetonitrile" "acetonitrile,(p-iodophenyl)- (6ci,7ci); 4-cyanomethylphenyl iodide;4-iodophenylacetonitrile; p-iodophenylacetonitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   258360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     416.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=310560.0
 }

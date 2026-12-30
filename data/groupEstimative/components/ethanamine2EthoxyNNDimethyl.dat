@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethoxy-n,n-dimethyl-ethanamine" "2-ethoxy-n,n-dimethylethanamine" "n,n-dimethyl-2-ethoxyethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -231860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     417.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=5420.0
 }

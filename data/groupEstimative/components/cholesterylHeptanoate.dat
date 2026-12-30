@@ -35,6 +35,7 @@ groups
 aliases     ( "[(3s,8s,9s,10r,13r,14s,17r)-10,13-dimethyl-17-[(2r)-6-methylheptan-2-yl]-2,3,4,7,8,9,11,12,14,15,16,17-dodecahydro-1h-cyclopenta[a]phenanthren-3-yl] heptanoate" "cholesterol heptanoate" "cholesteryl enanthate" "cholesteryl heptylate" "cholesterol enanthate" "enanthic acid cholesterol ester" "heptanoic acid cholesterol ester" "5-cholesten-3" "a-ol 3-heptanoate" "5-cholesten-3beta-ol 3-heptanoate" "cholest-5-ene-3-beta-yl heptanoate" "3" "a-hydroxy-5-cholestene 3-heptanoate" "3beta-hydroxy-5-cholestene 3-heptanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -796760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1219.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=88870.0
 }

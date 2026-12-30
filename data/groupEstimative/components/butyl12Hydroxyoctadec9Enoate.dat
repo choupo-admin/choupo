@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl 12-oxidanyloctadec-9-enoate" "butyl ricinoleate" "9-octadecenoic acid, 12-hydroxy-, butyl ester, [r-(z)]-" "9-octadecenoic acid, 12-hydroxy-, butyl ester, (9z,12r)-" "n-butylricinoleate, pract" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -854980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1099.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-235050.0
 }

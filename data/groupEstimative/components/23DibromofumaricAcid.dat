@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-bis(bromanyl)but-2-enedioic acid" "2-butenedioic acid, 2,3-dibromo-, (2z)-" "2,3-dibromobut-2-enedioic acid" "2-butenedioic acid,2,3-dibromo-, (2z)-" "2-butenedioicacid, 2,3-dibromo-, (z)-;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -676130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     505.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-613260.0
 }

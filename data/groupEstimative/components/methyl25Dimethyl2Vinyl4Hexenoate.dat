@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-ethenyl-2,5-dimethyl-hex-4-enoate" "methyl 2,5-dimethyl-2-vinylhex-4-enoate" "methyl 2-ethenyl-2,5-dimethylhex-4-enoate" "4-hexenoic acid, 2-ethenyl-2,5-dimethyl-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -363540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     581.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-106280.0
 }

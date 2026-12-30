@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4,4-trimethyl-3-(3-oxidanylidenebutyl)cyclohex-2-en-1-one" "2,4,4-trimethyl-3-(3-oxobutyl)-2-cyclohexen-1-one" "2,4,4-trimethyl-3-(3-oxobutyl)cyclohex-2-en-1-one" "2-cyclohexen-1-one, 2,4,4-trimethyl-3-(3-oxobutyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -457530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     599.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-163270.0
 }

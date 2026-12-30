@@ -35,6 +35,7 @@ groups
 aliases     ( "5-[(2-chlorophenyl)methyl]-6,7-dihydro-4h-thieno[3,2-c]pyridine" "ticlid" "ticlopidina" "ticlopidinum" "ticlopidine [inn:ban]" "ticlopidinum [inn-latin]" "ticlopidine (inn)" "5-(2-chlorobenzyl)-4,5,6,7-tetrahydrothieno[3,2-c]pyridine" "ticlopidin-puren (tn)" "thieno(3,2-c)pyridine, 4,5,6,7-tetrahydro-5-((2-chlorophenyl)methyl)-" "5-((2-chlorophenyl)methyl)-4,5,6,7-tetrahydrothieno(3,2-c)pyridine" "thieno(3,2-c)pyridine, 5-((2-chlorophenyl)methyl)-4,5,6,7-tetrahydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   256400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     545.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=461870.0
 }

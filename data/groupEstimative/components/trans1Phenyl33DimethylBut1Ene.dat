@@ -35,6 +35,7 @@ groups
 aliases     ( "[(e)-3,3-dimethylbut-1-enyl]benzene" "(e)-1-phenyl-3,3-dimethyl-1-butene" "[(e)-3,3-dimethyl-but-1-enyl]-benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   53990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     471.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=245630.0
 }

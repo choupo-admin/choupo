@@ -40,6 +40,7 @@ groups
 aliases     ( "bis(chloromethyl)-dimethyl-silane" "(ch3)2si(ch2cl)2" "bis(chloromethyl)-dimethylsilane" "bis(chloromethyl)(dimethyl)silane" "tvrfaojpbxyirm-uhfffaoysa-" "silane,bis(chloromethyl)dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -268990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     505.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-145820.0
 }

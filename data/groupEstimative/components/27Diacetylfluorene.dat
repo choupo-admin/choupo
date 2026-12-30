@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(7-ethanoyl-9h-fluoren-2-yl)ethanone" "1-(7-acetyl-9h-fluoren-2-yl)ethanone" "1,1'-(9h-fluorene-2,7-diyl)diethanone" "1-(7-acetyl-9h-fluoren-2-yl)ethan-1-one" "2,7-diacetyl fluorene" "2 7-diacetyl fluorene" "2,7-diacetyl-fluorene" "9h-fluoren-9-one,2,7-diacetyl-" "ethanone, 1,1'-(9h-fluorene-2,7-diyl)bis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -86730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     546.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=113380.0
 }

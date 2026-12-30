@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl prop-2-enoate" "n-butyl acrylate" "acrylic acid butyl ester" "2-propenoic acid, butyl ester" "n-butyl propenoate" "butyl 2-propenoate" "acrylic acid, butyl ester" "acrylic acid n-butyl ester" "2-propenoic acid butyl ester" "poly(butyl acrylate) solution" "butyl acrylate homopolymer" "poly(butyl acrylate)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -379660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     475.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-214470.0
 }

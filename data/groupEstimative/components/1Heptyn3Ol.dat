@@ -35,6 +35,7 @@ groups
 aliases     ( "hept-1-yn-3-ol" "n-butyl ethynyl carbinol" "(3rs)-1-heptyn-3-ol;(rs)-1-heptyn-3-ol;3-hydroxy-1-heptyne;butylethynylcarbinol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -53420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     439.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=91870.0
 }

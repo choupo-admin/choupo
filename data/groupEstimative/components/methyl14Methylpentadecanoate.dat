@@ -35,6 +35,7 @@ groups
 aliases     ( "pentadecanoic acid, 14-methyl-, methyl ester" "methyl isopalmitate" "14-methylpentadecanoic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -716770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     859.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-220550.0
 }

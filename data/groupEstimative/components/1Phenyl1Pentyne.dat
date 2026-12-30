@@ -35,6 +35,7 @@ groups
 aliases     ( "pent-1-ynylbenzene" "benzene, 1-pentynyl-" "pent-1-yn-1-ylbenzene" "1-pentynylbenzene" "1-phenyl-2-propylacetylene" "benzene, 4-pentyn-1-yl-" "1-phenyl-1-pentyne, 96%" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   238460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     449.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=356950.0
 }

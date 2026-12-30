@@ -35,6 +35,7 @@ groups
 aliases     ( "(2,2,4-trimethyl-3-nonanoyloxy-pentyl) nonanoate" "2,2,4-trimethyl-1,3-pentanediol dinonanoate" "nonanoic acid, 1,1'-(2,2-dimethyl-1-(1-methylethyl)-1,3-propanediyl) ester" "nonanoic acid, 1,1'-[2,2-dimethyl-1-(1-methylethyl)-1,3-propanediyl] ester" "(2,2,4-trimethyl-3-nonanoyloxypentyl) nonanoate" "nonanoic acid, 2,2-dimethyl-1-(1-methylethyl)-1,3-propanediyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1233840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1213.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-454740.0
 }

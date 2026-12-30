@@ -35,6 +35,7 @@ groups
 aliases     ( "2-butan-2-yl-1-ethynyl-cyclohexan-1-ol" "1-ethynyl-2-(1-methylpropyl)cyclohexan-1-ol" "cyclohexanol, 1-ethynyl-2-(1-methylpropyl)-" "2-butan-2-yl-1-ethynylcyclohexan-1-ol" "cyclohexanol,1-ethynyl-2-(1-methylpropyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -107400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     630.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=145220.0
 }

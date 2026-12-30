@@ -35,6 +35,7 @@ groups
 aliases     ( "benzenamine, 4-(2-(2,3-dihydro-1,3,3-trimethyl-1h-indol-2-yl)ethenyl)-n,n-dimethyl-" "benzenamine, 4-[2-(2,3-dihydro-1,3,3-trimethyl-1h-indol-2-yl)ethenyl]-n,n-dimethyl-" "agn-pc-02vu84" "4-(2-(2,3-dihydro-1,3,3-trimethyl-1h-indol-2-yl)ethenyl)-n,n-dimethylbenzenamine" "n,n-dimethyl-4-[2-(2,3-dihydro-1,3,3-trimethyl-1h-indole-2-yl)ethenyl]benzenamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   299490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     691.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=692930.0
 }

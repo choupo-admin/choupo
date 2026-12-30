@@ -35,6 +35,7 @@ groups
 aliases     ( "4-ethenyl-2-methoxy-1-phenylmethoxy-benzene" "1-(benzyloxy)-2-methoxy-4-vinylbenzene" "2-benzyloxy-5-vinylanisole" "4-benzyloxy-3-methoxystyrene;" "4-benzyl-oxy-3-methoxystyrene" "2-methoxy-1-(phenylmethoxy)-4-vinylbenzene" "4-ethenyl-2-methoxy-1-phenylmethoxybenzene" "benzene,4-ethenyl-2-methoxy-1-(phenylmethoxy)-" "benzene, 4-ethenyl-2-methoxy-1-(phenylmethoxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -62460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     572.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=167240.0
 }

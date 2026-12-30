@@ -35,6 +35,7 @@ groups
 aliases     ( "amyl o-dimethylaminobenzoate" "benzoic acid, 2-(dimethylamino)-, pentyl ester" "benzoic acid, (dimethylamino)-, pentyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -356980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     656.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-29810.0
 }

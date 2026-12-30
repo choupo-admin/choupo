@@ -36,6 +36,7 @@ groups
 aliases     ( "2-chloranyl-2,3-dimethyl-butane" "butane, 2-chloro-2,3-dimethyl-" "2-chloro-2,3-dimethyl butane" "butane,2-chloro-2,3-dimethyl-" "hemqralqjlcvbr-uhfffaoysa-" "2,3-dimethyl-2-butylchloride; 2,3-dimethyl-2-chlorobutane; 2-chloro-2,3-dimethylbutane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -196940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     374.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-11890.0
 }

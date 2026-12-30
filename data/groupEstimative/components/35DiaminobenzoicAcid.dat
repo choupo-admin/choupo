@@ -35,6 +35,7 @@ groups
 aliases     ( "3,5-bis(azanyl)benzoic acid" "benzoic acid, 3,5-diamino-" "1-carboxy-3,5-diaminobenzene" "3,5-diaminobenzoicacid" "3,5-diamino benzoic acid" "3,5-diamino-benzoic acid" "benzoicacid, 3,5-diamino-" "5-carboxybenzene-1,3-diamine" "618-56-4 (di-hydrochloride)" "67032-27-3 (mono-hydrochloride salt)" "benzoic acid,3,5-diamino  mfc7 h8 n2 o2" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -256910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     466.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-109800.0
 }

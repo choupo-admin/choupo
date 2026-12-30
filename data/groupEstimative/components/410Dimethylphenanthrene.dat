@@ -35,6 +35,7 @@ groups
 aliases     ( "phenanthrene, 4,10-dimethyl-" "phenanthrene, 4,10-dimethyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   210690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     436.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=380660.0
 }

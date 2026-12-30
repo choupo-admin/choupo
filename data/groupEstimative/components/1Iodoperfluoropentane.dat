@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1,1,2,2,3,3,4,4,5,5-undecakis(fluoranyl)-5-iodanyl-pentane" "perfluoropentyl iodide" "undecafluoropentyl iodide" "1,1,1,2,2,3,3,4,4,5,5-undecafluoro-5-iodopentane" "pentane, 1,1,1,2,2,3,3,4,4,5,5-undecafluoro-5-iodo-" "perfluoropentyliodide" "pentane, undecafluoro-5-iodo-" "1,1,1,2,2,3,3,4,4,5,5-undecafluoro-5-iodo" "pentane,1,1,1,2,2,3,3,4,4,5,5-undecafluoro-5-iodo-" "pentane,undecafluoro-1-iodo- (6ci,7ci,8ci); 1-iodoperfluoropentane;iodoundecafluoropentane; perfluoroamyl iodide; perfluoropentyliodide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2270620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     560.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-2079370.0
 }

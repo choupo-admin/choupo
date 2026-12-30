@@ -35,6 +35,7 @@ groups
 aliases     ( "pentanal;2-phenylethanal" "benzeneacetaldehyde, reaction products with pentanal" "pentanal; 2-phenylacetaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -357900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     700.92;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-132810.0
 }

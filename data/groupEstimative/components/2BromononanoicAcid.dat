@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanylnonanoic acid" "nonanoic acid, 2-bromo-" "2-bromo-nonanoic acid" "alpha-bromopelargonic acid" "2-bromononan-1-oic acid" "2-bromonanoic acid" "2-bromononanoicacid;a-bromopelargonic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -558310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     601.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-307130.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "oxepan-2-one;2,2,4-trimethylpentane-1,3-diol" "2-oxepanone, polymer with 2,2,4-trimethyl-1,3-pentanediol" "epsilon-caprolactone, 2,2,4-trimethyl-1,3-pentanediol polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1004140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     896.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-579550.0
 }

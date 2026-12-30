@@ -40,6 +40,7 @@ groups
 aliases     ( "2,2,2-trideuterio-1-phenyl-ethanone" "acetophenone-(methyl-d3)" "acetophenone-" "a," "a," "a-d3" "acetophenone-beta,beta,beta-d3" "acetophenone-alpha,alpha,alpha-d3" "de160" "2,2,2-trideuterio-1-phenylethanone" "aceto-d3-phenone >98.0 atom % d" "acetophenone-.alpha.,.alpha.,.alpha.-d3" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -84500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     387.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-30.0
 }

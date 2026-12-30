@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-bis(chloranyl)-n-methyl-3-oxidanylidene-butanamide" "2,2-dichloro-n-methyl-3-oxobutyramide" "butanamide, 2,2-dichloro-n-methyl-3-oxo-" "2,2-dichloro-n-methylacetoacetamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -358450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     472.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-198250.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl idenecycloheptane" "cycloheptane,ethylidene-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -84560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     510.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=90420.0
 }

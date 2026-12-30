@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 5-bromanyl-2,4-dimethyl-6-oxidanylidene-pyran-3-carboxylate" "3-bromo-5-carbethoxy-4,6-dimethyl-2-pyrone" "ethyl 3-bromo-4,6-dimethyl-2-oxo-2h-pyran-5-carboxylate" "ethyl 3-bromo-4,6-dimethyl-2h-pyran-5-carboxylate" "brd-k84505482-001-01-7" "ethyl 3-bromo-4,6-dimethyl-2-oxopyran-5-carboxylate" "ethyl 5-bromo-2,4-dimethyl-6-oxopyran-3-carboxylate" "2h-pyran-5-carboxylicacid, 3-bromo-4,6-dimethyl-2-oxo-, ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -701300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     571.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-495340.0
 }

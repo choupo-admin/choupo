@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3,5,6-tetrakis(fluoranyl)-4-(trifluoromethyl)phenol" "4-hydroxy-2,3,5,6-tetrafluorobenzotrifluoride" "perfluoro-p-cresol" "2,3,5,6-tetrafluoro-4-hydroxybenzotrifluoride" "alpha,alpha,alpha,2,3,5,6-heptafluoro-p-cresol" "phenol,2,3,5,6-tetrafluoro-4-(trifluoromethyl)-" "p-cresol, a,a,a,2,3,5,6-heptafluoro- (8ci);p-cresol,heptafluoro- (7ci);2,3,5,6-tetrafluoro-4-(trifluoromethyl)phenol;4-hydroxy-2,3,5,6-tetrafluorobenzotrifluoride;4-trifluoromethyl-2,3,5,6-tetrafluorophenol;heptafluoro-p-cresol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1555990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     507.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1433500.0
 }

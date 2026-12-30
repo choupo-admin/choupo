@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-4-ethynyl-1-methoxy-benzene" "3-cl-4-ch3o-c6h3-cch" "2-chloro-4-ethynyl-1-methoxybenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   128440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     402.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=224190.0
 }

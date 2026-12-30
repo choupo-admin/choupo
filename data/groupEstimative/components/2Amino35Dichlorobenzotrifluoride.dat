@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-bis(chloranyl)-6-(trifluoromethyl)aniline" "2,4-dichloro-6-(trifluoromethyl)aniline" "3,5-dichloro-2-aminobenzotrifluoride" "2,4-dichloro-6-(trifluoromethyl)phenylamine" "u310" "2,4-dichloro-6-(trifluoromethyl)benzenamine" "2,4-dichloro-6-(trifluoromethyl)aniline 97%" "benzenamine,2,4-dichloro-6-(trifluoromethyl)-" "2,4-dichloro-6-(trifluoromethyl)aniline;2-amino-3,5-dichlorobenzotrifluoride" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -580460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     478.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-447420.0
 }

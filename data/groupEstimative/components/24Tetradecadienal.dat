@@ -35,6 +35,7 @@ groups
 aliases     ( "tetradeca-2,4-dienal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -183430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     706.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=127920.0
 }

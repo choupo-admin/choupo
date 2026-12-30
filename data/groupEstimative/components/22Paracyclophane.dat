@@ -35,6 +35,7 @@ groups
 aliases     ( "di-p-xylylene" "di-1,4-xylylene" "(2.2)paracyclophane" "[2.2]paracyclophan" "cyclobis(benzene-1,4-dimethylene)" "tricyclo[8.2.2.24,7]hexadeca-4,6,10,12,13,15-hexaene" "[2.2]paracylophan" "tricyclo[8.2.2.2(4,7)]hexadeca-4,6,10,12,13,15-hexaene" "tricyclo[8.2.2.2~4,7~]hexadeca-1(12),4,6,10,13,15-hexaene" "tricyclo(8.2.2.24,7)hexadeca-4,6,10,12,13,15-hexaene" "tricyclo[8,2,2,24,7]hexadeca-4,6,10,12,13,15-hexaene" "tricyclo(8.2.2.24,7)hexadeca-1(12),4,6,10,13,15-hexaene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   163530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     526.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=345760.0
 }

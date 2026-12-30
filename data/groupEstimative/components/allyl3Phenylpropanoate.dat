@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-2-enyl 3-phenylpropanoate" "allyl 3-phenylpropionate" "benzenepropanoic acid, 2-propenyl ester" "benzenepropanoic acid, 2-propen-1-yl ester" "hydrocinnamic acid, allyl ester" "3-phenyl-propionic acid allyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -246330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     563.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-59960.0
 }

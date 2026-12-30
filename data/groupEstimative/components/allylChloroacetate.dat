@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-2-enyl 2-chloranylethanoate" "chloroacetic acid allyl ester" "allyl 2-chloroacetate" "acetic acid, chloro-, 2-propenyl ester" "prop-2-enyl 2-chloroacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -354120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     430.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-243240.0
 }

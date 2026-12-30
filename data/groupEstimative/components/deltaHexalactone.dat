@@ -35,6 +35,7 @@ groups
 aliases     ( "6-methyloxan-2-one" "delta-caprolactone" ".delta.-caprolactone" "5-methyl-delta-valerolactone" "5-hydroxyhexanoic acid lactone" "delta-hexanolactone" "2h-pyran-2-one, tetrahydro-6-methyl-" "6-methylvalerolactone" "tetrahydro-6-methyl-2h-pyran-2-one" "delta-methyl-delta-valerolactone" ".delta.-hexalactone" "hexanoic acid, .delta.-lactone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -417810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     370.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-262080.0
 }

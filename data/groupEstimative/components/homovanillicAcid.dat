@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3-methoxy-4-oxidanyl-phenyl)ethanoic acid" "4-hydroxy-3-methoxyphenylacetic acid" "vanillacetic acid" "homovanillate" "homovaniuic acid" "benzeneacetic acid, 4-hydroxy-3-methoxy-" "3-methoxy-4-hydroxyphenylacetic acid" "4-hydroxy-3-methoxybenzeneacetic acid" "(4-hydroxy-3-methoxyphenyl)acetic acid" "hva" "2-(4-hydroxy-3-methoxyphenyl)acetic acid" "acetic acid, (4-hydroxy-3-methoxyphenyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -663830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     484.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-475850.0
 }

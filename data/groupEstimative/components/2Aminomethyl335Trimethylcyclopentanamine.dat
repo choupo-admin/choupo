@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(aminomethyl)-3,3,5-trimethyl-cyclopentan-1-amine" "cyclopentanemethanamine, 5-amino-2,2,4-trimethyl-" "1-amino-2-aminomethyl-3,3,5-trimethylcyclopentane" "agn-pc-00hrde" "5-aminomethyl-2,4,4-trimethyl-1-cyclopentylamine" "2-(aminomethyl)-3,3,5-trimethylcyclopentan-1-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -146810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     501.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=165730.0
 }

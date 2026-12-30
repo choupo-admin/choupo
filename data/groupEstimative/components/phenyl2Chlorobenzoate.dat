@@ -35,6 +35,7 @@ groups
 aliases     ( "phenyl 2-chloranylbenzoate" "2-chlorobenzoic acid, phenyl ester" "benzoic acid, 2-chloro-, phenyl ester" "benzoic acid,2-chloro-, phenyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -183080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     528.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-48530.0
 }

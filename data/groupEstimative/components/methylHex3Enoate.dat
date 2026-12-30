@@ -35,6 +35,7 @@ groups
 aliases     ( "3-hexenoic acid, methyl ester, (3e)-" "methyl trans 3 hexenoate" "3-hexenoic acid, methylester, (3z)-" "hydrosorbicacid, methyl ester (6ci);methyl 3-hexenoate;methyl hex-3-enoate;" "3-hexenoicacid, methyl ester, (z)- (8ci); (z)-3-hexenoic acid methyl ester; methylcis-3-hexenoate; z-methyl 3-hexenoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -387870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     473.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-222090.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( ".delta.-cyclogeraniolene" "cyclohexene, 3,5,5-trimethyl-" "delta-cyclogeraniolene" "3,5,5-trimethyl-cyclohexene" "3,5,5-trimethylcyclohex-1-ene" "3,5,5-trimethyl cyclohexene" "cyclohexene,5,5-trimethyl- (van8c" "cyclohexene, 3,5,5-trimethyl- (van) (8ci)(9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -122090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     465.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=66110.0
 }

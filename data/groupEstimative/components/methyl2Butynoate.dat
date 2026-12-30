@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl but-2-ynoate" "methyl tetrolate" "2-butynoic acid methyl ester" "tetrolic acid methyl ester" "but-2-ynoic acid methyl ester" "2-butynoic acid, methyl ester" "ujqcanqilfwsdj-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -191510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     373.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-116350.0
 }

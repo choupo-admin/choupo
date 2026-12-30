@@ -35,6 +35,7 @@ groups
 aliases     ( "9,10-bis(2-phenylethynyl)anthracene-9,10-diol" "9,10-anthracenediol, 9,10-dihydro-9,10-bis(phenylethynyl)-" "9,10-anthracenediol, 9,10-dihydro-9,10-bis(2-phenylethynyl)-" "9, 9,10-dihydro-9,10-bis(phenylethynyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   589890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     918.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=818220.0
 }

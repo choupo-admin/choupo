@@ -35,6 +35,7 @@ groups
 aliases     ( "8-methoxychromen-2-one" "2h-1-benzopyran-2-one, 8-methoxy-" "8-methoxycoumarin" "ambap2445-81-0" "2h-1-benzopyran-2-one,8-methoxy-" "coumarin,8-methoxy- (6ci,7ci,8ci); 8-methoxy-2h-1-benzopyran-2-one; 8-methoxycoumarin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -328560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     384.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-178380.0
 }

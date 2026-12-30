@@ -35,6 +35,7 @@ groups
 aliases     ( "bis[4-(dimethylamino)phenyl]methanol" "michler's hydrol" "p,p'-michler's hydrol" "tetramethyldiaminobenzhydrol" "p,p'-bis(dimethylamino)benzhydrol" "bdc-oh" "bis(4-dimethylaminophenyl)methanol" "4,4'-bis(dimethylamino)benzohydrol" "4,4'-bis(dimethylamino)diphenylmethanol" "bis(4-(dimethylamino)phenyl)methanol" "benzhydrol, 4,4'-bis-(dimethylamino)-" "4,4'-bis(dimethylamino)diphenyl carbinol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   33460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     666.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=380120.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(10,13-dimethyl-3-oxidanylidene-1,2,6,7,8,9,11,12,14,15,16,17-dodecahydrocyclopenta[a]phenanthren-17-yl)propanal" "2-(10,13-dimethyl-3-oxo-2,3,6,7,8,9,10,11,12,13,14,15,16,17-tetradecahydro-1h-cyclopenta[a]phenanthren-17-yl)propanal(non-preferred name)" "20-formylpregn-4-en-3-one" "pregn-4-ene-20-carboxaldehyde, 3-oxo-" "(2r)-2-[(8s,9s,10r,13s,14s,17r)-10,13-dimethyl-3-oxo-1,2,6,7,8,9,11,12,14,15,16,17-dodecahydrocyclopenta[a]phenanthren-17-yl]propanal" "2-(10,13-dimethyl-3-oxo-1,2,6,7,8,9,11,12,14,15,16,17-dodecahydrocyclopenta[a]phenanthren-17-yl)propanal" "2-{2,15-dimethyl-5-oxotetracyclo[8.7.0.0^{2,7}.0^{11,15}]heptadec-6-en-14-yl}propanal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -429460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     692.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=86240.0
 }

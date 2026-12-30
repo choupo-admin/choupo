@@ -35,6 +35,7 @@ groups
 aliases     ( "decane-1,10-dithiol" "1,10-dimercaptodecane" "1,10-didecyl mercaptan" "decamethylene dimercaptan" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -172770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     670.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=92100.0
 }

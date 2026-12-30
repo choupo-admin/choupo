@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 4-chloranyl-2,2-dimethyl-pent-4-enoate" "methyl 4-chloro-2,2-dimethylpent-4-enoate" "4-chloro-2,2-dimethyl-4-pentenoic acid methyl ester" "4-pentenoicacid, 4-chloro-2,2-dimethyl-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -434580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     504.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-223690.0
 }

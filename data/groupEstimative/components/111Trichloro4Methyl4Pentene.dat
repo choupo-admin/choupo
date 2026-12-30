@@ -35,6 +35,7 @@ groups
 aliases     ( "5,5,5-tris(chloranyl)-2-methyl-pent-1-ene" "5,5,5-trichloro-2-methylpent-1-ene" "1-pentene, 5,5,5-trichloro-2-methyl-" "5,5,5-trichloro-2-methyl-pent-1-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -107500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     442.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=45980.0
 }

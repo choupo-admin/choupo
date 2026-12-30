@@ -35,6 +35,7 @@ groups
 aliases     ( "(2s)-4-methyl-2-oxidanyl-pentanoic acid" "(s)-leucic acid" "(s)-2-hydroxy-4-methylpentanoic acid" "(2s)-2-hydroxy-4-methylpentanoic acid" "l-leucicacid" "l-2-hydroxy-4-methylvaleric acid" "(s)-2-hydroxy-4-methylvaleric acid" "l-2-hydroxyisocaproic acid" "(s)-2-hydroxyisocaproic acid" "(+)-2-hydroxyisocaproic acid" "(+)-alpha-hydroxyisocaproic acid" "s-2-hydroxy-4-methylpentanoicacid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -680230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     474.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-485970.0
 }

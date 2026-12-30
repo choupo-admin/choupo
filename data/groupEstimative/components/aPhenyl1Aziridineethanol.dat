@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(aziridin-1-yl)-2-phenyl-ethanol" "beta-phenyl-1-aziridineethanol" "beta-phenylaziridine-1-ethanol" "1-aziridineethanol, beta-phenyl-" "1-aziridineethanol, .beta.-phenyl-" "2-(aziridin-1-yl)-2-phenylethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -3880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     428.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=197810.0
 }

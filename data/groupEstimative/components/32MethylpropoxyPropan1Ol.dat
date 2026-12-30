@@ -35,6 +35,7 @@ groups
 aliases     ( "isobutoxypropanol, mixed isomers" "propanol, isobutoxy-, (mixed isomers)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -477540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-236200.0
 }

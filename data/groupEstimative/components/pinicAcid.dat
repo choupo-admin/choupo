@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(2-hydroxy-2-oxoethyl)-2,2-dimethyl-cyclobutane-1-carboxylic acid" "cyclobutaneacetic acid, 3-carboxy-2,2-dimethyl-" "3-carboxy-2,2-dimethylcyclobutanacetic acid" "3-(carboxymethyl)-2,2-dimethylcyclobutane-1-carboxylic acid" "cyclobutaneacetic acid, 3-carboxy-2,2-dimethyl-, (1r,3s)-rel-(+)-" "3-(carboxymethyl)-2,2-dimethylcyclobutanecarboxylic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -888430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     527.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-635180.0
 }

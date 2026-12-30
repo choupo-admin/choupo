@@ -35,6 +35,7 @@ groups
 aliases     ( "(3r,4r)-12-(hydroxymethyl)-7-methyl-3,4-dihydrobenzo[a]anthracene-3,4-diol" "(e)-3,4-dihydroxy-7-methyl-3,4-dihydrobenz(a)anthracene-12-methanol" "trans-12-(hydroxymethyl)-7-methylbenz(a)anthracene-3,4-dihydrodiol" "trans-3,4-dihydroxy-3,4-dihydro-7-methyl-12-hydroxymethylbenz(a)anthracene" "benz(a)anthracene-12-methanol, 3,4-dihydro-3,4-dihydroxy-7-methyl-, (e)-" "benz(a)anthracene-3,4-diol, 3,4-dihydro-12-(hydroxymethyl)-7-methyl-, trans-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -247420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     582.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=55520.0
 }

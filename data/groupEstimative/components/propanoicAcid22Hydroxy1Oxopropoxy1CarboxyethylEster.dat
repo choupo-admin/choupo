@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-(2-oxidanylpropanoyloxy)propanoyloxy]propanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1381990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     684.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1083890.0
 }

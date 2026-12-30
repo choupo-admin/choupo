@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloro-alpha-ethylbenzyl alcohol" "4-chloro-.alpha.-ethylbenzyl alcohol" "benzenemethanol, 4-chloro-.alpha.-ethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -177280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     468.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-23510.0
 }

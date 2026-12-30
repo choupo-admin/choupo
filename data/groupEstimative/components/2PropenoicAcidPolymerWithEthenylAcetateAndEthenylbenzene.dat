@@ -35,6 +35,7 @@ groups
 aliases     ( "ethenylbenzene;ethenyl ethanoate;prop-2-enoic acid" "ethenyl acetate; prop-2-enoic acid; styrene" "styrene, acrylic acid, vinyl acetate polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -630900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     939.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-412450.0
 }

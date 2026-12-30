@@ -35,6 +35,7 @@ groups
 aliases     ( "1,4-bis(chloranyl)-2-(trifluoromethyl)benzene" "1,4-dichloro-2-(trifluoromethyl)benzene" "benzene, 1,4-dichloro-2-(trifluoromethyl)-" "2,5-dichloro-alpha,alpha,alpha-trifluorotoluene" "2,5-dichloro-a,a,a-trifluorotoluene" "toluene, 2,5-dichloro-alpha,alpha,alpha-trifluoro- (6ci,7ci,8ci)" "2,5-dichlorotrifluorotoluene" "1,4-dichloro-3-(trifluoromethyl)benzene" "1,4-dichloro-2-(trifluoromethyl)-benzen;2,5-dichloro-alpha,alpha,alpha-trifluoro-toluen" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -602780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     432.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-504240.0
 }

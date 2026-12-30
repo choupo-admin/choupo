@@ -35,6 +35,7 @@ groups
 aliases     ( "5,5,7,12,12,14-hexamethyl-1,4,8,11-tetrazacyclotetradecane" "cis-(5,12)-7,7,14,14-hexamethyl-1,4,8,11-tetraazacyclotetradecane" "bim-0011484.p001" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -247830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     895.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=328220.0
 }

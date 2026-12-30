@@ -35,6 +35,7 @@ groups
 aliases     ( "1-ethyl-4-phenyl-benzene" "p-ethylbiphenyl" "4-ethyl biphenyl" "1-ethyl-4-phenylbenzene" "1,1'-biphenyl, 4-ethyl-" "4-ethyl-1,1'-biphenyl" "biphenyl, 4-ethyl-" "4-ethyl-1-phenylbenzene" "agn-pc-0cqudj" "biphenyl, 4-ethyl- (8ci)" "1,1'-biphenyl, 4-ethyl- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   129300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=282190.0
 }

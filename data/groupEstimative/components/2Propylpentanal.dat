@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propyl valeraldehyde" "2-propylvaleraldehyde" "pentanal, 2-propyl-" "2-propyl pentyraldehyde" "valeraldehyde,2-propyl- (8ci); 2-propylpentanal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -299310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     476.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-85480.0
 }

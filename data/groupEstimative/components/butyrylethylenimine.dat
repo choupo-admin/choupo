@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(aziridin-1-yl)butan-1-one" "butyrylethyleneimine" "1-n-butyrylaziridine" "aziridine, 1-butyryl-" "aziridine, 1-n-butyryl" "1-(1-oxobutyl)aziridine" "aziridine, 1-(1-oxobutyl)-" "aziridine, 1-butyryl- (8ci)" "aziridine, 1-(1-oxobutyl)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -112920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     364.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=62060.0
 }

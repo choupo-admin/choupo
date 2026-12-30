@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[(4-tert-butylphenyl)methyl]-4-[(4-chlorophenyl)-phenyl-methyl]piperazine" "bucladin" "vibazine" "histabuticine" "histabutizine" "histabutyzine" "buclifen" "buclizina" "buclizinum" "aphilan-r base" "buclodin" "buclizinum [inn-latin]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   257670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     904.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=769240.0
 }

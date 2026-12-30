@@ -35,6 +35,7 @@ groups
 aliases     ( "3-azanylbenzamide" "m-aminobenzamide" "benzamide, 3-amino-" "3-amino-benzamide" "benzamide, m-amino-" "meta-aminobenzamide" "3-aminobenzimide" "3-aba" "parp inhibitor i, 3-aba" "ino1001, ino-1001, 3544-24-9" "3-ab cpd" "m-amino benzamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -7750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     445.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=114820.0
 }

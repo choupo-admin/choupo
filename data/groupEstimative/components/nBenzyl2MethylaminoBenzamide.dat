@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(methylamino)-n-(phenylmethyl)benzamide" "[2-(methylamino)phenyl]-n-benzylcarboxamide" "benzamide, n-benzyl-2-(methylamino)-," );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   103020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     629.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=340470.0
 }

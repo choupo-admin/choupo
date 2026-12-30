@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-4-octyl-phenol" "phenol, 2-amino-4-octyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -250750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     666.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=81610.0
 }

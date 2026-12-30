@@ -35,6 +35,7 @@ groups
 aliases     ( "docosanoic acid, butyl ester" "butylbehenate" "docosanoic acid, butylester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -897250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1220.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-142330.0
 }

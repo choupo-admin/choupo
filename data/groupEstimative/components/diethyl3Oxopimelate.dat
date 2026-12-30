@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl 3-oxidanylideneheptanedioate" "diethyl 3-oxoheptanedioate" "diethyl 3-oxoheptane-1,7-dioate" "1,7-diethyl 3-oxoheptanedioate" "3-oxopimelic acid diethyl ester" "3-oxoheptanedioic acid diethyl ester" "heptanedioic acid, 3-oxo-, diethyl ester" "heptanedioic acid,3-oxo-, 1,7-diethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1017510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     713.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-707920.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "heptacosane, 11-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -626530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1237.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=182440.0
 }

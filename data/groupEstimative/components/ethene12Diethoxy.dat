@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-1,2-diethoxyethene" "1,2-diethoxyethene" "1,2-diethoxyethylene" "ethylene, 1,2-diethoxy-" "1,2-diaethoxy-aethen [german]" "1,2-diaethoxy-aethen" "[(e)-2-ethoxy-ethenoxy]-ethane" "ethene, 1,2-diethoxy- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -314390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     405.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-130140.0
 }

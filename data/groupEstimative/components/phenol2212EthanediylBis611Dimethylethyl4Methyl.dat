@@ -35,6 +35,7 @@ groups
 aliases     ( "2-tert-butyl-6-[2-(3-tert-butyl-5-methyl-2-oxidanyl-phenyl)ethyl]-4-methyl-phenol" "2-tert-butyl-6-[2-(3-tert-butyl-2-hydroxy-5-methylphenyl)ethyl]-4-methylphenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -483630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     828.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=33940.0
 }

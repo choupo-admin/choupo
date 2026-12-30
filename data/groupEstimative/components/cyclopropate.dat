@@ -35,6 +35,7 @@ groups
 aliases     ( "hexadecyl cyclopropanecarboxylate" "cycloprate" "zardex" "cyclopropanecarboxylic acid, hexadecyl ester" "cyclopropanecarboxylicacid, hexadecyl ester" "cycloprate;hexadecyl cyclopropanecarboxylate; zr 856; zardex" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -700610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     896.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-132100.0
 }

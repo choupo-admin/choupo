@@ -35,6 +35,7 @@ groups
 aliases     ( "octane-1,8-dithiol" "1,8-dimercaptooctane" "octamethylene dimercaptan" "1,8-octamethylenedithiol" "1,8-dioctyl mercaptan" "nanothinks(tm) thio8" "1,8-octamethylenedithiol;" "1,8-octanedithiol solution" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -131490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     592.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=75260.0
 }

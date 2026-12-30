@@ -35,6 +35,7 @@ groups
 aliases     ( "5-methylidene-6,7,8,9-tetrahydrobenzo[7]annulene" "5h-benzocycloheptene,6,7,8,9-tetrahydro-5-methylene-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   99110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     476.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=250280.0
 }

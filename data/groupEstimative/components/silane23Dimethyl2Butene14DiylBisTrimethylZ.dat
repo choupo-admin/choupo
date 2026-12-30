@@ -40,6 +40,7 @@ groups
 aliases     ( "[(z)-2,3-dimethyl-4-trimethylsilyl-but-2-enyl]-trimethyl-silane" "[(z)-2,3-dimethyl-4-trimethylsilylbut-2-enyl]-trimethylsilane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -416610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     861.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-96240.0
 }

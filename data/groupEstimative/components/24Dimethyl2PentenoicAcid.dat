@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-dimethylpent-2-enoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -435930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     461.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-266620.0
 }

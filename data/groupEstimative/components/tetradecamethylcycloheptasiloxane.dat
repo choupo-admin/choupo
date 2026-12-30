@@ -40,6 +40,7 @@ groups
 aliases     ( "2,2,4,4,6,6,8,8,10,10,12,12,14,14-tetradecamethyl-1,3,5,7,9,11,13-heptaoxa-2,4,6,8,10,12,14-heptasilacyclotetradecane" "2,2,4,4,6,6,8,8,10,10,12,12,14,14-tetradecamethylcycloheptasiloxane" "cycloheptasiloxane,2,2,4,4,6,6,8,8,10,10,12,12,14,14-tetradecamethyl-" "cycloheptasiloxane,tetradecamethyl- (6ci,7ci,8ci,9ci); tetradecamethylcycloheptasiloxane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1969130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1259.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1249100.0
 }

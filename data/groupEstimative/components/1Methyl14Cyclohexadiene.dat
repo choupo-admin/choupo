@@ -35,6 +35,7 @@ groups
 aliases     ( "1-methylcyclohexa-1,4-diene" "2,5-dihydrotoluene" "1,4-cyclohexadiene, 1-methyl-" "1, 1-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -9060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     359.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=90510.0
 }

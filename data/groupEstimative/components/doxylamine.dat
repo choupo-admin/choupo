@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethyl-2-(1-phenyl-1-pyridin-2-yl-ethoxy)ethanamine" "dossilamina" "doxilminio" "doxylaminum" "dossilamina [dcit]" "doxylaminum [inn-latin]" "doxilamina" "doxylamine (inn)" "2-dimethylaminoethoxyphenylmethyl-2-picoline" "doxylamine [inn:ban]" "phenyl-2-pyridylmethyl-beta-n,n-dimethylaminoethyl ether" "n,n-dimethyl-2-(1-phenyl-1-(2-pyridinyl)ethoxy)ethanamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   38200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     606.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=402750.0
 }

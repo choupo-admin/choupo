@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylethyl 2-azanylbenzoate" "2-phenylethyl 2-aminobenzoate" "2-phenylethyl anthranilate" "anthranilic acid, phenethyl ester" "benzoic acid, 2-amino-, 2-phenylethyl ester" "phenylethyl anthranilate" "benzylcarbinyl anthranilate" "2-phenylethyl o-aminobenzoate" "2-phenylethyl-o-aminobenzoate" "beta-phenethyl o-aminobenzoate" "beta-phenethyl-o-aminobenzoate" "phenethyl 2-aminobenzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -174830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     624.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=46690.0
 }

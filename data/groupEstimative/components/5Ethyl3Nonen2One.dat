@@ -35,6 +35,7 @@ groups
 aliases     ( "5-ethylnon-3-en-2-one" "3-nonen-2-one, 5-ethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -271010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     595.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-9400.0
 }

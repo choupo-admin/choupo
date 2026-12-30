@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(4-methylphenyl)morpholine" "4-p-tolyl-morpholine" "4-morpholinotoluene" "4-(p-tolyl)-morpholine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -28960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     428.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=213440.0
 }

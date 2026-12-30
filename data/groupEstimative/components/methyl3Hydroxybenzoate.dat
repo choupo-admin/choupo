@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 3-oxidanylbenzoate" "methyl m-hydroxybenzoate" "m-hydroxybenzoic acid methyl ester" "3-hydroxybenzoic acid methyl ester" "m-carbomethoxyphenol" "methyl m-oxybenzoate" "benzoic acid, 3-hydroxy-, methyl ester" "3-hydroxy-benzoic acid methyl ester" "benzoic acid, m-hydroxy-, methyl ester" "agn-pc-0cxpbc" "3-(methoxycarbonyl)phenol" "benzoic acid,3-hydroxy,methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -466510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     438.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-336100.0
 }

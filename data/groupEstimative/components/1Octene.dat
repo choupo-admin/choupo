@@ -35,6 +35,7 @@ groups
 aliases     ( "oct-1-ene" "caprylene" "n-1-octene" "alpha-octene" "1-caprylene" ".alpha.-octene" "1-octylene" "octylene" "octene-1" "hexylethylene" "alpha-octylene" ".alpha.-octylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -83020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     463.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=104320.0
 }

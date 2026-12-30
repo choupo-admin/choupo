@@ -40,6 +40,7 @@ groups
 aliases     ( "silane, tetramethyl-" "tetramethylsilicane" "silicon, tetramethyl-" "tetramethyl silane" "tetramethylsilane solution" "tetramethyl-silane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -237510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     438.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-121960.0
 }

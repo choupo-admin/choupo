@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2,3-tritert-butyl-8-methyl-naphthalene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -162580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     695.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=331840.0
 }

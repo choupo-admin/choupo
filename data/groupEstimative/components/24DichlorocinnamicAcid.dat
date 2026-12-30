@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-3-(2,4-dichlorophenyl)prop-2-enoic acid" "trans-2,4-dichlorocinnamic acid" "(e)-3-(2,4-dichlorophenyl)acrylic acid" "2-propenoic acid, 3-(2,4-dichlorophenyl)-" "3-(2,4-dichlorophenyl)-2-propenoic acid" "3-(2,4-dichlorophenyl)prop-2-enoic acid" "cinnamic acid, 2,4-dichloro-" "(2e)-3-(2,4-dichlorophenyl)prop-2-enoic acid" "cinnamic acid, 2,4-dichloro-, (e)-" "(2e)-3-(2,4-dichlorophenyl)acrylic acid" "2-propenoic acid, 3-(2,4-dichlorophenyl)-, (e)-" "2-propenoic acid, 3-(2,4-dichlorophenyl)-, (2e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -280030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     501.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-169500.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(phenylmethyl)octadecan-1-amine" "n-octadecylbenzylamine" "n-stearylbenzylamine" "benzenemethanamine, n-octadecyl-" "n-benzyloctadecan-1-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -269330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1064.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=361420.0
 }

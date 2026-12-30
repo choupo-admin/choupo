@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethylbutanedioic acid" "ethylsuccinic acid" "ethyl succinic acid" "butanedioic acid,2-ethyl-" "butanedioicacid, ethyl- (9ci); succinic acid, ethyl- (6ci,7ci,8ci); (?a'a a'a currency)-ethylsuccinic acid;1,2-butanedicarboxylic acid; 2-ethylsuccinic acid; ethylsuccinic acid; a-ethylsuccinic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -872990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     486.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-690620.0
 }

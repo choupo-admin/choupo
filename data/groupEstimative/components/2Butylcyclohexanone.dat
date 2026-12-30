@@ -35,6 +35,7 @@ groups
 aliases     ( "2-butylcyclohexan-1-one" "cyclohexanone, 2-butyl-" "2-n-butylcyclohexanone" "2-butyl-cyclohexan-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -333110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     436.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-64820.0
 }

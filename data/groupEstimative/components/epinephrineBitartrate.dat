@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r,3r)-2,3-bis(oxidanyl)butanedioic acid;4-[(1r)-2-(methylamino)-1-oxidanyl-ethyl]benzene-1,2-diol" "asthmahaler" "bronitin" "adrenaline acid tartrate" "bronitin mist" "l-adrenaline tartrate" "l-epinephrine tartrate" "epinephrine d-bitartrate" "l-epinephrine bitartrate" "bronkaid mist suspension" "(-)-adrenaline tartrate" "l-adrenaline d-bitartrate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1660960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     987.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1259220.0
 }

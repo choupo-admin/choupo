@@ -35,6 +35,7 @@ groups
 aliases     ( "1-methyl-4-prop-1-ynyl-benzene" "1-methyl-4-(1-propynyl)benzene" "1-methyl-4-(1-propyn-1-yl)-benzene" "ghl.pd_mitscher_leg0.392" "1-methyl-4-prop-1-ynylbenzene" "1-methyl-4-(prop-1-ynyl)benzene" "benzene,1-methyl-4-(1-propyn-1-yl)-" "benzene,1-methyl-4-(1-propynyl)- (9ci); propyne, 1-p-tolyl- (7ci); toluene,p-(1-propynyl)- (8ci); 1-(4-methylphenyl)-1-propyne; 1-(4-methylphenyl)propyne;1-(4-tolyl)-1-propyne; 1-(p-methylphenyl)propyne; 1-p-tolylpropyne; methylp-tolyl acetylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   247630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     404.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=338900.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-ditert-butyl-4-[1-(3,5-ditert-butyl-4-oxidanyl-phenyl)butyl]phenol" "2,6-ditert-butyl-4-[1-(3,5-ditert-butyl-4-hydroxyphenyl)butyl]phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -671530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1052.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=104540.0
 }

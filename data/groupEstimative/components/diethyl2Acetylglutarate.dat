@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl 2-ethanoylpentanedioate" "2ovyv1&2vo2" "diethyl 2-acetylpentanedioate" "diethyl .alpha.-acetoglutarate" "1,5-diethyl 2-acetylpentanedioate" "diethyl alpha-acetylglutarate" "diethyl 2-acetylpentane-1,5-dioate" "pentanedioic acid, 2-acetyl-, diethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1022790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     704.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-710360.0
 }

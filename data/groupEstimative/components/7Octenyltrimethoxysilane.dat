@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethoxy(oct-7-enyl)silane" "silane, trimethoxy-7-octenyl-" "(7-octen-1-yl)trimethoxysilane" "trimethoxy(7-octen-1-yl)silane" "silane, trimethoxy-7-octen-1-yl-" "silane,trimethoxy-7-octen-1-yl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -653220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     740.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-290180.0
 }

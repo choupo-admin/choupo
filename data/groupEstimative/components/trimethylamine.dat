@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethylmethanamine" "methanamine, n,n-dimethyl-" "n-trimethylamine" "trimethylamine solution" "dimethylmethaneamine" "trimethylamin" "trimethyl-amine" "trimethyl amine" "(ch3)3n" "trimethylamine, in aqueous solution" "trimethylamine solution (30% or less)" "trimethylamino" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -37720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     288.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=85160.0
 }

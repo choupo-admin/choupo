@@ -35,6 +35,7 @@ groups
 aliases     ( "pent-1-yne" "acetylene, propyl-" "propylacetylene" "pentyne" "agn-pc-0cqajg" "1-pentine(3ci); propylacetylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   145370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     320.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=214290.0
 }

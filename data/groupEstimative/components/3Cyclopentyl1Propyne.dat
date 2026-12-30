@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-2-ynylcyclopentane" "2-propynylcyclopentane" "cyclopentylpropyne" "3-cyclopentylprop-1-yne" "agn-pc-0cj5qp" "cyclopentane,2-propyn-1-yl-" "1-deuterio-1-prop-2-ynylcyclopentane" "cyclopentane,2-propynyl- (9ci); 3-cyclopentyl-1-propyne; 3-cyclopentylpropyne;prop-2-ynylcyclopentane; propargylcyclopentane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   143930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     386.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=276100.0
 }

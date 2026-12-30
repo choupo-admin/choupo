@@ -35,6 +35,7 @@ groups
 aliases     ( "pipecolamide" "2-piperidinecarboxamide" "2-piperidine carboxamide" "piperidine-2-carboxylic acid amide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -153830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     431.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=49330.0
 }

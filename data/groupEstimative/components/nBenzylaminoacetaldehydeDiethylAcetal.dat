@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-diethoxy-n-(phenylmethyl)ethanamine" "n-benzyl-2,2-diethoxyethanamine" "(2,2-diethoxyethyl)benzylamine" "n-benzyl-n-(2,2-diethoxyethyl)amine" "benzyl(2,2-diethoxyethyl)amine" "(benzylamino)acetaldehyde diethyl acetal" "acetaldehyde,(benzylamino)-, diethyl acetal (7ci); n-benzyl-2,2-diethoxyethanamine;n-benzyl-n-2,2-diethoxyethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -291370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     609.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=47940.0
 }

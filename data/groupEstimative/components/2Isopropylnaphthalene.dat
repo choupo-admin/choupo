@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propan-2-ylnaphthalene" "naphthalene, 2-isopropyl-" "naphthalene, 2-(1-methylethyl)-" "2-(1-methylethyl)naphthalene" "beta-isopropylnaphthalene" "2-(methylethyl)naphthalene" "naphthalene, isopropylated" "2-iso-propylnaphthalene" ".beta.-isopropylnaphthalene" "tvyvqnhyihajtd-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   99200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     431.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=265570.0
 }

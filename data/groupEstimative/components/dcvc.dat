@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-3-[(e)-1,2-bis(chloranyl)ethenyl]sulfanyl-propanoic acid" "s-(trans-1,2-dichlorovinyl)-l-cysteine" "(e)-s-(1,2-dichloroethenyl)-l-cysteine" "l-cysteine, s-((1e)-1,2-dichloroethenyl)-" "alanine, 3-((1,2-dichlorovinyl)thio)-, (e)-l-" "l-cysteine, s-(1,2-dichloroethenyl)-, (e)-" "l-cysteine, s-(1,2-dichloroethenyl)-, (e)- (9ci)" "2-amino-3-[(e)-1,2-dichloroethenyl]sulfanylpropanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -350470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     563.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-207750.0
 }

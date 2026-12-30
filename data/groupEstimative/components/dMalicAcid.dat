@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-2-oxidanylbutanedioic acid" "d-(+)-malic acid" "d(+)-malic acid" "r-malic acid" "(r)-malic acid" "malic acid, d-" "l(+)-malic acid" "(2r)-2-hydroxybutanedioic acid" "d-malate" "malic acid, l(+)-" "d-hydroxybutanedioic acid" "malic acid d-(+)-form" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -983940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     459.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-844280.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methyl-1,2-dihydrobenzo[j]aceanthrylene" "22-methylcholanthrene" "cholanthrene, 4-methyl-" "1,2-dihydro-4-methylbenz(j)aceanthrylene" "benz(j)aceanthrylene, 1,2-dihydro-4-methyl-" "benz(j)aceanthrylene, 1,2-dihydro-4-methyl- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   374920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     442.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=590710.0
 }

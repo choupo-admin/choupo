@@ -35,6 +35,7 @@ groups
 aliases     ( "naphthalene, 5-butyl-1,2,3,4-tetrahydro-" "5-butyl-tetralin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -31720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     554.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=216510.0
 }

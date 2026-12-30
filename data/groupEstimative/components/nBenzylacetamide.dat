@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(phenylmethyl)ethanamide" "n-acetylbenzylamine" "acetamide, n-benzyl-" "acetamide, n-(phenylmethyl)-" "benzylacetamide" "n-benzyl acetamide" "n-(phenylmethyl)acetamide" "n-benzyl-acetamide" "acetamide, n-(phenylmethyl)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -51670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     467.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=97780.0
 }

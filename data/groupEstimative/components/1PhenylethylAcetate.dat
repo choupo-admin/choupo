@@ -35,6 +35,7 @@ groups
 aliases     ( "1-phenylethyl ethanoate" "styralyl acetate" "gardenol" "methylphenylcarbinyl acetate" "gardeniol ii" "styrallyl acetate" "alpha-methylbenzyl acetate" "methylphenylcarbinol acetate" "phenylmethylcarbinyl acetate" "styrylallyl acetate" "sec-phenethyl acetate" "alpha-phenylethyl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -335760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     480.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-167080.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "isoquinolin-7-ol" "7-isoquinolinol" "7-hydroxy-isoquinoline" "7-hydroxy-isoquinoline;7-isoquinolinol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   53990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     330.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=166390.0
 }

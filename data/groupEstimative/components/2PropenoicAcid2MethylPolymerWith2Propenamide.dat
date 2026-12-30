@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylprop-2-enoic acid;prop-2-enamide" "2-methylprop-2-enoic acid- prop-2-enamide(1:1)" "lymphostim" "2-methylprop-2-enoic acid; prop-2-enamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -487420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     654.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-335950.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(methylamino)-1-phenyl-ethanol" "(+-)-halostachine" "2-(methylamino)-1-phenylethanol" "n-methylphenylethanolamine" "2-methylamino-1-phenylethanol" "alpha-(methylaminomethyl)benzyl alcohol" "(+-)-alpha-((methylamino)methyl)benzenemethanol" "benzyl alcohol, alpha-((methylamino)methyl)-, dl-" "alpha-((methylamino)methyl)benzyl alcohol" "2-(methylamino)-1-phenylethan-1-ol" "dl-1-phenyl-1-oxy-2-(methylamino)-aethan [german]" "ethanol, 2-(methylamino)-1-phenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -96600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=87440.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1-bis(bromanyl)hexane" "hexane, dibromo-" "agn-pc-00gk5g" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -119790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=25840.0
 }

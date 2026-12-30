@@ -40,6 +40,7 @@ groups
 aliases     ( "2-chloranyl-5-(trifluoromethyl)benzaldehyde" "2-chloro-5-trifluoromethylbenzaldehyde" "4-chloro-3-formylbenzotrifluoride" "2-chloro-5-trifluoromethyl benzaldehyde" "2-chloro-5-trifluoromethyl-benzaldehyde" "2-chloro-5-(trifluoromethyl) benzaldehyde" "2-chloro-5-(trifluoromethyl)benzaldehyde;" "benzaldehyde, 2-chloro-5-(trifluoromethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -531230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     519.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-439930.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-2-azanyl-2-phenyl-ethanamide" "(2r)-2-amino-2-phenylacetamide" "d(-)-phenylglycinamide" "h-d-phg-nh2" "d-(-)-phenylglycine amide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -22200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=130430.0
 }

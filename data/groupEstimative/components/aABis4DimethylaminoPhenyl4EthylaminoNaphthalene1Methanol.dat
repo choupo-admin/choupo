@@ -35,6 +35,7 @@ groups
 aliases     ( "bis[4-(dimethylamino)phenyl]-[4-(ethylamino)naphthalen-1-yl]methanol" "bis(4-dimethylaminophenyl)-[4-(ethylamino)naphthalen-1-yl]methanol" "bis[4-(dimethylamino)phenyl][4-(ethylamino)naphthalen-1-yl]methanol" "1-naphthalenemethanol, .alpha.,.alpha.-bis[4-(dimethylamino)phenyl]-4-(ethylamino)-" "1-naphthalenemethanol, alpha,alpha-bis(4-(dimethylamino)phenyl)-4-(ethylamino)-" "alpha,alpha-bis(4-(dimethylamino)phenyl)-4-(ethylamino)naphthalene-1-methanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   240440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     917.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=775630.0
 }

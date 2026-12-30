@@ -35,6 +35,7 @@ groups
 aliases     ( "3-phenylcyclobutan-1-one" "1-oxo-3-phenylcyclobutane" "3-phenyl-cyclobutan-1-one" "3-phenylcyclobutan-1-one;" "3-phenyl-cyclobutane-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -84260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     289.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=71790.0
 }

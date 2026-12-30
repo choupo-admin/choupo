@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylhex-5-en-3-yn-2-ol" "dimethyl(vinyl)ethynylcarbinol" "nazarov's carbinol" "2-methyl-5-hexen-3-yn-2-ol" "5-hexen-3-yn-2-ol, 2-methyl-" "dimethyl(vinylethynyl)carbinol" "2-methyl-hex-5-en-3-yn-2-ol" "5-hexen-3-yn-2-ol,2-methyl-" "4-penten-2-yn-1-ol, 1,1-dimethyl-" "4-penten-2-yn-1-ol, 1,1-dimethyl- (7ci)" "4-penten-2-yn-1-ol,1,1-dimethyl- (7ci); 1,1-dimethylbut-4-en-2-yn-1-ol;2-methyl-3-hexyn-5-en-2-ol; 2-methyl-5-hexen-3-yn-2-ol; 5-methyl-1-hexen-3-yn-5-ol;dimethyl(vinylethynyl)carbinol; nazarov carbinol; nazarov's carbinol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   48940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     407.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=164720.0
 }

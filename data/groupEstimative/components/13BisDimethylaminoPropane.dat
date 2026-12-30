@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n,n',n'-tetramethylpropane-1,3-diamine" "n,n,n',n'-tetramethyl-1,3-propanediamine" "bis[(dimethylamino)methyl]methane" "1,3-propanediamine, n,n,n',n'-tetramethyl-" "n,n,n',n'-tetramethyl-1,3-diaminopropane" "tetramethyltrimethylenediamine" "n,n,n',n'-tetramethyltrimethylenediamine" "bis((dimethylamino)methyl)methane" "n1,n1,n3,n3-tetramethylpropane-1,3-diamine" "1,3-propanediamine, n1,n1,n3,n3-tetramethyl-" "dmqshekgguoyjs-uhfffaoysa-" "[3-(dimethylamino)propyl]dimethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -52750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     460.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=229620.0
 }

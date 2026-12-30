@@ -35,6 +35,7 @@ groups
 aliases     ( "7-bicyclo[2.2.1]hepta-2,5-dienyl ethanoate" "7-acetoxybicyclo(2.2.1)-2,5-heptadiene" "7-acetoxybicyclo[2.2.1]-2,5-heptadiene" "7-bicyclo[2.2.1]hepta-2,5-dienyl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -311710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     280.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-123860.0
 }

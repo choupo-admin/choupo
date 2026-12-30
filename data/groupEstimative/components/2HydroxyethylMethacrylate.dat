@@ -35,6 +35,7 @@ groups
 aliases     ( "2-hydroxyethyl 2-methylprop-2-enoate" "glycol methacrylate" "hema" "glycol monomethacrylate" "ethylene glycol methacrylate" "hydroxyethyl methacrylate" "2-(methacryloyloxy)ethanol" "mhoromer" "2-hydroxyethylmethacrylate" "methacrylic acid, 2-hydroxyethyl ester" "monomer mg-1" "2-propenoic acid, 2-methyl-, 2-hydroxyethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -521040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     483.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-368260.0
 }

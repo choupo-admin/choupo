@@ -35,6 +35,7 @@ groups
 aliases     ( "propyl caproate" "caproic acid propyl ester" "hexanoic acid, propyl ester" "n-propyl hexanoate" "propionyl hexanoate" "hexanoic acid propyl ester" "propyl hexanoate (natural)" "we(3:0/6:0)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -546370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     557.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-285470.0
 }

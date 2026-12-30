@@ -35,6 +35,7 @@ groups
 aliases     ( "10-phenyldecylbenzene" "decane, 1,10-diphenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -24350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     800.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=359180.0
 }

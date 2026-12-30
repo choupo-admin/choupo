@@ -40,6 +40,7 @@ groups
 aliases     ( "2-chloranylbenzaldehyde" "benzaldehyde, 2-chloro-" "chlorobenzaldehyde" "benzaldehyde, o-chloro-" "o-chlorobenzaldehyde" "usaf m-7" "2-chlorbenzaldehyd" "2-clorobenzaldeide" "o-chloorbenzaldehyde" "2-chloorbenzaldehyde" "o-chlorobenzenecarboxaldehyde" "2-chlorbenzaldehyd [german]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   97960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     430.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=142870.0
 }

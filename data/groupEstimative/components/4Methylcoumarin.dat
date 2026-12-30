@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methylchromen-2-one" "4-methyl-2h-chromen-2-one" "coumarin, 4-methyl-" "4-methyl-chromen-2-one" "2h-1-benzopyran-2-one, 4-methyl-" "4-methyl-2h-1-benzopyran-2-one" "4-methylcumarin" "4-methyl-2-chromenone" "4-methylumbelliferyl" "4-methyl-1-benzopyran-2-one" "u986" "2h-1-benzopyran-2-one, 4-methyl- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -196340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     372.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-73380.0
 }

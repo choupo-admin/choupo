@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl hexyl acetal" "lilivert" "hexane, 1-(1-ethoxyethoxy)-" "acetaldehyde ethyl hexyl acetal" "1-ethoxy-1-hexyloxyethane" "hexane, 1-(ethoxyethoxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -519450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     558.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-179120.0
 }

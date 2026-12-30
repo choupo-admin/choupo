@@ -35,6 +35,7 @@ groups
 aliases     ( "2-oxidanyl-2-phenyl-propanoic acid" "atrolactic acid" "2-phenyllactic acid" "2-hydroxy-2-phenylpropionic acid" "mandelic acid, .alpha.-methyl-" "alpha-methylmandelic acid" "benzeneacetic acid, .alpha.-hydroxy-.alpha.-methyl-" "dl-.alpha.-phenyllactic acid" "2-phenyl-2-hydroxypropionic acid" "alpha-hydroxy-alpha-phenylpropionic acid" "(r)-(-)-2-hydroxy-2-phenylpropionic acid" "(s)-(+)-2-hydroxy-2-phenylpropionic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -503810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     465.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-340580.0
 }

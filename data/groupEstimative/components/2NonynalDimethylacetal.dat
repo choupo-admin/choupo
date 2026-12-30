@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1-dimethoxynon-2-yne" "2-nonyne, 1,1-dimethoxy-" "parmavert" "2-nonyn-1-al dimethylacetal" "2-nonyl-1-al dimethyl acetal" "2-nonynal, dimethyl acetal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -267790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     569.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=32100.0
 }

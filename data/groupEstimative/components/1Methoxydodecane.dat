@@ -35,6 +35,7 @@ groups
 aliases     ( "dodecane, 1-methoxy-" "ether,dodecyl methyl (6ci,7ci,8ci); 1-methoxydodecane; dodecyl methyl ether; laurylmethyl ether; methyl dodecyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -443870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     673.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-46420.0
 }

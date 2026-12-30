@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3,6-trimethyl-1-propylsulfanyl-hept-6-en-4-yn-3-ol" "1-(propylthio)-2,3,6-trimethyl-6-hepten-4-yn-3-ol" "2,3,6-trimethyl-1-propylsulfanylhept-6-en-4-yn-3-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -48100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     689.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=237370.0
 }

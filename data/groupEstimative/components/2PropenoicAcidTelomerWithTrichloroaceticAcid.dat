@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-2-enoic acid;2,2,2-tris(chloranyl)ethanoic acid" "acetic acid, trichloro-, telomer with 2-propenoic acid" "prop-2-enoic acid; 2,2,2-trichloroacetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -889230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     621.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-746470.0
 }

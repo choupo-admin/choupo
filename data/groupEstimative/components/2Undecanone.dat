@@ -35,6 +35,7 @@ groups
 aliases     ( "undecan-2-one" "methyl nonyl ketone" "ketone, methyl nonyl" "2-hendecanone" "2-oxoundecane" "nonyl methyl ketone" "methyl n-nonyl ketone" "methylnonylketone" "rue ketone" "2-undecanon" "2-undecanone (natural)" "mgk dog and cat repellent" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -382950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     611.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-87180.0
 }

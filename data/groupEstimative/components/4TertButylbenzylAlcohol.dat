@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-tert-butylphenyl)methanol" "4-t-butylbenzyl alcohol" "p-tert-butylbenzyl alcohol" "4-t-butylbenzylalcohol" "benzenemethanol, 4-(1,1-dimethylethyl)-" "(4-(tert-butyl)phenyl)methanol" "4-(1,1-dimethylethyl)benzenemethanol" "[4-(tert-butyl)phenyl]methan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -206290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     483.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=10540.0
 }

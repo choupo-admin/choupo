@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylpropanal" "hydratropaldehyde" "hydratropic aldehyde" "hyacinthal" "cumene aldehyde" "hydratropa aldehyde" "hydrotropic aldehyde" "propionaldehyde, 2-phenyl-" "benzeneacetaldehyde, .alpha.-methyl-" "alpha-phenylpropanal" "2-phenyl-1-propanal" "alpha-formylethylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -83420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     409.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=35350.0
 }

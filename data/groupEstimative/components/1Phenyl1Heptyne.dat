@@ -35,6 +35,7 @@ groups
 aliases     ( "hept-1-ynylbenzene" "benzene, 1-heptynyl-" "1-heptynylbenzene" "hept-1-yn-1-ylbenzene" "benzene, 1-heptyn-1-yl-" "1-heptyne,1-phenyl- (7ci,8ci); benzene, 1-heptynyl- (9ci); 1-heptynylbenzene;1-phenyl-1-heptyne; 1-phenylheptyne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   197180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     527.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=373790.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethanoic acid;(z)-n-[2-(2-hydroxyethylamino)ethyl]octadec-9-enamide" "9-octadecenamide, n-(2-((2-hydroxyethyl)amino)ethyl)-, (9z)-, monoacetate (salt)" "n-(2-((2-hydroxyethyl)amino)ethyl)oleamidemonoacetate" "acetic acid; (z)-n-[2-(2-hydroxyethylamino)ethyl]octadec-9-enamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1041230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1403.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-304210.0
 }

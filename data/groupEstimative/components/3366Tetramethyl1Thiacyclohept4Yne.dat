@@ -35,6 +35,7 @@ groups
 aliases     ( "thiepin, 4,5-didehydro-2,3,6,7-tetrahydro-3,3,6,6-tetramethyl-" "3,3,6,6-tetramethyl-1-thiacycloheptyne" "3,3,6,6-tetramethyl-4,5-didehydro-2,3,6,7-tetrahydrothiepine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   138450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     613.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=293840.0
 }

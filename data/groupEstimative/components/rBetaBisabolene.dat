@@ -35,6 +35,7 @@ groups
 aliases     ( "(4r)-1-methyl-4-(6-methylhepta-1,5-dien-2-yl)cyclohexene" "1-methyl-4-(5-methyl-1-methylenehex-4-en-1-yl)cyclohexene" "(1r)-bisabola-4,7(11),10(15)-triene" "cyclohexene, 1-methyl-4-(5-methyl-1-methylene-4-hexenyl)-" "(4r)-1-methyl-4-(5-methyl-1-methylenehex-4-en-1-yl)cyclohexene" "6-methyl-2-[(1r)-4-methyl-1-cyclohex-3-enyl]hepta-1,5-diene" "(1r)-bisabola-4,7(11),10(15)-triene (4r)-1-methyl-4-(5-methyl-1-methylenehex-4-en-1-yl)cyclohexene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -29230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     646.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=271160.0
 }

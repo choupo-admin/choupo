@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethoxycyclohex-2-enone" "2-ethoxy-2-cyclohexen-1-one" "2-ethoxy-2-cyclohexenone" "2-ethoxy-cyclohex-2-enone" "2-cyclohexen-1-one,2-ethoxy-" "2-cyclohexen-1-one, 2-ethoxy-" "2-ethoxy-1-cyclohexen-3-one;2-ethoxy-2-cyclohexen-1-one;2-ethoxy-2-cyclohexenone;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -357400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     368.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-158620.0
 }

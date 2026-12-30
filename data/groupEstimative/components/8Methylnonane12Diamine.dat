@@ -35,6 +35,7 @@ groups
 aliases     ( "isodecanediamine" "isodecyldiamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -192710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     629.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=161340.0
 }

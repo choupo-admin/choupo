@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,4-trimethylbicyclo[2.2.1]heptane" "norbornane, 1,3,3-trimethyl-" "fenchane" "bicyclo(2.2.1)heptane, 1,3,3-trimethyl-" "agn-pc-01zfl0" "1,3,3-trimethylbicyclo[2.2.1]heptane" "bicyclo[2.2.1]heptane,1,3,3-trimethyl-" "norbornane,1,3,3-trimethyl- (7ci,8ci); fenchane; d-fenchane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -100150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=124030.0
 }

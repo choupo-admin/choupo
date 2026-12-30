@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(2-methylbutan-2-yl)cyclohexan-1-one" "cyclohexanone, 4-(1,1-dimethylpropyl)-" "cyclohexanone, 4-tert-pentyl-" "4-tert-pentylcyclohexanone" "4-(tert-pentyl)cyclohexanone" "4-(1,1-dimethylpropyl)cyclohexanone" "4-(tert-pentyl)-cyclohexanone" "cyclohexanone,1-dimethylpropyl)-" "dcskamgzsirjaq-uhfffaoysa-" "cyclohexanone,4-(1,1-dimethylpropyl)-" "4-(1,1-dimethylpropyl)cyclohexan-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -362500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     436.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-53560.0
 }

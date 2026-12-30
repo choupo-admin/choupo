@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylmethoxyphenol" "2-benzyloxyphenol" "2-benzyloxy phenol" "benzyl o-hydroxyphenyl ether" "phenol, 2-(phenylmethoxy)-" "2-(phenylmethoxy)phenol" "2-(benzyl-oxy)phenol" "catechol monobenzyl ether" "i761" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -148120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     487.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=23780.0
 }

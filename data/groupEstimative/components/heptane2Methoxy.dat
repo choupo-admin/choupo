@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxyheptane" "agn-pc-00lieo" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -345950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     469.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-90960.0
 }

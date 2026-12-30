@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-3-pyridin-4-ylprop-2-enoic acid" "(2e)-3-pyridin-4-ylacrylic acid" "3-(pyridin-4-yl)acrylic acid" "trans-3-(4-pyridyl)acrylic acid" "(e)-3-(pyridin-4-yl)acrylic acid" "3-(4-pyridyl)acrylic acid" "4-pyridineacrylic acid" "3-(4-pyridinyl)acrylic acid" "(2e)-3-(pyridin-4-yl)prop-2-enoic acid" "(e)-3-pyridin-4-yl-acrylic acid" "4-pyridineacrylicacid" "(2e)-3-(4-pyridyl)prop-2-enoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -172180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     420.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-57750.0
 }

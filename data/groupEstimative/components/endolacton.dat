@@ -36,6 +36,7 @@ groups
 aliases     ( "endosulfan lacton" "endosulfan lactone" "endolactone" "3a,4,7,7a-tetrahydro-4,5,6,7,8,8-hexachloro-4,7-methanoisobenzofuran-1(3h)-one" "4,7-methanoisobenzofuran-1(3h)-one, 3a,4,7,7a-tetrahydro-4,5,6,7,8,8-hexachloro-" "5-norbornene-2-carboxylc acid, 1,4,5,6,7,7-hexachloro-3-(hydroxymethyl)-, gamma-lactone" "4,7-methanoisobenzofuran-1(3h)-one, 4,5,6,7,8,8-hexachloro-3a,4,7,7a-tetrahydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -376370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     541.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-183890.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "o-veratric acid" "benzoic acid, 2,3-dimethoxy-" "o-veratric acid (6ci,7ci,8ci)" "2,3-dimethoxy benzoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -630210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     463.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-435860.0
 }

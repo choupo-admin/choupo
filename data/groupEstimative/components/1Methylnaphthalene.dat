@@ -35,6 +35,7 @@ groups
 aliases     ( "naphthalene, 1-methyl-" "alpha-methylnaphthalene" "methylnaphthalene" "polymethylnaphthalene" "naphthalene, methyl-" "alpha-methyl naphthalenes" ".alpha.-methylnaphthalene" "1-methylnaphthalen" "1-methyl-naphthalene" "naphthalene, alpha-methyl-" "naphthalene, methyl-, homopolymer" "methyl naphthalene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   145760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     362.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=251170.0
 }

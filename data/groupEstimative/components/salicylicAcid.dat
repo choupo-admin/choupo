@@ -35,6 +35,7 @@ groups
 aliases     ( "2-oxidanylbenzoic acid" "2-hydroxybenzoic acid" "o-hydroxybenzoic acid" "o-carboxyphenol" "2-carboxyphenol" "salonil" "rutranex" "keralyt" "retarder w" "benzoic acid, 2-hydroxy-" "duoplant" "psoriacid-s-stift" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -478860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     401.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-378060.0
 }

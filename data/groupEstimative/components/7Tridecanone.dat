@@ -35,6 +35,7 @@ groups
 aliases     ( "tridecan-7-one" "dihexyl ketone" "enanthone" "hexyl ketone" "di-n-hexyl ketone" "dihexadecyl ketone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -424230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     689.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-70340.0
 }

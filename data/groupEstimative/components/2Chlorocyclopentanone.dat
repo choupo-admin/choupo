@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranylcyclopentan-1-one" "cyclopentanone, 2-chloro-" "2-chloro-1-cyclopentanone" "2-chlorocyclopentan-one" "alpha-chlorocyclopentanone" "2-chlorocyclopentan-1-one" ".alpha.-chlorocyclopentanone" "2-chloro-cyclopentan-1-one" "2-chloro-1-cyclopentanone; " "a-chlorocyclopentanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -239490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     254.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-106750.0
 }

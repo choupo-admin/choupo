@@ -35,6 +35,7 @@ groups
 aliases     ( "7-chloranylheptan-1-ol" "1-heptanol, 7-chloro-" "7-chloroheptan-1-ol" "7-chloro-1-heptanol;heptamethylene chlorohydrin;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -355780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     512.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-140690.0
 }

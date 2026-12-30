@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 3-iodanylbut-2-enoate" "ethyl cis-3-iodocrotonate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -300150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     485.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-180940.0
 }

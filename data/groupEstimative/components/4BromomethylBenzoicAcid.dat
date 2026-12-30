@@ -35,6 +35,7 @@ groups
 aliases     ( "4-bromomethylbenzoic acid" "alpha-bromo-p-toluic acid" "benzoic acid, 4-(bromomethyl)-" "p-(bromomethyl)benzoic acid" "4-bromomethyl benzoic acid" ".alpha.-bromo-p-toluic acid" "alpha-bromotoluic acid" "4-carboxybenzyl bromide" "a-bromo-p-toluic acid" "4-bromomethyl-benzoic acid" "p-toluic acid, alpha-bromo-" "a-bromo-p-toluic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -307330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     459.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-210330.0
 }

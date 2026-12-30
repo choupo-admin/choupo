@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-[2-(4-acetyloxyphenyl)ethyl]phenyl] ethanoate" "ethane-1,2-diyldi-4,1-phenylene diacetate" "[4-[2-(4-acetyloxyphenyl)ethyl]phenyl] acetate" "phenol, 4,4'-(1,2-ethanediyl)bis-, 1,1'-diacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -599290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     734.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-314500.0
 }

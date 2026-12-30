@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3,5-tris(iodanyl)benzoic acid" "floraltone" "tiba" "triiodobenzoic acid" "johnkolor" "benzoic acid, 2,3,5-triiodo-" "2,3,5-tiba" "2,3,5-triiodobenzoicacid" "triiodobenzoic acid (van)" "2,3,5-triiodo-benzoic acid" "tib" "b3i" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -105350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     523.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-77970.0
 }

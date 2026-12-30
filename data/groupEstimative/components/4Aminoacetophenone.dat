@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(4-aminophenyl)ethanone" "p-aminoacetophenone" "4-aminoacetophenone" "4-acetylaniline" "p-acetylaniline" "ethanone, 1-(4-aminophenyl)-" "p-aminoacetylbenzene" "acetophenone, 4'-amino-" "acetophenone, p-amino-" "1-(4-aminophenyl)ethan-1-one" "aminoacetophenone-4" "aminoacetophenone, 4'-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -62180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     433.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=56790.0
 }

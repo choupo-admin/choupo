@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethyl-(1,2,3,4,5-pentamethylcyclopenta-2,4-dien-1-yl)silane" "trimethyl(1,2,3,4,5-pentamethyl-2,4-cyclopentadien-1-yl)silane" "1,3-cyclopentadiene,1,2,3,4,5-pentamethyl-5-(trimethylsilyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -277870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     708.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=6280.0
 }

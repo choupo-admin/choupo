@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylsulfanylpropanoic acid" "3-methylthiopropionate" "4-thiapentanoic acid" "3-methylmercaptopropionic acid" "3-(methylsulfanyl)propanoic acid" "3-methylthiopropionic acid" "propanoic acid, 3-(methylthio)-" "propionic acid, 3-(methylthio)-" "3-(methylsulfanyl)propanoate" "4-thiapentanoate" "3-(methylthio)propionate" "3-methyl-thiopropionic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -434290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     426.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-327990.0
 }

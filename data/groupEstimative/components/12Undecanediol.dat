@@ -35,6 +35,7 @@ groups
 aliases     ( "undecane-1,2-diol" "agn-pc-00qj63" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -580110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     676.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-234340.0
 }

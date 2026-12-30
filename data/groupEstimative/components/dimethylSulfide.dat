@@ -35,6 +35,7 @@ groups
 aliases     ( "methylsulfanylmethane" "methyl sulfide" "methane, thiobis-" "dimethylsulphide" "methyl thioether" "2-thiapropane" "methylthiomethane" "dimethyl sulphide" "dimethylsulfide" "(methylsulfanyl)methane" "methanethiomethane" "dimethyl thioether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -42740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     295.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-920.0
 }

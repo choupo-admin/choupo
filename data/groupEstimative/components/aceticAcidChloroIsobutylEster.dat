@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylpropyl 2-chloranylethanoate" "2-methylpropyl 2-chloroacetate" "acetic acid, chloro-, 2-methylpropyl ester" "isobutyl chloroacetate" "chloro-acetic acid 2-methylpropyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -505470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     464.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-325100.0
 }

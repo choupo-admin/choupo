@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-4-(4-bromophenyl)but-3-en-2-one" "(3e)-4-(4-bromophenyl)but-3-en-2-one" "4-(4-bromophenyl)but-3-en-2-one" "4-bromo-benzalacetone" "3-buten-2-one 4-[p-bromophenyl]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   6300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     504.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=101720.0
 }

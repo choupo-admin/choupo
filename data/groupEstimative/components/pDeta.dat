@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-diethyl-4-methyl-benzamide" "benzamide, n,n-diethyl-4-methyl-" "n,n-diethyl-p-toluamide" "n,n-diethyl-4-methylbenzamide" "p-deet" "p-toluamide, n,n-diethyl-" "p-toluamide,n-diethyl-" "agn-pc-04rk21" "benzamide,n-diethyl-4-methyl-" "n,n-diethyl(4-methylphenyl)carboxamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -111000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     553.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=134800.0
 }

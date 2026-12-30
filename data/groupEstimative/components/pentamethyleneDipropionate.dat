@@ -35,6 +35,7 @@ groups
 aliases     ( "5-propanoyloxypentyl propanoate" "pentamethylenedipropionate" "1,5-pentanediol, dipropionate" "propionic acid, pentamethylene ester (2:1)" "1, dipropanoate" "pentamethylene glycol dipropionate" "1, dipropionate" "pentane-1,5-diyl dipropanoate" "1,5-pentanediol, dipropanoate" "1,5-pentanediol, dipropanoate (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -904930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     687.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-579000.0
 }

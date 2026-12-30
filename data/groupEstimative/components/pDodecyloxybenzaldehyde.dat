@@ -40,6 +40,7 @@ groups
 aliases     ( "4-dodecoxybenzaldehyde" "4-dodecyloxybenzaldehyde" "p-n-dodecoxy benzaldehyde" "4-(dodecyloxy)benzaldehyde" "4-n-dodecyloxybenzaldehyde" "1-(4-formylphenoxy)dodecane" "p-(dodecyloxy)benzaldehyde" "4-[(dodec-1-yl)oxy]benzaldehyde" "benzaldehyde,p-(dodecyloxy)- (8ci); 4-(dodecyloxy)benzaldehyde; 4-n-dodecyloxybenzaldehyde;p-(dodecyloxy)benzaldehyde; p-(lauryloxy)benzaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -266200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     875.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=150840.0
 }

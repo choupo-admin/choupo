@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1,1',1'-tetramethyl-3,3'-spirobi[2h-indene]-5,5',6,6'-tetrol" "tts 5" "5,5',6,6'-tetrahydroxy-3,3,3',3'-tetramethyl-1,1'-spirobiindan" "5,5',6,6'-tetrahydroxy-3,3,3',3'-tetramethyl-1,1'-spirobisindane" "3,3,3',3'-tetramethyl-2,2',3,3'-tetrahydro-1,1'-spirobi[indene]-5,5',6,6'-tetrol" "1,5',6,6'-tetrol, 3,3,3',3'-tetramethyl-" "1,1,10,10-tetramethylspiro[indane-3,3'-indane]-5,6,14,15-tetraol" "1,5',6,6'-tetrol, 2,2',3,3'-tetrahydro-3,3,3',3'-tetramethyl-" "1,1'-spirobi(1h-indene)-5,5',6,6'-tetrol, 2,2',3,3'-tetrahydro-3,3,3',3'-tetramethyl-" "1,1'-spirobi[1h-indene]-5,5',6,6'-tetrol, 2,2',3,3'-tetrahydro-3,3,3',3'-tetramethyl-" "1,1'-spirobi(indane-5,6-diol), 3,3,3',3'-tetramethyl-" "3,3,3',3'-tetramethyl-1,1'-spirobiindane-5,5',6,6'-tetraol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -558750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     820.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-177560.0
 }

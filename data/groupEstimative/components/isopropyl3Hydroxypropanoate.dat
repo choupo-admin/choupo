@@ -35,6 +35,7 @@ groups
 aliases     ( "propan-2-yl 3-oxidanylpropanoate" "3-hydroxy-propionic acid isopropyl ester" "propanoic acid, 3-hydroxy-, 1-methylethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -641960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-449990.0
 }

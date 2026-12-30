@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,9,9-tetramethyldecane-1,10-diol" "gemcadiolum [inn-latin]" "2,2,9,9-tetramethyl-1,10-decanediol" "2,2,9,9-tetramethyldecan-1,10-diol" "1,10-decanediol, 2,2,9,9-tetramethyl-" "gemcadiolum" "gemcadiol (usan/inn)" "gemcadiol [usan:inn]" "1, 2,2,9,9-tetramethyl-" "2,9,9-tetramethyldecan-1,10-diol" "2,9,9-tetramethyl-1,10-decanediol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -654250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     725.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-200960.0
 }

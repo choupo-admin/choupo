@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-chloranylbutanoate" "ethyl 2-chlorobutanoate" "butanoic acid, 2-chloro-, ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -505470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     464.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-325100.0
 }

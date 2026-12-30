@@ -40,6 +40,7 @@ groups
 aliases     ( "4-diethylaminobenzaldehyde" "benzaldehyde, 4-(diethylamino)-" "p-(diethylamino)benzaldehyde" "benzaldehyde, p-(diethylamino)-" "p-formyl-n,n-diethylaniline" "4-(diethylamino)-benzaldehyde" "4-(n,n-diethylamino)-benzaldehyde" "p-diethylaminobenzaldhyde" "n,n-diethyl-4-formylaniline" "p-diethylaminobenzaldehyde" "benzaldehyde,4-diethylamino" "benzaldehyde, p-(diethylamino)- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   98670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     568.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=299260.0
 }

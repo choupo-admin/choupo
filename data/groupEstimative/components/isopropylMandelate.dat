@@ -35,6 +35,7 @@ groups
 aliases     ( "propan-2-yl 2-oxidanyl-2-phenyl-ethanoate" "mandelic acid, isopropyl ester" "propan-2-yl 2-hydroxy-2-phenylacetate" "propan-2-yl (2r)-2-hydroxy-2-phenylacetate" "benzeneacetic acid, alpha-hydroxy-, 1-methylethyl ester" "benzeneacetic acid, alpha-hydroxy-, 1-methylethyl ester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -513910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     561.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-297920.0
 }

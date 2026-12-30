@@ -35,6 +35,7 @@ groups
 aliases     ( "dipentyl but-2-enedioate" "2-butenedioic acid (2z)-, 1,4-dipentyl ester" "2-butenedioic acid(2z)-, 1,4-dipentyl ester" "2-butenedioicacid (2z)-, dipentyl ester (9ci); 2-butenedioic acid (z)-, dipentyl ester;maleic acid, dipentyl ester (6ci,7ci,8ci); di-n-pentyl maleate; diamyl maleate;dipentyl maleate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -849630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     797.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-473520.0
 }

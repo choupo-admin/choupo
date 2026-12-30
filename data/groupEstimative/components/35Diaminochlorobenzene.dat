@@ -35,6 +35,7 @@ groups
 aliases     ( "5-chloranylbenzene-1,3-diamine" "5-chloro-1,3-benzenediamine" "5-chloro-1,3-phenylenediamine" "5-chlorobenzene-1,3-diamine" "1,3-benzenediamine, 5-chloro-" "5-chloro-m-phenylenediamine" "5-chloro-1,3-benzenediamine; 5-chloro-1,3-diaminobenzene; 5-chloro-m-phenylenediamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   98260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     407.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=213760.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "tributan-2-yl [2,4,4,6,6-penta(butan-2-yloxy)-1,3,5,2,4,6-trioxatrisilinan-2-yl] silicate" "cyclotrisiloxane, pentakis(1-methylpropoxy)[[tris(1-methylpropoxy)silyl]oxy]-" "cyclotrisiloxane, 2,2,4,4,6-pentakis(1-methylpropoxy)-6-((tris(1-methylpropoxy)silyl)oxy)-" "cyclotrisiloxane, 2,2,4,4,6-pentakis(1-methylpropoxy)-6-[[tris(1-methylpropoxy)silyl]oxy]-" "1,3,3,5,5-pentakis(1-methylpropoxy)-1-(tris(1-methylpropoxy)siloxy)cyclotrisiloxane" "tributan-2-yl 2,4,4,6,6-pentakis(butan-2-yloxy)-1,3,5,2,4,6-trioxatrisilinan-2-yl orthosilicate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2685370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1731.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1354900.0
 }

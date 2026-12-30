@@ -35,6 +35,7 @@ groups
 aliases     ( "(3r)-3-methoxycarbonyl-5-methyl-hexanoic acid" "butanedioic acid,2-(2-methylpropyl)-, 1-methyl ester, (2r)-" "(3r)-3-methoxycarbonyl-5-methylhexanoic acid" "(r)-3-(methoxycarbonyl)-5-methylhexanoic acid" "butanedioicacid, (2-methylpropyl)-, 1-methyl ester, (2r)- (9ci); butanedioic acid,(2-methylpropyl)-, 1-methyl ester, (r)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -907200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     591.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-634260.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "spiro(5.5)undecane" "spiro(5,5)undecane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -119990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     615.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=104960.0
 }

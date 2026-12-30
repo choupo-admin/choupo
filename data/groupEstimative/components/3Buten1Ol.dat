@@ -35,6 +35,7 @@ groups
 aliases     ( "but-3-en-1-ol" "allylcarbinol" "3-butenyl alcohol" "1-buten-4-ol" "vinylethyl alcohol" "1-hydroxy-3-butene" "3-butene-1-ol" "a-vinylethanol" "homoallyl alcohol" "4-hydroxy-1-butene" "zsptylomnjnzng-uhfffaoysa-" "buten-(3)-o1-(l)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -152690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     358.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-66180.0
 }

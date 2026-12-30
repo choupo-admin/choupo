@@ -35,6 +35,7 @@ groups
 aliases     ( "nitrobenzol" "benzene, nitro-" "oil of mirbane" "nitro-benzene" "essence of mirbane" "mirbane oil" "nitrobenzeen" "mononitrobenzene" "oil of myrbane" "nitrobenzen" "p-nitrobenzene" "1-nitrobenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   58600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     363.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=147600.0
 }

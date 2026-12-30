@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(dimethylamino)-n,n-dimethyl-benzamide" "4-(dimethylamino)-n,n-dimethylbenzamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -22830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     530.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=237160.0
 }

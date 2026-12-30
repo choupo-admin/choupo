@@ -35,6 +35,7 @@ groups
 aliases     ( "o1-ethyl o3-(phenylmethyl) propanedioate" "benzyl-ethyl malonate" "1-benzyl 3-ethyl malonate" "malonic acid benzyl ethyl ester" "3-o-benzyl 1-o-ethyl propanedioate" "ethyl phenylmethyl propane-1,3-dioate" "propanedioic acid o1-ethyl ester o3-(phenylmethyl) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -689040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     619.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-458170.0
 }

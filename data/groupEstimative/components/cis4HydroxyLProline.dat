@@ -35,6 +35,7 @@ groups
 aliases     ( "(2s,4s)-4-oxidanylpyrrolidine-2-carboxylic acid" "(2s,4s)-4-hydroxypyrrolidine-2-carboxylic acid" "(4s)-4-hydroxy-l-proline" "l-allo-hydroxyproline" "l-cis-4-hydroxyproline" "(2s,4s)-(-)-4-hydroxy-2-pyrrolidinecarboxylic acid" "allo-4-hydroxy-l-proline" "cis -4-hydroxy-d-proline" "cis -4-hydroxy-l-proline" "cis-hydroxyproline" "l-allohydroxyproline" "cis-4-hydroxyproline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -571080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     355.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-372960.0
 }

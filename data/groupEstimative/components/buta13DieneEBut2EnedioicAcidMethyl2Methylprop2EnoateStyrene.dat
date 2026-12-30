@@ -35,6 +35,7 @@ groups
 aliases     ( "buta-1,3-diene;(e)-but-2-enedioic acid;ethenylbenzene;methyl 2-methylprop-2-enoate" "2-butenedioic acid (2e)-, polymer with 1,3-butadiene, ethenylbenzene and methyl 2-methyl-2-propenoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -983770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1318.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-651090.0
 }

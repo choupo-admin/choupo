@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-methylpiperazin-1-yl)-1,1-diphenyl-ethanol" "alpha,alpha-diphenyl-4-methyl-1-piperazineethanol" "zde" "1-piperazineethanol, alpha,alpha-diphenyl-4-methyl-" "1-piperazineethanol,4-methyl-a,a-diphenyl-" "1,1-diphenyl-2(n-methyl-n'-piperazino) ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   98630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     699.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=477860.0
 }

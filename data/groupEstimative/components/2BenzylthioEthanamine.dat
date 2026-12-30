@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(phenylmethylsulfanyl)ethanamine" "2-(benzylsulfanyl)ethanamine" "2-benzylsulfanylethanamine" "2-(benzylsulfanyl)ethan-1-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   83100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     513.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=236880.0
 }

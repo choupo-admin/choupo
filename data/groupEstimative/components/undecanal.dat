@@ -35,6 +35,7 @@ groups
 aliases     ( "undecyl aldehyde" "undecanaldehyde" "hendecanal" "hendecanaldehyde" "1-undecanal" "undecylic aldehyde" "n-undecyl aldehyde" "aldehyde c-11" "undecylaldehyde" "c-11 aldehyde, undecylic" "aldehyde c-11, undecylic" "c11 aldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -355950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     603.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-57780.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "n-methyl dodecanamide" "n-methyllauramide" "dodecanamide, n-methyl-" "n-methyldodecanamide;n-methyllauramide; n-methyllaurylamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -370760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     729.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=19050.0
 }

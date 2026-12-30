@@ -35,6 +35,7 @@ groups
 aliases     ( "n-[2-(diethylamino)ethyl]benzamide" "n-(2-(diethylamino)ethyl)benzamide" "gc 30" "benzamide, n-(2-(diethylamino)ethyl)-" "n-(2-diethylaminoethyl)benzamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -66700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     639.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=242240.0
 }

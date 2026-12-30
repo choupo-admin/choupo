@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohexane, nonadecyl-" "1-cyclohexylnonadecane" "nonadecane,1-cyclohexyl- (6ci,8ci); nonadecylcyclohexane; n-nonadecylcyclohexane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -505010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1099.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=184070.0
 }

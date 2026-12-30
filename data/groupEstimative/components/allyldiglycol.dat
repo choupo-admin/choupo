@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-prop-2-enoxyethoxy)ethanol" "diethylene glycol monoallyl ether" "2-(2-(allyloxy)ethoxy)ethanol" "2-[2-(allyloxy)ethoxy]ethanol" "ethanol, 2-[2-(2-propenyloxy)ethoxy]-" "ethanol, 2-(2-(2-propenyloxy)ethoxy)-" "2-allyloxyethoxyethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -479050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     497.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-250920.0
 }

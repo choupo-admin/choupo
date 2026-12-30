@@ -35,6 +35,7 @@ groups
 aliases     ( "(3e)-nona-1,3-diene" "1,3-nonadiene, (e)-" "1,cis-3-nonadiene" "(e)-n-c5h11ch=chch=ch2" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   13560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     495.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=192960.0
 }

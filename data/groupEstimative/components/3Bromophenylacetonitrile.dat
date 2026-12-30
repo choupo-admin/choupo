@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3-bromophenyl)ethanenitrile" "3-bromobenzyl cyanide" "2-(3-bromophenyl)acetonitrile" "m-bromobenzyl cyanide" "benzeneacetonitrile, 3-bromo-" "3-bromobenzeneacetonitrile" "m-bromophenylacetonitrile" "3-bromobenzylcyanide" "3-bromophenyl acetonitrile" "(3-bromophenyl)acetonitrile" "(3-bromo-phenyl)-acetonitrile" "31938-07-5 3-bromobenzyl cyanide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   207820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     412.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=266760.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-bis(chloranyl)buta-1,3-diene;1-(chloromethyl)-2-ethenyl-benzene" "2,3-dichloro-1,3-butadiene, (chloromethyl)ethenylbenzene polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   111280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     735.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=267230.0
 }

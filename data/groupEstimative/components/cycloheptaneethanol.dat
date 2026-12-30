@@ -35,6 +35,7 @@ groups
 aliases     ( "2-cycloheptylethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -333160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     546.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-99570.0
 }

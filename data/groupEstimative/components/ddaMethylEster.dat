@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2,2-bis(4-chlorophenyl)ethanoate" "methyl bis(p-chlorophenyl)acetate" "p,p'-dda methyl ester" "methyl 2,2-bis(4-chlorophenyl)acetate" "acetic acid, bis(p-chlorophenyl)-, methyl ester (8ci)" "benzeneacetic acid, 4-chloro-alpha-(4-chlorophenyl)-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -256850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     623.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-55690.0
 }

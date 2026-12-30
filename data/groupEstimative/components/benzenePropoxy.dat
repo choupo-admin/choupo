@@ -35,6 +35,7 @@ groups
 aliases     ( "propoxybenzene" "phenyl propyl ether" "propoxyphenyl" "propyl phenyl ether" "ether, phenyl propyl" "ether, propyl phenyl" "agn-pc-0d68w3" "ether, phenylpropyl (6ci,7ci,8ci); 1-phenoxypropane; phenyl propyl ether; propoxybenzene;propyl phenyl ether; propyloxybenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -124780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     411.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=32310.0
 }

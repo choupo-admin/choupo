@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[2-(methylamino)-1-oxidanyl-propyl]phenol" "methylsynephrin" "oxilofrin" "suprifen" "methylsympatol" "oxyephedrin" "oxyephedrine" "supriphen" "hydroxyephedrine" "p-hydroxyephedrine" "oxilofrine [inn]" "suprifene [french]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -299830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     538.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-61200.0
 }

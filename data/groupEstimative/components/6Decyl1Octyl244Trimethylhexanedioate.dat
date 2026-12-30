@@ -35,6 +35,7 @@ groups
 aliases     ( "o6-decyl o1-octyl 2,4,4-trimethylhexanedioate" "hexanedioic acid, 2,4,4-trimethyl-, 6-decyl 1-octyl ester" "2,4,4-trimethyladipic acid, octyl decyl ester" "6-decyl 1-octyl 2,4,4-trimethyladipate" "6-o-decyl 1-o-octyl 2,4,4-trimethylhexanedioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1249200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1261.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-443880.0
 }

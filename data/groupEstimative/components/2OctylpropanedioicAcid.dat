@@ -35,6 +35,7 @@ groups
 aliases     ( "n-octylmalonic acid" "propanedioic acid, octyl-" "propanedioic acid,2-octyl-" "malonicacid, octyl- (6ci,7ci,8ci); propanedioic acid, octyl- (9ci);1,1-nonanedicarboxylic acid; 2-octylmalonic acid; n-octylmalonic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -976190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     681.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-648520.0
 }

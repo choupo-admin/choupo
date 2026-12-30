@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl ethanedioate" "ethyl oxalate" "oxalic acid, diethyl ester" "ethanedioic acid, diethyl ester" "oxalic ether" "ethyl oxalate (van)" "oxalic acid diethyl ester" "ethanedioic acid, 1,2-diethyl ester" "diethyl ethane-1,2-dioate" "diethyl oxalate, 99+%" "diethylester kyseliny stavelove" "k733" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -801730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     492.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-621100.0
 }

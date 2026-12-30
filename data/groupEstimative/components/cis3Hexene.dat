@@ -35,6 +35,7 @@ groups
 aliases     ( "hex-3-ene" "trans-3-hexene" "3-hexene" "alkenes, c6" "(3e)-3-hexene" "3-hexene, (3e)-" "petroleum hexene (petroleum)" "3-hexene;(e)-3-hexene;trans-3-hexene;(3e)-3-hexene;hex-3-ene;3-hexene (cis- and trans- mixture) 95+%;3-hexene (cis- and trans- mixture)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -49950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     383.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=79860.0
 }

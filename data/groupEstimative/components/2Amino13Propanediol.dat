@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanylpropane-1,3-diol" "serinol" "2-aminopropane-1,3-diol" "1,3-propanediol, 2-amino-" "2-aminopropan-1,3-diol" "2-amino-1,3-dihydroxypropane" "sel" "2-amino-1,3-propandiol" "2-aminopropane-1,3-diol 99%" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -381200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     416.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-235250.0
 }

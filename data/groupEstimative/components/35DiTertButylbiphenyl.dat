@@ -35,6 +35,7 @@ groups
 aliases     ( "1,3-ditert-butyl-5-phenyl-benzene" "1,3-ditert-butyl-5-phenylbenzene" "1-phenyl-3,5-ditert-butyl-benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -23510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     632.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=328760.0
 }

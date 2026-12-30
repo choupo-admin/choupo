@@ -35,6 +35,7 @@ groups
 aliases     ( "7-methylidenebicyclo[2.2.1]hepta-2,5-diene" "bicyclo(2.2.1)hepta-2,5-diene, 7-methylene-" "7-methylenebicyclo[2.2.1]hepta-2,5-diene" "bicyclo[2.2.1]hepta-2,5-diene,7-methylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   130790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     206.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=238880.0
 }

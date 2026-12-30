@@ -35,6 +35,7 @@ groups
 aliases     ( "dodecyl 3-sulfanylpropanoate" "lauryl 3-mercaptopropionate" "propanoic acid, 3-mercapto-, dodecyl ester" "lauryl beta-mercaptopropionate" "lauryl .beta.-mercaptopropionate" "propionic acid, 3-mercapto-, dodecyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -631730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     854.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-205560.0
 }

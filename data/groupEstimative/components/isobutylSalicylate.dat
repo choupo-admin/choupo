@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylpropyl 2-oxidanylbenzoate" "salicylic acid, isobutyl ester" "2-isobutoxycarbonylphenol" "2-methylpropyl 2-hydroxybenzoate" "isobutyl o-hydroxybenzoate" "benzoic acid, 2-hydroxy-, 2-methylpropyl ester" "isobutyl 2-hydroxybenzoate" "2-methyl-1-propyl salicylate" "2-methylpropyl o-hydroxybenzoate" "2-hydroxybenzoic acid isobutyl ester" "salicylic acid isobutyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -533710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     546.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-313280.0
 }

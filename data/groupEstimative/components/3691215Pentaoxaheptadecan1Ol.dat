@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[2-[2-(2-ethoxyethoxy)ethoxy]ethoxy]ethoxy]ethanol" "pentaethylene glycol, monoethyl ether" "ae4" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1104340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     730.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-611660.0
 }

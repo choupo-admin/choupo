@@ -35,6 +35,7 @@ groups
 aliases     ( "4,4-diethoxybut-2-ynal" "2-butynal,4,4-diethoxy-" "2-butyne-1,4-dialdiethyl acetal; 4,4-diethoxy-2-butynal; acetylenedicarboxaldehyde monodiethylacetal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -291450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     471.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-92680.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[bis(2-hydroxyethyl)amino]ethanol; 6-methylheptyl prop-2-enoate; prop-2-enoic acid" "2-propenoic acid, polymer with isooctyl 2-propenoate and 2,2',2''-nitrilotris(ethanol) 2-propenoate (1:1)" "2-propenoic acid, polymer with isooctyl 2-propenoate and 2,2',2''-nitrilotris(ethanol) 2-propenoate (salt)" "2-propenoic acid, polymer with isooctyl 2-propenoate and 2-propenoic acid, 2,2',2''-nitrilotris(ethanol) salt" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1888880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1677.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1208290.0
 }

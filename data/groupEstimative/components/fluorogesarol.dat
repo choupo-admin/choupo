@@ -35,6 +35,7 @@ groups
 aliases     ( "1-fluoranyl-4-[2,2,2-tris(chloranyl)-1-(4-fluorophenyl)ethyl]benzene" "dfdt" "fluoro-ddt" "p,p'-fluoro-ddt" "p,p'-difluorodiphenyltrichloroethane" "1,1-bis(p-fluorophenyl)2,2,2-trichloroethane" "difluorodiphenyltrichloroethane" "ho-2,474" "difluoro diphenyl trichloroethane" "ethane, 1,1,1-trichloro-2,2-bis(p-fluorophenyl)-" "1,1,1-trichloro-2,2-bis(p-fluorophenyl)ethane" "1,1-bis(p-fluorophenyl) 2,2,2-trichloroethane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -335640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     591.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-152450.0
 }

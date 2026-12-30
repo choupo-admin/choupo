@@ -40,6 +40,7 @@ groups
 aliases     ( "benzaldehyde, 3,4-diethoxy-" "benzaldehyde,4-diethoxy-" "3,4-diethoxy benzaldehyde" "3,4-diethoxy-benzaldehyde" "benzaldehyde,3,4-diethoxy-" "sstryexqyqggas-uhfffaoysa-" "t383" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -244770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     569.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-31150.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "7-hydroxynorbornadiene" "2,5-norbornadien-7-ol" "2,5-norbornadien-7-ol(6ci,7ci,8ci); 7-hydroxynorbornadiene; 7-norbornadienol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -105380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     201.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=32850.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "2-methanoyloxyethyl ethanoate" "1,2-ethanediol, 1-acetate 2-formate" "2-formyloxyethyl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -387360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     585.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-275190.0
 }

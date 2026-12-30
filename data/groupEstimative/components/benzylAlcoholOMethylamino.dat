@@ -35,6 +35,7 @@ groups
 aliases     ( "[2-(methylamino)phenyl]methanol" "benzenemethanol, 2-(methylamino)-" "(2-methylamino-phenyl)-methanol" "(2-(methylamino)phenyl)methanol" "o-(methylamino)benzyl alcohol" "(2-methylamino-phenyl)methanol" "benzenemethanol,2-(methylamino)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -82150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     446.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=71830.0
 }

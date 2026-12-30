@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[bis(2-methylpropyl)amino]ethanenitrile" "2-[bis(2-methylpropyl)amino]acetonitrile" "acetonitrile, diisobutylamino-" "acetonitrile, diisobutylamino-," "acetonitrile,2-[bis(2-methylpropyl)amino]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -27880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     548.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=272400.0
 }

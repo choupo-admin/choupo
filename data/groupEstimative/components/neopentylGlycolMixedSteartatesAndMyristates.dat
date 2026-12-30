@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-dimethylpropane-1,3-diol;octadecanoic acid;tetradecanoic acid" "2,2-dimethylpropane-1,3-diol;stearic acid; tetradecanoic acid" "octadecanoic acid, mixed esters with myristic acid and neopentyl glycol" "neopentyl glycol ester of myristic and stearic acids" "2,2-dimethylpropane-1,3-diol; stearic acid; tetradecanoic acid" "2,2-dimethylpropane-1,3-diol; octadecanoic acid; tetradecanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2044000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1981.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-907480.0
 }

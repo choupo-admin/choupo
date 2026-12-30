@@ -35,6 +35,7 @@ groups
 aliases     ( "n1,n1,n1',n1'-tetramethylethene-1,1-diamine" "1-dimethylaminovinyl-dimethyl-amine" "n,n,n',n'-tetramethylethene-1,1-diamine" "n,n,n',n'-tetramethylethylene-1,1-diamine" "1-n,1-n,1-n',1-n'-tetramethylethene-1,1-diamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   83530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     413.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=300490.0
 }

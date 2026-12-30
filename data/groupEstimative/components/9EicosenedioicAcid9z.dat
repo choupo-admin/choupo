@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-icos-9-enedioic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1039450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1034.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-490080.0
 }

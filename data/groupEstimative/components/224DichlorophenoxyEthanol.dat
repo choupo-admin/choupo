@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2,4-bis(chloranyl)phenoxy]ethanol" "o,p-dichlorophenoxyethanol" "ethanol, 2-(2,4-dichlorophenoxy)-" "2,4-dichlorphenyl cellosolve" "2-(2,4-dichlorophenoxy)ethan-1-ol" "cellosolve, 2,4-dichlorophenyl-" "2,4-dichlorophenoxyethanol" "ethanol,4-dichlorophenoxy)-" "cellosolve,4-dichlorophenyl-" "2-(2,4-dichloro-phenoxy)-ethanol" "ethanol,2-(2,4-dichlorophenoxy)-" "2-(2',4'-dichlorophenoxy) ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -310790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     477.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-156050.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "o1-butyl o2-(phenylmethyl) benzene-1,2-dicarboxylate" "butyl benzyl phthalate" "sicol" "palatinol bb" "unimoll bb" "butylbenzyl phthalate" "n-butyl benzyl phthalate" "benzyl n-butyl phthalate" "1,2-benzenedicarboxylic acid, butyl phenylmethyl ester" "butylbenzylphthalate" "benzyl butylphthalate" "phthalic acid benzyl butyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -608460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     779.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-296450.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanylprop-2-enylcyclohexane" "(2-bromo-2-propenyl)cyclohexane" "cyclohexane, (2-bromo-2-propenyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -32800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     518.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=142960.0
 }

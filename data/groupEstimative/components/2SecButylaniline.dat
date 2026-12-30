@@ -35,6 +35,7 @@ groups
 aliases     ( "2-butan-2-ylaniline" "2-(sec-butyl)aniline" "benzenamine, 2-(1-methylpropyl)-" "2-(methylpropyl)phenylamine" "2-sec-butylbenzenamine" "aniline, o-sec-butyl-" "agn-pc-03fes3" "benzenamine,2-(1-methylpropyl)-" "aniline,o-sec-butyl- (6ci); (rs)-2-sec-butylaniline; 2-sec-butylaniline;2-sec-butylbenzenamine; o-sec-butylaniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   3840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     475.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=200110.0
 }

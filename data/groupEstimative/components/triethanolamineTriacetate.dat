@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[bis(2-acetyloxyethyl)amino]ethyl ethanoate" "nitrilotriethane-2,1-diyl triacetate" "ethanol, 2,2',2''-nitrilotris-, 1,1',1''-triacetate" "2,2',2''-nitrilotrisethyl triacetate" "2-[bis(2-acetyloxyethyl)amino]ethyl acetate" "ethanol,2',2''-nitrilotri-, triacetate (ester)" "ethanol,2',2''-nitrilotris-, triacetate (ester)" "ethanol, 2,2',2''-nitrilotri-, triacetate (ester)" "ethanol, 2,2',2''-nitrilotris-, triacetate (ester)" "ethanol,2,2',2''-nitrilotris-, 1,1',1''-triacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1175320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     793.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-770170.0
 }

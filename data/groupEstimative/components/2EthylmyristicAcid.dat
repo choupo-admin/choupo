@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethyltetradecanoic acid" "tetradecanoic acid, 2-ethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -729120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     822.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-262510.0
 }

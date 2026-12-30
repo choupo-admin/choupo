@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[2-(2-octoxyethoxy)ethoxy]ethoxy]ethanol" "(hydroxyethyloxy)tri(ethyloxy)octane" "3,6,9,12-tetraoxaicosan-1-ol" "tetraethylene glycol monoctyl ether" "tetraethylene glycol monooctyl ether" "c8e" "tetraethyleneglycol monooctyl ether solution" "tetraethyleneglycol monooctyl ether 1 mm solution" "octyltetraglycol" "c8e4" "octyl tetraethylene glycol ether" "ote" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1054680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     875.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-472980.0
 }

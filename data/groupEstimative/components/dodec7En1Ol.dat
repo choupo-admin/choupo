@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-7-dodecen-1-ol" "7-dodecen-1-ol, (7e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -326020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     667.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-6440.0
 }

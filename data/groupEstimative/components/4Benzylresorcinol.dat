@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(phenylmethyl)benzene-1,3-diol" "resorcinol, 4-benzyl-" "1,3-benzenediol, 4-(phenylmethyl)-" "4-benzyl resorcinol" "4-benzylbenzene-1,3-diol" "qvfiwtnwkhfveh-uhfffaoysa-" "1,3-benzenediol,4-(phenylmethyl)-" "cresorcinol,a-phenyl- (5ci); resorcinol,4-benzyl- (6ci,7ci,8ci); 4-benzyl-1,3-benzenediol; 4-benzylresorcinol;p-benzylresorcinol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -193210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     502.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-25840.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl 2-methanoylbutanedioate" "diethyl 2-formylsuccinate" "diethyl formylsuccinate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -954510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     618.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-697800.0
 }

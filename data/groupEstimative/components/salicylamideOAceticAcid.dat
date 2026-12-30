@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-aminocarbonylphenoxy)ethanoic acid" "(2-carbamoylphenoxy)acetic acid" "2-(2-carbamoylphenoxy)acetic acid" "2-(carboxymethoxy)benzamide" "2-carbamoylphenoxyacetic acid" "o-(carbamylphenoxy)acetic acid" "(o-carbamoylphenoxy)acetic acid" "o-carboxyamidophenoxyacetic acid" "2-aminocarbonyl-phenoxyacetic acid" "acetic acid, (o-carbamoylphenoxy)-" "salicylamide-2-acetic acid" "o-(carboxymethoxy)benzamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -565310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     536.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-383700.0
 }

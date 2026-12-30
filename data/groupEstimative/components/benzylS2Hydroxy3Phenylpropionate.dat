@@ -35,6 +35,7 @@ groups
 aliases     ( "(phenylmethyl) (2s)-2-oxidanyl-3-phenyl-propanoate" "benzenepropanoic acid, a-hydroxy-, phenylmethyl ester, (s)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -375300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     659.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-140970.0
 }

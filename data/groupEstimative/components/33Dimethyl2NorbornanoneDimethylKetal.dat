@@ -35,6 +35,7 @@ groups
 aliases     ( "3,3-dimethoxy-2,2-dimethyl-bicyclo[2.2.1]heptane" "3,3-dimethoxy-2,2-dimethylbicyclo[2.2.1]heptane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -405570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     500.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-85260.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "undecanoic acid, 2-ethyl-" "2-ethylundecanoicacid" "undecanoic acid,2-ethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -667200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     705.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-287770.0
 }

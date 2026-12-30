@@ -35,6 +35,7 @@ groups
 aliases     ( "nonan-1-ol" "nonanol" "nonyl alcohol" "n-nonyl alcohol" "pelargonic alcohol" "nonalol" "octyl carbinol" "1-hydroxynonane" "alcohol c-9" "n-nonan-1-ol" "n-nonanol" "c9 alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -381320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     557.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-111920.0
 }

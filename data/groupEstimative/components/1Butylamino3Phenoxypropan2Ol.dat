@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(butylamino)-3-phenoxy-propan-2-ol" "(2r)-1-(butylamino)-3-phenoxypropan-2-ol" "(2s)-1-(butylamino)-3-phenoxypropan-2-ol" "1-butylamino-3-phenoxy-propan-2-ol" "3-(butylamino)-1-phenoxypropan-2-ol" "2-propanol, 1-(butylamino)-3-phenoxy-" "n-(3-phenoxy-2-hydroxypropyl)butylamine" "n-(3-phenoxy-2-hydroxypropyl)-butylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -311380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     649.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=16120.0
 }

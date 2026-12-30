@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methyl-1-phenyl-pent-1-en-3-ol" "styryl methyl ethyl carbinol" "3-methyl-1-phenylpent-1-en-3-ol" "1-penten-3-ol, 3-methyl-1-phenyl-, (1z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -98240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     522.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=108810.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "wiltz-65" "octanoic acid, 2,2-dimethyl-" "octanoic acid, dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -608750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     559.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-307750.0
 }

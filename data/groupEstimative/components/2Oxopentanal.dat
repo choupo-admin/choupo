@@ -35,6 +35,7 @@ groups
 aliases     ( "2-oxidanylidenepentanal" "propylglyoxal" "valeraldehyde, 2-oxo-" "a-ketopentanal" "2-ketopentanal" "alpha-ketopentanal" "pentanal, 2-oxo-" "2-oxo-pentanal" ".alpha.-ketopentanal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -344690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     396.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-237220.0
 }

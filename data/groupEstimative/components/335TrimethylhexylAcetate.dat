@@ -35,6 +35,7 @@ groups
 aliases     ( "3,3,5-trimethylhexyl ethanoate" "1-hexanol, 3,3,5-trimethyl-, acetate" "1-hexanol, 3,3,5-trimethyl-, 1-acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -601680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     587.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-268230.0
 }

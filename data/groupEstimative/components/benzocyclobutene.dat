@@ -35,6 +35,7 @@ groups
 aliases     ( "bicyclo[4.2.0]octa-1,3,5-triene" "bicyclo(4.2.0)octa-1,3,5-triene" "benzocyclobutane" "m026" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   115910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     287.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=199820.0
 }

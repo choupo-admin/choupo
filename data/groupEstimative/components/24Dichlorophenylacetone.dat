@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(2,4-dichlorophenyl)propan-2-one" "1-(2,4-dichlorophenyl)acetone" "ghl.pd_mitscher_leg0.657" "1-acetonyl-2,4-dichlorobenzene" "n742" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -159560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-34730.0
 }

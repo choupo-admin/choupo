@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylhexan-3-one" "3-hexanone, 2-methyl-" "isopropyl propyl ketone" "2-methyl-hexan-3-one" "isopropyl-n-propyl ketone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -305670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     445.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-123300.0
 }

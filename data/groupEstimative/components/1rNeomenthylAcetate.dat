@@ -35,6 +35,7 @@ groups
 aliases     ( "[(1r,2r,5s)-5-methyl-2-propan-2-yl-cyclohexyl] ethanoate" "(-)-(1r,2r,5s)-neomenthyl acetate" "menthol, acetate, neo-" "cyclohexanol, 5-methyl-2-(1-methylethyl)-, acetate, (1.alpha.,2.alpha.,5.beta.)-" "(1r,2r,5s)-(-)-neomenthyl acetate" "[(1r,2r,5s)-5-methyl-2-propan-2-ylcyclohexyl] acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -599930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     549.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-253620.0
 }

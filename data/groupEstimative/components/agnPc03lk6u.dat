@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-bis(chloranyl)ethanamine" "ethanamine, 2,2-dichloro-" "2,2-dichloroethanamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -87580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     342.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=6110.0
 }

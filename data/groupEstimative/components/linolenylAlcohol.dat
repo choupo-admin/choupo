@@ -35,6 +35,7 @@ groups
 aliases     ( "(9z,12z,15z)-octadeca-9,12,15-trien-1-ol" "(9z,12z,15z)-9,12,15-octadecatrien-1-ol" "9,12,15-octadecatrien-1-ol, (9z,12z,15z)-" "9,12,15-octadecatrienol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -215420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     888.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=204520.0
 }

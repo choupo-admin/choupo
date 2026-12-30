@@ -35,6 +35,7 @@ groups
 aliases     ( "oxocan-2-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -430430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     491.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-270150.0
 }

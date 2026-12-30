@@ -35,6 +35,7 @@ groups
 aliases     ( "n-butan-2-yl-4-[[4-(butan-2-ylamino)cyclohexyl]methyl]cyclohexan-1-amine" "cyclohexanamine, 4,4'-methylenebis(n-(1-methylpropyl)-" "agn-pc-03h6gq" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -312430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     890.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=333320.0
 }

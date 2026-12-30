@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylpropyl 2-(methylamino)benzoate" "benzoic acid, 2-(methylamino)-, 2-methylpropyl ester" "iso-butyl n-methyl anthranilate" "isobutyl n-methylanthranilate" "isobutyl 2-n-methylaminobenzoate" "2-methylpropyl 2-n-methylaminobenzoate" "2-(methylamino)-benzoic acid 2-methylpropyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -335040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     593.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-70480.0
 }

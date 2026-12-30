@@ -35,6 +35,7 @@ groups
 aliases     ( "6,7-dmq" "quinoline, 6,7-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   167080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     369.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=318590.0
 }

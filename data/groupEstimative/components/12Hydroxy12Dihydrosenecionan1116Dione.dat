@@ -35,6 +35,7 @@ groups
 aliases     ( "platifillin" "(1r,4z,6s,7r,11s,17r)-4-ethylidene-7-hydroxy-6,7-dimethyl-2,9-dioxa-14-azatricyclo[9.5.1.0^{14,17}]heptadecane-3,8-dione" "(6s,11s,1r,7r,17r)-4-ethylidene-7-hydroxy-6,7-dimethyl-2,9-dioxa-14-azatricycl o[9.5.1.0<14,17>]heptadecane-3,8-dione" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -883600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     772.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-375600.0
 }

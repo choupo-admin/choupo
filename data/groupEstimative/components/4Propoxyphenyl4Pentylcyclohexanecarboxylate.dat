@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-propoxyphenyl) 4-pentylcyclohexane-1-carboxylate" "cyclohexanecarboxylic acid, 4-pentyl-, 4-propoxyphenyl ester, trans-" "trans-4-pentylcyclohexanecarboxylic acid, 4-propoxyphenyl ester" "p-propoxyphenyl trans-4-pentylcyclohexanecarboxylate" "4-propyloxyphenyl 4-pentylcyclohexanecarboxylate" "4-pentyl-1-cyclohexanecarboxylic acid (4-propoxyphenyl) ester" "4-propoxyphenyl-4'-trans-n-pentylcyclohexylcarboxylate; 4" "a-pentyl-1" "a-cyclohexanecarboxylic acid 4-(propyloxy)phenyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -667230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     851.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-169910.0
 }

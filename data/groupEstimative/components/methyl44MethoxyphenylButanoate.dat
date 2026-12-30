@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(4-methoxyphenyl)butanoic acid methyl ester" "benzenebutanoic acid, 4-methoxy-, methyl ester" "butyric acid, 4-(p-methoxyphenyl)-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -515450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     573.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-262430.0
 }

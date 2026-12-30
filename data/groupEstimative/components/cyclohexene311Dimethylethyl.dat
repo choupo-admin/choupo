@@ -35,6 +35,7 @@ groups
 aliases     ( "3-tert-butylcyclohexene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -146380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     438.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=90570.0
 }

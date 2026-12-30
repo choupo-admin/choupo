@@ -35,6 +35,7 @@ groups
 aliases     ( "dodecyl ethanoate" "lauryl acetate" "acetic acid, dodecyl ester" "n-dodecyl acetate" "dodecanol acetate" "acetate c-12" "dodecanyl acetate" "n-dodecyl ethanoate" "1-dodecanol acetate" "dodecan-1-yl acetate" "lauryl ethanoate" "dodecanyl ethanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -649570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     752.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-243370.0
 }

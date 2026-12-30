@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxyethyl 2-methylprop-2-enoate" "methacrylic acid, 2-methoxyethyl ester" "2-propenoic acid, 2-methyl-, 2-methoxyethyl ester" "pegmem" "peg-mem" "beta-methoxyethyl methacrylate" ".beta.-methoxyethyl methacrylate" "methacrylic acid 2-methoxyethyl ester" "ethylene glycol methyl ether methacrylate" "ethylene glycol monomethyl ether methacrylate" "poly(ethylene glycol)methylether methacrylate" "poly(ethylene glycol)methyl ether methacrylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -521670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-328020.0
 }

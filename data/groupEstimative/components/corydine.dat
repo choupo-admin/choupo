@@ -35,6 +35,7 @@ groups
 aliases     ( "(6as)-2,10,11-trimethoxy-6-methyl-5,6,6a,7-tetrahydro-4h-dibenzo[de,g]quinoline-1-ol" "glaucentrin" "glaucentrine" "d-corydine" "(s)-(+)-corydine" "o(sup 11)-methylcorytuberine" "2,10,11-trimethoxy-6aa-aporphin-1-ol" "6a-alpha-aporphin-1-ol, 2,10,11-trimethoxy-" "4h-dibenzo(de,g)quinolin-1-ol, 5,6,6a,7-tetrahydro-2,10,11-trimethoxy-6-methyl-, (s)-" "(+)-codamine" "5964-79-4 (hydrochloride)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -380070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     583.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=79130.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-hexylsulfanylethanol" "2-hydroxyethylhexyl sulfide" "2-hexylthioethan-1-ol" "2-(hexylthio)ethanol" "2-(hexylsulfanyl)ethan-1-ol" "t301" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -318810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     579.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-87220.0
 }

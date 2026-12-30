@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(phenylmethyl)tricosan-12-amine" "n-(phenylmethyl)-1-undecyl-1-dodecanamine" "n-benzyltricosan-12-amine" "n-(phenylmethyl)-12-tricosanamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -377810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1249.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=401080.0
 }

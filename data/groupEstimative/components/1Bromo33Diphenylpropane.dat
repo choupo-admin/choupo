@@ -35,6 +35,7 @@ groups
 aliases     ( "(3-bromanyl-1-phenyl-propyl)benzene" "3,3-diphenylpropyl bromide" "3-bromo-1,1-diphenylpropane" "(3-bromo-1-phenylpropyl)benzene" "benzene, 1,1'-(3-bromopropylidene)bis-" "(3-bromopropane-1,1-diyl)dibenzene" "1,1'-(3-bromopropylidene)bisbenzene" "benzene,1,1'-(3-bromopropylidene)bis-" "1,1'-(3-bromopropane-1,1-diyl)dibenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   141180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     568.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=312120.0
 }

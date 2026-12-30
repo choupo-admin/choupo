@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3-oxidanylidene-2-benzofuran-1-ylidene)ethanoic acid" "2-(3-oxo-2-benzofuran-1-ylidene)acetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -510730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     421.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-380060.0
 }

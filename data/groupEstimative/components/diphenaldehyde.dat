@@ -40,6 +40,7 @@ groups
 aliases     ( "2-(2-methanoylphenyl)benzaldehyde" "diphenic dialdehyde" "biphenyl-2,2'-dialdehyde" "2,2'-diformylbiphenyl" "biphenyl-2,2'-dicarboxaldehyde" "2,2'-biphenyldicarbaldehyde" "2,2'-biphenyldicarboxaldehyde" "(1,1'-biphenyl)-2,2'-dicarboxaldehyde" "2-(2-formylphenyl)benzaldehyde" "[1,1'-biphenyl]-2,2'-dicarboxaldehyde" "[1,2'-dicarboxaldehyde" "diphenyl-2,2'-dicarboxaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   270730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     637.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=360480.0
 }

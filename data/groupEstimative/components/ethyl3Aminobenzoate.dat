@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 3-azanylbenzoate" "benzoic acid, 3-amino-, ethyl ester" "m-aminobenzoate" "3-(ethoxycarbonyl)aniline" "m-ethoxycarbonylaniline" "ethyl m-aminobenzoate" "3-aminobenzoic acid ethyl ester" "m-aminobenzoic acid, ethyl ester" "benzoic acid, m-amino-, ethyl ester" "ethyl-m-aminobenzoic acid" "3-aminobenzoic acid, ethyl ester, methanesulfonate" "886-86-2 (methyl sulfate)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -287520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     496.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-116240.0
 }

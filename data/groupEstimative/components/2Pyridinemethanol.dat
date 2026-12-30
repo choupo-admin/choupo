@@ -35,6 +35,7 @@ groups
 aliases     ( "pyridin-2-ylmethanol" "2-(hydroxymethyl)pyridine" "piconol" "2-pyridinylmethanol" "2-pyridylmethanol" "pyridine-2-methanol" "alpha-picolyl alcohol" "2-pyridylcarbinol" "piconolum [latin]" "pyridine-2-carbinol" "pyridin-2-yl-methanol" ".alpha.-picolyl alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -50080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     346.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=52280.0
 }

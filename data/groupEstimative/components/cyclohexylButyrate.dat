@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohexyl butanoate" "butanoic acid, cyclohexyl ester" "butyric acid, cyclohexyl ester" "cyclohexanyl butyrate" "butyric acid cyclohexyl ester" "cyclohexyl-n-butyrate" "vzhubbuzniulnm-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -512690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     566.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-252600.0
 }

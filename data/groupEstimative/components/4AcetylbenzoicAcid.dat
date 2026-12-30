@@ -35,6 +35,7 @@ groups
 aliases     ( "4-ethanoylbenzoic acid" "benzoic acid, 4-acetyl-" "4-acetyl-benzoic acid" "p-acetylbenzoic acid" "acetophenone-4-carboxylic acid" "4'-acetophenonecarboxylic acid" "acetophenone-4'-carboxylic acid" "u400" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -466880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     473.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-345150.0
 }

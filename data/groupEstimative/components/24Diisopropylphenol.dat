@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-di(propan-2-yl)phenol" "phenol, 2,4-bis(1-methylethyl)-" "phenol, 2,4-diisopropyl-" "2,4-diisopropyl-phenol" "phenol, bis(1-methylethyl)-" "2,4-bis(1-methylethyl)phenol" "keumbycowglrbq-uhfffaoysa-" "phenol,2,4-bis(1-methylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -253820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     518.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-6560.0
 }

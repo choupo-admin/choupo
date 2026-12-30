@@ -35,6 +35,7 @@ groups
 aliases     ( "octyl ethanoate" "n-octyl acetate" "acetic acid, octyl ester" "acetic acid octyl ester" "caprylyl acetate" "1-octyl acetate" "n-octanyl acetate" "n-octyl ethanoate" "1-octanol acetate" "acetate c-8" "octyl alcohol acetate" "octyl acetate, normal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -567010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     596.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-277050.0
 }

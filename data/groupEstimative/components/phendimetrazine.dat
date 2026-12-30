@@ -35,6 +35,7 @@ groups
 aliases     ( "(2s,3s)-3,4-dimethyl-2-phenyl-morpholine" "mephenmetrazine" "antapentan" "sedafamen" "adphen (base)" "fendimetrazina" "phendimetrazinum" "d-2-phenyl-3,4-dimethylmorpholine" "phendimetrazine [inn:ban]" "phendimetrazinum [inn-latin]" "phendimetrazine (inn)" "(+)-3,4-dimethyl-2-phenylmorpholine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -78810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     389.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=216070.0
 }

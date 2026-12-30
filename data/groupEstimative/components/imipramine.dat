@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(5,6-dihydrobenzo[b][1]benzazepin-11-yl)-n,n-dimethyl-propan-1-amine" "imidobenzyle" "antideprin" "melipramine" "berkomine" "dimipressin" "melipramin" "tofranil" "dynaprin" "intalpram" "janimine" "nelipramin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   248990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     635.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=616780.0
 }

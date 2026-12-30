@@ -35,6 +35,7 @@ groups
 aliases     ( "hexanoic acid, 3,5,5-trimethyl-" "3,5-trimethylhexanoic acid" "hexanoic acid,5,5-trimethyl-" "3,5,5-trimethyl-hexanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -593390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     511.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-318610.0
 }

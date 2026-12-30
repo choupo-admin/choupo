@@ -35,6 +35,7 @@ groups
 aliases     ( "heptyl 2-oxidanylbenzoate" "heptyl 2-hydroxybenzoate" "salicylicacid, heptyl ester (6ci,7ci,8ci);benzoic acid, 2-hydroxy-, heptyl ester;heptyl 2-hydroxybenzoate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -590350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     672.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-285580.0
 }

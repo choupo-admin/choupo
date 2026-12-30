@@ -35,6 +35,7 @@ groups
 aliases     ( "3-oxidanylpentan-2-one" "3-hydroxy-2-pentanone" "3-hydroxypentan-2-one" "acetylethylcarbinol" "2-pentanon-3-ol" "acetyl ethyl carbinol" "1-acetyl-1-propanol" "methyl furan-2-carboxlate" "1-hydroxypropyl methyl ketone" "agn-pc-0d63l4" "1-acetyl-1-propanol;1-hydroxypropyl methyl ketone; 2-pentanon-3-ol; 3-hydroxy-2-pentanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -416620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     418.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-276960.0
 }

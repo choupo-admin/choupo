@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethylhexane-1-thiol" "2-ethylhexanethiol" "1-hexanethiol, 2-ethyl-" "2-ethylhexylmercaptan" "2-ethyl-1-hexanethiol;2-ethylhexylmercaptan;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -175250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     520.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=43430.0
 }

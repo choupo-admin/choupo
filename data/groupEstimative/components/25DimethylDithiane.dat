@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-dimethyl-1,4-dithiane" "p-dithiane, 2,5-dimethyl-" "1,4-dithiacyclohexane, 3,6-dimethyl" "1,4-dithiane, 3,6-dimethyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -42670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     417.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=96100.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "[acetyloxy(dimethyl)silyl] ethanoate" "dimethyldiacetoxysilane" "silanediol, dimethyl-, diacetate" "dimethylsilanediyl diacetate" "silanediol, 1,1-dimethyl-, 1,1-diacetate" "(acetyloxy-dimethylsilyl) acetate" "rqvfgtyfbuvgop-uhfffaoysa-" "[acetyloxy(dimethyl)silyl] acetate" "silanediol,1,1-dimethyl-, 1,1-diacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -913350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     618.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-725860.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl o-anisate" "o-anisic acid, methyl ester" "methyl o-methoxybenzoate" "benzoic acid, 2-methoxy-, methyl ester" "dimethyl salicylate" "o-methoxybenzoic acid methyl ester" "2-methoxybenzoic acid methyl ester" "methyol o-methoxybenzoate" "2-methoxybenzoic acid, methyl ester" "o-methoxy methyl benzoate" "methoxy methylbenzoate, o-" "methylsalicylate methyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -453530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     456.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-287690.0
 }

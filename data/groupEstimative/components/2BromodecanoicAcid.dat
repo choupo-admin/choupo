@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanyldecanoic acid" "decanoic acid, 2-bromo-" "2-bromocapric acid" "alpha-bromocapric acid" "2-bromo-decanoic acid" "alpha-bromodecanoic acid" ".alpha.-bromocapric acid" "alpha-bromocapric acid technical grade" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -578950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     640.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-298710.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranyl-2-methoxy-phenol" "4-chloroguaiacol" "phenol, 4-chloro-2-methoxy-" "2-methoxy-4-chloro-phenol" "fvzqmmmrfnursh-uhfffaoysa-" "phenol, 4-chloro-2-methoxy" "guaiacol,4-chloro- (6ci);2-methoxy-4-chlorophenol;4-chloro-2-methoxyphenol;4-chloroguaiacol;p-chloroguaiacol;4-chloro-5-methoxyphenol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -288020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     387.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-160710.0
 }

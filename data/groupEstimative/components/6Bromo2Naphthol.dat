@@ -35,6 +35,7 @@ groups
 aliases     ( "6-bromanylnaphthalen-2-ol" "2-naphthalenol, 6-bromo-" "6-bromonaphthalen-2-ol" "6-bromo-naphthalen-2-ol" "6-bromo-.beta.-naphthol" "bromo-6 naphtol-2 [french]" "2-naphthol, 6-bromo-" "bromo-6 naphtol-2" "6-bromo-2-naphthalenol" "6-bromo2-hydroxynaphthalene" "6-bromo-2-hydroxynaphtalene" "2-naphthalenol, 6-bromo- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   15420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     401.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=102450.0
 }

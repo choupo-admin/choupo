@@ -35,6 +35,7 @@ groups
 aliases     ( "9h-benzo[7]annulene" "5h-benzo[7]annulene" "5h-benzo[a]cycloheptene" "5h-benzocycloheptene" "1,2-benzotropilidene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   151070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     389.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=248700.0
 }

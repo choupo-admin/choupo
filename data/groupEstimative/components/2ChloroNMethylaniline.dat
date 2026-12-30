@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-n-methyl-aniline" "benzenamine, 2-chloro-n-methyl-" "n-methyl-2-chloroaniline" "n1-methyl-2-chloroaniline" "2-(methylamino)chlorobenzene" "2-chloro-n-methyl-benzenamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   74980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     390.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=188300.0
 }

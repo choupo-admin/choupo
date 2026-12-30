@@ -35,6 +35,7 @@ groups
 aliases     ( "4-decoxy-3,5-dimethoxy-benzamide" "denegyt" "decimemidum [inn-latin]" "4-(decyloxy)-3,5-dimethoxybenzamide" "benzamide, 4-(decyloxy)-3,5-dimethoxy-" "4-n-decyloxy-3,5-dimethoxybenzoic acid amide" "decimemida" "decimemidum" "decimemide [inn]" "4-decoxy-3,5-dimethoxybenzamide" "c18h29no4.c2h6" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -708820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     883.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-184850.0
 }

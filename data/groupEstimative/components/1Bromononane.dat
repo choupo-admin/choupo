@@ -35,6 +35,7 @@ groups
 aliases     ( "1-bromanylnonane" "n-nonyl bromide" "nonyl bromide" "nonane, 1-bromo-" "1-nonyl bromide" "1-n-nonyl bromide" "n-nonyl-1-bromide" "bromononane" "nonylbromide" "nonane, bromo-" "nonane,1-bromo" "1-bromo-n-nonane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -202760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     557.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=39220.0
 }

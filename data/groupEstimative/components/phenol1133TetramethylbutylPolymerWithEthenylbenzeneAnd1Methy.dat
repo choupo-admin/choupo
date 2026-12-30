@@ -35,6 +35,7 @@ groups
 aliases     ( "ethenylbenzene;prop-1-en-2-ylbenzene;2-(2,4,4-trimethylpentan-2-yl)phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -150560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1194.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=356040.0
 }

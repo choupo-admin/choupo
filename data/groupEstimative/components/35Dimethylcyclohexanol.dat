@@ -35,6 +35,7 @@ groups
 aliases     ( "3,5-dimethylcyclohexan-1-ol" "cyclohexanol, 3,5-dimethyl-" "cyclohexanol,5-dimethyl-" "agn-pc-03ebx4" "a,a-3,5-dimethylcyclohexanol (e)" "a,e-3,5-dimethylcyclohexanol (e)" "e,a-3,5-dimethylcyclohexanol (a)" "e,e-3,5-dimethylcyclohexanol (a)" "e,e-3,5-dimethylcyclohexanol, (e)" "(1alpha,3alpha,5beta)-3,5-dimethylcyclohexanol" "(1beta,3alpha,5alpha)-3,5-dimethylcyclohexanol" "1-(1-adamantyl)-n-(1-naphthylmethyl)ethanamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -347040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     403.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-111310.0
 }

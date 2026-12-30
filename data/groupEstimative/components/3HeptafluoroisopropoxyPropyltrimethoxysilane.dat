@@ -40,6 +40,7 @@ groups
 aliases     ( "3-[1,1,1,2,3,3,3-heptakis(fluoranyl)propan-2-yloxy]propyl-trimethoxy-silane" "3-(1,1,1,2,3,3,3-heptafluoropropan-2-yloxy)propyl-trimethoxysilane" "3-heptafluoroisopropoxypropyltrimethoxysilane" "trimethoxy[3-[tetrafluoro-1-(trifluoromethyl)ethoxy]propyl]silane" "silane,trimethoxy[3-[tetrafluoro-1-(trifluoromethyl)ethoxy]propyl]- (8ci);" "trimethoxy[3-[1,2,2,2-tetrafluoro-1-(trifluoromethyl)ethoxy]propyl]silane" "silane,trimethoxy[3-[1,2,2,2-tetrafluoro-1-(trifluoromethyl)ethoxy]propyl]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2268610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     783.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1855010.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopentadiene dimer" "bicyclopentadiene" "biscyclopentadiene" "4,7-methano-1h-indene, 3a,4,7,7a-tetrahydro-" "dicyklopentadien" "dimer cyklopentadienu" "4,7-methanoindene, 3a,4,7,7a-tetrahydro-" "1,3-cyclopentadiene, dimer" "3a,4,7,7a-tetrahydro-4,7-methanoindene" "1,3-cpd" "alpha-dicyclopentadiene (endo form)" "tricyclo(5.2.1.0)-3,8-decadiene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   57730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     177.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=255680.0
 }

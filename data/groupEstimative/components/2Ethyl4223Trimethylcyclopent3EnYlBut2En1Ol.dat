@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethyl-4-(2,2,3-trimethylcyclopent-3-en-1-yl)but-2-en-1-ol" "2-buten-1-ol, 2-ethyl-4-(2,2,3-trimethyl-3-cyclopenten-1-yl)-" "agn-pc-03hktf" "2-buten-1-ol,2-ethyl-4-(2,2,3-trimethyl-3-cyclopenten-1-yl)-" "2-ethyl-4-(2,2,3-trimethyl-3-cyclopenten-1-yl)-2-buten-1-ol;2-ethyl-4-(2',2',3-trimethylcyclopent-3'-enyl)but-2-enol;bacdanol;bangalol;dartanol;finanol;levosandol;radjanol;sanjinol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -275400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     674.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=45530.0
 }

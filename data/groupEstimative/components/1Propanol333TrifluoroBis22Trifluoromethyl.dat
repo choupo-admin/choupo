@@ -35,6 +35,7 @@ groups
 aliases     ( "3,3,3-tris(fluoranyl)-2,2-bis(trifluoromethyl)propan-1-ol" "3,3,3-trifluoro-2,2-bis(trifluoromethyl)propan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2098750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     531.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1887530.0
 }

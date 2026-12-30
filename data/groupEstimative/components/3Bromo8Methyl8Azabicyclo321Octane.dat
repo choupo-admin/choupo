@@ -35,6 +35,7 @@ groups
 aliases     ( "3-bromanyl-8-methyl-8-azabicyclo[3.2.1]octane" "8-azabicyclo(3.2.1)octane, 3-bromo-8-methyl-, endo-" "8-azabicyclo(3.2.1)octane, 3-bromo-8-methyl-, exo-" "8-azabicyclo[3.2.1]octane,3-bromo-8-methyl-endo-" "8-azabicyclo[3.2.1]octane,3-bromo-8-methyl-exo-" "(1r,5s)-3-bromo-8-methyl-8-azabicyclo[3.2.1]octane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   4510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     331.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=243270.0
 }

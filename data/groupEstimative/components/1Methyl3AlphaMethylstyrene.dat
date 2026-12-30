@@ -35,6 +35,7 @@ groups
 aliases     ( "1-methyl-3-prop-1-en-2-yl-benzene" "1-isopropenyl-3-methylbenzene" "1-methyl-3-(prop-1-en-2-yl)benzene" "m-cymenene" "m-isopropenyltoluene" "m,alpha-dimethylstyrene" "alpha,3-dimethylstyrene" "m-methylisopropenylbenzene" "styrene, ar,.alpha.-dimethyl-" "1-isopropenyl-3-methyl-benzene" "benzene,1-methyl-3-(1-methylethenyl)-" "benzene, 1-methyl-3-(1-methylethenyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   90970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     424.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=215390.0
 }

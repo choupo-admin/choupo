@@ -35,6 +35,7 @@ groups
 aliases     ( "3-[4-(2-cyanoethyl)piperazin-1-yl]propanenitrile" "1,4-piperazinedipropanenitrile" "1,4-bis(2-cyanoethyl)piperazine" "bis(cyanoethyl)piperazine" "3-[4-(2-cyano-ethyl)-piperazin-1-yl]-propionitrile" "piperazine-1,4-dipropiononitrile" "3,3'-piperazine-1,4-diyldipropanenitrile" "3,3'-piperazine-1,4-diylbis(propionitrile)" "3-[4-(2-cyanoethyl)piperazinyl]propanenitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   302070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     561.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=577600.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-heptylundecan-1-ol" "1-undecanol, 2-heptyl-" "heptylundecanol" "2-heptylundecanol" "1-undecanol, 2-heptyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -572360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     898.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-38580.0
 }

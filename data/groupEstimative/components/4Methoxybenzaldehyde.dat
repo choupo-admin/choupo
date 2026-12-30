@@ -40,6 +40,7 @@ groups
 aliases     ( "p-anisaldehyde" "anisaldehyde" "benzaldehyde, 4-methoxy-" "p-methoxybenzaldehyde" "anisic aldehyde" "4-anisaldehyde" "aubepine" "crategine" "obepin" "p-formylanisole" "p-anisic aldehyde" "aube'pine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -39160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     447.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=58220.0
 }

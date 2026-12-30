@@ -35,6 +35,7 @@ groups
 aliases     ( "undecan-2-ylbenzene" "undecane, 2-phenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -162960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     702.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=202230.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r)-1-phenylethane-1,2-diol" "(r)-(+)-1-phenylethane-1,2-diol" "(r)-(-)-1-phenylethane-1,2-diol" "(-)-styrene glycol" "(r)-(-)-phenylethylene glycol" "(r)-1-phenylethane-1,2-diol" "(r)-1-phenyl-1,2-ethanediol" "(r)-(-)-styreneglycol" "(r)-(-)-phenyl-1,2-ethanediol" "1,2-ethanediol, 1-phenyl-, (r)-(-)- (8ci);(-)-(1r)-1-phenyl-1,2-ethanediol;(-)-1-phenylethane-1,2-diol;(-)-1-phenylethylene glycol;(-)-phenyl glycol;(-)-styrene glycol;(r)-(-)-1-phenylethane-1,2-diol;(r)-2-phenyl-1,2-ethanediol;1r-phenyl-1,2-ethanediol;" "3-(bromomethyl)piperidine-1-carboxylic acid tert-butyl ester; 1-boc-3-(bromomethyl)piperidine; n-boc-3-(bromomethyl)piperidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -281660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     453.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-147190.0
 }

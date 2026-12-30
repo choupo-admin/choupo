@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-2-methoxy-2-phenyl-ethanoic acid" "o-methyl-d-mandelic acid" "(r)-2-methoxy-2-phenylacetic acid" "(r)-methoxyphenylacetic acid" "(2r)-2-methoxy-2-phenylacetic acid" "(r)-(-)-" "a-methoxyphenylacetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -480330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     455.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-314040.0
 }

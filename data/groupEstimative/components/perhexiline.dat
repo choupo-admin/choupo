@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2,2-dicyclohexylethyl)piperidine" "perhexilene" "perhexilina" "perhexilinum" "perhexilinum [inn-latin]" "piperidine, 2-(2,2-dicyclohexylethyl)-" "perhexilline" "perhexiline [inn:ban]" "perhexiline (inn)" "(-)-2-(2,2-dicyclohexylethyl)piperidine" "(+)-2-(2,2-dicyclohexylethyl)piperidine" "(1)-2-(2,2-dicyclohexylethyl)piperidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -240000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     788.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=267720.0
 }

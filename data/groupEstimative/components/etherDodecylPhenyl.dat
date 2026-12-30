@@ -35,6 +35,7 @@ groups
 aliases     ( "dodecoxybenzene" "benzene, (dodecyloxy)-" "dodecyloxy benzene" "dodecyl phenyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -310540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     762.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=108090.0
 }

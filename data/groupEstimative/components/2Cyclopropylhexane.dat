@@ -35,6 +35,7 @@ groups
 aliases     ( "hexan-2-ylcyclopropane" "1-methylpentyl cyclopropane" "(1-methylpentyl)cyclopropane" "cyclopropane,(1-methylpentyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -161570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     406.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=83210.0
 }

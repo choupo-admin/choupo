@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl (2r)-2-oxidanyl-2-phenyl-ethanoate" "methyl (r)-(-)-mandelate" "methyl (2r)-2-hydroxy-2-phenylacetate" "(-)-methyl (r)-alpha-hydroxyphenylacetate" "(-)-methyl d-mandelate" "methyl d-(-)-mandelate" "d-mandelic acid methyl ester" "(r)-mandelic acid methyl ester" "(r)-methyl 2-hydroxy-2-phenylacetate" "(-)-methyl (r)-" "a-hydroxyphenylacetate" "k805" "(2r)-2-hydroxy-2-phenylacetic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -467350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     492.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-312320.0
 }

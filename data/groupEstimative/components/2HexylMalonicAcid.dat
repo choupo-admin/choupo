@@ -35,6 +35,7 @@ groups
 aliases     ( "2-hexylpropanedioic acid" "2-hexylmalonic acid" "propanedioic acid, hexyl-" "hexylmalonic acid" "malonic acid, hexyl-" "agn-pc-00bowr" ".alpha.-carboxycaprylic acid" "1,1-heptanedicarboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -934910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     603.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-665360.0
 }

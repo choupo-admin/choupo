@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-dimethylphenol;2,3,6-trimethylphenol" "2,6-dimethylphenol; 2,3,6-trimethylphenol" "2,6-dimethylphenol, 2,3,6-trimethylphenol polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -421800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     747.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-125810.0
 }

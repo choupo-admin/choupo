@@ -35,6 +35,7 @@ groups
 aliases     ( "c18-n-alkane" "cactus normal paraffin ts 8" "ts 8" "ts paraffin ts 8" "n-octadecane" "octadecan" "oktadekan" "CCRIS 681" "1-(4-Chlorophenyl)-1,3-dihydro-2H-indol-2-one" "ai3-06523" "EC 209-790-3" "octadecane, analytical standard" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -414850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     857.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=100680.0
 }

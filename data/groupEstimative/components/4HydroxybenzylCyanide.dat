@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-hydroxyphenyl)ethanenitrile" "4-hydroxyphenylacetonitrile" "p-hydroxybenzyl cyanide" "2-(4-hydroxyphenyl)acetonitrile" "(4-hydroxyphenyl)acetonitrile" "4-hydroxybenzylcyanide" "benzeneacetonitrile, 4-hydroxy-" "acetonitrile, (p-hydroxyphenyl)-" "p-hydroxyphenylacetonitrile" "4-hydroxybenzeneacetonitrile" "4-hydroxy benzyl cyanide" "phbc" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   15650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     393.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=107450.0
 }

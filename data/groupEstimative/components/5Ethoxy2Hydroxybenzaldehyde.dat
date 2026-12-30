@@ -40,6 +40,7 @@ groups
 aliases     ( "5-ethoxy-2-oxidanyl-benzaldehyde" "5-ethoxy-2-hydroxy-benzaldehyde" "benzaldehyde,5-ethoxy-2-hydroxy-" "benzaldehyde, 5-ethoxy-2-hydroxy-" "2-hydroxy-5-ethoxybenzaldehyde;5-ethoxy-2-hydroxybenzaldehyde; 5-ethoxysalicylaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -237110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     512.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-87980.0
 }

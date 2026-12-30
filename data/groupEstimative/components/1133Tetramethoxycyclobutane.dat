@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclobutane,1,1,3,3-tetramethoxy-" "1,3-cyclobutanedione bis(dimethyl acetal)" "1,1,3,3-tetramethoxycyclobutane;1,3-cyclobutanedione bis(dimethyl acetal);1,1,3,3-tetramethoxycyclobutane 98.5+%;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -660550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     539.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-373560.0
 }

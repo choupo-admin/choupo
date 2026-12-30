@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-diethylethanamine;docosanoic acid" "docosanoic acid compd. with n,n-diethylethanamine (1:1)" "docosanoic acid, compd. with n,n-diethylethanamine (1:1)" "docosanoic acid, triethylamine salt" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1015610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1423.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-153010.0
 }

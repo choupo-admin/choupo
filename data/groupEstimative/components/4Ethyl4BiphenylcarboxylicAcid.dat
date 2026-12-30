@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(4-ethylphenyl)benzoic acid" "4-ethylbiphenyl-4'-carboxylic acid" "4'-ethyl-[1,1'-biphenyl]-4-carboxylic acid" "4'-ethyl-biphenyl-4-carboxylic acid" "4'-ethyl 4-biphenyl carboxylic acid" "[1,1'-biphenyl]-4-carboxylicacid, 4'-ethyl-" "4 inverted exclamation marka-ethyl-4-biphenylcarboxylic acid" "4-biphenylcarboxylicacid, 4'-ethyl- (7ci,8ci);4-(4-ethylphenyl)benzoic acid;4-ethylbiphenyl-4'-carboxylic acid;4'-ethyl-1,1'-biphenyl-4-carboxylic acid;4'-ethyl-4-biphenylcarboxylic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -253080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     568.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-62930.0
 }

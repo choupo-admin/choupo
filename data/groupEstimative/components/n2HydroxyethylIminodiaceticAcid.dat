@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-hydroxyethyl(2-hydroxy-2-oxoethyl)amino]ethanoic acid" "heida" "glycine, n-(carboxymethyl)-n-(2-hydroxyethyl)-" "ethanol diglycine" "usaf do-37" "ethanolamine-n,n-diacetic acid" "hydroxyethylnitrilodiacetic acid" "n-hydroxyethyliminodiacetic acid" "(hydroxyethylimino)diacetic acid" "2-hydroxyethylaminodiacetic acid" "2-hydroxyethylamino diacetic acid" "(2-hydroxyethyl)iminodiacetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -952410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     562.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-714220.0
 }

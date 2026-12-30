@@ -35,6 +35,7 @@ groups
 aliases     ( "propanenitrile, 3-(2-(dimethylamino)ethoxy)-" "propanenitrile, 3-[2-(dimethylamino)ethoxy]-" "dimethylaminoethoxypropionitrile" "3-(2-dimethylaminoethyloxy)propanenitrile" "3-(2-(dimethylamino)ethoxy)propiononitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -87620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     462.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=147020.0
 }

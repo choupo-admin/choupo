@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-dimethyloxolane" "tetrahydrodimethylfuran" "tetrahydrodimethyl furane" "furan, tetrahydrodimethyl-" "tetrahydrofuran, 2,2-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -223450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     357.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-55420.0
 }

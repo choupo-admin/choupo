@@ -35,6 +35,7 @@ groups
 aliases     ( "quinoline-7-carboxylic acid" "7-carboxyquinoline" "7-quinolinecarboxylicacid" "7-quinoline-carboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -151080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     389.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-24110.0
 }

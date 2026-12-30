@@ -35,6 +35,7 @@ groups
 aliases     ( "3-pipecoline" "piperidine, 3-methyl-" "beta-pipecoline" "a-pipecoline" ".beta.-pipecoline" "3-methyl-piperidine" "beta-methylpiperidine" ".beta.-methylpiperidine" "3-pipecoline (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -75040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     353.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=111800.0
 }

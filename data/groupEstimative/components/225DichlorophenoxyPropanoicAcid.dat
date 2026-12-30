@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2,5-bis(chloranyl)phenoxy]propanoic acid" "2-(2,5-dichlorophenoxy)propionic acid" "alpha-(2,5-dichlorophenoxy)propionic acid" "propanoic acid, 2-(2,5-dichlorophenoxy)-" "2-[(2,5-dichlorophenyl)oxy]propanoic acid" "propionic acid, 2-(2,5-dichlorophenoxy)-" "propanoic acid,5-dichlorophenoxy)-" "propionic acid,5-dichlorophenoxy)-" ".alpha.-(2,5-dichlorophenoxy)propionic acid" "(2r)-2-(2,5-dichlorophenoxy)propanoic acid" "propanoic acid, 2-(2,5-dichlorophenoxy)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -534750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     509.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-357160.0
 }

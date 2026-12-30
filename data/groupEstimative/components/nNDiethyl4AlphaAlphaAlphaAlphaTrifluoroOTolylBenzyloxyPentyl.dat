@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-diethyl-4-[phenyl-[2-(trifluoromethyl)phenyl]methoxy]pentan-1-amine;2-oxidanylpropane-1,2,3-tricarboxylic acid" "pentylamine, n,n-diethyl-4-(alpha-(alpha,alpha,alpha-trifluoro-o-tolyl)benzyloxy)-, citrate" "n,n-diethyl-4-[phenyl-[2-(trifluoromethyl)phenyl]methoxy]pentan-1-amine; 2-hydroxypropane-1,2,3-tricarboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2176040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1410.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1442670.0
 }

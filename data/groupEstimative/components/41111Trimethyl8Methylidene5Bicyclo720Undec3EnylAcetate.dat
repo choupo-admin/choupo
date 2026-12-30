@@ -35,6 +35,7 @@ groups
 aliases     ( "(4,11,11-trimethyl-8-methylidene-5-bicyclo[7.2.0]undec-3-enyl) ethanoate" "bicyclo[7.2.0]undec-3-en-5-ol, 4,11,11-trimethyl-8-methylene-, 5-acetate, (1r,5s,9s)-" "bicyclo[7.2.0]undec-3-en-5-ol, 4,11,11-trimethyl-8-methylene-, acetate, (1r,5s,9s)-" "bicyclo[7.2.0]undec-3-en-5-ol, 4,11,11-trimethyl-8-methylene-, 5-acetate, (1r,3e,5r,9s)-" "[(1r,3e,9s)-4,11,11-trimethyl-8-methylidene-5-bicyclo[7.2.0]undec-3-enyl] acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -491580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     703.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-104610.0
 }

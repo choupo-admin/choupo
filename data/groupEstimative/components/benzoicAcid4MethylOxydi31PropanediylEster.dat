@@ -35,6 +35,7 @@ groups
 aliases     ( "3-[3-(4-methylphenyl)carbonyloxypropoxy]propyl 4-methylbenzoate" "benzoic acid, 4-methyl-, 1,1'-(oxydi-3,1-propanediyl) ester" "dipropylene glycol di-p-toluate" "3-[3-(4-methylbenzoyl)oxypropoxy]propyl 4-methylbenzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -814070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     901.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-385820.0
 }

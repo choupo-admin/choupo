@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-1-phenyl-ethanol" "phenylethanolamine" "2-hydroxy-2-phenylethylamine" "bisnorephedrine" "beta-hydroxyphenethylamine" "beta-phenethanolamine" "phenethanolamine" "alpha-(aminomethyl)benzyl alcohol" "2-phenyl-2-hydroxyethylamine" "phenylethanolamin" "2-amino-1-phenyl-1-ethanol" "beta-hydroxy-beta-phenylethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -95640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     454.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=56080.0
 }

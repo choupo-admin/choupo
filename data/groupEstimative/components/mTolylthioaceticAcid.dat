@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3-methylphenyl)sulfanylethanoic acid" "[(3-methylphenyl)sulfanyl]acetic acid" "m-tolylsulfanyl-acetic acid" "acetic acid, ((3-methylphenyl)thio)-" "acetic acid, [(3-methylphenyl)thio]-" "acetic acid, 2-((3-methylphenyl)thio)-" "acetic acid, 2-[(3-methylphenyl)thio]-" "m-tolylsulfanylacetic acid" "acetic acid, (m-tolylthio)-" "acetic acid, (m-tolylthio)- (8ci)" "2-(3-methylphenyl)sulfanylacetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -312430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     508.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-183110.0
 }

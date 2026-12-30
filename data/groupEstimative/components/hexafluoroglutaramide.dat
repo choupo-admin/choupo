@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,3,3,4,4-hexakis(fluoranyl)pentanediamide" "perfluoroglutaramide" "2,2,3,3,4,4-hexafluoropentanediamide" "1,1,2,2,3,3-hexafluoropropane-1,3-dicarboxamide" "hexafluoropentanediamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1507020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     580.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1294060.0
 }

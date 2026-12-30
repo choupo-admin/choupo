@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(4-ethenoxybutyl) benzene-1,3-dicarboxylate" "bis[4-(vinyloxy)butyl] isophthalate" "1,3-benzenedicarboxylic acid, bis(4-(ethenyloxy)butyl) ester" "1,3-benzenedicarboxylicacid, 1,3-bis[4-(ethenyloxy)butyl] ester" "1,3-benzenedicarboxylic acid, bis[4-(ethenyloxy)butyl] ester" "1,3-benzenedicarboxylic acid, 1,3-bis(4-(ethenyloxy)butyl) ester" "1,3-benzenedicarboxylic acid, 1,3-bis[4-(ethenyloxy)butyl] ester" "vectomer&reg; 4010 vinyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -879210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     938.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-434760.0
 }

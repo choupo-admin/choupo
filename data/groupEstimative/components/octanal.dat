@@ -35,6 +35,7 @@ groups
 aliases     ( "caprylic aldehyde" "n-octanal" "caprylaldehyde" "1-octanal" "n-octyl aldehyde" "n-octaldehyde" "n-caprylaldehyde" "octanaldehyde" "1-octylaldehyde" "1-octaldehyde" "1-caprylaldehyde" "aldehyde c-8" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -294030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     486.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-83040.0
 }

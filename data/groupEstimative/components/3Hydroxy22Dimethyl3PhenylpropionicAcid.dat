@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-dimethyl-3-oxidanyl-3-phenyl-propanoic acid" "benzenepropanoic acid, b-hydroxy-a,a-dimethyl-" "hydracrylicacid, 2,2-dimethyl-3-phenyl- (8ci); hydrocinnamic acid, b-hydroxy-a,a-dimethyl- (4ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -550370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     533.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-326180.0
 }

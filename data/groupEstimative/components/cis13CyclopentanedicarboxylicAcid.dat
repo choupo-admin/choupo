@@ -35,6 +35,7 @@ groups
 aliases     ( "(1s,3r)-cyclopentane-1,3-dicarboxylic acid" "cis-norcamphoric acid" "(1r,3s)-cyclopentane-1,3-dicarboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -848210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     442.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-650920.0
 }

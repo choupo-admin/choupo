@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(2,3-dihydro-1,4-benzodioxin-3-ylmethylamino)-n-methyl-propanamide" "3-(((1,4-benzodioxan-2-yl)methyl)amino)-n-methylpropionamide" "n-(2-methyl-1,4-benzodioxan)-n'-methyl-beta-alaninamide" "propionamide, 3-(((1,4-benzodioxan-2-yl)methyl)amino)-n-methyl-" "propanamide,3-[[(2,3-dihydro-1,4-benzodioxin-2-yl)methyl]amino]-n-methyl-" "1205 i.s." "3-(2,3-dihydro-1,4-benzodioxin-3-ylmethylamino)-n-methylpropanamide" "propionamide,3-[(1,4-benzodioxan-2-ylmethyl)amino]-n-methyl- (6ci); 1,4-benzodioxin,propanamide deriv." );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -289590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     484.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=87630.0
 }

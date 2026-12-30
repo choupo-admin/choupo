@@ -36,6 +36,7 @@ groups
 aliases     ( "methyl(phenyl)silicon" "methyl(phenyl)silane" "silane, methylphenyl-" "benzene, (methylsilyl)-" "methyl-phenylsilane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   48720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     341.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=120470.0
 }

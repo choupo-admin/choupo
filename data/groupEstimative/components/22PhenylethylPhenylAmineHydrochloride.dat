@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-phenylethyl)aniline" "2-phenethylaniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   163090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     533.92;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=348640.0
 }

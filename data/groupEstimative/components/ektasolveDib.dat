@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-(2-methylpropoxy)ethoxy]ethanol" "o-isobutyldiglycol" "diethylene glycol monoisobutyl ether" "isobutoxy-2-ethoxy-2-ethanol" "2-(2-isobutoxyethoxy)ethanol" "2-(2-(2-methylpropoxy)ethoxy)ethanol" "ethanol, 2-(2-isobutoxyethoxy)-" "ethanol, 2-(2-(2-methylpropoxy)ethoxy)-" "ethanol, 2-[2-(2-methylpropoxy)ethoxy]-" "ethanol,2-[2-(2-methylpropoxy)ethoxy]-" "ethanol,2-(2-isobutoxyethoxy)- (6ci,8ci); diethylene glycol isobutyl ether; diethyleneglycol monoisobutyl ether; o-isobutyldiglycol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -630400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     531.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-332780.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-hexoxybenzamide" "4-hexyloxybenzamide" "benzamide,p-(n-hexyloxy)-" "benzamide,p-(hexyloxy)- (6ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -297600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     639.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-6110.0
 }

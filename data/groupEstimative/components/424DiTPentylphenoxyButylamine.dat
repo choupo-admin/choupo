@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[2,4-bis(2-methylbutan-2-yl)phenoxy]butan-1-amine" "4-(2,4-di-tert-pentylphenoxy)butan-1-amine" "4-(2,4-di-tert-amylphenoxy)-butylamine" "4-(2,4-di-tert-pentylphenoxy)butylamine" "4-(2,4-bis(1,1-dimethylpropyl)phenoxy)-1-butanamine" "1-butanamine, 4-(2,4-bis(1,1-dimethylpropyl)phenoxy)-" "1-butanamine, 4-[2,4-bis(1,1-dimethylpropyl)phenoxy]-" "4-[2,4-bis(1,1-dimethylpropyl)phenoxy]butylamine" "1-(4-aminobutoxy)-2,4-bis(2-methylbutan-2-yl)benzene" "1-butanamine,4-[2,4-bis(1,1-dimethylpropyl)phenoxy]-" "4-[2,4-bis(2-methylbutan-2-yl)phenoxy]-1-butanamine" "4-(2,4-di-tert-amylphenoxy)butylamine;4-(2,4-di-tert-pentylphenoxy)butylamine;d-(2,4-di-tert-amylphenoxy)butylamine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -358470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     801.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=177800.0
 }

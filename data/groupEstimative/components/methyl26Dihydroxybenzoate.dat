@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2,6-bis(oxidanyl)benzoate" ".gamma.-resorcylic acid, methyl ester" "benzoic acid, 2,6-dihydroxy-, methyl ester" "2-(methoxycarbonyl)resorcinol" "gamma-resorcylic acid methyl ester" "2-(methoxycarbonyl)benzene-1,3-diol" "2,6-dihydroxybenzoic acid methyl ester" "m647" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -643820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     465.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-490720.0
 }

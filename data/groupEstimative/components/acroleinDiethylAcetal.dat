@@ -35,6 +35,7 @@ groups
 aliases     ( "3,3-diethoxyprop-1-ene" "acrolein diethylacetal" "acrolein acetal" "3,3-diethoxy-1-propene" "1-propene, 3,3-diethoxy-" "acrolein, diethyl acetal" "1,1-diethoxy-2-propene" "3,3-diethoxypropene" "propenal diethyl acetal" "acrylaldehyde diethyl acetal" "acrolein, diethylacetal" "2-propenal diethyl acetal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -332100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     437.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-116540.0
 }

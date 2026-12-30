@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(2-methylpropyl)phenol" "phenol,3-(2-methylpropyl)-" "phenol,m-isobutyl- (6ci,7ci,8ci); 3-isobutylphenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -195790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     456.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-11330.0
 }

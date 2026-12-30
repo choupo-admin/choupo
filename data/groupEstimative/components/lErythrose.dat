@@ -35,6 +35,7 @@ groups
 aliases     ( "(2s,3s)-2,3,4-tris(oxidanyl)butanal" "(2s,3s)-2,3,4-trihydroxybutanal" "l(+)-erythrose" "l-(+)-erythrose" "l-erythro-tetrose" "butanal,2,3,4-trihydroxy-, (2s,3s)-" "butanal,2,3,4-trihydroxy-, [s-(r*,r*)]-;erythrose, l- (8ci);(+)-erythrose;l-(+)-erythrose;l-erythrose;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -678720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     464.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-532060.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methoxybenzoic acid" "benzoic acid, 4-methoxy-" "4-anisic acid" "draconic acid" "anisic acid" "p-methoxybenzoic acid" "4-methoxybenzoate" "anisic acid, para" "methoxybenzoic acid" "anisic acid, p-isomer" "4-methoxy-benzoic acid" "p-methoxybenzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -465880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     419.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-329650.0
 }

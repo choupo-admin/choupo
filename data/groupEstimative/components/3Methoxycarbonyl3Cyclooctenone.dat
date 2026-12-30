@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl (1e)-3-oxidanylidenecyclooctene-1-carboxylate" "methyl (1e)-3-oxocyclooctene-1-carboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -596060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     526.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-371350.0
 }

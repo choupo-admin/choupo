@@ -35,6 +35,7 @@ groups
 aliases     ( "dodecanedioic acid;undecane-1,11-diamine" "dodecanedioic acid, polymer with 1,11-undecanediamine" "dodecanedioic acid, compd. with 1,11-undecanediamine (1:1)" "dodecanedioic acid, 1,11-undecanediamine polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1262630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1369.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-516900.0
 }

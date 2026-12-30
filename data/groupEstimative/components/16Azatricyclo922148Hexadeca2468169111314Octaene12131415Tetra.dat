@@ -35,6 +35,7 @@ groups
 aliases     ( "16-azatricyclo(9.2.2.14,8)hexadeca-2,4,6,8(16),9,11,13,14-octaene,12,13,14,15-tetramethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   204080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     556.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=469470.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(2-morpholin-4-ylethyl)morpholine" "4,4'-ethylenedimorpholine" "1,2-di-n-morpholinylethane" "4-[2-(4-morpholinyl)ethyl]morpholine" "morpholine, 4,4'-(1,2-ethanediyl)bis-" "morpholine,4'-ethylenedi-" "morpholine, 4,4'-ethylenedi-" "morpholine,4'-(1,2-ethanediyl)bis-" "4,4'-(ethane-1,2-diyl)bismorpholine" "4-[2-(morpholin-4-yl)ethyl]morpholine" "morpholine,4,4'-(1,2-ethanediyl)bis-" "4,4'-(1,2-ethanediyl)bis-morpholine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -217030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     458.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=171160.0
 }

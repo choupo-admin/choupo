@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylethoxymethylbenzene" "phenethyloxymethylbenzene" "[(2-phenylethoxy)methyl]benzene" "((2-phenylethoxy)methyl)benzene" "benzene, ((2-phenylethoxy)methyl)-" "benzene, [(2-phenylethoxy)methyl]-" "benzene,[(2-phenylethoxy)methyl]-" "ether,benzyl phenethyl (7ci); benzyl 2-phenylethyl ether; benzyl phenethyl ether;[(2-phenylethoxy)methyl]benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -12090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     538.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=195240.0
 }

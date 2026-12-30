@@ -35,6 +35,7 @@ groups
 aliases     ( "bicyclo(2.2.1)heptane-2-methanol, 5,6-dimethyl-1-(1-methylethyl)-" "bicyclo[2.2.1]heptane-2-methanol, 5,6-dimethyl-1-(1-methylethyl)-" "[5,6-dimethyl-1-(propan-2-yl)bicyclo[2.2.1]hept-2-yl]methanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -375500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     485.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=100.0
 }

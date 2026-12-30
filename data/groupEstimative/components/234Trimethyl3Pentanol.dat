@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3,4-trimethylpentan-3-ol" "1,1-diisopropylethanol" "3-pentanol, 2,3,4-trimethyl-" "diisopropylmethylcarbinol" "plsmhhufdlyurk-uhfffaoysa-" "2,3,4-trimethyl-3-pentanol [fhfi]" "pentanol,2,2,4-trimethyl- (8ci,9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -379990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     460.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-122380.0
 }

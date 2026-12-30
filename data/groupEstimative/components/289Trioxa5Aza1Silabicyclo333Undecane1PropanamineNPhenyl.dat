@@ -40,6 +40,7 @@ groups
 aliases     ( "n-[3-(4,6,11-trioxa-1-aza-5-silabicyclo[3.3.3]undecan-5-yl)propyl]aniline" "2,8,9-trioxa-5-aza-1-silabicyclo(3.3.3)undecane-1-propanamine, n-phenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -335220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     627.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=125500.0
 }

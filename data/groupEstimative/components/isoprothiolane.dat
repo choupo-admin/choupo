@@ -35,6 +35,7 @@ groups
 aliases     ( "dipropan-2-yl 2-(1,3-dithiolan-2-ylidene)propanedioate" "fudiolan" "fujione" "ipt (pesticide)" "di-isopropyl 1,3-dithiolane-2-ylidenemalonate" "diisopropyl 2-(1,3-dithiolan-2-ylidene)malonate" "fuji 1" "isoprothiolane [bsi:iso]" "propanedioic acid, 1,3-dithiolan-2-ylidene-, bis(1-methylethyl) ester" "diisopropyl 1,3-dithiolan-2-ylidenemalonate" "bis(1-methylethyl) 1,3-dithiolan-2-ylidenepropanedioate" "1,3-dithiolan-2-ylidenepropanedioic acid, bis(1-methylethyl) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -698550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     766.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-414570.0
 }

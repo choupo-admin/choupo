@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(diethoxymethyl)-4-propan-2-yl-benzene" "1-(diethoxymethyl)-4-propan-2-ylbenzene" "benzene,1-(diethoxymethyl)-4-(1-methylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -382230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     592.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-45100.0
 }

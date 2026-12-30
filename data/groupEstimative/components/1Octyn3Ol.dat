@@ -35,6 +35,7 @@ groups
 aliases     ( "oct-1-yn-3-ol" "1-octyne-3-ol" "oct-1-yne-3-ol" "(1)-oct-1-yn-3-ol" "(r)-(+)-1-octyn-3-ol" "vugrnzhkyvhzsn-uhfffaoysa-" "(rs)-1-octyn-3-ol;1-ethynyl-1-hexanol;3-hydroxyoct-1-yne;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -74060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     478.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=100290.0
 }

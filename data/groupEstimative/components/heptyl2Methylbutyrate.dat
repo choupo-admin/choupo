@@ -35,6 +35,7 @@ groups
 aliases     ( "heptyl 2-methylbutanoate" "butanoic acid, 2-methyl-, heptyl ester" "butanoic acid,2-methyl-, heptyl ester" "heptyl2-methylbutyrate; n-heptyl 2-methylbutyrate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -613570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     665.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-262650.0
 }

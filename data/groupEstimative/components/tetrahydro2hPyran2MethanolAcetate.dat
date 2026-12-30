@@ -35,6 +35,7 @@ groups
 aliases     ( "oxan-2-ylmethyl ethanoate" "oxan-2-ylmethyl acetate" "2h-pyran-2-methanol, tetrahydro-, acetate" "2h-pyran-2-methanol, tetrahydro-, 2-acetate" "tetrahydro-2h-pyran-2-methyl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -603410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     437.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-355560.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl 2-butoxy-2-oxidanyl-ethanoate" "acetic acid, butoxyhydroxy-, butyl ester" "butyl butoxy(hydroxy)acetate" "acetic acid, 2-butoxy-2-hydroxy-, butyl ester" "butyl butoxyhydroxyacetate" "ivwckbuphqkjnh-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -856740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     649.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-521310.0
 }

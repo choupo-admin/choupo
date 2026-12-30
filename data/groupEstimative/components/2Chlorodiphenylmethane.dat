@@ -35,6 +35,7 @@ groups
 aliases     ( "1-chloranyl-2-(phenylmethyl)benzene" "1-benzyl-2-chlorobenzene" "benzene, 1-chloro-2-(phenylmethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   134200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     476.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=261840.0
 }

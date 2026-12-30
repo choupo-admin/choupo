@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl p-toluate" "ethyl p-methylbenzoate" "4-methylbenzoic acid ethyl ester" "p-toluic acid ethyl ester" "benzoic acid, 4-methyl-, ethyl ester" "ethyl-p-toluate" "ethyl p-methyl benzoate" "agn-pc-0cqhgo" "p-toluic acid, ethyl ester" "nwpwrawauyielb-uhfffaoysa-" "4-methyl-benzoic acid ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -341950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     484.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-174270.0
 }

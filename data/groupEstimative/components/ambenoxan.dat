@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(2,3-dihydro-1,4-benzodioxin-3-ylmethyl)-2-(2-methoxyethoxy)ethanamine" "ambenoxane" "ambenoxano" "ambenoxanum" "ambenoxane [inn-french]" "ambenoxanum [inn-latin]" "1617-99-8 (hydrochloride)" "2-(3',6'-dioxaheptyl)aminomethyl-1,4-benzodioxan" "2-(3',6'-dioxaheptyl)-aminomethyl-1:4-benzodioxane" "n-(2-(2-methoxyethoxy)ethyl)-1,4-benzodioxan-2-methylamine" "1,4-benzodioxin-2-methanamine, 2,3-dihydro-n-[2-(2-methoxyethoxy)ethyl]-" "n-(2,3-dihydro-1,4-benzodioxin-2-ylmethyl)-2-(2-methoxyethoxy)ethanamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -515560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     478.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-74420.0
 }

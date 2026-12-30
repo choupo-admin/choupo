@@ -35,6 +35,7 @@ groups
 aliases     ( "bicyclo[2.2.1]heptan-7-ol" "bicyclo(2.2.1)heptan-7-ol" "7-norbornanol(6ci,7ci,8ci); 7-hydroxynorbornane; 7-norborneol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -220940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     276.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-27070.0
 }

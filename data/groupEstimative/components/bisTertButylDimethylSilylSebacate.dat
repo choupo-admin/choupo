@@ -40,6 +40,7 @@ groups
 aliases     ( "bis[tert-butyl(dimethyl)silyl] decanedioate" "decanedioic acid, bis(tert-butyldimethylsilyl) ester" "decanedioic acid,1,10-bis[(1,1-dimethylethyl)dimethylsilyl] ester" "decanedioicacid, bis[(1,1-dimethylethyl)dimethylsilyl] ester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1372710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1290.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-690220.0
 }

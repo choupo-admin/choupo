@@ -35,6 +35,7 @@ groups
 aliases     ( "tetradecyl 2-[4-[bis(2-chloroethyl)amino]phenyl]ethanoate" "tetradecyl {4-[bis(2-chloroethyl)amino]phenyl}acetate" "tetradecyl 2-[4-[bis(2-chloroethyl)amino]phenyl]acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -636140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1190.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=47370.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "o-fluorophenylmethylcarbinol" "2-fluoro-alpha-methylbenzyl alcohol" "2-fluorophenylmethylcarbinol" "1-(2-fluorophenyl)ethan-1-ol" "2-fluorophenyl methyl carbinol" "1-(m-fluorophenyl)ethanol" "2-fluorophenylethanol" "fluorophenylmethylcarbinol" "1-(o-fluorophenyl)ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -337010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     428.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-214810.0
 }

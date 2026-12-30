@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3-fluoranyl-4-phenyl-phenyl)propanoic acid" "ansaid" "froben" "cebutid" "ocufen" "flugalin" "flurofen" "adofeed" "anside" "antadys" "ocuflur" "froben sr" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -454470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     590.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-260180.0
 }

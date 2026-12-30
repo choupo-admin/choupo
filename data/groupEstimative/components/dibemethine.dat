@@ -35,6 +35,7 @@ groups
 aliases     ( "n-methyl-1-phenyl-n-(phenylmethyl)methanamine" "dibemethin" "revoxyl" "benzenemethanamine, n-methyl-n-(phenylmethyl)-" "methyldibenzylamine" "n-benzyl-n-methyl-1-phenylmethanamine" "dbma" "n-methyldibenzylamine" "n,n-dibenzylmethylamine" "n-methyl-n,n-dibenzylamine" "dibemethinum" "dibemetina" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   187660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     543.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=411020.0
 }

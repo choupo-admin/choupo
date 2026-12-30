@@ -35,6 +35,7 @@ groups
 aliases     ( "(4ar,8ar)-8a-methyl-1,2,3,4,7,8-hexahydronaphthalen-4a-ol" "4a(2h)-naphthalenol,1,3,4,7,8,8a-hexahydro-8a-methyl-cis-" "4a(2h)-naphthalenol,1,3,4,7,8,8a-hexahydro-8a-methyl-trans-" "4a-(2h)-naphthalenol, 1,3,4,7,8,8a-hexahydro-8a-methyl-, trans-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -213380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     636.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-3000.0
 }

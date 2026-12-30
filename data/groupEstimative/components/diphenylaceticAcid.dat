@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-diphenylethanoic acid" "2,2-diphenylacetic acid" "acetic acid, diphenyl-" "diphenylethanoic acid" "benzeneacetic acid, .alpha.-phenyl-" "1,1-diphenylacetic acid" "alpha-toluic acid, alpha-phenyl-" "benzeneacetic acid, alpha-phenyl-" ".alpha.,.alpha.-diphenylacetic acid" ".alpha.-toluic acid, .alpha.-phenyl-" "diphenyl-acetic acid" "2,2-diphenyl-acetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -214780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     532.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-54530.0
 }

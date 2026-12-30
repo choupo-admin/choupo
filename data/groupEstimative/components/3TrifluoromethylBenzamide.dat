@@ -35,6 +35,7 @@ groups
 aliases     ( "m-(trifluoromethyl)benzamide" "zvr cxfff" "m-trifluoromethylbenzamide" "3-trifluoromethylbenzamide" "3-(trifluoromethyl)benzamide;3-(trifluoromethyl)-;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -659260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     489.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-524800.0
 }

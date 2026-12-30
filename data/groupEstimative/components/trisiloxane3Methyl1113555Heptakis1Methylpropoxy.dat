@@ -40,6 +40,7 @@ groups
 aliases     ( "tributan-2-yl [butan-2-yloxy-methyl-tri(butan-2-yloxy)silyloxy-silyl] silicate" "1,1,1,3,5,5,5-heptakis(1-methylpropoxy)-3-methyltrisiloxane" "tributan-2-yl [butan-2-yloxy-methyl-tri(butan-2-yloxy)silyloxysilyl] silicate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2203690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1699.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1083060.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-pentyl-2h-furan-5-one" "2-nonenoic acid .gamma.-lactone" "2-nonen-4-olide" "agn-pc-00gisf" "2(5h)-furanone,5-pentyl-" "2(5h)-furanone, 5-pentyl-" "2-nonenoicacid, 4-hydroxy-, g-lactone;2-nonenoic g-lactone;4-hydroxy-2-nonenoic acid lactone;5-pentyl-2-furanone;5-n-pentyl-2(5h)-furanone;5-pentyl-2(5h)-furanone;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -415790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     430.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-194760.0
 }

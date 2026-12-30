@@ -35,6 +35,7 @@ groups
 aliases     ( "(17-oxidanylidene-15,16-dihydrocyclopenta[a]phenanthren-11-yl) ethanoate" "11-acetoxy-15,16-dihydrocyclopenta(a)phenanthracen-17-one" "cyclopenta(a)phenanthracen-17-one, 11-hydroxy-15,16-dihydro-, acetate (ester)" "cyclopenta(a)phenanthracen-17-one, 15,16-dihydro-11-hydroxy-, acetate (ester)" "(17-oxo-15,16-dihydrocyclopenta[a]phenanthren-11-yl) acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -224540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     471.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=31790.0
 }

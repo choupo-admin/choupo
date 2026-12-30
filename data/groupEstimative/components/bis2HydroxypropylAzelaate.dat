@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(2-oxidanylpropyl) nonanedioate" "nonanedioic acid, bis(2-hydroxypropyl) ester" "nonanedioic acid, 1,9-bis(2-hydroxypropyl) ester" "bis(2-hydroxypropyl) azelate" "bis(2-hydroxypropyl) nonanedioate" "nonanedioic acid,1,9-bis(2-hydroxypropyl) ester" "nonanedioicacid, bis(2-hydroxypropyl) ester (9ci); bis(2-hydroxypropyl)azelate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1302510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     925.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-823840.0
 }

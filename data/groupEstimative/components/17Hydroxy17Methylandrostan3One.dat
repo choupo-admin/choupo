@@ -35,6 +35,7 @@ groups
 aliases     ( "10,13,17-trimethyl-17-oxidanyl-2,4,5,6,7,8,9,11,12,14,15,16-dodecahydro-1h-cyclopenta[a]phenanthren-3-one" "agn-pc-00hr9v" "17.beta.-hydroxy-17.alpha.-methyl-5.alpha.-androstan-3-one" "(5beta,17beta)-17-hydroxy-17-methylandrostan-3-one" "(5beta,8xi,9xi,10xi,13xi,14xi,17beta)-17-hydroxy-17-methylandrostan-3-one" "(5s,8r,9s,10s,13s,14r,17s)-17-hydroxy-10,13,17-trimethyl-2,4,5,6,7,8,9,11,12,14,15,16-dodecahydro-1h-cyclopenta[a]phenanthren-3-one" "17-hydroxy-10,13,17-trimethyl-2,4,5,6,7,8,9,11,12,14,15,16-dodecahydro-1h-cyclopenta[a]phenanthren-3-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -500960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     727.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=1010.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-oxidanyl-2-phenyl-ethanoate" "ethyl phenylglycolate" "mandelic acid, ethyl ester" "mandelic acid ethyl ester" "ethyl dl-mandelate" "ethyl hydroxy(phenyl)acetate" "ethyld-(-)-mandelate" "dl-mandelic acid ethyl ester" "mandelsaeureaethylester [german]" "ethyl 2-hydroxy-2-phenylacetate" "benzeneacetic acid, .alpha.-hydroxy-, ethyl ester" "benzeneacetic acid, .alpha.-hydroxy-, ethyl ester, (r)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -487990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     531.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-303900.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-pentylphenyl) 3-chloranyl-4-(4-pentylphenyl)carbonyloxy-benzoate" "benzoic acid, 3-chloro-4-((4-pentylbenzoyl)oxy)-, 4-pentylphenyl ester" "benzoic acid, 3-chloro-4-[(4-pentylbenzoyl)oxy]-, 4-pentylphenyl ester" "(4-pentylphenyl) 3-chloro-4-(4-pentylbenzoyl)oxybenzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -649120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1116.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-132240.0
 }

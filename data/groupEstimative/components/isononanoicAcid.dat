@@ -35,6 +35,7 @@ groups
 aliases     ( "7-methyloctanoic acid" "7-methyl-octanoic acid" "isononylic acid" "7-methyl caprylic acid" "octanoic acid, 7-methyl-" "isononanic acid" "isopelargonic acid" "tert-nonanoic acid" "7-methyloctansaeure" "7-methyl-octansaeure" "7-methylcaprylic acid" "u877" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -584640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     550.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-321450.0
 }

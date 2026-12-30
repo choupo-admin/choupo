@@ -40,6 +40,7 @@ groups
 aliases     ( "benzaldehyde, 2-ethoxy-" "o-ethoxybenzaldehyde" "2-ethoxy benzaldehyde" "benzaldehyde, o-ethoxy-" "2-ethoxy-benzaldehyde" "salicylaldehyde ethyl ether" "integrase inhibitor, r2{2}" "benzaldehyde, o-ethoxy- (8ci)" "p976" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -59800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     486.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=66640.0
 }

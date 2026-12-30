@@ -35,6 +35,7 @@ groups
 aliases     ( "12-ane-s4" "[12]anes4" "tetrathia-12-crown-4" "1,7,10-tetrathiacyclododecane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   10290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     799.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=135480.0
 }

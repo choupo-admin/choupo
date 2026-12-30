@@ -35,6 +35,7 @@ groups
 aliases     ( "3-chloranyl-1-(2-chloranyl-5-methyl-phenyl)propan-1-one" "1-propanone, 3-chloro-1-(2-chloro-5-methylphenyl)-" "3-chloro-1-(2-chloro-5-methylphenyl)propan-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -180200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     520.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-26310.0
 }

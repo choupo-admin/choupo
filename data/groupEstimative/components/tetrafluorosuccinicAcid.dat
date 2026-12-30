@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,3,3-tetrakis(fluoranyl)butanedioic acid" "perfluorosuccinic acid" "butanedioic acid, tetrafluoro-" "succinic acid, perfluoro-" "succinic acid, tetrafluoro-" "2,2,3,3-tetrafluorobutanedioic acid" "butanedioic acid, 2,2,3,3-tetrafluoro-" "perfluorosuccinate" "perfluoro succinic acid" "perfluoro-1,4-butanedioic acid" "tetrafluoro-1,4-butanedioic acid" "2,2,3,3-tetrafluoro-succinic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1628370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     467.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1478580.0
 }

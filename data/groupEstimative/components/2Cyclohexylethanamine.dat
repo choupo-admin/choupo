@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohexaneethanamine" "cyclohexaneethylamine" "2-cyclohexylethylamine" "2-aminoethylcyclohexane" "2-cyclohexyl ethylamine" "2-cyclohexyl-ethylamine" "ethylamine, 2-cyclohexyl-" "2-cyclohexylethan-1-amine" "cyclohexaneethanamine (9ci)" "cyclohexaneethylamine (8ci)" "1-amino-2-cyclohexylethane" "(2-cyclohexylethyl)amine hydrochloride" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -120340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     488.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=107380.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methyl-7-oxidanyl-chromen-2-one" "hymecromone" "7-hydroxy-4-methylcoumarin" "imecromone" "beta-methylumbelliferone" "cholestil" "mendiaxon" "7-hydroxy-4-methyl-2h-chromen-2-one" "4-methyl-7-hydroxycoumarin" "coumarin 4" "cantabiline" "cholonerton" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -373650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     399.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-228000.0
 }

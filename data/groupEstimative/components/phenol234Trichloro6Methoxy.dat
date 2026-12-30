@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3,4-tris(chloranyl)-6-methoxy-phenol" "4,5,6-trichloroguaiacol" "2,3,4-trichloro-6-methoxyphenol" "phenol, 6-methoxy-2,3,4-trichloro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -342440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     441.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-203830.0
 }

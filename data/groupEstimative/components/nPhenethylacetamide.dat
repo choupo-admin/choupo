@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(2-phenylethyl)ethanamide" "n-(2-phenylethyl)acetamide" "acetamide, n-(2-phenylethyl)-" "n-acetyl-2-phenylethylamine" "n-acetylphenethylamine" "acetamide, n-phenethyl-" "n-beta-phenylethylacetamide" "n-(2-phenylethyl)-acetamide" "acetamide, n-phenethyl- (6ci,7ci,8ci)" "n-phenethyl-acetamide" "n-(2-phenethyl)acetamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -72310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     506.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=106200.0
 }

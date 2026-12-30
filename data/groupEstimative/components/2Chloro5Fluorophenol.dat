@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-5-fluoranyl-phenol" "2-chloro-5-fluoro-phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -331270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     368.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-258940.0
 }

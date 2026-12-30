@@ -35,6 +35,7 @@ groups
 aliases     ( "bebuxine" "cyclovirobuxine d" "cyclovirobuxine" "cvb-d" "9,19-cyclopregnan-16-ol, 4,4,14-trimethyl-3,20-bis(methylamino)-, (3beta,5alpha,16alpha,20s)-" "9,19-cyclo-5-alpha,9-beta-pregnan-16-alpha-ol, 4,4,14-trimethyl-3-beta,20-alpha-bis(methylamino)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -310520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1035.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=409010.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "tetracos-1-ene" "tetracosene" "tetracosene;1-tetracosene" "alkenes, c24-28 alpha-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -413260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1086.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=239040.0
 }

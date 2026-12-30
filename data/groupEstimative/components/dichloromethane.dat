@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(chloranyl)methane" "methylene chloride" "methane, dichloro-" "methylene dichloride" "methylene bichloride" "methane dichloride" "solaesthin" "solmethine" "freon 30" "narkotil" "aerothene mm" "chlorure de methylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -95450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     261.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-66320.0
 }

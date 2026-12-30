@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-4-ethenoxy-4-oxidanylidene-but-2-enoic acid;ethenyl ethanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -978100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     793.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-780190.0
 }

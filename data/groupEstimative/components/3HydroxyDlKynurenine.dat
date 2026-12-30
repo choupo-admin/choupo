@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-4-(2-azanyl-3-oxidanyl-phenyl)-4-oxidanylidene-butanoic acid" "3-hydroxykynurenine" "hydroxykynurenine" "kynurenine, 3-hydroxy-" "3-(3-hydroxyanthraniloyl)alanine" "3-(3-hydroxyanthraniloyl)-alanine" "2-amino-4-(2-amino-3-hydroxyphenyl)-4-oxobutanoic acid" "dl-3-hydroxykynurenine" "kynurenine, 3-hydroxy (r,s)" "alanine, 3-(3-hydroxyanthraniloyl)-" "3-hydroxy-kynurenine" "hydroxykinurenine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -602530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     632.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-360890.0
 }

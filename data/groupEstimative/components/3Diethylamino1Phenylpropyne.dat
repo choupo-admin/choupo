@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-diethyl-3-phenyl-prop-2-yn-1-amine" "2-propynylamine, n,n-diethyl-3-phenyl-" "n,n-diethyl-3-phenylprop-2-yn-1-amine" "n,n-diethyl-3-phenyl-2-propynylamine" "diethyl(3-phenylprop-2-ynyl)amine" "2-propyn-1-amine,n,n-diethyl-3-phenyl-" "2-propynylamine,n,n-diethyl-3-phenyl- (7ci,8ci);3-(diethylamino)-1-phenyl-1-propyne;3-diethylamino-1-phenylpropyne;n,n-diethyl-3-phenylprop-2-yn-1-amine;n,n-diethyl-3-phenyl-2-propynylamine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   264710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     543.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=484570.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "[2,2,2-tris(chloranyl)-1-phenyl-ethyl] 2-phenylethanoate" "2,2,2-trichloro-1-phenylethylphenylacetate" "benzeneacetic acid, 2,2,2-trichloro-1-phenylethyl ester" "trichlormethylphenylcarbinol, phenyl acetate" "(2,2,2-trichloro-1-phenylethyl) 2-phenylacetate" "benzeneacetic acid,2,2,2-trichloro-1-phenylethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -279040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     669.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-37100.0
 }

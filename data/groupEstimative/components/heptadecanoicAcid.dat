@@ -35,6 +35,7 @@ groups
 aliases     ( "n-heptadecanoic acid" "margarinic acid" "n-heptadecylic acid" "n-heptadecoic acid" "heptadecylic acid" "fatty acids, c16-18" "margarate" "margarinate" "margaroate" "n-heptadecoate" "n-heptadecylate" "fatty acids, c14-22" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -744480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     871.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-251650.0
 }

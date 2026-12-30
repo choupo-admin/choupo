@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(2-oxidanylpropyl)octadecanamide" "n-(2-hydroxypropyl)stearamide" "octadecanamide, n-(2-hydroxypropyl)-" "stearic isopropanolamide" "stearamide mipa" "stearoyl isopropanolamide" "stearoyl monoisopropanolamide" "monoisopropanolamine stearic acid amide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -693390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1082.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-52850.0
 }

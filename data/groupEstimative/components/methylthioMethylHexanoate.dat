@@ -35,6 +35,7 @@ groups
 aliases     ( "methylsulfanylmethyl hexanoate" "methylthiomethyl hexanoate" "hexanoic acid, (methylthio)methyl ester" "methylthiomethylhexanoate;" "hexanoic acid,(methylthio)methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -483860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     580.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-260770.0
 }

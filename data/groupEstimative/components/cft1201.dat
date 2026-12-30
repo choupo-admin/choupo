@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(diethylamino)ethyl 2-phenyl-2-prop-2-enyl-pent-4-enoate" "2-allyl-2-phenyl-4-pentenoic acid 2-(diethylamino)ethyl ester hydrochloride" "4-pentenoic acid, 2-allyl-2-phenyl-, 2-(diethylamino)ethyl ester, hydrochloride" "benzeneacetic acid, alpha,alpha-di-2-propenyl-, 2-(diethylamino)ethyl ester hydrochloride" "2-diethylaminoethyl 2-phenyl-2-prop-2-enylpent-4-enoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -227240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     847.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=208860.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "chloromethyl 2-chloranyloctanoate" "2-chlorooctanoic acid, chloromethyl ester" "octanoic acid, 2-chloro-, chloromethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -583130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     615.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-311770.0
 }

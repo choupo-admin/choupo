@@ -35,6 +35,7 @@ groups
 aliases     ( "piperidin-4-ol" "4-piperidinol" "4-hydroxypiperidin" "4-hydroxypiperidine base;4-hydroxypiperidine/4-piperidinol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -206630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     364.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-33440.0
 }

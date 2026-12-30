@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-[4-(4-nonanoyloxyphenyl)buta-1,3-diynyl]phenyl] nonanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -384930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1301.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=225820.0
 }

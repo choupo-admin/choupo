@@ -35,6 +35,7 @@ groups
 aliases     ( "[(z)-prop-1-enyl]benzene" "cis-1-propenylbenzene" "cis-.beta.-methylstyrene" "cis-beta-methylstyrene" "cis-1-phenyl-1-propene" "benzene, (1z)-1-propenyl-" "cis-1-phenylpropene" "(z)-1-phenylpropene" "1-phenyl-1-propene, cis-" "ghl.pd_mitscher_leg0.350" "benzene, 1-propenyl-, (z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   124660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     393.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=217530.0
 }

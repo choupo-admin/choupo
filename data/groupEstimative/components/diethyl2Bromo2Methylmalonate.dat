@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl 2-bromanyl-2-methyl-propanedioate" "diethyl bromomethylmalonate" "diethyl bromo(methyl)malonate" "diethyl 2-bromo-2-methylpropanedioate" "cslqaxtugpubcw-uhfffaoysa-" "m277" "1,3-diethyl 2-bromo-2-methylpropanedioate" "2-bromo-2-methylpropandioic acid diethyl ester" "2-bromo-2-methylpropanedioic acid diethyl ester" "propanedioic acid, bromomethyl-, diethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -825430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     582.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-587100.0
 }

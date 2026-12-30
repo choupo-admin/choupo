@@ -35,6 +35,7 @@ groups
 aliases     ( "10b,10c-methanoazuleno[2,1,8-ija]azulene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   407550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     386.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=555160.0
 }

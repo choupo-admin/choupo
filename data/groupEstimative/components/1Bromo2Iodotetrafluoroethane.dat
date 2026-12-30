@@ -35,6 +35,7 @@ groups
 aliases     ( "1-bromanyl-1,1,2,2-tetrakis(fluoranyl)-2-iodanyl-ethane" "1-bromotetrafluoro-2-iodoethane" "1-bromo-1,1,2,2-tetrafluoro-2-iodoethane" "ethane, 1-bromo-1,1,2,2-tetrafluoro-2-iodo-" "ethane,1-bromo-1,1,2,2-tetrafluoro-2-iodo-" "1-bromo-1,1,2,2-tetrafluoro-2-iodoethane;1-bromo-2-iodo-1,1,2,2-tetrafluoroethane;1-bromo-2-iodoperfluoroethane;1-bromotetrafluoro-2-iodoethane;1-bromo-2-iodotetrafluoroethane;1-iodo-2-bromotetrafluoroethane;2-iodo-1-bromotetrafluoroethane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -783350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     389.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-735160.0
 }

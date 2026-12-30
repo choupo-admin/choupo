@@ -35,6 +35,7 @@ groups
 aliases     ( "1-bromanyl-2,4,5-trimethyl-benzene" "5-bromopseudocumene" "5-bromo-1,2,4-trimethylbenzene" "benzene, 1-bromo-2,4,5-trimethyl-" "5-bromo-1,2,4-trimethyl-benzene" "benzene,1-bromo-2,4,5-trimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     432.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=122740.0
 }

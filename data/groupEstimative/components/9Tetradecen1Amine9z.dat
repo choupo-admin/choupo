@@ -35,6 +35,7 @@ groups
 aliases     ( "tetradec-9-en-1-amine" "agn-pc-02kyrn" "(e)-tetradec-9-en-1-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -181280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     746.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=213670.0
 }

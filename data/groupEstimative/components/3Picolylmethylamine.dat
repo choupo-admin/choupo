@@ -35,6 +35,7 @@ groups
 aliases     ( "n-methyl-1-pyridin-3-yl-methanamine" "n-methyl(pyridin-3-yl)methanamine" "n-methyl-n-(3-pyridylmethyl)amine" "n-methyl-1-(pyridin-3-yl)methanamine" "3-(n-methylaminomethyl)pyridine" "n-methyl-n-(pyridin-3-ylmethyl)amine" "methyl(3-pyridylmethyl)amine" "n-methyl-3-pyridylmethylamine" "n-methyl-3-pyridinemethylamine" "methyl(pyridin-3-ylmethyl)amine" "3-[(methylamino)methyl]pyridine" "3-pyridinemethanamine, n-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   134980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     375.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=286910.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1,12-dodecanedicarboxylic acid" "tetradecane-1,14-dioic acid" "1,14-tetradecanedioic acid" "dodecanedicarboxylic acid" "1,12-dodecanedicarboxylicacid" "dodecamethylenedicarboxylic acid" "tetradecanedicarboxylate" "1,14-tetradecanedioate" "tetradecane-1,14-dioate" "dodecamethylenedicarboxylate" "tetradecanedicarboxylic acid" "1,12-dodecanedicarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1032830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     807.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-620820.0
 }

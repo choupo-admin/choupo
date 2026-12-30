@@ -35,6 +35,7 @@ groups
 aliases     ( "(2z)-3,7-dimethylocta-2,6-dienal" "cis-citral" "neroli aldehyde" "citral b" "2,6-octadienal, 3,7-dimethyl-, (z)-" "(z)-3,7-dimethylocta-2,6-dienal" "2,6-octadienal, 3,7-dimethyl-, (2z)-" ".beta.-citral" "3,7-dimethylocta-2,6-dienal" "beta-citral" "(z)-citral" "(z)-neral" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -120450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     542.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=77140.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-methoxyphenyl) pentanoate" "pentanoic acid, 2-methoxyphenyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -515450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     573.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-262430.0
 }

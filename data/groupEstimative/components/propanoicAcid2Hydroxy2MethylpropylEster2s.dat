@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylpropyl (2s)-2-oxidanylpropanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -667880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     511.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-444010.0
 }

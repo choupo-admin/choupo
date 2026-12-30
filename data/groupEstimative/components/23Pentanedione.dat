@@ -35,6 +35,7 @@ groups
 aliases     ( "pentane-2,3-dione" "acetylpropionyl" "acetyl propionyl" "2,3-pentadione" "acetylpropionyl (van)" "acetyl propionyl (natural)" "2,3-pentane-dione" "23-pentanedione" "benzil-related compound, 43" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -371690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     404.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-266620.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "hexyl 2-methylbutyrate" "butanoic acid, 2-methyl-, hexyl ester" "butyric acid, 2-methyl-, hexyl ester" "hexyl 2-methylbutanoate (natural)" "2-methylbutanoic acid, n-hexyl ester" "butyricacid, 2-methyl-, hexyl ester (8ci);1-hexanol 2-methylbutyrate;2-methylbutyricacid hexyl ester;hexyl 2-methylbutanoate;n-hexyl2-methylbutyrate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -592930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     626.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-271070.0
 }

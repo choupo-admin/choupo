@@ -35,6 +35,7 @@ groups
 aliases     ( "benzenamine, n,n-dibutyl-" "dibutyl-phenyl-amine" "aniline, n,n-dibutyl-" "dibutylphenylamine" "n,n-di-n-butylaniline" "aniline,n,n-dibutyl- (6ci,7ci,8ci);1,4-bis(2-butylamino)benzene;dibutylaniline;n,n-dibutylaniline;n,n-dibutylbenzenamine;n-phenyldibutylamine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -28230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     610.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=290190.0
 }

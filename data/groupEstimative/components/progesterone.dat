@@ -35,6 +35,7 @@ groups
 aliases     ( "(8s,9s,10r,13s,14s,17s)-17-ethanoyl-10,13-dimethyl-1,2,6,7,8,9,11,12,14,15,16,17-dodecahydrocyclopenta[a]phenanthren-3-one" "agolutin" "crinone" "luteohormone" "cyclogest" "utrogestan" "corpus luteum hormone" "pregnenedione" "progestasert" "progesteronum" "syngesterone" "prochieve" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -430540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     671.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=50860.0
 }

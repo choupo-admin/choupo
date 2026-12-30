@@ -35,6 +35,7 @@ groups
 aliases     ( "8,8-dimethyl-6,10-dioxaspiro[4.5]decane" "6,10-dioxaspiro(4.5)decane, 8,8-dimethyl-" "6,10-dioxaspiro[4.5]decane, 8,8-dimethyl-" "6, 8,8-dimethyl-" "6,10-dioxaspiro[4.5]decane,8,8-dimethyl-" "cyclopentanone,2-dimethyl-1,3-propanediol ketal" "cyclopentanone, 2,2-dimethyl-1,3-propanediol ketal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -362290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-76800.0
 }

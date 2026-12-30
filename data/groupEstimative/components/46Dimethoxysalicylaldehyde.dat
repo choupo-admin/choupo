@@ -40,6 +40,7 @@ groups
 aliases     ( "2,4-dimethoxy-6-oxidanyl-benzaldehyde" "2-hydroxy-4,6-dimethoxybenzaldehyde" "2,4-dimethoxy-6-hydroxybenzaldehyde" "4,6-dimethoxy-2-hydroxybenzaldehyde" "2-hydroxy-4,6-bis(methyloxy)benzaldehyde" "6-hydroxy-2,4-dimethoxybenzaldehyde" "benzaldehyde, 2-hydroxy-4,6-dimethoxy-" "2-hydroxy-4,6-dimethoxy benzaldehyde" "2,4-dimethoxy-6-hydroxybenzaldehyde; 4,6-dimethoxy-2-hydroxybenzaldehyde" "salicylaldehyde, 4,6-dimethoxy-(6ci,7ci,8ci);2,4-dimethoxy-6-hydroxybenzaldehyde;2-formyl-3,5-dimethoxyphenol;2-hydroxy-4,6-dimethoxybenzaldehyde;4,6-dimethoxy-2-hydroxybenzaldehyde;4,6-dimethoxysalicylaldehyde;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -380800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     517.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-202610.0
 }

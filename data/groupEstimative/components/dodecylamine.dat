@@ -35,6 +35,7 @@ groups
 aliases     ( "dodecan-1-amine" "1-dodecanamine" "laurylamine" "n-dodecylamine" "1-aminododecane" "dodecanamine" "laurinamine" "lauramine" "monododecylamine" "n-laurylamine" "lauryl amine" "1-dodecylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -257220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     675.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=116610.0
 }

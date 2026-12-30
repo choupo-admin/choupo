@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-methyl-1-phenyl-propan-2-yl) butanoate" "dmbc butyrate" "2-benzyl-2-propyl butyrate" "1,1-dimethyl-2-phenylethyl butanoate" "dimethyl benzyl carbinyl butyrate" "alpha,alpha-dimethylphenethyl butyrate" "dimethylbenzylcarbinyl butyrate" "benzyl dimethylcarbinyl butyrate" "benzyl dimethyl carbinyl butyrate" "benzyl dimethylcarbinyl n-butyrate" "1,1-dimethyl-2-phenylethyl butyrate" "butyric acid, .alpha.,.alpha.-dimethylphenethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -421790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     607.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-128120.0
 }

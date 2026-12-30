@@ -35,6 +35,7 @@ groups
 aliases     ( "trimethylene sulfide" "thiacyclobutane" "propane, 1,3-epithio-" "trimethylene sulfide (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   26990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     295.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=70600.0
 }

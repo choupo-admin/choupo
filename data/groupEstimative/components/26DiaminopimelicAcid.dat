@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-bis(azanyl)heptanedioic acid" "2,6-diaminoheptanedioic acid" "diaminopimelic acid" "dl-2,6-diaminoheptanedioic acid" "heptanedioic acid, 2,6-diamino-" "dl-alpha,epsilon-diaminopimelic acid" "(2r,6r)-2,6-diaminoheptanedioic acid" "d,l-diaminopimelate" "ll-a2pm" "d,l-meso-diaminoheptanedioate" "m-dap" "l,l-a2pm" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -831330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     619.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-551740.0
 }

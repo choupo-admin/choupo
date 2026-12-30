@@ -35,6 +35,7 @@ groups
 aliases     ( "4-heptoxyaniline" "p-heptyloxyaniline" "4-n-heptyloxyaniline" "4-(heptyloxy)aniline" "4-heptyloxyphenylamine" "p-(heptyloxy)aniline" "benzenamine,4-(heptyloxy)-" "4-(heptyloxy)aniline;4-(heptyloxy)benzenamine;p-heptyloxyaniline;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -185020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     612.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=122810.0
 }

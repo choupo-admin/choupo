@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[3-(cyanomethyl)phenyl]ethanenitrile" "1,3-benzenediacetonitrile" "m-benzenediacetonitrile" "m-phenylenediacetonitrile" "m-bis(cyanomethyl)benzene" "acetonitrile, m-phenylenedi-" "1,3-bis(cyanomethyl)benzene" "m-xylylene dicyanide" "2,2'-(1,3-phenylene)diacetonitrile" "2-[3-(cyanomethyl)phenyl]acetonitrile" "m-xylylene cyanide" "alpha,alpha'-dicyano-m-xylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   305090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     445.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=402460.0
 }

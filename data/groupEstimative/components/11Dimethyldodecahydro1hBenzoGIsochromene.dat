@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1-dimethyl-3,4,4a,5,5a,6,7,8,9,9a,10,10a-dodecahydrobenzo[g]isochromene" "1h-naphtho[2,3-c]pyran, dodecahydro-1,1-dimethyl-" "dodecahydro-1,1-dimethyl-1h-naphtho(2,3-c)pyran" "dodecahydro-1,1-dimethyl-1h-naphtho[2,3-c]pyran" "1h-naphtho(2,3-c)pyran, dodecahydro-1,1-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -322770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     502.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=90140.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanyl-1-[4-[oxidanyl(diphenyl)methyl]piperidin-1-yl]ethanone" "4-piperidinemethanol, 1-bromoacetyl-alpha,alpha-diphenyl-" "ketone, bromomethyl 4-(diphenylhydroxymethyl)piperidino" "2-bromo-1-[4-[hydroxy(diphenyl)methyl]piperidin-1-yl]ethanone" "2-bromo-1-{4-[hydroxy(diphenyl)methyl]piperidin-1-yl}ethanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -102290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     777.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=241090.0
 }

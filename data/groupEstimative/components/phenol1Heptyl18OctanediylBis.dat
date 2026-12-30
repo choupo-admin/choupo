@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[8-(2-hydroxyphenyl)pentadecyl]phenol" "1,8-bis(hydroxyphenyl)-pentadecane" "agn-pc-03j2x1" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -487450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1038.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=89600.0
 }

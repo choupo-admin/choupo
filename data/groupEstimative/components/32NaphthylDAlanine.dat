@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-2-azanyl-3-naphthalen-2-yl-propanoic acid" "d-3-(2-naphthyl)-alanine" "(2r)-2-amino-3-naphthalen-2-ylpropanoic acid" "(r)-alpha-amino-2-naphthalenepropionic acid" "(2r)-2-amino-3-(2-naphthyl)propanoic acid" "(r)-2-amino-3-naphthalene-2-yl-propionic acid" "3-naphth-2-yl-d-phenylalanine" "beta-naphthyl-d-ala" "h-d-2-nal-oh?hcl" "beta-2-naphthyl-d-alanine" "2-d-naphthylalanine" "d-2-naphthylalanine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -217280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     536.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-11890.0
 }

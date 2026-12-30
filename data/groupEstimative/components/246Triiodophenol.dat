@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4,6-tris(iodanyl)phenol" "phenol, 2,4,6-triiodo-" "2,6-triiodophenol" "2,4,6-trijodfenol" "phenol,4,6-triiodo-" "2,4,6-triiodo-phenol" "2,4,6-triiodo-phenol(tip)" "2,4,6-trijodfenol;bobel24;phenol, 2,4,6-triiodo-;2,4,6-triiodophenol, 98+%" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   99720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     464.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=112530.0
 }

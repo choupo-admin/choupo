@@ -35,6 +35,7 @@ groups
 aliases     ( "phenanthren" "phenanthrin" "phenanthracene" "ravatite" "phenantrin" "phenanthrene, pure" "phenanthren [german]" "phenanthrene solution" "coal tar pitch volatiles: phenanthrene" "pey" "phenanthrene-ring" "agn-pc-0dbgbz" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   274910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     370.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=383080.0
 }

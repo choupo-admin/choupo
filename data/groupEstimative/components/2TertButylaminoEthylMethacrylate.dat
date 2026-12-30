@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(tert-butylamino)ethyl 2-methylprop-2-enoate" "tert-butylaminoethyl methacrylate" "ageflex fm-4" "n-tert-butylaminoethyl methacrylate" "2-tert-butylaminoethyl methacrylate" "2-propenoic acid, 2-methyl-, 2-[(1,1-dimethylethyl)amino]ethyl ester" "methacrylic acid, 2-(tert-butylamino)ethyl ester" "ethanol, 2-(tert-butylamino)-, methacrylate (ester)" "2-methyl-2-propenoic acid, 2-((1,1-dimethylethyl)amino)ethyl ester" "2-propenoic acid, 2-methyl-, 2-((1,1-dimethylethyl)amino)ethyl ester" "2-((1,1-dimethylethyl)amino )ethyl 2-methyl-2-propenoate" "2-((1,1-dimethylethyl)amino)ethyl 2-methyl-2-propenoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -406650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     589.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-105530.0
 }

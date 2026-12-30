@@ -35,6 +35,7 @@ groups
 aliases     ( "5-methylidenebicyclo[2.2.1]hept-2-ene" "5-methylene-2-norbornene" "bicyclo[2.2.1]hept-2-ene, 5-methylene-" "methylenenorbornene" "5-methylenenorbornene" "5-methyl ene-2-norbornene" "5-methylene-2-norbornylene" "2-norbornene, 5-methylene-" "5-methylenebicyclo[2.2.1]hept-2-ene" "bicyclo[2.2.1]hept-2-ene,5-methylene-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   73010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     243.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=208920.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "d-methorphan" "delta-methorphan" "dextromorphan" "delsym" "levomethorphan" "destrometerfano [dcit]" "l-methorphan" "albutussin" "demorphine" "destrometerfano" "dextromethorfan" "dextrometorfano" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -38470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     584.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=364270.0
 }

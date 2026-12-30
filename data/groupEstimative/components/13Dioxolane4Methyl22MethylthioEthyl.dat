@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methyl-2-(2-methylsulfanylethyl)-1,3-dioxolane" "1,3-dioxolane, 4-methyl-2-(2-(methylthio)ethyl)-" "methional, propylene glycol acetal" "1,3-dioxolane,4-methyl-2-[2-(methylthio)ethyl]-" "4-methyl-2-[2-(methylsulfanyl)ethyl]-1,3-dioxolane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -369800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     294.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-102220.0
 }

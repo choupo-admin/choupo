@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranyl-1-(4-fluorophenyl)butan-1-one" "4-chloro-1-(4-fluorophenyl)butan-1-one" "1-butanone, 4-chloro-1-(4-fluorophenyl)-" "4-fluorobenzoylpropyl chloride" ".gamma.-chloro-p-fluorobutyrophenone" "p-fluorobenzoylpropyl chloride" "4-chloro-p-fluorobutyrophenone" "p-fluoro-4-chlorobutyrophenone" "3-chloro-4'-fluorobutyrophenone" "4'-fluoro-4-chlorobutyrophenone" "3-(p-fluorobenzoyl)propyl chloride" "3-(4-fluorobenzoyl)propyl chloride" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -349100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     524.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-199560.0
 }

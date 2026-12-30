@@ -35,6 +35,7 @@ groups
 aliases     ( "phenyl-piperidin-4-yl-amine" "n-phenyl-4-piperidinamine" "4-piperidinamine, n-phenyl-" "4-piperidinamine,n-phenyl-" "phenyl-piperidine-4-yl-amine;n-phenyl-4-piperidinamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   111760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=355700.0
 }

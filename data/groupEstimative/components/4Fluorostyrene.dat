@@ -35,6 +35,7 @@ groups
 aliases     ( "1-ethenyl-4-fluoranyl-benzene" "styrene, p-fluoro-" "p-fluorostyrene" "1-fluoro-4-vinylbenzene" "benzene, 1-ethenyl-4-fluoro-" "1-ethenyl-4-fluorobenzene" "1-ethenyl-4-fluoro-benzene" "styrene,p-fluoro- (6ci,7ci,8ci);1-ethenyl-4-fluorobenzene;1-fluoro-4-vinylbenzene;p-fluorostyrene;p-vinylfluorobenzene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -54070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     382.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=12290.0
 }

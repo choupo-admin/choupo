@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl 2-octylpropanedioate" "malonic acid, octyl-, diethyl ester" "diethyl 2-octylpropane-1,3-dioate" "propanedioic acid, octyl-, diethyl ester" "propanedioic acid,2-octyl-, 1,3-diethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -992770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     833.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-547760.0
 }

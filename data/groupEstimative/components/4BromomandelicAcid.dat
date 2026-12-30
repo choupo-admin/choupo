@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-bromophenyl)-2-oxidanyl-ethanoic acid" "p-bromomandelic acid" "2-(4-bromophenyl)-2-hydroxyacetic acid" "p-bromo mandelic acid" "4-bromo-dl-mandelic acid" "4-bromo-alpha-hydroxyphenylacetic acid" "benzeneacetic acid, 4-bromo-.alpha.-hydroxy-" "mandelic acid, p-bromo-" "mandelic acid, p-bromo- (8ci)" "4-bromo-a-hydroxyphenylacetic acid" "(4-bromophenyl)(hydroxy)acetic acid" "benzeneacetic acid, 4-bromo-alpha-hydroxy" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -464840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     500.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-349590.0
 }

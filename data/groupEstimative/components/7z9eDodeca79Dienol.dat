@@ -35,6 +35,7 @@ groups
 aliases     ( "dodeca-7,9-dien-1-ol" "7,9-dodecadien-1-ol, (7e,9z)-" "agn-pc-00ka3i" "(7z,9z)-dodeca-7,9-dien-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -208800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     661.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=73780.0
 }

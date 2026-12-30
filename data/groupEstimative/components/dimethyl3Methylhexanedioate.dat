@@ -35,6 +35,7 @@ groups
 aliases     ( "hexanedioic acid, 3-methyl-, dimethyl ester" "3-methyl-hexanedioic acid dimethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -868930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     599.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-598280.0
 }

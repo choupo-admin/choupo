@@ -35,6 +35,7 @@ groups
 aliases     ( "caproaldehyde" "hexaldehyde" "caproic aldehyde" "capronaldehyde" "n-caproaldehyde" "hexanaldehyde" "n-hexanal" "aldehyde c-6" "hexylaldehyde" "hexyl aldehyde" "n-caproylaldehyde" "1-hexanal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -252750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     408.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-99880.0
 }

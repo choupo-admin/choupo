@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-2-enyl 3-methylbutanoate" "isovaleric acid, allyl ester" "allyl 3-methylbutanoate" "allyl isopentanoate" "allyl isovalerianate" "2-propenyl isovalerate" "allyl 3-methylbutyrate" "butanoic acid, 3-methyl-, 2-propenyl ester" "2-propenyl isopentanoate" "2-propenyl 3-methylbutanoate" "3-methylbutyric acid, allyl ester" "butyric acid, 3-methyl-, allyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -405580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     504.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-208490.0
 }

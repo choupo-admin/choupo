@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-1-methoxybut-1-ene" "1-butene, 1-methoxy-,(1e)-" "1-butene, 1-methoxy-, (1z)-" "1-butene,1-methoxy-, (e)-; ether, 1-butenyl methyl, (e)- (8ci); (e)-1-butenyl methylether; 1-methoxy-trans-2-butene; trans-methylbutenyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -161530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     355.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-33560.0
 }

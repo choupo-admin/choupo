@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propylcyclohexan-1-ol" "cyclohexanol, 2-propyl-" "2-n-propylcyclohexanol" "2-propyl-1-cyclohexanol" "cyclohexanol, 2-propyl-," "agn-pc-00ng63" "cyclohexanol, 2-propyl-, cis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -347340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     484.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-95180.0
 }

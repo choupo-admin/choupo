@@ -35,6 +35,7 @@ groups
 aliases     ( "1-bromanyl-4-(2-ethoxyethoxy)benzene" "agn-pc-03iuow" "benzene,1-bromo-4-(2-ethoxyethoxy)-" "benzene, 1-bromo-4-(2-ethoxyethoxy)-" "1-bromo-4-(2-ethoxyethoxy)benzene;p-(2-ethoxyethoxy)bromobenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -262780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     506.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-59580.0
 }

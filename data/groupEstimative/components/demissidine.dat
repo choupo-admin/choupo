@@ -35,6 +35,7 @@ groups
 aliases     ( "demissidin" "dihydrosolanidine" "solanine d" "5-alpha-solanidan-3-beta-ol" "(3" "a,5" "a)-solanidan-3-ol" "(3beta,5alpha)-solanidan-3-ol" "(3-beta,5-alpha)-solanidan-3-ol" "solanidan-3-ol, (3beta,5alpha)-" "22r,25s-5alpha-solanidanine-3beta-ol" "(22r,25s)-5alpha-solanidan-3beta-ol" "(22s,25s)-5alpha-solanidan-3beta-ol" "(22s,25s)-5-alpha-solanidan-3-beta-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -370870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     717.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=397180.0
 }

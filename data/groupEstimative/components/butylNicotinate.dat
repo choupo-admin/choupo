@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl pyridine-3-carboxylate" "n-butyl nicotinate" "nicotinic acid, butyl ester" "3-pyridinecarboxylic acid, butyl ester" "nicotinic acid butyl ester" "n-butyl-nicotinate" "butyl 3-pyridinecarboxylate" "butylnicotinate" "3-pyridinecarboxylicacid, butyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -297690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     503.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-87590.0
 }

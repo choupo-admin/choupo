@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(bromomethyl)-3,5-bis(trifluoromethyl)benzene" "3,5-di(trifluoromethyl)benzyl bromide" "3, 5-bis(trifluoromethyl)benzyl bromide" "1-bromomethyl-3,5-bis(trifluoromethyl)benzene" "1-(bromomethyl)-3,5-di(trifluoromethyl)benzene" "1,3-bis(trifluoromethyl)-5-(bromomethyl)benzene" "atlqgzvlwourfu-uhfffaoysa-" "am909" "3,5-bis(trifluoromethyl)benzylbromide" "3,5-bis(trifluoromethyl)-benzylbromide" "3,5-di(trifluoro methyl)benzyl bromide" "3,5-bis(trifluoromethyl) benzyl bromide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1183330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     551.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1030810.0
 }

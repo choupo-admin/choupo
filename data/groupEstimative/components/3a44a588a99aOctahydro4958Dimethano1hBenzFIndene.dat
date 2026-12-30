@@ -35,6 +35,7 @@ groups
 aliases     ( "tricyclopentadiene" "4,9:5,8-dimethano-1h-benz[f]indene, 3a,4,4a,5,8,8a,9,9a-octahydro-" "4,9:5,8-dimethano-1h-benz(f)indene, 3a,4,4a,5,8,8a,9,9a-octahydro-" "agn-pc-00qsnc" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   65610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     87.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=415960.0
 }

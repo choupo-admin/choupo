@@ -35,6 +35,7 @@ groups
 aliases     ( "henicosan-11-ylbenzene" "benzene, (1-decylundecyl)-" "11-phenylheneicosane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -369360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1091.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=286430.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(phenylmethyl) 2-oxidanylethanoate" "benzyl 2-hydroxyacetate" "acetic acid, hydroxy-, phenylmethyl ester" "benzyl-glycolate" "benzyl hydroxyacetate" "benzyl (1)-glycolate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -462070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     502.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-309880.0
 }

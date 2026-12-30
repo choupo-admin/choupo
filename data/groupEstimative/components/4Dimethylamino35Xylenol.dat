@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(dimethylamino)-3,5-dimethyl-phenol" "4-(dimethylamino)-3,5-dimethylphenol" "4-(dimethylamino)-3,5-xylenol" "phenol, 4-(dimethylamino)-3,5-dimethyl-" "3,5-xylenol, 4-(dimethylamino)-" "zectran phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -145920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     469.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=82630.0
 }

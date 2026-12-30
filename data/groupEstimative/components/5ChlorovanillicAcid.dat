@@ -35,6 +35,7 @@ groups
 aliases     ( "3-chloranyl-5-methoxy-4-oxidanyl-benzoic acid" "3-chloro-4-hydroxy-5-methoxybenzoic acid" "5-chloro-4-hydroxy-3-methoxybenzoic acid" "3-chloro-4-hydroxy-5-methoxy-benzoic acid" "chloro-4-hydroxy-3-methoxybenzoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -670400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     473.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-505830.0
 }

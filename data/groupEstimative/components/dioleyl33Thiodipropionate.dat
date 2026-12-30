@@ -35,6 +35,7 @@ groups
 aliases     ( "octadec-9-enyl 3-(3-octadec-9-enoxy-3-oxidanylidene-propyl)sulfanylpropanoate" "propanoic acid, 3,3'-thiobis-, 1,1'-di-(9z)-9-octadecen-1-yl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1268460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1942.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-124420.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-(diethylamino)-2-oxidanylidene-ethanoate" "ethyl n,n-diethyloxamate" "ethyl (n,n-diethylcarbamoyl)formate" "ethyl nn-diethyloxamate" "ethyl (diethylcarbamoyl)formate" "ethyl 2-(diethylamino)-2-oxoacetate" "acetic acid,2-(diethylamino)-2-oxo-, ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -570780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     561.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-312030.0
 }

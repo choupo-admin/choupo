@@ -35,6 +35,7 @@ groups
 aliases     ( "ethylsulfanylbenzene" "(ethylthio)benzene" "benzene, (ethylthio)-" "ethylthiobenzene" "sulfide, ethyl phenyl" "thiophenetole" "phenylethyl sulfide" "(phenylthio)ethane" "phenyl ethyl sulfide" "(ethylsulfanyl)benzene" "(1-thiapropyl)benzene" "ethylphenylsulfide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   69950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     422.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=162010.0
 }

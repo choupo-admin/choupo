@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethoxy-3-methyl-cyclopent-2-en-1-one" "2-cyclopenten-1-one, 2-ethoxy-3-methyl-" "2-ethoxy-3-methyl-2-cyclopenten-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -362710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     342.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-156150.0
 }

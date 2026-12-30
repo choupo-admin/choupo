@@ -35,6 +35,7 @@ groups
 aliases     ( "7-methyloctanenitrile" "isononanonitrile" "iso-nonyl nitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -69490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     503.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=155640.0
 }

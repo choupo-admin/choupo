@@ -35,6 +35,7 @@ groups
 aliases     ( "2-tert-butyl-6-chloranyl-phenol" "phenol, 2-tert-butyl-6-chloro-" "phenol, 2-chloro-6-(1,1-dimethylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -226470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     453.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-27610.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "pyridine, 2-methoxy-" "2-methoxy pyridine" "methyl pyridin-2-yl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -30070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     307.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=84100.0
 }

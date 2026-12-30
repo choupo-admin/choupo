@@ -35,6 +35,7 @@ groups
 aliases     ( "undec-10-ynoic acid" "hendecynoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -328740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     607.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-79100.0
 }

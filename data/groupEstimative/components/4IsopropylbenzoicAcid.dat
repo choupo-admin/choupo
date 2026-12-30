@@ -35,6 +35,7 @@ groups
 aliases     ( "4-propan-2-ylbenzoic acid" "cuminic acid" "cumic acid" "p-isopropylbenzoic acid" "benzoic acid, 4-(1-methylethyl)-" "benzoic acid, p-isopropyl-" "4-(1-methylethyl)benzoic acid" "4-(propan-2-yl)benzoic acid" "4-isopropyl-benzoic acid" "4-isopropyl benzoic acid" "4-(methylethyl)benzoic acid" "4-isopropylbenzoicacid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -380220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     476.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-210250.0
 }

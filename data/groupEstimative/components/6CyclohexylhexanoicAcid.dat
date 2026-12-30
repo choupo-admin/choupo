@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohexanehexanoic acid" "6-cyclohexyl-hexanoic acid" "cyclohexane-caproic acid" "wt756" "6283-88-1 6-cyclohexylhexanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -586960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     646.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-269300.0
 }

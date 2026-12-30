@@ -35,6 +35,7 @@ groups
 aliases     ( "naphtho[1,8',8:c,d]cyclodeca-1,5-diiyne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   648190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     486.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=766120.0
 }

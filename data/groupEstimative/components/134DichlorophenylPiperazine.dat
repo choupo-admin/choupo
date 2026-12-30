@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(3,4-dichlorphenyl)piperazin" "n-(3,4-dichlorophenyl)piperazine" "1-(3,4-dichlorophenyl)-piperazine" "(3,4-dichlorophenyl)piperazine" "1-(3,4-dichlorophenyl) piperazine" "1-(3,4-dichloro-phenyl)-piperazine" "piperazine, 1-(3,4-dichlorophenyl)-" "k825" "n-3,4-dichlorophenylpiperazine;piperazine,1-(3,4-dichlorophenyl)-;1,2-dichloro-4-(1-piperazino)benzene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   118540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     495.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=345360.0
 }

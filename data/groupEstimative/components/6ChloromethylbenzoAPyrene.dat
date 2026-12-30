@@ -35,6 +35,7 @@ groups
 aliases     ( "6-(chloromethyl)benzo[a]pyrene" "6-(chloromethyl)benzo(a)pyrene" "benzo(a)pyrene, 6-chloromethyl-" "6-(chloromethyl)benzo[pqr]tetraphene" "6-chloromethyl benzo(a)pyrene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   416960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     438.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=608740.0
 }

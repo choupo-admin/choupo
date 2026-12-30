@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 4,4,4-tris(fluoranyl)but-2-ynoate" "ethyl 4,4,4-trifluoro-2-butynoate" "4,4,4-trifluoro-2-butynoic acid ethyl ester" "ethyl 4,4,4-trifluorobutynoate" "ethyl4,4,4-trifluoro-2-butynoate97%;" "2-butynoic acid,4,4,4-trifluoro-, ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -809230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     468.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-689520.0
 }

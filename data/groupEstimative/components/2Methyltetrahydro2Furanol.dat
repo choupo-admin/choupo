@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methyloxolan-2-ol" "2-furanol, tetrahydro-2-methyl-" "agn-pc-0dbdtx" "furanol, tetrahydromethyl-" "2-methyl-tetrahydro-furan-2-ol" "tetrahydro-2-methyl-2-furanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -355040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     369.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-200660.0
 }

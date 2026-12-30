@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methyl-n-propyl-aniline" "n-propyl-p-toluidine" "benzenamine, 4-methyl-n-propyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   28800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     473.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=225490.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-4-oxidanyl-butanoic acid" "homoserine" "dl-2-amino-4-hydroxybutyric acid" "2-amino-4-hydroxybutanoic acid" "butyric acid, 2-amino-4-hydroxy-, dl-" "h-dl-hoser-oh" "dl -2-amino-4-hydroxybutyric acid" "u723" "a6f72b1b-294b-4295-bf49-79f879f4ff2b" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -599880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     457.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-433920.0
 }

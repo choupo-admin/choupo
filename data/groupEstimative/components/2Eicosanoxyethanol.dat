@@ -35,6 +35,7 @@ groups
 aliases     ( "2-icosoxyethanol" "ethanol, 2-(eicosyloxy)-" "2-icosyloxyethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -781860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1075.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-107460.0
 }

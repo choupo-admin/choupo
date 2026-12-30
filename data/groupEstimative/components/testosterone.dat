@@ -35,6 +35,7 @@ groups
 aliases     ( "(8r,9s,10r,13s,14s,17s)-10,13-dimethyl-17-oxidanyl-1,2,6,7,8,9,11,12,14,15,16,17-dodecahydrocyclopenta[a]phenanthren-3-one" "androderm" "testoderm" "testosteron" "andropatch" "mertestate" "sustanon" "oreton" "testim" "androgel" "synandrol f" "androlin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -428910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     617.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=26120.0
 }

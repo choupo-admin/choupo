@@ -40,6 +40,7 @@ groups
 aliases     ( "5-butan-2-yl-2-oxidanyl-benzaldehyde" "5-butan-2-yl-2-hydroxybenzaldehyde" "5-(sec-butyl)-2-hydroxybenzenecarbaldehyde" "benzaldehyde, 2-hydroxy-5-(1-methylpropyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -151450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     569.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=31420.0
 }

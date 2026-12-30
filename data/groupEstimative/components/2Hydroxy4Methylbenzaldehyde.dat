@@ -40,6 +40,7 @@ groups
 aliases     ( "4-methyl-2-oxidanyl-benzaldehyde" "4-methylsalicylaldehyde" "benzaldehyde, 2-hydroxy-4-methyl-" "2,4-cresotaldehyde" "homosalicylaldehyde, m-" "2-formyl-5-methylphenol" "4-methylsalicyclic aldehyde" "4-methyl-2-hydroxybenzaldehyde" "4-methyl-2-hydroxy benzaldehyde" "2-hydroxy-4-methyl-benzaldehyde" "2,4-cresotaldehyde(6ci,7ci,8ci);2-formyl-5-methylphenol;2-hydroxy-4-methylbenzaldehyde;4-methyl-2-hydroxybenzaldehyde;4-methylsalicylaldehyde;m-homosalicylaldehyde;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -84250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     462.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=8600.0
 }

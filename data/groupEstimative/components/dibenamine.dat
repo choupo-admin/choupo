@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-n,n-bis(phenylmethyl)ethanamine" "dibenzylchlorethamine" "dibenzyl chlorethylamine" "n-(2-chloroethyl)dibenzylamine" "dibenzylchlorethylamine" "n,n-dibenzyl-2-chloroethanamine" "dibenzylamine, n-(2-chloroethyl)-" "2-chloroethyldibenzylamine" "dibenzyl-2-chloroethylamine" "dibenzyl(2-chloroethyl)amine" "2-(dibenzylamino)ethyl chloride" "n,n-dibenzyl-2-chloroethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   151280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     615.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=407510.0
 }

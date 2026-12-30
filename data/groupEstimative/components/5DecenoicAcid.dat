@@ -35,6 +35,7 @@ groups
 aliases     ( "dec-5-enoic acid" "5-decenoic acid, (5e)-" "5-decenoic acid, (5z)-" "(e)-5-decenoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -482780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     592.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-230370.0
 }

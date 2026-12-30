@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[2-(2-hydroxyethyloxy)ethoxy]-4-oxidanylidene-butanoic acid" "4-[2-(2-hydroxyethoxy)ethoxy]-4-oxo-butanoic acid" "agn-pc-0d6mnj" "4-oxo-4-[2-(2-tritiooxyethoxy)ethoxy]butanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1160450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     634.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-879620.0
 }

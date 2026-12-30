@@ -35,6 +35,7 @@ groups
 aliases     ( "pent-4-en-2-yn-1-ol" "1-hydroxypent-2-yn-4-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   98970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     368.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=145040.0
 }

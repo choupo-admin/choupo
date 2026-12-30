@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2-bis(bromanyl)-3-methoxy-propane" "agn-pc-00kxlz" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -210730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     415.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-96000.0
 }

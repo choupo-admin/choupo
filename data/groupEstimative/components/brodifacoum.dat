@@ -35,6 +35,7 @@ groups
 aliases     ( "3-[3-[4-(4-bromophenyl)phenyl]-1,2,3,4-tetrahydronaphthalen-1-yl]-4-oxidanyl-chromen-2-one" "bromfenacoum" "klerat" "talon" "volid" "super warfarin" "talon rodenticide" "brodifacoum [ansi:bsi:iso]" "coumarin, 3-(3-(4'-bromo-1,1'-biphenyl-4-yl)-1,2,3,4-tetrahydro-1-naphthyl)-4-hydroxy-" "bfc" "3-(3-(4'-bromo-(1,1'-biphenyl)-4-yl)-1,2,3,4-tetrahydro-1-napthalenyl)-4-hydroxycoumarin" "3-(3-(4'-bromo-1,1'-biphenyl-4-yl)-1,2,3,4-tetrahydro-1-naphthyl)-4-hydroxycoumarin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -59280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     817.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=312420.0
 }

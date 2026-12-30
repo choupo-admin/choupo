@@ -35,6 +35,7 @@ groups
 aliases     ( "4-bromanyl-1,1,1-trimethoxy-butane" "4-bromo-1,1,1-trimethoxybutane" "butane, 4-bromo-1,1,1-trimethoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -566890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     474.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-289780.0
 }

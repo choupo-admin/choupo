@@ -35,6 +35,7 @@ groups
 aliases     ( "1,6-bis(iodanyl)hexane-2,3,4,5-tetrol" "1,6-dideoxy-1,6-diiodo-d-mannitol" "1,6-diiodo-1,6-dideoxy-d-sorbitol" "1,6-didesoxy-1,6-diiodo-d-mannitol" "d-glucitol, 1,6-dideoxy-1,6-diiodo-" "1,6-dijod-1,6-didesoxy-d-mannit [german]" "mannitol, 1,6-didehydroxy-1,6-diiodo-, d-" "djm" "mannitol, 1,6-dideoxy-1,6-diiodo-, (d)-" "1,6-didesoxy-d-mannit" "1,6-diiodo-d-mannitol" "1,6-diiodo-d-mannitol-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -643470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     666.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-441160.0
 }

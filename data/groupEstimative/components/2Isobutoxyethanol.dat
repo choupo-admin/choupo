@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-methylpropoxy)ethanol" "ethylene glycol monoisobutyl ether" "isobutyl cellosolve" "ethanol, 2-(2-methylpropoxy)-" "ektasolve eib" "ethanol, 2-isobutoxy-" "hhapgmvkbleloe-uhfffaoysa-" "2-(2-methylpropoxy)ethan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -456900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     442.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-244620.0
 }

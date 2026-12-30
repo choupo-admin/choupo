@@ -35,6 +35,7 @@ groups
 aliases     ( "dodecyl 3-chloranylpropanoate" "3-chloropropionic acid, dodecyl ester" "propanoic acid, 3-chloro-, dodecyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -685950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     824.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-246880.0
 }

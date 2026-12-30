@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(2-methylbutan-2-yl)cyclohexan-1-ol" "4-tert-amylcyclohexanol" "cyclohexanol, 4-tert-pentyl-" "p-tert-amylcyclohexanol" "4-(2-methylbutan-2-yl)cyclohexanol" "trans-4-tert-pentylcyclohexanol" "cyclohexanol, 4-(1,1-dimethylpropyl)-" "cis-4-tert-pentylcyclohexanol" "4-(tert-pentyl)cyclohexanol" "trans-4-t-pentylcyclohexanol" "trans-4-tert-amylcyclohexanol" "4-tert-amylcyclohexanol, 99%" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -397370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     523.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-75500.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methyl-5-phenyl-thiophene" "nekxrpvoszhilm-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   184860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     433.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=278930.0
 }

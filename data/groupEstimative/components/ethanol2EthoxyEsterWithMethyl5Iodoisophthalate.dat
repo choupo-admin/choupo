@@ -35,6 +35,7 @@ groups
 aliases     ( "o1-(2-ethoxyethyl) o4-methyl 2-iodanylbenzene-1,4-dicarboxylate" "1-(2-ethoxyethyl) 4-methyl 2-iodobenzene-1,4-dicarboxylate" "1-o-(2-ethoxyethyl) 4-o-methyl 2-iodobenzene-1,4-dicarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -787970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     713.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-515890.0
 }

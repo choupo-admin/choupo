@@ -35,6 +35,7 @@ groups
 aliases     ( "propan-2-yl 2-ethylbutanoate" "isopropyl 2-ethylbutanoate" "butanoic acid, 2-ethyl, 1-methylethyl ester" "butanoic acid,2-ethyl-, 1-methylethyl ester" "butanoic acid, 2-ethyl-, 1-methylethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -556930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     538.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-290350.0
 }

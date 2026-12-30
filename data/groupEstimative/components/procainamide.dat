@@ -35,6 +35,7 @@ groups
 aliases     ( "4-azanyl-n-[2-(diethylamino)ethyl]benzamide" "biocoryl" "novocainamide" "pronestyl" "novocamid" "procamide" "procaine amide" "novocainamid" "novocaine amide" "procan" "procainamida" "procainamidum" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -44380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     684.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=299060.0
 }

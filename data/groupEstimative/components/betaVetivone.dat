@@ -35,6 +35,7 @@ groups
 aliases     ( "6,10-dimethyl-3-propan-2-ylidene-spiro[4.5]dec-9-en-8-one" "2-isopropylidene-6,10-dimethylspiro[4.5]dec-6-en-8-one" "spiro(4.5)dec-6-en-8-one, 6,10-dimethyl-2-(1-methylethylidene)-, (5r,10r)-" "spiro[4.5]dec-6-en-8-one, 6,10-dimethyl-2-(1-methylethylidene)-, (5r,10r)-" "6,10-dimethyl-2-(propan-2-ylidene)spiro[4.5]dec-6-en-8-one" "6,10-dimethyl-3-propan-2-ylidenespiro[4.5]dec-9-en-8-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -241880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     554.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=77680.0
 }

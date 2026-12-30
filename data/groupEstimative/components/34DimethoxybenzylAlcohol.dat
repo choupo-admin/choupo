@@ -35,6 +35,7 @@ groups
 aliases     ( "(3,4-dimethoxyphenyl)methanol" "veratryl alcohol" "benzenemethanol, 3,4-dimethoxy-" "veratrole alcohol" "3,4-dimethoxyphenylmethyl alcohol" "(3,4-dimethoxyphenyl)methan-1-ol" "veratryl alcohol (8ci)" "3,4-dimethoxybenzenemethanol" "benzenemethanol,4-dimethoxy-" "3, 4-dimethoxybenzyl alcohol" "(3,4-dimethoxyphenyl)-methanol" "3,4-dimethoxy-benzenemethano;3,4-dimethoxy-benzenemethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -432170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     461.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-228770.0
 }

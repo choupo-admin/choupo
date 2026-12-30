@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohexyl-(3-methylpiperidin-1-yl)methanone" "piperidine, 1-(cyclohexylcarbonyl)-3-methyl-" "cyclohexyl 3-methylpiperidyl ketone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -241900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     624.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=101440.0
 }

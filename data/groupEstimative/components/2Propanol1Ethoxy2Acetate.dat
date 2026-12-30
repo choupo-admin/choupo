@@ -35,6 +35,7 @@ groups
 aliases     ( "1-ethoxypropan-2-yl acetate" "2-acetoxy-1-ethoxypropane" "2-propanol, 1-ethoxy-, acetate" "1-ethoxy-2-propyl acetate" "2-ethoxy-1-methylethyl acetate" "1-ethoxy-2-propanol acetate" "2-acetoxy-1-ethoxypopane" "EC 259-370-9" "1-ethoxy-2-propyl acetate, pract." "propane-1,2-diol ethyl ether ethanoate" "NS00008894" "propylene glycol monoethyl ether acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -642590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-409750.0
 }

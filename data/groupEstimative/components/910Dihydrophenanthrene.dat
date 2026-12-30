@@ -35,6 +35,7 @@ groups
 aliases     ( "phenanthrene, 9,10-dihydro-" "dihydrophenanthrene" "9,10-dihydro-phenanthrene" "phenanthrene, 9,10-dihydro- (8ci)(9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   217130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     408.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=353120.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "hexanal dimethyl acetal" "hexane, 1,1-dimethoxy-" "1,1-dimethoxy-hexane" "aldehyde c-6 dimethyl acetal" "hexanal,dimethyl acetal (6ci,7ci,8ci);1,1-dimethoxyhexane;caproaldehyde dimethylacetal;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -478170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     480.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-195960.0
 }

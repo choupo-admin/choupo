@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(phenylmethyl)benzene-1,4-diol" "1,4-benzenediol, 2-(phenylmethyl)-" "2-(phenylmethyl)-1,4-benzenediol" "2-benzylhydroquinone" "2-benzylbenzene-1,4-diol" "hydroquinone derivative, 2a" "1,4-benzenediol,2-(phenylmethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -193210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     502.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-25840.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1,4-bis(chloranyl)-2,5-bis(fluoranyl)benzene" "benzene,1,4-dichloro-2,5-difluoro-" "benzene, 1,4-dichloro-2,5-difluoro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -388750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     395.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-330320.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-3,4-bis(oxidanyl)-2-[(1s)-1-oxidanylethyl]-2h-furan-5-one" "ascorbic acid, 6-deoxy-" "6-desoxy-l-ascorbic acid" "l-ascorbic acid, 6-deoxy-" "ascorbic acid, 6-deoxy-, l-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -838780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     444.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-652180.0
 }

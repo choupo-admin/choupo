@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-4-(3,3-dimethylbut-1-en-2-yl)-1-methoxy-benzene" "benzene,2-chloro-4-(2,2-dimethyl-1-methylenepropyl)-1-methoxy-" "2-chloro-4-(3,3-dimethylbut-1-en-2-yl)-1-methoxybenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -139130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     540.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=116930.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 4-azanylbutanoate" "gaba methyl ester" "methyl 4-aminobutyrate" "methyl gamma-aminobutyrate" "4-aminobutyric acid methyl ester" "butyric acid, 4-amino-, methyl ester" "butanoic acid, 4-amino-, methyl ester (9ci)" "13031-60-2 (hydrochloride)" "butanoic acid, 4-amino-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -430020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     453.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-252700.0
 }

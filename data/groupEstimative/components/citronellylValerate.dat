@@ -35,6 +35,7 @@ groups
 aliases     ( "3,7-dimethyloct-6-enyl pentanoate" "pentanoic acid, 3,7-dimethyl-6-octenyl ester" "pentanoic acid, 3,7-dimethyl-6-octen-1-yl ester" "3,7-dimethyl-6-octen-1-yl valerate" "citronellyl pentanoate" "3,7-dimethyloct-6-enyl valerate" "3,7-dimethyl-6-octen-1-yl pentanoate" "valeric acid, 3,7-dimethyl-6-octen-1-yl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -568060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     771.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-165720.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "pent-4-enyl ethanoate" "4-pentenyl acetate" "5-acetoxy-1-pentene" "pent-4-enyl acetate" "pent-4-ene-1-yl acetate" "4-penten-1-ol,1-acetate" "acetic acid 4-pentenyl ester" "ch3c(o)o(ch2)3ch=ch2" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -379660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     475.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-214470.0
 }

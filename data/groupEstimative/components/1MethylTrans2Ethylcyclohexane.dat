@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r,2r)-1-ethyl-2-methyl-cyclohexane" "trans-1-ethyl-2-methylcyclohexane" "trans-1-ethyl-2-methyl cyclohexane" "(1r,2r)-1-ethyl-2-methylcyclohexane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -195110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     433.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=41640.0
 }

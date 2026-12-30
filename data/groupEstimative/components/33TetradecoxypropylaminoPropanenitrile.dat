@@ -35,6 +35,7 @@ groups
 aliases     ( "propanenitrile, 3-((3-(tetradecyloxy)propyl)amino)-" "propanenitrile, 3-[[3-(tetradecyloxy)propyl]amino]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -370000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     993.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=235090.0
 }

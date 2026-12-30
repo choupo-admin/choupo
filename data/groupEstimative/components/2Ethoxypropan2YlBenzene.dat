@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethoxypropan-2-ylbenzene" "cumyl ethyl ether" "benzene, (1-ethoxy-1-methylethyl)-" "alpha,alpha-dimethylbenzyl ethyl ether" "(1-ethoxy-1-methylethyl)benzene" "benzene,(1-ethoxy-1-methylethyl)-" "ether, a,a-dimethylbenzyl ethyl (6ci,7ci,8ci); cumyl ethyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -174810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     450.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=51990.0
 }

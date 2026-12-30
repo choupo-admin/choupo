@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[2-[(2s)-2-chloranylpropyl]phenyl]pyridine" "pyridine, (chloropropylphenyl)-" "4-[2-[(2s)-2-chloropropyl]phenyl]pyridine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   141070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     518.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=344870.0
 }

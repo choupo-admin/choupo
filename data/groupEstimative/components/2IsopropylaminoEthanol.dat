@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(propan-2-ylamino)ethanol" "n-isopropylethanolamine" "ethanolisopropylamine" "2-isopropylaminoethanol" "isopropylaminoethanol" "n-isopropylaminoethanol" "ethanol, 2-(isopropylamino)-" "ethanol, 2-[(1-methylethyl)amino]-" "monoisopropylaminoethanol" "(n-hydroxyethyl)isopropylamine" "2-isopropylamino ethanol" "2-((1-methylethyl)amino)ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -250570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     432.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-58650.0
 }

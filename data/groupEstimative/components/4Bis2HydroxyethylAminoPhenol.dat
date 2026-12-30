@@ -35,6 +35,7 @@ groups
 aliases     ( "ethanol,2'-(p-hydroxyanilino)bis-" "2,2'-(p-hydroxyphenylimino)diethanol" "2,2'-(p-hydroxyphenylamino) diethanol" "ethanol,2'-[(p-hydroxyphenyl)imino]di-" "phenol, 4-[bis(2-hydroxyethyl)amino]-" "ethanol, 2,2'-(p-hydroxyphenyl-imino)di-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -427440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     583.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-171750.0
 }

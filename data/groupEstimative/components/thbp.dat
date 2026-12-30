@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[2,4,5-tris(oxidanyl)phenyl]butan-1-one" "2',4',5'-trihydroxybutyrophenone" "2,4,5-trihydroxybutyrophenone" "usaf ek" "1-butanone, 1-(2,4,5-trihydroxyphenyl)-" "butyrophenone, 2',4',5'-trihydroxy-" "1-(2,4,5-trihydroxyphenyl)butan-1-one" "1-(2,4,5-trihydroxyphenyl)-1-butanone" "2,5-trihydroxybutyrophenone" "2',5'-trihydroxybutyrophenone" "butyrophenone,4',5'-trihydroxy-" "2,'4',5'-trihydroxybutyrophenone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -657710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     545.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-447050.0
 }

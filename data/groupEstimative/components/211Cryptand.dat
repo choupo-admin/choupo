@@ -35,6 +35,7 @@ groups
 aliases     ( "4,7,13,18-tetraoxa-1,10-diazabicyclo[8.5.5]icosane" "4,7,13,18-tetraoxa-1,10-diazabicyclo[8.5.5]eicosane" "4,7,13,18-tetraoxa-1,10-diazabicyclo(8.5.5)icosane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -612870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     671.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-64200.0
 }

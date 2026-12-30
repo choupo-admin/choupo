@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n,2,4-tetramethylbenzenamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   31390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     442.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=237250.0
 }

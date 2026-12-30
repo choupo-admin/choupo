@@ -35,6 +35,7 @@ groups
 aliases     ( "nn-dimethylcyclopropanecarboxamide" "cyclopropyl-n,n-dimethylcarboxamide" "n,n-dimethylcyclopropanecarboxamide;" "cyclopropanecarboxamide,n,n-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -139420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     342.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=42250.0
 }

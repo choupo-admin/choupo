@@ -35,6 +35,7 @@ groups
 aliases     ( "1,4,7-triazonane" "octahydro-1h-1,4,7-triazonine" "triethylenetriamine" "tacn" "[9]anen3" "eyoo>>ui(c)ey degrees ." "wt666" "1h-1,4,7-triazonine, octahydro-" "4730-54-5 1,4,7-triazacyclononane" "octahydro-1h-1,4,7-triazonine; triethylenetriamine" "degrees eca-1h-1,4,7-eya(1/4)micro feminineathorn" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   2440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     442.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=258630.0
 }

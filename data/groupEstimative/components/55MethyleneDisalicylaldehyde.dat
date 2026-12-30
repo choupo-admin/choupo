@@ -40,6 +40,7 @@ groups
 aliases     ( "5-[(3-methanoyl-4-oxidanyl-phenyl)methyl]-2-oxidanyl-benzaldehyde" "5,5'-methylenebis(2-hydroxybenzaldehyde)" "benzaldehyde, 3,3'-methylenebis[6-hydroxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -104530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     729.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=59660.0
 }

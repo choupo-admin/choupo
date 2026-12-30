@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethoxyphenol" "phenol, dimethoxy-" "pyrogallol 1,2-dimethyl ether" "1-hydroxy-2,3-dimethoxybenzene" "phenol,3-dimethoxy-" "phenol, 2,3-dimethoxy-" "phenol, 2,3-dimethoxy- (8ci)(9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -425140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     404.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-245360.0
 }

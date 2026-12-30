@@ -35,6 +35,7 @@ groups
 aliases     ( "hexyl prop-2-enoate" "n-hexyl acrylate" "n-hexylacrylate" "2-propenoic acid, hexyl ester" "hexyl 2-propenoate" "acrylic acid, hexyl ester" "ageflex n-ha" "acrylic acid hexyl ester" "2-propenoic acid, hexylester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -420940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     553.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-197630.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanyl-5,5-dimethyl-cyclohexane-1,3-dione" "2-bromo-5,5-dimethyl-1,3-cyclohexanedione" "2-bromo-5,5-dimethyl-cyclohexane-1,3-dione" "1,3-cyclohexanedione, 2-bromo-5,5-dimethyl-" "bromodimethylcyclohexanedione" "1,3-cyclohexanedione,2-bromo-5,5-dimethyl-" "1-bromo-4,4-dimethyl-2,6-cyclohexanedione;2-bromo-5,5-dimethyl-1,3-cyclohexanedione;2-bromodimedone;bromodimedone;2-bromo-5,5-dimethyl-cyclohexane-1,3-quinone;2-bromo-5,5-dimethylcyclohexane-1,3-dione;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -408300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     357.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-203130.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxypent-1-ene" "1-pentene, 2-methoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -183750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     392.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-26070.0
 }

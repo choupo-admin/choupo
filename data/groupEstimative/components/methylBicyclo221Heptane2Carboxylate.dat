@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl bicyclo[2.2.1]heptane-3-carboxylate" "bicyclo[2.2.1]heptane-2-carboxylic acid, methyl ester" "agn-pc-01v2bq" "methyl norbornane-2-carboxylate" "methyl bicyclo[2.2.1]hepta-1,3,5-triene-3-carboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -427270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     354.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-183780.0
 }

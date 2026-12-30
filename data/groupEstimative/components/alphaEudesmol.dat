@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(2r,4ar,8ar)-4a,8-dimethyl-2,3,4,5,6,8a-hexahydro-1h-naphthalen-2-yl]propan-2-ol" "2-[(2r,4ar,8ar)-4a,8-dimethyl-1,2,3,4,4a,5,6,8a-octahydronaphthalen-2-yl]propan-2-ol" "(2r,4ar,8ar)-1,2,3,4,4a,5,6,8a-octahydro-alpha,alpha,4a,8-tetramethyl-2-naphthalenemethanol" "2-naphthalenemethanol, 1,2,3,4,4a,5,6,8a-octahydro-alpha,alpha,4a,8-tetramethyl-, (2r,4ar,8ar)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -351740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     635.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=21670.0
 }

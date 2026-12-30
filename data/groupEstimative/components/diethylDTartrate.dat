@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl (2s,3s)-2,3-bis(oxidanyl)butanedioate" "d-(-)-tartaric acid diethyl ester" "(2s,3s)-diethyl 2,3-dihydroxysuccinate" "diethyl d-(-)-tartrate" "diethyl-d-tartrate" "l-tartaric acid diethyl ester" "diethyl (s-(r*,r*))-tartrate" "diethyl (2s,3s)-2,3-dihydroxybutanedioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1158030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     652.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-882780.0
 }

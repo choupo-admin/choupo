@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-n,n-dimethyl-propanamide" "propanamide, 2-chloro-n,n-dimethyl-" "propanamide, 2-chloro-n,n-dimethyl-, (r)-" "n,n-dimethylalaninamide" "2-chloro-n,n-dimethylpropionamide" "propanamide,2-chloro-n,n-dimethyl-" "propionamide,2-chloro-n,n-dimethyl- (6ci,7ci);(?a'a a'a currency)-n,n-dimethyl-2-chloropropanamide;2-chloro-n,n-dimethylpropanamide;2-chloro-n,n-dimethylpropionamide;n,n-dimethyl-2-chloropropionamide;n,n-dimethyl-a-chloropropionamide;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -212600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     417.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-41290.0
 }

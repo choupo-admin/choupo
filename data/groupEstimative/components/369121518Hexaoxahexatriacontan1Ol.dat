@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[2-[2-[2-(2-octadecoxyethoxy)ethoxy]ethoxy]ethoxy]ethoxy]ethanol" "octadecylhexaglycol" "polyoxyethylene (6) stearyl ether" "c18e6" "hexaethylene glycol monooctadecyl ether" "peg-6 stearyl ether" "steareth-6" "hexaethylene glycol, monostearyl ether" "polyethylene glycol 300 stearyl ether" "ethanol,2-[2-[2-[2-[2-[2-(octadecyloxy)ethoxy]ethoxy]ethoxy]ethoxy]ethoxy]-;hexa(ethylene glycol) octadecyl ether; hexaethyleneglycol monooctadecyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1608080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1443.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-565100.0
 }

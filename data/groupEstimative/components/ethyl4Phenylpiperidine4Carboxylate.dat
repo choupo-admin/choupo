@@ -35,6 +35,7 @@ groups
 aliases     ( "normeperidine" "4-piperidinecarboxylic acid, 4-phenyl-, ethyl ester" "isonipecotic acid, 4-phenyl-, ethyl ester" "norpethidine" "nordemerol" "nordolsin" "normeperidine, 3h-labeled cpd" "4-piperidinecarboxylic acid, 4-phenyl-, ethyl ester hydrochloride" "ethyl 4-phenylisonipecotate" "pethidine - intermediate-b" "4-carbethoxy-4-phenylpiperidine" "4-phenyl-4-carbethoxypiperidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -305670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     679.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-24290.0
 }

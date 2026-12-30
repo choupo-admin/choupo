@@ -40,6 +40,7 @@ groups
 aliases     ( "ethenyl-tri(propan-2-yloxy)silane" "silane, ethenyltris(1-methylethoxy)-" "silane, triisopropoxyvinyl-" "triisopropyloxyvinylsilane" "triisopropoxy(vinyl)silane" "vinyl triisopropoxy silane" "silane,ethenyltris(1-methylethoxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -669060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     711.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-297500.0
 }

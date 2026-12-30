@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[(4-azanyl-3-tert-butyl-5-methyl-phenyl)methyl]-2-tert-butyl-6-methyl-aniline" "4,4-methylenebis(2-methyl-6-t-butylaniline)" "bis-(4-amino-5-tert-butyl-3-methylphenyl)methane" "4,4'-methanediylbis(2-tert-butyl-6-methylaniline)" "4-[(4-amino-3-tert-butyl-5-methylphenyl)methyl]-2-tert-butyl-6-methylaniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -63730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     827.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=448400.0
 }

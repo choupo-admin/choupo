@@ -35,6 +35,7 @@ groups
 aliases     ( "hexabenzobenzene" "dibenzo(ghi,pqr)perylene" "dibenzo[ghi,pqr]perylene" "superbenzene" "[6]circulene" "ambap191-07-1" "tetracosahydrocoronene;coronene, tetracosahydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   650530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     292.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=838080.0
 }

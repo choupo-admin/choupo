@@ -35,6 +35,7 @@ groups
 aliases     ( "4-fluoranylbenzamide" "p-fluorobenzamide" "benzamide, 4-fluoro-" "benzamide, p-fluoro-" "p-fluorobenzoic acid amide" "agn-pc-00dur8" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -237650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     426.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-146440.0
 }

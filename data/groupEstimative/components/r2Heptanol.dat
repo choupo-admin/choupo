@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-heptan-2-ol" "(r)-heptan-2-ol" "heptan-2r-ol" "(r)-2-heptanol" "(2r)-2-heptanol" "2-heptanol, (2r)-" "2-heptanol,(-)- (8ci);2-heptanol, (r)-;(-)-2-heptanol;(2r)-2-heptanol;(r)-(-)-2-heptanol;(r)-2-heptanol;r-(-)-2-heptanol;l-2-hydroxyheptane;l-amylmethylcarbinol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -345320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     470.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-131200.0
 }

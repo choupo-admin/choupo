@@ -35,6 +35,7 @@ groups
 aliases     ( "2-fluoranyl-4-iodanyl-1-methyl-benzene" "2-fluoro-4-iodo-1-methylbenzene" "2-fluoro-4-iodo-1-methyl-benzene" "benzene, 2-fluoro-4-iodo-1-methyl-" "2-fluor-4-iod-1-methylbenzol" "buttpark 50\01-77" "2-fluoro-4-iodo-1-methylbenzene;2-fluoro-4-iodotoluene;4-iodo-2-fluorotoluene;2-fluor-4-iod-1-methylbenzol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -93460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     397.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-35480.0
 }

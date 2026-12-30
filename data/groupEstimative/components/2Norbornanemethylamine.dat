@@ -35,6 +35,7 @@ groups
 aliases     ( "3-bicyclo[2.2.1]heptanylmethanamine" "bicyclo[2.2.1]heptane-2-methanamine" "norbornylmethylamine" "norbornane, 2-(aminomethyl)-" "2-aminomethylnorbornane" "(2,5-endomethylenecyclohexylmethyl)amine" "2-aminomethylbicyclo(2.2.1)heptane" "bicyclo[2.2.1]heptan-2-ylmethanamine" "2-norbornanemethylamine (6ci,7ci,8ci)" "1-(bicyclo[2.2.1]hept-2-yl)methanamine" "bicyclo[2.2.1]hept-2-ylmethylamine" "bicyclo(2.2.1)heptane-2-methanamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -55560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     316.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=184620.0
 }

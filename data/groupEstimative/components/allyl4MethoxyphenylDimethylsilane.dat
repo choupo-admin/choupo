@@ -40,6 +40,7 @@ groups
 aliases     ( "(4-methoxyphenyl)-dimethyl-prop-2-enyl-silane" "allyldimethyl(4-methoxyphenyl)silane" "(4-methoxyphenyl)-dimethyl-prop-2-enylsilane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -184360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     643.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=31020.0
 }

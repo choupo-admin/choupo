@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-dimethyl-2,5-dihydroxy-1,4-dithiane" "2-mercaptopropanone" "2,5-dimethyl-2,5-dihydroxy-p-dithiane" "1,4-dithiane-2,5-diol, 2,5-dimethyl-" "2,5-dimethyl-p-dithiane-2,5-diol" "2,5-dihydroxy-2,5-dimethyl-1,4-dithiane" "1-mercaptopropanone (dimer)" "1,5-diol, 2,5-dimethyl-" "2,5-dimethyl-[1,4]dithiane-2,5-diol" "1-mercaptopropanone (dimer); 2,5-dihydroxy-2,5-dimethyl-1,4-dithiane; 2,5-dimethyl-1,4-dithiane-2,5-diol; 2,5-dimethyl-2,5-dihydroxy-p-dithiane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -316650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     658.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-188520.0
 }

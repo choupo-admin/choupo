@@ -35,6 +35,7 @@ groups
 aliases     ( "[(8r,9s,10s,13s,14r,15s,17r)-10,13-dimethyl-17-[(2r)-6-methylheptan-2-yl]-2,3,4,7,8,9,11,12,14,15,16,17-dodecahydro-1h-cyclopenta[a]phenanthren-15-yl] 4-chloranylbutanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -750580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1136.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=51680.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-pentylnon-2-enal" "2-amylnonen-2-al;2-pentyl-2-nonenal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -310440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     709.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=39150.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4, 5-bis(o-phenylethyl)xylene" "benzene, 1,2-dimethyl-4,5-bis(1-phenylethyl)-" "4,5-bis(1-phenylethyl)-o-xylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   125930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     734.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=454660.0
 }

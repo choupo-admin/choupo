@@ -35,6 +35,7 @@ groups
 aliases     ( "methylidenecyclohexane" "cyclohexane, methylene-" "1-methylenecyclohexane" "cyclohexylmethyl" "methylcyclohexyl" "1-methylcyclohexyl" "methylene-cyclohexane" "agn-pc-03f28r" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -28910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     414.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=93300.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethenyl 2,2-bis(chloranyl)ethanoate" "ethenyl 2,2-dichloroacetate" "vinyl dichloro acetate" "dichloroacetic acid vinyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -354500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     415.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-266030.0
 }

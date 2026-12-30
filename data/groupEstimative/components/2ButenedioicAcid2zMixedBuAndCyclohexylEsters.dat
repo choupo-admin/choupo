@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-4-butoxy-4-oxidanylidene-but-2-enoic acid;(e)-4-cyclohexyloxy-4-oxidanylidene-but-2-enoic acid" "(e)-4-butoxy-4-oxobut-2-enoic acid; (e)-4-cyclohexyloxy-4-oxobut-2-enoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1572810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1129.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1127750.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-ethyl-2-iodanyl-benzene" "2-ethyliodobenzene" "1-iodo-2-ethylbenzene" "benzene, 1-ethyl-2-iodo-" "benzene,1-ethyl-2-iodo-" "1-ethyl-2-iodobenzene;o-ethyliodobenzene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   93480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     410.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=177380.0
 }

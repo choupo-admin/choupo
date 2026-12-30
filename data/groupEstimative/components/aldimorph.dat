@@ -35,6 +35,7 @@ groups
 aliases     ( "4-dodecyl-2,6-dimethyl-morpholine" "aldimorph [iso]" "4-dodecyl-2,6-dimethylmorpholine" "morpholine, 4-dodecyl-2,6-dimethyl-" "agn-pc-00kqyw" "morpholine,4-dodecyl-2,6-dimethyl-, (2r,6s)-rel-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -439180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     729.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=154180.0
 }

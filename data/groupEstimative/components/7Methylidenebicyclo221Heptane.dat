@@ -35,6 +35,7 @@ groups
 aliases     ( "7-methylenebicyclo(2.2.1)-heptane" "7-methylenebicyclo[2.2.1]-heptane" "7-methylenebicyclo[2.2.1]heptane" "bicyclo[2.2.1]heptane,7-methylene-" "bicyclo[2.2.1]heptane, 7-methylene-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   15230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     280.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=178960.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-pyridin-4-ylpentan-1-one" "4-valerylpyridine" "pyridine, 4-valeryl-" "ketone, butyl 4-pyridyl" "1-(4-pyridyl)-1-pentanone" "1-(pyridin-4-yl)pentan-1-one" "1-pentanone, 1-(4-pyridyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -92990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     478.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=93860.0
 }

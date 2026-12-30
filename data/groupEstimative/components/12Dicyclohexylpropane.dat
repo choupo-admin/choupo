@@ -35,6 +35,7 @@ groups
 aliases     ( "1-cyclohexylpropan-2-ylcyclohexane" "cyclohexane, 1,1'-(1-methyl-1,2-ethanediyl)bis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -249570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     669.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=121880.0
 }

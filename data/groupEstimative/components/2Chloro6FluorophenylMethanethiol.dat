@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-chloranyl-6-fluoranyl-phenyl)methanethiol" "2-chloro-6-fluorobenzylthiol" "2-chloro-6-fluorobenzyl mercaptan" "(2-chloro-6-fluorophenyl)methane-1-thiol" "2-chloro-6-fluorobenzyl thiol" "2-chloro-6-fluorobenzylmercaptan" "2-chloro-6-fluorophenylmethanethiol;" "benzenemethanethiol,2-chloro-6-fluoro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -147590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     437.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-76140.0
 }

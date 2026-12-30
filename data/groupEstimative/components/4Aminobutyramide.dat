@@ -35,6 +35,7 @@ groups
 aliases     ( "4-azanylbutanamide" "4-aminobutanamide" "gaba amide" "gamma-aminobutyric acid amide" "butyramide, 4-amino-" "butanamide, 4-amino-" "butanamide, 4-amino- (9ci)" "10.14272/wcvpfjvxexjflb-uhfffaoysa-n" "doi:10.14272/wcvpfjvxexjflb-uhfffaoysa-n" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -170890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     441.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-13220.0
 }

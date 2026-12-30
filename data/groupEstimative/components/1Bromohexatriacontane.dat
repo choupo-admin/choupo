@@ -35,6 +35,7 @@ groups
 aliases     ( "1-bromanylhexatriacontane" "hexatriacontane, 1-bromo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -760040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1609.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=266560.0
 }

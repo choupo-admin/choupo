@@ -35,6 +35,7 @@ groups
 aliases     ( "hexahydro-m-xylene" "cis-1,3-dimethylcyclohexane" "trans-1,3-dimethylcyclohexane" "1,3-dimethylcyclohexane,c&t" "cyclohexane, 1,3-dimethyl-" "cyclohexane, 1,3-dimethyl-, cis-" "1,3-dimethyl cyclohexane" "1,3-dimethylcyclohexane, cis-trans" "1,3-dimethylcyclohexane, mixture of cis and trans" "cyclohexane, 1,3-dimethyl-, cis- (8ci)(9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -174470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     394.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=33220.0
 }

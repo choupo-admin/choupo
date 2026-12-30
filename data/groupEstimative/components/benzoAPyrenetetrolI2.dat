@@ -35,6 +35,7 @@ groups
 aliases     ( "(7s,8r,9s,10s)-7,8,9,10-tetrahydrobenzo[a]pyrene-7,8,9,10-tetrol" "benzo(a)pyrene-7-beta,8-alpha,9-alpha,10-alpha-tetraol" "r-7,t-8,t-9,t-10-tetrahydroxy-7,8,9,10-tetrahydrobenzo(a)pyrene" "7-beta,8-alpha,9-beta,10-beta-tetrahydroxy-7,8,9,10-tetrahydrobenzo(a)pyrene" "benzo(a)pyrene, 7,8,9,10-tetrahydro-7-beta,8-alpha,9-alpha,10-alpha-tetrahydroxy-" "benzo(a)pyrene, 7-beta,8-alpha,9-alpha,10-alpha-tetrahydroxy-7,8,9,10-tetrahydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -341030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     480.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-16160.0
 }

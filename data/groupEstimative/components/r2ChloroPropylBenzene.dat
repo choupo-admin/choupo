@@ -35,6 +35,7 @@ groups
 aliases     ( "[(2r)-2-chloranylpropyl]benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -13580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     424.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=122940.0
 }

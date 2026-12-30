@@ -35,6 +35,7 @@ groups
 aliases     ( "11-methyl-3,4-dihydro-2h-chrysen-1-one" "1(2h)-chrysenone, 3,4-dihydro-11-methyl-" "1,2,3,4-tetrahydro-11-methylchrysen-1-one" "11-methyl-1-oxo-1,2,3,4-tetrahydrochrysene" "chrysene-11-methyl-1,2,3,4-tetrahydro-1-one" "chrysen-1-one, 1,2,3,4-tetrahydro-11-methyl-" "1(2h)-chrysenone,3,4-dihydro-11-methyl-" "11-methyl-1,2,3,4-tetrahydrochrysen-1-one" "1,2,3,4-tetrahydro-11-methylchrysen-1-one;11-methyl-1-oxo-1,2,3,4-tetrahydrochrysene; chrysene-11-methyl-1,2,3,4-tetrahydro-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   86580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     440.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=330060.0
 }

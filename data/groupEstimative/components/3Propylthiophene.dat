@@ -35,6 +35,7 @@ groups
 aliases     ( "thiophene, 3-propyl-" "3-propylthiophene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   42360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     389.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=142470.0
 }

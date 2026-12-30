@@ -35,6 +35,7 @@ groups
 aliases     ( "2h-pyran, 3,6-dihydro-" "3,6-dihydro-2h-pyrane" "5,6-dihydro-2h-pyran" "agn-pc-01zgwl" "3,6-dihydro-2h-pyran;5,6-dihydro-2h-pyran" "2,3,4,5,6-pentadeuterio-3,6-dihydro-2h-pyran" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -146090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     273.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-32780.0
 }

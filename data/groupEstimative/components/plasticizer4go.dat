@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[2-[2-(2-ethylhexanoyloxy)ethoxy]ethoxy]ethoxy]ethyl 2-ethylhexanoate" "flexol 4go" "hexanoic acid, 2-ethyl-, oxybis(2,1-ethanediyloxy-2,1-ethanediyl) ester" "hexanoic acid, 2-ethyl-, diester with tetraethylene glycol" "3,6,9-trioxaundecamethylene bis(2-ethylhexanoate)" "tetraethylene glycol di(2-ethylhexoate)" "tetraethylene glycol di(2-ethylhexanoate)" "polyethylene glycol 200 di(2-ethylhexoate)" "hexanoic acid, 2-ethyl-, 1,1'-(oxybis(2,1-ethanediyloxy-2,1-ethanediyl)) ester" "hexanoic acid, 2-ethyl-, 1,1'-[oxybis(2,1-ethanediyloxy-2,1-ethanediyl)] ester" "hexanoic acid, 2-ethyl-, oxybis(2,1-ethyldiyloxy-2,1-ethanediyl)ester" "hexanoic acid, 2-ethyl-, oxybis(2,1-ethyldiyloxy-2,1-ethanediyl)ester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1580470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1208.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-789420.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl dodecanoate" "dodecanoic acid, methyl ester" "lauric acid methyl ester" "lauric acid, methyl ester" "methyl laurinate" "methyl dodecylate" "uniphat a40" "methyl n-dodecanoate" "stepan c40" "dodecanoic acid methyl ester" "formyl dodecanoate" "dodecanoic acid methyl ester (fame mix)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -628930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     713.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-251790.0
 }

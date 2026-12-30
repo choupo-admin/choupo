@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranylethane-1,1-diol" "chloroacetaldehyde hydrate" "2-chloro-1,1-ethanediol" "1,1-ethanediol, 2-chloro-" "2-chloro-1,1-dihydroxyethane" "sjphlqdikup@" "acetaldehyde, chloro-, hydrate (6ci)" "1,1-ethanediol,2-chloro- (8ci,9ci)" "acetaldehyde,chloro-, hydrate (6ci); 2-chloro-1,1-ethanediol; chloroacetaldehyde hydrate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -410090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     359.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-322050.0
 }

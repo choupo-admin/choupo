@@ -35,6 +35,7 @@ groups
 aliases     ( "5-bromanylpent-2-ene" "2-pentene, 5-bromo-" "2-pentene, 5-bromo-, (2e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     395.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=85760.0
 }

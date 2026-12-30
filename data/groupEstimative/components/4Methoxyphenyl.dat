@@ -37,6 +37,7 @@ groups
 aliases     ( "methoxycyclohexatriene" "para-methoxyphenyl" "p-methoxyphenyl radical" "p-methoxyphenyl" "4-methoxyphenyl radical" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -85590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     299.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=4170.0
 }

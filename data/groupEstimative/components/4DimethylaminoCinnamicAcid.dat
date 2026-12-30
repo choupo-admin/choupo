@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-3-[4-(dimethylamino)phenyl]prop-2-enoic acid" "p-(dimethylamino)cinnamic acid" "4-(n,n-dimethylamino)cinnamic acid" "4-dimethylaminocinnamic acid" "(2e)-3-[4-(dimethylamino)phenyl]prop-2-enoic acid" "3-(4-(dimethylamino)phenyl)acrylic acid" "3-[4-(dimethylamino)phenyl]acrylic acid" "4-dimethylamino cinnamic acid" "p-dimethylaminocinnamic acid" "p-n,n-dimethylaminocinnamic acid" "4-(n,n-dimethyamino)cinnamic acid" "(e)-3-(4-(dimethylamino)phenyl)acrylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -210830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     534.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-8390.0
 }

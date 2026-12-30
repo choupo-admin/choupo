@@ -35,6 +35,7 @@ groups
 aliases     ( "[10,13-dimethyl-17-(6-methylheptan-2-yl)-2,3,8,9,11,12,14,15,16,17-decahydro-1h-cyclopenta[a]phenanthren-3-yl] benzoate" "4,6-cholestadien-3beta-ol, benzoate" "cholesta-4,6-dien-3beta-yl benzoate" "cholesta-4,6-dien-3-ol, benzoate, (3beta)-" "cholesta-4,6-dien-3-ol, 3-benzoate, (3beta)-" "cholesta-4,6-dien-3-ol, benzoate, (3.beta.)-" "cholesta-4,6-dien-3-ol, 3-benzoate, (3.beta.)-" "[(3s,8s,9s,10r,13r,14s,17r)-10,13-dimethyl-17-[(2r)-6-methylheptan-2-yl]-2,3,8,9,11,12,14,15,16,17-decahydro-1h-cyclopenta[a]phenanthren-3-yl] benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -502450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1075.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=231240.0
 }

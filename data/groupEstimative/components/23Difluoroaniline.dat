@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-bis(fluoranyl)aniline" "2,3-difluorobenzenamine" "2,3-difluorophenylamine" "benzenamine, 2,3-difluoro-" "zr bf cf" "2,3-difluoroaniline," "2,3-difluoro-phenylamine" "(2,3-difluoro-pentyl)-benzene" "yccqgfyavutqfk-uhfffaoysa-" "wt141" "4519-40-8 2,3-difluoroaniline" "aniline,2,3-difluoro- (7ci,8ci);2,3-difluorophenylamine;benzenamine,2,3-difluoro-;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -312010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     385.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-230380.0
 }

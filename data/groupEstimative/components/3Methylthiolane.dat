@@ -35,6 +35,7 @@ groups
 aliases     ( "thiophene, tetrahydro-3-methyl-" "3-methyl tetrahydrothiophene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -40790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     350.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=67630.0
 }

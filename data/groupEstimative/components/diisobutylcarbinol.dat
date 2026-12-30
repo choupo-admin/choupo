@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-dimethylheptan-4-ol" "2,6-dimethyl-4-heptanol" "4-heptanol, 2,6-dimethyl-" "diisobutyl carbinol" "sec-nonyl alcohol" "nonyl alcohol, secondary" "2,6-dimethyl heptanol-4" "4-hydroxy-2,6-dimethyl heptane" "2,6-dimethylheptanol-4" "4-heptanol,6-dimethyl-" "2,6-dimethyl- 4-heptanol" "4-heptanol,2,6-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -397160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     528.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-119240.0
 }

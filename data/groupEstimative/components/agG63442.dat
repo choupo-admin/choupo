@@ -40,6 +40,7 @@ groups
 aliases     ( "n,n-dimethylcyclohexanamine;methanoic acid" "formic acid compd. with n,n-dimethylcyclohexanamine (1:1)" "formic acid, compd. with n,n-dimethylcyclohexanamine (1:1)" "n,n-dimethylcyclohexanamine; formic acid" "n,n-dimethylcyclohexanamine, formate salt" "formic acid, compound with n,n-dimethylcyclohexylamine (1:1)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -513320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     664.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-236160.0
 }

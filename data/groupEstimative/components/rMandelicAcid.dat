@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-2-oxidanyl-2-phenyl-ethanoic acid" "d-mandelic acid" "(-)-mandelic acid" "(r)-(-)-mandelic acid" "(r)-alpha-hydroxyphenylacetic acid" "(r)-2-hydroxy-2-phenylacetic acid" "d-(-)-mandelic acid" "d(-)-mandelic acid" "r(-)-mandelic acid" "r-(-) mandelic acid" "r-(-)-mandelic acid" "d-2-phenylglycolic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -479700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     455.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-354280.0
 }

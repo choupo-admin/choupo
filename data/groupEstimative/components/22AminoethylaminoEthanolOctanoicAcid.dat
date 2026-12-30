@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-azanylethylamino)ethanol;octanoic acid" "reaction products of octanoic acid with aminoethylethanolamine" "caprylic acid, aminoethylethanolamine reaction product" "octanoic acid - 2-[(2-aminoethyl)amino]ethanol (1:1)" "octanoic acid, reaction products with 2-((2-aminoethyl)amino)ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -817870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     927.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-379490.0
 }

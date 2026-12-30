@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(tert-butyl)benzoic acid" "2-tert-butylbenzoicacid" "tert-butylbenzoic acid" "2-tert-butyl-benzoic acid" "benzoic acid,2-(1,1-dimethylethyl)-" "benzoic acid, 2-(1,1-dimethylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -404330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     486.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-196550.0
 }

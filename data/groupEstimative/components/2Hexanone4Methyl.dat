@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methylhexan-2-one" "4-methyl-2-hexanone" "methyl 2-methylbutyl ketone" "3-methyl-5-hexanone" "agn-pc-0ciw5k" "2-hexanone, 4-methyl- (8ci)(9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -305670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     445.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-123300.0
 }

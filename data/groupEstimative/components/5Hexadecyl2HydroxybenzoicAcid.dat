@@ -35,6 +35,7 @@ groups
 aliases     ( "5-hexadecyl-2-oxidanyl-benzoic acid" "benzoic acid, 5-hexadecyl-2-hydroxy-" "5-hexadecylsalicylic acid" "benzoic acid,5-hexadecyl-2-hydroxy-" "salicylicacid, 5-hexadecyl- (8ci); 5-hexadecylsalicylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -820570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1018.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-252970.0
 }

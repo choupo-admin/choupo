@@ -35,6 +35,7 @@ groups
 aliases     ( "n-ethyl-3-oxidanyl-2-phenyl-n-(pyridin-4-ylmethyl)propanamide" "mydriaticum" "tropicacyl" "minims tropicamide" "mydriafair" "mydriacyl" "mydrum" "paremyd" "ocu-tropic" "bistropamide" "tropicamida" "tropicamidum" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -90920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     702.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=236730.0
 }

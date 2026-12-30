@@ -35,6 +35,7 @@ groups
 aliases     ( "7-oxabicyclo(2.2.1)heptane, 2,3-bis(methylene)-" "7-oxabicyclo[2.2.1]heptane,2,3-bis(methylene)-" "piphvrhnozvjih-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -32530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     203.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=145920.0
 }

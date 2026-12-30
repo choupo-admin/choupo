@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(phenylcarbonyloxy)benzoic acid" "4-benzoyloxybenzoic acid" "benzoic acid, 4-(benzoyloxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -538250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     586.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-372090.0
 }

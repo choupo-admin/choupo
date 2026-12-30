@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(2,5-dimethoxyphenyl)propan-1-ol" "benzenepropanol, 2,5-dimethoxy-" "benzenepropanol,2,5-dimethoxy-" "1-propanol,3-(2,5-dimethoxyphenyl)- (8ci); 3-(2,5-dimethoxyphenyl)propanol;3-(2,5-dimethoxyphenyl)propyl alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -473450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     539.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-211930.0
 }

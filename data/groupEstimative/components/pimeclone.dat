@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(piperidin-1-ylmethyl)cyclohexan-1-one" "2-(1-piperidinylmethyl)cyclohexanone" "2-(piperidin-1-ylmethyl)cyclohexanone" "na-66" "2-(piperidylmethyl)cyclohexan-1-one" "cyclohexanone, 2-(1-piperidinylmethyl)-" "2-(1-piperidinylmethyl)-cyclohexanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -226040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     522.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=107060.0
 }

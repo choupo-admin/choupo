@@ -35,6 +35,7 @@ groups
 aliases     ( "1-methyl-2-[2-(2-methylphenyl)ethyl]benzene" "benzene, 1,1'-(1,2-ethanediyl)bis*2-methyl-" "benzene, 1,1'-(1,2-ethanediyl)bis[2-methyl-" "benzene, 1,1'-(1,2-ethanediyl)bis(2-methyl-" "1,2-bis(2-methylphenyl)ethane" "benzene, methyl[(methylphenyl)ethyl]-" "benzene,1'-(1,2-ethanediyl)bis[2-methyl-" "2-methyl-1-[2-(2-methylphenyl)ethyl]benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   76550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     554.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=289400.0
 }

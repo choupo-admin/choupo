@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethyl-[2-(trimethylsilylmethyl)phenyl]silane" "2,.alpha.-bis(trimethylsilyl)toluene" "toluene, .alpha.,2-bis(trimethylsilyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -309830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     802.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-48160.0
 }

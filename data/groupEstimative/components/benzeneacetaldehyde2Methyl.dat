@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-methylphenyl)ethanal" "(2-methylphenyl)acetaldehyde" "o-tolyl-acetaldehyde" "2-(2-methylphenyl)acetaldehyde" "m-methylphenylacetaldehyde" "agn-pc-0cxnz2" "2-tolylacetaldehyde" "2-o-tolylacetaldehyde" "2-methyl-benzeneacetaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -89610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     412.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=28160.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n'-diethylethanediamide" "nn'-diethyloxamide" "ethanediamide, n,n'-diethyl-" "n-ethyl-n'-ethylethane-1,2-diamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -285390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     524.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-79420.0
 }

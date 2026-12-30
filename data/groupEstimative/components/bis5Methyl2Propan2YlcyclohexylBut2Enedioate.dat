@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(5-methyl-2-propan-2-yl-cyclohexyl) but-2-enedioate" "agn-pc-00lx4d" "bis[(1r,2s,5r)-5-methyl-2-propan-2-ylcyclohexyl] (z)-but-2-enedioate" "2-butenedioic acid(2e)-, bis[(1r,2s,5r)-5-methyl-2-(1-methylethyl)cyclohexyl] ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1039310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     937.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-376140.0
 }

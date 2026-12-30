@@ -35,6 +35,7 @@ groups
 aliases     ( "4-ethenylbenzoic acid" "p-vinylbenzoic acid" "4-carboxystyrene" "benzoic acid, 4-ethenyl-" "irqweodkxldorp-uhfffaoysa-" "4-vinyl-benzoic acid" "styrene-4-carboxylic acid" "agn-pc-0d73mx" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -228870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     442.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-128390.0
 }

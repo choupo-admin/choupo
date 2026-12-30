@@ -35,6 +35,7 @@ groups
 aliases     ( "hexane-1,6-diol" "hexamethylene glycol" "hexamethylenediol" "1,6-dihydroxyhexane" ".alpha.,.omega.-hexanediol" "alpha,omega-hexanediol" "1,6-hexylene glycol" "1,6-hexanediol solution" "hez" ".omega.-hexanediol" "agn-pc-0cri4t" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -471630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     491.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-274000.0
 }

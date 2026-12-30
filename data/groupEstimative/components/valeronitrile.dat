@@ -35,6 +35,7 @@ groups
 aliases     ( "pentanenitrile" "butyl cyanide" "n-valeronitrile" "1-cyanobutane" "1-butyl cyanide" "n-butyl cyanide" "agn-pc-0d3aby" "1-butyl cyanide;1-cyanobutane;butane, 1-cyano-;butyl cyanide;n-butyl cyanide;n-pentanenitrile;n-valeronitrile;pentanenitrile;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   18350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     356.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=124400.0
 }

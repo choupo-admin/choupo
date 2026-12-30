@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclobutane-1,1-dicarboxylic acid" "cyclobutanedicarbonic acid" "1,1-cyclobutanedicarboxylicacid" "1,1-cyclobutane dicarboxylic acid" "1,1-cyclobutanedicarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -785830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     495.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-645020.0
 }

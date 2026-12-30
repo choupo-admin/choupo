@@ -35,6 +35,7 @@ groups
 aliases     ( "3-propylpentanedioic acid" ".beta.-n-propylglutaric acid" "3-propyl glutaric acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -914270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     564.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-673780.0
 }

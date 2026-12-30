@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4,5-trimethylaniline" "benzenamine, 2,4,5-trimethyl-" "aniline, 2,4,5-trimethyl-" "psi-cumidine" "2,4,5-trimethylphenylamine" "2,4,5-trimethylbenzenamine" ".psi.-cumidine" "1,2,4-trimethyl-5-aminobenzene" "1-amino-2,4,5-trimethylbenzene" "2,5-trimethylanilin" "2,5-trimethylaniline" "aniline,4,5-trimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   6820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     433.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=174870.0
 }

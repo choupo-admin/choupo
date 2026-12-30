@@ -35,6 +35,7 @@ groups
 aliases     ( "2-cyclopropene-1-carboxylic acid, 2,3-diphenyl-, methyl ester" "methyl 1,2-diphenyl-cyclopropene-3-carboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -130790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     516.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=78160.0
 }

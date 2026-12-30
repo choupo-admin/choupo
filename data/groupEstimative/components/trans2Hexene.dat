@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-hex-2-ene" "(e)-2-hexene" "2-hexene, (e)-" "hexene, isomers" "hexene, isomer" "2-hexene" "2-hexene (cis+trans)" "2-hexene, (2e)-" "2-hexene,c&t" "trans-hex-2-ene" "2e-hexene" "poly(methylpentene)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -49950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     383.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=79860.0
 }

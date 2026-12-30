@@ -35,6 +35,7 @@ groups
 aliases     ( "[2,2-bis(chloranyl)-1-phenyl-ethyl]benzene" "(2,2-dichloro-1-phenylethyl)benzene" "benzene, 1,1'-(2,2-dichloroethylidene)bis-" "benzene,1,1'-(2,2-dichloroethylidene)bis-" "(2,2-dichloroethane-1,1-diyl)dibenzene" "(2,2-dichloro-1-phenylethyl)benzene;1,1-dichloro-2,2-diphenylethane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   98730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     536.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=263080.0
 }

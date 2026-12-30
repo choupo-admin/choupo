@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxyethanamide" "acetamide, 2-methoxy-" "2-methoxy-acetamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -316260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     362.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-193090.0
 }

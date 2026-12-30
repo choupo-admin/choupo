@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanylhexan-1-ol" "2-aminohexan-1-ol" "butylethanolamine" "dl-norleucinol" "2-amino-1-hexanol" "1-hexanol, 2-amino-" "(s)-(+)-2-amino-1-hexanol" "dpeotcpcyhsvtc-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -290890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-73170.0
 }

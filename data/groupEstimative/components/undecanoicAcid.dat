@@ -35,6 +35,7 @@ groups
 aliases     ( "undecylic acid" "n-undecanoic acid" "n-undecoic acid" "n-undecylic acid" "undecoic acid" "1-decanecarboxylic acid" "undecans" "undekansaeure" "undecanoate" "hendecanoate" "undecylate" "n-undecanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -620640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     637.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-302170.0
 }

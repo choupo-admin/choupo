@@ -35,6 +35,7 @@ groups
 aliases     ( "(8r,9s,13s,14s,16r,17r)-13-methyl-6,7,8,9,11,12,14,15,16,17-decahydrocyclopenta[a]phenanthrene-3,16,17-triol" "oestriol" "ovestin" "trihydroxyestrin" "estratriol" "ovestrion" "tridestrin" "16alpha-hydroxyestradiol" "deuslon-a" "aacifemine" "destriol" "oestratriol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -511260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     584.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-95370.0
 }

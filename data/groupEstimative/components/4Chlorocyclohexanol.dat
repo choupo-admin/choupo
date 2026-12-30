@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranylcyclohexan-1-ol" "4-chlorocyclohexan-1-ol" "cyclohexanol, 4-chloro-, trans-" "trans-4-chloro-cyclohexanol" "1-chloro-4-hydroxycyclohexane" "4-chloro-1-cyclohexanol" "trans-4-chlorocyclohexanol" "cyclohexanol, 4-chloro-, cis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -301160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     401.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-132370.0
 }

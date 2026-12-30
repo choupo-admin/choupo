@@ -36,6 +36,7 @@ groups
 aliases     ( "o6-[2-[2-[(2s)-2-[(2s)-2-oxidanylpropoxy]propoxy]ethoxy]ethyl] o5-[(2s)-2-oxidanylpropyl] (1s,4r,5r,6s)-1,2,3,4,7,7-hexakis(chloranyl)bicyclo[2.2.1]hept-2-ene-5,6-dicarboxylate" "bicyclo(2.2.1)hept-5-ene-2,3-dicarboxylic acid, 1,4,5,6,7,7-hexachloro-, 2-(2-(2-(2-(2-hydroxypropoxy)propoxy)ethoxy)ethyl) 3-(2-hydroxypropyl) ester" "bicyclo(2.2.1)hept-5-ene-2,3-dicarboxylic acid, 1,4,5,6,7,7-hexachloro-, 2-(2-(2-(2-hydroxypropoxy)propoxy)ethoxy)ethyl 2-hydroxypropyl ester" "6-o-[2-[2-[(2s)-2-[(2s)-2-hydroxypropoxy]propoxy]ethoxy]ethyl] 5-o-[(2s)-2-hydroxypropyl] (1s,4r,5r,6s)-1,2,3,4,7,7-hexachlorobicyclo[2.2.1]hept-2-ene-5,6-dicarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1784390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1294.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1073420.0
 }

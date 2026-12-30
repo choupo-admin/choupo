@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propenoic acid, homopolymer, compd. with morpholine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -543800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     539.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-319020.0
 }

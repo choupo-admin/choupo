@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-dimethylpentanedioic acid" "2,2-dimethylglutaricacid" ".alpha.,.alpha.-dimethylglutaric acid" "2,2-dimethyl glutaric acid" "pentanedioic acid, dimethyl-" "pentanedioic acid,2-dimethyl-" "2,2-dimethyl-pentanedioic acid" "glutaric acid, 2,2-dimethyl-" "btudgpvtcynylk-uhfffaoysa-" "2,2-dimethylpentane-1,5-dioic acid" "alpha,alpha-dimethylglutaric acid (2,2)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -897100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     496.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-676920.0
 }

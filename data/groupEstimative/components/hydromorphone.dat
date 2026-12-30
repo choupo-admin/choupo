@@ -35,6 +35,7 @@ groups
 aliases     ( "(4r,4ar,7ar,12bs)-3-methyl-9-oxidanyl-1,2,4,4a,5,6,7a,13-octahydro-4,12-methanobenzofuro[3,2-e]isoquinoline-7-one" "dihydromorphinone" "dilaudid" "dimorphone" "idromorfone" "hydromorphon" "laudacon" "dimo" "dihydromorfinon" "hidromorfona" "hydromorfona" "hydromorphonum" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -247500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     300.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=182470.0
 }

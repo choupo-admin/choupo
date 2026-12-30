@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propan-2-yl-1,3-dioxolane" "1,3-dioxolane, 2-(1-methylethyl)-" "1,3-dioxolane, 2-isopropyl-" "1, 2-isopropyl-" "1,3-dioxolane,2-(1-methylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -375970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     227.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-138490.0
 }

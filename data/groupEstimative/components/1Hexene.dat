@@ -35,6 +35,7 @@ groups
 aliases     ( "hex-1-ene" "hexene-1" "butylethylene" "1-n-hexene" "hexylene" "butyl ethylene" "dialene 6" "n-hexene" "alkenes, c6-7 alpha-" "alkenes, c6-9 alpha-" "1-hexene,99%" "(c6-c7) alpha olefins(petroleum)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -41740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     385.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=87480.0
 }

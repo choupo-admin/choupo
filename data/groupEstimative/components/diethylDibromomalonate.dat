@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl 2,2-bis(bromanyl)propanedioate" "ethyl dibromomalonate" "diethyl 2,2-dibromomalonate" "propanedioic acid, dibromo-, diethyl ester" "propanedioic acid, 2,2-dibromo-, 1,3-diethyl ester" "diethyl 2,2-dibromopropanedioate" "1,3-diethyl 2,2-dibromopropanedioate" "malonic acid, dibromo-, diethyl ester" "diethyl 2,2-dibromopropane-1,3-dioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -778460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     594.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-581200.0
 }

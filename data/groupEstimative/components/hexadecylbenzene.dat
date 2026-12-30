@@ -35,6 +35,7 @@ groups
 aliases     ( "benzene, hexadecyl-" "1-phenylhexadecane" "hexadecane, 1-phenyl-" "cetylbenzene" "phenyl hexadecane" "n-hexadecylbenzene" "hexadecane,1-phenyl- (6ci,7ci,8ci); 1-phenylhexadecane; hexadecane, 1(or 16)-phenyl-;hexadecylbenzene; hexadecylbenzol; n-hexadecylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -260880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     906.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=246770.0
 }

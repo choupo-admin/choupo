@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 6-(2-oxidanylidenecyclopentyl)hexanoate" "cyclopentanehexanoicacid, 2-oxo-, ethyl ester" "ethyl 6-(2-oxocyclopentyl)hexanoate;ethyl 6-(2-oxocyclopentyl)hexanoate 96%" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -706150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     584.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-337830.0
 }

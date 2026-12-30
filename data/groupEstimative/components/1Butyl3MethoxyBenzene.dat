@@ -35,6 +35,7 @@ groups
 aliases     ( "benzene,1-butyl-3-methoxy-" "1-butyl-3-methoxybenzene" "benzene, 1-butyl-3-methoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -177530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     483.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=39520.0
 }

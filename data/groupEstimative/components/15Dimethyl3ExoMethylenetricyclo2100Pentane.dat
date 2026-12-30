@@ -35,6 +35,7 @@ groups
 aliases     ( "1,5-dimethyl-3-exo-methylenetricyclo(2.1.0.0)pentane" "1,5-dimethyl-3-methylidenetricyclo[2.1.0.02,5]pentane" "1,5-dimethyl-3-exo-methylenetricyclo[2.1.0.02,5]pentane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   128970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     187.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=281520.0
 }

@@ -36,6 +36,7 @@ groups
 aliases     ( "2,5-bis(chloranyl)-2,5-dimethyl-hexane" "dichlorodimethylhexane" "2,5-dichlor-2,5-dimethylhexan" "2,5-dimethyl-2,5-dichlorohexane" "2,5-dichloro-2,5-dimethyl-hexane" "hexane, 2,5-dichloro-2,5-dimethyl-" "hexane,5-dichloro-2,5-dimethyl-" "hexane,2,5-dichloro-2,5-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -257430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     456.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1700.0
 }

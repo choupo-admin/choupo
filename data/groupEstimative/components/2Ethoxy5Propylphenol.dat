@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethoxy-5-propyl-phenol" "phenol, 2-ethoxy-5-propyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -354840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     509.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-115100.0
 }

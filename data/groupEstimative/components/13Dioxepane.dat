@@ -35,6 +35,7 @@ groups
 aliases     ( "1,3-dioxepan" "tetramethylene formal" "1,3-dioxacycloheptane" "1,4-butanediol formal" "formaldehyde, cyclic tetramethylene acetal" "tetramethyl ene formal" "1,3-dioxepin, tetrahydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -342030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     279.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-160960.0
 }

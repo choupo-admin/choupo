@@ -35,6 +35,7 @@ groups
 aliases     ( "5,12-bis(phenylethynyl)-5,12-dihydrotetracene-5,12-diol" "5,12-naphthacenediol, 5,12-dihydro-5,12-bis(2-phenylethynyl)-" "5,12-naphthacenediol, 5,12-dihydro-5,12-bis(phenylethynyl)-" "5,12-dihydro-5,12-bis(phenylethynyl)naphthacene-5,12-diol" "5,12-naphthacenediol,5,12-dihydro-5,12-bis(2-phenylethynyl)-" "5,12-naphthacenediol,5,12-dihydro-5,12-bis(phenylethynyl)- (8ci,9ci); 5,12-dihydroxy-5,12-bis(phenylethynyl)-5,12-dihydronaphthacene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   686930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     959.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=948920.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2a,4a,6a,6b-tetrahydrocyclopenta(cd)pentalene" "2a,4a,6a,6b-tetrahydrocyclopenta[cd]pentalene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   115510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     140.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=285640.0
 }

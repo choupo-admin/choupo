@@ -35,6 +35,7 @@ groups
 aliases     ( "3-phenoxypropyl 2-methylprop-2-enoate" "2-propenoic acid, 2-methyl-, 3-phenoxypropyl ester" "methacrylic acid, 3-phenoxypropyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -408980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     609.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-165090.0
 }

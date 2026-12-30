@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r,7s,8r)-7-(hydroxymethyl)-2,3,5,6,7,8-hexahydro-1h-pyrrolizin-1-ol" "mikanecine" "platynecin" "mikanecin" "platynecine (8ci)" "1h-pyrrolizine-1-methanol, hexahydro-7-hydroxy-, (1s-(1alpha,7alpha,7abeta))- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -326280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     382.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-44690.0
 }

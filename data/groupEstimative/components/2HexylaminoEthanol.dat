@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(hexylamino)ethan-1-ol" "ethanol, 2-(hexylamino)-" "2-hexylaminoethanol" "ethanol,2-(hexylamino)-" "2-(hexylamino)ethanol;2-hexyl ethanolamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -307210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     559.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-30950.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[4,4-bis(4-fluorophenyl)butyl]-4-[4-chloranyl-3-(trifluoromethyl)phenyl]piperidin-4-ol" "semap" "1-(4,4-bis(4-fluorophenyl)butyl)-4-(4-chloro-3-(trifluoromethyl)phenyl)piperidin-4-ol" "penfluridolum [inn-latin]" "mcn-jr-16,341" "4-piperidinol, 1-(4,4-bis(4-fluorophenyl)butyl)-4-(4-chloro-3-(trifluoromethyl)phenyl)-" "1-[4,4-bis(4-fluorophenyl)butyl]-4-[4-chloro-3-(trifluoromethyl)phenyl]-4-piperidinol" "4-piperidinol, 1-[4,4-bis(4-fluorophenyl)butyl]-4-[4-chloro-3-(trifluoromethyl)phenyl]-" "1-(4,4-bis(p-fluorophenyl)butyl)-4-(4-chloro-alpha,alpha,alpha-trifluoro-m-tolyl)-4-piperidinol" "4-piperidinol, 1-(4,4-bis(p-fluorophenyl)butyl)-4-(4-chloro-alpha,alpha,alpha-trifluoro-m-tolyl)-" "4-piperidinol, 4-(4-chloro-alpha,alpha,alpha-trifluoro-m-tolyl)-1-(4,4-bis(p-fluorophenyl)butyl)-" "hydroxamates" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -976840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1132.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-496970.0
 }

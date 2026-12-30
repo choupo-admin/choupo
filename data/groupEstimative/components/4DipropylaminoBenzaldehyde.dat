@@ -40,6 +40,7 @@ groups
 aliases     ( "p-(dipropylamino)benzaldehyde" "benzaldehyde, 4-(dipropylamino)-" "4-dipropylamino-benzaldehyde" "benzaldehyde,4-(dipropylamino)-" "4-(n,n-dipropylamino)benzaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   57390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     646.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=316100.0
 }

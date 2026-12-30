@@ -35,6 +35,7 @@ groups
 aliases     ( "(8-methyl-8-azabicyclo[3.2.1]octan-3-yl) (e)-2-methylbut-2-enoate" "tropigline" "tropiglina" "tropiglinum" "tropintiglinat" "tropyl 2,3-dimethylacrylate" "3alpha-tropanyl (e)-2-methylcrotonat" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -334870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     516.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=32350.0
 }

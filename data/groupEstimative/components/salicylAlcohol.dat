@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(hydroxymethyl)phenol" "2-hydroxybenzyl alcohol" "saligenin" "2-methylolphenol" "benzenemethanol, 2-hydroxy-" "o-hydroxybenzyl alcohol" "saligenol" "diathesin" "o-methylolphenol" "2-hydroxybenzenemethanol" "salicylalkohol" "2-hydroxymethylphenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -280820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     399.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-170970.0
 }

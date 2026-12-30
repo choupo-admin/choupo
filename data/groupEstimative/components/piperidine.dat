@@ -35,6 +35,7 @@ groups
 aliases     ( "hexahydropyridine" "azacyclohexane" "cyclopentimine" "pentamethylenimine" "pentamethyleneimine" "cypentil" "perhydropyridine" "pyridine, hexahydro-" "azinane" "piperidin" "pentamethyleneamine" "piperidine solution" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -34060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     356.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=111090.0
 }

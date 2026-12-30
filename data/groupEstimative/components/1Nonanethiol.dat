@@ -35,6 +35,7 @@ groups
 aliases     ( "nonane-1-thiol" "n-nonyl mercaptan" "nonylthiol" "nonyl mercaptan" "mercaptan c9" "1-nonyl mercaptan" "n-nonylmercaptan" "q791" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -190610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     569.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=54290.0
 }

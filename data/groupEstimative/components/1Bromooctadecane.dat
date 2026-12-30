@@ -35,6 +35,7 @@ groups
 aliases     ( "1-bromanyloctadecane" "octadecyl bromide" "stearyl bromide" "octadecane, 1-bromo-" "n-octadecyl bromide" "bromooctadecane" "octadecane,1-bromo" "octadecyl bromide; stearyl bromide" "i872" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -388520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     908.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=115000.0
 }

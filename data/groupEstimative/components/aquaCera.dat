@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-hydroxyethyloxy)ethyl octadecanoate" "diglycol monostearate" "cerasynt" "glyco stearin" "cerasynt special" "diethylene glycol monostearate" "clindrol sdg" "diethylene glycol stearate" "emcol ets" "peg-2 stearate" "octadecanoic acid, 2-(2-hydroxyethoxy)ethyl ester" "diglycol stearate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1099140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1126.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-417830.0
 }

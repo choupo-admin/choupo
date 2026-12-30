@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[(3-ethyl-9,10-dimethoxy-2,3,4,6,7,11b-hexahydro-1h-benzo[a]quinolizin-2-yl)methyl]-7-methoxy-1,2,3,4-tetrahydroisoquinolin-6-ol" "emetan-6'-ol, 7',10,11-trimethoxy-" "(2xi,14xi)-7',10,11-trimethoxyemetan-6'-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -488430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     799.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=240760.0
 }

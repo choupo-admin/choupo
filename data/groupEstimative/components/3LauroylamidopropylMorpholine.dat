@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(3-morpholin-4-ylpropyl)dodecanamide" "dodecanamide, n-(3-(4-morpholinyl)propyl)-" "dodecanamide, n-[3-(4-morpholinyl)propyl]-" "n-(3-morpholinopropyl)dodecanamide" "n-[3-(morpholin-4-yl)propyl]dodecanamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -478250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     920.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=138490.0
 }

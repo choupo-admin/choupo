@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2,5-dimethylphenoxy)ethanoic acid" "2,5-dimethylphenoxyacetic acid" "2-(2,5-dimethylphenoxy)acetic acid" "2,5-xylyloxyacetic acid" "acetic acid, (2,5-dimethylphenoxy)-" "acetic acid,2-(2,5-dimethylphenoxy)-" "2,5-dimethylphenoxyacetic acid, 98+%" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -518630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     491.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-322440.0
 }

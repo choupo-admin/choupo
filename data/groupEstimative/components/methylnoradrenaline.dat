@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(2-azanyl-1-oxidanyl-propyl)benzene-1,2-diol" "isoadrenaline" "alpha-methylnorepinephrine" "nordefrin" "dioxynorepinephrine" "nordephrine" "dihydroxyphenylpropanolamine" "l-alpha-methylnorepinephrine" "1,2-benzenediol, 4-(2-amino-1-hydroxypropyl)-" "(+-)-3,4-dihydroxynorephedrine" "nordefrin (unspecified)" "2-amino-1-(3,4-dihydroxyphenyl)propan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -476180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     536.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-247180.0
 }

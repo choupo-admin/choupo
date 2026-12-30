@@ -35,6 +35,7 @@ groups
 aliases     ( "(2e,4e,6e,8e)-3,7-dimethyl-9-(2,6,6-trimethylcyclohexen-1-yl)nona-2,4,6,8-tetraenoic acid" "tretinoin" "vitamin a acid" "trans-retinoic acid" "all-trans-retinoic acid" "atra" "retin-a" "airol" "dermairol" "vesanoid" "aberel" "aknoten" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -252700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     942.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=107050.0
 }

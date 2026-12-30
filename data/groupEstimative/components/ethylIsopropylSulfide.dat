@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethylsulfanylpropane" "propane, 2-(ethylthio)-" "sulfide, ethyl isopropyl" "isopropyl ethyl sulfide" "ethyl isopropyl sulphide" "2-methyl-3-thiapentane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -109940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     402.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=21900.0
 }

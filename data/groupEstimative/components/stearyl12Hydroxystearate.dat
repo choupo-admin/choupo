@@ -35,6 +35,7 @@ groups
 aliases     ( "octadecyl 12-oxidanyloctadecanoate" "octadecyl 12-hydroxyoctadecanoate" "octadecanoic acid, 12-hydroxy-, octadecyl ester" "octadecanoic acid,12-hydroxy-, octadecyl ester" "itohwax e230; octadecyl 12-hydroxystearate; stearyl 12-hydroxystearate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1261160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1650.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-197390.0
 }

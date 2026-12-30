@@ -35,6 +35,7 @@ groups
 aliases     ( "2-dodecylcyclobutan-1-one" "2-dodecyl cyclobutanone" "cyclobutanone,2-dodecyl-" "cyclobutanone, 2-dodecyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -444630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     630.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=9900.0
 }

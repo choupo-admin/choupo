@@ -35,6 +35,7 @@ groups
 aliases     ( "n2-[2-(dimethylamino)ethyl]benzene-1,2-diamine" "n-(beta-dimethylaminoethyl)-o-phenylenediamine" "2-n-(2-dimethylaminoethyl)benzene-1,2-diamine" "1,2-benzenediamine,n1-[2-(dimethylamino)ethyl]-" "1,2-benzenediamine,n-[2-(dimethylamino)ethyl]- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   130120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     541.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=402720.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(aminomethyl)-3,5,5-trimethyl-cyclohexan-1-amine;butyl prop-2-enoate;prop-2-enoic acid" "butyl acrylate, acrylic acid, isophoronediamine polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -984360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1372.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-439650.0
 }

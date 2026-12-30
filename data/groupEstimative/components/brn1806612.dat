@@ -35,6 +35,7 @@ groups
 aliases     ( "bis[2-(2-ethylbutoxy)ethyl] hexanedioate" "di-2-(2-ethylbutoxy)ethyl adipate" "adipic acid, di(2-(2-ethylbutoxy)ethyl) ester" "adipic acid, bis(2-(2-ethylbutoxy)ethyl) ester" "bis(2-(2-ethylbutoxy)ethyl) adipate" "bis[2-(2-ethylbutoxy)ethyl] adipate" "hexanedioic acid, bis(2-(2-ethylbutoxy)ethyl) ester" "hexanedioic acid, bis[2-(2-ethylbutoxy)ethyl] ester" "di-(2-(2-ethylbutoxy)ethyl)ester kyseliny adipove" "hexanedioic acid,1,6-bis[2-(2-ethylbutoxy)ethyl] ester" "adipicacid, bis[2-(2-ethylbutoxy)ethyl] ester (8ci); hexanedioic acid,bis[2-(2-ethylbutoxy)ethyl] ester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1406970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1119.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-701260.0
 }

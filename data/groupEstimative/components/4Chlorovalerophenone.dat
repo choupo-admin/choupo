@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(4-chlorophenyl)pentan-1-one" "p-chloro valerophenone" "4'-chloropentanophenone" "p-chlorovalerophenone" "4-chlorophenyl-1-pentanone" "st035" "25017-08-7 4'-chlorovalerophenone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -173630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     532.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=3670.0
 }

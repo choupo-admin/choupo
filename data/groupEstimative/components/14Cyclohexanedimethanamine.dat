@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-(aminomethyl)cyclohexyl]methanamine" "bamch" "1,4-bis(aminomethyl)cyclohexane" "1,4-cyclohexanebis(methylamine)" "cyclohexane-1,4-diyldimethanamine" "1,4-cyclohexanedimethanamine, cis-" "cyclohex-1,4-ylenebis(methylamine)" "cis-1,4-bis(aminomethyl)cyclohexane" "1,4-cyclohexanedimethanamine, trans-" "trans-1,4-bis(aminomethyl)cyclohexane" "cyclohexane, 1,4-bis(aminomethyl)-" "[4-(aminomethyl)cyclohexyl]methylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -106890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     497.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=166120.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[3-[2,5-bis(oxidanyl)phenyl]propanoyl]cyclopentan-1-one" "cyclopentanone, 2-(3-(2,5-dihydroxyphenyl)-1-oxopropyl)-" "cyclopentanone, 2-[3-(2,5-dihydroxyphenyl)-1-oxopropyl]-" "2-[3-(2,5-dihydroxyphenyl)propanoyl]cyclopentan-1-one" "2-(3-(2,5-dihydroxyphenyl)-1-oxopropyl)cyclopentan-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -640180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     545.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-344790.0
 }

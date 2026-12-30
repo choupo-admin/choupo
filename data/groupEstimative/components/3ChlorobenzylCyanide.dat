@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3-chlorophenyl)ethanenitrile" "(3-chlorophenyl)acetonitrile" "m-chlorobenzyl cyanide" "2-(3-chlorophenyl)acetonitrile" "3-chlorophenylacetonitrile" "acetonitrile, (m-chlorophenyl)-" "3-chlorobenzeneacetonitrile" "benzeneacetonitrile, 3-chloro-" "(m-chlorophenyl)acetonitrile" "gtiklpycsampng-uhfffaoysa-" "m-chlorophenyl-acetonitrile" "benzeneacetonitrile, 3-chloro- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   165750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     394.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=240510.0
 }

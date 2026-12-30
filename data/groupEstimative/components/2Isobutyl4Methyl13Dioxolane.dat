@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methyl-2-(2-methylpropyl)-1,3-dioxolane" "1,3-dioxolane, 4-methyl-2-(2-methylpropyl)-" "1,3-dioxolane, 4-methyl-2-(2-methylpropyl), cis" "iso-valeraldehyde propyleneglycol acetal 2" "isovaleraldehyde propylene glycol acetal" "iso-valeraldehyde propyleneglycol acetal 1" "1,3-dioxolane, 4-methyl-2-(2-methylpropyl), trans" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -437590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     262.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-129360.0
 }

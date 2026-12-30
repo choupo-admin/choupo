@@ -35,6 +35,7 @@ groups
 aliases     ( "6-nonyloxan-2-one" "2h-pyran-2-one, tetrahydro-6-nonyl-" "5-tetradecanolide" "delta-tetradecanolide" "tetrahydro-6-nonyl-2h-pyran-2-one" ".delta.-nonyl-.delta.-valeralactone" "5-hydroxytetradecanoic acid delta-lactone" "delta-myristolactone" "a-tetradecalactone" "2h-pyran-2-one, tetrahydro-6-nonyl-, (s)-" "a-tetradecane lactone" "delta-tetradecanolactone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -582930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     682.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-194720.0
 }

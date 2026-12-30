@@ -35,6 +35,7 @@ groups
 aliases     ( "5,7-bis(fluoranyl)quinoline" "quinoline, 5,7-difluoro-" "5,7-difluoro-quinoline" "quinoline, 5,7-difluoro-;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -183860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     355.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-87870.0
 }

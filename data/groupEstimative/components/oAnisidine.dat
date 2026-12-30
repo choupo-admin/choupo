@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxyaniline" "2-anisidine" "o-aminoanisole" "o-methoxyaniline" "2-aminoanisole" "benzenamine, 2-methoxy-" "ortho-anisidine" "ortho-aminoanisole" "1-amino-2-methoxybenzene" "2-methoxy-1-aminobenzene" "o-methoxyphenylamine" "2-methoxybenzenamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -61180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     378.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=72290.0
 }

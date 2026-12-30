@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2-bis(4-methoxyphenyl)ethanone" "deoxyanisoin" "deoxy-4-anisoin" "4,4'-dimethoxydeoxybenzoin" "deoxy-p-anisoin" "4'-methoxy-2-(4-methoxyphenyl)acetophenone" "4-methoxybenzyl 4-methoxyphenyl ketone" "acetophenone, 4'-methoxy-2-(p-methoxyphenyl)-" "ethanone, 1,2-bis(4-methoxyphenyl)-" "1,2-bis(4-methoxyphenyl)ethan-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -300470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     603.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-49520.0
 }

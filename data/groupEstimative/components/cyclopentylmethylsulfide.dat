@@ -35,6 +35,7 @@ groups
 aliases     ( "methylsulfanylcyclopentane" "sulfide, cyclopentyl methyl" "cyclopentane, (methylthio)-" "agn-pc-0cq6rp" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -64820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     400.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=69310.0
 }

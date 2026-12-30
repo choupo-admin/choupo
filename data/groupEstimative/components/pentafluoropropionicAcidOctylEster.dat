@@ -35,6 +35,7 @@ groups
 aliases     ( "octyl 2,2,3,3,3-pentakis(fluoranyl)propanoate" "octyl 2,2,3,3,3-pentafluoropropanoate" "octyl pentafluoropropionate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1585700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     716.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1237000.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-chlorophenyl)-bis[4-(dimethylamino)phenyl]methanol" "2-chlorophenyl bis(4-dimethylaminophenyl) methanol" "(2-chlorophenyl)-bis(4-dimethylaminophenyl)methanol" "(2-chlorophenyl){bis[4-(dimethylamino)phenyl]}methanol" "benzenemethanol,2-chloro-a,a-bis[4-(dimethylamino)phenyl]-" "2-chloro-alpha,alpha-bis(4-(dimethylamino)phenyl)benzenemethanol" "benzenemethanol, 2-chloro-alpha,alpha-bis(4-(dimethylamino)phenyl)-" "benzenemethanol, 2-chloro-.alpha.,.alpha.-bis[4-(dimethylamino)phenyl]-" "methanol,(o-chlorophenyl)bis[p-(dimethylamino)phenyl]- (8ci); c.i. 42025b; c.i. pigmentblue 9, carbinol base; methylene cyanine n base" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   115470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     791.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=526770.0
 }

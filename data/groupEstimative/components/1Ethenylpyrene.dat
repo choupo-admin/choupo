@@ -35,6 +35,7 @@ groups
 aliases     ( "1-vinylpyrene" "3-vinylpyrene" "pyrene, 3-vinyl-" "pyrene, 1-ethenyl-" "pyrene, 1-ethenyl- (9ci)" "pyrene,3-vinyl- (8ci); 1-ethenylpyrene; 1-vinylpyrene; 3-vinylpyrene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   440450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     398.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=586230.0
 }

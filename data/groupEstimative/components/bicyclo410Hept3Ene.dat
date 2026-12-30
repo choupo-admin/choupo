@@ -35,6 +35,7 @@ groups
 aliases     ( "cis-bicyclo(4.1.0)hept-3-ene" "cis-bicyclo[4.1.0]hept-3-ene" "trans-bicyclo(4.1.0)hept-3-ene" "trans-bicyclo[4.1.0]hept-3-ene" "bicyclo[4.1.0]hept-3-en" "3-norcarene(6ci,7ci,8ci); d3-norcarene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   9410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     230.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=147420.0
 }

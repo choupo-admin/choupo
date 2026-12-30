@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(5,6-dihydrobenzo[b][1]benzazepin-11-yl)-n,n-dimethyl-propan-2-amine" "5h-dibenz(b,f)azepine, 10,11-dihydro-5-(2'-(n,n-dimethylamino)-2'-methyl)ethyl-" "5-(2'-(n,n-dimethylamino)-2'-methyl)ethyl-10,11-dihydro-5h-dibenz(b,f)azepine" "isopropylimino dibenzyl" "1-(5,6-dihydrobenzo[b][1]benzazepin-11-yl)-n,n-dimethylpropan-2-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   243710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     625.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=614340.0
 }

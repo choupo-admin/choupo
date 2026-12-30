@@ -35,6 +35,7 @@ groups
 aliases     ( "n1,n4-dicyclohexylbenzene-1,4-diamine" "1,4-benzenediamine, n,n'-dicyclohexyl-" "n,n'-dicyclohexyl-p-phenylenediamine" "n,n'-dicyclohexyl-4-phenylenediamine" "p-phenylenediamine, n,n'-dicyclohexyl-" "1,4-benzenediamine, n1,n4-dicyclohexyl-" "1-n,4-n-dicyclohexylbenzene-1,4-diamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   25790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     764.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=431140.0
 }

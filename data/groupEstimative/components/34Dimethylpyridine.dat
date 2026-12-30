@@ -35,6 +35,7 @@ groups
 aliases     ( "3,4-lutidine" "pyridine, 3,4-dimethyl-" "3,4-lutidene" "BRN 0106583" "5-20-06-00054 (Beilstein Handbook Reference)" "3,4-dimethylpyridine; nsc 4675" "3,4lutidine" "NSC4675" "3,4dimethylpyridin" "3,4dimetilpiridina" "3,4-dimethyl-pyridine" "pyridine, 3,4dimethyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   70040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     328.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=187890.0
 }

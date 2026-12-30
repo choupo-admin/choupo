@@ -35,6 +35,7 @@ groups
 aliases     ( "tetradecan-7-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -444870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     728.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-61920.0
 }

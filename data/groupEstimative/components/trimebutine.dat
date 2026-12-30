@@ -35,6 +35,7 @@ groups
 aliases     ( "[2-(dimethylamino)-2-phenyl-butyl] 3,4,5-trimethoxybenzoate" "debridat" "trimedat" "trimebutinum [inn-latin]" "benzoic acid, 3,4,5-trimethoxy-, 2-(dimethylamino)-2-phenylbutyl ester" "2-(dimethylamino)-2-phenylbutyl 3,4,5-trimethoxybenzoate" "2-dimethylamino-2-phenylbutyl 3,4,5-trimethoxybenzoat" "3,4,5-trimethoxybenzoic acid 2-(dimethylamino)-2-phenylbutyl ester" "trimebutino" "trimebutinum" "trimebutina (tn)" "trimebutine (inn)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -713920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     843.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-181460.0
 }

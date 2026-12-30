@@ -36,6 +36,7 @@ groups
 aliases     ( "tris(2-chloroethyloxy)silicon" "silane, tris(2-chloroethoxy)-" "tris(2-chloroethoxy)silicon" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -666860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     596.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-403530.0
 }

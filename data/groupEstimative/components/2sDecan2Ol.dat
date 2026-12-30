@@ -35,6 +35,7 @@ groups
 aliases     ( "(s)-(+)-2-decanol" "(s)-2-decanol" "(2s)-2-decanol" "2-decanol, (2s)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -407240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     586.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-105940.0
 }

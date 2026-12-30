@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(3-ethyl-2-methyl-pentyl) benzene-1,2-dicarboxylate" "agn-pc-03vcgp" "bis(3-ethyl-2-methylpentyl) benzene-1,2-dicarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -969310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1042.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-376520.0
 }

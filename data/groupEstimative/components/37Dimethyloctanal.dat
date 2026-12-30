@@ -35,6 +35,7 @@ groups
 aliases     ( "octanal, 3,7-dimethyl-" "dihydrocitronellal" "tetrahydrogeranial" "6,7-dihydrocitronellal" "octanal, 3,7-dimethyl-, (3s)-" "dihydro citronellal" "(s)-3,7-dimethyloctanal" "citral,tetrahydro-; tetrahydrocitral" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -345870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     545.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-71080.0
 }

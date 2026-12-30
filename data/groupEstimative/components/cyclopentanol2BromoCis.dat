@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanylcyclopentan-1-ol" "cyclopentanol, 2-bromo-, trans-" "cis-2-bromocyclopentanol" "cyclopentanol, 2-bromo-" "trans-2-bromocyclopentanol" "2-bromocyclopentanol" "2-bromocyclopentan-1-ol" "2-bromo-cyclopentanol" "cyclopentanol, 2-bromo- (7ci,9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -232290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     359.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-102440.0
 }

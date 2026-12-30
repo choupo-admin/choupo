@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-undecadienal" "2,4-trans,trans-undecadienal" "2,4-undecadienal, (e,e)-" "undeca-2,4-dien-1-al" "(2e,4e)-2,4-undecadienal" "undeca-2,4-dienal" "trans, trans-2,4-undecadienal" "2,4-undecadienal, (2e,4e)-" "trans-2,trans-4-undecadienal" "(2e,4e)undeca-2,4-dienal" "(e,e)-2,4-undecadien-1-al" "trans,trans-2,4-undecadien-1-al" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -121510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     589.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=102660.0
 }

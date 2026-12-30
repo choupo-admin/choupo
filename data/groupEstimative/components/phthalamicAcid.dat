@@ -35,6 +35,7 @@ groups
 aliases     ( "2-aminocarbonylbenzoic acid" "phthalamidic acid" "2-carbamoylbenzoic acid" "phthalamide acid" "phthalic acid monoamide" "phthalic monoamide" "o-carbamoylbenzoic acid" "benzoic acid, 2-(aminocarbonyl)-" "benzoic acid, o-carbamoyl-" "2-(aminocarbonyl)benzoic acid" "klw" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -412450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     486.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-287120.0
 }

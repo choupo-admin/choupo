@@ -35,6 +35,7 @@ groups
 aliases     ( "n'-phenylethane-1,2-diamine" "n-(2-aminoethyl)aniline" "ethylenediamine, n-phenyl-" "1,2-ethanediamine, n-phenyl-" "n-phenylethane-1,2-diamine" "n-phenyl-1,2-ethanediamine" "n1-phenylethane-1,2-diamine" "1,2-ethanediamine, n1-phenyl-" "benzenamine, n-(2-aminoethyl)-" "(2-aminoethyl)phenylamine" "ocidxarmxnjacb-uhfffaoysa-" "ethylenediamine, n-phenyl- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   115340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     453.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=284730.0
 }

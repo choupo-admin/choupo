@@ -35,6 +35,7 @@ groups
 aliases     ( "pentadecan-4-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -465510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     766.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-53500.0
 }

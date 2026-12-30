@@ -35,6 +35,7 @@ groups
 aliases     ( "pent-4-ynenitrile" "4-pentynenitrile" "1-cyano-3-butyne;4-cyano-1-butyne;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   310250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     326.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=347470.0
 }

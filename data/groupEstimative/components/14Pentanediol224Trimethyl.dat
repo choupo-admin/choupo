@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,4-trimethylpentane-1,4-diol" "agn-pc-03cz2e" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -530410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     491.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-251480.0
 }

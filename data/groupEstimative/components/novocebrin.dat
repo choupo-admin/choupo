@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r,2s)-2-[3,3-di(thiophen-3-yl)prop-2-enylamino]-1-phenyl-propan-1-ol" "tinofedrine" "tinofedrina" "tinofedrinum" "tinofedrinum [inn-latin]" "(+)-(r)-alpha-((s)-1-((3,3-di-3-thienylallyl)amino)ethyl)benzyl alcohol" "(1r,2s)-2-[3,3-di(thiophen-3-yl)prop-2-enylamino]-1-phenylpropan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   238850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     812.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=518110.0
 }

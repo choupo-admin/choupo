@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-diethoxyethanamine" "aminoacetaldehyde diethyl acetal" "ethanamine, 2,2-diethoxy-" "glycinaldehyde diethyl acetal" "2-aminoacetaldehyde diethyl acetal" "acetaldehyde, amino-, diethyl acetal" "aminoacetaldehydediethylacetal" "aminoacetal" "aminoacetaldehyde acetal" "ethanamine,2-diethoxy-" "2,2-diethoxy-ethyl-amine" "2-amino-1,1-diethoxyethane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -403100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     454.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-146350.0
 }

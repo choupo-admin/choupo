@@ -35,6 +35,7 @@ groups
 aliases     ( "cis-cyclooctene" "(z)-cyclooctene" "cyclooctene, (1z)-" "cyclooctene, (z)-" "cyclooct-1-ene" "(1z)-cyclooctene" "(7z)-cyclooctene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -88330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=54400.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "nonylsulfanylbenzene" "nonylphenyl sulfide" "agn-pc-00fbry" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -74530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     695.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=220950.0
 }

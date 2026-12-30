@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-bis(2-methylprop-2-enoyloxymethyl)butyl 2-methylprop-2-enoate" "acryester tmp" "chemlink 30" "ptma" "blemmer ptt" "light ester tmp" "hi-cross m" "nk ester tmpt" "tmptma" "nk ester m tmpt" "trimethylolpropane trimethancrylate" "perkalink 400-50d" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1028520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     945.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-589720.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-3-phenylmethoxypropane-1,2-diol" "3-benzyl-sn-glycerol" "3-o-benzyl-sn-glycerol" "(r)-glycerol 1-benzyl ether" "(r)-3-(benzyloxy)propane-1,2-diol" "l-alpha-o-benzylglycerol" "(r)-3-benzyloxy-1,2-propanediol" "(r)-(+)-glycerol alpha-benzyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -455160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     542.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-235350.0
 }

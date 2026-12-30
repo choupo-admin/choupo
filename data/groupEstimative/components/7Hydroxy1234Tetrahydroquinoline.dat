@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2,3,4-tetrahydroquinolin-7-ol" "1,2,3,4-tetrahydrochinolin-7-ol" "7-quinolinol, 1,2,3,4-tetrahydro-" "7-hydroxy-1,2,3,4-tetrahydro-quinolin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -56550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     386.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=117130.0
 }

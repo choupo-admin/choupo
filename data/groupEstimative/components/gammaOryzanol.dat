@@ -35,6 +35,7 @@ groups
 aliases     ( "cycloartenol ferulate" "a-oryzanol" "cycloartenyl ferulate" "3-o-ferulylcycloartenol" "cycloartenol trans-ferulate" "hi-z (tn)" "major compounds: cycloartenylferulate and 24-methylen cycloartanylferulate" "other compounds: campesterylferulate, campestanylferulate, " "a-sitosterylferulate and cycloartanylferulate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -710950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1450.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=177320.0
 }

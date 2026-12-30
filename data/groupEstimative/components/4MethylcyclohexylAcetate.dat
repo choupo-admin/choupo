@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-methylcyclohexyl) ethanoate" "4-methylcyclohexanol acetate" "(4-methylcyclohexyl) acetate" "cis-4-methylcyclohexyl acetate" "cyclohexanol,4-methyl-, 1-acetate, cis-" "cyclohexanol,4-methyl-, acetate, cis- (8ci,9ci); cis-4-methylcyclohexyl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -512390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     485.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-268730.0
 }

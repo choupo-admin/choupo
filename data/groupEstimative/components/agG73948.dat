@@ -35,6 +35,7 @@ groups
 aliases     ( "o1-(2-oxidanyl-3-prop-2-enoyloxy-propyl) o4-(2-prop-2-enoyloxyethyl) 2,2,3,3-tetrakis(prop-2-enyl)butanedioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1292160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1348.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-671560.0
 }

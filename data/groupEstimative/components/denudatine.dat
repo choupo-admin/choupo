@@ -35,6 +35,7 @@ groups
 aliases     ( "16,17-didehydro-21-ethyl-4-methyl-7,20-cycloatidane-11-beta,15-beta-diol" "7,20-cycloatidane-11,15-diol, 16,17-didehydro-21-ethyl-4-methyl-, (11-beta,15-beta)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -248940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     602.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=341770.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "n-propan-2-ylcyclohexanamine" "cyclohexylisopropylamine" "cyclohexylamine, n-isopropyl-" "isopropylcyclohexylamine" "n-cyclohexylisopropylamine" "cyclohexanamine, n-(1-methylethyl)-" "n-(propan-2-yl)cyclohexanamine" "cyclohexyl(methylethyl)amine" "cyclohexyl-isopropyl-amine" "n-isopropylcyclohexanamine" "n-cyclohexyl-n-isopropylamine" "uyycvbasznffrx-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -126580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     507.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=136300.0
 }

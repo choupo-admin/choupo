@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(2-hydroxyethyl)-3-oxidanyl-naphthalene-2-carboxamide" "3-hydroxy-n-(2-hydroxyethyl)naphthalene-2-carboxamide" "2-naphthalenecarboxamide, 3-hydroxy-n-(2-hydroxyethyl)-" "3-hydroxy-2-naphthoic acid, ethanolamide" "2-hydroxy-3-[(2-hydroxyethyl)carbamoyl]naphthalene" "(3-hydroxy(2-naphthyl))-n-(2-hydroxyethyl)carboxamide" "sdccgmls-0010467.p002" "beta-(2-hydroxy-3-naphthoyl)aminoethanol" ".beta.-(2-hydroxy-3-naphthoyl)aminoethanol" "2-naphthamide, 3-hydroxy-n-(2-hydroxyethyl)-" "2-naphthamide, 3-hydroxy-n-(2-hydroxyethyl)- (8ci)" "2-hydroxy-3-(beta-hydroxyethylamidocarbonyl)naphthalene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -284170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     585.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-62960.0
 }

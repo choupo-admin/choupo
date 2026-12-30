@@ -35,6 +35,7 @@ groups
 aliases     ( "veratrole" "veratrol" "pyrocatechol dimethyl ether" "benzene, 1,2-dimethoxy-" "benzene, o-dimethoxy-" "o-dimethoxybenzene" "o,o-dimethyl catechol" "catechol dimethyl ether" "2-methoxyanisole" "2-dimethoxybenzol" "synthol" "brenzkatechindimethylether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -247830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     377.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-90740.0
 }

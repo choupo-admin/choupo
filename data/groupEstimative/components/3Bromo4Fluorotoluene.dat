@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanyl-1-fluoranyl-4-methyl-benzene" "2-bromo-1-fluoro-4-methylbenzene" "2-brom-1-fluor-4-methylbenzol" "3-bromo-4-fluoro toluene" "2-bromo-1-fluoro-4-methyl-benzene;" "benzene, 2-bromo-1-fluoro-4-methyl-" "452-62-0 3-bromo-4-fluoro toluene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -144000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     392.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-79280.0
 }

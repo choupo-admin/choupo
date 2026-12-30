@@ -35,6 +35,7 @@ groups
 aliases     ( "dodecanamide, n-butyl-" "lauramide, n-butyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -432680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     846.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=44310.0
 }

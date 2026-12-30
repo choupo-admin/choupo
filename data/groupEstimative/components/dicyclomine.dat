@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(diethylamino)ethyl 1-cyclohexylcyclohexane-1-carboxylate" "dicycloverin" "dicycloverine" "bentylol" "merbentyl" "dicicloverina" "di-syntramine" "dicycloverinum" "diocyl" "dyspas" "wyovin" "bentyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -561360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     972.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-47080.0
 }

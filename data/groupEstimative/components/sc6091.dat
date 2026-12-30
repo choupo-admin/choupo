@@ -35,6 +35,7 @@ groups
 aliases     ( "[(8r,9s,10r,13s,14s,17r)-17-acetyloxy-17-ethynyl-13-methyl-2,7,8,9,10,11,12,14,15,16-decahydro-1h-cyclopenta[a]phenanthren-3-yl] ethanoate" "19-nor-17-alpha-pregna-3,5-dien-20-yne-3,17-diol, diacetate" "19-norpregna-3,5-dien-20-yne-3,17-diol, diacetate, (17-alpha)-" "17-alpha-ethynyl-19-nor-delta(sup 3,5)-androstadiene-3,17-diol diacetate" "17-alpha-ethinethinyl-19-nor-delta(sup 3,5)-androstadiene-3,17-diol diacetate" "[(8r,9s,10r,13s,14s,17r)-17-acetyloxy-17-ethynyl-13-methyl-2,7,8,9,10,11,12,14,15,16-decahydro-1h-cyclopenta[a]phenanthren-3-yl] acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -538530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     868.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-49710.0
 }

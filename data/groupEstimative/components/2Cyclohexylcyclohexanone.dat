@@ -35,6 +35,7 @@ groups
 aliases     ( "2-cyclohexylcyclohexan-1-one" "bicyclohexanone" "lavamenthe" "[1,1'-bicyclohexyl]-2-one" "cyclohexanone, 2-cyclohexyl-" "2-cyclohexyl cyclohexanone" "(1,1'-bicyclohexyl)-2-one" "1,1'-bicyclohexyl -2-one" "1,1'-bi(cyclohexyl)-2-one" "cyclohexanone, 2-cyclohexyl- (6ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -320070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     483.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-23530.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(5r)-5-[(z)-dec-1-enyl]oxolan-2-one" "nuranone" "bag-a-bug" "(r,z)-5-(1-decenyl)dihydrofuran-2(3h)-one" "(r-(z))-5-(1-decenyl)dihydro-2(3h)-furanone" "2(3h)-furanone, 5-(1-decenyl)dihydro-, (r-(z))-" "2(3h)-furanone, 5-(1z)-1-decenyldihydro-, (5r)-" "2(3h)-furanone, 5-(1-decenyl)dihydro-, (z)-(r)-(-)-" "2(3h)-furanone, 5-(1z)-1-decen-1-yldihydro-, (5r)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -459550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     655.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-102400.0
 }

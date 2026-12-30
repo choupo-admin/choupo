@@ -35,6 +35,7 @@ groups
 aliases     ( "piperazine, 1,4-diethyl-" "piperazine,1,4-diethyl-" "agn-pc-02rdcw" "1,4-diethyl piperazine" "pyrazine, 1,4-diethyl-1,4-dihydro-" "1,4-diethylpiperazine;n,n'-diethylpiperazine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   13590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     471.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=294400.0
 }

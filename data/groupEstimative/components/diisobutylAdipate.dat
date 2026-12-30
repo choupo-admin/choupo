@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(2-methylpropyl) hexanedioate" "isobutyl adipate" "adipic acid, diisobutyl ester" "ftaflex diba" "diba" "plasthall diba" "hexanedioic acid, bis(2-methylpropyl) ester" "diisobutyl hexanedioate" "adipic acid bis(2-methylpropyl) ester" "hexanedioic acid, diisobutyl ester" "hexanedioic acid, 1,6-bis(2-methylpropyl) ester" "di2-methylpropyl hexane-1,6-dioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -977410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     784.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-558620.0
 }

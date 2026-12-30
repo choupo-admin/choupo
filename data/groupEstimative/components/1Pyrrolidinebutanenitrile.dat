@@ -35,6 +35,7 @@ groups
 aliases     ( "4-pyrrolidin-1-ylbutanenitrile" "1-pyrrolidinebutyronitrile" "4-pyrrolidinylbutanenitrile" "1-(3-cyanopropyl)pyrrolidine" "4-(1-pyrrolidine)butyronitrile" "4-pyrrolidin-1-yl-butyronitrile" "4-(pyrrolidin-1-yl)butanenitrile" "4-pyrrolidin-1-ylbutyronitrile" "4-(n-pyrrolidino)butyronitrile" "4-pyrrolidinobutyronitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   110940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     461.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=316800.0
 }

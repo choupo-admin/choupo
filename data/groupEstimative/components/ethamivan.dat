@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-diethyl-3-methoxy-4-oxidanyl-benzamide" "vanillic acid diethylamide" "etamivan" "simaron" "n,n-diethylvanillamide" "analepticon" "cardiovamil" "cardiovanil" "corivanil" "diethamivan" "etamivanum" "ventilone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -420530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     591.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-124820.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4,7-dimethyloctan-4-ol" "4-octanol, 4,7-dimethyl-" "2,5-dimethyl-5-octanol" "4-octanol,4,7-dimethyl-" "4,7-dimethyl-4-octanol;2,5-dimethyl-5-octanol;isoamyl n-propyl methyl carbinol;4,7-dimethyloctan-4-ol;isopentyl n-propyl methyl carbinol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -415990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     548.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-103100.0
 }

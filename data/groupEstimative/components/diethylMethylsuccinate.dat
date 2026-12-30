@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl 2-methylbutanedioate" "diethyl 2-methylsuccinate" "butanedioic acid, methyl-, diethyl ester, (r)-" "butanedioic acid, methyl-, diethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -868930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     599.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-598280.0
 }

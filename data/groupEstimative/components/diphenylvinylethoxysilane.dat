@@ -40,6 +40,7 @@ groups
 aliases     ( "ethenyl-ethoxy-diphenyl-silane" "silane, ethenylethoxydiphenyl-" "benzene, 1,1'-(ethenylethoxysilylene)bis-" "(ethoxy)diphenylvinylsilane" "ethenyl-ethoxy-diphenylsilane" "(ethoxy)diphenylvinylsilane;diphenylvinylethoxysilane;silane, ethenylethoxydiphenyl-;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -18920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     699.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=186740.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "tricosa-1,8,15,22-tetrayne" "1,15,22-tricosatetrayne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   610350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     934.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=994520.0
 }

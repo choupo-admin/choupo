@@ -35,6 +35,7 @@ groups
 aliases     ( "[(e)-3-prop-2-enoxyprop-2-enyl] ethanoate" "3-allyloxyallylester kyseliny octove" "[(e)-3-prop-2-enoxyprop-2-enyl] acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -415300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     518.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-230830.0
 }

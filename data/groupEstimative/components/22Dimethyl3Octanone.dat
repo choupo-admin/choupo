@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-dimethyloctan-3-one" "2,2-dimethyl-octan-3-one" "3-octanone,2,2-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -371060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     533.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-92760.0
 }

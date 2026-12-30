@@ -35,6 +35,7 @@ groups
 aliases     ( "4-ethyl-2-methoxy-phenol" "4-ethylguaiacol" "p-ethylguaiacol" "2-methoxy-4-ethylphenol" "phenol, 4-ethyl-2-methoxy-" "homocresol" "guaiacyl ethane" "4-hydroxy-3-methoxy ethylbenzene" "guaiacol, 4-ethyl-" "4-hydroxy-3-methoxyethylbenzene" "4-hydroxy-3-methoxyphenylethane" "1-hydroxy-2-methoxy-4-ethylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -313560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     431.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-131940.0
 }

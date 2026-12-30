@@ -35,6 +35,7 @@ groups
 aliases     ( "but-3-en-2-ol" "methyl vinylcarbinol" "1-buten-3-ol" "propenol, 1-methyl" "3-butene-2-ol" "methyl vinyl carbinol" "3-hydroxy-1-butene" "1-methyl-2-propenol" "2-methyl-2-propenol" "1-methylallyl alcohol" "alpha-methylallyl alcohol" "methylvinylcarbinol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -157970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     348.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-68620.0
 }

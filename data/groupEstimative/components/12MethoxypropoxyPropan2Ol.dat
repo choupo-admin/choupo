@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propanol, 1-(2-methoxypropoxy)-" "1-(2-methoxypropoxy)-2-propanol" "polyoxypropylene (2) methyl ether" "folpkowcpvguca-uhfffaoysa-" "2-propanol,1-(2-methoxypropoxy)-" "polypropylene glycol (2) methyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -615040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     483.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-343640.0
 }

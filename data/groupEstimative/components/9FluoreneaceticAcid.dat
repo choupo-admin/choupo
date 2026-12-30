@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(9h-fluoren-9-yl)ethanoic acid" "fluorene-9-acetic acid" "9h-fluorene-9-acetic acid" "9-fluorene acetic acid" "2-fluoren-9-ylacetic acid" "9-fluoreneacetate" "9-fluorenylacetic acid" "9h-fluorene-9-aceticacid" "9h-fluoren-9-ylacetic acid" "2-(9h-fluoren-9-yl)acetic acid" "l898" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -167960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     438.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=22020.0
 }

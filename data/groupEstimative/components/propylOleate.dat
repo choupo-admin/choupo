@@ -35,6 +35,7 @@ groups
 aliases     ( "propyl octadec-9-enoate" "9-octadecenoic acid (9z)-, propyl ester" "oleic acid propyl ester" "9-octadecenoic acid(9z)-, propyl ester" "9-octadecenoicacid (z)-, propyl ester;oleic acid, propyl ester (6ci,7ci,8ci);emery 2302;propyl (z)-9-octadecenoate;propyl oleate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -676830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1018.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-104210.0
 }

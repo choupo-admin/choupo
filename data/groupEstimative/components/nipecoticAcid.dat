@@ -35,6 +35,7 @@ groups
 aliases     ( "piperidine-3-carboxylic acid" "3-piperidinecarboxylic acid" "hexahydronicotinic acid" "(+/-)-nipecotic acid" "h-dl-nip-oh" "dl-piperidine-3-carboxylic acid" "(r)-(-)-nipecoticacid" "h-nip-oh" "(?)-nipecotic acid" "h-dl-pic(3)-oh" "nipecotic acid (+/-)-" "piperidin-3-carboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -425310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     406.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-232110.0
 }

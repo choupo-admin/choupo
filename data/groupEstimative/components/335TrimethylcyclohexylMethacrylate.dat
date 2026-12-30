@@ -35,6 +35,7 @@ groups
 aliases     ( "(3,3,5-trimethylcyclohexyl) 2-methylprop-2-enoate" "3,3,5-trimethylcyclohexyl 2-methylprop-2-enoate" "3,3,5-trimethylcyclohexyl methacrylate, mixture of isomers" "2-propenoic acid, 2-methyl-, 3,3,5-trimethylcyclohexyl ester" "2-propenoic acid,2-methyl-, 3,3,5-trimethylcyclohexyl ester" "methacrylicacid, 3,3,5-trimethylcyclohexyl ester (8ci); 3,3,5-trimethylcyclohexylmethacrylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -484410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     659.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-168960.0
 }

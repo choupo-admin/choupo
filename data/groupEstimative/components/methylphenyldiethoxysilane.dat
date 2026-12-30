@@ -40,6 +40,7 @@ groups
 aliases     ( "diethoxy-methyl-phenyl-silane" "diethoxy(methyl)phenylsilane" "silane, diethoxymethylphenyl-" "methyl-phenyl-diethoxysilane" "benzene, (diethoxymethylsilyl)-" "diethoxy-methyl-phenylsilane" "silane,diethoxymethylphenyl- (6ci,7ci,8ci,9ci);diethoxymethylphenylsilane;ls 3970;methylphenyldiethoxysilane;phenylmethyldiethoxysilane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -409900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     627.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-160610.0
 }

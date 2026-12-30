@@ -35,6 +35,7 @@ groups
 aliases     ( "cis-6-nonenal dimethylacetal" "cis-6-nonenal dimethyl acetal" "3-nonene, 9,9-dimethoxy-, (z)-" "3-nonene, 9,9-dimethoxy-, (3z)-" "cis-6-nonen-1-al dimethyl acetal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -422870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     590.92;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-90480.0
 }

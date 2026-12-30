@@ -35,6 +35,7 @@ groups
 aliases     ( "butan-2-yl octanoate" "octanoic acid, 2-butyl ester" "octanoic acid,1-methylpropyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -613570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     665.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-262650.0
 }

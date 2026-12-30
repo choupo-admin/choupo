@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethoxyethyl (e)-3-(4-methoxyphenyl)prop-2-enoate" "phiasol" "sundare" "give-tan" "giv-tan f" "giv tan f" "2-ethoxyethyl p-methoxycinnamate" "cinoxatum [inn-latin]" "2-ethoxyethyl-p-methoxycinnamate" "2-propenoic acid, 3-(4-methoxyphenyl)-, 2-ethoxyethyl ester" "cinnamic acid, p-methoxy-, 2-ethoxyethyl ester" "3-(4-methoxyphenyl)-2-propenoic acid 2-ethoxyethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -571730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     655.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-270370.0
 }

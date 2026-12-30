@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(2,5-dimethoxy-4-methylsulfanyl-phenyl)propan-2-amine" "4-methylthio-2-5-dimethoxyamphetamine" "benzeneethanamine,2,5-dimethoxy-4-methylthio-.alpha.-methyl-" "aleph (psychedelic)" "benzeneethanamine, 2,5-dimethoxy-4-methylthio-alpha-methyl-" "2,5-dimethoxy-4-methylthioamphetamine" "1-(4-methylthio-2,5-dimethoxyphenyl)-2-aminopropane" "1-(2,5-dimethoxy-4-methylsulfanylphenyl)propan-2-amine" "benzeneethanamine, 2,5-dimethoxy-alpha-methyl-4-(methylthio)-, (+-)-" "benzeneethanamine,2,5-dimethoxy-.alpha.-methyl-4-(methylthio)-(.+/-.)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -282950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     624.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=20810.0
 }

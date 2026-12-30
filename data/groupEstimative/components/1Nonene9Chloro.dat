@@ -35,6 +35,7 @@ groups
 aliases     ( "9-chloranylnon-1-ene" "9-chloronon-1-ene" "9-chloro-1-nonene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -119400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     535.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=100810.0
 }

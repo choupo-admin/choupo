@@ -35,6 +35,7 @@ groups
 aliases     ( "pentane-1,3-diamine" "1,3-diaminopentane" "wtsxiclftppdtl-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -84230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     444.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=121680.0
 }

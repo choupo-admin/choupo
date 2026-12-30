@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-aminophenyl) ethanoate" "phenol, 4-amino-, acetate (ester)" "phenol, 4-amino-, 1-acetate" "(4-aminophenyl) acetate" "acetic acid 4-amino-phenyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -266880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     457.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-124660.0
 }

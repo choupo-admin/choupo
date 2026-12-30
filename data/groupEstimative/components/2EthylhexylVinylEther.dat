@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(ethenoxymethyl)heptane" "ether, 2-ethylhexyl vinyl" "vinyl 2-ethylhexyl ether" "1-ethenoxy-2-ethylhexane" "heptane, 3-[(ethenyloxy)methyl]-" "heptane, 3-((ethenyloxy)methyl)-" "dssawhfznwvjec-uhfffaoysa-" "heptane,3-[(ethenyloxy)methyl]-" "heptane, 3-((ethenyloxy)methyl)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -261800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     542.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=13720.0
 }

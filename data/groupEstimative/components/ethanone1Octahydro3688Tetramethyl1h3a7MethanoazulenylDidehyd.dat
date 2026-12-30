@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(octahydro-3,6,8,8-tetramethyl-1h-3a,7-methanoazulenyl)acetone, didehydro derivative" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -284940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     582.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=107610.0
 }

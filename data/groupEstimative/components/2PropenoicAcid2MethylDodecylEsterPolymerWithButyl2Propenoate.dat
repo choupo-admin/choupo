@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl prop-2-enoate;dodecyl 2-methylprop-2-enoate;prop-1-en-2-ylbenzene" "alpha-methylstyrene, butyl acrylate, dodecyl methacrylate polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -968370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1591.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-252870.0
 }

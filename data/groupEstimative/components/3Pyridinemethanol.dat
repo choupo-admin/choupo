@@ -35,6 +35,7 @@ groups
 aliases     ( "pyridin-3-ylmethanol" "nicotinyl alcohol" "3-pyridylcarbinol" "nicotinic alcohol" "3-(hydroxymethyl)pyridine" "roniacol" "3-pyridylmethanol" "3-pyridinylmethanol" "pyridine-3-carbinol" "pyridylcarbinol" "pyridine-3-methanol" "3-picolyl alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -50080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     346.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=52280.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(phenylmethyl) 4-phenylmethoxybenzoate" "benzyl p-(benzyloxy)benzoate" "benzyl 4-phenylmethoxybenzoate" "ambap56442-22-9" "benzoic acid,4-(phenylmethoxy)-, phenylmethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -228150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     711.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=38170.0
 }

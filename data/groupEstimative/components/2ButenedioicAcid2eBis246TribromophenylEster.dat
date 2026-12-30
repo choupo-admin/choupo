@@ -35,6 +35,7 @@ groups
 aliases     ( "bis[2,4,6-tris(bromanyl)phenyl] but-2-enedioate" "2-butenedioic acid (2z)-, bis(2,4,6-tribromophenyl) ester" "2-butenedioic acid (2e)-, 1,4-bis(2,4,6-tribromophenyl) ester" "2-butenedioic acid (2z)-, 1,4-bis(2,4,6-tribromophenyl) ester" "bis(2,4,6-tribromophenyl) (z)-but-2-enedioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -328690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     931.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-203720.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[bis(4-hydroxyphenyl)methyl]phenol" "leucoaurine" "4,4',4''-methanetriyltriphenol" "phenol, methylidynetris-" "4,4',4''-methylidynetrisphenol" "4,4',4''-trihydroxytriphenylmethane" "phenol, 4,4',4''-methylidynetris-" "leucaurin" "agn-pc-0crdak" "phenol, methylidyne(tris-" "tris(4-hydroxyphenyl)methane" "4,4',4''-methylidynetriphenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -263110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     646.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-19970.0
 }

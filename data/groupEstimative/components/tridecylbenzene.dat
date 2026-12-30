@@ -35,6 +35,7 @@ groups
 aliases     ( "benzene, tridecyl-" "1-phenyltridecane" "tridecane, 1-phenyl-" "tridane" "benzene, c10-16-alkyl derivs." "n-tridecylbenzene" "benzene, mono-c12-14-alkyl derivs." "detergent alkylate no. 5" "tridecylbenzene (mixed isomers)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -198960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     789.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=221510.0
 }

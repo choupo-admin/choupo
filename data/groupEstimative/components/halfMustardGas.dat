@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-chloroethylsulfanyl)ethanol" "hemisulfur mustard" "half sulfur mustard" "mustard chlorohydrin" "sulfur half-mustard" "ethanol, 2-(2-chloro-ethylthio)-" "2-hydroxyethyl 2-chloroethyl sulfide" "2-chloroethyl 2-hydroxyethyl sulfide" "sulfide, 2-chloroethyl 2-hydroxyethyl" "ethanol, 2-((2-chloroethyl)thio)-" "2-((2-chloroethyl)thio)ethanol" "beta-chloroethyl beta-hydroxyethyl sulfide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -251990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     457.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-132830.0
 }

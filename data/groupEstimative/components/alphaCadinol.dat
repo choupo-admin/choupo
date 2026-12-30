@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r,4s,4ar,8ar)-1,6-dimethyl-4-propan-2-yl-3,4,4a,7,8,8a-hexahydro-2h-naphthalen-1-ol" "l-alpha-cadinol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -368610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     622.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=8680.0
 }

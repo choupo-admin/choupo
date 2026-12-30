@@ -35,6 +35,7 @@ groups
 aliases     ( "2h-1,4a-ethanonaphthalen-6(5h)-one, hexahydro-1,5,8a-trimethyl-" "1,2,6-trimethyltricyclo(5.3.2.02.7)-dodecan-5-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -265330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     616.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=74600.0
 }

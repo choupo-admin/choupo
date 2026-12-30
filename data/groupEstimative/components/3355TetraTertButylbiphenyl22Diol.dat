@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-ditert-butyl-6-(3,5-ditert-butyl-2-oxidanyl-phenyl)phenol" "2,2'-dihydroxy-3,3',5,5'-tetra-tert-butylbiphenyl" "3,3',5,5'-tetrakis(tert-butyl)-2,2'-biphenol" "(1,1'-biphenyl)-2,2'-diol, 3,3',5,5'-tetrakis(1,1-dimethylethyl)-" "[1,1'-biphenyl]-2,2'-diol, 3,3',5,5'-tetrakis(1,1-dimethylethyl)-" "3,5,5'-tetra-tert-butyl-1,1'-biphenylene-2,2'-diol" "[1,2'-diol, 3,3',5,5'-tetrakis(1,1-dimethylethyl)-" "2,2'-biphenol, 3,3',5,5'-tetrakis(1,1-dimethylethyl)-" "3,3',5,5'-tetra-tert-butyl-[1,1'-biphenyl]-2,2'-diol" "3,3',5,5'-tetra-tert-butyl-1,1'-biphenylene-2,2'-diol" "2,4-ditert-butyl-6-(3,5-ditert-butyl-2-hydroxyphenyl)phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -583690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     906.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=73300.0
 }

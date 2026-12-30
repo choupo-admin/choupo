@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(6-methoxynaphthalen-2-yl)propanoic acid" "2-(6-methoxy-2-naphthyl)propanoic acid" "floginax" "naprius" "napren" "bonyl" "naxen" "naxyn" "(+/-)-2-(6-methoxy-2-naphthyl)propionic acid" "apo-napro-na" "2-(6-methoxy-2-naphthyl)propionic acid" "[s(+)-2-(6-methoxy-2-naphthyl)propionic acid]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -415400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     528.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-184550.0
 }

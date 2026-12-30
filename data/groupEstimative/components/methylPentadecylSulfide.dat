@@ -35,6 +35,7 @@ groups
 aliases     ( "1-methylsulfanylpentadecane" "agn-pc-00o6tc" "pentadecane, 1-(methylthio)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -331700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     840.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=116960.0
 }

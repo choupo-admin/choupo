@@ -35,6 +35,7 @@ groups
 aliases     ( "2-oxidanyl-2,2-diphenyl-ethanoic acid" "diphenylglycolic acid" "benzylic acid" "2-hydroxy-2,2-diphenylacetic acid" "hydroxy(diphenyl)acetic acid" "diphenylhydroxyacetic acid" "glycolic acid, diphenyl-" "hydroxydiphenylacetic acid" "2,2-diphenyl-2-hydroxyacetic acid" "hydroxy(diphenyl)essigs" "alpha-hydroxy-2,2-diphenylacetic acid" "acide diphenylhydroxyacetique" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -370480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     553.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-186070.0
 }

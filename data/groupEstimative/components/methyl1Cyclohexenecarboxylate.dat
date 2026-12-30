@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl cyclohexene-1-carboxylate" "methyl 1-cyclohexene-1-carboxylate" "methyl cyclohex-1-enecarboxylate" "methyl cyclohex-1-ene-1-carboxylate" "methyl1-cyclohexene-1-carboxylate" "1-cyclohexene-1-carboxylic acid, methyl ester" "2-methylcyclohex-1-enecarboxylate" "cyclohexene-1-carboxylic acid methyl ester" "1-cyclohexene-1-carboxylic acid, methyl ester;methyl cyclohex-1-ene-1-carboxylate;methyl 1-cyclohexane-1-carboxylate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -404760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     487.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-241400.0
 }

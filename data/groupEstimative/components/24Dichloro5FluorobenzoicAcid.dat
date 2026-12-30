@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-bis(chloranyl)-5-fluoranyl-benzoic acid" "2,4-dichloro-5-fluoro benzoic acid" "2 4-dichloro-5-fluorobenzoic acid" "2,4-dichloro-5-fluorobenzoicacid;" "2,4-dichloro-5-fluoro-benzoic acid" "benzoicacid, 2,4-dichloro-5-fluoro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -563550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     455.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-471000.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "2-methoxy-4-oxidanyl-benzaldehyde" "4-hydroxy-o-anisaldehyde" "4-hydroxy-2-methoxybenaldehyde" "4-hydroxyl-2-methoxyl benzaldehyde" "benzaldehyde, 4-hydroxy-2-methoxy-" "argogel&trade;-mb-cho" "4-formyl-3-methoxyphenol" "2-formyl-5-hydroxyanisole" "4-hydroxy-o-anisaldehyde;" "benzaldehyde,4-hydroxy-2-methoxy-" "i691" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -216470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     473.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-96400.0
 }

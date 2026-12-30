@@ -35,6 +35,7 @@ groups
 aliases     ( "7-(2-phenylethyl)cyclohepta-1,3,5-triene" "7-phenethylcyclohepta-1,3,5-triene" "1,3,5-cycloheptatriene, 7-(2-phenylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   105100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     511.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=290060.0
 }

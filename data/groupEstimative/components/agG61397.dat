@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-diethylcyclohexanamine;pentanedioic acid" "pentanedioic acid, compd. with n,n-diethylcyclohexanamine(1:1)" "pentanedioic acid compd. with n,n-diethylcyclohexanamine (1:1)" "cyclohexyldiethylammonium hydrogen glutarate" "n,n-diethylcyclohexylamine, glutarate (1:1)" "pentanedioic acid - n,n-diethylcyclohexanamine (1:1)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1043240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     939.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-581930.0
 }

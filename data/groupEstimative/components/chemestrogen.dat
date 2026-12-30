@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[3-ethyl-4-(4-hydroxyphenyl)hexan-2-yl]phenol" "benzestrol" "benzoestrol" "ocestrol" "4,4'-(1,2-diethyl-3-methyl-1,3-propanediyl)bisphenol" "phenol, 4,4'-(1,2-diethyl-3-methyl-1,3-propanediyl)bis-" "benzestrolo" "benzestrolum" "benzoestrolum" "octoestrol" "octoestrolum" "octofollin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -353530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     746.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=25780.0
 }

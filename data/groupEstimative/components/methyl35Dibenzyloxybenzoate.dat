@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 3,5-bis(phenylmethoxy)benzoate" "methyl 3,5-bis(benzyloxy)benzoate" "gbqcmrlpxfxvin-uhfffaoysa-" "3,5-dibenzyloxybenzoic acid methyl ester" "benzeneacetic acid,3,5-bis(phenylmethoxy)-" "3,5-bis(benzyloxy)benzoic acid methyl ester" "3,5-bis(phenylmethoxy)benzoic acid methyl ester" "benzoic acid, 3,5-bis(phenylmethoxy)-, methyl ester" "acetic acid,[3,5-bis(benzyloxy)phenyl]- (7ci,8ci);3,5-bis(benzyloxy)phenylacetic acid;3,5-dibenzyloxyphenylacetic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -392480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     755.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-68040.0
 }

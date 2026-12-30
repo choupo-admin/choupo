@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1,2-tris(chloranyl)-1,2-bis(fluoranyl)ethane" "1,1,2-trichloro-1,2-difluoroethane" "freon 122a" "1,2-difluoro-1,1,2-trichloroethane" "1,2-difluorotrichloroethane" "1,2-difluoro-1,2,2-trichloroethane" "ethane, 1,2-difluoro-1,1,2-trichloro-" "ethane,1,1,2-trichloro-1,2-difluoro-" "ethane, 1,1,2-trichloro-1,2-difluoro-" "1,1,2-trichloro-1,2-difluoroethane;1,2,2-trichloro-1,2-difluoroethane; 1,2-difluoro-1,1,2-trichloroethane;1,2-difluoro-1,2,2-trichloroethane; 1,2-difluorotrichloroethane; cfc 122a;freon 122a; khladon 122a" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -538080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     349.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-459050.0
 }

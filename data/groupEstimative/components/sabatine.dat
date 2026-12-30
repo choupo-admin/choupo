@@ -35,6 +35,7 @@ groups
 aliases     ( "sabadine" "cevane-3,4,12,14,16,17,20-heptol, 3-acetate, (3beta,4alpha,16-beta)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1491700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1245.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-624440.0
 }

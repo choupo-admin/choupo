@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3-chloranyl-4-prop-2-enoxy-phenyl)ethanoic acid" "prinalgin" "mervan" "alclofenaco" "alclofenacum" "allopydin" "medifenac" "neosten" "neoston" "reufenac" "zumaril" "alclophenac" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -429580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     558.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-238110.0
 }

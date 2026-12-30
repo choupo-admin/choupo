@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenoxybutanoic acid" "alpha-phenoxybutyric acid" "butanoic acid, 2-phenoxy-" "2-phenoxy-butyric acid" "dl-2-phenoxybutyric acid" "butyric acid, 2-phenoxy-" ".alpha.-phenoxybutyric acid" "butanoic acid,2-phenoxy-" "butyricacid, 2-phenoxy- (6ci,7ci,8ci);butyric acid, a-phenoxy- (4ci);2-phenoxybutyric acid;dl-2-phenoxybutyric acid;a-phenoxybutyric acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -500970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     493.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-305620.0
 }

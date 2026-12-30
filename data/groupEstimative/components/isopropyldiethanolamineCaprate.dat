@@ -35,6 +35,7 @@ groups
 aliases     ( "decanoic acid;2-[2-hydroxyethyl(propan-2-yl)amino]ethanol" "decanoic acid compd. with 2,2'-[(1-methylethyl)imino]bis[ethanol] (1:1)" "decanoic acid isopropyldiethanolamine salt" "decanoic acid - 2,2'-(propan-2-ylimino)diethanol (1:1)" "decanoic acid; 2-[2-hydroxyethyl(propan-2-yl)amino]ethanol" "decanoic acid, compound with 2,2'-(isopropylimino)diethanol (1:1)" "decanoic acid, compd. with 2,2'-((1-methylethyl)imino)bis(ethanol) (1:1)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1098310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1087.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-521710.0
 }

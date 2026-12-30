@@ -35,6 +35,7 @@ groups
 aliases     ( "3,4-diethylhept-3-ene" "c2h5ch2c(c2h5)=c(c2h5)2" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -172730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     569.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=104860.0
 }

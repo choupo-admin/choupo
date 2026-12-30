@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(1-azanylethyl)phenol" "phenol, 4-(1-aminoethyl)-" "1-(p-hydroxyphenyl)ethylamine" "4-(aminoethyl)phenol" "(s)-4-(1-aminoethyl)phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -120720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     429.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=38280.0
 }

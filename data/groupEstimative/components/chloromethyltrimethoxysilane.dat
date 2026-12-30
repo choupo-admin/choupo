@@ -40,6 +40,7 @@ groups
 aliases     ( "chloromethyl(trimethoxy)silane" "chloromethyl-trimethoxysilane" "silane, chloromethyl-trimethoxy-" "(chloromethyl)trimethoxysilane" "(trimethoxychloromethyl)silane" "chloromethyl trimethoxysilane" "silane,(chloromethyl)trimethoxy-" "(chloromethyl)trimethoxysilane;chloro(trimethoxysilyl)methane; trimethoxy(chloromethyl)silane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -649910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     505.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-448890.0
 }

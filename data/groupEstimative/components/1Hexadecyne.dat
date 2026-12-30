@@ -35,6 +35,7 @@ groups
 aliases     ( "hexadec-1-yne" "tetradecylacetylene" "1-hexadecyne;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -81670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     748.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=306910.0
 }

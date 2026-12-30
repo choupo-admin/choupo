@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanyl-1,1-dimethoxy-ethane" "2-bromo-1,1-dimethoxyethane" "ethane, 2-bromo-1,1-dimethoxy-" "2,2-dimethoxyethyl bromide" "dimethylbromoacetal" "2,2-dimethoxybromoethane" "1-bromo-2,2-dimethoxyethane" "2-bromoacetaldehyde dimethyl acetal" "acetaldehyde, bromo-, dimethyl acetal" "bromoacetaldehyde diethyl acetal(2-bromide-1,1-diethoxyethane)" "ambap7252-83-7" "fusfwufsejxmrq-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -369280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     375.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-215320.0
 }

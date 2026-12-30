@@ -35,6 +35,7 @@ groups
 aliases     ( "propyl octadecanoate" "octadecanoic acid, propyl ester" "stearic acid, propyl ester" "stearic acid propyl ester" "octadecanoic acid propyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -794050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1025.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-184430.0
 }

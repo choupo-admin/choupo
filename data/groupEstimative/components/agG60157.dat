@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxyethyl 3-[(5-azanyl-2-methoxy-phenyl)amino]propanoate" "2-methoxyethyl n-(5-amino-2-methoxyphenyl)-beta-alaninate" "2-methoxyethyl n-(5-amino-2-methoxyphenyl)-" "a-alaninate" "n-(5-amino-2-methoxyphenyl)-beta-alanine, 2-methoxyethyl ester" "2-methoxyethyl 3-(5-amino-2-methoxyanilino)propanoate" ".beta.-alanine, n-(5-amino-2-methoxyphenyl)-, 2-methoxyethyl ester" "beta-alanine, n-(5-amino-2-methoxyphenyl)-, 2-methoxyethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -592520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     709.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-212800.0
 }

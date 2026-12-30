@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-oxidanylbenzoate" "ethyl 2-hydroxybenzoate" "sal ethyl" "salicylic acid, ethyl ester" "mesotol" "salotan" "benzoic acid, 2-hydroxy-, ethyl ester" "salicylic ethyl ester" "ethyl o-hydroxybenzoate" "o-(ethoxycarbonyl)phenol" "salicylic ether" "sal ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -487150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     477.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-327680.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-methoxyphenyl)methyl ethanoate" "4-methoxybenzyl acetate" "cassie ketone" "(4-methoxyphenyl)methyl acetate" "benzyl alcohol, p-methoxy-, acetate" "benzenemethanol, 4-methoxy-, acetate" "p-methoxybenzyl acetate" "p-methoxybenzyl alcohol acetate" "4-methoxybenzenemethanol, acetate" "acetic acid 4-methoxybenzyl ester" "benzenemethanol, ar-methoxy-, acetate" "benzenemethanol, 4-methoxy-, 1-acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -474170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     495.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-279270.0
 }

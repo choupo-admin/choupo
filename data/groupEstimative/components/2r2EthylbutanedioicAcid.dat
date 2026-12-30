@@ -35,6 +35,7 @@ groups
 aliases     ( "butanedioic acid, ethyl-, (r)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -872990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     486.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-690620.0
 }

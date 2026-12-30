@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-1,4-dimethoxy-benzene" "1-chloro-2,5-dimethoxybenzene" "2,5-dimethoxychlorobenzene" "benzene, 2-chloro-1,4-dimethoxy-" "chlorohydroquinone dimethyl ether" "chloro-1,4-dimethoxybenzene" "1,4-dimethoxy-2-chlorobenzene" "qmxzsrvfiwacjh-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -275040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     404.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-112300.0
 }

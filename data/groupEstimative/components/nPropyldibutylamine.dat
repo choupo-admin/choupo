@@ -35,6 +35,7 @@ groups
 aliases     ( "n-butyl-n-propyl-butan-1-amine" "n-butyl-n-propyl-1-butanamine" "dibutyl-propyl-amine" "n-butyl-n-propylbutan-1-amine" "1-butanamine,n-butyl-n-propyl-" "1-butanamine, n-butyl-n-propyl-" "1-butanamine, n-butyl-n-propyl- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -202840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     600.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=152520.0
 }

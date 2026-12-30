@@ -35,6 +35,7 @@ groups
 aliases     ( "3-fluoranyl-4-methoxy-benzoic acid" "3-fluoro-p-anisic acid" "3-fluoro-4-methoxy-benzoic acid" "3-fluoro-4-methoxy benzoic acid" "3-fluoro-4-methhoxy benzoic acid" "buttpark 45\01-63" "benzoic acid, 3-fluoro-4-methoxy-" "p798" "p-anisicacid, 3-fluoro- (7ci,8ci);4-methoxy-3-fluorobenzoic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -673460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     444.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-534090.0
 }

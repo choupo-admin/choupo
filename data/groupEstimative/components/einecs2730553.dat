@@ -35,6 +35,7 @@ groups
 aliases     ( "butan-2-one;(2e)-3,7-dimethylocta-2,6-dienal;methanol" "2,6-octadienal, 3,7-dimethyl-, reaction products with me et ketone and methanol, by-products from, distn. residues" "butan-2-one; (2e)-3,7-dimethylocta-2,6-dienal; methanol" "2,6-octadienal, 3,7-dimethyl-, reaction products with me et ketoneand methanol, by-products from, distn. lights" "2,6-octadienal, 3,7-dimethyl-, reaction products with me et ketoneand methanol, by-products from, distn. residues" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -711700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1030.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-356020.0
 }

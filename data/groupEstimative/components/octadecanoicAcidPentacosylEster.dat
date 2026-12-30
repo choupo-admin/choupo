@@ -35,6 +35,7 @@ groups
 aliases     ( "pentacosyl octadecanoate" "c18-32-alkyl stearates" "(c18-32)alkyl stearate" "octadecanoic acid, c18-32-alkyl esters" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1248130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1882.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=810.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propan-2-yloxyoxane" "2h-pyran, tetrahydro-2-isopropoxy-" "2h-pyran, tetrahydro-2-(1-methylethoxy)-" "tetrahydro-2-isopropoxypyran" "2-(1-methylethoxy)tetrahydro-2h-pyran" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -423630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     387.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-152630.0
 }

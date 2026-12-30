@@ -35,6 +35,7 @@ groups
 aliases     ( "6-but-2-enylidene-1,5,5-trimethyl-cyclohexene" "cyclohexene, 6-(2-buten-1-ylidene)-1,5,5-trimethyl-" "6-but-2-enylidene-1,5,5-trimethylcyclohexene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     623.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=223550.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopentadec-8-en-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -413630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     815.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-93950.0
 }

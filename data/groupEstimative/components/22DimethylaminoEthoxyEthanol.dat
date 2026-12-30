@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethylaminoethoxyethanol" "2-(2-dimethylaminoethoxy)ethanol" "n,n-dimethyldiglycolamine" "2-(2-(dimethylamino)ethoxy)ethanol" "ethanol, 2-[2-(dimethylamino)ethoxy]-" "ethanol, 2-(2-(dimethylamino)ethoxy)-" "2-[2-(dimethylamino)ethoxy]ethan-1-ol" "ysaanlsylsuvhb-uhfffaoysa-" "2-(2-dimethylaminoethyloxy)ethanol" "ethanol,2-[2-(dimethylamino)ethoxy]-" "ethylene glycol mono[2-(dimethylamino)ethyl] ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -384090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     467.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-131400.0
 }

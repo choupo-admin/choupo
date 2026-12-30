@@ -35,6 +35,7 @@ groups
 aliases     ( "heptylcyclopentane" "cyclopentane, heptyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -230530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     573.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=86710.0
 }

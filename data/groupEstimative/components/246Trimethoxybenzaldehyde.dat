@@ -40,6 +40,7 @@ groups
 aliases     ( "benzaldehyde, 2,4,6-trimethoxy-" "crbzvdlxaiferf-uhfffaoysa-" "1-formyl-2,4,6-trimethoxybenzene" "2,4,6-trimethoxybenzolcarbaldehyd;" "l055" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -367820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     535.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-154200.0
 }

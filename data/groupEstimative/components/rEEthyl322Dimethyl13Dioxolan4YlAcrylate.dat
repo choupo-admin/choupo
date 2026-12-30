@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl (e)-3-[(4r)-2,2-dimethyl-1,3-dioxolan-4-yl]prop-2-enoate" "ethyl (r)-trans-3-(2,2-dimethyl-1,3-dioxolan-4-yl)propenoate" "ethyl (r)-(-)-3-(2,2-dimethyl-1,3-dioxolan-4-yl)-trans-2-propenoate" "ethyl (r)-trans-4,5-o-isopropylidene-4,5-dihydroxy-2-pentenoate" "ethyl (r)-(?)-3-(2,2-dimethyl-1,3-dioxolan-4-yl)-trans-2-propenoate" "ethyl (2e)-3-[(4r)-2,2-dimethyl-1,3-dioxolan-4-yl]prop-2-enoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -658410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     464.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-345720.0
 }

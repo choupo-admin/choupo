@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methylsulfanyl-2-oxidanyl-butanoic acid" "alimet" "desmeninol" "mha acid" "butanoic acid, 2-hydroxy-4-(methylthio)-" "mha-fa" "methionine hydroxy analog" "2-hydroxy-4-(methylthio)butanoic acid" "dl-2-hydroxy-4-methylthiobuttersaeure" "2-hydroxy-4-(methylthio) butanoic acid" "2-hydroxy-4-(methylsulfanyl)butanoic acid" "butyric acid, 2-hydroxy-4-(methylthio)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -612440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     506.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-458830.0
 }

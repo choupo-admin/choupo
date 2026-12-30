@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethyl-4-methyl-pyridine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   49400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     367.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=196310.0
 }

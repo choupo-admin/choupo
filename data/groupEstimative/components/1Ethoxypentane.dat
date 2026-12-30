@@ -35,6 +35,7 @@ groups
 aliases     ( "ether, ethyl pentyl" "pentane, 1-ethoxy-" "ethyl amyl ether" "amyl ethyl ether" "ethyl pentyl ether" "pentane, 1-ethoxy- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -320030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     439.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-96940.0
 }

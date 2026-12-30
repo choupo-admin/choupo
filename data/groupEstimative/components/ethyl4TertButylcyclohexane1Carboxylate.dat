@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohexanecarboxylic acid, 4-(1,1-dimethylethyl)-, ethyl ester" "cyclohexanecarboxylic acid, 4-(1,1-dimethylethyl)-, ethyl ester, cis-" "cyclohexanecarboxylic acid, 4-(1,1-dimethylethyl)-, ethyl ester, trans-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -603700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     601.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-232210.0
 }

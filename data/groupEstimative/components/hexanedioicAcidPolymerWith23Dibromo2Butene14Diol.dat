@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-2,3-bis(bromanyl)but-2-ene-1,4-diol;hexanedioic acid" "adipic acid, 2,3-dibromobutene-1,4-diol polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1216050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     948.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-941140.0
 }

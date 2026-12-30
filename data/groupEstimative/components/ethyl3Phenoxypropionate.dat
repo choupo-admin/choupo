@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 3-phenoxypropanoate" "3-phenoxypropanoic acid ethyl ester" "3-phenoxypropanoic acid ethyl ester;" "propanoic acid,3-phenoxy-, ethyl ester" "r858" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -483340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     540.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-261220.0
 }

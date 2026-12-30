@@ -35,6 +35,7 @@ groups
 aliases     ( "2h-2,4a-methanonaphthalen-7-ol, 1,3,4,5,6,7-hexahydro-1,1,5,5-tetramethyl-, 7-acetate" "2h-2,4a-methanonaphthalen-7-ol, 1,3,4,5,6,7-hexahydro-1,1,5,5-tetramethyl-, acetate" "1,3,4,5,6,7-hexahydro-1,1,5,5-tetramethyl-2h-2,4a-methanonaphthalen-7-yl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -454060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     718.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-71620.0
 }

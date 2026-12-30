@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylpropyl 2-oxidanylpropanoate" "isobutyl d-lactate" "2-methylpropyl 2-hydroxypropanoate" "propanoic acid, 2-hydroxy-, 2-methylpropyl ester" "r-(+)-isobutyl lactate" "agn-pc-0d5tit" "isobutyl 2-hydroxypropanoate" "2-methylpropyl 2-hydroxypropionate" "(r)-(+)-lactic acid isobutyl ester" "2-hydroxypropanoic acid 2-methylpropyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -667880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     511.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-444010.0
 }

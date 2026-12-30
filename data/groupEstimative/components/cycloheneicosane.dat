@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohenicosane" "agn-pc-00ni2m" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -494510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1284.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-23400.0
 }

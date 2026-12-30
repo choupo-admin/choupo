@@ -35,6 +35,7 @@ groups
 aliases     ( "6a,7,7a,12,13,13a,14,14a-octahydronaphtho[1,2-b]phenanthrene" "dibenz(a,h)anthracene, octahydro-" "5,6,6a,7,7a,13a,14,14a-octahydrobenzo[k]tetraphene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   202390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     457.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=532320.0
 }

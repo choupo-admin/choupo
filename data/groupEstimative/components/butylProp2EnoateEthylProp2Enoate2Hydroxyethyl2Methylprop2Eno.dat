@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl prop-2-enoate; ethyl prop-2-enoate; 2-hydroxyethyl 2-methylprop-2-enoate; prop-2-enoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1774040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1532.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1257370.0
 }

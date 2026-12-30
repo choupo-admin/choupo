@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-2-enyl 2-oxidanylpropanoate" "allyl lactate" "prop-2-enyl 2-hydroxypropanoate" "lactic acid, allyl ester" "2-hydroxy-propionic acid allyl ester" "prop-2-en-1-yl 2-hydroxypropanoate" "propanoic acid, 2-hydroxy-, 2-propenyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -516530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     477.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-362150.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[2-(2-dodecoxyethoxy)ethoxy]ethoxy]ethanol" "dodecyltetraglycol" "3,6,9,12-tetraoxatetracosan-1-ol" "polyoxyethylene (4) lauryl ether" "la 4" "polyoxyethylene(4) lauryl ether" "tetra(oxyethylene) dodecyl ether" "polyethylene glycol dodecyl ether" "dodecyl tetraethylene glycol ether" "tetraethylene glycol dodecyl ether" "c12e4" "tetra(oxydiethanol) monodecyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1137240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1031.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-439300.0
 }

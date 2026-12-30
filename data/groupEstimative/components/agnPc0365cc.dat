@@ -35,6 +35,7 @@ groups
 aliases     ( "5-ethylbicyclo[2.2.2]oct-2-ene" "bicyclo(2.2.2)oct-2-ene, 5-ethyl-,  (1alpha,4alpha,5beta)-" "(1s,4r,5r)-5-ethylbicyclo[2.2.2]oct-2-ene" "bicyclo(2.2.2)oct-2-ene, 5-ethyl-,  (1alpha,4alpha,5alpha)-" "bicyclo[2.2.2]oct-2-ene, 5-ethyl-, (1.alpha.,4.alpha.,5.alpha.)-" "bicyclo[2.2.2]oct-2-ene, 5-ethyl-, (1.alpha.,4.alpha.,5.beta.)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -79010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     325.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=152870.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-methylcyclopropane-1-carboxylate" "cyclopropanecarboxylic acid, 2-methyl-, ethyl ester" "jwyslvlbkxdzcw-uhfffaoysa-" "ethyl 2-methylcyclopropanecarboxylate;" "thyl2-methyl cyclopropane-1-carboxylate" "cyclopropanecarboxylicacid, 2-methyl-, ethyl ester" "2-methyl-cyclopropane-1-carboxylic acid ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -452630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     347.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-249270.0
 }

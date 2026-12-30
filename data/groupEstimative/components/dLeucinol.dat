@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-2-azanyl-4-methyl-pentan-1-ol" "(r)-2-amino-4-methylpentan-1-ol" "(2r)-2-amino-4-methylpentan-1-ol" "(r)-2-amino-4-methyl-1-pentanol" "d-(-)-leucinol" "(2s)-(+)-leucinol" "(r)-(-)-2-amino-4-methyl-1-pentanol" "(r)-2-amino-4-methyl-1-pentanol; d-leucinol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -296170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     473.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-75610.0
 }

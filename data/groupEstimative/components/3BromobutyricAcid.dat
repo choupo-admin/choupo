@@ -35,6 +35,7 @@ groups
 aliases     ( "3-bromanylbutanoic acid" "3-bromobutanoic acid" "butanoic acid, 3-bromo-" "ambap2623-86-1" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -455110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     406.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-349230.0
 }

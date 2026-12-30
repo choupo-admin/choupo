@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methylbenzene-1,2-diamine" "3,4-toluenediamine" "toluene-3,4-diamine" "4-methyl-o-phenylenediamine" "1,2-benzenediamine, 4-methyl-" "3,4-tolylenediamine" "3,4-toluylenediamine" "4-methyl-1,2-benzenediamine" "4-methyl-1,2-phenylenediamine" "2-amino-4-methylphenylamine" "1,2-diamino-4-methylbenzene" "3,4-diamino-1-methylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   93360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     413.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=234110.0
 }

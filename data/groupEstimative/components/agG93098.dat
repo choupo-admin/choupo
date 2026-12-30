@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxy-4-(2-phenylethenyl)aniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   115980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     571.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=322650.0
 }

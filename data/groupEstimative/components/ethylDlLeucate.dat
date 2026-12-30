@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 4-methyl-2-oxidanyl-pentanoate" "ethyl 2-hydroxy-4-methylvalerate" "ethyl 2-hydroxy-4-methylpentanoate" "pentanoic acid, 2-hydroxy-4-methyl-, ethyl ester" "agn-pc-00lmmm" "dl-leucic acid ethyl ester" "ethyl dl-2-hydroxy-4-methylvalerate" "2-hydroxy-4-methylpentanoic acid ethyl ester" "dl-2-hydroxy-4-methylvaleric acid ethyl ester" "valericacid, 2-hydroxy-4-methyl-, ethyl ester (7ci,8ci);ethyl 2-hydroxy-4-methylpentanoate;ethyl 2-hydroxy-4-methylvalerate;ethyl 2-hydroxy-iso-hexanoate;ethyl 2-hydroxyisocaproate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -688520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     550.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-435590.0
 }

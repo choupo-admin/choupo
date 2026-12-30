@@ -35,6 +35,7 @@ groups
 aliases     ( "5-heptyloxolan-2-one" "4-undecanolide" "2(3h)-furanone, 5-heptyldihydro-" "persicol" "peach aldehyde" "peach lactone" "aldehyde c-14 peach" "1,4-undecanolide" "gamma-undecanolactone" "5-heptyldihydro-2(3h)-furanone" "undecan-4-olide" "gamma-undecanolide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -514850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     545.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-207880.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3,5-di(propan-2-yl)benzene-1,2-diol" "3,5-diisopropylpyrocatechol" "3,5-diisopropylbenzene-1,2-diol" "1,2-benzenediol,3,5-bis(1-methylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -431130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     544.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-161180.0
 }

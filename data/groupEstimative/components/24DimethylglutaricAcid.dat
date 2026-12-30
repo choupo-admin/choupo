@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-dimethylpentanedioic acid" "2,4-dimethyl glutaric acid" "viwymidwaozeaz-uhfffaoysa-" "pentanedioic acid,2,4-dimethyl-" "pentanedioic acid, 2,4-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -898910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     515.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-684640.0
 }

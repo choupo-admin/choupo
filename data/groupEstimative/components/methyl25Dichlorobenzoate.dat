@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2,5-bis(chloranyl)benzoate" "benzoic acid, 2,5-dichloro-, methyl ester" "methyl-2,5-dichlorobenzoate" "2,5-dichlorobenzoic acid methyl ester" "benzoic acid, dichloro-, methyl ester" "benzoic acid,2,5-dichloro-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -343620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     466.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-224600.0
 }

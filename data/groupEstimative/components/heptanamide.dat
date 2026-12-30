@@ -35,6 +35,7 @@ groups
 aliases     ( "enanthamide" "enanthic acid amide" "hpn" "octanoylamide" "heptamide" "heptanoic acid amide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -266600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     506.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-54410.0
 }

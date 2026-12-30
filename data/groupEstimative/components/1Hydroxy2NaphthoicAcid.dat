@@ -35,6 +35,7 @@ groups
 aliases     ( "1-oxidanylnaphthalene-2-carboxylic acid" "1-naphthol-2-carboxylic acid" "2-carboxy-1-naphthol" "1-hydroxynaphthalene-2-carboxylic acid" "2-naphthalenecarboxylic acid, 1-hydroxy-" "alpha-hydroxynaphthoic acid" "2-naphthoic acid, 1-hydroxy-" "1-hydroxy-2-naphthalenecarboxylic acid" "carboxynaphthol" "2-carboxy-1-hydroxynaphthalene" "2-naphthoic acid, 1-hydroxy- (8ci)" "p223" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -381820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     442.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-247360.0
 }

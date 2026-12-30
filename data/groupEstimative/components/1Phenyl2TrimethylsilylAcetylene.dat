@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethyl(2-phenylethynyl)silane" "trimethyl(phenylethynyl)silane" "(trimethylsilyl)phenylacetylene" "silane, trimethyl(phenylethynyl)-" "1-phenyl-2-trimethylsilylacetylene" "phenylethynyl-trimethylsilane" "1-(trimethylsilyl)-2-phenylacetylene" "(phenylethynyl)trimethylsilane" "trimethyl-(2-phenylethynyl)silane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   126840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     576.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=252190.0
 }

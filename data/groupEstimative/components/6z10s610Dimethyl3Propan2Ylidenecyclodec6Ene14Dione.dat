@@ -35,6 +35,7 @@ groups
 aliases     ( "(6z,10s)-6,10-dimethyl-3-propan-2-ylidene-cyclodec-6-ene-1,4-dione" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -486100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     556.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-136470.0
 }

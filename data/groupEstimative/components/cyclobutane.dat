@@ -35,6 +35,7 @@ groups
 aliases     ( "tetramethylene" "tetramethylene(7ci)" "agn-pc-0cpxhc" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -38910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     283.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=39160.0
 }

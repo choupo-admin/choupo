@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-butoxyphenyl)ethanenitrile" "2-(4-butoxyphenyl)acetonitrile" "4-n-butoxyphenylacetonitrile" "(4-butoxyphenyl)acetonitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -33290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     528.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=181120.0
 }

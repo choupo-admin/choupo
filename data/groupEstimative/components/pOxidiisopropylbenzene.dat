@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-propan-2-ylphenyl)propan-2-ol" "p-hydroxydiisopropylbenzene" "alpha,alpha-dimethyl-p-isopropylbenzyl alcohol" "benzyl alcohol, .alpha.,.alpha.-dimethyl-p-isopropyl-" "benzyl alcohol, alpha,alpha-dimethyl-p-isopropyl-" "benzenemethanol, .alpha.,.alpha.-dimethyl-4-(1-methylethyl)-" "2-(4-iso-propylphenyl)-2-propanol" "2-[4-(methylethyl)phenyl]propan-2-ol" "4-isopropyl-alpha,alpha-dimethylbenzyl alcohol" "alpha-hydroxy-alpha'-(tert-butylperoxy)diisopropylbenzene" "benzenemethanol, alpha,alpha-dimethyl-4-(1-methylethyl)-" "benzenemethanol, alpha,alpha-dimethyl-4-(1-methylethyl)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -232210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     513.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=16520.0
 }

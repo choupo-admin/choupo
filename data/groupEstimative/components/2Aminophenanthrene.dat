@@ -35,6 +35,7 @@ groups
 aliases     ( "phenanthren-2-amine" "2-phenanthrenamine" "2-phenanthrylamine" "phenanthren-2-ylamine" "2-phenanthrenamine (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   297230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     416.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=439900.0
 }

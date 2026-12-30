@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[3-(2-hydroxyethyloxy)-2,2,4-trimethyl-pentoxy]ethanol" "2,2'-[(2,2,4-trimethylpentane-1,3-diyl)bis(oxy)]diethanol" "2,2'-[[2,2-dimethyl-1-(1-methylethyl)propane-1,3-diyl]bis(oxy)]bisethanol" "2,2'-((2,2-dimethyl-1-(1-methylethyl)propane-1,3-diyl)bis(oxy))bisethanol" "ethanol, 2,2'-((2,2-dimethyl-1-(1-methylethyl)-1,3-propanediyl)bis(oxy))bis-" "ethanol, 2,2'-[[2,2-dimethyl-1-(1-methylethyl)-1,3-propanediyl]bis(oxy)]bis-" "2,2'-[[2,2-dimethyl-1-(isopropyl)propane-1,3-diyl]bis(oxy)]bisethanol" "ethanol,2,2'-[[2,2-dimethyl-1-(1-methylethyl)-1,3-propanediyl]bis(oxy)]bis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -879220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     689.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-435520.0
 }

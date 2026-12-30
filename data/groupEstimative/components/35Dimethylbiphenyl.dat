@@ -35,6 +35,7 @@ groups
 aliases     ( "1,3-dimethyl-5-phenyl-benzene" "3,5-dimethyl-biphenyl" "3,5-dimethyl-1,1'-biphenyl" "1,1'-biphenyl, 3,5-dimethyl-" "1,3-dimethyl-5-phenylbenzene" "1,1'-biphenyl,3,5-dimethyl-" "biphenyl,3,5-dimethyl- (6ci,7ci,8ci); 3,5-dimethyl-1,1'-biphenyl; 3,5-dimethylbiphenyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   117830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     476.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=272560.0
 }

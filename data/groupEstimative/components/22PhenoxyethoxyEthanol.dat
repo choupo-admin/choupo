@@ -35,6 +35,7 @@ groups
 aliases     ( "phenoxydiglycol" "phenyl carbitol" "diethylene glycol monophenyl ether" "ethanol, 2-(2-phenoxyethoxy)-" "diethylene glycolphenyl ether" "diethylene glycol phenyl ether" "fenylkarbitol" "ethanol,2-(2-phenoxyethoxy)-" "2-(2-phenoxyethoxy)ethan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -429870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     512.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-201090.0
 }

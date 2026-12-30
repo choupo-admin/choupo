@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-methylprop-2-enoate;(2e,7e)-4-methylnona-2,7-dienedioic acid" "2-propenoic acid, 2-methyl-, methyl ester, polymer with 1-methyl-1,3-propanediyl di-2-propenoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1137570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     974.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-790240.0
 }

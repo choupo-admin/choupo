@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxy-3-methyl-but-2-ene" "2-methoxy-3-methylbut-2-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -201750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     386.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-42240.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-morpholin-4-ylaniline" "4-morpholin-4-yl-phenylamine" "p-morpholinoaniline" "benzenamine, 4-(4-morpholinyl)-" "4-(morpholin-4-yl)aniline" "n-(4-aminophenyl)morpholine" "4-morpholinyl aniline" "4-(4-morpholino)aniline" "4-morpholinobenzenamine" "4-(4-morpholinyl)aniline" "4-(4-aminophenyl)morpholine" "morpholine, 4-(p-aminophenyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   25470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     441.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=271470.0
 }

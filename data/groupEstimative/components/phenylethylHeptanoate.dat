@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylethyl heptanoate" "heptanoic acid, 2-phenylethyl ester" "phenylethyl heptylate" "phenethyl heptanoate" "heptanoic acid,2-phenylethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -433680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     685.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-122540.0
 }

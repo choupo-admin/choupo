@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-4-(chloromethyl)-1-methyl-benzene" "2-chloro-4-chloromethyltoluene" "2-chloro-4-(chloromethyl)-1-methylbenzene" "l514" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -26340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     415.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=85770.0
 }

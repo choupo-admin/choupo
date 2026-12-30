@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2,4,6-trimethylphenyl)ethanol" "2-(2,4,6-trimethylphenyl)ethan-1-ol" "2-mesitylethan-1-ol" "2-hydroxyethylmesitylene" "2-hydroxyethyl mesitylene" "2,4,6-trimethylphenethylalcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -220480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     510.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-11560.0
 }

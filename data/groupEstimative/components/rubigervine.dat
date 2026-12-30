@@ -35,6 +35,7 @@ groups
 aliases     ( "rubijervin" "rubijervine" "solanid-5-en-3beta,12alpha-diol" "solanid-5-ene-3-beta,12-alpha-diol" "(3" "a,12" "a,14xi)-solanid-5-en-3,12-diol" "delta(sup 5)-3-beta,12-alpha-dihydroxysolanidene" "solanid-5-ene-3,12-diol, (3-beta,12-alpha)-" "solanid-5-ene-3beta,12alpha-diol" "solanid-5-ene-3beta,12alpha-diol (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -476790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     724.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=280690.0
 }

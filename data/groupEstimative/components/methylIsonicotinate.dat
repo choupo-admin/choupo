@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl pyridine-4-carboxylate" "4-pyridinecarboxylic acid, methyl ester" "isonicotinic acid methyl ester" "isonicotinic acid, methyl ester" "4-methoxycarbonylpyridine" "methyl 4-pyridinecarboxylate" "methylpyridine-4-carboxylate" "i-nicotinic acid, methyl ester" "4-picolinic acid  methyl ester" "isonicotinic acid, methyl ester (8ci)" "pyridine-4-carboxylic acid methyl ester" "h419" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -235770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     386.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-112850.0
 }

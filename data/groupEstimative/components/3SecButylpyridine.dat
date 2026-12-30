@@ -35,6 +35,7 @@ groups
 aliases     ( "3-butan-2-ylpyridine" "pyridine, 3-(1-methylpropyl)-" "3-(butan-2-yl)pyridine" "agn-pc-00pnt7" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   34950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     403.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=211920.0
 }

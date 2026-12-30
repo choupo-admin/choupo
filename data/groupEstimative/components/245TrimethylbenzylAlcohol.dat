@@ -35,6 +35,7 @@ groups
 aliases     ( "(2,4,5-trimethylphenyl)methanol" "benzyl alcohol, 2,4,5-trimethyl-" "benzenemethanol, 2,4,5-trimethyl-" "(2,4,5-trimethyl-phenyl)-methanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -199840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     471.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-19980.0
 }

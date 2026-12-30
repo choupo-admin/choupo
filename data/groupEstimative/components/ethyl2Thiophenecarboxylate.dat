@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl thiophene-2-carboxylate" "ethylthiophen-2-carboxylat" "ethyl2-thiophenecarboxylate" "ethyl-2-thiophenecarboxylate" "thiophene-2-carboxylic acid ethyl ester" "ethyl 2-thenoate" "2-(ethoxycarbonyl)thiophene" "thiophene, 2-ethyl carboxylate" "2-thiophenecarboxylic acid ethyl ester" "m393" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -274920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     441.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-167900.0
 }

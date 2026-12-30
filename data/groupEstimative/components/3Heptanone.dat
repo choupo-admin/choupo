@@ -35,6 +35,7 @@ groups
 aliases     ( "heptan-3-one" "butyl ethyl ketone" "n-butyl ethyl ketone" "ethyl n-butyl ketone" "aethylbutylketon" "ethylbutylcetone" "ethyl butyl ketone" "ethyl-n-butyl ketone" "ethylbutylketon" "etilbutilchetone" "eptan-3-one" "ethylbutylketon [dutch]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -300390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     455.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-120860.0
 }

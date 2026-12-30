@@ -35,6 +35,7 @@ groups
 aliases     ( "tricarbethoxymethane" "methanetricarboxylic acid triethyl ester" "triethylmethanetricarboxylate" "methanetricarboxylic acid, triethyl ester" "2-ethoxycarbonyl-malonic acid diethyl ester" "carboxymalonic acid triethyl ester" "diethyl 2-(ethoxycarbonyl)malonate" "diethyl 2-(ethoxycarbonyl)propane-1,3-dioate" "triethyl carboxymalonate" "n-triethylmethanetricarboxylate" "1,1,1-triethyl methanetricarboxylate" "2-ethyl-2-methylbutane-1,1,1-tricarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1206850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     689.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-900230.0
 }

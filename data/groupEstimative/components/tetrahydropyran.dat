@@ -35,6 +35,7 @@ groups
 aliases     ( "oxane" "oxacyclohexane" "tetrahydro-2h-pyran" "pentamethylene oxide" "2h-pyran, tetrahydro-" "tetrahydropyrane" "pye" "tetrahydro-pyran" "2h-tetrahydropyran" "oxane (van)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -203870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     311.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-62740.0
 }

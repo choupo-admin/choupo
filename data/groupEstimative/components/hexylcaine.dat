@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(cyclohexylamino)propan-2-yl benzoate" "hexylcainum" "cyclaine" "hexilcaina" "hexylcainum [inn-latin]" "hexylcaine [inn]" "osmocaine" "1-(cyclohexylamino)-2-propanol benzoate (ester)" "(2-cyclohexylamino-1-methylethyl) benzoate" "532-76-3 (hydrochloride)" "2-propanol, 1-(cyclohexylamino)-, benzoate (ester)" "brd-a97730597-003-03-2" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -351810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     724.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-2720.0
 }

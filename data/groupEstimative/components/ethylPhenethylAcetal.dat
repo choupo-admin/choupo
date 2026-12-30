@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(1-ethoxyethoxy)ethylbenzene" "hyacinth body" "(2-(1-ethoxyethoxy)ethyl)benzene" "acetaldehyde, ethyl phenethyl acetal" "acetaldehyde ethyl phenylethyl acetal" "acetaldehyde ethyl 2-phenylethyl acetal" "benzene, (2-(1-ethoxyethoxy)ethyl)-" "benzene, [2-(1-ethoxyethoxy)ethyl]-" "benzene, 2-(1'-(ethoxy)ethoxy)ethyl-" "ethane, 1-ethoxy-1-(2-phenylethoxy)-" "[2-(1-ethoxyethoxy)ethyl]benzene" "qqdgmpoyfgnlmt-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -324200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     530.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-49870.0
 }

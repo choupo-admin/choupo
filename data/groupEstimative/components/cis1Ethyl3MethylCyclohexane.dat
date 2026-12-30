@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r,3s)-1-ethyl-3-methyl-cyclohexane" "(1r,3s)-1-ethyl-3-methylcyclohexane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -195110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     433.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=41640.0
 }

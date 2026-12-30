@@ -40,6 +40,7 @@ groups
 aliases     ( "tetrakis(prop-2-enyl) silicate" "tetraallyl orthosilicate" "tetrakis(allyloxy)silane" "tetraallyl silicate" "silicic acid (h4sio4), tetraallyl ester" "allyl silicate ((c3h5o)4si)" "silicic acid (h4sio4), tetra-2-propenyl ester" "silicic acid (h4sio4), tetra-2-propen-1-yl ester" "allyl silicate" "silicic acid, tetraallyl ester" "silicic acid (h4sio4),tetra-2-propen-1-yl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -429790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     776.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-123240.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanylhexanoic acid" "2-bromocaproic acid" "hexanoic acid, 2-bromo-" "dl-2-bromohexanoic acid" ".alpha.-bromo-n-caproic acid" "alpha-bromo-n-caproic acid" "2-bromo-hexanoic acid" "alpha-bromocaproic acid" "alpha-bromohexanoic acid" "a-bromo-n-caproic acid" ".alpha.-bromocaproic acid" ".alpha.-bromohexanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -496390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     484.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-332390.0
 }

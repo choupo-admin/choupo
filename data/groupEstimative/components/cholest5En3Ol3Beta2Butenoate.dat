@@ -35,6 +35,7 @@ groups
 aliases     ( "[10,13-dimethyl-17-(6-methylheptan-2-yl)-2,3,4,7,8,9,11,12,14,15,16,17-dodecahydro-1h-cyclopenta[a]phenanthren-3-yl] but-2-enoate" "cholest-5-en-3-ol (3.beta.)-, 3-(2-butenoate)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -617620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1096.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=143830.0
 }

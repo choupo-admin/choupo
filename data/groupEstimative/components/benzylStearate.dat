@@ -35,6 +35,7 @@ groups
 aliases     ( "(phenylmethyl) octadecanoate" "octadecanoic acid, phenylmethyl ester" "benzyl octadecanoate" "octadecanoic acid,phenylmethyl ester" "stearicacid, benzyl ester (7ci,8ci); benzyl octadecanoate; benzyl stearate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -640080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1074.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-38340.0
 }

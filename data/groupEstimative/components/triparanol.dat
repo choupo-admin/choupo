@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-chlorophenyl)-1-[4-[2-(diethylamino)ethoxy]phenyl]-1-(4-methylphenyl)ethanol" "metasqualene" "mer 29" "valip" "triparanolo [dcit]" "triparanolum [inn-latin]" "triparanolum" "alpha-(p-chlorobenzyl)-4-diethylaminoethoxy-4'-methylbenzhydrol" "2-p-chlorophenyl-1-(p-(2-diethylaminoethoxy)phenyl)-1-p-tolylethanol" "1-(4-(2-(diethylamino)ethoxy)phenyl)-1-(p-tolyl)-2-(p-chlorophenyl)ethanol" "1-(4-(2-diethylaminoethoxy)phenyl)-1-p-tolyl-2-(4-chlorophenyl)ethanol" "1-(p-(beta-diethylaminoethoxy)phenyl)-1-(p-tolyl)-2-(p-chlorophenyl)ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -166840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     942.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=344670.0
 }

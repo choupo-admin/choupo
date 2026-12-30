@@ -35,6 +35,7 @@ groups
 aliases     ( "o1-butyl o4-octyl but-2-enedioate" "2-butenedioic acid (2z)-, 1-butyl 4-octyl ester" "agn-pc-03tsr1" "1-o-butyl 4-o-octyl (e)-but-2-enedioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -890910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     875.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-456680.0
 }

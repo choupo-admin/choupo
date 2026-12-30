@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-chloranylphenoxy)ethanoic acid" "4-cpa" "(4-chlorophenoxy)acetic acid" "tomatotone" "sure-set" "tomato fix" "p-chlorophenoxyacetic acid" "acetic acid, (p-chlorophenoxy)-" "acetic acid, (4-chlorophenoxy)-" "tomato hold" "4-chlorophenoxyacetate" "(p-chlorophenoxy)acetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -481620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     452.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-341580.0
 }

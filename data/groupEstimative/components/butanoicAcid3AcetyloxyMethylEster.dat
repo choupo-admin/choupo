@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 3-acetyloxybutanoate" "methyl butanoate, 3-acetoxy" "butanoic acid, 3-(acetyloxy)-, methyl ester, (3r)-" "methyl 3-acetoxybutyrate" "(2e)-n-(3-methyl-1h-pyrazol-5-yl)-3-phenyl-2-propenamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -827650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     521.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-615120.0
 }

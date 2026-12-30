@@ -35,6 +35,7 @@ groups
 aliases     ( "2-naphthalen-2-yloxyethanol" "2-(2-naphthyloxy)ethanol" "2-(2-naphthoxy)ethanol" "2-(naphthalen-2-yloxy)ethanol" "ethanol, 2-(2-naphthalenyloxy)-" "ethylene glycol mono-2-naphthyl ether" "2-(2-naphthyloxy)ethan-1-ol" "beta-naphthoxyethanol" "ethoxylated 2-naphthol" ".beta.-naphthoxyethanol" "ethoxylated beta-naphthol" "2-(2-naphthalenyloxy)ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -159330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     464.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=17770.0
 }

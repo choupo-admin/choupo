@@ -40,6 +40,7 @@ groups
 aliases     ( "octadecyl methanoate" "1-octadecanol, formate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -359040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1079.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=153060.0
 }

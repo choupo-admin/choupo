@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1,1',1'-tetramethyl-3,3'-spirobi[2h-indene]-5,5'-diol" "1,1'-spirobi(1h-indene)-6,6'-diol, 2,2',3,3'-tetrahydro-3,3,3',3'-tetramethyl-" "2,2',3,3'-tetrahydro-3,3,3',3'-tetramethyl-1,1'-spirobi(1h-indene)-6,6'-diol" "1,1'-spirobi[1h-indene]-6,6'-diol, 2,2',3,3'-tetrahydro-3,3,3',3'-tetramethyl-" "3,3'-spirobis(1,1-dimethylindan-5-ol)" "1,1'-spirobi[1h-indene]-6,6'-diol,2,2',3,3'-tetrahydro-3,3,3',3'-tetramethyl-" "1,1'-spirobi[indan]-6,6'-diol,3,3,3',3'-tetramethyl- (6ci,7ci,8ci); 2,2',3,3'-tetrahydro-3,3,3',3'-tetramethyl-1,1'-spirobi[1h-indene]-6,6'-diol;3,3,3',3'-tetramethyl-1,1'-spirobi[indane]-6,6'-diol;6,6'-dihydroxy-3,3,3',3'-tetramethyl-1,1'-spirobiindane; si; si (diol)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -204130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     767.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=131680.0
 }

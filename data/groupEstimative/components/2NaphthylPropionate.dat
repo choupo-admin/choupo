@@ -35,6 +35,7 @@ groups
 aliases     ( "naphthalen-2-yl propanoate" "2-naphthalenol, propanoate" "propionic acid 2-naphthyl ester" "2-naphthyl propanoate" "2-naphthalenol,2-propanoate" "beta-naphthyl propionate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -212800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     492.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-42360.0
 }

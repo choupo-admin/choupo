@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-[2,4-bis(oxidanyl)phenyl]-2-oxidanyl-ethanoate" "methyl alpha,2,4-trihydroxyphenylacetate" "methyl 2-(2,4-dihydroxyphenyl)-2-hydroxyacetate" "benzeneacetic acid, alpha,2,4-trihydroxy-, methyl ester" "benzeneacetic acid, .alpha.,2,4-trihydroxy-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -821970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     545.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-621560.0
 }

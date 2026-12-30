@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylhexan-1-ol" "1-hexanol, 2-methyl-" "2-methylhexanol" "methylhexanol" "2-methyl-hexan-1-ol" "SB83990" "CS-0297350" "NS00042868" "en300-6506155" "Q27894765" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -345320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     470.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-131200.0
 }

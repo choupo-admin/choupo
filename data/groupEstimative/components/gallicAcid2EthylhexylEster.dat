@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethylhexyl 3,4,5-tris(oxidanyl)benzoate" "2-ethylhexyl 3,4,5-trihydroxybenzoate" "benzoic acid, 3,4,5-trihydroxy-, 2-ethylhexyl ester" "2-ethylhexyl gallate" "3,4,5-trihydroxybenzoic acid, 2-ethylhexyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -970890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     755.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-588840.0
 }

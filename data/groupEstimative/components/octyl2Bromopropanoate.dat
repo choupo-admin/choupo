@@ -35,6 +35,7 @@ groups
 aliases     ( "octyl 2-bromanylpropanoate" "2- bromopropionic acid, octyl ester" "propanoic acid, 2-bromo-, octyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -566600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     677.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-256750.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methyl-1-(phenylmethyl)piperidin-4-one" "1-benzyl-3-methyl-4-piperidone" "4-piperidinone, 3-methyl-1-(phenylmethyl)-" "4-piperidone, 1-benzyl-3-methyl-" "3-methyl-1-benzylpiperidin-4-one" "n-benzyl-3-methyl-4-piperidone" "1-benzyl-3-methyl-4-piperidinone" "wt733" "34737-89-8 1-benzyl-3-methylpiperidin-4-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -84810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     442.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=195730.0
 }

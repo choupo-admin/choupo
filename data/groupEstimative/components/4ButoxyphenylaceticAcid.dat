@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-butoxyphenyl)ethanoic acid" "4-n-butoxyphenylacetic acid" "2-(4-butoxyphenyl)acetic acid" "4-butoxybenzeneacetic acid" "(p-butoxyphenyl)acetic acid" "4-(n-butoxyphenyl)acetic acid" "acetic acid, (p-butoxyphenyl)-" "(4-butoxyphenyl)acetic acid" "p-butoxyphenylacetic acid" "benzeneacetic acid, 4-butoxy-" "(4-butoxy-phenyl)-acetic acid" "benzeneacetic acid, 4-butoxy- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -548440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     575.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-295970.0
 }

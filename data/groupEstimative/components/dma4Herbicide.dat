@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2,4-bis(chloranyl)phenoxy]ethanoic acid;n-methylmethanamine" "spraygraze" "amicide" "herbitex" "morselect" "phordene" "aminol" "amisol" "demise" "hormin" "spritz-hormin" "dikamin d" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -608260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     706.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-361670.0
 }

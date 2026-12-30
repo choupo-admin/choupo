@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(oxidanylmethylidene)cyclohexan-1-one" "cyclohexanone, 2-(hydroxymethylene)-" "cyclohexanone,2-(hydroxymethylene)-" "(2e)-2-(hydroxymethylene)cyclohexanone" "2-(hydroxymethylene)cyclohexanone;a-(hydroxymethylene)cyclohexanone;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -327050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     384.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-173730.0
 }

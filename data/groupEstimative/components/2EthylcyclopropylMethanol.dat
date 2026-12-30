@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopropanemethanol, 2-ethyl-, trans-" "cyclopropanemethanol, 2-ethyl-, (1r,2s)-rel-" "trans-2-ethylcyclopropanemethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -266940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     307.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-84140.0
 }

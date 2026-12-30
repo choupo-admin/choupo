@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethyl-p-trifluorobenzamide" "benzamide,n,n-dimethyl-4-(trifluoromethyl)-" "p-toluamide,a,a,a-trifluoro-n,n-dimethyl- (8ci); n,n-dimethyl-4-(trifluoromethyl)benzamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -666800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     531.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-463630.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-butoxyethoxy)ethyl ethanoate" "butoxyethoxyethyl acetate" "diethylene glycol monobutyl ether acetate" "butyl carbitol acetate" "ethanol, 2-(2-butoxyethoxy)-, acetate" "butyl diethylene glycol acetate" "ektasolve db acetate" "diglycol monobutyl ether acetate" "butyl diglycol acetate" "2-(2-butoxyethoxy)ethanol acetate" "glycol ether db aceatate" "diethylene glycol butyl ether acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -831450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     619.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-487050.0
 }

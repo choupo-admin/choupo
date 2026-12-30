@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-bis(fluoranyl)benzamide" "benzamide, 2,6-difluoro-" "2,6-dfam" "2,6-difluorobenzoic amide" "2,6-difluorobenzoic acid amide" "2,6-difluorobenzoylamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -445230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-350880.0
 }

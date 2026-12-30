@@ -35,6 +35,7 @@ groups
 aliases     ( "ethynylcyclopropane" "cyclopropyl acetylene" "cyclopropane,ethynyl-" "cyclopropane, ethynyl-" "ethynylcyclopropane solution" "agn-pc-01ukw1" "cyclopropylacetylene solution" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   218170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     230.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=275040.0
 }

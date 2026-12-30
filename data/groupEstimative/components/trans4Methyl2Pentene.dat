@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methylpent-2-ene" "cis-4-methyl-2-pentene" "4-methyl-2-pentene" "2-pentene, 4-methyl-, (2z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -55230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     373.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=77420.0
 }

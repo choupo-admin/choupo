@@ -40,6 +40,7 @@ groups
 aliases     ( "2,3-dimethylbutane-2,3-diol;hexahydrate" "pinacol hydrate" "pinacone hydrate" "pinacol hexahydrate" "pinacol hexahydrate [mi]" "agn-pc-02p5rj" "2,3-butanediol, 2,3-dimethyl-, hydrate (1:6)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -489130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1813.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-268320.0
 }

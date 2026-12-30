@@ -35,6 +35,7 @@ groups
 aliases     ( "7,14-dibutylnaphtho[1,2-b]phenanthrene" "dibenz(a,h)anthracene, 7,14-dibutyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   280930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     751.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=692580.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-dimethylhexan-1-ol" "2,4-dimethyl-1-hexanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -371240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     499.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-125220.0
 }

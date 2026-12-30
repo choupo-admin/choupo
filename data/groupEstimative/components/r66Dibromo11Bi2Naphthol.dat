@@ -35,6 +35,7 @@ groups
 aliases     ( "6-bromanyl-1-(6-bromanyl-2-oxidanyl-naphthalen-1-yl)naphthalen-2-ol" "(s)-(+)-6,6'-dibromo-1,1'-bi-2-naphthol" "(s)-(-)-6,6'-dibromo-1,1'-bi-2-naphthol" "6,6'-dibromo-1,1'-bi-2-naphthol" "(r)-(-)-6,6'-dibromo-2,2'-dihydroxy-1,1'-binaphthyl" "(s)-(+)-6,6'-dibromo-2,2'-dihydroxy-1,1'-binaphthyl" "(+/-)-6,6'-dibromo-1,1'-bi-2-naphthol" "(s)-6,6'-dibromo-1,1'-binaphthyl-2,2'-diol" "(s)-6,6'-dibromo-1,1'-bi-2-naphthol" "(+/-)-6,6'-dibromo-2,2'-dihydroxy-1,1'-binaphthyl" "(r)-(-)-6,6'-dibromo-[1,1'-binaphthalene]-2,2'-diol" "(s)-(+)-6,6'-dibromo-[1,1'-binaphthalene]-2,2'-diol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   51230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     634.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=236520.0
 }

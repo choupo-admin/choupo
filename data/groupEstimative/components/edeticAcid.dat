@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[bis(2-hydroxy-2-oxoethyl)amino]ethyl-(2-hydroxy-2-oxoethyl)amino]ethanoic acid" "edta" "ethylenediaminetetraacetic acid" "edathamil" "endrate" "havidote" "titriplex" "versenate" "versene" "edta acid" "cheelox" "sequestrol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1515750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     790.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1120760.0
 }

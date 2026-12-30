@@ -35,6 +35,7 @@ groups
 aliases     ( "6-chloranylnaphthalen-2-ol" "6-chloro-2-naphthol" "6-chloronaphthalen-2-ol" "2-chloro-6-hydroxynaphthalene" "2-naphthalenol,6-chloro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -26650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     383.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=76200.0
 }

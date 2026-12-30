@@ -35,6 +35,7 @@ groups
 aliases     ( "9-tert-butyl-4-methyl-1,5-dioxaspiro[5.5]undecane" "1,5-dioxaspiro(5.5)undecane, 9-(1,1-dimethylethyl)-2-methyl-" "1,5-dioxaspiro[5.5]undecane, 9-(1,1-dimethylethyl)-2-methyl-" "3-tert-butyl-10-methyl-7,11-dioxaspiro[5.5]undecane" "9-(1,1-dimethylethyl)-2-methyl-1,5-dioxaspiro(5.5)undecane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -495340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     506.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-54600.0
 }

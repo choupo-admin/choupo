@@ -35,6 +35,7 @@ groups
 aliases     ( "(3ar,6as)-3,3a,6,6a-tetrahydrocyclopenta[b]furan-2-one" "(3ar,6as)-3,3a,6,6a-tetrahydro-2h-cyclopenta[b]furan-2-one" "(1s,5r)-2-oxabicyclo[3.3.0]oct-6-en-3-one" "2h-cyclopenta[b]furan-2-one, 3,3a,6,6a-tetrahydro-, (3ar,6as)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -301710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     262.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-150850.0
 }

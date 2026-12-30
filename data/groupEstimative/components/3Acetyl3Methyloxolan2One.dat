@@ -35,6 +35,7 @@ groups
 aliases     ( "3-ethanoyl-3-methyl-oxolan-2-one" "3-acetyl-3-methyldihydrofuran-2(3h)-one" "2(3h)-furanone, 3-acetyldihydro-3-methyl-" "alpha-acetyl-alpha-methyl-gamma-butyrolactone" "3-acetyl-3-methyl-2-oxo-3,4,5-trihydrofuran" "alpha-acet yl-alpha-methyl-gamma-but yorlactone" "a-acetyl-a-methyl-gamma-butyrolactone" "2(3h)-furanone,3-acetyldihydro-3-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -529630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     485.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-375970.0
 }

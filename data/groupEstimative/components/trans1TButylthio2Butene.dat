@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-1-tert-butylsulfanylbut-2-ene" "(e)-but-2-en-1-yl tert-butyl sulfide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -58110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     483.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=132660.0
 }

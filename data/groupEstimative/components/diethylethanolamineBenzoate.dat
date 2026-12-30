@@ -35,6 +35,7 @@ groups
 aliases     ( "benzoic acid;2-(diethylamino)ethanol" "benzoic acid, compound with 2-(diethylamino)ethanol (1:1)" "ethanol, 2-(diethylamino)-, benzoate (salt)" "ethanol, 2-(diethylamino)-, benzoate (1:1)" "benzoic acid; 2-(diethylamino)ethanol" "2-(diethylamino)ethanol benzoate (1:1)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -621710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     783.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-303720.0
 }

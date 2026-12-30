@@ -35,6 +35,7 @@ groups
 aliases     ( "1,4-dimethoxy-1-methyl-4-propan-2-yl-cyclohexane" "cyclohexane, 1,4-dimethoxy-1-methyl-4-(1-methylethyl)-, cis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -496270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     702.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-156520.0
 }

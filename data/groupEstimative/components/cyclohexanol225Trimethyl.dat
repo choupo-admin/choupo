@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,5-trimethylcyclohexan-1-ol" "agn-pc-03cz3d" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -352440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     511.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-108380.0
 }

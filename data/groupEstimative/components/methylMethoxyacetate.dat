@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-methoxyethanoate" "methyl 2-methoxyacetate" "acetic acid, methoxy-, methyl ester" "methoxyacetic acid, methyl ester" "methyl-2-methoxyacetate" "methoxyacetic acid methyl ester" "methy methoxy acetate" "qrmhdgwglnlhmn-uhfffaoysa-" "2-methoxyacetic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -575390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     374.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-432570.0
 }

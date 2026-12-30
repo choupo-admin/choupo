@@ -35,6 +35,7 @@ groups
 aliases     ( "icosane-1,2-diol" "eicosane-1,2-diol" "1,2-dihydroxy-eicosane" "icosane-1,2-diol;arachidyl glycol;1,2-dihydroxy-eicosane;1,2-eicosanediol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -765870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1027.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-158560.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-but-2-ene-1,4-diol" "penitricin c" "1,4-dihydroxy-2-butene" "agrisynth b2d" "2-buten-1,4-diol" "butenediol" "2-butene, 1,4-dihydroxy-" "trans-2-butene-1,4-diol" "1,4-butenediol" "but-2-ene-1,4-diol" "(2e)-but-2-ene-1,4-diol" "trans-1,4-dihydroxy-2-butene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -313130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     407.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-210620.0
 }

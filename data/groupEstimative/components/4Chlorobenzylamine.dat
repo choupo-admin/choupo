@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-chlorophenyl)methanamine" "p-chlorobenzylamine" "benzenemethanamine, 4-chloro-" "benzylamine, p-chloro-" "1-(4-chlorophenyl)methanamine" "(4-chlorophenyl)methylamine" "p-chlorobenzyl amine" "4-chloro-benzylamine" "para-chlorobenzylamine" "benzylamine, p-chloro- (8ci)" "benzylamine, p-chloro- (8ci);benzenemethanamine, 4-chloro-;(4-chlorophenyl)methanamine;(4-chlorophenyl)methylazanium;benzylamine, p-chloro-;p-chlorobenzylamine;p-chlorobenzyl amine;" "c2b" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   55300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     401.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=165360.0
 }

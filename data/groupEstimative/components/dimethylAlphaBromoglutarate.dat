@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethyl 2-bromanylpentanedioate" "dimethyl 2-bromopentanedioate" "agn-pc-0cp3kr" "dimethyl .alpha.-bromoglutarate" "pentanedioic acid, 2-bromo-, dimethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -801320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     572.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-600800.0
 }

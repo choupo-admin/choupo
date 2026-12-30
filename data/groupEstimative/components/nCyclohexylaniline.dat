@@ -35,6 +35,7 @@ groups
 aliases     ( "n-phenylcyclohexylamine" "benzenamine, n-cyclohexyl-" "aniline, n-cyclohexyl-" "cyclohexanamine, n-phenyl-" "diphenylamine, ar-hexahydro-" "cyclohexylphenylamine" "cyclohexyl-phenyl-amine" "cyclohexylamine, n-phenyl-" "cyclohexylamine, n-phenyl- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   53310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     527.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=276410.0
 }

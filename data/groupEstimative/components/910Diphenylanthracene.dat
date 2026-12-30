@@ -35,6 +35,7 @@ groups
 aliases     ( "anthracene, 9,10-diphenyl-" "anthracene,10-diphenyl-" "9,10-diphenyl anthracene" "r496" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   477350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     613.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=689680.0
 }

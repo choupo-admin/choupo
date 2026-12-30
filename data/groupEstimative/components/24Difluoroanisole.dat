@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-bis(fluoranyl)-1-methoxy-benzene" "2,4-difluoro-1-methoxybenzene" "2,4-difluoroanilsole" "2,4-difluoromethoxy benzene" "2,4-difluoro anisole" "2,4-difluoroanisole 98%" "2,4-difluoromethoxybenzene" "2,4-difluoro-1-methoxybenzene; 2,4-difluoroanisole" "anisole,2,4-difluoro- (8ci);2,4-difluoroanisol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -498660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     384.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-393410.0
 }

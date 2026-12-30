@@ -35,6 +35,7 @@ groups
 aliases     ( "14,14-dimethoxytetradec-5-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -526070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     785.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-48380.0
 }

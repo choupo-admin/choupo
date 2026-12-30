@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(hexamethyleneimino)butyronitrile" "hexahydro-1h-azepine-1-butyronitrile" "1h-azepine-1-butyronitrile, hexahydro-" "1-(hexahydro-1h-azepin-1-yl)butyronitrile" "butyronitrile, 1-(hexahydro-1h-azepin-1-yl)-" "4-azaperhydroepinylbutanenitrile" "1h-azepine-1-butanenitrile,hexahydro-" "4-hexamethyleneiminobutyronitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   57340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     579.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=309440.0
 }

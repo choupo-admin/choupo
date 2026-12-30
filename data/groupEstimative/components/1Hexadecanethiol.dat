@@ -35,6 +35,7 @@ groups
 aliases     ( "hexadecane-1-thiol" "hexadecanethiol" "cetyl mercaptan" "n-hexadecanethiol" "hexadecyl mercaptan" "n-hexadecyl mercaptan" "mercaptan c16" "cetylmercaptan" "1-cetanethiol" "q531" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -335090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     841.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=113230.0
 }

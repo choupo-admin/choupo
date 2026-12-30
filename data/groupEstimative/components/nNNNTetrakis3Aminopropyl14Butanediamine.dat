@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n,n',n'-tetrakis(3-azanylpropyl)butane-1,4-diamine" "1,4-butanediamine, n,n,n',n'-tetrakis(3-aminopropyl)-" "1,4-butanediamine, n1,n1,n4,n4-tetrakis(3-aminopropyl)-" "dab-am-4, polypropylenimine tetramine dendrimer, generation 1" "n,n,n',n'-tetrakis(3-aminopropyl)butane-1,4-diamine" "n,n,n inverted exclamation marka,n inverted exclamation marka-tetrakis(3-aminopropyl)-1,4-butanediamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -103350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1017.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=571200.0
 }

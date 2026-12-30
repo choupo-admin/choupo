@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-(2-chloranyl-4-fluoranyl-phenyl)ethanoate" "methyl 2-(2-chloro-4-fluorophenyl)acetate" "methyl-2-chloro-4-fluorophenylacetate" "(2-chloro-4-fluorophenyl)aceticacid methyl ester" "benzeneacetic acid,2-chloro-4-fluoro-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -544630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     504.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-399060.0
 }

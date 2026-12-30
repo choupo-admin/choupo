@@ -35,6 +35,7 @@ groups
 aliases     ( "8-(8-carboxynaphthalen-1-yl)naphthalene-1-carboxylic acid" "8,8'-dicarboxy-1,1'-binaphthalene" "[1,1']binaphthalenyl-8,8'-dicarboxylic acid" "[1,1'-binaphthalene]-8,8'-dicarboxylic acid" "(1,1'-binaphthalene)-8,8'-dicarboxylic acid" "1,8'-dicarboxylic acid" "[1,8'-dicarboxylic acid" "1,1'-binaphthyl-8,8'-dicarboxylic acid" "[1,1'-binaphthalene]-8,8'-dicarboxylicacid" "8-(8-carboxynaphthyl)naphthalenecarboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -388630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     663.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-153860.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethoxybenzene" "benzene, ethoxy-" "ethyl phenyl ether" "benzene, ethoxy" "phenyl ethyl ether" "a phenoxyethane" "ether, ethyl phenyl" "phenoxyethane" "ethoxy-benzene" "phenylcthylether" "methyl anisole" "ether, ethyl phenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -104140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     372.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=23890.0
 }

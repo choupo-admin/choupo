@@ -35,6 +35,7 @@ groups
 aliases     ( "3,5-bis(chloranyl)pentyl benzoate" "3,5-dichloropentyl benzoate" "benzoic acid, 3,5-dichloropentyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -408520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     625.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-174100.0
 }

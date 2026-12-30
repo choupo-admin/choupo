@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylcyclopentane-1,2-diol" "1,2-cyclopentanediol, 3-methyl-" "3-methylcyclopentan-1,2-diol" "agn-pc-00hosw" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -451830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     356.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-252870.0
 }

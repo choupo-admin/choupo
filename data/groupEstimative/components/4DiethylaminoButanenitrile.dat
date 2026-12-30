@@ -35,6 +35,7 @@ groups
 aliases     ( "4-diethylaminobutyronitrile" "gamma-diethylaminobutyronitrile" "butanenitrile,4-(diethylamino)-" "butanenitrile, 4-(diethylamino)-" "4-(diethylamino)butyronitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   23960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     489.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=260440.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethanoylcyclohexan-1-one" "cyclohexanone, 2-acetyl-" ".alpha.-acetylcyclohexanone" "2-acetylcyclohexan-1-one" "2-acetyl-1-cyclohexanone" "2-acetyl-cyclohexanone" "1-acetyl-2-oxocyclohexane" "alpha-acetylcyclohexanone" "cyclohexanone,2-acetyl-" "2-acetyl-cyclohexan-1-one" "2-acetyl cyclohexanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -404410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     385.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-210580.0
 }

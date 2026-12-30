@@ -35,6 +35,7 @@ groups
 aliases     ( "ethenyl 2,2,2-tris(fluoranyl)ethanoate" "ethenyl 2,2,2-trifluoroacetate" "trifluoroacetic acid vinyl ester" "vinyl 2,2,2-trifluoroacetate" "zbgrmwireqjhpk-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -914820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     414.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-821320.0
 }

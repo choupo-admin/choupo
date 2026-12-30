@@ -35,6 +35,7 @@ groups
 aliases     ( "benzenamine, 2-butyl-" "o-aminobutylbenzene" "o-butyl-aniline" "2-n-butylaniline" "aniline,o-butyl- (6ci,7ci,8ci); 2-butylaniline; 2-butylbenzenamine; o-aminobutylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   9120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     484.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=202550.0
 }

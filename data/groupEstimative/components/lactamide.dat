@@ -35,6 +35,7 @@ groups
 aliases     ( "2-oxidanylpropanamide" "2-hydroxypropanamide" "dl-lactamide" "propanamide, 2-hydroxy-" "2-hydroxypropionamide" "lactic amide" "lactic acid amide" "dl-lactic acid amide" "alpha-hydroxypropionamide" "(2s)-2-hydroxypropanamide" ".alpha.-hydroxypropionamide" "(r)-lactamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -341550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     392.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-227350.0
 }

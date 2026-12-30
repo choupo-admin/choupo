@@ -35,6 +35,7 @@ groups
 aliases     ( "6-(dimethylamino)hexan-1-ol" "1-hexanol, 6-(dimethylamino)-" "6-dimethyl amino hexanol-1" "6-dimethylaminohexanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -293150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     534.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-9560.0
 }

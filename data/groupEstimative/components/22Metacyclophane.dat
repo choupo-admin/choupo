@@ -35,6 +35,7 @@ groups
 aliases     ( "[2.2]metacyclophane" "tricyclo[9.3.1.14,8]hexadeca-1(15),4,6,8(16),11,13-hexaene" "di-m-xylylene" "di-1,3-xylylene" "triple-layered-[2.2]metacyclophane" "tricyclo[9.3.1.14,4,6,8(16),11,13-hexaene" "tricyclo[9.3.1.1~4,8~]hexadeca-1(15),4(16),5,7,11,13-hexaene" "tricyclo[9.3.1.1~4,8~]hexadeca-1(15),4,6,8(16),11,13-hexaene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   163530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     526.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=345760.0
 }

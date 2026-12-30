@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylmethoxynaphthalene" "2-benzyloxynaphthalene" "2-(benzyloxy)naphthalene" "2-phenylmethoxy naphthalenen" "2-(phenylmethoxy)-naphthalene" "naphthalene, 2-(phenylmethoxy)-" "2-(phenylmethoxy)naphthalene" "2-benzyloxy-naphthalene" "naphthalene,2-(benzyloxy)- (6ci,7ci,8ci);2-(benzyloxy)naphthalene;bon (ether);benzyl 2-naphthyl ether;benzyl b-naphthyl ether;b-(benzyloxy)naphthalene;b-naphthol benzyl ether;b-naphthyl benzyl ether;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   126230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     501.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=309100.0
 }

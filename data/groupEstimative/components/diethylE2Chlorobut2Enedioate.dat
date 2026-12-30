@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl 2-chloranylbut-2-enedioate" "diethyl 2-chlorobut-2-enedioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -751320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     592.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-544520.0
 }

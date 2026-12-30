@@ -35,6 +35,7 @@ groups
 aliases     ( "tetradecyl 2,2,2-tris(chloranyl)ethanoate" "trichloroacetic acid, tetradecyl ester" "tetradecyl 2,2,2-trichloroacetate" "acetic acid,2,2,2-trichloro-, tetradecyl ester" "aceticacid, trichloro-, tetradecyl ester (9ci); tetradecyl trichloroacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -746820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     891.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-259480.0
 }

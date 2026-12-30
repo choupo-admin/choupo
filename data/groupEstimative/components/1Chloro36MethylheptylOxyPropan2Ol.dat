@@ -35,6 +35,7 @@ groups
 aliases     ( "1-chloranyl-3-(6-methylheptoxy)propan-2-ol" "2-propanol, 1-chloro-3-(isooctyloxy)-" "1-chloro-3-(6-methylheptoxy)propan-2-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -581120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     661.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-216890.0
 }

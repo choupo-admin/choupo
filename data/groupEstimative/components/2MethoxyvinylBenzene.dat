@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxyethenylbenzene" "(2-methoxyethenyl)benzene" "benzene, [(1e)-2-methoxyethenyl]-" "benzene, [(1z)-2-methoxyethenyl]-" "beta-methoxystyrene;methyl alpha-styryl ether;2-methoxyethenyl]benzene;methyl 2-phenylvinyl ether;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -7560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     404.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=112530.0
 }

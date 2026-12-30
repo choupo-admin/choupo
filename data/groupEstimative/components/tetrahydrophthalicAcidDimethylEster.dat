@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethyl cyclohexene-1,2-dicarboxylate" "dimethyl tetrahydrophthalate" "1-cyclohexene-1,2-dicarboxylic acid, dimethyl ester" "dimethylester kyseliny tetrahydroftalove" "dimethyl cyclohex-1-ene-1,2-dicarboxylate" "cyclohexene-1,2-dicarboxylic acid dimethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -774790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     610.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-544560.0
 }

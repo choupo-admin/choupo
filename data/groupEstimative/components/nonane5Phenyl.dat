@@ -35,6 +35,7 @@ groups
 aliases     ( "nonan-5-ylbenzene" "benzene, (1-butylpentyl)-" "1-butylpentylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -121680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     624.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=185390.0
 }

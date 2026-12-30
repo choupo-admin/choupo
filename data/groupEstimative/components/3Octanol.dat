@@ -35,6 +35,7 @@ groups
 aliases     ( "octan-3-ol" "amyl ethyl carbinol" "ethyl-n-amylcarbinol" "amylethylcarbinol" "ethylamylcarbinol" "1-ethylhexanol" "d-n-octanol" "octanol-3" "dl-3-octanol" "ethyl amyl carbinol" "n-octan-3-ol" "3-octanol (natural)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -365960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     508.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-122780.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(diethylamino)ethyl 2,2-diphenylethanoate" "spasmolytin" "difacil" "diphacyl" "trasentine" "transentine" "adiphenin" "diphacil" "patrovine" "tranzetil" "trasentin" "vegantine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -238100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     780.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=140310.0
 }

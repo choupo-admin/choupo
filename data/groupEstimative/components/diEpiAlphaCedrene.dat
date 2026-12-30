@@ -35,6 +35,7 @@ groups
 aliases     ( "cedr-8-ene" "1h-3a,7-methanoazulene, 2,3,4,7,8,8a-hexahydro-3,6,8,8-tetramethyl-, [3r-(3.alpha.,3a.beta.,7.beta.,8a.alpha.)]-" "cedarwood oil terpene" "terpenes and terpenoids, cedarwood-oil" "cedarwood oil terpenes" "cedarwood oil terpenoid" "terpene, cedarwood oil" "cedarwood oil terpene fraction" "cedarwood oils, heavy fraction" "cedarwood oil terpenes fraction" "2,6,6,8-tetramethyltricyclo[5.3.1.0~1,5~]undec-8-ene" "2,6,6,8-tetramethyl tricyclo[5.3.1.0(1,5)]undec-8-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -110740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     520.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=227400.0
 }

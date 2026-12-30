@@ -35,6 +35,7 @@ groups
 aliases     ( "diundecyl benzene-1,2-dicarboxylate" "1,2-benzenedicarboxylic acid, diundecyl ester" "di-711-phthalate" "di-n-undecyl phthalate" "1,2-benzenedicarboxylic acid, 1,2-diundecyl ester" "undecyl 2-(undecyloxycarbonyl)benzoate" "phthalic acid diundecyl ester" "ls-95" "phthalic acid, diundecyl ester, branched and linear" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1072030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1314.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-316240.0
 }

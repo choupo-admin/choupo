@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(2-azanylnaphthalen-1-yl)naphthalen-2-amine" "(s)-(-)-1,1'-binaphthyl-2,2'-diamine" "1,1'-bi(2-naphthalenylamine)" "1,1'-binaphthyl-2,2'-diamine" "(s)-(-)-2,2'-diamino-1,1'-binaphthalene" "[1,1'-binaphthalene]-2,2'-diamine" "(1,1'-binaphthalene)-2,2'-diamine" "(r)-(+)-dabn" "(s)-(-)-dabn" "2,2'-diamino-1,1'-dinaphthyl" "(r)-(+)-1,1'-bi(2-naphthylamine)" "(r)-[1,1'-binaphthalene]-2,2'-diamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   420770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     582.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=650020.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(3-butanoyloxy-13-methyl-6,7,8,9,11,12,14,15,16,17-decahydrocyclopenta[a]phenanthren-17-yl) benzoate" "17-benzoate-3-n-butyrate d'oestradiol [french]" "estra-1,3,5(10)-triene-3,17-beta-diol, 17-benzoate-3-n-butyrate" "17-benzoate-3-n-butyrate d'oestradiol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -645690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     916.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-84740.0
 }

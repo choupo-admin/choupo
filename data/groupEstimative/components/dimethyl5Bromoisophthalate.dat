@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethyl 5-bromanylbenzene-1,3-dicarboxylate" "dimethyl-5-bromoisophthalate" "1,3-dimethyl 5-bromobenzene-1,3-dicarboxylate" "5-bromoisophthalic acid dimethyl ester" "1,3-benzenedicarboxylic acid, 5-bromo-, dimethyl ester" "5-bromo-isophthalic acid dimethyl ester" "dimethyl 5-bromobenzene-1,3-dicarboxylate" "1,3-benzenedicarboxylic acid, 5-bromo-, 1,3-dimethyl ester" "methyl 5-bromo-3-(methoxycarbonyl)benzoate" "5-bromoisophthalic acid, dimethyl ester" "1,3-benzenedicarboxylicacid, 5-bromo-, dimethyl ester (9ci); 5-bromoisophthalic acid dimethyl ester;dimethyl 3-bromoisophthalate; dimethyl 5-bromo-1,3-benzenedicarboxylate;dimethyl 5-bromoisophthalate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -644370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     580.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-479950.0
 }

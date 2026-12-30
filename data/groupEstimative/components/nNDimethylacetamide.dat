@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethylethanamide" "dimethylacetamide" "acetdimethylamide" "acetamide, n,n-dimethyl-" "dmac" "dimethyl acetamide" "dimethylacetone amide" "dimethylamide acetate" "acetic acid, dimethylamide" "acetyldimethylamine" "n.n-dimethylacetamide" "n,n-dimethyl acetamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -170940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     354.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-35340.0
 }

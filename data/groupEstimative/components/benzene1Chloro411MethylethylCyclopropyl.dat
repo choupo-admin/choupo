@@ -35,6 +35,7 @@ groups
 aliases     ( "1-chloranyl-4-(1-propan-2-ylcyclopropyl)benzene" "benzene, 1-chloro-4-(1-(1-methylethyl)cyclopropyl)-" "1-chloro-4-(1-propan-2-ylcyclopropyl)benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   1070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     514.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=193830.0
 }

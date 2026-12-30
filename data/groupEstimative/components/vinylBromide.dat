@@ -35,6 +35,7 @@ groups
 aliases     ( "bromanylethene" "bromoethylene" "ethene, bromo-" "bromoethene" "monobromoethylene" "vinylbromid" "polyvinylbromide" "polybromoethylene" "1-bromoethylene" "polyvinyl bromide" "bromure de vinyle" "ethylene, bromo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   67150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     280.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=68120.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "[10,13-dimethyl-17-(6-methylheptan-2-yl)-2,3,4,7,8,9,11,12,14,15,16,17-dodecahydro-1h-cyclopenta[a]phenanthren-3-yl] nonanoate" "cholesteryl pelargonate" "cholest-5-en-3-ol (3.beta.)-, nonanoate" "cholesteryl nonanoate" "5-cholesten-3beta-ol 3-nonanoate" "3beta-hydroxy-5-cholestene 3-nonanoate" "cholesteryl-17-nonanoate" "cholest-5-ene-3-beta-yl nonanoate" "cholest-5-en-3-ol (3beta)-, nonanoate" "cholest-5-en-3-ol (3beta)-, 3-nonanoate" "cholest-5-en-3-ol (3.beta.)-, 3-nonanoate" "2,15-dimethyl-14-(6-methylheptan-2-yl)tetracyclo[8.7.0.0^{2,7}.0^{11,15}]heptadec-7-en-5-yl nonanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -838040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1297.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=105710.0
 }

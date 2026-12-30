@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanylethyl 2-oxidanylethanoate" "acetic acid, hydroxy-, 2-aminoethyl ester" "acetic acid, 2-hydroxy-, 2-aminoethyl ester" "2-aminoethyl hydroxyacetate" "2-aminoethyl 2-hydroxyacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -561610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     465.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-397940.0
 }

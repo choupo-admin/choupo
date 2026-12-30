@@ -35,6 +35,7 @@ groups
 aliases     ( "heptadecylbenzene" "benzene, heptadecyl-" "n-heptadecylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -281520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     945.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=255190.0
 }

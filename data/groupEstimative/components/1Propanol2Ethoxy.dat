@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethoxypropan-1-ol" "2-ethoxy-1-propanol" "2-ethoxypropanol" "propylene glycol monoethyl ether, alpha" "2-ethoxy-1-propanol;propylene glycol b-monoethylether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -436260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     403.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-253040.0
 }

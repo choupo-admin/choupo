@@ -35,6 +35,7 @@ groups
 aliases     ( "chloranylethane" "ethyl chloride" "ethane, chloro-" "chlorene" "anodynon" "chlorethyl" "cloretilo" "dublofix" "chelen" "chloryl" "monochloroethane" "ether chloratus" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -100350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     267.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-45970.0
 }

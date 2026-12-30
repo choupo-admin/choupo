@@ -35,6 +35,7 @@ groups
 aliases     ( "(2s)-2-azanyl-3-(4-phenylmethoxyphenyl)propanoic acid" "h-tyr(bzl)-oh" "h-tyr(bn)-oh" "l-tyrosine benzyl ether" "h-tyr (bzl)-oh" "(s)-2-amino-3-(4-(benzyloxy)phenyl)propanoic acid" "(2s)-2-amino-3-[4-(phenylmethoxy)phenyl]propanoic acid" "(s)-b-(p-benzyloxyphenyl)alanine" "t953" "(2s)-2-amino-3-(4-phenylmethoxyphenyl)propanoic acid" "(2s)-2-amino-3-[4-(benzyloxy)phenyl]propanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -365960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     666.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-85870.0
 }

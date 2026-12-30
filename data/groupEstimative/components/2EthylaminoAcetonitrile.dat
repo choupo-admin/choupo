@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(ethylamino)ethanenitrile" "acetonitrile, (ethylamino)-" "acetonitrile, 2-(ethylamino)-" "(ethylamino)acetonitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   92460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     358.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=205370.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-bis(bromanyl)propanoic acid" "2,3-dibromopropanoic acid" "propanoic acid, 2,3-dibromo-" "propionic acid, 2,3-dibromo-" "alpha,beta-dibromopropionic acid" "propanoic acid,3-dibromo-" "propionic acid,3-dibromo-" "2,3-dibromo-propionic acid" ".alpha.,.beta.-dibromopropionic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -408140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     418.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-343330.0
 }

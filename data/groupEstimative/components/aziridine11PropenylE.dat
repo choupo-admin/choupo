@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[(e)-prop-1-enyl]aziridine" "1-propenylaziridine" "(e)-1-propenylaziridine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   137520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     292.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=262780.0
 }

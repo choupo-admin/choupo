@@ -36,6 +36,7 @@ groups
 aliases     ( "tetramethyl 1-chloranyl-5-methyl-cyclopenta-2,4-diene-1,2,3,4-tetracarboxylate" "tetramethyl 1-chloro-5-methylcyclopenta-2,4-diene-1,2,3,4-tetracarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1471750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     859.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1133950.0
 }

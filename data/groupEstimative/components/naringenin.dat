@@ -35,6 +35,7 @@ groups
 aliases     ( "(2s)-2-(4-hydroxyphenyl)-5,7-bis(oxidanyl)-2,3-dihydrochromen-4-one" "naringetol" "pelargidanon" "salipurpol" "salipurol" "asahina" "naringenine" "(s)-naringenin" "yso1" "(-)-(2s)-naringenin" "(-)-naringenin" "4',5,7-trihydroxyflavanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -626330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     400.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-333310.0
 }

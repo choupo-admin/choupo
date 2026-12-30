@@ -35,6 +35,7 @@ groups
 aliases     ( "2,9-dimethyldec-5-yne" "5-decyne, 2,9-dimethyl-" "rcfyjigzqaotfv-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -29270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     576.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=248080.0
 }

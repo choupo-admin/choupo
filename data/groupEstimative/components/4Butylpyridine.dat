@@ -35,6 +35,7 @@ groups
 aliases     ( "4-butyl pyridine" "pyridine, 4-butyl-" "4-butyl-pyridine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   40230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     412.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=214360.0
 }

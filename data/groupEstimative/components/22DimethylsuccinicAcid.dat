@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-dimethylbutanedioic acid" "2,2-dimethyl-butanedioicacid" "2,2-dimethyl-butanedioic acid" "2,2-dimethylbutanedioate" "2,2,-dimethylsuccinate" "2,2-dimethyl succinate" "succinic acid,2-dimethyl-" "butanedioic acid, dimethyl-" "2,2-dimethyl-succinic acid" "2,2-dimethyl succinic acid" "butanedioic acid,2-dimethyl-" "alpha,alpha-dimethyl-succinate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -876460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     457.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-685340.0
 }

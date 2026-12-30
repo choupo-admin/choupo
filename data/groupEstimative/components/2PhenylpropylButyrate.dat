@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylpropyl butanoate" "hydratropyl butyrate" "butanoic acid, 2-phenylpropyl ester" "methylphenethyl butyrate, beta-" "sklxpnzdcbphcs-uhfffaoysa-" "butanoic acid,2-phenylpropyl ester" "2-phenylpropylbutyrate;butyric acid 2-phenylpropyl ester;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -397680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     597.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-141820.0
 }

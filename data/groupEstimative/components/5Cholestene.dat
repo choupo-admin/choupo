@@ -35,6 +35,7 @@ groups
 aliases     ( "(8s,9s,10r,13r,14s,17r)-10,13-dimethyl-17-[(2r)-6-methylheptan-2-yl]-2,3,4,7,8,9,11,12,14,15,16,17-dodecahydro-1h-cyclopenta[a]phenanthrene" "cholest-5-ene" "d5-cholestene" "delta5-cholestene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -314660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     938.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=348010.0
 }

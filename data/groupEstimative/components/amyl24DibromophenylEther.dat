@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-bis(bromanyl)-1-pentoxy-benzene" "2,4-dibromo-1-pentoxybenzene" "benzene, 2,4-dibromo-1-(pentyloxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -136340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     579.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=58530.0
 }

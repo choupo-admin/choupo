@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-hexadienoic acid, 2-phenylethyl ester" "2,4-hexadienoicacid, phenethyl ester" "2,4-hexadienoic acid,2-phenylethyl ester" "2,4-hexadienoic acid 2-phenylethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -178600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     633.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=29480.0
 }

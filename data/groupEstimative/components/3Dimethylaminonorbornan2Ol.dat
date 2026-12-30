@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(dimethylamino)bicyclo[2.2.1]heptan-3-ol" "bicyclo(2.2.1)heptan-2-ol, 3-(dimethylamino)-, (endo,endo)-" "3-(dimethylamino)bicyclo[2.2.1]heptan-2-ol" "(1r,2r,3s,4s)-2-(dimethylamino)bicyclo[2.2.1]heptan-3-ol" "bicyclo[2.2.1]heptan-2-ol,3-(dimethylamino)-(endo,endo)-" "bicyclo(2.2.1)heptan-2-ol, 3-(dimethylamino)-2-exo-, 3-endo-" "bicyclo[2.2.1]heptan-2-ol, 3-(dimethylamino)-, 2-exo, 3-endo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -215030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     328.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=92840.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloroethyloxybenzene" "(2-chloroethoxy)benzene" "2-phenoxyethyl chloride" "benzene, (2-chloroethoxy)-" "2-chloroethyl phenyl ether" "2-chloroethoxybenzene" "phenetole, .beta.-chloro-" "2-chloroethylphenylether" "b-chlorophenetole" "a-chlorophenetole" "phenoxyethyl chloride" ".beta.-chlorophenetole" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -119880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     405.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=11960.0
 }

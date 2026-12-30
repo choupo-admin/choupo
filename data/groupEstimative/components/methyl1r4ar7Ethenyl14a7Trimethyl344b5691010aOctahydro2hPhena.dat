@@ -35,6 +35,7 @@ groups
 aliases     ( "1-phenanthrenecarboxylic acid, 7-ethenyl-1,2,3,4,4a,4b,5,6,7,9,10,10a-dodecahydro-1,4a,7-trimethyl-, methyl ester, (1r-(1alpha,4abeta,4balpha,7beta,10aalpha))-" "methyl (1r-(1alpha,4abeta,4balpha,7beta,10aalpha))-7-ethenyl-1,2,3,4,4a,4b,5,6,7,9,10,10a-dodecahydro-1,4a,7-trimethyl-1-phenanthrenecarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -429670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     929.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=13600.0
 }

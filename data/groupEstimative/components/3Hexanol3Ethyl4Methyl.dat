@@ -35,6 +35,7 @@ groups
 aliases     ( "3-ethyl-4-methyl-hexan-3-ol" "agn-pc-03n9ym" "4-methyl-3-ethyl-3-hexanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -395350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     509.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-111520.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "phenol, 3,5-dipropoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -507700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     559.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-211680.0
 }

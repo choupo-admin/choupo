@@ -35,6 +35,7 @@ groups
 aliases     ( "3-morpholin-4-ylpropan-1-amine" "3-morpholinopropylamine" "n-aminopropylmorpholine" "4-(3-aminopropyl)morpholine" "morpholine, 4-(3-aminopropyl)-" "4-aminopropylmorpholine" "4-morpholinepropylamine" "(3-aminopropyl)morpholine" "morpholine, 4-aminopropyl-" "morpholine, n-aminopropyl-" "1-amino-3-morpholinopropane" "3-morpholinopropanamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -137670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     436.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=143430.0
 }

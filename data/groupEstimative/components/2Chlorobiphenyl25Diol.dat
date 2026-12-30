@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-chlorophenyl)benzene-1,4-diol" "(1,1'-biphenyl)-2,5-diol, 2'-chloro-" "2'-chloro(1,1'-biphenyl)-2,5-diol" "2-(2-chlorophenyl)-hydroquinone" "[1,1'-biphenyl]-2,5-diol, 2'-chloro-" "2'-chloro[1,1'-biphenyl]-2,5-diol" "[1,1'-biphenyl]-2,5-diol,2'-chloro-" "hydroquinone,(o-chlorophenyl)- (8ci); (o-chlorophenyl)hydroquinone;2-(2-chlorophenyl)hydroquinone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -199780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     490.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-55820.0
 }

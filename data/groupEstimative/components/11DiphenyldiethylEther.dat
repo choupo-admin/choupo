@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(1-phenylethoxy)ethylbenzene" "bis(alpha-phenylethyl) ether" "ether, bis(.alpha.-methylbenzyl)" "alpha-methylbenzyl ether" "benzene, 1,1'-(oxydiethylidene)bis-" "alpha-methyl benzyl ether" "bis(alpha-phenylethyl)ether" "bis(alpha-methylbenzyl) ether" "ether, bis(alpha-methylbenzyl)" "1,1'-(oxydiethylidene)bisbenzene" ".alpha.-methyl benzyl ether" "bis(.alpha.-phenylethyl) ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -43290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     558.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=198780.0
 }

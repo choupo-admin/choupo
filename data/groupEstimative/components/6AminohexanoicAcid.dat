@@ -35,6 +35,7 @@ groups
 aliases     ( "6-azanylhexanoic acid" "aminocaproic acid" "6-aminocaproic acid" "amicar" "acepramin" "caprolisin" "epsikapron" "hemocaprol" "capramol" "caprocid" "epsamon" "ipsilon" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -483650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     494.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-277820.0
 }

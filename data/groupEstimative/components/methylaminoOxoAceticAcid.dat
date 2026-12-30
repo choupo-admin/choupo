@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(methylamino)-2-oxidanylidene-ethanoic acid" "oxalic acid mono-n-methylamide" "n-methyloxamic acid" "(methylcarbamoyl)formic acid" "2-(methylamino)-2-oxoacetic acid" "acetic acid,2-(methylamino)-2-oxo-" "aceticacid, (methylamino)oxo- (9ci); oxamic acid, methyl- (8ci);(methylamino)oxoacetic acid; n-methyloxamic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -514630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     393.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-409060.0
 }

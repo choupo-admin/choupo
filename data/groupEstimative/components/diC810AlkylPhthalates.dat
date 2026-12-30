@@ -35,6 +35,7 @@ groups
 aliases     ( "o2-nonyl o1-octyl benzene-1,2-dicarboxylate" "1,2-benzenedicarboxylic acid, di-c8-10-alkyl esters" "di-(c8-c10)alkyl 1,2-benzenedicarboxylate" "2-o-nonyl 1-o-octyl benzene-1,2-dicarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -968830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1119.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-358340.0
 }

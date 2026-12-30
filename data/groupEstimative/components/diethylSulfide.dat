@@ -35,6 +35,7 @@ groups
 aliases     ( "ethylsulfanylethane" "ethyl sulfide" "ethane, 1,1'-thiobis-" "ethyl thioether" "thioethyl ether" "3-thiapentane" "ethylthioethane" "diethylthioether" "ethyl monosulfide" "1,1'-thiobisethane" "diethyl sulphide" "diethyl thioether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -84020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     373.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=15920.0
 }

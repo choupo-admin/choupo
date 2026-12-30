@@ -35,6 +35,7 @@ groups
 aliases     ( "chloromethylbenzene" "(chloromethyl)benzene" "benzylchloride" "benzene, (chloromethyl)-" "alpha-chlorotoluene" "benzylchlorid" "tolyl chloride" "benzene, chloromethyl-" "chlorophenylmethane" "chlorotoluene" "toluene, ar-chloro-" "chlorure de benzyle" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   32980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     355.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=108540.0
 }

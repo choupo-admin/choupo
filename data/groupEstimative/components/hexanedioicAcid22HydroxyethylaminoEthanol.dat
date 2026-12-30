@@ -35,6 +35,7 @@ groups
 aliases     ( "hexanedioic acid;2-(2-hydroxyethylamino)ethanol" "hexanedioic acid, polymer with 2,2'-iminobis(ethanol)" "adipic acid, compound with 2,2'-iminodiethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1312880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     901.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-943510.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "pyrrolidine-2-carboxylic acid" "proline" "h-dl-pro-oh" "2-pyrrolidine carboxylic acid" "proline, dl-" "poly-l-proline" "(+/-)-pyrrolidine-2-carboxylic acid" "d-pyrrolidine-2-carboxylic acid" "l-proline, homopolymer" "proline dl-form" "hpro" "poly(l-proline)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -398510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     347.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-228430.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-bis(phenylmethoxy)ethylbenzene" "1,1-dibenzyloxy-2-phenylethane" "benzene, 1,1'-((2-phenylethylidene)bis(oxymethylene))bis-" "benzene, 1,1'-[(2-phenylethylidene)bis(oxymethylene)]bis-" "phenylacetaldehyde, dibenzylacetate" "benzene,1'-[(2-phenylethylidene)bis(oxymethylene)]bis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -57540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     706.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=259150.0
 }

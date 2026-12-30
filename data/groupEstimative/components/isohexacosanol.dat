@@ -35,6 +35,7 @@ groups
 aliases     ( "24-methylpentacosan-1-ol" "undecylpentadecanol" "isohexacosyl alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -737480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1210.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=28780.0
 }

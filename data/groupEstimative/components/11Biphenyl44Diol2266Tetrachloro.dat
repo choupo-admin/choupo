@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[2,6-bis(chloranyl)-4-oxidanyl-phenyl]-3,5-bis(chloranyl)phenol" "[1,1'-biphenyl]-4,4'-diol, 2,2',6,6'-tetrachloro-" "3,5-dichloro-4-(2,6-dichloro-4-hydroxyphenyl)phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -281410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     572.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-120500.0
 }

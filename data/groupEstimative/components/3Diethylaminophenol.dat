@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(diethylamino)phenol" "phenol, 3-(diethylamino)-" "n,n-diethyl-3-aminophenol" "phenol, m-(diethylamino)-" "m-(diethylamino)phenol" "n,n-diethyl-m-aminophenol" "3-hydroxy-n,n-diethylaniline" "n,n-diethyl-3-hydroxyaniline" "3-n,n-diethylaminophenol" "3-(diethylamino) phenol" "l527" "n,n-diethyl-3-aminophenol; phenol,3-(diethylamino)-(9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -122980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=101890.0
 }

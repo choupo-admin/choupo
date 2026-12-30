@@ -35,6 +35,7 @@ groups
 aliases     ( "4-iodanyl-n,n-dimethyl-aniline" "n,n-dimethyl-4-iodoaniline" "p-iodo-n,n-dimethylaniline" "(4-iodophenyl)-dimethyl-amine" "aniline, p-iodo-n,n-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   161010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     426.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=288160.0
 }

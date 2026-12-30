@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylhexanedioic acid" "(+)-3-methyladipic acid" "beta-methyl-adipic acid" "3-methyl-hexanedioic acid" "hexanedioic acid, 3-methyl-" "(r)(+)-3-methyladipic acid" "3-methyl-adipic acid" ".alpha.-methyladiponitrile" "hexanedioic acid, 3-methyl- (8ci)(9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -893630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     525.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-682200.0
 }

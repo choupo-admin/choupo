@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-dimethylpropane-1,3-diol;hexanedioic acid;3-sulfanylpropanoic acid" "neopentyl glycol, adipic acid, 3-mercaptopropanoic acid polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1881070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1201.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1415660.0
 }

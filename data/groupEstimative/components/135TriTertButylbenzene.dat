@@ -35,6 +35,7 @@ groups
 aliases     ( "1,3,5-tritert-butylbenzene" "benzene, 1,3,5-tris(1,1-dimethylethyl)-" "benzene, 1,3,5-tri-tert-butyl-" "1,3,5-tritert-butyl-benzene" "1,3,5-tris(tert-butyl)benzene" "p167" "1460-02-2 1,3,5-tri-tert-butylbenzene" "1,3,5-tris-(1,1-dimethylethyl)benzene;benzene, 1,3,5-tris(1,1-dimethylethyl)-;benzene,1,3,5-tri(1,1-dimethylethyl)-" "benzene,1,3,5-tri-tert-butyl- (6ci,7ci,8ci);1,3,5-tri-t-butylbenzene;1,3,5-tris(tert-butyl)benzene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -227510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     621.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=202350.0
 }

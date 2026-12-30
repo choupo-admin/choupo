@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(6-tert-butyl-1,1-dimethyl-2,3-dihydroinden-4-yl)ethanone" "4-acetyl-6-tert-butyl-1,1-dimethylindan" "4-acetyl-6-butyl-1,1-dimethylindane" "4-acetyl-6-tert-butyl-1,1-dimethylindane" "4-acetyl-6-tert-butyl-1,1-dimethyl indan" "ethanone, 1-[6-(1,1-dimethylethyl)-2,3-dihydro-1,1-dimethyl-1h-inden-4-yl]-" "6-tert-butyl-1,1-dimethyl-4-indanyl methyl ketone" "6-tert-butyl-1,1-dimethylindan-4-yl methyl ketone" "ketone, 6-tert-butyl-1,1-dimethyl-4-indanyl methyl" "1-(6-tert-butyl-1,1-dimethyl-2,3-dihydro-1h-inden-4-yl)ethanone" "1-(6-(1,1-dimethylethyl)-2,3-dihydro-1,1-dimethyl-1h-inden-4-yl)ethanone" "ethanone, 1-(6-(1,1-dimethylethyl)-2,3-dihydro-1,1-dimethyl-1h-inden-4-yl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -225380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     660.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=104960.0
 }

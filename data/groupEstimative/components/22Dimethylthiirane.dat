@@ -35,6 +35,7 @@ groups
 aliases     ( "isobutylene sulfide" "thiirane, 2,2-dimethyl-" "2-methylpropylene sulfide" "2,2-dimethylethylene sulfide" "propane,1,2-epithio-2-methyl- (7ci,8ci); 2,2-dimethylthiirane; 2-methylpropene sulfide;isobutenylene sulfide; isobutylene sulfide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   7410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     341.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=77920.0
 }

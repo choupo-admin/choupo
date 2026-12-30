@@ -35,6 +35,7 @@ groups
 aliases     ( "(2s)-2-azanyl-3-phenyl-propanoic acid" "phenylalanine" "3-phenyl-l-alanine" "beta-phenyl-l-alanine" "3-phenylalanine" "(s)-2-amino-3-phenylpropionic acid" "(l)-phenylalanine" "(s)-phenylalanine" "phenylalanine, l-" "(s)-alpha-amino-beta-phenylpropionic acid" "l-alanine, phenyl-" "alanine, 3-phenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -314320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     495.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-142590.0
 }

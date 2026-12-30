@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-(2-iodanylphenyl)ethenyl]pyridine" "2-[(e)-2-(2-iodophenyl)ethenyl]pyridine" "pyridine,2-[2-(2-iodophenyl)ethenyl]-, (e)- (9ci)" "pyridine,2-(o-iodostyryl)-, (e)- (8ci); 2'-iodo-2-stilbazole" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   376820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     505.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=489160.0
 }

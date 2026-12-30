@@ -35,6 +35,7 @@ groups
 aliases     ( "benzenamine, 2-propyl-" "2-propyl-aniline" "o-propylaniline" "2-propylbenzenamine" "o-aminopropylbenzene" "aniline, o-propyl-" "1-amino-2-propylbenzene" "aniline, 2-propyl-" "2-propylphenylamine" "pry" "2-n-propylaniline" "benzenamine, 2-propyl- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   29760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     445.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=194130.0
 }

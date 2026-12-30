@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylbutyl dodecanoate" "isopentyl laurate" "dodecanoic acid, 3-methylbutyl ester" "lauric acid, isopentyl ester" "isoamyl dodecanoate" "isopentyl dodecylate" "isopentyl dodecanoate" "isoamyl laurate (natural)" "lauric acid isoamyl ester" "lauric acid isopentyl ester" "dodecanoic acid,3-methylbutyl ester" "lauric acid, isopentyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -716770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     859.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-220550.0
 }

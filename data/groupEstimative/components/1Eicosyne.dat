@@ -35,6 +35,7 @@ groups
 aliases     ( "icos-1-yne" "1-icosyne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -164230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     904.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=340590.0
 }

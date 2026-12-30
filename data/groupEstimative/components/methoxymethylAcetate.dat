@@ -35,6 +35,7 @@ groups
 aliases     ( "methoxymethyl ethanoate" "methanol, methoxy-, acetate" "methanol, 1-methoxy-, 1-acetate" "acetic acid methoxymethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -575390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     374.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-432570.0
 }

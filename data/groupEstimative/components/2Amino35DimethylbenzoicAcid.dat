@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-3,5-dimethyl-benzoic acid" "3,5-dimethylanthranilic acid" "2-amino-3,5-dimethyl benzoic acid" "14b" "3,5-dimethylanthranilic" "benzoic acid,2-amino-3,5-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -343450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     486.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-169040.0
 }

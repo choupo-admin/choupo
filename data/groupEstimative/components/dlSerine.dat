@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-3-oxidanyl-propanoic acid" "serine, dl-" "serin" "3-hydroxyalanine" "serine dl-form" "serine, (l)" "serine, d-" "2-amino-3-hydroxypropanoic acid" "l-(1-13c)serine" "poly-l-serine" "dl-2-amino-3-hydroxypropionic acid" "l -2-amino-3-hydroxypropionic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -579240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     418.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-442340.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2,3,4,5-pentakis(bromanyl)-6-[2-[2,3,4,5-tetrakis(bromanyl)phenoxy]ethoxy]benzene" "benzene, pentabromo(2-(tetrabromophenoxy)ethoxy)-" "1-pentabromophenoxy-2-tetrabromophenoxyethane" "benzene, 1,2,3,4,5-pentabromo-6-(2-(tetrabromophenoxy)ethoxy)-" "benzene, 1,2,3,4,5-pentabromo-6-[2-(tetrabromophenoxy)ethoxy]-" "nonabromo-1,2-diphenoxyethane" "1,2,3,4,5-pentabromo-6-[2-(2,3,4,5-tetrabromophenoxy)ethoxy]benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   10070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     914.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=124030.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "levorphan" "methorphinan" "antalgin" "aromarone" "dromoran" "cetarin" "racemethorphanum" "racemic dromoran" "levorphanolum" "levodroman" "levorfanol" "levorfanolo [dcit]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -51450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     566.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=315860.0
 }

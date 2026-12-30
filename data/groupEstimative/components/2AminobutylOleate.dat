@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanylbutyl octadec-9-enoate" "9-octadecenoic acid (9z)-, 2-aminobutyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -668960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1099.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-31780.0
 }

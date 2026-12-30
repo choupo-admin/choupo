@@ -35,6 +35,7 @@ groups
 aliases     ( "4-propan-2-ylaniline" "cumidine" "4-aminocumene" "p-isopropylaniline" "p-cumidine" "cumidene" "p-aminocumene" "para-isopropylaniline" "cumene, p-amino-" "aniline, p-isopropyl-" "4-(propan-2-yl)aniline" "4-amino-1-isopropylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   24480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     436.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=191690.0
 }

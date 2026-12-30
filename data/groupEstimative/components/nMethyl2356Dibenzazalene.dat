@@ -35,6 +35,7 @@ groups
 aliases     ( "5-methylindeno[2,1-b]quinoline" "5-methyl-5h-indeno[2,1-b]quinoline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   414660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     386.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=610380.0
 }

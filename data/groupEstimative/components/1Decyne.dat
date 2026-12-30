@@ -35,6 +35,7 @@ groups
 aliases     ( "dec-1-yne" "octylacetylene" "decyne" "octylacetylene;n-octylacetylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   42170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     515.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=256390.0
 }

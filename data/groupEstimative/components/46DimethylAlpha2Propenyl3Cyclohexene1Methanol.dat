@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r)-1-[(1r,6r)-4,6-dimethylcyclohex-3-en-1-yl]but-3-en-1-ol" "3-cyclohexene-1-methanol, 4,6-dimethyl-alpha-2-propen-1-yl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -242800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     543.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=35810.0
 }

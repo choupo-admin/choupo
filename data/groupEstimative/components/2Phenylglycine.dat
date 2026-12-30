@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-2-phenyl-ethanoic acid" "2-amino-2-phenylacetic acid" "dl-alpha-phenylglycine" "dl-2-phenylglycine" "amino(phenyl)acetic acid" "alpha-phenylgycine" "alpha-aminophenylacetic acid" "(+/-)-alpha-aminophenylacetic acid" "alpha-aminobenzeneacetic acid" "glycine, 2-phenyl-" "dl-phenylglycine" "benzeneacetic acid, .alpha.-amino-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -293680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     456.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-151010.0
 }

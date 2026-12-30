@@ -35,6 +35,7 @@ groups
 aliases     ( "9h-fluoren-4-amine" "fluoren-4-amine" "9h-fluoren-4-amine (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   266250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     394.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=413620.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-diethynylthiirane" "thiirane,cis-2,3-diethynyl-" "thiirane,trans-2,3-diethynyl-" "thiirane, trans-2,3-diethynyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   514350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     246.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=538680.0
 }

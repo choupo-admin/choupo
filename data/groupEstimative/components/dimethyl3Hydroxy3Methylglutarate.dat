@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethyl 3-methyl-3-oxidanyl-pentanedioate" "dimethyl 3-hydroxy-3-methylpentanedioate" "pentanedioic acid,3-hydroxy-3-methyl-, 1,5-dimethyl ester" "glutaricacid, 3-hydroxy-3-methyl-, dimethyl ester (6ci); pentanedioic acid,3-hydroxy-3-methyl-, dimethyl ester (9ci); dimethyl b-hydroxy-b-methylglutarate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1003990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     582.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-738240.0
 }

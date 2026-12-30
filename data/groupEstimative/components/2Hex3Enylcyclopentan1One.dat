@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopentanone, 2-(3-hexenyl)-" "2-(hex-3-enyl)cyclopentan-1-one" "cyclopentanone, 2-(3-hexen-1-yl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -230370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     448.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=35920.0
 }

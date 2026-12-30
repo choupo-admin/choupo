@@ -40,6 +40,7 @@ groups
 aliases     ( "2-(chloromethyl)prop-2-enyl-trimethyl-silane" "2-(trimethylsilylmethyl)allyl chloride" "2-(chloromethyl)-3-trimethylsilyl-1-propene" "2-chloromethyl-3-trimethylsilyl-1-propene" "2-(chloromethyl)prop-2-enyl-trimethylsilane" "silane,[2-(chloromethyl)-2-propen-1-yl]trimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -199530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     579.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-29340.0
 }

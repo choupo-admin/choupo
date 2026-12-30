@@ -35,6 +35,7 @@ groups
 aliases     ( "(2s,3r)-2-azanyl-3-oxidanyl-butanoic acid" "threonine" "threonin" "(s)-threonine" "l-(-)-threonine" "2-amino-3-hydroxybutyric acid" "threonine, l-" "threonine (van)" "threoninum [latin]" "l-threonin" "(2s,3r)-2-amino-3-hydroxybutanoic acid" "l-thr" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -605160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     448.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-436360.0
 }

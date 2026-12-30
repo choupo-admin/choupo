@@ -40,6 +40,7 @@ groups
 aliases     ( "benzaldehyde, 3,4,5-trimethoxy-" "benzaldehyde,3,4,5-trimethoxy-" "3,5-trimethoxybenzaldehyde" "3,4,5-trimethoxy-benzaldehyde" "3,4,5-trimethoxyl benzaldehyde" "benzaldehyde, 3,4,5-trimethoxy" "3,4,5-trimethoxy phenyl aldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -367820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     535.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-154200.0
 }

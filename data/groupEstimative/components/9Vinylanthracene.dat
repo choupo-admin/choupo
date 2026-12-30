@@ -35,6 +35,7 @@ groups
 aliases     ( "9-ethenylanthracene" "anthracene, 9-ethenyl-" "9-vinyl-anthracene" "anthracene, 9-ethenyl- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   347590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     438.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=478130.0
 }

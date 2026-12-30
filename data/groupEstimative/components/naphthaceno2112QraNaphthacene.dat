@@ -35,6 +35,7 @@ groups
 aliases     ( "naphthaceno[2,1,12-qra]naphthacene" "dinaphtho[2,3-a:2',3'-h]pyrene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   755930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     494.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=1013980.0
 }

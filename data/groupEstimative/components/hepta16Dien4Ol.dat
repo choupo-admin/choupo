@@ -35,6 +35,7 @@ groups
 aliases     ( "4-hepta-1,6-dienol" "1,6-heptadiene-4-ol" "4-hydroxy-1,6-heptadiene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -94460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     460.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=44480.0
 }

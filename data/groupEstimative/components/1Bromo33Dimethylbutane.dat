@@ -35,6 +35,7 @@ groups
 aliases     ( "1-bromanyl-3,3-dimethyl-butane" "brch2ch2c(ch3)3" "butane,1-bromo-3,3-dimethyl-" "1-bromo-3,3-dimethylbutane;3,3-dimethyl-1-bromobutane;3,3-dimethylbutyl bromide;neohexyl bromide;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -149590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     401.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=16800.0
 }

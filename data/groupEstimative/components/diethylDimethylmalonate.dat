@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl 2,2-dimethylpropanedioate" "diethyl 2,2-dimethylmalonate" "propanedioic acid, dimethyl-, diethyl ester" "malonic acid, dimethyl-, diethyl ester" "dimethyl diethyl malonate" "diethyl dimethyl malonate" "diethyl 2,2-dimethylpropane-1,3-dioate" "propanedioic acid,2,2-dimethyl-, 1,3-diethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -872400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     570.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-593000.0
 }

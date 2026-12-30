@@ -35,6 +35,7 @@ groups
 aliases     ( "1-chloranyl-2-ethyl-benzene" "benzene, 1-chloro-2-ethyl-" "o-chloroethylbenzene" "2-ethylchlorobenzene" "2-chloro(ethylbenzene)" "benzene,1-chloro-2-ethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     388.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=107330.0
 }

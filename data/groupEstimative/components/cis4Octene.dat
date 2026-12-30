@@ -35,6 +35,7 @@ groups
 aliases     ( "oct-4-ene" "trans-4-octene" "4-octene" "4-octene, (4e)-" "4-octene, (4z)-" "4-octene,(z)- (8ci); 4-octene, cis- (4ci); (4z)-4-octene; (z)-4-octene;cis-1,2-dipropylethylene; cis-4-octene; d-cis-octene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -91230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     461.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=96700.0
 }

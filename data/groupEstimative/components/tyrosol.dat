@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(2-hydroxyethyl)phenol" "4-hydroxyphenethyl alcohol" "2-(4-hydroxyphenyl)ethanol" "4-hydroxyphenylethanol" "benzeneethanol, 4-hydroxy-" "p-hydroxyphenethyl alcohol" "4-hydroxybenzeneethanol" "4-hydroxyphenylethyl alcohol" "p-hydroxyphenylethanol" "2-(4-hydroxyphenyl)ethyl alcohol" "2-(4-hydroxyphenyl)ethan-1-ol" "2-(p-hydroxyphenyl)ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -301460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     438.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-162550.0
 }

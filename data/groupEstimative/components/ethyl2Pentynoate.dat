@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl pent-2-ynoate" "ethyl-2-pentynoate" "2-pentynoic acid ethyl ester" "ethyl pent-2-yn-1-oate" "2-pentynoic acid, ethylester" "2-pentynoic acid, ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -232790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-99510.0
 }

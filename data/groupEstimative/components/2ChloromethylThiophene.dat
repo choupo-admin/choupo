@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloromethylthiophene" "2-(chloromethyl)-thiophene" "2-(chlormethyl)thiophen" "thiophene, 2-(chloromethyl)-" "2-(1-chloro)-methylthiophene" "wt554" "765-50-4 2-(chloromethyl)thiophene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   67900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     345.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=113700.0
 }

@@ -31,6 +31,7 @@ groups
 aliases     ( "methanamine" "aminomethyl" "aminomethyl radical" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   36640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     245.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=71720.0
 }

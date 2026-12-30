@@ -35,6 +35,7 @@ groups
 aliases     ( "2-fluoranyl-3-(trifluoromethyl)phenol" "phenol,2-fluoro-3-(trifluoromethyl)-" "2-fluoro-3-(trifluoromethyl)phenol;2-fluoro-3-hydroxybenzotrifluoride;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -933250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     430.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-820180.0
 }

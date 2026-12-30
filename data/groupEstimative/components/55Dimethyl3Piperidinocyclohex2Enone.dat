@@ -35,6 +35,7 @@ groups
 aliases     ( "5,5-dimethyl-3-piperidin-1-yl-cyclohex-2-en-1-one" "5,5-dimethyl-3-(piperidin-1-yl)cyclohex-2-en-1-one" "5,5-dimethyl-3-piperidylcyclohex-2-en-1-one" "5,5-dimethyl-3-piperidin-1-yl-cyclohex-2-enone" "5,5-dimethyl-3-piperidin-1-ylcyclohex-2-en-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -185130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     587.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=130320.0
 }

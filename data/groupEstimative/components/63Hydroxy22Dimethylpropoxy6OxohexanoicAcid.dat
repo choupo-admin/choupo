@@ -35,6 +35,7 @@ groups
 aliases     ( "6-(2,2-dimethyl-3-oxidanyl-propoxy)-6-oxidanylidene-hexanoic acid" "hexanedioic acid, ester with 2,2-dimethyl-1,3-propanediol" "6-(3-hydroxy-2,2-dimethyl-propoxy)-6-oxo-hexanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1098900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     700.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-746520.0
 }

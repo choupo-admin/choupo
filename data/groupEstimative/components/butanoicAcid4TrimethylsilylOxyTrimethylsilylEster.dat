@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethylsilyl 4-trimethylsilyloxybutanoate" "butyric acid, 4-(trimethylsiloxy)-, trimethylsilyl ester" "butanoic acid,4-trimethylsiloxy,trimethylsilyl ester" "trimethylsilyl 4-[(trimethylsilyl)oxy]butanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -922470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     861.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-591570.0
 }

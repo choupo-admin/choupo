@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohexa-2,4-dien-1-one" "2,4-cyclohexadien-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -114650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     248.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-30870.0
 }

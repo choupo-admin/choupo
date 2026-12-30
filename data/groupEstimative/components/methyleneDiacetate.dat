@@ -35,6 +35,7 @@ groups
 aliases     ( "acetyloxymethyl ethanoate" "methanediol, diacetate" "acetyloxymethyl acetate" "diacetoxymethane" "diacetoxy-methane" "(acetyloxy)methyl acetate" "polyoxymethylene diacetate" "methanediol,1,1-diacetate" "bisacetic acid methylene ester" "methanediol, diacetate (8ci)" "methylene diacetate, 99" "methanediol, diacetate (8ci)(9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -781090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     453.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-629520.0
 }

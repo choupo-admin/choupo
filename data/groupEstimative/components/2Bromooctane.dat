@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanyloctane" "octane, 2-bromo-" "sec-octyl bromide" "2-octyl bromide" "2-bromoooctane" "1-methylheptyl bromide" "(r)-2-bromooctane" "2-bromo-octane" "2-bromo octane" "sec-octyl bromide (van)" "octane, 2-bromo-, (.+/-.)-" "h283" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -187400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     509.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=28360.0
 }

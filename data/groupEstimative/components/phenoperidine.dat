@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 1-(3-oxidanyl-3-phenyl-propyl)-4-phenyl-piperidine-4-carboxylate" "lealgin" "phenoperidinum [inn-latin]" "4-piperidinecarboxylic acid, 1-(3-hydroxy-3-phenylpropyl)-4-phenyl-, ethyl ester" "phenoperidine [inn:ban:dcf]" "fenoperidine" "ethyl 1-(3-hydroxy-3-phenylpropyl)-4-phenylpiperidine-4-carboxylate" "1-(3-hydroxy-3-phenylpropyl)-4-phenylpiperidine-4-carboxylic acid ethyl ester" "fenoperidina" "phenoperidin" "phenoperidinum" "phenoperidine (inn)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -376530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     966.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=59810.0
 }

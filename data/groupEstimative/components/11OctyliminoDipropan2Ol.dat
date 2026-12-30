@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[octyl(2-oxidanylpropyl)amino]propan-2-ol" "2-propanol, 1,1'-(octylimino)bis-" "1-[(2-hydroxypropyl)octylamino]propan-2-ol" "2-propanol, 1,1'-(octylimino)di-" "2-propanol,1,1'-(octylimino)bis-" "1-[2-hydroxypropyl(octyl)amino]propan-2-ol" "2-propanol,1,1'-(octylimino)di- (6ci,8ci); (n-octylimino)di-2-propanol;n-octylbis(2-hydroxypropyl)amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -579780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     800.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-100740.0
 }

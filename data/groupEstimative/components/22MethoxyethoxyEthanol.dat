@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl carbitol" "diethylene glycol monomethyl ether" "methyl digol" "ethanol, 2-(2-methoxyethoxy)-" "methoxydiglycol" "methyl dioxitol" "diethylene glycol methyl ether" "dowanol dm" "poly-solv dm" "mecb" "methyldiglycol" "diglycol monomethyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -563200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     424.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-355600.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-oxidanyl-4,6-dihydrofuro[3,2-c]pyran-2-one" "clavacin" "clavatin" "claviform" "expansin" "expansine" "patuline" "clairformin" "gigantin" "leucopin" "claviformin" "tercinin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -536920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     274.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-367480.0
 }

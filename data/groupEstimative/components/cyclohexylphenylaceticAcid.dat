@@ -35,6 +35,7 @@ groups
 aliases     ( "2-cyclohexyl-2-phenyl-ethanoic acid" "cyclohexyl(phenyl)acetic acid" "2-cyclohexyl-2-phenylacetic acid" ".alpha.-cyclohexylphenylacetic acid" "alpha-cyclohexylphenylacetic acid" "alpha-phenylcyclohexylacetic acid" "a-cyclohexylphenylacetic acid" "aajlppdfirpbda-uhfffaoysa-" "alpha-phenylcyclohexaneacetic acid" "[carboxy(cyclohexyl)methyl]benzene" "2,2-diphenylacetic acid;2,2-diphenylacetate;acetic acid, diphenyl-;p-methoxyphenylaceticacid;benzeneacetic acid, alpha-phenyl-;1,1-diphenylacetic acid;benzeneacetic acid, .alpha.-phenyl-;alpha-toluic acid, alpha-phenyl-;benzeneacetic acid,r-phenyl-;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -396990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     608.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-142490.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "benzo[b]pyren-6-yl ethanoate" "6-acetoxybenzo(a)pyrene" "benzo(a)pyrene-6-yl acetate" "benzo(a)pyren-6-ol, acetate" "6-acetoxybenzo[a]pyrene" "benzo[a]pyren-6-ol, acetate" "benzo[b]pyren-6-yl acetate" "benzo[pqr]tetraphen-6-yl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   94780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     495.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=318720.0
 }

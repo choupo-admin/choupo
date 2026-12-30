@@ -35,6 +35,7 @@ groups
 aliases     ( "4-prop-1-en-2-ylphenol" "p-isopropenylphenol" "4-(prop-1-en-2-yl)phenol" "4-(1-methylethenyl)-phenol" "phenol, 4-(1-methylethenyl)-, dimer" "4-iso-propenylphenol" "4-isopropenyl-phenol" "p-isopropenylphenol dimer" "4-(1-methylethenyl)phenol" "4-(1-methylethenyl)phenol dimer" "phenol,4-(1-methylethenyl)-, dimer" "4-isopropenylphenoldimer; p-isopropenylphenol dimer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -54230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     417.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=61980.0
 }

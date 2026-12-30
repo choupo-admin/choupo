@@ -35,6 +35,7 @@ groups
 aliases     ( "2-aminobenzylamine" "benzenemethanamine, 2-amino-" "alpha-amino-o-toluidine" "[2-(aminomethyl)-phenyl]-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   104830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     419.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=243740.0
 }

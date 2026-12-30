@@ -35,6 +35,7 @@ groups
 aliases     ( "octan-2-yl 2-cyclopent-2-en-1-ylethanoate" "2-cyclopentene-1-acetic acid, 1-methylheptyl ester" "1-methylheptyl cyclopent-2-ene-1-acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -557230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     694.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-170880.0
 }

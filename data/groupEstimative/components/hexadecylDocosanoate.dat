@@ -35,6 +35,7 @@ groups
 aliases     ( "palmityl behenate" "docosanoic acid, hexadecyl ester" "hexadecanyl docosanoate" "behenic acid palmityl ester" "docosanoic acid,hexadecyl ester" "docosanoic acid hexadecanyl ester" "we(16:0/22:0)" "behenicacid palmityl ester; cetyl behenate; palmityl behenate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1144930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1687.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-41290.0
 }

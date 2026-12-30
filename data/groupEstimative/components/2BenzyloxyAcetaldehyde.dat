@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylmethoxyethanal" "benzyloxyacetaldehyde" "(benzyloxy)acetaldehyde" "2-phenylmethoxyacetaldehyde" "2-(phenylmethoxy)ethanal" "(phenylmethoxy)acetaldehyde" "alpha-(2-oxoethoxy)toluene" "2-(benzyl-oxy)acetaldehyde" "acetaldehyde,2-(phenylmethoxy)-" "acetaldehyde,(benzyloxy)- (6ci);acetaldehyde, (phenylmethoxy)- (9ci);(benzyloxy)acetaldehyde;(benzyloxy)ethanal;(phenylmethoxy)acetaldehyde;2-(benzyloxy)acetaldehyde;2-(benzyloxy)ethanal;2-(phenylmethoxy)acetaldehyde;a-(benzyloxy)acetaldehyde;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -210360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     430.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-67210.0
 }

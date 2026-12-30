@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-[4-(4-pentanoyloxyphenyl)buta-1,3-diynyl]phenyl] pentanoate" "buta-1,3-diyne-1,4-diyldibenzene-4,1-diyl dipentanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -219810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     989.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=158460.0
 }

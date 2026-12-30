@@ -35,6 +35,7 @@ groups
 aliases     ( "[(e)-oct-3-enyl] ethanoate" "[(e)-oct-3-enyl] acetate" "3-octen-1-ol, acetate, (e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -449790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     590.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-196830.0
 }

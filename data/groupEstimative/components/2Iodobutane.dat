@@ -35,6 +35,7 @@ groups
 aliases     ( "2-iodanylbutane" "sec-butyl iodide" "butane, 2-iodo-" "2-butyl iodide" "sec-iodobutane" "2-iodo-butane" "2-jodbutan" "sjphavilup@" "s-butyl iodide" "iqrusquypchekn-uhfffaoysa-" "butane, 2-iodo-, (.+/-.)-" "u542" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -54300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     357.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=38480.0
 }

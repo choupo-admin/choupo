@@ -35,6 +35,7 @@ groups
 aliases     ( "naphthalene, 2-methoxy-" "nerolin" "yara yara" "methyl 2-naphthyl ether" "yura yara" "yara-yara" "2-naphthol methyl ether" "2-naphthyl methyl ether" "nerolin (old)" ".beta.-methoxynaphthalene" "2-methoxy naphthalene" "2-methoxy-naphthalene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   13540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     374.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=146170.0
 }

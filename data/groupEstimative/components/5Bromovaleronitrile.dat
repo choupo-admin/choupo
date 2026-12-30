@@ -35,6 +35,7 @@ groups
 aliases     ( "5-bromanylpentanenitrile" "5-bromopentanenitrile" "pentanenitrile, 5-bromo-" "snxhflqiuzjp@" "4-bromobutyl cyanide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   44680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     407.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=138720.0
 }

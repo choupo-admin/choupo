@@ -35,6 +35,7 @@ groups
 aliases     ( "(2e,4e)-5-phenylpenta-2,4-dienal" "2,4-pentadienal, 5-phenyl-" "5-phenylpenta-2,4-dienal" "(2e,4e)-5-phenyl-penta-2,4-dienal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   115020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     483.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=215070.0
 }

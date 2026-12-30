@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(3-bromophenyl)propan-2-one" "1-(3-bromophenyl)acetone" "1-(3-bromophenyl)-2-propanone" "2-propanone,1-(m-bromophenyl)- (8ci);1-(3-bromophenyl)propan-2-one;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -90280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     471.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=13080.0
 }

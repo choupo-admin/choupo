@@ -35,6 +35,7 @@ groups
 aliases     ( "tridec-4-yne" "4-c13h24" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -39350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     634.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=261380.0
 }

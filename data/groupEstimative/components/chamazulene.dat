@@ -35,6 +35,7 @@ groups
 aliases     ( "7-ethyl-1,4-dimethyl-azulene" "chamazulen" "dimethulene" "camazulene" "dimethulen" "7-ethyl-1,4-dimethylazulene" "azulene, 7-ethyl-1,4-dimethyl-" "1,4-dimethyl-7-ethylazulene" "azulene, 1,4-dimethyl-7-ethyl-" "ambotz529-05-5" "gxgjiomuzagveh-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   60900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     467.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=257170.0
 }

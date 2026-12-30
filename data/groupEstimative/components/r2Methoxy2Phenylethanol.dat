@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-2-methoxy-2-phenyl-ethanol" "(r)-(-)-2-methoxy-2-phenylethanol" "(2r)-2-methoxy-2-phenylethanol" "(-)-" "a-methoxyphenethyl alcohol" "(-)-beta-methoxyphenethyl alcohol" "benzeneethanol, beta-methoxy-, (betar)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -282290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     452.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-106950.0
 }

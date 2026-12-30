@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(chloranyl)methylbenzene" "benzene, (dichloromethyl)-" "(dichloromethyl)benzene" "alpha,alpha-dichlorotoluene" "benzyl dichloride" "benzylidene chloride" "benzylene chloride" "dichlorophenylmethane" "chlorobenzal" "benzene, dichloromethyl-" "dichloromethylbenzene" "dichlorotoluene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   11960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     379.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=94170.0
 }

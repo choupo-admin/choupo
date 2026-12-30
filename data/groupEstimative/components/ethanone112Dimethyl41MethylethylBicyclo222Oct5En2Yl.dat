@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(1,2-dimethyl-4-propan-2-yl-2-bicyclo[2.2.2]oct-5-enyl)ethanone" "ethanone, 1-[1,2-dimethyl-4-(1-methylethyl)bicyclo[2.2.2]oct-5-en-2-yl]-" "ethanone, 1-(1,2,3,4-tetrahydro-1,2-dimethyl-4-(1-methylethyl)bicyclo(2.2.2)oct-5-en-2-yl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -254350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     745.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=47140.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-ethylpiperidin-4-ol" "1-ethyl-4-hydroxypiperidine" "n-ethyl-4-hydroxy piperidine" "1-ethyl-4-piperidinol" "4-piperidinol, 1-ethyl-" "u703" "1-ethyl-4-hydroxypiperidine;1-ethyl-4-piperidinol;4-piperidinol, 1-ethyl-;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -212030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     445.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=18570.0
 }

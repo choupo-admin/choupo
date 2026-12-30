@@ -35,6 +35,7 @@ groups
 aliases     ( "chloranylethene;ethenyl ethanoate" "pevikon" "sconatex" "flovic" "vinyon" "tygon" "rhodopas ax" "hostalit pvp" "pliovac ao" "pliovic ao" "bakelite vlfv" "bakelite vmcc" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -360950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     572.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-251740.0
 }

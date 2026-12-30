@@ -35,6 +35,7 @@ groups
 aliases     ( "3-bromanyl-1,1,1-tris(fluoranyl)propane" "propane,3-bromo-1,1,1-trifluoro-" "1-bromo-3,3,3-trifluoropropane;3,3,3-trifluoropropyl bromide;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -676000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     380.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-592890.0
 }

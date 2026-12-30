@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 1-azabicyclo[2.2.2]octane-2-carboxylate" "ethyl 1-aza-bicyclo[2.2.2]octane-2-carboxylate" "1-azabicyclo[2.2.2]octane-2-carboxylicacid, ethyl ester" "2-quinuclidinecarboxylicacid, ethyl ester (7ci); 2-(ethoxycarbonyl)quinuclidine; 2-carbethoxyquinuclidine;ethyl 2-quinuclidinecarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -360040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     452.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-56870.0
 }

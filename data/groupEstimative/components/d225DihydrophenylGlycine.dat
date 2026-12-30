@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-2-azanyl-2-cyclohexa-1,4-dien-1-yl-ethanoic acid" "(r)-(-)-2-amino-2-(cyclohexa-1,4-dienyl)acetic acid" "(r)-2-amino-2-(cyclohexa-1,4-dien-1-yl)acetic acid" "(r)-(-)-2-(2,5-dihydrophenyl)glycine" "(r)-alpha-amino-1,4-cyclohexadiene-1-acetic acid" "(2r)-2-amino-2-cyclohexa-1,4-dienylacetic acid" "(r)-" "a-amino-1,4-cyclohexadiene-1-acetic acid" "(2r)-2-amino-2-cyclohexa-1,4-dien-1-ylacetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -351460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     493.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-180970.0
 }

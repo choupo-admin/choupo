@@ -35,6 +35,7 @@ groups
 aliases     ( "2-pyrrolidinemethanol, 1-ethyl-" "(1-ethyl-2-pyrrolidinyl)methanol" "ghqczumssznljp-uhfffaoysa-" "(1-ethylpyrrolidin-2-yl)methan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -205870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     425.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=30670.0
 }

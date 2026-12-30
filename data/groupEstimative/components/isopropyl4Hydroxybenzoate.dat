@@ -35,6 +35,7 @@ groups
 aliases     ( "propan-2-yl 4-oxidanylbenzoate" "isopropylparaben" "isopropyl p-hydroxybenzoate" "propan-2-yl 4-hydroxybenzoate" "isopropylhydroxybenzoate" "p-hydroxybenzoic acid isopropyl ester" "isopropyl-4-hydroxybenzoate" "1-methylethyl 4-hydroxybenzoate" "1-methylethyl-4-hydroxybenzoate" "benzoic acid, 4-hydroxy-, 1-methylethyl ester" "p-oxybenzoesaureisopropylester [german]" "4-hydroxybenzoic acid, 1-methylethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -513070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     507.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-321700.0
 }

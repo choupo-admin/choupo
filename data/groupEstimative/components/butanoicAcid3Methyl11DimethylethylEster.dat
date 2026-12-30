@@ -35,6 +35,7 @@ groups
 aliases     ( "tert-butyl 3-methylbutanoate" "butanoic acid, 3-methyl-, 1,1-dimethylethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -560400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     509.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-285070.0
 }

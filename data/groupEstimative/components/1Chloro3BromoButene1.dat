@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-3-bromanyl-1-chloranyl-but-1-ene" "1-butene, 3-bromo-1-chloro-" "(e)-3-bromo-1-chlorobut-1-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -3360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     380.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=62970.0
 }

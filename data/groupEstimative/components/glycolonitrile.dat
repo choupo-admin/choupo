@@ -35,6 +35,7 @@ groups
 aliases     ( "2-oxidanylethanenitrile" "hydroxyacetonitrile" "acetonitrile, hydroxy-" "cyanomethanol" "2-hydroxyacetonitrile" "formaldehyde cyanohydrin" "glycolic nitrile" "hydroxymethylnitrile" "glyconitrile" "hydroxyactonitrile" "2-hydroxyethanenitrile" "glycollonitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -71960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     290.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-37680.0
 }

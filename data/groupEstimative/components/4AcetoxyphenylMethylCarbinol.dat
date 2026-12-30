@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-(1-hydroxyethyl)phenyl] ethanoate" "4-(1-hydroxyethyl)phenyl acetate" "(p-acetoxyphenyl)methyl carbinol" "1-(4-(acetyloxy)phenyl)ethanol" "4-(acetyloxy)-alpha-methylbenzenemethanol" "benzenemethanol, 4-(acetyloxy)-alpha-methyl-" "[4-(1-hydroxyethyl)phenyl] acetate" "benzenemethanol, 4-(acetyloxy)-.alpha.-methyl-" "benzyl alcohol, p-hydroxy-alpha-methyl-, 4-acetate" "benzyl alcohol, p-hydroxy-alpha-methyl-, 4-acetate (6ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -499460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     525.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-313530.0
 }

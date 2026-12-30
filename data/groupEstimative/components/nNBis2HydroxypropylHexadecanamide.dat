@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-bis(2-oxidanylpropyl)hexadecanamide" "hexadecanamide, n,n-bis(2-hydroxypropyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -857480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1138.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-162300.0
 }

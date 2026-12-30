@@ -35,6 +35,7 @@ groups
 aliases     ( "(6e)-6-[(2e,4e,6e)-3,7-dimethylnona-2,4,6,8-tetraenylidene]-1,5,5-trimethyl-cyclohexene" "anhydro-retinol" "anhydrovitamin a" "cyclohexene, 6-(3,7-dimethyl-2,4,6,8-nonatetraenylidene)-1,5,5-trimethyl-, (all-e)-" "(6e)-6-[(2e,4e,6e)-3,7-dimethylnona-2,4,6,8-tetraenylidene]-1,5,5-trimethylcyclohexene" "anr" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   193280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     869.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=513670.0
 }

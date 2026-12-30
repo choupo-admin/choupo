@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-ethanoylphenyl) 4-methoxybenzoate" "2-acetyl-1-phenyl 4-methoxybenzoate" "benzoic acid, 4-methoxy-, 2-acetylphenyl ester" "2-acetylphenyl p-anisate" "benzoic acid, 2-acetylphenyl ester" "(2-acetylphenyl) 4-methoxybenzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -485530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     643.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-254890.0
 }

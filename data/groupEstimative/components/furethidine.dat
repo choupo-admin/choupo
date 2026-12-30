@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 1-[2-(oxolan-2-ylmethoxy)ethyl]-4-phenyl-piperidine-4-carboxylate" "furethidinum" "furetidina [dcit]" "furethidinum [inn-latin]" "furethidine [inn:ban:dcf]" "ethyl 4-phenyl-1-(2-tetrahydrofurfuryloxyethyl)piperidine-4-carboxylate" "1-(2-tetrahydrofurfuryloxyethyl)-4-phenylpiperidine-4-carboxylic acid ethyl ester" "isonipecotic acid, 4-phenyl-1-(2-((tetrahydrofurfuryl)oxy)ethyl)-, ethyl ester" "4-piperidinecarboxylic acid, 4-phenyl-1-[2-[(tetrahydro-2-furanyl)methoxy]ethyl]-, ethyl ester" "furetidina" "1-(2'-tetrahydrofurfuryloxyethyl)norpethidine" "ethyl 1-[2-(oxolan-2-ylmethoxy)ethyl]-4-phenylpiperidine-4-carboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -618010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     863.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-84750.0
 }

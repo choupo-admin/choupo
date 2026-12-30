@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl m-toluate" "methyl 3-toluate" "methyl m-methylbenzoate" "benzoic acid, 3-methyl-, methyl ester" "m-toluic acid, methyl ester" "m-toluic acid methyl ester" "meta-toluic acid, methyl ester" "methyl-m-methyl benzoate" "3-methylbenzoic acid methyl ester" "m-toluic acid, methyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -321310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     445.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-182690.0
 }

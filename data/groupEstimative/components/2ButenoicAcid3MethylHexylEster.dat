@@ -35,6 +35,7 @@ groups
 aliases     ( "hexyl 3-methylbut-2-enoate" "3-methyl-2-butenoic acid, hexyl ester" "hexyl 3-methyl-2-butenoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -480220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     625.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-196960.0
 }

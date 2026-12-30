@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(4-chloranyl-2-methyl-phenoxy)butanoic acid" "trifolex" "4-(4-chloro-2-methylphenoxy)butanoic acid" "legumex" "thitrol" "bexone" "trotox" "mcp-butyric" "4-(4-chloro-2-methylphenoxy)butyric acid" "4mcpb" "butanoic acid, 4-(4-chloro-2-methylphenoxy)-" "2m 4khm" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -555010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     563.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-325950.0
 }

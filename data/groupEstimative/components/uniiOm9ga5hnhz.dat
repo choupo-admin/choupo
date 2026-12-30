@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methyl-2-[[5-methyl-2-oxidanyl-3-(2,4,4-trimethylpentan-2-yl)phenyl]methyl]-6-(2,4,4-trimethylpentan-2-yl)phenol" "2,2'-methylenebis(4-methyl-6-tert-octylphenol)" "2,2'-methylenebis(4-methyl-6-tert- octylphenol)" "p-cresol, 2,2'-methylenebis(6-(1,1,3,3-tetramethylbutyl)-" "phenol, 2,2'-methylenebis[4-methyl-6-(1,1,3,3-tetramethylbutyl)-" "2-[[2-hydroxy-5-methyl-3-(2,4,4-trimethylpentan-2-yl)phenyl]methyl]-4-methyl-6-(2,4,4-trimethylpentan-2-yl)phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -645610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1023.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=98560.0
 }

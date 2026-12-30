@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(3-tridecoxypropylamino)propanenitrile" "propanenitrile, 3-((3-(tridecyloxy)propyl)amino)-" "propanenitrile, 3-[[3-(tridecyloxy)propyl]amino]-" "propanenitrile, 3-amino-, n-[3-(c12-15-alkyloxy)propyl] derivs." "3-{[3-(tridecyloxy)propyl]amino}propanenitrile" "3-((3-(tridecyloxy)propyl)amino)propiononitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -349360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     954.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=226670.0
 }

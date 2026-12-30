@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-ethoxy-3-methoxy-phenyl)ethanamine" "2-(4-ethoxy-3-methoxyphenyl)ethanamine" "2-(4-ethoxy-3-methoxyphenyl)ethan-1-amine" "benzeneethanamine,4-ethoxy-3-methoxy-" "2-(4-ethoxy-3-methoxyphenyl)ethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -287430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     539.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-8660.0
 }

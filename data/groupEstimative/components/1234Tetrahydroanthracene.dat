@@ -35,6 +35,7 @@ groups
 aliases     ( "anthracene, 1,2,3,4-tetrahydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   159350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     445.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=323160.0
 }

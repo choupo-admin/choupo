@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 3-[4-(3-ethoxy-1-oxidanyl-3-oxidanylidene-propyl)phenyl]-3-oxidanyl-propanoate" "diethyl beta,beta'-dihydroxybenzene-1,4-dipropionate" "diethyl 3,3'-benzene-1,4-diylbis(3-hydroxypropanoate)" "1,4-benzenedipropanoic acid, beta,beta'-dihydroxy-, diethyl ester" "1,4-benzenedipropanoic acid, .beta.,.beta.'-dihydroxy-, diethyl ester" "1,4-benzenedipropanoic acid, beta1,beta4-dihydroxy-, 1,4-diethyl ester" "ethyl 3-[4-(3-ethoxy-1-hydroxy-3-oxopropyl)phenyl]-3-hydroxypropanoate" "1,4-benzenedipropanoic acid, .beta.1,.beta.4-dihydroxy-, 1,4-diethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1098090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     851.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-712640.0
 }

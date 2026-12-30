@@ -35,6 +35,7 @@ groups
 aliases     ( "(2e,4e)-hexa-2,4-dien-1-ol" "sorbyl alcohol" "2,4-hexadien-1-ol" "hexacose" "hexadenol" "hexakose" "hexenol" "sorbinic alcohol" "hexene-ol" "2,4-hexadienol" "(e,e)-2,4-hexadien-1-ol" "trans,trans-2,4-hexadien-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -84960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     427.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=23260.0
 }

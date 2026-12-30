@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(2,6,6-trimethylcyclohexa-1,3-dien-1-yl)but-3-en-2-one" "agn-pc-03d2q9" "3-buten-2-one,4-(2,6,6-trimethyl-1,3-cyclohexadien-1-yl)-" "3-buten-2-one, 4-(2,6,6-trimethyl-1,3-cyclohexadien-1-yl)-" "3-buten-2-one, 4-(2,6,6-trimethyl-1,3-cyclohexadien-1-yl)-, (e)-" "3-buten-2-one, 4-(2,6,6-trimethyl-1,3-cyclohexadien-1-yl)-, (z)-" "3,4-dehydro-b-ionone;4-(2,6,6-trimethyl-1,3-cyclohexadienyl)but-3-en-2-one; dehydro-b-ionone; b-ionone, dehydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -144830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     634.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=69500.0
 }

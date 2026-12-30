@@ -35,6 +35,7 @@ groups
 aliases     ( "n3-ethyl-4-methyl-benzene-1,3-diamine" "n3-ethyl-4-methylbenzene-1,3-diamine" "1,3-benzenediamine, n3-ethyl-4-methyl-" "3-n-ethyl-4-methylbenzene-1,3-diamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   71760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     480.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=273890.0
 }

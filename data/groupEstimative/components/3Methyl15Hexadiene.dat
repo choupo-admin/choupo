@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylhexa-1,5-diene" "1,5-hexadiene, 3-methyl-" "1,5-hexadiene,3-methyl-" "agn-pc-0cpa75" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   57770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     409.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=181300.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "dimethyl(dinaphthalen-1-yl)silane" "dimethyl-dinaphthalen-1-yl-silane" "silane,dimethyl-di-1-naphthalenyl-" "silane, dimethyl-di-1-naphthalenyl-" "silane,dimethyldi-1-naphthalenyl- (9ci)" "silane,dimethyldi-1-naphthyl- (6ci,8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   223230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     696.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=448460.0
 }

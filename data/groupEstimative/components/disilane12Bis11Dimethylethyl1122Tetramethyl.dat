@@ -40,6 +40,7 @@ groups
 aliases     ( "tert-butyl-[tert-butyl(dimethyl)silyl]-dimethyl-silane" "tert-butyl-[tert-butyl(dimethyl)silyl]-dimethylsilane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -531750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     798.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-153680.0
 }

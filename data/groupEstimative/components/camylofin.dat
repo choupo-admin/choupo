@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylbutyl 2-[2-(diethylamino)ethylamino]-2-phenyl-ethanoate" "acamylophenine" "camylofine" "novospasmin" "sintespasmil" "belosin" "camylopin" "navadyl" "spasmocan" "adopon" "avadyl" "avocan" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -405800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     878.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=106430.0
 }

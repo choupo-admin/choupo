@@ -40,6 +40,7 @@ groups
 aliases     ( "silane, tetrabutyl-" "tetra-n-butylsilane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -485190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     905.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-20920.0
 }

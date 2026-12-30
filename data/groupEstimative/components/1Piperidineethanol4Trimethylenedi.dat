@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[4-[3-[1-(2-hydroxyethyl)piperidin-4-yl]propyl]piperidin-1-yl]ethanol" "1,3-bis[1-(2-hydroxyethyl)-4-piperidyl]propane" "1-piperidineethanol, 4,4'-(1,3-propanediyl)bis-" "2-(4-{3-[1-(2-hydroxyethyl)-4-piperidyl]propyl}piperidyl)ethan-1-ol" "2-(4-{3-[1-(2-hydroxyethyl)piperidin-4-yl]propyl}piperidin-1-yl)ethanol" "1-piperidineethanol, 4,4'-trimethylenedi-" "4,4'-trimethylenebis-(n-piperidineethanol)" "1-piperidineethanol,4'-(1,3-propanediyl)bis-" "1,3-di(n-.beta.-hydroxyethyl-4-piperidyl)propane" "1-piperidineethanol,4,4'-(1,3-propanediyl)bis-" "4,4'-(propane-1,3-diyl)bis(piperidine-1-ethanol)" "1,3-di(n-beta-hydroxyethyl-4-piperidyl)-propane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -442650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     851.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=113280.0
 }

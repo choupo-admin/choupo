@@ -40,6 +40,7 @@ groups
 aliases     ( "pyridine-3-carbaldehyde" "nicotinaldehyde" "3-pyridinaldehyde" "3-pyridylaldehyde" "pyridine-3-aldehyde" "3-pyridylcarboxaldehyde" "3-formylpyridine" "rowalind" "nicotinealdehyde" "nicotinic aldehyde" "3-pyridinealdehyde" "3-pyridenecarboxaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   178600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     376.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=233060.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranylpentane" "pentane, 2-chloro-" "1-methylbutyl chloride" "2-chloro-pentane" "sec-amyl chloride" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -167550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     374.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-23150.0
 }

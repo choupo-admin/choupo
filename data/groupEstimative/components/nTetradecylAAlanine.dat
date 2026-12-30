@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(tetradecylamino)propanoic acid" "n-tetradecyl-beta-alanine" ".beta.-alanine, n-tetradecyl-" "myristaminopropionic acid" "b-alanine, n-tetradecyl-" "beta-alanine, n-tetradecyl-" "n-tetradecyl-.beta.-alanine" "n-myristyl-beta-aminopropionate" "n-myristyl-beta-aminopropanoic acid" "n-myristyl-beta-aminopropionic acid" "6102-28-9 (hydrochloride salt)" "n-myristyl-.beta.-aminopropanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -691010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     911.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-162260.0
 }

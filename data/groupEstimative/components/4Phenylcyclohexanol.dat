@@ -35,6 +35,7 @@ groups
 aliases     ( "4-phenylcyclohexan-1-ol" "cyclohexanol, 4-phenyl-" "4-phenyl-cyclohexan-1-ol" "cis-4-phenylcyclohexan-1-ol" "trans-4-phenylcyclohexan-1-ol" "cyclohexanol,4-phenyl-, trans-" "10.14272/yvvusimlvpjxmy-haqnsbgrsa-n" "10.14272/yvvusimlvpjxmy-txejjxnpsa-n" "doi:10.14272/yvvusimlvpjxmy-haqnsbgrsa-n" "doi:10.14272/yvvusimlvpjxmy-txejjxnpsa-n" "trans-4-phenyl-1-cyclohexanol;trans-4-phenylcyclohexanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -172730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     495.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=42490.0
 }

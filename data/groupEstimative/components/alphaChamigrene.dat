@@ -35,6 +35,7 @@ groups
 aliases     ( "(6r)-1,5,5,9-tetramethylspiro[5.5]undeca-1,9-diene" "(6r)-3,7,11,11-tetramethylspiro[5.5]undeca-3,7-diene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -115030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     711.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=166100.0
 }

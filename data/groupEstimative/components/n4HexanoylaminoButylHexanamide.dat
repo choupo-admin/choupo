@@ -35,6 +35,7 @@ groups
 aliases     ( "hexanamide, n,n'-1,4-butanediylbis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -491790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     913.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=4780.0
 }

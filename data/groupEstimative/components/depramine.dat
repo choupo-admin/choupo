@@ -35,6 +35,7 @@ groups
 aliases     ( "3-benzo[b][1]benzazepin-11-yl-n,n-dimethyl-propan-1-amine" "balipramine" "depraminum [inn-latin]" "10,11-dehydroimipramine" "5-(3-(dimethylamino)propyl)-5h-dibenz(b,f)azepine" "5h-dibenz(b,f)azepine, 5-(3-(dimethylamino)propyl)-" "depraminum" "depramina" "depramine [inn]" "depramine [inn:ban]" "58262-51-4 (hydrochloride)" "72629-48-2 (fumarate[1:1])" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   306770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     597.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=646740.0
 }

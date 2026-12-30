@@ -35,6 +35,7 @@ groups
 aliases     ( "nonanoic acid, chloromethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -582750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     630.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-288980.0
 }

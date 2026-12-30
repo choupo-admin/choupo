@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(morpholin-4-ylmethyl)morpholine" "n,n'-dimorpholinomethane" "4,4-methylenedimorpholine" "dimorpholinomethone" "bismorpholino methane" "n,n-dimorpholinomethane" "4,4'-methylenedimorpholine" "n,n'-methylenebismorpholine" "bis(morpholino-)methan [german]" "morpholine, 4,4'-methylenebis-" "morpholine, 4,4'-methylenedi-" "bis(morpholino-)methan" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -196390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     419.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=162740.0
 }

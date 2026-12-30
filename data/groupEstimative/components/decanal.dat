@@ -35,6 +35,7 @@ groups
 aliases     ( "decyl aldehyde" "capraldehyde" "caprinaldehyde" "decanaldehyde" "n-decyl aldehyde" "capric aldehyde" "n-decaldehyde" "1-decanal" "n-decanal" "1-decyl aldehyde" "decylic aldehyde" "caprinic aldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -335310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     564.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-66200.0
 }

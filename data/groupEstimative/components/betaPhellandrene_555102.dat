@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylidene-6-propan-2-yl-cyclohexene" "2-p-menthadiene" ".beta.-phellandrene" "cyclohexene, 3-methylene-6-(1-methylethyl)-" "beta-phellandren" "p-mentha-1(7),2-diene" "beta-phellandrene l-form" "phellandrene, beta" "3-isopropyl-6-methylene-1-cyclohexene" "4-isopropyl-1-methylene-2-cyclohexene" "3-methylene-6-(1-methylethyl)cyclohexene" "3-isopropyl-6-methylenecyclohex-1-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -58670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     441.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=138370.0
 }

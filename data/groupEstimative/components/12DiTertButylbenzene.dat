@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2-ditert-butylbenzene" "benzene, 1,2-bis(1,1-dimethylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -124730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     511.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=175460.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-(chloromethyl)phenyl] ethanoate" "p-(chloromethyl)phenyl acetate" "p-acetoxybenzyl chloride" "phenol, 4-(chloromethyl)-, acetate" "[4-(chloromethyl)phenyl] acetate" "phenol,4-(chloromethyl)-, 1-acetate" "acetic acid 4-chloromethyl-phenyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -337050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     478.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-194620.0
 }

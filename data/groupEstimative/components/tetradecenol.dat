@@ -35,6 +35,7 @@ groups
 aliases     ( "tetradec-13-en-1-ol" "13-tetradecenol" "13-tetradecen-1-ol" "tetradecen-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -359090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     747.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=18020.0
 }

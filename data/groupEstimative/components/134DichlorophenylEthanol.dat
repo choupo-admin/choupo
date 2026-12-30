@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(3,4-dichlorophenyl)ethan-1-ol" "benzenemethanol, 3,4-dichloro-.alpha.-methyl-" "benzyl alcohol, 3,4-dichloro-.alpha.-methyl-" "3,4-dichloro-alpha-methylbenzyl alcohol" "benzenemethanol,3,4-dichloro-a-methyl-" "3,4-dichloro-.alpha.-methylbenzyl alcohol" "benzyl alcohol,4-dichloro-.alpha.-methyl-" "benzenemethanol,4-dichloro-.alpha.-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -183850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     457.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-53490.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(hydroxymethyl)phenol" "p-hydroxybenzyl alcohol" "p-methylolphenol" "4-methylolphenol" "4-hydroxybenzenemethanol" "benzenemethanol, 4-hydroxy-" "p-(hydroxymethyl)phenol" "benzyl alcohol, p-hydroxy-" "alpha-hydroxy-p-cresol" "benzyl alcohol, p-hydroxy- (8ci)" "benzenemethanol, 4-hydroxy- (9ci)" "gastrodigenin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -280820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     399.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-170970.0
 }

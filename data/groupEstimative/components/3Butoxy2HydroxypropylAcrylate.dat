@@ -35,6 +35,7 @@ groups
 aliases     ( "(3-butoxy-2-oxidanyl-propyl) prop-2-enoate" "2-propenoic acid, 3-butoxy-2-hydroxypropyl ester" "3-butoxy-2-hydroxy-1-propyl acrylate" "(3-butoxy-2-hydroxypropyl) prop-2-enoate" "2-propenoic acid,3-butoxy-2-hydroxypropyl ester" "acrylicacid, 3-butoxy-2-hydroxypropyl ester (7ci,8ci); 1,2-propanediol, 3-butoxy-,1-monoacrylate (8ci); 1-butoxy-3-acryloyloxy-2-propanol;3-butoxy-2-hydroxypropyl acrylate; acrylic acid-butyl glycidyl ether adduct" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -731310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     644.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-433470.0
 }

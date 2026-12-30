@@ -35,6 +35,7 @@ groups
 aliases     ( "[ethoxy(ethylsulfanyl)methoxy]ethane" "orthoformicacid, thio-, triethyl ester (8ci)" "ethane,1,1'-[[(ethylthio)methylene]bis(oxy)]bis- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -415660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     503.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-171260.0
 }

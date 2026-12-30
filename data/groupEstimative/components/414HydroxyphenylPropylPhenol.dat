@@ -35,6 +35,7 @@ groups
 aliases     ( "phenol, 4,4'-propylidenebis-" "1,1-bis(4-hydroxyphenyl)propane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -239770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     570.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-11440.0
 }

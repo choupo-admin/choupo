@@ -35,6 +35,7 @@ groups
 aliases     ( "octan-3-one" "ethyl amyl ketone" "n-octanone-3" "amyl ethyl ketone" "ethyl pentyl ketone" "ethyl n-amyl ketone" "ethyl n-pentyl ketone" "3-oxooctane" "ethyl n-amylketone" "3-octanone (natural)" "eak" "2-heptanone, methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -321030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     494.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-112440.0
 }

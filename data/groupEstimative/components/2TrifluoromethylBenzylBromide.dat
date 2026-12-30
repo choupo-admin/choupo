@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(bromomethyl)-2-(trifluoromethyl)benzene" "2-trifluoromethylbenzyl bromide" "2-(trifluoromethyl)benzylbromide" "fxffr b1e" "o-trifluoromethylbenzyl bromide" "o-(trifluoromethyl)benzyl bromide" "alpha'-bromo-alpha,alpha,alpha-trifluoro-o-xylene" "2-(bromomethyl)-1-(trifluoromethyl)benzene" "2-(bromomethyl)benzotrifluoride" "2-(trifluoromethyl) benzyl bromide" "1-bromomethyl-2-trifluoromethyl-benzene" "u614" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -554140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     462.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-448010.0
 }

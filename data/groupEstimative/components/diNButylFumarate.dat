@@ -35,6 +35,7 @@ groups
 aliases     ( "dibutyl but-2-enedioate" "2-butenedioic acid (2e)-, 1,4-dibutyl ester" "2-butenedioic acid (2z)-, 1,4-dibutyl ester" "di-n-butyl maleate,pract" "2-butenedioic acid(2e)-, 1,4-dibutyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -808350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     719.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-490360.0
 }

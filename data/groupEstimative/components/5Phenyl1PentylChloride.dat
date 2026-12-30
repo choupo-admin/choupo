@@ -35,6 +35,7 @@ groups
 aliases     ( "5-chloranylpentylbenzene" "(5-chloropentyl)benzene" "1-chloro-5-phenylpentane" "5-chloropentylbenzene" "benzene,(5-chloropentyl)-" "5-phenylpentylchloride" "benzene, (5-chloropentyl)-" "5-phenylpentyl chloride" "(5-chloropentyl)benzene;1-chloro-5-phenylpentane;5-phenyl-1-chloropentane;5-phenylpentyl chloride;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -49580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     511.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=142220.0
 }

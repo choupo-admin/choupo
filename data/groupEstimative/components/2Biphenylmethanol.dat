@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-phenylphenyl)methanol" "[1,1'-biphenyl]-2-ylmethanol" "biphenylmethanol" "biphenyl-2-ylmethanol" "2-phenylbenzyl alcohol" "(1,1'-biphenyl)methanol" "[1,1'-biphenyl]-2-methanol" "2-phenylphenylmethanol" "o-phenylbenzyl alcohol" "(2-phenylphenyl)methan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     494.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=136950.0
 }

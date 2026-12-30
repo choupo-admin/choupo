@@ -35,6 +35,7 @@ groups
 aliases     ( "hexadecane, 2,6,10-trimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -451330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     867.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=101780.0
 }

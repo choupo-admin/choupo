@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 3-methyl-3-oxidanyl-butanoate" "ethyl 3-hydroxy-3-methylbutyrate" "(ch3)2c(oh)ch2c(o)oc2h5" "butanoic acid,3-hydroxy-3-methyl-, ethyl ester" "butyricacid, 3-hydroxy-3-methyl-, ethyl ester (6ci,7ci,8ci); ethyl3-hydroxy-3-methylbutanoate; ethyl 3-hydroxy-3-methylbutyrate; ethyl b-hydroxyisovalerate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -666070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     491.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-436290.0
 }

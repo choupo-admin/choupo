@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dipropylpropan-1-amine;propanoic acid" "propanoic acid, compd. with n,n-dipropyl-1-propanamine(1:1)" "tripropylamine propionate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -685370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     800.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-287730.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methylsulfanylaniline" "4-(methylmercapto)aniline" "4-aminothioanisole" "p-thioanisidine" "p-(methylthio)aniline" "p-aminothioanisole" "benzenamine, 4-(methylthio)-" "p-thiomethoxyaniline" "thioanisidine" "4-(methylthio)benzenamine" "aniline, p-(methylthio)-" "p-aminophenyl methyl sulfide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   112910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     429.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=210410.0
 }

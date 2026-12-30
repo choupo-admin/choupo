@@ -40,6 +40,7 @@ groups
 aliases     ( "n-(methoxymethyl)-1-phenyl-n-(trimethylsilylmethyl)methanamine" "n-(methoxymethyl)-n-(trimethylsilylmethyl)benzylamine" "n-benzyl-1-methoxy-n-((trimethylsilyl)methyl)methanamine" "n-benzyl-n-(methoxymethyl)-n-trimethylsilylmethylamine" "n-(methoxymethyl)-n-(trimethylsilyl)methyl(phenyl)" "benzyl(methoxymethyl)[(trimethylsilyl)methyl]amine" "n-methoxymethyl-n-(trimethylsilylmethyl)benzylamine" "n-(methoxymethyl)(phenyl)-n-((trimethylsilyl)methyl)methanamine" "n-benzyl-1-methoxy-n-[(trimethylsilyl)methyl]methanamine" "n-(methoxymethyl)-n-(trimethylsilylmethyl)-benzylamine" "n-benzyl-n-methoxymethyl-n-(trimethylsilyl)methylamine" "n-benzyl-n-(methoxymethyl)-n-trimethylsilyl-methylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -251430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     709.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=72010.0
 }

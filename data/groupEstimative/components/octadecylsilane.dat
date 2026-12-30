@@ -36,6 +36,7 @@ groups
 aliases     ( "octadecylsilicon" "silane, octadecyl-" "u - 2,3-dichlorophenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -359040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     822.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=153060.0
 }

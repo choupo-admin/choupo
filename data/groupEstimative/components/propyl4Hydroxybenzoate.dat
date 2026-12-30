@@ -35,6 +35,7 @@ groups
 aliases     ( "propyl 4-oxidanylbenzoate" "propylparaben" "propyl paraben" "nipazol" "4-hydroxybenzoic acid propyl ester" "betacide p" "nipasol p" "propyl p-hydroxybenzoate" "n-propyl p-hydroxybenzoate" "propylparasept" "nipasol" "paseptol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -507790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     516.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-319260.0
 }

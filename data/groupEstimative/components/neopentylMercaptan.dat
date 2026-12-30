@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-dimethylpropane-1-thiol" "1-propanethiol, 2,2-dimethyl-" "2,2-dimethylpropanethiol" "1-propanethiol,2,2-dimethyl-" "2,2-dimethyl-propane-1-thiol" "2,2-dimethyl-1-propanethiol;2,2-dimethylpropanethiol; neopentanethiol; neopentyl mercaptan" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -116800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     374.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=23450.0
 }

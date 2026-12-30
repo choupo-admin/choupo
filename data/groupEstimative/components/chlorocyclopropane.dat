@@ -35,6 +35,7 @@ groups
 aliases     ( "chloranylcyclopropane" "cyclopropane, chloro-" "cyclopropyl chloride" "chlorocyclopropane;cyclopropyl chloride" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -48190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     216.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=23200.0
 }

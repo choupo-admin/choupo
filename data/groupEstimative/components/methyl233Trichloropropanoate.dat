@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2,3,3-tris(chloranyl)propanoate" "propanoic acid, 2,3,3-trichloro-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -500950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     444.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-368240.0
 }

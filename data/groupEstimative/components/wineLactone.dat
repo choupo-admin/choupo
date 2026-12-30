@@ -35,6 +35,7 @@ groups
 aliases     ( "(3s,3as,7ar)-3,6-dimethyl-3a,4,5,7a-tetrahydro-3h-1-benzofuran-2-one" "(-)-wine lactone" "(-)-(3s,3as,7ar)-wine lactone" "2-(2- hydroxy-4-methyl-3-cyclohexenyl) propionic acid gamma-lactone" "2(3h)-benzofuranone, 3a,4,5,7a-tetrahydro-3,6-dimethyl-, (3s,3as,7ar)-" "2(3h)-benzofuranone, 3a,4,5,7a-tetrahydro-3,6-dimethyl-, (3s-(3alpha,3aalpha,7aalpha))-" "2-(2- hydroxy-4-methyl-3-cyclohexenyl) propionic acid gamma-lactone [fhfi]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -401600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     350.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-155030.0
 }

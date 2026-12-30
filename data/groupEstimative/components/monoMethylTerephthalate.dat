@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methoxycarbonylbenzoic acid" "4-(methoxycarbonyl)benzoic acid" "monomethyl terephthalate" "methyl hydrogen terephthalate" "1,4-benzenedicarboxylic acid monomethyl ester" "1,4-benzenedicarboxylic acid, monomethyl ester" "terephthalic acid monomethyl ester" "terephthalic acid, monomethyl ester" "1,4-benzenedicarboxylic acid, 1-methyl ester" "homoterephthalic acid" "methyl 4-carboxybenzoate" "p-carboxy-alpha-toluic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -671580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     498.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-526600.0
 }

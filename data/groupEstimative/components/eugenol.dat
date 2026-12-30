@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxy-4-prop-2-enyl-phenol" "4-allylguaiacol" "4-allyl-2-methoxyphenol" "eugenic acid" "caryophyllic acid" "allylguaiacol" "p-allylguaiacol" "p-eugenol" "2-methoxy-4-prop-2-enylphenol" "2-methoxy-4-allylphenol" "engenol" "synthetic eugenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -208770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     466.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-35680.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "butanedioic acid;n,n-dimethyl-2-(1-phenyl-1-pyridin-2-yl-ethoxy)ethanamine" "decapryn" "unisom" "evigoa d" "a-h injection" "doxylamine succinate (1:1)" "alsadorm" "gittalun" "mereprine" "sedaplus" "doxy-sleep-aid" "hoggar n" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -856520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     976.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-356150.0
 }

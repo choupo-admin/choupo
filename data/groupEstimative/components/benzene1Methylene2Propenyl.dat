@@ -35,6 +35,7 @@ groups
 aliases     ( "buta-1,3-dien-2-ylbenzene" "1,3-butadiene, 2-phenyl-" "agn-pc-0cqftj" "(1-methylene-2-propenyl)benzene" "benzene,(1-methylene-2-propen-1-yl)-" "1,3-butadiene,2-phenyl- (6ci,7ci,8ci); benzene, (1-methylene-2-propenyl)- (9ci);(1-methyleneprop-2-enyl)benzene; 2-phenyl-1,3-butadiene; 2-phenylbutadiene;phenoprene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   227870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     425.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=312860.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-propan-2-ylphenyl)ethanoic acid" "2-(4-isopropylphenyl)acetic acid" "4-isopropylphenylaceticacid" "p-isopropyl phenyl acetic acid" "(4-isopropylphenyl)acetic acid" "2-[4-(propan-2-yl)phenyl]acetic acid" "2-[4-(methylethyl)phenyl]acetic acid" "4-(carboxymethyl)cumene" "7-p-cymenecarboxylic acid" "4-(isopropyl)phenylacetic acid" "(4-isopropyl-phenyl)acetic acid" "4-(prop-2-yl)phenylacetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -400860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     515.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-201830.0
 }

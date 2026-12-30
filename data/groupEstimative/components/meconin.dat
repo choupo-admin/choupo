@@ -35,6 +35,7 @@ groups
 aliases     ( "6,7-dimethoxy-3h-2-benzofuran-1-one" "opianyl" "6,7-dimethoxyphthalide" "meconic lactone" "6,7-dimethoxyisobenzofuran-1(3h)-one" "meconine" "6,7-dimethoxy-1(3h)-isobenzofuranone" "6,7-dimethoxy-2-benzofuran-1(3h)-one" "maconine" "mekonin" "phthalide,7-dimethoxy-" "phthalide, 6,7-dimethoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -523870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     406.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-310870.0
 }

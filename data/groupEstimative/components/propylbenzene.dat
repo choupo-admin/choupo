@@ -35,6 +35,7 @@ groups
 aliases     ( "n-propylbenzene" "benzene, propyl-" "1-phenylpropane" "phenylpropane" "isocumene" "1-propylbenzene" "propyl-benzene" "n-propyl benzene" "propylbenzene, n-" "propylbenzene (all isomers)" "benzene,propyl" "agn-pc-0cjjty" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   7440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     400.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=137310.0
 }

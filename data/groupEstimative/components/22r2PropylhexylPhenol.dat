@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(2s)-2-propylhexyl]phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -298990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     650.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=30770.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3,4-dihydro-2h-naphthalen-1-one" "1-tetralone" "1(2h)-naphthalenone, 3,4-dihydro-" "3,4-dihydro-1(2h)-naphthalenone" "3,4-dihydronaphthalen-1(2h)-one" ".alpha.-tetralone" "1-oxotetralin" "1,2,3,4-tetrahydronaphthalen-1-one" "1,2,3,4-tetrahydro-1-naphthalenone" "2,3,4-trihydronaphthalen-1-one" "tetralone" "a-tetralone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -75390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     326.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=69870.0
 }

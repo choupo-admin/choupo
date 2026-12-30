@@ -35,6 +35,7 @@ groups
 aliases     ( "8,11-epithio-5,14-ethenobenzocyclododecene, 6,7,12,13-tetrahydro-" "6,7,12,13-tetrahydro-8,11-epithio-5,14-(ethanediylidene)benzo[12]annulene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   295490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     556.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=481620.0
 }

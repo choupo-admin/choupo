@@ -35,6 +35,7 @@ groups
 aliases     ( "phenanthren-1-ol" "1-phenanthrol" "1-hydroxyphenanthrene" "phenanthrenol" "1-hydroxy-phenanthrene" "1-phenanthrol (8ci)" "1-phenanthrenol (9ci)" "gtbxzwadmkozqj-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   97600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     397.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=228460.0
 }

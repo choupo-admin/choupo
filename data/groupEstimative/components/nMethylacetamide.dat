@@ -35,6 +35,7 @@ groups
 aliases     ( "n-methylethanamide" "methylacetamide" "acetamide, n-methyl-" "monomethylacetamide" "acetylmethylamine" "methyl acetamide" "n-methyl acetamide" "n-methyl-acetamide" "acetamide, methyl-" "n-monomethylacetamide" "n-acetyl-n-methylamine" "x 44" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -164360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     340.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-65150.0
 }

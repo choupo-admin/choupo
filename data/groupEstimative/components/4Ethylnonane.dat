@@ -35,6 +35,7 @@ groups
 aliases     ( "nonane, 4-ethyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -275650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     574.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=39300.0
 }

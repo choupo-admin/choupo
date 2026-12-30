@@ -35,6 +35,7 @@ groups
 aliases     ( "3,4-bis(oxidanyl)-5-[3,4,5-tris(oxidanyl)phenyl]carbonyloxy-benzoic acid" "m-digallic acid" "gallic acid 3-monogallate" "m-galloylgallic acid" "gallic acid, 3-gallate" "5,6-dihydroxy-3-carboxyphenyl ester of gallic acid" "3,4-dihydroxy-5-[(3,4,5-trihydroxybenzoyl)oxy]benzoic acid" "3,4-dihydroxy-5-((3,4,5-trihydroxybenzoyl)oxy)benzoic acid" "digallic acid, meta" "3,4-dihydroxy-5-(3,4,5-trihydroxybenzoyl)oxybenzoic acid" "3,4-dihydroxy-5-(3,4,5-trihydroxybenzoyloxy)benzoic acid" "benzoic acid,4-dihydroxy-5-[(3,4,5-trihydroxybenzoyl)oxy]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1424800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     719.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1145190.0
 }

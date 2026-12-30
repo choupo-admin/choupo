@@ -40,6 +40,7 @@ groups
 aliases     ( "ethenyl ethanoate;3-trimethoxysilylpropyl 2-methylprop-2-enoate" "2-propenoic acid, 2-methyl-, 3-(trimethoxysilyl)propyl ester, polymer with ethenyl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1345680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1058.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-911130.0
 }

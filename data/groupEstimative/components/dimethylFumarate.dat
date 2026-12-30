@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethyl (e)-but-2-enedioate" "fumaric acid, dimethyl ester" "fumaderm" "methyl fumarate" "2-butenedioic acid (e)-, dimethyl ester" "dimethyl trans-ethylenedicarboxylate" "boletic acid dimethyl ester" "fumaric acid dimethyl ester" "trans-butenedioic acid dimethyl ester" "allomaleic acid dimethyl ester" "trans-1,2-ethylenedicarboxylic acid dimethyl ester" "dimethyl (2e)-but-2-enedioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -684510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     485.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-540880.0
 }

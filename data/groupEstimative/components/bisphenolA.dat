@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[2-(4-hydroxyphenyl)propan-2-yl]phenol" "2,2-bis(4-hydroxyphenyl)propane" "4,4'-isopropylidenediphenol" "diano" "diphenylolpropane" "4,4'-bisphenol a" "phenol, 4,4'-(1-methylethylidene)bis-" "bisphenol" "dian" "p,p'-isopropylidenebisphenol" "2,2-di(4-phenylol)propane" "biphenol a" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -243240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     541.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-6160.0
 }

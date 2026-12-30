@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4,6-tri(butan-2-yl)phenol" "phenol, 2,4,6-tris(1-methylpropyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -394410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     736.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=31890.0
 }

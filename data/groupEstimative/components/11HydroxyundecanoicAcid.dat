@@ -35,6 +35,7 @@ groups
 aliases     ( "11-oxidanylundecanoic acid" "11-hydroxy-undecanoic acid" "11-hydroxyundecanoicacid" "undecanoic acid,11-hydroxy-" "omega-hydroxy hendecanoic acid" "undecanoic acid, 11-hydroxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -772870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     688.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-438990.0
 }

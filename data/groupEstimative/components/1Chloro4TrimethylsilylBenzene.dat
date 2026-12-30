@@ -40,6 +40,7 @@ groups
 aliases     ( "(4-chlorophenyl)-trimethyl-silane" "silane, (4-chlorophenyl)trimethyl-" "benzene, 1-chloro-4-(trimethylsilyl)-" "p-chlorophenyltrimethylsilane" "4-chlorophenyltrimethylsilane" "(p-chlorophenyl)trmethylsilane" "(4-chlorophenyl)-trimethylsilane" "(4-chlorophenyl)(trimethyl)silane" "silane,(4-chlorophenyl)trimethyl- (9ci);silane, (p-chlorophenyl)trimethyl-(6ci,7ci,8ci);(4-chlorophenyl)trimethylsilane;(p-chlorophenyl)trimethylsilane;trimethyl-p-chlorophenylsilane;p-(trimethylsilyl)chlorobenzene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -131390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     553.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=10990.0
 }

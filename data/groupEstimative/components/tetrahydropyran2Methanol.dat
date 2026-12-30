@@ -35,6 +35,7 @@ groups
 aliases     ( "oxan-2-ylmethanol" "tetrahydropyran-2-carbinol" "2-hydroxymethyltetrahydropyran" "2h-pyran-2-methanol, tetrahydro-" "2-(hydroxymethyl)tetrahydropyran" "2-methanol tetrahydropyran" "tetrahydropyranyl-2-methanol" "pyran-2-methanol, tetrahydro-" "2-tetrahydropyranilcarbinol" "2-tetrahydropyranyl methanol" "tetrahydropyran-2-ylmethanol" "2-methyloltetrahydro-1,4-pyran" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -397080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     358.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-198850.0
 }

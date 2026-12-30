@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n'-bis(3-azanylpropyl)but-2-ene-1,4-diamine" "2-butene-1,4-diamine, n,n'-bis(3-aminopropyl)-" "2-butene-1,4-diamine, n1,n4-bis(3-aminopropyl)-" "n,n'-bis(3-aminopropyl)but-2-ene-1,4-diamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   42010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     723.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=425220.0
 }

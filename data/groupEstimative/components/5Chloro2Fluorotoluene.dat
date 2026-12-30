@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranyl-1-fluoranyl-2-methyl-benzene" "4-chloro-1-fluoro-2-methylbenzene" "2-fluoro-5-chlorotoluene" "benzene, 4-chloro-1-fluoro-2-methyl-" "joxxhdgutvubdl-uhfffaoysa-" "wt540" "452-66-4 5-chloro-2-fluorotoluene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -186070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     375.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-105530.0
 }

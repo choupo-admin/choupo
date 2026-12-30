@@ -35,6 +35,7 @@ groups
 aliases     ( "6,11-dihydro-5h-dibenzo[1,2-a:1',2'-e][7]annulene-11-carboxamide" "cyheptamidum [inn-latin]" "10,11-dihydro-5h-dibenzo(a,d)cycloheptene-5-carboxamide" "dibenzo(a,d)cycloheptadiene-5-carboxamide" "dibenzo(a,d)(1,4)-cycloheptadiene-5-carboxamide" "10,11-dihydro-5h-dibenzocycloheptene-5-carboxamide" "5h-dibenzo(a,d)cycloheptene-5-carboxamide, 10,11-dihydro-" "5h-dibenzo[a,d]cycloheptene-5-carboxamide, 10,11-dihydro-" "10,11-dihydro-5h-dibenzo[a,d]cycloheptene-5-carboxamide" "carbamazepam" "ciheptamida" "cyheptamidum" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   70560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     542.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=287680.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-3-methylpent-2-enoic acid" "3-methyl-2-pentenoic acid" "2-pentenoic acid, 3-methyl-, (e)-" "2-pentenoic acid, 3-methyl-, (z)-" "2-pentenoicacid, 3-methyl-, copper(2+) salt (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -410010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     432.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-272600.0
 }

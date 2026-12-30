@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(dimethylamino)ethanol" "n,n-dimethylethanolamine" "dimethylaminoethanol" "dimethylethanolamine" "2-dimethylaminoethanol" "norcholine" "ethanol, 2-(dimethylamino)-" "dmae" "propamine a" "n,n-dimethyl-2-aminoethanol" "n,n-dimethylaminoethanol" "bimanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -210590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     378.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-43240.0
 }

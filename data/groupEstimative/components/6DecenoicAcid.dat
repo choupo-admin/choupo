@@ -35,6 +35,7 @@ groups
 aliases     ( "dec-6-enoic acid" "6-decenoic acid, (6z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -482780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     592.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-230370.0
 }

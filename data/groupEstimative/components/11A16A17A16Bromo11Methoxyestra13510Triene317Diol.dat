@@ -35,6 +35,7 @@ groups
 aliases     ( "(8s,9s,11s,13s,14s,16r,17r)-16-bromanyl-11-methoxy-13-methyl-6,7,8,9,11,12,14,15,16,17-decahydrocyclopenta[a]phenanthrene-3,17-diol" "16-bromomethoxyestradiol" "16alpha-bromo-11beta-methoxyestradiol-17beta" "16alpha-bromo-11beta-methoxy-17beta-estradiol" "(8s,9s,11s,13s,14s,16r,17r)-16-bromo-11-methoxy-13-methyl-6,7,8,9,11,12,14,15,16,17-decahydrocyclopenta[a]phenanthrene-3,17-diol" "estra-1,3,5(10)-triene-3,17-diol, 16-(bromo-77br)-11-methoxy-, (11beta,16alpha,17beta)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -505900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     592.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-48520.0
 }

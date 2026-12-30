@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-(4-pentylphenyl)phenyl] 4-butylbenzoate" "benzoic acid, 4-butyl-, 4'-pentyl(1,1'-biphenyl)-4-yl ester" "benzoic acid, 4-butyl-, 4'-pentyl[1,1'-biphenyl]-4-yl ester" "4'-pentyl(1,1'-biphenyl)-4-yl 4-butylbenzoate" "4-(4-n-butylbenzoyloxy)-4'-n-pentylbiphenyl" "4-n-pentyl-4'-(4-n-butylbenzoyloxy)biphenyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -263350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     960.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=182850.0
 }

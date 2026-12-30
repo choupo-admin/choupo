@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(methylamino)ethanol" "2-methylaminoethanol" "ethanol, 2-(methylamino)-" "methylethanolamine" "n-methylaminoethanol" "methylethylolamine" "n-monomethylethanolamine" "monomethylaminoethanol" "monomethylethanolamine" "n-methylmonoethanolamine" "n-monomethylaminoethanol" "monomethylmonoethanolamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -204010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     364.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-73050.0
 }

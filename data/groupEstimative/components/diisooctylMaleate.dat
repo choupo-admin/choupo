@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(6-methylheptyl) but-2-enedioate" "diisooctyl fumarate" "2-butenedioic acid (2z)-, 1,4-diisooctyl ester" "maleic acid, diisooctyl ester (6ci,8ci);isooctyl alcohol, maleate (2:1) (8ci);diom;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -984030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1011.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-427880.0
 }

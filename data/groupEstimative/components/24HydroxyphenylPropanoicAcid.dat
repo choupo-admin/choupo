@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-hydroxyphenyl)propionic acid" "4-hydroxyhydratropic acid" "4-hydroxyhydratropate" "zhmmpvangnpcbw-uhfffaoysa-" "(4-hydroxyphenyl)(methyl)acetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -525420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     470.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-363660.0
 }

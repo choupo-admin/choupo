@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloroethyl myristate" "tetradecanoic acid, 2-chloroethyl ester" "mpnmnlletrxdex-uhfffaoysa-" "tetradecanoic acid,2-chloroethyl ester" "myristic acid 2-chloroethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -706590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     863.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-238460.0
 }

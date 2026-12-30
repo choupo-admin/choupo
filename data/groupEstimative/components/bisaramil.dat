@@ -35,6 +35,7 @@ groups
 aliases     ( "[(1r,5s)-3-ethyl-7-methyl-3,7-diazabicyclo[3.3.1]nonan-9-yl] 4-chloranylbenzoate" "alpha-yutac" "bisaramilum [inn-latin]" "bisaramilo" "bisaramilum" "syn-3-ethyl-7-methyl-3,7-diazabicyclo(3.3.1)non-9-yl p-chlorobenzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -248010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     619.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=195990.0
 }

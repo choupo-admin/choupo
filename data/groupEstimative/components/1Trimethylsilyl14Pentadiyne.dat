@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethyl(penta-1,4-diynyl)silane" "silane,trimethyl-1,4-pentadiyn-1-yl-" "silane,trimethyl-1,4-pentadiynyl- (9ci); 1-(trimethylsilyl)-1,4-pentadiyne;trimethyl-1,4-pentadiynylsilane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   244130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     535.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=337590.0
 }

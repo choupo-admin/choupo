@@ -35,6 +35,7 @@ groups
 aliases     ( "quinoline, 1-(2-(2-ethoxyethoxy)ethyl)-1,2,3,4-tetrahydro-2,2,4-trimethyl-" "quinoline, 1-[2-(2-ethoxyethoxy)ethyl]-1,2,3,4-tetrahydro-2,2,4-trimethyl-" "1-[2-(2-ethoxyethoxy)ethyl]-2,2,4-trimethyl-1,2,3,4-tetrahydroquinoline" "1-[2-(2-ethoxyethoxy)ethyl]-1,2,3,4-tetrahydro-2,2,4-trimethylquinoline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -319000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     720.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=151790.0
 }

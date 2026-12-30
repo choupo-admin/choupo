@@ -35,6 +35,7 @@ groups
 aliases     ( "propan-2-amine" "1-methylethylamine" "2-aminopropane" "2-isopropylamine" "2-propanamine" "2-propylamine" "monoisopropylamine" "propan-2-ylamine" "sec-propylamine" "isopropyl amine" "propane, 2-amino-" "isopropilamina" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -76740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     314.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=38390.0
 }

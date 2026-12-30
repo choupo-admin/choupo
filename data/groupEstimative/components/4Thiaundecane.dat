@@ -35,6 +35,7 @@ groups
 aliases     ( "1-propylsulfanylheptane" "heptyl propyl sulfide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -207860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     606.92;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=66440.0
 }

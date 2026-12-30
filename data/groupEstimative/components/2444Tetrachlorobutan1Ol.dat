@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4,4,4-tetrakis(chloranyl)butan-1-ol" "1-butanol, 2,4,4,4-tetrachloro-" "2,4,4,4-tetrachlorobutanol" "butanol, 2,4,4,4-tetrachloro-" "2,4,4,4-tetrachloro-1-butanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -355110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     447.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-201340.0
 }

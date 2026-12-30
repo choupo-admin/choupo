@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-2-azanylbutanoic acid" "(r)-2-aminobutanoic acid" "d-(-)-2-aminobutyric acid" "d-alpha-aminobutyric acid" "(2r)-2-aminobutanoic acid" "d-2-aminobutyrate" "(r)-(-)-2-aminobutyric acid" "d-2-aminobuttersaeure" "d-2-aminobutanoic acid" "alpha-aminobutyric acid" "h-abu-oh" "d-ethylglycine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -447650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     407.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-297100.0
 }

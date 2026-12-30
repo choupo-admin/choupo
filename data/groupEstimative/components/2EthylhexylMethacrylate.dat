@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethylhexyl 2-methylprop-2-enoate" "methacrylic acid, 2-ethylhexyl ester" "2-ethyl-1-hexyl methacrylate" "2-ethylhexyl methacryate" "2-propenoic acid, 2-methyl-, 2-ethylhexyl ester" "methacrylate, 2-ethylisohexy" "methacrylic acid 2-ethylhexyl ester" "2-propenoic acid, 2-methyl-, 2-ethylhexyl ester, homopolymer" "methacrylic acid octyl ester" "wdqmweydkdceht-uhfffaoysa-" "poly(2-ethylhexyl methacrylate) solution" "u123" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -497930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     656.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-183360.0
 }

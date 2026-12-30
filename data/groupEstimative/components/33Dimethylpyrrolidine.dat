@@ -35,6 +35,7 @@ groups
 aliases     ( "pyrrolidine, 3,3-dimethyl-" "3,3-dimethyl-pyrrolidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -53640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     402.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=118410.0
 }

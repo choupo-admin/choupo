@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-bis(chloranyl)benzene-1,4-diol" "25-dichlorohydroquinone" "2,3-dichlorobenzene-1,4-diol" "2,4-dichlorohydroquinone" "hydroquinone,3-dichloro-" "1,4-benzenediol, dichloro-" "hydroquinone, 2,3-dichloro-" "2,3-dichloro-1,4-benzenediol" "hydroquinone, 2,3-dichloro- (8ci)" "1,4-benzenediol, 2,3-dichloro- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -328210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     396.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-230680.0
 }

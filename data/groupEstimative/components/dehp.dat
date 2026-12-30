@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(2-ethylhexyl) benzene-1,2-dicarboxylate" "bis(2-ethylhexyl) phthalate" "di(2-ethylhexyl) phthalate" "di(2-ethylhexyl)phthalate" "octyl phthalate" "diethylhexyl phthalate" "di-sec-octyl phthalate" "bis(2-ethylhexyl)phthalate" "ethylhexyl phthalate" "fleximel" "etalon" "octoil" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -958750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1061.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-371640.0
 }

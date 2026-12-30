@@ -35,6 +35,7 @@ groups
 aliases     ( "5-methylheptan-3-one" "ethyl 2-methylbutyl ketone" "ethyl sec-amyl ketone" "3-methyl-5-heptanone" "5-methyl-3-heptanon" "2-methylbutyl ethyl ketone" "(5s)-5-methylheptan-3-one" "ethyl amylketone" "'ethyl isoamyl ketone'" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -326310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     484.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-114880.0
 }

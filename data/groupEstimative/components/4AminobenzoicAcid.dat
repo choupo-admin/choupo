@@ -35,6 +35,7 @@ groups
 aliases     ( "4-azanylbenzoic acid" "p-aminobenzoic acid" "paba" "para-aminobenzoic acid" "p-carboxyaniline" "4-carboxyaniline" "vitamin bx" "hachemina" "paraminol" "p-carboxyphenylamine" "benzoic acid, 4-amino-" "pabafilm" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -279230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     420.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-166620.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "n-nonanenitrile" "pelargononitrile" "n-octyl cyanide" "nonanitrile" "pelargonitrile" "nonanonitrile" "n-nonanonitrile" "n-octylcyanide" "octyl cyanide" "1-cyanooctane" "n-octanenitrile" "1-octyl cyanide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -64210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     512.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=158080.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-but-2-enedioic acid;(3s)-3-(4-chlorophenyl)-n,n-dimethyl-3-pyridin-2-yl-propan-1-amine" "(+)-chlorpheniramine maleate" "d-chlorpheniramine maleate" "dexchloropheniramine maleate" "polaramine" "dextrochlorpheniramine maleate" "s-(+)-chlorpheniramine maleate salt" "chlorpheniramine d-form maleate" "s-(+)-chlorpheniramine maleate" "polamin" "rescon jr" "rescon mx" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -610180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     976.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-206190.0
 }

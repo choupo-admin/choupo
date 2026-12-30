@@ -35,6 +35,7 @@ groups
 aliases     ( "hexan-2-ol" "sec-hexyl alcohol" "2-hexanol, (r)-" "2-hexanol, (s)-" "2-hydroxyhexane" "(s)-(+)-2-hexanol" "n-c4h9ch(oh)ch3" "methylamyl alcohol" "butyl methyl carbinol" "(+/-)-2-hexanol" "sec-hexanol" "2-hexyl alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -324680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     431.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-139620.0
 }

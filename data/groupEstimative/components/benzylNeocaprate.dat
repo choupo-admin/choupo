@@ -35,6 +35,7 @@ groups
 aliases     ( "(phenylmethyl) 7,7-dimethyloctanoate" "benzyl neodecanoate" "neodecanoic acid, phenylmethyl ester" "benzyl 7,7-dimethyloctanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -483710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     724.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-102860.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "7-bromanylcycloocta-1,3,5-triene" "1,3,5-cyclooctatriene,7-bromo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   33220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     415.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=120930.0
 }

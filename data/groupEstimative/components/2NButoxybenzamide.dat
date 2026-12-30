@@ -35,6 +35,7 @@ groups
 aliases     ( "2-butoxybenzamide" "o-butoxybenzamide" "benzamide, o-butoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -256320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     561.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-22950.0
 }

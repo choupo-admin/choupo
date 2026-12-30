@@ -40,6 +40,7 @@ groups
 aliases     ( "4-ethoxy-3-oxidanyl-benzaldehyde" "isoethylvanillin" "ethylisovanilline" "benzaldehyde, 4-ethoxy-3-hydroxy-" "4-ethoxy-3-hydroxy-benzaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -237110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     512.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-87980.0
 }

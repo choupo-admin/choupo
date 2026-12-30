@@ -35,6 +35,7 @@ groups
 aliases     ( "9-octyldocosane" "9-n-octyldocosane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -667810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1315.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=199280.0
 }

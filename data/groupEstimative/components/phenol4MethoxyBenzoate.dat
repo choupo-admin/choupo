@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-methoxyphenyl) benzoate" "4-methoxyphenol benzoate" "phenol,4-methoxy-,benzoate" "benzoic acid (4-methoxyphenyl) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -320200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     544.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-133180.0
 }

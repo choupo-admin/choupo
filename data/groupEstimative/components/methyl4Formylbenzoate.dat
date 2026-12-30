@@ -40,6 +40,7 @@ groups
 aliases     ( "4-(Methoxycarbonyl)benzaldehyde" "4-carbomethoxybenzaldehyde" "4-carboxybenzaldehyde methyl ester" "4-formylbenzoic acid methyl ester" "4-formylbenzoic methyl ester" "benzoic acid, 4-formyl-, methyl ester" "methyl benzaldehyde-4-carboxylate" "methyl p-formylbenzoate" "methyl terephthalaldehydate" "para(methoxycarbonyl)benzaldehyde" "terephthalaldehydic acid, methyl ester" "p-(Methoxycarbonyl)benzaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -244860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     526.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-138730.0
 }

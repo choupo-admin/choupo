@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethyl-9h-fluoren-2-amine" "2-fluorenyldimethylamine" "n,n-dimethyl-2-aminofluorene" "2-dimethylamino-fluoren" "2-(dimethylamino)fluorene" "9h-fluoren-2-amine, n,n-dimethyl-" "2-dimethylamino-fluoren [german]" "fluoren-2-amine, n,n-dimethyl-" "fluoren-2-amine,n-dimethyl-" "9h-fluoren-2-amine,n-dimethyl-" "9h-fluoren-2-amine,n,n-dimethyl-" "9h-fluoren-2-amine, n,n-dimethyl- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   258710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     437.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=474790.0
 }

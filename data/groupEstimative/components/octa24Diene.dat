@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-octadiene;(2e,4e)-2,4-octadiene;2,4-octadiene mixture" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   25990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     454.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=176920.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "octane-1,8-diol" "octamethylene glycol" "1,8-octandiol" "1,8-dihydroxyoctane" "1, 8-octandiol" "odi" "octamethylene glycol; 1,8-dihydroxyoctane" "octane-1,8-diol;18-octanediol;1,8-octandiol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -512910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     569.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-257160.0
 }

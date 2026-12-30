@@ -35,6 +35,7 @@ groups
 aliases     ( "7-bromanyl-5-chloranyl-quinolin-8-ol" "7-bromo-5-chloro-8-hydroxyquinoline" "7-bromo-5-chloro-8-quinolinol" "5-chloro-7-bromo-8-hydroxyquinoline" "8-quinolinol, 7-bromo-5-chloro-" "5-chlor-7-brom-8-hydroxychinolin [german]" "adjqqsubkrasqn-uhfffaoysa-" "7-bromo-5-chloro-quinolin-8-ol" "8-quinolinol,7-bromo-5-chloro-" "5-chlor-7-brom-8-hydroxychinolin" "5-chloro-7-bromo-8-hydroxyquinoline;5-chloro-7-bromo-8-quinolinol; 7-bromo-5-chloro-8-hydroxyquinoline;7-bromo-5-chloro-8-quinolinol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   41640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     402.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=149520.0
 }

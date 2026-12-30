@@ -35,6 +35,7 @@ groups
 aliases     ( "4-bromanylbutyl ethanoate" "4-bromo-n-butyl acetate" "1-butanol, 4-bromo-, acetate" "1-butanol, 4-bromo-, 1-acetate" "acetic acid 4-bromo-butyl ester" "1-butanol, 4-bromo-,1-acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -458120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     492.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-296410.0
 }

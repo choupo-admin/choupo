@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-3-ethylpent-3-en-1-yne" "(e)-hc.equiv.cc(c2h5)=chch3" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   211520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     387.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=302800.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "tetrabutylurea" "urea, tetrabutyl-" "urea, 1,1,3,3-tetrabutyl-" "urea, n,n,n',n'-tetrabutyl-" "tetrabutyl-urea" "urea,n,n,n',n'-tetrabutyl-" "n,n,n',n'-tetra-n-butylurea" "sndglcyybkjsot-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -371730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     877.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=184900.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "6-[2-[di(propan-2-yl)amino]ethoxy]-3-methyl-hex-4-yn-3-ol" "4-hexyn-3-ol, 3-methyl-6-[2-(diisopropylamino)ethoxy]-" "6-[2-(dipropan-2-ylamino)ethoxy]-3-methylhex-4-yn-3-ol" "6-[2-[di(propan-2-yl)amino]ethoxy]-3-methylhex-4-yn-3-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -316860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     732.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=145140.0
 }

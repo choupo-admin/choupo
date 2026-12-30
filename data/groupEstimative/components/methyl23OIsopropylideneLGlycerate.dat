@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl (4s)-2,2-dimethyl-1,3-dioxolane-4-carboxylate" "(s)-methyl 2,2-dimethyl-1,3-dioxolane-4-carboxylate" "(s)-methyl 2,2-dimethyl-[1,3]dioxolane-4-carboxylate" "alpha,beta-isopropylidene-l-glyceric acid methyl ester" "(-)-methyl (s)-2,2-dimethyl-1,3-dioxolane-4-carboxylate" "(-)-methyl(s)-2,2-dimethyl-1,3-dioxolane-4-carboxylate" "(s)-2,2-dimethyl-[1,3]dioxolane-4-carboxylic acid methyl ester" "dowwccdwpkgngx-yfkpbyrvsa-" "methyl " "a," "a-isopropylidene-l-glycerate" "methyl alpha,beta-isopropylidene-l-glycerate" "a," "a-isopropylidene-l-glyceric acid methyl ester" "(s)-methyl-2,2-dimethyl-1,3-dioxolane-4-carboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -713710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     354.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-451200.0
 }

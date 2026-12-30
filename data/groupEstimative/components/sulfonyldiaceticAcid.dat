@@ -40,6 +40,7 @@ groups
 aliases     ( "2-(2-hydroxy-2-oxoethylsulfonyl)ethanoic acid" "carboxymethanesulfonyl-acetic acid" "acetic acid, sulfonyldi-" "bis(carboxymethyl) sulfone" "2,2'-sulfonyldiacetic acid" "sulfonediacetic acid" "sulfonyldiacetic acid [mi]" "acetic acid,2'-sulfonylbis-" "acetic acid,2,2'-sulfonylbis-" "acetic acid, 2,2'-sulfonylbis-" "2-(carboxymethylsulfonyl)acetic acid" "2-[(carboxymethyl)sulfonyl]acetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1321650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     676.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1206680.0
 }

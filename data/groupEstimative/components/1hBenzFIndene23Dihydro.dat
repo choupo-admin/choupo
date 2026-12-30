@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-dihydro-1h-cyclopenta[b]naphthalene" "1h-benz[f]indene, 2,3-dihydro-" "2,3-dihydro-1h-cyclopenta[b]naphthalin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   186150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     386.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=326840.0
 }

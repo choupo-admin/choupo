@@ -35,6 +35,7 @@ groups
 aliases     ( "dec-4-en-1-ol" "cis-4-decenol" "4-decen-1-ol" "4-decen-1-ol, (e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -284740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     589.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-23280.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxypiperidine" "c-c5h10n(2-och3)" "piperidine, 2-methoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -207260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     364.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=6800.0
 }

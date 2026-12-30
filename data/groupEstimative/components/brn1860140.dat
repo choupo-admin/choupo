@@ -35,6 +35,7 @@ groups
 aliases     ( "heptan-2-yl 3-oxidanylbutanoate" "3-hydroxybutyric acid, 2-heptyl ester" "heptan-2-yl 3-hydroxybutanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -750440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     667.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-410330.0
 }

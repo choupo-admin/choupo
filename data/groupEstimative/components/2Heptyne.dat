@@ -35,6 +35,7 @@ groups
 aliases     ( "hept-2-yne" "1-methyl-2-butylacetylene" "butylmethylacetylene" "n-butylmethylacetylene" "agn-pc-0cpuoo" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   84490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     400.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=210860.0
 }

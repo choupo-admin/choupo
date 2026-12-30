@@ -35,6 +35,7 @@ groups
 aliases     ( "2-hexene, 1,1-dimethoxy-" "trans-2-hexenal dimethylacetal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -360950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     474.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-115740.0
 }

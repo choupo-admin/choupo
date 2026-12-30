@@ -35,6 +35,7 @@ groups
 aliases     ( "capronitrile" "hexanonitrile" "tricapronile" "n-capronitrile" "pentyl cyanide" "1-cyanopentane" "n-amyl cyanide" "nitriles, c6-12" "amyl cyanide" "(c6-c12)alkylnitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     395.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=132820.0
 }

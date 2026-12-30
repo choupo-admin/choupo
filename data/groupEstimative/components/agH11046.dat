@@ -40,6 +40,7 @@ groups
 aliases     ( "butan-2-yloxy-bis(oxidanyl)-propan-2-yloxy-silane" "silicic acid 1-methylethyl 1-methylpropyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -878890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     660.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-585220.0
 }

@@ -36,6 +36,7 @@ groups
 aliases     ( "ethyl(dimethyl)silicon" "ethyldimethylsilane" "silane, ethyldimethyl-" "ethyl-dimethylsilicon" "agn-pc-0d76g4" "2-deuterioethyl(dimethyl)silicon" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -181700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     384.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-69580.0
 }

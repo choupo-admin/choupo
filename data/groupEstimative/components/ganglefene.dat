@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-(diethylamino)-3-methyl-butan-2-yl] 4-(2-methylpropoxy)benzoate" "ganglerone" "gangleron" "ganglefenum [inn-latin]" "1,2-dimethyl-3-diethylaminopropyl p-isobutoxybenzoate" "p-isobutoxybenzoic acid 3-(diethylamino)-1,2-dimethylpropyl ester" "4-(2-methylpropoxy)benzoic acid 3-(diethylamino)-1,2-dimethylpropyl ester" "benzoic acid, p-isobutoxy-, 3-(diethylamino)-1,2-dimethylpropyl ester" "p-isobutoxybenzoic acid, alpha,beta-dimethyl-gamma-diethylaminopropyl ester" "benzoic acid, 4-(2-methylpropoxy)-, 3-(diethylamino)-1,2-dimethylpropyl ester" "ganglefen" "ganglefeno" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -628880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     872.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-91610.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "o2-[2-[2-(2-butoxycarbonylphenyl)carbonyloxyethoxy]ethyl] o1-butyl benzene-1,2-dicarboxylate" "dibutyl (diethylene glycol bisphthalate)" "diethylene glycol, diester with butylphthalate" "2-o-[2-[2-(2-butoxycarbonylbenzoyl)oxyethoxy]ethyl] 1-o-butyl benzene-1,2-dicarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1572470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1237.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-956040.0
 }

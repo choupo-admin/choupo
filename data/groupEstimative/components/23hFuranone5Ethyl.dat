@@ -35,6 +35,7 @@ groups
 aliases     ( "5-ethyl-3h-furan-2-one" "5-ethylfuran-2(3h)-one" "2(3h)-furanone,5-ethyl-" "5-ethyl-(3h)-furan-2-one" "3-hexenoic acid, .gamma.-lactone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -345000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     349.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-221940.0
 }

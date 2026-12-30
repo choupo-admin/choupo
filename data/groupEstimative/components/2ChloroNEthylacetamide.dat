@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-n-ethyl-ethanamide" "n-ethylchloroacetamide" "acetamide,2-chloro-n-ethyl-" "acetamide, 2-chloro-n-ethyl-" ".alpha.-chloro-n-ethylacetamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -200740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     412.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-68660.0
 }

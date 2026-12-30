@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-methylphenyl) 2-phenylethanoate" "p-cresyl phenylacetate" "benzeneacetic acid, 4-methylphenyl ester" "acetic acid, phenyl-, p-tolyl ester" "phenylacetic acid, p-tolyl ester" "4-methylphenyl 2-phenylacetate" "tolyl alpha-toluate, p-" "cresyl phenylacetate, p-" "cresyl alpha-toluate, p-" "4-methylphenyl benzeneacetate" "methylphenyl phenylacetate, p-" "methylphenyl alpha-toluate, p-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -208620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     572.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-19760.0
 }

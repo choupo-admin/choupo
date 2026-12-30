@@ -35,6 +35,7 @@ groups
 aliases     ( "ethylsulfanylmethylbenzene" "sulfide, benzyl ethyl" "benzene, [(ethylthio)methyl]-" "ethylthiophenylmethane" "ethyl benzyl sulfide" "benzyl ethyl sulphide" "1-phenyl-2-thiabutane" "alpha-(ethylthio)toluene" ".alpha.-(ethylthio)toluene" "benzene, (ethylthio)methyl-" "[(ethylsulfanyl)methyl]benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   49310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     461.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=170430.0
 }

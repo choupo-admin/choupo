@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[(2-methoxy-5-phenyl-phenyl)methyl]pyrrolidine" "1-((4-methoxy(1,1'-biphenyl)-3-yl)methyl)pyrrolidine" "pyrrolidine, 1-((4-methoxy(1,1'-biphenyl)-3-yl)methyl)-" "1-[(2-methoxy-5-phenylphenyl)methyl]pyrrolidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   57560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     631.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=368380.0
 }

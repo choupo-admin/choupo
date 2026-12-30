@@ -35,6 +35,7 @@ groups
 aliases     ( "3,5,5-trimethyl-1-azacycloheptane" "1h-azepine, hexahydro-3,5,5-trimethyl-" "hexahydro-3,5,5-trimethyl-1h-azepine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -148220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     516.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=111760.0
 }

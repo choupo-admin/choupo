@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(3-methylphenyl)carbonylamino]ethanoic acid" "n-(3-methylbenzoyl)glycine" "m-toluric acid" "m-methylhippuric acid" "n-(m-toluoyl)glycine" "3-methylbenzoylglycine" "3-methyl hippuric acid" "glycine, n-(3-methylbenzoyl)-" "2-[(3-methylbenzoyl)amino]acetic acid" "2-[(3-methylphenyl)carbonylamino]acetic acid" "meta-methylhippuric acid" "hippuric acid, m-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -434050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     553.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-247340.0
 }

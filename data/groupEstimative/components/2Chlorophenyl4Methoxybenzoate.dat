@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-chlorophenyl) 4-methoxybenzoate" "p-methoxybenzoic acid, 2-chlorophenyl ester" "(2-chlorophenyl)4-methoxybenzoate" "p-anisic aid, o-chlorophenyl ester" "p-anisic acid, o-chlorophenyl ester" "benzoic acid, 4-methoxy-, 2-chlorophenyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -347410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     572.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-154740.0
 }

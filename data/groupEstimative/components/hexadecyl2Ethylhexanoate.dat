@@ -35,6 +35,7 @@ groups
 aliases     ( "cetyl 2-ethylhexanoate" "perceline oil" "hexanoic acid, 2-ethyl-, hexadecyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -861250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1132.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-161610.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3-ethoxypropanenitrile" "propanenitrile, 3-ethoxy-" "propionitrile, 3-ethoxy-" "3-ethoxy-propionitrile" "3-ethoxypropiononitrile" "beta-ethoxypropionitrile" "alpha-ethoxypropionitrile" "propionitrile, 2-ethoxy-" "beta-aethoxypropionitril [german]" "2-ethoxypropannitril" "3- ethoxypropionitrile" "beta-aethoxypropionitril" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -113870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     368.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=19400.0
 }

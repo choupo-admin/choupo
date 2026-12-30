@@ -35,6 +35,7 @@ groups
 aliases     ( "(3r)-1-(phenylmethyl)pyrrolidin-3-amine" "(r)-1-benzyl-3-aminopyrrolidine" "(3r)-1-benzylpyrrolidin-3-amine" "(r)-3-amino-1-n-benzyl-pyrrolidine" "(3r)-(-)-1-benzyl-3-aminopyrrolidine" "(r)-1-benzylpyrrolidin-3-amine" "(r)-n-benzyl-3-aminopyrrolidine" "(3r)-(-)-3-amino-1-benzylpyrrolidine" "(3r)-(-)-1-benzyl-3-amino-pyrrolidine" "r-bap" "(r)-3-amino-1-n-benzylpyrrolidine" "(r)-(-)-3-amino-1-benzylpyrrolidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   134120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     475.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=380030.0
 }

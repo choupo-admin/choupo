@@ -35,6 +35,7 @@ groups
 aliases     ( "dipropyl benzene-1,2-dicarboxylate" "di-n-propylphthalate" "di-n-propyl phthalate" "phthalic acid, dipropyl ester" "1,2-benzenedicarboxylic acid, dipropyl ester" "n-dipropyl phthalate" "phthalic acid dipropyl ester" "phthalic acid di-n-propyl ester" "1,2-benzenedicarboxylic acid dipropyl ester" "1,2-benzenedicarboxylic acid, 1,2-dipropyl ester" "propyl 2-(propoxycarbonyl)benzoate" "dipropyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -741790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     691.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-450960.0
 }

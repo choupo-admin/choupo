@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethyl-(3-trimethylsilylphenyl)silane" "benzene,1,3-bis(trimethylsilyl)-" "silane,1,3-phenylenebis[trimethyl- (9ci);silane, m-phenylenebis[trimethyl- (7ci,8ci);1,3-bis(trimethylsilyl)benzene;m-bis(trimethylsilyl)benzene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -289190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     763.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-56580.0
 }

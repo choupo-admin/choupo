@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-azanylethylsulfanyl)ethanamine" "2,2'-thiobis(ethylamine)" "3-thiacadaverine" "bis(2-aminoethyl) sulfide" "monoethanolamine sulfide" "2,2'-thiodiethylamine" "2,2'-thiobisethylamine" "1,7-diaza-4-thiaheptane" "1,5-diamino-3-thiapentane" "ethanamine, 2,2'-thiobis-" "2-(2-aminoethylsulfanyl)ethanamine" "2,2'-thiobis[ethylamine]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -16440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     476.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=148820.0
 }

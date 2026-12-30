@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(bromanyl)-bis(fluoranyl)methane" "difluorodibromomethane" "methane, dibromodifluoro-" "dibromo(difluoro)methane" "r 12b2" "dibromo-difluoromethane" "carbon bromide fluoride" "carbon dibromide difluoride" "dibromodifluoromethane, r12b2" "azszcfsohxejqe-uhfffaoysa-" "fc-12b2" "carbonbromide fluoride;carbon dibromide difluoride;dibromodifluoromethane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -412280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     321.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-400600.0
 }

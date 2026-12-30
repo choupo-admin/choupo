@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-1-enylbenzene" "cis-1-phenyl-1-propene" "b-methylstyrene" "trans-beta-methyl styrene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   124660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     393.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=217530.0
 }

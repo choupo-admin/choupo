@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-phenylmethoxyphenyl)ethanenitrile" "4-benzyloxybenzyl cyanide" "2-(4-(benzyloxy)phenyl)acetonitrile" "2-[4-(benzyloxy)phenyl]acetonitrile" "2-[4-(phenylmethoxy)phenyl]ethanenitrile" "4-benzyl-oxyphenylacetonitrile" "[4-(benzyloxy)phenyl]acetonitrile" "2-(4-phenylmethoxyphenyl)acetonitrile" "benzeneacetonitrile,4-(phenylmethoxy)-" "benzeneacetonitrile, 4-(phenylmethoxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   141320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     538.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=318790.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "benzo[a]tetracene" "benzo(a)naphthacene" "1,2-benzonaphthacene;1,2-benzotetracene;benzo[a]tetracene;dibenz[a,i]anthracene;isopentaphene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   468990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     452.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=644480.0
 }

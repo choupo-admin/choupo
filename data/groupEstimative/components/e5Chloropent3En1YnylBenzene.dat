@@ -35,6 +35,7 @@ groups
 aliases     ( "[(e)-5-chloranylpent-3-en-1-ynyl]benzene" "benzene, (5-chloro-3-penten-1-ynyl)-, (e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   339940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     476.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=425240.0
 }

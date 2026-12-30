@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1-diphenylethylbenzene" "1,1,1-triphenylethane" "benzene, 1,1',1''-ethylidynetris-" "1,1-triphenylethane" "ethane,1,1-triphenyl-" "agn-pc-00fydv" "(1,1-diphenylethyl)benzene" "benzene,1',1''-ethylidynetris-" "ethane, 1,1,1-triphenyl- (8ci)" "benzene, 1,1',1''-ethanetriyltris-" "triphenylmethyl-containing compound, 16" "benzene, 1,1',1''-ethylidynetris- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   244710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     576.92;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=457590.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "[(4s)-2,2-dimethyl-1,3-dioxolan-4-yl]methanol" "s-glycerol acetonide" "(s)-(+)-1,2-isopropylideneglycerol" "1,2-isopropylidene-sn-glycerol" "1,3-dioxolane-4-methanol, 2,2-dimethyl-,(s)-" "d-(+)-solketal" "(s)-2,2-dimethyl-1,3-dioxolane-4-methanol" "glycerol acetonide" "d-alpha,beta-isopropylideneglycerol" "1,2-o-isopropylidene-d-glycerol" "(s)-solketal" "1,2-o-isopropylidene-sn-glycerine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -528020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     314.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-286070.0
 }

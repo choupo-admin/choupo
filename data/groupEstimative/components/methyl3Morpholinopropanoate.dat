@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 3-morpholin-4-ylpropanoate" "4-morpholinepropanoic acid, methyl ester" "methyl 3-(4-morpholinyl)propanoate" "methyl 3-(morpholin-4-yl)propanoate" "methyl 3-morpholinopropionate" "methyl 4-morpholinepropionate" "methyl-3-morpholinopropionate" "3-morpholin-4-yl-propionic acid methyl ester" "3-morpholinyl methyl propionate" "methyl 3-(n-morpholino)propionate" "methyl 3-(4-morpholinyl)propanoate;" "4-morpholinepropanoicacid, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -509380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     475.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-224970.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-bis(bromanyl)naphthalen-1-ol" "2,4-dibromonaphthalen-1-ol" "1-naphthalenol, 2,4-dibromo-" "psgudvjpewtbrm-uhfffaoysa-" "2,4-dibromo-naphthalen-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   30280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     446.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=107140.0
 }

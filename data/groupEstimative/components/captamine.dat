@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(dimethylamino)ethanethiol" "n-dimethyl cysteamin" "ethanethiol, 2-(dimethylamino)-" "n,n-dimethylcysteamine" "captaminum [inn-latin]" "(dimethylamino)ethyl mercaptan" "(2-mercaptoethyl)dimethylamine" "n-dimethyl cysteamin [german]" "p-butylthiobenzhydryl-2-dimethylaminoethyl-sulfid" "2-(p-(butylthio)benzhydrylthio)-n,n-dimethylethylamin" "captaminum" "captamina" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -19880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     390.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=122970.0
 }

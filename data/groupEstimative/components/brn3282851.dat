@@ -35,6 +35,7 @@ groups
 aliases     ( "8-propan-2-ylbenzo[a]anthracene" "5-isopropyl-1:2-benzanthracene" "benz(a)anthracene, 8-isopropyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   293280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     512.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=526970.0
 }

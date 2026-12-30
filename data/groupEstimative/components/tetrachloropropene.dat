@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1,2,3-tetrakis(chloranyl)prop-1-ene" "1,1,2,3-tetrachloropropene" "1-propene, 1,1,2,3-tetrachloro-" "tetrachloro-1-propene" "propene, 1,1,2,3-tetrachloro-" "1-propene, tetrachloro-" "1-propene, tetrachloro-(9ci)" "1,1,2,3-tetrachloroprop-1-ene" "s676" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -70570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     391.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-10220.0
 }

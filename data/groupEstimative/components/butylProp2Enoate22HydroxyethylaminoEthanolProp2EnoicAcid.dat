@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propenoic acid, polymer with butyl 2-propenoate, compd. with 2,2'-iminobis(ethanol)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1223210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1154.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-805370.0
 }

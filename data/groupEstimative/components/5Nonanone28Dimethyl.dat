@@ -35,6 +35,7 @@ groups
 aliases     ( "2,8-dimethylnonan-5-one" "2,8-dimethyl-5-nonanone" "diisoamyl ketone" "5-nonanone,2,8-dimethyl-" "2,8-dimethyl-5-nonanone;diisopentyl ketone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -393510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     592.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-92060.0
 }

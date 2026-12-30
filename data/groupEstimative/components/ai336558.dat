@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-methylcyclohexyl)-(3-methylpiperidin-1-yl)methanone" "piperidine, 3-methyl-1-((2-methylcyclohexyl)carbonyl)-" "methanone,(2-methylcyclohexyl)(3-methyl-1-piperidinyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -282880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     620.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=102150.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "heptan-1-amine" "1-aminoheptane" "1-heptanamine" "1-heptylamine" "n-heptylamine" "heptyl-amine" "heptanamine" "BRN 1731688" "heptyl amine" "ai3-24038" "NSC2074" "heptane, 1-amino-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -154020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     480.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=74510.0
 }

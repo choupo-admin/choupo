@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,3-triethylbutanedioic acid" "triethylsuccinic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -964300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     603.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-654100.0
 }

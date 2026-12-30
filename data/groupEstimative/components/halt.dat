@@ -35,6 +35,7 @@ groups
 aliases     ( "2-hydroxyethyl 2,3-bis(bromanyl)propanoate" "2-hydroxyethyl 2,3-dibromopropanoate" "2-hydroxyethyl 2,3-dibromopropionate" "2-hydroxyethyl-2,3-dibromopropionate" "propanoic acid, 2,3-dibromo-, 2-hydroxyethyl ester" "2,3-dibromopropionic acid, 2'-hydroxyethyl ester" "2-hydroxyethyl 2,3-dibromo-propanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -568660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     545.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-429770.0
 }

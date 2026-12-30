@@ -35,6 +35,7 @@ groups
 aliases     ( "n-ethylcyclohexanamine" "cyclohexanamine, n-ethyl-" "n-cyclohexylethylamine" "vulkacit hx" "cyclohexylamine, n-ethyl-" "accelerator hx" "cyclohexyl(ethyl)amine" "(ethylamino)cyclohexane" "n-ethyl(cyclohexyl)amine" "cyclohexane, (ethylamino)-" "n-ethyl cyclohexylamine" "cyclohexyl-ethyl-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -100660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     477.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=130320.0
 }

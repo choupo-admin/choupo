@@ -35,6 +35,7 @@ groups
 aliases     ( "5,5-dimethyl-2-phenyl-morpholine" "morpholine, 5,5-dimethyl-2-phenyl-" "2-phenyl-5-dimethyltetrahydro-1,4-oxazine" "36981-93-8 (hydrochloride)" "2-phenyl-5,5-dimethyltetrahydro-1,4-oxazine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -99450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     456.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=175410.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(cyclopenten-1-yl)morpholine" "1-(n-morpholino)cyclopentene" "4-(1-cyclopenten-1-yl)morpholine" "n-(1-cyclopenten-1-yl)-morpholine" "morpholine, 4-(1-cyclopenten-1-yl)-" "n-(1-cyclopenten-1-yl)morpholine" "1-morpholino-1-cyclopentene" "4-(1-cyclopentenyl)morpholine" "(1-morpholinocyclopentene)" "n-(cyclopent-1-en-1-yl)morpholine" "4-cyclopent-1-enylmorpholine" "cyclopentanone morpholine enamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -85610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     411.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=158410.0
 }

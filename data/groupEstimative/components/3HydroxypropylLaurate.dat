@@ -35,6 +35,7 @@ groups
 aliases     ( "3-oxidanylpropyl dodecanoate" "dodecanoic acid, 3-hydroxypropyl ester" "3-hydroxypropyl dodecanoate" "lauric acid, 3-hydroxypropyl ester" "lauric acid, 3-hydroxypropyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -822440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     842.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-371770.0
 }

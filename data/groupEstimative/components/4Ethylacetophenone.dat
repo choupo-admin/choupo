@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(4-ethylphenyl)ethanone" "p-ethylacetophenone" "4-ethylacetophenone" "ethanone, 1-(4-ethylphenyl)-" "acetophenone, 4'-ethyl-" "p-acetylethylbenzene" "p-ethylphenyl methyl ketone" "4 -ethylacetophenone" "1-acetyl-4-ethylbenzene" "acetophenone, 4'-ethyl- (8ci)" "buttpark 207\09-34" "l713" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -137250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     459.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=7180.0
 }

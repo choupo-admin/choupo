@@ -35,6 +35,7 @@ groups
 aliases     ( "7-methyloct-5-en-4-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -229730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     517.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-26240.0
 }

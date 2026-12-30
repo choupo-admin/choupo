@@ -35,6 +35,7 @@ groups
 aliases     ( "(3r,4r)-4-(dimethoxymethyl)-1,3-dimethyl-cyclohexene" "(3r,4r)-4-(dimethoxymethyl)-1,3-dimethylcyclohexene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -459800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-133630.0
 }

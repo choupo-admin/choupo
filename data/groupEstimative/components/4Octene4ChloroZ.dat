@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranyloct-4-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -116760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     490.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=76220.0
 }

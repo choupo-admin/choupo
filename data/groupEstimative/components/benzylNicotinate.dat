@@ -35,6 +35,7 @@ groups
 aliases     ( "(phenylmethyl) pyridine-3-carboxylate" "nicotinic acid benzyl ester" "benzyl pyridine-3-carboxylate" "pycaril" "pykaryl" "rubriment" "benzylis nicotinas" "3-pyridinecarboxylic acid, phenylmethyl ester" "niacin benzyl ester" "nicotinsaeurebenzylester" "pyridin-3-carbonsaeurebenzylester" "phenylmethyl 3-pyridinecarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -123080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     513.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=50080.0
 }

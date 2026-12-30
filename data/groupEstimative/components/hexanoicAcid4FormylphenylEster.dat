@@ -40,6 +40,7 @@ groups
 aliases     ( "(4-methanoylphenyl) hexanoate" "(4-formylphenyl) hexanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -327420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     681.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-105050.0
 }

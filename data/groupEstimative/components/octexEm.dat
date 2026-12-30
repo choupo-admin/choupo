@@ -35,6 +35,7 @@ groups
 aliases     ( "n-octadecylaziridine-1-carboxamide" "primenit ld" "octadecylethyleneurea" "n-octadecylethyleneurea" "1-aziridinecarboxamide, n-octadecyl-" "n-octadecyl-n'-ethyleneurea" "3-octadecyl-1,1-ethyleneurea" "n-stearyl-n',n'-ethyleneurea" "1-(octadecylcarbamoyl)aziridine" "octadecyl-1-aziridinecarboxamide" "n-octadecyl-n',n'-ethyleneurea" "n-stearyl-1-aziridinecarboxamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -369050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     989.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=277750.0
 }

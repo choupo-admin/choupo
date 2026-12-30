@@ -35,6 +35,7 @@ groups
 aliases     ( "1-bromanyl-2-fluoranyl-2-methyl-propane" "propane, 1-bromo-2-fluoro-2-methyl-" "1-bromo-2-fluoro-2-methyl-propane" "propane,1-bromo-2-fluoro-2-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -304420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     355.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-194850.0
 }

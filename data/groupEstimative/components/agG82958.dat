@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[3-(dimethylamino)propyl-(2-oxidanylpropyl)amino]propan-2-ol;octadecanoic acid" "octadecanoic acid compd. with 1,1'-[[3-(dimethylamino)propyl]imino]bis[2-propanol] (1:1)" "octadecanoic acid, compd. with 1,1'-((3-(dimethylamino)propyl)imino)bis(2-propanol) (1:1)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1283740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1561.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-312330.0
 }

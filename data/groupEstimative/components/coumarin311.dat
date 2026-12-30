@@ -35,6 +35,7 @@ groups
 aliases     ( "7-(dimethylamino)-4-methyl-chromen-2-one" "7-(dimethylamino)-4-methylcoumarin" "2h-1-benzopyran-2-one, 7-(dimethylamino)-4-methyl-" "7-dimethylamino-4-methylcoumarin" "4-methyl-7-dimethylaminocoumarin" "coumarin, 7-(dimethylamino)-4-methyl-" "fba 52" "4-methyl-7-dimethylaminocoumarine" "7-(dimethylamino)-4-methylchromen-2-one" "7-(dimethylamino)-4-methyl-2-benzopyrone" "coumarin, 7-dimethylamino-4-methyl-" "7-(dimethylamino)-4-methyl-2h-1-benzopyran-2-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -181560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     460.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=44610.0
 }

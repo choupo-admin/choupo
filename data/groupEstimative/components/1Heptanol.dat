@@ -35,6 +35,7 @@ groups
 aliases     ( "heptan-1-ol" "heptanol" "n-heptanol" "enanthic alcohol" "n-heptyl alcohol" "gentanol" "1-hydroxyheptane" "n-heptan-1-ol" "hydroxyheptane" "hexyl carbinol" "hydroxy heptane" "enanthyl alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -340040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     479.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-128760.0
 }

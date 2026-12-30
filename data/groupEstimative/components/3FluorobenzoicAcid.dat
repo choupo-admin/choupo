@@ -35,6 +35,7 @@ groups
 aliases     ( "3-fluoranylbenzoic acid" "m-fluorobenzoic acid" "benzoic acid, 3-fluoro-" "benzoic acid, m-fluoro-" "qvr cf" "meta-fluorobenzoic acid" "3-fluoro-benzoic acid" "agn-pc-0dbest" "benzoic acid, m-fluoro- (8ci)" "3-fluorocyclohexa-1,3,5-triene-1-carboxylic acid" "benzoic acid, m-fluoro- (8ci);benzoic acid, m-fluoro-;benzoic acid, 3-fluoro-;3-fluorobenzoic acid;m-fluorobenzoic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -509130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     400.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-427880.0
 }

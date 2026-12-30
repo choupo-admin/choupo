@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethyl (3s,4s)-3,4-diethylhexanedioate" "diethylhexanedioic acid, dimethyl ester" "hexanedioic acid, ethyl-, 1,6-dimethyl ester" "hexanedioic acid, 3,4-diethyl-, 1,6-dimethyl ester, (3s,4s)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -936130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     706.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-575460.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "5-bromanylpentan-2-one" "5-bromo-pentan-2-one" "2-pentanone, 5-bromo-" "5-bromo-2-pentanone" "1-bromo-4-pentanone;3-bromopropyl methyl ketone; 5-bromo-2-pentanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -232780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     428.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-123380.0
 }

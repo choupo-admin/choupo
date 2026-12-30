@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azaperhydroepinylethan-1-ol" "2-(azepan-1-yl)ethan-1-ol" "hexahydro-1h-azepine-1-ethanol" "1h-azepine-1-ethanol,hexahydro-" "2(n-hexamethyleneimino) ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -218490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     546.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=22600.0
 }

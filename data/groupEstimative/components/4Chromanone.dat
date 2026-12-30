@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-dihydrochromen-4-one" "chroman-4-one" "chromanone" "4h-1-benzopyran-4-one, 2,3-dihydro-" "2,3-dihydro-4h-chromen-4-one" "2,3-dihydro-1-benzopyran-4-one" "chromanone derivative" "chromanone, 4-" "3,4-dihydro-2h-1-benzopyran-4-one" "2,3-dihydro-4h-1-benzopyran-4-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -186750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     235.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-24670.0
 }

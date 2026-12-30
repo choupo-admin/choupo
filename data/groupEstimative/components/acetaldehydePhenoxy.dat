@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenoxyethanal" "2-phenoxyacetaldehyde" "cortex aldehyde" "phenoxyacetaldehyde" "acetaldehyde, 2-phenoxy-" "phenoxy-acetaldehyde" "acetaldehyde,2-phenoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -189720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     391.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-75630.0
 }

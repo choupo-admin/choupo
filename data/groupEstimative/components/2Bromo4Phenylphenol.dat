@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanyl-4-phenyl-phenol" "phenol, 2-bromo-4-phenyl-" "dowicide 5" "3-bromobiphenyl-4-ol" "4-biphenylol, 3-bromo-" "3-bromo[1,1'-biphenyl]-4-ol" "3-bromo-biphenyl-4-ol" "3-bromo-4-hydroxybiphenyl" "3-bromo-4-biphenylol" "[1, 3-bromo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   19600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=125050.0
 }

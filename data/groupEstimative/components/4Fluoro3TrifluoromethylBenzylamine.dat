@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-fluoranyl-3-(trifluoromethyl)phenyl]methanamine" "[4-fluoro-3-(trifluoromethyl)phenyl]methanamine" "(4-fluoro-3-(trifluoromethyl)phenyl)methanamine" "[4-fluoro-3-(trifluoromethyl)phenyl]methylamine" "3-trifluoromethyl-4-fluorobenzylamine" "4-fluoro-3-trifluoromethylbenzylamine" "4-fluoro-3-(trifluoromethyl) benzylamine" "4-fluoro-3-(trifluoromethyl)benzyl amine" "benzenemethanamine,4-fluoro-3-(trifluoromethyl)-" "5-(aminomethyl)-2-fluorobenzotrifluoride, [4-fluoro-3-(trifluoromethyl)phenyl]methylamine" "((4-fluoro-3-(trifluoromethyl)phenyl)methyl)amine;1-[4-fluoro-3-(trifluoromethyl)phenyl]methanamine;3-trifluoromethyl-4-fluorobenzylamine;4-fluoro-3-trifluoromethylbenzylamine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -754260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     488.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-600320.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "aniline;4-[2-(4-hydroxyphenyl)propan-2-yl]phenol" "aniline; 4-[2-(4-hydroxyphenyl)propan-2-yl]phenol" "aniline, formaldehyde polymer, reaction product with maleic anhydride, cyclized" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -208380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     828.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=118460.0
 }

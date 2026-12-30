@@ -35,6 +35,7 @@ groups
 aliases     ( "8-methylnonyl 3-sulfanylpropanoate" "propanoic acid, 3-mercapto-, isodecyl ester" "isodecyl beta-mercaptopropionate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -595730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     766.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-224840.0
 }

@@ -32,6 +32,7 @@ groups
 aliases     ( "bis(chloranyl)methane" "methyl, dichloro-" "dichloromethyl radical" "chcl2" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -36840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     258.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-26210.0
 }

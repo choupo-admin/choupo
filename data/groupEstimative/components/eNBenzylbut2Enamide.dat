@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-n-(phenylmethyl)but-2-enamide" "2-butenamide, n-(phenylmethyl)-" "2-butenamide,n-(phenylmethyl)-" "(e)-n-benzyl-but-2-enoic acid amide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   24270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     538.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=194840.0
 }

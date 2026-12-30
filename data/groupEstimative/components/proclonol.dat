@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(4-chlorophenyl)-cyclopropyl-methanol" "kilacar" "proclonolum [inn-latin]" "bis-p-chlorophenyl cyclopropyl methanol" "methanol, bis(p-chlorophenyl)cyclopropyl-" "benzenemethanol, 4-chloro-alpha-(4-chlorophenyl)-alpha-cyclopropyl-" "benzenemethanol, 4-chloro-.alpha.-(4-chlorophenyl)-.alpha.-cyclopropyl-" "proclonolum" "proclonol (usan/inn)" "proclonol [usan:ban:inn]" "bis(p-chlorophenyl)cyclopropylmethanol" "bis(4-chlorophenyl)-cyclopropylmethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -43110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     542.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=192310.0
 }

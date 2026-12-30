@@ -35,6 +35,7 @@ groups
 aliases     ( "tricyclo[4.2.1.02,5]non-7-ene" "tricyclo(4.2.1.02,5)non-7-ene, (1alpha,2alpha,5alpha,6alpha)-" "tricyclo[4.2.1.02,5]non-7-ene,(1.alpha.,2.alpha.,5.alpha.,6.alpha.)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   26750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     156.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=229400.0
 }

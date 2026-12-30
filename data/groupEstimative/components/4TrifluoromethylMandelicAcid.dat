@@ -35,6 +35,7 @@ groups
 aliases     ( "2-oxidanyl-2-[4-(trifluoromethyl)phenyl]ethanoic acid" "2-(4-(trifluoromethyl)phenyl)-2-hydroxyacetic acid" "2-hydroxy-2-[4-(trifluoromethyl)phenyl]acetic acid" "395-35-7[rn]" "2-hydroxy-2-(4-(trifluoromethyl)phenyl)acetic acid" "4-trifluoromethylmandelic acid" "p-trifluoromethylmandelic acid" "4-(trifluoromethyl)phenylglycolic acid" "hydroxy[4-(trifluoromethyl)phenyl]acetic acid" "mandelicacid, 4-(trifluoromethyl)- (8ci);4-(trifluoromethyl)mandelic acid;p-(trifluoromethyl)mandelic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1108890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     544.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-937080.0
 }

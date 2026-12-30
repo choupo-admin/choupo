@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-hydroxyphenyl) benzoate" "hydroquinone monobenzoate" "4-hydroxyphenylbenzoat" "p-hydroxyphenyl benzoate" "1,4-diphenol, 1-benzoate" "1,4-benzenediol, monobenzoate" "4-benzoyloxyphenol" "benzoic acid 4-hydroxyphenyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -333180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     527.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-181590.0
 }

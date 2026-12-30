@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(4-pyrrolidin-1-ylbut-2-ynyl)pyrrolidine" "tremorine" "tremorin" "1,4-dipyrrolidino-2-butyne" "1,4-dipyrrolidinyl-2-butyne" "pyrrolidine, 1,1'-(2-butyne-1,4-diyl)bis-" "1,4-dipyrrolidine-2-butyne" "2-butyne, 1,4-bis(1-pyrrolidinyl)-" "dipyrrolidine, 1,1'-(2-butynylene)-" "pyrrolidine, 1,1'-(2-butynylene)di-" "pyrrolidine,1'-(2-butynylene)di-" "(4-pyrrolidinylbut-2-ynyl)pyrrolidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   290310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     571.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=587240.0
 }

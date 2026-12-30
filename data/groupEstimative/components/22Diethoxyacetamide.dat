@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-diethoxyethanamide" "glyoxylic amide diethyl acetal" "2,2-diethoxy-acetamide" "acetamide,2,2-diethoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -515680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-275270.0
 }

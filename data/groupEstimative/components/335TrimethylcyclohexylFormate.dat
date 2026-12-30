@@ -40,6 +40,7 @@ groups
 aliases     ( "(3,3,5-trimethylcyclohexyl) methanoate" "cyclohexanol, 3,3,5-trimethyl-, formate" "cyclohexanol, 3,3,5-trimethyl-, 1-formate" "(3,3,5-trimethylcyclohexyl) formate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -144400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     683.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=80820.0
 }

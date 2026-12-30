@@ -35,6 +35,7 @@ groups
 aliases     ( "phenanthrene, 1,2,3,4,4a,9,10,10a-octahydro-" "1,2,3,4,4a,9,10,10a-octahydrophenanthrene (cis)" "1,2,3,4,4a,9,10,10a-octahydrophenanthrene (trans)" "cis and trans-1,2,3,4,4a,9,10,10a-octahydrophenanthrenes" "agn-pc-03ds58" "cis-1,2,3,4,4a,9,10,10a-octahydrophenanthrene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   26050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     448.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=267080.0
 }

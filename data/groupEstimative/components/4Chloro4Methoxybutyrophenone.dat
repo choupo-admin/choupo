@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranyl-1-(4-methoxyphenyl)butan-1-one" "4-chloro-1-(4-methoxyphenyl)butan-1-one" "l689" "1-butanone,4-chloro-1-(4-methoxyphenyl)-" "4-chloro-4 inverted exclamation marka-methoxybutyrophenone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -305850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     543.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-101330.0
 }

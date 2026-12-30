@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-chloranylphenoxy)propanoic acid" "2-(2-chlorophenoxy)propionic acid" "propanoic acid, 2-(2-chlorophenoxy)-" "propionic acid, 2-(o-chlorophenoxy)-" "2-(o-chlorophenoxy)propionic acid" "2-(2-chlorophenoxy)propionicacid" "acide (o-chlorophenoxy)-2 propionique [french]" "zgwnxhrvujvmcp-uhfffaoysa-" "phd-s02-01" "propanoic acid,2-(2-chlorophenoxy)-" "acide (o-chlorophenoxy)-2 propionique" "q589" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -507540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-335600.0
 }

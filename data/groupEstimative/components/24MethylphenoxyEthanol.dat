@@ -35,6 +35,7 @@ groups
 aliases     ( "ethylene glycol mono-p-tolyl ether" "ethanol, 2-(4-methylphenoxy)-" "2-(p-tolyloxy)ethanol" "ethanol, 2-(p-tolyloxy)-" "p-cresoxyethanol" "p-methylphenyloxyethanol" "beta-hydroxyethyl p-methylphenyl ether" "4-(2-hydroxyethoxy)toluene" "2-(p-methylphenoxy)ethyl alcohol" "ethyl ene glycol mono-p-tolyl ether" "ethanol, 2-(p-tolyloxy)- (8ci)" ".beta.-hydroxyethyl p-methylphenyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -288480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     456.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-114140.0
 }

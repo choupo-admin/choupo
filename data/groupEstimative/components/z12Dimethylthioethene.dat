@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-1,2-bis(methylsulfanyl)ethene" "(z)-ch3sch=chsch3" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   75070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     428.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=129260.0
 }

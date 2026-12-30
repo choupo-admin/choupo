@@ -35,6 +35,7 @@ groups
 aliases     ( "(3s,5s,9r,10s,13r,14r,17r)-17-[(2r,5r)-5-ethyl-6-methyl-heptan-2-yl]-10,13-dimethyl-2,3,4,5,6,9,11,12,14,15,16,17-dodecahydro-1h-cyclopenta[a]phenanthren-3-ol" "schottenol" "7-stigmastenol" "stigmast-7-en-3beta-ol" "stigmast-7-en-3-ol, (3b,5a)-" "(3s,5s,9r,10s,13r,14r,17r)-17-[(2r,5r)-5-ethyl-6-methylheptan-2-yl]-10,13-dimethyl-2,3,4,5,6,9,11,12,14,15,16,17-dodecahydro-1h-cyclopenta[a]phenanthren-3-ol" "5a-stigmast-7-en-3b-ol (8ci); schottenol (6ci);16,17,25,26-tetrahydroelasterol; 22,23-dihydrospinasterol; 24-ethyl-5a-cholest-7-en-3b-ol; 24-ethyl-5a-cholest-7-ene-3b-ol; 24a-ethyllathosterol; 5a-stigmasta-7-en-3b-ol; 7-stigmasten-3b-ol; elasterol,16,17,25,26-tetrahydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -533790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1014.92;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=217880.0
 }

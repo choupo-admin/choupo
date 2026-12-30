@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-4-ethyl-phenol" "phenol, 4-chloro-2-ethyl-" "4-chlor-2-aethylphenol [german]" "4-chlor-2-aethylphenol" "2-chloro-4-ethyl-phenol" "phenol, 2-chloro-4-ethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -176440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     414.92;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-47290.0
 }

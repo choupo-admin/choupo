@@ -35,6 +35,7 @@ groups
 aliases     ( "nonan-3-ol" "hexylethylcarbinol" "ethyl hexyl carbinol" "ethylhexylcarbinol" "3-nonyl alcohol" "nonanol-3;dl-nonan-3-ol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -386600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     547.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-114360.0
 }

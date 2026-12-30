@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-non-4-en-2-yne" "non-2-yn-4-ene, (z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   160430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     471.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=307920.0
 }

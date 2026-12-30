@@ -35,6 +35,7 @@ groups
 aliases     ( "8-ethoxy-8-oxidanylidene-octanoic acid" "8-ethoxy-8-oxooctanoic acid" "octanedioic acid, ethyl-" "ethyloctanedioic acid" "8-ethoxy-8-oxo-octanoic acid" "octanedioicacid, monoethyl ester (9ci); suberic acid, ethyl ester (6ci); suberic acid,monoethyl ester (8ci); ethyl hydrogen suberate; monoethyl suberate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -917280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     649.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-620960.0
 }

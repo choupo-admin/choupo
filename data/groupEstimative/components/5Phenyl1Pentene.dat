@@ -35,6 +35,7 @@ groups
 aliases     ( "pent-4-enylbenzene" "benzene, 4-pentenyl-" "1-pentene, 5-phenyl-" "pent-4-enyl-benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   91590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     473.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=241990.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "phenanthrene, 9-ethyl-" "phenanthrene, 9-ethyl- (8ci)(9ci)" "phenanthrene, 9-ethyl-;phenanthrene, 9-ethyl- (8ci)(9ci);9-ethyl-phenanthrene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   222160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     442.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=390290.0
 }

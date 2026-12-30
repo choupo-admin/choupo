@@ -35,6 +35,7 @@ groups
 aliases     ( "4-trifluoromethylpiperidine" "4-trifluoromethyl-piperidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -672120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     409.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-469790.0
 }

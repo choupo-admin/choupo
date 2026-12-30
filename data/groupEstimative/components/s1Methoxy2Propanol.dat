@@ -35,6 +35,7 @@ groups
 aliases     ( "(2s)-1-methoxypropan-2-ol" "(s)-(-)-1-methoxy-2-propanol" "(2s)-1-methoxy-2-propanol" "s-1-methoxy-2-propanol" "(s)-1-methoxy-2-propanol" "(s)-()-1-methoxy-2-propanol" "(s)-1-methoxypropan-2-ol" "(s)-()-propylene glycol 1-methyl ether" "(s)-(+)-propylene glycol 1-methyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -415620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     364.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-261460.0
 }

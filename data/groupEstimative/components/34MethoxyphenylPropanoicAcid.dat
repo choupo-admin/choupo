@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(4-methoxyphenyl)propionic acid" "benzenepropanoic acid, 4-methoxy-" "p-methoxyhydrocinnamic acid" "3-(4-methoxy-phenyl)-propionic acid" "4-methoxyhydrocinnamic acid" "4-(methoxyhydro)cinnamic acid" "3-(4-methoxyphenyl)-propionic acid" "zgc" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -507160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     497.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-312810.0
 }

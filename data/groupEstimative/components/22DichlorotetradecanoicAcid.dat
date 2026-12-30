@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-bis(chloranyl)tetradecanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -722790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     782.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-297930.0
 }

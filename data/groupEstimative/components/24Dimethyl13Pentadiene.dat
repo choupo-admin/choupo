@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-dimethylpenta-1,3-diene" "1,1,3-trimethylbutadiene" "1,3-pentadiene, 2,4-dimethyl-" "1,3-trimethylbutadiene" "1,3-pentadiene,2,4-dimethyl-" "1,3-pentadiene, 2,4-dimethyl- (8ci)(9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   35260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     409.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=159020.0
 }

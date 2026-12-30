@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethylnonan-1-amine" "1-(dimethylamino)nonane" "dimethylnonylamine" "1-nonanamine,n,n-dimethyl-" "1-nonanamine, n,n-dimethyl-" "n,n-dimethyl-n-nonylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -202840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     600.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=152520.0
 }

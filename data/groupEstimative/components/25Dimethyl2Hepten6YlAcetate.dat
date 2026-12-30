@@ -35,6 +35,7 @@ groups
 aliases     ( "3,6-dimethylhept-5-en-2-yl ethanoate" "5-hepten-2-ol, 3,6-dimethyl-, acetate" "5-hepten-2-ol, 3,6-dimethyl-, 2-acetate" "3,6-dimethylhept-5-en-2-yl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -490780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     605.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-201840.0
 }

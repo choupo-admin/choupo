@@ -35,6 +35,7 @@ groups
 aliases     ( "pentyl butanoate" "pentyl butyrate" "butanoic acid, pentyl ester" "butyric acid, pentyl ester" "n-amyl butyrate" "n-pentyl butanoate" "1-pentyl butyrate" "n-pentyl n-butyrate" "amyl butanoate" "n-pentyl butyrate" "amyl butyrate (natural)" "butyric acid amyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -546370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     557.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-285470.0
 }

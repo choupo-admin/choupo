@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-azanylethylamino)ethanol" "n-(2-hydroxyethyl)ethylenediamine" "aminoethylethanolamine" "n-(2-aminoethyl)ethanolamine" "n-(hydroxyethyl)ethylenediamine" "2-[(2-aminoethyl)amino]ethanol" "ethanol, 2-[(2-aminoethyl)amino]-" "n-aminoethylethanolamine" "monoethanolethylenediamine" "n-(aminoethyl)ethanolamine" "(2-aminoethyl)ethanolamine" "(2-hydroxyethyl)ethylenediamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -190860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     454.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=1820.0
 }

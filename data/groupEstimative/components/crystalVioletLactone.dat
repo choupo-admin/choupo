@@ -35,6 +35,7 @@ groups
 aliases     ( "6-(dimethylamino)-3,3-bis[4-(dimethylamino)phenyl]-2-benzofuran-1-one" "3,3-bis(p-dimethylaminophenyl)-6-dimethylaminophthalide" "3,3-bis(4-dimethylaminophenyl)-6-dimethylaminophthalide" "3,3-bis(p-dimethylaminophenyl)-6-dimethylaminophthalate" "6-(dimethylamino)-3,3-bis(4-(dimethylamino)phenyl)phthalide" "1(3h)-isobenzofuranone, 6-(dimethylamino)-3,3-bis[4-(dimethylamino)phenyl]-" "6-dimethylamino-3,3-bis(4-dimethylaminophenyl)phthalide" "cvl 3,3-bis-4-dimethylaminophenyl7-6-dimethylaminophthalide" "phthalide, 6-(dimethylamino)-3,3-bis(p-(dimethylamino)phenyl)-" "phthalide, 6-(dimethylamino)-3,3-bis[p-(dimethylamino)phenyl]-" "1(3h)-isobenzofuranone, 6-(dimethylamino)-3,3-bis(4-(dimethylamino)phenyl)-" "phthalide,3-bis[p-(dimethylamino)phenyl]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   69410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     863.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=568180.0
 }

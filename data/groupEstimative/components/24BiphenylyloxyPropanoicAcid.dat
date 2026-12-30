@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-phenylphenoxy)propanoic acid" "propionic acid, 2-(4-biphenylyloxy)-" "2-(1,1'-biphenyl-4-yloxy)propanoic acid" "2-(biphenyl-4-yloxy)propanoicacid" "2-(biphenyl-4yloxy)propionic acid" "alpha-(4-biphenylyloxy)propionic acid" "alpha-(4-phenylphenoxy)propionic acid" "2-(biphenyl-4-yloxy)propanoic acid" "2-(4-biphenylyl-oxy)propionic acid" ".alpha.-(4-biphenylyloxy)propionic acid" "propanoic acid,1'-biphenyl]-4-yloxy)-" "2-([1,1'-biphenyl]-4-yloxy)propanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -379110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     576.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-160740.0
 }

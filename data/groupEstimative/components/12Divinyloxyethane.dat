@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2-bis(ethenoxy)ethane" "2-ethenoxyethoxyethene" "1,2-bis(vinyloxy)ethane" "ethane,2-bis(vinyloxy)-" "ethylene glycol divinyl ether" "[2-(ethenyloxy)ethoxy]ethene" "ethane, 1,2-bis(vinyloxy)-" "ethene,1'-[1,2-ethanediylbis(oxy)]bis-" "ethene,1,1'-[1,2-ethanediylbis(oxy)]bis-" "ethene, 1,1'-[1,2-ethanediylbis(oxy)]bis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -180750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     403.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-34680.0
 }

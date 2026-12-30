@@ -36,6 +36,7 @@ groups
 aliases     ( "methylbenzene" "methylene, phenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   125170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     300.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=164430.0
 }

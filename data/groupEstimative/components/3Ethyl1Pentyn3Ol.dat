@@ -35,6 +35,7 @@ groups
 aliases     ( "3-ethylpent-1-yn-3-ol" "diethylethynylcarbinol" "1-pentyn-3-ol, 3-ethyl-" "3-pentanol, 3-ethynyl-" "diaethyl-aethenyl-carbinol [german]" "3-aethyl-pentin-(1)-ol-(3) [german]" "diaethyl-aethenyl-carbinol" "3-aethyl-pentin-(1)-ol-(3)" "(1-ethyl-1-hydroxypropyl)acetylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -56890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     410.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=97150.0
 }

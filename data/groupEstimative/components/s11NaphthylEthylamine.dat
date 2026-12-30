@@ -35,6 +35,7 @@ groups
 aliases     ( "(1s)-1-naphthalen-1-ylethanamine" "(s)-(-)-alpha-(1-naphthyl)ethylamine" "(s)-(-)-alpha-methyl-1-naphthalenemethylamine" "(s)-1-(1-naphthyl)ethylamine" "(s)-1-(naphthalen-1-yl)ethanamine" "(1s)-1-(naphthalen-1-yl)ethanamine" "(s)-(-)-1-(1-naphthyl)ethyl amine" "(r)-(+)-alpha-(1-aminoethyl)naphthalene" "(s)-alpha-methyl-1-naphthalenemethanamine" "(1s)-1-(naphthalen-1-yl)ethan-1-amine" "(s)-(-)-a-methyl-1-naphthalenemethylamine" "(s)-(-)-1-(naphthalen-1-yl)ethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   153630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     444.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=323600.0
 }

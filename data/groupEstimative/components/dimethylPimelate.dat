@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethyl heptanedioate" "heptanedioic acid, dimethyl ester" "pimelic acid, dimethyl ester" "pimelic acid dimethyl ester" "heptanedioic acid, 1,7-dimethyl ester" "dimethylpimelate" "1,7-dimethyl heptanedioate" "pimelic acid, dimethyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -863650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     609.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-595840.0
 }

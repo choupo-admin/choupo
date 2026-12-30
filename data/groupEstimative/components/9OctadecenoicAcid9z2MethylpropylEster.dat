@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylpropyl octadec-9-enoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -702750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1048.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-98230.0
 }

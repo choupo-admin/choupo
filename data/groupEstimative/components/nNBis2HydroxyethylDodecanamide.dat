@@ -35,6 +35,7 @@ groups
 aliases     ( "lauric diethanolamide" "standamidd ld" "lauryl diethanolamide" "rolamid cd" "dodecanamide, n,n-bis(2-hydroxyethyl)-" "condensate pl" "lankrostat jp" "comperlan ld" "incromide lr" "mackamide ll" "standamid ld" "alkamide le" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -723080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     923.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-207940.0
 }

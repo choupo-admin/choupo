@@ -35,6 +35,7 @@ groups
 aliases     ( "(2e,8e,10e,14r)-heptadeca-2,8,10-trien-4,6-diyne-1,14-diol" "enanthotoxin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   192310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     834.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=462440.0
 }

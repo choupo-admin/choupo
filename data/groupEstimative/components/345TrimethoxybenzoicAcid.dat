@@ -35,6 +35,7 @@ groups
 aliases     ( "eudesmic acid" "gallic acid trimethyl ether" "tri-o-methylgallic acid" "benzoic acid, 3,4,5-trimethoxy-" "veratric acid, 5-methoxy-" "trimethylgallic acid" "5-methoxy-veratric acid" "3,5-trimethoxybenzoic acid" "benzoic acid,4,5-trimethoxy-" "3,4,5-trimethoxy-benzoic acid" "3,4,5-trimethoxy benzoic acid" "gallic acid trimethyl ether; trimethylgallic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -794540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     507.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-542070.0
 }

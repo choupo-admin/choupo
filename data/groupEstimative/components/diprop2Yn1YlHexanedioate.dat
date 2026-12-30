@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(prop-2-ynyl) hexanedioate" "di-2-propynyl adipate" "adipic acid, di-2-propynyl ester" "hexanedioic acid, di-2-propynyl ester" "hexanedioic acid, di-2-propynyl ester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -341770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     664.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-124440.0
 }

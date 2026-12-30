@@ -35,6 +35,7 @@ groups
 aliases     ( "(8r,9s,10r,13s,14s,17r)-13-methyl-17-(2-methylprop-2-enyl)-17-oxidanyl-1,2,6,7,8,9,10,11,12,14,15,16-dodecahydrocyclopenta[a]phenanthren-3-one" "methallyl-19-nortestosterone" "17alpha(2-methallyl)-19-nortestosterone" "17-alpha-(2-methallyl)-19-nortestosterone" "17alpha-(2-methylallyl)-19-nortestosterone" "17-alpha-(2-methylallyl)-19-nortestosterone" "17-beta-hydroxy-17-alpha-(2-methylallyl)estr-4-en-3-one" "estr-4-en-3-one, 17-beta-hydroxy-17-(2-methylallyl)-" "estr-4-en-3-one, 17-beta-hydroxy-17-alpha-(2-methylallyl)-" "17" "a-(2-methylallyl)-19-nortestosterone" "17.alpha.-(2-methallyl)-19-nortestosterone" "17.alpha.-(2-methylallyl)-19-nortestosterone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -375190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     725.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=130670.0
 }

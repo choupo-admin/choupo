@@ -40,6 +40,7 @@ groups
 aliases     ( "dimethyl-bis(oxidanyl)silane" "silanediol, dimethyl-" "silanediol, 1,1-dimethyl-" "poly(dimethylsiloxane), hydroxy terminated" "dihydroxydimethylsilane" "dihydroxy(dimethyl)silane" "si(oh)2me2" "(ch3)2si(oh)2" "18090-13-6 (di-na salt)" "18268-74-1 (di-k salt)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -500690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     462.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-412440.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylpropyl 2-chloranylbenzoate" "2-methylpropyl 2-chlorobenzoate" "2-chlorobenzoic acid, 2-methylpropyl ester" "benzoic acid,2-chloro-, 2-methylpropyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -383610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     547.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-180220.0
 }

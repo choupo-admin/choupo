@@ -40,6 +40,7 @@ groups
 aliases     ( "n,n-dipropylmethanamide" "n,n-di-n-propylformamide" "nn-dipropylformamide" "formamide, n,n-di-n-propyl-" "formamide, dipropyl-" "formamide,n-dipropyl-" "n,n-dipropylcarboxamide" "n-n-di-n-propylformamide" "formamide,n-di-n-propyl-" "formamide, n,n-dipropyl- (8ci)" "formamide, n,n-dipropyl- (8ci)(9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -43830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     525.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=162800.0
 }

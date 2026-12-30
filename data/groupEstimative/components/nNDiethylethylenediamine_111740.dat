@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n'-diethylethane-1,2-diamine" "1,2-ethanediamine, n,n'-diethyl-" "1,2-bis(ethylamino)ethane" "n,n'-diethylethan-1,2-diamin" "ethylenediamine, n,n'-diethyl-" "1,2-ethanediamine, n1,n2-diethyl-" "ethyl[2-(ethylamino)ethyl]amine" "n,n'-ethylenediethyldiamine" "1,2-ethanediamine,n1,n2-diethyl-" "1,2-ethanediamine,n,n'-diethyl- (9ci);ethylenediamine, n,n'-diethyl- (6ci,7ci,8ci);n,n'-diethyl-1,2-diaminoethane;n,n'-diethyl-1,2-ethanediamine;n,n'-diethyldiaminoethane;n,n'-diethylethylenediamine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -60230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     471.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=178420.0
 }

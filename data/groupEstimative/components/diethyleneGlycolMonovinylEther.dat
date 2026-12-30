@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-ethenoxyethoxy)ethanol" "di(ethylene glycol) vinyl ether" "degmve [russian]" "ethanol, 2-[2-(vinyloxy)ethoxy]-" "ethanol, 2-(2-(ethenyloxy)ethoxy)-" "ethanol, 2-[2-(ethenyloxy)ethoxy]-" "diethyleneglycol vinyl ether" "diethylen-glycol monovinyl ester" "2-(2-(ethenyloxy)ethoxy)ethanol" "ethanol, 2-(2-(vinyloxy)ethoxy)-" "degmve" "vinyl carbitol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -458410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     458.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-259340.0
 }

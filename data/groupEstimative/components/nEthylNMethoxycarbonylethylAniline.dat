@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 3-[ethyl(phenyl)amino]propanoate" "methyl n-ethyl-n-phenyl-beta-alaninate" "beta-alanine, n-ethyl-n-phenyl-, methyl ester" "methyl 3-(n-ethylanilino)propanoate" "n-ethyl-n-methoxy carbonyl ethyl aniline" ".beta.-alanine, n-ethyl-n-phenyl-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -304230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     584.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-37020.0
 }

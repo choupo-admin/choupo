@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethyl(prop-2-enyl)silane" "silane, trimethyl-2-propenyl-" "silane, allyltrimethyl-" "allytrimethylsilane" "silane, trimethyl-2-propen-1-yl-" "allyl(trimethyl)silane" "3-(trimethylsilyl)propene" "allyl trimethylsilane" "trimethyl-prop-2-enylsilane" "silane,allyltrimethyl- (6ci,8ci);silane, trimethyl-2-propenyl- (9ci);3-(trimethylsilyl)-1-propene;3-(trimethylsilyl)propene;trimethyl(2-propenyl)silane;trimethylallylsilane;trimethyl(prop-2-en-1-yl)silane;2-propenyltrimethylsilane;silane, allyltrimethyl-;silane, trimethyl-2-propen-1-yl-;trimethyl(prop-2-en-1-yl)silan;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -153360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     511.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-17280.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "11-bromanylundecan-1-ol" "11-bromoundecan-1-ol" "1-undecanol, 11-bromo-" "undecamethylene bromohydrin" "11-bromoundecanol" "1-bromo-11-hydroxyundecane" "11-bromoundecyl alcohol" "p226" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -396270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     686.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-80760.0
 }

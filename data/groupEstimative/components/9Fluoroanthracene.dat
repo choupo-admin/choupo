@@ -35,6 +35,7 @@ groups
 aliases     ( "9-fluoranylanthracene" "anthracene,9-fluoro-" "anthracene, 9-fluoro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   67330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     396.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=178640.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "benzoktamina [polish]" "benzoctamine [inn:ban]" "benzoctaminum [inn-latin]" "ethanoanthracene-9(10h)-methylamine, n-methyl-" "9,10-ethanoanthracene-9(10h)-methylamine, n-methyl- (7ci,8ci)" "9,10-ethanoanthracene-9(10h)-methylamine, n-methyl-, 9,10-dihydro" "benzoctamina" "benzoctaminum" "benzoktamina" "10085-81-1 (hydrochloride)" "74401-28-8 (methanesulfonate)" "n-methyl-9,10-ethanoanthracene-9(10h)-methanamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   261900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     521.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=535840.0
 }

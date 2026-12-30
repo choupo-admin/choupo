@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methyl-2-[(5-methyl-3-nonyl-2-oxidanyl-phenyl)methyl]-6-nonyl-phenol" "nauga white" "2,2'-methylenebis(4-methyl-6-nonylphenol)" "noclizer ns 90" "2,2'-methylenebis(6-nonyl-p-cresol)" "phenol, 2,2'-methylenebis[4-methyl-6-nonyl-" "2,2'-methylenebis(6-nonyl-4-methylphenol)" "p-cresol, 2,2'-methylenebis(6-nonyl-" "phenol, 2,2'-methylenebis(4-methyl-6-nonyl-" "2,2'-methylenebis[6-nonyl-p-cresol)" "2,2'-methylenebis[6-nonyl-p-cresol]" "2,2'-methylenebis[4-methyl-6-nonylphenol]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -651890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1256.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=104040.0
 }

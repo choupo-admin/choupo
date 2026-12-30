@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4,4,6,6-pentamethylhept-2-ene" "2-heptene, 2,4,4,6,6-pentamethyl-" "2-methyl propyl radical" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -201080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     534.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=127510.0
 }

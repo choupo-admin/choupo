@@ -35,6 +35,7 @@ groups
 aliases     ( "2-trichloromethyl pyridine" "2-(trichloromethyl)pyridine;" "pyridine,2-(trichloromethyl)-" "pyridine, 2-(trichloromethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   46180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     357.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=156150.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(phenylmethyl)-1-azabicyclo[2.2.2]octan-3-amine" "n-benzyl-1-azabicyclo[2.2.2]octan-3-amine" "n-benzylquinuclidin-3-amine" "1-azabicyclo[2.2.2]octan-3-amine,n-(phenylmethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   164680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     491.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=488980.0
 }

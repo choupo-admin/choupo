@@ -35,6 +35,7 @@ groups
 aliases     ( "12-oxidanyloctadecanoic acid" "12-hydroxystearic acid" "octadecanoic acid, 12-hydroxy-" "harwax a" "cerit fac 3" "ceroxin gl" "barolub fto" "dl-12-hydroxystearic acid" "stearic acid, 12-hydroxy-" "loxiol g 21" "d-12-hydroxystearic acid" "dl-12-hydroxy stearic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -922630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     951.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-382490.0
 }

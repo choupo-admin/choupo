@@ -35,6 +35,7 @@ groups
 aliases     ( "cycloheptane-1,2-dione" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -394710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     302.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-217060.0
 }

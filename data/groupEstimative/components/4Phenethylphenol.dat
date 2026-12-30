@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(2-phenylethyl)phenol" "phenol, 4-(2-phenylethyl)-" "phenol, p-phenethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -36540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     514.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=137200.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(phenylmethyl)pyrrolidine" "n-benzylpyrrolidine" "1-benzyl-pyrrolidine" "benzylpyrrolidine" "1-(benzyl)pyrrolidine" "pyrrolidine, 1-benzyl-" "pyrrolidine,1-(phenylmethyl)-" "pyrrolidine, 1-(phenylmethyl)-" "pyrrolidine,1-benzyl- (6ci,8ci); 1-benzylpyrrolidine; n-benzylpyrrolidine;n-benzyltetrahydropyrrole" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   120670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     466.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=321290.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "actinospectacin" "trobicin" "togamycin" "spectam" "espectinomicina" "spectinomycine" "spectinomycinum" "actinospectacina" "spectinomicina" "stanilo" "spectinomycine [inn-french]" "spectinomycinum [inn-latin]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1134940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     346.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-475630.0
 }

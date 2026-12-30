@@ -35,6 +35,7 @@ groups
 aliases     ( "1-bromanyl-4-hexoxy-benzene" "1-(4-bromophenoxy)hexane" "1-bromo-4-hexyloxybenzene" "p-bromophenylhexyl ether" "1-bromo-4-hexoxybenzene" "1-bromo-4-n-hexyloxybenzene" "1-bromo-4-(hexyloxy)benzene" "benzene, 1-bromo-4-(hexyloxy)-" "p-hexyloxybromobenzene" "4-bromophenyl hexyl ether" "4-n-hexyloxybromobenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -171840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     573.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=62260.0
 }

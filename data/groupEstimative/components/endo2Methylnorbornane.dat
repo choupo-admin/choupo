@@ -35,6 +35,7 @@ groups
 aliases     ( "(3r)-3-methylbicyclo[2.2.1]heptane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -89350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     264.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=118170.0
 }

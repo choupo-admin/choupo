@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanyl-2-methyl-pentane" "pentane, 2-bromo-2-methyl-" "tert-hexane, bromo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -149590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     401.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=16800.0
 }

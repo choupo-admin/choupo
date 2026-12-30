@@ -35,6 +35,7 @@ groups
 aliases     ( "[(3s,8r,9s,10r,13s,14s)-10,13-dimethyl-17-oxidanylidene-1,2,3,4,7,8,9,11,12,14,15,16-dodecahydrocyclopenta[a]phenanthren-3-yl] ethanoate" "dehydroisoandrosterone acetate" "androstenolone acetate" "dehydroisoandrosterone 3-acetate" "trans-dehydroandrosterone acetate" "prasterone acetate" "dehydroisoandosterone 3-acetate" "dehydroepiandrosterone 3-acetate" "3-beta-acetoxydehydroepiandrosterone" "3beta-acetoxy-5-androstene-17-one" "5-androsten-3beta-ol-7-one acetate" "17-oxoandrost-5-en-3beta-yl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -635240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     695.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-130590.0
 }

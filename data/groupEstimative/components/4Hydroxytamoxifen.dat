@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[(z)-1-[4-[2-(dimethylamino)ethoxy]phenyl]-2-phenyl-but-1-enyl]phenol" "hydroxytamoxifen" "(z)-4-hydroxytamoxifen" "afimoxifene" "tamogel" "trans-4-hydroxytamoxifen" "4-monohydroxytamoxifen" "4-oh-tam" "tamoxifen, 4-hydroxy-, (z)-" "ici 79,280" "phenol, 4-(1-(4-(2-(dimethylamino)ethoxy)phenyl)-2-phenyl-1-butenyl)-," "4-hydroxy-(z)-tamoxifen" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -26210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     882.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=409920.0
 }

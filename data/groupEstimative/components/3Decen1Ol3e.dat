@@ -35,6 +35,7 @@ groups
 aliases     ( "dec-3-en-1-ol" "3-decen-1-ol, (3z)-" "(e)-3-decenol" "3-decen-1-ol,(e)- (8ci); trans-3-decen-1-ol" "3-decen-1-ol,(z)- (8ci);(z)-3-decen-1-ol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -284740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     589.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-23280.0
 }

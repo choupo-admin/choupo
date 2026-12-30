@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-dodecylsulfanylethoxy)ethanol" "2-(2-dodecylthioethoxy)ethan-1-ol" "laureth 10s (usan)" "polyethylene glycol monododecylmercaptan s-ether" "dodecylmercaptan, ethoxylated" "tergitol 12-m-10 (nonionic)" "2-[2-(dodecylsulfanyl)ethoxy]ethanol" "polyoxyethylene s-ether with dodecylmercaptan" "poly(oxy-1,2-ethanediyl), ?-[2-(dodecylthio)ethyl]-?-hydroxy-" "poly(oxy-1,2-ethanediyl), alpha-(2-(dodecylthio)ethyl)-omega-hydroxy-" "poly(oxy-1,2-ethanediyl),alpha-(2-(dodecylthio)ethyl)-omega-hydroxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -616150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     902.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-124860.0
 }

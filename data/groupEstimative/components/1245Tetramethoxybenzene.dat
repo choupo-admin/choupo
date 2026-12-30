@@ -35,6 +35,7 @@ groups
 aliases     ( "asarol methyl ether" "benzene, 1,2,4,5-tetramethoxy-" "1,4,5-tetramethoxybenzene" "benzene,2,4,5-tetramethoxy-" "benzene,1,2,4,5-tetramethoxy-" "1,2,4,5-tmb" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -576490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     465.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-303160.0
 }

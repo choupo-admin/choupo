@@ -4040,6 +4040,20 @@ PYEOF
     fi
     rm -f /tmp/assumeddatum.$$
 
+    # Predicted-formation gate (2026-12-30): a formation datum marked `origin
+    # predictive;` never replaces a heat the case declares, warns where it
+    # prices one, and is refused where an equilibrium constant would read it.
+    # Its arm (b) proves the probe reaches the datum.
+    if gate_exec "$ROOT/bin/curate/check_predicted_formation.py" > /tmp/predformation.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "predicted-formation-gate" "$(tail -1 /tmp/predformation.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_predicted_formation.py)\n" "predicted-formation-gate"
+        cat /tmp/predformation.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/predformation.$$
+
     # Seal-verdict gate: the manifest's claim and its RETRACTION travel
     # together -- the tri-state verdict reaches the RESULT (it used to die
     # on stderr while every artefact inherited the release name), and the

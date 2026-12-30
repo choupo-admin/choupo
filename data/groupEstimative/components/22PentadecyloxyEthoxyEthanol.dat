@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-pentadecoxyethoxy)ethanol" "ethanol, 2-(2-(pentadecyloxy)ethoxy)-" "ethanol, 2-[2-(pentadecyloxy)ethoxy]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -852160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     969.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-237720.0
 }

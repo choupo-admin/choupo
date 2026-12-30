@@ -35,6 +35,7 @@ groups
 aliases     ( "6-azanyl-n-[6-oxidanylidene-6-(6-oxidanylidenehexylamino)hexyl]hexanamide" "polyamide without fluorescence" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -584860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1062.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-11450.0
 }

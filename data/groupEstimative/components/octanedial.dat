@@ -35,6 +35,7 @@ groups
 aliases     ( "suberaldehyde(6ci,7ci,8ci);1,8-octanedial;1,8-octanedialdehyde;suberic aldehyde;subericdialdehyde;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -379610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     504.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-182560.0
 }

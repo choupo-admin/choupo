@@ -35,6 +35,7 @@ groups
 aliases     ( "dodecyl 4-azanylbenzoate" "dodecyl-p-aminobenzoate" "benzoic acid, 4-amino-, dodecyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -493920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     886.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-32040.0
 }

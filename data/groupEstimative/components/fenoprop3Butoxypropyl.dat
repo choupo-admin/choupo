@@ -35,6 +35,7 @@ groups
 aliases     ( "3-butoxypropyl 3-[2,4,5-tris(chloranyl)phenoxy]propanoate" "fenoprop-3-butoxypropyl [iso]" "3-butoxypropyl 3-(2,4,5-trichlorophenoxy)propanoate" "propanoic acid, 3-(2,4,5-trichlorophenoxy)-, 3-butoxypropyl ester" "propionic acid, 3-(2,4,5-trichlorophenoxy)-, 3-butoxypropyl ester" "3-(2,4,5-trichlorophenoxy)propionic acid propylene glycol butyl ether ester" "propanoic acid,3-(2,4,5-trichlorophenoxy)-, 3-butoxypropyl ester" "propionicacid, 3-(2,4,5-trichlorophenoxy)-, 3-butoxypropyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -800390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     828.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-388800.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "naphth(1,2-k)acephenanthrylene, 4,5-dihydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   504070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     450.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=722620.0
 }

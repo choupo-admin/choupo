@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(z)-2-(2-methoxyphenyl)ethenyl]pyridine" "pyridine, 2-(2-(2-methoxyphenyl)ethenyl-, (z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   147090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     499.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=334460.0
 }

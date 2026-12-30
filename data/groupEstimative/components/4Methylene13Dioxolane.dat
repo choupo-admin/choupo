@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methylidene-1,3-dioxolane" "1,3-dioxolane, 4-methylene-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -224830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     174.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-92100.0
 }

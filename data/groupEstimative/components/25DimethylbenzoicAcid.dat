@@ -35,6 +35,7 @@ groups
 aliases     ( "isoxylic acid" "benzoic acid, 2,5-dimethyl-" "p-xylylic acid" "2,5-dimethyl benzoic acid" "p-xylene-2-carboxylic acid" "2,5-dimethyl-benzoic acid" "2-carboxy-1,4-dimethylbenzene" "2,5-dimethylbenzenecarboxylic acid" "2,5-dimethylbenzoicacid;2-carboxy-1,4-dimethylbenzene;isoxylic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -365770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     440.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-225860.0
 }

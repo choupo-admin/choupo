@@ -35,6 +35,7 @@ groups
 aliases     ( "1-acetyloxyethyl 2-(3-fluoranyl-4-phenyl-phenyl)propanoate" "ropion" "ropiopn" "lipfen" "lfp 83" "fp 83" "lipo-flurbiprofen axetil" "liposomal flurbiprofen axetil" "1-acetoxyethyl 2-(2-fluoro-4-biphenylyl)propionate" "1-acetoxyethyl 2-(2-fluorobiphenyl-4-yl)propanoate" "1-acetoxyethyl-2-(2-fluoro-4-biphenylyl)propionate" "4-biphenylacetic acid, 2-fluoro-alpha-methyl-, 1-acetoxyethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -826600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     786.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-505770.0
 }

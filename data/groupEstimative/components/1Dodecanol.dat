@@ -35,6 +35,7 @@ groups
 aliases     ( "dodecan-1-ol" "dodecyl alcohol" "lauryl alcohol" "dodecanol" "lauric alcohol" "laurinic alcohol" "undecyl carbinol" "n-dodecyl alcohol" "n-dodecan-1-ol" "pisol" "duodecyl alcohol" "1-hydroxydodecane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -443240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     674.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-86660.0
 }

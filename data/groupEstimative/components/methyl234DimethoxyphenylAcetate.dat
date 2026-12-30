@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-(3,4-dimethoxyphenyl)ethanoate" "methyl homoveratrate" "benzeneacetic acid, 3,4-dimethoxy-, methyl ester" "methyl(3,4-dimethoxyphenyl)acetate" "3,4-dimethoxyphenylacetic acid methyl ester" "acetic acid, (3,4-dimethoxyphenyl)-, methyl ester" "homoveratric acid, methyl ester" "ambap15964-79-1" "methyl 3,4-dimethoxyphenylacetate" "methyl 3,4-dimethoxyphenyl acetate" "benzeneacetic acid,3,4-dimethoxy-, methyl ester" "3,4-dimethoxybenzeneacetic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -638500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     539.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-385480.0
 }

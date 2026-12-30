@@ -35,6 +35,7 @@ groups
 aliases     ( "phenanthro[3,4-c]phenanthrene" "[6]helicene" "(6)helicene" "uoypnwsdspyosn-uhfffaoysa-" "phenanthro(3,4-c)phenanthrene (8ci)(9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   566030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     493.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=775180.0
 }

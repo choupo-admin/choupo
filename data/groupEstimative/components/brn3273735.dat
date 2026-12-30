@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-bis(chloranyl)-1-(2-ethoxyethoxy)benzene" "2,4-dichloro-1-(2-ethoxyethoxy)benzene" "ethane, 1-(2,4-dichlorophenoxy)-2-ethoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -332060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     516.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-107390.0
 }

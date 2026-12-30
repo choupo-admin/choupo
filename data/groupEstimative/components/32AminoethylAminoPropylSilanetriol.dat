@@ -40,6 +40,7 @@ groups
 aliases     ( "n'-[3-tris(oxidanyl)silylpropyl]ethane-1,2-diamine" "(3-((2-aminoethyl)amino)propyl)silanetriol" "n-(2-aminoethyl)-3-aminopropyl-silantriol" "hydrolyzed (gamma-(beta-aminoethylamino)propyl)triethoxysilane polymer" "n'-(3-trihydroxysilylpropyl)ethane-1,2-diamine" "silanetriol, (3-((2-aminoethyl)amino)propyl)-, homopolymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -627580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     722.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-368160.0
 }

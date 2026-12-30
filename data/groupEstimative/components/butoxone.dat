@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[2,4-bis(chloranyl)phenoxy]butanoic acid" "4-(2,4-dichlorophenoxy)butanoic acid" "4-(2,4-dichlorophenoxy)butyric acid" "butyrac" "2,4-db" "2,4-d butyric acid" "legumex d" "buratal" "butirex" "butormone" "butoxon" "butoxone amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -550110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     558.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-346300.0
 }

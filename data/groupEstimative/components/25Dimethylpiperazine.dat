@@ -35,6 +35,7 @@ groups
 aliases     ( "piperazine, 2,5-dimethyl-" "cis-2,5-dimethylpiperazine" "piperazine, 2,5-dimethyl-, cis-" "agn-pc-0d8kdx" "cis-trans-2,5-dimethyl piperazine" "piperazine, 2,5-dimethyl-, trans-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -57570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     304.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=191800.0
 }

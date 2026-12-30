@@ -35,6 +35,7 @@ groups
 aliases     ( "1-pyridin-2-ylpropan-1-one" "1-(pyridin-2-yl)propan-1-one" "2-pyridyl ethyl ketone" "1-propanone, 1-(2-pyridyl)-" "1-propanone, 1-(2-pyridinyl)-" "1-(2-pyridinyl)-1-propanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -51710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     400.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=77020.0
 }

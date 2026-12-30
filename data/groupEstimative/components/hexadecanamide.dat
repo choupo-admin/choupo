@@ -35,6 +35,7 @@ groups
 aliases     ( "palmitamide" "palmitic amide" "cetyl amide" "amide 16" "palmityl amide" "n-hexadecanamide" "amide hpl" "palmitic acid amide" "palmiticamide" "hexadecanoic acid amide" "palmitamide (acd/name 4.0)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -452360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     857.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=21370.0
 }

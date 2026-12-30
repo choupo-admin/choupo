@@ -35,6 +35,7 @@ groups
 aliases     ( "4-tetradecanoyloxybutyl tetradecanoate" "tetradecanoic acid, 1,1'-(1,4-butanediyl) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1338370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1505.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-402180.0
 }

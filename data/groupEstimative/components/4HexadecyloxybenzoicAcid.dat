@@ -35,6 +35,7 @@ groups
 aliases     ( "4-hexadecoxybenzoic acid" "p-hexadecyloxybenzoic acid" "4-(hexadecyloxy)benzoic acid" "benzoic acid,4-(hexadecyloxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -775480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1003.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-203350.0
 }

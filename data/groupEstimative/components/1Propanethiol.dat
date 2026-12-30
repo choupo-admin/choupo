@@ -35,6 +35,7 @@ groups
 aliases     ( "propane-1-thiol" "propanethiol" "propyl mercaptan" "n-propylmercaptan" "n-propyl mercaptan" "1-propylmercaptan" "propylthiol" "n-propylthiol" "1-mercaptopropane" "thiopropyl alcohol" "1-propyl mercaptan" "n-thiopropyl alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -66770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     335.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=3770.0
 }

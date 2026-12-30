@@ -35,6 +35,7 @@ groups
 aliases     ( "o6-(6-methylheptyl) o1-(8-methylnonyl) hexanedioate" "6-methylheptyl 8-methylnonyl adipate" "hexanedioic acid, 1-isodecyl 6-isooctyl ester" "hexanedioic acid, isodecyl isooctyl ester" "hexanedioic acid, mixed isodecyl and isooctyl esters" "isooctyl isodecyl adipate" "6-o-(6-methylheptyl) 1-o-(8-methylnonyl) hexanedioate" "hexanedioic acid,1-(6-methylheptyl) 6-(8-methylnonyl) ester" "adipicacid, 6-methylheptyl 8-methylnonyl ester (8ci); hexanedioic acid,6-methylheptyl 8-methylnonyl ester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1183810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1174.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-474420.0
 }

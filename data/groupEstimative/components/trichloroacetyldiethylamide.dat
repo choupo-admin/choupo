@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,2-tris(chloranyl)-n,n-diethyl-ethanamide" "2,2,2-trichloro-n,n-diethylacetamide" "acetamide, 2,2,2-trichloro-n,n-diethyl-" "2,2,2-trichloro-n,n-diethyl-acetamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -268190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     493.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-51450.0
 }

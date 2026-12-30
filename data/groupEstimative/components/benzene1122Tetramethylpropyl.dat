@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3,3-trimethylbutan-2-ylbenzene" "agn-pc-00jtfg" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -92620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     478.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=176670.0
 }

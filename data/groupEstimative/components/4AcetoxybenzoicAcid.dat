@@ -35,6 +35,7 @@ groups
 aliases     ( "4-acetyloxybenzoic acid" "benzoic acid, 4-(acetyloxy)-" "p-acetoxybenzoic acid" "4-carboxyphenyl acetate" "p-hydroxybenzoic acid acetate" "p-acetyloxybenzoic acid" "p-carboxyphenyl acetate" "benzoic acid, p-hydroxy-, acetate" "benzoic acid, acetate" "4-acetoxy benzoic acid" "4-acetoxy-benzoic acid" "4-(acetyloxy)benzoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -671580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     498.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-526600.0
 }

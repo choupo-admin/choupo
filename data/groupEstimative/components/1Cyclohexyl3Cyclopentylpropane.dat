@@ -35,6 +35,7 @@ groups
 aliases     ( "3-cyclopentylpropylcyclohexane" "cyclohexane, (3-cyclopentylpropyl)-" "propane, 1-cyclohexyl-3-cyclopentyl-" "(3-cyclopentylpropyl)cyclohexane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -217490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     620.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=128000.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4,4-diphenyl-6-piperidin-1-yl-heptan-3-one" "3-heptanone, 4,4-diphenyl-6-(1-piperidinyl)-" "phenylpiperon" "dipipanona" "dipipanonum" "diconal" "fenpidon" "pipadone" "piperidylamidone" "piperidyl-amidon" "piperidyl-methadon" "4,4-diphenyl-6-piperidino-3-heptanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -43890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     864.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=402540.0
 }

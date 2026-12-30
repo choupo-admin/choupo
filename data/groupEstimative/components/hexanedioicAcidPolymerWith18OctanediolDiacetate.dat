@@ -35,6 +35,7 @@ groups
 aliases     ( "8-acetyloxyoctyl ethanoate;hexanedioic acid" "8-acetyloxyoctyl acetate; hexanedioic acid" "1,8-octylene glycol adipate polymer, diacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1861570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1173.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1312640.0
 }

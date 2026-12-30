@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2-bis(fluoranyl)-4-iodanyl-benzene" "3,4-difluoroiodobenzene" "1,2-difluoro-4-iodo-benzene" "3,4-difluoro iodobenzene" "3,4-difluoroiodobenzene 99%" "benzene, 1,2-difluoro-4-iodo-" "k863" "1,2-difluoro-4-iodobenzene;3,4-difluoroiodobenzene;3,4-difluorophenyl iodide;4-iodo-1,2-difluorobenzene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -268930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     389.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-238710.0
 }

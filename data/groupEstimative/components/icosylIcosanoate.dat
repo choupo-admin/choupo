@@ -35,6 +35,7 @@ groups
 aliases     ( "eicosyl eicosanoate" "eicosanyl eicosanoate" "eicosanoic acid, eicosyl ester" "eicosanyl icosanoate" "arachidyl arachidate" "eicosanoic acid,eicosyl ester" "we(20:0/20:0)" "1-eicosanol,eicosanoate (8ci); arachidyl arachidate; eicosanyl eicosanoate; eicosyleicosanoate; n-eicosyl n-eicosanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1186210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1765.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-24450.0
 }

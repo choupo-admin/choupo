@@ -35,6 +35,7 @@ groups
 aliases     ( "pentadec-1-ene" "pentadecene,1-" "pentadecene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -227500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     735.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=163260.0
 }

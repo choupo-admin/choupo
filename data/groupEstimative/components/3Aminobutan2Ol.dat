@@ -35,6 +35,7 @@ groups
 aliases     ( "3-azanylbutan-2-ol" "2-butanol, 3-amino-" "(2s,3r)-3-aminobutan-2-ol" "3-amino-butan-2-ol" "2-amino-3-butanol" "(2r,3s)-3-aminobutan-2-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -254890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     395.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-92450.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "benzene, nonadecyl-" "1-phenylnonadecane" "nonadecane, 1-phenyl-" "benzene, c14-26-alkyl derivs." "n-nonadecyl benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -322800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1023.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=272030.0
 }

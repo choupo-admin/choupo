@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxyoctane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -366590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     508.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-82540.0
 }

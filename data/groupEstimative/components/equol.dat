@@ -35,6 +35,7 @@ groups
 aliases     ( "(3s)-3-(4-hydroxyphenyl)-3,4-dihydro-2h-chromen-7-ol" "(s)-3-(4-hydroxyphenyl)chroman-7-ol" "(s)-equol" "4',7-isoflavandiol" "(-)-equol" "(s)-3,4-dihydro-3-(4-hydroxyphenyl)-2h-1-benzopyran-7-ol" "3,4-dihydro-3-(4-hydroxyphenyl)-(s)-2h-1-benzopyran-7-ol" "(3s)-3-(4-hydroxyphenyl)chroman-7-ol" "7,4'-dihydroxyisoflavan" "s-equol" "7,4'-isoflavandiol" "4',7-dihydroxyisoflavan" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -311320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     452.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-56100.0
 }

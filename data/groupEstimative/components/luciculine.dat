@@ -35,6 +35,7 @@ groups
 aliases     ( "napelline" "(2r,4s,5r,7r,13r,16s,17r)-11-ethyl-13-methyl-6-methylidene-11-azahexacyclo[7.7.2.15,8.01,10.02,8.013,17]nonadecane-4,7,16-triol(non-preferred name)" "7,20-cycloveatchane-1,12,15-triol, 21-ethyl-4-methyl-16-methylene-, (1-alpha,12-alpha, 15-beta)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -421510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     610.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=197240.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2,3,4-tetrahydro-1-octylnaphthalene" "naphthalene, 1,2,3,4-tetrahydro-1-octyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -123150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     674.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=252110.0
 }

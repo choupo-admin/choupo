@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-3-phenylprop-2-en-1-ol" "cinnamic alcohol" "3-phenyl-2-propen-1-ol" "zimtalcohol" "styryl carbinol" "3-phenylprop-2-en-1-ol" "styrone" "3-phenylallyl alcohol" "styryl alcohol" "2-propen-1-ol, 3-phenyl-" "3-phenyl-2-propenol" "phenyl-2-propen-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -27570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     444.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=80710.0
 }

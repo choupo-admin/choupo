@@ -35,6 +35,7 @@ groups
 aliases     ( "n-prop-2-enylcyclopentanamine" "n-allyl-n-cyclopentylamine" "n-(prop-2-en-1-yl)cyclopentanamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   30930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     453.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=230260.0
 }

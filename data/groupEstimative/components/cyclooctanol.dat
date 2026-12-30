@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclooctyl alcohol" "fhadsmkorvfyos-uhfffaoysa-" "1-hydroxycyclooctane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -318680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     527.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-120090.0
 }

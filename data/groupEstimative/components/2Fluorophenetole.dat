@@ -35,6 +35,7 @@ groups
 aliases     ( "1-ethoxy-2-fluoranyl-benzene" "1-ethoxy-2-fluorobenzene" "benzene, 1-ethoxy-2-fluoro-" "o-fluorophenetole" "phenetole, o-fluoro-" "o-fluorophenatole" "2-ethoxyfluorobenzene" "2-ethoxy-1-fluorobenzene" "benzene,1-ethoxy-2-fluoro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -311720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     398.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-180550.0
 }

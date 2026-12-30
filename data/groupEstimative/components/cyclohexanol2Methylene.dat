@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylidenecyclohexan-1-ol" "2-methylenecyclohexanol" "cyclohexanol,2-methylene-" "agn-pc-00kgd5" "2-methylene-cyclohexan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -201480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     422.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-51230.0
 }

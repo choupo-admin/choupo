@@ -35,6 +35,7 @@ groups
 aliases     ( "1-ethyl-4-methyl-benzene" "1-ethyl-4-methylbenzene" "p-ethyltoluene" "benzene, 1-ethyl-4-methyl-" "toluene, p-ethyl-" "4-methylethylbenzene" "p-ethylmethylbenzene" "p-methylethylbenzene" "1-methyl-4-ethylbenzene" "agn-pc-0cjc6n" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -4030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     393.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=127680.0
 }

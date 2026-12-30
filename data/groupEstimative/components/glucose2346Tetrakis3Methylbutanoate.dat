@@ -35,6 +35,7 @@ groups
 aliases     ( "[3,4,5-tris(3-methylbutanoyloxy)-2-oxidanyl-6-oxidanylidene-hexyl] 3-methylbutanoate" "2,3,4,6-tetrakis-o-(3-methylbutanoyl)hexose" "[2-hydroxy-3,4,5-tris(3-methylbutanoyloxy)-6-oxohexyl] 3-methylbutanoate" "[(2r,3r,4s,5r)-2-hydroxy-3,4,5-tris(3-methylbutanoyloxy)-6-oxohexyl] 3-methylbutanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2129140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1367.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1329300.0
 }

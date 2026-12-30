@@ -35,6 +35,7 @@ groups
 aliases     ( "heptyl prop-2-enoate" "2-propenoic acid, heptyl ester" "heptyl acrylate" "2-propenoic acid,heptyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -441580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     592.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-189210.0
 }

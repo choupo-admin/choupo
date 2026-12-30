@@ -40,6 +40,7 @@ groups
 aliases     ( "2-bromanyl-4,5-dimethoxy-benzaldehyde" "2-bromo-4,5-dimethoxybenzaldehyde" "6-bromovezataldehyde" "6-bromo veratraldehyde" "6-bromo-3,4-dimethoxybenzaldehyde" "benzaldehyde, 2-bromo-4,5-dimethoxy-" "6-bromoveratraldehyde," );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -188630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     536.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-43300.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-dimethylhexan-3-one" "isobutyl isopropyl ketone" "3-hexanone, 2,5-dimethyl-" "3-hexanone,5-dimethyl-" "3-hexanone,2,5-dimethyl-" "tuiwmhdsxjwxoh-uhfffaoysa-" "3-hexanone, 2,5-dimethyl- (8ci)(9ci)" "2,5-dimethyl-3-hexanone;isobutyl isopropyl ketone;2,5-dimethylhexan-3-one;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -331590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     475.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-117320.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethyl but-2-ynedioate" "2-butynedioic acid, dimethyl ester" "dimethyl butynedioate" "dimethyl 2-butynedioate" "acetylenedicarboxylic acid dimethyl ester" "acetylenedicarboxylic acid, dimethyl ester" "methyl acetylenedicarboxylate" "bis(methoxycarbonyl)acetylene" "1,2-bis(methoxycarbonyl)acetylene" "di(carbomethoxy)acetylene" "dimethyl ethynedicarboxylate" "1,2-bis(methoxycarbonyl)ethyne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -529430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     464.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-418300.0
 }

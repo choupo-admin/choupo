@@ -35,6 +35,7 @@ groups
 aliases     ( "6-hydroxytetrahydropyran-2-carboxylic acid lactone" "7,8-dioxabicyclo(3.2.1)octan-6-one" "6,8-dioxabicyclo(3.2.1)octan-7-one" "pyran-2-carboxylic acid, tetrahydro-6-hydroxy-, gamma-lactone" "2h-pyran-2-carboxylic acid, tetrahydro-6-hydroxy-, gamma-lactone" "6,8-dioxabicyclo[3.2.1]octan-7-one, (1s)-" "pyran-2-carboxylic acid, .gamma.-lactone" "2h-pyran-2-carboxylic acid, .gamma.-lactone" "7-oxy-6, 8-dioxabicyclo-(3,2,1) - octane" "-2-carboxylic acid, tetrahydro-6-hydroxy-, .gamma.-lactone" "6,8-dioxabicyclo[3.2.1]octan-7-one; 2h-pyran-2-carboxylic acid, tetrahydro-6-hydroxy-, .gamma.-lactone; 6, {8-dioxabicyclo[3.2.1]octan-7-one}; 6-hydroxytetrahydropyran-2-carboxylic acid lactone; pyran" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -470850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     209.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-275350.0
 }

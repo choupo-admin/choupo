@@ -40,6 +40,7 @@ groups
 aliases     ( "methyl(triphenyl)silane" "silane, methyltriphenyl-" "triphenylmethylsilane" "methyl-tri(phenyl)silane" "methyl(triphenyl)silane;triphenylmethylsilane;silane, methyltriphenyl-;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   162480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     703.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=341570.0
 }

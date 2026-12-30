@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-dibutyl-1,3-propanediol" "2,2,-dibutylpropane-1,3-diol" "2,2-di-n-butyl-1,3-propanediol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -583580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     647.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-229060.0
 }

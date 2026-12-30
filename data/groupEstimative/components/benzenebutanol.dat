@@ -35,6 +35,7 @@ groups
 aliases     ( "4-phenylbutan-1-ol" "4-phenyl-1-butanol" "4-phenylbutanol" "4-phenylbutyl alcohol" "1-butanol, 4-phenyl-" "phenylbutyl alcohol" "4-phenyl butanol-1" "4-phenyl-butan-1-ol" "ldzlxqfdgrcelx-uhfffaoysa-" "1-butanol, 4-phenyl- (8ci)" "-butanol, 4-phenyl-;phenylbutyl alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -165430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     489.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=8910.0
 }

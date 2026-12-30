@@ -35,6 +35,7 @@ groups
 aliases     ( "hept-2-yn-1-ol" "2- heptyn-1-ol" "2-heptyne-1-ol" "3-butylpropargyl alcohol;2-heptynol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -67740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=74040.0
 }

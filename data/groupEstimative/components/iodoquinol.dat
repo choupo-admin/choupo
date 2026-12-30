@@ -35,6 +35,7 @@ groups
 aliases     ( "5,7-bis(iodanyl)quinolin-8-ol" "5,7-diiodo-8-hydroxyquinoline" "5,7-diiodo-8-quinolinol" "diiodoquin" "diiodohydroxyquinoline" "5,7-diiodoquinolin-8-ol" "diiodohydroxyquin" "diodoquin" "sebaquin" "yodoxin" "diodohydroxyquin" "dijodoxichinoline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   184790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     429.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=263370.0
 }

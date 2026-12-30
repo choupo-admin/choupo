@@ -35,6 +35,7 @@ groups
 aliases     ( "n-butyl-n-[2-[butyl(morpholin-4-ylcarbonyl)amino]ethyl]morpholine-4-carboxamide" "theraleptique" "theraptique" "atmurin" "prontodin" "amipan t" "n,n'-ethylenebis(n-butyl-4-morpholinecarboxamide)" "n,n'-ethylenebis(n-butylmorpholine-4-carboxamide)" "4-morpholinecarboxamide, n,n'-ethylenebis(n-butyl-" "n,n'-dibutyl-n,n'-dicarboxyethylene diaminemorpholide" "n,n'-dibutyl-n,n'-dicarboxymorpholide-ethylenediamine" "n,n'-1,2-ethanediylbis(n-butyl-4-morpholinecarboxamide)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -513530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     934.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=219080.0
 }

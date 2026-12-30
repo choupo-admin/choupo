@@ -35,6 +35,7 @@ groups
 aliases     ( "benzenamine, 4-pentyl-" "p-amylaniline" "p-pentylaniline" "4-amylaniline" "p-n-pentylaniline" "4-pentylphenylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -11520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     523.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=210970.0
 }

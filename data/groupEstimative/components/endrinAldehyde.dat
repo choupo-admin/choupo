@@ -36,6 +36,7 @@ groups
 aliases     ( "1,2,4-methenocyclopenta[cd]pentalene-5-carboxaldehyde, 2,2a,3,3,4,7-hexachlorodecahydro-, (1.alpha.,2.beta.,2a.beta.,4.beta.,4a.beta.,5.beta.,6a.beta.,6b.beta.,7r*)-" "agn-pc-03m6pc" "1,2,4-methenocyclopenta(cd)pentalene-5-carboxaldehyde, 2,2a,3,3,4,7-hexachlorodecahydro-, (1alpha,2beta,2abeta,4beta,4abeta,5beta,6abeta,6bbeta,7r*)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -107890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     447.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=165210.0
 }

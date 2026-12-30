@@ -35,6 +35,7 @@ groups
 aliases     ( "naphthalene, 1,4-dihydro-" "1,4-dihydro-naphthalene" "1,4-dihydronaphthalen" "zlchem 68" "delta2-dialin" "naphthalene,4-dihydro-" "1,4-dihydronaphthalene;dihydronaphthalene" "u920" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   120090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     367.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=222420.0
 }

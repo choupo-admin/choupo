@@ -35,6 +35,7 @@ groups
 aliases     ( "3,7-dimethyl-9-(2,6,6-trimethylcyclohexen-1-yl)nona-2,4,6,8-tetraenoic acid" "retisol-a" "stieva-a" "lsotretinoin" "accutane roche" "stieva-a forte" "tri-luma" "atra-iv" "ketrel" "11-cis retinoic acid" "3,7-dimethyl-9-(2,6,6-trimethylcyclohex-1-en-1-yl)nona-2,4,6,8-tetraenoic acid" "(2z,4z,6e,8z)-3,7-dimethyl-9-(2,6,6-trimethylcyclohexen-1-yl)nona-2,4,6,8-tetraenoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -252700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     942.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=107050.0
 }

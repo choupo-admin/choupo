@@ -35,6 +35,7 @@ groups
 aliases     ( "7-methoxy-3,7-dimethyl-octan-2-ol" "7-methoxy-3,7-dimethyloctan-2-ol" "methoxyelgenol" "elesant" "dihydromethoxyelgenol" "2-octanol, 7-methoxy-3,7-dimethyl-" "3,7-dimethyl-7-methoxy-2-octanol" "2-octanol, 3,7-dimethyl-7-methoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -574130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     588.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-202120.0
 }

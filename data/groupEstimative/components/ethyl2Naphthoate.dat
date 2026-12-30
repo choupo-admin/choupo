@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl naphthalene-2-carboxylate" "ethyl .beta.-naphthoate" "ethyl b-naphthoate" "ethyl beta-naphthoate" "2-naphthalenecarboxylicacid, ethyl ester" "2-naphthalenecarboxylic acid, ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -212800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     492.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-42360.0
 }

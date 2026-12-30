@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methyl-4-methylidene-hexane" "hexane, 2-methyl-4-methylene-" "2-methyl-4-methylidenehexane" "4-methyl-2-ethyl-1-pentene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -98090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     449.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=93330.0
 }

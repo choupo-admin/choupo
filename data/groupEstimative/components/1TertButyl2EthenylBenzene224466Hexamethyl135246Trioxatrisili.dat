@@ -40,6 +40,7 @@ groups
 aliases     ( "cyclotrisiloxane, 2,2,4,4,6,6-hexamethyl-, polymer with (1,1-dimethylethyl)ethenylbenzene and (1-methylethenyl)benzene" "cyclotrisiloxane, hexamethyl-, polymer with (1,1-dimethylethyl)ethenylbenzene and (1-methylethenyl)benzene" "1-ethenyl-2-tert-butyl-benzene; 2,2,4,4,6,6-hexamethyl-1,3,5,2,4,6-trioxatrisilinane; prop-1-en-2-ylbenzene" "1-tert-butyl-2-ethenylbenzene; 2,2,4,4,6,6-hexamethyl-1,3,5,2,4,6-trioxatrisilinane; prop-1-en-2-ylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -767660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1329.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-152080.0
 }

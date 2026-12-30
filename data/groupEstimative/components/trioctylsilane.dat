@@ -36,6 +36,7 @@ groups
 aliases     ( "trioctylsilicon" "silane, trioctyl-" "trioctylsilyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -594500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1163.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=98820.0
 }

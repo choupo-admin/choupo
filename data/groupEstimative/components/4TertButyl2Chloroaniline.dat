@@ -35,6 +35,7 @@ groups
 aliases     ( "4-tert-butyl-2-chloranyl-aniline" "4-tert-butyl-2-chloroaniline" "aniline, 4-tert-butyl-2-chloro-" "4-(tert-butyl)-2-chlorophenylamine" "benzenamine,2-chloro-4-(1,1-dimethylethyl)-" "aniline,4-tert-butyl-2-chloro- (6ci); (4-tert-butyl-2-chlorophenyl)amine;2-chloro-4-(1,1-dimethylethyl)aniline; 4-tert-butyl-2-chlorobenzenamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -26840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     472.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=183830.0
 }

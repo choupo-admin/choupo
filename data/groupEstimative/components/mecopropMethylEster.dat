@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-(4-chloranyl-2-methyl-phenoxy)propanoate" "mcpp-ester" "mecoprop-methyl" "mcpp ester" "mecoprop-methyl ester" "mecoprop-methyl [iso]" "mcpp methyl ester solution" "propanoic acid, 2-(4-chloro-2-methylphenoxy)-, methyl ester, (2r)-" "methyl 2-((4-chloro-o-tolyl)oxy)propionate" "methyl 2-(4-chloro-2-methylphenoxy)propioate" "methyl 2-(4-chloro-2-methylphenoxy)propanoate" "propionic acid, 2-((4-chloro-o-tolyl)oxy)-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -527300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     552.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-294850.0
 }

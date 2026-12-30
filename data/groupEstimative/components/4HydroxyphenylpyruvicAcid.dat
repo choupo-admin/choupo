@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(4-hydroxyphenyl)-2-oxidanylidene-propanoic acid" "testacid" "p-hydroxyphenylpyruvic acid" "4-hydroxyphenylpyruvate" "testacide" "3-(4-hydroxyphenyl)-2-oxopropanoic acid" "3-(p-hydroxyphenyl)pyruvic acid" "3-(4-hydroxyphenyl)pyruvic acid" "(p-hydroxyphenyl)pyruvic acid" "(p-hydroxyphenyl)-pyruvic acid" "pyruvic acid, p-hydroxyphenyl-" "3-(p-hydroxyphenyl)-2-oxopropanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -632720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     506.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-490140.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "n1,n1,n3,n3-tetramethylbutane-1,3-diamine" "n,n,n',n'-tetramethyl-1,3-butanediamine" "n,n,n',n'-tetramethyl-1,3-diaminobutane" "1,3-butanediamine, n,n,n',n'-tetramethyl-" "tetramethylbutane-1,3-diamine" "niax catalyst tmbda" "tetramethyl butanediamine" "n,n,n',n'-tetramethylbutane-1,3-diamine" "n,n,n1,n1-tetramethyl-1,3-diaminobutane" "n,n,n',n',1-pentamethyltrimethylenediamine" "1,3-diaminobutane, n,n,n',n'-tetramethyl-" "1,3-butanediamine, n1,n1,n3,n3-tetramethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -78670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     490.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=235600.0
 }

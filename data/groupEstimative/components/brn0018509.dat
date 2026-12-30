@@ -35,6 +35,7 @@ groups
 aliases     ( "benzo(h)naphtho(1,2-f)quinoline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   522420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     426.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=713110.0
 }

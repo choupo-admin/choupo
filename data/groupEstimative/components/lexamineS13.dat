@@ -35,6 +35,7 @@ groups
 aliases     ( "n-[3-(dimethylamino)propyl]octadecanamide" "stearamidopropyldimethylamine" "tegamine s 13" "stearamidopropyl dimethylamine" "octadecanamide, n-[3-(dimethylamino)propyl]-" "stearic 3-dimethylaminopropylamide" "octadecanoylamidopropyldimethylamine" "n-(3-dimethylamidopropyl)stearamide" "n-(3-dimethylaminopropyl)octadecamide" "n-[3-(dimethylamino)propyl]stearamide" "n-(3-dimethylaminopropyl)octadecanamide" "stearic acid, 3-dimethylaminopropylamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -509630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1135.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=214030.0
 }

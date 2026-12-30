@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methyl-2-phenyl-pyridine" "pyridine, methylphenyl-" "pyridine, 3-methyl-2-phenyl-" "methyl(phenyl)pyridine" "2-phenyl-beta-picoline" "agn-pc-0czk25" "bjatuppybzheio-uhfffaoysa-" "p805" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   203370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     417.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=342400.0
 }

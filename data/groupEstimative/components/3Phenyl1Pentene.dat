@@ -35,6 +35,7 @@ groups
 aliases     ( "pent-1-en-3-ylbenzene" "benzene, (1-ethyl-2-propenyl)-" "1-pentene, 3-phenyl-" "benzene,(1-ethyl-2-propen-1-yl)-" "1-pentene,3-phenyl- (7ci,8ci); benzene, (1-ethyl-2-propenyl)- (9ci); 3-phenyl-1-pentene;benzene, (1-ethylallyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   86310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     463.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=239550.0
 }

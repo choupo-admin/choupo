@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-octadec-9-enamide" "oleic acid amide" "oleylamide" "oleyl amide" "adogen 73" "crodamide o" "slip-eze" "armoslip cp" "9-octadecenamide, (z)-" "cis-9,10-octadecenoamide" "crodamide or" "(z)-9-octadecenamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -376420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     928.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=118430.0
 }

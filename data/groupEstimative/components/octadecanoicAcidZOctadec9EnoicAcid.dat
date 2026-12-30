@@ -35,6 +35,7 @@ groups
 aliases     ( "octadecanoic acid;(z)-octadec-9-enoic acid" "9-octadecenoic acid (9z)-, polymer with octadecanoic acid" "oleic acid, stearic acid polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1481310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1765.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-460120.0
 }

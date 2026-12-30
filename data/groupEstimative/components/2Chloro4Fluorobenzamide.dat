@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-4-fluoranyl-benzamide" "benzamide,2-chloro-4-fluoro-" "2-chloro-4-fluorobenzamide 97%" "n615" "2-chloro-4-fluorobenzamide;4-carbamoyl-3-chloro-1-fluorobenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -264860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     453.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-168000.0
 }

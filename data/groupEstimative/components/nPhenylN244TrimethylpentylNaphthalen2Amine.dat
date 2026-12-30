@@ -35,6 +35,7 @@ groups
 aliases     ( "pentanamine, 2,4,4-trimethyl-n-1-naphthalenyl-n-phenyl-" "2,4,4-trimethyl-n-1-naphthyl-n-phenylpentylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   167470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     730.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=584220.0
 }

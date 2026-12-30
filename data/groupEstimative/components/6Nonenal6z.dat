@@ -35,6 +35,7 @@ groups
 aliases     ( "non-6-enal" "6-nonenal, (6e)-" "6-nonenal,(z)- (8ci); (z)-6-nonenal; 6-nonenal, cis-; cis-6-nonenal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -197450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     518.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=5600.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "heptyl butanoate" "butanoic acid, heptyl ester" "butyric acid, heptyl ester" "butanoic acid, heptylester" "u491" "we(7:0/4:0)" "butyricacid, heptyl ester (6ci,7ci,8ci); heptyl butanoate; heptyl butyrate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -587650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     635.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-268630.0
 }

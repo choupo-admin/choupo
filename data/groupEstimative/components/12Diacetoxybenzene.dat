@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-acetyloxyphenyl) ethanoate" "o-diacetoxybenzene" "catechol diacetate" "o-phenylene diacetate" "1,2-benzenediol, diacetate" "(2-acetyloxyphenyl) acetate" "o-acetoxyphenyl acetate" "pyrocatechol, diacetate" "o-phenylene di(acetate)" "1,2-phenylene diacetate" "ambap635-67-6" "1,2-benzenediol,1,2-diacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -659230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     535.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-484640.0
 }

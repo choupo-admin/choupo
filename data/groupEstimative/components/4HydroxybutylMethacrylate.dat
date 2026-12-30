@@ -35,6 +35,7 @@ groups
 aliases     ( "4-oxidanylbutyl 2-methylprop-2-enoate" "4-hydroxybutyl 2-methylprop-2-enoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -562320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     561.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-351420.0
 }

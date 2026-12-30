@@ -35,6 +35,7 @@ groups
 aliases     ( "[6-(hydroxymethyl)pyridin-2-yl]methanol" "2,6-bis(hydroxymethyl)pyridine" "pyridine-2,6-diyldimethanol" "2,6-bis-(hydroxymethyl)pyridine" "2,6-dihydroxymethylpyridine" "[6-(hydroxymethyl)-2-pyridyl]methan-1-ol" "2,6-pyridine dimethanol" "(pyridine-2,6-diyl)dimethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -234420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     430.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-85750.0
 }

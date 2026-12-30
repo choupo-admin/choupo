@@ -35,6 +35,7 @@ groups
 aliases     ( "5-propylbenzene-1,3-diol" "divarin" "5-propylresorcinol" "agn-pc-0coh8j" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -347180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     453.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-171930.0
 }

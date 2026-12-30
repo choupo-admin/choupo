@@ -35,6 +35,7 @@ groups
 aliases     ( "octanoic acid, 1,1-dimethylethyl ester" "octanoic acid-tert butyl ester" "octanoic acid, tert-butyl ester" "octanoic acid tert-butyl ester" "octanoic acid,1-dimethylethyl ester" "octanoic acid,1,1-dimethylethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -617040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     635.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-257370.0
 }

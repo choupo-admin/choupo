@@ -35,6 +35,7 @@ groups
 aliases     ( "2,7-dimethyl-octa-3,5-diyne-2,7-diol" "2,7-dimethyloctadiyne-3,5-diol-2,7" "2,7-dimethyl-3,5-octadiyne-2,7-diol" "3,7-diol, 2,7-dimethyl-" "2,7-dimethyl-3,5-octadiyn-2,7-diol" "3,5-octadiyne-2,7-diol,2,7-dimethyl-" "3,5-octadiyne-2,7-diol, 2,7-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -27090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     513.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=170960.0
 }

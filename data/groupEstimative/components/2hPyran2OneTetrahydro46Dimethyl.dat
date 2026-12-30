@@ -35,6 +35,7 @@ groups
 aliases     ( "4,6-dimethyloxan-2-one" "hexanoic acid, 5-hydroxy-3-methyl-, .delta.-lactone" "agn-pc-0cqnod" "4,6-dimethyl-tetrahydro-pyran-2-one" "hexanoic acid, 5-hydroxy-3-methyl-, delta-lactone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -458790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     367.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-261370.0
 }

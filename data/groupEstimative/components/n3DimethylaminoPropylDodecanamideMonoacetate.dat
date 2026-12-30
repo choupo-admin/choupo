@@ -35,6 +35,7 @@ groups
 aliases     ( "n-[3-(dimethylamino)propyl]dodecanamide;ethanoic acid" "n-[3-(dimethylamino)propyl]dodecanamide acetate(1:1)" "n-[3-(dimethylamino)propyl]dodecanamide monoacetate" "dodecanamide, n-(3-(dimethylamino)propyl)-, monoacetate" "dodecanamide, n-(3-(dimethylamino)propyl)-, acetate (1:1)" "acetic acid; n-[3-(dimethylamino)propyl]dodecanamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -888960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1140.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-268320.0
 }

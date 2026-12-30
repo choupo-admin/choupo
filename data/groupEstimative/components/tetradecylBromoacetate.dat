@@ -35,6 +35,7 @@ groups
 aliases     ( "tetradecyl 2-bromanylethanoate" "bromoacetic acid, tetradecyl ester" "tetradecyl 2-bromoacetate" "acetic acid, bromo-, tetradecyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -664520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     881.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-212210.0
 }

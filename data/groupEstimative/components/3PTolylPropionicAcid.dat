@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(4-methylphenyl)propanoic acid" "3-(4-methylphenyl)propionic acid" "p-methylhydrocinnamic acid" "3-p-tolylpropanoic acid" "benzenepropanoic acid, 4-methyl-" "3-(p-tolyl)propanoic acid" "4-methylphenylpropionic acid" "4-methyl phenyl propionic acid" "3-p-tolylpropionic acid" "3-p-tolyl-propionic acid" "3-p-tolylpropanoic acid," "b-(p-tolyl)-propionic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -374940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     486.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-207810.0
 }

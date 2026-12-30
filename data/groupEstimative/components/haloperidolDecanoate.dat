@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-(4-chlorophenyl)-1-[4-(4-fluorophenyl)-4-oxidanylidene-butyl]piperidin-4-yl] decanoate" "haldol decanoate" "haldol decanoas" "kd 16" "4-(4-chlorophenyl)-1-(4-(4-fluorophenyl)-4-oxobutyl)-4-piperidyl decanoate" "decanoic acid, 4-(4-chlorophenyl)-1-(4-(4-fluorophenyl)-4-oxobutyl)-4-piperidinyl ester" "decanoic acid 4-(4-chlorophenyl)-1-[4-(4-fluorophenyl)-4-oxobutyl]-4-piperidinyl ester" "depot haloperidol" "haloperidol depot" "halomonth (tn)" "haloperidol decanoate (jan/usan)" "haloperidol decanoate [usan:ban:jan]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -731510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1316.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-88490.0
 }

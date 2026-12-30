@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r)-1-cyclohexylethanamine" "(r)-1-cyclohexylethylamine" "1-cyclohexyl-ethylamine" "(1r)-1-cyclohexylethylamine" "(s)-(+)-1-cyclohexylethylamine" "(r)-1-cyclohexylethanamine" "(1r)-1-cyclohexylethan-1-amine" "(s)-(+)-1-aminoethylcyclohexane" "(r)-(-)-" "a-methylcyclohexanemethylamine" "(r)-(-)-alpha-methylcyclohexanemethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -125620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     479.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=104940.0
 }

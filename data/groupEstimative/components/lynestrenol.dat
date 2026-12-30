@@ -35,6 +35,7 @@ groups
 aliases     ( "(8r,9s,10r,13s,14s,17r)-17-ethynyl-13-methyl-2,3,6,7,8,9,10,11,12,14,15,16-dodecahydro-1h-cyclopenta[a]phenanthren-17-ol" "linestrenol" "exluton" "ethynylestrenol" "lynoestrenol" "endometril" "exlution" "exlutona" "orgametil" "orgametril" "orgametrol" "3-desoxynorlutin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -19950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     704.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=380200.0
 }

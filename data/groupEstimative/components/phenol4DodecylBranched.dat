@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(3,5,7-trimethylnonyl)phenol" "agn-pc-03vch9" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -371470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     748.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=51150.0
 }

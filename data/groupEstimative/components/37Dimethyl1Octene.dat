@@ -35,6 +35,7 @@ groups
 aliases     ( "3,7-dimethyloct-1-ene" "1-octene, 3,7-dimethyl-" "diisoamylene" "2,6-dimethyl-7-octene" "1-octene,7-dimethyl-" "agn-pc-03v2kw" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -134860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     521.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=116280.0
 }

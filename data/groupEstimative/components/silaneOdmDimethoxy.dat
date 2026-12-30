@@ -40,6 +40,7 @@ groups
 aliases     ( "dimethoxy-methyl-octadecyl-silane" "dimethoxymethyloctadecylsilane" "methyloctadecyldimethoxysilane" "dimethoxy-methyl-octadecylsilane" "dimethoxy(methyl)(octadecyl)silane" "methyl-octadecyl-dimethoxysilane" "octadecyl-methyl-dimethoxysilane" "silane, dimethoxymethyloctadecyl-" "dimethoxy (methyl)(octadecyl)silane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -852830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1123.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-188820.0
 }

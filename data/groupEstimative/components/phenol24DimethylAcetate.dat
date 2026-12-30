@@ -35,6 +35,7 @@ groups
 aliases     ( "(2,4-dimethylphenyl) ethanoate" "2,4-dimethylphenyl acetate" "(2,4-dimethylphenyl) acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -353420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     478.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-183900.0
 }

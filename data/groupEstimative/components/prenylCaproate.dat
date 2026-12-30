@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylbut-2-enyl hexanoate" "prenyl hexanoate" "hexanoic acid, 3-methyl-2-butenyl ester" "3-methyl-2-butenyl hexanoate" "hexanoic acid, 3-methyl-2-buten-1-yl ester" "hexanoic acid,3-methyl-2-buten-1-yl ester" "hexanoicacid, 3-methyl-2-butenyl ester (9ci);3-methyl-2-butenyl hexanoate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -480220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     625.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-196960.0
 }

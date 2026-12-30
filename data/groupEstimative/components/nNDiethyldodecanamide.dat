@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyllauramide" "dodecanamide, n,n-diethyl-" "n,n-diethyllauramide" "n,n-diethyllaurylamide" "nopcogen 14-l" "dodecanamide,n-diethyl-" "n-lauroyldiethylamine" "n-dodecanoyldiethylamine" "dedoa n,n-diethyldodecanamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -418620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     822.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=65700.0
 }

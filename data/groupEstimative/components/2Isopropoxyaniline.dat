@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propan-2-yloxyaniline" "o-ipa" "o-isopropoxyaniline" "o-izopropoksyanilina [polish]" "aniline, o-isopropoxy-" "2-(1-methylethoxy)benzenamine" "benzenamine, 2-(1-methylethoxy)-" "2-(methylethoxy)phenylamine" "2-(propan-2-yloxy)aniline" "o-izopropoksyanilina" "2-isopropoxy-phenylamine" "(2-isopropoxyphenyl)amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -107740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     447.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=86690.0
 }

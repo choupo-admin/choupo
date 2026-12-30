@@ -35,6 +35,7 @@ groups
 aliases     ( "1-methyl-3-phenyl-2,3-dihydro-1h-indene" "1-methyl-3-phenyl-indane" "agn-pc-00kaa7" "indane, 1-methyl-3-phenyl-" "1-methyl-3-phenylindane" "1h-indene,2,3-dihydro-1-methyl-3-phenyl-" "1h-indene, 2,3-dihydro-1-methyl-3-phenyl-" "indan,1-methyl-3-phenyl- (6ci,7ci,8ci); 1-methyl-3-phenylindan;1-methyl-3-phenylindane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   140480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     427.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=352070.0
 }

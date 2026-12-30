@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(dimethylamino)-1-phenyl-propan-1-ol" "n-methylephedrine" "methylephedrin [german]" "2-(dimethylamino)-1-phenyl-1-propanol" "2-(dimethylamino)-1-phenylpropan-1-ol" "1-phenyl-2-dimethylaminopropanol" "benzyl alcohol, alpha-(1-(dimethylamino)ethyl)-" "(1r,2s)-(-)-n-methylephedrine" "benzenemethanol, .alpha.-[1-(dimethylamino)ethyl]-, [r-(r*,s*)]-" "(1s,2r)-2-(dimethylamino)-1-phenylpropan-1-ol" "benzyl alcohol, .alpha.-(1-(dimethylamino)ethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -129100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     525.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=123230.0
 }

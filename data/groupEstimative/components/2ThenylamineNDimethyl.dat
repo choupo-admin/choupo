@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethyl-1-thiophen-2-yl-methanamine" "2-(dimethylaminomethyl)thiophene" "2-thenylamine, n,n-dimethyl-" "n,n-dimethyl(2-thienylmethyl)amine" "n,n-dimethyl-1-(thiophen-2-yl)methanamine" "n,n-dimethyl(2-thienyl)methanamine" "2-thiophenemethanamine,n,n-dimethyl-" "n,n-dimethyl-1-thiophen-2-ylmethanamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   109890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     405.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=253250.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1,4-dioxacyclotridecane-5,13-dione" "azelaic acid, cyclic ethylene ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -848750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     758.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-583140.0
 }

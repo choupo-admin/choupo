@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-ditert-butyl-5-propan-2-yl-phenol" "phenol, 2,4-bis(1,1-dimethylethyl)-5-(1-methylethyl)-" "2,4-ditert-butyl-5-propan-2-ylphenol" "2,4-bis(1,1-dimethylethyl)-5-(1-methylethyl)phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -380710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     638.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=34030.0
 }

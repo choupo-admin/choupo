@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylheptan-1-ol" "1-heptanol, 2-methyl" "1-heptanol, 2-methyl-" "1-heptanol, 2-methyl-, (2r)-" "agn-pc-00knjb" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -365960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     508.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-122780.0
 }

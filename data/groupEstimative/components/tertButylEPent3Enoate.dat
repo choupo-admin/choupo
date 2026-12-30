@@ -35,6 +35,7 @@ groups
 aliases     ( "tert-butyl pent-3-enoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -437900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     512.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-202410.0
 }

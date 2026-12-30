@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-2-[(e)-dodec-9-enoxy]oxane" "2h-pyran, 2-((9e)-9-dodecen-1-yloxy)tetrahydro-" "(e)-2-((9-dodecenyl)oxy)tetrahydro-2h-pyran" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -486890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     741.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=5810.0
 }

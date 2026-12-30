@@ -35,6 +35,7 @@ groups
 aliases     ( "4-prop-2-enylphenol" "4-allylphenol" "p-allylphenol" "p-hydroxyallylbenzene" "phenol, 4-(2-propenyl)-" "phenol, p-allyl-" "gamma-(p-hydroxyphenyl)-alpha-propylene" ".gamma.-(p-hydroxyphenyl)-.alpha.-propylene" "p-chavicol" "4-allyl-phenol" "4-(2-propenyl)phenol" "agn-pc-0cpshx" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -44440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     422.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=70530.0
 }

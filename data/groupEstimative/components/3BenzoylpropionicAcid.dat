@@ -35,6 +35,7 @@ groups
 aliases     ( "4-oxidanylidene-4-phenyl-butanoic acid" "4-oxo-4-phenylbutanoic acid" "4-oxo-4-phenylbutyric acid" "3-benzoylpropanoic acid" "beta-benzoylpropionic acid" "benzoylpropionic acid" "benzenebutanoic acid, .gamma.-oxo-" "propanoic acid, 3-benzoyl-" "propionic acid, 3-benzoyl-" ".beta.-benzoylpropionic acid" "4-phenyl-4-oxobutyric acid" "agn-pc-00f3pq" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -476050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     518.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-327100.0
 }

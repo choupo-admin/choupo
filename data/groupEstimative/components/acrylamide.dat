@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-2-enamide" "propenamide" "acrylic amide" "ethylenecarboxamide" "acrylic acid amide" "akrylamid" "vinyl amide" "propeneamide" "acrylagel" "optimum" "2-propeneamide" "acrylamide solution" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -58610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     346.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-250.0
 }

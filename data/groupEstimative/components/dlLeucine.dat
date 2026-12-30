@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-4-methyl-pentanoic acid" "leucine" "leucine, dl-" "2-amino-4-methylpentanoic acid" "leucine,d" "(rs)-leucine" "leucine, d-" "(+-)-leucine" "dl-2-amino-4-methylpentanoic acid" "l-(1-13c)leucine" "l-(1-14c)leucine" "(r)-leucine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -494210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     475.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-282700.0
 }

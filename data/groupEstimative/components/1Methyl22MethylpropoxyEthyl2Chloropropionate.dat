@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(2-methylpropoxy)propan-2-yl 2-chloranylpropanoate" "propanoic acid, 2-chloro-, 1-methyl-2-(2-methylpropoxy)ethyl ester" "1-(2-methylpropoxy)propan-2-yl 2-chloropropanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -730810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     612.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-401300.0
 }

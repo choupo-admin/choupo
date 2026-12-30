@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-3-(phenylmethyl)phenol" "agn-pc-02rvgl" "phenol,chloro(phenylmethyl)- (9ci)" "cresol,chloro-a-phenyl- (6ci,7ci,8ci);benzylchlorophenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -43110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     503.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=107220.0
 }

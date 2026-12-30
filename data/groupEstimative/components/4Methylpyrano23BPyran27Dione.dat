@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methyl-2h,7h-pyrano-[2,3-b]pyran-2,7-dione" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -538440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     382.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-397930.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[[2,4-bis(azanyl)phenyl]methyl]benzene-1,3-diamine" "4,4'-methanediyldibenzene-1,3-diamine" "4,4'-methylenedi-m-phenylenediamine" "ar,ar,ar',ar'-tetraaminodiphenylmethane" "4-[(2,4-diaminophenyl)methyl]benzene-1,3-diamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   250690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     631.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=510680.0
 }

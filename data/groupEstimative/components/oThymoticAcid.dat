@@ -35,6 +35,7 @@ groups
 aliases     ( "6-methyl-2-oxidanyl-3-propan-2-yl-benzoic acid" "o-thymotinic acid" "orthothymotic acid" "2-hydroxy-3-isopropyl-6-methylbenzoic acid" "o-thymolcarboxylic acid" "2-thymolcarboxylic acid" "2-thymotic acid" "3-isopropyl-6-methylsalicylic acid" "6-methyl-3-isopropylsalicylic acid" "3-hydroxy-2-p-cymenecarboxylic acid" "3-isopropyl-6 methyl salicylic acid" "p-cymene-2-carboxylic acid, 3-hydroxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -589640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     535.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-366080.0
 }

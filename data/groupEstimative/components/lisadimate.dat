@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-bis(oxidanyl)propyl 4-azanylbenzoate" "glyceryl paba" "glycerol 1-(p-aminobenzoate)" "1,2,3-propanetriol, 1-(4-aminobenzoate)" "glyceryl p-aminobenzoate" "glyceryl paraaminobenzoate" "lisadimatum [inn-latin]" "glyceryl para-aminobenzoate" "monoglycerol p-aminobenzoate" "glycerol 1-(4-aminobenzoate)" "2,3-dihydroxypropyl 4-aminobenzoate" "(+-)-glycerol 1-(p-aminobenzoate)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -617900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     628.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-383900.0
 }

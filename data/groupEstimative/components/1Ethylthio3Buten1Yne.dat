@@ -35,6 +35,7 @@ groups
 aliases     ( "4-ethylsulfanylbut-1-en-3-yne" "but-3-en-1-ynyl ethyl sulfide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   272430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     418.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=323400.0
 }

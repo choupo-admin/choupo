@@ -35,6 +35,7 @@ groups
 aliases     ( "[(e)-3-phenylprop-1-enyl]benzene" "1,1'-prop-1-ene-1,3-diyldibenzene" "benzene, 1,1'-(1-propene-1,3-diyl)bis-" "propene,3-diphenyl-" "[(e)-3-phenyl-prop-1-enyl]-benzene" "benzene,1'-(1-propene-1,3-diyl)bis-" "benzene, 1,1'-(1-propene-1,3-diyl)bis-, (e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   237350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     520.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=380460.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3,3,4,4,5,5,6,6,6-nonakis(fluoranyl)hexyl 2-methylprop-2-enoate" "3,3,4,4,5,5,6,6,6-nonafluorohexyl methacrylate" "2-(nonafluorobutyl)ethyl methacrylate" "2-(perfluorobutyl)ethyl methacrylate" "1h,1h,2h,2h-perfluorohexyl methacrylate" "3,3,4,4,5,5,6,6,6-nonafluorohexyl 2-methylprop-2-enoate" "2-propenoic acid, 2-methyl-, 3,3,4,4,5,5,6,6,6-nonafluorohexyl ester" "methacrylic acid, 3,3,4,4,5,5,6,6,6-nonafluorohexyl ester" "2-propenoic acid,2-methyl-, 3,3,4,4,5,5,6,6,6-nonafluorohexyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2251360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     717.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1939690.0
 }

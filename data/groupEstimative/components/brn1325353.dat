@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(aziridin-1-yl)-n-[[4-[[2-(aziridin-1-yl)ethanoylamino]methyl]cyclohexyl]methyl]ethanamide" "n,n'-bis-aziridinylacetyl-1,4-cyclohexyldimethylenediamine" "1-aziridineacetamide, n,n'-(1,4-cyclohexylenedimethylene)bis-" "acetamide, n,n'-(1,4-cyclohexylenedimethylene)bis(2-(1-aziridinyl)-" "n,n'-(1,4-cyclohexylenedimethylene)bis(2-(1-aziridinyl)acetamide)" "trans-n,n'-(1,4-cyclohexylenedimethylene)bis(1-aziridineacetamide)" "1-aziridineacetamide, n,n'-(1,4-cyclohexylenedimethylene)bis-, trans-" "n,n'-(cyclohexane-1,4-diyldimethanediyl)bis[2-(aziridin-1-yl)acetamide]" "2-(aziridin-1-yl)-n-[[4-[[[2-(aziridin-1-yl)acetyl]amino]methyl]cyclohexyl]methyl]acetamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -124150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     737.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=404200.0
 }

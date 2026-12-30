@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-but-2-enedioic acid;4-[2-[phenyl-[3-(trifluoromethyl)phenyl]methoxy]ethyl]morpholine" "morpholine, 4-(2-(alpha-(alpha,alpha,alpha-trifluoro-m-tolyl)benzyloxy)ethyl)-, fumarate" "(e)-but-2-enedioic acid; 4-[2-[phenyl-[3-(trifluoromethyl)phenyl]methoxy]ethyl]morpholine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1490270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1093.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-966080.0
 }

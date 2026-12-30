@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanyl-4-chloranyl-1-methoxy-benzene" "2-bromo-4-chloro-1-methoxybenzene" "4-chloro-2-bromoanisole" "benzene, 2-bromo-4-chloro-1-methoxy-" "u386" "1-bromo-5-chloro-2-methoxybenzene;2-bromo-4-chloro-1-methoxybenzene;2-bromo-4-chloroanisole;4-chloro-2-bromoanisole;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -95850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     405.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1400.0
 }

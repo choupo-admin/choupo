@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(2-azanyl-4-methyl-pentanoyl)amino]ethanoic acid" "d-leucylglycine" "leu-gly" "n-dl-leucylglycine" "leucylglycine" "d-leu-gly" "2-[(2-amino-4-methylpentanoyl)amino]acetic acid" "l-leucyglycine" "h-dl-leu-gly-oh" "dl-leu-gly" "glycine, n-dl-leucyl-" "(2-amino-4-methylpentanamido)acetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -594600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     620.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-305390.0
 }

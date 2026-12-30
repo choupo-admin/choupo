@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(2-hydroxyethyl)-2-oxidanyl-benzamide" "salicylic acid ethanolamide" "2-salicylamidoethanol" "salicylic acid monoethanol amide" "salicylhydroxyethylamide" "salicylamide, n-(2-hydroxyethyl)-" "2-hydroxy-n-(2'-hydroxyethyl)benzamide" "s2-2" "salicylic acid monoethanolamide" "n-(beta-hydroxyethyl)salicylamide" "benzamide, 2-hydroxy-n-(2-hydroxyethyl)-" "2-hydroxy-n-(2-hydroxyethyl)benzenecarboxamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -381210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     544.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-193660.0
 }

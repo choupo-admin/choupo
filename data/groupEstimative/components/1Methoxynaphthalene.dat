@@ -35,6 +35,7 @@ groups
 aliases     ( "naphthalene, 1-methoxy-" "methyl 1-naphthyl ether" ".alpha.-methoxynaphthalene" "methoxynaphthalene" "1-methoxy naphthalene" "alpha-methoxynaphthalene" "alpha-naphthyl methyl ether" "1-methoxynapthalene" "1-methoxy-naphthalene" "naphthalene, methoxy-" "agn-pc-00b8nd" ".alpha.-naphthyl methyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   13540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     374.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=146170.0
 }

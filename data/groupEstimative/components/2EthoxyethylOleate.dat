@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethoxyethyl octadec-9-enoate" "2-ethoxyethyl (z)-octadec-9-enoate" "9-octadecenoic acid (9z)-, 2-ethoxyethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -829690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1068.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-200790.0
 }

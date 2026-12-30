@@ -35,6 +35,7 @@ groups
 aliases     ( "7-bromanylheptan-1-ol" "1-heptanol, 7-bromo-" "7-bromoheptan-1-ol" "7-bromoheptanol;" "agn-pc-0cqx0y" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -313710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     530.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-114440.0
 }

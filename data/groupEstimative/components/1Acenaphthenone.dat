@@ -35,6 +35,7 @@ groups
 aliases     ( "2h-acenaphthylen-1-one" "acenaphthenone" "1(2h)-acenaphthylenone" "7-acenaphthenone" "2-acenaphthenone" "1,2-dihydroacenaphthylen-1-one" "acenaphthylen-1(2h)-one" "acenaphthen-1-one" "1-ketoacenaphthalene" "1(2h)-acenaphthylenone (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   75250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     249.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=207930.0
 }

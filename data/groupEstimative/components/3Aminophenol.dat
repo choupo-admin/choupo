@@ -35,6 +35,7 @@ groups
 aliases     ( "3-azanylphenol" "m-aminophenol" "m-hydroxyaniline" "phenol, 3-amino-" "3-hydroxyaniline" "1-amino-3-hydroxybenzene" "3-amino-1-hydroxybenzene" "fouramine eg" "futramine eg" "fourrine eg" "pelagol eg" "tertral eg" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -74160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     361.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=23880.0
 }

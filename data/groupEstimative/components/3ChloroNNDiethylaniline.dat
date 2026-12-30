@@ -35,6 +35,7 @@ groups
 aliases     ( "3-chloranyl-n,n-diethyl-aniline" "aniline, m-chloro-n,n-diethyl-" "aniline, m-chloro-n,n-diethyl-," "n-(3-chlorophenyl)-n,n-diethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   27120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=234950.0
 }

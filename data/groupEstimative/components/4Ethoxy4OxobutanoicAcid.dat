@@ -35,6 +35,7 @@ groups
 aliases     ( "4-ethoxy-4-oxidanylidene-butanoic acid" "monoethyl succinate" "ethyl hydrogen succinate" "butanedioic acid, monoethyl ester" "butanedioic acid, 1-ethyl ester" "4-ethoxy-4-oxo-butyric acid" "agn-pc-04y262" "3-(ethoxycarbonyl)propanoic acid" "o532" "(2r,3r)-2,3-dideuterio-4-ethoxy-4-oxobutanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -834720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     494.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-654640.0
 }

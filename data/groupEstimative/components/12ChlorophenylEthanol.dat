@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(2-chlorophenyl)ethan-1-ol" "2-chloro-alpha-methylbenzyl alcohol" "1-(2-chlorophenyl)-1-ethanol" "benzenemethanol, 2-chloro-.alpha.-methyl-" "benzyl alcohol, o-chloro-.alpha.-methyl-" "agn-pc-0daukb" "1-(2-chloro-phenyl)-ethanol" "ddubovlgcyuyfx-uhfffaoysa-" "1-(2-chlorophenyl)ethyl alcohol" "benzenemethanol,2-chloro-a-methyl-" "2-chlorophenyl methyl carbinol" "1-(2-chlorophenyl)-1-deuterioethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -156640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     429.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-31930.0
 }

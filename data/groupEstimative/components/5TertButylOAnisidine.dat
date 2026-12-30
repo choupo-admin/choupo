@@ -35,6 +35,7 @@ groups
 aliases     ( "4-tert-butyl-2-methoxy-aniline" "agn-pc-03nbid" "4-tert-butyl-2-methoxyaniline" "benzenamine, 4-(1,1-dimethylethyl)-2-methoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -163960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     489.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=99180.0
 }

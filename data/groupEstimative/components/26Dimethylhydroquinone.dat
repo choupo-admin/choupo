@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-dimethylbenzene-1,4-diol" "m-xylene-2,5-diol" "m-xylohydroquinone" "1,4-benzenediol, 2,6-dimethyl-" "m-xhq" "2,6-xylohydroquinone" "metaxylohydroquinone" "2,6-xyloquinol" "dmhq" "mxhq" "2,6-dimethyl-p-benzohydroquinone" "3,5-dimethylhydroquinone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -338010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     407.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-189980.0
 }

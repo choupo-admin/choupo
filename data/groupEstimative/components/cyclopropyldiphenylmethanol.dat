@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopropyl(diphenyl)methanol" "cyclopropyldiphenylcarbinol" "cyclopropyl diphenyl carbinol" "methanol, cyclopropyldiphenyl-" "alpha-cyclopropylbenzhydrylic alcohol" "diphenyl cyclopropyl carbinol" "alpha-cyclopropyl-alpha-phenylbenzyl alcohol" "benzyl alcohol, alpha-cyclopropyl-alpha-phenyl-" "benzenemethanol, alpha-cyclopropyl-alpha-phenyl-" "cyclopropyldiphenylmethan-1-ol" "benzenemethanol, a-cyclopropyl-a-phenyl-" ".alpha.-cyclopropyl-.alpha.-phenylbenzyl alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   11310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     488.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=235430.0
 }

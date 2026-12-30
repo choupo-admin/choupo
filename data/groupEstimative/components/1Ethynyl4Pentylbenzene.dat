@@ -35,6 +35,7 @@ groups
 aliases     ( "1-ethynyl-4-pentyl-benzene" "4-pentylphenylacetylene" "4-n-pentylphenylacetylene" "4-(pent-1-yl)phenylacetylene" "4-amylphenylacetylene" "p-ethynylpentylbenzene" "1-ethynyl-4-(pent-1-yl)benzene" "o121" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   205310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     519.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=384430.0
 }

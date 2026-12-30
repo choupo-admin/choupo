@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-methylphenyl) benzoate" "4-methylphenyl benzoate" "benzoic acid, 4-methylphenyl ester" "p-cresol benzoate" "p-cresyl benzoate" "4-cresyl benzoate" "benzoic acid, p-tolyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -187980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     533.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-28180.0
 }

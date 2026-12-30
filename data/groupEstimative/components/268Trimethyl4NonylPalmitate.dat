@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6,8-trimethylnonan-4-yl hexadecanoate" "2,6,8-trimethylnonan-4-yl palmitate" "hexadecanoic acid 3,5-dimethyl-1-(2-methylpropyl)hexyl ester" "hexadecanoic acid, 3,5-dimethyl-1-(2-methylpropyl)hexyl ester" "3,5-dimethyl-1-(2-methylpropyl)hexyl palmitate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -959650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1259.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-135250.0
 }

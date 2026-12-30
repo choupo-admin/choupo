@@ -35,6 +35,7 @@ groups
 aliases     ( "13-(chloromethyl)-4,6a,11,11,14b-pentamethyl-2,3-bis(oxidanyl)-2,3,4a,5,6,7,8,9,10,12,12a,13,14,14a-tetradecahydro-1h-picene-4,8a-dicarboxylic acid" "senegin" "27-noro-13-ene-23,28-dioic acid, 12-(chloromethyl)-2-beta,3-beta-dihydroxy-" "13-(chloromethyl)-2,3-dihydroxy-4,6a,11,11,14b-pentamethyl-2,3,4a,5,6,7,8,9,10,12,12a,13,14,14a-tetradecahydro-1h-picene-4,8a-dicarboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1373390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1297.92;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-615630.0
 }

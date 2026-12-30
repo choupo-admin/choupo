@@ -35,6 +35,7 @@ groups
 aliases     ( "n-methylprop-2-yn-1-amine" "2-propyn-1-amine, n-methyl-" "3-methylamino-1-propyne" "methyl-prop-2-ynyl-amine" "n-methyl-n-prop-2-ynylamine (n-methylpropargylamine)" "methyl(propargyl)amine" "methyl(2-propynyl)amine" "3-methylaminoprop-1-yne" "n-methylpropyn-2-ylamine" "n-methyl-n-propargylamine" "n-(2-propynyl)methylamine" "n-methyl-n-2-propynylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   219480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     321.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=295260.0
 }

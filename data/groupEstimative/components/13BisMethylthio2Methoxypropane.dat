@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxy-1,3-bis(methylsulfanyl)propane" "2-methoxy-1,3-bis(methylthio)propane" "1,3-bis-(methylthio)-2-methoxypropane" "propane, 2-methoxy-1,3-bis(methylthio)-" "moisorxuyshxru-uhfffaoysa-" "propane,2-methoxy-1,3-bis(methylthio)-" "2-methoxy-1,3-bis(methylsulfanyl)-propane" "ether,methyl 2-(methylthio)-1-[(methylthio)methyl]ethyl (8ci);1,3-bis(methylthio)-2-methoxypropane; 2-methoxy-1,3-bis(methylthio)propane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -220930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     514.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-41560.0
 }

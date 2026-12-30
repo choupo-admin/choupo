@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-diaminomethylcyclohexane" "2,4-diamino-1-methylcyclohexane" "4-methyl-1,3-cyclohexanediamine" "2,4-cyclohexanediamine, 1-methyl-" "1,3-cyclohexanediamine, 4-methyl- (8ci,9ci)" "1,3-diamino-4-methylcyclohexane;1-methyl-2,4-diaminocyclohexane; 2,4-diamino-1-methylcyclohexane;2,4-diaminomethylcyclohexane; 4-methyl-1,3-cyclohexanediamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -106590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     416.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=149990.0
 }

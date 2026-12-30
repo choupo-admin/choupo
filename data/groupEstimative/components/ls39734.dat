@@ -35,6 +35,7 @@ groups
 aliases     ( "4-oxidanyl-3-[3-[4-(trifluoromethyl)phenyl]-1,2,3,4-tetrahydronaphthalen-1-yl]chromen-2-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -804550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     740.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-428370.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-n,n-diethyl-3-oxidanylidene-butanamide" "2-chloro-nn-diethylacetoacetamide" "2-chloro-n,n-diethylacetoacetamide" "butanamide, 2-chloro-n,n-diethyl-3-oxo-" "2-chloro-n,n-diethyl-3-oxobutyramide" "acetoacetamide, 2-chloro-n,n-diethyl-" "alpha-chloroacetoacetic acid diethylamide" "alpha-chloracetessigsaeurediaethylamid [german]" "alpha-chloracetessigsaeurediaethylamid" "butanamide,2-chloro-n,n-diethyl-3-oxo-" "butanamide, 2-chloro-n,n-diethyl-3-oxo- (9ci)" "acetoacetamide,2-chloro-n,n-diethyl- (7ci,8ci); n,n-diethyl-2-chloroacetoacetamide; a-chloro-n,n-diethylacetoacetamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -387100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     560.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-144950.0
 }

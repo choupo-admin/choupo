@@ -35,6 +35,7 @@ groups
 aliases     ( "5-bromanylbicyclo[2.2.1]hept-2-ene" "bicyclo(2.2.1)hept-2-ene, 5-bromo-, exo-" "6-bromobicyclo[2.2.1]hept-2-ene" "bicyclo[2.2.1]hept-2-ene,5-bromo-,endo-" "bicyclo[2.2.1]hept-2-ene,5-bromo-,exo-" "bicyclo(2.2.1)hept-2-ene, 5-bromo-, endo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   15400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     239.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=154030.0
 }

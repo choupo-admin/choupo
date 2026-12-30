@@ -35,6 +35,7 @@ groups
 aliases     ( "1-ethoxy-3-methyl-butane" "1-ethoxy-3-methylbutane" "ethyl isoamyl ether" "isopentyl ethyl ether" "ether, ethyl isopentyl" "butane, 1-ethoxy-3-methyl- (9ci)" "butane, 1-ethoxy-3-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -325310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     430.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-99380.0
 }

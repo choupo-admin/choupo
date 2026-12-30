@@ -35,6 +35,7 @@ groups
 aliases     ( "quinoline, 1,2,3,4-tetrahydro-2,7-dimethyl-" "agn-pc-02tg1e" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   47670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     389.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=271250.0
 }

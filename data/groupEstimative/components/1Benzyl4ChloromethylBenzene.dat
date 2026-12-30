@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(chloromethyl)-4-(phenylmethyl)benzene" "p-(chloromethyl)diphenylmethane" "benzene, 1-(chloromethyl)-4-(phenylmethyl)-" "benzene,1-(chloromethyl)-4-(phenylmethyl)-" "p-(chloromethyl)diphenylmethane;1-(chloromethyl)-4-(phenylmethyl)benzene;1-benzyl-4-(chloromethyl)benzene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   113560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     515.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=270260.0
 }

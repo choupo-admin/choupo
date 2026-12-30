@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-phenylphenoxy)ethanol" "ethanol, 2-(2-biphenylyloxy)-" "ethyl alcohol, 2-(o-biphenylyloxy)-" "ethyl alcohol, 2-(o-phenyl)phenoxy-" "beta-hydroxyethyl ether of o-phenylphenol" ".beta.-hydroxyethyl ether of o-phenylphenol" "2-(2-biphenylyloxy)ethanol" "ethanol, 2-([1,1'-biphenyl]-2-yloxy)-" "ethanol, 2-((1,1'-biphenyl)-2-yloxy)-" "ethanol,1'-biphenyl]-2-yloxy)-" "ethanol, 2-((1,1'-biphenyl)-2-yloxy)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -155150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     544.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=40370.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-oxidanylidenepropanoic acid" "2-oxopropanoic acid" "pyroracemic acid" "acetylformic acid" "2-oxopropionic acid" "alpha-ketopropionic acid" "pyruvate" "2-ketopropionic acid" "propanoic acid, 2-oxo-" "2-oxopropanoate" "2-oxopropansaeure" "2-oxopropionsaeure" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -568100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     352.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-498450.0
 }

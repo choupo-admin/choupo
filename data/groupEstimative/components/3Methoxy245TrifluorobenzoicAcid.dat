@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4,5-tris(fluoranyl)-3-methoxy-benzoic acid" "2,4,5-trifluoro-3-methoxybenzoic acid" "2,4,5-trifluoro-m-anisic acid" "2,4,5-trifluoro-3-methoxy-benzoic acid" "3-methoxy-2,4,5-trifluorobenzoicacid" "2,4,5-trifluoro-3-methoxy benzoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1088620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     496.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-942970.0
 }

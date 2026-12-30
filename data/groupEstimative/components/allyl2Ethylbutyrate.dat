@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-2-enyl 2-ethylbutanoate" "allyl 2-ethyl butyrate" "butanoic acid, 2-ethyl-, 2-propenyl ester" "butyric acid, 2-ethyl-, allyl ester (8ci)" "butanoic acid, 2-ethyl-, 2-propen-1-yl ester" "2-propenyl 2-ethylbutyrate" "2-propenyl 2-ethylbutanoate" "butyric acid, 2-ethyl-, 2-propenyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -426220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     543.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-200070.0
 }

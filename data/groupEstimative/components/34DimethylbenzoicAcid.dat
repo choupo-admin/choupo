@@ -35,6 +35,7 @@ groups
 aliases     ( "benzoic acid, 3,4-dimethyl-" "1-carboxy-3,4-dimethylbenzene" "o-xylene-4-carboxylic acid" "3,4-dimethyl-benzoic acid" "asym.-o-xylylic acid" "asym-o-xylylic acid" "benzoic acid,3,4-dimethyl-" "benzoic acid, 3,4-dimethyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -365770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     440.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-225860.0
 }

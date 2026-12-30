@@ -35,6 +35,7 @@ groups
 aliases     ( "6-methylhept-2-yne" "2-heptyne, 6-methyl-" "hiealulikydrqn-uhfffaoysa-" "ch3c.equiv.c(ch2)2ch(ch3)2" "ch3c.$.c(ch2)2ch(ch3)2" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   58570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     429.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=216840.0
 }

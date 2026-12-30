@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[[4-(dimethylamino)phenyl]methyl]-n,n-dimethyl-aniline" "michler's base" "methane base" "4,4'-methylenebis(n,n-dimethylaniline)" "tetrabase" "methylene base" "michler's hydride" "michler's methane" "reduced michler's ketone" "4,4'-methylenebis(n,n-dimethyl)benzenamine" "4,4'-tetramethyldiaminodiphenylmethane" "4,4'-bis(dimethylamino)diphenylmethane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   190970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     625.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=519380.0
 }

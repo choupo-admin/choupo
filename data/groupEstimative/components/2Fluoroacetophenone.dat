@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(2-fluorophenyl)ethanone" "o-fluoroacetophenone" "1-(2-fluorophenyl)ethan-1-one" "1-acetyl-2-fluorobenzene" "2 -fluoroacetophenone" "2--fluoroacetophenone" "2-fluoro acetophenone" "2'-fluoro-acetophenone" "2'-fluoro acetophenone" "1-(2-fluorophenyl)-ethanone" "1-(2-fluorophenyl)-1-oxoethane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -292080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     413.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-204470.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "bis[2-[2-(2-butoxyethoxy)ethoxy]ethyl] butanedioate" "butanedioic acid, bis(2-(2-(2-butoxyethoxy)ethoxy)ethyl) ester" "dibutylcarbityl succinate" "bis[2-[2-(2-butoxyethoxy)ethoxy]ethyl] succinate" "butanedioic acid, bis[2-[2-(2-butoxyethoxy)ethoxy]ethyl] ester" "butanedioic acid, 1,4-bis(2-(2-(2-butoxyethoxy)ethoxy)ethyl) ester" "butanedioic acid, 1,4-bis[2-[2-(2-butoxyethoxy)ethoxy]ethyl] ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1966570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1261.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1099540.0
 }

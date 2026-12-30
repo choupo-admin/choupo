@@ -35,6 +35,7 @@ groups
 aliases     ( "nonanoic acid, butyl ester" "butyl pelargonate" "butyl nonan-1-oate" "n-butyl nonanoate" "nonanoic acid butyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -628930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     713.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-251790.0
 }

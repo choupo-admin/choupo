@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-1-ynylbenzene" "methylphenylacetylene" "benzene, 1-propynyl-" "benzene, propynyl-" "1-phenylpropyne-1" "prop-1-ynyl-benzene" "prop-1-yn-1-ylbenzene" "1-methyl-2-phenylacetylene" "ghl.pd_mitscher_leg0.471" "propine, 1-phenyl- (3ci);1-phenyl-1-propyne;1-propynylbenzene;3-phenyl-2-propyne;methylphenylacetylene;phenylmethylacetylene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   279740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     371.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=340110.0
 }

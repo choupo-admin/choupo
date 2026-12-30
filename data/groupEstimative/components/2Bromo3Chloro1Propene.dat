@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanyl-3-chloranyl-prop-1-ene" "2-bromo-3-chloropropene" "2-bromo-3-chloropropene-1" "2-bromo-3-chloroprop-1-ene" "1-propene, 2-bromo-3-chloro-" "2-brom-3-chlorpropen" "1-propene,2-bromo-3-chloro- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   20980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     348.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=56060.0
 }

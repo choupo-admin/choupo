@@ -35,6 +35,7 @@ groups
 aliases     ( "n-[2-[ethyl-(3-methylphenyl)amino]ethyl]ethanamide" "acetamide, n-(2-(ethyl(3-methylphenyl)amino)ethyl)-" "acetamide, n-[2-[ethyl(3-methylphenyl)amino]ethyl]-" "n-[2-(n-ethyl-3-methylanilino)ethyl]acetamide" "n-[2-[ethyl-(3-methylphenyl)amino]ethyl]acetamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -78170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     633.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=232610.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "phenol, 2-(1,1-dimethylethyl)-" "2-(tert-butyl)phenol" "phenol, o-tert-butyl-" "2-t-butylphenol" "o-t-butylphenol" "o-tert-butylphenol" "phenol, o-(tert-butyl)-" "2-(1,1-dimethylethyl)phenol" "2-tert-butyl-1-hydroxybenzene" "benzene, 1-tert-butyl-2-hydroxy-" "tert-butylphenol" "l341" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -199260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     426.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-6050.0
 }

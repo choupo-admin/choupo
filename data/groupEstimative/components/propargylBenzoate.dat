@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-2-ynyl benzoate" "2-propynyl benzoate" "prop-2-yn-1-yl benzoate" "2-propyn-1-ol, benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -38580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     459.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=58430.0
 }

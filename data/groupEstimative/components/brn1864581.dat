@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-methyl-6-methylidene-octyl) ethanoate" "3-methylene-7-methyloctan-7-yl acetate" "2-methyl-6-methylene-2-octanol acetate (ester)" "2-octanol, 2-methyl-6-methylene-, acetate (ester)" "(2-methyl-6-methylideneoctyl) acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -497930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     656.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-183360.0
 }

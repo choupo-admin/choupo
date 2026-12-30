@@ -35,6 +35,7 @@ groups
 aliases     ( "aziridin-1-yl(naphthalen-2-yl)methanone" "aziridine, 1-(2-naphthoyl)-" "1-(2-naphthoyl)-aziridine" "1-(2-naphthalenylcarbonyl)aziridine" "aziridine, 1-(2-naphthalenylcarbonyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   158730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     415.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=330430.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-acetyloxycyclohexyl) ethanoate" "1,2-cyclohexanediol, diacetate, cis-" "cyclohexane, 1,2-diacetoxy-, trans-" "1,2-cyclohexanediol diacetate, trans-" "(2-acetyloxycyclohexyl) acetate" "1,2-cyclohexanol diacetate, cis-" "cyclohexane-cic-1,2-diol diacetate" "[(1s,2r)-2-acetyloxy-2,5,5-trideuteriocyclohexyl] acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -850310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     575.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-570680.0
 }

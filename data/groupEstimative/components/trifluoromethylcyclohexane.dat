@@ -35,6 +35,7 @@ groups
 aliases     ( "(trifluoromethyl)cyclohexane" "cyclohexane, (trifluoromethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -730570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     454.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-549080.0
 }

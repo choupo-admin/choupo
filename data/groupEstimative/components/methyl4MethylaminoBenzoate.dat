@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 4-methylaminobenzoate" "methyl 4(methylamino)benzoate" "benzoic acid, 4-(methylamino)-, methyl ester" "4-(methoxycarbonyl)-n-methylaniline" "methyl 4-methylaminobenzoate, 98%" "methyl 4-(methylamino)benzoate;4-methylaminobenzoic acid methyl ester;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -267840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     485.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-93300.0
 }

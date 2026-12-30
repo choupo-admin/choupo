@@ -40,6 +40,7 @@ groups
 aliases     ( "4-oxidanylbenzaldehyde" "p-hydroxybenzaldehyde" "p-formylphenol" "4-formylphenol" "benzaldehyde, 4-hydroxy-" "p-oxybenzaldehyde" "benzaldehyde, p-hydroxy-" "parahydroxybenzaldehyde" "4-hydroxy-benzaldehyde" "usaf m-6" "benzaldehyde, 4-hydroxy-, homopolymer" "para-hydroxybenzaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -52140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     429.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=9810.0
 }

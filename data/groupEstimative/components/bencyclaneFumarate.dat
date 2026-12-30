@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-but-2-enedioic acid;n,n-dimethyl-3-[1-(phenylmethyl)cycloheptyl]oxy-propan-1-amine" "angiociclan" "angiodel" "diacyclan" "dilangio" "fludilat" "halidor" "hemoflux" "ludilat" "bencyclane fumarate (jan)" "bencyclane fumarate [jan]" "1-benzyl-1-(3'-dimethylaminopropoxy)cycloheptane fumarate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -977750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1239.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-444530.0
 }

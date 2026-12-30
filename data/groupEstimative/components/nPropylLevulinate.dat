@@ -35,6 +35,7 @@ groups
 aliases     ( "propyl 4-oxidanylidenepentanoate" "propyl levulinate" "pentanoic acid, 4-oxo-, propyl ester" "propyl 4-oxopentanoate" "levulinic acid, propyl ester" "pentanoic acid, 4-oxo-,propyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -638310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     545.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-422810.0
 }

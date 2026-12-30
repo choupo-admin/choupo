@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl caprylate" "caprylic acid methyl ester" "methyl n-octanoate" "octanoic acid, methyl ester" "uniphat a20" "methyloctanoat" "methyl octylate" "octanoic acid methyl ester" "methyl caprylate (natural)" "n-octanoic acid methyl ester" "formyl octanoate" "fatty acids, c6-12, me esters" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -546370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     557.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-285470.0
 }

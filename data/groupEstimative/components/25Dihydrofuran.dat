@@ -35,6 +35,7 @@ groups
 aliases     ( "furan, 2,5-dihydro-" "3-oxolene" "1-oxa-3-cyclopentene" "furan,5-dihydro-" "2,5-dihydro-furan" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -119290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     215.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-29100.0
 }

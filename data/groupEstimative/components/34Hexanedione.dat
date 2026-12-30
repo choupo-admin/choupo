@@ -35,6 +35,7 @@ groups
 aliases     ( "hexane-3,4-dione" "bipropionyl" "dipropionyl" "diethyl diketone" "hexane 3,4-dione" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -392330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     443.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-258200.0
 }

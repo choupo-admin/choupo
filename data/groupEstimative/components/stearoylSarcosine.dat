@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[methyl(octadecanoyl)amino]ethanoic acid" "n-methyl-n-stearoylglycine" "glycine, n-methyl-n-(1-oxooctadecyl)-" "stearoyl n-methylaminoacetic acid" "stearoyl n-methylglycine" "n-(1-oxooctadecyl)sarcosine" "n-methyl-n-octadecanoylglycine" "2-(n-methylstearamido)acetic acid" "(n-methyloctadecanamido)acetic acid" "n-methyl-n-(1-oxooctadecyl)glycine" "2-[methyl(octadecanoyl)amino]acetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -872090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1069.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-236110.0
 }

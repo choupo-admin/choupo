@@ -35,6 +35,7 @@ groups
 aliases     ( "n-ethyl-1-phenyl-propan-2-amine" "etilamfetamine" "apetinil" "ethylamphetamine" "etilamfetamine [inn]" "etilamfetaminum [latin]" "etilamfetaminum [inn-latin]" "1-phenyl-2-ethylaminopropane" "n-ethyl-alpha-methylphenethylamine" "alpha-phenyl-beta-ethylaminopropane" "etilamfetamine (inn)" "1-phenyl-2-aethylamino-propan [german]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   14350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     509.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=241100.0
 }

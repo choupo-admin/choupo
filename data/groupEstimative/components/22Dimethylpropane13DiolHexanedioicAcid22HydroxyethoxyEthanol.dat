@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-dimethylpropane-1,3-diol;hexanedioic acid;2-(2-hydroxyethyloxy)ethanol" "hexanedioic acid, polymer with 2,2-dimethyl-1,3-propanediol and 2,2'-oxybis(ethanol)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2026600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1237.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1471360.0
 }

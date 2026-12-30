@@ -35,6 +35,7 @@ groups
 aliases     ( "3-bicyclo[2.2.1]heptanylmethyl ethanoate" "bicyclo(2.2.1)heptane-2-methanol, acetate" "bicyclo[2.2.1]heptane-2-methanol, acetate" "bicyclo(2.2.1)heptane-2-methanol, 2-acetate" "bicyclo[2.2.1]heptane-2-methanol, 2-acetate" "agn-pc-02ltbu" "bicyclo[2.2.1]hept-2-ylmethyl acetate" "3-bicyclo[2.2.1]heptanylmethyl acetate" "bicyclo[2.2.1]heptan-2-ylmethyl acetate" "(bicyclo(2.2.1)hept-2-yl)methyl acetate" "[(1r,3r,4s)-3-bicyclo[2.2.1]heptanyl]methyl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -447910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     393.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-175360.0
 }

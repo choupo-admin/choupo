@@ -35,6 +35,7 @@ groups
 aliases     ( "dinaphtho[2,1-c:1',2'-g]phenanthrene" "dinaphtho(2,1-c:1',2'-g)phenanthrene" "zadyhnrfhqxtoh-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   663070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     533.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=905880.0
 }

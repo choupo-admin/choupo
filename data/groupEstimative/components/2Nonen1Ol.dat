@@ -35,6 +35,7 @@ groups
 aliases     ( "non-2-en-1-ol" "2-nonen-1-ol, (2e)-" "2-nonen-1-ol, (2z)-" "2-nonenol" "cis-2-nonenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -264100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     550.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-31700.0
 }

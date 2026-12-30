@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-4-chloranylbut-3-en-2-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -136990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     365.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-77830.0
 }

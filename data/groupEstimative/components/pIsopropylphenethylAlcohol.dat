@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-propan-2-ylphenyl)ethanol" "benzeneethanol, 4-(1-methylethyl)-" "p-isopropylphenylethyl alcohol" "phenethyl alcohol, p-isopropyl-" "4-iso-propylphenethyl alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -202820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     513.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=5260.0
 }

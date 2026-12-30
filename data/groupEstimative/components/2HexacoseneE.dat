@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-hexacos-2-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -462750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1162.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=248260.0
 }

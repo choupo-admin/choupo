@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopentene, 1-propyl-" "cyclopentene, propyl-" "1-n-propylcyclopentene" "1-propyl-1-cyclopentene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -81320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     416.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=81070.0
 }

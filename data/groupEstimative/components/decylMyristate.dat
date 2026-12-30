@@ -35,6 +35,7 @@ groups
 aliases     ( "decyl tetradecanoate" "tetradecanoic acid, decyl ester" "myristic acid, decyl ester" "tetradecanoic acid decyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -855970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1142.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-159170.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "octane, 2,5-dimethyl-" "1,3-dioxolo[4,5-g]isoquinolinium,6-(7,8-dihydro-5-hydroxy-4-methoxy-1,3-dioxolo[4,5-g]isoquinolin-6(5h)-yl)-7,8-dihydro-4-methoxy-,chloride (8ci,9ci)" "6-(7,8-dihydro-5-hydroxy-4-methoxy-1,3-dioxolo[4,5-g]isoquinolin-6(5h)yl)-7,8-dihydro-4-methoxy-1,3-dioxolo[4,5-g]isoquinoliniumchloride (7ci);" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -260290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     526.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=28440.0
 }

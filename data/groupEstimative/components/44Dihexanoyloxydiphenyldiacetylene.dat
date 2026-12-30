@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-[4-(4-hexanoyloxyphenyl)buta-1,3-diynyl]phenyl] hexanoate" "buta-1,3-diyne-1,4-diyldibenzene-4,1-diyl dihexanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -261090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1067.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=175300.0
 }

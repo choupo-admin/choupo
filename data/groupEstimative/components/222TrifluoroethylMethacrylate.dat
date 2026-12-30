@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,2-tris(fluoranyl)ethyl 2-methylprop-2-enoate" "trifluoroethyl methacrylate" "2,2,2-trifluoroethyl 2-methylprop-2-enoate" "methacrylic acid 2,2,2-trifluoroethyl ester" "2-propenoic acid, 2-methyl-, 2,2,2-trifluoroethyl ester" "2,2,2-trifluoroethyl es" "2,2-trifluoroethyl methacrylate" "2-propenoic acid, 2-methyl-, 2,2,2-trifluoroethyl ester, homopolymer" "2-methyl-acrylic acid 2,2,2-trifluo" "2,2,2-trifluoroethyl methacrylate 99%" "methacrylic acid,2,2-trifluoroethyl ester" "methacrylic acid, 2,2,2-trifluoroethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -965890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     488.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-813030.0
 }

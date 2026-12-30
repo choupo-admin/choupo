@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(2-hexoxyethyl) butanedioate" "bis[2-(hexyloxy)ethyl] succinate" "bis(2-(hexyloxy)ethyl) succinate" "succinic acid, di-2-hexyloxyethyl ester" "succinic acid, bis(2-(hexyloxy)ethyl) ester" "bis[2-(hexyloxy)ethyl] butanedioate" "di2-hexyloxyethyl butane-1,4-dioate" "di-(2-hexyloxyethyl)ester kyseliny jantarove" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1355130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1060.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-713220.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "9-oxidanylnonanoic acid" "9-hydroxy-nonanoic acid" "9-hydroxy pelargonic acid" "nonanoic acid,9-hydroxy-" "nonanoic acid, 9-hydroxy-" "9-hydroxynonanoicacid;9-hydroxypelargonic acid;w-hydroxynonanoic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -731590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     610.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-455830.0
 }

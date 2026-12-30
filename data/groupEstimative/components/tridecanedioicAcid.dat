@@ -35,6 +35,7 @@ groups
 aliases     ( "brassylic acid" "brassilic acid" "1,11-undecanedicarboxylic acid" "1,13-tridecanedioic acid" "brassylate" "1,11-undecanedicarboxylicacid" "undecane-1,11-dicarboxylic acid" "tridecanedioate" "brassilate" "1,13-tridecanedioate" "1,11-undecanedicarboxylate" "undecane-1,11-dicarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1012190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     768.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-629240.0
 }

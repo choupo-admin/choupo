@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopropane, ethylidene-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   22640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     274.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=105140.0
 }

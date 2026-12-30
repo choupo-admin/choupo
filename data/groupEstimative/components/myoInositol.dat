@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohexane-1,2,3,4,5,6-hexol" "inositol" "meso-inositol" "scyllo-inositol" "muco-inositol" "i-inositol" "myoinositol" "allo-inositol" "epi-inositol" "mesoinositol" "scyllitol" "dambose" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1127930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     452.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-835380.0
 }

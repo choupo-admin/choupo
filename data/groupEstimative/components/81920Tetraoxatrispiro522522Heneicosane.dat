@@ -35,6 +35,7 @@ groups
 aliases     ( "8,10,19,20-tetraoxatrispiro[5.2.2.5^{12}.2^{9}.2^{6}]henicosane" "8,10,19,20-tetraoxatrispiro[5.2.2.5.2.2]heneicosane" "8,10,19,20-tetraoxatrispiro(5.2.2.5.2.2)heneicosane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -620390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     682.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-126880.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "hexanedioic acid;2-(methylamino)ethanol" "hexanedioic acid, polymer with 2-(methylamino)ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1140010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     812.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-815110.0
 }

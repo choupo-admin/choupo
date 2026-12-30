@@ -35,6 +35,7 @@ groups
 aliases     ( "7-ethyl-3,4-dihydro-2h-naphthalen-1-one" "1(2h)-naphthalenone,7-ethyl-3,4-dihydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -128140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     397.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=77080.0
 }

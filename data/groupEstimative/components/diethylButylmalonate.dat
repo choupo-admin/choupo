@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl 2-butylpropanedioate" "diethyl n-butylmalonate" "butylmalonic acid diethyl ester" "malonic acid, butyl-, diethyl ester" "propanedioic acid, butyl-, diethyl ester" "diethyl 2-butylpropane-1,3-dioate" "butylmalonicacid diethylester" "2-butyl-propanedioic acid diethyl ester" "i967" "1,1-pentanedicarboxylic acid,diethyl ester  (butyl malonate,diethyl ester)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -910210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     677.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-581440.0
 }

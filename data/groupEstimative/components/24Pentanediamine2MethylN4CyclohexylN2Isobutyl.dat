@@ -35,6 +35,7 @@ groups
 aliases     ( "n4-cyclohexyl-2-methyl-n2-(2-methylpropyl)pentane-2,4-diamine" "2,4-pentanediamine, n4-cyclohexyl-2-methyl-n2-(2-methylpropyl)-" "n-cyclohexyl-n'-isobutyl-2,4-diamino-2-methylpentane" "4-n-cyclohexyl-2-methyl-2-n-(2-methylpropyl)pentane-2,4-diamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -231620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     772.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=285030.0
 }

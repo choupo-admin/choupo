@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(8-methylnonoxy)-4-oxidanylidene-but-2-enoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -887900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     789.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-509500.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "benzenamine, 4-cyclohexyl-" "aniline, p-cyclohexyl-" "4-cyclohexylphenylamine" "p-cyclohexylaniline, hydrobromide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   22160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     531.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=243840.0
 }

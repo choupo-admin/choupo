@@ -35,6 +35,7 @@ groups
 aliases     ( "12-azanyldodecanoic acid;benzene-1,3-dicarboxylic acid;butane-1,4-diol" "12-aminododecanoic, 1,4-butanediol, 1,3-benzenedicarboxylic acid polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1858350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1506.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1194460.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "cycloocta(def)biphenylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   367770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     331.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=491180.0
 }

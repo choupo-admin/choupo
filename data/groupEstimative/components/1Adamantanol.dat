@@ -35,6 +35,7 @@ groups
 aliases     ( "adamantan-1-ol" "1-hydroxyadamantane" "1-adamantol" "tricyclo[3.3.1.1(3,7)]decan-1-ol" "adamantanol" "tricyclo(3.3.1.13,7)decan-1-ol" "tricyclo[3.3.1.1~3,7~]decan-1-ol" "tricyclo[3.3.1.13,7]decan-1-ol" "ambap31878-59-8" "sdccgmls-0066229.p001" "k334" "tricyclo(3.3.1.1(sup 3,7))decan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -194820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     372.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=53450.0
 }

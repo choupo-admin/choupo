@@ -35,6 +35,7 @@ groups
 aliases     ( "[(e)-tetradec-11-enyl] ethanoate" "(e)-11-tetradecen-1-ol acetate" "11-tetradecen-1-ol acetate" "(e)-11-tetradecenyl acetate" "e-11-tda" "(e)-tetradec-11-enyl acetate" "(e)-11-tda" "trans-11-tetradecen-1-yl acetate" "11-tetradecen-1-ol, acetate, (e)-" "11-tetradecen-1-ol, acetate, (11e)-" "11-tetradecenyl acetate" "[(e)-tetradec-11-enyl] acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -573630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     823.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-146310.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(14r)-1,1-dimethoxy-14-methyl-hexadec-8-yne" "14-methyl-8-hexadecynal dimethyl acetal" "(14r)-1,1-dimethoxy-14-methylhexadec-8-yne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -438190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     871.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=97020.0
 }

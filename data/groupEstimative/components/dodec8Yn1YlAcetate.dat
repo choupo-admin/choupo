@@ -35,6 +35,7 @@ groups
 aliases     ( "dodec-8-ynyl ethanoate" "8-dodecyn-1-ol, acetate" "8-dodecyn-1-ol, 1-acetate" "dodec-8-ynyl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -377270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     724.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-40570.0
 }

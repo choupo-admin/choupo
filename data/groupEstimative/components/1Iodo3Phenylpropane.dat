@@ -35,6 +35,7 @@ groups
 aliases     ( "3-iodanylpropylbenzene" "3-iodopropylbenzene" "benzene, (3-iodopropyl)-" "(3-iodopropyl)benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   84310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     455.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=195430.0
 }

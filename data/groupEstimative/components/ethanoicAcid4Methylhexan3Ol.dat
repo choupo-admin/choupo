@@ -35,6 +35,7 @@ groups
 aliases     ( "3-hexanol,4-methyl-, acetate, (r*,r*)-" "3-hexanol, 4-methyl-,acetate, (3r,4r)-rel- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -853770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     699.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-565470.0
 }

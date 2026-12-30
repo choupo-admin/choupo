@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-phenylcyclopenta-1,3-dien-1-yl)benzene" "benzene,1,1'-(3,5-cyclopentadiene-1,3-diyl)bis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   252290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     510.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=402000.0
 }

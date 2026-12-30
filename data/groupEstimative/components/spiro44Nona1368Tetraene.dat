@@ -35,6 +35,7 @@ groups
 aliases     ( "spiro(4.4)nona-1,3,6,8-tetraene" "spiro[4.4]nonatetraene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   164730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     348.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=232160.0
 }

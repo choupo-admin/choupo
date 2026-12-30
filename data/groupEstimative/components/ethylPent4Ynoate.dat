@@ -35,6 +35,7 @@ groups
 aliases     ( "4-pentynoic acid ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -213190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     449.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-79240.0
 }

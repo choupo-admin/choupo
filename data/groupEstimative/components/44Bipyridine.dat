@@ -35,6 +35,7 @@ groups
 aliases     ( "4-pyridin-4-ylpyridine" "4,4'-bipyridyl" "4,4'-dipyridyl" "4-(4-pyridyl)pyridine" "4,4'-dipyridine" "4,4-bipyridyl" "4,4-dipyridyl" "gamma,gamma'-bipyridyl" "gamma,gamma'-dipyridyl" ".gamma.,.gamma.'-bipyridyl" "4,4'-dipyridyl hydrate" "4, 4'-dipyridine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   288910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     358.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=412240.0
 }

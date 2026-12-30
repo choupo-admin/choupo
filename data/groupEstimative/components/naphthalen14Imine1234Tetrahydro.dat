@@ -35,6 +35,7 @@ groups
 aliases     ( "11-azatricyclo(6.2.1.0(2,7))undec-2,4,6-triene" "1,2,3,4-tetrahydro-1,4-epiminonaphthalene" "naphthalen-1,4-imine, 1,2,3,4-tetrahydro-" "11-azatricyclo[6.2.1.0^{2,7}]undeca-2(7),3,5-triene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   164900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     226.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=357410.0
 }

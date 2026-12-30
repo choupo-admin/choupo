@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-non-2-ene" "(z)-2-c9h18" "beta-cis-nonene" "2-nonene, (z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -111870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     499.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=105120.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "9h-fluorene-2,7-diamine" "2,7-fluorenediamine" "fluorene-2,7-diamine" "2,7-fluoroenediamine" "2,7-diamino-fluorene" "fluorene-2,7-diyldiamine" "2,7-diamino-fluoren" "9h-fluorene-2,7-diamine (9ci)" "5178-56-3 (mono-hydrochloride)" "l134" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   288570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     440.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=470440.0
 }

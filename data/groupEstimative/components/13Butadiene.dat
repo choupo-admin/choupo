@@ -35,6 +35,7 @@ groups
 aliases     ( "buta-1,3-diene" "divinyl" "vinylethylene" "butadiene" "biethylene" "bivinyl" "erythrene" "alpha,gamma-butadiene" "pyrrolylene" "butadiene monomer" "butadieen [dutch]" "butadien [polish]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   124970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     302.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=158480.0
 }

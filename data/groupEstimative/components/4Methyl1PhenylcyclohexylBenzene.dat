@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-methyl-1-phenyl-cyclohexyl)benzene" "benzene, 1,1'-(4-methylcyclohexylidene)bis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   86790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     679.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=345170.0
 }

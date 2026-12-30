@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylbutylcyclopentane" "cyclopentane, (3-methylbutyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -194530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     485.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=67430.0
 }

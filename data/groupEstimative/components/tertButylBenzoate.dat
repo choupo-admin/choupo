@@ -35,6 +35,7 @@ groups
 aliases     ( "benzoic acid tert-butyl ester" "1,1-dimethylethyl benzoate" "trimethylcarbinol benzoate" "benzoic acid 1,1-dimethylethyl ester" "benzoic acid, 1,1-dimethylethyl ester" "tert.-butyl benzoate" "benzoic acid,1-dimethylethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -359870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     490.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-153380.0
 }

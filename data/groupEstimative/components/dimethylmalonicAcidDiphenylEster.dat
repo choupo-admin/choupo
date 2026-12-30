@@ -35,6 +35,7 @@ groups
 aliases     ( "diphenyl 2,2-dimethylpropanedioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -564460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     669.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-300820.0
 }

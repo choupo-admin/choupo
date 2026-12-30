@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-xylidine" "2,4-dimethyl aniline" "m-xylidine" "benzenamine, 2,4-dimethyl-" "m-4-xylidine" "1-amino-2,4-dimethylbenzene" "2-methyl-p-toluidine" "4-methyl-o-toluidine" "4-amino-1,3-dimethylbenzene" "2,4-dimethylbenzenamine" "2,4-dimethylphenylamine" "4-amino-1,3-xylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   38930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     400.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=176080.0
 }

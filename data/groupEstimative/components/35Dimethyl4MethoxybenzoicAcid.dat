@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methoxy-3,5-dimethyl-benzoic acid" "3,5-dimethyl-p-anisic acid" "4-methoxy-3,5-dimethylbenzoic acid" "4-methoxy-3,5-dimethylbenzoicacid" "3,5-dimethyl anisic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -530100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     484.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-332070.0
 }

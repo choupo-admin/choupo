@@ -35,6 +35,7 @@ groups
 aliases     ( "(4s,5r)-5-butyl-4-methyl-oxolan-2-one" "trans-oaklactone" "quercus lactone a" "trans-whiskey lactone" "(+-)-quercus lactone" "(+-)-whiskey lactone" "whiskey lactone, (e)-" "(+-)-trans-whisky lactone" "(+-)-trans-quercus lactone" "(+-)-trans-whiskey lactone" "(+/-)-trans-whiskey lactone" "(3s,4r)-3-methyl-4-octanolide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -493910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     425.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-232430.0
 }

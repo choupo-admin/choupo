@@ -35,6 +35,7 @@ groups
 aliases     ( "bromomethylcyclopropane" "cyclopropylmethyl bromide" "cyclopropane, (bromomethyl)-" "bromomethyl cyclopropane" "cyclopropyl bromo methane" "bromocyclopropylmethane" "cyclopropylmethylbromide" "bromomethyl-cyclopropane" "cyclopropyl methylbromide" "(bromomethyl)-cyclopropane" "(bromomethyl)cyclopropane," "1-(bromomethyl)cyclopropane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -26760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     272.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=57870.0
 }

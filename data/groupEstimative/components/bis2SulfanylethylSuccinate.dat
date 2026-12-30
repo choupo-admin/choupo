@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(2-sulfanylethyl) butanedioate" "butanedioic acid, bis(2-mercaptoethyl) ester" "butanedioic acid, 1,4-bis(2-mercaptoethyl) ester" "bis(2-mercaptoethyl) succinate" "bis(2-mercaptoethyl) 1,4-butanedioate" "butanedioic acid,1,4-bis(2-mercaptoethyl) ester" "butanedioicacid, bis(2-mercaptoethyl) ester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -766050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     695.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-545480.0
 }

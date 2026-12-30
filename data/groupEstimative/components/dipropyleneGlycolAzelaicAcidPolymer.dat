@@ -35,6 +35,7 @@ groups
 aliases     ( "nonanedioic acid;3-(3-oxidanylpropoxy)propan-1-ol" "nonanedioic acid, polymer with oxybis(propanol)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1601770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1067.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1095800.0
 }

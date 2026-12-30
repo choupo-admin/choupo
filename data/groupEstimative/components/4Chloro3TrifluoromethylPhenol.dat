@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranyl-3-(trifluoromethyl)phenol" "2-chloro-5-hydroxybenzotrifluoride" "4-chloro-3-trifluoromethylphenol" "4-chloro-3-trifluoromethyl-phenol" "phenol, p-chloro-m-(trifluoromethyl)-" "phenol, 4-chloro-3-(trifluoromethyl)-" "p-chloro-m-trifluoromethylphenol" "phenol, p-chloro-m-trifluoromethyl-" "phenol, 4-chloro-3-(trifluoromethyl)" "zlfpieuwxnrpnm-uhfffaoysa-" "p-chloro-m-(trifluoromethyl)phenol" "2-chloro-5-hydroxybezotrifluoride" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -752880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     432.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-637300.0
 }

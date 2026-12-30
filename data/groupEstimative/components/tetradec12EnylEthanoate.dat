@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-tetradec-12-enyl acetate" "12-tetradecen-1-ol, acetate, (12e)-" "12-tetradecen-1-ol, 1-acetate, (12e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -573630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     823.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-146310.0
 }

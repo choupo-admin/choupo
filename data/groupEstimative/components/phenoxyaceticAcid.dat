@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenoxyethanoic acid" "acetic acid, phenoxy-" "phenoxyethanoic acid" "phenoxyacetate" "2-phenoxyacetic acid" "glycolic acid phenyl ether" "glycol acid phenyl ether" "phenoxy acetic acid" "phenoxyessigsaeure" "glycolic acid, phenyl ether" "o-phenylglycolic acid" "phenylglycolic acid, o-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -454410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     425.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-320020.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[dodecyl(2-hydroxyethyl)amino]ethanol" "lauryldiethanolamine" "n-dodecyldiethanolamine" "n-dodecylbis(hydroxyethyl)amine" "ethanol, 2,2'-(dodecylimino)bis-" "dodecyldiethanolamine" "n,n-bis(2-hydroxyethyl)dodecylamine" "bis(hydroxyethyl)dodecylamine" "2,2'-(laurylimino)diethanol" "bis(2-hydroxyethyl)dodecylamine" "dodecylbis(2-hydroxyethyl)amine" "n,n-bis(hydroxyethyl)laurylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -610500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     897.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-79020.0
 }

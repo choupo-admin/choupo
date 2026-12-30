@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 6-methylhepta-2,4-dienoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -337850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     574.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-119050.0
 }

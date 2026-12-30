@@ -35,6 +35,7 @@ groups
 aliases     ( "3-prop-2-ynylsulfanylprop-1-ene" "1-propene, 3-(2-propynylthio)-" "ch.equiv.cch2sch2ch=ch2" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   292030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     416.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=343670.0
 }

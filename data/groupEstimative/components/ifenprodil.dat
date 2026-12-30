@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[1-oxidanyl-2-[4-(phenylmethyl)piperidin-1-yl]propyl]phenol" "vadilex" "dilvax" "creocral" "ifenprodil tartrate" "ifenprodil [inn:dcf]" "ifenprodilum [inn-latin]" "4-benzyl-alpha-(p-hydroxyphenyl)-beta-methyl-1-piperidineethanol" "alpha-(4-hydroxyphenyl)-beta-methyl-4-(phenylmethyl)-1-piperidine ethanol" "2-(4-benzylpiperidino)-1-(4-hydroxyphenyl)propanol" "4-[2-(4-benzylpiperidin-1-yl)-1-hydroxypropyl]phenol" "ifenprodil l-(+)-tartrate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -215800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     785.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=201770.0
 }

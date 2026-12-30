@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(3,3-diethoxy-2-methyl-propyl)bicyclo[2.2.1]heptane" "bicyclo(2.2.1)heptane, 2-(3,3-diethoxy-2-methylpropyl)-" "bicyclo[2.2.1]heptane, 2-(3,3-diethoxy-2-methylpropyl)-" "3-(3,3-diethoxy-2-methylpropyl)bicyclo[2.2.1]heptane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -508830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     540.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-37770.0
 }

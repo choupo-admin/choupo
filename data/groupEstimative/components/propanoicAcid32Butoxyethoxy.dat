@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(2-butoxyethoxy)propanoic acid" "3-(2-butoxyethoxy)propionic acid" "propanoic acid,3-(2-butoxyethoxy)-" "propionicacid, 3-(2-butoxyethoxy)- (7ci,8ci); 3-(2-butoxyethoxy)propionic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -843800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     582.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-529010.0
 }

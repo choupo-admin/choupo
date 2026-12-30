@@ -35,6 +35,7 @@ groups
 aliases     ( "n4-(6-methoxyquinolin-8-yl)pentane-1,4-diamine" "neo-quipenyl" "primachin" "primaquin" "primachinum" "8-(4-amino-1-methylbutylamino)-6-methoxyquinoline" "primaquina" "primaquinum" "primachina [dcit]" "primachina" "dl-primaquine" "primaquine [inn:ban]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   34280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     619.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=400670.0
 }

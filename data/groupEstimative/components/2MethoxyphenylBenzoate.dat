@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-methoxyphenyl) benzoate" "benzosol" "guaiacol benzoate" "o-anisyl benzoate" "benzoylguaiacol" "benzcaine" "2-(benzoyloxy)anisole" "guaiacyl benzoate" "o-methoxyphenyl benzoate" "phenol, 2-methoxy-, benzoate" "2-[(phenylcarbonyl)oxy]anisole" "1-benzoyloxy-2-methoxybenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -320200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     544.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-133180.0
 }

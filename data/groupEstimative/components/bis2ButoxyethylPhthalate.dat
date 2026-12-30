@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(2-butoxyethyl) benzene-1,2-dicarboxylate" "kesscoflex" "kronisol" "palatinol k" "kesscoflex bcp" "beta-butoxyethyl phthalate" "bis(2-butoxyethyl)phthalate" "butyl glycol phthalate" "dibutylglycol phthalate" "palatinol" "dibutyl cellosolve phthalate" "di(2-butoxyethyl) phthalate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1130070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     947.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-610440.0
 }

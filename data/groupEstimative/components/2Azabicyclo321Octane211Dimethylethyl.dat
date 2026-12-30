@@ -35,6 +35,7 @@ groups
 aliases     ( "4-tert-butyl-4-azabicyclo[3.2.1]octane" "2-azabicyclo(3.2.1)octane, 2-(1,1-dimethylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -72150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     401.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=264760.0
 }

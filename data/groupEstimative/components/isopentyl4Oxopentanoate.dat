@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylbutyl 4-oxidanylidenepentanoate" "iso-amyl levulinate" "isoamyl levulinate" "isopentyl levulinate" "3-methylbutyl 4-oxopentanoate" "levulinic acid, isopentyl ester" "pentanoic acid, 4-oxo-,3-methylbutyl ester" "pentanoic acid, 4-oxo-, 3-methylbutyl ester" "levulinicacid, isopentyl ester (6ci); isoamyl levulinate; isopentyl levulinate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -684870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     613.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-408410.0
 }

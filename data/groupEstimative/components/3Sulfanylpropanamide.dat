@@ -35,6 +35,7 @@ groups
 aliases     ( "propanamide, 3-mercapto-" "3-mercaptopropionamide" "propanamide,3-mercapto-" "belta-mercaptopropionamide" "propionamide,3-mercapto- (6ci,7ci,8ci); 3-mercaptopropionamide; b-mercaptopropionamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -145560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     413.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-58700.0
 }

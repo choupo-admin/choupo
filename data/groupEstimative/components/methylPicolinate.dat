@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl pyridine-2-carboxylate" "2-pyridinecarboxylic acid, methyl ester" "picolinic acid, methyl ester" "methylpicolinate" "2-picolinic acid methyl ester" "2-carbomethoxypyridine" "methyl 2-pyridinecarboxylate" "pyridine-2-carboxylic acid methyl ester" "3-methylpicolinate" "methylpyridine-2-carboxylate" "picolinic acid methyl ester" "picolinic acid, methyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -235770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     386.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-112850.0
 }

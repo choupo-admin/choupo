@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxyethanoic acid" "2-methoxyacetic acid" "acetic acid, methoxy-" "methoxyethanoic acid" "acetic acid, 2-methoxy-" "methoxyessigs" "50402-70-5 (hydrochloride salt)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -587740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     337.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-474530.0
 }

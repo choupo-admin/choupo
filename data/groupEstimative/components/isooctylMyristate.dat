@@ -35,6 +35,7 @@ groups
 aliases     ( "6-methylheptyl tetradecanoate" "tetradecanoic acid, isooctyl ester" "tetradecanoic acid, 6-methylheptyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -819970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1054.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-178450.0
 }

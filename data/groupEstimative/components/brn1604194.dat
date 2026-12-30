@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-[(4-tert-butylphenyl)methyl]piperazin-1-yl]-(3,4,5-trimethoxyphenyl)methanone" "4-(p-tert-butylbenzyl)piperazinyl 3,4,5-trimethoxyphenyl ketone" "piperazine, 1-(p-tert-butylbenzyl)-4-(3,4,5-trimethoxybenzoyl)-" "ketone, 4-(p-tert-butylbenzyl)piperazinyl 3,4,5-trimethoxyphenyl" "[4-(4-tert-butylbenzyl)piperazin-1-yl](3,4,5-trimethoxyphenyl)methanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -428100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     918.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=182760.0
 }

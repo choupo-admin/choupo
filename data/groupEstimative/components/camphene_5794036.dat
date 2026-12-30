@@ -35,6 +35,7 @@ groups
 aliases     ( "(1s,4r)-3,3-dimethyl-2-methylidene-bicyclo[2.2.1]heptane" "(+)-comphene" "d-camphene" "(1r)-2,2-dimethyl-3-methylenebicyclo[2.2.1]heptane" "(1r)-2,2-dimethyl-3-methylenebicyclo(2.2.1)heptane" "(1r,4s)-camphene" "(1r,4s)-(+)-camphene" "bicyclo(2.2.1)heptane, 2,2-dimethyl-3-methylene-, (1r,4s)-" "(1r,4s)-2,2-dimethyl-3-methylenebicyclo[2.2.1]heptane" "(1r,4s)-2,2-dimethyl-3-methylidenebicyclo[2.2.1]heptane" "(1s,4r)-3,3-dimethyl-2-methylidenebicyclo[2.2.1]heptane" "bicyclo(2.2.1)heptane, 2,2-dimethyl-3-methylene-, (1theta)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -31150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     385.92;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=182600.0
 }

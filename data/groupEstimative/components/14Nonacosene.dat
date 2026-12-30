@@ -35,6 +35,7 @@ groups
 aliases     ( "nonacos-14-ene" "14-nonacosene, (14z)-" "agn-pc-00mmyp" "14-nonacosene, (e)-" "14-nonacosene,(z)-; z-14-nonacosene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -524670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1279.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=273520.0
 }

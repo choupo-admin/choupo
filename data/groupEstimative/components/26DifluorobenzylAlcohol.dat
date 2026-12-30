@@ -35,6 +35,7 @@ groups
 aliases     ( "[2,6-bis(fluoranyl)phenyl]methanol" "(2,6-difluorophenyl)methanol" "benzenemethanol, 2,6-difluoro-" "2,6-difluorobenzenemethanol" "2,6-difluorobenzylalcohol" "(2,6-difluoro-phenyl)-methanol" "(2,6-difluorophenyl)methan-1-ol" "q1r bf ff" "2,6-difluoro benzyl alcohol" "lviciczqetyogs-uhfffaoysa-" "n602" "19064-18-7 2,6-difluorobenzyl alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -518670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     424.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-425230.0
 }

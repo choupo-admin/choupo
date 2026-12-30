@@ -40,6 +40,7 @@ groups
 aliases     ( "ethenyl-bis(2-methoxyethoxy)-methyl-silane" "6-methyl-6-vinyl-2,5,7,10-tetraoxa-6-silaundecane" "2,5,7,10-tetraoxa-6-silaundecane, 6-ethenyl-6-methyl-" "ethenyl-bis(2-methoxyethoxy)-methylsilane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -744160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     673.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-412020.0
 }

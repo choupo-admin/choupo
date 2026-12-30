@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(2,2,3,3-tetramethylbutyl)phenol" "phenol,4-(2,2,3,3-tetramethylbutyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -290570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     543.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=30470.0
 }

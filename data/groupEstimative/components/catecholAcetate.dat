@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-hydroxyphenyl) ethanoate" "2-hydroxyphenyl acetate" "(2-hydroxyphenyl) acetate" "acetic acid 2-hydroxy-phenyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -466510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     438.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-336100.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "p-dithiane-2,5-diol" "2,5-dihydroxy-1,4-dithiane" "mercaptoacetaldehyde dimer" "dhdt" "mercapto acetaldehyde" "4-dithiane-2,5-diol" "[1,4]dithiane-2,5-diol" "2,5-dihydroxy-1,4-dithiane;" "2,5-dihydroxy-1,4-dithiane; mercaptoacetaldehyde dimer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -305850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     441.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-194380.0
 }

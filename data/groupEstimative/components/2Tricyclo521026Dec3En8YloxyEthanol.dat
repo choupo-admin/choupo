@@ -35,6 +35,7 @@ groups
 aliases     ( "ethanol, 2-((3a,4,5,6,7,7a-hexahydro-4,7-methano-1h-inden-6-yl)oxy)-" "ethanol, 2-[(3a,4,5,6,7,7a-hexahydro-4,7-methano-1h-inden-6-yl)oxy]-" "tricyclo(5.2.1.02,6)dec-3-en-8-yl 2-hydroxyethyl ether" "2-(3a,4,5,6,7,7a-hexahydro-1h-4,7-methanoinden-6-yloxy)ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -346120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     312.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-6970.0
 }

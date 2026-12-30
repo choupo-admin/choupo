@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethyl 2,6-bis(bromanyl)heptanedioate" "2,6-dibromoheptanedioic acid dimethyl ester" "agn-pc-0cw82h" "dimethyl (2r,6s)-2,6-dibromoheptanedioate" "heptanedioic acid,2,6-dibromo-, 1,7-dimethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -821550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     692.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-572080.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "diphenyl-bis(trimethylsilyloxy)silane" "1,1,1,5,5,5-hexamethyl-3,3-diphenyltrisiloxane;1,1,1,5,5,5-hexamethyl-3,3-diphenyl-trisiloxane;3,3-diphenyl-1,1,1,5,5,5-hexamethyl-trisiloxane;trisiloxane,1,1,1,5,5,5-hexamethyl-3,3-diphenyl-;3,3-diphenylhexamethyltrisiloxane;hexamethyl-3,3-diphenyltrisiloxane;3,3-diphenylhexamethyltrisiloxane 97%" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -541090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1046.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-198780.0
 }

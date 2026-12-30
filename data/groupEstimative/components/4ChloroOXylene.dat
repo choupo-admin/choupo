@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranyl-1,2-dimethyl-benzene" "3,4-dimethylchlorobenzene" "4-chloro-1,2-dimethylbenzene" "1-chloro-3,4-dimethylbenzene" "o-xylene, 4-chloro-" "benzene, 4-chloro-1,2-dimethyl-" "4-chloro-ortho-xylene" "4-chloro-1,2-xylene" "hnqlmbjumvlfcf-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -10600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     382.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=97700.0
 }

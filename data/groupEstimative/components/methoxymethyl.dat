@@ -32,6 +32,7 @@ groups
 aliases     ( "methoxymethane" "methyl, methoxy-" "methyl radical, methoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -150010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     243.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-91310.0
 }

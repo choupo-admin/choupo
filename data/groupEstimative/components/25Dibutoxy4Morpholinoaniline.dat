@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-dibutoxy-4-morpholin-4-yl-aniline" "2,5-dibutoxy-4-(morpholin-4-yl)aniline" "n-(4-amino-2,5-dibutoxyphenyl)morpholine" "benzenamine, 2,5-dibutoxy-4-(4-morpholinyl)-" "2,5-dibutoxy-4-morpholin-4-ylaniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -427030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     763.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=109570.0
 }

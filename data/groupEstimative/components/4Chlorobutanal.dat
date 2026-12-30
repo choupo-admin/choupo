@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranylbutanal" "butanal, 4-chloro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -227210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     363.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-128650.0
 }

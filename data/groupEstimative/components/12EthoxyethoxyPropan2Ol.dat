@@ -35,6 +35,7 @@ groups
 aliases     ( "ethoxyethyl ether of propylene glycol" "2-propanol, 3-(2-ethoxy)ethoxy-" "ether, (2-hydroxy)propyl (2-ethoxy)ethyl" "ethoxyethylether propylenglykolu" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -609760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     492.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-341200.0
 }

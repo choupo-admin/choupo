@@ -40,6 +40,7 @@ groups
 aliases     ( "silane, triethoxyethynyl-" "ethynyltriethoxysilane" "triethoxyethynylsilane" "acetyleneorthosiliconic acid triethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -424830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     597.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-180210.0
 }

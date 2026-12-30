@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-(2-methylprop-2-enoyloxymethyl)cyclohexyl]methyl 2-methylprop-2-enoate" "cyclohexane-1,4-dimethanol dimethacrylate" "2-propenoic acid, 2-methyl-, 1,1'-(1,4-cyclohexanediylbis(methylene)) ester" "2-propenoic acid, 2-methyl-, 1,1'-[1,4-cyclohexanediylbis(methylene)] ester" "1,4-cyclohexanediylbis(methylene) bismethacrylate" "2-propenoic acid, 2-methyl-, 1,4-cyclohexanediylbis(methylene) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -742870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     791.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-361580.0
 }

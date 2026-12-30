@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethyl tridecanedioate" "tridecanedioic acid, dimethyl ester" "brassylic acid dimethyl ester" "tridecanedioic acid, 1,13-dimethyl ester" "m116" "brassylic acid (dimethyl ester), tech" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -987490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     842.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-545320.0
 }

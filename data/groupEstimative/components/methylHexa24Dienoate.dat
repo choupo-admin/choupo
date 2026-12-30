@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-hexadienoic acid, methyl ester, (2e,4e)-" "2,4-hexadienoic acid,methyl ester" "2,4-hexadienoic acid methyl ester" "2,4-hexadienoic acid, methyl ester, (z,e)-" "2,4-hexadienoic acid, methyl ester, (z,z)-" "2,4-hexadienoic acid,methyl ester, (2e,4e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -270650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     466.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-141870.0
 }

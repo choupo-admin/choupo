@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-bis(oxidanyl)propyl dodecanoate" "1-monolaurin" "lauricidin" "2,3-dihydroxypropyl dodecanoate" "glyceryl monolaurate" "laurin, 1-mono-" "1-monolauroyl-rac-glycerol" "dodecanoic acid, 2,3-dihydroxypropyl ester" "1-glyceryl laurate" "glycerol 1-laurate" "glycerol monolaurate" "2,3-dihydroxypropyl laurate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -979950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     883.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-511030.0
 }

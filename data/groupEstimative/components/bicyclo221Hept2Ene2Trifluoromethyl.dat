@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(trifluoromethyl)bicyclo[2.2.1]hept-2-ene" "bicyclo(2.2.1)hept-2-ene, 2-trifluoromethyl-" "2-(trifluoromethyl)bicyclo[2.2.1]hept-2-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -619780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     319.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-435380.0
 }

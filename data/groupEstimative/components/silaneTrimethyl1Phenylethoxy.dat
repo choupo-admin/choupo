@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethyl(1-phenylethoxy)silane" "silane, trimethyl[(.alpha.-methylbenzyl)oxy]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -282960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     606.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-58050.0
 }

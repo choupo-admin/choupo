@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(2-methylpropyl) benzene-1,2-dicarboxylate" "palatinol ic" "isobutyl phthalate" "phthalic acid, diisobutyl ester" "hexaplas m/1b" "dibp" "di-iso-butyl phthalate" "diisobutylphthalat" "kodaflex dibp" "hatcol dibp" "1,2-benzenedicarboxylic acid, bis(2-methylpropyl) ester" "di(i-butyl)phthalate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -793630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     750.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-439000.0
 }

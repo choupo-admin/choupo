@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethylcyclopentane-1,3-dione" "1,3-cyclopentanedione, 2-ethyl-" "h083" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -402730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     220.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-200570.0
 }

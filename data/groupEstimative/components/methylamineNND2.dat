@@ -40,6 +40,7 @@ groups
 aliases     ( "n,n-dideuteriomethanamine" "methan(2h2)amine" "methyl(2h3)ammonium chloride" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -30180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     246.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=23990.0
 }

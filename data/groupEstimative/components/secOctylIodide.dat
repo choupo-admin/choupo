@@ -35,6 +35,7 @@ groups
 aliases     ( "2-iodanyloctane" "octane, 2-iodo-" "2-iodooctane" "2-octyl iodide" "2-iodo-octane" "octane, 2-iodo-, (.+/-.)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -136860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     513.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=72160.0
 }

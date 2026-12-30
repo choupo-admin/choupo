@@ -35,6 +35,7 @@ groups
 aliases     ( "phenol, 4-hexadecyl-" "p-hexadecylphenol" "4-n-hexadecylphenol" "phenol, p-hexadecyl-" "phenol,p-hexadecyl- (7ci,8ci); 4-hexadecylphenol; p-hexadecyl phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -438190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     933.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=92150.0
 }

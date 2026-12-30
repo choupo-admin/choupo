@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylpent-1-en-4-yn-3-ol" "ethynyl methyl vinyl carbinol" "1-penten-4-yn-3-ol, 3-methyl-" "3-methyl-pent-4-en-1-yn-3-ol" "3-methyl pent-4-en-l-yn-3-0l" "vbatubqiyxczpa-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   89180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     366.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=176570.0
 }

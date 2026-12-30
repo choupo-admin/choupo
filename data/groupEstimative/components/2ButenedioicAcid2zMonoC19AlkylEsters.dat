@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-4-nonadecoxy-4-oxidanylidene-but-2-enoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1068380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1149.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-431280.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "octyl propanoate" "propanoic acid, octyl ester" "propionic acid, octyl ester" "n-octyl propanoate" "n-octyl propionate" "propanoic acid, octylester" "octyl propionate (natural)" "propionic acid, octyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -587650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     635.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-268630.0
 }

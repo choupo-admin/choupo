@@ -40,6 +40,7 @@ groups
 aliases     ( "methoxy-dimethyl-(4-methylphenyl)silane" "silane,methoxydimethyl(4-methylphenyl)-" "methoxydimethyl(p-tolyl)silane" "dimethyl(4-methylphenyl)methoxysilane" "silane, methoxydimethyl(4-methylphenyl)-" "benzene,1-(methoxydimethylsilyl)-4-methyl-" "silane,methoxydimethyl(4-methylphenyl)-;dimethylmethoxy(4-methylphenyl)silane;dimethyl(4-methylphenyl)methoxysilane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -268510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     570.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-73660.0
 }

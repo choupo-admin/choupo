@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(4-chlorophenyl)-4-oxidanylidene-butanoic acid" "4-(4-chlorophenyl)-4-oxobutanoic acid" "4-(4-chloro-phenyl)-4-oxo-butyric acid" "4-(4-chlorophenyl)-4-oxobutanoicacid" "3-(p-chlorobenzoyl)propionic acid" "benzenebutanoic acid, 4-chloro-gamma-oxo-" "benzenebutanoic acid, 4-chloro-.gamma.-oxo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -503260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     546.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-348660.0
 }

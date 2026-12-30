@@ -35,6 +35,7 @@ groups
 aliases     ( "n-dodecylethanamide" "n-dodecyl acetamide" "n-dodecylacetamide" "n-dodecyl-acetamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -391400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     768.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=27470.0
 }

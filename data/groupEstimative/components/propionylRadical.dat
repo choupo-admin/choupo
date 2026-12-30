@@ -37,6 +37,7 @@ groups
 aliases     ( "propan-1-one" "1-oxopropyl" "propanoyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -276410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     299.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-232490.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r,2r)-2-azanylcyclohexane-1-carboxylic acid" "trans-2-aminocyclohexanecarboxylic acid" "trans-2-amino-1-cyclohexanecarboxylic acid" "trans-2-amino-cyclohexanecarboxylic acid" "(1r,2r)-2-aminocyclohexane-1-carboxylic acid" "cyclohexanecarboxylicacid, 2-amino-, (1r,2r)-" "26685-83-6 (1r,2r)-2-aminocyclohexane-1-carboxylic acid" "trans-(1r,2r)-2-aminocyclohexanecarboxylic acid;cyclohexanecarboxylicacid, 2-amino-, (1r,2r)-(-)- (8ci);cyclohexanecarboxylic acid, 2-amino-,(1r-trans)-;trans-(1r,2r)-2-aminocyclohexane-1-carboxylic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -470310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     460.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-252660.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "dipropan-2-yl butanedioate" "succinic acid diisopropyl ester" "butanedioic acid, bis(1-methylethyl) ester" "butanedioic acid, 1,4-bis(1-methylethyl) ester" "yplyfeubzllliy-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -894850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     629.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-592300.0
 }

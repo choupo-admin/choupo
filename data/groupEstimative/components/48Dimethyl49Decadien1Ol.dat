@@ -35,6 +35,7 @@ groups
 aliases     ( "4,8-dimethyldeca-4,9-dien-1-ol" "4,9-decadien-1-ol, 4,8-dimethyl-" "4,9-decadien-1-ol,4,8-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -215660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     649.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=70410.0
 }

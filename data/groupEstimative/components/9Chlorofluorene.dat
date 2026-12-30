@@ -35,6 +35,7 @@ groups
 aliases     ( "9-chloranyl-9h-fluorene" "9-chloro-9h-fluorene" "fluorene, 9-chloro-" "9h-fluorene, 9-chloro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   207850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     340.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=337160.0
 }

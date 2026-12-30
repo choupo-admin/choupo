@@ -35,6 +35,7 @@ groups
 aliases     ( "4-ethoxybenzene-1,3-diamine" "2,4-diaminoethoxybenzene" "4-ethoxy-m-phenylenediamine" "m-phenylenediamine, 4-ethoxy-" "4-ethoxy-1,3-benzenediamine" "6219-69-8 (sulfate)" "1,3-benzenediamine, 4-ethoxy-" "67801-06-3 (dihydrochloride)" "1,3-benzenediamine, 4-ethoxy- (9ci)" "68015-98-5 (sulfate (1:1))" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -59500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     463.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=137530.0
 }

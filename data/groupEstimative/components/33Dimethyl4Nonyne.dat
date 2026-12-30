@@ -35,6 +35,7 @@ groups
 aliases     ( "3,3-dimethylnon-4-yne" "4-nonyne, 3,3-dimethyl-" "3,3-dimethyl-non-4-yne" "agn-pc-04uy93" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -6820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     517.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=247380.0
 }

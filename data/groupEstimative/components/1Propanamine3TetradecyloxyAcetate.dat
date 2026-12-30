@@ -35,6 +35,7 @@ groups
 aliases     ( "ethanoic acid;3-tetradecoxypropan-1-amine" "1-propanamine, 3-(tetradecyloxy)-, acetate (1:1)" "3-(tetradecyloxy)propylamine, acetic acid salt" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -995810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1119.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-378120.0
 }

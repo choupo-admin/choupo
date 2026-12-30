@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r,5s)-2,5-dimethylthiolane" "cis-2,5-dimethylthiophane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -81770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     347.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=68340.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "tri(propan-2-yl)-prop-2-enyl-silane" "tri(propan-2-yl)-prop-2-enylsilane" "akqhujrzkbyzlc-uhfffaoysa-" "silane,tris(1-methylethyl)-2-propen-1-yl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -293040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     716.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=25920.0
 }

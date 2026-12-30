@@ -35,6 +35,7 @@ groups
 aliases     ( "3-cyclopentylpropanoic acid" "cyclopentanepropionic acid" "cyclopentanepropanoic acid" "cyclopentylpropionic acid" "cypionic acid" "3-cylcopentylpropanoic acid" "3-cyclopentylpropionicacid" "propionic acid, 3-cyclopentyl-" "cipionate" "cypionate" "3-cyclopentyl-propionic acid" "3-(cyclopentyl)propanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -498240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     470.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-290880.0
 }

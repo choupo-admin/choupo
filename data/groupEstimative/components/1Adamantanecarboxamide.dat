@@ -35,6 +35,7 @@ groups
 aliases     ( "adamantane-1-carboxamide" "adamantanecarboxamide" "tricyclo[3.3.1.1~3,7~]decane-1-carboxamide" "2-carbamoyladamantane" "ambap5511-18-2" "adamantane-1-carboxylic acid amide" "tricyclo(3.3.1.13,7)decane-1-carboxamide" "tricyclo(3.3.1.1(sup 3,7))decane-1-carboxamide" "tricyclo(3.3.1.1(sup 3,7))decane-1-carboxamide (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -142020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     439.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=136220.0
 }

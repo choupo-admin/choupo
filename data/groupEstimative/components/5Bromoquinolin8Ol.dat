@@ -35,6 +35,7 @@ groups
 aliases     ( "5-bromanylquinolin-8-ol" "5-bromo-8-hydroxyquinoline" "8-quinolinol, 5-bromo-" "5-bromo-8-quinolinol" "5-bromo-8-oxyquinoline" "5-bromo-8-hydroxy quinoline" "r344" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   68850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     375.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=171080.0
 }

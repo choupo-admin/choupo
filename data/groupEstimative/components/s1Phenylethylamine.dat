@@ -35,6 +35,7 @@ groups
 aliases     ( "(1s)-1-phenylethanamine" "(s)-(-)-alpha-methylbenzylamine" "l-1-phenylethylamine" "(s)-1-phenylethanamine" "s-alfa-methylbenzylamine" "(s)-1-phenylethylamine" "l-alpha-methylbenzylamine" "l(-)-alpha-methylbenzylamine" "(s)-alpha-methylbenzenemethanamine" "l-alpha-phenylethylamine" "(-)-" "a-phenethylamine" "(s)1-phenyl-ethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   56590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     403.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=192900.0
 }

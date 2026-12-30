@@ -35,6 +35,7 @@ groups
 aliases     ( "2-octenoic acid, butylester" "butyl oct-2-enoate;2-octenoic acid, butyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -491070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     668.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-179990.0
 }

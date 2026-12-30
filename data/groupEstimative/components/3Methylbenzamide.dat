@@ -35,6 +35,7 @@ groups
 aliases     ( "m-toluamide" "benzamide, 3-methyl-" "m-methylbenzamide" "3-methyl-benzamide" "benzamide, 3-methyl- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -62180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     433.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=56790.0
 }

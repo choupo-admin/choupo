@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(3,5,6-trimethylcyclohex-2-en-1-yl)but-3-en-2-one" "3-buten-2-one, 4-(trimethylcyclohexen-1-yl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -247060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     523.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=39240.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl 2-phenylethanoate" "butyl 2-phenylacetate" "benzeneacetic acid, butyl ester" "butyl alpha-toluate" "butyl benzeneacetate" "butyl phenylethanoate" "butyl benzene acetate" "n-butyl phenylacetate" "phenylethanoic acid butyl ester" "butyl phenyl acetate" "benzeneacetic acid,butyl ester" "2-phenylacetic acid butyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -371760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     568.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-147800.0
 }

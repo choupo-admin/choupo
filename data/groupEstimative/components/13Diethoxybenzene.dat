@@ -35,6 +35,7 @@ groups
 aliases     ( "m-diethoxybenzene" "resorcinol diethyl ether" "benzene,3-diethoxy-" "benzene, 1,3-diethoxy-" "benzene, 1,3-diethoxy- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -289110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     455.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-73900.0
 }

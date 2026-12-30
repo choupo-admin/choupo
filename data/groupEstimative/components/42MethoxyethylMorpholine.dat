@@ -35,6 +35,7 @@ groups
 aliases     ( "morpholine, 4-(2-methoxyethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -303680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     396.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-28020.0
 }

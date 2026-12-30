@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanylphenol" "o-aminophenol" "o-hydroxyaniline" "2-hydroxyaniline" "phenol, 2-amino-" "2-amino-1-hydroxybenzene" "phenol, o-amino-" "fouramine op" "benzofur gg" "pelagol grey gg" "pelagol 3ga" "nako yellow 3ga" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -74160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     361.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=23880.0
 }

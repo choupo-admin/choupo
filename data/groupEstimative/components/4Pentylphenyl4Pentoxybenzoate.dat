@@ -35,6 +35,7 @@ groups
 aliases     ( "benzoic acid, 4-(pentyloxy)-, 4-pentylphenyl ester" "4-n-pentylphenol 4-n-pentyloxybenzoate" "4-(pentyloxy)benzoic acid 4-pentylphenyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -517430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     889.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-67030.0
 }

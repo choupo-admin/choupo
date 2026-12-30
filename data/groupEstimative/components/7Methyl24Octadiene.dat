@@ -35,6 +35,7 @@ groups
 aliases     ( "7-methylocta-2,4-diene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   70.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     483.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=182900.0
 }

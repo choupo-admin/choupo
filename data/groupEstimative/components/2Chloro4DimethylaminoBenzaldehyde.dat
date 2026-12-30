@@ -40,6 +40,7 @@ groups
 aliases     ( "2-chloranyl-4-(dimethylamino)benzaldehyde" "benzaldehyde, 2-chloro-4-(dimethylamino)-" "4-(dimethylamino)-2-chlorobenzaldehyde" "2-chloro-4-dimethylaminobenzaldehyde" "3-chloro-n,n-dimethyl-4-formylaniline" "benzaldehyde, 2-chloro-4-dimethylamino-" "benzaldehyde,2-chloro-4-(dimethylamino)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   112740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     518.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=260860.0
 }

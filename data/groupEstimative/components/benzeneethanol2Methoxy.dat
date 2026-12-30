@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-methoxyphenyl)ethanol" "2-methoxyphenethyl alcohol" "2-(2-methoxyphenyl)ethan-1-ol" "phenethyl alcohol, o-methoxy-" "hydroxyethylanisol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -288480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     456.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-114140.0
 }

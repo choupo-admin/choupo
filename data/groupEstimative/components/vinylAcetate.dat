@@ -35,6 +35,7 @@ groups
 aliases     ( "ethenyl ethanoate" "acetic acid ethenyl ester" "ethenyl acetate" "acetic acid vinyl ester" "1-acetoxyethylene" "vinyl ethanoate" "acetoxyethene" "vinylacetat" "vinyl a monomer" "zeset t" "acetic acid, ethenyl ester" "vinyl acetate monomer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -317740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     358.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-239730.0
 }

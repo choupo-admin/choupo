@@ -35,6 +35,7 @@ groups
 aliases     ( "2,7-diazatetracyclo[3.3.3.04,9.08,11]undecane, n,n'-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   133690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     111.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=527180.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-diethylaminobenzoic acid" "benzoic acid, 4-(diethylamino)-" "4-n,n-diethylaminobenzoic acid" "4-(diethylamino)benzoic" "p-(diethylamino)benzoic acid" "benzoic acid,4-(diethylamino)-" "4-(n-n-diethylamino)-benzoic acid" "l709" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -328050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     541.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-88610.0
 }

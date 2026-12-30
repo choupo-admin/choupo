@@ -35,6 +35,7 @@ groups
 aliases     ( "1-tert-butyl-4-methoxy-benzene" "anisole, p-tert-butyl-" "benzene, 1-(1,1-dimethylethyl)-4-methoxy-" "p-tert-butylanisole" "1-(tert-butyl)-4-methoxybenzene" "1-tert-butyl-4-methoxybenzene" "p-methoxy-tert-butylbenzene" "4-methoxy-tert-butylbenzene" "4-tert-butylphenyl methyl ether" "4-(tert-butyl)anisole" "p-t-butylanisole" "agn-pc-0ct5ft" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -186280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     444.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=42360.0
 }

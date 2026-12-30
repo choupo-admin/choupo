@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,2-tris(fluoranyl)-n,n-dimethyl-ethanamide" "n,n-dimethyltrifluoroacetamide" "acetamide, 2,2,2-trifluoro-n,n-dimethyl-" "n,ndimethyltrifluoroacetamide" "nn-dimethyltrifluoroacetamide" "n,n-dimethyl-trifluoroacetamide" "2,2,2-trifluoro-nn-dimethylacetamide" "acetamide,2,2,2-trifluoro-n,n-dimethyl-" "2,2,2-trifluoro-n,n-dimethylacetamide;dimethyltrifluoroacetamide;n,n-dimethyltrifluoroacetamide;trifluoro-n,n-dimethylacetamide;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -768020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     410.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-616930.0
 }

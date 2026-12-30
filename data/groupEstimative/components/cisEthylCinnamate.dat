@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 3-phenylprop-2-enoate" "ethyl cinnamate  trans" "2-propenoic acid, 3-phenyl-, ethyl ester, (2e)-" "2-propenoic acid, 3-phenyl-, ethyl ester, (2z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -233900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     522.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-76000.0
 }

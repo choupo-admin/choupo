@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-ethenylphenyl)methyl 2-chloranylethanoate" "acetic acid, chloro-, (3(or 4)-ethenylphenyl)methyl ester" "acetic acid, chloro-, [3(or 4)-ethenylphenyl]methyl ester" "acetic acid, 2-chloro-, (3(or 4)-ethenylphenyl)methyl ester" "acetic acid, 2-chloro-, [3(or 4)-ethenylphenyl]methyl ester" "chloroacetic acid, 3(or 4)-ethenylbenzyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -252900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     551.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-89940.0
 }

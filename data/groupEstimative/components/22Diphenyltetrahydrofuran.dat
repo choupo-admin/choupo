@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-diphenyloxolane" "diphenyltetrahydrofuran" "2,2-di(phenyl)oxolane" "furan,tetrahydro-2,2-diphenyl-" "furan, tetrahydro-2,2-diphenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   43210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     534.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=253600.0
 }

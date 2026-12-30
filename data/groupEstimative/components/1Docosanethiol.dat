@@ -35,6 +35,7 @@ groups
 aliases     ( "docosane-1-thiol" "docosyl mercaptan" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -458930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1075.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=163750.0
 }

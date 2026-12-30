@@ -35,6 +35,7 @@ groups
 aliases     ( "1,3-bis(methylsulfanyl)benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   100350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     477.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=185500.0
 }

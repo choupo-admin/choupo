@@ -35,6 +35,7 @@ groups
 aliases     ( "3-naphthalen-2-ylsulfanylpropanoic acid" "3-(2-naphthylthio)propanoic acid" "3-(2-naphthylsulfanyl)propanoic acid" "3-(naphthalen-2-ylsulfanyl)propanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -203920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     555.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-42780.0
 }

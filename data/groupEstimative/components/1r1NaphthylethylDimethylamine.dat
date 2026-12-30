@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r)-n,n-dimethyl-1-naphthalen-1-yl-ethanamine" "(r)-(+)-n,n-dimethyl-1-(naphthalen-1-yl)ethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   146090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     486.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=384770.0
 }

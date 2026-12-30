@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-bis(hydroxymethyl)butyl octadecanoate" "octadecanoic acid, 2,2-bis(hydroxymethyl)butyl ester" "trimethylolpropanemonostearate" "2,2-bis(hydroxymethyl)butyl stearate" "octadecanoic acid,2,2-bis(hydroxymethyl)butyl ester" "octadecanoic acid 2,2-bis(hydroxymethyl)butyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1169180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1205.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-429970.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "chloranylcyclobutane" "cyclobutyl chloride" "cyclobutane, chloro-" "chloro-cyclobutane" "chlorocyclobutane," "chlorocyclobutane;cyclobutyl chloride" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -74990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     274.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=19520.0
 }

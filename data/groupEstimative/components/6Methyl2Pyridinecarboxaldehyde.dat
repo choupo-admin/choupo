@@ -40,6 +40,7 @@ groups
 aliases     ( "6-methylpyridine-2-carbaldehyde" "6-methylpicolinaldehyde" "2-formyl-6-methylpyridine" "6-methylpyridine-2-carboxaldehyde" "2-picoline-6-carboxaldehyde" "6-methylpyridine-2-aldehyde" "2-formyl-6-picoline" "2-pyridinecarboxaldehyde, 6-methyl-" "6-methyl-2-pyridinecarbaldehyde" "6-methyl-2-picolinaldehyde" "6-methylpyridyl-2-aldehyde" "picolinaldehyde, 6-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   146490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     409.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=231850.0
 }

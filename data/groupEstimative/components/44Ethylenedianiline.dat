@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[2-(4-aminophenyl)ethyl]aniline" "4,4'-diaminobibenzyl" "benzenamine, 4,4'-(1,2-ethanediyl)bis-" "alpha,alpha'-bi-p-toluidine" "1,2-bis(p-aminophenyl)ethane" "4,4'-diaminodibenzyl" ".alpha.,.alpha.'-bi-p-toluidine" "4,4'-ethylenebis(aniline)" "4-[2-(4-aminophenyl)ethyl]phenylamine" "aniline, 4,4'-ethylenedi-" "aniline, p,p'-ethylenedi-" "aniline,4'-ethylenedi-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   185410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     579.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=405460.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethanol, 2-(ethylamino)-" "ethyl ethanolamine" "2-ethylaminoethanol" "(2-hydroxyethyl)ethylamine" "n-ethylaminoethanol" "n-ethylethanolamine" "n-ethyl ethanolamine" "n-ethylmonoethanolamine" "2-n-monoethylaminoethanol" "2-ethylamino ethanol" "ethanol,2-(ethylamino)-" "agn-pc-0dajr5" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -224650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     403.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-64630.0
 }

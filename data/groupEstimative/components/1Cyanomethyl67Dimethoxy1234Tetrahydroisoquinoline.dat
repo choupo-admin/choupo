@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(6,7-dimethoxy-1,2,3,4-tetrahydroisoquinolin-1-yl)ethanenitrile" "2-(6,7-dimethoxy-1,2,3,4-tetrahydroisoquinolin-1-yl)acetonitrile" "6,7-dimethoxy-1,2,3,4-tetrahydro-1-isoquinoline acetonitrile" "(6,7-dimethoxy-1,2,3,4-tetrahydro-isoquinolin-1-yl)-acetonitrile" "2-(6,7-dimethoxy-1,2,3,4-tetrahydroisoquinolyl)ethanenitrile" "aa053" "1-isoquinolineacetonitrile, 1,2,3,4-tetrahydro-6,7-dimethoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -104640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     489.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=201640.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(3e)-3-cyclohex-2-en-1-ylidenecyclohexene" "(e)-3,3'-bis-(1-cyclohexenylidene)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   8710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     522.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=185100.0
 }

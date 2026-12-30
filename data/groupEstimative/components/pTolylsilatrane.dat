@@ -40,6 +40,7 @@ groups
 aliases     ( "5-(4-methylphenyl)-4,6,11-trioxa-1-aza-5-silabicyclo[3.3.3]undecane" "1-p-tolylsilatrane" "1-(p-methylphenyl)-silatrane" "1-p-tolilosilatranu [polish]" "2,8,9-trioxa-5-aza-1-silabicyclo(3.3.3)undecane, 1-(p-tolyl)-" "1-(p-tolyl)-2,8,9-trioxa-5-aza-1-silabicyclo(3.3.3)undecane" "1-p-tolilosilatranu" "1-(4-methylphenyl)-2,8,9-trioxa-5-aza-1-silabicyclo[3.3.3]undecane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -358880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     502.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=9640.0
 }

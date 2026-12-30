@@ -35,6 +35,7 @@ groups
 aliases     ( "1-chloroethylbenzene" "benzene, (1-chloroethyl)-" "1-chloro-1-phenylethane" "alpha-phenylethyl chloride" "alpha-methylbenzyl chloride" "1-phenylethyl chloride" ".alpha.-methylbenzyl chloride" "(chloroethyl)benzene" "a-methylbenzyl chloride" "agn-pc-00ashi" "1-phenylethylchloride" "1-phenyl-ethylchloride" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   7060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     385.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=114520.0
 }

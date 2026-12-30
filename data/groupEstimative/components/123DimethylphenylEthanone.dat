@@ -35,6 +35,7 @@ groups
 aliases     ( "2',3'-dimethylacetophenone" "2,3-dimethylacetophenone" "1-(2,3-dimethylphenyl)ethan-1-one" "2,3-(ch3)=c6h3-coch3" "dimethyl-4-phenylenediamine;" "2,3-dimethylphenylethanone" "1,4-benzenediamine,2,3-dimethyl-" "1-(2,3-dimethyl-phenyl)-ethanone" "ethanone, 1-(2,3-dimethylphenyl)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -148720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     453.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-2450.0
 }

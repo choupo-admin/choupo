@@ -35,6 +35,7 @@ groups
 aliases     ( "(3-methylphenyl) cyclohexanecarboxylate" "cyclohexanecarboxylic acid, 3-methylphenyl ester" "cyclohexanecarboxylicacid, 3-methylphenyl ester" "cyclohexanecarboxylicacid, m-tolyl ester (8ci); 3-methylphenyl cyclohexanecarboxylate; m-tolylcyclohexanecarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -370190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     609.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-116140.0
 }

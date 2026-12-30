@@ -35,6 +35,7 @@ groups
 aliases     ( "caprylamide" "n-octanamide" "octanamid" "octanoic acid amide" "mega 8, n-(d-glucityl)-n-methyloctanamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -287240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     545.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-45990.0
 }

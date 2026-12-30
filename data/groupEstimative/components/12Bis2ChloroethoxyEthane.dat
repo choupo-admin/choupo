@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2-bis(2-chloroethyloxy)ethane" "triethylene glycol dichloride" "triglycol dichloride" "ethane, 1,2-bis(2-chloroethoxy)-" "1,2-bis(chloroethoxy)ethane" "dichlorotriethylene dioxide" "bis(2-chloroethoxy)ethane" "di(2-chloroethyl) cellosolve" "tri(ethylene glycol) dichloride" "1,8-dichloro-3,6-dioxaoctane" "2-(2-chloroethoxy)ethyl 2'-chloroethyl ether" "1,2-bis-(2-chloroethoxy)ethane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -463090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     479.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-234220.0
 }

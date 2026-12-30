@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4,5-tris(chloranyl)phenol" "dowicide 2" "phenol, 2,4,5-trichloro-" "collunosol" "nurelle" "preventol i" "2,4,5-tcp" "2,4,5-trichloro-phenol" "2,4,5-trichlorophenol [polychlorophenols and their sodium salts]" "2,5-trichlorophenol" "2,4,5-trichloro phenol" "136-32-3 (hydrochloride salt)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -178110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     397.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-97620.0
 }

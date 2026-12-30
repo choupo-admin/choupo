@@ -35,6 +35,7 @@ groups
 aliases     ( "poly[oxy(methyl-1,2-ethanediyl)], .alpha.,.alpha.',.alpha.''-1,2,3-propanetriyltris[.omega.-hydroxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1622170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     924.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1095520.0
 }

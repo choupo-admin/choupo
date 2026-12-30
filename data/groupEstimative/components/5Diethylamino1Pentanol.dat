@@ -35,6 +35,7 @@ groups
 aliases     ( "5-(diethylamino)pentan-1-ol" "1-pentanol, 5-(diethylamino)-" "5-(diethylamino)pentanol" "1-pentanol,5-(diethylamino)-" "5-(diethylamino)pentyl alcohol" "5-diethylamino-1-naphthalenesulfonyl chloride" "5-(diethylamino)-1-pentanol;5-(diethylamino)pentanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -313790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     573.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1140.0
 }

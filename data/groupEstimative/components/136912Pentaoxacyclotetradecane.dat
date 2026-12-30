@@ -35,6 +35,7 @@ groups
 aliases     ( "1,3,6,9,12-pentaoxacyclotetradecane(8ci,9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -863710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     421.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-470340.0
 }

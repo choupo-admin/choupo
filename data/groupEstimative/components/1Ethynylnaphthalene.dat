@@ -35,6 +35,7 @@ groups
 aliases     ( "naphthalene, 1-ethynyl-" "1-ethynyl-naphthalene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   417020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     371.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=482660.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "dicyclohexylmethyl hexane-1,6-dioate" "agn-pc-01lr2k" "hexanedioic acid, bis(cyclohexylmethyl) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -982050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     976.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-454320.0
 }

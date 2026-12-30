@@ -35,6 +35,7 @@ groups
 aliases     ( "7-fluoranylquinoline" "quinoline, 7-fluoro-" "7-fluoro-quinolinium" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   23720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     329.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=116570.0
 }

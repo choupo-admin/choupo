@@ -35,6 +35,7 @@ groups
 aliases     ( "didecyl pentanedioate" "didecyl glutarate" "glutaric acid, didecyl ester" "pentanedioic acid, 1,5-didecyl ester" "pentanedioic acid,1,5-didecyl ester" "pentanedioic acid, bis-(isodecyl) ester" "glutaricacid, didecyl ester (7ci,8ci);pentanedioic acid, didecyl ester (9ci);didecylglutarate;didecyl pentanedioate;glutaric acid, didecyl ester;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1193890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1232.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-461120.0
 }

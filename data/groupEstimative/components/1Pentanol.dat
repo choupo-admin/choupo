@@ -35,6 +35,7 @@ groups
 aliases     ( "pentan-1-ol" "amyl alcohol" "pentyl alcohol" "n-amyl alcohol" "n-pentanol" "butylcarbinol" "pentanol" "amylol" "n-butylcarbinol" "pentanol-1" "1-pentyl alcohol" "n-pentan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -298760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     401.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-145600.0
 }

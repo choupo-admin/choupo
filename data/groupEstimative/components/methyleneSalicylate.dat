@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-hydroxyphenyl)carbonyloxymethyl 2-oxidanylbenzoate" "agn-pc-00j62v" "salicylic acid, methylene ester" "(2-hydroxybenzoyl)oxymethyl 2-hydroxybenzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -869050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     682.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-629740.0
 }

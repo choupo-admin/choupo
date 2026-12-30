@@ -35,6 +35,7 @@ groups
 aliases     ( "benzo[a]anthracen-7-ylmethanethiol" "benz(a)anthracene-7-methanethiol" "tetraphen-7-ylmethanethiol" "benzo[b]phenanthren-7-yl-methanethiol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   378320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     507.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=541960.0
 }

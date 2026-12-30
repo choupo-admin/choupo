@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-methylphenyl) ethanoate" "p-cresyl acetate" "4-methylphenyl acetate" "4-tolyl acetate" "narceol" "acetic acid, p-tolyl ester" "cresyl acetate" "acetic acid, 4-methylphenyl ester" "p-acetoxytoluene" "4-acetoxytoluene" "p-cresol acetate" "p-tolyl ethanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -321310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     445.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-182690.0
 }

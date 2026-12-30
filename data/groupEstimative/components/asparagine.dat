@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-bis(azanyl)-4-oxidanylidene-butanoic acid" "dl-asparagine" "asparagine, dl-" "asparagin" "dl-asparagine monohydrate" "dl-aspartic acid 4-amide" "2,4-diamino-4-oxobutanoic acid" "asparagine d-form" "l(+)-asparagine monohydrate" "d-(-)-asparagine monohydrate" "(+/-)-2-aminosuccinic acid 4-amide" "asparagina" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -526440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     485.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-359570.0
 }

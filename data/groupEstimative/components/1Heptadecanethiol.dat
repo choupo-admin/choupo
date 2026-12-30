@@ -35,6 +35,7 @@ groups
 aliases     ( "heptadecane-1-thiol" "heptadecyl mercaptan" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -355730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     880.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=121650.0
 }

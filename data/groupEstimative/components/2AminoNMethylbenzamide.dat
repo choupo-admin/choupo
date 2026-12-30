@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-n-methyl-benzamide" "n-methyl 2-aminobenzamide" "2-amino-n-methyl-benzamide" "(2-aminophenyl)-n-methylcarboxamide" "n-methylanthranilamide" "o-amino-n-methylbenzamide" "n-methyl-2-aminobenzamide" "2-(methylcarbamoyl)aniline" "benzamide,2-amino-n-methyl-" "benzamide, 2-amino-n-methyl-" "benzamide, o-amino-n-methyl-" "sdccgmls-0064579.p001" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -8710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     473.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=146180.0
 }

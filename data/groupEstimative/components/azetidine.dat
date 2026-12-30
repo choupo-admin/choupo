@@ -35,6 +35,7 @@ groups
 aliases     ( "azacyclobutane" "trimethylene imine" "1,3-propylenimine" "azetidin" "trimethylenimine" "azetidine, homopolymer" "azetidine, l-" "polypropylene amine" "1,3-propylenimine;azacyclobutane;azete, tetrahydro-;trimethylenimine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   19540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     238.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=118450.0
 }

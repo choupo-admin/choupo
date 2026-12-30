@@ -35,6 +35,7 @@ groups
 aliases     ( "benzo[a]naphtho[8,1,2-cde]naphthacene" "benzo(a)naphtho(8,1,2-cde)naphthacene" "naphto(1,2-c-d-e)naphtacene [french]" "benzo[e]naphtho[2,3-a]pyrene" "naphto(1,2-c-d-e)naphtacene" "benzo[a]naphtho[8,2-cde]naphthacene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   658890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     453.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=883280.0
 }

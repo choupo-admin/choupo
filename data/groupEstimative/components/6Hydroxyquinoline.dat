@@ -35,6 +35,7 @@ groups
 aliases     ( "quinolin-6-ol" "6-quinolinol" "1h-1,6-epoxyquinoline" "6-chinolinol" "6-quinolinol (8ci,9ci)" "580-16-5 quinolin-6-ol" "ovywmewyejlier-uhfffaoysa-" "wt803" "2,6-dihydroxyquinoline;6-hydroxy-2(1h)-quinolinone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   53990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     330.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=166390.0
 }

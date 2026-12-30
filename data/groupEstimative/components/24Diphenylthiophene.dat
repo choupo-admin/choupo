@@ -35,6 +35,7 @@ groups
 aliases     ( "thiophene, 2,4-diphenyl-" "2,4-diphenyl-thiophene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   318190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     521.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=433440.0
 }

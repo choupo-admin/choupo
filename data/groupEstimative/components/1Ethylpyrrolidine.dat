@@ -35,6 +35,7 @@ groups
 aliases     ( "n-ethylpyrrolidine" "pyrrolidine, 1-ethyl-" "n-ethyl-tetrahydropyrrole" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -12660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     377.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=166780.0
 }

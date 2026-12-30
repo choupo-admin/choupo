@@ -35,6 +35,7 @@ groups
 aliases     ( "undec-1-ene" "alpha-undecene" "alpha-undecylene" "1-hendecene" "alpha-nonylethylene" "undecene (petroleum)" "hendecene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -144940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     579.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=129580.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "tricyclo[3.2.1.0(1,5)]octane" "tricyclo(3.2.1.01,5)octane" "tricyclo[3.2.1.01,5]octane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   66930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     358.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=207560.0
 }

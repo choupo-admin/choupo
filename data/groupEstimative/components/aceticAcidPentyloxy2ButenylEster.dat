@@ -35,6 +35,7 @@ groups
 aliases     ( "but-2-enyl 2-pentoxyethanoate" "acetic acid, 2-(pentyloxy)-, 2-buten-1-yl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -602650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     640.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-293410.0
 }

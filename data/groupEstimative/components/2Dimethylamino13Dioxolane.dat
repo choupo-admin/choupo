@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethyl-1,3-dioxolan-2-amine" "n,n-dimethylformamide ethylene acetal" "1,3-dioxolan-2-yldimethylamine" "1,3-dioxolan-2-amine,n,n-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -282520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     213.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-33690.0
 }

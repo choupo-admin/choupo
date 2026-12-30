@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl (e)-3-(4-hydroxyphenyl)prop-2-enoate" "methyl p-hydroxycinnamate" "methyl 3-(4-hydroxyphenyl)acrylate" "methyl p-coumarate" "p-hydroxy methyl cinnamate" "p-hydroxycinnamic acid methyl ester" "4-hydroxycinnamic acid methyl ester" "cinnamic acid, p-hydroxy-, methyl ester" "methyl 3-(4-hydroxyphenyl)prop-2-enoate" "methyl (2e)-3-(4-hydroxyphenyl)prop-2-enoate" "2-propenoic acid, 3-(4-hydroxyphenyl)-, methyl ester" "4-coumaric acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -390570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     510.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-239040.0
 }

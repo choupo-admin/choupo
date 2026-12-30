@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(2-methylpropoxy)-4-oxidanylidene-butanoic acid" "butanedioic acid, 1-(2-methylpropyl) ester" "butanedioic acid, mono(2-methylpropyl) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -881280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     562.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-640240.0
 }

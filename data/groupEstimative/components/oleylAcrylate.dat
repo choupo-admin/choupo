@@ -35,6 +35,7 @@ groups
 aliases     ( "octadec-9-enyl prop-2-enoate" "2-propenoic acid, (9z)-9-octadecen-1-yl ester" "2-propenoic acid,(9z)-9-octadecen-1-yl ester" "2-propenoic acid, 9-octadecenyl ester,(z)-;oleyl acrylate;2-propenoicacid, (9z)-9-octadecenyl ester (9ci);2-propenoic acid, (9z)-9-octadecenyl ester;(9z)-octadec-9-en-1-yl prop-2-enoate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -551400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1014.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-16370.0
 }

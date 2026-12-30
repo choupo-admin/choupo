@@ -35,6 +35,7 @@ groups
 aliases     ( "naphthalen-1-yl(phenyl)methanol" "1-naphthalenemethanol, a-phenyl-" "1-naphthalenemethanol, .alpha.-phenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   100940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     531.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=274840.0
 }

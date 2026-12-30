@@ -35,6 +35,7 @@ groups
 aliases     ( "4-oxidanylbutanal" "butanal, 4-hydroxy-" "4-hydroxybutyraldehyde" "butyraldehyde,4-hydroxy- (6ci,7ci,8ci); 4-hydroxybutanal; 4-hydroxybutyraldehyde; g-hydroxybutyraldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -363700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     381.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-253540.0
 }

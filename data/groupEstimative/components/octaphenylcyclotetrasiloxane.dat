@@ -40,6 +40,7 @@ groups
 aliases     ( "2,2,4,4,6,6,8,8-octakis-phenyl-1,3,5,7,2,4,6,8-tetraoxatetrasilocane" "cyclotetrasiloxane, octaphenyl-" "octaphenyltetracyclosiloxane" "cyclotetrasiloxane, 2,2,4,4,6,6,8,8-octaphenyl-" "2,2,4,4,6,6,8,8-octaphenyl-1,3,5,7,2,4,6,8-tetraoxatetrasilocane" "1,1,3,3,5,5,7,7-octaphenylcyclotetrasiloxane" "vsikjpjinidelz-uhfffaoysa-" "p859" "1,3,3,5,5,7,7-octaphenylcyclotetrasiloxane" "cyclotetrasiloxane,2,2,4,4,6,6,8,8-octaphenyl-" "2,2,4,4,6,6,8,8-octa(phenyl)-1,3,5,7,2,4,6,8-tetraoxatetrasilocane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -29310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1447.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=545400.0
 }

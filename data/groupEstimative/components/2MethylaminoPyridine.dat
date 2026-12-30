@@ -35,6 +35,7 @@ groups
 aliases     ( "n-methylpyridin-2-amine" "2-pyridinamine, n-methyl-" "2-methylaminopyridine" "methylamino-2 pyridine" "n-2-pyridylmethylamine" "pyridine, 2-(methylamino)-" "n-methyl-2-pyridinamine" "pyridine, 2-methylamino-" "2-pyridinamine, n-methyl- (9ci)" "i133" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   155620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     336.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=278490.0
 }

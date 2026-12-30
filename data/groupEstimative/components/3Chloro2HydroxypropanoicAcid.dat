@@ -35,6 +35,7 @@ groups
 aliases     ( "3-chloranyl-2-oxidanyl-propanoic acid" "3-chlorolactic acid" "beta-chlorolactic acid" "3-chloro-2-hydroxypropionic acid" "propanoic acid, 3-chloro-2-hydroxy-" "3-chlorolactate" "chlorolactic acid" "(2r)-3-chloro-2-hydroxypropanoic acid" "(2s)-3-chloro-2-hydroxypropanoic acid" "a-chlorolactic acid" "3-chloro-lactic acid" "dl-3-chlorolactic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -628770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     400.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-520720.0
 }

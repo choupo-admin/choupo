@@ -35,6 +35,7 @@ groups
 aliases     ( "[(7s,8r)-7-[(z)-2-methylbut-2-enoyl]oxy-5,6,7,8-tetrahydro-3h-pyrrolizin-1-yl]methyl (2s)-3-methyl-2,3-bis(oxidanyl)-2-[(1s)-1-oxidanylethyl]butanoate" "cynoglossofine" "cynoglossophine" "heliosupin" "heliosupine" "7-angelyl-9-echimidinylheliotridine" "heliosupine (8ci)" "(1s,7ar)-7-[({(2s)-2,3-dihydroxy-2-[(1s)-1-hydroxyethyl]-3-methylbutanoyl}oxy)methyl]-2,3,5,7a-tetrahydro-1h-pyrrolo[1,2-a]pyrrol-1-yl (2z)-2-methylbut-2-enoate" "[(7s,8r)-7-[(z)-2-methylbut-2-enoyl]oxy-5,6,7,8-tetrahydro-3h-pyrrolizin-1-yl]methyl (2s)-2,3-dihydroxy-2-[(1s)-1-hydroxyethyl]-3-methylbutanoate" "2-butenoic acid, 2-methyl-, 7-((2,3-dihydroxy-2-(1-hydroxyethyl)-3-methyl-1-oxobutoxy)methyl)-2,3,5,7a-tetrahydro-1h-pyrrolizin-1-yl ester (van) (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1209450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     904.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-598260.0
 }

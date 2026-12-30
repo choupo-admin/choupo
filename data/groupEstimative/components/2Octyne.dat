@@ -35,6 +35,7 @@ groups
 aliases     ( "oct-2-yne" "methylpentylacetylene" "n-c5h11c.$.cch3" "amylmethylacetylene" "agn-pc-0cjc6r" "n-c5h11c.equiv.cch3" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   63850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     439.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=219280.0
 }

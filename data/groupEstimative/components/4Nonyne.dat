@@ -35,6 +35,7 @@ groups
 aliases     ( "non-4-yne" "4-c9h16" "butylpropylacetylene" "4-c9h16;4-nonyne;n-butyl-n-propylacetylene;4-nonyne, 98+%;butylpropylacetylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   43210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     478.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=227700.0
 }

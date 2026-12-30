@@ -35,6 +35,7 @@ groups
 aliases     ( "3,5-ditert-butyl-2-oxidanyl-benzoic acid" "3,5-di-tert-butylsalicylic acid" "3,5-di-tert-butyl-2-hydroxybenzoic acid" "3,5-di-tert-butylsalicylic acid hydrate" "benzoic acid, 3,5-bis(1,1-dimethylethyl)hydroxy-" "benzoic acid, 3,5-bis(1,1-dimethylethyl)-2-hydroxy-" "3,5-ditertbutyl salicylic acid" "3,5-tert-dibutyl salicylic acid" "96247-23-3 (potassium salt)" "3,5-ditert-butyl-2-hydroxybenzoic acid" "3,5-bis(tert-butyl)-2-hydroxybenzoic acid" "3,2-bis(1,1-dimethylethyl)-2-hydroxybenzoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -684420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     623.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-324280.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "tetraspiro[2.0.0.0.2^{6}.1^{5}.1^{4}.1^{3}]undecane" "tetraspiro[2.0.0.0.2.1.1.1]undecane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   199570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     373.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=379640.0
 }

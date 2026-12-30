@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(cyclohexylmethyl)-4-ethyl-cyclohexane" "cyclohexane, 1-(cyclohexylmethyl)-4-ethyl-, cis-" "cyclohexane, 1-(cyclohexylmethyl)-4-ethyl-, trans-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -264630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     636.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=116610.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-2-ynamide" "propynoic acid amide" "2-propynamide" "propiolic acid amide" "hc.equiv.cconh2" "2-propynamide (9ci)" "hc.$.cconh2" "propynoic acid amide, propynamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   107860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     320.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=134980.0
 }

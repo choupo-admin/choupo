@@ -35,6 +35,7 @@ groups
 aliases     ( "3-[2-(diethylamino)ethyl]-3-phenyl-1-benzofuran-2-one" "amolanone" "amocaine" "amolanone [inn]" "ap 43" "amolanonum [inn-latin]" "3-[2-(diethylamino)ethyl]-3-phenyl-2(3h)-benzofuranone" "3-(beta-diethylaminoethyl)-3-phenyl-2-benzofuranone" "3-(2-(diethylamino)ethyl)-3-phenyl-2(3h)-benzofuranone" "2(3h)-benzofuranone, 3-(.beta.-diethylaminoethyl)-3-phenyl-" "2(3h)-benzofuranone, 3-(beta-diethylaminoethyl)-3-phenyl-" "3-(2-(diethylamino)ethyl)-2-oxo-3-phenyl-2,3-dihydrobenzofuran" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -143930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     722.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=212580.0
 }

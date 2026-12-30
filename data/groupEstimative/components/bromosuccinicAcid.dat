@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanylbutanedioic acid" "2-bromosuccinic acid" "2-bromobutanedioic acid" "monobromosuccinic acid" "butanedioic acid, bromo-" "bromobutanedioic acid" "dl-bromosuccinic acid" "(s)-(-)-bromosuccinicacid" "rs-bromosuccinic acid" "succinic acid, bromo-" "(+-)-bromosuccinic acid" "l-2-bromosuccinic acid, 4" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -805380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     459.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-693140.0
 }

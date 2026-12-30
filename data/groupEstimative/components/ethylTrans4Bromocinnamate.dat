@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl (e)-3-(4-bromophenyl)prop-2-enoate" "(e)-ethyl 3-(4-bromophenyl)acrylate" "2-propenoic acid, 3-(4-bromophenyl)-, ethyl ester" "4-bromzimtsaeureethylester" "trans-4-bromocinnamic acid ethyl ester" "ethyl (2e)-3-(4-bromophenyl)-2-propenoate" "ethyl (2e)-3-(4-bromophenyl)prop-2-enoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -219040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     567.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-71310.0
 }

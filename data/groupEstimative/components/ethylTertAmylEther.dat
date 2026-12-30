@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethoxy-2-methyl-butane" "butane, 2-ethoxy-2-methyl-" "ethyl tert-pentyl ether" "2-ethoxy-2-methylbutane" "1,1-dimethylpropyl ethyl ether" "tert-amyl ethyl ether" "ether, ethyl tert-pentyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -328780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     401.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-94100.0
 }

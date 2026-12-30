@@ -35,6 +35,7 @@ groups
 aliases     ( "oxolan-2-ylmethyl 2-methylprop-2-enoate" "tetrahydrofurfurylmethacrylate" "methacrylic acid tetrahydrofurfuryl ester" "methacrylic acid, tetrahydrofurfuryl ester" "2-propenoic acid, 2-methyl-, (tetrahydro-2-furanyl)methyl ester" "tetrahydrofuran-2-ylmethyl 2-methylprop-2-enoate" "tetrahydrofuran-2-ylmethyl 2-methylacrylate" "methacrylic acid, tetrahydrofurfuryl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -502250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     447.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-255750.0
 }

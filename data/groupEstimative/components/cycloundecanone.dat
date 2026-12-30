@@ -35,6 +35,7 @@ groups
 aliases     ( "cycloundecanon" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -364210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     617.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-109190.0
 }

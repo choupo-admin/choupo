@@ -35,6 +35,7 @@ groups
 aliases     ( "isooctane" "pentane, 2,2,4-trimethyl-" "isobutyltrimethylmethane" "2,4,4-trimethylpentane" "trimethylpentane" "iso-octane" "pentane,2,4-trimethyl-" "(ch3)2chch2c(ch3)3" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -222480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     419.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=16880.0
 }

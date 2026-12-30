@@ -35,6 +35,7 @@ groups
 aliases     ( "pentane, 3-methyl-" "3-methyl-pentane" "diethylmethylmethane" "agn-pc-0ciw5l" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -172450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     380.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-2800.0
 }

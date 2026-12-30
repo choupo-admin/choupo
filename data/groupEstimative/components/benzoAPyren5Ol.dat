@@ -35,6 +35,7 @@ groups
 aliases     ( "5-hydroxybenz(a)pyrene" "5-hydroxybenzo(a)pyrene" "5-hydroxybenzo[a]pyrene" "benzo(a)pyren-5-ol" "benzo(a)pyrene, 5-hydroxy-" "benzo[pqr]tetraphen-5-ol" "5-hydroxy benzo[a]pyrene" "5-hydroxybenz[a]pyrene;5-hydroxybenzo[a]pyrene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   287500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     398.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=467260.0
 }

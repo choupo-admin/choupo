@@ -35,6 +35,7 @@ groups
 aliases     ( "n-ethyloctan-1-amine" "1-octanamine, n-ethyl-" "ethyloctylamine" "octylamine,n-ethyl- (6ci,7ci,8ci); ethyloctylamine; n-ethyl-1-octanamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -196260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     586.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=122710.0
 }

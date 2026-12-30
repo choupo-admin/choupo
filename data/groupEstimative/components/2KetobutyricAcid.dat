@@ -35,6 +35,7 @@ groups
 aliases     ( "2-oxidanylidenebutanoic acid" "2-oxobutanoic acid" "2-oxobutyric acid" "alpha-ketobutyric acid" "butanoic acid, 2-oxo-" "2-oxobutyrate" "2-oxobutanoate" "ketobutyrate" "butyric acid, 2-oxo-" "alpha-oxo-n-butyric acid" "propionylformic acid" "2-ketobutanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -588740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     391.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-490030.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2,3-dimethylbut-2-enoate" "agn-pc-00pof4" "ethyl 2,3-dimethyl-2-butenoate" "2,3-dimethyl-but-2-enoic acid ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -428090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     504.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-230770.0
 }

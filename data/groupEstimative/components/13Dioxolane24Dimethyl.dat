@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-dimethyl-1,3-dioxolane" "acetaldehyde pg acetal" "agn-pc-03f40l" "trans-2,4-dimethyl-1,3-dioxolane" "1,3-dioxolane, 2,4-dimethyl, cis" "1,3-dioxolane,2,4-dimethyl-, trans- (8ci,9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -370390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     155.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-152180.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(diphenylmethyl)benzene" "tritane" "benzene, 1,1',1''-methylidynetris-" "benzhydrylbenzene" "1,1',1''-methanetriyltribenzene" "methane, triphenyl-" "benzhydryl-benzene" "1,1,1-triphenylmethane" "methane, triphenyl- (8ci)" ""1,1',1""-methylidynetrisbenzene"" "1,1',1''-methylidynetrisbenzene" "benzene,1',1''-methylidynetris-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   268820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     567.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=443890.0
 }

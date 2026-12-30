@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methyl-2-propyl-1,3-dioxolane" "1,3-dioxolane, 4-methyl-2-propyl, cis" "2-propyl-4-methyl-1,3-dioxoolane" "1,3-dioxolane, 4-methyl-2-propyl-" "1,3-dioxolane, 4-methyl-2-propyl, trans" "2-propyl-4-methyl-1,3-dioxolane, mixture of isomers" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -411670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     233.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-135340.0
 }

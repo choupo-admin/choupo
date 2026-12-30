@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methyl-2-oxidanyl-7-phenyl-pentadecan-3-one" "3-pentadecanone, 2-hydroxy-2-methyl-7-phenyl-" "1-(4-phenyldodecyl)-2-hydroxy-2-methyl-1-propanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -539720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     935.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-18570.0
 }

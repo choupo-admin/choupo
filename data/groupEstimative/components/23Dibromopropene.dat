@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-bis(bromanyl)prop-1-ene" "2,3-dibromo-1-propene" "1-propene, 2,3-dibromo-" "2-bromoallyl bromide" "2,3-dibromopropylene" "2,3-dibromoprop-1-ene" "1,2-dibromo-2-propene" "propene, 2,3-dibromo-" "alpha-epidibromohydrin" "propene,3-dibromo-" "1-propene,3-dibromo-" ".alpha.-epidibromohydrin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   63050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     366.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=82310.0
 }

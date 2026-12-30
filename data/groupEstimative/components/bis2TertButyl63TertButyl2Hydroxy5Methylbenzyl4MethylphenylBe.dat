@@ -35,6 +35,7 @@ groups
 aliases     ( "bis[2-tert-butyl-6-[(3-tert-butyl-5-methyl-2-oxidanyl-phenyl)methyl]-4-methyl-phenyl] benzene-1,4-dicarboxylate" "1,4-benzenedicarboxylic acid, 1,4-bis(2-(1,1-dimethylethyl)-6-((3-(1,1-dimethylethyl)-2-hydroxy-5-methylphenyl)methyl)-4-methylphenyl) ester" "1,4-benzenedicarboxylic acid, bis(2-(1,1-dimethylethyl)-6-((3-(1,1-dimethylethyl)-2-hydroxy-5-methylphenyl)methyl)-4-methylphenyl) ester" "1,4-benzenedicarboxylicacid,1,4-bis[2-(1,1-dimethylethyl)-6-[[3-(1,1-dimethylethyl)-2-hydroxy-5-methylphenyl]methyl]-4-methylphenyl]ester" "1,4-benzenedicarboxylicacid,bis[2-(1,1-dimethylethyl)-6-[[3-(1,1-dimethylethyl)-2-hydroxy-5-methylphenyl]methyl]-4-methylphenyl]ester (9ci);bis[2-(3'-tert-butyl-2'-hydroxy-5'-methylbenzyl)-6-tert-butyl-4-methylphenyl]terephthalate;hpm 12" "bis(2-(1,1-dimethylethyl)-6-((3-(1,1-dimethylethyl)-2-hydroxy-5-methylphenyl)methyl)-4-methylphenyl) terephthalate" "bis[2-tert-butyl-6-[(3-tert-butyl-2-hydroxy-5-methylphenyl)methyl]-4-methylphenyl] benzene-1,4-dicarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1125590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1659.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-58700.0
 }

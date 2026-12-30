@@ -35,6 +35,7 @@ groups
 aliases     ( "thebainone a" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -295700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     494.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=117020.0
 }

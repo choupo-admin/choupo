@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(2-azanylethyl)-n-(2-hydroxyethyl)octadec-9-enamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -543680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1151.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=126070.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanyl-1,3-diethyl-benzene" "2,6-diethylbromobenzene" "1-bromo-2,6-diethylbenzene" "2,6-diethylphenylbromide" "benzene,2-bromo-1,3-diethyl-" "1-bromo-2,6-diethylbenzene;2,6-diethyl-1-bromobenzene; 2,6-diethylphenyl bromide;2-bromo-1,3-diethylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -9810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     477.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=140790.0
 }

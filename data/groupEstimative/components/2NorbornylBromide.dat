@@ -35,6 +35,7 @@ groups
 aliases     ( "3-bromanylbicyclo[2.2.1]heptane" "exo-2-bromonorbornane" "2-bromobicyclo[2.2.1]heptane" "exo-2-bromobicyclo[2.2.1]heptane" "agn-pc-02r79k" "3-bromobicyclo[2.2.1]heptane" "bicyclo[2.2.1]heptane, 2-bromo-" "3-bromobicyclo[2.2.1]hepta-1,3,5-triene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -42380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     276.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=124070.0
 }

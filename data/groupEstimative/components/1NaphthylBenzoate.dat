@@ -35,6 +35,7 @@ groups
 aliases     ( "naphthalen-1-yl benzoate" "1-naphthalenol, benzoate" "1-naphthol, benzoate" "1-naphthalenol,1-benzoate" "brd-k26027170-001-01-0" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -58830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     541.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=103730.0
 }

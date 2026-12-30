@@ -35,6 +35,7 @@ groups
 aliases     ( "1-methylnaphthalen-2-ol" "2-naphthalenol, methyl-" "1-methyl-naphthalen-2-ol" "2-naphthalenol, 1-methyl-" "2-naphthalenol, 1-methyl- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -31550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     389.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=96550.0
 }

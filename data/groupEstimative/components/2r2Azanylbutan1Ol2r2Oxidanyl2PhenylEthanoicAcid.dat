@@ -35,6 +35,7 @@ groups
 aliases     ( "benzeneacetic acid, alpha-hydroxy-, (alphar)-, compd. with (2r)-2-amino-1-butanol (1:1)" "benzeneacetic acid, alpha-hydroxy-, (r)-(-)-, salt with (r)-(-)-2-amino-1-butanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -797600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     812.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-498170.0
 }

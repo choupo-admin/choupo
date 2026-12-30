@@ -35,6 +35,7 @@ groups
 aliases     ( "naphthalene, 1-ethoxy-" "ethyl 1-naphthyl ether" ".alpha.-ethoxynaphthalene" "ethoxynaphthalene" "alpha-ethoxynaphthalene" "ethyl 1-naphthyl ether;" "ethyl alpha-naphthyl ether" "ethyl .alpha.-naphthyl ether" "naphthalen-1-yl ethyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -7100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     413.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=154590.0
 }

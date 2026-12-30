@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-2-methyl-1,2-butanediol" "(2s)-2-methyl-1,2-butanediol" "2-methyl-1,2-butanediol" "agn-pc-00lxe7" "1,2-butanediol,2-methyl-" "1,2-butanediol, 2-methyl-" "(?a'a a'a currency)-2-methyl-1,2-butanediol;1,2-dihydroxy-2-methylbutane; 2-methyl-1,2-butanediol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -459740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     413.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-279580.0
 }

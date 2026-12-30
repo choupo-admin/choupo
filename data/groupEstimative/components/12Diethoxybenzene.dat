@@ -35,6 +35,7 @@ groups
 aliases     ( "o-diethoxybenzene" "benzene, 1,2-diethoxy-" "o-diethoxy benzene" "benzene, o-diethoxy-" "catechol diethyl ether" "benzene, diethoxy-" "benzene,2-diethoxy-" "pyrocatechol diethyl ether" "o699" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -289110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     455.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-73900.0
 }

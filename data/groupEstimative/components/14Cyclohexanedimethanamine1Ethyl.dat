@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-(aminomethyl)-4-ethyl-cyclohexyl]methanamine" "1,4-cyclohexanedimethanamine, 1-ethyl-" "1-ethylcyclohexanedimethylamine" "1,4-cyclohexanebis(methylamine), 1-ethyl-" "[4-(aminomethyl)-4-ethylcyclohexyl]methanamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -132930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     645.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=177470.0
 }

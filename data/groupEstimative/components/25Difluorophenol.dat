@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-bis(fluoranyl)phenol" "phenol, 2,5-difluoro-" "1,4-difluoro-2-hydroxybenzene" "phenol,2,5-difluoro-" "qr bf ef" "2 5-difluorophenol" "phenol derivative, 5" "2,5-difluorophenol 97%" "inxkvyfownavmu-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -511640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     366.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-441820.0
 }

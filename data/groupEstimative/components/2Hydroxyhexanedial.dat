@@ -35,6 +35,7 @@ groups
 aliases     ( "2-oxidanylhexanedial" "hexanedial, 2-hydroxy-" "hydroxyadipaldehyde" "2-hydroxyadipaldehyde" ".alpha.-hydroxyadipaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -495840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     468.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-338660.0
 }

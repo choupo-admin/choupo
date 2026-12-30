@@ -35,6 +35,7 @@ groups
 aliases     ( "1,8-diazabicyclo(6.3.3)tetradecane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -6630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     679.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=336040.0
 }

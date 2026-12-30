@@ -35,6 +35,7 @@ groups
 aliases     ( "hexanedioic acid;piperazine" "vermicompren" "adiprazina" "adiprazine" "arduvermin" "dietelmin" "divermex" "helmirazin" "nometan" "oxurasin" "oxypaat" "pipadox" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -911610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     758.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-551680.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "untriacontane" "n-hentriacontane" "hentriacontan" "n-hentriacontanone" "CH3-[CH2]29-ch3" "CH3-(CH2)29-CH3" "hentriacontane; untriacontane; n-hentriacontane" "CHEMBL257490" "hentriacontane, analytical standard" "HY-N9971" "N-c-31" "STL564734" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -683170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1363.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=210140.0
 }

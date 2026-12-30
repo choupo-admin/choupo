@@ -35,6 +35,7 @@ groups
 aliases     ( "(8s,9s,10r,11s,13s,14s)-10,13-dimethyl-11-oxidanyl-2,6,7,8,9,11,12,14,15,16-decahydro-1h-cyclopenta[a]phenanthrene-3,17-dione" "4-androsten-11beta-ol-3,17-dione" "androst-4-ene-3,17-dione-11beta-ol" "androst-4-ene-3, 11.beta.-hydroxy-" "11.beta.-hydroxy-4-androsten-3,17-dione" "androst-4-ene-3, 11-hydroxy-, (11.beta.)-" "11b-hydroxyandrost-4-ene-3,17-dione" "4-androsten-11" "a-ol-3,17-dione" "11" "a-hydroxy-4-androsten-3,17-dione" "11beta-hydroxy-4-androsten-3,17-dione" "11" "a-hydroxy-4-androstene-3,17-dione" "11beta-hydroxy-4-androstene-3,17-dione" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -566610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     538.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-96470.0
 }

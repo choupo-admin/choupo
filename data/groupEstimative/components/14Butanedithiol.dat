@@ -35,6 +35,7 @@ groups
 aliases     ( "butane-1,4-dithiol" "tetramethylenedithiol" "1,4-dimercaptobutane" "1,4-dibutyl mercaptan" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -48930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     436.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=41580.0
 }

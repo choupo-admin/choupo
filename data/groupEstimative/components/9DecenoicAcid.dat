@@ -35,6 +35,7 @@ groups
 aliases     ( "dec-9-enoic acid" "caproleic acid" "caproleicacid;" "9-decylenic acid" "delta(9)-decenoic acid" "c10:1n-1" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -474570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     594.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-222750.0
 }

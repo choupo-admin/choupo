@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-1-en-2-yl 4-oxidanylidenepentanoate" "pentanoic acid, 4-oxo-,2-propen-1-yl ester" "levulinicacid, allyl ester (7ci,8ci); pentanoic acid, 4-oxo-, 2-propenyl ester (9ci);allyl 4-oxopentanoate; allyl levulinate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -522670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     536.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-343520.0
 }

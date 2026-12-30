@@ -35,6 +35,7 @@ groups
 aliases     ( "4,5-dimethylhex-2-ene" "2-hexene, 4,5-dimethyl-, (2z)-" "2-hexene, 4,5-dimethyl-" "4,5-dimethyl-2-hexene" "agn-pc-0cpr1u" "4,5-dimethyl-cis-2-hexene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -101790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     441.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=91820.0
 }

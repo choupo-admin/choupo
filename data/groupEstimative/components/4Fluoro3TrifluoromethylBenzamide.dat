@@ -35,6 +35,7 @@ groups
 aliases     ( "4-fluoranyl-3-(trifluoromethyl)benzamide" "4-fluoro-3-trifluoromethylbenzamide" "benzamide,4-fluoro-3-(trifluoromethyl)-" "2-fluoro-5-carbamoylbenzotrifluoride;4-fluoro-3-(trifluoromethyl)benzamide;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -866840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     515.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-729240.0
 }

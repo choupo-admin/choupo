@@ -35,6 +35,7 @@ groups
 aliases     ( "propyl 2-[4-[2-(diethylamino)-2-oxidanylidene-ethoxy]-3-methoxy-phenyl]ethanoate" "epontol" "sombrevin" "propanidide" "fabantol" "fabontal" "propantan" "propanidide [inn-french]" "propanididum [inn-latin]" "benzeneacetic acid, 4-(2-(diethylamino)-2-oxoethoxy)-3-methoxy-, propyl ester" "benzeneacetic acid, 4-[2-(diethylamino)-2-oxoethoxy]-3-methoxy-, propyl ester" "propyl(4-((diethylcarbamoyl)methoxy)-3-methoxyphenyl)acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -828030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     854.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-344680.0
 }

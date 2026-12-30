@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-propan-2-ylcyclohexyl)ethanal" "4-(isopropyl)cyclohexaneacetaldehyde" "2-(4-propan-2-ylcyclohexyl)acetaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -327250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     520.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-43480.0
 }

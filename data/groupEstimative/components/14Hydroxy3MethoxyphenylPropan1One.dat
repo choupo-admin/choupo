@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(3-methoxy-4-oxidanyl-phenyl)propan-1-one" "3-methoxy-4-hydroxypropiophenone" "4-hydroxy-3-methoxypropiophenone" "1-propanone, 1-(4-hydroxy-3-methoxyphenyl)-" "4'-hydroxy-3'-methoxypropiophenone" "1-propanone, 1-(4-hydroxy-3-methoxyphenyl)" "propiovanillone" "propioguaiacol" "propioguaiacone" "2-methoxy-4-propionyl phenol" "fbgxenqfsmmbny-uhfffaoysa-" "propiophenone, 4'-hydroxy-3'-methoxy" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -446780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     497.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-252440.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2-bis(2-methylbutan-2-yl)benzene" "o-di-tert-amylbenzene" "benzene, o-di-tert-pentyl-" "o-di-tert-pentylbenzene" "benzene,o-di-tert-pentyl- (7ci,8ci)" "benzene,1,2-bis(1,1-dimethylpropyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -166010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     588.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=192300.0
 }

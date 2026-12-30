@@ -35,6 +35,7 @@ groups
 aliases     ( "oxolan-2-ylmethyl octadecanoate" "octadecanoic acid, (tetrahydro-2-furanyl)methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -906850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1001.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-217160.0
 }

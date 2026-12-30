@@ -35,6 +35,7 @@ groups
 aliases     ( "octadecyl pyridine-4-carboxylate" "proton ionophore iv" "hydrogen ionophore iv" "4-pyridinecarboxylicacid, octadecyl ester" "4-pyridinecarboxylic acid, octadecyl ester" "isonicotinic acid octadecyl ester" "eth 1778;octadecyl 4-pyridinecarboxylate; octadecyl isonicotinate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -586650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1048.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=30290.0
 }

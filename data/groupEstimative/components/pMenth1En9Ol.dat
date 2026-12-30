@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-methylcyclohex-3-en-1-yl)propan-1-ol" "p-menth-1-en-9-ol" "(+)-p-mentha-1-en-9-ol" "3-cyclohexene-1-ethanol, .beta.,4-dimethyl-" "(+)-p-menth-1-en-9-ol,mixture of isomers" "p-menth-1-en-9-ol, (4r,8r)-(+)-" "3-cyclohexene-1-ethanol, .beta.,4-dimethyl-, [r-(r*,r*)]-" "p-menth-1-ene-9-ol" "agn-pc-04rpum" "ztyhgiaovupaah-uhfffaoysa-" "beta,4-dimethylcyclohex-3-ene-1-ethanol" "2-(4-methylcyclohex-3-enyl)propan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -306610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     512.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-61160.0
 }

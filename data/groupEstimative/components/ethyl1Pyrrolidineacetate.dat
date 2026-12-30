@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-pyrrolidin-1-ylethanoate" "ethylpyrrolidinoacetate" "ethyl 1-pyrrolidinylacetate" "1-pyrrolidineacetic acid, ethyl ester" "ethyl n-pyrrolidinylacetate" "ethyl pyrrolidinoacetate" "ethyl 2-pyrrolidinylacetate" "ethyl 2-pyrrolidin-1-ylacetate" "ethyl 2-(pyrrolidin-1-yl)acetate" "1-pyrrolidineaceticacid, ethyl ester" "ethyl pyrrolidin-1-ylacetate" "pyrrolidin-1-yl-acetic acid ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -371220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     507.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-126750.0
 }

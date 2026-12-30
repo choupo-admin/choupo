@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl prop-2-ynoate" "ethyl acetylenecarboxylate" "ethyl propynoate" "2-propynoic acid, ethyl ester" "(ethoxycarbonyl)acetylene" "propiolic acid ethyl ester" "propargylic acid ethyl ester" "ethylpropiolate" "ethyl 2-propynoate" "propynoic acid ethyl ester" "2-propynoic acid ethyl ester" "h399" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -171910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     371.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-96080.0
 }

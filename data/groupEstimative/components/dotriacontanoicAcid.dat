@@ -35,6 +35,7 @@ groups
 aliases     ( "lacceroic acid" "lacceric acid" "c32:0" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1054080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1455.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-125350.0
 }

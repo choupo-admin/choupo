@@ -35,6 +35,7 @@ groups
 aliases     ( "octanoic acid diethylethanolamine salt" "octanoic acid, compd. with 2-(diethylamino)ethanol (1:1)" "2-(diethylamino)ethanol; octanoic acid" "octanoic acid - 2-(diethylamino)ethanol (1:1)" "octanoic acid, compound with 2-(diethylamino)ethanol (1:1)" "octanoic acid compd. with 2-(diethylamino)ethanol (1:1)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -878880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     929.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-407710.0
 }

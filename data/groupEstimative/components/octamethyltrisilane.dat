@@ -40,6 +40,7 @@ groups
 aliases     ( "dimethyl-bis(trimethylsilyl)silane" "trisilane, octamethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -543310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     847.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-297800.0
 }

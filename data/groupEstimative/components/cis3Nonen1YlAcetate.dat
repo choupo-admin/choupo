@@ -35,6 +35,7 @@ groups
 aliases     ( "non-3-enyl ethanoate" "3-nonen-1-ol, 1-acetate" "3-nonen-1-ol,acetate (7ci,9ci); 3-nonenyl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -470430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     629.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-188410.0
 }

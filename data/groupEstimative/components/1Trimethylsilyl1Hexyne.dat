@@ -40,6 +40,7 @@ groups
 aliases     ( "hex-1-ynyl(trimethyl)silane" "butyl(trimethylsilyl)acetylene" "silane, 1-hexynyltrimethyl-" "hex-1-yn-1-yltrimethylsilane" "silane,1-hexynyltrimethyl- (6ci,7ci,8ci,9ci);1-(trimethylsilyl)-2-butylacetylene;1-butyl-2-trimethylsilylacetylene;1-hexynyltrimethylsilane;butyl(trimethylsilyl)acetylene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -68410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     604.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=122940.0
 }

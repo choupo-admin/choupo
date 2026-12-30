@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylbutyl 2-oxidanylbenzoate" "benzoic acid, 2-hydroxy-, 2-methylbutyl ester" "2-methylbutylsalicylate;" "2-methylbutyl 2-hydroxybenzoate" "benzoic acid,2-hydroxy-, 2-methylbutyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -554350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     585.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-304860.0
 }

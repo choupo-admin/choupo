@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl 1,5-dioxaspiro[5.5]undecane-3,3-dicarboxylate" "1,5-dioxaspiro(5.5)undecane-3,3-dicarboxylic acid, diethyl ester" "1,5-dioxaspiro[5.5]undecane-3,3-dicarboxylic acid, diethyl ester" "1,5-dioxaspiro(5.5)undecane-3,3-dicarboxylic acid, 3,3-diethyl ester" "1,5-dioxaspiro[5.5]undecane-3,3-dicarboxylic acid, 3,3-diethyl ester" "diethyl 7,11-dioxaspiro[5.5]undecane-9,9-dicarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1106210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     798.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-667540.0
 }

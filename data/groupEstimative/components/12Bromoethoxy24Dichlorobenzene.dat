@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(2-bromoethyloxy)-2,4-bis(chloranyl)benzene" "beta-bromo-2,4-dichlorophenetole" "bromoethoxydichlorobenzene" "1-(2,4-dichlorophenoxy)-2-bromoethane" "b-bromo-2,4-dichlorophenetole;beta-bromo-2,4-dichlorophenetole;benzene, 1-(2-bromoethoxy)-2,4-dichloro-;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -132230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     478.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-4910.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "7-(chloromethyl)benzo[a]anthracene" "7-chloromethylbenz(a)anthracene" "7-(chloromethyl)benz(a)anthracene" "benz(a)anthracene, 7-chloromethyl-" "7-(chloromethyl)benz[a]anthracene" "benz[a]anthracene, 7-(chloromethyl)-" "7-chloromethyl benz(a)anthracene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   324100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     477.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=500640.0
 }

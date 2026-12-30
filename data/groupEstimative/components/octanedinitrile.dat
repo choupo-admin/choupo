@@ -35,6 +35,7 @@ groups
 aliases     ( "1,6-dicyanohexane" "suberonitrile" "suberic acid dinitrile" "hexamethylene dicyanide" "hexamethylene di-isocyanide" "hexane-1,6-dicarbonitrile" "korksaeuredinitril [german]" "hexamethylenediisocyanic acid" "hexa-1,6-diyl diisocyanide" "isocyanic acid, hexamethylenedi-" "hexane, 1,6-dicyanato-" "suberodinitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   121310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     479.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=282840.0
 }

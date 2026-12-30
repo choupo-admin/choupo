@@ -35,6 +35,7 @@ groups
 aliases     ( "6-phenyl-8-quinolinamine" "8-quinolinamine, 6-phenyl-" "8-amino-6-phenylquinoline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   354840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     470.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=531130.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "l-proline, 3-phenyl-,(3r)-" "(2r,3r)-3-phenylpyrrolidine-2-carboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -306160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     432.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-73210.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-heptadecylidene-3-tetradecyl-oxetan-2-one" "agn-pc-03vcgo" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -907380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1393.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=43340.0
 }

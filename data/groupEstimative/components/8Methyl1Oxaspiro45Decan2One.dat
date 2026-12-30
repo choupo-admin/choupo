@@ -35,6 +35,7 @@ groups
 aliases     ( "8-methyl-1-oxaspiro[4.5]decan-2-one" "8-methyl-4-oxaspiro[4.5]decan-3-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -418490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     525.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-185240.0
 }

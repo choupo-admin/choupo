@@ -40,6 +40,7 @@ groups
 aliases     ( "(phenylmethyl) methanoate" "formic acid, phenylmethyl ester" "benzyl methanoate" "benzyl alcohol, formate" "phenylmethyl formate" "formic acid benzyl ester" "benzyl formiat" "formic acid, benzyl ester" "benzylformate" "ameisensaeurebenzylester" "carbobenzoxy group" "benzylester kyseliny mravenci" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   104530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     544.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=172850.0
 }

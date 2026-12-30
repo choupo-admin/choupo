@@ -35,6 +35,7 @@ groups
 aliases     ( "octadecane-1,2-diol" "1,2-dihydroxyoctadecane" "1,12-dihydroxyoctadecane" "o-hexadecylethanediol" "stearyl glycol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -724590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     949.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-175400.0
 }

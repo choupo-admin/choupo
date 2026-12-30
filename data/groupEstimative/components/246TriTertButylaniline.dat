@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4,6-tritert-butylaniline" "2,4,6-tri(tert-butyl)aniline" "2,4,6-tris(tert-butyl)phenylamine" "2,4,6-tritert-butylphenylamine" "2,4,6-tri-tert-butylphenylamine" "benzenamine, 2,4,6-tris(1,1-dimethylethyl)-" "3-carboxy-4-[3-(diethylamino)-6-diethyliminio-xanthen-9-yl]benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -205190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     667.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=259170.0
 }

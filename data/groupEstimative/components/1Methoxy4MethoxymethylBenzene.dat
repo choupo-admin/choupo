@@ -35,6 +35,7 @@ groups
 aliases     ( "p-(methoxymethyl)anisole" "benzene, 1-methoxy-4-(methoxymethyl)-" "p," "a-dimethoxytoluene" "p,alpha-dimethoxytoluene" "4-(methoxymethyl)anisole" "p,.alpha.-dimethoxytoluene" "(4-methoxybenzyl) methyl ether" "1-methoxy-4-(methoxymethyl)-benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -268470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     416.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-82320.0
 }

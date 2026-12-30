@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[4-(trifluoromethyl)phenyl]ethanoic acid" "2-(4-(trifluoromethyl)phenyl)acetic acid" "4-trifluoromethylphenylacetic acid" "2-[4-(trifluoromethyl)phenyl]acetic acid" "[4-(trifluoromethyl)phenyl]acetic acid" "(alpha,alpha,alpha-trifluoro-p-tolyl)acetic acid" "p-(trifluoromethyl)phenylacetic acid" "hnorvzdaanchay-uhfffaoysa-" "(.alpha.,.alpha.,.alpha.-trifluoro-p-tolyl)-acetic acid" "p-trifluoromethylphenylacetic acid" "p-trifluoromethylphenyl acetic acid" "wt758" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -951380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     503.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-797820.0
 }

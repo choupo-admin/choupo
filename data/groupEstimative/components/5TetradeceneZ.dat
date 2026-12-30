@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-tetradec-5-ene" "(5z)-5-tetradecene" "cis-5-tetradecene" "(z)-5-tetradecene" "5-tetradecene, (5z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -215070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     694.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=147220.0
 }

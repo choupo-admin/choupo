@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methylsulfanylbut-1-en-3-yne" "4-(methylthio)but-1-en-3-yne" "but-3-en-1-ynyl methyl sulfide" "1-buten-3-yne,4-(methylthio)-" "1-buten-3-yne, 4-(methylthio)-" "4-(methylsulfanyl)but-1-en-3-yne" "sulfide,3-buten-1-ynyl methyl (7ci,8ci); 1-(methylthio)-3-buten-1-yne; 3-buten-1-ynylmethyl sulfide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   293070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     379.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=314980.0
 }

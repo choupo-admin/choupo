@@ -35,6 +35,7 @@ groups
 aliases     ( "n-tert-butylethanolamine" "tert-butylaminoethanol" "t-butylethanolamine" "n-t-butylethanolamine" "ethanol, 2-(tert-butylamino)-" "2-((1,1-dimethylethyl)amino)ethanol" "ethanol, 2-((1,1-dimethylethyl)amino)-" "ethanol, 2-[(1,1-dimethylethyl)amino]-" "agn-pc-0d5ook" ".beta.-tert-butylaminoethanol" "q2mx1&1&1" "ethanol,1-dimethylethyl)amino]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -274680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     442.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-44950.0
 }

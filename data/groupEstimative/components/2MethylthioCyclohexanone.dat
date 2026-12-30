@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylsulfanylcyclohexan-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -229320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     380.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-56960.0
 }

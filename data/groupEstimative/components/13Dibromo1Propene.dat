@@ -35,6 +35,7 @@ groups
 aliases     ( "1,3-bis(bromanyl)prop-1-ene" "1,3-dibromoprop-1-ene" "1-propene, 1,3-dibromo-, (e)-" "1-propene, 1,3-dibromo-, (z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   64630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     368.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=83240.0
 }

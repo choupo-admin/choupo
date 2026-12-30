@@ -35,6 +35,7 @@ groups
 aliases     ( "hexadecane-1,2-diol" "cetyl glycol" "1,2-palmityl diol" "1,2-hexadecyl diol" "hexadecan-1,2-diol" "1,2-dihydroxyhexadecane" "1,2-hexadecanediol (8ci)(9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -683310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     871.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-192240.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 3-methylsulfanylpropanoate" "3-(methylthio)propanoic acid ethyl ester" "propanoic acid, 3-(methylthio)-, ethyl ester" "3-(methylthio)propionic acid ethylester" "ethyl beta-methylthiopropionate" "ethyl methyl mercaptopropionate" "ethyl 3-(methylthio)propanoate" "ethyl 3-methylmercaptopropionate" "ethyl .beta.-methylthiopropionate" "3-(methylthio)propionic acid ethyl ester" "m394" "propionic acid, 3-(methylthio)-, ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -442580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     502.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-277610.0
 }

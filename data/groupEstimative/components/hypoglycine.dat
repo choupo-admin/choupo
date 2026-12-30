@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-3-(2-methylidenecyclopropyl)propanoic acid" "hypoglycine a" "hypoglycin a" "cyclopropanealanine, 2-methylene-" "hypoglycin" "a-amino-b-(2-methylenecyclopropyl)propionic acid" ".alpha.-amino-2-methylenecyclopropanepropionic acid" "2-methylenecyclopropanylalanine" ".alpha.-amino-.beta.-(2-methylenecyclopropyl)propionic acid" "2-methylenecyclopropanealanine" "beta-(methylenecyclopropyl)alanine" "(s)-2-amino-3-(2-methylenecyclopropyl)propanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -352530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     407.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-158010.0
 }

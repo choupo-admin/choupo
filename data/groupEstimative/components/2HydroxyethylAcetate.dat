@@ -35,6 +35,7 @@ groups
 aliases     ( "2-hydroxyethyl ethanoate" "2-acetoxyethanol" "ethylene glycol, monoacetate" "1,2-ethanediol, monoacetate" "ethylene glycol monoacetate" "ethylenediol, monoacetate" "glycol monoacetate" "acetic acid 2-hydroxyethyl ester" "beta-hydroxyethyl acetate" "1,2-ethanediol, 1-acetate" "ethylene glycol acetate" "laneth-9 acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -595400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     413.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-464390.0
 }

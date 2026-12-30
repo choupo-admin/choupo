@@ -35,6 +35,7 @@ groups
 aliases     ( "1-methyl-2-[(e)-2-(2-methylphenyl)ethenyl]benzene" "benzene, 1,1'-(1,2-ethenediyl)bis*2-methyl-" "benzene, 1,1'-(1,2-ethenediyl)bis[2-methyl-" "tran 1,2-di-o-tolylethene" "trans-1,2-di-o-tolylethene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   193770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     547.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=369620.0
 }

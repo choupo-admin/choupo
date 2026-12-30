@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl 2-[(2,5-dimethoxyphenyl)methylidene]propanedioate" "diethyl(2,5-dimethoxybenzylidene)malonate" "propanedioic acid, ((2,5-dimethoxyphenyl)methylene)-, diethyl ester" "propanedioic acid, [(2,5-dimethoxyphenyl)methylene]-, diethyl ester" "propanedioic acid, 2-((2,5-dimethoxyphenyl)methylene)-, 1,3-diethyl ester" "propanedioic acid, 2-[(2,5-dimethoxyphenyl)methylene]-, 1,3-diethyl ester" "diethyl 2,5-dimethoxybenzylidene-malonate" "diethyl 2-(2,5-dimethoxybenzylidene)malonate; diethyl 2,5-dimethoxybenzylidene-malonate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -951550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     774.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-582080.0
 }

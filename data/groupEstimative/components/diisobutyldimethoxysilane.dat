@@ -40,6 +40,7 @@ groups
 aliases     ( "dimethoxy-bis(2-methylpropyl)silane" "silane, dimethoxybis(2-methylpropyl)-" "silane,diisobutyldimethoxy- (8ci);" "silane,dimethoxybis(2-methylpropyl)-" "m308" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -636350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     675.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-286320.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methyl-5-pentadecyl-benzene-1,3-diol" "4-methyl-5-pentadecylresorcinol" "4-methyl-5-pentadecylbenzene-1,3-diol" "benzene, 1,3-dihydroxy-4-methyl-5-pentadecyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -626970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     953.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-72100.0
 }

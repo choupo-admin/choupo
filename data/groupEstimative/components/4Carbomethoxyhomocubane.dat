@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl pentacyclo[4.3.0.02,5.03,8.04,7]nonane-4-carboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -232470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     7.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=79100.0
 }

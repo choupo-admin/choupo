@@ -35,6 +35,7 @@ groups
 aliases     ( "m-diethynylbenzene" "benzene, 1,3-diethynyl-" "1,3-diethynyl-benzene" "benzene,1,3-diethynyl-" "benzene,m-diethynyl- (6ci,7ci,8ci);m-diethynylbenzene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   559130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     371.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=582240.0
 }

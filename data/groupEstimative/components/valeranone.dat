@@ -35,6 +35,7 @@ groups
 aliases     ( "(4ar,7s,8as)-4a,8a-dimethyl-7-propan-2-yl-3,4,5,6,7,8-hexahydro-2h-naphthalen-1-one" "yatamanson" "(4aalpha,7beta,8aalpha)-octahydro-4a,8a-dimethyl-7-(1-methylethyl)-1(2h)-naphthalenone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -364810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     647.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=4800.0
 }

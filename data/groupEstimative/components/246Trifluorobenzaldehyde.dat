@@ -40,6 +40,7 @@ groups
 aliases     ( "2,4,6-tris(fluoranyl)benzaldehyde" "2,4,6-ttrifluorobenzaldehyde" "2,4,6-trifluoro benzaldehyde" "benzaldehyde, 2,4,6-trifluoro-" "n587" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -497570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     479.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-448890.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3,7-dimethyl-7-oxidanyl-octanal" "citronellal hydrate" "7-hydroxycitronellal" "7-hydroxy-3,7-dimethyloctanal" "3,7-dimethyl-7-hydroxyoctanal" "cyclalia" "cyclosia" "laurine" "phixia" "fixol" "lilyl aldehyde" "muguet synthetic" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -501570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     566.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-202620.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl (2z,4e,6e,8e)-9-(4-methoxy-2,3,6-trimethyl-phenyl)-3,7-dimethyl-nona-2,4,6,8-tetraenoate" "ethyl (13-cis)-9-(4-methoxy-2,3,6-trimethylphenyl)-3,7-dimethyl-2,4,6,8-nonatetraenoate" "2,4,6,8-nonatetraenoic acid, 9-(4-methoxy-2,3,6-trimethylphenyl)-3,7-dimethyl-, ethyl ester, (z,e,e,e)-" "ethyl (2z,4e,6e,8e)-9-(4-methoxy-2,3,6-trimethylphenyl)-3,7-dimethylnona-2,4,6,8-tetraenoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -327600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     948.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=105080.0
 }

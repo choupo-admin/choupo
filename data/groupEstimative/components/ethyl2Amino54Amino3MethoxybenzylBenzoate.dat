@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-azanyl-5-[(4-azanyl-3-methoxy-phenyl)methyl]benzoate" "benzoic acid, 2-amino-5-((4-amino-3-methoxyphenyl)methyl)-, ethyl ester" "benzoic acid, 2-amino-5-[(4-amino-3-methoxyphenyl)methyl]-, ethyl ester" "ethyl 2-amino-5-[(4-amino-3-methoxyphenyl)methyl]benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -348950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     746.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-3910.0
 }

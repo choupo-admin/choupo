@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(butoxymethyl)thiirane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -201970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     399.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=3670.0
 }

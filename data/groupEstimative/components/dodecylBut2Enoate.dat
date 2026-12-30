@@ -35,6 +35,7 @@ groups
 aliases     ( "2-butenoic acid, dodecyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -573630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     823.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-146310.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "triethoxymethylbenzene" "(triethoxymethyl)benzene" "benzene, (triethoxymethyl)-" "(triethoxymethyl)benzol" "ethyl orthobenzoate" "benzene,(triethoxymethyl)-" "orthobenzoic acid, triethyl ester" "triethylorthobenzoate" "bqfpctxlbrvfjl-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -480530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     550.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-141170.0
 }

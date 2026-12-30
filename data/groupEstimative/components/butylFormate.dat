@@ -40,6 +40,7 @@ groups
 aliases     ( "butyl methanoate" "n-butyl formate" "formic acid, butyl ester" "n-butyl methanoate" "formic acid butyl ester" "n-butylformate" "butylester kyseliny mravenci" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -70080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     534.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=35180.0
 }

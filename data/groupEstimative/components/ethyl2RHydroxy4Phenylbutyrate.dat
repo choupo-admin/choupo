@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl (2r)-2-oxidanyl-4-phenyl-butanoate" "ethyl (r)-2-hydroxy-4-phenylbutyrate" "(r)-ethyl 2-hydroxy-4-phenylbutanoate" "ethyl (2r)-2-hydroxy-4-phenylbutanoate" "r-2-hydroxy-4-phenyl butyric acid ethyl ester" "(r)-ethyl2-hydroxy-4-phenylbutanoate" "ethyl (r)-(-)-2-hydroxy-4-phenylbutyrate" "(r)-(-)-2-hydroxy-4-phenylbutyrate ethyl ester" "(r)-2-hydroxy-4-phenylbutyric acid ethyl ester" "zjykssgydpnkqs-llvkdonjsa-" "ethyl (r)-" "a-hydroxybenzenebutanoate" "(r)-ethyl-2-hydroxy-4-phenylbutyrate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -529270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     609.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-287060.0
 }

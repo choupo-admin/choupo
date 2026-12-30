@@ -35,6 +35,7 @@ groups
 aliases     ( "4,10-ace-1,2-benzanthracene" "1,2-dihydrobenz(e)aceanthrylene" "benz(e)aceanthrylene, 5,6-dihydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   407030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     409.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=591920.0
 }

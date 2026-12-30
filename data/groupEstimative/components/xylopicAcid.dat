@@ -35,6 +35,7 @@ groups
 aliases     ( "kaur-16-en-18-oic acid, (4.alpha.,15.beta.)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -829460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     891.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-311840.0
 }

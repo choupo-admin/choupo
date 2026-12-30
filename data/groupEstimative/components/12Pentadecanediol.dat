@@ -35,6 +35,7 @@ groups
 aliases     ( "pentadecane-1,2-diol" "(?a'a a'a currency)-1,2-pentadecanediol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -662670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     832.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-200660.0
 }

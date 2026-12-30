@@ -35,6 +35,7 @@ groups
 aliases     ( "aziridine;methyl 2-methylprop-2-enoate;prop-2-enoic acid" "methyl methacrylate, ethylenimine, acrylic acid polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -768500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     797.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-507180.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-(4-fluorophenyl)ethanoate" "methyl 4-fluorophenylacetate" "methyl 4-fluorophenyl acetate" "4-fluorophenylacetic acid methyl ester" "(4-fluorophenyl) acetic acid methyl ester" "benzeneacetic acid,4-fluoro-, methyl ester" "(4-fluorophenyl)aceticacid methyl ester;methyl2-(4-fluorophenyl)acetate;methyl p-fluorophenylacetate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -517420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     476.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-377500.0
 }

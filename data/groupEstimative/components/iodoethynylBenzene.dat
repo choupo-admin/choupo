@@ -35,6 +35,7 @@ groups
 aliases     ( "2-iodanylethynylbenzene" "iodoethynylbenzene" "benzene, (iodoethynyl)-" "benzene, iodoethynyl-" "1-iodo-2-phenylacetylene" "phenylethynyl iodide" "2-iodoethynylbenzene" "1-iodo-2-phenylethyne" "agn-pc-00ea0y" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   377250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     388.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=389810.0
 }

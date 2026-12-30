@@ -35,6 +35,7 @@ groups
 aliases     ( "indeno(1,2,3-cd)pyren-8-ol" "8-hydroxyindeno(1,2,3-cd)pyrene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   380360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     358.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=575360.0
 }

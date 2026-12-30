@@ -35,6 +35,7 @@ groups
 aliases     ( "trideca-1,12-diyne" "agn-pc-00kzhg" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   272150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     601.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=504720.0
 }

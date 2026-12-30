@@ -35,6 +35,7 @@ groups
 aliases     ( "p-methoxybenzoic acid, octyl ester" "benzoic acid,4-methoxy-, octyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -598010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     729.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-228750.0
 }

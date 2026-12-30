@@ -35,6 +35,7 @@ groups
 aliases     ( "n-methyl-4-[[4-(methylamino)phenyl]methyl]aniline" "dimethyldiaminodiphenylmethane" "4,4'-methylenebis(n-methylaniline)" "bis(n-methylanilino)methan [german]" "aniline, 4,4'-methylenebis(n-methyl-" "4,4'-methylenebis(n-methylbenzenamine)" "n,n'-dimethyl-4,4'-methylenedianiline" "benzenamine, 4,4'-methylenebis(n-methyl-" "n,n'-dimethyl-4,4'-diaminodiphenylmethane" "aniline, n,n'-dimethyl-4,4'-methylenedi-" "benzenamine, 4,4'-methylenebis[n-methyl-" "n-methyl-4-{[4-(methylamino)phenyl]methyl}aniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   204130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     596.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=459760.0
 }

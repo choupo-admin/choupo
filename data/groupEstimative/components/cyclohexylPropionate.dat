@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohexyl propanoate" "propionic acid cyclohexyl ester" "propionic acid, cyclohexyl ester" "propanoic acid, cyclohexyl ester" "propanoic acid,cyclohexyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -492050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     527.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-261020.0
 }

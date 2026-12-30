@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopentadecene" "cyclopentadecene(z)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -275930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     894.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=28640.0
 }

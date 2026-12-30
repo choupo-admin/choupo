@@ -35,6 +35,7 @@ groups
 aliases     ( "1-fluoranyl-3-(trifluoromethyl)benzene" "m-fluorobenzotrifluoride" "1-fluoro-3-(trifluoromethyl)benzene" "alpha,alpha,alpha,3-tetrafluorotoluene" "benzene, 1-fluoro-3-(trifluoromethyl)-" "trifluoromethyl-3-fluorobenzene" "a,a,a,3-tetrafluorotoluene" "1-fluoro-3-(trifluoro-methyl)benzene" "3-(trifluoromethyl)fluorobenzene" "3-fluoro-1-(trifluoromethyl)benzene" "m-fluorotrifluorotoluene" "m-fluoro-trifluorotoluene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -755940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     404.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-665560.0
 }

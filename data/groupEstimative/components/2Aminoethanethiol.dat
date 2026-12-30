@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanylethanethiol" "cysteamine" "mercaptamine" "thioethanolamine" "becaptan" "beta-mercaptoethylamine" "cysteinamine" "mercamine" "decarboxycysteine" "beta-aminoethanethiol" "cystagon" "cysteamin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -12340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     348.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=61800.0
 }

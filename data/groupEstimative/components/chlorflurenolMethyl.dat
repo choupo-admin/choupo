@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-chloranyl-9-oxidanyl-fluorene-9-carboxylate" "morphactin" "curbiset" "multiprop" "posan" "break-thru" "maintain a" "chloflurecol-methyl" "chlorflurecol-methyl" "chloroflurenol-methyl" "maintain cf125" "methyl 2-chloro-9-hydroxyfluorene-9-carboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -299170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     583.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-108310.0
 }

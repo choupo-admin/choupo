@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl naphthalene-2-carboxylate" "2-naphthalenecarboxylic acid, methyl ester" "2-naphthoic acid, methyl ester" "2-carbomethoxynaphthalene" "methyl 2-naphthalenecarboxylate" "2-naphthalenecarboxylic acid methyl ester" "2-naphthalenecarboxylicacid, methyl ester" "naphthalene-2-carboxylic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -192160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     453.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-50780.0
 }

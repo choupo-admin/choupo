@@ -35,6 +35,7 @@ groups
 aliases     ( "decylphenol" "phenol, 2-decyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -314350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     699.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=41630.0
 }

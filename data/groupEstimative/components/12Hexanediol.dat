@@ -35,6 +35,7 @@ groups
 aliases     ( "hexane-1,2-diol" "1,2-dihydroxyhexane" "1,2-hexane diol" "5,6-dihydroxyhexane" "dl-1,2-hexanediol" "1,2-hexylene glycol" "1,2-dihydroxyhexane;1,2-hexyleneglycol;5,6-dihydroxyhexane;1,2-hexanediol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -476910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-276440.0
 }

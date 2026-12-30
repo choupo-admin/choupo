@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methyl-3-oxidanyl-cyclopent-2-en-1-one" "3-hydroxy-2-methyl-cyclopent-2-enone" "3-hydroxy-2-methylcyclopent-2-enone" "3-hydroxy-2-methyl-1-cyclopent-2-enone" "3-hydroxy-2-methylcyclopent-2-en-1-one" "m676" "2-cyclopenten-1-one, 3-hydroxy-2-methyl-" "3-hydroxy-2-methyl-2-cyclopenten-1-one;3-hydroxy-2-methyl-2-cyclopentenone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -341440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     304.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-204810.0
 }

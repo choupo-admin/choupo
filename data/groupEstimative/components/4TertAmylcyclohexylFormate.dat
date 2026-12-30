@@ -40,6 +40,7 @@ groups
 aliases     ( "[4-(2-methylbutan-2-yl)cyclohexyl] methanoate" "4-(1,1-dimethylpropyl)cyclohexyl formate" "cyclohexanol, 4-(1,1-dimethylpropyl)-, formate" "cyclohexanol, 4-(1,1-dimethylpropyl)-, 1-formate" "[4-(2-methylbutan-2-yl)cyclohexyl] formate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -189330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     695.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=113700.0
 }

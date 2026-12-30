@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-(4-morpholinyl)-ethoxy]ethanol" "ethanol, 2-[2-(4-morpholinyl)ethoxy]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -476550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     486.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-156420.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-5-oxidanylideneoxolane-2-carboxylic acid" "(r)-5-oxotetrahydrofuran-2-carboxylic acid" "(r)-(-)-5-oxotetrahydrofuran-2-carboxylic acid" "(r)-5-oxotetrahydro-2-furancarboxylic acid" "(r)-(-)-5-oxotetrahydrofuran-2-carboxylicacid" "(r)-(-)-5-oxo-2-tetrahydrofurancarboxylic acid" "(2r)-5-oxooxolane-2-carboxylic acid" "(r)-gamma-carboxy-gamma-butyrolactone" "2-furancarboxylic acid, tetrahydro-5-oxo-, (2r)-" "5-oxo-tetrahydro-furan-2-carboxylic" "(r)-(-)-5-oxo-2-tetrahydrofuroic acid" "(r)-(-)-gamma-carboxy-gamma-butyrolactone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -741280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     364.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-602310.0
 }

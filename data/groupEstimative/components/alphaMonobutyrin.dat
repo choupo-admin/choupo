@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-bis(oxidanyl)propyl butanoate" "alpha-monobutyrin" "butanoic acid, 2,3-dihydroxypropyl ester" "2,3-dihydroxypropyl butyrate" "2,3-dihydroxypropyl butanoate" "glycerol-alpha-mono-n-butyrate" "monobutyrin" "butanoic acid 2,3-dihydroxypropyl ester" "1-butyrylglycerol" "mono-n-butyrin" "1-mono-n-butyrin" "butyrin, 1-mono-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -814830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     572.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-578390.0
 }

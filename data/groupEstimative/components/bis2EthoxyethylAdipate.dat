@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(2-ethoxyethyl) hexanedioate" "hexanedioic acid, bis(2-ethoxyethyl) ester" "adipic acid, bis(2-ethoxyethyl) ester" "hexanedioic acid, 1,6-bis(2-ethoxyethyl) ester" "bis-(2-ethoxyethyl) adipate" "1,6-bis(2-ethoxyethyl) hexanedioate" "hexanoic acid, bis(2-ethoxyethyl) ester" "hexanedioic acid,1,6-bis(2-ethoxyethyl) ester" "hexanoic acid, bis(2-ethoxyethyl) ester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1231290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     826.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-763740.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "5-propyloxolan-2-one" "2(3h)-furanone, dihydro-5-propyl-" "gamma-heptanolactone" "1,4-heptanolide" ".gamma.-heptanolactone" "4-hydroxyheptanoic acid lactone" "4-heptanolide" "heptan-4-olide" "heptanolide-4,1" "5-propyldihydrofuran-2(3h)-one" "gamma-propiobutyrolactone" "gamma-heptalactone (natural)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -432290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     389.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-241560.0
 }

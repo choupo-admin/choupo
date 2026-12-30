@@ -35,6 +35,7 @@ groups
 aliases     ( "naphthalene,1,2,3,4,5,8-hexahydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   4530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     442.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=162500.0
 }

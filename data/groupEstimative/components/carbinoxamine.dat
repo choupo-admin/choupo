@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(4-chlorophenyl)-pyridin-2-yl-methoxy]-n,n-dimethyl-ethanamine" "allergefon" "rotoxamine" "paracarbinoxamine" "clistin" "carbinoxamina" "carbinoxaminum" "(+-)-carbinoxamine" "mcn-r 73z" "clistine" "palgic" "paracarinoxamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   35100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     624.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=367490.0
 }

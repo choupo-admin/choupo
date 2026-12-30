@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranyl-2-[(dimethylamino)methyl]phenol" "4-chloro-a-(dimethylamino)-o-cresol" "4-chloro-2-[(dimethylamino)methyl]phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -129550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     469.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=71910.0
 }

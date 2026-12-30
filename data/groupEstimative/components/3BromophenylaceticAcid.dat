@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3-bromophenyl)ethanoic acid" "2-(3-bromophenyl)acetic acid" "m-bromophenylacetic acid" "(3-bromophenyl)acetic acid" "benzeneacetic acid, 3-bromo-" "3-bromophenylaceticacid" "m-bromo phenylacetic acid" "3-bromo-phenylacetic acid" "3-bromophenyl acetic acid" "benzeneaceticacid, 3-bromo-" "3-bromphenylacetic acid" "kynnbxcgxuorex-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -307330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     459.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-210330.0
 }

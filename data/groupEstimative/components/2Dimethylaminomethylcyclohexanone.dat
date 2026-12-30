@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(dimethylamino)methyl]cyclohexan-1-one" "2-[(dimethylamino)methyl]cyclohexanone" "2-(n,n-dimethylaminomethyl)cyclohexanone" "cyclohexanone, 2-[(dimethylamino)methyl]-" "2-dimethylaminomethyl-cyclohexanone" "2-((dimethylamino)methyl)cyclohexanone" "2-((dimethylamino)methyl)cyclohexan-1-one" "2-dimethylaminomethyl-cyclohexanone hydrochloride" "2-dimethylamino methyl cyclohexanone" "2-(dimethylaminomethyl)cyclohexan-1-one" "cyclohexanone,2-[(dimethylamino)methyl]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -244940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     413.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=37540.0
 }

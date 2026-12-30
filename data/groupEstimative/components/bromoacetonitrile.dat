@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanylethanenitrile" "2-bromoacetonitrile" "acetonitrile, bromo-" "bromomethyl cyanide" "cyanomethyl bromide" "2-bromoethanenitrile" "2-bromoacetonitrile;bromomethyl cyanide;cyanomethyl bromide;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   106600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     291.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=113460.0
 }

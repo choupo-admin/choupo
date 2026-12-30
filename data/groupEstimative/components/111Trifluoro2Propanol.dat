@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1,1-tris(fluoranyl)propan-2-ol" "1,1,1-trifluoropropan-2-ol" "1,1,1-trifluoroisopropanol" "1,1,1-trifluoropropanol-2" "2-propanol, 1,1,1-trifluoro-" "(s)-1,1,1-trifluoro-2-propanol" "1,1-trifluoro-2-propanol" "2-propanol,1,1-trifluoro-" "1,1,1-trifluoro-iso-propanol" "1-methyl-2,2-trifluoroethanol" "1-methyl-2,2,2-trifluoroethanol" "2-hydroxy-1,1,1-trifluoropropane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -859840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     370.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-746470.0
 }

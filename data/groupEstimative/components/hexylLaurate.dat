@@ -35,6 +35,7 @@ groups
 aliases     ( "hexyl dodecanoate" "dodecanoic acid, hexyl ester" "hexyl dodecanoat" "laurinsaeurehexylester" "dodecanoic acid hexyl ester" "dodecanoic acid, hexylester" "we(6:0/12:0)" "lauricacid, hexyl ester (6ci,7ci,8ci);cetiol a;crodamol hl-r;hexyl dodecanoate;hexyl laurate;kak-hl;standamul cta;n-hexyl laurate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -732130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     908.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-209690.0
 }

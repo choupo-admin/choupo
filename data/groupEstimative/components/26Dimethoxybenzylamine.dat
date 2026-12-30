@@ -35,6 +35,7 @@ groups
 aliases     ( "(2,6-dimethoxyphenyl)methanamine" "(2,6-dimethoxyphenyl)methylamine" "2, 6-dimethoxybenzylamine" "benzenemethanamine,2,6-dimethoxy-" "benzylamine,2,6-dimethoxy- (8ci); 2,6-dimethoxybenzylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -246150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     461.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-25500.0
 }

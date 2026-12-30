@@ -35,6 +35,7 @@ groups
 aliases     ( "pent-1-en-3-one" "1-penten-3-one" "1-pentene-3-one" "ethylvinyl ketone" "ketone, ethyl vinyl" "4-penten-3-one" "u117" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -133680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     372.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-49860.0
 }

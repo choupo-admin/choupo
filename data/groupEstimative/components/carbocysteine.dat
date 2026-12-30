@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-3-(2-hydroxy-2-oxoethylsulfanyl)propanoic acid" "thiodril" "s-carboxymethylcysteine" "s-(carboxymethyl)cysteine" "3-(carboxymethylthio)alanine" "cysteine, s-(carboxymethyl)-" "broncodeterge" "fluifort" "loviscol" "mucocis" "reomucil" "rinatiol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -776690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     560.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-599470.0
 }

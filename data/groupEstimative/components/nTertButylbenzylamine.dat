@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methyl-n-(phenylmethyl)propan-2-amine" "tert-butylbenzylamine" "n-(tert-butyl)benzylamine" "n-t-butylbenzylamine" "n-benzyl-tert-butylamine" "n-benzyl-2-methylpropan-2-amine" "benzenemethanamine, n-(1,1-dimethylethyl)-" "benzyl-tert-butyl-amine" "(tert-butyl)benzylamine" "n-benzyl tert-butylamine" "agn-pc-03dsyj" "n-(1,1-dimethylethyl)benzylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   10880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     479.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=246380.0
 }

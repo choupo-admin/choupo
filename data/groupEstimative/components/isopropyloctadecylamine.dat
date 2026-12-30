@@ -35,6 +35,7 @@ groups
 aliases     ( "n-propan-2-yloctadecan-1-amine" "1-octadecanamine, n-(1-methylethyl)-" "n-isopropyloctadecylamine" "octadecylamine, n-isopropyl-" "n-(1-methylethyl)-1-octadecanamine" "octadecyl(propan-2-yl)amine" "n-(propan-2-yl)octadecan-1-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -428580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1005.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=212890.0
 }

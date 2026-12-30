@@ -35,6 +35,7 @@ groups
 aliases     ( "icosyl propanoate" "icosanyl propionate" "eicosanyl propanoate" "1-eicosanol, propanoate" "1-eicosanol, 1-propanoate" "arachidyl propionate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -835330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1103.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-167590.0
 }

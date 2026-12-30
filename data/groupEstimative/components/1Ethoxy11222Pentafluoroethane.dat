@@ -35,6 +35,7 @@ groups
 aliases     ( "1-ethoxy-1,1,2,2,2-pentakis(fluoranyl)ethane" "ethyl pentafluoroethyl ether" "pentafluoroethyl ethyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1256160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     403.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1090570.0
 }

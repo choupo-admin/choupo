@@ -35,6 +35,7 @@ groups
 aliases     ( "spiro[3.3]hepta-2,6-diene" "spiro[3.3]hepta-2,5-diene" "spiro(3.3)hepta-2,5-diene" "(?a'a a'a currency)-spiro[3.3]hepta-1,5-diene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   102770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     305.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=179600.0
 }

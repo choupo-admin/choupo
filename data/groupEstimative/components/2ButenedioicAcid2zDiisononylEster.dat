@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(7-methyloctyl) but-2-enedioate" "2-butenedioic acid (2z)-, 1,4-diisononyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1025310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1089.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-411040.0
 }

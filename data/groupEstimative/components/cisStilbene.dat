@@ -35,6 +35,7 @@ groups
 aliases     ( "(Z)-stilbene" "(Z)-1,2-Diphenylethene" "(Z)-1,2-Diphenylethylene" "1,1′-(1Z)-1,2-Ethenediylbis[benzene]" "Benzene, 1,1′-(1,2-ethenediyl)bis-, (Z)-" "Benzene, 1,1′-(1Z)-1,2-ethenediylbis-" "isostilbene" "Stilbene, (Z)-" "stilbene, cis-" "cis-1,2-diphenylethene" "cis-1,2-diphenylethylene" "cis-diphenylethene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   257990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=372040.0
 }

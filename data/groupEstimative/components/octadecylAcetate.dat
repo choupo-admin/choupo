@@ -35,6 +35,7 @@ groups
 aliases     ( "octadecyl ethanoate" "stearyl acetate" "acetic acid, octadecyl ester" "acetic acid stearyl ester" "n-octadecyl ethanoate" "1-octadecanol acetate" "acetic acid octadecyl ester" "acetic acid, c18-22-alkyl esters" "acetic acid, octadecylester" "(c18-c32)alkyl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -773410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     986.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-192850.0
 }

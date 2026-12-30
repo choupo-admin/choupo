@@ -35,6 +35,7 @@ groups
 aliases     ( "decyl 2-oxidanylpropanoate" "decyl 2-hydroxypropanoate" "propanoic acid, 2-hydroxy-, decylester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -786440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     755.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-391050.0
 }

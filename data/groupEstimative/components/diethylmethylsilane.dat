@@ -36,6 +36,7 @@ groups
 aliases     ( "diethyl(methyl)silicon" "silane, diethylmethyl-" "diethyl(methyl)silane" "diethyl methylsilane" "diethyl-methylsilicon" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -202340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     423.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-61160.0
 }

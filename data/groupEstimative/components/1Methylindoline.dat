@@ -35,6 +35,7 @@ groups
 aliases     ( "1-methyl-2,3-dihydroindole" "dihydromethylindole" "dihydromethyl-1h-indole" "1h-indole, dihydromethyl-" "1-methyl-2,3-dihydro-1h-indole" "1h-indole, 2,3-dihydro-1-methyl-" "agn-pc-02mpj1" "firxfhjqgiijdb-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   162800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     342.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=319020.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethyl-1-h-indene" "2-ethylindene" "1h-indene, 2-ethyl-" "indene,2-ethyl- (7ci,8ci);2-ethylindene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   94140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     380.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=233310.0
 }

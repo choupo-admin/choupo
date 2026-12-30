@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(2-methylphenyl)amino]ethanol" "o-toluidino ethanol" "o-tolyl ethanolamine" "2-o-tolylaminoethanol" "2-(o-toluidino)ethanol" "ethanol, 2-[(2-methylphenyl)amino]-" "ethanol, 2-toluidino-" "2-o-toluidinoethanol" "n-(2-hydroxyethyl)-o-toluidine" "n-(o-tolyl)ethanolamine" "ethanol, 2-o-toluidino-" "n-beta-hydroxyethyl-o-toluidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -102790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     485.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=80250.0
 }

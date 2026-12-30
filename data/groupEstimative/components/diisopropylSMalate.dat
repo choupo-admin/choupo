@@ -35,6 +35,7 @@ groups
 aliases     ( "dipropan-2-yl (2s)-2-oxidanylbutanedioate" "(-)-diisopropyl-l-malate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1052360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     670.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-731560.0
 }

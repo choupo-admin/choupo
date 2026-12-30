@@ -35,6 +35,7 @@ groups
 aliases     ( "[(3r,7r,8r,9s,10r,13s,14s,15r,17r)-7,15-diacetyloxy-10-methyl-17-[(2r)-6-methylheptan-2-yl]-3-oxidanyl-2,3,4,7,8,9,11,12,14,15,16,17-dodecahydro-1h-cyclopenta[a]phenanthren-13-yl]methyl ethanoate" "cholest-5-ene-3alpha,7beta,15beta,18-tetrol-7,15,18-triacetate" "cholest-5-ene-3,7,15,18-tetrol, 7,15,18-triacetate, (3alpha,7beta,15beta)-" "[(3r,7r,8r,9s,10r,13s,14s,15r,17r)-7,15-diacetyloxy-3-hydroxy-10-methyl-17-[(2r)-6-methylheptan-2-yl]-2,3,4,7,8,9,11,12,14,15,16,17-dodecahydro-1h-cyclopenta[a]phenanthren-13-yl]methyl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1603590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1249.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-692530.0
 }

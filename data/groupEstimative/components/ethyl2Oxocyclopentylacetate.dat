@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-(2-oxidanylidenecyclopentyl)ethanoate" "ethyl 2-(2-oxocyclopentyl)acetate" "2-oxocyclopentaneacetic acid ethyl ester" "2-oxocyclopentaneacetic acid ethyl ester;ethyl(2-oxo-cyclopentyl)acetate;ethyl 2-(2-oxocyclopentyl)acetate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -623590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     428.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-371510.0
 }

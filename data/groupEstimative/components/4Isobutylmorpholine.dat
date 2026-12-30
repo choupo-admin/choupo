@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(2-methylpropyl)morpholine" "n-isobutylmorpholine" "morpholine, 4-(2-methylpropyl)-" "morpholine, 4-isobutyl-" "morpholine,4-(2-methylpropyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -197380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     414.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=82960.0
 }

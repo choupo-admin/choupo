@@ -35,6 +35,7 @@ groups
 aliases     ( "heptane-1,7-diamine" "1,7-heptanediamine" "heptamethylenediamine" "heptan-1,7-diamin" "h2n(ch2)7nh2" "1,7-heptanediamine (8ci)(9ci)" "1,7-heptanediamine; heptamethylenediamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -120230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     531.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=140960.0
 }

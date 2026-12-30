@@ -40,6 +40,7 @@ groups
 aliases     ( "3-bromanyl-5-methoxy-4-oxidanyl-benzaldehyde" "3-bromo-4-hydroxy-5-methoxybenzaldehyde" "vanillin, 5-bromo-" "benzaldehyde, 3-bromo-4-hydroxy-5-methoxy-" "5-bromo-4-hydroxy-3-methoxybenzaldehyde" "3-bromo-4-hydroxy-5-(methyloxy)benzaldehyde" "5-bromovanilline" "3-bromo-4-hydroxy-5-methoxy-benzaldehyde" "r347" "3-bromo-4-hydroxy-5-methoxy-benzaldehyde;vanillin, 5-bromo-;benzaldehyde, 3-bromo-4-hydroxy-5-methoxy-;5-bromo vanillin;5-bromovanillin 97%;5-bromo-4-hydroxy-3-methoxybenzaldehyde;3-bromo-4-hydroxy-5-methoxybenzaldehyde;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -201610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     518.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-91710.0
 }

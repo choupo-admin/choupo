@@ -35,6 +35,7 @@ groups
 aliases     ( "oxolan-2-ylmethanamine" "2-aminomethyltetrahydrofuran" "furfurylamine, tetrahydro-" "2-furanmethanamine, tetrahydro-" "usaf q-2" "tetrahydro-2-furanmethanamine" "2-(aminomethyl)tetrahydrofuran" "(tetrahydrofuran-2-yl)methanamine" "oxolan-2-yl-methanamine" "c-(tetrahydro-furan-2-yl)-methylamine" "1-(tetrahydrofur-2-yl)methylamine" "oxolan-2-ylmethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -184260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     300.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=8100.0
 }

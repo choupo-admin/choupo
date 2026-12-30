@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxy-2-prop-2-enoxy-propane" "2-methoxyisopropyl allyl ether" "3-(1-methoxy-1-methylethoxy)-1-propene" "1-propene, 3-(1-methoxy-1-methylethoxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -335570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     407.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-111260.0
 }

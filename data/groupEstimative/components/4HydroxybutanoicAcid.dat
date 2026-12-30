@@ -35,6 +35,7 @@ groups
 aliases     ( "4-oxidanylbutanoic acid" "4-hydroxybutyric acid" "gamma-hydroxybutyric acid" "butanoic acid, 4-hydroxy-" "xyrem" "sodium oxybate" "4-hydroxy-butyric acid" "4-hydroxy-butanoic acid" "gamma-hydroxybutyrate" "butyric acid, 4-hydroxy-" "hydroxybutyric acid" "anetamin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -628390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     415.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-497930.0
 }

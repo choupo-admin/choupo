@@ -35,6 +35,7 @@ groups
 aliases     ( "diphenyl-4-pyridylmethane" "pyridine, 4-(diphenylmethyl)-" "4-benzhydrylpyridine" "4-benzhydryl-pyridine" "pyridine,4-(diphenylmethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   322250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     541.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=512520.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "simarubaceae" "glarubin" "glaumeba" "glaucarubine" "mk-53" ".beta.-kirondrin" ".alpha.-kirondrin" "butyric acid, 4-ester with 1,2,3,3a.beta.,4,6a.beta.,7,7a.alpha.,10,11,11a,11b.alpha.-dodecahydro-1.alpha.,2.alpha.,4.beta.,10.alpha.,11.beta.-pentahydroxy-3.alpha.,8,11a.beta.-trimethyl-5h-1,11c.beta.-(epoxymethano)phenanthro[10,1-bc]pyran-5-one" "picras-3-en-16-one,20-epoxy-1,2,11,12-tetrahydroxy-15-(2-hydroxy-2-methyl-1-oxobutoxy)-, [1.beta.,2.alpha.,11.beta.,12.alpha.,15.beta.(s)]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1794460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     853.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-999060.0
 }

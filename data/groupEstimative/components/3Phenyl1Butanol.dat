@@ -35,6 +35,7 @@ groups
 aliases     ( "3-phenylbutan-1-ol" "benzenepropanol, .gamma.-methyl-" "agn-pc-00fafc" "benzenepropanol, g-methyl-" "benzenepropanol, gamma-methyl-" "3-deuterio-3-phenylbutan-1-ol" "(r)-3-phenyl-butan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -170710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     480.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=6470.0
 }

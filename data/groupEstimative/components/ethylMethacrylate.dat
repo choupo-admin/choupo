@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-methylprop-2-enoate" "2-propenoic acid, 2-methyl-, ethyl ester" "ethyl 2-methylacrylate" "methacrylic acid, ethyl ester" "ethyl 2-methyl-2-propenoate" "rhoplex ac-33" "ethyl 2-methacrylate" "2-methylacrylic acid, ethyl ester" "ethyl alpha-methylacrylate" "ethyl methacrylate monomer" "methacrylic acid ethyl ester" "rhoplex ac-33 (rohm and haas)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -368810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     432.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-231440.0
 }

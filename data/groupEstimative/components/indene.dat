@@ -35,6 +35,7 @@ groups
 aliases     ( "1h-indene" "indonaphthene" "inden" "indenyl radical" "1h-inden" "benzocyclopentadiene" "indene, reag" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   146890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     308.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=226100.0
 }

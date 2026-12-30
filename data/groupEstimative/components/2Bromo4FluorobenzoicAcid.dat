@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanyl-4-fluoranyl-benzoic acid" "4-fluoro-2-bromobenzoic acid" "2-bromo-4-fluorbenzoic acid" "benzoic acid, 2-bromo-4-fluoro-" "2-bromo-4-fluorobenzoicacid" "benzoicacid, 2-bromo-4-fluoro-" "rrkpmlzrlktdqv-uhfffaoysa-" "buttpark 18\02-85" "wt481" "l204" "1006-41-3 2-bromo-4-fluorobenzoic acid" "2-bromo-4-fluorobenzoicacid;4-fluoro-2-bromobenzoic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -494270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     445.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-423190.0
 }

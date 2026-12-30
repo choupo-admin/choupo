@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,2-tris(bromanyl)ethylbenzene" "(2,2,2-tribromoethyl)benzene" "benzene, tribromoethyl-" "ar-tribromoethylbenzene" "2,2,2-tribromoethylbenzene" "1-(2,2,2-tribromoethyl)benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   98320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     475.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=174690.0
 }

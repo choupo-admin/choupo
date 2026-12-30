@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylethanoic acid" "benzeneacetic acid" "2-phenylacetic acid" "alpha-toluic acid" "phenylacetate" "benzenacetic acid" "acetic acid, phenyl-" "phenylethanoic acid" "benzylformic acid" "phenyllacetic acid" "benzylcarboxylic acid" "phenylacetic acid (natural)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -322190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     414.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-215020.0
 }

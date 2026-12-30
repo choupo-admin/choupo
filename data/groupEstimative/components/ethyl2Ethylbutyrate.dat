@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-ethylbutanoate" "butanoic acid, 2-ethyl-, ethyl ester" "2-ethyl-n-butyric acid ethyl ester" "2-ethylbutyric acid ethyl ester" "mjgslniptrpyjv-uhfffaoysa-" "butanoic acid,2-ethyl-, ethyl ester" "butyricacid, 2-ethyl-, ethyl ester (6ci,7ci,8ci); butyric acid, a-ethyl-, ethyl ester (4ci);2-ethylbutyric acid ethyl ester; ethyl 2-ethylbutanoate; ethyl 2-ethylbutyrate;ethyl a-ethylbutyrate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -531010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     509.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-296330.0
 }

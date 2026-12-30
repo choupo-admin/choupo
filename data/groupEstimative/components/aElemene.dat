@@ -35,6 +35,7 @@ groups
 aliases     ( "(6s)-6-ethenyl-6-methyl-1-propan-2-yl-3-propan-2-ylidene-cyclohexene" "(6s)-6-ethenyl-6-methyl-1-propan-2-yl-3-propan-2-ylidenecyclohexene" "(s)-6-ethenyl-6-methyl-1-(1-methylethyl)-3-(1-methylethylidene)cyclohexene" "cyclohexene,6-ethenyl-6-methyl-1-(1-methylethyl)-3-(1-methylethylidene)-, (6s)-" "cyclohexene,6-ethenyl-6-methyl-1-(1-methylethyl)-3-(1-methylethylidene)-, (s)-; o-menth-2-ene,4-isopropylidene-1-vinyl- (7ci,8ci); a-elemene (6ci); (+)-a-elemene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -50670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     689.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=237020.0
 }

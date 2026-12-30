@@ -35,6 +35,7 @@ groups
 aliases     ( "dipentadecyl hexanedioate" "hexanedioic acid, 1,6-dipentadecyl ester" "di(pentadecyl) adipate" "hexanedioic acid, dipentadecyl ester" "hexanedioic acid,1,6-dipentadecyl ester" "adipicacid, dipentadecyl ester (8ci); hexanedioic acid, dipentadecyl ester (9ci);1-pentadecanol, adipate (2:1) (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1420930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1660.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-368500.0
 }

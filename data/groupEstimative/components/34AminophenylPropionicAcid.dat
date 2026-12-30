@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(4-aminophenyl)propanoic acid" "4-aminohydrocinnamic acid" "beta-(p-aminophenyl)propionic acid" "4-aminobenzenepropanoic acid" "benzenepropanoic acid, 4-amino-" "beta-(4-aminophenyl)propionic acid" ".beta.-(p-aminophenyl)propionic acid" ".beta.-(4-aminophenyl)propionic acid" "ahc" "benzenepropanoic acid,4-amino-" "3-(p-aminophenyl)propionic acid" "wxohkmnwmkzmnd-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -320510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     498.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-149780.0
 }

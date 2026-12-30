@@ -35,6 +35,7 @@ groups
 aliases     ( "o-phenanthroline" "4,5-diazaphenanthrene" "1,10-o-phenanthroline" "2-phenanthroline" "orthophenanthroline" "beta-phenanthroline" "1,10-phenanthroline monohydrate" "phen" ".beta.-phenanthroline" "[1,10]phenanthroline" "1,10-phenanthroline anhydrous" "pyridino[3,2-h]quinoline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   381770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     318.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=520340.0
 }

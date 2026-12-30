@@ -40,6 +40,7 @@ groups
 aliases     ( "silane,trimethyl(1-phenylethenyl)-" "silane, trimethyl(1-phenylethenyl)-" "benzene,[1-(trimethylsilyl)ethenyl]-" "silane,trimethyl(1-phenylethenyl)- (9ci); silane, trimethyl(1-phenylvinyl)-(6ci,7ci,8ci); 1-phenyl-1-(trimethylsilyl)ethene; 1-phenyl-1-(trimethylsilyl)ethylene;trimethyl(1-phenylethenyl)silane; trimethyl(1-phenylvinyl)silane; a-(trimethylsilyl)styrene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -29820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     595.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=128680.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethanol, 2-(dicyclohexylamino)-" "n,n-dicyclohexylethanolamine" "ethanol, 2-(dicyclohexylamino)-," );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -308350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     707.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=89860.0
 }

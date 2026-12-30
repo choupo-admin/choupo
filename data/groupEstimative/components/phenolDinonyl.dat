@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-di(nonyl)phenol" "dinonyl phenol" "dinonylphenol" "dinonylphenol;2,3-dinonylphenol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -490940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1004.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=99360.0
 }

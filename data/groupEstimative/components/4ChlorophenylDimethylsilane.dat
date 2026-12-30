@@ -40,6 +40,7 @@ groups
 aliases     ( "(4-chlorophenyl)-dimethyl-silane" "silane, (4-chlorophenyl)dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -54940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     526.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=54950.0
 }

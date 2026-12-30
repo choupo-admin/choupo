@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2,6-dimethylphenoxy)ethanal" "acetaldehyde, (2,6-dimethylphenoxy)-" "acetaldehyde, 2-(2,6-dimethylphenoxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -253940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     456.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-78050.0
 }

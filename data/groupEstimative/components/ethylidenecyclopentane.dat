@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopentane, ethylidene-" "ethyl idenecyclopentane" "ethylidene-cyclopentane" "cyclopentane,ethylidene-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -30960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     392.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=97780.0
 }

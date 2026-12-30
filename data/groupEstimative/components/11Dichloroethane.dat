@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1-bis(chloranyl)ethane" "ethylidene chloride" "ethane, 1,1-dichloro-" "ethylidene dichloride" "1,1-ethylidene dichloride" "1,1-dichlorethane" "chlorinated hydrochloric ether" "dichloroethane, 1,1-" "alpha,alpha-dichloroethane" "aethylidenchlorid [german]" "dichlorethan" "1,1-dichloorethaan [dutch]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -121370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     291.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-60340.0
 }

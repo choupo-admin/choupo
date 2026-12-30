@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-diphenyl-4-sulfanyl-butanoic acid" "butyric acid, 2,2-diphenyl-4-mercapto-" "butyric acid,2-diphenyl-4-mercapto-" "2,2-diphenyl-4-sulfanylbutanoic acid" "benzeneacetic acid, alpha-(2-mercaptoethyl)-alpha-phenyl-" "benzeneacetic acid, .alpha.-(2-mercaptoethyl)-.alpha.-phenyl-" "benzeneacetic acid, alpha-(2-mercaptoethyl)-alpha-phenyl- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -221050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     643.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-3020.0
 }

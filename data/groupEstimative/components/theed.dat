@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[bis(2-hydroxyethyl)amino]ethyl-(2-hydroxyethyl)amino]ethanol" "n,n,n',n'-tetrakis(2-hydroxyethyl)ethylenediamine" "ethylenediamine tetraethanol" "entol" "tked" "ethylenedinitrilotetraethanol" "ethanol, 2,2',2'',2'''-(1,2-ethanediyldinitrilo)tetrakis-" "(tetrahydroxyethyl)ethylenediamine" "tetra(hydroxyethyl)ethylenediamine" "tetrakis(hydroxyethyl)ethylenediamine" "2,2',2'',2'''-ethylenedinitrilotetraethanol" "tetrahydroxyethyl ethylenediamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -723590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     781.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-292400.0
 }

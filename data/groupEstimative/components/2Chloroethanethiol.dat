@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranylethanethiol" "2-chloroethyl mercaptan" "ethanethiol, 2-chloro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -61870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     329.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-16580.0
 }

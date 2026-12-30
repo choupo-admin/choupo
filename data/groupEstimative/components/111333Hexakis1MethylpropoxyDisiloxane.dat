@@ -40,6 +40,7 @@ groups
 aliases     ( "tributan-2-yl tri(butan-2-yloxy)silyl silicate" "silicic acid (h6si2o7), hexakis(1-methylpropyl) ester" "silicic acid (h6si2o7), si,si,si,si',si',si'-hexakis(1-methylpropyl) ester" "tributan-2-yl tris(butan-2-yloxy)silyl orthosilicate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1719150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1365.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-807960.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-2-phenyl-ethanol" "dl-2-phenylglycinol" "2-phenylglycinol" "beta-aminophenethyl alcohol" "benzeneethanol, beta-amino-" "2-amino-2-phenylethan-1-ol" "phenethyl alcohol, beta-amino-" "alpha-phenyl-alpha-amino-beta-oxyethane" "benzeneethanol, .beta.-amino-, (r)-" "d-(-)-alpha-phenylglycinol" "d(-)-.alpha.-phenylglycinol" "(r)-beta-aminophenethyl alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -95640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     454.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=56080.0
 }

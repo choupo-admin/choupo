@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-iodanylphenyl)methanol" "(2-iodophenyl)methanol" "o-iodobenzyl alcohol" "2-iodobenzylalcohol" "benzenemethanol, 2-iodo-" "2-jod-benzylalkohol" "2-iodobenzylic alcohol" "benzyl alcohol, o-iodo-" "(2-iodo-phenyl)-methanol" "(2-iodophenyl)methan-1-ol" "benzylalcohol, o-iodo- (6ci,7ci,8ci);1-hydroxymethyl-2-iodobenzene;2-(hydroxymethyl)-1-iodobenzene;2-(hydroxymethyl)iodobenzene;2-iodobenzenemethanol;2-iodophenylmethanol;o-iodobenzyl alcohol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -38110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     422.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=32140.0
 }

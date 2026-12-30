@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-but-2-enoic acid" "trans-2-butenoic acid" "2-butenoic acid" "3-methylacrylic acid" "but-2-enoic acid" "trans-crotonic acid" "beta-methylacrylic acid" "(e)-2-butenoic acid" "crotonic acid, (e)-" "alpha-butenoic acid" "alpha-crotonic acid" "solid crotonic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -358940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     358.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-280890.0
 }

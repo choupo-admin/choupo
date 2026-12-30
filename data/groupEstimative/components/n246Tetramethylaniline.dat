@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4,6-trimethyl-n-methylaniline" "n,2,4,6-tetramethylbenzenamine" "benzenamine,n,2,4,6-tetramethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   5860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     461.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=206230.0
 }

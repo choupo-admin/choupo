@@ -35,6 +35,7 @@ groups
 aliases     ( "3,3,5-trimethylcyclohexan-1-amine" "3,3,5-trimethylcyclohexanamine" "cyclohexanamine, 3,3,5-trimethyl-" "3,3,5-trimethyl cyclohexylamine" "(cis)-3,3,5-trimethylcyclohexylamine" "(trans)-3,3,5-trimethylcyclohexylamine" "3,3,5-trimethyl cyclohexyl amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -166420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     512.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=94890.0
 }

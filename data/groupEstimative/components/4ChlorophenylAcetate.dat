@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-chlorophenyl) ethanoate" "p-acetoxychlorobenzene" "acetic acid, p-chlorophenyl ester" "acetic acid, 4-chlorophenyl ester" "p-chlorophenyl acetate" "p-chlorophenylacetate" "4-monochlorophenol acetate" "phenol, p-chloro-, acetate" "(4-chlorophenyl) acetate" "p-chlorfenylester kyseliny octove" "acetic acid 4-chloro-phenyl ester" "acetic acid, 4-chlorophenyl ester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -316410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     439.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-203040.0
 }

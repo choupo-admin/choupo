@@ -35,6 +35,7 @@ groups
 aliases     ( "undec-10-enyl propionate" "10-undecen-1-ol, propanoate" "10-undecen-1-ol, 1-propanoate" "10-undecen-1-ol,1-propanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -524140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     748.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-155530.0
 }

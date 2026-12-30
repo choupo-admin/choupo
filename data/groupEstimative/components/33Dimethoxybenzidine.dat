@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(4-azanyl-3-methoxy-phenyl)-2-methoxy-aniline" "o-dianisidine" "dianisidine" "3,3'-dimethoxybiphenyl-4,4'-diamine" "cellitazol b" "ortho-dianisidine" "neutrosel navy bn" "diacel navy dc" "fast blue b" "disperse black 6" "blue base nb" "blue bn base" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -101970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     589.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=176200.0
 }

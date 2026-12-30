@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r,2s)-2-oxidanylcyclopentane-1-carboxamide" "cyclopentanecarboxamide,2-hydroxy-, (1r,2s)-rel-" "cyclopentanecarboxamide,2-hydroxy-, cis-; cis-2-hydroxycyclopentanecarboxamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -358050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     426.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-170810.0
 }

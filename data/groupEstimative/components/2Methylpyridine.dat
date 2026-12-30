@@ -35,6 +35,7 @@ groups
 aliases     ( "2-picoline" "pyridine, 2-methyl-" "o-picoline" "picoline" "alpha-picoline" "picoline, alpha" "2-methyl-pyridine" "pyridine, methyl-" "alpha-methylpyridine" "methylpyridine" "a-methylpyridine" ".alpha.-picoline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   102150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     295.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=189100.0
 }

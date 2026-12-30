@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-chloranyl-6-fluoranyl-phenyl)ethanenitrile" "2-chloro-6-fluorobenzyl cyanide" "2-(2-chloro-6-fluorophenyl)acetonitrile" "2-chloro-6-fluorobenzeneacetonitrile" "2-chloro-6-fluorophenyl acetonitrile" "2-(6-chloro-2-fluorophenyl)ethanenitrile" "2-chloro-6-fluoro phenylacetonitrile" "l242" "2-(2-chloro-6-fluorophenyl)acetonitrle" "2-chloro-6-fluorobenzylcyanide;2-chloro-6-fluorophenylacetonitrile;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -41830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     420.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=36070.0
 }

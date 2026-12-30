@@ -35,6 +35,7 @@ groups
 aliases     ( "phenyl benzenepropanoate" "3-phenylpropionic acid, phenyl ester" "benzenepropanoic acid, phenyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -197150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     578.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-10130.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "8,8-dimethyl-7-phenyl-3,5-di(propan-2-yl)bicyclo[4.2.0]octa-1,3,5-trien-7-ol" "7,7-dimethyl-8-phenyl-2,4-dipropan-2-yl-bicyclo[4.2.0]octa-1,3,5-trien-8-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -132450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     799.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=242750.0
 }

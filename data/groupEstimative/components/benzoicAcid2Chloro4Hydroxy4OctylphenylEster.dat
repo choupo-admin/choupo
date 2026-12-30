@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-octylphenyl) 2-chloranyl-4-oxidanyl-benzoate" "4-octylphenyl 2-chloro-4-hydroxybenzoate" "(4-octylphenyl) 2-chloro-4-hydroxybenzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -536980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     859.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-145420.0
 }

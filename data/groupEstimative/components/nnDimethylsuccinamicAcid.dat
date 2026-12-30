@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(dimethylamino)-4-oxidanylidene-butanoic acid" "4-(dimethylamino)-4-oxobutanoic acid" "butanoic acid, 4-(dimethylamino)-4-oxo-" "n,n-dimethylsuccinic acid monoamide" "n,n-dimethylsuccinamic acid" "succinamic acid,n-dimethyl-" "succinamic acid, n,n-dimethyl-" "3-(dimethylcarbamoyl)propanoic acid" "3-(n,n-dimethylcarbamoyl)propanoic acid" "n,n-dimethylsuccinamic acid, 98%" "4-(dimethylamino)-4-oxobutanoic acid;n,n-dimethylsuccinamidic acid;nn-dimethylsuccinamic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -562490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     485.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-362410.0
 }

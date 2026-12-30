@@ -35,6 +35,7 @@ groups
 aliases     ( "2-butoxyethyl pyridine-3-carboxylate" "butoxyethyl nicotinate" "beta-butoxyethyl nicotinate" "3-pyridinecarboxylic acid, 2-butoxyethyl ester" "nicoboxilo" "nicoboxilum" "nicoboxil (inn)" "nicoboxilum [inn-latin]" "butoxyethyl 3-pyridinecarboxylate" "nicotinsaeure-beta-butoxyethylester" "beta-butoxyethyl nicotinate (jan)" "2-butoxyethyl 3-pyridinecarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -471190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     592.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-175750.0
 }

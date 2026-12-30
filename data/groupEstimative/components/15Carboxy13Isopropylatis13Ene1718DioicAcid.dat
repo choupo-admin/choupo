@@ -35,6 +35,7 @@ groups
 aliases     ( "(9beta,10alpha,15beta)-15-carboxy-13-(propan-2-yl)atis-13-ene-17,18-dioic acid" "17,19-dinoratis-15-ene-4,13,14-tricarboxylic acid, 16-(1-methylethyl)-, (4.alpha.,8.alpha.,12.alpha.,13r,14s)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1317550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     954.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-715350.0
 }

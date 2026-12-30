@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[bis(2-hydroxyethyl)amino]ethanol;2-[methyl-[(z)-octadec-9-enoyl]amino]ethanoic acid" "tea-oleoyl sarcosinate" "n-(oleoyl)sarcosine, triethanolamine salt" "glycine, n-methyl-n-((9z)-1-oxo-9-octadecen-1-yl)-, compd. with 2,2',2''-nitrilotris(ethanol) (1:1)" "glycine, n-methyl-n-((9z)-1-oxo-9-octadecenyl)-, compd. with 2,2',2''-nitrilotris(ethanol) (1:1)" "sarcosine, n-oleoyl-, compd. with 2,2',2''-nitrilotris(ethanol) (1:1)" "2-[bis(2-hydroxyethyl)amino]ethanol; 2-[methyl-[(z)-octadec-9-enoyl]amino]acetic acid" "(z)-n-methyl-n-(1-oxo-9-octadecenyl)glycine, compound with 2,2',2''-nitrilotri(ethanol) (1:1)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1379490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1573.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-509810.0
 }

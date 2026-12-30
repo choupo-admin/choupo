@@ -35,6 +35,7 @@ groups
 aliases     ( "quinoline, 6-methyl-" "p-toluquinoline" "tolliquinoline, p-" "6-methyl-quinoline" "agn-pc-0cw4qo" "quinoline, 6-methyl- (8ci,9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   199190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     336.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=319800.0
 }

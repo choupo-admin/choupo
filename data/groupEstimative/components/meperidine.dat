@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 1-methyl-4-phenyl-piperidine-4-carboxylate" "pethidine" "demerol" "isonipecaine" "pethidin" "pethidineter" "meperidol" "pethanol" "phetidine" "pipersal" "dolsin" "lydol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -290430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     720.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=19300.0
 }

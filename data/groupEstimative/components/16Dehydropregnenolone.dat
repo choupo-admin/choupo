@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[(3s,8r,9s,10r,13s,14s)-10,13-dimethyl-3-oxidanyl-2,3,4,7,8,9,11,12,14,15-decahydro-1h-cyclopenta[a]phenanthren-17-yl]ethanone" "16-dehydropregnolone" "delta(16)-pregnenolone" "3beta-hydroxypregna-5,16-dien-20-one" "(3beta)-3-hydroxypregna-5,16-dien-20-one" "5,16-pregnadien-3beta-ol-20-one" "(3" "a)-3-hydroxypregna-5,16-dien-20-one" "16,17-didehydropregnenolone" "delta16-pregnenolone" ".delta.16-pregnenolone" "pregna-5, 3.beta.-hydroxy-" "pregna-5, 3-hydroxy-, (3.beta.)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -398760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     757.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=56960.0
 }

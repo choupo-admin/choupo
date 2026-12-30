@@ -35,6 +35,7 @@ groups
 aliases     ( "14,17-dihydro-3-methoxy-16(15h)-oxaerythrinan-15-one (3beta)-" "16(15h)-oxaerythrinan-15-one, 14,17-dihydro-3-methoxy-, (3beta)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -406240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     598.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=10970.0
 }

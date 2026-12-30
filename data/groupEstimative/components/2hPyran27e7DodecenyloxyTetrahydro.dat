@@ -35,6 +35,7 @@ groups
 aliases     ( "2-dodec-7-enoxyoxane" "2h-pyran, 2-[(7e)-7-dodecen-1-yloxy]tetrahydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -486890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     741.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=5810.0
 }

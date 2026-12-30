@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(4-methoxyphenyl)heptan-1-one" "1-(4-methoxyphenyl)-1-heptanone" "4-methoxyheptanophenone" "1-(4-methoxy-phenyl)-heptan-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -352030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     626.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-64140.0
 }

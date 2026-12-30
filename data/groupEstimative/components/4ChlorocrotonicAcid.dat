@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-4-chloranylbut-2-enoic acid" "gamma-chlorocrotonic acid" "(e)-4-chlorobut-2-enoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -374680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     391.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-292820.0
 }

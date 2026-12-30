@@ -35,6 +35,7 @@ groups
 aliases     ( "5,5-dimethoxypentanal" "5,5-dimethoxyvaleraldehyde" "5,5-dimethoxy-1-pentanal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -543110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     460.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-303900.0
 }

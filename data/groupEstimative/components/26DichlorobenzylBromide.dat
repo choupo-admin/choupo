@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(bromomethyl)-1,3-bis(chloranyl)benzene" "alpha-bromo-2,6-dichlorotoluene" "2-(bromomethyl)-1,3-dichlorobenzene" "2,6-dichlorobenzylbromide" "benzene, 2-(bromomethyl)-1,3-dichloro-" "1-bromomethyl-2,6-dichlorobenzene" ".alpha.-bromo-2,6-dichlorotoluene" "toluene, alpha-bromo-2,6-dichloro-" "2,6 dichloro benzyl bromide" "a-bromo-2,6-dichlorotoluene" "dichlorobenzyl(2,6-) bromide" "2-(bromomethyl)-1,3-dichloro-benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   20630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     427.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=91670.0
 }

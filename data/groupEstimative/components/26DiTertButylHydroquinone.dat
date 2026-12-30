@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-ditert-butylbenzene-1,4-diol" "1,4-benzenediol, 2,6-bis(1,1-dimethylethyl)-" "2,6-di-tert-butylhydroquinone" "2,6-di-tert-butylbenzene-1,4-diol" "2,5-ditertbutylhydroquinone" "hydroquinone, 2,6-di-tert-butyl-" "2,6-bis(tert-butyl)benzene-1,4-diol" "2,5-di-t-butyl-1,4 benzohydroquinone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -479350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     563.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-133780.0
 }

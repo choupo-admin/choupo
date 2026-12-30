@@ -35,6 +35,7 @@ groups
 aliases     ( "(e,2s)-2,6-dimethyloct-5-enal" "2,6-dimethyl-5-octenal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -233160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     543.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=3030.0
 }

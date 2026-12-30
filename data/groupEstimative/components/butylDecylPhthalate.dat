@@ -35,6 +35,7 @@ groups
 aliases     ( "o1-butyl o2-decyl benzene-1,2-dicarboxylate" "plasticizer bdp" "phthalic acid, butyl decyl ester" "decyl butyl phthalate" "1,2-benzenedicarboxylic acid, butyl decyl ester" "1, butyl decyl ester" "1-o-butyl 2-o-decyl benzene-1,2-dicarboxylate" "1,2-benzenedicarboxylicacid, 1-butyl 2-decyl ester" "1,2-benzenedicarboxylic acid, butyl decyl ester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -906910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1002.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-383600.0
 }

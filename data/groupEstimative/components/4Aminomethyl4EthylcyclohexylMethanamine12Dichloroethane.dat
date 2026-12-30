@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-(aminomethyl)-4-ethyl-cyclohexyl]methanamine;1,2-bis(chloranyl)ethane" "1,4-cyclohexanebis(methylamine), 1-ethyl-, copolymer with 1,2-dichloroethane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -317310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     897.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=65690.0
 }

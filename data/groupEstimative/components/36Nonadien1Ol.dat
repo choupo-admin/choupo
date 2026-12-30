@@ -35,6 +35,7 @@ groups
 aliases     ( "nona-3,6-dien-1-ol" "3,6-nonadien-1-ol, (3e,6z)-" "trans,cis-3,6-nonadien-1-ol  (mixture of stereoisomers)" "(3e,6e)-3,6-nonadien-1-ol;3,6-nonadien-1-ol, (e,z)-;(3e,6e)-nona-3,6-dien-1-ol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -146880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     544.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=48520.0
 }

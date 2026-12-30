@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2,2-bis(4-oxidanyl-2-oxidanylidene-chromen-3-yl)ethanoate" "neodicoumarin" "pelentan" "trombarin" "tromexan" "neodicoumarol" "neodicumarinum" "neodicumarol" "trombolysan" "trombil" "ethyl biscumacetate" "ethyldicoumarol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1067810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     762.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-701090.0
 }

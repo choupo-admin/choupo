@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-bromanyl-2,3,3,4,4,4-hexakis(fluoranyl)butanoate" "butyric acid, 2-bromo-2,3,3,4,4,4-hexafluoro-, methyl ester" "methyl 2-bromo-2,3,3,4,4,4-hexafluorobutanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1640390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     526.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1465170.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-3-oxidanyl-benzoic acid" "2-amino-3-hydroxybenzoic acid" "3-oxyanthranilic acid" "benzoic acid, 2-amino-3-hydroxy-" "anthranilic acid, 3-hydroxy-" "2-amino-3-hydroxy-benzoic acid" "3-hydroxy-anthranilsaeure" "3-ohaa" "3-hydroxyanthranilate" "3-oh-anthranilic acid" "3-hydroxy-anthranilsaeure [german]" "3-hydroxy anthranilic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -456540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     447.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-321240.0
 }

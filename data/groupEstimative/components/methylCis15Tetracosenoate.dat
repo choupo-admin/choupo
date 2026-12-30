@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl tetracos-15-enoate" "15-tetracosenoic acid,methyl ester, (15z)-" "15-tetracosenoicacid, methyl ester, (z)- (8ci); methyl cis-tetracos-15-enoate; methylnervonate; nervonic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -759390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1174.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-70530.0
 }

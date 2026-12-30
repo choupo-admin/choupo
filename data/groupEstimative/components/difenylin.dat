@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-aminophenyl)aniline" "2,4'-diaminobiphenyl" "2,4'-diphenyldiamine" "diphenyline" "o,p'-bianiline" "o,p'-dianiline" "2,4'-biphenyldiamine" "o,p'-diaminobiphenyl" "ortho,para'-bianiline" "2,4'-diaminodiphenyl" "ortho,para'-diaminobiphenyl" "2,4'-diamino-1,1'-biphenyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   226690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     501.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=388620.0
 }

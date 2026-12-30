@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxyethyl prop-2-enoate" "methoxyethyl acrylate" "acrylic acid, 2-methoxyethyl ester" "ethylene glycol methyl ether acrylate" "2-methoxyethoxy acrylate" "2-propenoic acid, 2-methoxyethyl ester" "ethylene glycol monomethyl ether acrylate" "methyl cellosolve acrylate" "sipomer mca" "2-methoxyethanol, acrylate" "glycol monomethyl ether acrylate" "acrylic acid, 2-methoxyethoxy ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -491240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     447.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-327890.0
 }

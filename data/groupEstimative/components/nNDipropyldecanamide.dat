@@ -35,6 +35,7 @@ groups
 aliases     ( "decanamide, n,n-dipropyl-" "decanamide,n-dipropyl-" "decanamide,n,n-dipropyl-" "n, n-dipropyldecanamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -418620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     822.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=65700.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethylsilyl 2-bromanylethanoate" "trimethylsilyl 2-bromoacetate" "acetic acid, bromo-, trimethylsilyl ester" "trimethylsilyl 2-bromoacetate;" "zchhfmwudhxpfn-uhfffaoysa-" "bromoacetic acid trimethylsilyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -549100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     579.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-409590.0
 }

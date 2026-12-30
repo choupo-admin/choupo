@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[(4-azanyl-3-chloranyl-phenyl)methyl]-2-chloranyl-aniline" "moca" "quodorole" "bisamine" "cyanaset" "dacpm" "curalin m" "diamet kh" "methylenebis(chloroaniline)" "cl-mda" "mboca" "moca (curing agent)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   151630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     594.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=353920.0
 }

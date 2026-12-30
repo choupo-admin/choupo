@@ -35,6 +35,7 @@ groups
 aliases     ( "4,6-dimethylbenzene-1,3-diol" "1,3-benzenediol, 4,6-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -338010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     407.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-189980.0
 }

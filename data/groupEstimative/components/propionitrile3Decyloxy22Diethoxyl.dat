@@ -35,6 +35,7 @@ groups
 aliases     ( "3-[2-(2-decoxyethoxy)ethoxy]propanenitrile" "propionitrile, 3-decyloxy-2,2-diethoxy/-," );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -625990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     858.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-89560.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "benzenebutanal" "4-phenylbutyraldehyde" "butyraldehyde, 4-phenyl-" "4-phenyl-butyraldehyde" "butyraldehyde,4-phenyl- (8ci); 4-phenylbutanal; 4-phenylbutyraldehyde; g-phenylbutyraldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -98780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     457.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=46210.0
 }

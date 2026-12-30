@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[6-[2-(dimethylamino)ethoxy]pyridin-2-yl]oxy-n,n-dimethyl-ethanamine" "2,6-bis[2-(dimethylamino)ethoxy]pyridine" "[2-({6-[2-(dimethylamino)ethoxy]pyridin-2-yl}oxy)ethyl]dimethylamine" "2-[6-(2-dimethylaminoethyloxy)pyridin-2-yl]oxy-n,n-dimethylethanamine" "2-((6-(2-(dimethylamino)ethoxy)-2-pyridinyl)oxy)-n,n-dimethylethanamine; n-(2-((6-(2-(dimethylamino)ethoxy)-2-pyridinyl)oxy)ethyl)-n,n-dimethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -183180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     617.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=249970.0
 }

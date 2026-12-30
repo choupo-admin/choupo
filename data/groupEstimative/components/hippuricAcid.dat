@@ -35,6 +35,7 @@ groups
 aliases     ( "2-benzamidoethanoic acid" "n-benzoylglycine" "benzoylglycine" "glycine, n-benzoyl-" "2-benzamidoacetic acid" "benzamidoacetic acid" "hippursaeure" "phenylcarbonylaminoacetic acid" "benzamidoessigsaeure" "(benzoylamino)acetic acid" "hippurate" "benzoylaminoessigsaeure" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -401940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     520.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-246130.0
 }

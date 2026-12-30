@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(phenylmethyl)propan-1-amine" "n-benzyl-n-propylamine" "benzyl-propyl-amine" "n-propylbenzylamine" "benzenemethanamine, n-propyl-" "n-benzylpropan-1-amin" "benzylpropylamine" "n-(n-propyl)benzylamine" "benzyl(propyl)amine" "n-benzyl-1-propanamine" "n-(phenylmethyl)propylamine" "benzenemethanamine,n-propyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   40270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     479.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=235120.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-nonadienol-1" "agn-pc-03ed6p" "(3z,5z)-nona-3,5-dien-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -146880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     544.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=48520.0
 }

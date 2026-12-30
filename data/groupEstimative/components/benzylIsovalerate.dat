@@ -35,6 +35,7 @@ groups
 aliases     ( "(phenylmethyl) 3-methylbutanoate" "benzyl 3-methylbutanoate" "benzyl 3-methylbutyrate" "isovaleric acid, benzyl ester" "butanoic acid, 3-methyl-, phenylmethyl ester" "benzyl isopentanoate" "phenylmethyl 3-methylbutanoate" "benzyl isovalerianate" "isopropyl acetic acid, benzyl ester" "benzyl 3-methyl butyrate" "isopentanoic acid, phenylmethyl ester" "benzyl isovalerate (natural)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -377040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     558.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-150240.0
 }

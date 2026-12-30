@@ -35,6 +35,7 @@ groups
 aliases     ( "[(e)-3-chloranylprop-1-enyl]benzene" "benzene, (3-chloropropenyl)-" "[(1e)-3-chloroprop-1-en-1-yl]benzene" "3-chloro-1-phenyl-1-propene" "[(e)-3-chloroprop-1-enyl]benzene" "(e)-(3-chloroprop-1-en-1-yl)benzene" "benzene, (3-chloro-1-propenyl)-" "((1e)-3-chloroprop-1-enyl)benzene" "(chloromethyl)styrene" "benzene, ((1e)-3-chloro-1-propenyl)-" "benzene, [(1e)-3-chloro-1-propenyl]-" "trans-cinnamyl chloride" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   108920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     426.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=205600.0
 }

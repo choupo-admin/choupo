@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(2-sulfanylethyl) hexanedioate" "hexanedioic acid, bis(2-mercaptoethyl) ester" "hexanedioic acid, 1,6-bis(2-mercaptoethyl) ester" "bis(2-mercaptoethyl) adipate" "bis(2-mercaptoethyl)hexanedioate" "hexanedioic acid, bis(2-mercaptoethyl)ester)" "hexanedioic acid,1,6-bis(2-mercaptoethyl) ester" "adipicacid, bis(2-mercaptoethyl) ester (8ci); hexanedioic acid, bis(2-mercaptoethyl)ester (9ci); ethanol, 2-mercapto-, o,o'-adipate (8ci); bis(2-mercaptoethyl)adipate; bis(2-mercaptoethyl) hexanedioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -807330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     773.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-528640.0
 }

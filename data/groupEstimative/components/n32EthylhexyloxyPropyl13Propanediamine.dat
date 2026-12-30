@@ -35,6 +35,7 @@ groups
 aliases     ( "n'-[3-(2-ethylhexoxy)propyl]propane-1,3-diamine" "1,3-propanediamine, n-(3-((2-ethylhexyl)oxy)propyl)-" "1,3-propanediamine, n-[3-[(2-ethylhexyl)oxy]propyl]-" "1,3-propanediamine, n1-(3-((2-ethylhexyl)oxy)propyl)-" "1,3-propanediamine, n1-[3-[(2-ethylhexyl)oxy]propyl]-" "n-(3-((2-ethylhexyl)oxy)propyl)propane-1,3-diamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -382530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     795.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=115400.0
 }

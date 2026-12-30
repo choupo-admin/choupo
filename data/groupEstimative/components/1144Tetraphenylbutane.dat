@@ -35,6 +35,7 @@ groups
 aliases     ( "1,4,4-triphenylbutylbenzene" "benzene, 1,1',1'',1'''-(1,4-butanediylidene)tetrakis-" "(1,4,4-triphenylbutyl)benzene" "1,1',1'',1'''-butane-1,1,4,4-tetrayltetrabenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   314310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     801.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=629640.0
 }

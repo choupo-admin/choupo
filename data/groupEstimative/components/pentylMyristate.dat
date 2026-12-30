@@ -35,6 +35,7 @@ groups
 aliases     ( "pentyl tetradecanoate" "tetradecanoic acid,pentyl ester" "tetradecanoic acid, pentyl ester" "myristicacid, pentyl ester (8ci); amyl myristate; pentyl myristate; pentyltetradecanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -752770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     947.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-201270.0
 }

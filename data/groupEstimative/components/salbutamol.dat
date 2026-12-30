@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[2-(tert-butylamino)-1-oxidanyl-ethyl]-2-(hydroxymethyl)phenol" "albuterol" "proventil" "aerolin" "asthalin" "salamol" "sultanol" "asmol" "broncovaleas" "buventol" "cobutolin" "salbulin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -528920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     670.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-177110.0
 }

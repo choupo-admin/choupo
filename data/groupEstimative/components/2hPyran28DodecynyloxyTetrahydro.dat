@@ -35,6 +35,7 @@ groups
 aliases     ( "2-dodec-8-ynoxyoxane" "2-(dodec-8-yn-1-yloxy)tetrahydro-2h-pyran" "2h-pyran, 2-(8-dodecyn-1-yloxy)tetrahydro-" "tetrahydropyran-2-ol ether of 8-dodecynol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -331810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     719.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=128390.0
 }

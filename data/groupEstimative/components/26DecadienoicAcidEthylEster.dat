@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl deca-2,6-dienoate" "2,6-decadienoic acid, ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -373850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     661.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-99770.0
 }

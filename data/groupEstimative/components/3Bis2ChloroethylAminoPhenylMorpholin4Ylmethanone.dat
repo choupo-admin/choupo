@@ -35,6 +35,7 @@ groups
 aliases     ( "[3-[bis(2-chloroethyl)amino]phenyl]-morpholin-4-yl-methanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -188050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     694.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=205120.0
 }

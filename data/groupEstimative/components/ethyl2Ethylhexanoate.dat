@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-ethylcaproate" "hexanoic acid, 2-ethyl-, ethyl ester" "ethyl 2-ethyl hexanoate" "yxagirhbjjlwhw-uhfffaoysa-" "hexanoic acid,2-ethyl-, ethyl ester" "ethyl2-ethylhexanoate;ethyl a-ethylcaproate;ethyl 2-ethylhexanoat;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -572290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     587.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-279490.0
 }

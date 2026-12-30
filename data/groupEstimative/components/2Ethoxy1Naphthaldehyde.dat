@@ -40,6 +40,7 @@ groups
 aliases     ( "2-ethoxynaphthalene-1-carbaldehyde" "1-naphthalenecarboxaldehyde, 2-ethoxy-" "2-ethoxy-1-naphthalenecarboxaldehyde" "2-ethoxynaphthalenecarbaldehyde" "1-naphthaldehyde, 2-ethoxy-" "1-naphthalenecarboxaldehyde,2-ethoxy-" "2-ethoxy-1-naphthaldehyde, 98%" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   37240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     526.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=197340.0
 }

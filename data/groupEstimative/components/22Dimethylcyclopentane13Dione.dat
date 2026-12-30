@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-dimethyl-1,3-cyclopentanedione" "1,3-cyclopentanedione, 2,2-dimethyl-" "2,2-dimethyl-cyclopentane-1,3-dione" "ghl.pd_mitscher_leg0.127" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -387490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     290.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-206060.0
 }

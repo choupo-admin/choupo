@@ -35,6 +35,7 @@ groups
 aliases     ( "(3r,4s,5s,6r)-6-(hydroxymethyl)oxane-2,3,4,5-tetrol" "dextrose" "d-glucopyranose" "glucose" "grape sugar" "glucodin" "meritose" "clintose l" "cpc hydrate" "roferose st" "clearsweet 95" "staleydex 95m" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1087360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     392.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-776970.0
 }

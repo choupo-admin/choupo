@@ -35,6 +35,7 @@ groups
 aliases     ( "(8s,9s,13s,14s)-13-methyl-6,7,8,9,11,12,14,15,16,17-decahydrocyclopenta[a]phenanthren-3-ol" "17-deoxyestrone" "17-desoxyestradiol" "deoxoestrone" "estrone, 17-deoxy-" "3-hydroxyestra-1,3,5(10)-triene" "estra-1(10),2,4-trien-3-ol" "estra-1,3,5(10)-trien-3-ol" "17-deoxoestrone" "17-deoxyoestrone" "17-desoxyestrone" "estra-1,5(10)-trien-3-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -166120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     567.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=193690.0
 }

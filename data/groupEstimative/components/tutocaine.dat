@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-(dimethylamino)-3-methyl-butan-2-yl] 4-azanylbenzoate" "3-(dimethylamino)-1,2-dimethylpropyl p-aminobenzoate" "4-(dimethylamino)-3-methyl-2-butanol p-aminobenzoate (ester)" "2-butanol, 4-(dimethylamino)-3-methyl-, 4-aminobenzoate (ester)" "2-butanol, 4-(dimethylamino)-3-methyl-, p-aminobenzoate (ester)" "4-(dimethylamino)-3-methylbutan-2-yl 4-aminobenzoate" "[4-(dimethylamino)-3-methylbutan-2-yl] 4-aminobenzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -333750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     688.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=31760.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "hexane, 3,4-dibromo-" "dl-3,4-dibromohexane" "3,4-dibrom-hexan" "3,4-dibromohexane, 98%" "j-009920" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -125070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     472.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=23400.0
 }

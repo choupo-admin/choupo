@@ -35,6 +35,7 @@ groups
 aliases     ( "dihydroxymethane" "ketone hydrates" "methanediol-" "aldehyde hydrates" "methylene glycol;" "formaldehyde hydrate" "methanediol(6ci,7ci,8ci,9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -368430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     296.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-316100.0
 }

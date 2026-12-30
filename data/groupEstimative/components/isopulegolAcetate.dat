@@ -35,6 +35,7 @@ groups
 aliases     ( "[(1r,2s,5r)-5-methyl-2-prop-1-en-2-yl-cyclohexyl] ethanoate" "cyclohexanol, 5-methyl-2-(1-methylethenyl)-, 1-acetate, (1r,2s,5r)-" "cyclohexanol, 5-methyl-2-(1-methylethenyl)-, acetate, (1r,2s,5r)-" "[(1r,2s,5r)-5-methyl-2-prop-1-en-2-ylcyclohexyl] acetate" "acetic acid [(1r,2s,5r)-5-methyl-2-(1-methylethenyl)cyclohexyl] ester" "cyclohexanol, 5-methyl-2-(1-methylethenyl)-, acetate, (1theta-(1alpha,2beta,5alpha))-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -479010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     550.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-171890.0
 }

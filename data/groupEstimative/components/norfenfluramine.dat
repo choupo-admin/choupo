@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[3-(trifluoromethyl)phenyl]propan-2-amine" "norfenfloramine" "desethylfenfluramine" "jp 92" "1-(3-trifluoromethylphenyl)-2-amino propane" "1-(m-trifluoromethylphenyl)-2-aminopropane" "1-methyl-2-(m-trifluoromethylphenyl)ethylamine" ".alpha.-methyl-3-(trifluoromethyl)phenethylamine" ".alpha.-methyl-m-(trifluoromethyl)phenethylamine" "alpha-methyl-m-trifluoromethylphenethylamine" "alpha-methyl-3-trifluoromethylphenethylamine" "1-(3-(trifluoromethyl)phenyl)-2-propanamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -593240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     531.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-381480.0
 }

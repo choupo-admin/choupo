@@ -35,6 +35,7 @@ groups
 aliases     ( "2-pyridylacetylene" "2-ethynyl pyridine" "pyridine, 2-ethynyl-" "(pyridin-2-yl)acetylene" "2-ethynyl-pyridine" "2- ethynylpyridine" "2-pyridinylethyne;2-pyridylacetylene;2-pyridylethyne;pyridin-2-ylacetylene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   373410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     304.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=420590.0
 }

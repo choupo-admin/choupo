@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[2-[2-[2-[2-(2-dodecoxyethoxy)ethoxy]ethoxy]ethoxy]ethoxy]ethoxy]ethanol" "dodecylheptaglycol" "3,6,9,12,15,18,21-heptaoxatritriacontan-1-ol" "polyoxyethylene (7) lauryl ether" "c12e7" "laureth-7" "polyethylene glycol (7) lauryl ether" "peg-7 lauryl ether" "polyoxyethylene 7 lauryl ether" "lauryl alcohol hexa(oxyethylene) ethanol" "o553" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1657740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1298.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-703780.0
 }

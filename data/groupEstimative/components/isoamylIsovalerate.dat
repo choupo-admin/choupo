@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylbutyl 3-methylbutanoate" "iso-amyl isovalerate" "isopentyl isovalerate" "solusterol" "isopentyl 3-methylbutanoate" "isopentyl isopentanoate" "apple oil" "isoamyl valerianate" "isovaleric acid, isopentyl ester" "apple essence" "3-methylbutyl isovalerate" "isopentyl 3-methylbutyrate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -577570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     577.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-281930.0
 }

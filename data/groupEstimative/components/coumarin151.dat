@@ -35,6 +35,7 @@ groups
 aliases     ( "7-azanyl-4-(trifluoromethyl)chromen-2-one" "7-amino-4-trifluoromethylcoumarin" "7-amino-4-(trifluoromethyl)-2h-chromen-2-one" "2h-1-benzopyran-2-one, 7-amino-4-(trifluoromethyl)-" "7-amino-4-(trifluoromethyl)chromen-2-one" "7-amino-4-trifluoromethyl-chromen-2-one" "jbnovhjxqshgrl-uhfffaoysa-" "7-amino-4-(trifluoromethyl) coumarin" "sdccgmls-0021390.p002" "7-amino-4-(trifluoromethyl)-2-benzopyrone" "2h-1-benzopyran-2-one,7-amino-4-(trifluoromethyl)-" "7-amino-4-(trifluoromethyl)-2h-chromen-2-one; 2h-1-benzopyran-2-one, 7-amino-4-(trifluoromethyl)-; 7-amino-4-(trifluoromethyl)coumarin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -771100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     474.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-598150.0
 }

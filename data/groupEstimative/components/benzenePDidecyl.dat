@@ -35,6 +35,7 @@ groups
 aliases     ( "1,4-didecylbenzene" "benzene, 1,4-didecyl-" "benzene,4-didecyl-" "1,4-di-n-decylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -354910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1056.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=270820.0
 }

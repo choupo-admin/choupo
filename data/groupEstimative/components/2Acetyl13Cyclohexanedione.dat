@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethanoylcyclohexane-1,3-dione" "2-acetylcyclohexane-1,3-dione" "2-acetyl-cyclohexane-1,3-dione" "1,3-cyclohexanedione, 2-acetyl-" "1-acetyl-2,6-dioxocyclohexane" "1,3-cyclohexanedione,2-acetyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -542110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     306.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-333170.0
 }

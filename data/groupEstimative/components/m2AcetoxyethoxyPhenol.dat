@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3-oxidanylphenoxy)ethyl ethanoate" "2-(3-hydroxyphenoxy)ethyl acetate" "phenol, 3-(2-(acetyloxy)ethoxy)-" "phenol, 3-[2-(acetyloxy)ethoxy]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -640010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     528.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-424260.0
 }

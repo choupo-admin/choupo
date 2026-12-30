@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl (2r)-2-azanyl-4-methyl-pentanoate" "d-leucine, methyl ester" "(r)-methyl 2-amino-4-methylpentanoate" "methyl (2r)-2-amino-4-methylpentanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -481860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     512.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-240740.0
 }

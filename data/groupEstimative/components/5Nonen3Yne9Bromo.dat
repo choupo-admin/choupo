@@ -35,6 +35,7 @@ groups
 aliases     ( "9-bromanylnon-5-en-3-yne" "5-nonen-3-yne, 9-bromo-, (5e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   186760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     522.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=322240.0
 }

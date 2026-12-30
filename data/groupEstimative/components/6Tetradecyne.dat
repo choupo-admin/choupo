@@ -35,6 +35,7 @@ groups
 aliases     ( "tetradec-6-yne" "6-c14h26" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -59990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     673.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=269800.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-oxidanyl-1,4-diphenyl-but-3-en-2-one" "(z)-4-hydroxy-1,4-diphenyl-but-3-en-2-one" "4-hydroxy-1,4-diphenylbut-3-en-2-one" "1,4-diphenyl-1,3-butanedione;1-benzyl-3-phenyl-1,3-propanedione; benzoyl(phenylacetyl)methane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -57890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     633.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=114590.0
 }

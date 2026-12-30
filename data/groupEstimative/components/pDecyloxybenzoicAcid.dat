@@ -35,6 +35,7 @@ groups
 aliases     ( "4-decoxybenzoic acid" "4-(decyloxy)benzoic acid" "4-n-decyloxybenzoic acid" "4-decyloxybenzoic acid" "t520" "benzoicacid, p-(decyloxy)- (6ci,7ci,8ci);4-(decyloxy)benzoic acid;4-(n-decyloxy)benzoic acid;p-(decyloxy)benzoic acid;p-(n-decyloxy)benzoicacid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -651640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     770.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-253870.0
 }

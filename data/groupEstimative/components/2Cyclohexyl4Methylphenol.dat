@@ -35,6 +35,7 @@ groups
 aliases     ( "2-cyclohexyl-4-methyl-phenol" "p-cresol, 2-cyclohexyl-" "2-cyclohexyl-p-cresol" "phenol, 2-cyclohexyl-4-methyl-" "phenol,2-cyclohexyl-4-methyl-" "p-cresol,2-cyclohexyl- (6ci,7ci,8ci); 2-cyclohexyl-4-methylphenol;2-cyclohexyl-p-cresol; 4-methyl-2-cyclohexylphenol; o-cyclohexyl-p-cresol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -209580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     545.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=31190.0
 }

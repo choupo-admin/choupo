@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclododeca-5,9-diene-1,2-diol" "(5z,9z)-cyclododeca-5,9-diene-1,2-diol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -482890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     697.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-219420.0
 }

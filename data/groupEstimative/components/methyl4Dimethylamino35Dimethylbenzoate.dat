@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 4-(dimethylamino)-3,5-dimethyl-benzoate" "n,n,2,6-tetramethylaniline,4-carboxylic acid, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -338640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     565.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-65910.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(2,4-dimethoxyphenyl)methanol" "benzenemethanol, 2,4-dimethoxy-" "(2,4-dimethoxyphenyl)methan-1-ol" "2,4-dimethoxybenzylalcohol" "2, 4-dimethoxybenzyl alcohol" "rnkousccphscfe-uhfffaoysa-" "4-(hydroxymethyl)resorcinol dimethyl ether" "2,4-dimethoxy-benzenemethanol; (2,4-dimethoxyphenyl)methanol" "benzylalcohol, 2,4-dimethoxy- (7ci,8ci);2,4-dimethoxybenzenemethanol;2,4-dimethoxyphenylmethanol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -432170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     461.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-228770.0
 }

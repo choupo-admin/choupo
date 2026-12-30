@@ -35,6 +35,7 @@ groups
 aliases     ( "undecyl butanoate" "butanoic acid, undecyl ester" "butanoic acid, undecylester" "we(11:0/4:0)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -670210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     791.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-234950.0
 }

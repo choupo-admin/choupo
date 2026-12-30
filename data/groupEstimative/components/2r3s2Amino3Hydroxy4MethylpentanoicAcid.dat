@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r,3s)-2-azanyl-4-methyl-3-oxidanyl-pentanoic acid" "(2r,3s)-(-)-2-amino-3-hydroxy-4-methylpentanoic acid" "d-threo-hydroxyleucine" "d-threo-" "a-hydroxyleucine" "threo-3-hydroxy-d-leucine" "(3s)-3-hydroxy-d-leucine" "(2r,3s)-" "a-hydroxyleucine" "d-leucine, 3-hydroxy-,(3s)-" "q390" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -651720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     516.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-421960.0
 }

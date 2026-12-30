@@ -35,6 +35,7 @@ groups
 aliases     ( "benzoylaconine" "isaconitine" "picraconitine" "pikraconitin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1540130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     967.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-562750.0
 }

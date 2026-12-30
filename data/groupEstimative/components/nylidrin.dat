@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[1-oxidanyl-2-(4-phenylbutan-2-ylamino)propyl]phenol" "buphenine" "nylidrinum" "buphenin" "nilidrine" "suprifen-psb" "verina" "buphenine [inn:ban]" "bupheninum [inn-latin]" "phenyl-sec-butyl norsuprifen" "arlidin" "dilatol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -254340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     772.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=124550.0
 }

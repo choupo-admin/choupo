@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propenoic acid, 2-methyl-, polymer with butyl 2-propenoate, ethenylbenzene and methyl 2-propenoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1109280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1401.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-680930.0
 }

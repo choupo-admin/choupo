@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(ethylamino)-2-thiophen-2-yl-cyclohexan-1-one" "tiletaminum [inn-latin]" "cyclohexanone, 2-(ethylamino)-2-(2-thienyl)-" "2-(ethylamino)-2-(2-thienyl)cyclohexanone" "tiletamina" "tiletaminum" "tiletamine (inn)" "tiletamine [inn:ban]" "14176-50-2 (hydrochloride)" "2-(ethylamino)-2-(thiophen-2-yl)cyclohexanone" "2-(ethylamino)-2-thiophen-2-yl-1-cyclohexanone" "2-(ethylamino)-2-thiophen-2-ylcyclohexan-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -75510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     585.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=170330.0
 }

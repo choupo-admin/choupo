@@ -35,6 +35,7 @@ groups
 aliases     ( "n1,n8-dimethylnaphthalene-1,8-diamine" "1,8-naphthalenediamine, n,n'-dimethyl-" "1-n,8-n-dimethylnaphthalene-1,8-diamine" "n~1~,n~8~-dimethyl-1,8-naphthalenediamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   220590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     477.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=428740.0
 }

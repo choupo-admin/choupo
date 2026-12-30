@@ -35,6 +35,7 @@ groups
 aliases     ( "5-methylbenzo[c]phenanthrene" "5-methyl-3,4-benzophenanthrene" "5-methylbenzo(c)phenanthrene" "benzo[c]phenanthrene, 5-methyl-" "benzo(c)phenanthrene, 5-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   339840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     444.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=512570.0
 }

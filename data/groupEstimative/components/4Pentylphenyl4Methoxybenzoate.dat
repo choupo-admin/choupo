@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-pentylphenyl) 4-methoxybenzoate" "4-n-pentylphenyl p-anisate" "benzoic acid, 4-methoxy-, 4-pentylphenyl ester" "p-pentylphenyl p-anisate" "4-amylphenyl 4'-methoyxbenzoate" "4-pentylphenyl-4'-methoxylbenzoate" "4-methoxybenzoic acid 4-pentylphenyl ester" "benzoic acid,4-methoxy-, 4-pentylphenyl ester" "4-methoxybenzoic acid-4'-(n-pentyl)phenol ester" "4-amylphenyl 4 inverted exclamation marka-methoyxbenzoate" "4-amylphenyl4'-methoxybenzoate; 4-pentylphenyl 4-methoxybenzoate; 4-pentylphenyl4-methyloxybenzoate; 4-n-pentylphenyl p-anisate; me 10.5; n 86; nematel 105;p-amylphenyl p-methoxybenzoate; p-pentylphenyl p-anisate; p-pentylphenylp-methoxybenzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -434870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     733.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-100710.0
 }

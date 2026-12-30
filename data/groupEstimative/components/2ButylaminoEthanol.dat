@@ -35,6 +35,7 @@ groups
 aliases     ( "n-butylaminoethanol" "n-butylethanolamine" "ethanol, 2-(butylamino)-" "2-butylaminoethanol" "butylmonoethanolamine" "n-butyl monoethanolamine" "butylethanalamine" "2-n-butylaminoethanol" "2-(n-butylamino)ethanol" "butyl(2-hydroxyethyl)amine" "n-butyl-2-hydroxyethylamine" "2-(n-monobutylamino)ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -265930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-47790.0
 }

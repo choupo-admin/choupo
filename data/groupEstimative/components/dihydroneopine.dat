@@ -35,6 +35,7 @@ groups
 aliases     ( "9-methoxy-3-methyl-2,4,4a,5,6,7,7a,13-octahydro-1h-4,12-methanobenzofuro[3,2-e]isoquinoline-7-ol" "3-methoxy-17-methyl-4,5-epoxymorphinan-6-ol" "drocode" "morphinan-6-ol, 4,5-epoxy-3-methoxy-17-methyl-, (5.alpha.,6.alpha.)-" "rapocodin" "codeine, dihydro" "codeine, dihydro-" "6.alpha.-hydrocodol" "agn-pc-00po2z" "morphinan-6.alpha.-ol,5.alpha.-epoxy-3-methoxy-17-methyl-" "morphinan-6.alpha.-ol, 4,5.alpha.-epoxy-3-methoxy-17-methyl-" "morphinan-6-ol,5-epoxy-3-methoxy-17-methyl-, (5.alpha.,6.alpha.)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -269390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     405.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=208940.0
 }

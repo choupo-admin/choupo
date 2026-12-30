@@ -35,6 +35,7 @@ groups
 aliases     ( "bromanyl(iodanyl)methane" "iodobromomethane" "brom(iod)methan" "bromomethyl iodide" "bromo(iodo)methane" "methane, bromoiodo-" "bromoiodomethane, stabilized with copper" "methane, bromoiodo-(6ci,7ci,8ci,9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   39230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     301.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=29980.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "monoglyme" "glyme" "ethylene glycol dimethyl ether" "ethane, 1,2-dimethoxy-" "dimethyl cellosolve" "2,5-dioxahexane" "dimethoxyethane" "egdme" "glycol dimethyl ether" "ethylene dimethyl ether" "dimethylglycol" "dimethyl glycol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -390330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     334.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-227200.0
 }

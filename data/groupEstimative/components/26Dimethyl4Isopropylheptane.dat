@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-dimethyl-4-propan-2-yl-heptane" "2,6-dimethyl-4-propan-2-ylheptane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -312130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     585.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=40400.0
 }

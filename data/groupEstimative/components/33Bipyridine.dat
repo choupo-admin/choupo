@@ -35,6 +35,7 @@ groups
 aliases     ( "3-pyridin-3-ylpyridine" "3,3'-bipyridyl" "3,3'-dipyridyl" "3,3'-dipyridine" "[3,3']bipyridinyl" "3,3'-bipyridyl;3,3'-dipyridyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   288910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     358.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=412240.0
 }

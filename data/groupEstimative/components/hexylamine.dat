@@ -35,6 +35,7 @@ groups
 aliases     ( "hexan-1-amine" "1-aminohexane" "n-hexylamine" "1-hexanamine" "mono-n-hexylamine" "hexanamine" "1-hexylamine" "hexyl-amine" "hexyl amine" "142-81-4 (hydrochloride)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -133380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     441.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=66090.0
 }

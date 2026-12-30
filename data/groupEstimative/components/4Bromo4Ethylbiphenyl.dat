@@ -35,6 +35,7 @@ groups
 aliases     ( "1-bromanyl-4-(4-ethylphenyl)benzene" "4-bromo-4'-ethyl-1,1'-biphenyl" "1-bromo-4-(4-ethylphenyl)benzene" "1,1'-biphenyl,4-bromo-4'-ethyl-" "1,1'-biphenyl, 4-bromo-4'-ethyl-" "4-bromo-4'-ethylbiphenyl;4-ethyl-4'-bromobiphenyl;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   144160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     527.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=286880.0
 }

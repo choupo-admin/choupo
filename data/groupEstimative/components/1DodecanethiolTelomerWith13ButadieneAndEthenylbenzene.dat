@@ -35,6 +35,7 @@ groups
 aliases     ( "buta-1,3-diene;dodecane-1-thiol;ethenylbenzene" "buta-1,3-diene; dodecane-1-thiol; styrene" "1,3-butadiene, styrene, telomer with 1-dodecanethiol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -110630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1248.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=347000.0
 }

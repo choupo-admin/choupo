@@ -35,6 +35,7 @@ groups
 aliases     ( "[(3s,8s,9s,10r,13r,14s,17r)-10,13-dimethyl-17-[(2r)-6-methylheptan-2-yl]-2,3,4,7,8,9,11,12,14,15,16,17-dodecahydro-1h-cyclopenta[a]phenanthren-3-yl] 2-chloranylethanoate" "(1s,2r,5s,10s,11s,14r,15r)-2,15-dimethyl-14-[(2r)-6-methylheptan-2-yl]tetracyclo[8.7.0.0^{2,7}.0^{11,15}]heptadec-7-en-5-yl 2-chloroacetate" "(1s,2r,5s,10s,11s,14r,15r)-2,15-dimethyl-14-[(2r)-6-methylheptan-2-yl]tetracyclo[8.7.0.02,7.011,15]heptadec-7-en-5-yl 2-chloroacetate" "[(3s,8s,9s,10r,13r,14s,17r)-10,13-dimethyl-17-[(2r)-6-methylheptan-2-yl]-2,3,4,7,8,9,11,12,14,15,16,17-dodecahydro-1h-cyclopenta[a]phenanthren-3-yl] 2-chloroacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -709300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1058.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=34840.0
 }

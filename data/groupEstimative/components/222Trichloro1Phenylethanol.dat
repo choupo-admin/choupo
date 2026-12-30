@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,2-tris(chloranyl)-1-phenyl-ethanol" "efiran 99" "alpha-(trichloromethyl)benzyl alcohol" "phenyl(trichloromethyl)carbinol" "2,2,2-trichloro-1-phenylethan-1-ol" "trichloromethylphenyl carbinol" "1-phenyl-2,2,2-trichloroethanol" "alpha-(trichloromethyl)benzenemethanol" "benzenemethanol, alpha-(trichloromethyl)-" "benzenemethanol, .alpha.-(trichloromethyl)-" "benzyl alcohol, alpha-(trichloromethyl)-" "1-phenyl-2,2-trichloroethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -185400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     463.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-43320.0
 }

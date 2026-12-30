@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-azanylethoxy)ethanol" "diglycolamine" "ethanol, 2-(2-aminoethoxy)-" "2-aminoethoxyethanol" "diethylene glycol amine" "diethylene glycol monoamine" "2-(2-hydroxyethoxy)ethylamine" "diethylene glycolamine" "2-amino-2'-hydroxydiethyl ether" "1-amino-2-(2-hydroxyethoxy)ethane" "5-hydroxy-3-oxapentylamine" ".beta.-(.beta.-hydroxyethoxy)ethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -376550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     425.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-192570.0
 }

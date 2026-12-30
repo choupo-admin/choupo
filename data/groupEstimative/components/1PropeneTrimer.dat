@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-dimethylheptane;2,4-dimethylheptane;2,3,5-trimethylhexane" "2,3-dimethylheptane; 2,4-dimethylheptane; 2,3,5-trimethylhexane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -860810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1356.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-50140.0
 }

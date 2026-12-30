@@ -35,6 +35,7 @@ groups
 aliases     ( "hexanedial" "adipic dialdehyde" "adipaldehyde(6ci,7ci,8ci);1,4-butane dicarboxaldehyde;1,6-hexanedial;adipic aldehyde;adipic dialdehyde;adipodialdehyde;hexanedialdehyde;hexanedial;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -338330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     427.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-199400.0
 }

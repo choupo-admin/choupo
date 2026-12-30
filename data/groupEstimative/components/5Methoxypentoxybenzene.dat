@@ -35,6 +35,7 @@ groups
 aliases     ( "benzene,[(5-methoxypentyl)oxy]-" "[(5-methoxypentyl)oxy]benzene" "benzene, ((5-methoxypentyl)oxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -318920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     539.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-47430.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "1h-silole" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   76650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     358.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=99080.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,5,5-tetramethylhex-3-yne" "2,2,5,5-tetramethyl-2-hexyne" "2,2,5,5-tetramethyl-3-hexyne" "3-hexyne,2,2,5,5-tetramethyl-" "3-hexyne, 2,2,5,5-tetramethyl-" "2,2,5,5-tetramethyl-3-hexyne;di-tert-butylacetylene;di-tert-butylethyne;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   5070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     439.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=241800.0
 }

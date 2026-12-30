@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-bromanyl-2-fluoranyl-phenyl)methanol" "(4-bromo-2-fluorophenyl)methanol" "4-bromo-2-fluorobenzylalcohol" "(4-bromo-2-fluorophenyl)methan-1-ol" "benzenemethanol, 4-bromo-2-fluoro-" "b145" "(4-bromo-2-fluorophenyl)methanol;3-fluoro-4-hydroxymethylbromobenzene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -296230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     443.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-216100.0
 }

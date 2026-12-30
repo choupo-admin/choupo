@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-bis(bromanyl)ethanol" "ethanol, 2,2-dibromo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -189460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     377.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-144660.0
 }

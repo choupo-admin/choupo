@@ -35,6 +35,7 @@ groups
 aliases     ( "benzene,[(6-phenoxyhexyl)thio]-" "[(6-phenoxyhexyl)sulfanyl]benzene" "benzene, ((6-phenoxyhexyl)thio)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -32140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     716.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=253620.0
 }

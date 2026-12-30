@@ -35,6 +35,7 @@ groups
 aliases     ( "4-bromanylbut-1-ene" "4-bromobut-1-ene" "1-butene, 4-bromo-" "3-butenyl bromide" "4-bromo-1-buten" "4-bromo-but-1-ene" "homoallyl bromide" "1-bromo-3-butene" "sjphabijuh@" "4-bromo-1 butene" "3-buten-1-yl bromide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   25870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     358.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=84960.0
 }

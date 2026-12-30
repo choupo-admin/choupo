@@ -35,6 +35,7 @@ groups
 aliases     ( "3,6-dimethyloctan-3-yl butanoate" "1-ethyl-1,4-dimethylhexyl butyrate" "butanoic acid, 1-ethyl-1,4-dimethylhexyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -663600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     704.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-242970.0
 }

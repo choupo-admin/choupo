@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1-bis(chloranyl)prop-1-ene" "1-propene, 1,1-dichloro-" "propene, 1,1-dichloro-" "1,1-dichloropropylene" "1,1-dichloro-1-propene" "1,1-dichloroprop-1-ene" "propene,1-dichloro-" "1-propene,1-dichloro-" "dichloropropene;dichloropropylene" "1-propene, 1,1-dichloro- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -29300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     328.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=22190.0
 }

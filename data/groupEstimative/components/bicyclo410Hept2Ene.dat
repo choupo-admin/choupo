@@ -35,6 +35,7 @@ groups
 aliases     ( "bicyclo[4.1.0]hept-4-ene" "bicyclo(4.1.0)hept-2-ene" "2-norcarene(7ci,8ci)" "agn-pc-03e9f5" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   9410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     230.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=147420.0
 }

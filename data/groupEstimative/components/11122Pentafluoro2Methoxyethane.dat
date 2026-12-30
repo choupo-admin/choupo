@@ -35,6 +35,7 @@ groups
 aliases     ( "pentafluoroethyl methyl ether" "pentafluoromethoxyethane" "methyl pentafluoroethyl ether" "SY326931" "DB-225820" "NS00115455" "ethane, 1,1,1,2,2-pentafluoro-2-methoxy-" "1,1,1,2,2-pentafluoro-3-oxabutane, 2-methoxy-1,1,1,2,2-pentafluoroethane, pentafluoroethyl methyl ether" "methyl-pentafluoroethyl-ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1235520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     364.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1098990.0
 }

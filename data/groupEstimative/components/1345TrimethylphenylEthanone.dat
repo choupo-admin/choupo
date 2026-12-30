@@ -35,6 +35,7 @@ groups
 aliases     ( "ethanone, 1-(3,4,5-trimethylphenyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -180830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     486.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-3660.0
 }

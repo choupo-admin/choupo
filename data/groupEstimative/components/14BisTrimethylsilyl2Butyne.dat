@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethyl(4-trimethylsilylbut-2-ynyl)silane" "but-2-yne-1,4-diylbis(trimethylsilane)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -200670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     770.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=26600.0
 }

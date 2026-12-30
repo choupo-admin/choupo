@@ -35,6 +35,7 @@ groups
 aliases     ( "1h-cyclopropa(b)naphthalene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   239750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     269.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=334200.0
 }

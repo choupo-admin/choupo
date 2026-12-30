@@ -35,6 +35,7 @@ groups
 aliases     ( "exo-4-hydroxy-exo-exo-tetracyclo(6.2.1.13,602,7)dodecane" "exo-4-hydroxy-exo-exo-tetracyclo[6.2.1.13,602,7]dodecane" "exo-hydroxy-endo-endo-tetracyclo(6.2.1.13,602,7)dodecane" "exo-hydroxy-endo-endo-tetracyclo[6.2.1.13,602,7]dodecane" "decahydro-1,4:5,8-dimethanonaphthalen-2-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -213060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     186.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=133210.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "7-(dipropylamino)-5,6,7,8-tetrahydronaphthalen-2-ol" "7-oh-dpat" "dp-7-at" "7-hydroxy-2-n,n-dipropylaminotetralin" "7-hydroxy-n,n-di-n-propyl-2-aminotetralin" "n,n-di-n-propyl-7-hydroxy-2-aminotetralin" "2-naphthalenol, 7-(dipropylamino)-5,6,7,8-tetrahydro-" "7-(dipropylamino)-5,6,7,8-tetrahydro-2-naphthalenol" "7-hydroxy-dpat hydrobromide" "[3h]7-oh-dpat" "agn-pc-04b0j7" "(+)7-oh-dpat" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -191650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     638.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=191430.0
 }

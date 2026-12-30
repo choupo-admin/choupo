@@ -40,6 +40,7 @@ groups
 aliases     ( "2-bromanyl-5-methoxy-4-oxidanyl-benzaldehyde" "6-bromovanillin" "vanillin, 6-bromo-" "vanillin, 6-bromo-," "r712" "vanillin,6-bromo- (6ci);2-bromo-4-hydroxy-5-methoxybenzaldehyde;6-bromovanillin;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -201610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     518.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-91710.0
 }

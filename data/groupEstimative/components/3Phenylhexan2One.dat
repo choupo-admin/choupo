@@ -35,6 +35,7 @@ groups
 aliases     ( "3-phenyl-hexan-2-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -172340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     534.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=31210.0
 }

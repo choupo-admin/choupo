@@ -35,6 +35,7 @@ groups
 aliases     ( "4-n-propylphenol" "p-propylphenol" "phenol, 4-propyl-" "phenol, p-propyl-" "dihydrochavicol" "4-propyl-phenol" "1-hydroxy-4-n-propylbenzene" "hydroxypropylbenzene, p-" "p-hydroxypropylbenzene" "phenol, p-propyl-," "4-propyl-1-cyclohexanol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -169870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     426.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-17310.0
 }

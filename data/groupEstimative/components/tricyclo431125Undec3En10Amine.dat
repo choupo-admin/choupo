@@ -35,6 +35,7 @@ groups
 aliases     ( "tricyclo[4.3.1.12,5]undec-3-en-10-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -13400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     283.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=280780.0
 }

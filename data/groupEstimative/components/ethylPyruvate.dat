@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-oxidanylidenepropanoate" "ethyl 2-oxopropanoate" "pyruvic acid, ethyl ester" "ethyl 2-oxopropionate" "ethylpyruvate" "propanoic acid, 2-oxo-, ethyl ester" "ethyl pyroracemate" "ethyl acetylformate" "cti-01" "pyruvic acid ethyl ester" "2-oxo-propionic acid ethyl ester" "ethyl pyruvate (natural)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -576390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     428.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-448070.0
 }

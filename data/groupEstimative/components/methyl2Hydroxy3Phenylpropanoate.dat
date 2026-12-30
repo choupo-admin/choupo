@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-oxidanyl-3-phenyl-propanoate" "2-hydroxy-3-phenyl-propanoic acid methyl ester" "lactic acid, 3-phenyl-, methyl ester" "methyl l-3-phenyllactate" "benzenepropanoic acid, .alpha.-hydroxy-, methyl ester" "2-hydroxy-3-phenyl-propionic pound inverted question markacid pound inverted question markmethyl pound inverted question markester" "2-hydroxy-3-phenyl-propionic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -487990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     531.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-303900.0
 }

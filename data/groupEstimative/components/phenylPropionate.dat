@@ -35,6 +35,7 @@ groups
 aliases     ( "phenyl propanoate" "propanoic acid, phenyl ester" "propionic acid, phenyl ester" "propionic acid phenyl ester" "propionic acid, phenyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -309840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-173060.0
 }

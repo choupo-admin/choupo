@@ -35,6 +35,7 @@ groups
 aliases     ( "oscin" "1betah,5betah-tropan-6alpha-ol, 3beta,7beta-epoxy- (8ci)" "2,5-methano-2h-furo(3,2-b)pyrrol-6-ol, hexahydro-4-methyl-, (2alpha,3abeta,5alpha,6beta,6abeta)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -241270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     107.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=83250.0
 }

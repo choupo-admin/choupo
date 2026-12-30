@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-naphthalen-1-ylphenyl)ethanoic acid" "2-(2-naphthalen-1-ylphenyl)acetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -123930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     576.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=68980.0
 }

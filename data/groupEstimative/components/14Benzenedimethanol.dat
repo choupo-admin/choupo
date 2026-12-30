@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-(hydroxymethyl)phenyl]methanol" "p-xylylene glycol" "p-xylene glycol" "p-xylylenediol" "p-xylyl alcohol" "p-xylene-alpha,alpha'-diol" "p-benzenedimethanol" "terephthalyl alcohol" "p-xylylene dialcohol" "1,4-bis(hydroxymethyl)benzene" "p-phenylene dicarbinol" "1,4-xylylene glycol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -287850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     456.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-154380.0
 }

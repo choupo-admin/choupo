@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl m-trifluoromethylbenzoate" "ethyl 3-trifluoromethylbenzoate" "ethyl 3-trifluoromethyl-benzoate" "ethyl-3-trifluoromethyl benzoate" "ethyl-3-(trifluoromethyl)benzoate" "3-(trifluoromethyl)benzoic acid ethyl ester" "76783-59-0 ethyl 3-trifluoromethylbenzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -939030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     540.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-755860.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[(e)-prop-1-enyl]oxetan-2-one" "2-oxetanone, 4-(1-propen-1-yl)-, homopolymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -288270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     324.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-157660.0
 }

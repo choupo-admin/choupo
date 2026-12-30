@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-methylphenyl) 2-methylpropanoate" "p-cresyl isobutyrate" "isobutyric acid, p-tolyl ester" "propanoic acid, 2-methyl-, 4-methylphenyl ester" "cresyl isobutyrate, p-" "p-methylphenyl isobutyrate" "tolyl 2-methylpropanoate, p-" "4-methylphenyl 2-methylpropanoate" "methylphenyl 2-methylpropanoate, p-" "proapnoic acid, 2-methyl-, 4-methylphenyl ester" "isobutyric acid p-tolyl ester" "uppsfggdkacikp-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -367870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     513.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-168290.0
 }

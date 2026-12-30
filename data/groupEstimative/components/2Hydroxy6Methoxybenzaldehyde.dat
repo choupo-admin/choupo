@@ -40,6 +40,7 @@ groups
 aliases     ( "2-methoxy-6-oxidanyl-benzaldehyde" "6-methoxysalicylaldehyde" "2-hydroxy-6-methoxybenzal dehyde" "benzaldehyde,2-hydroxy-6-methoxy-" "o-anisaldehyde,6-hydroxy- (7ci,8ci);2-hydroxy-6-methoxybenzaldehyde;6-hydroxy-2-methoxybenzaldehyde;6-methoxysalicylaldehyde;ramal;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -216470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     473.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-96400.0
 }

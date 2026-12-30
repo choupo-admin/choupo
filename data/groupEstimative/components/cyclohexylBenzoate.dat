@@ -35,6 +35,7 @@ groups
 aliases     ( "benzoic acid, cyclohexyl ester" "benzoic acid cyclohexyl ester" "1-cyclohexylhydroxyphenylketone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -338080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     576.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-114930.0
 }

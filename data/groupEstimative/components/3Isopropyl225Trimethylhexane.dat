@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,5-trimethyl-3-propan-2-yl-hexane" "agn-pc-01zj67" "2,2,5-trimethyl-3-propan-2-ylhexane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -315600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     555.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=45680.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3-chlorophenyl)ethanamine" "3-chlorophenethylamine" "2-(3-chloro-phenyl)-ethylamine" "3-chlorophenylethanamine" "2-(3-chlorophenyl)ethan-1-amine" "benzeneethanamine,3-chloro-" "3'-chlorophenethylamine" "3-chloro-benzeneethanamine" "2-(m-chlorophenyl)ethylamine" "benzeneethanamine, 3-chloro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   34660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     440.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=173780.0
 }

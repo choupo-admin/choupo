@@ -35,6 +35,7 @@ groups
 aliases     ( "phenol, 4-butoxy-" "p-butoxyphenol" "4-n-butoxyphenol" "phenol, p-butoxy-" "4-normal-butoxyphenol" "hydroquinone butyl ether" "hydroquinone monobutyl ether" "phenol, p-butoxy- (8ci)" "i921" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -322730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     476.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-113890.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-chloranyl-2,4-di(propan-2-yl)benzene" "1-chloro-2,4-di(propan-2-yl)benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -103720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     519.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=126500.0
 }

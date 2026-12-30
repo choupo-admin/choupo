@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl (1r,2r)-cyclopropane-1,2-dicarboxylate" "diethyltrans-cyclopropane-1,2-dicarboxylate" "trans-diethyl cyclopropane-1,2-dicarboxylate" "diethyl trans-cyclopropane-1,2-dicarboxylate" "(1r,2r)-1,2-diethylcyclopropane-1,2-dicarboxylate" "(1s,2s)-diethyl cyclopropane-1,2-dicarboxylate" "1,2-cyclopropanedicarboxylicacid, 1,3-diethyl ester, (1r,2r)-rel-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -811190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     476.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-542800.0
 }

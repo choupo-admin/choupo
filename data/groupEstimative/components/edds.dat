@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[[1,4-bis(oxidanyl)-1,4-bis(oxidanylidene)butan-2-yl]amino]ethylamino]butanedioic acid" "edss" "n,n'-ethylenediaspartic acid" "l-aspartic acid, n,n'-1,2-ethanediylbis-" "l-ethylenediaminedisuccinic acid" "n,n'-ethylenedi-l-aspartic acid" "n,n'-ethylenediamine disuccinic acid" "ambotz20846-91-7" "aspartic acid, n,n'-ethylenedi-" "ethylenediamine-n,n'-disuccinic acid" "aspartic acid, n,n'-ethylenedi- (7ci)" "aspartic acid, n,n'-ethylenedi-, l,l-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1554430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     820.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1168420.0
 }

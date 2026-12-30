@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-bis(chloranyl)aniline" "2,4-dichlorobenzenamine" "benzenamine, 2,4-dichloro-" "aniline, 2,4-dichloro-" "o,p-dichloroaniline" "2,4-dichloranilin" "2,4-dca" "2,4-dichlorophenylamine" "2,4-dichlorobenzeneamine" "2,4-dichlorobenzene aniline" "2,4-dichloranilin [german]" "2,4-dichloro aniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   48730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     389.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=135380.0
 }

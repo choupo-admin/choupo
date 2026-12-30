@@ -35,6 +35,7 @@ groups
 aliases     ( "4-phenyl-1,2,3,6-tetrahydro-pyridine" "1,2,3,6-tetrahydro-4-phenylpyridine" "pyridine, 1,2,3,6-tetrahydro-4-phenyl-" "4-phenyl-1,2,3,6-tetrahydro pyridine" "43064-12-6 (hydrochloride)" "4-phenyl-1,3,6-tetrahydropyridine" "pyridine,2,3,6-tetrahydro-4-phenyl-" "h332" "pyridine,1,2,3,6-tetrahydro-4-phenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   124940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     440.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=294350.0
 }

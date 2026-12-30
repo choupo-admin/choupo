@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[4-(dimethylamino)phenyl]-n,n-dimethyl-aniline" "benzidine, n,n,n',n'-tetramethyl-" "4,4'-bis(n,n-dimethylamino)biphenyl" "n,n,n',n'-tetramethyl-p,p'-benzidine" "[1,1'-biphenyl]-4,4'-diamine, n,n,n',n'-tetramethyl-" "n,n,n',n'-tetramethyl-4,4'-biphenyldiamine" "n,n,n',n'-tetramethyl-(1,1'-biphenyl)-4,4'-diamine" "(1,1'-biphenyl)-4,4'-diamine, n,n,n',n'-tetramethyl-" "{4-[4-(dimethylamino)phenyl]phenyl}dimethylamine" "(1,1'-biphenyl)-4,4'-diamine, n4,n4,n4',n4'-tetramethyl-" "[1,1'-biphenyl]-4,4'-diamine, n4,n4,n4',n4'-tetramethyl-" "n,n',n'-tetramethylbenzidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   211610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     586.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=510960.0
 }

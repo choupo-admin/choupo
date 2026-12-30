@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-7-[(2r)-2-[(e,3r)-4-(4-fluoranylphenoxy)-3-oxidanyl-but-1-enyl]-3,5-bis(oxidanyl)cyclopentyl]hept-5-enoic acid" "ici 79,939" "5-heptenoic acid, 7-(2-(4-(4-fluorophenoxy)-3-hydroxy-1-butenyl)-3,5-dihydroxycyclopentyl)-, (1-alpha-(z),2-beta-(1e,3s*),3-alpha,5-alpha)-" "(z)-7-[(2r)-2-[(e,3r)-4-(4-fluorophenoxy)-3-hydroxybut-1-enyl]-3,5-dihydroxycyclopentyl]hept-5-enoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1179020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     948.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-645620.0
 }

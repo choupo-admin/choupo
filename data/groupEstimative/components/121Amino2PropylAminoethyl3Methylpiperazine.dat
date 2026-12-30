@@ -35,6 +35,7 @@ groups
 aliases     ( "n2-[2-(3-methylpiperazin-1-yl)ethyl]propane-1,2-diamine" "1,2-propanediamine, n2-(2-(3-methyl-1-piperazinyl)ethyl)-" "1,2-propanediamine, n2-[2-(3-methyl-1-piperazinyl)ethyl]-" "2-n-[2-(3-methylpiperazin-1-yl)ethyl]propane-1,2-diamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     587.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=421760.0
 }

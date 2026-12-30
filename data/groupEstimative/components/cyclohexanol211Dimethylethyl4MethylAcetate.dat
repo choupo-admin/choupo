@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-tert-butyl-4-methyl-cyclohexyl) ethanoate" "cyclohexanol, 2-(1,1-dimethylethyl)-4-methyl-, 1-acetate" "damascate" "2-tert-butyl-4-methyl-cyclohexyl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -624040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     559.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-239920.0
 }

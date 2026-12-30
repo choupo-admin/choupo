@@ -35,6 +35,7 @@ groups
 aliases     ( "9,9'-spirobi[fluorene]" "9,9'-spirobi[9h-fluorene]" "9,9'-spirobi(9h-fluorene)" "9,9-spirobi[9h-fluorene]" "bh779" "9,9 inverted exclamation mark -spirobi-fluorene" "9,9'-spirobifluorene(7ci,8ci);9,9-spirobifluorene;bis(2,2'-biphenylene)methane;spirobifluorene;spiro-difluorene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   552890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     511.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=754960.0
 }

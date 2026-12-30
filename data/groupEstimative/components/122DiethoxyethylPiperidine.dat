@@ -35,6 +35,7 @@ groups
 aliases     ( "piperidinoacetal" "n-(2,2-diethoxyethyl)piperidine" "1-piperidineacetaldehyde diethyl acetal" "1-piperidineacetaldehyde, diethyl acetal" "1,1-diethoxy-2-piperidylethane" "piperidine,1-(2,2-diethoxyethyl)-" "piperidine, 1-(2,2-diethoxyethyl)-" "piperidine, 1-(2,2-diethoxyethyl)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -391740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     605.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-15660.0
 }

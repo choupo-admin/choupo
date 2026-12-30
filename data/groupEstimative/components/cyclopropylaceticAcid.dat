@@ -35,6 +35,7 @@ groups
 aliases     ( "2-cyclopropylethanoic acid" "2-cyclopropylacetic acid" "cyclopropaneacetic acid" "cyclopropyl acetic acid" "(carboxymethyl)cyclopropane" "cyclopropyl-acetic acid" "acetic cyclopropyl acid" "2-cyclopropyl-acetic acid" "m225" "2-cyclopropaneaceticacid;2-cyclopropylacetic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -424000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     313.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-291940.0
 }

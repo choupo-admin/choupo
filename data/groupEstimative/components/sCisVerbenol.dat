@@ -35,6 +35,7 @@ groups
 aliases     ( "(1s,2s,5s)-4,6,6-trimethylbicyclo[3.1.1]hept-3-en-2-ol" "bicyclo(3.1.1)hept-3-en-2-ol,4,6,6-trimethyl-,(1s,2s,5s)-" "(+)-cis-verbenol" "cis-verbenol" "(1s,2s)-4,6,6-trimethylbicyclo[3.1.1]hept-3-en-2-ol" "bicyclo(3.1.1)hept-3-en-2-ol, 4,6,6-trimethyl-, (1s,2s,5s)-" "(1s-(1alpha,2beta,5alpha))-4,6,6-trimethylbicyclo(3.1.1)hept-3-en-2-ol" "bicyclo(3.1.1)hept-3-en-2-ol, 4,6,6-trimethyl-, (1r,2r,5r)-rel-" "bicyclo(3.1.1)hept-3-en-2-ol, 4,6,6-trimethyl-, (1alpha,2beta,5alpha)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -241650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     377.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=5320.0
 }

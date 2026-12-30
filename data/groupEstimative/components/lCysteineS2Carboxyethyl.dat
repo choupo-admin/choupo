@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-2-azanyl-3-(3-hydroxy-3-oxopropylsulfanyl)propanoic acid" "aminocarboxyethylsulfanylpropanoicacid" "(2r)-2-amino-3-[(2-carboxyethyl)sulfanyl]propanoic acid" "alanine,3-[(2-carboxyethyl)thio]-, l- (8ci); 2-amino-4-thiaheptanedioic acid;3-(2-carboxyethylthio)alanine; s-(2-carboxyethyl)cysteine;s-2-carboxyethyl-l-cysteine; s-carboxyethyl-l-cysteine; s-carboxyethylcysteine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -797330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     599.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-591050.0
 }

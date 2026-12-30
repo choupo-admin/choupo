@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(2-methylpiperidin-1-yl)propyl 4-(2-methylpropoxy)benzoate" "benzoic acid, p-isobutoxy-, 3-(2'-methylpiperidino)propyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -557840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     841.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-50180.0
 }

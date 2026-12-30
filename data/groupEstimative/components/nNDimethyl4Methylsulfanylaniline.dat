@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethyl-4-methylsulfanyl-aniline" "benzenamine,n,n-dimethyl-4-(methylthio)-" "n,n-dimethyl-4-(methylsulfanyl)aniline" "benzenamine, n,n-dimethyl-4-(methylthio)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   105370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     471.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=271580.0
 }

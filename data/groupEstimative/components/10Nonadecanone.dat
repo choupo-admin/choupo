@@ -35,6 +35,7 @@ groups
 aliases     ( "nonadecan-10-one" "di-n-nonyl ketone" "dinonyl ketone" "caprinone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -548070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     922.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-19820.0
 }

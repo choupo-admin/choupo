@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-bis(azanyl)phenol" "diaminopropane" "phenol, 2,4-diamino-" "amidol" "xiwmtqiuuwjnrp-uhfffaoysa-" "137-09-7 (di-hydrochloride)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -51840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     406.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=80700.0
 }

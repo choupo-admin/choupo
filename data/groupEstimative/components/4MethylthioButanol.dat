@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methylsulfanylbutan-1-ol" "4-(methylthio)-1-butanol" "4-(methylsulfanyl)-1-butanol" "4-(methylthio)-1-butanol, polymer-bound" "4-methylthiobutan-1-ol" "1-butanol,4-(methylthio)-" "1-butanol, 4-(methylthio)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -256890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     463.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-112480.0
 }

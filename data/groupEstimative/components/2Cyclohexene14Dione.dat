@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohex-2-ene-1,4-dione" "1,4-cyclohex-2-enedione" "2-cyclohexene-1,4-dione;1,4-cyclohex-2-enedione" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -310130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     206.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-183420.0
 }

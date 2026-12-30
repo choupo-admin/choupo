@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methyl-6,7-bis(oxidanyl)chromen-2-one" "6,7-dihydroxy-4-methylcoumarin" "methylesculetin" "4-methylesculetol" "4-methylaesculetin" "4-methyl-6,7-dihydroxycoumarin" "6,7-dihydroxy-4-methyl-2h-chromen-2-one" "6,7-dihydroxy-4-methylchromen-2-one" "6,7-dihydroxy-4-methyl-2h-benzopyran-2-one" "2h-1-benzopyran-2-one, 6,7-dihydroxy-4-methyl-" "coumarin, 6,7-dihydroxy-4-methyl-" "6,7-dihydroxy-4-methyl-2h-1-benzopyran-2-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -550960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     425.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-382620.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "cinchomeronic ester" "diethyl 3,4-pyridinedicarboxylate" "ethyl 4-(ethoxycarbonyl)pyridine-3-carboxylate" "diethyl 3 4-pyridinedicarboxylate" "3,4-pyridinedicarboxylicacid, 3,4-diethyl ester" "3,4-pyridinedicarboxylicacid, diethyl ester (7ci,8ci,9ci);diethyl 3,4-pyridinedicarboxylate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -647080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     587.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-399170.0
 }

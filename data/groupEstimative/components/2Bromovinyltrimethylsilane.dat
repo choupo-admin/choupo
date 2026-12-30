@@ -40,6 +40,7 @@ groups
 aliases     ( "2-bromanylethenyl(trimethyl)silane" "2-bromoethenyl(trimethyl)silane" "silane, (2-bromoethenyl)trimethyl-" "[(e)-2-bromovinyl](trimethyl)silane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -114600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     521.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-19000.0
 }

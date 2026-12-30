@@ -35,6 +35,7 @@ groups
 aliases     ( "dodecanedioic acid; hexane-1,6-diamine" "dodecanedioic acid, compd. with 1,6-hexanediamine (1:1)" "dodecanedioic acid- hexane-1,6-diamine(1:1)" "dodecanedioic acid, polymer with 1,6-hexanediamine" "nylon 6-12 salt" "hexamethylenediamine, dodecanedioic acid polymer" "dodecanedioic acid - hexane-1,6-diamine (1:1)" "dodecanedioic acid, compound with hexane-1,6-diamine (1:1)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1159430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1174.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-559000.0
 }

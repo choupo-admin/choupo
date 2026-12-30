@@ -35,6 +35,7 @@ groups
 aliases     ( "naphthalen-1-ol" "1-naphthalenol" "alpha-naphthol" "1-hydroxynaphthalene" "fouramine ern" "fourrine ern" "tertral ern" "furro er" "basf ursol ern" "ursol ern" "fourrine 99" "nako trb" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     356.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=97760.0
 }

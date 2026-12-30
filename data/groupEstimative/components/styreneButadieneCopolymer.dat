@@ -35,6 +35,7 @@ groups
 aliases     ( "buta-1,3-diene;ethenylbenzene" "poly(styrene-co-butadiene)" "polystyrene-block-polybutadiene-block-polystyrene" "styrene 1,3-butadiene polymer" "buta-1,3-diene; styrene" "kopolymer butadien styrenovy" "buta-1,3-diene; ethenylbenzene" "benzene, ethenyl-, polymer with 1,3-butadiene, chlorinated" "benzene, ethenyl-, polymer with 1,3-butadiene, ethoxylated" "benzene, ethenyl-, polymer with 1,3-butadiene, hydrogenated" "benzene, ethenyl-, polymer with 1,3-butadiene, carboxy-terminated" "hydrogenated styrene-butadiene polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   210190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     610.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=321330.0
 }

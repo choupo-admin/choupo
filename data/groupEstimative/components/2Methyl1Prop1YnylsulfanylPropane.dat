@@ -35,6 +35,7 @@ groups
 aliases     ( "1-propyne, 1-[(2-methylpropyl)thio]-" "1-propyne, 1-((2-methylpropyl)thio)-" "2-methyl-1-prop-1-ynylsulfanylpropane" "1-propyne, 1-((2-methylpropyl)thio)-;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   121080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     452.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=241540.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "propan-2-yl 2,2,2-tris(fluoranyl)ethanoate" "trifluoroacetic acid isopropyl ester" "acetic acid, trifluoro-, 1-methylethyl ester" "isopropyltrifluoroacetate" "iso-propyl trifluoroacetate" "isopropyl 2,2,2-trifluoroacetate" "methylethyl 2,2,2-trifluoroacetate" "propan-2-yl 2,2,2-trifluoroacetate" "2,2,2-trifluoroacetic acid propan-2-yl ester" "acetic acid,2,2,2-trifluoro-, 1-methylethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1066170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     448.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-903180.0
 }

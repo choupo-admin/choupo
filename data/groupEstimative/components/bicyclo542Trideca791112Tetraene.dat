@@ -35,6 +35,7 @@ groups
 aliases     ( "(1z,7z,9z,12z)-bicyclo[5.4.2]trideca-1(11),7,9,12-tetraene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   39690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     544.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=211380.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r,5r)-3-(diphenylmethyl)oxy-8-ethyl-8-azabicyclo[3.2.1]octane" "ethylbenztropine" "etybenzatropine" "etybenztropinum" "panolid" "ethylbenatropine" "etibenzatropina [dcit]" "etybenzatropinum [inn-latin]" "n-ethylnortropine benzhydryl ether" "3-(diphenylmethoxy)-8-ethylnortropane" "nortropane, 3-(diphenylmethoxy)-8-ethyl-" "(1r,5r)-3-(diphenylmethoxy)-8-ethyl-8-azabicyclo[3.2.1]octane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   24780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     614.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=464210.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-azanyl-3-oxidanyl-butanoic acid" "gabob" "4-amino-3-hydroxybutanoic acid" "dl-4-amino-3-hydroxybutyric acid" "3-hydroxy-gaba" "buksamin" "gabimex" "gabomade" "gaboril" "gamibetal" "gaminal" "idramina" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -599880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     457.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-433920.0
 }

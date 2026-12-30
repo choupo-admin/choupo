@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethylcyclohexan-1-ol" "2-ethylcyclohexanol,c&t" "2-ethylcyclohexanol, mixture of cis and trans" "2-ethyl-cyclohexanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -326700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     445.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-103600.0
 }

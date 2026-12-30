@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl (e)-octadec-6-enoate" "6-octadecenoic acid, methyl ester" "methyl octadec-6-enoate" "methyl petroselaidate" "methyl trans-6-octadecenoate" "petroselaidic acid methyl ester" "trans-6-octadecenoic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -635550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     940.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-121050.0
 }

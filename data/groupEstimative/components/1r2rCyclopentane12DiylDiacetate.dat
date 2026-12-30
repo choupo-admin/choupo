@@ -35,6 +35,7 @@ groups
 aliases     ( "[(1r,2r)-2-acetyloxycyclopentyl] ethanoate" "[(1r,2r)-2-acetyloxycyclopentyl] acetate" "1,2-cyclopentanediol,1,2-diacetate, (1r,2r)-rel-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -823510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     516.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-567000.0
 }

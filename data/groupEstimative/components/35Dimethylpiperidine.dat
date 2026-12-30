@@ -35,6 +35,7 @@ groups
 aliases     ( "piperidine, 3,5-dimethyl-" "3,5-lupetidine" "3,5-dimethylpiperidin" "hexahydro-3,5-lutidine" "agn-pc-0cmicr" "3,5-dimethylpiperidine, cis + trans" "3,5-dimethylpiperidine, mixture of cis and trans" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -116020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     349.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=112510.0
 }

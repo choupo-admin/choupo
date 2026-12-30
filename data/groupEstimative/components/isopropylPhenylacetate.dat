@@ -35,6 +35,7 @@ groups
 aliases     ( "propan-2-yl 2-phenylethanoate" "benzeneacetic acid, 1-methylethyl ester" "isopropyl alpha-toluate" "1-methylethyl benzeneacetate" "acetic acid, phenyl-, isopropyl ester" "methylethyl 2-phenylacetate" "propan-2-yl 2-phenylacetate" "benzeneacetic acid 1-methylethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -356400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     519.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-158660.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "morpholin-4-yl-(3,4,5-trimethoxyphenyl)methanone" "sedoxazine" "trioxazin" "trioxazine" "opalene" "trifenoxazin" "trimethoxazine" "triksazin" "trimetozin" "trimetozina" "trioxyfar" "4-(3,4,5-trimethoxybenzoyl)morpholine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -623060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     593.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-224480.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-(trifluoromethyl)phenyl]ethanoic acid" "(alpha,alpha,alpha-trifluoro-o-tolyl)acetic acid" "2-[2-(trifluoromethyl)phenyl]acetic acid" "2-trifluoromethylphenylacetic acid" "(a,a,a-trifluoro-o-tolyl)acetic acid" "2-(carboxymethyl)benzotrifluoride" "o-trifluoromethylphenylacetic acid" "o-trifluoromethylphenyl acetic acid" "[2-(trifluoromethyl)phenyl]acetic acid" "o-(trifluoromethyl)phenylacetic acid" "aceticacid, (a,a,a-trifluoro-o-tolyl)- (7ci,8ci);(a,a,a-trifluoro-o-tolyl)acetic acid;2-(trifluoromethyl)benzeneacetic acid;2-[2-(trifluoromethyl)phenyl]aceticacid;[2-(trifluoromethyl)phenyl]acetic acid;o-(trifluoromethyl)phenylaceticacid;2-(trifluoromethyl)phenylacetic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -951380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     503.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-797820.0
 }

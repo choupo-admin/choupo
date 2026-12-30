@@ -35,6 +35,7 @@ groups
 aliases     ( "[4,7]phenanthroline" "pyridino[3,2-f]quinoline" "agn-pc-00j6d2" "4,7-dihydro-4,7-phenanthroline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   381770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     318.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=520340.0
 }

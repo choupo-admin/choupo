@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl 2,2,2-tris(fluoranyl)ethanoate" "n-butyl trifluoroacetate" "butyl 2,2,2-trifluoroacetate" "n-butyltrifluoroacetate" "1-butyl trifluoroacetate" "2,2,2-trifluoroacetic acid butyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1081530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     497.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-892320.0
 }

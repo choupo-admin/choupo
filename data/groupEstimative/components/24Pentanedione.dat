@@ -35,6 +35,7 @@ groups
 aliases     ( "pentane-2,4-dione" "acetylacetone" "acetoacetone" "diacetylmethane" "2,4-dioxopentane" "2,4-pentadione" "pentanedione" "acetone, acetyl-" "pentanedione-2,4" "acetyl 2-propanone" "pentan-2,4-dione" "2-propanone, acetyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -371690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     404.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-266620.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-dimethylcyclohexan-1-one" "2,5-dimethylcyclohexanone,c&t" "cyclohexanone, 2,5-dimethyl-" "2,5-dimethyl cyclohexanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -312170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     315.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-89370.0
 }

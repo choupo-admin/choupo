@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-2,3-bis(chloranyl)prop-2-en-1-ol" "2,3-dichloro-2-propen-1-ol" "(z)-2,3-dichloroprop-2-en-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -181530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     379.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-114630.0
 }

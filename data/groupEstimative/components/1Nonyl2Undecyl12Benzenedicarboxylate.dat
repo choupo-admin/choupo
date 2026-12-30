@@ -35,6 +35,7 @@ groups
 aliases     ( "1-O-nonyl 2-O-undecyl benzene-1,2-dicarboxylate" "1,2-benzenedicarboxylic acid, 1-nonyl 2-undecyl ester" "1,2-benzenedicarboxylic acid, nonyl undecyl ester" "nonyl undecyl phthalate" "n-nonyl n-undecyl phthalate" "nonylundecylphthalat" "1,2-benzenedicarboxylic acid, 1-nonyl 2-undecyl ester; 1,2-benzenedicarboxylic acid nonyl undecyl ester" "DB-321240" "NS00023570" "1,2-benzenedicarboxylic acid nonyl undecyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1030750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1236.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-333080.0
 }

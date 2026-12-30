@@ -35,6 +35,7 @@ groups
 aliases     ( "triheptyl benzene-1,2,4-tricarboxylate" "1,2,4-benzenetricarboxylic acid, 1,2,4-triheptyl ester" "1,2,4-benzenetricarboxylic acid, triheptyl ester" "tri-n-heptyl trimellitate" "triheptyl trimellitate" "NS00024975" "w-109675" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1400780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1359.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-636240.0
 }

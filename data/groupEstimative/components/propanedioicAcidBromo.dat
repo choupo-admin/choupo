@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanylpropanedioic acid" "bromomalonic acid" "2-bromopropanedioic acid" "monobromomalonic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -784740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     420.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-701560.0
 }

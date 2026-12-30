@@ -35,6 +35,7 @@ groups
 aliases     ( "(8s,9r,10s,11s,13s,14s,17s)-9-fluoranyl-10,13,17-trimethyl-11,17-bis(oxidanyl)-1,2,6,7,8,11,12,14,15,16-decahydrocyclopenta[a]phenanthren-3-one" "fluoxymestrone" "halotestin" "fluoximesterone" "androfluorene" "androfluorone" "androsterolo" "fluosterone" "fluotestin" "oralsterone" "ultandrene" "flusteron" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -787750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     835.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-315780.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-[(4-acetyloxyphenyl)-cyclohexylidene-methyl]phenyl] ethanoate" "ondogyne" "cyclofenyl" "cyclopenil" "cyclophenyl" "fertodur" "sanocrisin" "sexadieno" "oginex" "ondonid" "rehibin" "sexovar" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -561590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     908.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-203330.0
 }

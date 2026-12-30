@@ -35,6 +35,7 @@ groups
 aliases     ( "7-(6,11-dihydro-5h-dibenzo[1,2-a:1',2'-e][7]annulen-11-ylamino)heptanoic acid" "amineptin" "amineptino" "amineptinum" "amineptine [inn]" "amineptinum [inn-latin]" "amineptine (inn)" "survector (tn)" "7-((10,11-dihydro-5h-dibenzo(a,d)cyclohepten-5-yl)amino)heptanoic acid" "7-(10,11-dihydro-5h-dibenzo[a,d]cyclohepten-5-ylamino)heptanoic acid" "30272-08-3 (hydrochloride)" "10,11-dihydrodibenzo(a,d)cyclohept-5-enyl-7-aminoheptanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -271290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     791.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=146150.0
 }

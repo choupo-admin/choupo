@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-6-methyl-aniline" "2-amino-3-chlorotoluene" "6-chloro-o-toluidine" "benzenamine, 2-chloro-6-methyl-" "o-toluidine, 6-chloro-" "6-chloro-2-methylaniline" "3-chloro-2-aminotoluene" "6-chloro-2-toluidine" "2-chloro-6-methylaninile" "2-methyl-6-chloroaniline" "6-chloro-o-toluidine (nh2=1)" "2-chloro-6-methyl-aniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   43830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     394.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=155730.0
 }

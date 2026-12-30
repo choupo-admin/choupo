@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopropanecarbaldehyde" "cyclopropancarbaldehyd" "1-(formyl)cyclopropane" "formylcyclopropane" "cyclopropylmethanal" "cyclopropanecarboxyldehyde" "agn-pc-04y235" "1-(formyl)cyclopropane;cyclopropylcarboxaldehyde;formylcyclopropane;ac1l3vvo;ac1q6q4z;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -138670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     240.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-55970.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopentyl ethanoate" "cyclopentanol, acetate" "yfpclqkfnxuaak-uhfffaoysa-" "(1,2,2,5,5-pentadeuteriocyclopentyl) acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -444610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     429.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-265760.0
 }

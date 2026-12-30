@@ -35,6 +35,7 @@ groups
 aliases     ( "dodecan-1-amine;ethanoic acid" "laurylamine acetate" "n-dodecylamine acetate" "lauryl amine acetate" "aminododecane acetate" "dodecylamine, acetic acid" "n-dodecylamine; acetic acid" "acetic acid; dodecan-1-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -760390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     913.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-315220.0
 }

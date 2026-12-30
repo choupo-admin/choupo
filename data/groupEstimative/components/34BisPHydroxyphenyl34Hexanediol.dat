@@ -35,6 +35,7 @@ groups
 aliases     ( "3,4-bis(4-hydroxyphenyl)hexane-3,4-diol" "3,4-bis(4-hydroxyphenyl)-3,4-hexanediol" "3,4-hexanediol, 3,4-bis(4-hydroxyphenyl)-" "3, 3,4-bis(p-hydroxyphenyl)-" "3, 3,4-bis(4-hydroxyphenyl)-" ".alpha.,.alpha.'-dihydroxydiethylstilbestrol" "alpha,alpha-dihydroxydiethylstilbestrol" "alpha,alpha'-dihydroxydiethylstilbestrol" "3,4-hexanediol, 3,4-bis(p-hydroxyphenyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -618370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     721.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-251700.0
 }

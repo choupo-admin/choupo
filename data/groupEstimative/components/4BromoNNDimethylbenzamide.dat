@@ -35,6 +35,7 @@ groups
 aliases     ( "4-bromanyl-n,n-dimethyl-benzamide" "n,n-dimethyl p-bromobenzamide" "n,n-dimethyl 4-bromobenzamide" "n,n-dimethyl-4-bromobenzamide" "benzamide,4-bromo-n,n-dimethyl-" "benzamide, 4-bromo-n,n-dimethyl-" "bim-0012080.p001" "benzamide,p-bromo-n,n-dimethyl- (8ci); 4-bromo-n,n-dimethylbenzamide;n,n-dimethyl-4-bromobenzamide; n,n-dimethyl-p-bromobenzamide;p-bromo-n,n-dimethylbenzamide; p-bromobenzoyldimethylamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -22750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     487.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=123860.0
 }

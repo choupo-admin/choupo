@@ -35,6 +35,7 @@ groups
 aliases     ( "6,7-dimethyl-1,2,3,4-tetrahydroquinoxaline" "1,2,3,4-tetrahydro-6,7-dimethylquinoxaline" "quinoxaline,1,2,3,4-tetrahydro-6,7-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   114990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     380.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=348620.0
 }

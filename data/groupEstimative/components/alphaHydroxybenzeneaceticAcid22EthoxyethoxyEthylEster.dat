@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-ethoxyethoxy)ethyl 2-oxidanyl-2-phenyl-ethanoate" "benzeneacetic acid, alpha-hydroxy-, 2-(2-ethoxyethoxy)ethyl ester" "2-(2-ethoxyethoxy)ethyl 2-hydroxy-2-phenylacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -834990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     710.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-480220.0
 }

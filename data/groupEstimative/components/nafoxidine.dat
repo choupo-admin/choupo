@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[2-[4-(6-methoxy-2-phenyl-3,4-dihydronaphthalen-1-yl)phenoxy]ethyl]pyrrolidine" "nafoxidine [inn]" "nafoxidinum [inn-latin]" "pyrrolidine, 1-(2-(4-(3,4-dihydro-6-methoxy-2-phenyl-1-naphthalenyl)phenoxy)ethyl)-" "pyrrolidine, 1-(2-(p-(3,4-dihydro-6-methoxy-2-phenyl-1-naphthyl)phenoxy)ethyl)-" "1-(2-(p-(3,4-dihydro-6-methoxy-2-phenyl-1-naphthyl)phenoxy)ethyl)pyrrolidine" "1-{2-[4-(6-methoxy-2-phenyl-3,4-dihydronaphthalen-1-yl)phenoxy]ethyl}pyrrolidine" "nafoxidina" "nafoxidinum" "11100a (*hydrochloride*)" "u 11100 (*hydrochloride*)" "u 11100a (*hydrochloride*)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   45180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     880.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=525840.0
 }

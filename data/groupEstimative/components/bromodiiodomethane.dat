@@ -35,6 +35,7 @@ groups
 aliases     ( "bromanyl-bis(iodanyl)methane" "methane, bromodiiodo-" "bromo(diiodo)methane" "bromo-diiodo-methane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   110820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     347.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=85660.0
 }

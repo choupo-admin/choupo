@@ -35,6 +35,7 @@ groups
 aliases     ( "(4r,4ar)-1,1,4,7-tetramethyl-1a,2,3,4,4a,5,6,7b-octahydrocyclopropa[e]azulene" "1h-cycloprop(e)azulene, 1a,2,3,4,4a,5,6,7b-octahydro-1,1,4,7-tetramethyl-, (1ar,4r,4ar,7bs)-" "(1ar-(1aalpha,4alpha,4abeta,7balpha))-1a,2,3,4,4a,5,6,7b-octahydro-1,1,4,7-tetramethyl-1h-cycloprop(e)azulene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -137450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     444.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=223260.0
 }

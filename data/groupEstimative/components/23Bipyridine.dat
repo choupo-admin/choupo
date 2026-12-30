@@ -35,6 +35,7 @@ groups
 aliases     ( "2-pyridin-3-ylpyridine" "2,3'-bipyridyl" "2,3'-dipyridyl" "isonicoteine" "2,3'-dipyridine" "alpha,beta-dipyridyl" "alpha,beta'-bipyridine" "2,3'-bipyridinyl" "[2,3']bipyridinyl" "poly(2,5 pyridine)" "[2,3'']bipyridinyl" "2-(pyridin-3-yl)pyridine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   288910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     358.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=412240.0
 }

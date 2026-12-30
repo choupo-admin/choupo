@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-3,5-bis(chloranyl)benzamide" "benzamide,2-amino-5-chloro-" "benzamide, 2-amino-3,5-dichloro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -62170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     500.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=71700.0
 }

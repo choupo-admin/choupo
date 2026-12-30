@@ -40,6 +40,7 @@ groups
 aliases     ( "dimethyl-[methyl(diphenyl)silyl]oxy-phenyl-silane" "dimethyl-[methyl(diphenyl)silyl]oxy-phenylsilane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -122640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     918.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=148650.0
 }

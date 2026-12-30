@@ -35,6 +35,7 @@ groups
 aliases     ( "n-methyl-2-pyridin-2-yl-ethanamine" "2-pyridineethanamine, n-methyl-" "vasomotal" "serc" "2-(2-methylaminoethyl)pyridine" "serc base" "pt 9 base" "n-methyl-2-(pyridin-2-yl)ethanamine" "sinmenier (free base)" "betahistina" "betahistinum" "beta-histine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   114340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     414.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=295330.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "dodecanoic acid, 2-ethoxyethyl ester" "lauric acid, 2-ethoxyethyl ester" "2-ethoxyethyl laurate" "dodecanoic acid,2-ethoxyethyl ester" "lauric acid, 2-ethoxyethyl ester (8ci)" "dodecanoic acid 2-ethoxyethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -823070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     841.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-331530.0
 }

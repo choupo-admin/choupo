@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(butylamino)-3-naphthalen-1-yloxy-propan-2-ol" "2-propanol, 1-butylamino-3-(naphthyloxy)-" "2-propanol, 1-(butylamino)-3-(1-naphthalenyloxy)-, (s)-" "1-(butylamino)-3-naphthalen-1-yloxypropan-2-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -214340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     690.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=146820.0
 }

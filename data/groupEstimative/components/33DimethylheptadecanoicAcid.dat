@@ -35,6 +35,7 @@ groups
 aliases     ( "heptadecanoic acid, 3,3-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -794510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     910.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-231970.0
 }

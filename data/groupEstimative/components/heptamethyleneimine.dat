@@ -35,6 +35,7 @@ groups
 aliases     ( "azocane" "azacyclooctane" "perhydroazocine" "azocine, octahydro-" "octahydroazocine" "azaperhydroocine" "heptamethylenimine" "azacyclooctane; octahydroazocine" "qxndzoniwrinjr-uhfffaoysa-" "heptamethylenimine(6ci,7ci); 1-azacyclooctane; azacyclooctane; azocan; azocane; octahydroazocine;perhydroazocine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -87660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     474.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=103730.0
 }

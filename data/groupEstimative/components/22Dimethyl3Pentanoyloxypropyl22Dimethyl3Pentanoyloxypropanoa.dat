@@ -35,6 +35,7 @@ groups
 aliases     ( "(2,2-dimethyl-3-pentanoyloxy-propyl) 2,2-dimethyl-3-pentanoyloxy-propanoate" "pentanoic acid, 3-(2,2-dimethyl-1-oxo-3-((1-oxopentyl)oxy)propoxy)-2,2-dimethylpropyl ester" "pentanoic acid 3-[2,2-dimethyl-1-oxo-3-[(1-oxopentyl)oxy]propoxy]-2,2-dimethylpropyl ester" "pentanoic acid, 3-[2,2-dimethyl-1-oxo-3-[(1-oxopentyl)oxy]propoxy]-2,2-dimethylpropyl ester" "pentanoic acid,3-[2,2-dimethyl-1-oxo-3-[(1-oxopentyl)oxy]propoxy]-2,2-dimethylpropyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1425470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1011.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-807910.0
 }

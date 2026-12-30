@@ -35,6 +35,7 @@ groups
 aliases     ( "pentane, 1,1,3-triethoxy-" "1,1,3-triethoxy-pentane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -677590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     599.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-278140.0
 }

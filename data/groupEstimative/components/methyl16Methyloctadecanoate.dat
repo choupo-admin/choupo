@@ -35,6 +35,7 @@ groups
 aliases     ( "octadecanoic acid, 16-methyl-, methyl ester" "methyl16-methyloctadecanoate;" "octadecanoic acid,16-methyl-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -778690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     976.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-195290.0
 }

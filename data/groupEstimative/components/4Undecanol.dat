@@ -35,6 +35,7 @@ groups
 aliases     ( "undecan-4-ol" "undecanol-4" "(4r)-undecan-4-ol" "agn-pc-00q3e1" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -427880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     625.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-97520.0
 }

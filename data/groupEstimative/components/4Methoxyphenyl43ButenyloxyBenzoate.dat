@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-methoxyphenyl) 4-but-3-enoxybenzoate" "4-methoxyphenyl 4'-(3-butenyloxy)benzoate" "4-methoxyphenyl 4-but-3-enyloxybenzoate" "4-(3-butenyloxy)benzoic acid 4-methoxyphenyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -421020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     701.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-126290.0
 }

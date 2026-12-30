@@ -40,6 +40,7 @@ groups
 aliases     ( "4-nonoxybenzaldehyde" "4-n-nonyloxybenzaldehyde" "4-nonyloxybenzaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -204280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     758.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=125580.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "5-tert-butyl-2-oxidanyl-benzaldehyde" "5-tert-butylsalicylaldehyde" "5-(tert-butyl)-2-hydroxybenzaldehyde" "benzaldehyde, 2-hydroxy, 5-(t-butyl)" "5-t-butyl-2-hydroxybenzaldehyde" "benzaldehyde,5-(1,1-dimethylethyl)-2-hydroxy-" "salicylaldehyde,5-tert-butyl- (6ci,7ci);2-hydroxy-5-tert-butylbenzaldehyde;5-(1,1-dimethylethyl)salicylaldehyde;5-tert-butyl-2-hydroxybenzaldehyde;5-tert-butylsalicylaldehyde;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -154920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     540.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=36700.0
 }

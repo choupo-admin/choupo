@@ -35,6 +35,7 @@ groups
 aliases     ( "acetone ethylene ketal" "acetone ethylene acetal" "2,2-dimethyl-1,3-dioxolan" "1,3-dioxolane, 2,2-dimethyl-" "1,3-dioxolane,2,2-dimethyl-" "sijbdwpvnayvgy-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -334810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     267.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-149960.0
 }

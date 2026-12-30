@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(dibutylamino)-2-(4-methoxyphenyl)ethanamide" "ambucetamid" "dibutamide" "meritin" "bersen" "dibutamid [german]" "ambucetamidum [inn-latin]" "2-dibutylamino-2-(p-methoxyphenyl)acetamide" "alpha-dibutyl-amino-p-methoxyphenylacetamide" "alpha-(dibutylamino)-4-methoxybenzeneacetamide" "2-(dibutylamino)-2-(4-methoxyphenyl)acetamide" "alpha-p-methoxyphenyl-alpha-di-n-butylaminoacetamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -317910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     801.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=135910.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-(2-chloroethyloxy)ethoxy]ethanol" "triethylene glycol monochloride" "2-(2-(2-chloroethoxy)ethoxy)ethanol" "triethylene glycol monochlorohydrin" "ethanol, 2-[2-(2-chloroethoxy)ethoxy]-" "2-[2-(2-chloroethoxy)ethoxy]ethan-1-ol" "ethanol, 2-(2-(2-chloroethoxy)ethoxy)-" "8-chloro-3,6-dioxaoctanol" "8-chloro-3,6-dioxa-1-octanol" "2-[(2-chloroethoxy)ethoxy]ethanol" "ethanol,2-[2-(2-chloroethoxy)ethoxy]-" "diethylene glycol mono(2-chloroethyl) ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -599580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     496.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-359110.0
 }

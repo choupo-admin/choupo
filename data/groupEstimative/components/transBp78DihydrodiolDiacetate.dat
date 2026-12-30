@@ -35,6 +35,7 @@ groups
 aliases     ( "(7-acetyloxybenzo[a]pyren-8-yl) ethanoate" "trans-7,8-diacetoxy-7,8-dihydrobenzo(a)pyrene" "benzo(a)pyrene-7,8-diol, diacetate (ester), (e)-" "(7-acetyloxybenzo[a]pyren-8-yl) acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -275250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     618.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=15560.0
 }

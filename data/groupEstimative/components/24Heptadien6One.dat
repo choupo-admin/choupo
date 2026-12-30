@@ -35,6 +35,7 @@ groups
 aliases     ( "hepta-3,5-dien-2-one" "2,4-heptadien-6-one;3,5-heptadienone; crotonylideneacetone; crotylideneacetone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -65950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     442.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=39580.0
 }

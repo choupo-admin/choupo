@@ -35,6 +35,7 @@ groups
 aliases     ( "ethenylbenzene" "vinylbenzene" "benzene, ethenyl-" "styrol" "phenylethylene" "phenylethene" "cinnamene" "polystyrene" "phenethylene" "styrolene" "styrene monomer" "vinyl benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   153510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     356.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=216730.0
 }

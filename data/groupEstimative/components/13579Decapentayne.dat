@@ -35,6 +35,7 @@ groups
 aliases     ( "deca-1,3,5,7,9-pentayne" "agn-pc-0ckkiu" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   1150970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     399.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=1087860.0
 }

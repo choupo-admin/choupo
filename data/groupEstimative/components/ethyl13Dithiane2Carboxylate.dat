@@ -35,6 +35,7 @@ groups
 aliases     ( "carboethoxy-1,3-dithiane" "glyoxylic acid ethyl ester trimethylenemercaptal" "2-carboethoxy-1,3-dithiane" "anedzevdorclpm-uhfffaoysa-" "1,3-dithiane-2-carboxylic acid ethyl ester" "1,3-dithiane-2-carboxylicacid, ethyl ester" "[1,3]dithiane-2-carboxylic acid ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -360250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     549.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-198140.0
 }

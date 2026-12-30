@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[(e)-2-(4-aminophenyl)ethenyl]aniline" "(e)-4-(4-aminostyryl)benzenamine" "4,4'-stilbenediamine" "4,4'-ethene-1,2-diyldianiline" "4,4'-(e)-ethene-1,2-diyldianiline" "4:4'-diaminostilbene" "4,4'-vinylenedianiline" "4,4'-diaminostilbene dihydrochloride" "4,4'-(1,2-ethenediyl)bisbenzenamine" "benzenamine, 4,4'-(1,2-ethenediyl)bis-" "trans-4,4'-stilbenediamine" "4,4'-diamino-trans-stilbene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   302630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     572.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=485680.0
 }

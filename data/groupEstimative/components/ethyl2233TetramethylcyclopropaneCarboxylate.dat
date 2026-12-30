@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2,2,3,3-tetramethylcyclopropane-1-carboxylate" "ethyl 2,2,3,3-tetramethylcyclopropanecarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -504410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     560.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-242700.0
 }

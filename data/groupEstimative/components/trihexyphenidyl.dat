@@ -35,6 +35,7 @@ groups
 aliases     ( "1-cyclohexyl-1-phenyl-3-piperidin-1-yl-propan-1-ol" "benzhexol" "triphenidyl" "trihexyphenidyle" "parkinane retard" "benzhexolum" "cyclodol" "artane" "trihexifenidilo" "trihexane" "sedrena (free base)" "trihexyphenidylum" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -177910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     818.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=275440.0
 }

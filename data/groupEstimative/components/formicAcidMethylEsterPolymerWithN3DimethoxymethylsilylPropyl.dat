@@ -36,6 +36,7 @@ groups
 aliases     ( "3-(2-azanylethylamino)propyl-(dimethoxymethyl)silicon;methyl methanoate;2,2,4,4,6,6,8,8-octamethyl-1,3,5,7,2,4,6,8-tetraoxatetrasilocane" "formic acid, methyl ester, polymer with n1-(3-(dimethoxymethylsilyl)propyl)-1,2-ethanediamine and 2,2,4,4,6,6,8,8-octamethylcyclotetrasiloxane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1631600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1652.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-828640.0
 }

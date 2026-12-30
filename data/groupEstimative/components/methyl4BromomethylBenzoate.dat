@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 4-bromomethylbenzoate" "methyl4-(bromomethyl)benzoate" "4-(bromomethyl)benzoic acid methyl ester" "p-(methoxycarbonyl)benzyl bromide" "4-bromomethyl benzoic acid methyl ester" "methyl alpha-bromo-p-toluate" "methyl p-(bromomethyl)benzoate" "4-bromomethylbenzoic acid methyl ester" "4-bromomethyl-benzoic acid methyl ester" "alpha-bromo-p-toluic acid methyl ester" "methyl 4-bromomethyl benzoate" "4-methoxycarbonylbenzyl bromide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -294980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     496.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-168370.0
 }

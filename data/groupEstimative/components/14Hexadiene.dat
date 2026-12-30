@@ -35,6 +35,7 @@ groups
 aliases     ( "hexa-1,4-diene" "trans-1,4-hexadiene" "1,4-hexadiene, (4e)-" "1,4-hexadiene, (4z)-" "1,4-hexadiene,cis-trans" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   75480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     378.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=167700.0
 }

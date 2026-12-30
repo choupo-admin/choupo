@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(2-azanylethyl)dodecanamide" "dodecanamide, n-(2-aminoethyl)-" "dodecanoic acid, ethylenediamine monoamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -357610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     820.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=93920.0
 }

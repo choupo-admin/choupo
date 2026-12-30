@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-hexoxyphenyl) 4-[4-[(2r)-pentan-2-yl]phenyl]benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -442130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1039.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=92250.0
 }

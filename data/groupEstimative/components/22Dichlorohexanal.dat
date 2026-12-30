@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-bis(chloranyl)hexanal" "hexanal, 2,2-dichloro-" "2,2-dichlorohexanal;a,a-dichlorohexanal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -292980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     436.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-120900.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "hexan-3-one" "ethyl propyl ketone" "3-oxohexane" "3-hexanone (natural)" "aethylpropylketon [german]" "aethylpropylketon" "ethyl n-propyl ketone" "3-oxohexane;ethyl propyl ketone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -279750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     416.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-129280.0
 }

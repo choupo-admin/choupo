@@ -35,6 +35,7 @@ groups
 aliases     ( "6-methylhept-6-en-4-yn-2-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   21980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     471.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=159310.0
 }

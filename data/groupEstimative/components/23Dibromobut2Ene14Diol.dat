@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-bis(bromanyl)but-2-ene-1,4-diol" "2-butene-1,4-diol, 2,3-dibromo-" "(2e)-2,3-dibromo-2-butene-1,4-diol" "agn-pc-00ltu5" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -280050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     500.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-199080.0
 }

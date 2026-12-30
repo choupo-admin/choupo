@@ -35,6 +35,7 @@ groups
 aliases     ( "bicyclo[2.2.2]oct-2-ene,5-methoxy-" "agn-pc-03dvon" "7-methoxybicyclo[2.2.2]oct-2-ene" "bicyclo(2.2.2)oct-2-ene, 5-methoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -190590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     297.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=39450.0
 }

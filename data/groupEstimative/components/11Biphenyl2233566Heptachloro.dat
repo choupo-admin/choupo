@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2,4,5-tetrakis(chloranyl)-3-[2,3,6-tris(chloranyl)phenyl]benzene" "2,2',3,3',5,6,6'-heptachloro-1,1'-biphenyl" "2,3,5,6,2',3',6'-heptachlorobiphenyl" "2,3,6,2',3',5',6'-heptachlorobiphenyl" "1,1'-biphenyl,2,2',3,3',5,6,6'-heptachloro-" "1,2,4,5-tetrachloro-3-(2,3,6-trichlorophenyl)benzene" "2,2',3,3',5,6,6'-heptachlorobiphenyl;2,3,5,6,2',3',6'-heptachlorobiphenyl; 2,3,6,2',3',5',6'-heptachlorobiphenyl; pcb179" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -8420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     601.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=124060.0
 }

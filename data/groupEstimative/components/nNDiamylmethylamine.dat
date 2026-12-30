@@ -35,6 +35,7 @@ groups
 aliases     ( "n-methyl-n-pentyl-pentan-1-amine" "n-methyl-n-pentyl-1-pentanamine" "n-methyl-n-pentylpentan-1-amine" "di-n-amyl methylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -202840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     600.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=152520.0
 }

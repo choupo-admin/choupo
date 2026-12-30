@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 1-[2-(2-hydroxyethyloxy)ethyl]-4-phenyl-piperidine-4-carboxylate" "etoxeridine" "atenos" "etosseridina" "etoxeridina" "etoxeridinum" "etosseridina [dcit]" "etoxeridine [inn:ban]" "etoxeridinum [inn-latin]" "ethyl 1-[2-(2-hydroxyethoxy)ethyl]-4-phenylpiperidine-4-carboxylate" "isonipecotic acid, 1-(2-(2-hydroxyethoxy)ethyl)-4-phenyl-, ethyl ester" "1-(2-(2-hydroxyethoxy)ethyl)-4-phenylpiperidine-4-carboxylic acid ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -636800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     899.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-197260.0
 }

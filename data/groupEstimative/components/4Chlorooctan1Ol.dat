@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranyloctan-1-ol" "1-octanol, 4-chloro-" "linseed oil, soybean oil, pentaerythritol, ethylene glycol, glycerine, phthalic anhydride polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -381700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     542.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-134710.0
 }

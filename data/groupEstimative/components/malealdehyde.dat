@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-but-2-enedial" "2-butenedial" "fumaraldehyde" "but-2-enedial" "maleylaldehyde" "maleic dialdehyde" "maleic acid aldehyde" "2-butene-1,4-dial" "(e)-2-butenedial" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -179830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     342.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-136020.0
 }

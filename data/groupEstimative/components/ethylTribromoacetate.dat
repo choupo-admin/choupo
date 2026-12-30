@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2,2,2-tris(bromanyl)ethanoate" "ethyl 2,2,2-tribromoacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -372930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     477.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-281770.0
 }

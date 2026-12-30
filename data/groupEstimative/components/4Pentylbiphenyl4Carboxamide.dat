@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(4-pentylphenyl)benzamide" "(1,1'-biphenyl)-4-carboxamide, 4'-pentyl-" "[1,1'-biphenyl]-4-carboxamide, 4'-pentyl-" "p-pentylbiphenyl-p'-carboxamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -43520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     710.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=243770.0
 }

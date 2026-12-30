@@ -35,6 +35,7 @@ groups
 aliases     ( "3,4,5-tris(fluoranyl)aniline" "3,4,5-trifluoro-phenylamine" "3,4,5-trifluorophenylamine" "3,4,5-trifluorobenzenamine" "3,4,5-trifluorophenylamine;" "szrdjhhkijhjhq-uhfffaoysa-" "q413" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -519590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     411.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-434820.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "pyridine, 4-trifluoromethyl-" "p-trifluoromethylpyridine" "4-trifluoromethylpyridine" "4-trifluoromethylpiperidine;" "4-(trifluoromethyl)pyridine," "4-(trifluoromethyl)pyridine, 98%" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -494930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     352.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-392490.0
 }

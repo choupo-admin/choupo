@@ -36,6 +36,7 @@ groups
 aliases     ( "(e)-but-2-enedioic acid;1,2,3,4,7,7-hexakis(chloranyl)bicyclo[2.2.1]hept-2-ene-5,6-dicarboxylic acid;propane-1,2-diol" "bicyclo(2.2.1)hept-5-ene-2,3-dicarboxylic acid, 1,4,5,6,7,7-hexachloro-, polymer with (2e)-2-butenedioic acid and 1,2-propanediol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2125870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1364.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1688260.0
 }

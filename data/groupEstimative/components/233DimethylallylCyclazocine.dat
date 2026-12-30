@@ -35,6 +35,7 @@ groups
 aliases     ( "fortalin" "fortral" "sosegon" "sosigon" "talwin" "lexir" "pentazocina [dcit]" "(-)-pentazocine" "pentazocinum [inn-latin]" "ii-c-2" "pentazocine [usan:inn:ban:jan]" "rel-pentazocine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -72280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     661.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=348010.0
 }

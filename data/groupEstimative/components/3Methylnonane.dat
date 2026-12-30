@@ -35,6 +35,7 @@ groups
 aliases     ( "nonane, 3-methyl-" "3-methyl-nonane" "heptane, ethylmethyl-" "agn-pc-00jthv" "3-methylnonane, 99%" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -255010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     536.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=30880.0
 }

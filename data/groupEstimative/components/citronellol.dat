@@ -35,6 +35,7 @@ groups
 aliases     ( "3,7-dimethyloct-6-en-1-ol" "beta-citronellol" "3,7-dimethyl-6-octen-1-ol" "cephrol" "dl-citronellol" "elenol" "6-octen-1-ol, 3,7-dimethyl-" ".beta.-citronellol" "rodinol" "2,6-dimethyl-2-octen-8-ol" "(r)-(+)-.beta.-citronellol" "(+/-)-beta-citronellol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -299810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     576.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-34270.0
 }

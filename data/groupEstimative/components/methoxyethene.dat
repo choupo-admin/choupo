@@ -35,6 +35,7 @@ groups
 aliases     ( "ethene, methoxy-" "methyl vinyl ether" "methoxyethylene" "ether, methyl vinyl" "poly(vinyl methyl ether)" "vinyl methyl ether" "poly(methyl vinyl ether)" "agrisynth mve" "gantrez m" "methyl vinyl ether polymer" "texapret wl" "vinyl methyl ether polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -112040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     279.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-42780.0
 }

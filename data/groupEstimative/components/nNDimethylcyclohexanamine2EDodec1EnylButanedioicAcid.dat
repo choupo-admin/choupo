@@ -35,6 +35,7 @@ groups
 aliases     ( "dodecenylsuccinic acid, compound with n,n-dimethylcyclohexylamine (1:2)" "butanedioic acid, 2-dodecenyl-, compd. with n,n-dimethylcyclohexanamine (1:2)" "succinic acid, dodecenyl-, compd. with n,n-dimethylcyclohexylamine (1:2)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1271950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1679.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-330540.0
 }

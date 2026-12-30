@@ -35,6 +35,7 @@ groups
 aliases     ( "3-azanyl-3-(2-methylphenyl)propanoic acid" "3-amino-3-o-tolyl-propionic acid" "aminomethylphenylpropanoicacid" "rarechem ak hc t303" "3-amino-3-(o-tolyl)propanoic acid" "3-amino-3-o-tolylpropanoic acid" "benzenepropanoic acid, b-amino-2-methyl-" "3-amino-3-(2-methyl-phenyl)-propionic acid" "(s)-3-amino-3-(2-methylphenyl)propanoic acid" "3-amino-3-(2-methyl-phenyl)propionic acid" "dl-3-amino-3-(2-methyl-phenyl)-propionic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -346430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     528.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-143800.0
 }

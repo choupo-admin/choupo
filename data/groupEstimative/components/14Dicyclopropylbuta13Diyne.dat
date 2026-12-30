@@ -35,6 +35,7 @@ groups
 aliases     ( "4-cyclopropylbuta-1,3-diynylcyclopropane" "(4-cyclopropyl-1,3-butadiynyl)cyclopropane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   440470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     308.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=560420.0
 }

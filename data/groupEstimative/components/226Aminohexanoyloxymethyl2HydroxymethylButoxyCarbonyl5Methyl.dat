@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-(6-azanylhexanoyloxymethyl)-2-(hydroxymethyl)butoxy]carbonyl-5-methyl-bicyclo[2.2.1]heptane-3-carboxylic acid" "2-(2-(((6-amino-1-oxohexyl)oxy)methyl)-2-(hydroxymethyl)butyl) hydrogen 5-methylbicyclo(2.2.1)heptane-2,3-dicarboxylate" "bicyclo(2.2.1)heptane-2,3-dicarboxylic acid, 5-methyl-, 2-(2-(((6-amino-1-oxohexyl)oxy)methyl)-2-(hydroxymethyl)butyl) ester" "bicyclo[2.2.1]heptane-2,3-dicarboxylic acid, 5-methyl-, 2-[2-[[(6-amino-1-oxohexyl)oxy]methyl]-2-(hydroxymethyl)butyl] ester" "3-{[2-{[(6-aminohexanoyl)oxy]methyl}-2-(hydroxymethyl)butoxy]carbonyl}-6-methylbicyclo[2.2.1]heptane-2-carboxylic acid" "bicyclo[2.2.1]heptane-2,3-dicarboxylicacid, 5-methyl-, 2-[2-[[(6-amino-1-oxohexyl)oxy]methyl]-2-(hydroxymethyl)butyl]ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1531010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     944.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-811550.0
 }

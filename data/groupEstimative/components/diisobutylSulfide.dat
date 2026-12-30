@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methyl-1-(2-methylpropylsulfanyl)propane" "isobutyl sulfide" "isobutylsulfhydrate" "diisobutyl sulfide hydrate" "propane, 1,1'-thiobis[2-methyl-" "di(2-methylpropyl)sulfide hydrate" "propane, 1,1'-thiobis(2-methyl-" "sulfide, diisobutyl-, hydrate" "2-methyl-1-(2-methylpropylthio)propane" "sulfide, hydrate" "isobutyl sulfide (8ci)" "propane,1'-thiobis[2-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -177140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     509.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=44720.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "[(3s,9s,14s,17r)-10,13-dimethyl-17-(6-methylheptan-2-yl)-2,3,4,7,8,9,11,12,14,15,16,17-dodecahydro-1h-cyclopenta[a]phenanthren-3-yl] propanoate" "cholesterol n-propionate" "cholesteryl n-propionate" "propionyloxy-3beta cholestene-5" "cholest-5-en-3beta-yl propionate" "cholest-5-en-3-ol (3beta)-, propanoate" "cholest-5-en-3-ol (3beta)-, 3-propanoate" "(1s,5s,11s,14r)-2,15-dimethyl-14-(6-methylheptan-2-yl)tetracyclo[8.7.0.0^{2,7}.0^{11,15}]heptadec-7-en-5-yl propanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -714200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1063.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=55190.0
 }

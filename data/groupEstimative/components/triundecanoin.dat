@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-di(undecanoyloxy)propyl undecanoate" "glyceryl triundecanoate" "trihendecanoin" "triundecylin" "n-trihendecanoin" "undecanoin, tri-" "glycerol triundecanoate" "1,2,3-triundecanoylglycerol" "undecanoic acid, 1,2,3-propanetriyl ester" "propane-1,2,3-triyl triundecanoate" "undecanoic acid, 1,1',1''-(1,2,3-propanetriyl) ester" "undecanoicacid, 1,2,3-propanetriyl ester (9ci); undecanoin, tri- (6ci,8ci); captex 822;glyceryl triundecanoate; trihendecanoin; triundecanoin; n-trihendecanoin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1743490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1702.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-681310.0
 }

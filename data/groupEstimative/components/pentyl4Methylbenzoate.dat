@@ -35,6 +35,7 @@ groups
 aliases     ( "p-toluic acid, pentyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -403870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     601.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-149010.0
 }

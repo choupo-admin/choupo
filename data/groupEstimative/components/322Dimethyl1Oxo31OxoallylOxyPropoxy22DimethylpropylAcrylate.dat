@@ -35,6 +35,7 @@ groups
 aliases     ( "(2,2-dimethyl-3-prop-2-enoyloxy-propyl) 2,2-dimethyl-3-prop-2-enoyloxy-propanoate" "3-(2,2-dimethyl-1-oxo-3-((1-oxo-2-propenyl)oxy)propoxy)-2,2-dimethylpropyl acrylate" "3-[2,2-dimethyl-1-oxo-3-[(1-oxo-2-propenyl)oxy]propoxy]-2,2-dimethylpropyl acrylate" "3-[2,2-dimethyl-1-oxo-3-[(1-oxoallyl)oxy]propoxy]-2,2-dimethylpropyl acrylate" "2-propenoic acid, 3-(2,2-dimethyl-1-oxo-3-((1-oxo-2-propen-1-yl)oxy)propoxy)-2,2-dimethylpropyl ester" "2-propenoic acid, 3-[2,2-dimethyl-1-oxo-3-[(1-oxo-2-propen-1-yl)oxy]propoxy]-2,2-dimethylpropyl ester" "propanoic acid, 3-hydroxy-2,2-dimethyl-, 3-hydroxy-2,2-dimethyl propyl ester, diacrylate" "(2,2-dimethyl-3-prop-2-enoyloxypropyl) 2,2-dimethyl-3-prop-2-enoyloxypropanoate" "2-propenoic acid, 3-(2,2-dimethyl-1-oxo-3-((1-oxo-2-propen-1-yl)oxy)propoxy)-2,2-dimethylpropyl ester, homopolymer" "2-propenoic acid, 3-(2,2-dimethyl-1-oxo-3-((1-oxo-2-propenyl)oxy)propoxy)-2,2-dimethylpropyl ester" "2-propenoic acid, 3-(2,2-dimethyl-1-oxo-3-((1-oxo-2-propenyl)oxy)propoxy)-2,2-dimethylpropyl ester, homopolymer" "2-propenoic acid,3-[2,2-dimethyl-1-oxo-3-[(1-oxo-2-propen-1-yl)oxy]propoxy]-2,2-dimethylpropylester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1092050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     846.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-665910.0
 }

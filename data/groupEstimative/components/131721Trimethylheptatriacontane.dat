@@ -35,6 +35,7 @@ groups
 aliases     ( "heptatriacontane, 13,17,21-trimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -884770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1685.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=278600.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-azanyl-2-chloranyl-benzoic acid" "2-chloro-4-aminobenzoic acid" "o-chloro-p-aminobenzoic acid" "benzoic acid, 4-amino-2-chloro-" "2-chloro-p-aminobenzoic acid" "usaf nb-1" "4-amino-2-chlorobenzoicacid" "4-amino-2-chloro-benzoic acid" "4-carboxy-3-chloroaniline" "4-amino-2-chloro benzoic acid" "5-amino-2-carboxy-1-chlorobenzene" "l619" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -306440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     448.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-188180.0
 }

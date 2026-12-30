@@ -35,6 +35,7 @@ groups
 aliases     ( "(4r,4ar,7s,7ar,12bs)-3-methyl-9-(2-morpholin-4-ylethoxy)-2,4,4a,7,7a,13-hexahydro-1h-4,12-methanobenzofuro[3,2-e]isoquinoline-7-ol" "morpholinylethylmorphine" "pholcodinum" "folcodina" "3-morpholylaethylmorphin" "3-morpholinoethylmorphine" "3-(2-morpholinoethyl)morphine" "3-(2-(4-morpholinyl)ethyl)morphine" "beta-morpholinoethylmorphine" "tetrahydro-1,4-oxazinylmethylcodeine" "3-[2-(4-morpholinyl)ethyl]morphine" "biocalyptol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -298460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     519.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=349920.0
 }

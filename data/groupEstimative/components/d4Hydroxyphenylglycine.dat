@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-2-azanyl-2-(4-hydroxyphenyl)ethanoic acid" "4-hydroxy-d-phenylglycine" "d(-)-4-hydroxyphenylglycine" "d-n-(4-hydroxyphenyl)glycine" "(r)-alpha-amino-4-hydroxybenzeneacetic acid" "(2r)-2-amino-2-(4-hydroxyphenyl)acetic acid" "(d)-(-)-alfa-4-hydroxyphenyl glycine" "(r)-2-amino-2-(4-hydroxyphenyl)acetic acid" "d-(-)-2-(4-hydroxyphenyl)glycine" "(r)-(-)-amino(4-hydroxyphenyl)acetic acid" "(2r)-amino(4-hydroxyphenyl)acetic acid" "p-hydroxy-d-phenylglycine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -470990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-305630.0
 }

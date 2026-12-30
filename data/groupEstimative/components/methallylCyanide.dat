@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylbut-3-enenitrile" "3-butenenitrile, 3-methyl-" "3-methyl-3-butenenitrile" "3-methyl-3-butenonitrile" "methallylkyanid" "3-methyl-3-butennitril" "3-butenenitrile,3-methyl-" "oiqdavbxdlgcid-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   133990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     348.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=203690.0
 }

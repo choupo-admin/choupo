@@ -35,6 +35,7 @@ groups
 aliases     ( "3,5-ditert-butylbenzene-1,2-diol" "3,5-di-tert-butylpyrocatechol" "3,5-di-t-butylcatechol" "1,2-benzenediol, 3,5-bis(1,1-dimethylethyl)-" "4,6-di-tert-butylpyrocatechol" "1,2-benzenediol, 3,5-di(1,1-dimethylethyl)-" "3,5-di-tert-butylbenzene-1,2-diol" "3,5-bis(tert-butyl)benzene-1,2-diol" "3,5-ditert-butyl-catechol" "3,5-di(tert-butyl)catechol" "pyrocatechol,5-di-tert-butyl-" "pyrocatechol, 3,5-di-tert-butyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -479350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     563.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-133780.0
 }

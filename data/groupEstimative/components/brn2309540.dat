@@ -35,6 +35,7 @@ groups
 aliases     ( "[12-(acetyloxymethyl)benzo[a]anthracen-7-yl]methyl ethanoate" "benz(a)anthracene-7,12-dimethanol, diacetate" "acetic acid, benz(a)anthracene-7,12-dimethanol diester" "[12-(acetyloxymethyl)benzo[a]anthracen-7-yl]methyl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -409390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     735.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-75700.0
 }

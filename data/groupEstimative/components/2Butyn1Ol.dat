@@ -35,6 +35,7 @@ groups
 aliases     ( "but-2-yn-1-ol" "hydroxymethylmethylacetylene" "2-butynol" "2-butynyl alcohol" "2-butyne-1-ol" "1-hydroxybut-2-yne" "but-2-in-1-ol" "b129" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -5820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     334.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=48780.0
 }

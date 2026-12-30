@@ -35,6 +35,7 @@ groups
 aliases     ( "thiophene, 3-methoxy-" "p-methoxythiophene" "3-methoxy-thiophene" "3-methoxythiofuran;methyl 3-thienyl ether;" "(1s,4s)-tert-butyl 2,5-diaza-bicyclo[2.2.1]heptane-2-carboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -48580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     323.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=20630.0
 }

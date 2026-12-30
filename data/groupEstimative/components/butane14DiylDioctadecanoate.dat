@@ -35,6 +35,7 @@ groups
 aliases     ( "4-octadecanoyloxybutyl octadecanoate" "octadecanoic acid, 1,4-butanediyl ester" "octadecanoic acid, 1,1'-(1,4-butanediyl) ester" "tetramethylene distearate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1503490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1816.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-334820.0
 }

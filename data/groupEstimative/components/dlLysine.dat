@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-bis(azanyl)hexanoic acid" "2,6-diaminohexanoic acid" "lysine, dl-" "lysin" "lysine monohydrochloride" "dl-lysine hydrochloride" "lysine, hydrochloride (1:1)" "(rs)-lysine" "(+-)-lysine" "h-dl-lys-oh" "dl-lysine mono hcl" "2,6-diamino-hexanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -455140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     536.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-213810.0
 }

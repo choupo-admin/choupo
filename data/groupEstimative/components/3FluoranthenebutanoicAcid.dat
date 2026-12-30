@@ -35,6 +35,7 @@ groups
 aliases     ( "4-fluoranthen-3-ylbutanoic acid" "4-(3-fluoroanthyl)butanoic acid" "4-(fluoranthen-3-yl)butanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -76530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     534.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=171320.0
 }

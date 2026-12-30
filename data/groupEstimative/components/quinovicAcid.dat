@@ -35,6 +35,7 @@ groups
 aliases     ( "(1s,2r,4as,6ar,6ar,6br,8ar,10s,12ar,14bs)-1,2,6b,9,9,12a-hexamethyl-10-oxidanyl-2,3,4,5,6,6a,7,8,8a,10,11,12,13,14b-tetradecahydro-1h-picene-4a,6a-dicarboxylic acid" "quinovaic acid" "chinovic acid" "chinova acid" "3-beta-hydroxyurs-12-ene-27,28-dioic acid" "urs-12-ene-27,28-dioic acid, 3-beta-hydroxy-" "(3-beta)-3-hydroxyurs-12-ene-27,28-dioic acid" "urs-12-ene-27,28-dioic acid, 3-hydroxy-, (3-beta)-" "urs-12-ene-27,28-dioic acid, 3-hydroxy-, (3-beta)- (9ci)" "(1s,2r,4as,6ar,6ar,6br,8ar,10s,12ar,14bs)-10-hydroxy-1,2,6b,9,9,12a-hexamethyl-2,3,4,5,6,6a,7,8,8a,10,11,12,13,14b-tetradecahydro-1h-picene-4a,6a-dicarboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1193950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1219.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-457250.0
 }

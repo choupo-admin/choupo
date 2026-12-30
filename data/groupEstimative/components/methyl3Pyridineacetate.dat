@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-pyridin-3-ylethanoate" "methyl 2-(pyridin-3-yl)acetate" "pyridin-3-yl-acetic acid methyl ester" "methyl pyridine-3-acetate" "methyl 3-pyridylacetate" "methylpyridine-3-acetate" "methyl 2-pyridin-3-ylacetate" "3-pyridineacetic acid,methyl ester" "methyl pyridin-3-ylacetate" "3-pyridineacetic acid, methyl ester" "2-(3-pyridinyl)acetic acid methyl ester" "3-pyridineacetic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -256410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     425.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-104430.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "1,1,3-trimethyl-1-silacyclobutane" "silacyclobutane, 1,1,3-trimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -205990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     425.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-44370.0
 }

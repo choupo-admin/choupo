@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-2,5-bis(azanyl)pentanoic acid" "(2r)-2,5-diaminopentanoic acid" "ornithine" "d-ornithin" "(r)-ornithine" "(2r)-2,5-diaminopentanoate" "dc1ed507-b262-41a6-bdd0-49ed6de5e235" "ord" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -434500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     497.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-222230.0
 }

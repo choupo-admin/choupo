@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-hydroxy-2-oxoethylamino)benzoic acid" "n-(carboxymethyl)anthranilic acid" "2-[(carboxymethyl)amino]benzoic acid" "phenylglycine-o-carboxylic acid" "benzoic acid, 2-[(carboxymethyl)amino]-" "glycine, n-(o-carboxyphenyl)-" "2-(carboxymethylamino)benzoic acid" "2-(carboxymethyl-amino)-benzoic acid" "2-((carboxymethyl)amino)benzoic acid" "benzoic acid, 2-((carboxymethyl)amino)-" "n-phenylglycine-o-carboxylic acid" "anthranilic acid, n-(carboxymethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -651100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     540.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-470750.0
 }

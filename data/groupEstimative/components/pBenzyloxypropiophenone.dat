@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(4-phenylmethoxyphenyl)propan-1-one" "1-(4-(benzyloxy)phenyl)propan-1-one" "4-benzyloxy-propiophenone" "1-[4-(benzyloxy)phenyl]-1-propanone" "1-[4-(benzyloxy)phenyl]propan-1-one" "1-propanone, 1-[4-(phenylmethoxy)phenyl]-" "1-[4-(phenylmethoxy)phenyl]propan-1-one" "4'-(benzyloxy)propiophenone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -156780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     598.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=65110.0
 }

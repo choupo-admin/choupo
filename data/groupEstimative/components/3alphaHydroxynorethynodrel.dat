@@ -35,6 +35,7 @@ groups
 aliases     ( "(3r,8r,9s,13s,14s,17r)-17-ethynyl-13-methyl-2,3,4,6,7,8,9,11,12,14,15,16-dodecahydro-1h-cyclopenta[a]phenanthrene-3,17-diol" "3-alpha-hydroxynorethynodrel" "17alpha-ethynylestr-5(10)-ene-3alpha,17beta-diol" "19-norpregn-5(10)-en-20-yne-3,17-diol, (3alpha,17alpha)-" "17alpha-ethynyl-estr-5(10)-ene-3alpha,17beta-diol" "17-alpha-ethynyl-estr-5(10)-ene-3-alpha,17-beta-diol" "19-nor-17-alpha-pregn-5(10)-en-20-yne-3-alpha,17-diol" "19-nor-17alpha-pregn-5(10)-en-20-yne-3alpha-17beta-diol" "19-norpregn-5(10)-en-20-yne-3,17-diol, (3-alpha,17-alpha)-" "19-nor-17alpha-pregn-5(10)-en-20-yne-3alpha,17-diol" "19-nor-17alpha-pregn-5(10)-en-20-yne-3alpha,17beta-diol" "19-nor-17alpha-pregn-5(10)-en-20-yne-3alpha,17-diol (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -183650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     749.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=233750.0
 }

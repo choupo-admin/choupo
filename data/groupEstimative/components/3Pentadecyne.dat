@@ -35,6 +35,7 @@ groups
 aliases     ( "pentadec-3-yne" "agn-pc-03mdob" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -80630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     712.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=278220.0
 }

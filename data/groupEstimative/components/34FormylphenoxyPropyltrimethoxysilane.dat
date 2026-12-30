@@ -40,6 +40,7 @@ groups
 aliases     ( "4-(3-trimethoxysilylpropoxy)benzaldehyde" "benzaldehyde,4-[3-(trimethoxysilyl)propoxy]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -650640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     802.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-319440.0
 }

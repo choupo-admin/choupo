@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-bis(bromanyl)thiophene" "2,3-dibromo thiophene" "thiophene, 2,3-dibromo-" "2,3-dibromthiophen" "2 3-dibromothiophene" "thiophene,3-dibromo-" "atrjnsfqbykfsm-uhfffaoysa-" "2,3-dibromothiophene, tech" "thiophene, 2,3-dibromo- (8ci)(9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   145470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     368.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=136220.0
 }

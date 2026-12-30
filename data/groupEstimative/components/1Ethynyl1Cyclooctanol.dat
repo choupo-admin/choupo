@@ -35,6 +35,7 @@ groups
 aliases     ( "1-ethynylcyclooctan-1-ol" "cyclooctanol, 1-ethynyl-" "1-ethynylcyclooctanol" "1-aethinyl-cyclooctanol-(1) [german]" "1-aethinyl-cyclooctanol-(1)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -52820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     644.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=114330.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[(4-chlorophenyl)-phenyl-methyl]-4-methyl-1,4-diazepane" "homoclomine" "curosajin" "homodamon" "homorestar" "lysilan" "sankumin" "wicron" "homochlorocyclizine" "cromon s (base)" "homoginin (free base)" "homoclomin (free base)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   220960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     725.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=575740.0
 }

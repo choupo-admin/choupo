@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-5-phenyl-phenol" "2-chloro-5-phenyl-phenol" "4-chloro[1,1'-biphenyl]-3-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -22470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     464.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=98800.0
 }

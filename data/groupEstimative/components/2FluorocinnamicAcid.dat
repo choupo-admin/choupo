@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-3-(2-fluorophenyl)prop-2-enoic acid" "cinnamic acid, o-fluoro-" "o-fluorocinnamic acid" "2-propenoic acid, 3-(2-fluorophenyl)-" "(2e)-3-(2-fluorophenyl)prop-2-enoic acid" "3-(2-fluorophenyl)prop-2-enoic acid" "(2e)-3-(2-fluorophenyl)acrylic acid" "trans-2-fluorocinnamic acid" "(2e)-3-(2-fluorophenyl)-2-propenoic acid" "3-(2-fluorophenyl)acrylic acid" "3-(2-fluoro-phenyl)-acrylic acid" "3-(2-fluorophenyl)-2-propenoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -433190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     472.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-330820.0
 }

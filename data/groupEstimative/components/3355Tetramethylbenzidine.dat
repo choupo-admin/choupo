@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(4-azanyl-3,5-dimethyl-phenyl)-2,6-dimethyl-aniline" "3,5,3',5'-tetramethylbenzidine" "tmb substrate" "tmb plus" "bm blue" "tmb, insoluble" "tmb, soluble" "tmb-e" "tmb/h" "tmb/m" "tetramethylbenzidin" "tmb" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   98250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     632.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=383780.0
 }

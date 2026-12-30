@@ -40,6 +40,7 @@ groups
 aliases     ( "triethoxy(2-methylpropyl)silane" "isobutyltriethoxysilane" "silane, triethoxy(2-methylpropyl)-" "triethoxyisobutylsilane" "(2-methylpropyl)triethoxysilane" "silane,triethoxy(2-methylpropyl)-" "i482" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -763290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     696.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-388880.0
 }

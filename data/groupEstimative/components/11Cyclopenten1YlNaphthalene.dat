@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(cyclopenten-1-yl)naphthalene" "naphthalene, 1-(1-cyclopenten-1-yl)-" "1-(1-cyclopentenyl)-naphthalene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   190330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     467.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=349440.0
 }

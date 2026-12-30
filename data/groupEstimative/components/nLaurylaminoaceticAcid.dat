@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(dodecylamino)ethanoic acid" "dodecylglycine" "n-dodecylglycine" "glycine, n-dodecyl-" "2-(dodecylamino)acetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -629090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     795.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-187520.0
 }

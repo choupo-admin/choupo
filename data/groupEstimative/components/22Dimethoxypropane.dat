@@ -35,6 +35,7 @@ groups
 aliases     ( "acetone dimethyl acetal" "propane, 2,2-dimethoxy-" "acetone, dimethyl acetal" "acetone dimethyl ketal" "acetone-dimethyl acetal" "acetone dimethylacetal" "propane,2-dimethoxy-" "acetone, dimethyl acetal (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -419720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     334.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-215940.0
 }

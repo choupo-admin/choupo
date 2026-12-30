@@ -35,6 +35,7 @@ groups
 aliases     ( "non-1-ene" "n-non-1-ene" "nonylene" "alpha-nonene" "nonene (petroleum)" "alkenes, c8-10, c9-rich" "alkenes, c8-1o, c9-rich" "1-n-none" "alkenes, c6-12 alpha-" "(c6-c12) alpha-olefin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -103660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     501.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=112740.0
 }

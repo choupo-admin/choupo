@@ -35,6 +35,7 @@ groups
 aliases     ( "3-chloranyl-4-fluoranyl-benzoic acid" "4-fluoro-3-chlorobenzoic acid" "4-fluoro-3-chlorobenzoyl acid" "3-chloro-4-fluoro-benzoic acid" "403-16-7 3-chloro-4-fluorobenzoic acid" "3-chloro-4-fluorobenzoicacid" "benzoicacid, 3-chloro-4-fluoro-" "benzoic acid, 3-chloro-4-fluoro-" "4-fluoro-3-chloro benzoyl acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -536340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     428.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-449440.0
 }

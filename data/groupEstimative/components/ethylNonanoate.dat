@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl pelargonate" "nonanoic acid, ethyl ester" "ethyl nonylate" "wine ether" "nonanoic acid ethyl ester" "ethyl nonanoate (natural)" "nonylic acid ethyl ester" "pelargonic acid ethyl ester" "ethyln-nonanoate;ethyl pelargonate;ethyl nonylate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -587650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     635.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-268630.0
 }

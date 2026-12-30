@@ -35,6 +35,7 @@ groups
 aliases     ( "3,7-dimethylocta-1,6-dien-3-yl 2-methylpropanoate" "linalool, isobutyrate" "linalool isobutyrate" "1,5-dimethyl-1-vinyl-4-hexenyl isobutyrate" "linalyl 2-methylpropanoate" "3,7-dimethyl-1,6-octadienyl isobutyrate" "1,5-dimethyl-1-vinylhex-4-enyl isobutyrate" "3,7-dimethyl-1,6-octadien-3-ol isobutyrate" "3,7-dimethyl-1,6-octadien-3-yl isobutyrate" "3,7-dimethyl-1,6-octadien-3-yl isobutanoate" "(1)-1,5-dimethyl-1-vinylhex-4-enyl isobutyrate" "1,6-octadien-3-ol, 3,7-dimethyl-, isobutyrate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -430740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     688.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-83460.0
 }

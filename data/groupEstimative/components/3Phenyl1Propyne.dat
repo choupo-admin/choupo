@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-2-ynylbenzene" "(2-propynyl)benzene" "benzylacetylene" "propargylbenzene" "prop-2-ynyl-benzene" "benzene, 2-propynyl-" "prop-2-yn-1-ylbenzene" "1-propyne, 3-phenyl-" "benzene, (2-propynyl)-" "agn-pc-00e9s5" "1,1-dideuterioprop-2-ynylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   299340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     369.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=360380.0
 }

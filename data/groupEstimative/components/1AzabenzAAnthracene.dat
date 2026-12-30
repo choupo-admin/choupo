@@ -35,6 +35,7 @@ groups
 aliases     ( "naphtho[2,3-h]quinoline" "naphtho(2,3-h)quinoline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   425380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     385.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=582410.0
 }

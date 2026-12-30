@@ -35,6 +35,7 @@ groups
 aliases     ( "hexadecanoic acid" "cetylic acid" "palmitate" "n-hexadecanoic acid" "hexadecylic acid" "hydrofol" "n-hexadecoic acid" "1-pentadecanecarboxylic acid" "c16 fatty acid" "palmitinic acid" "hexaectylic acid" "pentadecanecarboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -723840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     832.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-260070.0
 }

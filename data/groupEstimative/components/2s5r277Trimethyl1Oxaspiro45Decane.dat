@@ -35,6 +35,7 @@ groups
 aliases     ( "trans-6-methylene-2,10,10-trimethyl-1-oxaspiro(4.5)decane" "(3s,5r)-3,9,9-trimethyl-4-oxaspiro[4.5]decane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -291910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     567.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=18450.0
 }

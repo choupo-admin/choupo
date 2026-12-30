@@ -35,6 +35,7 @@ groups
 aliases     ( "phenol, 3,4,5-trimethyl-" "1-hydroxy-3,4,5-trimethylbenzene" "3,4,5-hemimellitenol" "5-hydroxy-1,2,3-trimethylbenzene" "3,5-hemimellitenol" "3,5-trimethylphenol" "3,4,5-trimethyl-phenol" "phenol,3,4,5-trimethyl-" "1-hydroxy-3,5-trimethylbenzene" "5-hydroxy-1,3-trimethylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -192810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     414.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-36570.0
 }

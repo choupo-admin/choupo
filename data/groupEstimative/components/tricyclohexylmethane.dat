@@ -35,6 +35,7 @@ groups
 aliases     ( "dicyclohexylmethylcyclohexane" "methane, tricyclohexyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -277810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     795.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=180010.0
 }

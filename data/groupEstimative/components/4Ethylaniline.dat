@@ -35,6 +35,7 @@ groups
 aliases     ( "p-ethylaniline" "benzenamine, 4-ethyl-" "aniline, p-ethyl-" "4-ethylphenylamine" "aniline, 4-ethyl-" "1-amino-4-ethylbenzene" "p-ethylaminobenzene" "4-aminoethylbenzene" "aniline, p-ethyl- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   50400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     406.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=185710.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethynyl-1,3,5-trimethyl-benzene" "1-ethynyl-2,4,6-trimethylbenzene" "2-ethynyl-1,3,5-trimethylbenzene" "benzene, 2-ethynyl-1,3,5-trimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   223650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     429.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=348330.0
 }

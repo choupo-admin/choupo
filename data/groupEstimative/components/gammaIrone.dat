@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-4-[(1s,3r)-2,2,3-trimethyl-6-methylidene-cyclohexyl]but-3-en-2-one" "3-buten-2-one, 4-(2,2,3-trimethyl-6-methylenecyclohexyl)-" "(e)-4-[(1s,3r)-2,2,3-trimethyl-6-methylidenecyclohexyl]but-3-en-2-one" "4-(2,2,3-trimethyl-6-methylenecyclohexyl)-3-buten-2-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -214530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     649.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=74920.0
 }

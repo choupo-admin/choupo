@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(2-oxidanylpropyl)octanamide" "octanamide, n-(2-hydroxypropyl)-" "caprylic isopropanolamide" "caprylic monoisopropanolamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -486990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     693.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-137050.0
 }

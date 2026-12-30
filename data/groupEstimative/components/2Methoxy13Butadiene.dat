@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxybuta-1,3-diene" "1,3-butadiene, 2-methoxy-" "1,3-butadiene,2-methoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -37680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     348.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=53350.0
 }

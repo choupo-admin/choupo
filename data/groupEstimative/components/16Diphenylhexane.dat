@@ -35,6 +35,7 @@ groups
 aliases     ( "6-phenylhexylbenzene" "hexane, 1,6-diphenyl-" "benzene, 1,1'-(1,6-hexanediyl)bis-" "hexane,6-diphenyl-" "(6-phenylhexyl)benzene" "benzene,1'-(1,6-hexanediyl)bis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   58210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     644.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=325500.0
 }

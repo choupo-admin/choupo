@@ -35,6 +35,7 @@ groups
 aliases     ( "dipropyl butanedioate" "di-n-propyl succinate" "succinic acid, dipropyl ester" "butanedioic acid, dipropyl ester" "dipropyl butane-1,4-dioate" "dipropylester kyseliny jantarove" "succinic acid di-n-propyl ester" "di-n-propyl ethane-1,2-dicarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -884290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     648.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-587420.0
 }

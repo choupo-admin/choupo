@@ -35,6 +35,7 @@ groups
 aliases     ( "phenylcyclopentylamine" "n-cyclopentyl-n-phenylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   80110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     468.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=280090.0
 }

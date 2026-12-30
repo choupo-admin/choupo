@@ -35,6 +35,7 @@ groups
 aliases     ( "(4r,4as,7ar,12bs)-3-(cyclopropylmethyl)-4a,9-bis(oxidanyl)-2,4,5,6,7a,13-hexahydro-1h-4,12-methanobenzofuro[3,2-e]isoquinoline-7-one" "celupan" "vivitrex" "vivitrol" "revia" "depade" "naltrexonum" "naltrexona" "n-cyclopropylmethylnoroxymorphone" "naltrexonum [inn-latin]" "morviva" "vivitrol (tn)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -373610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     447.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=126170.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 4-(diethylamino)benzoate" "ethyl 4-diethylaminobenzoate" "ethyl 4-(n,n-diethylamino)benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -336340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     617.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-38230.0
 }

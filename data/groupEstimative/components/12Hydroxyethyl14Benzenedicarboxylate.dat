@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(2-hydroxyethoxycarbonyl)benzoic acid" "1,4-Benzenedicarboxylic acid, 1-(2-hydroxyethyl) ester" "1,4-Benzenedicarboxylic acid, mono(2-hydroxyethyl) ester" "1,4-Benzenedicarboxylic acid, mono(2-hydroxyethyl) ester (9CI)" "2-hydroxyethyl hydrogen terephthalate" "2-hydroxyethyl terephthalate" "2-hydroxyethylterephthalate" "2-hydroxyethyl hydrogen terephthalate" "ethylene glycol terephthalate (1:1)" "ethylene glycol, hydrogen terephthalate (1:1)" "ethylene glycol, mono(hydrogen terephthalate)" "ethylene glycol-terephthalic acid monoester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -844450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     588.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-655000.0
 }

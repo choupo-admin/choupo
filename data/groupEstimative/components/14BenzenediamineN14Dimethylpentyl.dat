@@ -35,6 +35,7 @@ groups
 aliases     ( "n4-(5-methylhexan-2-yl)benzene-1,4-diamine" "1,4-benzenediamine, n1-(1,4-dimethylpentyl)-" "4-n-(5-methylhexan-2-yl)benzene-1,4-diamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -9890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     623.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=312320.0
 }

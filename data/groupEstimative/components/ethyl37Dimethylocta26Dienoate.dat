@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-octadienoic acid, 3,7-dimethyl-, ethyl ester" "2,6-octadienoic acid, 3,7-dimethyl-, ethyl ester, (2e)-" "2,6-octadienoic acid,3,7-dimethyl-, ethyl ester, (2e)-" "2,6-octadienoicacid, 3,7-dimethyl-, ethyl ester, (e)-; ethyl (e)-geranate; ethyl geranate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -393430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     653.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-116870.0
 }

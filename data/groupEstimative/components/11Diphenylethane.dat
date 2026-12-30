@@ -35,6 +35,7 @@ groups
 aliases     ( "1-phenylethylbenzene" "benzene, 1,1'-ethylidenebis-" "benzene, (phenylethyl)-" "ethane, 1,1-diphenyl-" "(phenylethyl)benzene" "ethane,1-diphenyl-" "1-phenyl-ethyl-benzene" "(1-phenylethyl)benzene" "benzene,1'-ethylidenebis-" "1, as-" "1,1'-ethane-1,1-diyldibenzene" "ethane, 1,1-diphenyl- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   135490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     478.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=289380.0
 }

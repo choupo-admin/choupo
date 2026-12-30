@@ -35,6 +35,7 @@ groups
 aliases     ( "1-ethyl-4-(2-phenylethyl)benzene" "Bibenzyl, 4-ethyl- (7CI,8CI)" "ethyl(phenylethyl)benzene" "ethyl diphenylethane" "benzene,1-ethyl-4-(2-phenylethyl)-" "NS00006961" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   88020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     560.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=299030.0
 }

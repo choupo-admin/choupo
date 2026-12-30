@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-bis(prop-2-enoxy)propane" "propane, 2,2-di(2-propenyloxy)" "1-propene, 3,3'-((1-methylethylidene)bis(oxy))bis-" "1-propene, 3,3'-[(1-methylethylidene)bis(oxy)]bis-" "propane, 2,2-diallyloxy" "3,3'-((1-methylethylidene)bis(oxy))bispropene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -251420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-6580.0
 }

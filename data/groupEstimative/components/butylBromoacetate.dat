@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl 2-bromanylethanoate" "acetic acid, bromo-, butyl ester" "butyl 2-bromoacetate" "butyl 2-bromoacetate;acetic acid, 2-bromo-, butyl ester;acetic acid, bromo-, butyl ester;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -458120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     492.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-296410.0
 }

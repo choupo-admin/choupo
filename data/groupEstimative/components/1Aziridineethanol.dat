@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(aziridin-1-yl)ethanol" "1-azirdineethanol" "ethanol, 2-(1-aziridinyl)-" "2-(1-aziridinyl)ethanol" "1-(2-hydroxyethyl)ethylenimine" "2-(azidin-1-yl)ethanol" "n-(2-hydroxyethyl)aziridine" "n-(hydroxyethyl)ethyleneimine" "n-(2-hydroxyethyl)ethylenimine" "n-(2-hydroxyethyl)ethyleneimine" "hydroxyethylethyleneimine" "2-hydroxy-1-ethylaziridine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -111290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     310.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=37320.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "chloromethyl 4-chloranyldodecanoate" "4-chlorododecanoic acid, chloromethyl ester" "dodecanoic acid, 4-chloro-, chloromethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -665690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     770.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-278090.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "hex-3-yne" "diethylacetylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   105130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     361.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=202440.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "hexa-1,3-diene" "1,3-hexadiene" "1,3-hexadiene, mixture of cis and trans" "1,3-hexadiene, (3z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   75480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     378.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=167700.0
 }

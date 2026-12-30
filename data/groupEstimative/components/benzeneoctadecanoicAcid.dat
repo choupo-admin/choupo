@@ -35,6 +35,7 @@ groups
 aliases     ( "18-phenyloctadecanoic acid" "phenylstearic acid" "octadecanoic acid, phenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -652430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1037.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-80300.0
 }

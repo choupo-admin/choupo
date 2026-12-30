@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylidenebutanedioic acid" "methylenesuccinic acid" "2-methylenesuccinic acid" "methylenebutanedioic acid" "butanedioic acid, methylene-" "propylenedicarboxylic acid" "succinic acid, methylene-" "2-propene-1,2-dicarboxylic acid" "itaconate" "itaconic acid polymers" "poly(itaconic acid)" "itaconic acid polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -731430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     448.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-617310.0
 }

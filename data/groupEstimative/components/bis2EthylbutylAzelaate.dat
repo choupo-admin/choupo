@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(2-ethylbutyl) nonanedioate" "di-2-ethylbutyl azelate" "bis(2-ethylbutyl) azelate" "nonanedioic acid,1,9-bis(2-ethylbutyl) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1121890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1057.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-499680.0
 }

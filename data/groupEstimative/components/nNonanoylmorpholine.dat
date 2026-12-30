@@ -35,6 +35,7 @@ groups
 aliases     ( "1-morpholin-4-ylnonan-1-one" "4-nonanoylmorpholine" "pelargonic morpholide" "n-morpholino nonanamide" "n-pelargonyl morpholide" "4-morpholinenonylic acid" "morpholine, 4-nonanoyl-" "pelargonic acid morpholide" "4-(1-oxononyl)morpholine" "morpholine, 4-(1-oxononyl)-" "1-nonanone, 1-(4-morpholino)-" "4-morpholinenonylic acie" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -407880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     645.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1420.0
 }

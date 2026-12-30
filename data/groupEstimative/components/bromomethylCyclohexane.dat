@@ -35,6 +35,7 @@ groups
 aliases     ( "bromomethylcyclohexane" "cyclohexylmethyl bromide" "bromocyclohexylmethane" "cyclohexane, (bromomethyl)-" "cyclohexylmethylbromide" "agn-pc-00gtfe" "1-cyclohexyl-1-bromo-methane" "(bromomethyl) cyclohexane" "(bromomethyl)cyclohexane;1-cyclohexyl-1-bromo-methane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -107160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     449.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=46830.0
 }

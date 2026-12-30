@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(2-hydroxyethyl)-2,4-bis(oxidanyl)benzamide" "2,4-dihydroxybenzoic ethanolamide" "benzamide, 2,4-dihydroxy-n-(2-hydroxyethyl)-" "(2,4-dihydroxyphenyl)-n-(2-hydroxyethyl)carboxamide" "n-(2-hydroxyethyl)-.beta.-resorcylamide" "s340" "benzamide,2,4-dihydroxy-n-(2-hydroxyethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -558520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     571.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-348280.0
 }

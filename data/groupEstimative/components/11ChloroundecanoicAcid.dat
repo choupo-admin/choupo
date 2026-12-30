@@ -35,6 +35,7 @@ groups
 aliases     ( "11-chloranylundecanoic acid" "undecanoic acid, 11-chloro-" "11-chloroundecanoicacid" "kyselina 11-chlorundekanova" "undecanoic acid,11-chloro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -636380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     671.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-314100.0
 }

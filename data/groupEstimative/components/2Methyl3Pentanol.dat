@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylpentan-3-ol" "3-pentanol, 2-methyl-" "ethyl isopropyl carbinol" "propanol, 1-isopropyl-" "agn-pc-04y27o" "istjmqshilqaec-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -329960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     421.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-142060.0
 }

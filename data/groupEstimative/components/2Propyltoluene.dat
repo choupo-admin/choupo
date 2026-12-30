@@ -35,6 +35,7 @@ groups
 aliases     ( "1-methyl-2-propyl-benzene" "1-methyl-2-propylbenzene" "benzene, 1-methyl-2-propyl-" "toluene, o-propyl-" "o-propyltoluene" "2-n-propyltoluene" "1-methyl-2-n-propylbenzene" "toluene, o-propyl- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -24670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     432.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=136100.0
 }

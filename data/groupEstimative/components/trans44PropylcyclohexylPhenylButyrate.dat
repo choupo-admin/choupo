@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-(4-propylcyclohexyl)phenyl] butanoate" "butanoic acid,4-(trans-4-propylcyclohexyl)phenyl ester" "butanoicacid, 4-(4-propylcyclohexyl)phenyl ester, trans-;4-(trans-4-propylcyclohexyl)phenyl propylcarboxylate;p-trans-4-propylcyclohexylphenyl butyrate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -493730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     761.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-81750.0
 }

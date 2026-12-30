@@ -35,6 +35,7 @@ groups
 aliases     ( "pyridine-2,4-dicarboxylic acid" "lutidinic acid" "2,4-lutidinic acid" "pd2" "pyridine carboxylate, 6a" "2,4-pyridine dicarboxylic acid" "brd-k36162096-001-03-0" "brd-k36162096-001-04-8" "2,4-piperidine dicarboxylate;piperidine-2,4-dicarboxylic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -630500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     435.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-499930.0
 }

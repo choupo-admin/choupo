@@ -35,6 +35,7 @@ groups
 aliases     ( "nonadecan-1-ol" "nonadecyl alcohol" "nonadecanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -587720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     946.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-27720.0
 }

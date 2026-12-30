@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(dithiophen-2-ylmethylidene)-1-methyl-piperidine;2-oxidanylpropane-1,2,3-tricarboxylic acid" "asverin citrate" "asverine citrate" "asverin-c" "tipepidine citrate" "at 327 citrate" "1-methyl-3-(di-2-thienylmethylene)piperidine citrate" "3-(di-2-thienylmethylene)-1-methylpiperidine citrate" "piperidine, 3-(di-2-thienylmethylene)-1-methyl-, citrate (1:1)" "piperidine, 3-(di-2-thienylmethylene)-1-methyl-, 2-hydroxy-1,2,3-propanetricarboxylate (1:1)" "tipepidine citrate (jan)" "5169-78-8 (parent)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1125250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1151.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-683760.0
 }

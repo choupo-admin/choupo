@@ -35,6 +35,7 @@ groups
 aliases     ( "4,7,13,16,21-pentaoxa-1,10-diazabicyclo[8.8.5.]tricosane" "4,7,13,16,21-pentaoxa-1,10-diazabicyclo(8.8.5)tricosane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -804630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     757.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-169780.0
 }

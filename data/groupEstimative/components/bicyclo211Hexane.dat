@@ -35,6 +35,7 @@ groups
 aliases     ( "bicyclo(2.1.1)hexane" "bicyclo[2.1.1]hexane(7ci,8ci,9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -21570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     209.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=121140.0
 }

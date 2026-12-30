@@ -35,6 +35,7 @@ groups
 aliases     ( "hexanoic acid, dodecyl ester" "we(12:0/6:0)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -732130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     908.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-209690.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3-chloranyl-4-methoxy-aniline" "3-chloro-p-anisidine" "p-anisidine, 3-chloro-" "2-chloro-4-aminoanisole" "3-chloroanisidine" "3-chloro-4-methoxybenzenamine" "ocpa" "orthochloroparanisidine" "benzenamine, 3-chloro-4-methoxy-" "3-chloro-4-methoxy-phenylamine" "3-chloro-para-anisidine (nh2=1)" "3-chloro-4-methoxyphenylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -88390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     406.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=50730.0
 }

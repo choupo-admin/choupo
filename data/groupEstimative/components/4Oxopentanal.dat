@@ -35,6 +35,7 @@ groups
 aliases     ( "4-oxidanylidenepentanal" "pentanal, 4-oxo-" "levulinaldehyde" "4-oxo-pentanal" "agn-pc-0d8w6d" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -344690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     396.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-237220.0
 }

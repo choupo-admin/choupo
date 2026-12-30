@@ -35,6 +35,7 @@ groups
 aliases     ( "4-ethenyl-4-methyl-1-propan-2-yl-3-prop-1-en-2-yl-cyclohexene" "p-menth-3-ene, 2-isopropenyl-1-vinyl-, (1s,2r)-(-)-" "cyclohexene, 4-ethenyl-4-methyl-3-(1-methylethenyl)-1-(1-methylethyl)-" "agn-pc-00jmza" "4-ethenyl-4-methyl-1-propan-2-yl-3-prop-1-en-2-ylcyclohexene" "4-ethenyl-4-methyl-1-(propan-2-yl)-3-(prop-1-en-2-yl)cyclohexene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -21610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     670.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=271690.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-3-[3-(trifluoromethyl)phenyl]prop-2-enoic acid" "3-trifluoromethylcinnamic acid" "trans-3-(trifluoromethyl)cinnamic acid" "3-(3-(trifluoromethyl)phenyl)acrylic acid" "3-[3-(trifluoromethyl)phenyl]acrylic acid" "3-trifluoromethyl cinnamic acid" "m-(trifluoromethyl)cinnamic acid" "(e)-m-(trifluoromethyl)cinnamic acid" "(2e)-3-[3-(trifluoromethyl)phenyl]prop-2-enoic acid" "(e)-3-(trifluoromethyl)cinnamic acid" "3-[3-(trifluoromethyl)phenyl]prop-2-enoic acid" "3-(3-(trifluoromethyl)phenyl)-2-propenoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -854800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     535.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-709180.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-methyl-4-prop-1-en-2-yl-cyclohex-2-en-1-ol" "cis-p-menth-2,8-dienol" "cis-p-mentha-2,8-dien-1-ol" "4-isopropenyl-1-methyl-2-cyclohexen-1-ol" "2-cyclohexen-1-ol, 1-methyl-4-(1-methylethenyl)-, trans-" "(+)-(1s,4r)-p-mentha-2,8-dien-1-ol" "agn-pc-00axxg" "2-cyclohexen-1-ol, 1-methyl-4-(1-methylethenyl)-, (1r,4r)-rel-" "trans-p-2,8-menthadien-1-ol" "(e)-p-menth-2,8-dien-1-ol" "p-mentha-2,8-dien-1-ol(7ci,8ci)" "1-methyl-4-prop-1-en-2-ylcyclohex-2-en-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -179320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     546.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=17000.0
 }

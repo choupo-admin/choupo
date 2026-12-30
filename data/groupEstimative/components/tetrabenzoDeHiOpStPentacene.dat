@@ -35,6 +35,7 @@ groups
 aliases     ( "tetrabenzo[de,hi,op,st]pentacene" "1,9:5,10-di(perinaphthylene)anthracene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   848790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     454.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=1122080.0
 }

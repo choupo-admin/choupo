@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-diethylnaphthalen-1-amine" "1-(diethylamino)naphthalene" "diethyl-.alpha.-naphthylamine" "n,n-diethyl-1-aminonaphthalene" "1-naphthalenamine, n,n-diethyl-" "diethyl-alpha-naphthylamine" "1-naphthylamine,n-diethyl-" "1-naphthalenamine,n-diethyl-" "n,n-diethyl-alpha-naphthylamine" "n,n-diethyl-.alpha.-naphthylamine" "1-naphthylamine, n,n-diethyl- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   151370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     495.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=387210.0
 }

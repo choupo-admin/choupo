@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethylcyclohexanamine;2-oxidanylpropanoic acid" "n,n-dimethylcyclohexanaminium2-hydroxypropanoate" "n,n-dimethylcyclohexanamine; 2-hydroxypropanoic acid" "n,n-dimethylcyclohexylamine, lactate salt" "2-hydroxypropanoic acid - n,n-dimethylcyclohexanamine (1:1)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -767920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     772.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-410960.0
 }

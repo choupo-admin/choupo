@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2,3,3a,4,5-hexahydroacenaphthylene" "hexahydroacenaphthylene" "acenaphthylene, 1,2,2a,3,4,5-hexahydro-" "acenaphthene, 2a,3,4,5-tetrahydro-" "1,2,3,4,5,2a-hexahydroacenaphthylene" "tetraphthen" "(1-4)-tetrahydroacenaphthene" "2a,4,5-tetrahydroacenaphthene" "acenaphthene,3,4,5-tetrahydro-" "acenaphthylene,2,2a,3,4,5-hexahydro-" "tetraphthene;3,4,5,11-tetrahydroacenaphthene;tetrahydroacenaphthene;hexahydroacenaphthylene;3,4,5,11-thtrahydroacenaphthene;3,4,5,11-tetrahydroacenaphthene 95+%" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   88520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     366.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=272520.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "phenylmethanamine" "benzenemethanamine" "alpha-aminotoluene" "monobenzylamine" "1-phenylmethanamine" "(phenylmethyl)amine" "(aminomethyl)benzene" "phenylmethylamine" "moringine" "n-benzylamine" "omega-aminotoluene" "benzyl amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   82510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     373.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=186920.0
 }

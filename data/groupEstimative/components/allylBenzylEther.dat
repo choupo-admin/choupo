@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-2-enoxymethylbenzene" "benzene, [(2-propenyloxy)methyl]-" "benzene, ((2-propenyloxy)methyl)-" "ether, allyl benzyl" "allyloxy-methyl-benzene" "alpha-(allyloxy)toluene" "1-(allyloxymethyl)benzene" "benzene,[(2-propen-1-yloxy)methyl]-" "benzene,[(2-propenyloxy)methyl]- (9ci);ether, allyl benzyl (6ci,7ci,8ci);((allyloxy)methyl)benzene;3-(benzyloxy)-1-propene;3-(benzyloxy)propene;allylbenzyl ether;benzyl allyl ether;[[(2-propenyl)oxy]methyl]benzene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -19990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     445.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=128570.0
 }

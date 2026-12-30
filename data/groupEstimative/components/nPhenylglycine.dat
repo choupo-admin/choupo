@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylazanylethanoic acid" "anilinoacetic acid" "2-(phenylamino)acetic acid" "glycine, n-phenyl-" "n-phenylaminoacetic acid" "(phenylamino)acetic acid" "glycine, phenyl-" "2-anilinoacetic acid" "phenylaminoacetic acid" "h-dl-phg-oh" "19525-59-8 (potassium salt)" "10265-69-7 (hydrochloride salt)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -268720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     454.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-125630.0
 }

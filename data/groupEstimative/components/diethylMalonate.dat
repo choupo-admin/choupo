@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl propanedioate" "propanedioic acid, diethyl ester" "malonic ester" "malonic acid, diethyl ester" "dicarbethoxymethane" "malonic acid diethyl ester" "carbethoxyacetic ester" "ethyl propanedioate" "ethyl malonate (van)" "ethyl methanedicarboxylate" "methanedicarboxylic acid, diethyl ester" "diethyl propane-1,3-dioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -822370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     531.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-612680.0
 }

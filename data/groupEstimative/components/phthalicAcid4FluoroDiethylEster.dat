@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl 4-fluoranylbenzene-1,2-dicarboxylate" "diethyl 4-fluorobenzene-1,2-dicarboxylate" "1,2-benzenedicarboxylic acid, 4-fluoro-, diethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -908090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     638.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-672240.0
 }

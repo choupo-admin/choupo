@@ -35,6 +35,7 @@ groups
 aliases     ( "hexane-2,5-dione" "2,5-hexanedione" "diacetonyl" "acetonyl acetone" "1,2-diacetylethane" "2,5-diketohexane" "2,5-hexadione" "acetone, acetonyl-" "2,5-hexandione" ".alpha.,.beta.-diacetylethane" "alpha,beta-diacetylethane" "acetone, acetonyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -392330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     443.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-258200.0
 }

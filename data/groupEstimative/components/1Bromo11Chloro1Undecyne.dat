@@ -35,6 +35,7 @@ groups
 aliases     ( "1-bromanyl-11-chloranyl-undec-1-yne" "1-undecyne, 1-bromo-11-chloro-" "1-bromo-11-chloroundec-1-yne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   12520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     640.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=246930.0
 }

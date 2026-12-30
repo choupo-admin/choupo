@@ -35,6 +35,7 @@ groups
 aliases     ( "hept-6-ynoic acid" "hept-6-ynoic acid;" "ofcpmjgtzuvusm-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -246180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-112780.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "octanoic acid, 4-methyl-" "4-methyl-n-octanoic acid" "(+/-)-4-methyloctanoic acid" "4-methyl-octanoic acid" "octanoic acid, 4-methyl-, (r)-" "octanoic acid, 4-methyl-, (4s)-" "4-methylcaprylic acid" "(r,s)-(+/-)-4-methyloctanoic acid" "r584" "4-methylcaprylicacid;4-methyloctanoic acid;hircinoic acid;4-methyl octanoic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -584640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     550.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-321450.0
 }

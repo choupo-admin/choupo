@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethyl-2-phenyl-ethanamide" "n,n-dimethylphenylacetamide" "benzeneacetamide, n,n-dimethyl-" "n,n-dimethylbenzeneacetamide" "phenyl-n,n-dimethylacetamide" "phenylacetic acid n,n-dimethylamide" "acetamide, n,n-dimethyl-2-phenyl-" "benzeneacetamide,n,n-dimethyl-" "acetamide,n-dimethyl-2-phenyl-" "acetamide, n,n-dimethyl-2-phenyl- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -58250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=127590.0
 }

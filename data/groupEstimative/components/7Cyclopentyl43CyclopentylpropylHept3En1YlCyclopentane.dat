@@ -35,6 +35,7 @@ groups
 aliases     ( "[7-cyclopentyl-4-(3-cyclopentylpropyl)hept-3-enyl]cyclopentane" "cyclopentane,1'-[4-(3-cyclopentylpropyl)-3-heptene-1,7-diyl]bis-" "cyclopentane,1,1'-[4-(3-cyclopentylpropyl)-3-heptene-1,7-diyl]bis- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -270460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     967.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=340940.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "naphtho(2,1-a)naphthacene" "dibenzo(c,k)tetraphene" "naphtha(2,1-a)tetracene" "dibenzo[[c,k]tetraphene;naphtho[2,1-a]tetracene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   566030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     493.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=775180.0
 }

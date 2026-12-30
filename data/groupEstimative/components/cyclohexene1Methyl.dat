@@ -35,6 +35,7 @@ groups
 aliases     ( "1-methylcyclohexene" "1-methyl-1-cyclohexene" "cyclohexene, methyl-" "methylcyclohexene" ".alpha.-methylcyclohexene" "2,3,4,5-tetrahydrotoluene" "1-methyl-cyclohexene" "alpha-methylcyclohexene" "1-methylcyclohex-1-ene" "ghl.pd_mitscher_leg0.949" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -66840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     396.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=60550.0
 }

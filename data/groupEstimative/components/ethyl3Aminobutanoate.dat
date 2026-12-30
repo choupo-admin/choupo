@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 3-azanylbutanoate" "ethyl 3-aminobutyrate" "(r)-3-amino-butyric acid ethyl ester" "butanoic acid,3-amino-, ethyl ester, (3r)-" "butanoic acid,3-amino-, ethyl ester" "(s)-3-aminobutyric acid ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -455940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     483.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-246720.0
 }

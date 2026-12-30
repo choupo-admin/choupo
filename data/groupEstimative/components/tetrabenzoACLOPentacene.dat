@@ -35,6 +35,7 @@ groups
 aliases     ( "tetrabenzo[a,c,l,o]pentacene" "tetrabenz[a,c,l,n]pentacene" "tetrabenzo[a,c,l,n]pentacene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   857150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     615.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=1167280.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(5s,6s)-5,6-dihydrobenzo[c]anthracene-5,6-diol" "ba-5,6-trans-dihydrodiol" "benz(a)anthracene-5,6-trans-dihydrodiol" "trans-5,6-dihydrobenz(a)anthracene-5,6-diol" "trans-5,6-dihydroxy-5,6-dihydrobenz(a)anthracene" "benz(a)anthracene-5,6-diol, 5,6-dihydro-, trans-" "benz(a)anthracene, 5,6-dihydro-5,6-dihydroxy-, (e)-" "benz(a)anthracene-5,6-diol, 5,6-dihydro-, trans-( inverted exclamation marka)-" "5,6-dihydrobenz(a)anthracene-5,6-diol trans-(+-)-" "benz(a)anthracene-5,6-diol, 5,6-dihydro-, trans-(+-)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -30970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     466.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=194760.0
 }

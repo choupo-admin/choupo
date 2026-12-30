@@ -35,6 +35,7 @@ groups
 aliases     ( "hexadecan-1-amine" "1-hexadecanamine" "1-hexadecylamine" "cetylamine" "1-aminohexadecane" "n-hexadecylamine" "hexyldecylamine" "palmitamine" "palmitylamine" "palmityl amine" "n-cetylamine" "alamine 6" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -339780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     830.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=150290.0
 }

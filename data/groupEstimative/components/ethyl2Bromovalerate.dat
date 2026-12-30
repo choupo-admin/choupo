@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-bromanylpentanoate" "ethyl 2-bromopentanoate" "ethyl .alpha.-bromovalerate" "pentanoic acid, bromo-, ethyl ester" "ambap615-83-8" "pentanoic acid, 2-bromo-, ethyl ester" "u174" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -484040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     521.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-290430.0
 }

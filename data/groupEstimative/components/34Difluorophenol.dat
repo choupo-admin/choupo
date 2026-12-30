@@ -35,6 +35,7 @@ groups
 aliases     ( "3,4-bis(fluoranyl)phenol" "3,4-difluoro phenol" "3 4-difluorophenol" "phenol, 3,4-difluoro-" "bnpwvujopcghik-uhfffaoysa-" "phenol, 3,4-difluoro-;3,4-difluoro phenol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -511640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     366.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-441820.0
 }

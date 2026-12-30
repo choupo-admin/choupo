@@ -40,6 +40,7 @@ groups
 aliases     ( "n,n-dimethyl-4-trimethylsilyl-aniline" "n,n-dimethyl-4-trimethylsilylaniline" "benzenamine,n,n-dimethyl-4-(trimethylsilyl)-" "aniline,n,n-dimethyl-p-(trimethylsilyl)- (6ci,7ci,8ci);n,n-dimethyl-p-(trimethylsilyl)aniline; [4-(n,n-dimethylamino)phenyl]trimethylsilane;p-(trimethylsilyl)-n,n-dimethylaniline; p-dimethylaminophenyltrimethylsilane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -89400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     614.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=150540.0
 }

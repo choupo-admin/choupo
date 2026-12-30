@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-methoxyphenyl) 4-butylcyclohexane-1-carboxylate" "cyclohexanecarboxylic acid, 4-butyl-, 4-methoxyphenyl ester" "cyclohexanecarboxylic acid, 4-butyl-, 4-methoxyphenyl ester, trans-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -605310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     734.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-195170.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl glycol" "butyl cellosolve" "butoxyethanol" "ethylene glycol monobutyl ether" "ethanol, 2-butoxy-" "n-butoxyethanol" "butyl oxitol" "glycol butyl ether" "3-oxa-1-heptanol" "ethylene glycol butyl ether" "o-butyl ethylene glycol" "dowanol eb" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -451620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-242180.0
 }

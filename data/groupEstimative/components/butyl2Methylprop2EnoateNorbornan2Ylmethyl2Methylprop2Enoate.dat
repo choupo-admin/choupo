@@ -35,6 +35,7 @@ groups
 aliases     ( "3-bicyclo[2.2.1]heptanylmethyl 2-methylprop-2-enoate;butyl 2-methylprop-2-enoate" "3-bicyclo[2.2.1]heptanylmethyl 2-methylprop-2-enoate; butyl 2-methylprop-2-enoate" "2-propenoic acid, 2-methyl-, bicyclo(2.2.1)hept-2-ylmethyl ester, polymer with butyl 2-methyl-2-propenoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -851930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     924.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-347710.0
 }

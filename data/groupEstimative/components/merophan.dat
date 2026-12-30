@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-3-[2-[bis(2-chloroethyl)amino]phenyl]propanoic acid" "o-merphalan" "o-phenylalanine mustard" "o-dl-sarcolysin" "(+-)-o-phenylalanine mustard" "2-[bis(2-chloroethyl)amino]phenylalanine" "ortho-phenylalanine mustard" "o-di-2-chloroethylamino-dl-phenylalanine" "dl-phenylalanine, 2-(bis(2-chloroethyl)amino)-" "3-(o-(bis(beta-chloroethyl)amino)phenyl)-d,l-alanine" "3-(o-(bis(beta-chloroethyl)amino)phenyl)-dl-alanine" "dl-alanine, 3-(o-(bis(2-chloroethyl)amino)phenyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -372300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     727.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-31620.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-methoxypropan-1-ol" "methyl propasol" "arcosolv pm" "solvenon pm" "dowanol pm" "kuraray pgm" "pm (solvent)" "propanol, 1(or 2)-methoxy-" "methyl ether of propylene glycol" "1,2-propanediol, monomethyl ether" "propylenglykol-monomethylaether [german]" "methoxy-1-propanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -415620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     364.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-261460.0
 }

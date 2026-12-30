@@ -35,6 +35,7 @@ groups
 aliases     ( "5-ethyl-2-methyl-piperidine" "copellidine" "copellidin" "piperidine, 5-ethyl-2-methyl-" "2-pipecoline, 5-ethyl-" "2-methyl-5-ethylpiperidine" "3-ethyl-6-methylpiperidine" "copellidine (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -136660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     388.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=120930.0
 }

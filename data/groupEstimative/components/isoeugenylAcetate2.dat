@@ -35,6 +35,7 @@ groups
 aliases     ( "[2-methoxy-4-[(z)-prop-1-enyl]phenyl] ethanoate" "isoeugenyl acetate, (z)-" "[2-methoxy-4-[(z)-prop-1-enyl]phenyl] acetate" "phenol, 2-methoxy-4-(1z)-1-propenyl-, acetate" "phenol, 2-methoxy-4-(1-propenyl)-, acetate, (z)-" "phenol, 2-methoxy-4-(1z)-1-propen-1-yl-, 1-acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -409700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     560.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-191840.0
 }

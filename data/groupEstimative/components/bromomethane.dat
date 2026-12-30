@@ -35,6 +35,7 @@ groups
 aliases     ( "bromanylmethane" "methyl bromide" "methane, bromo-" "embafume" "terabol" "monobromomethane" "methylbromid" "pestmaster" "celfume" "curafume" "iscobrome" "kayafume" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -37640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     246.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-28140.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "pent-3-yn-2-ol" "2-pentyn-4-ol" "(s)-pent-3-yne-2-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -31740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     363.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=54760.0
 }

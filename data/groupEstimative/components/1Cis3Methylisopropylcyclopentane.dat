@@ -35,6 +35,7 @@ groups
 aliases     ( "(1s,3r)-1-methyl-3-propan-2-yl-cyclopentane" "cyclopentane, 1-methyl-3-(1-methylethyl)-, cis" "cis-1-methyl-3-isopropylcyclopentane" "(1s,3r)-1-methyl-3-propan-2-ylcyclopentane" "cyclopentane, 1-methyl-3-(1-methylethyl)-, cis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -194230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     404.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=51300.0
 }

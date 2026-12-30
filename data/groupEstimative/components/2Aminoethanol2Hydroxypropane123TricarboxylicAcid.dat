@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanylethanol;2-oxidanylpropane-1,2,3-tricarboxylic acid" "2-hydroxyethanaminium hydrogen 2-hydroxypropane-1,2,3-tricarboxylate(1:2:1)" "ethanol, 2-amino-, 2-hydroxy-1,2,3-propanetricarboxylate (1:?)" "ethanol, 2-amino-, 2-hydroxy-1,2,3-propanetricarboxylate (salt)" "(2-hydroxyethyl)ammonium dihydrogen citrate" "2-aminoethanol 2-hydroxypropane-1,2,3-tricarboxylate (1:1)" "(2-hydroxyethyl)ammonium dihydrogen citrate;(2-hydroxyethyl)ammoniumdihydrogencitrat" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1650300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     849.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1324360.0
 }

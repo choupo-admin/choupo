@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-propan-2-yloxyethyl)pyridine" "2-(2-(1-methylethoxy)ethyl)pyridine" "2-[2-(1-methylethoxy)ethyl]pyridine" "pyridine, 2-(2-(1-methylethoxy)ethyl)-" "pyridine, 2-[2-(1-methylethoxy)ethyl]-" "pyridine,2-[2-(1-methylethoxy)ethyl]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -117910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     453.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=115340.0
 }

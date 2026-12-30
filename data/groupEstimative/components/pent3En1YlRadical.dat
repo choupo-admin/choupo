@@ -32,6 +32,7 @@ groups
 aliases     ( "(e)-pent-2-ene" "3-pentenyl" "pent-3-enyl" "1-pent-3-enyl" "3-penten-1-yl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   37510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     342.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=119170.0
 }

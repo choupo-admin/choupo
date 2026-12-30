@@ -40,6 +40,7 @@ groups
 aliases     ( "ethane-1,2-diamine;hydrate" "ethylenediamine  monohydrate" "ethylenediamine hydrate" "ethyl enediamine hydrate" "1,2-ethanediamine, monohydrate" "ethylenediamine monohydrate [mi]" "ethylenediamine,monohydrate (8ci);ethylenediamine hydrate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -17030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     570.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=98860.0
 }

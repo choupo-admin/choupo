@@ -35,6 +35,7 @@ groups
 aliases     ( "hept-2-enal" "2-heptenal, (2e)-" "tran-2-heptonal" "2-heptenal, (2z)-" "2-hepten-1-al;butylacrolein" "2-heptenal,(e)- (8ci);(2e)-2-heptenal;(2e)-heptenal;(e)-2-hepten-1-al;(e)-2-heptenal;2-trans-heptenal;n-hept-trans-2-enal;trans-2-hepten-1-al;trans-2-heptenal;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -156170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     440.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-11240.0
 }

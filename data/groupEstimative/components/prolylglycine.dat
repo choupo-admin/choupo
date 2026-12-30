@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(pyrrolidin-2-ylcarbonylamino)ethanoic acid" "pro-gly" "l-prolylglycine" "l-prolylgycine" "l-prolyl-l-glycine" "glycine, n-l-prolyl-" "(pyrrolidin-2-ylformamido)acetic acid" "glycine, n-l-prolyl- (8ci)(9ci)" "2-(pyrrolidin-2-ylcarbonylamino)acetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -498900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     492.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-251120.0
 }

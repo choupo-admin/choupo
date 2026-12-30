@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-octanedione" "octanedione" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -433610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     521.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-241360.0
 }

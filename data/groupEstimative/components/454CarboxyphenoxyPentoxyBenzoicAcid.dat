@@ -35,6 +35,7 @@ groups
 aliases     ( "4,4'-[1,5-pentanediylbis(oxy)] bisbenzoic acid" "4,4'-[1,5-pentanediylbis(oxy)]bisbenzoic acid" "benzoicacid, 4,4'-[1,5-pentanediylbis(oxy)]bis-" "benzoicacid, 4,4'-(pentamethylenedioxy)di- (6ci,8ci);4,4'-[pentane-1,5-diylbis(oxy)]dibenzoic acid;4,4'-[1,5-pentanediylbis(oxy)] bisbenzoic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -950350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     799.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-583160.0
 }

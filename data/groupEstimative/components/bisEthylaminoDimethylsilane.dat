@@ -40,6 +40,7 @@ groups
 aliases     ( "n-[ethylamino(dimethyl)silyl]ethanamine" "n,n'-diethyl-1,1-dimethylsilanediamine" "silanediamine, n,n'-diethyl-1,1-dimethyl-" "silanediamine,n,n'-diethyl-1,1-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -171850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     597.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=73660.0
 }

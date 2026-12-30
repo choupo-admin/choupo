@@ -35,6 +35,7 @@ groups
 aliases     ( "2-fluoranyl-4-(trifluoromethyl)benzoic acid" "alpha,alpha,alpha,2-tetrafluoro-p-toluic acid" "4-carboxy-3-fluorobenzotrifluoride" "2-fluoro-4-trifluoromethylbenzoic acid" "2-fluoro-4-trifluoromethyl benzoic acid" "a," "a," "a,2-tetrafluoro-p-toluic acid" "2-fluoro-4-(trifluoromethyl)benzoicacid;" "n612" "2-fluoro-4-(trifluoromethyl)-benzoic acid" "benzoic acid,2-fluoro-4-(trifluoromethyl)-" "benzoic acid, 2-fluoro-4-(trifluoromethyl)-" "4-carboxy-alpha,alpha,alpha,3-tetrafluorotoluene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1138320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     489.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1010680.0
 }

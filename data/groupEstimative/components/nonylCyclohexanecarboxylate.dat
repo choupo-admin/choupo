@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohexanecarboxylic acid, nonyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -636530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     800.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-202080.0
 }

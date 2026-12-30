@@ -35,6 +35,7 @@ groups
 aliases     ( "n-methyl-2-phenyl-n-(2-phenylethyl)ethanamine" "benzeneethanamine, n-methyl-n-(2-phenylethyl)-" "n-methyl-n-phenethyl-2-phenylethanamine" "demelverina" "demelverinum" "methphenethamin" "methphenethamine" "demelverinum [inn-latin]" "diphenethylamine, n-methyl-" "n-methyl-n,n-diphenethylamine" "n-methyl-beta,beta-diphenyldiethylamine" "18719-09-0 (hcl)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   146380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     621.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=427860.0
 }

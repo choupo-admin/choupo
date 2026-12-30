@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(4-aminophenyl)carbonylamino]ethanoic acid" "p-aminohippuric acid" "4-aminohippuric acid" "n-(4-aminobenzoyl)glycine" "para-aminohippuric acid" "glycine, n-(4-aminobenzoyl)-" "nefrotest" "paha" "n-(p-aminobenzoyl)glycine" "aminohippurate" "p-aminohippurate" "para-aminohippurate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -379620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     566.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-189310.0
 }

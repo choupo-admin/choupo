@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromoethylcycloheptane" "cycloheptane,(2-bromoethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -154600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     547.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=51570.0
 }

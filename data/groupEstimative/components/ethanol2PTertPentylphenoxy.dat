@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[4-(2-methylbutan-2-yl)phenoxy]ethanol" "(p-tert-amylphenoxy)ethanol" "2-(p-tert-amylphenoxy)ethanol" "2-(p-tert-pentylphenoxy)ethanol" "ethanol, 2-[4-(1,1-dimethylpropyl)phenoxy]-" "ethanol, 2-(4-(1,1-dimethylpropyl)phenoxy)-" "p-t-amylphenoxyethanol" "p-tert-amyl phenoxy ethanol" "ethanol,1-dimethylpropyl)phenoxy]-" "2-(4-(1,1-dimethylpropyl)phenoxy)ethanol" "ethanol, 2-(p-tert-pentylphenoxy)- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -379790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     573.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-77620.0
 }

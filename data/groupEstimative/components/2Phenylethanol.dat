@@ -35,6 +35,7 @@ groups
 aliases     ( "phenethyl alcohol" "benzeneethanol" "benzyl carbinol" "phenylethyl alcohol" "phenethanol" "2-phenyl-ethanol" "phenylethanol" "2-phenylethyl alcohol" "beta-phenylethanol" "benzylmethanol" "methanol, benzyl-" "2-phenethyl alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -124150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     412.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-7930.0
 }

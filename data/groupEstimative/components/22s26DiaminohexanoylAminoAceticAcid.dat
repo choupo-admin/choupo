@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[[(2s)-2,6-bis(azanyl)hexanoyl]amino]ethanoic acid" "lysylglycine" "l-lysylglycine" "l-lys-gly" "glycine, n-l-lysyl-" "k-g" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -555530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     681.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-236500.0
 }

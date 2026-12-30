@@ -35,6 +35,7 @@ groups
 aliases     ( "2-hydroxyethyl 2,2-bis(chloranyl)propanoate" "propanoic acid, 2,2-dichloro-, 2-hydroxyethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -656270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     480.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-476990.0
 }

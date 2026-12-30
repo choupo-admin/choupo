@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methoxyaniline" "4-methoxybenzenamine" "4-anisidine" "4-aminoanisole" "benzenamine, 4-methoxy-" "p-aminoanisole" "p-methoxyphenylamine" "1-amino-4-methoxybenzene" "4-methoxybenzeneamine" "p-anisylamine" "p-methoxyaniline" "anisole, p-amino-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -61180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     378.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=72290.0
 }

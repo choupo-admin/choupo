@@ -35,6 +35,7 @@ groups
 aliases     ( "non-3-enoic acid" "3-nonenic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -462140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     553.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-238790.0
 }

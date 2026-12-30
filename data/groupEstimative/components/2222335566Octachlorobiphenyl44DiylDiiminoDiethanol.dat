@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[[2,3,5,6-tetrakis(chloranyl)-4-[2,3,5,6-tetrakis(chloranyl)-4-(2-hydroxyethylamino)phenyl]phenyl]amino]ethanol" "2,2'-(2,2',3,3',5,5',6,6'-octachlorobiphenyl-4,4'-ylenediimino)diethanol" "2-[2,3,5,6-tetrachloro-4-[2,3,5,6-tetrachloro-4-(2-hydroxyethylamino)phenyl]anilino]ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -338650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     955.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=22060.0
 }

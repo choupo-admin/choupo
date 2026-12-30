@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 3-(2-ethoxy-2-oxidanylidene-ethyl)-2,2-dimethyl-cyclobutane-1-carboxylate" "cyclobutaneacetic acid,3-(ethoxycarbonyl)-2,2-dimethyl-, ethyl ester" "ethyl 3-(2-ethoxy-2-oxoethyl)-2,2-dimethylcyclobutane-1-carboxylate" "ethyl 3-(ethoxycarbonylmethyl)-2,2-dimethyl-cyclobutane-1-carboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -905010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     679.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-534420.0
 }

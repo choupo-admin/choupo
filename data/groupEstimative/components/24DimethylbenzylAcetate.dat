@@ -35,6 +35,7 @@ groups
 aliases     ( "(2,4-dimethylphenyl)methyl ethanoate" "benzenemethanol, 2,4-dimethyl-, acetate" "2,4-dimethylbenzenemethanol acetate" "benzyl alcohol, 2,4-dimethyl-, acetate" "benzenemethanol, 2,4-dimethyl-, 1-acetate" "tufurol acetate" "(2,4-dimethylphenyl)methyl acetate" "benzenemethanol,4-dimethyl-, acetate" "benzyl alcohol,4-dimethyl-, acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -374060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     517.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-175480.0
 }

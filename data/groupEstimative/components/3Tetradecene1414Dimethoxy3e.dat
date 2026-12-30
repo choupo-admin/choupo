@@ -35,6 +35,7 @@ groups
 aliases     ( "14,14-dimethoxytetradec-3-ene" "3-tetradecene, 14,14-dimethoxy-, (3z)-" "(z)-14,14-dimethoxytetradec-3-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -526070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     785.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-48380.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[methyl(phenyl)amino]ethanol" "n-(2-hydroxyethyl)-n-methylaniline" "2-(methylphenylamino)ethanol" "phenylmethylethanolamine" "n-methyl-n-hydroxyethylaniline" "2-(n-methylaniline)ethanol" "ethanol, 2-(methylphenylamino)-" "ethanol, 2-(n-methylanilino)-" "2-(n-methyl-n-phenylamino)ethanol" "n-methyl-n-(2-hydroxyethyl)aniline" "phenylmethyl ethanol amine" "n-hydroxyethyl-n-methylaniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -77260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     467.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=111270.0
 }

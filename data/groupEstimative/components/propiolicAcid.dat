@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-2-ynoic acid" "2-propynoic acid" "propargylic acid" "propynoic acid" "acetylenecarboxylic acid" "carboxyacetylene" "propiolic acidd" "propiolicacid" "propynoate" "acetylenemonocarboxylate" "ynoate" "ynoates" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -163620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     295.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-146460.0
 }

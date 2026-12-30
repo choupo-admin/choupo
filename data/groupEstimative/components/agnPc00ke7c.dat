@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-bis(bromanyl)prop-2-enoic acid" "2-propenoic acid, 2,3-dibromo-" "2-propenoic acid, 2,3-dibromo-, (z)-" "2-propenoic acid, 2,3-dibromo-, (2e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -295430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     417.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-269220.0
 }

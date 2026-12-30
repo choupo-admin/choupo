@@ -35,6 +35,7 @@ groups
 aliases     ( "bitriben" "benzene, 1,4-bis(trichloromethyl)-" "chloksil" "chloxil" "chloxyl" "hexichol" "khloksil" "khloxil" "cloxil" "hetol" "hexachloroparaxylol" "2,2-hexachloro-p-xylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -95330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     477.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=53360.0
 }

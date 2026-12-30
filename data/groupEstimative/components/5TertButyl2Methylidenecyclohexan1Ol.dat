@@ -35,6 +35,7 @@ groups
 aliases     ( "5-tert-butyl-2-methylidene-cyclohexan-1-ol" "cyclohexanol, 5-(1,1-dimethylethyl)-2-methylene-, cis-" "2-methylidene-5-tert-butyl-cyclohexan-1-ol" "cyclohexanol,5-(1,1-dimethylethyl)-2-methylene-cis-" "cyclohexanol,5-(1,1-dimethylethyl)-2-methylene-trans-" "cyclohexanol, 5-(1,1-dimethylethyl)-2-methylene-, trans-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -313130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     497.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-22420.0
 }

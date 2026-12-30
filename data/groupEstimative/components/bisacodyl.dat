@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-[(4-acetyloxyphenyl)-pyridin-2-yl-methyl]phenyl] ethanoate" "bicol" "dulcolax" "durolax" "ulcolax" "brocalax" "deficol" "dulcolan" "endokolat" "eulaxan" "fenilaxan" "godalax" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -417810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     787.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-93800.0
 }

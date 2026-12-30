@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethylhexyl 7-methyloctanoate" "octyl isononanoate" "isononanoic acid, 2-ethylhexyl ester" "isononanoic acid,2-ethylhexyl ester" "2-ethylhexylisononanoate;2-ethylhexyl isononate;2-ethylhexyl isopelargonate;dragoxat 89;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -722050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     850.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-222990.0
 }

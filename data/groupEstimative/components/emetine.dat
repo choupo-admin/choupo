@@ -35,6 +35,7 @@ groups
 aliases     ( "(2s,3r,11bs)-2-[[(1r)-6,7-dimethoxy-1,2,3,4-tetrahydroisoquinolin-1-yl]methyl]-3-ethyl-9,10-dimethoxy-2,3,4,6,7,11b-hexahydro-1h-benzo[a]quinolizine" "emetin" "cephaeline methyl ether" "methyl cephaeline" "emetine [ban]" "cephaline-o-methyl ether" "emetine hydrochloride" "emetan, 6',7',10,11-tetramethoxy-" "6',7',10,11-tetramethoxyemetan" "ipecine" "methylcephaeline" "emetine dihydrochloride hydrate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -475450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     817.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=289170.0
 }

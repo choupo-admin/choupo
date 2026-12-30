@@ -35,6 +35,7 @@ groups
 aliases     ( "2-acetamidoethanoic acid" "acetamidoacetic acid" "aceturic acid" "glycine, n-acetyl-" "acetylglycine" "acetylaminoacetic acid" "acetylglycocoll" "ethanoylaminoethanoic acid" "ac-gly-oh" "2-acetamidoacetic acid" "(acetylamino)acetic acid" "acetyl-glycine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -535270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     432.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-400640.0
 }

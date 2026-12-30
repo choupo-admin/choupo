@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-docos-13-enoic acid" "(e)-13-docosenoic acid" "brassidic acid" "13-docosenoic acid" "13-docosenoic acid, (e)-" "trans-brassidic acid" "13e-docosenoic acid" "ambap506-33-2" "13-docosenoic acid, (e)- (8ci)(9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -730460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1059.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-129330.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-oxidanylbenzoic acid;2-piperazin-1-ylethanamine" "amino ethyl piperazine, salicylic acid polymer" "salicylic acid, compound with piperazine-1-ethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -494370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     796.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-123100.0
 }

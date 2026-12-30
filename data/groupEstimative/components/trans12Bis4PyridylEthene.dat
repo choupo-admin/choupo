@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(2-pyridin-4-ylethenyl)pyridine" "pyridine, 4,4'-(1e)-1,2-ethenediylbis-" "pyridine, 4,4'-(1z)-1,2-ethenediylbis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   364850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     429.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=509300.0
 }

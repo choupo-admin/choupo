@@ -35,6 +35,7 @@ groups
 aliases     ( "4-fluoro-alpha-methylbenzylamine" "1-(4-fluorophenyl)ethylamine" "1-(4-fluorphenyl)ethanamin" "1-(4'-fluorophenyl)ethanamine" "4-fluoro-a-methylbenzylamine" "1-(p-fluorophenyl)-ethylamine" "dl-4-fluoro-alpha-methylbenzylamine" "p-fluoro-a-methylbenzylamine" "1-(4-fluorophenyl)ethan-1-amine" "(rs)-1-(4-fluorophenyl)ethylamine" "(+/-)-1-(4-fluorophenyl)ethylamine" "(1r)-(+)-1-(4-fluorophenyl)ethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -150990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     428.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-11540.0
 }

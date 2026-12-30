@@ -35,6 +35,7 @@ groups
 aliases     ( "non-1-ynylbenzene" "1-nonynylbenzene" "non-1-yn-1-ylbenzene" "benzene, 1-nonyn-1-yl-" "1-heptyl-2-phenylacetylene" "benzene,1-nonynyl- (9ci); 1-phenyl-1-nonyne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   155900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     605.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=390630.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecakis(fluoranyl)-n-(3-triethoxysilylpropyl)octanamide" "fs-i" "2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluoro-n-(3-triethoxysilylpropyl)octanamide" "octanamide,2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluoro-n-[3-(triethoxysilyl)propyl]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -3964500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1249.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-3269300.0
 }

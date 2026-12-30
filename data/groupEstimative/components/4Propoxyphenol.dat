@@ -35,6 +35,7 @@ groups
 aliases     ( "phenol, 4-propoxy-" "phenol, p-propoxy-" "p-propoxyphenol" "hydroquinone monopropyl ether" "p-propoxy phenol" "4-propyloxyphenol" "4-n-propoxyphenol" "phenol, p-propoxy- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -302090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     437.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-122310.0
 }

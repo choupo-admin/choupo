@@ -35,6 +35,7 @@ groups
 aliases     ( "8-methylnonyl (9z,12z)-octadeca-9,12-dienoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -709370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1275.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=32510.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2,3-tris(chloranyl)-4-(2-chlorophenyl)benzene" "1,1'-biphenyl, 2,2',3,4-tetrachloro-" "2,2',3,4-tetrachloro-1,1'-biphenyl" "1,1'-biphenyl,2,2',3,4-tetrachloro-" "1,2,3-trichloro-4-(2-chlorophenyl)benzene" "2,2',3,4-tetrachloro-1,1'-biphenyl;2,2',3,4-tetrachlorobiphenyl; 2,2',3',4'-tetrachlorobiphenyl;2,3,4,2'-tetrachlorobiphenyl; pcb 41" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   73210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     519.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=188740.0
 }

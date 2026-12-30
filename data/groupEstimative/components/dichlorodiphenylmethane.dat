@@ -35,6 +35,7 @@ groups
 aliases     ( "[bis(chloranyl)-phenyl-methyl]benzene" "diphenyldichloromethane" "dpm (halocarbon)" "alpha,alpha-dichlorodiphenylmethane" "methane, dichlorodiphenyl-" "dichlorodiphenyl methane" "benzene, 1,1'-(dichloromethylene)bis-" "[dichloro(phenyl)methyl]benzene" "bisphenyldichloromethane" "diphenyl-dichloromethane" "bis-chlorodiphenylmethane" "(dichloro)diphenylmethane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   121180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     477.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=262380.0
 }

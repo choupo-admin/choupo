@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2,3,5,6,7,8,8a-octahydroindolizine" "indolizidine" "octahydroindolizine" ".delta.-coniceine" "octahydro-indolizine" "indolizine, octahydro-, (r)-" "a-coniceine" "1-azabicyclo[4.3.0]nonane" "2,3,4,5,6,7,8,8a-octahydro-1h-indolizine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   12700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     385.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=232270.0
 }

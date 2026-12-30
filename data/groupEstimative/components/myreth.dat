@@ -35,6 +35,7 @@ groups
 aliases     ( "2-tetradecoxyethanol" "ethoxylated tetradecanol" "2-(tetradecyloxy)ethanol" "myreth-5" "lipocol m 4" "ethanol, 2-(tetradecyloxy)-" "myreth-10" "peg-5 myristyl ether" "myristyl monoethoxylate" "peg-10 myristyl ether" "ethoxylated myristyl alcohol" "myristyl alcohol, ethoxylated" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -658020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     841.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-157980.0
 }

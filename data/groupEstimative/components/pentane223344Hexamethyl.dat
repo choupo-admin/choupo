@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,3,3,4,4-hexamethylpentane" "agn-pc-00kjiz" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -296620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     467.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=50260.0
 }

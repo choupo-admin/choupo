@@ -35,6 +35,7 @@ groups
 aliases     ( "3-[2,3-bis(oxidanyl)propyl-(2-cyanoethyl)amino]propanenitrile" "3,3'-((2,3-dihydroxypropyl)imino)bispropiononitrile" "3,3'-[(2,3-dihydroxypropyl)imino]bispropiononitrile" "propanenitrile, 3,3'-((2,3-dihydroxypropyl)imino)bis-" "propanenitrile, 3,3'-[(2,3-dihydroxypropyl)imino]bis-" "2,3-dihydroxypropylbis(2'-cyanoethyl)amine" "3-[2-cyanoethyl(2,3-dihydroxypropyl)amino]propanenitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -141540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     627.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=125960.0
 }

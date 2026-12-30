@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2,3,4,5-pentamethylbenzene" "benzene, pentamethyl-" "benzene, 1,2,3,4,5-pentamethyl-" "pentamethylbenzol" "agn-pc-00mbh7" "agn-pc-0d5xo8" "1,3,4,5-pentamethylbenzene" "1,2,3,4,5-pentamethyl-benzene" "1,2,3,4,5-pentamethylcyclohexa-1,3,5-triene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -79720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     453.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=115630.0
 }

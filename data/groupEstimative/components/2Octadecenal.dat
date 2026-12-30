@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-octadec-2-enal" "(e)-2-octadecenal" "koiganal i" "2e-octadecenal" "(2e)-octadecenal" "trans-2-octadecenal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -383210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     869.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=81380.0
 }

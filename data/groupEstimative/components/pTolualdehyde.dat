@@ -40,6 +40,7 @@ groups
 aliases     ( "4-methylbenzaldehyde" "p-formyltoluene" "p-tolylaldehyde" "p-toluylaldehyde" "4-tolualdehyde" "benzaldehyde, 4-methyl-" "para-tolualdehyde" "p-methylbenzaldehyde" "para-methylbenzaldehyde" "para-toluyl aldehyde" "4-toluylaldehyde" "4-methyl-benzaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   93060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     435.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=163220.0
 }

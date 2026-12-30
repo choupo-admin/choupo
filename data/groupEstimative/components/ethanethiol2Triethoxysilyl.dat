@@ -40,6 +40,7 @@ groups
 aliases     ( "2-triethoxysilylethanethiol" "2-(triethoxysilyl)ethanethiol" "(2-mercaptoethyl)triethoxysilane" "2-(triethoxysilyl)ethyl mercaptan" "ethanethiol,2-(triethoxysilyl)-" ".beta.-mercaptoethyltriethoxysilane" "2-mercaptoethyltriethoxysilane" "(2-mercaptoethyl)triethoxysilane;2-(triethoxysilyl)-1-ethanethiol; 2-(triethoxysilyl)ethanethiol;2-(triethoxysilyl)ethyl mercaptan; a 1893; b-mercaptoethyltriethoxysilane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -678250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     690.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-373890.0
 }

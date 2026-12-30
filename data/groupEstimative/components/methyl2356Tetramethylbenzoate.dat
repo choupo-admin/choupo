@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3,5,6-(ch3)4-c6h-cooch3" "2,3,5,6-tetramethyl-benzoic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -417640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     543.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-186320.0
 }

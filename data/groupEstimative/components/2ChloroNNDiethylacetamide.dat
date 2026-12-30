@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-n,n-diethyl-ethanamide" "n,n-diethylchloroacetamide" "cdea" "n-chloroacetyldiethylamine" "acetamide, 2-chloro-n,n-diethyl-" "n,n-diethyl-2-chloroacetamide" "tl 83" ".alpha.-chloro-n,n-diethylacetamide" "alpha-chloro-n,n-diethylacetamide" "n,n,-diethylchloroacetamide" "diethylamid kyseliny chloroctove" "cqquwtmmfmjefe-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -227960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     465.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-30430.0
 }

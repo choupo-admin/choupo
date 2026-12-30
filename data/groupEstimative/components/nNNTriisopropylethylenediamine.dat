@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n',n'-tri(propan-2-yl)ethane-1,2-diamine" "n,n,n'-triisopropyl-ethylenediamine" "1,2-ethanediamine, n,n,n'-tris(1-methylethyl)-" "1,2-ethanediamine, n1,n1,n2-tris(1-methylethyl)-" "ethylenediamine, n,n,n'-triisopropyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -165210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     612.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=234590.0
 }

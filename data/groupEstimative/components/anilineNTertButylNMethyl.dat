@@ -35,6 +35,7 @@ groups
 aliases     ( "n-tert-butyl-n-methyl-aniline" "pentamethylaminobenzene" "n-tert-butyl-n-methylaniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   24940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     455.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=267770.0
 }

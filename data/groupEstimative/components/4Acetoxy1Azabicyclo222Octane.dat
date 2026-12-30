@@ -35,6 +35,7 @@ groups
 aliases     ( "1-azabicyclo[2.2.2]octan-4-yl ethanoate" "1-azabicyclo[2.2.2]octane-4-ol acetate(ester)" "1-azabicyclo(2.2.2)octane-4-ol acetate (ester)" "1-azabicyclo[2.2.2]oct-4-yl acetate" "1-azabicyclo[2.2.2]octan-4-yl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -303820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     525.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-63070.0
 }

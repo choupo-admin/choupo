@@ -35,6 +35,7 @@ groups
 aliases     ( "7-methoxy-1-methyl-1,2,3,4-tetrahydroisoquinolin-6-ol" "7-methoxy-1-methyl-1,2,3,4-tetrahydro-isoquinolin-6-ol" "(+,-)-salsoline" "6-isoquinolinol,1,2,3,4-tetrahydro-7-methoxy-1-methyl-, (1r)-" "sdccgmls-0066795.p001" "64047-43-4 (hydrochloride hydrate[4:4:1])" "brd-a48323445-001-02-6" "(s)-7-methoxy-1-methyl-1,2,3,4-tetrahydro-isoquinolin-6-ol" "(-)-(s)-salsoline;(1s)-1,2,3,4-tetrahydro-7-methoxy-1-methylisoquinolin-6-ol;[s,(-)]-1,2,3,4-tetrahydro-7-methoxy-1-methylisoquinolin-6-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -261860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     426.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=11630.0
 }

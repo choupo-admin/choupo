@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanyl-6-methoxy-naphthalene" "6-methoxy-2-bromonaphthalene" "naphthalene, 2-bromo-6-methoxy-" "2-bromo-6-methoxynapthalene" "6-bromo-2-methoxynaphthalene" "2-bromo-6-methoxy-naphthalene" "bromo(2-)-6-methoxy naphthalene" "(6-brom-2-naphthyl)-methyl ether" "2-bromo-6-methoxy napthalene" "6-bromo-2-naphthylmethylether" "2-bromo-6-methoxy naphthalene" "6-bromo-2-methoxy naphthalene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   28400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     419.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=150860.0
 }

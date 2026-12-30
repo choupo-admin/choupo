@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propanoyloxybenzoic acid" "2-(propionyloxy)benzoic acid" "benzoic acid, 2-(1-oxopropoxy)-" "benzoic acid,2-(1-oxopropoxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -692220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     537.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-518180.0
 }

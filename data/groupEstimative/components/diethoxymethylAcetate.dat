@@ -35,6 +35,7 @@ groups
 aliases     ( "diethoxymethyl ethanoate" "methanol, diethoxy-, acetate" "methyl2,2-diethoxyacetate" "methanol, 1,1-diethoxy-, 1-acetate" "acetic acid diethoxymethyl ester" "diethoxy-acetic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -774810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     492.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-514750.0
 }

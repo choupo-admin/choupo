@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4,6-tris(oxidanyl)benzoic acid" "phloroglucinic acid" "phloroglucinol carboxylic acid" "phloroglucincarboxylic acid" "phloroglucinolcarboxylic acid" "benzoic acid, 2,4,6-trihydroxy-" "2,4,6-trihydroxybenzene carboxylic acid" "pgca" "2,6-trihydroxybenzoic acid" "2,6-trihydroxy benzoic acid" "benzoic acid,4,6-trihydroxy-" "2,6-trihydroxybenzene carboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -833480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     454.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-687300.0
 }

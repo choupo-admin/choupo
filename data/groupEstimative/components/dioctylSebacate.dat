@@ -35,6 +35,7 @@ groups
 aliases     ( "dioctyl decanedioate" "di-n-octyl sebacate" "decanedioic acid, dioctyl ester" "octyl sebacate" "sebacic acid, dioctyl ester" "sebacic acid di-n-octyl ester" "di-n-octyl decanedioate" "decanedioic acid di-n-octyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1214530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1271.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-452700.0
 }

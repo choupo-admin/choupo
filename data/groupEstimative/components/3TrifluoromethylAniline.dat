@@ -35,6 +35,7 @@ groups
 aliases     ( "3-aminobenzotrifluoride" "m-aminobenzotrifluoride" "3-aminotrifluorotoluene" "benzenamine, 3-(trifluoromethyl)-" "3-trifluoromethylaniline" "m-(trifluoromethyl)aniline" "m-amino trifluorotoluene" "3-(trifluoromethyl)benzenamine" "m-abtf" "alpha,alpha,alpha-trifluoro-m-toluidine" "m-aminotrifluoromethylbenzene" "m-aminobenzal fluoride" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -526040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     423.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-404300.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3-ethyl-3,4-dimethyl-heptane" "agn-pc-02ky3e" "3-ethyl-3,4-dimethylheptane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -284400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     536.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=42140.0
 }

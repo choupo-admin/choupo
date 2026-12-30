@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(tridecylamino)ethanoic acid" "glycine, n-tridecyl-" "2-(tridecylamino)acetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -649730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     834.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-179100.0
 }

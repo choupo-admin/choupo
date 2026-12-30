@@ -35,6 +35,7 @@ groups
 aliases     ( "bicyclo[4.1.0]hepta-1,3,5-triene" "bicyclo(4.1.0)hepta-1,3,5-triene" "bicyclo[4.1.0]hepta-1,3,5-trien" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   142710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     228.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=203500.0
 }

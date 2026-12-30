@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethyl(2-pyridin-2-ylethynyl)silane" "2-((trimethylsilyl)ethynyl)pyridine" "2-[(trimethylsilyl)ethynyl]pyridine" "trimethyl-[2-(2-pyridinyl)ethynyl]silane" "pyridine,4-ethynyl-, hydrochloride (9ci);4-ethynylpyridine hydrochloride;4-pyridylethyne hydrochloride;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   180270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     550.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=320820.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "[2,2-dimethyl-3-(2-methyl-5-prop-1-en-2-yl-cyclopenten-1-yl)propyl] propanoate" "2-(2,2-dimethyl-3-propionyl)-1-methyl-3-(methylethenyl)cyclopentene" "5-isopropenyl-beta,beta,2-trimethylcyclopent-1-ene-1-propyl propionate" "1-cyclopentene-1-propanol, 5-(1-methylethenyl)-beta,beta,2-trimethyl-, propanoate" "1-cyclopentene-1-propanol, beta,beta,2-trimethyl-5-(1-methylethenyl)-, propanoate" "5-(1-methylethenyl)-beta,beta,2-trimethyl-1-cyclopentene-1-propanol propanoate" "[2,2-dimethyl-3-(2-methyl-5-prop-1-en-2-ylcyclopenten-1-yl)propyl] propanoate" "1-cyclopentene-1-propanol, .beta.,.beta.,2-trimethyl-5-(1-methylethenyl)-, 1-propanoate" "1-cyclopentene-1-propanol, .beta.,.beta.,2-trimethyl-5-(1-methylethenyl)-, propanoate" "1-cyclopentene-1-propanol, beta,beta,2-trimethyl-5-(1-methylethenyl)-, 1-propanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -509280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     721.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-88730.0
 }

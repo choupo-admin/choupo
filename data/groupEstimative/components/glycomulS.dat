@@ -35,6 +35,7 @@ groups
 aliases     ( "[2-[(2r,3s,4r)-3,4-bis(oxidanyl)oxolan-2-yl]-2-oxidanyl-ethyl] octadecanoate" "liposorb s" "sorbitan c" "sorbitan stearate" "armotan ms" "sorbitan 0" "hodag sms" "drewsorb 60" "arlacel 60" "crill 3" "montane 60" "liposorb s-20" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1430140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1098.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-637060.0
 }

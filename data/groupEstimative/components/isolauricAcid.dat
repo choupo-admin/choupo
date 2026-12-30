@@ -35,6 +35,7 @@ groups
 aliases     ( "10-methylundecanoic acid" "isoundecanoic acid" "undecanoic acid, 10-methyl-" "10-methyl undecanoic acid" "10-methyl-undecanoic acid" "10-methyl-hendecanoic acid" "undecanoic acid,10-methyl-" "10-methylundecanoicacid;isododecanoic acid;isolauric acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -646560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     667.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-296190.0
 }

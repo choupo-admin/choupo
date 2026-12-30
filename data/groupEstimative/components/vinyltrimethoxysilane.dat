@@ -40,6 +40,7 @@ groups
 aliases     ( "ethenyl(trimethoxy)silane" "trimethoxyvinylsilane" "silane, ethenyltrimethoxy-" "ethenyltrimethoxysilane" "trimethoxy(vinyl)silane" "(trimethoxysilyl)ethene" "vinyl trimethoxy silane" "vts-m" "(trimethoxysilyl)ethylene" "silane, trimethoxyvinyl-" "a 171 (silane derivative)" "ethenyl-trimethoxysilane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -529380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     506.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-340700.0
 }

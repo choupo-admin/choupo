@@ -35,6 +35,7 @@ groups
 aliases     ( "phenylmethanethiol" "benzenemethanethiol" "benzylthiol" "alpha-toluenethiol" "thiobenzyl alcohol" "alpha-toluolthiol" "benzylhydrosulfide" "benzyl hydrosulfide" ".alpha.-toluenethiol" "alpha-tolyl mercaptan" "phenylmethyl mercaptan" "methanethiol, phenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   87200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     384.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=149860.0
 }

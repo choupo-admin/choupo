@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4,6-tris(bromanyl)phenol" "tribromophenol" "bromkal pur 3" "bromol" "phenol, 2,4,6-tribromo-" "xeroform" "flammex 3bp" "ta 10" "bismuth tribromophenate" "2,4,6-tbp" "2,6-tribromophenol" "phenol,4,6-tribromo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -51900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     450.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-18870.0
 }

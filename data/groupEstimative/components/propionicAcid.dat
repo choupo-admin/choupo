@@ -35,6 +35,7 @@ groups
 aliases     ( "propanoic acid" "ethylformic acid" "methylacetic acid" "ethanecarboxylic acid" "pseudoacetic acid" "carboxyethane" "metacetonic acid" "monoprop" "luprosil" "prozoin" "propionate" "propionoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -455520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     325.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-369530.0
 }

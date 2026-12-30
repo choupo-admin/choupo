@@ -35,6 +35,7 @@ groups
 aliases     ( "piperidine, 1-dodecyl-" "dodecylpiperidine" "n-dodecylpiperidine" "1-dodecylpiperidine;1-laurylpiperidine; n-dodecylpiperidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -245860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     826.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=247300.0
 }

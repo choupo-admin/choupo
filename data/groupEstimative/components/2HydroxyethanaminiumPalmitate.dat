@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanylethanol;hexadecanoic acid" "palmitic acid, ethanolamine salt" "(2-hydroxyethyl)ammonium palmitate" "hexadecanoic acid, compd. with 2-aminoethanol (1:1)" "2-aminoethanol; hexadecanoic acid" "hexadecanoic acid - 2-aminoethanol (1:1)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -995180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1120.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-418360.0
 }

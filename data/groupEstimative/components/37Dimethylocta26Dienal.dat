@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-octadienal, 3,7-dimethyl-" "(2e)-3,7-dimethyl-2,6-octadienal" "2,6-octadienal,3,7-dimethyl-, (2e)-" "2,6-octadienal,3,7-dimethyl-, (2z)-" "2,6-octadienal,3,7-dimethyl-, (e)- (8ci); (2e)-3,7-dimethyl-2,6-octadien-1-al;(2e)-3,7-dimethyl-2,6-octadienal; (e)-3,7-dimethyl-2,6-octadienal;(e)-3,7-dimethyl-2,6-octadienal; (e)-citral; (e)-geranial; (e)-neral; citral a;geranaldehyde; geranial; trans-3,7-dimethyl-2,6-octadien-1-al;trans-3,7-dimethyl-2,6-octadienal; trans-citral; a-citral; b-geranial" "2,6-octadienal,3,7-dimethyl-, (z)- (8ci); (2z)-3,7-dimethyl-2,6-octadien-1-al;(2z)-3,7-dimethyl-2,6-octadienal; (z)-3,7-dimethyl-2,6-octadienal; (z)-citral;(z)-neral; 2-cis-3,7-dimethyl-2,6-octadienal; citral b; neral;cis-3,7-dimethyl-2,6-octadienal; cis-citral; b-citral" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -120450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     542.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=77140.0
 }

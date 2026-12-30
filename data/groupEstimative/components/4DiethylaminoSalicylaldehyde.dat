@@ -40,6 +40,7 @@ groups
 aliases     ( "4-(diethylamino)-2-oxidanyl-benzaldehyde" "4-(diethylamino)-2-hydroxybenzaldehyde" "4-diethylaminosalicylaldehyde" "benzaldehyde, 4-(diethylamino)-2-hydroxy-" "p-(diethylamino)salicylaldehyde" "2-hydroxy-4-diethylaminobenzaldehyde" "4-diethylamino-2-hydroxybenzaldehyde" "4-n,n-diethylaminosalicylic aldehyde" "salicylaldehyde, 4-(diethylamino)- (6ci,8ci)" "4-(n,n-diethylamino)salicylaldehyde" "salicylaldehyde,4-(diethylamino)- (6ci,8ci);4-(diethylamino)-2-hydroxybenzaldehyde;4-(n,n-diethylamino)-2-hydroxybenzaldehyde;p-(diethylamino)salicylaldehyde;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -78640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     595.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=144640.0
 }

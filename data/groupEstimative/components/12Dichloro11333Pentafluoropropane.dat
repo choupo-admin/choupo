@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2-bis(chloranyl)-1,1,3,3,3-pentakis(fluoranyl)propane" "propane, 1,2-dichloro-1,1,3,3,3-pentafluoro-" "dichloropentafluoropropane;hcfc-225;hcfc-225da;1,2-dichloro-1,1,3,3,3-pentafluoropropane;2h-1,2-dichloropentafluoropropane;hcfc-225 (mixture of ca and cb)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1140060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     410.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1020290.0
 }

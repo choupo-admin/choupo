@@ -35,6 +35,7 @@ groups
 aliases     ( "n-phenylaziridine" "aziridine, 1-phenyl-" "n-phenylethylenimine" "aziridine, 1-phenyl- (8ci)(9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   194910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     309.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=320230.0
 }

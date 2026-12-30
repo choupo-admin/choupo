@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-acetyloxyoxolan-3-yl) ethanoate" "agn-pc-00mfzh" "tetrahydrofuran-3,4-diyl diacetate" "[(3r,4r)-4-acetyloxyoxolan-3-yl] acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -934870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     426.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-661540.0
 }

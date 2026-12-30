@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2-bis(chloranyl)-3-iodanyl-benzene" "2,3-dichloroiodobenzene" "(dichloroiodo)benzene" "2,3-dichloro iodobenzene" "2,3-dichloro-1-iodobenzene" "benzene, 1,2-dichloro-3-iodo" "2,3-dichloro-1-iodobenzene;" "l031" "1,3-dichloro-5-iodo-2-methylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   91810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     393.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=127050.0
 }

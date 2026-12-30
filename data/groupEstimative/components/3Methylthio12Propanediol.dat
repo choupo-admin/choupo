@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylsulfanylpropane-1,2-diol" "3-methylthiopropane-1,2-diol" "fxihxpkplpkpjh-uhfffaoysa-" "1,2-propanediol,3-(methylthio)-" "1,2-propanediol, 3-(methylthio)-" "3-(methylsulfanyl)propane-1,2-diol" "3-methylthio-1,2-propanediol" "3-(methylthio)-1,2-propanediol;3-(methylsulfanyl)propane-1,2-diol;3-(methylsulfanyl)-1,2-propanediol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -393760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     465.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-260160.0
 }

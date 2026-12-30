@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl (e)-7-[(1r,2r,3r)-2-[(e,3r)-4,4-dimethyl-3-oxidanyl-oct-1-enyl]-3-oxidanyl-5-oxidanylidene-cyclopentyl]hept-2-enoate" "gemoprost" "preglandin (tn)" "gemeprost (jan/usan/inn)" "n915" "methyl (e)-7-[(1r,2r,3r)-3-hydroxy-2-[(e,3r)-3-hydroxy-4,4-dimethyloct-1-enyl]-5-oxocyclopentyl]hept-2-enoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1037280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     929.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-381850.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-octyldecan-1-ol" "2-octyl-1-decanol;2-octyldecanol; 2-octyldecyl alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -572360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     898.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-38580.0
 }

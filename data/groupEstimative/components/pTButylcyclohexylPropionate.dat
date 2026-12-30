@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-tert-butylcyclohexyl) propanoate" "cis-4-tert-butylcyclohexyl propionate" "cyclohexanol, 4-(1,1-dimethylethyl)-, propanoate" "cyclohexanol, 4-(1,1-dimethylethyl)-, 1-propanoate" "4-tert-butylcyclohexyl propionate" "trans-4-tert-butylcyclohexyl propionate" "cyclohexanol,4-(1,1-dimethylethyl)-, propanoate, cis- (9ci)" "cyclohexanol,4-(1,1-dimethylethyl)-, propanoate, trans- (9ci)" "cyclohexanol,4-tert-butyl-, propionate, cis- (8ci); cis-4-tert-butylcyclohexyl propionate" "cyclohexanol,4-tert-butyl-, propionate, trans- (8ci); trans-4-tert-butylcyclohexylpropionate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -603700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     601.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-232210.0
 }

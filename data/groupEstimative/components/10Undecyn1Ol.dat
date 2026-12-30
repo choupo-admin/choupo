@@ -35,6 +35,7 @@ groups
 aliases     ( "undec-10-yn-1-ol" "11-hydroxy-1-undecyne" "1-undecyn-11-ol;11-hydroxy-1-undecyne;undec-10-yn-1-ol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -130700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     604.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=127990.0
 }

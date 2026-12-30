@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4,6-tris(bromanyl)aniline" "benzenamine, 2,4,6-tribromo-" "s-tribromoaniline" "2,4,6-tribromophenylamine" "aniline, 2,4,6-tribromo-" "aniline tribromide" "2,4,6-tribromobenzenamine" "sym-tribromoaniline" "usaf do-43" "tribromoaniline" "2,6-tribromoaniline" "2,6-tribromophenylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   147730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     469.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=192570.0
 }

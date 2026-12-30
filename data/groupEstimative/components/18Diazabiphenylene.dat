@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclobuta[1,2-b:4,3-b']dipyridine" "cyclobuta(1,2-b:4,3-b')dipyridine" "1,8-diazabiphenylene;" "ambap259-84-7" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   377590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     238.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=497740.0
 }

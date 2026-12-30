@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1,1-tris(chloranyl)propan-2-ol" "1,1,1-trichloropropan-2-ol" "trichloro-2-propanol" "2-propanol, 1,1,1-trichloro-" "trichloroisopropanol" "1,1,1-trichloro-2-propanol" "1,1,1-trichloroisopropyl alcohol" "2,2,2-trichloro-1-methylethanol" "1,1-trichloro-2-propanol" "2-propanol,1,1-trichloro-" "1,1-trichloroisopropyl alcohol" "2,2-trichloro-1-methylethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -318730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     375.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-197830.0
 }

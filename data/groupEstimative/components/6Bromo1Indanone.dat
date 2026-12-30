@@ -35,6 +35,7 @@ groups
 aliases     ( "6-bromanyl-2,3-dihydroinden-1-one" "6-bromoindanone" "6-bromo-indan-1-one" "6-bromo-2,3-dihydroinden-1-one" "6-bromo-2,3-dihydro-1h-inden-1-one" "1-indanone, 6-bromo-" "6-bromo indanone" "6-bromoindan-1-one" "1-indanone, 6-bromo-," "1h-inden-1-one,6-bromo-2,3-dihydro-;6-bromo-2,3-dihydro-1h-inden-1-one" "1-indanone,6-bromo- (6ci,7ci,8ci);6-bromo-1-indanone;6-bromo-2,3-dihydro-1h-inden-1-one;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -33730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     312.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=78240.0
 }

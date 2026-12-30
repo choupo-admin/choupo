@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n,2-trimethylprop-2-enamide" "2-propenamide, n,n,2-trimethyl-" "n,n,2-trimethylacrylamide" "acrylamide, n,n,2-trimethyl-" "2-propenamide,n,n,2-trimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -96580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     423.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=60790.0
 }

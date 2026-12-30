@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-methoxyphenyl)-3,3-diphenyl-prop-2-enoic acid" "2-(2-methoxyphenyl)-3,3-diphenylprop-2-enoic acid" "anisacrilo" "anisacrilum" "anisacril [inn]" "2-(2-methoxyphenyl)-3,3-diphenylacrylsaeure" "2-(o-methoxyphenyl)-3,3-diphenylacryic acid" "acrylic acid, 2-(o-methoxyphenyl)-3,3-diphenyl-" "2-propenoic acid, 3,3-diphenyl-2-(o-methoxyphenyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -184140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     737.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=76170.0
 }

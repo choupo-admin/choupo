@@ -35,6 +35,7 @@ groups
 aliases     ( "2-iodanylnaphthalene" "naphthalene, 2-iodo-" ".beta.-iodonaphthalene" "2-iodo-naphtalene" "2-naphthyl iodide" "2-iodo-naphthalene" "beta-iodonaphthalene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   243270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     379.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=300870.0
 }

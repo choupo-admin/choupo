@@ -35,6 +35,7 @@ groups
 aliases     ( "4-bromanyl-3-propyl-oxane" "4-bromo-3-propyloxane" "4-bromo-3-propyltetrahydro-2h-pyran" "2h-pyran, 4-bromotetrahydro-3-propyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -280140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     394.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-38580.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-prop-2-enylphenyl) ethanoate" "3-(4-acetoxyphenyl)-1-propene" "acetic acid 4-allyl-phenyl ester" "phenol, 4-(2-propenyl)-, acetate" "(4-prop-2-enylphenyl) acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -237160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     518.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-78010.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "piperidin-1-yl-(4-piperidin-1-ylcarbonylphenyl)methanone" "piperidine, 1,1'-terephthaloyldi-" "piperidyl 4-(piperidylcarbonyl)phenyl ketone" "benzene-1,4-diylbis(piperidin-1-ylmethanone)" "1,1'-[1,4-phenylenedi(carbonyl)]dipiperidine" "brd-k47901417-001-01-4" "[4-(piperidine-1-carbonyl)phenyl]-piperidin-1-ylmethanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -118250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     813.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=255700.0
 }

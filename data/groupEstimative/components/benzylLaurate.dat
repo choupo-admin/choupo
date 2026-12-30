@@ -35,6 +35,7 @@ groups
 aliases     ( "(phenylmethyl) dodecanoate" "benzyl dodecanoate" "lauric acid, benzyl ester" "dodecanoic acid, phenylmethyl ester" "phenylmethyl dodecanoate" "dodecanoic acid, benzyl ester" "lauric acid benzyl ester" "dodecanoic acid,phenylmethyl ester" "lauric acid, benzyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -516240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     840.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-88860.0
 }

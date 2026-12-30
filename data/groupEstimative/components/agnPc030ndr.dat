@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[1-(octadec-9-enoylamino)propan-2-yloxy]-4-oxidanylidene-but-2-enoic acid" "2-butenedioic acid (2z)-, 1-[1-methyl-2-[[(9z)-1-oxo-9-octadecen-1-yl]amino]ethyl] ester" "(z)-4-[1-[[(e)-octadec-9-enoyl]amino]propan-2-yloxy]-4-oxobut-2-enoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1056830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1278.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-376190.0
 }

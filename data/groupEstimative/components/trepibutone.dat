@@ -35,6 +35,7 @@ groups
 aliases     ( "4-oxidanylidene-4-(2,4,5-triethoxyphenyl)butanoic acid" "supacal" "colibil" "triethoxybenzoylpropionate" "trepibutonum [inn-latin]" "3-(2,4,5-triethoxybenzoyl)propionic acid" "2,3,4-triethoxy-gamma-oxobenzenebutanoic acid" "aa149" "2,4,5-triethoxy-g-oxobenzenebutanoic acid" "propionic acid, 3-(2,4,5-triethoxybenzoyl)-" "2,4,5-triethoxy-gamma-oxobenzenebutanoic acid" "choliatron" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1030960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     767.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-620470.0
 }

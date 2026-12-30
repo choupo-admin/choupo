@@ -35,6 +35,7 @@ groups
 aliases     ( "1-methyl-4-prop-1-en-2-yl-benzene" "4-isopropenyltoluene" "p,alpha-dimethylstyrene" "benzene, 1-methyl-4-(1-methylethenyl)-" "dehydro-p-cymene" "1-isopropenyl-4-methylbenzene" "p," "a-dimethylstyrene" "isopropenyltoluene, p-" "p-alpha-dimethylstyrene" "4-methylisopropenylbenzene" "dimethylstyrene, p-alpha-" "1-methyl-4-(1-methylethenyl)benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   90970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     424.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=215390.0
 }

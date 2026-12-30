@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-ethylhexylidene)cyclohexan-1-one" "2-(beta-ethylhexylidene)-1-cyclohexanone" "2-(2-ethylhexylidene)cyclohexanone" "(2e)-2-[(2r)-2-ethylhexylidene]cyclohexanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -324580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     596.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=19590.0
 }

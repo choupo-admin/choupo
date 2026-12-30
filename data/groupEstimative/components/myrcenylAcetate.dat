@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-methyl-6-methylidene-oct-7-en-2-yl) ethanoate" "acetic acid, myrcenyl ester" "7-octen-2-ol, 2-methyl-6-methylene-, acetate" "2-methyl-6-methylideneoct-7-en-2-yl acetate" "2-methyl-6-methylene-7-octen-2-yl acetate" "3-methylene-7-methyl-1-octen-7-yl acetate" "7-octen-2-ol, 2-methyl-6-methylene-, 2-acetate" "acetic acid, 2-methyl-6-methylene-7-octen-2-yl ester" "neobergamate" "pseudolinalyl acetate" "terpenes and terpenoids, turpentine-oil, myrcene fraction, hydroxy, acetates" "2-acetoxy-2-methyl-6-methylene-7-octene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -375970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     622.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-90240.0
 }

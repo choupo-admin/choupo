@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(4-methoxyphenyl)methanol" "bis(4-methoxyphenyl)carbinol" "benzenemethanol, 4-methoxy-.alpha.-(4-methoxyphenyl)-" "bis(4-methoxyphenyl)methan-1-ol" "p,p'-dimethoxybenzhydrol" "benzhydrol,4'-dimethoxy-" "bis(p-methoxyphenyl)carbinol" "4-methoxy-4'-methoxybenzhydrol" "p,p'-dimethoxybenzhydryl alcohol" "4,4'-dimethoxy benzhydrol" "4,4 inverted exclamation marka-dimethoxybenzhydrol" "benzenemethanol, 4-methoxy-" "a- (4-methoxyphenyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -324760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     579.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-68280.0
 }

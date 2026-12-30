@@ -40,6 +40,7 @@ groups
 aliases     ( "benzaldehyde, 4-octyl-" "n-octylbenzaldehyde" "p-octylbenzaldehyde, l" "4-octylbenzaldehyde;4-n-octylbenzaldehyde; p-octylbenzaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -51420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     708.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=222160.0
 }

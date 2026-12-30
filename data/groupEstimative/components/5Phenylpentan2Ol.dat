@@ -35,6 +35,7 @@ groups
 aliases     ( "benzenebutanol, a-methyl-" "4-hydroxy-1-phenylpentane" "1-phenyl-4-hydroxypentane" "2-pentanol,5-phenyl- (6ci,7ci,8ci);2-hydroxy-5-phenylpentane;4-hydroxy-1-phenylpentane;5-phenyl-2-pentanol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -191350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     519.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=14890.0
 }

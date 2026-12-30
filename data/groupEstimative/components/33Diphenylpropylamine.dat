@@ -35,6 +35,7 @@ groups
 aliases     ( "3,3-diphenylpropan-1-amine" "3,3-diphenylpropan-1-amin" "benzenepropanamine, .gamma.-phenyl-" "3-3-diphenylpropylamine" "3,3-diphenylpropylamine e" "diphenylalkylamine (dpa), 5a" "3,3-di(phenyl)propan-1-amine" "1019-05-2 (hydrochloride)" "kiszteoelcmzpy-uhfffaoysa-" "alpha-(2-aminoethyl)diphenylmethane" "l409" "brd-k56942431-001-01-8" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   148640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     569.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=364250.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl 2-chloranylbutanoate" "butyl 2-chlorobutyrate" "butanoic acid, 2-chloro, butyl ester" "butanoic acid, 2-chloro-, butyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -546750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     542.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-308260.0
 }

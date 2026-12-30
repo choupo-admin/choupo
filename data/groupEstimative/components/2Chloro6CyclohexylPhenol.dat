@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-6-cyclohexyl-phenol" "2-chloro-6-cyclohexylphenol" "phenol,2-chloro-6-cyclohexyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -204680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     540.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=10840.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(2-oxidanylpropyl)hexanamide" "hexanamide, n-(2-hydroxypropyl)-" "caproic isopropanolamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -445710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     615.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-153890.0
 }

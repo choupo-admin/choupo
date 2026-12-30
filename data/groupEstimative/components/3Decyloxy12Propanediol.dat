@@ -35,6 +35,7 @@ groups
 aliases     ( "3-decoxypropane-1,2-diol" "3-decyloxypropane-1,2-diol" "1,2-propanediol, 3-decyloxy-" "1,2-propanediol, 3-decyloxy-," "(2r)-3-(decyloxy)propane-1,2-diol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -753610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     765.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-322500.0
 }

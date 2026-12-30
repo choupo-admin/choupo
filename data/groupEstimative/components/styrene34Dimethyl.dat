@@ -35,6 +35,7 @@ groups
 aliases     ( "4-ethenyl-1,2-dimethyl-benzene" "benzene, 4-ethenyl-1,2-dimethyl-" "benzene,4-ethenyl-1,2-dimethyl-" "4-ethenyl-1,2-dimethylbenzene" "4-vinyl-1,2-dimethyl-benzene" "styrene,3,4-dimethyl- (7ci,8ci); 1,2-dimethyl-4-vinylbenzene; 3,4-dimethylstyrene;4-vinyl-o-xylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   89290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     422.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=214310.0
 }

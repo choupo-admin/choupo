@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-bis(oxidanyl)benzamide" "benzamide, 2,4-dihydroxy-" "beta-resorcylamide" ".beta.-resorcylamide" "benzamide,2,4-dihydroxy-" "1,4-resorcylic acid amide" "1,3,4-resorcylic acid amide" "iiujcqyktgnrhh-uhfffaoysa-" "p345" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -384690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     453.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-251240.0
 }

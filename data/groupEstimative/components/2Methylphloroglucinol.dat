@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylbenzene-1,3,5-triol" "2,4,6-trihydroxytoluene" "1,3,5-benzenetriol, 2-methyl-" "methylphloroglucinol" "toluene-2,6-triol" "2,6-trihydroxytoluene" "phloroglucinol, methyl-" "1,5-benzenetriol, 2-methyl-" "aspidinol a" "o-methylphloroglucinol" "toluene-2,4,6-triol" "2-methyl-1,3,5-benzenetriol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -483210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     401.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-343390.0
 }

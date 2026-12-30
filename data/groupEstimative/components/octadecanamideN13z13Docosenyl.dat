@@ -35,6 +35,7 @@ groups
 aliases     ( "n-docos-13-enyloctadecanamide" "octadecanamide, n-(13z)-13-docosen-1-yl-" "n-[(z)-docos-13-enyl]octadecanamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -810820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1774.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=326610.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "trans-1,4-diaminocyclohexane" "trans-1,4-cyclohexanediamine" "1,4-diaminocyclohexane" "cis-1,4-cyclohexanediamine" "trans-cyclohexane-1,4-diamine" "cis-cyclohexane-1,4-diamine" "1,4-cyclohexanediamine, cis-" "1,4-cyclohexylenediamine" "1,4-cyclohexanediamine" "hexahydro-1,4-phenylenediamine" "1,4-cyclohexanediamine, trans-" "(1r,4r)-cyclohexane-1,4-diamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -65610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     420.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=149280.0
 }

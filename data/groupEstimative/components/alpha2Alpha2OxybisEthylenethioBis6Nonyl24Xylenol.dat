@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methyl-2-[2-[2-[(5-methyl-3-nonyl-2-oxidanyl-phenyl)methylsulfanyl]ethoxy]ethylsulfanylmethyl]-6-nonyl-phenol" "phenol, 2,2'-(oxybis(2,1-ethanediylthiomethylene))bis(4-methyl-6-nonyl-" "phenol, 2,2'-[oxybis(2,1-ethanediylthiomethylene)]bis[4-methyl-6-nonyl-" "2,4-xylenol, alpha2,alpha2'-(oxybis(ethylenethio))bis(6-nonyl-" "2-[2-[2-[(2-hydroxy-5-methyl-3-nonylphenyl)methylsulfanyl]ethoxy]ethylsulfanylmethyl]-4-methyl-6-nonylphenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -803570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1585.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=107380.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "dodecyl hexadecanoate" "dodecyl palmitate" "hexadecanoic acid, dodecyl ester" "c12-14-alkyl palmitates" "n-dodecyl palmitate" "dodecanyl hexadecanoate" "hexadecanoic acid, c12-14-alkyl esters" "palmitic acid dodecyl ester" "palmitic acid, dodecyl ester" "spw 3" "hexadecanoic acid dodecyl ester" "hexadecanoic acid,esters,dodecyl ester;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -938530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1297.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-125490.0
 }

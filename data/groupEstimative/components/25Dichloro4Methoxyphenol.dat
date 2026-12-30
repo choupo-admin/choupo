@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-bis(chloranyl)-4-methoxy-phenol" "hydroxy demosan" "phenol, 2,5-dichloro-4-methoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -315230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     414.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-182270.0
 }

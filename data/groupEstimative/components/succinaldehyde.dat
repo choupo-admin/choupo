@@ -35,6 +35,7 @@ groups
 aliases     ( "butanedial" "succindialdehyde" "succinic aldehyde" "1,4-butanedione" "succinic dialdehyde" "beta-formylpropionaldehyde" ".beta.-formylpropionaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -297050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     349.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-216240.0
 }

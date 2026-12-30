@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-methyl-2-oxidanylidene-chromen-7-yl) ethanoate" "4-methylumbelliferyl acetate" "mu-ac" "b-methylumbelliferyl acetate" "4-methyl-2-oxo-2h-chromen-7-yl acetate" "beta-methylumbelliferyl acetate" "2h-1-benzopyran-2-one, 7-(acetyloxy)-4-methyl-" "7-(acetyloxy)-4-methyl-2-benzopyrone" "4-methyl-7-acetyloxy coumarin" "4-methyl umbelliferone acetate" "4-methyl-umbelliferone, acetate" "7-acetoxy-4-methylchromen-2-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -566370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     495.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-376540.0
 }

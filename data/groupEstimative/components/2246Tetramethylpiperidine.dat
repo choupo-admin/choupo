@@ -35,6 +35,7 @@ groups
 aliases     ( "piperidine,2,2,4,6-tetramethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -162400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     454.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=116150.0
 }

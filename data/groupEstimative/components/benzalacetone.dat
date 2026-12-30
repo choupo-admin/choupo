@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-4-phenylbut-3-en-2-one" "benzylideneacetone" "methyl styryl ketone" "acetocinnamone" "4-phenyl-3-buten-2-one" "benzylidene acetone" "trans-benzalacetone" "benzalaceton" "styryl methyl ketone" "3-buten-2-one, 4-phenyl-" "4-phenylbutenone" "benzilideneacetone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -8560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     459.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=97030.0
 }

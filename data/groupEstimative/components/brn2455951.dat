@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-chloranyl-2-methyl-phenoxy)-n,n-dimethyl-propanamide" "2-(4-chloro-2-methylphenoxy)-n,n-dimethylpropanamide" "2-(4-chloro-2-methylphenoxy)-n,n-dimethylpropionamide" "propionamide, 2-(4-chloro-2-methylphenoxy)-n,n-dimethyl-" "2-(4-chloro-2-methylphenoxy)-n,n-dimethyl-propionamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -275710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     582.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=5800.0
 }

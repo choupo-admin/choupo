@@ -35,6 +35,7 @@ groups
 aliases     ( "7-oxidanyl-4-(trifluoromethyl)chromen-2-one" "7-hydroxy-4-trifluoromethylcoumarin" "7-hydroxy-4-(trifluoromethyl)-2h-chromen-2-one" "7-hydroxy-4-(trifluoromethyl)chromen-2-one" "4-(trifluoromethyl)umbelliferone" "7,4-hfc" "trifluoromethylumbelliferone" "4-(trifluoromethyl)umbelliferon" "beta-trifluoromethylumbelliferone" "4-(trifluoromethyl)umbeilliferone" "4-trifluoromethylumbelliferone" "7-hydroxy-4-trifluoromethyl-chromen-2-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -970730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     455.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-809590.0
 }

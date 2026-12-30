@@ -35,6 +35,7 @@ groups
 aliases     ( "5-oxidanylpentan-2-one" "5-hydroxypentan-2-one" "5-hydroxy-2-pentanone" "3-acetopropanol" "3-acetylpropanol" ".gamma.-acetopropanol" "5-hydroxy-pentan-2-one" "2-pentanone, 5-hydroxy-" "acetopropyl alcohol" "gamma-acetopropanol" "propanol, 3-acetyl-" "gamma-acetylpropyl alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -411340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     428.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-274520.0
 }

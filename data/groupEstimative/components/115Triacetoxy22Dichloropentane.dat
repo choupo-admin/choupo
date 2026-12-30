@@ -35,6 +35,7 @@ groups
 aliases     ( "[5,5-diacetyloxy-4,4-bis(chloranyl)pentyl] ethanoate" "(5,5-diacetyloxy-4,4-dichloropentyl) acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1267720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     756.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-912830.0
 }

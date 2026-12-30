@@ -35,6 +35,7 @@ groups
 aliases     ( "o1-octadecyl o4-propan-2-yl butanedioate" "butanedioic acid, 2-octadecyl-, 4-(1-methylethyl) ester" "monoisopropyl octadecylsuccinate" "1-o-octadecyl 4-o-propan-2-yl butanedioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1199170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1222.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-463560.0
 }

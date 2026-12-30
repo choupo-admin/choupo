@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methyl-2-pent-2-enyl-cyclopent-2-en-1-one" "cis-jasmon" "3-methyl-2-(2-pentenyl)-2-cyclopenten-1-one" "(e)-3-methyl-2-(pent-2-enyl)cyclopent-2-en-1-one" "2-cyclopenten-1-one, 3-methyl-2-(2e)-2-pentenyl-" "2-cyclopenten-1-one, 3-methyl-2-(2e)-2-penten-1-yl-" "2-cyclopenten-1-one, 3-methyl-2-(2z)-2-penten-1-yl-" "2-cyclopenten-1-one, 3-methyl-2-(2-pentenyl)-" "3-methyl-2-[(2e)-pent-2-en-1-yl]cyclopent-2-en-1-one" "3-methyl-2-[(2z)-pent-2-en-1-yl]cyclopent-2-en-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -175190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     441.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=54330.0
 }

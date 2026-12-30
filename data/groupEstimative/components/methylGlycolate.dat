@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-oxidanylethanoate" "methyl 2-hydroxyacetate" "methyl hydroxyacetate" "glycolic acid, methyl ester" "acetic acid, hydroxy-, methyl ester" "acetic acid, 2-hydroxy-, methyl ester" "glycolic acid methyl ester" "hydroxyacetic acid methyl ester" "glycolic acid, methyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -574760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     375.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-472810.0
 }

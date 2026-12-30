@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2,2,3-trimethylcyclopent-3-en-1-yl)ethanal" ".alpha.-campholene aldehyde" "camphonealdehyde" ".alpha.-campholenaldehyde" ".gamma.-campholene aldehyde" "2,2,3-trimethyl-3-cyclopenten-1-acetaldehyde" "campholenic aldehyde" "(2,2,3-trimethylcyclopent-3-en-1-yl)acetaldehyde" ".alpha.-campholenic aldehyde" "2-(2,2,3-trimethyl-1-cyclopent-3-enyl)acetaldehyde" "2-(2,2,3-trimethylcyclopent-3-en-1-yl)acetaldehyde" "3-cyclopentene-1-acetaldehyde, 2,2,3-trimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -233620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     497.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-22520.0
 }

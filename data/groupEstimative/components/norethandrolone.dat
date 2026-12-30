@@ -35,6 +35,7 @@ groups
 aliases     ( "(8r,9s,10r,13s,14s,17s)-17-ethyl-13-methyl-17-oxidanyl-1,2,6,7,8,9,10,11,12,14,15,16-dodecahydrocyclopenta[a]phenanthren-3-one" "pronabol" "nilevar" "solevar" "17-ethyl-19-nortestosterone" "17-ent" "nileva" "ethylnortestosteron" "19-nortestosterone, 17-ethyl-" "noretandrolone [dcit]" "19-norethyltestosterone" "17-alpha-nortestosterone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -449550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     656.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=34540.0
 }

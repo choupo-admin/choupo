@@ -35,6 +35,7 @@ groups
 aliases     ( "bis[2-(2-butoxyethoxy)ethyl] hexanedioate" "dibutoxyethoxyethyl adipate" "wareflex" "plasthall dbeea" "reomol bcd" "plasthall 226s" "thiokol tp 95" "hexanedioic acid, bis[2-(2-butoxyethoxy)ethyl] ester" "tp-95" "adipic acid bis(diethylene glycol monobutyl ether) ester" "bis(2-(2-butoxyethoxy)ethyl) adipate" "bis (diethylene glycol monobutyl ether) adipate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1660850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1160.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-906380.0
 }

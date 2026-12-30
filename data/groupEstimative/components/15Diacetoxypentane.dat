@@ -35,6 +35,7 @@ groups
 aliases     ( "5-acetyloxypentyl ethanoate" "1,5-pentanediol diacetate" "pentamethylene acetate" "5-acetyloxypentyl acetate" "1,5-pentanediol, diacetate" "1,5-pentanediol, 1,5-diacetate" "pentamethylene diacetate" "pentane-1,5-diyl diacetate" "1,5-pentanediol,1,5-diacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -863650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     609.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-595840.0
 }

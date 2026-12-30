@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylbicyclo(1,1,1)pentane-2-ol" "2-phenylbicyclo[1,1,1]pentane-2-ol" "bicyclo[1.1.1]pentan-2-ol,2-phenyl-" "5-phenylbicyclo[1.1.1]pentan-5-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -39410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     355.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=137730.0
 }

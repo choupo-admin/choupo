@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecakis(fluoranyl)octanoate" "ethyl perfluorocaprylate" "ethyl 2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluorooctanoate" "octanoic acid, 2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluoro-, ethyl ester" "ethyl perfluorooctanonate" "octanoic acid, pentadecafluoro-, ethyl ester" "2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluoro-octanoic acid ethyl ester" "octanoic acid,2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluoro-, ethyl ester" "octanoicacid, pentadecafluoro-, ethyl ester (6ci,7ci,8ci,9ci);ethyl pentadecafluorooctanoate;ethyl perfluorooctanoate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -3569910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     800.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-3179320.0
 }

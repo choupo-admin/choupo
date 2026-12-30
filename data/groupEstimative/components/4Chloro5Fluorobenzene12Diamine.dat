@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranyl-5-fluoranyl-benzene-1,2-diamine" "4-chloro-5-fluoro-o-phenylenediamine" "1,2-diamino-4-chloro-5-fluorobenzene" "4-chloro-1,2-diamino-5-fluorobenzene" "5-chloro-4-fluorobenzene-1,2-diamine" "1-chloro-4,5-diamino-2-fluorobenzene" "1,2-benzenediamine,4-chloro-5-fluoro-" "4-chloro-5-fluoro-1,2-phenylenediamine" "4-chloro-5-fluorophenylene-1,2-diamine" "5-chloro-4-fluorophenylene-1,2-diamine" "1,2-diamino-4-chloro-5-fluorobenzene;4-chloro-5-fluoro-1,2-phenylenediamine;4-chloro-5-fluorobenzene-1,2-diamine;4-fluoro-5-chloro-o-phenylenediamine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -109320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     433.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=9320.0
 }

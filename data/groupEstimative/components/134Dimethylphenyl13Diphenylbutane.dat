@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(1,3-diphenylbutyl)-1,2-dimethyl-benzene" "4-(1,3-diphenylbutyl)-o-xylene" "benzene, 4-(1,3-diphenylbutyl)-1,2-dimethyl-" "4-(1,3-diphenylbutyl)-1,2-dimethylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   137400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     740.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=464290.0
 }

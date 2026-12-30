@@ -35,6 +35,7 @@ groups
 aliases     ( "2-acetyloxypropanoic acid" "acetolactate" "o-acetyllactic acid" "alpha-acetolactate" "lactic acid, acetate" "alpha-acetoxypropionic acid" ".alpha.-acetoxypropionic acid" "(+/-)-2-acetoxypropionic acid" "propanoic acid, 2-(acetyloxy)-" "o-acetyl-l-lactic acid" "2-acetoxypropionic acid" "lactic acid, acetate (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -819360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     445.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-665500.0
 }

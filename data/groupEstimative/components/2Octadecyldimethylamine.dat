@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-n,n-dimethyloctadecan-2-amine" "2-octadecanamine, n,n-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -393880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     941.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=225860.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-bromanyl-2-chloranyl-ethanoate" "agn-pc-00l0g6" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -437860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     438.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-327620.0
 }

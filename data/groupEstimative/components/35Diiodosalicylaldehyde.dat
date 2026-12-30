@@ -40,6 +40,7 @@ groups
 aliases     ( "3,5-bis(iodanyl)-2-oxidanyl-benzaldehyde" "2-hydroxy-3,5-diiodobenzaldehyde" "3,5-diiodo-2-hydroxybenzaldehyde" "benzaldehyde, 2-hydroxy-3,5-diiodo-" "2,4-diiodo-6-formylphenol" "benzaldehyde,2-hydroxy-3,5-diiodo-" "salicylaldehyde,3,5-diiodo- (7ci,8ci);2-hydroxy-3,5-diiodobenzaldehyde;3,5-diiodo-2-hydroxybenzaldehyde;3,5-diiodosalicylaldehyde;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   78660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     528.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=106790.0
 }

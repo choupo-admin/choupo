@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-bis(hydroxymethyl)butyl 3-oxidanylidenebutanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -992800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     686.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-676770.0
 }

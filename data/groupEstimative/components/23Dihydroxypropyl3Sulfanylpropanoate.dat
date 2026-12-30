@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-bis(oxidanyl)propyl 3-sulfanylpropanoate" "2,3-dihydroxypropyl 3-mercaptopropionate" "propanoic acid, 3-mercapto-, 2,3-dihydroxypropyl ester" "3-mercaptopropanoic acid, glyceryl monoester" "glyceryl 3-mercaptopropionate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -755710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     595.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-557420.0
 }

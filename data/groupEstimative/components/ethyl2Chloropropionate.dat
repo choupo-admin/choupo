@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-chloranylpropanoate" "ethyl 2-chloropropanoate" "2-chloropropionic acid ethyl ester" "propanoic acid, 2-chloro-, ethyl ester" "ethyl-2-chloropropionate" "2-chloropropionic acid, ethyl ester" "propionic acid, 2-chloro-, ethyl ester" "ethyl .alpha.-chloropropionate" "ethyl alpha-chloropropionate" "ethyl (s)-2-chloro propionate" "alpha -chloropropionic acid, ethyl ester" "s744" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -484830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     425.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-333520.0
 }

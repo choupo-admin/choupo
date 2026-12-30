@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methyl-n-(phenylmethyl)pyridin-2-amine" "n-benzyl-4-methylpyridin-2-amine" "2-benzylamino-4-picoline" "4-methyl-n-(phenylmethyl)-2-pyridinamine" "2-pyridinamine, 4-methyl-n-(phenylmethyl)-" "(4-methyl(2-pyridyl))benzylamine" "4-picoline, 2-(benzylamino)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   236200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     496.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=440210.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-thiophenecarboxamide,n,n-dimethyl-" "n,n-dimethyl-2-thienylcarboxamide" "n,n-dimethyl-thiophene-2-carboxamide" "2-thiophenecarboxamide, n,n-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     432.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=124330.0
 }

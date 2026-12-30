@@ -35,6 +35,7 @@ groups
 aliases     ( "2-tert-butyl-n-prop-2-enyl-aniline" "2-tert-butyl-n-prop-2-enylaniline" "benzenamine, 2-(1,1-dimethylethyl)-n-2-propenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   83560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     546.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=341430.0
 }

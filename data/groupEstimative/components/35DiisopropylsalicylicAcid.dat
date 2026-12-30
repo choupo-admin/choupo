@@ -35,6 +35,7 @@ groups
 aliases     ( "2-oxidanyl-3,5-di(propan-2-yl)benzoic acid" "2-hydroxy-3,5-di(propan-2-yl)benzoic acid" "benzoic acid, 2-hydroxy-3,5-bis(1-methylethyl)-" "3,5-diisopropylsalicylate" "3,5-bis(isopropyl)salicylic acid" "2-hydroxy-3,5-diisopropylbenzoic acid" "3,5-diisopropyl-2-hydroxybenzoic acid" "3,5-di-iso-propyl-2-hydroxybenzoic acid" "3,5-bis(isopropyl)-2-hydroxybenzoic acid" "3,5-bis(methylethyl)-2-hydroxybenzoic acid" "3,5-bis(prop-2-yl)-2-hydroxybenzoic acid" "benzoic acid,2-hydroxy-3,5-bis(1-methylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -636200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     604.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-351680.0
 }

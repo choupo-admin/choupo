@@ -35,6 +35,7 @@ groups
 aliases     ( "pyrrolidine, 1-tricyclo[4.3.1.12,5]undec-10-yl-, stereoisomer" "pyrrolidine, 1-tricyclo(4.3.1.12,5)undec-10-yl-, stereoisomer" "pyrrolidine, 1-tricyclo[4.3.1.1<2,5>]undec-10-yl-, stereoisomer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -33020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     412.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=385190.0
 }

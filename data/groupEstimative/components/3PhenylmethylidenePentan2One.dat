@@ -34,6 +34,7 @@ groups
 }
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -59630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     532.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=105320.0
 }

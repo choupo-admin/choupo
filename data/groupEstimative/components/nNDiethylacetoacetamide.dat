@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-diethyl-3-oxidanylidene-butanamide" "n,n-diethyl-3-oxobutanamide" "butanamide, n,n-diethyl-3-oxo-" "diethylacetoacetamide" "deaa" "n,n-diethylacetylacetamide" "n,n-diethyl-3-oxobutyramide" "1-(diethylcarbamoyl)-2-propanone" "acetoacetdiethylamide" "n-acetoacetyldiethylamine" "diethylamid kyseliny acetoctove" "butanamide,n,n-diethyl-3-oxo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -366080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     537.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-130580.0
 }

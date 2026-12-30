@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-methylbenzoate" "o-toluic acid, methyl ester" "methyl orthotoluate" "benzoic acid, 2-methyl-, methyl ester" "methyl o-methylbenzoate" "2-methylbenzoic acid methyl ester" "o-toluic acid methyl ester" "methyl-o-methyl benzoate" "methyl-2-toluate" "2-methyl-benzoic acid methyl ester" "o-toluic acid, methyl ester (8ci)" "sdccgmls-0066273.p001" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -321310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     445.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-182690.0
 }

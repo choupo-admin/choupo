@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylbut-1-en-2-ylbenzene" "benzene, (2-methyl-1-methylenepropyl)-" "1-isopropylvinylbenzene" "(2-methyl-1-methylene-propyl)-benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   76520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     459.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=231000.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2,4-dimethyl-6-oxidanylidene-pyran-3-carboxylate" "ethylisodehydroacetate" "ethyl 4,6-dimethyl-2-oxo-2h-pyran-5-carboxylate" "ethyl isodehydracetate" "5-carbethoxy-4,6-dimethyl-2-pyrone" "2h-pyran-5-carboxylic acid, 4,6-dimethyl-2-oxo-, ethyl ester" "ethyl 4,6-dimethyl-2-oxopyran-5-carboxylate" "ethyl 4,6-dimethyl-5-coumalate" "ethyl 2,4-dimethyl-6-oxopyran-3-carboxylate" "2,4-dimethyl-6-oxo-3-pyrancarboxylic acid ethyl ester" "2,4-dimethyl-6-oxo-6h-pyran-3-carboxylic acid ethyl ester" "2h-pyran-5-carboxylic acid,6-dimethyl-2-oxo-, ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -716160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     526.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-500030.0
 }

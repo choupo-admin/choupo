@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-dimethyl-5-pyrrolidin-2-ylidene-1,3-dioxane-4,6-dione" "2,2-dimethyl-5-(pyrrolidin-2-ylidene)-1,3-dioxane-4,6-dione" "bim-0037156.p001" "2,2-dimethyl-5-(2-pyrrolidinylidene)-1,3-dioxane-4,6-dione" "2,2-dimethyl-(2-tetrahydropyrrolydinene)-1,3-dioxane-4,6-dione" "2,2-dimethyl-5-(2-tetrahydropyrrolylidene)-1,3-dioxane-4,6-dione" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -636620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     543.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-377390.0
 }

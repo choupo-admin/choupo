@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-bis(hydroxymethyl)butanoic acid" "2,2-bis(hydroxymethyl)butyric acid" "2,2-dimethylolbutyric acid" "butanoic acid, 2,2-bis(hydroxymethyl)-" "dimethylolbutanoic acid(dmba)" "jvydlygcsihcmr-uhfffaoysa-" "2,2-bis-(hydroxymethyl)-n-butyric acid" "s994" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -830650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     505.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-615070.0
 }

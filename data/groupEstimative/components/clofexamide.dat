@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-chloranylphenoxy)-n-[2-(diethylamino)ethyl]ethanamide" "amichlophene" "chlofexamide" "clofexamidum [inn-latin]" "n-(2-diethylaminoethyl)-4-chlorophenoxyacetamide" "2-(4-chlorophenoxy)-n-(2-diethylaminoethyl)acetamide" "2-(p-chlorophenoxy)-n-(2-(diethylamino)ethyl)acetamide" "acetamide, 2-(p-chlorophenoxy)-n-(2-(diethylamino)ethyl)-" "acetamide, 2-(4-chlorophenoxy)-n-(2-(diethylamino)ethyl)-" "acetamide, 2-(4-chlorophenoxy)-n-[2-(diethylamino)ethyl]-" "clofexamida" "clofexamidum" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -246770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     716.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=124100.0
 }

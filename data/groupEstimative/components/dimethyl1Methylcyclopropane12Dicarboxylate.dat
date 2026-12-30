@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethyl 1-methyl-1,2-cyclopropanedicarboxylate" "1,2-dimethyl 1-methylcyclopropane-1,2-dicarboxylate" "cyclopropane-1,2-dicarboxylic acid, 1-methyl-, dimethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -775310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     507.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-556710.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohexane-1,4-dicarboxylic acid;hexane-1,6-diamine;undecane-1,11-diamine" "1,4-cyclohexanedicarboxylic acid, 1,11-undecanediamine, 1,6-hexanediamine polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1313970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1584.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-455180.0
 }

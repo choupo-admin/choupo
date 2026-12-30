@@ -35,6 +35,7 @@ groups
 aliases     ( "7-oxidanylheptanoic acid" "omega-hydroxy enanthoic acid" "7-hydroxyheptanoicacid;" "7-hydroxy-heptanoic acid" "heptanoic acid,7-hydroxy-" "heptanoic acid, 7-hydroxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -690310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     532.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-472670.0
 }

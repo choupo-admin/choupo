@@ -35,6 +35,7 @@ groups
 aliases     ( "hexanal, 3-methyl-" "hexanal, 3-methyl-, (s)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -278670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     437.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-93900.0
 }

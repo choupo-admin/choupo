@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranyl-n,n-dimethyl-benzamide" "n,n-dimethyl p-chlorobenzamide" "benzamide, 4-chloro-n,n-dimethyl-" "n,n-dimethyl 4-chlorobenzamide" "agn-pc-00gtju" "p-chloro-n,n-dimethylbenzamide" "n,n-dimethyl-4-chlorobenzamide" "n,n-dimethyl 4-chlorobenzamide," "benzamide,4-chloro-n,n-dimethyl-" "(4-chlorophenyl)-n,n-dimethylcarboxamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -64820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     470.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=97610.0
 }

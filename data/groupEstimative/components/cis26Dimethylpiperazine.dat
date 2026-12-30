@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r,6s)-2,6-dimethylpiperazine" "cis-2,6-dimethyl piperazine" "(2s,6r)-2,6-dimethylpiperazine" "2,6-cis-dimethyl piperazine" "cis-2,6-dimethyl-piperazine" "(2r,6s)-2,6-dimethylpiperazine;cis-2,6-dimethylpiperazine;cis-3,5-dimethylpiperazine;piperazine,2,6-dimethyl-, cis- (8ci);" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -57570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     304.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=191800.0
 }

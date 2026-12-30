@@ -35,6 +35,7 @@ groups
 aliases     ( "[2,4,5-tris(chloranyl)phenyl] 2,2,2-tris(chloranyl)ethanoate" "(2,4,5-trichlorophenyl) 2,2,2-trichloroacetate" "acetic acid,2,2,2-trichloro-, 2,4,5-trichlorophenyl ester" "aceticacid, trichloro-, 2,4,5-trichlorophenyl ester (8ci,9ci); phenol,2,4,5-trichloro-, trichloroacetate (8ci); trichloroacetic acid,2,4,5-trichlorophenyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -426800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     555.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-279110.0
 }

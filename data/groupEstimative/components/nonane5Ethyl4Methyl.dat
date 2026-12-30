@@ -35,6 +35,7 @@ groups
 aliases     ( "5-ethyl-4-methyl-nonane" "agn-pc-02kkb5" "4-methyl-5-ethylnonane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -301570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     604.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=45280.0
 }

@@ -36,6 +36,7 @@ groups
 aliases     ( "1,2,3,4,7,7-hexakis(chloranyl)bicyclo[2.2.1]hept-2-ene-5,6-dicarboxylic acid;2-(2-hydroxyethyloxy)ethanol;6-[4-[2-(4-oxidanylcyclohexyl)propan-2-yl]cyclohexyl]oxy-6-oxidanylidene-hexanoic acid" "bicyclo(2.2.1)hept-5-ene-2,3-dicarboxylic acid, 1,4,5,6,7,7-hexachloro-, polymer with hexanedioic acid, 4,4'-(1-methylethylidene)bis(cyclohexanol) and 2,2'-oxybis(ethanol)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2801580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1957.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1786440.0
 }

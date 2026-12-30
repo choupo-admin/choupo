@@ -35,6 +35,7 @@ groups
 aliases     ( "(1s,2s)-(-)-n,n'-dimethyl-1,2-bis[3-(trifluoromethyl)phenyl]ethylenediamine" "(1s,2s)-(-)-n,n inverted exclamation marka-dimethyl-1,2-bis[3-(trifluoromethyl)phenyl]-1,2-ethanediamine" "(1s,2s)-(-)-n,n inverted exclamation marka-dimethyl-1,2-bis[3-(trifluoromethyl)phenyl]ethylenediamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1062510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     806.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-683040.0
 }

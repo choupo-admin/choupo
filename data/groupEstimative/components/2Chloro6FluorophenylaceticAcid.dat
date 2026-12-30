@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-chloranyl-6-fluoranyl-phenyl)ethanoic acid" "2-chloro-6-fluorophenylaceticacid" "(2-chloro-6-fluorophenyl)acetic acid" "2-(2-chloro-6-fluorophenyl)acetic acid" "2-chloro-6-fluorophenyl acetic acid" "benzeneacetic acid, 2-chloro-6-fluoro-" "qv1r bg ff" "(2-chloro-6-fluoro-phenyl)-acetic acid" "2-chloro-6-fluoro-benzeneacetic acid" "37777-76-7 2-chloro-6-fluorophenylacetic acid" "2-chloro-6-fluorophenylaceticacid;2-chloro-6-fluorophenylacetic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -556980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     467.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-441020.0
 }

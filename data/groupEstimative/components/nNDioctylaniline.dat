@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-di-n-octylaniline" "n,n-dioctylbenzenamine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -193350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     922.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=357550.0
 }

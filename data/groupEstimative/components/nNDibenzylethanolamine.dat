@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[bis(phenylmethyl)amino]ethanol" "2-(dibenzylamino)ethanol" "n,n-dibenzyl-2-aminoethanol" "2-(bis(phenylmethyl)amino)ethanol" "ethanol, 2-(bis(phenylmethyl)amino)-" "ethanol, 2-[bis(phenylmethyl)amino]-" "d 01" "ethanol, 2-(dibenzylamino)- (6ci,7ci,8ci)" "2-[bisbenzylamino]ethan-1-ol" "n-(2-hydroxyethyl)dibenzylamine" "wttwsmjhjfncqb-uhfffaoysa-" "ethanol,2-(dibenzylamino)- (6ci,7ci,8ci);2-(dibenzylamino)ethanol;2-[bis(phenylmethyl)amino]ethanol;d ol;n,n-dibenzyl-2-aminoethanol;n,n-dibenzyl-b-aminoethanol;b-(n,n-dibenzylamino)ethanol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   14790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     633.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=282620.0
 }

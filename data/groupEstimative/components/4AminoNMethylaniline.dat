@@ -35,6 +35,7 @@ groups
 aliases     ( "n4-methylbenzene-1,4-diamine" "agn-pc-0cqnik" "n-methyl-1,4-benzenediamine" "n1-methylbenzene-1,4-diamine" "n-methyl-1,4-phenylenediamine" "1,4-benzenediamine, n-methyl-" "4-n-methylbenzene-1,4-diamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   124510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     408.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=266680.0
 }

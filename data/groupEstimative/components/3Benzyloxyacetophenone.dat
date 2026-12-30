@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(3-phenylmethoxyphenyl)ethanone" "1-(3-(benzyloxy)phenyl)ethanone" "1-[3-(benzyloxy)phenyl]ethanone" "3'-benzyloxyacetophenone" "1-acetyl-3-(phenylmethoxy)benzene" "3'-(benzyloxy)acetophenone" "1-acetyl-3-(benzyloxy)benzene" "fgqmeawgaualjq-uhfffaoysa-" "1-[3-(benzyloxy)phenyl]ethan-1-one" "1-[3-(benzyloxy)phenyl]-1-oxoethane" "ethanone,1-[3-(phenylmethoxy)phenyl]-" "1-(3-(phenylmethoxy)phenyl)ethan-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -136140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     559.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=56690.0
 }

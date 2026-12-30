@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,2-tris(chloranyl)ethanoic acid" "acetic acid, trichloro-" "trichloroethanoic acid" "aceto-caustin" "trichloressigsaeure" "konesta" "acide trichloracetique" "trichloracetic acid" "acido tricloroacetico" "tca" "amchem grass killer" "tecane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -490850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     348.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-410900.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "decahydro-1,4:5,8-dimethanonaphthalen-9-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -213060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     186.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=133210.0
 }

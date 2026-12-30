@@ -35,6 +35,7 @@ groups
 aliases     ( "thiamutilin" "tiavet p" "tiamuline [inn-french]" "tiamulinum [inn-latin]" "14-deoxy-14-((2-diethylaminoethyl-thio)-acetoxy)mutiline" "tiamutin" "denagard" "((2-(diethylamino)ethyl)thio)acetic acid 8-ester with (3as,4r,5s,6s,8r,9r,9ar,10r)-octahydro-5,8-dihydroxy-4,6,9,10)-tetramethyl-6-vinyl-3a,9-propano-3ah-cyclopentacycloocten-1(4h)-one" "acetic acid, ((2-(diethylamino)ethyl)thio)-, 6-ethenyldecahydro-5-hydroxy-4,6,9,10-tetramethyl-1-oxo-3a,9-propano-3ah-cyclopentacycloocten-8-yl ester (3as-(3aalpha,4beta,5alpha,6alpha,8beta,9alpha,9abeta,10s*))-" "tiamulinum" "tiamulina" "tiamuline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -862010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1168.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-86430.0
 }

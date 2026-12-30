@@ -35,6 +35,7 @@ groups
 aliases     ( "1-phenyldecane" "benzene, decyl-" "n-decylbenzene" "decane, 1-phenyl-" "n-decyl benzene" "decane, 1-phenyl- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -137040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     672.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=196250.0
 }

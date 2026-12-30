@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(1,3-oxazolidin-3-yl)ethanol" "2-(1,3-oxazolidin-3-yl)ethan-1-ol" "2-(3-oxazolidine)ethanol" "2-(3-oxazolidinyl)ethanol;3-(2-hydroxyethyl)oxazolidine; 3-(b-hydroxyethyl)oxazolidine; n-(2-hydroxyethyl)oxazolidine; n-(b-hydroxyethyl)oxazolidine;n-hydroxyethyloxazolidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -276250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     338.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-64580.0
 }

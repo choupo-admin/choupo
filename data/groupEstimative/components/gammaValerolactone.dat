@@ -35,6 +35,7 @@ groups
 aliases     ( "5-methyloxolan-2-one" "4-valerolactone" "4-pentanolide" "4-hydroxypentanoic acid lactone" "2(3h)-furanone, dihydro-5-methyl-" "gamma-pentalactone" "5-methyldihydrofuran-2(3h)-one" "4-hydroxyvaleric acid lactone" "valerolactone" "pentanolide-1,4" "4-methyl-gamma-butyrolactone" "gamma-valeryllactone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -391010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     311.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-258400.0
 }

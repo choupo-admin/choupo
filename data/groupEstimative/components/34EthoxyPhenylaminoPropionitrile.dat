@@ -35,6 +35,7 @@ groups
 aliases     ( "3-[(4-ethoxyphenyl)amino]propanenitrile" "cyanoethyl-p-phenetidine" "cyanoethyl-4-phenetidine" "propanenitrile, 3-((4-ethoxyphenyl)amino)-" "propionitrile, 3-p-phenetidino- (6ci,8ci)" "3-(4-ethoxyanilino)propanenitrile" "propanenitrile,3-[(4-ethoxyphenyl)amino]-" "propionitrile,3-p-phenetidino- (6ci,8ci); cyanoethyl-p-phenetidine; n-(b-cyanoethyl)-p-phenetidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   40820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     529.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=262090.0
 }

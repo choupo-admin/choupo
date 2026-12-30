@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(4-dodecylphenyl)ethanone" "p-dodecylacetophenone" "4'-dodecylacetophenone" "ethanone, 1-(4-dodecylphenyl)-" "acetophenone, 4'-dodecyl-" "p-dodecylphenyl methyl ketone" "1-acetyl-4-dodecylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -343650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     849.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=91380.0
 }

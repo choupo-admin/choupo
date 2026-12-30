@@ -35,6 +35,7 @@ groups
 aliases     ( "2-oxidanylcyclodecan-1-one" "2-hydroxycyclodecanone" "cyclodecanone, 2-hydroxy-" "sebacoin [mi]" "1-cyclodecanol-2-one" "sebacoin, (+/-)-" "2-hydroxy-1-cyclodecanone" "2-hydroxycyclodecan-1-one" "2-hydroxy-cyclodecan-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -509980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     566.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-250040.0
 }

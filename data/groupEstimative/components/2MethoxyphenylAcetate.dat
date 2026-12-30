@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-methoxyphenyl) ethanoate" "guaiacol acetate" "guaiacyl acetate" "o-acetoxyanisole" "phenol, 2-methoxy-, acetate" "1-acetoxy-2-methoxybenzene" "o-methoxyphenyl acetate" "o-acetylguaiacol" "phenol, o-methoxy-, acetate" "phenol, 2-methoxy-, 1-acetate" "acetyl guaiacol" "2-guaiacol acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -453530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     456.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-287690.0
 }

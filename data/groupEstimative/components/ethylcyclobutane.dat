@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclobutane, ethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -100530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     319.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=48290.0
 }

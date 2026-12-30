@@ -35,6 +35,7 @@ groups
 aliases     ( "dodecylcyclopentane" "cyclopentane, dodecyl-" "dodecane,1-cyclopentyl- (6ci,8ci); 1-cyclopentyldodecane; dodecylcyclopentane;n-dodecylcyclopentane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -333730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     767.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=128810.0
 }

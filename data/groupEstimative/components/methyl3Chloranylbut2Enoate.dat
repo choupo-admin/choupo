@@ -35,6 +35,7 @@ groups
 aliases     ( "2-butenoic acid, 3-chloro-, methyl ester, (e)-" "2-butenoic acid, 3-chloro-, methyl ester, (z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -372120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     424.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-259410.0
 }

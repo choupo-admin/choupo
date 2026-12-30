@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl but-2-enoate" "methyl cis-2-butenoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -346590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     395.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-238930.0
 }

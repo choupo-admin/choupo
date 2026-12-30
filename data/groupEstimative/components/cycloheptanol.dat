@@ -35,6 +35,7 @@ groups
 aliases     ( "suberol" "hydroxycycloheptane" "suberyl alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -291880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     468.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-116410.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylpentan-2-ol" "benzenemethanol, .alpha.-methyl-.alpha.-propyl-" "methyl phenyl n-propyl carbinol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -194820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     490.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=20170.0
 }

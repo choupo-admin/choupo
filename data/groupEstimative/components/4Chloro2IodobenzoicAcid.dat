@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranyl-2-iodanyl-benzoic acid" "4-chloro-2-iodobenzoicacid" "4-chloro-2-iodo-benzoic acid" "benzoic acid,4-chloro-2-iodo-" "buttpark 100\07-49" "2-iodo-4-chlorobenzoicacid;4-chloro-2-iodobenzoic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -263360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     452.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-196510.0
 }

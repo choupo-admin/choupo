@@ -35,6 +35,7 @@ groups
 aliases     ( "4-bromanyl-1,2-dimethoxy-benzene" "4-bromo-1,2-dimethoxybenzene" "1-bromo-3,4-dimethoxybenzene" "3,4-dimethoxybromobenzene" "p-bromoveratrole" "benzene, 4-bromo-1,2-dimethoxy-" "3,4-dimethoxyphenyl bromide" "4-bromocatechol dimethyl ether" "4-bromo-1,2-dimethoxy-benzene" "kbtmgsmziklahn-uhfffaoysa-" "i261" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -232970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     422.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-86050.0
 }

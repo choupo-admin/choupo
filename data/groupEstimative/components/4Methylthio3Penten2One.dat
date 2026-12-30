@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-4-methylsulfanylpent-3-en-2-one" "ch3sc(ch3)=chc(=o)ch3" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -130450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     467.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-24490.0
 }

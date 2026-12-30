@@ -35,6 +35,7 @@ groups
 aliases     ( "naphthalene, 1-(2-methylphenyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   246980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     484.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=404470.0
 }

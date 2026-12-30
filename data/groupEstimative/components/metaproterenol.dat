@@ -35,6 +35,7 @@ groups
 aliases     ( "5-[1-oxidanyl-2-(propan-2-ylamino)ethyl]benzene-1,3-diol" "orciprenaline" "alupent" "metaprel" "alotec" "orciprenalina" "orciprenalinum" "astmopent" "metaproterenol polistirex" "metaproterenol sulfate" "orciprenalinum [inn-latin]" "orciprenaline [inn]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -497780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     603.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-207400.0
 }

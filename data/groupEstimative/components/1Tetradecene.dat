@@ -35,6 +35,7 @@ groups
 aliases     ( "tetradec-1-ene" "n-tetradec-1-ene" "1-tetradecylene" "alpha-tetradecene" "alkenes, c10-16 .alpha.-" "alkenes, c14-18 alpha-" "alkenes, c14-20 alpha-" "(c14-c18) alpha-olefin" "(c14-c20) alpha-olefin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -206860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     696.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=154840.0
 }

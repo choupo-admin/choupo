@@ -35,6 +35,7 @@ groups
 aliases     ( "l-(-)-lactide" "(3s)-cis-3,6-dimethyl-1,4-dioxane-2,5-dione" "(3s,6s)-(-)-3,6-dimethyl-1,4-dioxane-2,5-dione" "l-dilactide" "purasorb l" "ll-lactide" "l,l-dilactide" "(-)-l-dilactide" "l-(-)-dilactide" "1,4-dioxane-2,5-dione, 3,6-dimethyl-, (3s,6s)-" "l-3,6-dimethyl-p-dioxane-2,5-dione" "(s,s)-3,6-dimethyl-1,4-dioxane-2,5-dione" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -743110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     339.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-555960.0
 }

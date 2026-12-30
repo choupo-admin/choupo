@@ -35,6 +35,7 @@ groups
 aliases     ( "dipentyl decanedioate" "decanedioic acid, dipentyl ester" "decanedioic acid dipentyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1090690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1037.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-503220.0
 }

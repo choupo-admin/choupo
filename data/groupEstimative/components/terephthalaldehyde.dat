@@ -40,6 +40,7 @@ groups
 aliases     ( "p-phthalaldehyde" "terephthaladehyde" "terephthaldehyde" "terephthaldialdehyde" "p-formylbenzaldehyde" "4-formylbenzaldehyde" "terephthalic aldehyde" "1,4-diformylbenzene" "terephtaldehyde" "p-benzenedicarboxaldehyde" "terephtaldehydes" "1,4-phthalaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   169510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     516.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=207180.0
 }

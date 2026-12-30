@@ -40,6 +40,7 @@ groups
 aliases     ( "naphthalene-2-carbaldehyde" "2-naphthalenecarboxaldehyde" "beta-naphthaldehyde" "2-formylnaphthalene" "beta-formylnaphthalene" "beta-naphthylaldehyde" "beta-naphthylcarboxaldehyde" "a-naphthaldehyde" ".beta.-naphthaldehyde" ".beta.-naphthylaldehyde" ".beta.-formylnaphthalene" ".beta.-naphthylcarboxaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   222210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     443.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=295130.0
 }

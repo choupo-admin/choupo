@@ -35,6 +35,7 @@ groups
 aliases     ( "3-ethanoylheptane-2,6-dione" "3-acetylheptane-2,6-dione" "2,6-heptanedione, 3-acetyl-" "3-acetyl-heptane-2,6-dione" "2,6-heptanedione,3-acetyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -572110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     577.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-364300.0
 }

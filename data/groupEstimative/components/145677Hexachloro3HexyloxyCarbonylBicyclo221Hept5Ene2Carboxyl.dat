@@ -36,6 +36,7 @@ groups
 aliases     ( "1,2,3,4,7,7-hexakis(chloranyl)-5-hexoxycarbonyl-bicyclo[2.2.1]hept-2-ene-6-carboxylic acid" "bicyclo(2.2.1)hept-5-ene-2,3-dicarboxylic acid, 1,4,5,6,7,7-hexachloro-, hexyl ester" "bicyclo[2.2.1]hept-5-ene-2,3-dicarboxylic acid, 1,4,5,6,7,7-hexachloro-, hexyl ester" "chlorendic anhydride, hexanol ester" "bicyclo(2.2.1)hept-5-ene-2,3-dicarboxylic acid, 1,4,5,6,7,7-hexachloro-, ester with 2,2'-oxybis(ethanol) and 1,2-propanediol" "bicyclo[2.2.1]hept-5-ene-2,3-dicarboxylic acid, 1,4,5,6,7,7-hexachloro-, ester with 2,2'-oxybis[ethanol] and 1,2-propanediol" "1,2,3,4,7,7-hexachloro-5-hexoxycarbonylbicyclo[2.2.1]hept-2-ene-6-carboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -955940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     916.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-569940.0
 }

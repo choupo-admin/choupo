@@ -35,6 +35,7 @@ groups
 aliases     ( "3-chloranyl-2-(chloromethyl)prop-1-ene" "1,1-bis(chloromethyl)ethylene" "1,3-dichloro-2-methylenepropane" "1-propene, 3-chloro-2-(chloromethyl)-" "3-chloro-2-chloromethyl-1-propene" "methallyl dichloride" "2-chloromethyl-3-chloropropene" "2-methylene-1,3-dichloropropane" "3-chloro-2-(chloromethyl)propene" "2-methylenepropane-1,3-dichloride" "propene, 3-chloro-2-(chloromethyl)-" "1-propene, 3-chloro-2-(chloromethyl)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -41730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     369.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=38230.0
 }

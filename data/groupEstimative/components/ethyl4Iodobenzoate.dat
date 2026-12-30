@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 4-iodanylbenzoate" "p-iodobenzoic acid ethyl ester" "4-iodobenzoic acid ethyl ester" "ethyl p-iodobenzoate" "ethyl4-iodobenzoate" "ethyl-4-iodobenzoate" "benzoicacid,4-iodo-,ethylester" "51934-41-9 ethyl 4-iodobenzoate" "benzoicacid, p-iodo-, ethyl ester (6ci,7ci);4-(ethoxycarbonyl)phenyl iodide;4-carbethoxyphenyl iodide;4-ethoxycarbonyl-1-iodobenzene;4-iodobenzoic acidethyl ester;ethyl p-iodobenzoate;p-(ethoxycarbonyl)iodobenzene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -244440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     500.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-124570.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2,6,6-trimethylcyclohexen-1-yl)ethanal" "beta-homocyclocitral" "1-cyclohexene-1-acetaldehyde, 2,6,6-trimethyl-" "a-homocyclocitral" "cyclohomocitral, beta-" "homocyclocitral, beta-" "apo-8-carotenal, beta-" "ghl.pd_mitscher_leg0.59" "2,6,6-trimethyl-1-cyclohexen-1-acetaldehyde" "1-cyclohexene-1-acetaldehyde,2,6,6-trimethyl-" "2-(2,6,6-trimethylcyclohexen-1-yl)acetaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -251550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     592.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-28120.0
 }

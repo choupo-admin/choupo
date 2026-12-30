@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,2-tris(fluoranyl)ethyl butanoate" "2,2,2-trifluoroethyl butanoate" "2,2,2-trifluoroethylbutyrate" "butyric acid, tfe" "2-tfb" "butanoic acid,2,2,2-trifluoroethyl ester" "butyric acid 2,2,2-trifluoroethyl ester" "butanoic acid, 2,2,2-trifluoroethyl ester" "butyricacid, 2,2,2-trifluoroethyl ester (6ci,7ci,8ci); 2,2,2-trifluoroethyl butanoate;2,2,2-trifluoroethyl butyrate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1081530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     497.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-892320.0
 }

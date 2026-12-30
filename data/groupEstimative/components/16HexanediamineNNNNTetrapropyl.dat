@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n,n',n'-tetrapropylhexane-1,6-diamine" "1,6-hexanediamine, n1,n1,n6,n6-tetrapropyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -279790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     889.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=322240.0
 }

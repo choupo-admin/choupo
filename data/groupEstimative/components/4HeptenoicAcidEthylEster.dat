@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl hept-4-enoate" "ethyl (e)-hept-4-enoate;ethyl (e)-4-heptenoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -429150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     551.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-205250.0
 }

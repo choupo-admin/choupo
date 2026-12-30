@@ -35,6 +35,7 @@ groups
 aliases     ( "4-butylcyclopentane-1,3-dione" "1,3-cyclopentanedione, 4-butyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -444010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     298.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-183730.0
 }

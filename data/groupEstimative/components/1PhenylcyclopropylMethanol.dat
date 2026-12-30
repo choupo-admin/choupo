@@ -35,6 +35,7 @@ groups
 aliases     ( "1-phenyl cyclopropane-1-methanol" "cyclopropanemethanol,1-phenyl-" "apalrpyidibhqn-uhfffaoysa-" "(1-phenylcyclopropyl)methanol;1-phenyl-1-(hydroxymethyl)cyclopropane;1-phenyl-1-cyclopropanemethanol;1-phenylcyclopropanemethanol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -77390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     469.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=64170.0
 }

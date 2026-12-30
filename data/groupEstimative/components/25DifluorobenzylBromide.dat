@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(bromomethyl)-1,4-bis(fluoranyl)benzene" "2-(bromomethyl)-1,4-difluorobenzene" "2,5-difluorobenzylbromide" "alpha-bromo-2,5-difluorotoluene" "benzene, 2-(bromomethyl)-1,4-difluoro-" "2,2-difluorobenzylbromide" "2,5-difluoro benzyl bromide" "onwgswnhqzycfk-uhfffaoysa-" "2-bromomethyl-1,4-difluoro-benzene" "2-(bromomethyl)-1,4-difluoro-benzene;2-(brommethyl)-1,4-difluorbenzol;benzene, 2-(bromomethyl)-1,4-difluoro-;a'a" "afa-bromo-2,5-difluorotoluene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -340110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     424.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-274090.0
 }

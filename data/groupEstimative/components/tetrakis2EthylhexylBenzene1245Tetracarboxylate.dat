@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2,4,5-benzenetetracarboxylic acid, tetrakis(2-ethylhexyl) ester" "1,2,4,5-benzenetetracarboxylic acid, 1,2,4,5-tetrakis(2-ethylhexyl) ester" "1,2,4,5-benzenetetracarboxylicacid, 1,2,4,5-tetrakis(2-ethylhexyl) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1998330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1834.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-864960.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "dec-5-yn-1-ol" "5-decyne-1-ol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -129660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     568.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=99300.0
 }

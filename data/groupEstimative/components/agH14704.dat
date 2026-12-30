@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl deca-2,4,7-trienoate" "ethyl2,4,7-decatrienoate" "2,4,7-decatrienoicacid, ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -256630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     654.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-19550.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(2e,4e)-hexa-2,4-dienoxy]ethanol" "ethanol, 2-(2,4-hexadienyloxy)-" "ethylene glycol, mono-2,4-hexadiene ether" "ethylene glycol mono-2,4-hexadienyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -258460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     516.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-64900.0
 }

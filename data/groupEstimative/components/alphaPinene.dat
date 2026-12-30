@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r,5r)-4,6,6-trimethylbicyclo[3.1.1]hept-3-ene" "(1r)-(+)-alpha-pinene" "(1r,5r)-2,6,6-trimethylbicyclo[3.1.1]hept-2-ene" "1r-(+)-a-pinene" "(1r,5r)-2-pinene" "a-pinene" "alpha-pinene(dextro)" "tmh" "(1r)-(+)-a-pinene" "(+)-pin-2(3)-ene" "d-alpha-pinene" "(+)-.alpha.-pinene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -69080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     368.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=149850.0
 }

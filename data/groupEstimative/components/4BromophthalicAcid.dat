@@ -35,6 +35,7 @@ groups
 aliases     ( "4-bromanylphthalic acid" "4-bromophthalicacid" "4-bromobenzene-1,2-dicarboxylic acid" "1,2-benzenedicarboxylic acid, 4-bromo-" "1,2-benzenedicarboxylicacid, 4-bromo-" "q268" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -669070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     506.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-563870.0
 }

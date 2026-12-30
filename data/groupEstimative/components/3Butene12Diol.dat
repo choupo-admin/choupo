@@ -35,6 +35,7 @@ groups
 aliases     ( "but-3-ene-1,2-diol" "1-butene-3,4-diol" "3,4-dihydroxy-1-butene" "epb(tm) diol" "(+/-)-3-butene-1,2-diol" "(a+/-)-3-butene-1,2-diol" "( inverted exclamation marka)-3-butene-1,2-diol" "erythrol(6ci); 1,2-dihydroxy-3-butene; 1-butene-3,4-diol; 3,4-dihydroxy-1-butene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -310200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     399.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-205440.0
 }

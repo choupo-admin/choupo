@@ -35,6 +35,7 @@ groups
 aliases     ( "1-pyridin-2-ylethanone" "methyl 2-pyridyl ketone" "ethanone, 1-(2-pyridinyl)-" "1-(pyridin-2-yl)ethanone" "ketone, methyl 2-pyridyl" "2-acetopyridine" "2-pyridyl methyl ketone" "1-(2-pyridinyl)ethanone" "1-pyridin-2-yl-ethanone" "2-acetylpyridine (natural)" "1-(pyridin-2-yl)ethan-1-one" "acetylpyridine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -31070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     361.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=68600.0
 }

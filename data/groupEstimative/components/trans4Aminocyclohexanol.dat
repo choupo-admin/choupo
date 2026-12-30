@@ -35,6 +35,7 @@ groups
 aliases     ( "4-azanylcyclohexan-1-ol" "4-aminocyclohexan-1-ol" "4-aminocyclohexanol" "cis-4-aminocyclohexanol" "cyclohexanol, 4-amino-, trans-" "aminocyclohexanol(trans-4)" "trans-4-amino-cyclohexanol" "trans-4-hydroxycyclohexylamine" "(1r,4r)-4-aminocyclohexan-1-ol" "trans-4-amino-1-hydroxycyclohexane" "4-amino-1-cyclohexanol" "cyclohexanol, 4-amino-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -251630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     419.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-53990.0
 }

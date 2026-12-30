@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethoxy-1-phenyl-ethanol" ".alpha.-(ethoxymethyl)benzyl alcohol" "a-(ethoxymethyl)benzyl alcohol" "alpha-(ethoxymethyl)benzyl alcohol" "2-ethoxy-1-phenylethanol" "alpha-(ethoxymethyl)benzenemethanol" "benzenemethanol, a-(ethoxymethyl)-" ".alpha.-(ethoxymethyl)benzenemethanol" "benzenemethanol, alpha-(ethoxymethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -302930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     491.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-98530.0
 }

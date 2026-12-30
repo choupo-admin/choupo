@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-dimethyltridecane" "agn-pc-01zmey" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -361680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     701.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=78260.0
 }

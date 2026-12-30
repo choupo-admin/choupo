@@ -35,6 +35,7 @@ groups
 aliases     ( "5-methylbenzene-1,3-diol" "3,5-dihydroxytoluene" "5-methylresorcinol" "1,3-dihydroxy-5-methylbenzene" "orcin" "5-methyl-1,3-benzenediol" "orcinol, 5-methylresorcinol" "resorcinol, 5-methyl-" "3,5-toluenediol" "3-hydroxy-5-methylphenol" "5-methylresorcin" "1,3-benzenediol, 5-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -305900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     375.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-188770.0
 }

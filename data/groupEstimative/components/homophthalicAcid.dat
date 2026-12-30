@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-hydroxy-2-oxoethyl)benzoic acid" "benzeneacetic acid, 2-carboxy-" "2-(carboxymethyl)benzoic acid" "2-carboxyphenylacetic acid" "alpha-carboxy-o-toluic acid" "2-carboxybenzeneacetic acid" "(2-carboxyphenyl)acetic acid" "(o-carboxymethyl)benzoic acid" "o-toluic acid, alpha-carboxy-" "o-toluic acid, .alpha.-carboxy-" "toluene-alpha,2-dicarboxylic acid" ".alpha.-carboxy-o-toluic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -704570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     500.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-560140.0
 }

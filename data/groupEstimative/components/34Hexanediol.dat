@@ -35,6 +35,7 @@ groups
 aliases     ( "hexane-3,4-diol" "meso-3,4-hexanediol" "agn-pc-00h0o8" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -482190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     472.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-278880.0
 }

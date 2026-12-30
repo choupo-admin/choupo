@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[1-(4-chlorophenyl)-1-phenyl-ethoxy]-n,n-diethyl-ethanamine" "keithon" "clofenetaminum [inn-latin]" "kt 5" "2-(1-(4-chlorophenyl)-1-phenylethoxy)-n,n-diethylethanamine" "triethylamine, 2-(alpha-(p-chlorophenyl)-alpha-methylbenzyloxy)-" "2-(alpha-(p-chlorophenyl)-alpha-methylbenzyloxy)-n,n-diethylethylamine" "ethylamine, 2-(alpha-(p-chlorophenyl)-alpha-methylbenzyloxy)-n,n-diethyl-" "clofenetamina" "clofenetaminum" "kaithon" "2-[1-(4-chlorophenyl)-1-phenylethoxy]-n,n-diethylethanamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -83720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     737.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=329400.0
 }

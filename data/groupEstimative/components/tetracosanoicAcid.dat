@@ -35,6 +35,7 @@ groups
 aliases     ( "lignoceric acid" "n-tetracosanoic acid" "n-tetracosanoate" "lignozerinsaeure" "tetracosansaeure" "tetracosoic acid" "tetracosanic acid" "tetraicosanoic acid" "tetraeicosanoic acid" "c24:0 (lipid numbers)" "paragraph signthorne(r)eaieea" "ch3-[ch2]22-cooh" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -888960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1143.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-192710.0
 }

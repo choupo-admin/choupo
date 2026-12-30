@@ -35,6 +35,7 @@ groups
 aliases     ( "carbolic acid" "hydroxybenzene" "phenic acid" "oxybenzene" "phenylic acid" "benzenol" "phenyl hydrate" "monophenol" "phenyl hydroxide" "phenylic alcohol" "monohydroxybenzene" "phenol, liquefied" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -96480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     315.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-32940.0
 }

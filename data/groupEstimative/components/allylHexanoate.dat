@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-2-enyl hexanoate" "allyl caproate" "hexanoic acid, 2-propenyl ester" "hexanoic acid, allyl ester" "2-propenyl n-hexanoate" "allyl n-caproate" "2-propenyl hexanoate" "allyl hexanoate (natural)" "hexanoic acid, 2-propen-1-yl ester" "allocopen" "hexanoic acid allyl ester" "allylester kyseliny kapronove" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -420940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     553.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-197630.0
 }

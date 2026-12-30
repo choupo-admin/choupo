@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-dimethylocta-1,5,7-trien-3-yl ethanoate" "1,5,7-octatrien-3-ol, 2,6-dimethyl-, 3-acetate, (5e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -265070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     641.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-23850.0
 }

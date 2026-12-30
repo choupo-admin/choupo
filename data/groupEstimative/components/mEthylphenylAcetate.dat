@@ -35,6 +35,7 @@ groups
 aliases     ( "(3-ethylphenyl) ethanoate" "3-ethylphenyl acetate" "phenol, m-ethyl-, acetate" "phenol, 3-ethyl-, acetate" "(3-ethylphenyl) acetate" "phenol, 3-ethyl-,1-acetate" "phenol, m-ethyl-, acetate (8ci)" "phenol, 3-ethyl-, acetate (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -341950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     484.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-174270.0
 }

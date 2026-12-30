@@ -35,6 +35,7 @@ groups
 aliases     ( "1,4-dimethoxybicyclo[2.2.2]octane" "bicyclo(2.2.2)octane, 1,4-dimethoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -350410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     566.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-90360.0
 }

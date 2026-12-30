@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-chloroethyloxy)-3-methyl-but-1-ene" "2-(2-chloroethoxy)-3-methylbut-1-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -225410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     455.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-32020.0
 }

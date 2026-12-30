@@ -35,6 +35,7 @@ groups
 aliases     ( "dibenz(a,j)anthracene, 1,2,3,4-tetrahydro-" "1,2,3,4-tetrahydrobenzo[m]tetraphene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   353430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     527.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=584560.0
 }

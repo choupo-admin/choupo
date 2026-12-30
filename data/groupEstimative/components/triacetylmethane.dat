@@ -35,6 +35,7 @@ groups
 aliases     ( "3-ethanoylpentane-2,4-dione" "3-acetyl-2,4-pentanedione" "2,4-pentanedione, 3-acetyl-" "methine triacetate" "3-acetylpentane-2,4-dione" "2,4-pentanedione,3-acetyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -530830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     499.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-381140.0
 }

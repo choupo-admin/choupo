@@ -35,6 +35,7 @@ groups
 aliases     ( "[12]anen3" "4,8,12-triazacyclododecan" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -77960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     619.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=247590.0
 }

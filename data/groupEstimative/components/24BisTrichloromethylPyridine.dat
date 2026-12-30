@@ -35,6 +35,7 @@ groups
 aliases     ( "pyridine,2,4-bis(trichloromethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -41900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=121990.0
 }

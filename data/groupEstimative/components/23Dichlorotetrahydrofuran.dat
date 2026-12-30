@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-bis(chloranyl)oxolane" "2,3-dichlorooxolane" "furan, 2,3-dichlorotetrahydro-" "tetrahydro-2,3-dichlorofuran" "furan,2,3-dichlorotetrahydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -249230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     234.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-98340.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "propan-2-yl 2-(cyclohexen-1-yl)ethanoate" "propan-2-yl 2-(cyclohexen-1-yl)acetate" "1-cyclohexene-1-acetic acid 1-methylethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -471960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     594.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-218580.0
 }

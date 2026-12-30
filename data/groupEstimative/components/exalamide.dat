@@ -35,6 +35,7 @@ groups
 aliases     ( "2-hexoxybenzamide" "2-(hexyloxy)benzamide" "hyperan" "2-n-hexyloxybenzamide" "o-hexyloxybenzamide" "2-hexyloxybenzamide" "o-(hexyloxy)benzamide" "exalamidum" "exalamida" "benzamide, 2-(hexyloxy)-" "exalamidum [inn-latin]" "benzamide, o-hexyloxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -297600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     639.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-6110.0
 }

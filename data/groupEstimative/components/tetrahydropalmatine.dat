@@ -35,6 +35,7 @@ groups
 aliases     ( "(13as)-2,3,9,10-tetramethoxy-6,8,13,13a-tetrahydro-5h-isoquinolino[2,1-b]isoquinoline" "rotundine" "l-tetrahydropalmatine" "(-)-tetrahydropalmatine" "(s)-tetrahydropalmatine" "caseanine" "gindarine" "hyndarine" "(-)-corydalis" "corydalis b" "13a-alpha-berbine, 2,3,9,10-tetramethoxy-" "5,8,13,13a-tetrahydro-2,3,9,10-tetramethoxy-6h-dibenzo(a,g)quinolizine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -361780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     627.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=125070.0
 }

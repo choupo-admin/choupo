@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4,6-trimethylheptan-4-ol" "4-heptanol, 2,4,6-trimethyl-" "diisobutyl methyl carbinol" "2,4,6-trimethyl-heptan-4-ol" "4-heptanol,2,4,6-trimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -421270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     538.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-105540.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-bromanylbenzamide" "p-bromobenzamide" "benzamide, p-bromo-" "benzamide, 4-bromo-" "p-bromobenzoic acid amide" "4-bromo-benzamide" "benzamide, 4-bromo- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -15210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     445.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=62690.0
 }

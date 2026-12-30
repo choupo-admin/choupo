@@ -35,6 +35,7 @@ groups
 aliases     ( "3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,14-pentacosakis(fluoranyl)tetradecyl prop-2-enoate" "1,1,2,2-tetrahydroperfluorotetradecyl acrylate" "2-propenoic acid, 3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,14-pentacosafluorotetradecyl ester" "3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,14-pentacosafluorotetradecyl prop-2-enoate" "3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,14-pentacosafluorotetradecyl acrylate" "2-propenoic acid,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,14-pentacosafluorotetradecylester" "acrylicacid, 3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,14-pentacosafluorotetradecylester (8ci);2-(perfluorododecyl)ethyl acrylate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -5593810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1190.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-4966440.0
 }

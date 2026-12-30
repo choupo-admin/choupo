@@ -35,6 +35,7 @@ groups
 aliases     ( "agn-pc-0cjjvf" "dodecane, 2,3-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -342850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     682.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=62120.0
 }

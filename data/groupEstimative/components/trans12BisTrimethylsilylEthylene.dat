@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethyl-[(e)-2-trimethylsilylethenyl]silane" "silane, 1,2-ethenediylbis[trimethyl]-,(e)-" "silane, 1,2-ethenediylbis[trimethyl-" "silane, 1,2-ethenediylbis*trimethyl-" "silane, 1,2-ethenediylbis(trimethyl-, (e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -314470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     714.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-112820.0
 }

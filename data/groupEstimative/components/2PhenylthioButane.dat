@@ -35,6 +35,7 @@ groups
 aliases     ( "butan-2-ylsulfanylbenzene" "sulfide, sec-butyl phenyl" "benzene, [(1-methylpropyl)thio]-" "(butan-2-ylsulfanyl)benzene" "sec-butyl phenyl sulfide" "(sec-butylthio)benzene" "phenyl sec-butyl sulfide" "(2-methyl-1-thiabutyl)benzene" "2-methyl-1-(1-thiabutyl)benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   23390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     490.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=176410.0
 }

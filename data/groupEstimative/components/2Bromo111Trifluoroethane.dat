@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanyl-1,1,1-tris(fluoranyl)ethane" "bromotrifluoroethane" "trifluorobromoethane" "2,2,2-trifluoroethyl bromide" "ethane, 2-bromo-1,1,1-trifluoro-" "ethane, bromotrifluoro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -655360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     341.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-601310.0
 }

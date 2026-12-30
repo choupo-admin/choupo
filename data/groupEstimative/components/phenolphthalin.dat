@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[bis(4-hydroxyphenyl)methyl]benzoic acid" "benzoic acid, 2-(bis(4-hydroxyphenyl)methyl)-" "benzoic acid, 2-[bis(4-hydroxyphenyl)methyl]-" "2-[bis(4-hydroxyphenyl)-methyl]benzoic acid" "alpha,alpha-bis(4-hydroxyphenyl)-o-toluic acid" "2-(bis[4-hydroxyphenyl]methyl)benzoic acid" "darmol" "mondane plus" "s978" "2-[bis(4-hydroxyphenyl)methyl]benzoic acid;phenolphthalin;alpha,alpha-bis(4-hydroxyphenyl)-o-toluic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -468180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     706.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-210470.0
 }

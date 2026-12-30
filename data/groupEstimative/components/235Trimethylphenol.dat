@@ -35,6 +35,7 @@ groups
 aliases     ( "isopseudocumenol" "phenol, 2,3,5-trimethyl-" "1-hydroxy-2,3,5-trimethylbenzene" "phenol, 2,3,5(or 3,4,5)-trimethyl-" "phenol,3,5-trimethyl-" "6-hydroxypseudocumene" "h602" "phenol,2,3,5-trimethyl-;1-hydroxy-2, 3,5-trimethylbenzene;1-hydroxy-2,3,5-trimethylbenzene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -192810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     414.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-36570.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "(4-methanoylphenyl) octanoate" "octanoic acid, 4-formylphenyl ester" "(4-formylphenyl)octanoate" "octanoic acid,4-formylphenyl ester" "4-(heptylcarbonyloxy)benzaldehyde;4-(octanoyloxy)benzaldehyde; 4-formylphenyl octanoate; p-hydroxybenzaldehydecaprylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -368700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     759.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-88210.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "7-chloranyl-5-iodanyl-quinolin-8-ol" "7-chloro-5-iodoquinolin-8-ol" "8-quinolinol,7-chloro-5-iodo-" "7-chloro-5-iodo-8-hydroxyquinoline" "5-iodo-7-chloro-8-hydroxyquinoline;5-iodo-7-chloro-8-quinolinol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   92180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     407.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=193320.0
 }

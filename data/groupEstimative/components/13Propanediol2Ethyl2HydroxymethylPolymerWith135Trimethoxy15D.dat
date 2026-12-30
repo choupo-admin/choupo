@@ -40,6 +40,7 @@ groups
 aliases     ( "2-ethyl-2-(hydroxymethyl)propane-1,3-diol;methoxy-bis[(methoxy-methyl-phenyl-silyl)oxy]-phenyl-silane" "dimethyltriphenyltrimethoxytrisiloxane, trimethylolpropane polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1505320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1623.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-821130.0
 }

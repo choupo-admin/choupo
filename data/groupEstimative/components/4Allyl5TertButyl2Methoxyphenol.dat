@@ -35,6 +35,7 @@ groups
 aliases     ( "5-tert-butyl-2-methoxy-4-prop-2-enyl-phenol" "4-allyl-5-(tert-butyl)-2-methoxyphenol" "phenol, 5-(1,1-dimethylethyl)-2-methoxy-4-(2-propenyl)-" "phenol, 5-(1,1-dimethylethyl)-2-methoxy-4-(2-propen-1-yl)-" "5-tert-butyl-2-methoxy-4-prop-2-enylphenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -311550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     576.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-8790.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-pipecoline" "pipicoline" "piperidine, 2-methyl-" "alpha-pipecoline" "alpha-pipecolin" "pipecoline, alpha" "a-pipecolin" "2-methyl-piperidine" "alpha-methylpiperidine" ".alpha.-pipecolin" ".alpha.-pipecoline" ".alpha.-methylpiperidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -75040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     353.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=111800.0
 }

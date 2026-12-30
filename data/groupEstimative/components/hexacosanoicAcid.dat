@@ -35,6 +35,7 @@ groups
 aliases     ( "cerotic acid" "ceric acid" "ceratinic acid" "cerinic acid" "cerylic acid" "hexacosanic acid" "n-hexacosanoic acid" "cerotinic acid" "cerate" "ceratinate" "cerinate" "n-hexacosanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -930240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1221.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-175870.0
 }

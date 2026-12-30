@@ -35,6 +35,7 @@ groups
 aliases     ( "benzo(p)hexaphene" "benzo[p]hexaphene(7ci,8ci,9ci)" "naphtho-(2'.3':1.2)-pentacene;naphtho[2,3-a]pentacene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   663070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     533.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=905880.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(chloromethyl)-1,2-bis(phenylmethoxy)benzene" "3,4-bis(benzyloxy)benzyl chloride" "3,4-dibenzyl-oxybenzyl chloride" "3,5-bis(benzyloxy)-alpha-chlorotoluene" "benzene,4-(chloromethyl)-1,2-bis(phenylmethoxy)-" "benzene, 4-(chloromethyl)-1,2-bis(phenylmethoxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -70300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     698.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=221980.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n'-diphenylethane-1,2-diamine" "n,n'-diphenylethylenediamine" "stabilite" "n,n'-ethylenedianiline" "nodx" "sym-diphenylethylenediamine" "1,2-ethanediamine, n,n'-diphenyl-" "aniline, n,n'-ethylenedi-" "ethylenediamine, n,n'-diphenyl-" "n,n'-diphenyl-1,2-ethylenediamine" "1,2-ethanediamine, n1,n2-diphenyl-" "benzenamine, n,n'-1,2-ethanediylbis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   247710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     569.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=470600.0
 }

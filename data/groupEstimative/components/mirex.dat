@@ -36,6 +36,7 @@ groups
 aliases     ( "dechlorane" "perchloropentacyclodecane" "paramex" "perchlorodihomocubane" "bichlorendo" "dodecaclor" "ferriamicide" "perchlordecone" "mirex solution" "dodecachloropentacyclodecane" "fire ant bait" "hrs l276" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   6890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     879.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=160960.0
 }

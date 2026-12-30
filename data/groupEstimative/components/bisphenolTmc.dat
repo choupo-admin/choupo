@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[1-(4-hydroxyphenyl)-3,3,5-trimethyl-cyclohexyl]phenol" "phenol, 4,4'-(3,3,5-trimethylcyclohexylidene)bis-" "1,1-bis(4-hydroxyphenyl)-3,3,5-trimethylcyclohexane" "bptmc" "bisp-tmc" "4,4'-(3,3,5-trimethylcyclohexylidene)diphenol" "bis(4-hydroxyphenyl)-3,3,5-trimethylcyclohexane" "3,3,5-trimethyl-1,1-bis(4-hydroxyphenyl)cyclohexane" "4-[1-(4-hydroxyphenyl)-3,3,5-trimethylcyclohexyl]phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -314210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     837.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=39570.0
 }

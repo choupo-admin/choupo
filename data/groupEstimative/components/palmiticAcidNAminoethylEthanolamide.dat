@@ -35,6 +35,7 @@ groups
 aliases     ( "n-[2-(2-hydroxyethylamino)ethyl]hexadecanamide" "n-{2-[(2-hydroxyethyl)amino]ethyl}hexadecanamide" "n-(2-((2-hydroxyethyl)amino)ethyl)hexadecan-1-amide" "hexadecanamide, n-(2-((2-hydroxyethyl)amino)ethyl)-" "hexadecanamide, n-[2-[(2-hydroxyethyl)amino]ethyl]-" "n-[2-[(2-hydroxyethyl)amino]ethyl]hexadecan-1-amide" "hexadecanamide,n-[2-[(2-hydroxyethyl)amino]ethyl]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -614000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1093.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=30560.0
 }

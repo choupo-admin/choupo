@@ -40,6 +40,7 @@ groups
 aliases     ( "decoxy(trimethyl)silane" "silane, (decyloxy)trimethyl-" "silane,(decyloxy)trimethyl-" "(decyloxy)trimethylsilane;1-decyl trimethylsilyl ether; decyl trimethylsilyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -555490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     800.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-151180.0
 }

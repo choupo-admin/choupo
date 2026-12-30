@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(butoxymethoxy)butane" "dibutyl formal" "methane, dibutoxy-" "butylal" "formaldehyde dibutyl acetal" "di-n-butoxymethane" "di-n-butyl formal" "butane, 1,1'-[methylenebis(oxy)]bis-" "butane, 1,1'-(methylenebis(oxy))bis-" "di-n-butylformal" "5,7-dioxahendecane" "1-(butoxy-methoxy)-butane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -493530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     529.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-185100.0
 }

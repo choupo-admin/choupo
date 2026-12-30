@@ -40,6 +40,7 @@ groups
 aliases     ( "octyltrimethoxysilane" "trimethoxyoctylsilane" "n-octyltrimethoxysilane" "silane, trimethoxyoctyl-" "trimethoxy-octylsilane" "trimethoxy-n-octylsilane" "o410" "jh-n 318;kbm 3083;octyltrimethoxysilane;si 108;silan 108;xc 95-738;n-octyltrimethoxysilane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -778650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     744.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-378020.0
 }

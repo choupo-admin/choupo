@@ -35,6 +35,7 @@ groups
 aliases     ( "hex-3-enedinitrile" "1,4-dicyano-2-butene" "1,4-dicyano butene-2" "3-hexenedinitrile,(3e)-" "3-hexenedinitrile,(e)- (8ci); trans-b-hydromucononitrile (6ci); (e)-3-hexenedinitrile;1,4-dicyano-trans-2-butene; trans-1,4-dicyano-2-butene;trans-2-butene-1,4-dicarbonitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   279810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     395.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=346220.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3-chloranyl-n,n-dimethyl-benzamide" "3-chloro-n,n-dimethylbenzamide" "benzamide, 3-chloro-n,n-dimethyl-" "(3-chlorophenyl)-n,n-dimethylcarboxamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -64820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     470.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=97610.0
 }

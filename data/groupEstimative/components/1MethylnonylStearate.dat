@@ -35,6 +35,7 @@ groups
 aliases     ( "decan-2-yl octadecanoate" "octadecanoic acid, 1-methylnonyl ester" "octadecanoic acid,1-methylnonyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -943810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1288.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-127930.0
 }

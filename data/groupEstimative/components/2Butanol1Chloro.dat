@@ -35,6 +35,7 @@ groups
 aliases     ( "1-chloranylbutan-2-ol" ".alpha.-butylene chlorohydrin" "1-chlorobutan-2-ol" "agn-pc-00isfn" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -299140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     386.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-168390.0
 }

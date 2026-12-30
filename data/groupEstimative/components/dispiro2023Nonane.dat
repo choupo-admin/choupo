@@ -35,6 +35,7 @@ groups
 aliases     ( "dispiro[2.0.2^{4}.3^{3}]nonane" "dispiro[2.0.2.3]nonane" "dispiro[2.0.2.3]nonane(8ci,9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   40130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     417.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=203880.0
 }

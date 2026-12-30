@@ -40,6 +40,7 @@ groups
 aliases     ( "2,4,6-trimethylbenzaldehyde" "mesitylaldehyde" "benzaldehyde, 2,4,6-trimethyl-" "2-mesitylenecarboxaldehyde" "2-formylmesitylene" "mesitylenecarboxaldehyde" "2-formyl-1,3,5-trimethylbenzene" "2,6-trimethylbenzaldehyde" "benzaldehyde,4,6-trimethyl-" "2,4,6-trimethyl-benzaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   28840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     501.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=160800.0
 }

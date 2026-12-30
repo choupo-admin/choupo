@@ -35,6 +35,7 @@ groups
 aliases     ( "4-ethylbenzoic acid, ethyl ester" "4-ethylbenzoic acid ethyl ester" "ambap36207-13-3" "benzoic acid, 4-ethyl-,ethyl ester" "ethyl4-ethylbenzoate; ethyl p-ethylbenzoate; p-ethylbenzoic acid ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -362590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     523.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-165850.0
 }

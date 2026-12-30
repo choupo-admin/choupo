@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 3-iodanylpropanoate" "methyl 3-iodopropanoate" "3-iodopropionic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -366300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     418.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-269450.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(5s)-5-(hydroxymethyl)oxolan-2-one" "(s)-(+)-dihydro-5-(hydroxymethyl)-2(3h)-furanone" "(s)-(+)-dihydro-5-(hydroxymethyl)furanone" "(s)-5-(hydroxymethyl)dihydrofuran-2(3h)-one" "(s)-5-hydroxymethyldihydrofuran-2-one" "(s)-5-hydroxymethyl-2-oxotetrahydrofuran" "(s)-(+)-gamma-hydroxymethyl-gamma-butyrolactone" "(s)-4,5-dihydro-5-hydroxymethyl-2(3h)-furanone" "nsisjffvimqbrn-uhfffaoysa-" "(s)-5-(hydroxymethyl)-dihydrofuran-2(3h)-one" "(s)-" "a-hydroxymethyl-" "a-butyrolactone" "(s)-5-hydroxymethyl dihydrofuran-2-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -543240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     362.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-395220.0
 }

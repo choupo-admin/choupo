@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethyl-3-pyrrolidin-1-yl-propanamide" "propionamide, n,n-dimethyl-3-(pyrrolidin-1-yl)-" "n,n-dimethyl-3-pyrrolidin-1-ylpropanamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -119630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     537.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=173900.0
 }

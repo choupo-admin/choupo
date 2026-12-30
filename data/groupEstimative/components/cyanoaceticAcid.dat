@@ -35,6 +35,7 @@ groups
 aliases     ( "2-cyanoethanoic acid" "acetic acid, cyano-" "malonic mononitrile" "monocyanoacetic acid" "acide cyanacetique" "2-cyanoacetic acid" "cyanessigsaeure" "malonic acid mononitrile" "usaf kf-17" "acetic acid, 2-cyano-" "cyanessigsaeure [german]" "acide cyanacetique [french]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -290640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     332.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-236350.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "hept-1-yne" "amylacetylene" "heptyne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   104090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     398.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=231130.0
 }

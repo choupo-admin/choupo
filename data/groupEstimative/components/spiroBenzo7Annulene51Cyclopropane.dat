@@ -35,6 +35,7 @@ groups
 aliases     ( "spiro[7h-benzocycloheptene-7,1'cyclopropane]" "spiro(7h-benzocycloheptene-7,1'cyclopropane)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   203990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     426.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=332900.0
 }

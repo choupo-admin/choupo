@@ -35,6 +35,7 @@ groups
 aliases     ( "hex-5-yn-1-ol" "1-hydroxy-5-hexyne" "5-hextyn-1-ol" "5-hexyne-1-ol" "1-hydroxy-5-hexyne;5-hexyn-1-0l;6-hydroxy-1-hexyne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -27500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     410.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=85890.0
 }

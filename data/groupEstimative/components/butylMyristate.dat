@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl tetradecanoate" "tetradecanoic acid, butyl ester" "bumyr" "n-butyl myristate" "myristic acid, butyl ester" "myristic acid n-butyl ester" "butyl n-tetradecanoate" "myristic acid butyl ester" "myristic acid, butyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -732130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     908.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-209690.0
 }

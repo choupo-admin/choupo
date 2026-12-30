@@ -35,6 +35,7 @@ groups
 aliases     ( "(8-methyl-8-azabicyclo[3.2.1]octan-3-yl) benzoate" "8-azabicyclo[3.2.1]octan-3-ol, 8-methyl-, benzoate, exo-" "benzoyltropein" "benzoyltropine" "8-methyl-8-azabicyclo[3.2.1]oct-3-yl benzoate" "benzoyl tropein hcl" "exo-8-methyl-8-azabicyclo(3.2.1)octan-3-ol, benzoate (ester)" "benzoic acid 8-methyl-8-aza-bicyclo[3.2.1]oct-3-yl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -247050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     498.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=89930.0
 }

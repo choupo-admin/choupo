@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(cyclohexylamino)-5,5-dimethyl-cyclohex-2-en-1-one" "5,5-dimethyl-3-(n-cyclohexylamino)-cyclohex-2-en-1-one" "5,5-dimethyl-3-[n-cyclohexylamino]-cyclohex-2-en-1-one" "3-(cyclohexylamino)-5,5-dimethyl-2-cyclohexen-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -246330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     628.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=97540.0
 }

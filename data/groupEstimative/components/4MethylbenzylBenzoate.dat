@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-methylphenyl)methyl benzoate" "p-methylbenzyl benzoate" "benzenemethanol, 4-methyl-, benzoate" "benzenemethanol, 4-methyl-, 1-benzoate" "benzenemethanol, benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -208620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     572.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-19760.0
 }

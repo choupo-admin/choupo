@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl 2-methylprop-2-enoate;1-ethenyl-2-methyl-benzene;methyl 2-methylprop-2-enoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -773440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1196.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-346700.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[ethyl-(3-methylphenyl)amino]ethanenitrile" "acetonitrile, [ethyl(3-methylphenyl)amino]-" "[ethyl(3-methylphenyl)amino]acetonitrile" "acetonitrile, (ethyl(3-methylphenyl)amino)-" "acetonitrile, 2-(ethyl(3-methylphenyl)amino)-" "acetonitrile, 2-[ethyl(3-methylphenyl)amino]-" "2-(n-ethyl-3-methylanilino)acetonitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   187100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     494.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=388480.0
 }

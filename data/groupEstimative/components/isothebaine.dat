@@ -35,6 +35,7 @@ groups
 aliases     ( "(6as)-2,11-dimethoxy-6-methyl-5,6,6a,7-tetrahydro-4h-dibenzo[de,g]quinoline-1-ol" "1-hydroxy-2,11-dimethoxyaporphine" "2,11-dimethoxy-1-hydroxyaporphine" "6a-alpha-aporphin-1-ol, 2,11-dimethoxy-" "4h-dibenzo(de,g)quinolin-1-ol, 5,6,6a,7-tetrahydro-2,11-dimethoxy-6-methyl-, (s)-" "ambap568-21-8" "6aalpha-aporphin-1-ol, 2,11-dimethoxy-" "6aalpha-aporphin-1-ol, 2,11-dimethoxy- (8ci)" "(6as)-2,11-dimethoxy-6-methyl-5,6,6a,7-tetrahydro-4h-dibenzo[de,g]quinolin-1-ol" "4h-dibenzo(de,g)quinolin-1-ol, 5,6,6a,7-tetrahydro-2,11-dimethoxy-6-methyl-, (s)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -215740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     539.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=185340.0
 }

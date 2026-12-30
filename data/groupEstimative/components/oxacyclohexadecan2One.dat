@@ -35,6 +35,7 @@ groups
 aliases     ( "1-oxacyclohexadecan-2-one" "pentadecanolide" "15-pentadecanolide" "1-oxa-2-cyclohexadecanone" "o-pentadecalactone" "15-pentadecanolactone" "2-oxacyclohexadecan-1-one" "pentadecanoic acid, .xi.-lactone" "15-hydroxypentadecanoic acid, lactone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -644830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     962.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-299590.0
 }

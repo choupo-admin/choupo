@@ -40,6 +40,7 @@ groups
 aliases     ( "octanoic acid, trimethylsilyl ester" "octanoic acid trimethylsilyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -699270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     762.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-373390.0
 }

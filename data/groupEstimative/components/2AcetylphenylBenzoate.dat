@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-ethanoylphenyl) benzoate" "o-(benzoyloxy)acetophenone" "(2-acetylphenyl) benzoate" "ethanone, 1-[2-(benzoyloxy)phenyl]-" "ethanone, 1-(2-(benzoyloxy)phenyl)-" "o-acetylphenyl benzoate" "o-benzoyloxyacetophenone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -321200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     599.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-148680.0
 }

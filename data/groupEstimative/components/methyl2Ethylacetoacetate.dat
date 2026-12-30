@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-ethyl-3-oxidanylidene-butanoate" "methyl 2-ethyl-3-oxobutanoate" "butanoic acid, 2-ethyl-3-oxo-, methyl ester" "methyl 2-ethyl-3-oxobutyrate" "2-ethyl-3-oxobutanoic acid, methyl ester" "butanoic acid,2-ethyl-3-oxo-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -622950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     497.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-433670.0
 }

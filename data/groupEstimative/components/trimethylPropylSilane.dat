@@ -40,6 +40,7 @@ groups
 aliases     ( "silane, trimethylpropyl-" "silane, n-propyl-trimethyl-," "silane,trimethylpropyl-" "agn-pc-03vgcu" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -278790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     516.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-105120.0
 }

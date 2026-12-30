@@ -35,6 +35,7 @@ groups
 aliases     ( "(8s,9r,10s,13r,14r,17s)-13-ethyl-17-ethynyl-17-oxidanyl-1,2,6,7,8,9,10,11,12,14,15,16-dodecahydrocyclopenta[a]phenanthren-3-one" "(+)-norgestrel" "dextronorgestrel" "norgestrel (+)-form" "18,19-dinorpregn-4-en-20-yn-3-one, 13-ethyl-17-hydroxy-, (8-alpha,9-beta,10-alpha,13-alpha,14-beta)-" "(8alpha,9beta,10alpha,13alpha,14beta)-17alpha-ethynyl-17beta-hydroxy-18a-homoestr-4-en-3-one" "(8s,9r,10s,13r,14r,17s)-13-ethyl-17-ethynyl-17-hydroxy-1,2,6,7,8,9,10,11,12,14,15,16-dodecahydrocyclopenta[a]phenanthren-3-one" "18,19-dinorpregn-4-en-20-yn-3-one, 13-ethyl-17-hydroxy-,(8alpha,9beta,10alpha,13alpha,14beta)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -178290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     664.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=266030.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "6,7-dimethoxychromen-2-one" "6,7-dimethoxycoumarin" "6,7-dimethylesculetin" "escoparone" "scoparon" "aesculetin dimethyl ether" "coumarin, 6,7-dimethoxy-" "esculetin dimethyl ether" "6,7-dimethoxy-2h-1-benzopyran-2-one" "6,7-dimethoxy-2-benzopyrone" "6,7-dimethoxybenzopyran-2-one" "di-o-methyl-daphnetin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -492890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     428.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-284590.0
 }

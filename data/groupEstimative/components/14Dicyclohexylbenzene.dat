@@ -35,6 +35,7 @@ groups
 aliases     ( "p-dicyclohexylbenzene" "benzene,4-dicyclohexyl-" "p-dicyclohexyl benzene" "qqfsigwyinajob-uhfffaoysa-" "o070" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -81150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     683.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=252360.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-hepten-3-ol, 4-methyl-, (e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -258530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     498.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-51110.0
 }

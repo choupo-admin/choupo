@@ -35,6 +35,7 @@ groups
 aliases     ( "[(3s,8r,9s,10r,13s,14s,17r)-17-acetyloxy-17-ethynyl-13-methyl-2,3,6,7,8,9,10,11,12,14,15,16-dodecahydro-1h-cyclopenta[a]phenanthren-3-yl] ethanoate" "continuin" "femulen" "metrodiol" "luto-metrodiol" "cervicundin" "ovulen" "metrodiol diacetate" "ethinodiol diacetate" "ovulen 50" "luteonorm" "metrulen" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -605180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     869.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-77750.0
 }

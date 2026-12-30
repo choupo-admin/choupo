@@ -40,6 +40,7 @@ groups
 aliases     ( "3,5-di(trifluoromethyl)benzaldehyde" "mbt-bad" "ldwlixzsdpxydr-uhfffaoysa-" "wt515" "3,5-di(trifluoromethyl)benzaldhyde" "3,5-bis-trifluoromethyl-benzaldehyde" "3,5-bis(trifluoromethyl) benzaldehyde" "3,5-bis-(trifluoromethyl)benzaldehyde" "benzaldehyde, 3,5-bis(trifluoromethyl)-" "3,5-bis(trifluoromethyl)benzaldehyde 98%" "401-95-6 3,5-bis(trifluoromethyl)benzaldehyde" "3,5-ditrifluoromethylbenzaldehyde;3,5- di(trifluoromethyl)benzaldehyde;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1133210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     581.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1001170.0
 }

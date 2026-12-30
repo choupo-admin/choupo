@@ -35,6 +35,7 @@ groups
 aliases     ( "3,4-dihydrochromen-2-one" "3,4-dihydrocoumarin" "hydrocoumarin" "melilotin" "chroman-2-one" "benzodihydropyrone" "melilotol" "2-chromanone" "1,2-benzodihydropyrone" "melilotic lactone" "melilotine" "meliotine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -222010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     377.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-102130.0
 }

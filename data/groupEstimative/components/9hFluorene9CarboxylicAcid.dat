@@ -35,6 +35,7 @@ groups
 aliases     ( "fluorene-9-carboxylic acid" "9-carboxyfluorene" "9-fluorenecarboxylic acid" "diphenyleneacetic acid" "9-carboxy-9h-fluorene" "9h-fluoren-9-carbons&#xe4;ure" "i395" "9-carboxyfluorene; 9-fluorenecarboxylic acid; 9h-fluorene-9-carboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -147320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     399.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=13600.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2,6-bis(chloranyl)phenyl]ethanamine" "2-(2,6-dichlorophenyl)ethanamine" "2-(2,6-dichlorophenyl)ethylamine" "2-(2,6-dichlorophenyl)ethan-1-amine" "(2,6-dichloro-phenyl)-ethyl-amine" "1-amino-2-(2,6-dichlorophenyl)ethane" "2-(2-aminoethyl)-1,3-dichlorobenzene" "phenethylamine,2,6-dichloro- (8ci);(2,6-dichlorophenyl)ethylamine;2,6-dichloro-b-phenylethylamine;2,6-dichlorobenzeneethanamine;2-(2,6-dichlorophenyl)ethanamine;2-(2,6-dichlorophenyl)ethylamine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   7450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     467.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=152220.0
 }

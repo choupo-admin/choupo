@@ -35,6 +35,7 @@ groups
 aliases     ( "n-propylpiperidine" "propylpiperidine" "piperidine, n-propyl-" "piperidine, 1-propyl-" "1-propyl-piperidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -60100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     475.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=171520.0
 }

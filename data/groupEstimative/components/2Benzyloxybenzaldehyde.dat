@@ -40,6 +40,7 @@ groups
 aliases     ( "2-phenylmethoxybenzaldehyde" "2-(benzyloxy)benzaldehyde" "benzaldehyde, o-(benzyloxy)-" "benzaldehyde, 2-(phenylmethoxy)-" "2-(phenylmethoxy)benzaldehyde" "o-benzylsalicylaldehyde" "2-benzyloxy-benzaldehyde" "o-(benzyloxy)benzaldehyde" "2-(benzyl-oxy)benzaldehyde" "2-formyl-alpha-phenylanisole" "integrase inhibitor, r2{4}" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   73530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     574.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=221150.0
 }

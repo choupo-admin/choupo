@@ -35,6 +35,7 @@ groups
 aliases     ( "3-sulfanylpropanenitrile" "3-mercaptopropiononitrile" "3-mercaptopropionitrile" "beta-cyanoethylmercaptan" "ethanethiol, 2-cyano-" "ethane, 1-cyano-2-mercapto-" "3-mercaptopropanenitrile" "3-mercapto-propionitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   98110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     341.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=136950.0
 }

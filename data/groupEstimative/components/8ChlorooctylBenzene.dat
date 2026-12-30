@@ -35,6 +35,7 @@ groups
 aliases     ( "8-chloranyloctylbenzene" "1-chloro-8-phenyloctane" "8-phenyl-1-octyl chloride" "8-chlorooctylbenzene" "benzene,(8-chlorooctyl)-" "octane, 1-chloro-8-phenyl" "(8-chlorooctyl)benzene;8-phenyloctyl chloride" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -111500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     628.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=167480.0
 }

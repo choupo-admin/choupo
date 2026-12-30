@@ -35,6 +35,7 @@ groups
 aliases     ( "dihexyl benzene-1,2-dicarboxylate" "di-n-hexyl phthalate" "phthalic acid, dihexyl ester" "1,2-benzenedicarboxylic acid, dihexyl ester" "di-n-hexylphthalate" "n-dihexyl phthalate" "di(n-hexyl)phthalate" "dihexyl 1,2-benzenedicarboxylate" "bis(n-hexyl) phthalate" "hexyl phthalate, 1,2-" "ai3-04274 (usda)" "1,2-benzenedioic acid dihexyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -865630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     925.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-400440.0
 }

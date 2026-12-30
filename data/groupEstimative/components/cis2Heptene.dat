@@ -35,6 +35,7 @@ groups
 aliases     ( "hept-2-ene" "2-heptene, (2e)-" "2-heptene, (2z)-" "hexene, methyl-" "2-c7h14" "agn-pc-0cqqk4" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -70590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     422.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=88280.0
 }

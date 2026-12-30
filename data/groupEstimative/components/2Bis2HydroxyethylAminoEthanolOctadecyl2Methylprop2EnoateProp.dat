@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propenoic acid, 2-methyl-, octadecyl ester, polymer with 2-propenoic acid, compd. with 2,2',2''-nitrilotris(ethanol)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1722050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1838.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-786210.0
 }

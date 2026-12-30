@@ -35,6 +35,7 @@ groups
 aliases     ( "piperidin-1-yl-(2-piperidin-1-ylcarbonylphenyl)methanone" "benzene, 1,2-bis(1-piperidylcarbonyl)-" "piperidyl 2-(piperidylcarbonyl)phenyl ketone" "brd-k81937929-001-01-6" "[2-(piperidine-1-carbonyl)phenyl]-piperidin-1-ylmethanone" "[2-(piperidine-1-carbonyl)-phenyl]-piperidin-1-yl-methanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -118250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     813.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=255700.0
 }

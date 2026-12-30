@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl 3-(azetidin-1-yl)propanoate" "1-azetidinepropanoic acid, butyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -406340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     564.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-97810.0
 }

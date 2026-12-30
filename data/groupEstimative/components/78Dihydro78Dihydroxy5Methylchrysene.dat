@@ -35,6 +35,7 @@ groups
 aliases     ( "11-methyl-1,2-dihydrochrysene-1,2-diol" "1,2-chrysenediol, 1,2-dihydro-11-methyl-" "chrysene, 7,8-dihydro-7,8-dihydroxy-5-methyl-" "7,8-chrysenediol, 7,8-dihydro-5-methyl-" "(1s,2s)-11-methyl-1,2-dihydrochrysene-1,2-diol" "7,8-dihydro-7,8-dihydroxy-5-methyl-chrysene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -63080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     498.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=193550.0
 }

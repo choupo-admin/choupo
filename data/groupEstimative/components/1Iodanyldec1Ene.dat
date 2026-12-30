@@ -35,6 +35,7 @@ groups
 aliases     ( "1-decene, 1-iodo-, (z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -55640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     594.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=171660.0
 }

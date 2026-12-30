@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[(4-hydroxyphenyl)-diphenyl-methyl]phenol" "4,4'-(diphenylmethylene)diphenol" "bis(4-hydroxyphenyl)diphenylmethane" "4,4'-(diphenylmethanediyl)diphenol" "(diphenyl)bis(4-hydroxyphenyl)methane" "phenol,4,4'-(diphenylmethylene)bis-" "phenol, 4,4'-(diphenylmethylene)di-" "4-[(4-hydroxyphenyl)diphenylmethyl]phenol" "4-[(4-hydroxyphenyl)-diphenylmethyl]phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   23420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     718.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=302860.0
 }

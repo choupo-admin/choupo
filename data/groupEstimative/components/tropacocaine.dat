@@ -35,6 +35,7 @@ groups
 aliases     ( "[(1s,5r)-8-methyl-8-azabicyclo[3.2.1]octan-3-yl] benzoate" "benzoyltropeine" "tropacaine" "benzoylpseudotropine" "pseudotropine benzoate" "tropacocain" "o-benzoyltropine" "benzoylpseudotropeine" "benzoyl-psi-tropeine" "psi-tropine benzoate" "pseudotropanol benzilate" "benzilate of pseudotropanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -247050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     498.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=89930.0
 }

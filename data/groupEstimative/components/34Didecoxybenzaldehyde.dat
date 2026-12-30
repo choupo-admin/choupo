@@ -40,6 +40,7 @@ groups
 aliases     ( "3,4-bis(decyloxy)benzaldehyde" "3',4'-(didecyloxy)benzaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -575010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1192.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=103570.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6,10,14,19,23,27,31-octamethyldotriacontane" "dotriacontane, 2,6,10,14,19,23,27,31-octamethyl" "dotriacontane, 2,6,10,14,19,23,27,31-octamethyl-" "dotriacontane,2,6,10,14,19,23,27,31-octamethyl-" "1,1',2,2',5,5',6,6',7,7',8,8',9,9',10,10',11,11',12,12',13,13',14,14',15,15'-hexacosahydro-psi,psi-carotene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -911170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1637.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=266400.0
 }

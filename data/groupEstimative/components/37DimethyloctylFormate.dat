@@ -40,6 +40,7 @@ groups
 aliases     ( "3,7-dimethyloctyl methanoate" "1-octanol, 3,7-dimethyl-, formate" "1-octanol, 3,7-dimethyl-, 1-formate" "3,7-dimethyl-1-octyl formate" "3,7-dimethyl-6-octenyl formate" "we(8:1(6)(3me,7me)/1:0)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -204480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     748.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=80820.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-tert-butyl-2-chloranyl-cyclohexan-1-one" "agn-pc-03duee" "4-tert-butyl-2-chlorocyclohexan-1-one" "2-chloro-4-tert-butyl-cyclohexan-1-one" "cyclohexanone,cis-2-chloro-4-(1,1-dimethylethyl)-" "cyclohexanone, cis-2-chloro-4-(1,1-dimethylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -377940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     388.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-81620.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-2-enyl 2-methylprop-2-enoate" "methacrylic acid, allyl ester" "ageflex ama" "2-propenoic acid, 2-methyl-, 2-propenyl ester" "prop-2-en-1-yl 2-methylprop-2-enoate" "2-propenoic acid, 2-methyl-, 2-propen-1-yl ester" "allyl 2-methylacrylate" "methacrylic acid allyl ester" "allylester kyseliny methakrylove" "methacrylic acid, allyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -264020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     466.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-135180.0
 }

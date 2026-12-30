@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(4-phenylpiperidin-4-yl)ethanone" "methyl (4-phenyl-4-piperidyl) ketone" "1-(4-phenyl-4-piperidinyl)ethanone" "ethanone, 1-(4-phenyl-4-piperidinyl)-" "methyl (4-phenyl-piperidin-4-yl) ketone" "piperidinyl methyl ketone" "rkhwhrhoekyejw-uhfffaoysa-" "ethanone,1-(4-phenyl-4-piperidinyl)-" "methyl (4-phenyl-piperidin-4-yl)ketone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -80330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     615.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=148740.0
 }

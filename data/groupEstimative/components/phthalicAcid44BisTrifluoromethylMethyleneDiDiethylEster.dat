@@ -35,6 +35,7 @@ groups
 aliases     ( "5-[2-(3-carboxy-4-ethoxycarbonyl-phenyl)-1,1,1,3,3,3-hexakis(fluoranyl)propan-2-yl]-2-ethoxycarbonyl-benzoic acid" "diethyl 4,4'-(2,2,2-trifluoro-1-(trifluoromethyl)ethylidene)diphthalate" "diethyl 4,4'-[2,2,2-trifluoro-1-(trifluoromethyl)ethylidene]diphthalate" "1,2-benzenedicarboxylic acid, 4,4'-(2,2,2-trifluoro-1-(trifluoromethyl)ethylidene)bis-, diethyl ester" "1,2-benzenedicarboxylic acid, 4,4'-[2,2,2-trifluoro-1-(trifluoromethyl)ethylidene]bis-, diethyl ester" "5-[2-(3-carboxy-4-ethoxycarbonylphenyl)-1,1,1,3,3,3-hexafluoropropan-2-yl]-2-ethoxycarbonylbenzoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2628880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1096.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-2139820.0
 }

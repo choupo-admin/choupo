@@ -35,6 +35,7 @@ groups
 aliases     ( "[2,2,2-tris(chloranyl)-1-phenyl-ethyl] benzoate" "(2,2,2-trichloro-1-phenylethyl) benzoate" "(trichloromethyl)phenylcarbinol phenylacetate" "benzenemethanol, alpha-(trichloromethyl)-, benzoate" "benzenemethanol, .alpha.-(trichloromethyl)-, benzoate" "benzenemethanol, alpha-(trichloromethyl)-, 1-benzoate" "benzenemethanol, .alpha.-(trichloromethyl)-, 1-benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -258400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     630.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-45520.0
 }

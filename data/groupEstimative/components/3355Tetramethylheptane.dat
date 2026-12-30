@@ -35,6 +35,7 @@ groups
 aliases     ( "heptane,3,3,5,5-tetramethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -287870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     506.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=47420.0
 }

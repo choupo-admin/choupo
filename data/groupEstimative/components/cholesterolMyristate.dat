@@ -35,6 +35,7 @@ groups
 aliases     ( "[(3s,8s,9s,10r,13r,14s,17r)-10,13-dimethyl-17-[(2r)-6-methylheptan-2-yl]-2,3,4,7,8,9,11,12,14,15,16,17-dodecahydro-1h-cyclopenta[a]phenanthren-3-yl] tetradecanoate" "cholestryl myristate" "cholesteryl tetradecanoate" "cholesteryl myristate" "cholest-5-en-3beta-yl myristate" "cholest-5-en-3beta-yl tetradecanoate" "ce(14:0)" "1-myristoyl-cholesterol" "cholestryl myristic acid" "cholesterol 1-myristoate" "cholesteryl 1-myristoate" "14:0 cholesterol ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -941240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1492.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=147810.0
 }

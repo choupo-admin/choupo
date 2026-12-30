@@ -35,6 +35,7 @@ groups
 aliases     ( "icos-9-enoic acid" "(e)-icos-9-enoic acid" "9-eicosenoic acid,(9z)-" "9-eicosenoicacid, (z)- (8ci); gadoleic acid (6ci,7ci); (z)-9-eicosenoic acid;cis-9-eicosenoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -689180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     981.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-146170.0
 }

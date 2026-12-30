@@ -35,6 +35,7 @@ groups
 aliases     ( "dicyclohexyl benzene-1,2-dicarboxylate" "ergoplast fdc" "phthalic acid, dicyclohexyl ester" "unimoll 66" "ergoplast.fdc" "howflex cp" "dicyclohexylphthalat" "1,2-benzenedicarboxylic acid, dicyclohexyl ester" "phthalic acid dicyclohexyl ester" "diclohexyl 1,2-benzenedicarboxylate" "ai3-00515 (usda)" "1,2-benzenedicarboxylic acid, 1,2-dicyclohexyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -756990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     864.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-351540.0
 }

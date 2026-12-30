@@ -35,6 +35,7 @@ groups
 aliases     ( "n,2-dimethylprop-2-enamide;methyl 2-methylprop-2-enoate" "n,2-dimethyl-2-propenamide, methyl methacrylate polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -506460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     754.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-262760.0
 }

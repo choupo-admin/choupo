@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-bis(bromanyl)pentane" "pentane, 2,3-dibromo-" "erythro-2,3-dibromopentane" "pentane,3-dibromo-" "threo-2,3-dibromopentane" "pentane, 2,3-dibromo-, erythro" "pentane, 2,3-dibromo-, (r*,r*)-" "2,3-dibromopentane, mixture of diastereomers" "erythro-2,3-dibromopentane;threo-2,3-dibromopentane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -104430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     433.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=14980.0
 }

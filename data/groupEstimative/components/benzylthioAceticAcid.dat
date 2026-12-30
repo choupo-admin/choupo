@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(phenylmethylsulfanyl)ethanoic acid" "s-benzylthioglycolic acid" "2-(benzylthio)acetic acid" "2-(benzylsulfanyl)acetic acid" "benzylmercaptoacetic acid" "acetic acid, [(phenylmethyl)thio]-" "acetic acid, (benzylthio)-" "(benzylsulfanyl)acetic acid" "2-(phenylmethylthio)acetic acid" "acetic acid, ((phenylmethyl)thio)-" "acetic acid, 2-((phenylmethyl)thio)-" "acetic acid, 2-[(phenylmethyl)thio]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -300960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     514.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-173480.0
 }

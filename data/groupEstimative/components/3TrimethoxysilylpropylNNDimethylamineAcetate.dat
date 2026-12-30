@@ -40,6 +40,7 @@ groups
 aliases     ( "n,n-dimethyl-3-trimethoxysilyl-propan-1-amine;ethanoic acid" "1-propanamine, n,n-dimethyl-3-(trimethoxysilyl)-, acetate" "1-propanamine, n,n-dimethyl-3-(trimethoxysilyl)-, acetate (1:1)" "(dimethyl)(3-(trimethoxysilyl)propyl)ammonium acetate" "acetic acid; n,n-dimethyl-3-trimethoxysilyl-propan-1-amine" "acetic acid; n,n-dimethyl-3-trimethoxysilylpropan-1-amine" "n,n-dimethyl-3-(trimethoxysilyl)propan-1-amine acetate (1:1)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1152370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     882.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-724330.0
 }

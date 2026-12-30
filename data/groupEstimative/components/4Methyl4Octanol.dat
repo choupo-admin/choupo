@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methyloctan-4-ol" "4-octanol, 4-methyl-" "n-butyl methyl n-propyl carbinol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -390070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     518.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-109080.0
 }

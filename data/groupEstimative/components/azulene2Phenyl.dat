@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylazulene" "azulene,2-phenyl-" "agn-pc-03d2qe" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   279090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=405680.0
 }

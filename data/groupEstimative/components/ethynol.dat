@@ -35,6 +35,7 @@ groups
 aliases     ( "ynol" "ethynylalcohol" "ynols" "hydroxyacetylene" "ethynyl alcohol" "alk-1-yn-1-ols" "ethynol (8ci,9ci)" "ethynylalcohol; hydroxyacetylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   55060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     254.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=52210.0
 }

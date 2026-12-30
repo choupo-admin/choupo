@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(2,3,6-trimethylphenyl)butan-2-one" "3-butanone,1-(2,3,6-trimethylphenyl)-" "2-butanone, 4-(2,3,6-trimethylphenyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -222110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     564.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=13180.0
 }

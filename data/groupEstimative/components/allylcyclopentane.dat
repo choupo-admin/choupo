@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-2-enylcyclopentane" "cyclopentane, allyl-" "3-cyclopentyl-1-propene" "cyclopentane, 2-propenyl-" "2-propenylcyclopentane" "3-cyclopentylprop-1-ene" "allyl cyclopentane" "3-cyclopentylpropene" "2-propen-1-ylcyclopentane" "1-propene, 3-cyclopentyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -22540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     412.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=140870.0
 }

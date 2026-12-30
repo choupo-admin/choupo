@@ -35,6 +35,7 @@ groups
 aliases     ( "3-[1-(4-chlorophenyl)-3-oxidanylidene-butyl]-4-oxidanyl-chromen-2-one" "ratilan" "tomorin" "p-chlorowarfarin" "cumachloor [dutch]" "cumachlor [german]" "coumachlore [french]" "coumachlor [iso:bsi]" "coumachlore [iso-french]" "3-(alpha-acetonyl-4-chlorobenzyl)-4-hydroxycoumarin" "3-(alpha-acetonyl-p-chlorobenzyl)-4-hydroxycoumarin" "3-(1-(4-chlorophenyl)-3-oxobutyl)-4-hydroxycoumarin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -467950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     687.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-192730.0
 }

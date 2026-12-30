@@ -35,6 +35,7 @@ groups
 aliases     ( "octamethyleneimine" "azacyclononane" "perhydroazonine" "1h-azonine, octahydro-" "octamethylenimine" "octahydro-1h-azonine" "octahydroazonine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -114460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     533.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=100050.0
 }

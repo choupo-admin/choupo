@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-dimethyl-2,6-heptanediol" "preyrmmhkdiklf-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -551050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     530.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-243060.0
 }

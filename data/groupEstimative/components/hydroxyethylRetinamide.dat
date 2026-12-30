@@ -35,6 +35,7 @@ groups
 aliases     ( "(2e,4e,6e,8e)-n-(2-hydroxyethyl)-3,7-dimethyl-9-(2,6,6-trimethylcyclohexen-1-yl)nona-2,4,6,8-tetraenamide" "n-(2-hydroxyethyl)retinamide" "2-hydroxyethyl retinamide" "n-2-hydroxyethyl retinamide" "retinoic acid 2-hydroxyethylamide" "retinamide, n-(2-hydroxyethyl)-" "(2z,4e,6z,8z)-n-(2-hydroxyethyl)-3,7-dimethyl-9-(2,6,6-trimethyl-1-cyclohexenyl)nona-2,4,6,8-tetraenamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -155050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1085.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=291450.0
 }

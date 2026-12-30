@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylidenebutanal" "2-methylenebutanal" "2-ethylpropenal" "butanal, 2-methylene-" "2-ethylacrylaldehyde" "2-methylenebutyraldehyde" "ethacrolein" "ethylacrolein" "2-ethacrolein" "alpha-ethylacrolein" "alpha-ethylacrylaldehyde" "butyraldehyde, 2-methylene-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -116470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     360.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-29010.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "benzene,(4-methoxybutoxy)-" "benzene, (4-methoxybutoxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -298280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     500.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-55850.0
 }

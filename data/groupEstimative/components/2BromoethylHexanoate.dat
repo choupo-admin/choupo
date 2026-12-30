@@ -35,6 +35,7 @@ groups
 aliases     ( "hexanoic acid, 2-bromoethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -499400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     569.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-279570.0
 }

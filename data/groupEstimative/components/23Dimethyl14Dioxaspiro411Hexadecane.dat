@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-dimethyl-1,4-dioxaspiro(4.11)hexadecane" "1,4-dioxaspiro(4.11)hexadecane, 2,3-dimethyl-" "1,4-dioxaspiro[4.11]hexadecane, 2,3-dimethyl-" "cyclododecanone-2,3-butanediol ketal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -558670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     722.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-101100.0
 }

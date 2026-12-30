@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylcyclohexene" "cyclohexene, 3-methyl-" "3-methyl-cyclohexene" "1-methylcyclohex-2-ene;3-methyl-1-cyclohexene;3-methylcyclohexene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -75710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     360.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=62470.0
 }

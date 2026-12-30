@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethyl 3-methylpentanedioate" "dimethyl3-methylglutarate" "3-methyl-pentanedioic acid dimethyl ester" "glutaric acid, 3-methyl-, dimethyl ester" "pentanedioic acid, 3-methyl-, dimethyl ester" "pentanedioic acid,3-methyl-, 1,5-dimethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -848290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     560.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-606700.0
 }

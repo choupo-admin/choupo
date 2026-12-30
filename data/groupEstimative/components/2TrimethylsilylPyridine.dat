@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethyl(pyridin-2-yl)silane" "trimethyl(2-pyridinyl)silane" "pyridine,2-(trimethylsilyl)-" "pyridine, 2-(trimethylsilyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -50750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     500.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=101180.0
 }

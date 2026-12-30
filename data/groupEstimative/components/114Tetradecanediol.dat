@@ -35,6 +35,7 @@ groups
 aliases     ( "tetradecane-1,14-diol" "tetradecamethylene glycol" "tetradecane-1,14-diol;" "tetra decamethylene glycol" "s009" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -636750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     803.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-206640.0
 }

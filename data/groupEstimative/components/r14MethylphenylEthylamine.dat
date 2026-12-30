@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r)-1-(4-methylphenyl)ethanamine" "(r)-(+)-4-(1-aminoethyl)toluene" "(r)-(+)-alpha ,4-dimethylbenzylamine" "(r)-(+)-1-(p-tolyl)ethylamine" "(s)-(-)-1-(p-tolyl)ethylamine" "(s)-(-)-4-(1-aminoethyl)toluene" "(r)-1-(4-methylphenyl)ethylamine" "(r)-(+)-" "a,4-dimethylbenzylamine" "(r)-(+)-alpha,4-dimethylbenzylamine" "o143" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   24480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     436.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=191690.0
 }

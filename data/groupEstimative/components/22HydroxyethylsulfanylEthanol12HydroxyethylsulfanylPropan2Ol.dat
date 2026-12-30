@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propanol, 1-((2-hydroxyethyl)thio)-, polymer with 2,2'-thiobis(ethanol)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -871170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     931.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-563340.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohexyl pentanoate" "pentanoic acid, cyclohexyl ester" "1-cyclohexyl pentanoate" "cyclohexyl n-valerate" "valeric acid cyclohexyl ester" "pentanoic acid,cyclohexyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -533330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     605.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-244180.0
 }

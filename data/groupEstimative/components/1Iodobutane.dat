@@ -35,6 +35,7 @@ groups
 aliases     ( "1-iodanylbutane" "butyl iodide" "butane, 1-iodo-" "n-butyl iodide" "butane, iodo-" "iodobutane" "1-iodo-butane" "1-jodbutan" "sjphavijup@" "1-butyliodide" "iodobutane(1-)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -49020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     367.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=40920.0
 }

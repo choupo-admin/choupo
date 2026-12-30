@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r,2s)-2-(dimethylamino)-1-phenyl-propan-1-ol" "(-)-n-methylephedrine" "n-methylephedrine" "(1r,2s)-2-(dimethylamino)-1-phenylpropan-1-ol" "(1s,2s)-(+)-n-methylephedrine" "methylephedrine (ban)" "methylephedrine [ban]" "(-)-(1r,2s)-2-dimethylamino-1-phenylpropanol" "tybraine" "(1r,2s)-(-)-n-methylephedrine" "l-erythro-2-dimethylamino-1-phenylpropanol" "n-methyl-l-ephedrine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -129100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     525.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=123230.0
 }

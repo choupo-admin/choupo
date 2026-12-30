@@ -40,6 +40,7 @@ groups
 aliases     ( "4-[[3-cyanopropyl(dimethyl)silyl]oxy-dimethyl-silyl]butanenitrile" "wdwqnnpllmfdrg-uhfffaoysa-" "butanenitrile, 4,4'-(1,1,3,3-tetramethyl-1,3-disiloxanediyl)bis-" "4-[(3-cyanopropyl-dimethylsilyl)oxy-dimethylsilyl]butanenitrile" "4-[[3-cyanopropyl(dimethyl)silyl]oxy-dimethylsilyl]butanenitrile" "butanenitrile,4,4'-(1,1,3,3-tetramethyl-1,3-disiloxanediyl)bis-" "6-oxa-5,7-disilaundecanedinitrile,5,5,7,7-tetramethyl- (6ci,7ci);butyronitrile, 4,4'-(1,1,3,3-tetramethyldisiloxanylene)di-(8ci);1,3-bis(3-cyanopropyl)-1,1,3,3-tetramethyldisiloxane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -316710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     899.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=2000.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-acetyloxy-3-chloranyl-phenyl) ethanoate" "1,4-benzenediol, 2-chloro-, diacetate" "1,4-benzenediol, 2-chloro-, 1,4-diacetate" "(4-acetyloxy-3-chlorophenyl) acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -686440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     562.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-506200.0
 }

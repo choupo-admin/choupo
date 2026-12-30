@@ -40,6 +40,7 @@ groups
 aliases     ( "methyl methanoate" "formic acid, methyl ester" "formic acid methyl ester" "methylformiaat [dutch]" "methylformiat [german]" "formiate de methyle [french]" "methyle (formiate de) [french]" "methylformiaat" "methylformiat" "formiate de methyle" "mravencan methylnaty" "metil (formiato di)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -8160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     417.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=9920.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "[(2e,4e,6e,8e)-3,7-dimethyl-9-(2,6,6-trimethylcyclohexen-1-yl)nona-2,4,6,8-tetraenyl] ethanoate" "retinyl acetate" "vitamin a acetate" "retinol, acetate" "all-trans-retinyl acetate" "all-trans-retinol acetate" "vitamin a1 acetate" "crystalets" "vitamin a alcohol acetate" "all-trans-vitamin a acetate" "o~15~-acetylretinol" "retinol, acetate, all-trans-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -260990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1018.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=157430.0
 }

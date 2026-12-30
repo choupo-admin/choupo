@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethyl-[(4-methylsulfanylphenyl)methyl]silane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -115060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     659.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=72880.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "6-methyl-1,4-diazepane" "1h-1,4-diazepine,hexahydro-6-methyl-" "6h-1,4-diazepine, hexahydro-6-methyl-," "6-methyl-1,4-diazepane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -43390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     366.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=187410.0
 }

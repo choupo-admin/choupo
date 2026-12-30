@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanylethanol;(9z,12z)-octadeca-9,12-dienoic acid" "9,12-octadecadienoic acid (9z,12z)-, dimer, compd. with 2-aminoethanol (1:?)" "(9z,12z)-octadeca-9,12-dienoic acid, dimer, compound with 2-aminoethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1400990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     2033.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-377750.0
 }

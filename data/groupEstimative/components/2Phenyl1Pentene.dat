@@ -35,6 +35,7 @@ groups
 aliases     ( "pent-1-en-2-ylbenzene" "benzene, (1-methylenebutyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   81800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     469.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=233440.0
 }

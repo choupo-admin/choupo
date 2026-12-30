@@ -40,6 +40,7 @@ groups
 aliases     ( "tridecyl methanoate" "agn-pc-00k6ov" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -255840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     884.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=110960.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-prop-1-en-2-ylaniline" "benzenamine, 4-(1-methylethenyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   145400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     436.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=273420.0
 }

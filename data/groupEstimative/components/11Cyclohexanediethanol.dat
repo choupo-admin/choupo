@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[1-(2-hydroxyethyl)cyclohexyl]ethanol" "cyclohexane-1,1-diethanol" "2,2'-cyclohexane-1,1-diyldiethanol" "2-[(2-hydroxyethyl)cyclohexyl]ethan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -484630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     686.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-221360.0
 }

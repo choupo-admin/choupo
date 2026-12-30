@@ -40,6 +40,7 @@ groups
 aliases     ( "1,1,1-trideuterio-3,3-dimethyl-butan-2-one" "1,1,1-trideuterio-3,3-dimethylbutan-2-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -288500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     377.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-126440.0
 }

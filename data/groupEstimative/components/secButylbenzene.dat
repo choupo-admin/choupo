@@ -35,6 +35,7 @@ groups
 aliases     ( "butan-2-ylbenzene" "2-phenylbutane" "benzene, sec-butyl-" "benzene, (1-methylpropyl)-" "(1-methylpropyl)benzene" "secondary butylbenzene" "(methylpropyl)benzene" "benzene, (1-methylpropyl)-, (s)-" "s-butylbenzene" "butylbenzene, branched and linear" "sec-butyl-benzene" "1-sec-butylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -18480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     429.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=143290.0
 }

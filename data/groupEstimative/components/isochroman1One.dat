@@ -35,6 +35,7 @@ groups
 aliases     ( "3,4-dihydroisochromen-1-one" "3,4-dihydro-1h-2-benzopyran-1-one" "dihydroisocoumarin" "3,4-dihydro-1h-isochromen-1-one" "1h-2-benzopyran-1-one, 3,4-dihydro-" "1-oxo-isochroman" "isocoumarin,3,4-dihydro- (6ci,8ci);1-isochromanone;3,4-dihydro-1h-2-benzopyran-1-one;3,4-dihydroisocoumarin;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -222010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     377.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-102130.0
 }

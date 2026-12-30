@@ -35,6 +35,7 @@ groups
 aliases     ( "16-methylheptadecyl 2,2-dimethylpropanoate" "schercemol 85" "isostearyl pivalate" "16-methylheptadecyl pivalate" "isooctadecyl pivalate" "isostearyl neopentanoate" "2,2-dimethylpropanoic acid, isooctadecyl ester" "propanoic acid, 2,2-dimethyl-, isooctadecyl ester" "2,2-dimethylpropanoic acid isooctadecyl ester" "propanoic acid,2,2-dimethyl-, 16-methylheptadecyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -849360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1054.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-167190.0
 }

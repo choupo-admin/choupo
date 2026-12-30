@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-2-azanylpropanoic acid" "(r)-alanine" "d-2-aminopropionic acid" "h-d-ala-oh" "d-alpha-alanine" "alanine d-form" "(r)-2-aminopropionic acid" "(2r)-2-aminopropanoic acid" "alanine, d-" "d-ala" "d-alpha-aminopropionsaeure" "(r)-2-aminopropionsaeure" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -427010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     368.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-305520.0
 }

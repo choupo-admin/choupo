@@ -35,6 +35,7 @@ groups
 aliases     ( "(4,6-dimethyl-2,6-diphenyl-hept-2-en-4-yl)benzene" "agn-pc-00lzww" "(4,6-dimethyl-2,6-diphenylhept-2-en-4-yl)benzene" "1,1',1''-(4,6-dimethylhept-2-ene-2,4,6-triyl)tribenzene" "1,1',1''-(1,3,5,5-tetramethylpent-1-ene-1,3,5-triyl)tribenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   198910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     799.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=591040.0
 }

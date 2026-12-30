@@ -35,6 +35,7 @@ groups
 aliases     ( "methylsulfanylethane" "(methylsulfanyl)ethane" "(methylthio)ethane" "1-(methylthio)ethane" "2-thiabutane" "Ethane, (methylthio)-" "ethyl methyl thioether" "methyl ethyl sulfide" "sulfide, ethyl methyl" "methylthioethane" "ethyl methyl sulphide" "methyl ethyl sulphide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -63380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     334.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=7500.0
 }

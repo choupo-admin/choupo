@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-phenylphenyl)ethanoic acid" "felbinac" "traxam" "dolinac" "napageln" "4-carboxymethylbiphenyl" "4-biphenylylacetic acid" "p-biphenylylacetic acid" "target" "felbinacum [latin]" "2-(4-phenylphenyl)acetic acid" "acetic acid, (4-biphenylyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -220970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     535.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-61720.0
 }

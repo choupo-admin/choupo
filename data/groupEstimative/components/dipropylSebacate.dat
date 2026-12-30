@@ -35,6 +35,7 @@ groups
 aliases     ( "dipropyl decanedioate" "decanedioic acid,1,10-dipropyl ester" "decanedioicacid, dipropyl ester (9ci);sebacic acid, dipropyl ester (7ci,8ci);dipropyldecanedioate;dipropyl sebacate;nikkol dis;decanedioic acid, dipropyl ester;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1008130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     881.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-536900.0
 }

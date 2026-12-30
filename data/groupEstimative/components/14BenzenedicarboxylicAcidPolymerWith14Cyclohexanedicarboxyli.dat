@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohexane-1,4-dicarboxylic acid;hexane-1,6-diol;terephthalic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2167150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1357.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1604920.0
 }

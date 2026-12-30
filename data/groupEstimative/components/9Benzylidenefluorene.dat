@@ -35,6 +35,7 @@ groups
 aliases     ( "9-(phenylmethylidene)fluorene" "fluorene, 9-benzylidene-" "9h-fluorene, 9-(phenylmethylene)-" "9-(phenylmethylene)fluorene" "benzalfluorene" "9-benzylidene-9h-fluorene" "1-phenyl-2-biphenyleneethylene" "9h-fluorene,9-(phenylmethylene)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   412010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     487.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=573610.0
 }

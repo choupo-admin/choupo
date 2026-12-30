@@ -35,6 +35,7 @@ groups
 aliases     ( "3-[2-[di(propan-2-yl)amino]ethoxy]-1-prop-1-ynyl-cyclohexan-1-ol" "3-[2-(dipropan-2-ylamino)ethoxy]-1-prop-1-ynyl-cyclohexan-1-ol" "1-cyclohexanol, 3-(2-diisopropylamino)ethoxy-1-(1-propynyl)-" "3-[2-[di(propan-2-yl)amino]ethoxy]-1-prop-1-ynylcyclohexan-1-ol" "cyclohexanol,1-[3-[2-(diisopropylamino)ethoxy]-1-propynyl]- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -300170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     845.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=170390.0
 }

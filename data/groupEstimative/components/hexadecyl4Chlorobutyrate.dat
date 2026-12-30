@@ -35,6 +35,7 @@ groups
 aliases     ( "hexadecyl 4-chloranylbutanoate" "hexadecyl 4-chlorobutanoate" "butanoic acid, 4-chloro-, hexadecyl ester" "butanoic acid, 4-chloro, hexadecyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -789150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1019.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-204780.0
 }

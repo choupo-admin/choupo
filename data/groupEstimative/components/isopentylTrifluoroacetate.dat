@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylbutyl 2,2,2-tris(fluoranyl)ethanoate" "trifluoroacetic acid, 3-methylbutyl ester" "acetic acid, trifluoro-, 3-methylbutyl ester" "3-methylbutyl 2,2,2-trifluoroacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1107450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     526.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-886340.0
 }

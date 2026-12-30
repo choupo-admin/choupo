@@ -35,6 +35,7 @@ groups
 aliases     ( "dotriacont-1-ene" "dotriacontan-1-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -578380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1397.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=306400.0
 }

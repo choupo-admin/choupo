@@ -35,6 +35,7 @@ groups
 aliases     ( "1-bromanyl-4-methyl-pentane" "4-methylpentyl bromide" "pentane, 1-bromo-4-methyl-" "1-brom-4-methylpentan" "1-bromo-4-methyl-pentane" "1-bromo-4-methyl pentane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -146120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     431.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=11520.0
 }

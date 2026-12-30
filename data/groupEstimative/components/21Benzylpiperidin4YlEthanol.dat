@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[1-(phenylmethyl)piperidin-4-yl]ethanol" "n-benzyl-4-(2-hydroxyethyl)piperidine" "1-benzyl-4-(2-hydroxyethyl)piperdine" "2-[1-benzyl-4-piperidyl]ethan-1-ol" "4-piperidineethanol,1-(phenylmethyl)-" "1-benzyl-4-piperidineethanol;2-(1-benzylpiperidin-4-yl)ethanol;n-benzyl-4-(2-hydroxyethyl)piperidine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -119980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     611.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=189920.0
 }

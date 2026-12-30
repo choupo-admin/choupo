@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-(2-chlorophenyl)ethanoate" "methyl 2-(2-chlorophenyl)acetate" "methyl (2-chlorophenyl)acetate" "(2-chlorophenyl)acetic acid methyl ester" "methyl(2-chlorophenyl)acetate" "benzeneacetic acid, 2-chloro-, methyl ester" "(2-chlorophenyl)aceticacid methyl ester;2-chlorobenzeneacetic acid methyl ester;methyl(2-chlorophenyl)acetate;methyl (o-chlorophenyl)acetate;" "2-chlorophenylacetic acid methyl ester; methyl 2-(2-chlorophenyl)acetate; 2-chlorobenzeneacetic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -337050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     478.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-194620.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chlorophenethyl alcohol" "o-chlorophenethyl alcohol" "o-chlorophenylmethylcarbinol" "2-(2-chlorophenyl)ethan-1-ol" "benzeneethanol, 2-chloro-" "2-chlorophenethylalcohol" "benzeneethanol,2-chloro-" "o-chlorophenethylic alcohol" "iwnhtcbfrscbqk-uhfffaoysa-" "2-(o-chlorophenyl)ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -151360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     439.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-29490.0
 }

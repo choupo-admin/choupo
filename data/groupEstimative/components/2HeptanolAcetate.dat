@@ -35,6 +35,7 @@ groups
 aliases     ( "heptan-2-yl ethanoate" "1-methylhexyl acetate" "heptan-2-yl acetate" "2-heptyl acetate" "2-heptanol, 2-acetate" "agn-pc-00l3xp" "[(2s)-heptan-2-yl] acetate" "2-heptanol,acetate (6ci,7ci,8ci,9ci); (?a'a a'a currency)-2-heptanol acetate; 1-methylhexyl acetate; 2-heptyl acetate; hept-2-ylethanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -551650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     548.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-287910.0
 }

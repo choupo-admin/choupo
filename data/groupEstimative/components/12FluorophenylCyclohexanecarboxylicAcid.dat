@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(2-fluorophenyl)cyclohexane-1-carboxylic acid" "cyclohexanecarboxylicacid, 1-(2-fluorophenyl)-" "2-fluorophenylcyclohexyl carboxylic acid" "1-(2-fluorophenyl)cyclohexanecarboxylicacid" "1-(2-fluorophenyl)cyclohexanecarboxylic acid, 98%" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -563410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     673.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-358400.0
 }

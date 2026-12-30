@@ -40,6 +40,7 @@ groups
 aliases     ( "3-bromanylprop-1-ynyl(trimethyl)silane" "3-(trimethylsilyl)propargyl bromide" "3-bromoprop-1-ynyl(trimethyl)silane" "(3-bromoprop-1-yn-1-yl)trimethylsilane" "silane, (3-bromo-1-propynyl)trimethyl-" "(3-bromo-1-propynyl)trimethylsilane" "(3-bromoprop-1-yn-1-yl)(trimethyl)silane" "3-(trimethylsilyl)propargyl bromide; 3-bromo-1-(trimethylsilyl)-1-propyne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   19840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     538.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=112000.0
 }

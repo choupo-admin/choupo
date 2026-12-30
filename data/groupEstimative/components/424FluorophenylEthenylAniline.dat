@@ -35,6 +35,7 @@ groups
 aliases     ( "agn-pc-03emet" "benzenamine,4-[2-(4-fluorophenyl)ethenyl]-" "benzenamine, 4-[2-(4-fluorophenyl)ethenyl]-" "4-stilbenamine,4'-fluoro- (6ci,7ci,8ci); 4'-fluoro-4-stilbenamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   72730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     552.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=224420.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[4-[(e)-1,2-diphenylbut-1-enyl]phenoxy]-n,n-dimethyl-ethanamine;2-oxidanylpropane-1,2,3-tricarboxylic acid" "farmifeno" "ginarsan" "jenoxifen" "ledertam" "nourytan" "noxitem" "oncotam" "tafoxen" "tamoplex" "terimon" "zynoplex" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1296150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1368.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-655410.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "bromanylbenzene" "benzene, bromo-" "monobromobenzene" "phenyl bromide" "bromo-benzene" "bromo benzene" "4-bromobenzene" "4-bromo-benzene" "4-bromopolystyrene" "p-bromobenzene" "phbr" "bromobenzol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   95690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     334.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=126370.0
 }

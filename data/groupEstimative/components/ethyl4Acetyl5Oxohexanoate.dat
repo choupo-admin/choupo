@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 4-ethanoyl-5-oxidanylidene-hexanoate" "ethyl 4,4-diacetylbutyrate" "4,4-diacetylbutyric acid ethyl ester" "4-acetyl-5-oxo-hexanoic acid ethyl ester" "4-acetyl-5-oxohexanoic acid ethyl ester" "hexanoic acid,4-acetyl-5-oxo-, ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -797450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     640.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-537330.0
 }

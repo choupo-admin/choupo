@@ -35,6 +35,7 @@ groups
 aliases     ( "9,10-bis(2-phenylethynyl)anthracene" "bpea" "anthracene, 9,10-bis(phenylethynyl)-" "anthracene, 9,10-bis(2-phenylethynyl)-" "bis(phcc)-anthracene" "zhbofznnpznwgb-uhfffaoysa-" "9,10-bis-(phenylethynyl)anthracene" "q033" "anthracene,9,10-bis(phenylethynyl)- (6ci,7ci,8ci,9ci);9,10-bis(phenethynyl)anthracene;9,10-bis(phenylethynyl)anthracene;9,10-bis(phenylvinyl)anthracene;bpea;bpea(scintillator additive);cyalume green;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   939390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     712.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=1128960.0
 }

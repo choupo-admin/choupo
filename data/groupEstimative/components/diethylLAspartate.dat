@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl (2s)-2-azanylbutanedioate" "diethyl aspartate" "l-aspartic acid, diethyl ester" "aspartic acid, diethyl ester" "aspartic acid, 1,4-diethyl ester" "diethyl dl-aspartate" "diethyl (2s)-2-aminobutanedioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -814500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     612.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-540250.0
 }

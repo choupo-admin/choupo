@@ -40,6 +40,7 @@ groups
 aliases     ( "hexyl methanoate" "n-hexyl formate" "formic acid, hexyl ester" "n-hexyl methanoate" "formic acid hexyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -111360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     612.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=52020.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "7-methyloctan-1-ol" "isononyl alcohol" "7-methyl-1-octanol" "1-octanol, 7-methyl-" "alcohols, c8-10-iso-, c9-rich" "7-methyloctanol" "alcohols, c8-1o-iso-, c9-rich" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -386600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     547.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-114360.0
 }

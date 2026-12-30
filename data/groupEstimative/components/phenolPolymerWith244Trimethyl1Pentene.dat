@@ -35,6 +35,7 @@ groups
 aliases     ( "phenol;2,4,4-trimethylpent-1-ene" "diisobutylene, phenol polymer" "phenol; 2,4,4-trimethylpent-1-ene" "1-protene, 2,4,4-trimethyl-, polymer with phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -266330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     687.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=11790.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "tetrakis(ethenyl)silane" "silane, tetraethenyl-" "silane, tetravinyl-" "silane, tetravinyl- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   181650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     575.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=263080.0
 }

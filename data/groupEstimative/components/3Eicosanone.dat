@@ -35,6 +35,7 @@ groups
 aliases     ( "icosan-3-one" "3-icosanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -568710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     961.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-11400.0
 }

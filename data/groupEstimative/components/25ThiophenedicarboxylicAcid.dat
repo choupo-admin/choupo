@@ -35,6 +35,7 @@ groups
 aliases     ( "thiophene-2,5-dicarboxylic acid" "2,5-dicarboxythiophene" "2,5-thiophene dicarboxylic acid" "2,5-thiophenedicarboxylicacid, monomethyl ester (9ci); 5-(methoxycarbonyl)thiophene-2-carboxylic acid;methyl thiophene-2,5-dicarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -649010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     450.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-563400.0
 }

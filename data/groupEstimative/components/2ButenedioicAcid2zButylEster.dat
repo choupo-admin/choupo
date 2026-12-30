@@ -35,6 +35,7 @@ groups
 aliases     ( "4-butoxy-4-oxidanylidene-but-2-enoic acid" "2-butenedioic acid (2z)-, 1-butyl ester" "mono-butyl fumarate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -758780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     565.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-557580.0
 }

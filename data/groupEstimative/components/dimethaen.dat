@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r,3r)-2,3-bis(oxidanyl)butanedioic acid;2-(dimethylamino)ethanol" "recrein" "2-(dimethylamino)ethanol bitartrate" "ethanol, 2-(dimethylamino)-, bitartrate" "(2r,3r)-2,3-dihydroxybutanedioic acid; 2-(dimethylamino)ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2630070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1283.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-2118080.0
 }

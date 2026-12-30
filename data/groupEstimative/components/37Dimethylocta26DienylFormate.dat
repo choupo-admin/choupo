@@ -40,6 +40,7 @@ groups
 aliases     ( "3,7-dimethylocta-2,6-dienyl methanoate" "2,6-octadien-1-ol, 3,7-dimethyl-, 1-formate, (2e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   20940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     746.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=229040.0
 }

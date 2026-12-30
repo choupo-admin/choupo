@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(4-methoxyphenyl)ethanone" "4-acetylanisole" "novatone" "4-methoxyacetophenone" "acetanisole" "linarodin" "vananote" "ethanone, 1-(4-methoxyphenyl)-" "p-methoxyacetophenone" "acetophenone, 4'-methoxy-" "p-acetylanisole" "4-methoxyphenyl methyl ketone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -248830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     431.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-106240.0
 }

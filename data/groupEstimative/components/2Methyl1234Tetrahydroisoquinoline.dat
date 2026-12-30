@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methyl-3,4-dihydro-1h-isoquinoline" "isoquinoline, 1,2,3,4-tetrahydro-2-methyl-" "1,2,3,4-tetrahydro-2-methylisoquinoline" "53112-33-7 (hydrochloride)" "2-methyl-1,2,3,4-tetrahydro-isoquinoline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   136000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     401.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=315340.0
 }

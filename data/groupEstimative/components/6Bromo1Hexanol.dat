@@ -35,6 +35,7 @@ groups
 aliases     ( "6-bromanylhexan-1-ol" "6-bromohexan-1-ol" "6-bromohexanol" "1-hexanol, 6-bromo-" "hexamethylene bromohydrin" "6-bromo-hexan-1-ol" "6-bromo-1-hydroxyhexane" "agn-pc-0cri4q" "fcmcszxrvwdvaw-uhfffaoysa-" "6-bromohexanol;1-hexanol, 6-bromo-;6-bromohexan-1-ol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -293070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     491.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-122860.0
 }

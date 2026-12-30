@@ -35,6 +35,7 @@ groups
 aliases     ( "hexane, 3,3,4,4-tetramethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -267230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     467.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=39000.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "bis[2-(hydroxymethyl)-2-methyl-3-oxidanyl-propyl] but-2-enedioate" "2-butenedioic acid (2z)-, bis[3-hydroxy-2-(hydroxymethyl)-2-methylpropyl] ester" "bis[3-hydroxy-2-(hydroxymethyl)-2-methylpropyl] (z)-but-2-enedioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1476050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     923.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1015120.0
 }

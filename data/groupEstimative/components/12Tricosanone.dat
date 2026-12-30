@@ -35,6 +35,7 @@ groups
 aliases     ( "tricosan-12-one" "diundecyl ketone" "laurone" "undecyl ketone" "di-n-undecyl ketone" "lauron" "lauron (van)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -630630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1078.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=13860.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "n-propan-2-ylaniline" "isopropylaniline" "benzenamine, n-(1-methylethyl)-" "aniline, n-isopropyl-" "n-phenylisopropylamine" "(methylethyl)phenylamine" "n-iso-propylaniline" "isopropyl-phenyl-amine" "n-ipa" "n-isopropyl-1-amino-benzene" "n-(1-methylethyl)benzenamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   55630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     431.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=224260.0
 }

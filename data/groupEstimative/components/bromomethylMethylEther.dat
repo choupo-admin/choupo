@@ -35,6 +35,7 @@ groups
 aliases     ( "bromanyl(methoxy)methane" "methane, bromomethoxy-" "bromo(methoxy)methane" "ether, bromomethyl methyl" "methoxymethyl bromide" "bromomethylil methul ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -190500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     296.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-124720.0
 }

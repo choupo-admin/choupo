@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methoxybutan-1-ol" "1-butanol, 3-methoxy-" "3-methoxybutanol" "1-butanol, 3-methoxy-, (r)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -436260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     403.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-253040.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 3,5-bis(chloranyl)-2-oxidanyl-benzoate" "benzoic acid, 3,5-dichloro-2-hydroxy-, methyl ester" "3,5-dichlorosalicylic acid, methyl ester" "salicylic acid, 3,35-dichloro-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -520930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     493.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-379220.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(2-hydroxyethyloxy)-3-prop-2-enoxy-propan-2-ol" "2-propanol, 1-(2-hydroxyethoxy)-3-(2-propenyloxy)-" "2-propanol, 1-(2-hydroxyethoxy)-3-(2-propen-1-yloxy)-" "1-(allyloxy)-3-(2-hydroxyethoxy)-2-propanol" "1-(2-hydroxyethoxy)-3-prop-2-enoxypropan-2-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -657200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     577.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-381760.0
 }

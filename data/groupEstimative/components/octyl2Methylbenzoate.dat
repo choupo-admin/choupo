@@ -35,6 +35,7 @@ groups
 aliases     ( "o-toluic acid, octyl ester" "benzoic acid, 2-methyl-, octyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -465790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     717.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-123750.0
 }

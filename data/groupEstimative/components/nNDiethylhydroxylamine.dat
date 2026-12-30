@@ -35,6 +35,7 @@ groups
 aliases     ( "diethylhydroxylamine" "ethanamine, n-ethyl-n-hydroxy-" "n-hydroxydiethylamine" "n,n-diethylhydroxyamine" "hydroxylamine, n,n-diethyl-" "n,n-diethyl hydroxylamine" "n,n-diethyl hydroxyl amine" "n-ethyl-n-hydroxyethanamine" "n-ethyl-n-hydroxy-ethanamine" "fvcoiaysjzgecg-uhfffaoysa-" "n,n-diethylhydroxylamine solution" "33008-17-2 (oxalate)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -210590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     378.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-43240.0
 }

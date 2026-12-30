@@ -40,6 +40,7 @@ groups
 aliases     ( "2-prop-2-enoxybenzaldehyde" "2-(allyloxy)benzaldehyde" "benzaldehyde, 2-(2-propenyloxy)-" "benzaldehyde, o-(allyloxy)-" "o-allyloxybenzaldehyde" "o-(allyloxy)benzaldehyde" "2-(prop-2-en-1-yloxy)benzaldehyde" "2-prop-2-enyloxybenzaldehyde" "vhr bo2u1" "allyloxybenzenecarbaldehyde" "salicylaldehyde allyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   44990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     520.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=162900.0
 }

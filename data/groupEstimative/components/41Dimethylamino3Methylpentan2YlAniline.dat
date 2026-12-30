@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[1-(dimethylamino)-3-methyl-pentan-2-yl]aniline" "p-amino-beta-sec-butyl-n,n-dimethylphenethylamine" "phenethylamine, p-amino-beta-(sec-butyl)-n,n-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -16470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     637.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=342130.0
 }

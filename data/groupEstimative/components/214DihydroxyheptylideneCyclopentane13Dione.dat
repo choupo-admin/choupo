@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[1,4-bis(oxidanyl)heptylidene]cyclopentane-1,3-dione" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -729090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     517.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-389930.0
 }

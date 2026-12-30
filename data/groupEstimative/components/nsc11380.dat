@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl 3-[(dimethylamino)methyl]-4-oxidanyl-benzoate" "butyl 3-((dimethylamino)methyl)-4-hydroxybenzoate" "benzoic acid, 3-((dimethylamino)methyl)-4-hydroxy, butyl ester" "butyl 3-(dimethylaminomethyl)-4-hydroxybenzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -534290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     682.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-184430.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl prop-2-enoate;methyl 2-methylprop-2-enoate;4-oxidanylbutyl prop-2-enoate" "ethyl prop-2-enoate; 4-hydroxybutyl prop-2-enoate; methyl 2-methylprop-2-enoate" "2-propenoic acid, 2-methyl-, methyl ester, polymer with ethyl 2-propenoate and 4-hydroxybutyl 2-propenoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1355020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1220.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-930220.0
 }

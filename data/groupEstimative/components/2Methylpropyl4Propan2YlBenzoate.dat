@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylpropyl 4-propan-2-ylbenzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -435070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     620.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-145470.0
 }

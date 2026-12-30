@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2-benzenediamine, 4-butyl-" "4-n-butyl-o-phenylenediamine" "o-phenylenediamine, 4-butyl-" "4-butyl-1,2-benzenediamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   31440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     529.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=259370.0
 }

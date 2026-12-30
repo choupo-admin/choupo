@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[[bis(2-hydroxyethyl)amino]methyl]-4-tert-butyl-phenol" "2-[[bis(2-hydroxyethyl)amino]methyl]-4-tert-butylphenol" "ethanol,2'-(5-tert-butyl-2-hydroxybenzyl-amino)bis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -550860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     733.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-136440.0
 }

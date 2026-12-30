@@ -35,6 +35,7 @@ groups
 aliases     ( "benzene, cyclopropyl-" "cyclopropyl-benzene" "cyclopropane, phenyl-" "phenylcyclopropane" "1-phenylcyclopropane" "1-cyclopropylbenzene" "agn-pc-04svbw" "vfsfcyaqbipusl-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   80240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     309.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=198060.0
 }

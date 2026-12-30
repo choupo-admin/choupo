@@ -35,6 +35,7 @@ groups
 aliases     ( "n-octatriacontane" "ai3-36495" "octatriacontane; n-octatriacontane" "HY-W613428" "ls-15413" "NS00044302" "O0110" "Q151204" "C38" "nc38" "n-c38" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -827650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1636.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=269080.0
 }

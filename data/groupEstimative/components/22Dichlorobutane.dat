@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-bis(chloranyl)butane" "butane, 2,2-dichloro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -166120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     339.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-38220.0
 }

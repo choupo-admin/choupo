@@ -40,6 +40,7 @@ groups
 aliases     ( "2,3,4-tris(fluoranyl)benzaldehyde" "2,3,4-trifluorobenz-aldehyde" "2,3,4-trilfuorobenzaldehyde" "2,3,4-trifluoro benzaldehyde" "2,3,4-trifluoro-benzaldehyde" "wt468" "benzaldehyde, 2,3,4-trifluoro-;" "benzaldehyde, 2,3,4-trifluoro-" "161793-17-5 2,3,4-trifluorobenzaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -497570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     479.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-448890.0
 }

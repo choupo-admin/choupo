@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2,3,4,5,6,7,8-octakis(fluoranyl)acenaphthylene" "1,2,3,4,5,6,7,8-octafluoroacenaphthylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1389910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     494.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1275040.0
 }

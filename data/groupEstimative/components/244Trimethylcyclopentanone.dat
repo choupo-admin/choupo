@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4,4-trimethylcyclopentan-1-one" "cyclopentanone, 2,4,4-trimethyl-" "cyclopentanone,2,4,4-trimethyl-" "2,4,4-trimethyl-cyclopentan-1-one" "2,4,4-trimethyl cyclopentanone" "(?a'a a'a currency)-2,4,4-trimethylcyclopentanone;2,4,4-trimethylcyclopentanone;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -290770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     365.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-82760.0
 }

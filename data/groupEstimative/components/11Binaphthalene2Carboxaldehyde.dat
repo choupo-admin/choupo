@@ -40,6 +40,7 @@ groups
 aliases     ( "1-naphthalen-1-ylnaphthalene-2-carbaldehyde" "methanone, 1-naphthalenyl-2-naphthalenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   420470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     605.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=579130.0
 }

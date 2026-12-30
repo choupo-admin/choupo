@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-heptylphenyl) 4-hexanoyloxybenzoate" "benzoic acid, 4-((1-oxohexyl)oxy)-, 4-heptylphenyl ester" "benzoic acid, 4-[(1-oxohexyl)oxy]-, 4-heptylphenyl ester" "4-heptylphenyl 4-((1-oxohexyl)oxy)benzoate" "4-n-hexanoyloxybenzoic acid 4-n-heptylphenyl ester" "benzoic acid,4-[(1-oxohexyl)oxy]-, 4-heptylphenyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -764410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1046.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-247140.0
 }

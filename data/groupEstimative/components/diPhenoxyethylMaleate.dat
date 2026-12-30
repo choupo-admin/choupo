@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(2-phenoxyethyl) (z)-but-2-enedioate" "2-butenedioic acid (2z)-, bis(2-phenoxyethyl) ester" "2-butenedioic acid (2z)-, 1,4-bis(2-phenoxyethyl) ester" "2-butenedioic acid (z)-, bis(2-phenoxyethyl) ester" "2-butenedioic acid (z)-, bis(2-phenoxyethyl) ester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -764850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     840.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-408180.0
 }

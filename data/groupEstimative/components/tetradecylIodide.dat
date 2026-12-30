@@ -35,6 +35,7 @@ groups
 aliases     ( "1-iodanyltetradecane" "tetradecane, 1-iodo-" "1-iodotetradecane" "myristyl iodide" "1-iodotetradecane;myristyl iodide; tetradecyl iodide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -255420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     756.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=125120.0
 }

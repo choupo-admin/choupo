@@ -35,6 +35,7 @@ groups
 aliases     ( "bromanyl-tris(iodanyl)methane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   184220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     373.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=149060.0
 }

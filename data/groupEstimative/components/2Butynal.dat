@@ -35,6 +35,7 @@ groups
 aliases     ( "but-2-ynal" "ch3c.equiv.ccho" "2-butynal (9ci)" "tetrolaldehyde(6ci,7ci,8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   60830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     302.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=86080.0
 }

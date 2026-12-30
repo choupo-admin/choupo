@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methylhex-5-en-2-one" "agn-pc-00lkiv" "4-methyl-5-hexen-2-one" "4-methyl-hex-5-en-2-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -180240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     441.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-35460.0
 }

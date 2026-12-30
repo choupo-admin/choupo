@@ -35,6 +35,7 @@ groups
 aliases     ( "4-nonan-5-ylpyridine" "4-(1-butylpentyl)pyridine" "4-(nonan-5-yl)pyridine" "pyridine, 4-(1-butylpentyl)-" "5-(4-pyridyl)nonane" "pyridine,4-(1-butylpentyl)-" "atcghkbxriobdx-uhfffaoysa-" "4-(1-butylpentyl)pyridine;4-(5-nonyl)pyridine; 4-(nonan-5-yl)pyridine; 5-(4-pyridyl)nonane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -68250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     598.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=254020.0
 }

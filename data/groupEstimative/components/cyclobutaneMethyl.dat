@@ -35,6 +35,7 @@ groups
 aliases     ( "methylcyclobutane" "1-methylcyclobutane" "agn-pc-0d8xn4" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -79890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     280.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=39870.0
 }

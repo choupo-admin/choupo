@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[1-(3-carboxy-4-hydroxy-1-naphthyl)-3-oxo-1h,3h-benzo[de]isochromen-1-yl]-1-hydroxy-6-(octadecyloxy)-2-naphthoic acid" "2-naphthalenecarboxylic acid, 4-(1-(3-carboxy-4-hydroxy-1-naphthalenyl)-3-oxo-1h,3h-naphtho(1,8-cd)pyran-1-yl)-1-hydroxy-6-(octadecyloxy)-" "4-(1-(3-carboxy-4-hydroxy-1-naphthalenyl)-3-oxo-1h,3h-naphtho(1,8-cd)pyran-1-yl)-1-hydroxy-6-(octadecyloxy)-2-naphthalenecarboxylic acid" "4-(1-(3-carboxy-4-hydroxy-1-naphthyl)-3-oxo-1h,3h-naphtho(1,8-cd)pyran-1-yl)-1-hydroxy-6-(octadecyloxy)-2-naphthoic acid" "4-[1-(3-carboxy-4-hydroxynaphthalen-1-yl)-3-oxo-1h,3h-benzo[de]isochromen-1-yl]-1-hydroxy-6-(octadecyloxy)naphthalene-2-carboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1318400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1653.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-356240.0
 }

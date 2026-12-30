@@ -35,6 +35,7 @@ groups
 aliases     ( "5-hepten-2-one, 3,6-dimethyl-" "5-hepten-2-one,3,6-dimethyl-" "2,5-dimethyl-2-hepten-6-one;3,6-dimethyl-5-hepten-2-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -239520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     513.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-34790.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2,3-propanetriamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -9160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     418.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=171290.0
 }

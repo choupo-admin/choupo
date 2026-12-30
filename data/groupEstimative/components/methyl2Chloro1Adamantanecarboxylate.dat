@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-chloranyladamantane-1-carboxylate" "methyl 2-chloroadamantane-1-carboxylate" "2-chlorotricyclo[3.3.1.13,7decane-1-carboxylic acid, methyl ester" "tricyclo[3.3.1.13,7]decane-1-carboxylicacid, 2-chloro-, methyl ester" "2-chlorotricyclo(3.3.1.13,7decane-1-carboxylic acid, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -437230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     442.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-122900.0
 }

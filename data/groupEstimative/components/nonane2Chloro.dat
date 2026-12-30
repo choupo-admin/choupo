@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranylnonane" "2-chlorononane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -250110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     530.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=10530.0
 }

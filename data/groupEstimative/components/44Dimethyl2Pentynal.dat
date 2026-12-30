@@ -35,6 +35,7 @@ groups
 aliases     ( "4,4-dimethylpent-2-ynal" "pent-2-ynal, 4,4-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -9840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     380.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=114180.0
 }

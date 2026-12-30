@@ -35,6 +35,7 @@ groups
 aliases     ( "bromanylcycloheptane" "cycloheptyl bromide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -113320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     469.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=34730.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethyl-(1-trimethylsilyl-1h-inden-2-yl)silane" "silane, 1h-indene-1,2-diylbis(trimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -232000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     746.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=49760.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "o1-butyl o4-(2-hydroxyethyl) but-2-enedioate" "2-butenedioic acid (2e)-, butyl 2-hydroxyethyl ester" "2-butenedioic acid (2e)-, 1-butyl 4-(2-hydroxyethyl) ester" "2-butenedioic acid(2z)-, butyl 2-hydroxyethyl ester (9ci)" "2-butenedioicacid (z)-, butyl 2-hydroxyethyl ester; maleic acid, butyl 2-hydroxyethyl ester(8ci); butyl hydroxyethyl maleate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -919300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     692.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-644020.0
 }

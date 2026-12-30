@@ -35,6 +35,7 @@ groups
 aliases     ( "4-butoxycarbonylbenzene-1,3-dicarboxylic acid" "butyl dihydrogen benzene-1,2,4-tricarboxylate" "1,2,4-benzenetricarboxylic acid, monobutyl ester" "4-(butoxycarbonyl)benzene-1,3-dicarboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1115880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     701.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-846460.0
 }

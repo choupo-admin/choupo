@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-3-(3,4,5-trimethoxyphenyl)prop-2-enoic acid" "o-methylsinapic acid" "3,4,5-trimethoxy cinnamic acid" "3,4,5-trimethoxyphenylacrylic acid" "3-(3,4,5-trimethoxyphenyl)acrylic acid" "cinnamic acid, 3,4,5-trimethoxy-" "(2e)-3-(3,4,5-trimethoxyphenyl)acrylic acid" "3-(3,4,5-trimethoxyphenyl)-2-propenoic acid" "2-propenoic acid, 3-(3,4,5-trimethoxyphenyl)-" "(2e)-3-(3,4,5-trimethoxyphenyl)prop-2-enoic acid" "o-methylsinapate" "3,4,5-trimethoxycinnamate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -718600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     578.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-445010.0
 }

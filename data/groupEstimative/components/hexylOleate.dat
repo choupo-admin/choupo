@@ -35,6 +35,7 @@ groups
 aliases     ( "hexyl octadec-9-enoate" "9-octadecenoic acid (9z)-, hexyl ester" "hexyl oleate;hexyl9-octadecenoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -738750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1135.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-78950.0
 }

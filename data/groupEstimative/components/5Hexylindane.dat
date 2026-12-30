@@ -35,6 +35,7 @@ groups
 aliases     ( "5-hexyl-2,3-dihydro-1h-indene" "1h-indene, 5-hexyl-2,3-dihydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -46200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     573.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=237030.0
 }

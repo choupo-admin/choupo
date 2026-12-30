@@ -35,6 +35,7 @@ groups
 aliases     ( "pent-4-en-1-ol" "4-pentenol" "2-allylethyl alcohol" "4-pentenyl alcohol" "4-pentenol-1" "lqavwymtumsfbe-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -173330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     397.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-57760.0
 }

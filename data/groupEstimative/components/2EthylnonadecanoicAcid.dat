@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethylnonadecan-1-oic acid" "nonadecanoic acid, 2-ethyl-" "2-ethylnonadecanoicacid" "nonadecanoic acid,2-ethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -832320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1017.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-220410.0
 }

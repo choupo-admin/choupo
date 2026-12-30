@@ -35,6 +35,7 @@ groups
 aliases     ( "1,12-diazadibenzo(a,i)pyrene" "dipyrido(2,3-d,2,3-l)pyrene" "naphtho(1,8-sh:4,5-s'h')diquinoline" "naphtho(1,8-gh:4,5-g'h')diquinoline" "naphtho[1,8-gh:4,5-g'h']diquinoline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   668710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     360.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=889840.0
 }

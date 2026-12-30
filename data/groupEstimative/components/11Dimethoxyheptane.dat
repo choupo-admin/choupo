@@ -35,6 +35,7 @@ groups
 aliases     ( "heptane, 1,1-dimethoxy-" "heptanal dimethyl acetal" "enanthal dimethyl acetal" "oenanthal dimethyl acetal" "heptanal, dimethyl acetal" "heptaldehyde dimethyl acetal" "aldehyde c-7 dimethyl acetal" "1,1-dimethoxy-heptane" "heptanal,dimethyl acetal (7ci,8ci);1,1-dimethoxyheptane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -498810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     519.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-187540.0
 }

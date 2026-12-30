@@ -35,6 +35,7 @@ groups
 aliases     ( "7-thiabicyclo[2.2.1]heptane" "7-thiabicyclo(2.2.1)heptane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   17530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     279.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=148900.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "bis[dimethyl(trimethylsilyl)silyl]-dimethyl-silane" "pentasilane,dodecamethyl-" "pentasilane, dodecamethyl-" "bis[dimethyl(trimethylsilyl)silyl]-dimethylsilane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -849110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1255.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-473640.0
 }

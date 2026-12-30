@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-hydroxyethyloxy)ethyl prop-2-enoate" "2-(2-hydroxyethoxy)ethyl acrylate" "2-propenoic acid, 2-(2-hydroxyethoxy)ethyl ester" "2-(2-hydroxyethoxy)ethyl prop-2-enoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -664110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     537.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-456290.0
 }

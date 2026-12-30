@@ -35,6 +35,7 @@ groups
 aliases     ( "1-bromanylprop-1-ene" "trans-1-bromo-1-propene" "1-bromoprop-1-ene" "1-propene, 1-bromo-,(1z)- (9ci)" "1-propene,1-bromo-, (z)-; propene, 1-bromo-, (z)- (8ci); propene, 1-bromo-, cis- (6ci);(z)-1-bromo-1-propene; (z)-1-bromopropene; (z)-1-propenyl bromide;cis-1-bromo-1-propene; cis-1-bromopropene; cis-1-propenyl bromide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   38300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     317.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=68920.0
 }

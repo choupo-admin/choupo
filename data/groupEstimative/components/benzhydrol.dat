@@ -35,6 +35,7 @@ groups
 aliases     ( "diphenylmethanol" "diphenylcarbinol" "benzohydrol" "hydroxydiphenylmethane" "diphenyl carbinol" "benzhydryl alcohol" "diphenylmethyl alcohol" "benzenemethanol, .alpha.-phenyl-" "alpha-phenylbenzenemethanol" "benzenemethanol, alpha-phenyl-" "diphenylmethan-1-ol" "diphenyl-methanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   3900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     490.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=144140.0
 }

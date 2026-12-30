@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[4-(2,4,4-trimethylpentan-2-yl)phenoxy]ethanol" "octoxynol 9" "octoxynol" "triton x" "preceptin" "triton x-45" "triton x 45" "octoxynol-3" "octoxynol-9" "hydrol sw" "alfenol 3" "alfenol 9" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -450460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     651.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-49520.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3-butanolal" "3-hydroxybutyraldehyde" "acetaldol" "aldol" "butanal, 3-hydroxy-" "butyraldehyde, 3-hydroxy-" "β-hydroxybutyraldehyde" "oxybutanal" "oxybutyric aldehyde" "beta-hydroxybutyraldehyde" ".beta.-hydroxybutyraldehyde" "3-hydroxy-butyraldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -368980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     371.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-255980.0
 }

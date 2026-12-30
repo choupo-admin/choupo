@@ -35,6 +35,7 @@ groups
 aliases     ( "3-azanylbicyclo[2.2.1]hept-5-ene-2-carboxamide" "(1s,2r,3s,4r)-3-aminobicyclo[2.2.1]hept-5-ene-2-carboxamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -96910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     314.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=144400.0
 }

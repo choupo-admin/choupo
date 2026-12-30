@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3,5,6-tetramethylbenzene-1,4-diol" "dihydroxydurene" "duro-p-hydroquinone" "hydroquinone, tetramethyl-" "2,5,6-tetramethylhydroquinone" "2,3,5,6-tetramethyl-1,4-benzenediol" "1,4-benzenediol,2,3,5,6-tetramethyl-" "1,4-dihydroxy-2,3,5,6-tetramethylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -402230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     473.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-192400.0
 }

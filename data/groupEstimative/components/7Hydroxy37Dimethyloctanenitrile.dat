@@ -35,6 +35,7 @@ groups
 aliases     ( "3,7-dimethyl-7-oxidanyl-octanenitrile" "octanenitrile, 7-hydroxy-3,7-dimethyl-" "7-hydroxy-3,7-dimethyloctan-1-nitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -251110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     554.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=30080.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3-chloranyl-2,2-dimethyl-propanamide" "propanamide, 3-chloro-2,2-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -249810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     423.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-80340.0
 }

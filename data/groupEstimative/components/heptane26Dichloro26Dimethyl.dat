@@ -36,6 +36,7 @@ groups
 aliases     ( "2,6-bis(chloranyl)-2,6-dimethyl-heptane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -278070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     495.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=6720.0
 }

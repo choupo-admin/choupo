@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-1-azanylpropan-2-ol" "(r)-1-aminopropan-2-ol" "(r)-1-amino-2-propanol" "(-)-isopropanolamine" "(2r)-1-aminopropan-2-ol" "(r)-(-)-1-aminopropan-2-ol" "d-(-)-alaninol" "(r)-(-)-isopropanolamine" "(2r)-(-)-hydroxypropylamine" "(2r)-(-)-2-hydroxypropylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -228970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     365.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-98430.0
 }

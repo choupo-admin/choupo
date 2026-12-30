@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-2-azanyl-3-(triphenylmethyl)sulfanyl-propanoic acid" "s-(triphenylmethyl)-l-cysteine" "s-tritylcysteine" "3-tritylthio-l-alanine" "l-alanine, 3-(tritylthio)-" "(2r)-2-amino-3-[(triphenylmethyl)sulfanyl]propanoic acid" "alanine, 3-(tritylthio)-, l-" "zzd" "(+)-s-trityl-l-cysteine" "s-trityl-l-cysteine (stlc), 1" "l-cysteine, s-(triphenylmethyl)-," "l-cysteine, s-(triphenylmethyl)-, (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -76460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     811.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=227650.0
 }

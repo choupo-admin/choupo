@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r,2s)-2-(dibutylamino)-1-phenyl-propan-1-ol" "n,n-dibutyl-l-(+)-norephedrine" "(1r,2s)-(+)-2-(dibutylamino)-1-phenyl-1-propanol" "(1r,2s)-2-(dibutylamino)-1-phenyl-1-propanol" "n,n-dibutyl-l-norephedrine" "(+)-n,n-dibutylnorephedrin" "(1r,2s)-2-dibutylamino-1-phenyl-1-propanol" "(+)-alpha-[1-(dibutylamino)ethyl]benzyl alcohol" "(+)-" "a-[1-(dibutylamino)ethyl]benzyl alcohol; (+)-n,n-dibutylnorephedrin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -252940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     759.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=173750.0
 }

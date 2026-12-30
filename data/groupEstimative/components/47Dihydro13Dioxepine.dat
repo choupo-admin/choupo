@@ -35,6 +35,7 @@ groups
 aliases     ( "4,7-dihydro-1,3-dioxepin" "1,3-dioxepin, 4,7-dihydro-" "cis-4,7-dihydro-1,3-dioxepin" "cis-1,3-dioxep-5-ene" "4,3-dioxepin" "1,3-dioxep-5-ene" "1, 4,7-dihydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -284250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     242.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-131000.0
 }

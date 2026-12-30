@@ -35,6 +35,7 @@ groups
 aliases     ( "tetradecyl 3-sulfanylpropanoate" "tetradecyl 3-mercaptopropionate" "myristyl 3-mercaptopropionate" "propanoic acid, 3-mercapto-, tetradecyl ester" "propanoic acid,3-mercapto-, tetradecyl ester" "tetradecyl 3-mercaptopropionate;3-mercaptopropionic acid tetradecyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -673010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     932.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-188720.0
 }

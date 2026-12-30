@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethenoxycarbonylbenzoic acid" "2-[(ethenyloxy)carbonyl]benzoic acid" "poly(hydrogen vinyl phthalate)" "poly(vinyl hydrogen phthalate)" "vinyl hydrogen phthalate polymer" "1,2-benzenedicarboxylic acid, monoethenyl ester, homopolymer" "phthalic acid, polymers" "1,2-benzenedicarboxylic acid, 1-ethenyl ester, homopolymer" "1, monoethenyl ester, homopolymer" "phthalic acid, monovinyl ester, polymers" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -566790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     532.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-430340.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-diethyl-2-oxidanyl-benzamide" "salicyldiethylamide" "benzamide, n,n-diethyl-2-hydroxy-" "salicylamide, n,n-diethyl-" "o-hydroxy-n,n-diethylbenzamide" "n,n-diethyl-2-hydroxybenzamide" "benzamide,n,n-diethyl-2-hydroxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -256200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     547.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-18610.0
 }

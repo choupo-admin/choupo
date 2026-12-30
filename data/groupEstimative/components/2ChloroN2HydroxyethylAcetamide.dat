@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-n-(2-hydroxyethyl)ethanamide" "chloro-n-(2-hydroxyethyl)acetamide" "n-chloroacetyl-2-aminoethanol" "acetamide, 2-chloro-n-(2-hydroxyethyl)-" ".alpha.-chloro-n-(2-hydroxyethyl)acetamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -352970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     463.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-205480.0
 }

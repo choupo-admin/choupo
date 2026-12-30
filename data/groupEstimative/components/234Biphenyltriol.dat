@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(3-hydroxyphenyl)benzene-1,3-diol" "(1,1'-biphenyl)-2,3',4-triol" "[1,1'-biphenyl]-2,3',4-triol" "2,3',4-trihydroxydiphenyl" "2,4,3'-trihydroxybiphenyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -349880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     489.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-188880.0
 }

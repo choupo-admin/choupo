@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n'-bis(3-azanylpropyl)hexatriacontane-1,36-diamine" "n,n'-bis(3-aminopropyl)hexatriacontane-1,36-diamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -735690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1976.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=614440.0
 }

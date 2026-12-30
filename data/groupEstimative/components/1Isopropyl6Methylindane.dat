@@ -35,6 +35,7 @@ groups
 aliases     ( "6-methyl-1-propan-2-yl-2,3-dihydro-1h-indene" "1h-indene, 2,3-dihydro-6-methyl-1-propan-2-yl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -30540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     443.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=210040.0
 }

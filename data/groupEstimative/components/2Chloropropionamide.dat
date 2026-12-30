@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranylpropanamide" "2-chloropropanamide" "propanamide, 2-chloro-" "(2r)-2-chloropropanamide" "(2s)-2-chloropropanamide" "2-chloro-propionamide" "oezpdhrxgclgkb-uhfffaoysa-" "upcmld0enat0517-8498:001" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -205060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     375.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-102460.0
 }

@@ -36,6 +36,7 @@ groups
 aliases     ( "3-chloranyl-3-methyl-pentane" "diethylmethylcarbinyl chloride" "pentane, 3-chloro-3-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -191660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     384.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-9450.0
 }

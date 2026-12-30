@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethenyl-1,3-dimethyl-benzene" "styrene, 2,6-dimethyl-" "2,6-dimethylstyrene" "1,3-dimethyl-2-vinylbenzene" "ambap2039-90-9" "2-ethenyl-1,3-dimethylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   89290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     422.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=214310.0
 }

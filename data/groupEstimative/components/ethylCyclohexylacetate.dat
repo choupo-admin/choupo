@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-cyclohexylethanoate" "ethyl 2-cyclohexylacetate" "ethyl cyclohexaneacetate" "cyclohexaneacetic acid, ethyl ester" "cyclohexylacetic acid ethyl ester" "cyclohexyl acetic acid ethyl ester" "zbdamdwkxgtkbt-uhfffaoysa-" "cyclohexaneacetic acid ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -512690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     566.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-252600.0
 }

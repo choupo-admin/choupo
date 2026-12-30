@@ -35,6 +35,7 @@ groups
 aliases     ( "3-ethyloctan-4-one" "4-octanone, 3-ethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -367590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     562.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-98040.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-bromanyl-2-chloranyl-cyclopentane" "1-bromo-2-chlorocyclopentane" "cyclopentane, 1-bromo-2-chloro-, cis-" "cyclopentane, 1-bromo-2-chloro-, trans-" "trans-2-chlorocyclopentyl bromide" "agn-pc-02zqr0" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -95800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     342.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=22450.0
 }

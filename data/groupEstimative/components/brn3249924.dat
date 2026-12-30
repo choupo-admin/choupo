@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(1-phenylpropan-2-ylamino)ethanol" "alpha-phenyl-beta-oxyethylaminopropane" "1-phenyl-2-(beta-hydroxyethyl)aminopropane" "ethanol, 2-(alpha-methylphenethyl)amino-" "1-phenyl-2-beta-oxy-aethyl-amino-propan [german]" "2-[(1-phenylpropan-2-yl)amino]ethanol" "1-phenyl-2-beta-oxy-aethyl-amino-propan" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -137880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     560.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=104280.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(1e,5e,9e,12r)-1,5,9-trimethyl-12-prop-1-en-2-yl-cyclotetradeca-1,5,9-triene" "neocembrene" "neocembrene-a" "1,5,9-trimethyl-12-(1-methylethenyl)-1,5,9-cyclotetradecatriene" "(1e,5e,9e,12r)-1,5,9-trimethyl-12-prop-1-en-2-ylcyclotetradeca-1,5,9-triene" "1,5,9-cyclotetradecatriene, 1,5,9-trimethyl-12-(1-methylethenyl)-, (r-(e,e,e))-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -196520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     924.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=185450.0
 }

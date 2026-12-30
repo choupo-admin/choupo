@@ -40,6 +40,7 @@ groups
 aliases     ( "[2-[bis(hydroxymethyl)amino]ethyl-(3-trimethoxysilylpropyl)amino]methanol" "10-oxa-2,5-diaza-9-silaundecan-1-ol, 2,5-bis(hydroxymethyl)-9,9-dimethoxy-" "2-oxa-7,10-diaza-3-silaundecan-11-ol, 7,10-bis(hydroxymethyl)-3,3-dimethoxy-" "formaldehyde, adduct with n-(beta-aminoethyl)-omega-aminopropyltrimethoxysilane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1100280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     929.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-566920.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylpropyl 4-chloranylbutanoate" "2-methylpropyl 4-chlorobutanoate" "butanoic acid, 4-chloro, 2-methylpropyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -546750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     542.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-308260.0
 }

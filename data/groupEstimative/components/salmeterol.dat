@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(hydroxymethyl)-4-[1-oxidanyl-2-[6-(4-phenylbutoxy)hexylamino]ethyl]phenol" "serevent" "astmerole" "aeromax" "salmeterolum" "salmeterolum [latin]" "salmaterol" "salmeterol (usan/inn)" "salmeterol [usan:ban:inn]" "94749-08-3 (xinafoate)" "2-(hydroxymethyl)-4-(1-hydroxy-2-{[6-(4-phenylbutoxy)hexyl]amino}ethyl)phenol" "2-(hydroxymethyl)-4-[1-hydroxy-2-[6-(4-phenylbutoxy)hexylamino]ethyl]phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -663540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1081.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-71500.0
 }

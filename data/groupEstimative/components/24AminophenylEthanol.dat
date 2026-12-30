@@ -35,6 +35,7 @@ groups
 aliases     ( "4-aminophenethyl alcohol" "p-aminophenethyl alcohol" "p-aminophenylethanol" "benzeneethanol, 4-amino-" "2-(p-aminophenyl)ethanol" "2-(4-aminophenyl)ethan-1-ol" "benzeneethanol, ar-amino-" "p-(2-hydroxyethyl)aniline" "4-(2-hydroxyethyl)aniline" "phenethyl alcohol, p-amino-" "4-(hydroxyethyl)aniline" "benzeneethanol, ar-amino" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -101830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     457.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=48890.0
 }

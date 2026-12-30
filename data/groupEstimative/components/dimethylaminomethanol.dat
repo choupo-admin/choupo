@@ -35,6 +35,7 @@ groups
 aliases     ( "methanol, (dimethylamino)-" "methanol, 1-(dimethylamino)-" "methanol,1-(dimethylamino)-" "methanol,(dimethylamino)- (8ci,9ci); (dimethylamino)methanol;(hydroxymethyl)dimethylamine; n,n-dimethylcarbinolamine; n,n-dimethylmethanolamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -189950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     339.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-51660.0
 }

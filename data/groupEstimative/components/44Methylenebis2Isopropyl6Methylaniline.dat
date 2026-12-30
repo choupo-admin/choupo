@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[(4-azanyl-3-methyl-5-propan-2-yl-phenyl)methyl]-2-methyl-6-propan-2-yl-aniline" "4,4'-methylenebis(2-methyl-6-isopropylaniline)" "benzenamine, 4,4'-methylenebis(2-methyl-6-(1-methylethyl)-" "benzenamine, 4,4'-methylenebis[2-methyl-6-(1-methylethyl)-" "4-{[4-amino-5-methyl-3-(methylethyl)phenyl]methyl}-6-methyl-2-(methylethyl)phe nylamine" "benzenamine,4,4'-methylenebis[2-methyl-6-(1-methylethyl)-" "4-[(4-amino-3-methyl-5-propan-2-ylphenyl)methyl]-2-methyl-6-propan-2-ylaniline" "m-cymen-2-amine,5,5'-methylenedi- (8ci); 4,4'-methylenebis[2-methyl-6-isopropylaniline];bis(4-amino-3-methyl-5-isopropylphenyl) methane; lonzacure m-mipa" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -15510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     808.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=421000.0
 }

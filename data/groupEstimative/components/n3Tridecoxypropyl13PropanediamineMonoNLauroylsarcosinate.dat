@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[dodecanoyl(methyl)amino]ethanoic acid;n'-(3-tridecoxypropyl)propane-1,3-diamine" "glycine, n-methyl-n-(1-oxododecyl)-, compd. with n-(3-(tridecyloxy)propyl)-1,3-propanediamine (1:1)" "glycine, n-methyl-n-(1-oxododecyl)-, compd. with n1-(3-(tridecyloxy)propyl)-1,3-propanediamine (1:1)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1296990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1787.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-180570.0
 }

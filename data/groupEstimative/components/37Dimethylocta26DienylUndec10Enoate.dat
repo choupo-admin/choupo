@@ -35,6 +35,7 @@ groups
 aliases     ( "10-undecenoic acid, 3,7-dimethyl-2,6-octadienyl ester" "10-undecenoic acid, 3,7-dimethyl-2,6-octadien-1-yl ester" "10-undecenoic acid,3,7-dimethyl-2,6-octadien-1-yl ester" "10-undecenoicacid, 3,7-dimethyl-2,6-octadienyl ester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -453760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     999.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=46750.0
 }

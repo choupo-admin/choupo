@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 3-oxidanylideneoct-6-enoate" "methyl 3-oxooct-6-enoate" "methyl3-oxo-6-octenoate" "agn-pc-00maxa" "methyl 3-oxo-6-octenoate" "6-octenoic acid, 3-oxo-, methyl ester" "6-octenoic acid, 3-oxo-, methyl ester, (z)-" "6-octenoic acid, 3-oxo-, methyl ester, (6e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -541730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     577.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-334170.0
 }

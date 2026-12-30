@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylprop-2-enylsulfanylmethylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   123670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     530.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=266560.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-tetradec-3-ene" "3-tetradecene, (e)-" "(3e)-3-tetradecene" "trans-3-tetradecene" "(3e)-tetradec-3-ene" "3-tetradecene, (3e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -215070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     694.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=147220.0
 }

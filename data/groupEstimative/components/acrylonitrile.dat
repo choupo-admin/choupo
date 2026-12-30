@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-2-enenitrile" "vinyl cyanide" "propenenitrile" "polyacrylonitrile" "cyanoethylene" "carbacryl" "fumigrain" "acritet" "acrylon" "ventox" "miller's fumigrain" "acrylonitrile monomer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   185060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     274.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=195400.0
 }

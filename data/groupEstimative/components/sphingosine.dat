@@ -35,6 +35,7 @@ groups
 aliases     ( "(e,2s,3r)-2-azanyloctadec-4-ene-1,3-diol" "4-sphingenine" "d-erythro-sphingosine" "d-sphingosine" "sphing-4-enine" "cerebroside" "sphingenine" "sphingoid" "trans-d-erythro-2-amino-4-octadecene-1,3-diol" "erythrosphingosine" "(4e)-sphingenine" "4-trans-sphingenine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -578860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     984.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-31170.0
 }

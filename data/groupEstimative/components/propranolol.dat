@@ -35,6 +35,7 @@ groups
 aliases     ( "1-naphthalen-1-yloxy-3-(propan-2-ylamino)propan-2-ol" "propanolol" "beta-propranolol" "propanalol" "dociton" "inderal" "euprovasin" "propanix" "sumial" "propranololo" "avlocardyl" "betalong" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -198980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     641.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=135960.0
 }

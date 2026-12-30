@@ -40,6 +40,7 @@ groups
 aliases     ( "4-methoxy-3-oxidanyl-benzaldehyde" "isovanillin" "isovanilline" "3-hydroxy-p-anisaldehyde" "5-formylguaiacol" "benzaldehyde, 3-hydroxy-4-methoxy-" "3-hydroxyanisaldehyde" "iso-vanillin" "p-anisaldehyde, 3-hydroxy-" "isovanilin" "oxy-3 methoxy-4 benzaldehyde" "3-hydroxy-4-anisaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -216470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     473.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-96400.0
 }

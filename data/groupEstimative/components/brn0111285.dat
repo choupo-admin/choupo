@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(methylsulfanylmethyl)pyridine" "pyridine, 3-((methylthio)methyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   123380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     396.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=230640.0
 }

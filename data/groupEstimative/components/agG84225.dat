@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6,7-trioxabicyclo[2.2.2]octan-4-ylmethanol" "2,6,7-trioxabicyclo(2.2.2)octane-4-methanol" "4-(hydroxymethyl)-2,6,7-trioxabicyclo[2.2.2]octane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -566880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     215.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-303730.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(2,4,4-trimethylcyclohexen-1-yl)methanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -297560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     585.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-73840.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "tetrahydrogeranyl 2-methylbutyrate" "butanoic acid, 2-methyl-, 3,7-dimethyloctyl ester" "tetrahydrogeranyl 2-methyl-2-ethylacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -686050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     762.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-242270.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethoxy-n-(2-ethoxyethyl)ethanamine" "2,2'-diethoxydiethylamine" "n,n-bis(2-ethoxyethyl)amine" "qdzofzfdbdywjx-uhfffaoysa-" "ethanamine,2-ethoxy-n-(2-ethoxyethyl)-" "3,9-dioxa-6-azaundecane(5ci); diethylamine, 2,2'-diethoxy- (7ci,8ci); 2,2'-diethoxydiethylamine;bis(2-ethoxyethyl)amine; n,n-bis(2-ethoxyethyl)amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -419420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     530.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-104130.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(8r,9s,10r,13s,14s,17r)-17-ethanoyl-10,13-dimethyl-17-oxidanyl-2,6,7,8,9,11,12,14,15,16-decahydro-1h-cyclopenta[a]phenanthren-3-one" "17alpha-hydroxyprogesterone" "17-hydroxyprogesterone" "prodix" "prodox" "gestageno gador" "setaderm" "oxiprogesteronum" "17alpha-hydroxy-4-pregnene-3,20-dione" "17-hydroxypregn-4-ene-3,20-dione" "gestageno" "17a-hydroxyprogesterone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -567530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     791.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-91450.0
 }

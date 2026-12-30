@@ -36,6 +36,7 @@ groups
 aliases     ( "ethoxy(dimethyl)silicon" "silane, ethoxydimethyl-" "ethoxydimethylsilane" "ethoxydimethyl-silane" "dimethyl ethoxysilane" "sgqhhgcihcup@" "dimethylethoxysilane, ammonia-free" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -313920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     395.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-174580.0
 }

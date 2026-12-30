@@ -35,6 +35,7 @@ groups
 aliases     ( "4-cyclohexylbutanenitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -30530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     521.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=190950.0
 }

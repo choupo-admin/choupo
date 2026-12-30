@@ -35,6 +35,7 @@ groups
 aliases     ( "2-oxidanylpropanal" "2-hydroxypropanal" "lactald" "hydroxypropionaldehyde" "2-hydroxypropionaldehyde" "(+-)-2-hydroxypropanal" "alpha-hydroxypropionaldehyde" "dl-lactaldehyde" "propanal, 2-hydroxy" "racemic-glycerol formal" "propanal, 2-hydroxy-" "2-hydroxy-propanal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -348340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     332.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-264400.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(phenylmethyl) ethanoate" "acetic acid, phenylmethyl ester" "acetic acid benzyl ester" "benzyl ethanoate" "phenylmethyl acetate" "acetic acid, benzyl ester" "alpha-acetoxytoluene" "phenylmethyl ethanoate" "benzyl acetate (natural)" "acetic acid phenylmethyl ester" "benzyl-acetate" "(acetoxymethyl)benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -309840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-173060.0
 }

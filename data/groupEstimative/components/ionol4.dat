@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-ditert-butyl-4-(methoxymethyl)phenol" "agidol 42" "2,6-di-tert-butyl-4-methoxymethylphenol" "phenol, 2,6-bis(1,1-dimethylethyl)-4-(methoxymethyl)-" "2,6-di-tert-butyl-4-(methoxymethyl)phenol" "methyl ether of 3,5-di-tert-butyl-4-hydroxybenzene" "p-cresol, 2,6-di-tert-butyl-alpha-methoxy-" "p-cresol, 2,6-di-tert-butyl-.alpha.-methoxy-" "phenol, 2,6-di-tert-butyl-4-methoxymethyl-" "phenol,6-di-tert-butyl-4-methoxymethyl-" "p-cresol,6-di-tert-butyl-.alpha.-methoxy-" "p-cresol, 2,6-di-tert-butyl-alpha-methoxy- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -487010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     620.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-76950.0
 }

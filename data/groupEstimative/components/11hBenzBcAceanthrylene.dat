@@ -35,6 +35,7 @@ groups
 aliases     ( "11h-benz(bc)aceanthrylene" "1,12-methylenebenz(a)anthracene" "1',9-methylene-1,2-benzanthracene" "benz(a)anthracene, 1,12-methylene-" "1,2-benzanthracene, 1',9-methylene-" "1,2-benzanthracene,1',9-methylene-;1',9-methylene-1,2-benzanthracene;benz[a]anthracene,1,12-methylene-;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   433830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     350.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=595600.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-iodanylbenzoate" "2-iodobenzoic acid methyl ester" "methyl o-iodobenzoate" "methyl-2-iodobenzoate" "benzoic acid, 2-iodo-, methyl ester" "methyl2-iodobenzoate" "2-iodo-benzoic acid methyl ester" "o-iodobenzoic acid methyl ester" "bxxltvbtdzxptn-uhfffaoysa-" "benzoic acid, o-iodo-, methyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -223800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     461.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-132990.0
 }

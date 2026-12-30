@@ -35,6 +35,7 @@ groups
 aliases     ( "n1,n1,n3,n3-tetraethylbenzene-1,3-diamine" "agn-pc-02ce5x" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   27830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     620.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=391340.0
 }

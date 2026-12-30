@@ -35,6 +35,7 @@ groups
 aliases     ( "decyl octadecanoate" "octadecanoic acid, decyl ester" "stearic acid, decyl ester" "n-decyl stearate" "octadecanoic acid,decyl ester" "stearic acid, 2-decanol ester" "stearicacid, decyl ester (8ci); decyl octadecanoate; decyl stearate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -938530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1297.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-125490.0
 }

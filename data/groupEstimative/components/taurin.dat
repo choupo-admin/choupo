@@ -35,6 +35,7 @@ groups
 aliases     ( "(3s,3as,5ar,9bs)-3,5a,9-trimethyl-3a,4,5,7,8,9b-hexahydro-3h-benzo[g][1]benzofuran-2,6-dione" "barrelierin" "gracilin" "(3s,3as,5ar,9bs)-3,5a,9-trimethyl-3a,5,5a,7,8,9b-hexahydronaphtho[1,2-b]furan-2,6(3h,4h)-dione" "eudesm-4-en-12-oic acid, 6-hydroxy-1-oxo-, gamma-lactone" "3,5,5a,7,8,9b-hexahydro-3,5a,9-trimethylnaphtho(1,2-b)furan-2,6(3h,4h)-dione (3s-(3alpha,3aalpha,5abeta,9bbeta))-" "naphtho(1,2-b)furan-2,6(3h,4h)-dione, 3,5,5a,7,8,9b-hexahydro-3,5a,9-trimethyl-, (3s-(3alpha,3aalpha,5abeta,9bbeta))-" "eudesm-4-en-12-oicacid, 6-hydroxy-1-oxo-, g-lactone (8ci); naphtho[1,2-b]furan-2,6(3h,4h)-dione,3a,5,5a,7,8,9b-hexahydro-3,5a,9-trimethyl-, [3s-(3a,3aa,5ab,9bb)]-; barrelierin; dibicor; gracilin; taurin" "naphtho[1,2-b]furan-2,6(3h,4h)-dione,3a,5,5a,7,8,9b-hexahydro-3,5a,9-trimethyl-, (3s,3as,5ar,9bs)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -572090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     459.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-201990.0
 }

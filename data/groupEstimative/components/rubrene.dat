@@ -35,6 +35,7 @@ groups
 aliases     ( "5,6,11,12-tetraphenyltetracene" "5,6,11,12-tetraphenylnaphthacene" "rubren" "naphthacene, 5,6,11,12-tetraphenyl-" "5,11,12-tetraphenyltetracene" "5,11,12-tetraphenylnaphthacene" "naphthacene,6,11,12-tetraphenyl-" "5,6,11,12-tetraphenylnaphthacene;5,6,11,12-tetraphenyltetracene;rubren;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   776830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     896.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=1126980.0
 }

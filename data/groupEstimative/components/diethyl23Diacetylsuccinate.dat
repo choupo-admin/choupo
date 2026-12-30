@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl 2,3-diethanoylbutanedioate" "2ovyv1&v1&vo2" "diethyl 2,3-diacetylbutanedioate" "butanedioic acid, 2,3-diacetyl-, diethyl ester" "2,3-diacetyl-butanedioicacid 1,4-diethylester" "butanedioic acid, 2,3-diacetyl-, 1,4-diethyl ester" "3,4-dicarbethoxyhexane-2,5-dione" "diethyl 2,3-diacetylbutane-1,4-dioate" "diethyl 2,5-dioxohexane-3,4-dicarboxylate" "butanedioic acid,3-diacetyl-, diethyl ester" "3,4-bis(ethoxycarbonyl)hexane-2,5-dione" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1161290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     760.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-833300.0
 }

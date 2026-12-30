@@ -35,6 +35,7 @@ groups
 aliases     ( "antrhracene, 1,4-dihydro-1,4-methano-9,10-dimethoxy-" "9,10-dimethoxy-1,4-dihydro-1,4-methanoanthracene" "1,4-methanoanthracene, 1,4-dihydro-9,10-dimethoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -67390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     362.92;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=226360.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "2-methylsulfanylpyridine-3-carbaldehyde" "2-(methylthio)nicotinaldehyde" "2-(methylsulfanyl)pyridine-3-carbaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   188360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     471.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=264970.0
 }

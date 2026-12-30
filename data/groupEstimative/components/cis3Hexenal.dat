@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-hex-3-enal" "3-hexenal, (z)-" "3-hexenal, cis-" "(3z)-hexenal" "3-(z)-hexenal" "cis-3-hexenal solution" "cis-beta,gamma-hexylenic aldehyde" "3-hexenal" "3-hexenal, (3z)-" "hex-3-enal" "3z-hexenal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -135530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     401.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-19660.0
 }

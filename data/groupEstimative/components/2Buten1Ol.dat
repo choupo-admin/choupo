@@ -35,6 +35,7 @@ groups
 aliases     ( "but-2-en-1-ol" "2-buten-1-ol, (2e)-" "crotyl alcohol, mixture of cis and trans" "agn-pc-03d6dk" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -160900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     356.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-73800.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-bromomethyl)phenylpropionic acid" "2-[4-(bromomethyl)phenyl]propionic acid" "4-(bromomethyl)hydratropic acid" "2-(4'-bromomethylphenyl)propionic acid" "2-[p-(bromomethyl)phenyl]propionic acid" "2-(4-bromomethyl-phenyl)-propionic acid" "2-(4-(bromomethyl)phenyl)propanoic acid" "2-((4-bromomethyl)phenyl)propanic acid" "2-[4-(bromomethyl)phenyl] propanoic acid" "2-[p-(bromomethyl)phenyl]propionicacid;benzeneacetic acid,4-(bromomethyl)-a-methyl-;2-[4-(bromomethyl)phenyl] propanoic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -353890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     527.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-195930.0
 }

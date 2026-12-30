@@ -35,6 +35,7 @@ groups
 aliases     ( "6-propyloxan-2-one" "5-octanolide" "delta-octalactone" "2h-pyran-2-one, tetrahydro-6-propyl-" "5-octalactone" ".delta.-octalactone" "5-hydroxyoctanoic acid lactone" "tetrahydro-6-propyl-2h-pyran-2-one" "delta-propyl-delta-valerolactone" "5-propyl-5-hydroxypentanoic acid lactone" "delta-octanolide" "6-propyl-tetrahydropyran-2-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -459090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     448.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-245240.0
 }

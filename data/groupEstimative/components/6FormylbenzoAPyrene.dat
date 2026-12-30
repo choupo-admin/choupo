@@ -40,6 +40,7 @@ groups
 aliases     ( "benzo[b]pyrene-6-carbaldehyde" "3,4-benzpyrene-5-aldehyde" "benzo(a)pyrene-6-carboxaldehyde" "benzo[a]pyrene-6-carboxaldehyde" "benzo[pqr]tetraphene-6-carbaldehyde" "6-benzo[a]pyrenecarboxaldehyde;6-formylbenzo[a]pyrene; benzo[a]pyrene-6-carbaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   509150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     485.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=664630.0
 }

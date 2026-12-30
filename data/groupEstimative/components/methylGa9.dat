@@ -35,6 +35,7 @@ groups
 aliases     ( "ga9 methyl ester" "mega9" "gibberellin a9 methyl ester" "o-methyl gibberellin a9" "methyl (1r,4ar,4br,7r,9ar,10s,10ar)-1-methyl-8-methylene-13-oxododecahydro-4a,1-(epoxymethano)-7,9a-methanobenzo[a]azulene-10-carboxylate" "methyl 1beta-methyl-8-methylidene-13-oxo-4a,1alpha-epoxymethano-4aalpha,4bbeta-gibbane-10beta-carboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -637410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     683.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-178280.0
 }

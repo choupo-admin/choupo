@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[3,5-bis(fluoranyl)phenyl]ethanoic acid" "2-(3,5-difluorophenyl)acetic acid" "3,5-difluorophenylaceticacid" "3,5-difluorobenzeneacetic acid" "(3,5-difluorophenyl)acetic acid" "3,5-diifluorophenylacetic acid" "3,5-difluoro phenylacetic acid" "3,5-difluorophenyl acetic acid" "tpc-i101" "benzeneaceticacid, 3,5-difluoro-" "(3,5-difluoro-phenyl)-acetic acid" "l450" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -737350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     465.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-623900.0
 }

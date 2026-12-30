@@ -35,6 +35,7 @@ groups
 aliases     ( "undecanedioic acid, dimethyl ester" "undecanedioic acid dimethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -946210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     764.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-562160.0
 }

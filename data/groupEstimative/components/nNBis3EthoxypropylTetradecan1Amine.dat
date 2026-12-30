@@ -35,6 +35,7 @@ groups
 aliases     ( "n-((c14-c18) and (c16-c18)unsaturated alkyl)propylenediamine, ethoxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -735600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1129.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=51980.0
 }

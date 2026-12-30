@@ -35,6 +35,7 @@ groups
 aliases     ( "4-oxidanylidene-4-[2-(undec-10-enoylamino)ethoxy]but-2-enoic acid" "2-butenedioic acid (2z)-, 1-[2-[(1-oxo-10-undecen-1-yl)amino]ethyl] ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -878220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     978.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-433490.0
 }

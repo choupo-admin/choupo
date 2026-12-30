@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl veratrate" "3,4-dimethoxybenzoic acid ethyl ester" "veratric acid, ethyl ester (7ci,8ci)" "benzoic acid, 3,4-dimethoxy-, ethyl ester" "veratric acid, ethyl ester" "ethyl-3,4-dimethoxybenzoate" "benzoic acid,3,4-dimethoxy-, ethyl ester" "veratricacid, ethyl ester (7ci,8ci);3,4-dimethoxybenzoic acid ethyl ester;ethyl3,4-dimethoxybenzoate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -638500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     539.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-385480.0
 }

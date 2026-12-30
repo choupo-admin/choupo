@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[1-[4-(dimethylamino)phenyl]ethenyl]-n,n-dimethyl-aniline" "1,1-bis(4-dimethylaminophenyl)ethylene" "michler's ethylene" "bis(p-dimethylaminophenyl)-1,1 ethylene" "4,4'-vinylidenebis(n,n-dimethylaniline)" "1,1-bis((p-dimethylamino)phenyl)ethene" "1,1-bis[(p-dimethylamino)phenyl]ethene" "1,1-bis(p-(dimethylamino)phenyl)ethylene" "1,1-bis[p-(dimethylamino)phenyl]ethylene" "benzenamine, 4,4'-ethenylidenebis(n,n-dimethyl-" "benzenamine, 4,4'-ethenylidenebis[n,n-dimethyl-" "4,n-dimethylbenzenamine]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   285970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     655.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=607090.0
 }

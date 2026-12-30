@@ -35,6 +35,7 @@ groups
 aliases     ( "(2e,4e)-6-oxidanylidenehexa-2,4-dienoic acid" "6-oxo-2,4-hexadienoic acid (e,e)-" "6-oxo-trans,trans-2,4-hexadienoic acid" "2,4-hexadienoic acid, 6-oxo-, (e,e)-" "(2e,4e)-6-oxohexa-2,4-dienoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -368580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     448.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-283350.0
 }

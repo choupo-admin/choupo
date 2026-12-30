@@ -35,6 +35,7 @@ groups
 aliases     ( "5-azanyl-2-oxidanyl-benzoic acid" "mesalamine" "mesalazine" "5-amino-2-hydroxybenzoic acid" "claversal" "salofalk" "canasa" "pentasa" "rowasa" "asacol" "mesasal" "5-asa" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -456540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     447.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-321240.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-iodanyl-2-methyl-but-1-ene" "4-iodo-2-methylbut-1-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   45980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     397.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=128630.0
 }

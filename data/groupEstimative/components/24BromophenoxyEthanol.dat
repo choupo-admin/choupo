@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-bromanylphenoxy)ethanol" "2-(p-bromophenoxy)ethanol" ".beta.-(p-bromophenoxy)ethanol" "2-(4-bromophenoxy)ethan-1-ol" "ethanol, 2-(4-bromophenoxy)-" "ethylene glycol mono(4-bromophenyl) ether" "2-(4'-bromophenoxy)ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -241510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     468.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-108240.0
 }

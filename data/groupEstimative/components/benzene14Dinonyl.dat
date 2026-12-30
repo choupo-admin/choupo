@@ -35,6 +35,7 @@ groups
 aliases     ( "1,4-di(nonyl)benzene" "agn-pc-00l5ky" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -313630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     978.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=253980.0
 }

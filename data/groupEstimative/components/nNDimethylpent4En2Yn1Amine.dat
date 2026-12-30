@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-n,n-dimethylpent-3-en-1-yn-1-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   269240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     409.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=401860.0
 }

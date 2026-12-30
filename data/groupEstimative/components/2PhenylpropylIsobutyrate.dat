@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylpropyl 2-methylpropanoate" "hydratropyl isobutyrate" "propanoic acid, 2-methyl-, 2-phenylpropyl ester" "2-phenylpropylisobutyrate" "hydratropyl 2-methylpropanoate" "beta-methylphenethyl isobutyrate" "lztcjuahyxnkre-uhfffaoysa-" "2-methyl-2-phenylethyl 2-methylpropanoate" "propanoic acid,2-methyl-, 2-phenylpropyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -402960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     588.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-144260.0
 }

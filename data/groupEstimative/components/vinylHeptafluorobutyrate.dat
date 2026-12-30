@@ -35,6 +35,7 @@ groups
 aliases     ( "ethenyl 2,2,3,3,4,4,4-heptakis(fluoranyl)butanoate" "ethenyl 2,2,3,3,4,4,4-heptafluorobutanoate" "vinyl perfluoro butyrate" "vinyl 2,2,3,3,4,4,4-heptafluorobutanoate" "butanoic acid,2,2,3,3,4,4,4-heptafluoro-, ethenyl ester" "butanoicacid, heptafluoro-, ethenyl ester (9ci); butyric acid, heptafluoro-, vinylester (6ci,8ci); vinyl heptafluorobutanoate; vinyl heptafluorobutyrate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1758040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     541.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1578040.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3-[(2s)-1,2,3,6-tetrahydropyridin-2-yl]pyridine" "(-)-anatabine" "1,2,3,6-tetrahydro-2,3'-bipyridine" "(s)-1,2,3,6-tetrahydro-2,3'-bipyridine" "2,3'-bipyridine, 1,2,3,6-tetrahydro-, (s)-" "2,3'-bipyridine, 1,2,3,6-tetrahydro-, (s)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   169500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     377.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=364900.0
 }

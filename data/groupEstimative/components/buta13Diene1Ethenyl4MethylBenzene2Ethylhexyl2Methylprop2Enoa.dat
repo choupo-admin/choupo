@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propenoic acid, 2-methyl-, 2-ethylhexyl ester, polymer with 1,3-butadiene and 1-ethenyl-4-methylbenzene" "benzene, 1-ethenyl-4-methyl-, polymer with 1,3-butadiene and 2-ethylhexyl methacrylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -388140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1251.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=82880.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(dimethylamino)propanenitrile" "3-(dimethylamino)propionitrile" "3-dimethylaminopropionitrile" "dimethylaminopropionitrile" "beta-dimethylaminopropionitrile" "propanenitrile, 3-(dimethylamino)-" "propionitrile, 3-(dimethylamino)-" "3-(n,n-dimethylamino)propionitrile" "n,n-(dimethylamino)-3-propionitrile" "3-dimethylaminopropiononitrile" "beta-(n-dimethylamino)propionitrile" "3-(dimethylamino)-propanenitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   85880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     372.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=235180.0
 }

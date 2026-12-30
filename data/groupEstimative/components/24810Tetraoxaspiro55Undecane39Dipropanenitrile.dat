@@ -35,6 +35,7 @@ groups
 aliases     ( "3-[3-(2-cyanoethyl)-2,4,8,10-tetraoxaspiro[5.5]undecan-9-yl]propanenitrile" "3,9-bis(2-cyanoethyl)-2,4,8,10-tetraoxaspiro[5.5]undecane" "2,4,8,10-tetraoxaspiro[5.5]undecane-3,9-dipropanenitrile" "2,4,8,10-tetraoxaspiro(5.5)undecane-3,9-dipropiononitrile" "3-[9-(2-cyanoethyl)-2,4,8,10-tetraoxaspiro[5.5]undecan-3-yl]propanenitrile" "2,4,8,10-tetraoxaspiro[5.5]undecane-3,9-dipropionitrile(6ci,7ci,8ci); 3,9-bis(2-cyanoethyl)-2,4,8,10-tetraoxaspiro[5.5]undecane" "ctu" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -400190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     415.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=28260.0
 }

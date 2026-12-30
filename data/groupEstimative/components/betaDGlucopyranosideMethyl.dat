@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(hydroxymethyl)-6-methoxy-oxane-3,4,5-triol" ".alpha.-d-glucopyranoside, methyl" "methyl hexopyranoside" "methyl .beta.-d-galactopyranoside" ".alpha.-d-galactopyranoside, methyl" "glucopyranoside, methyl, .beta.-d-" "glucopyranoside, methyl, .alpha.-d-" ".alpha.-methylglucoside" "methyl .alpha.-d-glucoside" "glucopyranoside, .alpha.-d-" "alpha-methyl-d-mannopyranoside" "methyl-alpha-d-mannopyranoside" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1087990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     392.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-736730.0
 }

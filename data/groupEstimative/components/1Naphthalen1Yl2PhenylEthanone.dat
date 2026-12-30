@@ -35,6 +35,7 @@ groups
 aliases     ( "ethanone, 1-(1-naphthalenyl)-2-phenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   125230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     555.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=293600.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylethanamine" "2-phenylethylamine" "benzeneethanamine" "2-phenethylamine" "phenylethylamine" "beta-phenylethylamine" "beta-phenethylamine" "1-amino-2-phenylethane" "beta-aminoethylbenzene" "(2-aminoethyl)benzene" "1-phenyl-2-aminoethane" "2-amino-1-phenylethane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   61870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     412.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=195340.0
 }

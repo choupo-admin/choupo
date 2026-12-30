@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r,2r)-2-(dimethylamino)cyclohexan-1-ol" "cyclohexanol,2-(dimethylamino)-, (1r,2r)-rel-" "cyclohexanol,2-(dimethylamino)-, trans- (8ci); (?a'a a'a currency)-trans-2-dimethylaminocyclohexanol; trans-2-(dimethylamino)cyclohexan-1-ol;trans-2-(dimethylamino)cyclohexanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -259170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     461.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=7180.0
 }

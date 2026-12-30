@@ -35,6 +35,7 @@ groups
 aliases     ( "phenol, 4-dodecyl-" "phenol, p-dodecyl-" "p-dodecylphenol" "4-dodecyl-phenol" "4-n-dodecylphenol" "4-dodecylphenol, mixture of isomers" "phenol,p-dodecyl- (6ci,7ci,8ci);4-dodecylphenol;p-dodecylphenol;p-n-dodecylphenol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -355630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     777.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=58470.0
 }

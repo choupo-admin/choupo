@@ -35,6 +35,7 @@ groups
 aliases     ( "tridecan-2-ol" "2-hydroxytridecane" "2-tridecyl alcohol" "2-tridecanol, (s)-" "alcohols, c11-15-secondary" "methylundecylcarbinol" "linear secondary(c11-c15)alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -469160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     703.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-80680.0
 }

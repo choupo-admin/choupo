@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2-dimethylbenzene;ethenylbenzene" "distyrylxylene" "benzene, dimethyl-, polymer with ethenylbenzene" "styrene-xylene resin" "benzene, 1,2-dimethyl-, reaction products with styrene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   101830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     663.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=282110.0
 }

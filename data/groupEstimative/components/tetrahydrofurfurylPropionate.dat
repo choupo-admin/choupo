@@ -35,6 +35,7 @@ groups
 aliases     ( "oxolan-2-ylmethyl propanoate" "2-furanmethanol, tetrahydro-, propanoate" "(tetrahydrofuran-2-yl)methyl propionate" "dl-tetrahydrofurfuryl propionate" "(+/-)-tetrahydrofurfuryl propionate" "n-butyric acid tetrahydrofurfuryl ester" "n-propionic acid tetrahydrofurfuryl ester" "2-furanmethanol, tetrahydro-, 2-propanoate" "tetrahydrofurfuryl propanoate" "2-tetrahydrofurylmethyl propionate" "tetrahydro-2-furanmethyl propanoate" "propanoic acid 2-oxolanylmethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -597250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     417.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-343460.0
 }

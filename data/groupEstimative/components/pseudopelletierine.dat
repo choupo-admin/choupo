@@ -35,6 +35,7 @@ groups
 aliases     ( "9-methyl-9-azabicyclo[3.3.1]nonan-3-one" "pseudopunicine" "granatonine" "pseudopelletierin" "pseudopelletrierin" "granatan-3-one" "psi-pelletierine" "9-methyl-3-granatanone" "3-granataninone, 9-methyl-" "pseudo-pelletierine" "9-methyl-9-aza-bicyclo[3.3.1]nonan-3-one" "9-methyl-9-azabicyclo(3.3.1)nonan-3-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -165980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     303.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=110390.0
 }

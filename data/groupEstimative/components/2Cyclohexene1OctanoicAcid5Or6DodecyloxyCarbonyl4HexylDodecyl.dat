@@ -35,6 +35,7 @@ groups
 aliases     ( "dodecyl (1r,2r,5s)-5-(8-dodecoxy-8-oxidanylidene-octyl)-2-hexyl-cyclohex-3-ene-1-carboxylate" "dodecyl (1r,2r,5s)-5-(8-dodecoxy-8-oxooctyl)-2-hexylcyclohex-3-ene-1-carboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1535270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1858.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-253730.0
 }

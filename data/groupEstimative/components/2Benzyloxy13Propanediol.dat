@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylmethoxypropane-1,3-diol" "2-o-benzylglycerol" "glycerol 2-benzyl ether" "2-(phenylmethoxy)-1,3-propanediol" "2-(benzyloxy)-1,3-propanediol" "1,3-propanediol, 2-(benzyloxy)-" "ambap14690-00-7" "2-(benzyloxy)propane-1,3-diol" "udipiohldfsmlr-uhfffaoysa-" "2-(phenylmethoxy)propane-1,3-diol" "1,3-propanediol,2-(phenylmethoxy)-" "1,3-propanediol, 2-(phenylmethoxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -455160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     542.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-235350.0
 }

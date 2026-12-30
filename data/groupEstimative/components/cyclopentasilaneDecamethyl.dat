@@ -40,6 +40,7 @@ groups
 aliases     ( "1,1,2,2,3,3,4,4,5,5-decamethyl-1,2,3,4,5-pentasilolane" "decamethylpentasilolane" "1,1,2,2,3,3,4,4,5,5-decamethylpentasilolane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -696210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1070.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-385720.0
 }

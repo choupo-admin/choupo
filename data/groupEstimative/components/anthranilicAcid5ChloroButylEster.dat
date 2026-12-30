@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl 2-azanyl-5-chloranyl-benzoate" "butyl 2-amino-5-chlorobenzoate" "butyl 2-amino-5-chloro-benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -356010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     602.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-120960.0
 }

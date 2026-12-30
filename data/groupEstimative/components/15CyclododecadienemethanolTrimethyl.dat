@@ -35,6 +35,7 @@ groups
 aliases     ( "[(1z,5e,9e)-6,9,10-trimethylcyclododeca-1,5,9-trien-1-yl]methanol" "trimethylcyclododeca-1,5-dienemethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -360640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     824.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-42060.0
 }

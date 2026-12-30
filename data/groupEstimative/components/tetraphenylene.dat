@@ -35,6 +35,7 @@ groups
 aliases     ( "agn-pc-04xje2" "(4az,8az,12az,16az)-tetraphenylene" "tetrabenzocyclooctatetraene;o-tetraphenylene" "(4az,8az,12az,16az)-2,15-dideuteriotetraphenylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   473170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     532.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=667080.0
 }

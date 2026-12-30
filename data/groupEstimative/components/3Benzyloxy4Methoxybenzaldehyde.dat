@@ -40,6 +40,7 @@ groups
 aliases     ( "4-methoxy-3-phenylmethoxy-benzaldehyde" "3-(benzyloxy)-4-methoxybenzaldehyde" "o-benzylisovanillin" "4-methoxy-3-phenylmethoxybenzaldehyde" "4-methoxy-3-(phenylmethoxy)benzaldehyde" "benzaldehyde, 4-methoxy-3-(phenylmethoxy)-" "benzyl iso-vanillin" "vqvqzfhuxrsrbz-uhfffaoysa-" "benzaldehyde, 3-(benzyloxy)-4-methoxy-" "benzaldehyde,4-methoxy-3-(phenylmethoxy)-" "bim-0005939.p001" "4-methoxy-3-(phenylmethoxy)-benzaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -90800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     618.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=114940.0
 }

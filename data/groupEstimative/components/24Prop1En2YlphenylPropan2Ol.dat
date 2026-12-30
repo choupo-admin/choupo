@@ -35,6 +35,7 @@ groups
 aliases     ( "benzenemethanol, alpha,alpha-dimethyl(1-methylethenyl)-" "benzenemethanol, .alpha.,.alpha.-dimethyl(1-methylethenyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -111290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     514.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=98250.0
 }

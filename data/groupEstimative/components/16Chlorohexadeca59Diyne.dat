@@ -35,6 +35,7 @@ groups
 aliases     ( "16-chloranylhexadeca-5,9-diyne" "5,9-hexadecadiyne, 16-chloro-" "16-chloro-5,9-hexadecadiyne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   155290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     756.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=477510.0
 }

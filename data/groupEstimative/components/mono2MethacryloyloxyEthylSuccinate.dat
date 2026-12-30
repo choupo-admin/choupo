@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[2-(2-methylprop-2-enoyloxy)ethoxy]-4-oxidanylidene-butanoic acid" "4-[2-(methacryloyloxy)ethoxy]-4-oxobutanoic acid" "butanedioic acid, 1-(2-((2-methyl-1-oxo-2-propen-1-yl)oxy)ethyl) ester" "butanedioic acid, 1-[2-[(2-methyl-1-oxo-2-propen-1-yl)oxy]ethyl] ester" "butanedioic acid, mono(2-((2-methyl-1-oxo-2-propenyl)oxy)ethyl) ester" "butanedioic acid, mono[2-[(2-methyl-1-oxo-2-propenyl)oxy]ethyl] ester" "(2-((2-methyl-1-oxoallyl)oxy)ethyl) hydrogen succinate" "4-[2-(2-methylprop-2-enoyloxy)ethoxy]-4-oxobutanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1118920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     692.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-852040.0
 }

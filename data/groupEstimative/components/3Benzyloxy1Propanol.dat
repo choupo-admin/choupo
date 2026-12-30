@@ -35,6 +35,7 @@ groups
 aliases     ( "3-phenylmethoxypropan-1-ol" "3-benzyloxypropanol" "3-benzyloxy-propan-1-ol" "1-propanol, 3-(benzyloxy)-" "1-propanol, 3-(phenylmethoxy)-" "3-phenylmethoxy-1-propanol" "3-(benzyloxy)-1-propanol" "3-(benzyloxy)propan-1-ol" "3-phenylmethoxy-propan-1-ol" "3-benzoxypropan-1-ol" "3-(benzyl-oxy)propan-1-ol" "3-benzyloxyl propane-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -297650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     501.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-96090.0
 }

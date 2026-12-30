@@ -35,6 +35,7 @@ groups
 aliases     ( "4-azanyl-n,n-dioctadecyl-1-oxidanyl-naphthalene-2-carboxamide" "4-amino-1-hydroxy-n,n-dioctadecylnaphthalene-2-carboxamide" "2-naphthalenecarboxamide, 4-amino-1-hydroxy-n,n-dioctadecyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -797320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1879.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=438350.0
 }

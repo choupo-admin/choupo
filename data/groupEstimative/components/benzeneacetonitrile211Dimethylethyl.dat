@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-tert-butylphenyl)ethanenitrile" "o-tert-butylbenzyl cyanide" "2-(2-tert-butylphenyl)acetonitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   90180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     478.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=288960.0
 }

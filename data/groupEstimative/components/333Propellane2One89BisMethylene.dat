@@ -35,6 +35,7 @@ groups
 aliases     ( "(3.3.3)-propellane-2-one, 8,9-bis(methylene)-" "6,7-dimethylidenetetrahydro-1h,4h-3a,6a-propanopentalen-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -23970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=196930.0
 }

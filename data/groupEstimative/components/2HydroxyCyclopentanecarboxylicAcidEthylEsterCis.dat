@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl (1r,2s)-2-oxidanylcyclopentane-1-carboxylate" "(1r,2s)-ethyl 2-hydroxycyclopentanecarboxylate" "ethyl (1r,2s)-cis-2-hydroxycyclopentanecarboxylate" "ethyl (2s,1r)-2-hydroxycyclopentanecarboxylate" "ethyl ((1r,2s)-cis-2-hydroxycyclopentanecarboxylate" "ethyl (1r,2s)-2-hydroxycyclopentane-1-carboxylate" "ethyl cis-2-hydroxy-1-cyclopentanecarboxylate" "cyclopentanecarboxylicacid, 2-hydroxy-, ethyl ester, (1r,2s)-rel-" "cyclopentanecarboxylicacid, 2-hydroxy-, ethyl ester, cis- (8ci); ethyl cis-2-hydroxycyclopentanecarboxylate;ethyl cis-2-hydroxycyclopentanecarboxylate; racemic ethylcis-2-hydroxycyclopentanecarboxylate; cis-2-carbethoxycyclopentanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -637820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     477.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-401870.0
 }

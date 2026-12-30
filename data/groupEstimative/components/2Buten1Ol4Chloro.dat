@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranylbut-2-en-1-ol" "(e)-4-chlorobut-2-en-1-ol" "trans-4-chloro-2-butene-1-ol" "4-chloro-2-buten-1-ol" "2-buten-1-ol,4-chloro-, (2z)-" "2-buten-1-ol,4-chloro-, (z)-;(z)-4-chloro-2-butenol;4-chloro-z-2-buten-1-ol;4-chloro-cis-2-buten-1-ol;z-4-chloro-2-buten-1-ol;cis-4-chlorbut-2-en-1-ol;cis-4-chloro-2-buten-1-ol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -176640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     389.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-85730.0
 }

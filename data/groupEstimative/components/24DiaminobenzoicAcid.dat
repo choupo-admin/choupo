@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-bis(azanyl)benzoic acid" "benzoic acid, 2,4-diamino-" "4-aminoanthranilic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -256910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     466.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-109800.0
 }

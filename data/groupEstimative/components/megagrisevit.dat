@@ -35,6 +35,7 @@ groups
 aliases     ( "[(8r,9s,10r,13s,14s,17s)-4-chloranyl-10,13-dimethyl-3-oxidanylidene-1,2,6,7,8,9,11,12,14,15,16,17-dodecahydrocyclopenta[a]phenanthren-17-yl] ethanoate" "stearanabol" "anabolit" "macrobin" "sterabol" "steranabol" "testomed" "test-anabol" "clostebol acetate" "4-chlorotestosterone acetate" "4-chlorotestosterone 17-acetate" "chlorotestosterone acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -662450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     723.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-152150.0
 }

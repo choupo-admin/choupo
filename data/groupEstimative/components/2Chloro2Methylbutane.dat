@@ -36,6 +36,7 @@ groups
 aliases     ( "2-chloranyl-2-methyl-butane" "tert-amyl chloride" "tert-pentyl chloride" "butane, 2-chloro-2-methyl-" "2-methyl-2-chlorobutane" "1,1-dimethylpropyl chloride" "tertiary pentyl chloride" "t-pentyl chloride" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -171020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     345.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-17870.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "dibutyl propanedioate" "malonic acid, dibutyl ester" "propanedioic acid, dibutyl ester" "malonic acid dibutyl ester" "dibutyl propane-1,3-dioate" "propanedioic acid dibutyl ester" "nfkgqhyuygyhis-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -904930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     687.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-579000.0
 }

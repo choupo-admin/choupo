@@ -35,6 +35,7 @@ groups
 aliases     ( "(2,4-dichlorophenyl)methanamine" "benzenemethanamine, 2,4-dichloro-" "benzylamine, 2,4-dichloro-" "(2,4-dichlorophenyl)methylamine" "1-(2,4-dichlorophenyl)methanamine" "2,4-dichloro-benzylamine" "benzylamine, 2,4-dichloro- (8ci)" "p342" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   28090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     428.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=143800.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-bis(3-oxidanylideneoctanoyloxy)propyl 3-oxidanylideneoctanoate" "glycerol tri(3-oxooctanoate)" "octanoic acid, 3-oxo-, 1,1',1''-(1,2,3-propanetriyl) ester" "glyceryl tri(3-oxooctanoate)" "2,3-bis(3-oxooctanoyloxy)propyl 3-oxooctanoate" "octanoic acid, 3-oxo-, 1,2,3-propanetriyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1895470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1432.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1143850.0
 }

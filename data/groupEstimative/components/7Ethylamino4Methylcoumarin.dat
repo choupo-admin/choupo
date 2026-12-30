@@ -35,6 +35,7 @@ groups
 aliases     ( "7-(ethylamino)-4-methyl-chromen-2-one" "7-(ethylamino)-4-methyl-2h-chromen-2-one" "2h-1-benzopyran-2-one, 7-(ethylamino)-4-methyl-" "7-(ethylamino)-4-methylchromen-2-one" "7-(ethylamino)-4-methyl-2-benzopyrone" "7-(ethylamino)-4-methyl-1-benzopyran-2-one" "2h-1-benzopyran-2-one,7-(ethylamino)-4-methyl-" "7-(ethylamino)-4-methyl-2h-1-benzopyran-2-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -195620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     485.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=23220.0
 }

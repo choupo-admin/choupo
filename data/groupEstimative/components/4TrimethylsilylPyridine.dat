@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethyl(pyridin-4-yl)silane" "pyridine,4-(trimethylsilyl)-" "pyridine, 4-(trimethylsilyl)-" "4-(trimethylsilyl)pyridine;4-pyridyltrimethylsilane; trimethyl-4-pyridylsilane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -50750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     500.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=101180.0
 }

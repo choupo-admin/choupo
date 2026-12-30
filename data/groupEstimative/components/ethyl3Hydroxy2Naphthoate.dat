@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 3-oxidanylnaphthalene-2-carboxylate" "ethyl 3-hydroxynaphthalene-2-carboxylate" "2-naphthalenecarboxylic acid, 3-hydroxy-, ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -390110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     518.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-196980.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "6-methylspiro[2.4]hepta-4,6-diene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   70660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     337.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=178390.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "[2-(2-methylbutan-2-yl)cyclohexyl] ethanoate" "2-tert-pentylcyclohexyl acetate" "2-(1,1-dimethylpropyl)cyclohexyl acetate" "cyclohexanol, 2-(1,1-dimethylpropyl)-, 1-acetate" "cyclohexanol, 2-(1,1-dimethylpropyl)-, acetate" "coniferan" "amylcyclohexyl acetate (mixed isomers)" "cyclohexanol, 2-tert-pentyl-, acetate" "2-(2-methylbutan-2-yl)cyclohexyl acetate" "[2-(2-methylbutan-2-yl)cyclohexyl] acetate" "amylcyclohexyl acetate (mixed isomers);2-tert-amylcyclohexylacetate;coniferan;cyclohexanol,2-(1,1-dimethylpropyl)-,acetate;2-tert-pentylcyclohexyl acetate;[2-(2-methylbutan-2-yl)cyclohexyl] acetate;cyclohexanol, 2-tert-pentyl-, acetate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -603700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     601.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-232210.0
 }

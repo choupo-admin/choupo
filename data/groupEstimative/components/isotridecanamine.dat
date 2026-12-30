@@ -35,6 +35,7 @@ groups
 aliases     ( "11-methyldodecan-1-amine" "isotridecylamine" "isotridecylamine;monoisotridecylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -283140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     704.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=122590.0
 }

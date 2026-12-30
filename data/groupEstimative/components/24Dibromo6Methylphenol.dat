@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-bis(bromanyl)-6-methyl-phenol" "4,6-dibromo-o-cresol" "phenol, 2,4-dibromo-6-methyl-" "o-cresol, 4,6-dibromo-" "o-cresol,6-dibromo-" "phenol,4-dibromo-6-methyl-" "toluene,3,5-dibromo,2-hydroxy" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -98870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     438.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-24770.0
 }

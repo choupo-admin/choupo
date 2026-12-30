@@ -35,6 +35,7 @@ groups
 aliases     ( "phenyl hexanoate" "hexanoic acid, phenyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -371760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     568.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-147800.0
 }

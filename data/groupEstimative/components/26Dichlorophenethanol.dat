@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2,6-bis(chloranyl)phenyl]ethanol" "2,6-dichlorophenethyl alcohol" "2,6-dichlorophenethylalcohol" "2-(2,6-dichlorophenyl)ethanol" "2-(2,6-dichlorophenyl)ethan-1-ol" "zbqpkquikjdgix-uhfffaoysa-" "2-(2,6-dichlorophenyl)-ethanol" "2,6-dichlorophenethyl alcohol?" "30595-79-0 2,6-dichlorophenethyl alcohol" "phenethylalcohol, 2,6-dichloro- (8ci);2-(2,6-dichlorophenyl)ethanol;2,6-dichlorophenethanol;ac1mc0cz;ac1q7civ;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -178570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     466.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-51050.0
 }

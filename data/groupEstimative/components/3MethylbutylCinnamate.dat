@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylbutyl 3-phenylprop-2-enoate" "2-propenoic acid, 3-phenyl-, 3-methylbutyl ester" "2-propenoic acid,3-phenyl-, pentyl ester" "3-phenyl-acrylic acid 3-methyl-butyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -301100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     630.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-53180.0
 }

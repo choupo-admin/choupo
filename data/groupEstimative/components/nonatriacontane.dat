@@ -35,6 +35,7 @@ groups
 aliases     ( "n-nonatriacontane" "nonatriacontane (>90%)" "nonatriacontane; n-nonatriacontane" "AS-87856" "DB-007776" "Q151226" "C39" "nc39" "n-c39" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -848290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1675.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=277500.0
 }

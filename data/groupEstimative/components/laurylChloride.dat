@@ -35,6 +35,7 @@ groups
 aliases     ( "1-chloranyldodecane" "1-chlorododecane" "dodecane, 1-chloro-" "dodecyl chloride" "n-dodecyl chloride" "chlorododecane" "1-chloro-dodecane" "dodecane,1-chloro" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -306750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     656.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=38230.0
 }

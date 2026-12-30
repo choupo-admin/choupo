@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylbut-3-enyl 3-methylbutanoate" "3-methylbut-3-enyl isovalerate" "butanoic acid, 3-methyl-, 3-methyl-3-butenyl ester" "butanoic acid,3-methyl-, 3-methyl-3-buten-1-yl ester" "butanoicacid, 3-methyl-, 3-methyl-3-butenyl ester (9ci); 3-methyl-3-butenyl3-methylbutyrate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -456650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     578.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-200200.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3-chloranyl-4-phenylmethoxy-phenyl)ethanoic acid" "3-chloro-4-(phenylmethoxy)benzeneacetic acid" "3-chloro-4-benzyloxyphenylacetic acid" "4-benzyloxy-3-chlorophenylacetic acid" "(3-chloro-4-(phenylmethoxy)phenyl)acetic acid" "acetic acid, (4-(benzyloxy)-3-chlorophenyl)-" "benzeneacetic acid, 3-chloro-4-(phenylmethoxy)-" "benzofac" "benzofac vufb" "3-cbpaa" "3-chloro-4-benzyloxyphenacetic acid" "3-chloro-4-benzoyloxyphenylacetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -401040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     612.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-179860.0
 }

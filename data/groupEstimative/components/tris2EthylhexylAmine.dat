@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethyl-n,n-bis(2-ethylhexyl)hexan-1-amine" "1-hexanamine, 2-ethyl-n,n-bis(2-ethylhexyl)-" "bzudvelgtzdoig-uhfffaoysa-" "2-ethyl-n,n-bis(2-ethylhexyl)hexylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -487000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1078.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=254660.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylideneundecanal" "undecanal, 2-methylene-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -260950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     633.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=29930.0
 }

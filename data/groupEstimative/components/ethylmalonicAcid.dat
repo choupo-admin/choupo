@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethylpropanedioic acid" "2-ethylmalonic acid" "propanedioic acid, ethyl-" "1,1-propanedicarboxylic acid" "alpha-carboxybutyric acid" "ethylmalonate" "ethylpropanedioic acid" "malonic acid, ethyl-" "a-carboxybutyrate" "ethyl malonic acid" "ethyl-malonic acid" "alpha-carboxybutyrate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -852350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     447.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-699040.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "decanoic acid tert-butyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -658320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     713.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-240530.0
 }

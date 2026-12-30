@@ -35,6 +35,7 @@ groups
 aliases     ( "2-morpholin-4-yl-1-phenyl-ethanol" "alpha-phenyl-4-morpholineethanol" "4-morpholineethanol, .alpha.-phenyl-" "benzenemethanol, .alpha.-(4-morpholinylmethyl)-" "1-(beta-hydroxyphenethyl)morpholine" "4-morpholineethanol, alpha-phenyl-" "benzyl alcohol, alpha-(morpholinomethyl)-" "benzenemethanol, alpha-(4-morpholinylmethyl)-" "2-morpholin-4-yl-1-phenylethan-1-ol" "4-morpholineethanol, a-phenyl-" "2-morpholino-1-phenyl-1-ethanol" "4-morpholineethanol, " "a-phenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -195640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     515.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=92230.0
 }

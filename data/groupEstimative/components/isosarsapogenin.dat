@@ -35,6 +35,7 @@ groups
 aliases     ( "smilagenin" "isosarsasapogenin" "(25r)-5beta-spirostan-3beta-ol" "5" "a-spirostan-3" "a-ol,(25r)-" "ambotz126-19-2" "(25r)-spirostan-3beta-ol" "(25r)-spirostan-3.beta.-ol" "spirostan-3-ol,5.beta.,25r)-" "spirostan-3-ol, (3b,5b,25r)-" "5.beta.-spirostan-3.beta.-ol, (25r)-" "5beta-spirostan-3beta-ol, (25r)- (8ci)" "spirostan-3-ol, (3beta,5beta,25r)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -699480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     708.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=84470.0
 }

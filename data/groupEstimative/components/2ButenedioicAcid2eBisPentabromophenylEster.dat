@@ -35,6 +35,7 @@ groups
 aliases     ( "bis[2,3,4,5,6-pentakis(bromanyl)phenyl] but-2-enedioate" "2-butenedioic acid (2z)-, bis(pentabromophenyl) ester" "2-butenedioic acid (2e)-, 1,4-bis(2,3,4,5,6-pentabromophenyl) ester" "2-butenedioic acid (2z)-, 1,4-bis(2,3,4,5,6-pentabromophenyl) ester" "bis(2,3,4,5,6-pentabromophenyl) (z)-but-2-enedioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -269250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1111.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-184960.0
 }

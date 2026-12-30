@@ -35,6 +35,7 @@ groups
 aliases     ( "spartioidine" "senecionan-11,16-dione, 13,19-didehydro-12-hydroxy-, (12-beta,15e)-" "senecionan-11,16-dione, 13,19-didehydro-12-hydroxy-, (12-beta,15e)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -712370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     787.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-286770.0
 }

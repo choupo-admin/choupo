@@ -32,6 +32,7 @@ groups
 aliases     ( "ch2cn" "ethanenitrile" "cyanomethyl radical" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   147090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     238.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=146870.0
 }

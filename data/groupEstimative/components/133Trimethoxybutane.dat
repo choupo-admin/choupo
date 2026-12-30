@@ -35,6 +35,7 @@ groups
 aliases     ( "butane, 1,3,3-trimethoxy-" "butane,1,3,3-trimethoxy-" "4-methoxybutan-2-one-dimethylacetal" "4-methoxy-2-butanone dimethyl acetal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -593220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     423.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-304100.0
 }

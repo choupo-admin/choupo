@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranyl-2-cyclohexyl-phenol" "2-cyclohexyl-4-chlorophenol" "2-cyclohexyl-4-chlorophenol;" "phenol,4-chloro-2-cyclohexyl-" "phenol, 4-chloro-2-cyclohexyl-" "phenol, 4(?)-chloro-2-cyclohexyl-" "1-chloro-3-cyclohexyl-4-hydroxybenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -204680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     540.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=10840.0
 }

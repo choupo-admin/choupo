@@ -35,6 +35,7 @@ groups
 aliases     ( "dibenzo(fg,ij)phenanthro(2,1,10,9,8,7-pqrstuv)pentaphene" "3,4:11,12-dibenzobisanthene;dibenzo[cd,pq]bisanthene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   937470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     334.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=1207580.0
 }

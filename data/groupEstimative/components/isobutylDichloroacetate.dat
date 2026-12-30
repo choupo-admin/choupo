@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylpropyl 2,2-bis(chloranyl)ethanoate" "dichloroacetic acid 2-methylpropyl ester" "2-methylpropyl 2,2-dichloroacetate" "dichloroacetic acid, 2-methylpropyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -526490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     488.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-339470.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylbutyl 3-phenylprop-2-enoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -301100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     630.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-53180.0
 }

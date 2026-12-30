@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(triphenylmethyl)aniline" "p-tritylaniline" "p-aminotetraphenylmethane" "benzenamine, 4-(triphenylmethyl)-" "4-aminotetraphenylmethane" "4-(trityl)aniline" "triphenyl(p-aminophenyl)methane" "4-(triphenylmethyl)benzenamine" "p-toluidine, alpha,alpha,alpha-triphenyl-" "4-(triphenylmethyl)phenylamine" "p-tritylaniline;" "4-tritylbenzenamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   400360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     710.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=668920.0
 }

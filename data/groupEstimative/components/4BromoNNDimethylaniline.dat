@@ -35,6 +35,7 @@ groups
 aliases     ( "4-bromanyl-n,n-dimethyl-aniline" "n,n-dimethyl-p-bromoaniline" "benzenamine, 4-bromo-n,n-dimethyl-" "4-dimethylaminobromobenzene" "p-bromo-n,n-dimethylaniline" "p-(dimethylamino)phenyl bromide" "p-dimethylaminobromobenzene" "n,n-dimethyl-4-bromoaniline" "n-(4-bromophenyl)-n,n-dimethylamine" "p-bromo(dimethylamino)benzene" "p-n,n-dimethylaminobromobenzene" "aniline, p-bromo-n,n-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   110470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     422.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=244360.0
 }

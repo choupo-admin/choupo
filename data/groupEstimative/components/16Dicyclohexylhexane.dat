@@ -35,6 +35,7 @@ groups
 aliases     ( "6-cyclohexylhexylcyclohexane" "hexane, 1,6-dicyclohexyl-" "cyclohexane, 1,1'-(1,6-hexanediyl)bis-" "1,1'-hexane-1,6-diyldicyclohexane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -306210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     796.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=149580.0
 }

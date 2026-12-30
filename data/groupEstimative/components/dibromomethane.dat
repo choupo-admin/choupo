@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(bromanyl)methane" "methane, dibromo-" "methylene bromide" "methylene dibromide" "dibromomethylene" "2bm" "dibrommethan" "methylenbromid" "dibromo-methane" "methyl dibromide" "refrigerant-30b2" "dibromomethane solution" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -11310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     297.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-13820.0
 }

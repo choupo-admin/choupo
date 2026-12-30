@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-chloranyl-4-fluoranyl-phenyl)ethanol" "2-chloro-4-fluorophenethyl alcohol" "2-(2-chloro-4-fluorophenyl)ethan-1-ol" "2-chloro-4-fluorophenethylalcohol" "benzeneethanol,2-chloro-4-fluoro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -358940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     464.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-233930.0
 }

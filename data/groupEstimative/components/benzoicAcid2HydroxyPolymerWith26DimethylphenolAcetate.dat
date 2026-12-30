@@ -35,6 +35,7 @@ groups
 aliases     ( "(2,6-dimethylphenyl) ethanoate;2-oxidanylbenzoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -900570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     831.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-615840.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(methylamino)ethanenitrile" "sarcosinonitrile" "(methylamino)acetonitrile" "2-(methylamino)acetonitrile" "acetonitrile, (methylamino)-" "n-methylaminoacetonitrile" "glycinonitrile, n-methyl-" "acetonitrile, 2-(methylamino)-" "n-methylglycinonitrile sulfate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   113100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     319.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=196950.0
 }

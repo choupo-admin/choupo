@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2,2,3,3,4,4,4-heptakis(fluoranyl)butanoate" "ethyl perfluorobutyrate" "heptafluorobutyric acid ethyl ester" "butanoic acid, heptafluoro-, ethyl ester" "ethyl perfluorobutanoate" "ethyl heptafluorobutanoate" "ethyl 2,2,3,3,4,4,4-heptafluorobutanoate" "butanoic acid, 2,2,3,3,4,4,4-heptafluoro-, ethyl ester" "perfluorobutyric acid ethyl ester" "2,2,3,3,4,4,4-heptafluorobutanoic acid ethyl ester" "heptafluorobutyric acid ethyl ester; perfluorobutyric acid ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1883470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     546.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1665880.0
 }

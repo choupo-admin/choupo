@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-(8-azanyl-7-methyl-oct-1-enyl)benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -340700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     792.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=28900.0
 }

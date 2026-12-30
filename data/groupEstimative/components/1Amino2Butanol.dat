@@ -35,6 +35,7 @@ groups
 aliases     ( "1-azanylbutan-2-ol" "1-aminobutan-2-ol" "2-butanol, 1-amino-" "monobutanolamine" "mono-sec-butanolamine" "1-amino-butan-2-ol" "amino-2-butanol" "kodluxhsizoktg-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -249610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     404.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-90010.0
 }

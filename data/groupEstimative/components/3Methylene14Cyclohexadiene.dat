@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylidenecyclohexa-1,4-diene" "1,4-cyclohexadiene,3-methylene-" "1-methylene-2,5-cyclohexadiene;2,3-homofulvene; 3-methylene-1,4-cyclohexadiene; p-isotoluene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   86650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     339.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=153220.0
 }

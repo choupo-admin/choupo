@@ -35,6 +35,7 @@ groups
 aliases     ( "3-azanylbutanenitrile" "3-amino-butyronitrile" ".beta.-aminobutyronitrile" "butanenitrile, 3-amino-" "butyronitrile,3-amino- (6ci,8ci); 2-cyano-1-methylethylamine; 3-aminobutyronitrile; b-aminobutyronitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   67500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     359.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=179990.0
 }

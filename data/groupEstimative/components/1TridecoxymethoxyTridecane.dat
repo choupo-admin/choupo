@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1'-[methylenebis(oxy)]bistridecane" "1,1'-(methylenebis(oxy))bistridecane" "tridecane, 1,1'-(methylenebis(oxy))bis-" "tridecane, 1,1'-[methylenebis(oxy)]bis-" "1,1'-methylenebis(oxy-n-tridecane)" "tridecane,1,1'-[methylenebis(oxy)]bis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -865050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1230.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-33540.0
 }

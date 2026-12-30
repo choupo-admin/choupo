@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-diethyl-2-methylsulfanyl-ethanamide" "n,n-diethyl-2-methylsulfanylacetamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -190990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     532.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=23040.0
 }

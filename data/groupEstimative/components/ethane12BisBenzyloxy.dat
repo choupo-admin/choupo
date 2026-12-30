@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylmethoxyethoxymethylbenzene" "ethylene glycol dibenzyl ether" "benzene, 1,1'-[1,2-ethanediylbis(oxymethylene)]bis-" "dibenzyl glycol" "dibenzyl cellosolve" "1,2-dibenzyloxyethane" "1,2-bis(benzyloxy)ethane" "ethane,2-bis(benzyloxy)-" "2-benzyloxyethoxymethylbenzene" "{[2-(benzyloxy)ethoxy]methyl}benzene" "benzene,1'-[1,2-ethanediylbis(oxymethylene)]bis-" "1,1'-[ethane-1,2-diylbis(oxymethanediyl)]dibenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -164950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     588.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=98660.0
 }

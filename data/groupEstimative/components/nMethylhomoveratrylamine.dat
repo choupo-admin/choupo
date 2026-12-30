@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3,4-dimethoxyphenyl)-n-methyl-ethanamine" "3,4-dimethoxy-n-methylphenethylamine" "2-(3,4-dimethoxyphenyl)-n-methylethanamine" "2-(3,4-dimethoxyphenyl)-n-methylethylamine" "[2-(3,4-dimethoxyphenyl)ethyl]methylamine" "[2-(3,4-dimethoxyphenyl)ethyl](methyl)amine" "benzeneethanamine, 3,4-dimethoxy-n-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -267750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     528.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=14280.0
 }

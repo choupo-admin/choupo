@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 3-sulfanylpropanoate" "3-mercaptopropanoic acid methyl ester" "3-mercaptopropionic acid methyl ester" "3-mercatopropropanoic acid methyl ester" "3-thiopropanoic acid methyl ester" "mpm" "mpm (thiol)" "methyl 3-mercaptopropanoate" "methyl 3-mercaptopropionoate" "methyl β-mercaptopropionate" "propanoic acid, 3-mercapto-, methyl ester" "propionic acid, 3-mercapto-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -404690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     425.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-298180.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[2-methoxyethoxy]ethoxy-1,3-dioxalane" "1,3-dioxolane,2-[2-(2-methoxyethoxy)ethoxy]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -808630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     348.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-434210.0
 }

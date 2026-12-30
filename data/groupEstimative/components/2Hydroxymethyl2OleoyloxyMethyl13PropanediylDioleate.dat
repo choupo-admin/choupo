@@ -35,6 +35,7 @@ groups
 aliases     ( "[2-(hydroxymethyl)-3-octadec-9-enoyloxy-2-(octadec-9-enoyloxymethyl)propyl] octadec-9-enoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2022250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     2600.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-378530.0
 }

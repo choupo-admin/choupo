@@ -35,6 +35,7 @@ groups
 aliases     ( "1,3-bis(bromanyl)-3-methyl-butane" "butane, 1,3-dibromo-3-methyl-" "1,3-dibromo-3-methylbutane;2,4-dibromo-2-methylbutane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -102620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     413.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=22700.0
 }

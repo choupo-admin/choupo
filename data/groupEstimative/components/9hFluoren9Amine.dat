@@ -35,6 +35,7 @@ groups
 aliases     ( "9-aminofluorene" "fluoren-9-amine" "fluoren-9-ylamine" "fluorene-9-ylamine" "9h-fluoren-9-yl-amine" "l894" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   257380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     358.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=415540.0
 }

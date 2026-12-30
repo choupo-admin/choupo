@@ -35,6 +35,7 @@ groups
 aliases     ( "butane-1,2-diol" "1,2-butylene glycol" "1,2-dihydroxybutane" "alpha-butyleneglycol" "alpha-butylene glycol" "butanediol, 1,2-" "1,2-(dihydroxy)butane" ".+/-.-1,2-butanediol" "1,2-butanediol, (.+/-.)-" "1,2-butandiol" "a-butylene glycol" ".alpha.-butylene glycol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -435630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     404.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-293280.0
 }

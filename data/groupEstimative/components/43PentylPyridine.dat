@@ -35,6 +35,7 @@ groups
 aliases     ( "4-pentan-3-ylpyridine" "4-(1-ethylpropyl)pyridine" "pyridine, 4-(1-ethylpropyl)-" "3-(4-pyridyl)pentane" "pyridine,4-(1-ethylpropyl)-" "yhxycizbtsecrp-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   14310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     442.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=220340.0
 }

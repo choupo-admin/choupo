@@ -35,6 +35,7 @@ groups
 aliases     ( "10-heptyl-10-octyl-icosane" "eicosane, 10-heptyl-10-octyl-" "10-heptyl-10-octylicosane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -774480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1480.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=246660.0
 }

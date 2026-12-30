@@ -35,6 +35,7 @@ groups
 aliases     ( "[3-methyl-4-(2,6,6-trimethylcyclohexen-1-yl)but-2-en-2-yl] ethanoate" "1,2-dimethyl-3-(2,6,6-trimethyl-1-cyclohexen-1-yl)propen-1-yl acetate" "[(z)-3-methyl-4-(2,6,6-trimethylcyclohexen-1-yl)but-2-en-2-yl] acetate" "3-buten-2-ol,3-methyl-4-(2,6,6-trimethyl-1-cyclohexen-1-yl)-, 2-acetate" "3-buten-2-ol,3-methyl-4-(2,6,6-trimethyl-1-cyclohexen-1-yl)-, acetate (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -488810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     804.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-133750.0
 }

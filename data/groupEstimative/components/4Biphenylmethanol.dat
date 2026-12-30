@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-phenylphenyl)methanol" "biphenyl-4-ylmethanol" "4-phenylbenzyl alcohol" "4-hydroxymethylbiphenyl" "p-phenylbenzyl alcohol" "4-(hydroxymethyl)biphenyl" "biphenyl-4-methanol" "(1,1'-biphenyl)-4-methanol" "[1,1'-biphenyl]-4-methanol" "4-hydroxymethyl-biphenyl" "(4-phenylphenyl)methan-1-ol" "biphenyl-4-yl-methanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     494.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=136950.0
 }

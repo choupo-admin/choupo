@@ -35,6 +35,7 @@ groups
 aliases     ( "benzene, (3,3-diethoxy-1-propenyl)-" "benzene, (3,3-diethoxy-1-propen-1-yl)-" "benzene, [(1e)-3,3-diethoxy-1-propenyl]-" "benzene, [(1e)-3,3-diethoxy-1-propen-1-yl]-" "1,1-diethoxy-3-phenylprop-2-ene" "benzene,[(1e)-3,3-diethoxy-1-propen-1-yl]-" "benzene,(3,3-diethoxy-1-propenyl)-, (e)-; benzene, [(1e)-3,3-diethoxy-1-propenyl]-(9ci); cinnamaldehyde, diethyl acetal, (e)- (8ci); benzene,(3,3-diethoxypropenyl)-, (e)- (8ci); (e)-cinnamaldehyde diethyl acetal;(e)-cinnamic aldehyde diethyl acetal; trans-cinnamaldehyde diethyl acetal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -227620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     562.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=38770.0
 }

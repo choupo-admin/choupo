@@ -35,6 +35,7 @@ groups
 aliases     ( "5-oxidanylideneoxolane-2-carbaldehyde" "5-oxooxolane-2-carbaldehyde" "5-oxotetrahydrofuran-2-carbaldehyde" "(2s)-5-oxotetrahydrofuran-2-carbaldehyde" "2-furancarboxaldehyde, tetrahydro-5-oxo-" "5-furancarboxaldehyde, tetrahydro-2-oxo-, (r)-(-)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -476590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     330.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-357920.0
 }

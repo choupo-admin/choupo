@@ -35,6 +35,7 @@ groups
 aliases     ( "pent-2-enyl benzoate" "2-penten-1-ol, 1-benzoate, (2z)-" "[(z)-pent-2-enyl] benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -254540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     561.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-67580.0
 }

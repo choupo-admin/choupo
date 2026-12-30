@@ -35,6 +35,7 @@ groups
 aliases     ( "10,13,17-trimethyl-17-oxidanyl-2,6,7,8,9,11,12,14,15,16-decahydro-1h-cyclopenta[a]phenanthren-3-one" "testosterone, 17-methyl-" "17.alpha.-methyltestosterone" "17-a-methyl testosterone" "agn-pc-00hrgu" "brd-a08062015-001-01-0" "androsten-17-(beta)-ol-3-one, 17(alpha)-methyl-delta^4-" "androsten-17-(beta)-ol-3-one, 17(alpha)-methyl-delta4-" "androst-4-en-3-one, 17-hydroxy-17-methyl-, (17.beta.)-" "(8alpha,10alpha,17beta)-17-hydroxy-17-methylandrost-4-en-3-one" "(8alpha,9beta,10alpha,17beta)-17-hydroxy-17-methylandrost-4-en-3-one" "(8s,9s,10r,13s,14r,17r)-17-hydroxy-10,13,17-trimethyl-2,6,7,8,9,11,12,14,15,16-decahydro-1h-cyclopenta[a]phenanthren-3-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -434310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     726.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=29050.0
 }

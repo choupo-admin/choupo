@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxyethoxybenzene" "benzene, (2-methoxyethoxy)-" "1-methoxy-2-phenoxyethane" "2-methoxyethyl phenyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -257000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     422.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-72690.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "pelargonaldehyde" "1-nonanal" "nonanaldehyde" "n-nonaldehyde" "nonaldehyde" "nonyl aldehyde" "n-nonanal" "nonylic aldehyde" "1-nonaldehyde" "aldehyde c-9" "nonylaldehyde" "nonanoic aldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -314670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     525.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-74620.0
 }

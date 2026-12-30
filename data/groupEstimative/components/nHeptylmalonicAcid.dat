@@ -35,6 +35,7 @@ groups
 aliases     ( "2-heptylpropanedioic acid" "2-heptylmalonic acid" "2-heptyl malonic acid" "2-heptyl-malonic acid" "malonic acid, heptyl-" "heptylpropanedioic acid" "2-heptyl-propanedioic acid" "propanedioic acid, heptyl-" "1,1-octanedicarboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -955550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     642.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-656940.0
 }

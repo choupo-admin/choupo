@@ -36,6 +36,7 @@ groups
 aliases     ( "triethoxysilicon" "silane, triethoxy-" "triethoxysilane ((c2h5o)3sih)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -619640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     496.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-367740.0
 }

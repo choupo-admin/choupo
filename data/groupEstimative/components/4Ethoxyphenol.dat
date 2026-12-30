@@ -35,6 +35,7 @@ groups
 aliases     ( "phenol, 4-ethoxy-" "hydroquinone monoethyl ether" "phenol, p-ethoxy-" "p-ethoxyphenol" "4-ethyloxyphenol" "p-hydroxyphenetole" "ethoxyphenol, p-" "4-hydroxyphenetole" "1-ethoxy-4-hydroxybenzene" "ether monoethylique de l'hydroquinone [french]" "4-ethoxy-phenol" "hydroquinone mono ethyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -281450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     398.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-130730.0
 }

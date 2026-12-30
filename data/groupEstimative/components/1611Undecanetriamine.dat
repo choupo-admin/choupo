@@ -35,6 +35,7 @@ groups
 aliases     ( "undecane-1,6,11-triamine" "1,6,11-triaminoundecane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -174280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     729.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=238650.0
 }

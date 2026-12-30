@@ -35,6 +35,7 @@ groups
 aliases     ( "padimate o" "2-ethylhexyl 4-dimethylaminobenzoate" "sundown" "padimate-o" "arlatone uvb" "2-ethylhexyl p-dimethylaminobenzoate" "2-ethylhexyl-p-dimethyl-aminobenzoate" "radiacare lip balm" "octyl dimethyl paba" "presun 15" "presun 46" "benzoic acid, 4-(dimethylamino)-, 2-ethylhexyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -424180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     763.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-6990.0
 }

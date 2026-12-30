@@ -35,6 +35,7 @@ groups
 aliases     ( "benzenemethanol, dimethyl-" "2,3-dimethylbenzyl alcohol" "benzyl alcohol, 2,3-dimethyl-" "benzenemethanol,2,3-dimethyl-" "benzenemethanol, 2,3-dimethyl-" "(2,3-dimethylphenyl)methan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -167730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     438.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-18770.0
 }

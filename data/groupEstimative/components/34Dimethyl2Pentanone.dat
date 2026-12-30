@@ -35,6 +35,7 @@ groups
 aliases     ( "3,4-dimethylpentan-2-one" "3,4-dimethyl-pentan-2-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -310950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     436.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-125740.0
 }

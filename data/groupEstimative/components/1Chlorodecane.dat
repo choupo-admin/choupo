@@ -35,6 +35,7 @@ groups
 aliases     ( "1-chloranyldecane" "decyl chloride" "decane, 1-chloro-" "n-decyl chloride" "decane, chloro-" "chlorodecane" "decyl chloride (mixed isomers)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -265470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     578.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=21390.0
 }

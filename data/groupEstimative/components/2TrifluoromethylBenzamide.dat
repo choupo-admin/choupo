@@ -35,6 +35,7 @@ groups
 aliases     ( "o-trifluoromethylbenzamide" "2-trifluoromethylbenzamide" "o-(trifluoromethyl)benzamide" "zvr bxfff" "2-trifluoromethyl-benzamide" "2-(trifluoromehtyl)benzamide" "2-(trifluoromethyl) benzamide" "synquest 4848-3-12" "n483" "alpha,alpha,alpha-trifluoro-o-toluamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -659260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     489.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-524800.0
 }

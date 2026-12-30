@@ -35,6 +35,7 @@ groups
 aliases     ( "[(4r,4ar,7s,7ar,12bs)-9-methoxy-3-methyl-2,4,4a,5,6,7,7a,13-octahydro-1h-4,12-methanobenzofuro[3,2-e]isoquinoline-7-yl] pyridine-3-carboxylate" "nicodicodina" "nicodicodinum" "nicodicodina [dcit]" "6-nicotinoyl dihydrocodeine" "nicodicodinum [inn-latin]" "nicodicodine [inn:ban:dcf]" "dihydrocodein-nicotinat (ester)" "4,5alpha-epoxy-3-methoxy-17-methyl-6alpha-morphinanylnicotinat" "nicotinsaeure-(4,5-epoxy-3-methoxy-17-methyl-morphinan-6-yl)-ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -288960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     545.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=275370.0
 }

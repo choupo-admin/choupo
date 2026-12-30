@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl (1s,3s)-3-(ethoxycarbonyl)-2,2-dimethylcyclopropanecarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -857570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     581.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-539160.0
 }

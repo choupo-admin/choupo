@@ -35,6 +35,7 @@ groups
 aliases     ( "(2s)-2-chloranyldocosane" "docosane, 2-chloro-" "(2s)-2-chlorodocosane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -518430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1036.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=119990.0
 }

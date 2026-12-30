@@ -35,6 +35,7 @@ groups
 aliases     ( "o1-butyl o4-(phenylmethyl) butanedioate" "1-benzyl 4-butyl succinate" "butanedioic acid, butyl phenylmethyl ester" "4-o-benzyl 1-o-butyl butanedioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -750960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     736.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-432910.0
 }

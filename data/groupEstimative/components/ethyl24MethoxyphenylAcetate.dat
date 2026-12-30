@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-(4-methoxyphenyl)ethanoate" "ethyl 4-methoxyphenylacetate" "4-methoxyphenylacetic acid ethyl ester" "ethyl(4-methoxyphenyl)acetate" "benzeneacetic acid, 4-methoxy-, ethyl ester" "homoanisic acid ethyl ester" "ethyl 4-methoxybenzeneacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -494810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     534.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-270850.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "hexadec-11-en-1-ol" "agn-pc-00st3g" "11-hexadecen-1-ol,(11e)-" "11-hexadecen-1-ol,(11z)-" "11-hexadecen-1-ol,(e)-;(e)-11-hexadecen-1-ol;(e)-11-hexadecenol;trans-11-hexadecen-1-ol;" "11-hexadecen-1-ol,(z)-; (z)-11-hexadecen-1-ol; (z)-11-hexadecenol; cis-11-hexadecen-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -408580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     823.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=27240.0
 }

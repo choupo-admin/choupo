@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(2-hydroxyethyl)pyridine-4-carboxamide" "4-pyridinecarboxamide, n-(2-hydroxyethyl)-" "4-pyridinecarboxamide, n-2-hydroxyethyl-" "n-(2-hydroxyethyl)-4-pyridinecarboxamide" "n-(2-hydroxyethyl)-4-pyridylcarboxamide" "4-pyridinecarboxamide, n-(2-hydroxyethyl)-;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -150470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     492.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=29590.0
 }

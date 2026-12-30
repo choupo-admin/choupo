@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethylhexadecan-1-amine" "n,n-dimethylhexadecylamine" "hexadecyldimethylamine" "dimethylcetylamine" "dimethyl palmitamine" "n,n-dimethylcetylamine" "1-hexadecanamine, n,n-dimethyl-" "n,n-dimethylpalmitylamine" "1-(dimethylamino)hexadecane" "dimethylhexadecylamine" "palmityl dimethyl amine" "dimethyl-n-hexadecylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -347320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     873.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=211460.0
 }

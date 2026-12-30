@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methyl-2-(2,4,4-trimethylpentan-2-yl)phenol" "4-methyl-2-tert-octylphenol" "phenol, 4-methyl-2-(1,1,3,3-tetramethylbutyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -322680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     576.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=29260.0
 }

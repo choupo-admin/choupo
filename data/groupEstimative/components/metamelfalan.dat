@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-3-[3-[bis(2-chloroethyl)amino]phenyl]propanoic acid" "m-dl-sarcolysin" "m-dl-sarcolysine" "m-l-sarcolysin" "metamelfalanum [inn-latin]" "3-(bis(2-chloroethyl)amino)-l-phenylalanine" "3-(bis(2-chloroethyl)amino)-dl-phenylalanine" "l-3-(m-(bis(2-chloroethyl)amino)phenyl)alanine" "3-(m-(bis(2-chloroethyl)amino)phenyl)-l-alanine" "3-(m-(bis(2-chloroethyl)amino)phenyl)-dl-alanine" "dl-alanine, 3-(m-(bis(2-chloroethyl)amino)phenyl)-" "alanine, 3-(m-(bis(2-chloroethyl)amino)phenyl)-, l-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -372300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     727.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-31620.0
 }

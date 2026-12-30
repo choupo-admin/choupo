@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(1-phenylpentan-2-yl)pyrrolidine" "prolintan" "1-phenyl-2-pyrrolidinylpentane" "phenylpyrrolidinopentane" "prolintane [inn:ban]" "1-(alpha-propylphenethyl)pyrrolidine" "prolintanum [inn-latin]" "1-(1-benzylbutyl)pyrrolidine" "pyrrolidine, 1-(alpha-propylphenethyl)-" "pyrrolidine, 1-[1-(phenylmethyl)butyl]-" "pyrrolidine, 1-(.alpha.-propylphenethyl)-" "1-[1-(phenylmethyl)butyl]pyrrolidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   32830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     612.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=352530.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "decanedioic acid;hexane-1,6-diol" "decanedioic acid; hexane-1,6-diol" "sebacic acid, 1,6-hexanediol polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1490190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1094.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-982380.0
 }

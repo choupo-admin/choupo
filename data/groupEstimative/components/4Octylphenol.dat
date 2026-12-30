@@ -35,6 +35,7 @@ groups
 aliases     ( "phenol, 4-octyl-" "p-octylphenol" "4-n-octylphenol" "phenol, p-octyl-" "para-octylphenol" "1-(p-hydroxyphenyl)octane" "phenol, octenylated" "4-octyl-phenol" "p-(n-octyl)phenol" "58288-41-8 (potassium)" "41157-62-4 (barium)" "78899-79-3 (hydrochloride)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -273070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     621.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=24790.0
 }

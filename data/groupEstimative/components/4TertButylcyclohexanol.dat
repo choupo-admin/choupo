@@ -35,6 +35,7 @@ groups
 aliases     ( "4-tert-butylcyclohexan-1-ol" "cis-4-tert-butylcyclohexanol" "trans-4-tert-butylcyclohexanol" "padaryl" "cyclohexanol, 4-(1,1-dimethylethyl)-" "cyclohexanol, 4-tert-butyl-" "p-tert-butylcyclohexanol" "usaf do-20" "cyclohexanol, 4-(1,1-dimethylethyl)-, cis-" "cyclohexanol, 4-(1,1-dimethylethyl)-, trans-" "4-(tert-butyl)cyclohexanol" "cis-4-(tert-butyl)cyclohexanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -376730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     484.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-83920.0
 }

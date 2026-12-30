@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 4-fluoranylbenzoate" "methyl p-fluorobenzoate" "4-fluorobenzoic acid methyl ester" "methyl 4-fluorobenzoic acid" "benzoic acid, 4-fluoro-, methyl ester" "methyl-4-fluorobenzoate" "4-fluorobenzoic methyl ester" "p-fluorobenzoic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -496780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     438.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-385920.0
 }

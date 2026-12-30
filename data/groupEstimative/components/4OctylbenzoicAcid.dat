@@ -35,6 +35,7 @@ groups
 aliases     ( "4-n-octylbenzoic acid" "benzoic acid, 4-octyl-" "p-octylbenzoic acid" "para-octylbenzoic acid" "benzoic acid, p-octyl-" "p-n-octyl benzoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -478140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     680.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-165710.0
 }

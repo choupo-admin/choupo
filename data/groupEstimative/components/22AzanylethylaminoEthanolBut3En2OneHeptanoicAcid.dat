@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-aminoethylamino)ethanol; but-3-en-2-one; heptanoic acid" "octanoic acid, reaction products with 2-((2-aminoethyl)amino)ethanol, acrylic acid alkylated (1:2)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -978560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1174.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-500070.0
 }

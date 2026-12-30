@@ -35,6 +35,7 @@ groups
 aliases     ( "1-chloranyl-3-methoxy-propane" "3-chloropropyl methyl ether" "propane, 1-chloro-3-methoxy-" "3-methoxypropyl chloride" "3-methoxypropyl chloride;methyl 3-chloropropyl ether;ether,3-chloropropyl methyl (6ci,7ci);3-chloropropyl methyl ether;3-methoxy-1-chloropropane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -273850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     356.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-134130.0
 }

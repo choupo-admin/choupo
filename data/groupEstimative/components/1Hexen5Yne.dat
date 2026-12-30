@@ -35,6 +35,7 @@ groups
 aliases     ( "hex-1-en-5-yne" "hex-5-en-1-yne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   250160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     354.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=310550.0
 }

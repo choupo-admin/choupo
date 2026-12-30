@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 3-oxidanylidene-2-(phenylmethyl)butanoate" "ethyl 2-benzyl-3-oxobutanoate" "ethyl .alpha.-benzylacetoacetate" "ethyl 2-acetyl-3-phenylpropionate" "ethyl benzyl acetoacetate" "2-acetyl-3-phenylpropionic acid ethyl ester" "2-benzylacetoacetic acid ethyl ester" "ethyl-2-benzylacetoacetate" "ethyl alpha-benzylacetoacetate" "ethyl .alpha.-acetylhydrocinnamate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -510260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     624.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-270740.0
 }

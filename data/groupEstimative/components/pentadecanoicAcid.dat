@@ -35,6 +35,7 @@ groups
 aliases     ( "pentadecylic acid" "n-pentadecanoic acid" "pentadecyclic acid" "n-pentadecylic acid" "c15:0" "f15" "pentadecyclate" "n-pentadecylate" "n-pentadecanoate" "pentadecans&#xe4;ure" "9b1c70c0-ef6e-4fcf-a3d3-daccdccf791c" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -703200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     793.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-268490.0
 }

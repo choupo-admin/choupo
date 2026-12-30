@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenoxyethyl propanoate" "2-phenoxyethyl propionate" "ethanol, 2-phenoxy-, propanoate" "propionic acid, 2-phenoxyethyl ester" "2-phenoxyethanol propionate" "ethanol, 2-phenoxy-, propionate" "ethyleneglycol monophenyl ether propionate" "ethanol, 2-phenoxy-, 1-propanoate" "ethylene glycol monophenyl ether propionate" "ethanol, propanoate" "ethanol, propionate" "ethanol, 2-phenoxy-,1-propanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -483340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     540.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-261220.0
 }

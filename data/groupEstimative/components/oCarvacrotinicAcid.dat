@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methyl-2-oxidanyl-6-propan-2-yl-benzoic acid" "o-carvacrotic acid" "2-hydroxy-6-isopropyl-3-methylbenzoic acid" "6-isopropyl-3-methylsalicylic acid" "2-hydroxy-p-cymene-3-carboxylic acid" "2-hydroxy-3-methyl-6-isopropylbenzoic acid" "2-hydroxy-3-methyl-6-propan-2-ylbenzoic acid" "2-hydroxy-3-methyl-6-(1-methylethyl)benzoic acid" "2-hydroxy-6-isopropyl-3-methyl-benzoic acid" "p-cymene-3-carboxylic acid, 2-hydroxy-" "2-hydroxy-3-methyl-6-(methylethyl)benzoic acid" "benzoic acid, 2-hydroxy-3-methyl-6-(1-methylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -589640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     535.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-366080.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(octanoylamino)ethanoic acid" "capryloylglycine" "2-octanamidoacetic acid" "n-(1-oxooctyl)glycine" "capryloyl glycine" "n-octanoylglycine" "glycine, n-(1-oxooctyl)-" "2-(octanoylamino)acetic acid" "n-octanoyl-glycine" "lipacide c 8g" "glycine,n-(1-oxooctyl)-" "glycine,n-octanoyl- (6ci,7ci,8ci);capryloylglycine;lipacide c 8g;n-octanoyl-glycine;n-octanoylglycine;caprylylglycine;n-(1-oxooctyl)glycine; 2-(octanoylamino)acetic acid;2-(octanoylamino)acetic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -659110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     666.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-350120.0
 }

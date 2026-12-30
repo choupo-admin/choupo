@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 4-[2,4-bis(chloranyl)phenoxy]butanoate" "butanoic acid, 4-(2,4-dichlorophenoxy)-, methyl ester" "butyric acid, 4-(2,4-dichlorophenoxy)-, methyl ester" "methyldichlorophenoxybutanoate" "butanoic acid,4-(2,4-dichlorophenoxy)-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -537760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     595.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-304340.0
 }

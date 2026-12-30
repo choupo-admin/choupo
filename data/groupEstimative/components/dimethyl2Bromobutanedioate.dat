@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethyl 2-bromanylbutanedioate" "butanedioic acid, bromo-, dimethyl ester" "succinic acid, bromo-, dimethyl ester" "agn-pc-00kv54" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -780680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     533.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-609220.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-cyclohexylethanoic acid" "cyclohexaneacetic acid" "cyclohexylethanoic acid" "2-cyclohexylacetic acid" "hexahydrophenylacetic acid" "cyclohexane-acetic acid" "2-cyclohexyl-acetic acid" "agn-pc-04y270" "ljoodbdwmqkmfb-uhfffaoysa-" "m220" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -504400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     490.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-302980.0
 }

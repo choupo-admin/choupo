@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3,4,5-trimethoxyphenyl)ethanoic acid" "(3,4,5-trimethoxyphenyl)acetic acid" "benzeneacetic acid, 3,4,5-trimethoxy-" "2-(3,4,5-trimethoxyphenyl)acetic acid" "benzeneacetic acid,4,5-trimethoxy-" "r353" "benzeneacetic acid, 3,4,5-trimethoxy- (9ci)" "brd-k94158209-001-01-5" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -815180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     546.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-533650.0
 }

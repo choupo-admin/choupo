@@ -35,6 +35,7 @@ groups
 aliases     ( "4-iodanylaniline" "p-iodoaniline" "benzenamine, 4-iodo-" "aniline, p-iodo-" "4-iodobenzenamine" "4-iodo-aniline" "p-aminophenyl iodide" "aniline, 4-iodo-" "4-iodo-benzenamine" "1-amino-4-iodobenzene" "4-iodo-phenylamine" "4-iodophenylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   168550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     384.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=226990.0
 }

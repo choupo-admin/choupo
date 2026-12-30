@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-non-2-enamide" "2-nonenamide" "trans-2-nonenoic acid amide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -190660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     578.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=42650.0
 }

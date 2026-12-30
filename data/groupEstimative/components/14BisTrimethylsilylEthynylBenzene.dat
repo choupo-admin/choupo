@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethyl-[2-[4-(2-trimethylsilylethynyl)phenyl]ethynyl]silane" "trimethyl((4-[(trimethylsilyl)ethynyl]phenyl)ethynyl)silane" "benzene,1,4-bis[2-(trimethylsilyl)ethynyl]-" "10.14272/cmtmwexujqspca-uhfffaoysa-n" "doi:10.14272/cmtmwexujqspca-uhfffaoysa-n" "4-[4-(3,3-dimethyl-3-silabut-1-ynyl)phenyl]-2,2-dimethyl-2-silabut-3-yne" "silane,(1,4-phenylenedi-2,1-ethynediyl)bis[trimethyl- (9ci);silane,(p-phenylenediethynylene)bis[trimethyl- (6ci);1,4-bis[(trimethylsilyl)ethynyl]benzene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   172850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     863.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=382700.0
 }

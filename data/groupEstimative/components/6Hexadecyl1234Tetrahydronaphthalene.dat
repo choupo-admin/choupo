@@ -35,6 +35,7 @@ groups
 aliases     ( "hexadecane, 1-(5,6,7,8-tetrahydro-2-naphthyl)-" "hexadecane, 1-(5,6,7,8-tetrahydro-2-naphthyl)-," );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -279400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1022.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=317550.0
 }

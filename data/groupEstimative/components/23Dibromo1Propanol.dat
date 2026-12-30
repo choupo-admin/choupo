@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-bis(bromanyl)propan-1-ol" "2,3-dibromopropanol" "dibromopropanol" "2,3-dibromopropan-1-ol" "2,3-dibromopropyl alcohol" "1-propanol, 2,3-dibromo-" "1,2-dibromopropan-3-ol" "beta-dibromohydrin" "usaf do-42" "allyl alcohol dibromide" "dbp (flame retardant)" "ethoxylated hydantoin glycol dicocoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -210100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     416.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-136240.0
 }

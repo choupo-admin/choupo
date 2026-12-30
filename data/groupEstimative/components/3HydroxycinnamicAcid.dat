@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-3-(3-hydroxyphenyl)prop-2-enoic acid" "3-coumaric acid" "m-hydroxycinnamic acid" "3-(3-hydroxyphenyl)acrylic acid" "m-coumaric acid" "cinnamic acid, m-hydroxy-" "(2e)-3-(3-hydroxyphenyl)acrylic acid" "trans-3-hydroxycinnamate" "3-hydroxycinnamate" "(2e)-3-(3-hydroxyphenyl)prop-2-enoic acid" "2-propenoic acid, 3-(3-hydroxyphenyl)-" "trans-m-coumaric acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -402920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     473.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-281000.0
 }

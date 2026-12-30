@@ -35,6 +35,7 @@ groups
 aliases     ( "bicyclo(5.1.0)octane" "cis-bicyclo[5.1.0]octane" "cis-bicyclo(5.1.0)octane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -75170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     326.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=113780.0
 }

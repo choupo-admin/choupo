@@ -40,6 +40,7 @@ groups
 aliases     ( "methoxy-(2-methylpropyl)-di(propan-2-yloxy)silane" "methoxy(2-methylpropyl)bis(propan-2-yloxy)silane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -794490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     716.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-385340.0
 }

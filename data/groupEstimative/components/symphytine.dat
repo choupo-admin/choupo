@@ -35,6 +35,7 @@ groups
 aliases     ( "[(7r,8r)-7-[(e)-2-methylbut-2-enoyl]oxy-5,6,7,8-tetrahydro-3h-pyrrolizin-1-yl]methyl (2s)-3-methyl-2-oxidanyl-2-[(1s)-1-oxidanylethyl]butanoate" "7-tiglyl-9-(-)-viridiflorylretronecine" "(1r,7ar)-7-({[(2s,3s)-2,3-dihydroxy-2-isopropylbutanoyl]oxy}methyl)-2,3,5,7a-tetrahydro-1h-pyrrolizin-1-yl (2e)-2-methylbut-2-enoate" "[(7r,8r)-7-[(e)-2-methylbut-2-enoyl]oxy-5,6,7,8-tetrahydro-3h-pyrrolizin-1-yl]methyl (2s)-2-hydroxy-2-[(1s)-1-hydroxyethyl]-3-methylbutanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1053750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     882.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-466720.0
 }

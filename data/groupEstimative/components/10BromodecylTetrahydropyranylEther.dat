@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(10-bromanyldecoxy)oxane" "2-((10-bromodecyl)oxy)tetrahydro-2h-pyran" "2h-pyran, 2-((10-bromodecyl)oxy)tetrahydro-" "2h-pyran, 2-[(10-bromodecyl)oxy]tetrahydro-" "2-[(10-bromodecyl)oxy]tetrahydro-2h-pyran" "2-(10-bromodecoxy)oxane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -536500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     720.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-76930.0
 }

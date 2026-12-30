@@ -35,6 +35,7 @@ groups
 aliases     ( "3,8a-ethano-8ah-1-benzopyran-2(3h)-one, hexahydro-3,5,5-trimethyl-" "2,8,8-trimethyloctahydro-2h-4a,2-(epoxymethano)naphthalen-10-one" "hydroxy-4,7,7-trimethyl-4-carboxylic acid-lactone" "decahydro-2,8,8-trimethylnaphthalene-2,4a-carbolactone" "hexahydro-3,5,5-trimethyl-3,8a-ethano-8ah-1-benzopyran-2(3h)-one" "1-hydroxy-4,7,7-trimethylbicyclo(4.4.0)decane-4-carboxylic acid lactone" "decahydro-4-alpha-hydroxy-2,8,8-trimethyl-2-naphthoic acid, gamma-lactone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -411950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     667.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-97400.0
 }

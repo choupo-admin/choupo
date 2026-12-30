@@ -35,6 +35,7 @@ groups
 aliases     ( "dotriacontan-1-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -670020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1454.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=285010.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4,7-methano-1h-indene, octahydro-8-methyl-, stereoisomer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -98810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     248.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=196470.0
 }

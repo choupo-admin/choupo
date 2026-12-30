@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 1-(2-methoxy-2-oxidanylidene-ethyl)piperidine-4-carboxylate" "4-carboxy-1-piperidineacetic acid, 4-ethyl-1, methyl ester" "ethyl 1-(methoxycarbonylmethyl)piperidine-4-carboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -776920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     652.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-431670.0
 }

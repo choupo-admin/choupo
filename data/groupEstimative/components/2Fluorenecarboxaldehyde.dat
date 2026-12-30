@@ -40,6 +40,7 @@ groups
 aliases     ( "9h-fluorene-2-carbaldehyde" "fluorene-2-carboxaldehyde" "fluorene-2-carbaldehyde" "9h-fluorene-2-carboxaldehyde" "fluorene-2-carboxaldehyde;2-fluorenecarboxaldehyde;2-formyl-9h-fluorene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   288270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     463.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=399550.0
 }

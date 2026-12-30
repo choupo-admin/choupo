@@ -35,6 +35,7 @@ groups
 aliases     ( "ethenyl (e)-but-2-enoate;ethyl prop-2-enoate;2-methylprop-2-enoic acid" "ethyl acrylate, methacrylic acid, vinyl crotonate polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1077280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1086.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-763560.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propylcyclopentan-1-one" "cyclopentanone, 2-propyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -285670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     338.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-69560.0
 }

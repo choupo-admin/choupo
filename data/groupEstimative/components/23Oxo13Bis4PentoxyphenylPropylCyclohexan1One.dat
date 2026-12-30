@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[3-oxidanylidene-1,3-bis(4-pentoxyphenyl)propyl]cyclohexan-1-one" "2-{3-oxo-1,3-bis[4-(pentyloxy)phenyl]propyl}cyclohexanone" "2-[3-oxo-1,3-bis[4-(pentyloxy)phenyl]propyl]cyclohexanone" "cyclohexanone, 2-(3-oxo-1,3-bis(4-(pentyloxy)phenyl)propyl)-" "cyclohexanone, 2-[3-oxo-1,3-bis[4-(pentyloxy)phenyl]propyl]-" "1,3-bis(4-(pentyloxy)phenyl)-3-(2-oxocyclohexyl)-1-propanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -698730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1068.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-23800.0
 }

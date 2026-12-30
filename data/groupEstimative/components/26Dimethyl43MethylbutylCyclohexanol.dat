@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-dimethyl-4-(3-methylbutyl)cyclohexan-1-ol" "cyclohexanol, 2,6-dimethyl-4-(3-methylbutyl)-" "agn-pc-02tz7c" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -475860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     546.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-79360.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methyl-2-(1-methylcyclohexyl)-6-[[5-methyl-3-(1-methylcyclohexyl)-2-oxidanyl-phenyl]methyl]phenol" "2,2'-methylenebis[6-(1-methylcyclohexyl)-p-cresol]" "bisalkofen mtsp" "nonox wsp" "2,2'-methylenebis[4-methyl-6-(1-methylcyclohexyl)phenol]" "2,2'-methylenebis(6-(1-methylcyclohexyl)-p-cresol)" "p-cresol, 2,2'-methylenebis(6-(1-methylcyclohexyl)-" "2,2'-methylenebis(4-methyl-6-(1-methylcyclohexyl)phenol)" "bis[2-hydroxy-5-methyl-3-(1-methylcyclohexyl)phenyl]methane" "phenol, 2,2'-methylenebis(4-methyl-6-(1-methylcyclohexyl)-" "phenol, 2,2'-methylenebis[4-methyl-6-(1-methylcyclohexyl)-" "2-[[2-hydroxy-5-methyl-3-(1-methylcyclohexyl)phenyl]methyl]-4-methyl-6-(1-methylcyclohexyl)phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -430210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1179.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=108280.0
 }

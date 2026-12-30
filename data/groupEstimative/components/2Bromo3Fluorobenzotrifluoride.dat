@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanyl-1-fluoranyl-3-(trifluoromethyl)benzene" "2-bromo-1-fluoro-3-(trifluoromethyl)benzene" "2-fluoro-6-(trifluoromethyl)bromobenzene" "2-bromo-3-fluoro-1-(trifluoromethyl)benzene" "u066" "2-bromo-alpha,alpha,alpha,3-tetrafluorotoluene" "2-bromo-1-fluoro-3-(trifluoromethyl)-benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -741080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     448.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-660870.0
 }

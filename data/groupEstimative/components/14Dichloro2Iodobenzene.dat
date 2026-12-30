@@ -35,6 +35,7 @@ groups
 aliases     ( "1,4-bis(chloranyl)-2-iodanyl-benzene" "2,5-dichloroiodobenzene" "benzene, 1,4-dichloro-2-iodo-" "1,4-dichloro-2-iodo-benzene" "1,4-dichloro-2-iodobenzene;2,5-dichloro-1-iodobenzene;2,5-dichlorophenyl iodide;2-iodo-1,4-dichlorobenzene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   91810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     393.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=127050.0
 }

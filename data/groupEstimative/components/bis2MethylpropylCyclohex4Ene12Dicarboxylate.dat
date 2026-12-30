@@ -35,6 +35,7 @@ groups
 aliases     ( "4-cyclohexene-1,2-dicarboxylic acid, bis(2-methylpropyl) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -926930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     752.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-495080.0
 }

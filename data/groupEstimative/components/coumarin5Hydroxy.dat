@@ -35,6 +35,7 @@ groups
 aliases     ( "5-oxidanylchromen-2-one" "5-hydroxychromen-2-one" "5-hydroxy-2h-1-benzopyran-2-one" "2h-1-benzopyran-2-one,5-hydroxy-" "2h-1-benzopyran-2-one, 5-hydroxy-" "coumarin,5-hydroxy- (7ci,8ci); 5-hydroxycoumarin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -341540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     366.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-226790.0
 }

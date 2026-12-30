@@ -35,6 +35,7 @@ groups
 aliases     ( "[1-(hydroxymethyl)cyclohex-3-en-1-yl]methanol" "1,1-bis(hydroxymethyl)-3-cyclohexene" "4,4-bis(hydroxymethyl)-1-cyclohexene" "4,4-bis(hydroxymethyl)cyclohexene" "cyclohex-2-ene-1,1-dimethanol" "cyclohex-3-ene-1,1-diyldimethanol" "yxebffwtzwghey-uhfffaoysa-" "3-cyclohexene-1-ylidenedimethanol" "[1-(hydroxymethyl)-1-cyclohex-3-enyl]methanol" "[1-(hydroxymethyl)cyclohex-3-enyl]methan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -385570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     571.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-208240.0
 }

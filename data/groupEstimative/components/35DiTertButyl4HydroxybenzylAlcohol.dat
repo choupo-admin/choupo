@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-ditert-butyl-4-(hydroxymethyl)phenol" "2,6-di-tert-butyl-4-(hydroxymethyl)phenol" "bht alcohol" "2,6-di-tert-butyl-4-hydroxymethylphenol" "ionox 100 antioxidant" "3,5-di-t-butyl-4-hydroxybenzyl alcohol" "di-tert-butyl-4-hydroxymethyl phenol" "butylated hydroxymethylphenol" "3,5-bis(1,1-dimethylethyl)-4-hydroxybenzenemethanol" "2,6-di-t-butyl-4-hydroxymethylphenol" "benzenemethanol, 3,5-bis(1,1-dimethylethyl)-4-hydroxy-" "alpha-hydroxy-2,6-di-tert-butyl-p-cresol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -486380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     621.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-117190.0
 }

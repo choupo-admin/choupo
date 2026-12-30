@@ -35,6 +35,7 @@ groups
 aliases     ( "7-methyloctyl hexanoate" "iso-nonyl caproate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -675490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     782.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-237390.0
 }

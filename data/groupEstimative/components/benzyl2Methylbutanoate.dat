@@ -35,6 +35,7 @@ groups
 aliases     ( "(phenylmethyl) 2-methylbutanoate" "benzyl 2-methylbutyrate" "butanoic acid, 2-methyl-, phenylmethyl ester" "benzyl2-methylbutyrate;" "agn-pc-00l3e7" "butanoic acid,2-methyl-, phenylmethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -377040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     558.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-150240.0
 }

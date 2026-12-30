@@ -35,6 +35,7 @@ groups
 aliases     ( "2-cyclopentylcyclopentan-1-ol" "[1,1'-bicyclopentyl]-2-ol" "2-cyclopentylcyclopentanol" "2-cyclopentyl cyclopentanol" "(1,1'-bicyclopentyl)-2-ol" "cyclopentanol,2-cyclopentyl- (6ci,7ci); [bicyclopentyl]-2-ol (8ci);2-cyclopentyl-1-cyclopentanol; 2-cyclopentylcyclopentanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -301340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     453.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-38110.0
 }

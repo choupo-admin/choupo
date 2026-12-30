@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methylmorpholine;(z)-octadec-9-enoic acid" "9-octadecenoic acid (9z)-, compd. with 4-methylmorpholine (1:1)" "4-methylmorpholine; (z)-octadec-9-enoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -846370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1162.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-156750.0
 }

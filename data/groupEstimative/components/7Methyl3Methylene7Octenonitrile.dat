@@ -35,6 +35,7 @@ groups
 aliases     ( "7-methyl-3-methylidene-oct-7-enenitrile" "7-methyl-3-methylideneoct-7-enenitrile" "7-octenenitrile, 7-methyl-3-methylene-" "7-methyl-3-methylene-7-octenenitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   146430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     534.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=325080.0
 }

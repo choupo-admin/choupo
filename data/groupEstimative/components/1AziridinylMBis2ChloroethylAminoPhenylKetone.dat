@@ -35,6 +35,7 @@ groups
 aliases     ( "aziridin-1-yl-[3-[bis(2-chloroethyl)amino]phenyl]methanone" "ketone, 1-aziridinyl m-(bis(2-chloroethyl)amino)phenyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   3710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     607.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=310700.0
 }

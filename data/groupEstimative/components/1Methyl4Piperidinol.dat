@@ -35,6 +35,7 @@ groups
 aliases     ( "1-methylpiperidin-4-ol" "4-hydroxy-n-methylpiperidine" "4-hydroxy-1-methylpiperidine" "n-methyl-4-piperidinol" "1-methyl-4-hydroxypiperidine" "n-methyl-4-hydroxypiperidine" "4-piperidinol, 1-methyl-" "n-methylpiperidol" "n-methyl-4-hydroxy piperidine" "1-methyl-4-hydroxy piperidine" "4-hydroxy-1-methyl piperidine" "4-hydroxy-1-methyl-piperidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -191390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     406.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=10150.0
 }

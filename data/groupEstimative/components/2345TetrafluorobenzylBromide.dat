@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(bromomethyl)-2,3,4,5-tetrakis(fluoranyl)benzene" "1-(bromomethyl)-2,3,4,5-tetrafluorobenzene" "2,3,4,5-tetrafluorobenzylbromide" "t186" "5-(bromomethyl)-1,2,3,4-tetrafluorobenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -755270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     475.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-682970.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "alpha-chloro-p-toluic acid" "4-chloromethylbenzoic acid" "4-carboxybenzyl chloride" "alpha-chloro-p-toluylic acid" ".alpha.-chloro-p-toluylic acid" "4-chloromethyl-benzoic acid" "benzoic acid, 4-(chloromethyl)-" "alpha-chloro-4-toluic acid" "p-(chloromethyl)benzoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -349400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     441.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-236580.0
 }

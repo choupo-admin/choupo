@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-bis(phenylmethyl)ethanamide" "dibenzylacetamide" "n-acetyldibenzylamine" "1-(propylsulfonyl)pyrrolidine" "n,n-bis(phenylmethyl)acetamide" "acetamide, n,n-bis(phenylmethyl)-" "acetamide, n,n-dibenzyl-" "acetamide,n-dibenzyl-" "n,n-bisbenzylacetamide" "acetamide,n-bis(phenylmethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   54440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     609.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=290520.0
 }

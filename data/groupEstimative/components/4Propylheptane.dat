@@ -35,6 +35,7 @@ groups
 aliases     ( "heptane, 4-propyl-" "agn-pc-0cv2sq" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -255010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     536.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=30880.0
 }

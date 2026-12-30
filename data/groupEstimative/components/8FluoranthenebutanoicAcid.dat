@@ -35,6 +35,7 @@ groups
 aliases     ( "4-fluoranthen-8-ylbutanoic acid" "8-fluoranthenebutanoicacid" "4-(8-fluoroanthyl)butanoic acid" "8-fluoranthenebutyricacid (6ci,7ci,8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -76530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     534.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=171320.0
 }

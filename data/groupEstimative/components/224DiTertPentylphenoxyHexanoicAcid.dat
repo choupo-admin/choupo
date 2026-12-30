@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2,4-bis(2-methylbutan-2-yl)phenoxy]hexanoic acid" "hexanoic acid, 2-(2,4-bis(1,1-dimethylpropyl)phenoxy)-" "hexanoic acid, 2-[2,4-bis(1,1-dimethylpropyl)phenoxy]-" "2-(2,4-bis(tert-pentylphenoxy))hexanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -789090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     871.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-218160.0
 }

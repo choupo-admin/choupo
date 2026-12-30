@@ -35,6 +35,7 @@ groups
 aliases     ( "1-naphthalen-1-ylethanol" "1-naphthalen-1-yl-ethanol" "1-(naphthalen-1-yl)ethanol" "(+/-)-1-(1-naphthyl)ethanol" "r-(-)-1-(1-napthalenyl)ethanol" "naphthylethanol" "s-(-)-1-(1-napthalenyl)ethanol" "1-naphthylethan-1-ol" "1-(1-naphthalenyl)ethanol" "ethanol, 1-(1-naphthyl)" "()-1-(1-naphthyl)ethanol" "1-(1-hydroxyethyl)naphthalene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -32390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     443.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=120330.0
 }

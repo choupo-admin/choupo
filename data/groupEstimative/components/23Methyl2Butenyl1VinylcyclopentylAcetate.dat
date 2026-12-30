@@ -35,6 +35,7 @@ groups
 aliases     ( "[1-ethenyl-2-(3-methylbut-2-enyl)cyclopentyl] ethanoate" "cyclopentanol, 1-ethenyl-2-(3-methyl-2-butenyl)-, acetate" "cyclopentanol, 1-ethenyl-2-(3-methyl-2-buten-1-yl)-, 1-acetate" "[1-ethenyl-2-(3-methylbut-2-enyl)cyclopentyl] acetate" "2-(3-methyl-2-butenyl)-1-vinylcyclopentan-1-yl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -361330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     714.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-60510.0
 }

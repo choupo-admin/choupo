@@ -35,6 +35,7 @@ groups
 aliases     ( "4-hexyne-3-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -7450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     388.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=73520.0
 }

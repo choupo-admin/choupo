@@ -35,6 +35,7 @@ groups
 aliases     ( "(5r,8r,9s,10s,13r,14s,17r)-10,13-dimethyl-17-[(2r)-6-methylheptan-2-yl]-1,2,4,5,6,7,8,9,11,12,14,15,16,17-tetradecahydrocyclopenta[a]phenanthren-3-one" "coprostan-3-one" "5beta-cholestanone" "(5" "a)-cholestan-3-one" "5beta cholestanone" "beta-cholestan-3-one" "5b-cholestan-3-one" "(5b)-coprostan-3-one" "5-beta-cholestan-3-one" "cholestan-3-one, (5beta)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -519010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     860.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=197380.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3-chloranyl-8-methyl-8-azabicyclo[3.2.1]octane" "8-azabicyclo[3.2.1]octane, 3-chloro-8-methyl-" "8-azabicyclo[3.2.1]octane,3-chloro-8-methyl-exo-" "8-azabicyclo[3.2.1]octane,3-chloro-8-methyl-endo-" "8-azabicyclo(3.2.1)octane, 3-chloro-8-methyl-, endo-" "8-azabicyclo(3.2.1)octane, 3-chloro-8-methyl-, exo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -37560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     314.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=217020.0
 }

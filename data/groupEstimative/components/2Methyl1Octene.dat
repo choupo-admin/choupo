@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methyloct-1-ene" "1-octene, 2-methyl-" "2-methyl-oct-1-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -113450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     497.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=104190.0
 }

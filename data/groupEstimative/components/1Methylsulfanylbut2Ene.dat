@@ -35,6 +35,7 @@ groups
 aliases     ( "crotyl methyl sulfide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   12560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     405.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=104560.0
 }

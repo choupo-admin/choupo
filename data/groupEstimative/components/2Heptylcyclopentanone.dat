@@ -35,6 +35,7 @@ groups
 aliases     ( "2-heptylcyclopentan-1-one" "cyclopentanone, 2-heptyl-" "alismone" "heptylcyclopentan-1-one" "alpha-heptyl cyclopentanone" "cyclopentanone, 2-n-heptyl-" "alpha-heptylcyclopentanone" "2-n-heptyl cyclopentanone" "cyclopentanone, heptyl-" "2-(n-heptyl)cyclopentanone" ".alpha.-heptylcyclopentanone" "(2s)-2-heptylcyclopentanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -368230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     494.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-35880.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(2-fluoranyl-4-oxidanyl-phenyl)ethanone" "4-hydroxy-2-fluoroacetophenone" "1-(2-fluoro-4-hydroxyphenyl)ethanone" "2-fluoro-4-hydroxyacetophenone" "1-(2-fluoro-4-hydroxy-phenyl)ethanone" "1-(2-fluoro-4-hydroxyphenyl)-1-ethanone" "1-(2-fluoro-4-hydroxyphenyl)ethan-1-one" "2 -fluoro-4 -hydroxyacetophenone" "1-acetyl-2-fluoro-4-hydroxybenzene" "2'-fluor-4'-hydroxyacetophenone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -469390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     439.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-359090.0
 }

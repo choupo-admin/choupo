@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl 2-ethyl-2-propan-2-yl-propanedioate" "diethyl ethyl(propan-2-yl)propanedioate" "diethyl 2-ethyl-2-propan-2-ylpropanedioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -939600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     677.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-570180.0
 }

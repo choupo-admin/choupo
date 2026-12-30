@@ -35,6 +35,7 @@ groups
 aliases     ( "4-iodanylbut-1-en-3-yne" "4-iodobut-1-en-3-yne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   348710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     334.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=331560.0
 }

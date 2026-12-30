@@ -35,6 +35,7 @@ groups
 aliases     ( "but-1-yne" "ethylacetylene" "ethyl acetylene" "butyne-1" "but-1-en-1,2-diyl" "ethylacetylene, inhibited" "ethylacetylene;ethylethyne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   166010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     281.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=205870.0
 }

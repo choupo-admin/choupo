@@ -35,6 +35,7 @@ groups
 aliases     ( "tris(4-methylphenyl)methanol" ""4,4',4""-trimethyltrityl alcohol"" "4,4',4''-trimethyltrityl alcohol" "benzenemethanol, 4-methyl-.alpha.,.alpha.-bis(4-methylphenyl)-" "tri(p-tolyl)methanol" "tris(4-methylphenyl)methan-1-ol" "4,4''-trimethyltriphenylmethanol" "benzenemethanol,.alpha.-bis(4-methylphenyl)-" "benzenemethanol,4-methyl-a,a-bis(4-methylphenyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   16790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     687.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=308720.0
 }

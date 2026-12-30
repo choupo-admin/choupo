@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-3-heptene, 2,2,4,6,6-pentamethyl-" "(z)-(ch3)3cch2c(ch3)=chc(ch3)3" "3-heptene, 2,2,4,6,6-pentamethyl-, (z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -201080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     534.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=127510.0
 }

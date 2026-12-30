@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(chloranyl)-phenyl-methanol" "dichloro(phenyl)methanol" "benzenemethanol, dichloro-" "benzyl alcohol, dichloro-" "dichlorobenzyl alcohol, mixed isomers" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -143740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     401.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-37370.0
 }

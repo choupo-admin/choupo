@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(2-chloroethylsulfanyl)-2-ethoxy-ethane" "ethane, 1-chloro-2-[(2-ethoxyethyl)thio]-" "1-chloro-2-(2-ethoxyethylsulfanyl)ethane" "1-(2-chloroethylsulfanyl)-2-ethoxyethane" "1-chloro-2-[(2-ethoxyethyl)sulfanyl]ethane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -273260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     495.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-84170.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-hydroxy-2-oxoethyl(methyl)amino]ethanoic acid" "methyliminodiacetic acid" "mida" "methylimidodiacetic acid" "n-methyliminodiaceticacid" "2,2'-(methylazanediyl)diacetic acid" "(methylimino)diacetic acid" "[(carboxymethyl)(methyl)amino]acetic acid" "quadrapure&reg; ida" "quadrapure(tm) ida" "quadrapure(tm) iminodiacetate" "quadrapure&reg; iminodiacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -779540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     473.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-585820.0
 }

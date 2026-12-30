@@ -35,6 +35,7 @@ groups
 aliases     ( "4-ethyl heptane" "4-ethyl-heptane" "4-ethylheptane;ethylheptane, 4-;ethylheptane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -234370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     497.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=22460.0
 }

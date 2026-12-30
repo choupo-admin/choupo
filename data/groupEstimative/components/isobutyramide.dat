@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylpropanamide" "2-methylpropionamide" "propanamide, 2-methyl-" "isobutylamide" "isopropylformamide" "isobutyrimidic acid" "dimethylacetamid" "dimethylacetoamide" "ibo" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -209960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     380.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-82110.0
 }

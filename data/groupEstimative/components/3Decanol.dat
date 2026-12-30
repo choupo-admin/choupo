@@ -35,6 +35,7 @@ groups
 aliases     ( "decan-3-ol" "3-decanol, (r)-" "3-decanol, (s)-" "heptyl ethyl carbinol" "3-decyl alcohol" "ethylheptylcarbinol" "ethyl heptyl carbinol" "1-ethyl-1-octanol;3-hydroxydecane;dl-decan-3-ol;(?a'a a'a currency)-3-decanol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -407240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     586.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-105940.0
 }

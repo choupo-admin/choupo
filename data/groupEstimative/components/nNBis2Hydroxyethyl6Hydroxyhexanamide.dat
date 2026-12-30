@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-bis(2-hydroxyethyl)-6-oxidanyl-hexanamide" "6-hydroxy-n,n-bis(2-hydroxyethyl)hexanamide" "hexanamide, 6-hydroxy-n,n-bis(2-hydroxyethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -751470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     740.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-395280.0
 }

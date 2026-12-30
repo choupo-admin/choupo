@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[1-(2-hydroxy-2-oxoethyl)cyclohexyl]ethanoic acid" "cyclohexanediacetic acid" "1,1-cyclohexane diacetic acid" "1,1-cyclohexanediaceticacid" "[1-(carboxymethyl)cyclohexyl]acetic acid" "2-[1-(carboxymethyl)cyclohexyl]acetic acid" "2-[(carboxymethyl)cyclohexyl]acetic acid" "yqpchpbgaalcrt-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -880710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     690.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-635540.0
 }

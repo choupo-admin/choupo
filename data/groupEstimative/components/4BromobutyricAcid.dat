@@ -35,6 +35,7 @@ groups
 aliases     ( "4-bromanylbutanoic acid" "4-bromobutanoic acid" "4-bromo-n-butyric acid" "butanoic acid, 4-bromo-" "4-bromobutyricacid" "butyric acid, 4-bromo-" "gamma-bromobutyric acid" "gamma-bromobutanoic acid" "grhqdjdrgzfipo-uhfffaoysa-" "q408" "4-bromobutyric acid; 4-bromobutanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -449830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     415.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-346790.0
 }

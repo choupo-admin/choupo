@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-methoxyphenyl)methanamine" "benzenemethanamine, 4-methoxy-" "p-methoxybenzylamine" "anisylamine" "4-methoxy-benzylamine" "benzylamine, p-methoxy-" "4-aminomethyl-anisole" "4-methoxybenzyl amine" "(4-methoxyphenyl)methylamine" "1-(4-methoxyphenyl)methanamine" "4-methoxylbenzylamine" "4-(aminomethyl)anisole" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -81820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     417.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=80710.0
 }

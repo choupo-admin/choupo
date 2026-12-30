@@ -35,6 +35,7 @@ groups
 aliases     ( "(3e,11z)-8,16-bis(2-oxidanylidenepropyl)-1,9-dioxacyclohexadeca-3,11-diene-2,5,10,13-tetrone" "(3e,11z)-8,16-bis(2-oxopropyl)-1,9-dioxacyclohexadeca-3,11-diene-2,5,10,13-tetrone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1478670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     905.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1002180.0
 }

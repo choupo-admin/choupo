@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanaphthalene" "2-benzazine" "benzo[c]pyridine" ".beta.-quinoline" "isochinolin" "beta-quinoline" "benzo(c)pyridine" "2-benzanine" "3,4-benzopyridine" "isq" "agn-pc-03g819" "21364-46-5 (hydrochloride)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   231300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     303.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=321010.0
 }

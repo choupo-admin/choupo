@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl 3-methoxy-4-oxidanyl-benzoate" "butyl vanillate" "butyl 4-hydroxy-3-methoxybenzoate" "benzoic acid,4-hydroxy-3-methoxy-, butyl ester" "4-hydroxy-3-methoxybenzoic acid, butyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -692760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     599.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-417050.0
 }

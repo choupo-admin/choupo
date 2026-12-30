@@ -35,6 +35,7 @@ groups
 aliases     ( "1,4-bis[bis(chloranyl)methyl]-2,3,5,6-tetrakis(chloranyl)benzene" "p-xylene, alpha,alpha,alpha',alpha',2,3,5,6-octachloro-" "p-xylene, .alpha.,.alpha.,.alpha.',.alpha.',2,3,5,6-octachloro-," );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -165750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     578.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-19580.0
 }

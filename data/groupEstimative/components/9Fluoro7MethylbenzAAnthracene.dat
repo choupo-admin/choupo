@@ -35,6 +35,7 @@ groups
 aliases     ( "9-fluoranyl-7-methyl-benzo[a]anthracene" "6-fluoro-10-methyl-1,2-benzanthracene" "benz(a)anthracene, 9-fluoro-7-methyl-" "9-fluoro-7-methylbenz[a]anthracene" "benz[a]anthracene, 9-fluoro-7-methyl-" "9-fluoro-7-methyltetraphene" "9-fluoro-7-methylbenzo[a]anthracene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   132260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     470.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=308130.0
 }

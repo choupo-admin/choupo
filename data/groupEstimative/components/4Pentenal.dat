@@ -35,6 +35,7 @@ groups
 aliases     ( "pent-4-enal" "pent-4-en-1-al" "qumsujwruhpeej-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -106680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     364.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-20460.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-hydroxy-2-oxoethylsulfanyl)ethanoic acid" "2,2'-thiodiacetic acid" "acetic acid, thiodi-" "2,2'-thiodiglycolic acid" "thiodi(acetic acid)" "mercaptodiacetic acid" "tdga" "(carboxymethylthio)acetic acid" "dicarboxymethyl sulfide" "acetic acid, 2,2'-thiobis-" "dicarboxydimethyl sulfide" "2,2'-thiobisacetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -784560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     479.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-671900.0
 }

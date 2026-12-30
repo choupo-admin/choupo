@@ -35,6 +35,7 @@ groups
 aliases     ( "3-[3,5-bis(iodanyl)-4-oxidanyl-phenyl]-2-phenyl-propanoic acid" "biliselectan" "biliselktan" "biliognost" "bilitrast" "biselectan" "coletrast" "iodobil" "jodobil" "pheniodol" "priodax" "tenamid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -281930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     696.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-103750.0
 }

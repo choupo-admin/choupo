@@ -35,6 +35,7 @@ groups
 aliases     ( "m-ethoxyphenol" "phenol, 3-ethoxy-" "phenol, m-ethoxy-" "resorcinol monoethyl ether" "3-ethoxy-phenol" "phenol, m-ethoxy- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -281450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     398.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-130730.0
 }

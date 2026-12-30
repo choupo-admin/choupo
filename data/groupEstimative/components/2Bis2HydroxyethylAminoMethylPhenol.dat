@@ -35,6 +35,7 @@ groups
 aliases     ( "phenol, 2-((bis(2-hydroxyethyl)amino)methyl)-" "phenol, 2(or 4)-((bis(2-hydroxyethyl)amino)methyl)-" "phenol, 2(or 4)-[[bis(2-hydroxyethyl)amino]methyl]-" "(bis(2-hydroxyethyl)amino)-o-cresol" "2,2'-((2-hydroxybenzyl)azanediyl)diethanol" "alpha-(bis(2-hydroxyethyl)amino)-o(or p)-cresol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -448080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     622.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-163330.0
 }

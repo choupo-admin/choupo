@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(chloromethyl)-1,4-di(propan-2-yl)benzene" "2,5-diisopropylbenzyl chloride" "benzene, 2-(chloromethyl)-1,4-bis(1-methylethyl)-" "3,6-diisopropylbenzyl chloride" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -124360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     557.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=134920.0
 }

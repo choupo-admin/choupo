@@ -35,6 +35,7 @@ groups
 aliases     ( "5-fluoranyl-2-methyl-benzoic acid" "2-methyl-5-fluorobenzoic acid" "3-fluoro-6-methylbenzoic acid" "5-fluoro-o-toluic acid" "5-fluoro-2-methylbenzoicacid" "benzoic acid, 5-fluoro-2-methyl-" "33184-16-6 5-fluoro-2-methylbenzoic acid" "5 fluoro 2 methylbenzoic acid" "5-fluoro-2-methyl benzoic acid" "5-fluoro-2-methyl-benzoic acid" "wt197" "l821" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -541240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     433.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-429090.0
 }

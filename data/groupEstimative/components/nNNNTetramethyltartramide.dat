@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n,n',n'-tetramethyl-2,3-bis(oxidanyl)butanediamide" "2,3-dihydroxy-n,n,n',n'-tetramethylbutanediamide" "n,n,n',n'-tetramethyl-d-tartramide" "weinsaeure-bis-dimethylamid" "(r,r)-(+)-n,n,n',n'-tetramethyltartardiamide" "2,3-dihydroxy-n,n-dimethyl-n',n'-dimethylbutane-1,4-diamide" "butanediamide, 2,3-dihydroxy-n,n,n',n'-tetramethyl-, [r-(r*,r*)]-" "2,3-dihydroxy-n,n,n inverted exclamation mark ,n inverted exclamation mark -tetramethyl-succinamide" "butanediamide,2,3-dihydroxy-n,n,n',n'-tetramethyl-, [r-(r*,r*)]- (9ci);(+)-l-tartaric acidbis(n,n-dimethylamide);(r,r)-tartaric acid n,n,n',n'-tetramethyldiamide;n,n,n',n'-tetramethyl-(r,r)-tartaramide;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -613570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     635.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-298320.0
 }

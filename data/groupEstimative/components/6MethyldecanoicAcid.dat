@@ -35,6 +35,7 @@ groups
 aliases     ( "decanoic acid, 6-methyl-" "6-methyl-decanoic acid" "decanoic acid,6-methyl-" "capricacid, e-methyl- (4ci); 6-methyldecanoicacid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -625920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     628.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-304610.0
 }

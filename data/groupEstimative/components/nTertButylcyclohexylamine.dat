@@ -35,6 +35,7 @@ groups
 aliases     ( "n-tert-butylcyclohexanamine" "(tert-butyl)cyclohexylamine" "n-(tert-butyl)cyclohexanamine" "cyclohexanamine,n-(1,1-dimethylethyl)-" "cyclohexylamine,n-tert-butyl- (7ci); n-tert-butyl-n-(cyclohexyl)amine;n-tert-butylcyclohexylamine; tert-butylcyclohexylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -150690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     516.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=150000.0
 }

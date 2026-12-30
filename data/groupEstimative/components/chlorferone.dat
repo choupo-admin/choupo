@@ -35,6 +35,7 @@ groups
 aliases     ( "3-chloranyl-4-methyl-7-oxidanyl-chromen-2-one" "3-chloro-7-hydroxy-4-methyl-2h-chromen-2-one" "3-chloro-4-methyl-7-hydroxycoumarin" "7-hydroxy-4-methyl-3-chlorocoumarin" "2h-1-benzopyran-2-one, 3-chloro-7-hydroxy-4-methyl-" "3-chloro-7-hydroxy-4-methylchromen-2-one" "3-chloro-4-methylumbelliferone" "3-chloro-7-hydroxy-4-methylcoumarin" "coumarin, 3-chloro-7-hydroxy-4-methyl-" "3-chloro-7-hydroxy-4-methyl-2-benzopyrone" "chlorferron" "y-4-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -400860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     426.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-249560.0
 }

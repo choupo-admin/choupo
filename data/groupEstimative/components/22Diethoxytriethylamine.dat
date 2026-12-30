@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-diethoxy-n,n-diethyl-ethanamine" "2,2-diethoxy-n,n-diethylethanamine" "2,2-diethoxyethyl(diethyl)amine" "diethylaminoacetaldehyde diethylacetal" "diethylaminoacetaldehyde diethyl acetal" "(diethylamino)acetaldehyde diethyl acetal" "ethanamine, 2,2-diethoxy-n,n-diethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -451920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     574.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-68340.0
 }

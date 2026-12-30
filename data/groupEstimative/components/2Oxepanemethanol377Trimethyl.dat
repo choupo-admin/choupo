@@ -35,6 +35,7 @@ groups
 aliases     ( "(3,7,7-trimethyloxepan-2-yl)methanol" "3,7,7-trimethyloxepane-2-methanol" "2-oxepanemethanol,3,7,7-trimethyl-" "2-hydroxymethyl-3,7,7-trimethyloxepane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -511240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     519.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-198180.0
 }

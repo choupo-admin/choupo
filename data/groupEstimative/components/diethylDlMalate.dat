@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl 2-oxidanylbutanedioate" "diethyl 2-hydroxybutanedioate" "diethyl malate" "ethyl malate" "diethyl 2-hydroxysuccinate" "diethyl (1)-malate" "diethyl hydroxybutanedioate" "butanedioic acid, hydroxy-, diethyl ester" "butanedioic acid, 2-hydroxy-, 1,4-diethyl ester" "butanedioic acid, hydroxy-, diethyl ester, (.+/-.)-" "l-(-)-malic acid diethyl ester" "diethyll-(-)-malate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1000520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     611.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-743520.0
 }

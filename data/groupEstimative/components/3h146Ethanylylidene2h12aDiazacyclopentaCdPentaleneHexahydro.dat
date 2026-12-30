@@ -35,6 +35,7 @@ groups
 aliases     ( "3h-1,4,6-ethanylylidene-2h-1,2a-diazacyclopenta[cd]pentalene, hexahydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   259790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     -15.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=611420.0
 }

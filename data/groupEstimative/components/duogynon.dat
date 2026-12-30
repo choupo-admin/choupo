@@ -35,6 +35,7 @@ groups
 aliases     ( "(8s,9s,10r,13s,14s,17s)-17-ethanoyl-10,13-dimethyl-1,2,6,7,8,9,11,12,14,15,16,17-dodecahydrocyclopenta[a]phenanthren-3-one;[(8r,9s,13s,14s,17s)-13-methyl-17-oxidanyl-6,7,8,9,11,12,14,15,16,17-decahydrocyclopenta[a]phenanthren-3-yl] benzoate" "limovanil" "duogynon forte" "duogynon simplex" "estroprogyn" "jephagynon" "klimovan" "menstrogen forte" "synovex c" "tonevex s" "implus s" "implus-c" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -896910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1383.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=52110.0
 }

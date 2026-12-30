@@ -35,6 +35,7 @@ groups
 aliases     ( "hexane-2,3-dione" "acetylbutyryl" "acetyl butyryl" "methyl propyl diketone" "butyryl acetyl" "2,3-hexanodione;methyl propyl diketone;methylpropyldiketone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -392330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     443.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-258200.0
 }

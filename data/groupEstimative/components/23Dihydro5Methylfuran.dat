@@ -35,6 +35,7 @@ groups
 aliases     ( "5-methyl-2,3-dihydrofuran" "2-methyl-4,5-dihydrofuran" "4,5-dihydro-2-methylfuran" "4,5-dihydrosylvan" "furan, 2,3-dihydro-5-methyl-" "4,5-dihydro-2-methyl furan" "furan,2,3-dihydro-5-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -151400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     247.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-30310.0
 }

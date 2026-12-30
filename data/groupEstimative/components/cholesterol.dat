@@ -35,6 +35,7 @@ groups
 aliases     ( "(3S,8S,9S,10R,13R,14S,17R)-10,13-dimethyl-17-[(2R)-6-methylheptan-2-yl]-2,3,4,7,8,9,11,12,14,15,16,17-dodecahydro-1H-cyclopenta[a]phenanthren-3-ol" "(-)-Cholesterol" "(3β)-Cholest-5-en-3-ol" "3β-hydroxycholest-5-ene" "5:6-cholesten-3β-ol" "Cholest-5-en-3-ol (3β)-" "cholest-5-en-3β-ol" "cholesterin" "cholesteryl alcohol" "dythol" "lidinit" "lidinite" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -487230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     946.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=203480.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "dodecanoic acid;2-ethylhexanoic acid;propane-1,2,3-triol" "dodecanoic acid, mixed esters with 2-ethylhexanoic acid and trimethylolpropane" "trimethylolpropane, triesters with 2-ethylhexanoic acid and dodecanoic acid" "dodecanoic acid; 2-ethylhexanoic acid; glycerol" "dodecanoic acid; 2-ethylhexanoic acid; propane-1,2,3-triol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1909080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1507.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1169900.0
 }

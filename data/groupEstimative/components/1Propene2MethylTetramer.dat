@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,4,4,6,6,8-heptamethylnonane" "nonane, 2,2,4,4,6,6,8-heptamethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -405100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     653.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=89920.0
 }

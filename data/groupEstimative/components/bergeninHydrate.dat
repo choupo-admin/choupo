@@ -40,6 +40,7 @@ groups
 aliases     ( "(2r,3s,4s,4ar,10bs)-2-(hydroxymethyl)-9-methoxy-3,4,8,10-tetrakis(oxidanyl)-3,4,4a,10b-tetrahydro-2h-pyrano[3,2-c]isochromen-6-one;hydrate" "bergenin monohydrate" "pyrano(3,2-c)(2)benzopyran-6(2h)-one, 3,4,4a,10b-tetrahydro-3,4,8,10-tetrahydroxy-2-(hydroxymethyl)-9-methoxy-, hydrate" "477-90-7 (parent)" "c14h16o9.h2o" "(2r,3s,4s,4ar,10bs)-3,4,8,10-tetrahydroxy-2-(hydroxymethyl)-9-methoxy-3,4,4a,10b-tetrahydro-2h-pyrano[3,2-c]isochromen-6-one hydrate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1426930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     725.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-962670.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "heptane, 3-(chloromethyl)-" "2-ethylhexyl chloride" "3-chloromethylheptane" "hexane, 1-chloro-2-ethyl-" "hexane, 1-chloro-2-ethyl-," "wlvcbamxymwglj-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -229470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     491.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=2110.0
 }

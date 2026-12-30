@@ -35,6 +35,7 @@ groups
 aliases     ( "n-caproamide" "caproamide" "capronamide" "hexamide" "hexylamide" "n-hexanamide" "hexamide (van)" "hexanoamide" "n-capronamide" "n-caproic amide" "hexanoic acid amide" "hexanoic acid, amide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -245960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     468.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-62830.0
 }

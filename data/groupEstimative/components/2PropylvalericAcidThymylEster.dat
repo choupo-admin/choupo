@@ -35,6 +35,7 @@ groups
 aliases     ( "(5-methyl-2-propan-2-yl-phenyl) 2-propylpentanoate" "thymyl 2-propylvalerate" "valeric acid, 2-propyl-, thymyl ester" "pentanoic acid, 2-propyl-, thymyl ester" "(5-methyl-2-propan-2-ylphenyl) 2-propylpentanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -529100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     770.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-121420.0
 }

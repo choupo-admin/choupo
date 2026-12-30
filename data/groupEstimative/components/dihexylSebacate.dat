@@ -35,6 +35,7 @@ groups
 aliases     ( "dihexyl decanedioate" "di-n-hexyl sebacate" "decanedioic acid, dihexyl ester" "decanedioic acid,1,10-dihexyl ester" "decanedioicacid, dihexyl ester (9ci); sebacic acid, dihexyl ester (7ci,8ci); dihexyldecanedioate; dihexyl sebacate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1131970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1115.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-486380.0
 }

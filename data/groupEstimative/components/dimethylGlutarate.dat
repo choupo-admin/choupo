@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethyl pentanedioate" "glutaric acid dimethyl ester" "pentanedioic acid, dimethyl ester" "glutaric acid, dimethyl ester" "dbe-5 dibasic ester" "dbe 5" "pentanedioic acid, 1,5-dimethyl ester" "dimethyl pentane-1,5-dioate" "pentanedioic acid dimethyl ester" "glutaric acid, dimethyl ester (8ci)" "m320" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -822370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     531.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-612680.0
 }

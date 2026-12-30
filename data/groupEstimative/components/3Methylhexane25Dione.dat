@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methyl-2,5-hexanedione" "2,5-hexanedione, 3-methyl-" "3-methyl-hexane-2,5-dione" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -418250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     472.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-252220.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-acetyloxyethyl ethanoate" "1,2-diacetoxyethane" "ethylene diacetate" "ethylene glycol diacetate" "1,2-ethanediol, diacetate" "ethylene glycol, diacetate" "1,2-ethanediol diacetate" "ethanediol diacetate" "ethylene diethanoate" "aptex donor h-plus" "ethylene di(acetate)" "2-acetyloxyethyl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -801730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     492.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-621100.0
 }

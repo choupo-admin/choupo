@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[4-(3-benzo[b][1]benzazepin-11-ylpropyl)piperazin-1-yl]ethanol" "nisidana" "opipramol g" "insidon" "opipramol [inn:ban]" "opipramolum [inn-latin]" "n-(3-(4-(2-hydroxyethyl)piperazino)propyl)iminostilbene" "n-[3-[4-(2-hydroxyethyl)piperazino]propyl]iminostilbene" "4-(3-(5h-dibenz(b,f)azepin-5-yl)propyl)-1-piperazineethanol" "4-[3-(5h-dibenz[b,f]azepin-5-yl)propyl]-1-piperazineethanol" "5h-dibenz(b,f)azepine, 5-(3-(4-(2-hydroxyethyl)-1-piperazinyl)propyl)-" "opipramolum" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   226490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     792.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=710740.0
 }

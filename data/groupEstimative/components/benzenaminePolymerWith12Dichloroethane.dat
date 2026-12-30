@@ -35,6 +35,7 @@ groups
 aliases     ( "aniline;1,2-bis(chloranyl)ethane" "aniline; 1,2-dichloroethane" "aniline, ethylene dichloride polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -81230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     587.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=66720.0
 }

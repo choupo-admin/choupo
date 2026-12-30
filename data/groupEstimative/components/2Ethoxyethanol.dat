@@ -35,6 +35,7 @@ groups
 aliases     ( "cellosolve" "oxitol" "ethanol, 2-ethoxy-" "ethyl cellosolve" "ethylene glycol monoethyl ether" "ethyl glycol" "ethylene glycol ethyl ether" "emkanol" "hydroxy ether" "dowanol ee" "beta-ethoxyethanol" "cellosolve solvent" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -410340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     373.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-259020.0
 }

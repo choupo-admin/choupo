@@ -35,6 +35,7 @@ groups
 aliases     ( "1,3,5-trimethyl-2-[(2,4,6-trimethylphenyl)methyl]benzene" "1,1'-methylenebis(2,4,6-trimethylbenzene)" "benzene, 1,1'-methylenebis[2,4,6-trimethyl-" "benzene,1'-methylenebis[2,4,6-trimethyl-" "benzene,1,3,5-trimethyl-2-[(2,4,6-trimethylphenyl)methyl]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -31250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     646.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=276140.0
 }

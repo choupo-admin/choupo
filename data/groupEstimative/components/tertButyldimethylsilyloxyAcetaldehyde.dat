@@ -40,6 +40,7 @@ groups
 aliases     ( "2-[tert-butyl(dimethyl)silyl]oxyethanal" "2-(tert-butyldimethylsilyloxy)acetaldehyde" "2-((tert-butyldimethylsilyl)oxy)acetaldehyde" "2-[tert-butyl(dimethyl)silyl]oxyacetaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -546620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     585.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-289960.0
 }

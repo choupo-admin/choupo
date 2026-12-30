@@ -35,6 +35,7 @@ groups
 aliases     ( "propyl 2-bromanylbutanoate" "butyric acid, 2-bromo-, propyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -484040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     521.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-290430.0
 }

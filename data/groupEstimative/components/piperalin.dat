@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(2-methylpiperidin-1-yl)propyl 3,4-bis(chloranyl)benzoate" "pipron" "benzoic acid, 3,4-dichloro-, 3-(2-methyl-1-piperidinyl)propyl ester" "3-(2-methylpiperidino)propyl 3,4-dichlorobenzoate" "gamma-(2-methylpiperidino)propyl 3,4-dichlorobenzoate" "3-(2-methylpiperidin-1-yl)propyl 3,4-dichlorobenzoate" "1-piperidinepropanol, 2-methyl-, 3,4-dichlorobenzoate (ester)" "benzoic acid, 3,4-dichloro-, 3-(2-methylpiperidino)propyl ester" "3,4-dichlorobenzoic acid, 3-(2-methylpiperidino)propyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -380730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     744.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-9910.0
 }

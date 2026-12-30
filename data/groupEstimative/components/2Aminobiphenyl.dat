@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylaniline" "2-biphenylamine" "2-aminodiphenyl" "[1,1'-biphenyl]-2-amine" "o-aminobiphenyl" "biphenyl-2-ylamine" "o-biphenylamine" "o-aminodiphenyl" "o-phenylaniline" "biphenyl-2-amine" "2-biphenylylamine" "(1,1'-biphenyl)-2-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   204370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     456.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=331800.0
 }

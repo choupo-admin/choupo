@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[1-(4-chlorophenyl)-1-phenyl-ethoxy]-n,n-dimethyl-ethanamine" "contristamine" "clorfenossamina [dcit]" "chlorphenoxamine [inn:ban]" "chlorphenoxaminum [inn-latin]" "2-(1-(4-chlorophenyl)-1-phenylethoxy)-n,n-dimethylethanamine" "p-chlor-.alpha.-methyl-diphenhydramin" "2-(1-(p-chlorophenyl)-1-phenylethoxy)-n,n-dimethylethylamine" "p-chlor-alpha-methyl-diphenhydramin [german]" "2-[1-(4-chlorophenyl)-1-phenylethoxy]-n,n-dimethylethanamine" "ethylamine, 2-[1-(p-chlorophenyl)-1-phenylethoxy]-n,n-dimethyl-" "beta-dimethylamino-aethyl-(p-chlor-alpha-methylbenzhydryl)-aether [german]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -42440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     660.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=312560.0
 }

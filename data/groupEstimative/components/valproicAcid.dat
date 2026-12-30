@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propylpentanoic acid" "depakine" "depakene" "dipropylacetic acid" "valproate" "ergenyl" "2-propylvaleric acid" "convulex" "mylproin" "pentanoic acid, 2-propyl-" "di-n-propylacetic acid" "myproic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -564000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     511.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-329870.0
 }

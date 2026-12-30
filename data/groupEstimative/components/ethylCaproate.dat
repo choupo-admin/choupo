@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl hexanoate" "hexanoic acid, ethyl ester" "ethyl hexoate" "capronic ether absolute" "caproic acid ethyl ester" "hexanoic acid ethyl ester" "ethyl hexanoate (caproate)" "acetic acid, butyl-, ethyl ester" "ethyl hexanoate (caproate) (natural)" "hexanoic acid, ethyl ester, mixt. with soybean oil epoxide" "ethyl butyl acetate" "caproic acid ethylester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -525730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     518.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-293890.0
 }

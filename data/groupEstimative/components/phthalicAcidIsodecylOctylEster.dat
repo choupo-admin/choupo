@@ -35,6 +35,7 @@ groups
 aliases     ( "o2-(8-methylnonyl) o1-octyl benzene-1,2-dicarboxylate" "1,2-benzenedicarboxylic acid, isodecyl octyl ester" "1,2-benzenedicarboxylic acid, 1-isodecyl 2-octyl ester" "dinopol ido" "octyl isodecyl phthalate" "isodecyl octyl phthalate" "1,2-benzenedicarboxylicacid, 1-isodecyl 2-octyl ester" "2-o-(8-methylnonyl) 1-o-octyl benzene-1,2-dicarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -994750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1149.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-352360.0
 }

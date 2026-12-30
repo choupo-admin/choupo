@@ -40,6 +40,7 @@ groups
 aliases     ( "4-[diethoxy(methyl)silyl]butanenitrile" "4-(diethoxymethylsilyl)butyronitrile" "(3-cyanopropyl)diethoxy(methyl) silane" "butyronitrile, 4-(diethoxymethylsilyl)-" "silane, (3-cyanopropyl)diethoxy(methyl)-" "diethoxy-3-kyanpropyl-methylsilan" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -440270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     661.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-156680.0
 }

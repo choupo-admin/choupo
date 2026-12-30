@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranyl-2-[(5-chloranyl-2-oxidanyl-phenyl)methyl]phenol" "dichlorophene" "2,2'-methylenebis(4-chlorophenol)" "dichlorofen" "dichlorphen" "trivex" "anthiphen" "antiphen" "cordocel" "dicestal" "didroxan" "didroxane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -247630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     556.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-68960.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethylpropanamide" "propanamide, n,n-dimethyl-" "propionamide, n,n-dimethyl-" "dimethylamide of propionic acid" "propionamide, n,n-dimethyl" "mbhinsulenhcmf-uhfffaoysa-" "propionamide,n,n-dimethyl- (6ci,7ci,8ci);dmp;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -191580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     393.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-26920.0
 }

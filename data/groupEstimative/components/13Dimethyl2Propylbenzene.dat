@@ -35,6 +35,7 @@ groups
 aliases     ( "1,3-dimethyl-2-propyl-benzene" "1,3-dimethyl-2-n-propylbenzene" "benzene, 1,3-dimethyl-2-propyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -56780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     465.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=134890.0
 }

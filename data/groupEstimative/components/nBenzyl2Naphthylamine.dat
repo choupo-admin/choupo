@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(phenylmethyl)naphthalen-2-amine" "n-benzylnaphthalen-2-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   311920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     530.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=503490.0
 }

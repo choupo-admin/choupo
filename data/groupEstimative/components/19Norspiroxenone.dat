@@ -35,6 +35,7 @@ groups
 aliases     ( "(8r,9s,10r,13s,14s,17r)-13-methylspiro[1,2,6,7,8,9,10,11,12,14,15,16-dodecahydrocyclopenta[a]phenanthrene-17,2'-oxolane]-3-one" "l 586.153" "2',3'-alpha-tetrahydrofuran-2'-spiro-17-(estr-4-en-3-one)" "spiro(estr-4-ene-17,2'(3'h)-furan)-3-one, 4',5'-dihydro-, (17r)-" "spiro(estr-4-ene-17,2'(3'h)-furan)-3-one, 4',5'-dihydro-,(17" "a)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -362980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     565.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=150020.0
 }

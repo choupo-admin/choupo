@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-di(butanoyloxy)propyl butanoate" "glyceryl tributyrate" "glycerol tributyrate" "tributyrinine" "tributin" "butanoic acid, 1,2,3-propanetriyl ester" "butyryl triglyceride" "1,2,3-tributyrylglycerol" "tributyroin" "butyrin" "tri-n-butyrin" "glyceroltributyrin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1310050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     884.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-858130.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3,5-bis(bromanyl)benzoic acid" "benzoic acid, 3,5-dibromo-" "3,5-dibromobenzoicacid" "benzoicacid, 3,5-dibromo-" "buttpark 99\57-19" "q650" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -271830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     465.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-214060.0
 }

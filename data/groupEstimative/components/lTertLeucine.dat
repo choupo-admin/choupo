@@ -35,6 +35,7 @@ groups
 aliases     ( "(2s)-2-azanyl-3,3-dimethyl-butanoic acid" "l-valine,3-methyl" "(2s)-2-amino-3,3-dimethylbutanoic acid" "3-methyl-l-valin" "(s)-2-amino-3,3-dimethylbutyric acid" "l-alpha-tert-butylglycine" "(s)-2-amino-3,3-dimethylbutanoic acid" "l-2-amino-3,3-dimethylbutanoic acid" "3-methyl-l-valine" "l-tert leucine" "t-leucine" "t-butyl glycine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -497680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     446.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-277420.0
 }

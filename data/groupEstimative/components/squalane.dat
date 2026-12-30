@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6,10,15,19,23-hexamethyltetracosane" "cosbiol" "perhydrosqualene" "robane" "dodecahydrosqualene" "spinacane" "vitabiosol" "hexamethyltetracosane" "tetracosane, 2,6,10,15,19,23-hexamethyl-" "hexamethyl tetracosane" "squalan" "squalane (nf)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -694210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1267.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=187080.0
 }

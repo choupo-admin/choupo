@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methoxy-n,n-dimethyl-bicyclo[2.2.1]heptan-2-amine" "bicyclo(2.2.1)heptan-2-amine, 3-methoxy-n,n-dimethyl-, (endo,endo)-" "bicyclo[2.2.1]heptan-2-amine,3-methoxy-n,n-dimethyl-(endo,endo)-" "(1s,2s,3s,4r)-3-methoxy-n,n-dimethylbicyclo[2.2.1]heptan-2-amine" "bicyclo(2.2.1)heptan-2-amine, 3-methoxy-n,n-dimethyl-, (2-endo,3-exo)-" "bicyclo[2.2.1]heptan-2-amine,3-methoxy-n,n-dimethyl-(2-endo,3-exo-)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -215660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     327.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=133080.0
 }

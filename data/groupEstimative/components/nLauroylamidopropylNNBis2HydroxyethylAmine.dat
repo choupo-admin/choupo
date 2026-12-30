@@ -35,6 +35,7 @@ groups
 aliases     ( "n-[3-[bis(2-hydroxyethyl)amino]propyl]dodecanamide" "n-(3-(bis(2-hydroxyethyl)amino)propyl)dodecanamide" "n-{3-[bis(2-hydroxyethyl)amino]propyl}dodecanamide" "dodecanamide, n-(3-(bis(2-hydroxyethyl)amino)propyl)-" "dodecanamide, n-[3-[bis(2-hydroxyethyl)amino]propyl]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -731530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1081.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-93290.0
 }

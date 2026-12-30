@@ -35,6 +35,7 @@ groups
 aliases     ( "4,5-benzotricyclo[4.1.0.01,3]hept-4-ene" "1,2,2a,6b-tetrahydrodicyclopropa[a,b]indene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   212970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     190.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=369680.0
 }

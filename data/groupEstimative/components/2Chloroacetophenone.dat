@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(2-chlorophenyl)ethanone" "o-chloroacetophenone" "acetophenone, 2'-chloro-" "ethanone, 1-(2-chlorophenyl)-" "1-(2-chlorophenyl)ethan-1-one" "o-chloroacetophonone" "1-(2-chloro-phenyl)-ethanone" "1-acetyl-2-chlorobenzene" "o-chlorobenzoyl group" "2-acetylchlorobenzene" "2-chlorophenyl ethanone" "ortho-chlorobenzoyl group" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -111710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     415.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-21590.0
 }

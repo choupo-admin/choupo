@@ -35,6 +35,7 @@ groups
 aliases     ( "spiro[1,3-dioxolane-2,1'-indene]" "indenone ethyl ene ketal" "spiro[1,3-dioxolane-2,1'-[1h]indene](9ci)" "spiro[1,3-dioxolane-2,1'-indene](6ci,8ci); 1h-inden-1-one, cyclic 1,2-ethanediyl acetal; inden-1-one ethyleneketal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -76510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     283.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=113860.0
 }

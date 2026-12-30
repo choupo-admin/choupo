@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-dodecoxyethoxy)ethanol" "2-(2-dodecyloxyethoxy)ethanol" "decyldiglycol" "dodecyldiglycol" "ethanol, 2-[2-(dodecyloxy)ethoxy]-" "2-(2-(dodecyloxy)ethoxy)ethanol" "2-(2-decyloxyethoxy)ethanol" "diethylene glycol monodecyl ether" "c10e2" "c12e2" "2-[2-(dodecyloxy)ethoxy]ethanol" "2-(2-dodecyloxyethoxy)ethan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -790240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     852.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-262980.0
 }

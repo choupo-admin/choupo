@@ -35,6 +35,7 @@ groups
 aliases     ( "thapsic acid" "1,14-tetradecanedicarboxylic acid" "1,16-hexadecanedioic acid" "hexadecane-1,16-dioic acid" "n-tetradecane-.omega.,.omega.'-dicarboxylic acid" "1,16-hexadecanedioate" "thapsate" "hexadecanedioic" "a,w-tetradecanedicarboxylate" "1,14-tetradecanedicarboxylate" "a,w-tetradecanedicarboxylic acid" "n-tetradecane-w,w'-dicarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1074110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     885.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-603980.0
 }

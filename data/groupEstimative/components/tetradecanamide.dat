@@ -35,6 +35,7 @@ groups
 aliases     ( "myristamide" "myristic amide" "tetradecylamide" "myristic acid amide" "myristicamide" "tetradecanoic acid amide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -411080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     779.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=4530.0
 }

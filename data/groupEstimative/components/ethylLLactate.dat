@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl (2s)-2-oxidanylpropanoate" "ethyl (2s)-2-hydroxypropanoate" "ethyl (s)-2-hydroxypropionate" "propanoic acid, 2-hydroxy-, ethyl ester, (2s)-" "l-ethyl lactate" "(-)-ethyl (s)-2-hydroxypropionate" "2-hydroxy-(2s)-propanoic acid ethyl ester" "l-lactic acid ethyl ester" "(-)-ethyl l-lactate" "2-hydroxy-propionic acid ethyl ester" "(s)-(-)-2-hydroxypropionic acid ethyl ester" "ethyl l-(-)-lactate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -621320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     443.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-458410.0
 }

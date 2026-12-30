@@ -35,6 +35,7 @@ groups
 aliases     ( "2-tetradecylicosan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -902600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1521.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=96140.0
 }

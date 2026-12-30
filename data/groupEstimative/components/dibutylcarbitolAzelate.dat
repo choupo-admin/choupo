@@ -35,6 +35,7 @@ groups
 aliases     ( "bis[2-(2-butoxyethoxy)ethyl] nonanedioate" "nonanedioic acid, bis(2-(2-butoxyethoxy)ethyl) ester" "nonanedioic acid, bis[2-(2-butoxyethoxy)ethyl] ester" "nonanedioic acid, 1,9-bis(2-(2-butoxyethoxy)ethyl) ester" "nonanedioic acid, 1,9-bis[2-(2-butoxyethoxy)ethyl] ester" "nonanedioic acid bis[2-(2-butoxyethoxy)ethyl] ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1722770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1277.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-881120.0
 }

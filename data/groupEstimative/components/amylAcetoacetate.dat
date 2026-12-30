@@ -35,6 +35,7 @@ groups
 aliases     ( "pentyl 3-oxidanylidenebutanoate" "pentyl acetoacetate" "pentyl 3-oxobutanoate" "acetoacetic acid amyl ester" "acetoacetic acid n-amyl ester" "acetoacetic acid pentyl ester" "acetoacetic acid, n-amyl ester" "idzaupymmssvhp-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -658950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     584.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-414390.0
 }

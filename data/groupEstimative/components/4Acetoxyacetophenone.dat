@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-ethanoylphenyl) ethanoate" "4-acetylphenyl acetate" "4-acetoxyacetophenone" "(4-acetylphenyl) acetate" "ethanone, 1-(4-(acetyloxy)phenyl)-" "ethanone, 1-[4-(acetyloxy)phenyl]-" "p-acetylphenyl acetate" "4-acetoxy-acetophenone" "acetic acid (4-acetylphenyl) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -454530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     510.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-303190.0
 }

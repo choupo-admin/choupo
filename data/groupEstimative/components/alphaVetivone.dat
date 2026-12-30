@@ -35,6 +35,7 @@ groups
 aliases     ( "(4r,4as)-4,4a-dimethyl-6-propan-2-ylidene-4,5,7,8-tetrahydro-3h-naphthalen-2-one" "isonootkatone" "isonootkaton" "2(3h)-naphthalenone, 4,4a,5,6,7,8-hexahydro-4,4a-dimethyl-6-(1-methylethylidene)-, (4r,4as)-" " inverted exclamation mark-vetivone" "(4r-cis)-4,4a,5,6,7,8-hexahydro-4,4a-dimethyl-6-(1-methylethylidene)naphthalen-2(3h)-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -241880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     554.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=77680.0
 }

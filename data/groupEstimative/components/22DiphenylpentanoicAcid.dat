@@ -35,6 +35,7 @@ groups
 aliases     ( "diphenylpropylacetic acid" "2,2-diphenylvaleric acid" "valeric acid, 2,2-diphenyl-" "benzeneacetic acid, .alpha.-phenyl-.alpha.-propyl-" "valeric acid,2-diphenyl-" "benzeneacetic acid, a-phenyl-a-propyl-" "benzeneacetic acid, alpha-phenyl-alpha-propyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -280170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     619.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-23990.0
 }

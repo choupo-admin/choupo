@@ -35,6 +35,7 @@ groups
 aliases     ( "13-chloranyltridec-5-ene" "(z)-13-chlorotridec-5-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -210170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     689.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=126870.0
 }

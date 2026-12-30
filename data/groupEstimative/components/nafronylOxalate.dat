@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(diethylamino)ethyl 2-(naphthalen-1-ylmethyl)-3-(oxolan-2-yl)propanoate;ethanedioic acid" "naftidrofuryl oxalate" "2-(diethylamino)ethyl 3-(naphthalen-1-yl)-2-((tetrahydrofuran-2-yl)methyl)propanoate oxalate" "dubimax" "dusodril" "praxilene" "iridus" "nafronyl oxalate (usan)" "alpha-[1-naphthylmethyl]-2-tetrahydrofuranpropionic acid diethylaminoethyl ester" "clarantin" "praxilene (tn)" "prestwick_696" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1302550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1117.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-666710.0
 }

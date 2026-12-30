@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,3-tris(chloranyl)-1,1,1-tris(fluoranyl)propane" "propane, trichlorotrifluoro-" "2,2,3-trichloro-1,1,1-trifluoropropane" "1,2,2-trichloro-3,3,3-trifluoropropane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -758300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     390.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-640160.0
 }

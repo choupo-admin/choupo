@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethylheptan-1-amine" "n,n-dimethylheptylamine" "1-(dimethylamino)heptane" "1-heptanamine, n,n-dimethyl-" "heptyldimethylamine" "1-heptanamine,n,n-dimethyl-" "heptylamine,n,n-dimethyl- (6ci,7ci,8ci); dimethylheptylamine; heptyldimethylamine;n,n-dimethylheptylamine; n-heptyldimethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -161560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     522.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=135680.0
 }

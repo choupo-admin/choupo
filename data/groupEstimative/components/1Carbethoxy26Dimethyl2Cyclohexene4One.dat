@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2,6-dimethyl-4-oxidanylidene-cyclohex-2-ene-1-carboxylate" "ethyl 2,6-dimethyl-4-oxocyclohex-2-ene-1-carboxylate" "ethyl 2,6-dimethyl-4-oxo-2-cyclohexene-1-carboxylate" "agn-pc-04t8qy" "2-cyclohexene-1-carboxylic acid, 2,6-dimethyl-4-oxo-, ethyl ester, cis-" "2-cyclohexene-1-carboxylic acid, 2,6-dimethyl-4-oxo-, ethyl ester" "2-cyclohexene-1-carboxylicacid, 2,6-dimethyl-4-oxo-, ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -645060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     440.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-354150.0
 }

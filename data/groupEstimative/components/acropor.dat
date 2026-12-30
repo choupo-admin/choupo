@@ -35,6 +35,7 @@ groups
 aliases     ( "chloranylethene;prop-2-enenitrile" "acropore" "kanekalon" "modacryle" "dynel" "acropor an" "vinyon n" "dynel nygl" "skhn6" "2-propenenitrile, polymer with chloroethene" "acrylonitrile, polymer with chloroethylene" "chloroethene; prop-2-enenitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   141850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     488.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=183390.0
 }

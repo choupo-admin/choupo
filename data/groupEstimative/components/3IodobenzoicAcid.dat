@@ -35,6 +35,7 @@ groups
 aliases     ( "3-iodanylbenzoic acid" "benzoic acid, 3-iodo-" "m-iodobenzoic acid" "3-iodo-benzoic acid" "benzoic acid, m-iodo-" "3-carboxyiodobenzene" "m-iodobenzioc acid" "benzoic acid, m-iodo- (8ci)" "618-51-9 3-iodobenzoic acid" "2532-18-5 (hydrochloride salt)" "benzoic acid, 3-iodo-;benzoic acid, m-iodo- (8ci);benzoic acid, m-iodo-;m-iodobenzoic acid;sodium 3-iodobenzoate;sodium m-iodobenzoate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -236150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     424.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-174950.0
 }

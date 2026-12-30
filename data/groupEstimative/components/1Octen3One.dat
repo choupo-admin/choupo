@@ -35,6 +35,7 @@ groups
 aliases     ( "oct-1-en-3-one" "vinyl amyl ketone" "amyl vinyl ketone" "pentyl vinyl ketone" "1-octen-3-one solution" "n-amyl vinyl ketone; n-pentyl vinyl ketone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -195600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     489.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-24600.0
 }

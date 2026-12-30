@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[(phenylmethyl)amino]ethylamino]ethanol" "ethanol, 2-((2-((phenylmethyl)amino)ethyl)amino)-" "ethanol, 2-[[2-[(phenylmethyl)amino]ethyl]amino]-" "2-[2-(benzylamino)ethylamino]ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -79130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     610.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=196110.0
 }

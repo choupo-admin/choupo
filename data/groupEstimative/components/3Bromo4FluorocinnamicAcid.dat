@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(3-bromanyl-4-fluoranyl-phenyl)prop-2-enoic acid" "3-bromo-4-fluorocinnamicacid" "3-(3-bromo-4-fluorophenyl)prop-2-enoic acid" "(2e)-3-(3-bromo-4-fluorophenyl)acrylic acid" "3-(3-bromo-4-fluorophenyl)acrylic acid;" "(e)-3-(3-bromo-4-fluorophenyl)acrylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -418330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     517.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-326130.0
 }

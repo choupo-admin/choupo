@@ -35,6 +35,7 @@ groups
 aliases     ( "2-fluoranylbenzoic acid" "o-fluorobenzoic acid" "benzoic acid, 2-fluoro-" "benzoic acid, o-fluoro-" "o-fluorbenzoesaeure" "ofba" "o-fluorbenzoesaeure [german]" "2-fluoro-benzoic acid" "ortho-fluorobenzoic acid" "10.14272/nstreuwftaooks-uhfffaoysa-n" "doi:10.14272/nstreuwftaooks-uhfffaoysa-n" "benzoic acid, o-fluoro-;o-fluorobenzoic acid;o-fluorbenzoesaeure;benzoic acid, 2-fluoro-;o-fluorbenzoesaeure [german];" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -509130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     400.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-427880.0
 }

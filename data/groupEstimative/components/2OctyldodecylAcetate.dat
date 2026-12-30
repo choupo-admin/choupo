@@ -35,6 +35,7 @@ groups
 aliases     ( "2-octyldodecyl ethanoate" "1-dodecanol, 2-octyl-, acetate" "1-dodecanol, 2-octyl-, 1-acetate" "2-octyl-1-dodecanol acetate" "1-dodecanol, 2-octyl-,1-acetate" "1-dodecanol,2-octyl-, acetate (9ci); 2-octyldodecyl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -819970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1054.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-178450.0
 }

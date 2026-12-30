@@ -35,6 +35,7 @@ groups
 aliases     ( "b-erythroidine" "12,13-didehydro-13,14-dihydro-alpha-erythroidine" "16(15h)-oxaerythrinan-15-one, 1,2,6,7-tetradehydro-14,17-dihydro-3-methoxy-, (3-beta)-" "596-11-2 (hydrochloride)" "6045-39-2 (hydrochloride salt)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -281810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     560.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=68970.0
 }

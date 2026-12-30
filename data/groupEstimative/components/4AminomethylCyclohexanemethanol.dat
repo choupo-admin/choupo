@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-(aminomethyl)cyclohexyl]methanol" "cyclohexanemethanol, 4-(aminomethyl)-" "4-(aminomethyl)cyclohexylmethanol" "cyclohexanemethanol,4-(aminomethyl)-" "((1r,4r)-4-(aminomethyl)cyclohexyl)methanol" "cyclohexanemethanol, 4-(aminomethyl)-, trans-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -292910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     497.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-37150.0
 }

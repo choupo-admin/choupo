@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2-dihydroxynaphthalene" "1,2-naphthalenediol" "beta-naphthohydroquinone" "naphthalenediol" "1,2-naphthohydroquinone" "naphthalene-12-diol" "67293-06-5 ((monohydrate)" "d1n" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -176750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     383.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-56860.0
 }

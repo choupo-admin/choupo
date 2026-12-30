@@ -35,6 +35,7 @@ groups
 aliases     ( "hentriacontane, 13,17-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -735010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1422.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=222100.0
 }

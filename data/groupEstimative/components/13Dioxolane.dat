@@ -35,6 +35,7 @@ groups
 aliases     ( "glycolformal" "dioxolane" "formal glycol" "1,3-dioxacyclopentane" "1,3-dioxolan" "glycol formal" "1,3-dioxalane" "ethylene glycol formal" "glycol methylene ether" "ethylene glycol, formal" "1,3-dioxole, dihydro-" "formaldehyde ethylene acetal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -288430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     162.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-153600.0
 }

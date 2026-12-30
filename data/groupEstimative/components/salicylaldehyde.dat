@@ -40,6 +40,7 @@ groups
 aliases     ( "2-oxidanylbenzaldehyde" "2-hydroxybenzaldehyde" "benzaldehyde, 2-hydroxy-" "o-hydroxybenzaldehyde" "salicylal" "2-formylphenol" "o-formylphenol" "salicylic aldehyde" "salicyladehyde" "2-hydroxy-benzaldehyde" "salicylaldehyd" "salizylaldehyd" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -52140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     429.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=9810.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylhept-1-en-3-yne" "n-c3h7c.$.cc(ch3)=ch2" "1-hepten-3-yne,2-methyl-" "n-c3h7c.equiv.cc(ch3)=ch2" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   179490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     430.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=298570.0
 }

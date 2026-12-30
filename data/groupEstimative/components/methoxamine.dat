@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-1-(2,5-dimethoxyphenyl)propan-1-ol" "methoxamedrine" "methoxamin" "vasoxine" "vasoxyl" "pseudomethoxamine" "methoxamedrin" "methoxaminum" "metossamina [dcit]" "metoxamina" "vasoxin" "methoxaminum [inn-latin]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -450220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     571.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-150360.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-prop-2-enoxypropane" "propyl allyl ether" "allyl propyl ether" "ether, allyl propyl" "allyl n-propyl ether" "1-allyloxy-propane" "ether, allyl propyl (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -173960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     396.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-17520.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanyl-6-chloranyl-4-(trifluoromethyl)aniline" "4-amino-3-bromo-5-chlorobenzotrifluoride" "2-bromo-6-chloro-4-trifluoromethylaniline" "2-bromo-6-chloro-4-(trifluoromethyl)phenylamine" "buttpark 44\03-53" "2-bromo-6-chloro-4-(trifluoromethyl)aniline," "benzenamine, 2-bromo-6-chloro-4-(trifluoromethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -538390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     496.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-421170.0
 }

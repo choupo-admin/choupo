@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-methylphenyl) 4-methoxybenzoate" "p-methoxybenzoic acid, 2-methylphenyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -352310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     577.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-134390.0
 }

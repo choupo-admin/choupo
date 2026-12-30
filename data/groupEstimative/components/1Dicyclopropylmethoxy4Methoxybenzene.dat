@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(dicyclopropylmethoxy)-4-methoxy-benzene" "benzene, 1-(dicyclopropylmethoxy)-4-methoxy-" "benzene,4-dicyclopropylmethoxy,1-methoxy" "benzene,1-(dicyclopropylmethoxy)-4-methoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -231350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     421.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=78840.0
 }

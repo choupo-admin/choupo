@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethylicosan-1-amine" "1-eicosanamine,n,n-dimethyl-" "eicosyldimethylamine;n,n-dimethyleicosanamine; n,n-dimethyleicosylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -429880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1029.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=245140.0
 }

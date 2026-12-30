@@ -35,6 +35,7 @@ groups
 aliases     ( "3-propan-2-ylhexyl ethanoate" "3-propan-2-ylhexyl acetate" "3-(propan-2-yl)hexyl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -598210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     616.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-273510.0
 }

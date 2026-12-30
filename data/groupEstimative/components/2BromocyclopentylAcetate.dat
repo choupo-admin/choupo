@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-bromanylcyclopentyl) ethanoate" "cis-2-bromocyclopentanol acetate" "agn-pc-00njsc" "(2-bromocyclopentyl) acetate" "trans-2-bromocyclopentanol acetate" "cyclopentanol,2-bromo-,acetate,cis-" "cyclopentanol,2-bromo-,acetate,trans-" "[(1s,2s)-2-bromocyclopentyl] acetate" "cyclopentanol, 2-bromo-, acetate, cis-" "cyclopentanol, 2-bromo-, acetate, trans-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -438620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     438.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-259150.0
 }

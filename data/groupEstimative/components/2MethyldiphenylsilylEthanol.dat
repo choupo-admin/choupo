@@ -40,6 +40,7 @@ groups
 aliases     ( "2-[methyl(diphenyl)silyl]ethanol" "2-(diphenylmethylsilyl)ethanol" "ethanol, 2-(methyldiphenylsilyl)-" "(2-hydroxyethyl)diphenylmethylsilane" "ethanol,2-(methyldiphenylsilyl)-" "(2-hydroxyethyl)diphenylmethylsilane;2-(diphenylmethylsilyl)ethanol; 2-(methyldiphenylsilyl)ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -143720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     704.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=58660.0
 }

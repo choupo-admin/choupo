@@ -35,6 +35,7 @@ groups
 aliases     ( "3-[1-butyl-3-(2-methylpropyl)pyrrolidin-3-yl]phenol;2-oxidanylpropane-1,2,3-tricarboxylic acid" "3-(1-butyl-3-isobutylpyrrolidin-3-yl)phenol 2-hydroxypropane-1,2,3-tricarboxylate(1:1)" "3-(1-butyl-3-isobutyl-3-pyrrolidinyl)phenol citrate" "pyrrolidine, 1-butyl-3-(m-hydroxyphenyl)-3-isobutyl-, citrate" "3-[1-butyl-3-(2-methylpropyl)pyrrolidin-3-yl]phenol 2-hydroxypropane-1,2,3-tricarboxylate (1:1)" "3-[1-butyl-3-(2-methylpropyl)pyrrolidin-3-yl]phenol; 2-hydroxypropane-1,2,3-tricarboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1658750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1295.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1009980.0
 }

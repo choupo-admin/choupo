@@ -35,6 +35,7 @@ groups
 aliases     ( "(phenylmethyl) 11-phenylundecanoate" "benzyl phenylundecanoate" "benzeneundecanoic acid, phenylmethyl ester" "undecanoic acid, phenyl-, phenylmethyl ester" "phenylundecanoic acid, benzyl ester" "benzyl benzeneundecanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -382910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     929.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=65650.0
 }

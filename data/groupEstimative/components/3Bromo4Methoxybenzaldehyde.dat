@@ -40,6 +40,7 @@ groups
 aliases     ( "3-bromanyl-4-methoxy-benzaldehyde" "3-bromo-p-anisaldehyde" "benzaldehyde, 3-bromo-4-methoxy-" "3-bromo-4-methoxy-benzaldehyde" "p831" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -24300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     492.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=62910.0
 }

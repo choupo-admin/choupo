@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethylaniline" "dimethylphenylamine" "benzenamine, n,n-dimethyl-" "(dimethylamino)benzene" "n,n-dimethylbenzenamine" "n,n-dimethylbenzeneamine" "n,n-dimethylphenylamine" "aniline, n,n-dimethyl-" "dimethylaminobenzene" "n,n-dimethylanilin" "n,n-(dimethylamino)benzene" "dimethyl-phenyl-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   95610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     377.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=239670.0
 }

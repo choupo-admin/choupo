@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-bis(oxidanyl)propanoic acid" "glyceric acid" "2,3-dihydroxypropanoic acid" "2,3-dihydroxypropans" "2,3-dihydroxypropanoic acid(20% in water)" "alpha,beta-hydroxypropionic acid" "glycerolic acid" "glyceronic acid" "polyglyceric acid" "glyceric acid, dl-" "(+-)-glyceric acid" "beta-hydroxylactic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -765260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     418.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-645610.0
 }

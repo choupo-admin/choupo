@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-ethoxyethanoate" "ethyl 2-ethoxyacetate" "ethoxyacetic acid ethyl ester" "diethyl glycolate" "acetic acid, ethoxy-, ethyl ester" "acetic acid, 2-ethoxy-, ethyl ester" "ethoxyacetic acid, ethyl ester" "ethoxy-acetic acid ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -616670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     452.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-415730.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "9-octadecenoic acid, 12-(acetyloxy)-, butyl ester, (9z,12r)-" "9-octadecenoic acid,12-(acetyloxy)-, butyl ester, (9z,12r)-" "9-octadecenoicacid, 12-(acetyloxy)-, butyl ester, [r-(z)]-;ricinoleic acid, butyl ester,acetate (6ci,7ci,8ci);bakers p 6;baryl;butyl acetyl ricinoleate;flexricin p6;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1061310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1177.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-391760.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethane-1,2-dithiol" "dithioglycol" "1,2-dimercaptoethane" "ethylene mercaptan" "s-ethylene dimercaptan" "ethylenedithiol" "ethylenedimercaptan" "1,2-ethanethiol" "dithioethyleneglycol" "ethylene dithioglycol" "ethylene glycol, dithio-" "ethylene dimercaptan" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -7650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     358.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=24740.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-(4-butylphenoxy)carbonylphenyl] 4-hexoxybenzoate" "benzoic acid, 4-(hexyloxy)-, 4-((4-butylphenoxy)carbonyl)phenyl ester" "benzoic acid, 4-(hexyloxy)-, 4-[(4-butylphenoxy)carbonyl]phenyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -754130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1100.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-215680.0
 }

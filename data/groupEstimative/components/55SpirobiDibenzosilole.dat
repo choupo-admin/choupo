@@ -40,6 +40,7 @@ groups
 aliases     ( "5,5'-spirobi[benzo[b][1]benzosilole]" "5,5'-spirobi[dibenzosilole]" "5,5'-spirobi[5h-dibenzosilole]" "9,9'-spirobi[9h-9-silafluorene]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   473170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     551.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=667080.0
 }

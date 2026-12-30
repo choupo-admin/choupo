@@ -35,6 +35,7 @@ groups
 aliases     ( "n-ethyl-2-phenyl-cyclopropane-1-carboxamide" "cyclopropanecarboxamide, n-ethyl-2-phenyl-, cis-," );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -61130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=176080.0
 }

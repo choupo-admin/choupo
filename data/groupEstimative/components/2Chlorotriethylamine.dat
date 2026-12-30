@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-n,n-diethyl-ethanamine" "triethylamine, 2-chloro-" "2-(diethylamino)ethyl chloride" "n,n-diethyl-2-chloroethylamine" "beta-chlorotriethylamine" "2-chloroethyldiethylamine" "diethylaminoethyl chloride" "n-diethylaminoethyl chloride" "(2-chloroethyl)diethylamine" "diethyl(2-chloroethyl)amine" "2-(diethylamino)chloroethane" "n-(2-chloroethyl)diethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -115380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     439.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=98490.0
 }

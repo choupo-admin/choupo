@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-dimethylhepta-1,5-dien-4-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -118600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     513.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=46940.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(aziridin-1-yl)-2-ethyl-butan-1-one" "diethylacetylethyleneimine" "aziridine, 1-diethylacetyl-" "1-(aziridin-1-yl)-2-ethylbutan-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -159480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     433.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=76460.0
 }

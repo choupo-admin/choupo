@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanyl-1-methoxy-4-methyl-benzene" "2-bromo-4-methylanisole" "2-bromo-1-methoxy-4-methylbenzene" "anisole, 2-bromo-4-methyl-" "benzene, 2-bromo-1-methoxy-4-methyl-" "2-bromo-1-methoxy-4-methyl-benzen" "2-bromo-1-methoxy-4-methyl-benzene" "benzene,2-bromo-1-methoxy-4-methyl-" "anisole,2-bromo-4-methyl- (6ci,8ci);1-bromo-2-methoxy-5-methylbenzene;2-bromo-1-methoxy-4-methylbenzene;2-bromo-4-methylanisole;m-bromo-p-methoxytoluene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -100750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     411.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=18950.0
 }

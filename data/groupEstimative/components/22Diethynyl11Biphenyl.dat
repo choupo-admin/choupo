@@ -35,6 +35,7 @@ groups
 aliases     ( "1-ethynyl-2-(2-ethynylphenyl)benzene" "1,1'-biphenyl,2,2'-diethynyl-" "1,1'-biphenyl, 2,2'-diethynyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   660350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     493.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=735540.0
 }

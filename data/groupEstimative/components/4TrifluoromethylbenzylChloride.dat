@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(chloromethyl)-4-(trifluoromethyl)benzene" "4-(trifluoromethyl)benzyl chloride" "g1r dxfff" "p-trifluoromethylbenzyl chloride" "4-(chloromethyl)benzotrifluoride" "p-(trifluoromethyl)benzyl chloride" "alpha'-chloro-alpha,alpha,alpha-trifluoro-p-xylene" "4-trifluoromethyl benzyl chloride" "4-(trifluoromethyl)benzylchloride" "i699" "4-(chloromethyl)-1-(trifluoromethyl)benzene" "939-99-1 4-trifluoromethylbenzyl chloride" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -596210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     444.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-474260.0
 }

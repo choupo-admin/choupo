@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-fluorophenyl)ethanamine" "2-(4-fluoro-phenyl)-ethylamine" "4-fluorophenylethylamine" "2-(4-fluorophenyl)ethylamine" "(p-fluorophenyl)ethylamine" "2-(4-fluorophenyl)ethan-1-amine" "benzeneethanamine, 4-fluoro-" "1-amino-2-(4-fluorophenyl)ethane" "p-fluorophenethylamine" "4-fluoro-benzeneethanamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -145710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     438.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-9100.0
 }

@@ -32,6 +32,7 @@ groups
 aliases     ( "pentane" "amyl" "n-pentyl" "pent-1-yl" "1-pentyl radical" "1-c5h11" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -79710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     349.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=38950.0
 }

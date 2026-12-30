@@ -35,6 +35,7 @@ groups
 aliases     ( "3,3-dimethoxybicyclo[2.2.1]heptane" "bicyclo[2.2.1]heptane,2,2-dimethoxy-" "2-norbornanone,dimethyl acetal (7ci,8ci); norbornane, 2,2-dimethoxy- (8ci);2,2-dimethoxynorbornane; 2-norbornanone dimethyl ketal; norbornanone dimethylketal; norcamphor dimethyl ketal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -359190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     395.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-88900.0
 }

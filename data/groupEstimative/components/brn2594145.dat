@@ -40,6 +40,7 @@ groups
 aliases     ( "dibenzo(b,def)chrysene-7-carboxaldehyde" "dibenzo[c,pqr]tetraphene-7-carbaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   606190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     526.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=795330.0
 }

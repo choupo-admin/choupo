@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-1,1,1,3,3,3-hexakis(fluoranyl)propane" "propane, 2-chloro-1,1,1,3,3,3-hexafluoro-" "1,1,1,3,3,3-hexafluoro-2-chloropropane" "2-chloro-1,1,1,3,3,3-hexafluoro-propane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1320430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     409.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1203170.0
 }

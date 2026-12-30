@@ -35,6 +35,7 @@ groups
 aliases     ( "dtddvivriwdhck-uhfffaoysa-" "1,4-methanonaphthalene, 1,4-dihydro-6-iodo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   229630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     283.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=356570.0
 }

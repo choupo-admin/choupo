@@ -35,6 +35,7 @@ groups
 aliases     ( "n-[3-[bis(2-hydroxyethyl)amino]propyl]tetradecanamide" "tetradecanamide, n-(3-(bis(2-hydroxyethyl)amino)propyl)-" "tetradecanamide, n-[3-[bis(2-hydroxyethyl)amino]propyl]-" "n-(3-(bis(2-hydroxyethyl)amino)propyl)myristamide" "n-myristoylamidopropyl-n,n-bis(2-hydroxyethyl)amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -772810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1159.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-76450.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(triphenylmethyl)phenol" "4-triphenylmethylphenol" "phenol, 4-(triphenylmethyl)-" "p-cresol, .alpha.,.alpha.,.alpha.-triphenyl-" "p-tritylphenol" "4-hydroxytetraphenylmethane" "4-[tri(phenyl)methyl]phenol" "4-(2-benzhydrylphenyl)phenol" "nipkxtkkyskeon-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   200730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     691.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=457480.0
 }

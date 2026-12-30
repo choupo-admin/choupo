@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-dimethylhex-3-yne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   53290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     420.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=214400.0
 }

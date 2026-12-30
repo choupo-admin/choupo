@@ -40,6 +40,7 @@ groups
 aliases     ( "2,3,4,5,6-pentamethylbenzaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -35380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     567.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=158380.0
 }

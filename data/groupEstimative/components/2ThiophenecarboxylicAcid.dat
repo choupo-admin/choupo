@@ -35,6 +35,7 @@ groups
 aliases     ( "thiophene-2-carboxylic acid" "2-thenoic acid" "2-thiophenic acid" "2-carboxythiophene" "alpha-thiophenecarboxylic acid" "thiophene-2-carboxylate" "2-thienylcarboxylic acid" "2-tca" ".alpha.-thiophenecarboxylic acid" "tenoic acid" "alpha-thenoic acid" "thiophenecarboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -266630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     365.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-218280.0
 }

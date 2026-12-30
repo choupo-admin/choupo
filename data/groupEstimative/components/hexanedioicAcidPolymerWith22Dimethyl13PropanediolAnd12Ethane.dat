@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-dimethylpropane-1,3-diol;ethane-1,2-diol;hexanedioic acid" "adipic acid, ethylene glycol, neopentyl glycol polyester" "ethylene glycol, neopentyl glycol, adipic acid, polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1853100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1148.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1383200.0
 }

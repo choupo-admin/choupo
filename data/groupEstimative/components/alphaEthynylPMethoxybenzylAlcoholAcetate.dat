@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(4-methoxyphenyl)prop-2-ynyl ethanoate" "1'-acetoxy-2',3'-dehydroestragole" "benzyl alcohol, alpha-ethynyl-p-methoxy-, acetate" "benzenemethanol, alpha-ethynyl-4-methoxy-, acetate" "1-(4-methoxyphenyl)prop-2-ynyl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -228830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     533.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-41800.0
 }

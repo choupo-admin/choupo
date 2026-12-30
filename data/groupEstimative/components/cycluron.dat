@@ -35,6 +35,7 @@ groups
 aliases     ( "3-cyclooctyl-1,1-dimethyl-urea" "3-cyclooctyl-1,1-dimethylurea" "cyclouron" "urea, n'-cyclooctyl-n,n-dimethyl-" "cycluron [bsi:iso]" "urea, 3-cyclooctyl-1,1-dimethyl-" "n-cyclooctyl-n',n'-dimethylurea" "hs 61" "3-cyclooctyl-1,1-dimethylharnstoff [german]" "omu" "3-cyclooctyl-1,1-dimethylharnstoff" "(dimethylamino)-n-cyclooctylcarboxamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -219950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     677.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=113240.0
 }

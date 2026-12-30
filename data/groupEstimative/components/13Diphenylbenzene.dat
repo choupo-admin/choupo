@@ -35,6 +35,7 @@ groups
 aliases     ( "m-terphenyl" "1,1':3',1''-terphenyl" "m-diphenylbenzene" "m-triphenyl" "santowax m" "santowax r" "isodiphenylbenzene" "santowax om" "1,3-terphenyl" "terbenzene" "triphenyl" "delowax s" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   283270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     531.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=428280.0
 }

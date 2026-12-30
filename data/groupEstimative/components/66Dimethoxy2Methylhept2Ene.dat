@@ -35,6 +35,7 @@ groups
 aliases     ( "6,6-dimethoxy-2-methyl-hept-2-ene" "2-heptene, 6,6-dimethoxy-2-methyl-" "2-methyl-6,6-dimethoxyhept-2-ene" "2-heptene,6,6-dimethoxy-2-methyl-" "5-hepten-2-one,6-methyl-, dimethyl acetal (6ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -415490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     518.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-102170.0
 }

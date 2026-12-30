@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloroethyl palmitate" "2-chloroethylpalmitate" "hexadecanoic acid 2-chloro-ethyl ester" "hexadecanoic acid, 2-chloroethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -747870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     941.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-221620.0
 }

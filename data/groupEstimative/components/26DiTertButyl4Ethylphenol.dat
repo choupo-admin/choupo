@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-ditert-butyl-4-ethyl-phenol" "ionol 2" "2,6-ditert-butyl-4-ethylphenol" "phenol, 2,6-bis(1,1-dimethylethyl)-4-ethyl-" "phenol, 2,6-di-tert-butyl-4-ethyl-" "4-ethyl-2,6-di-tert-butylphenol" "1-hydroxy-4-ethyl-2,6-di-tert-butylbenzene" "2,6-bis(1,1-dimethylethyl)-4-ethylphenol" "2,6-bis(tert-butyl)-4-ethylphenol" "bvuxdwxkproudo-uhfffaoysa-" "2,1-dimethylethyl)-4-ethylphenol" "phenol,6-di-tert-butyl-4-ethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -354790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     609.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=28050.0
 }

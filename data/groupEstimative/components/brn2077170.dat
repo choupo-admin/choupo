@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(cyclohexylmethyl)-n-methyl-prop-2-yn-1-amine" "cyclohexanemethylamine, n-methyl-n-2-propynyl-" "n-cyclohexylmethyl-n-methylpropargylamine" "n-(cyclohexylmethyl)-n-methylprop-2-yn-1-amine" "cyclohexanemethanamine,n-methyl-n-2-propyn-1-yl-" "cyclohexanemethanamine,n-methyl-n-2-propynyl- (9ci); cyclohexanemethylamine, n-methyl-n-2-propynyl-(7ci,8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   143380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     539.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=400040.0
 }

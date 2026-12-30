@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 4-oxidanylidene-4-phenyl-butanoate" "methyl 4-oxo-4-phenylbutanoate" "3-benzoylpropionic acid methyl ester" "propionic acid, 3-benzoyl-, methyl ester" "benzenebutanoic acid, .gamma.-oxo-, methyl ester" "methyl 4-oxo-4-phenylbutyrate" "xvrcvkwykyjeig-uhfffaoysa-" "4-oxo-4-phenylbutanoic acid methyl ester" "4-oxo-4-phenylbutyric acid methyl ester" "benzenebutanoic acid, gamma-oxo-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -463700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     556.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-285140.0
 }

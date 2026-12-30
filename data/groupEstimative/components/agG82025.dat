@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(cyclohepten-1-yl)morpholine" "morpholine, 4-(1-cyclohepten-1-yl)-" "4-cyclohept-1-en-1-ylmorpholine" "4-(1-cyclohepten-1-yl)morpholine" "morpholine,4-(1-cyclohepten-1-yl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -139210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     529.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=151050.0
 }

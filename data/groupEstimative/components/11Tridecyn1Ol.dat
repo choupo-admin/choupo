@@ -35,6 +35,7 @@ groups
 aliases     ( "tridec-11-yn-1-ol" "timtec-bb sbb009038;11-tridecyn-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -191580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     685.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=124560.0
 }

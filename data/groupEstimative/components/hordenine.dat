@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[2-(dimethylamino)ethyl]phenol" "anhaline" "4-(2-dimethylaminoethyl)phenol" "n,n-dimethyltyramine" "p-(2-dimethylaminoethyl)phenol" "eremursine" "4-(2-(dimethylamino)ethyl)phenol" "phenol, p-[2-(dimethylamino)ethyl]-" "phenol, 4-[2-(dimethylamino)ethyl]-" "n,n-dimethyl-4-hydroxyphenylethylamine, 539-15-1" "hordenine, n,n-dimethyl-4-hydroxyphenylethylamine" "peyocactin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -122980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=101890.0
 }

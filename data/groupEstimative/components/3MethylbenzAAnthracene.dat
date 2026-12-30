@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylbenzo[a]anthracene" "3-methyl-1,2-benzanthracene" "benz[a]anthracene, 3-methyl-" "3-methylbenz(a)anthracene" "benz(a)anthracene, 3-methyl-" "benz[a]anthracene,3-methyl-" "3-monomethylbenz[a]anthracene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   339840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     444.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=512570.0
 }

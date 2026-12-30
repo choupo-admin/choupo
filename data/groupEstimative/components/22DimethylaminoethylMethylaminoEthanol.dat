@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-(dimethylamino)ethyl-methyl-amino]ethanol" "n-methyl-n-(n,n-dimethylaminoethyl)-aminoethanol" "2-((2-(dimethylamino)ethyl)(methyl)amino)ethanol" "2-((2-(dimethylamino)ethyl)methylamino)ethanol" "2-([2-(dimethylamino)ethyl]methylamino)ethanol" "2-[[2-(dimethylamino)ethyl]methylamino]ethanol" "2-{[2-(dimethylamino)ethyl]methylamino}ethanol" "2-{[2-(dimethylamino)ethyl](methyl)amino}ethanol" "ethanol, 2-((2-(dimethylamino)ethyl)methylamino)-" "ethanol, 2-[[2-(dimethylamino)ethyl]methylamino]-" "2-[2-dimethylaminoethyl(methyl)amino]ethanol" "2-((2-(dimethylamino)ethyl)methylamino)-ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -204980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     511.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=92800.0
 }

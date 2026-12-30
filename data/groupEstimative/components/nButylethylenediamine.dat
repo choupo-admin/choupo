@@ -35,6 +35,7 @@ groups
 aliases     ( "n'-butylethane-1,2-diamine" "2-(butylamino)ethylamine" "2-butylaminoethylamine" "n-butylethane-1,2-diamine" "(2-aminoethyl)(butyl)amine" "1,2-ethanediamine,n1-butyl-" "dfpgbrpwdzfipp-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -79910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=155480.0
 }

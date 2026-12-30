@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-dimethyl-4-(phenylmethoxymethyl)-1,3-dioxolane" "4-[(benzyloxy)methyl]-2,2-dimethyl-1,3-dioxolane" "1-benzyl-2,3-isopropylidene-rac-glycerol" "4-((benzyloxy)methyl)-2,2-dimethyl-1,3-dioxolane" "dl-" "a," "a-isopropylideneglycerol, polymer-bound" "4-benzyloxymethyl-2,2-dimethyl-[1,3]dioxolane" "dl-" "a," "a-isopropylideneglycerol-" "a-benzyl ether" "4-(benzyloxymethyl)-2,2-dimethyl-1,3-dioxolane" "(+/-)-1-(2,3-isopropylidene)glycerol polystyrene" "dl-alpha,beta-isopropylideneglycerol, polymer-bound" "(+/-)-4-benzyloxymethyl-2,2-dimethyl-1,3-dioxolane" "dl-alpha,beta-isopropylideneglycerol-gamma-benzyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -415960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     441.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-82900.0
 }

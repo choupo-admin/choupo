@@ -36,6 +36,7 @@ groups
 aliases     ( "[2-(dimethyl-$l^{3}-silanyl)phenyl]-dimethyl-silicon" "o-phenylenebis(dimethylsilane)" "[2-(dimethyl-" "qauceyvycbyvdk-uhfffaoysa-" "1,2-phenylenebis(dimethylsilane)" "(2-dimethylsilylphenyl)-dimethylsilane" "silane,1,2-phenylenebis[dimethyl- (9ci);silane, o-phenylenebis[dimethyl- (7ci,8ci);1,2-bis(dimethylsilyl)benzene;o-bis(dimethylsilyl)benzene;o-phenylenebis(dimethylsilane);" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -136290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     578.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=31340.0
 }

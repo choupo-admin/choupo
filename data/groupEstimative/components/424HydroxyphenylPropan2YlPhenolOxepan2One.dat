@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[2-(4-hydroxyphenyl)propan-2-yl]phenol; oxepan-2-one" "2-oxepanone, polymer with 4,4'-(1-methylethylidene)bis(phenol)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -715160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     926.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-326510.0
 }

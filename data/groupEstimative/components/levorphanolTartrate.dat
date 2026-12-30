@@ -35,6 +35,7 @@ groups
 aliases     ( "lemoran" "l-3-hydroxy-n-methylmorphinan tartrate" "levorphanol, tartrate" "levo-dromoran tartrate" "agn-pc-00iqs1" "dextrorphan-d-tartrate" "(.+-.)-tartaric acid; racemorphan" "morphinan-3-ol, tartrate (1:1) (salt)" "(+)-3-hydroxy-n-methylmorphinan-d-tartrate" "(+)-3-hydroxy-n-methylmorphinan-d -tartrate" "morphinan-3-ol, tartrate (1:1) (salt), (-)-" "morphinan-6-ol, tartrate (1:1) (salt), stereoisomer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1261190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1019.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-721560.0
 }

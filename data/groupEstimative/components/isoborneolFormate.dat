@@ -40,6 +40,7 @@ groups
 aliases     ( "[(3s)-4,7,7-trimethyl-3-bicyclo[2.2.1]heptanyl] methanoate" "isobornyl methanoate" "isobornyl formate" "2-bornyl formate, exo-" "2-camphanyl formate, exo-" "exo-1,7,7-trimethylbicyclo(2.2.1)hept-2-yl formate" "1,7,7-trimethylbicyclo(2.2.1)heptan-2-yl formate, exo-" "bicyclo(2.2.1)heptan-2-ol, 1,7,7-trimethyl-, formate, (1r,2r,4r)-rel-" "bicyclo[2.2.1]heptan-2-ol, 1,7,7-trimethyl-, formate, exo-" "bicyclo(2.2.1)heptan-2-ol, 1,7,7-trimethyl-, 2-formate, (1r,2r,4r)-rel-" "[(3s)-4,7,7-trimethyl-3-bicyclo[2.2.1]heptanyl] formate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -64680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     661.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=168700.0
 }

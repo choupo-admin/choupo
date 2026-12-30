@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-(4-nonylphenoxy)ethoxy]ethanol" "alfenol" "agral" "synperonic nx" "agral plus" "adekatol np" "alcosist pn" "alkasurf np" "lissapol nx" "tergetol np" "antarox co" "nonoxynol-4" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -627100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     856.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-134940.0
 }

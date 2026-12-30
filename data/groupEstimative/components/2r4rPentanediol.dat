@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r,4r)-pentane-2,4-diol" "(r,r)-(-)-2,4-pentanediol" "(2r,4r)-(-)-2,4-pentanediol" "(2r,4r)-(-)-2,4-dihydroxypentane" "2,4-pentanediol,(r*,r*)-; (r*,r*)-2,4-pentanediol; (?a'a a'a currency)-2,4-pentanediol; dl-2,4-pentanediol;dl-2,4-pentanediol; rac-2,4-pentanediol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -461550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     433.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-287300.0
 }

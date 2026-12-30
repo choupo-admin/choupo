@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-ethanoyl-2-methoxy-phenyl) ethanoate" "4-acetoxy-3-methoxyacetophenone" "1-(4-acetoxy-3-methoxyphenyl)ethanone" "acetylated acetovanillone" "(4-acetyl-2-methoxyphenyl) acetate" "acetic acid (4-acetyl-2-methoxyphenyl) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -618860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     554.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-409400.0
 }

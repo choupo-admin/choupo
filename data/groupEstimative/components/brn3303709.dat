@@ -35,6 +35,7 @@ groups
 aliases     ( "7,9,10,12-tetramethylbenzo[a]anthracene" "6,7,9,10-tetramethyl-1,2-benzanthracene" "benz(a)anthracene, 7,9,10,12-tetramethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   243510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     542.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=508940.0
 }

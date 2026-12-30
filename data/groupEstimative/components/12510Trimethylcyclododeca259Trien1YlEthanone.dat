@@ -35,6 +35,7 @@ groups
 aliases     ( "acetic acid, anhydride,reaction products with 1,5,10-trimethyl-1,5,9-cyclododecatriene" "2,5,10-trimethyl-2,5,9-cyclododecatrien-1-yl methyl ketone" "2,5,10-trimethyl-2,5,9-cyclododecatrien-1-yl methyl ketone;trimofix a'a inverted exclamation marka'a a'a inverted exclamation marka'a oa'a inverted exclamation marka'a a'a inverted exclamation marka'a ;aceticacid,anhydride,reactionproductswith1,5,10-trimethyl-1,5,9-cyclodode;catriene;aceticacid,anhydride,reactionproductswith1,5,10-trimethyl-1,5,9-cyclododecatriene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -350500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     803.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-23820.0
 }

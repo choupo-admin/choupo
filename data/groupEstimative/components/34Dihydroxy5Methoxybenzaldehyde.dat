@@ -40,6 +40,7 @@ groups
 aliases     ( "3-methoxy-4,5-bis(oxidanyl)benzaldehyde" "5-hydroxyvanillin" "5-methoxyprotocatechualdehyde" "benzaldehyde, 3,4-dihydroxy-5-methoxy-" "protocatechualdehyde, 5-methoxy-" "3-methoxy-4,5-dihydroxybenzaldehyde" "3,4-dihydroxy-4-methoxybenzaldehyde" "benzaldehyde,4-dihydroxy-5-methoxy-" "3,4-dihydroxy-5-methoxy-benzaldehyde" "protocatechualdehyde, 5-methoxy- (8ci)" "l430" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -393780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     500.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-251020.0
 }

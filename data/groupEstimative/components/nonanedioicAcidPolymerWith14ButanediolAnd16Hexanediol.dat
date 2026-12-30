@@ -35,6 +35,7 @@ groups
 aliases     ( "butane-1,4-diol;hexane-1,6-diol;nonanedioic acid" "azelaic acid, 1,6-hexanediol, 1,4-butanediol polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1968190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1421.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1335520.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "n-butyl-n-(2-phenylethyl)butan-1-amine" "n,n-dibutylphenethylamine" "dibutyl-phenethyl-amine" "benzeneethanamine,n,n-dibutyl-" "n-butyl-n-phenethylbutan-1-amine" "2-phenylethylamine, n,n-dibutyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -69510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     688.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=307030.0
 }

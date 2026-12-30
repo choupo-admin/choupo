@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclooctanamine" "aminocyclooctane" "cyclooctanamine; cyclooctylamine" "hsohbwmxeckekv-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -132660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     528.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=83180.0
 }

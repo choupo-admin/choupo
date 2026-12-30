@@ -35,6 +35,7 @@ groups
 aliases     ( "1-methoxyethylbenzene" "(1-methoxyethyl)benzene" "ether, methyl .alpha.-methylbenzyl" "1-methoxy-ethyl-benzene" "1-methoxy-1-phenylethane" "agn-pc-00g0t7" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -130060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     401.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=29870.0
 }

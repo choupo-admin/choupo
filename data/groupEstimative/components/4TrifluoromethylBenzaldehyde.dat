@@ -40,6 +40,7 @@ groups
 aliases     ( "4-trifluoromethylbenzaldehyde" "benzaldehyde, 4-(trifluoromethyl)-" "alpha,alpha,alpha-trifluoro-p-tolualdehyde" "p-(trifluoromethyl)-benzaldhyde" "p-trifluoromethylbenzaldehyde" "p-(trifluoromethyl)benzaldehyde" "4'-trifluoromethyl benzaldehyde" "4-(trifluoromethyl)benzenecarbaldehyde" ".alpha.,.alpha.,.alpha.-trifluoro-p-tolualdehyde" "vhr dxfff" "ptf-bad" "p-trifluoromethyl benzaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -504020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     492.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-418370.0
 }

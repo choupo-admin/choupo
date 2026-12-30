@@ -35,6 +35,7 @@ groups
 aliases     ( "capric acid" "n-decanoic acid" "n-capric acid" "caprinic acid" "decylic acid" "n-decoic acid" "decoic acid" "n-decylic acid" "caprynic acid" "1-nonanecarboxylic acid" "neo-fat 10" "tert-decanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -600000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     598.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-310590.0
 }

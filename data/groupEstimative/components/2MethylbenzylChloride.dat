@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(chloromethyl)-2-methyl-benzene" "1-(chloromethyl)-2-methylbenzene" "alpha-chloro-o-xylene" "o-xylyl chloride" "benzene, 1-(chloromethyl)-2-methyl-" "1-chloromethyl-2-methyl-benzene" "o-(chloromethyl)toluene" "o-xylene, .alpha.-chloro-" "a-chloro-o-xylene" "omega-chloro-o-xylene" "o-xylyl-alpha-chloride" "2-(chloromethyl)toluene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     388.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=107330.0
 }

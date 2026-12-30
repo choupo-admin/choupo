@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(3-bromophenyl)ethanone" "m-bromoacetophenone" "1-acetyl-3-bromobenzene" "ethanone, 1-(3-bromophenyl)-" "acetophenone, 3'-bromo-" "bromoacetophenone-3" "1-(3-bromo-phenyl)-ethanone" "3-bromo acetophenone" "3'-bromo acetophenone" "3-bromoacetophenone" "1-(3-bromophenyl)ethan-1-one" "3'-bromo-acetophenone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -69640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     432.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=4660.0
 }

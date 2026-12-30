@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-hydroxyethylamino)ethanol;tetradecanoic acid" "2-(2-hydroxyethylamino)ethanol; tetradecanoic acid" "dea-myristate" "myristic acid, diethanolamine salt" "bis(2-hydroxyethyl)ammonium myristate" "tetradecanoic acid - 2,2'-iminodiethanol (1:1)" "bis(2-hydroxyethyl)ammonium myristate;dea-myristate" "tetradecanoic acid, compd. with 2,2'-iminobis(ethanol) (1:1)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1127730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1160.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-532240.0
 }

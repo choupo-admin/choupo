@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-azanyl-4,5-dimethoxy-benzoate" "ethyl 2-amino-4,5-dimethoxybenzoate" "benzoic acid, 2-amino-4,5-dimethoxy-, ethyl ester" "ethyl 4,5-dimethoxyanthranilate" "ethyl 2-amino-4,5-dimethoxy-benzoate;ethyl 4,5-dimethoxyanthranilate;ethyl 6-amino-3,4-dimethoxybenzoate;2-amino-4,5-dimethoxybenzoic acid ethyl ester;ethyl 6-amino-3,4-dimethoxybenzoate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -616180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     584.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-328660.0
 }

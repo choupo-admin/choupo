@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-pyridin-4-ylethanoate" "methyl pyridin-4-ylacetate" "methyl 4-pyridinylacetate" "methylisonicotinate" "methyl 2-(pyridin-4-yl)acetate" "pyridin-4-yl-acetic acid methyl ester" "3-methylisonicotinate" "methyl 2-pyridin-4-ylacetate" "4-pyridineacetic acid, methyl ester" "4-pyridineacetic acid methyl ester" "i512" "pyridine-4-yl-acetic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -256410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     425.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-104430.0
 }

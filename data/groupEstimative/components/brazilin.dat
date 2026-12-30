@@ -35,6 +35,7 @@ groups
 aliases     ( "(6as,11br)-7,11b-dihydro-6h-indeno[2,1-c]chromene-3,6a,9,10-tetrol" "brasilin" "braziletto" "superbresiline" "hypernic extract" "limawood extract" "pernambuco extract" "brasiline" "natural red 24" "7,11b-dihydrobenz(b)indeno(1,2-d)pyran-3,6a,9,10(6h)-tetrol" "benz(b)indeno(1,2-d)pyran-3,6a,9,10(6h)-tetrol, 7,11b-dihydro-, (6as,11br)-" "(+)-brazilin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -572610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     502.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-269290.0
 }

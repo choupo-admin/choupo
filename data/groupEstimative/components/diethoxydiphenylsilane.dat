@@ -40,6 +40,7 @@ groups
 aliases     ( "diethoxy(diphenyl)silane" "diphenyldiethoxysilane" "silane, diethoxydiphenyl-" "benzene, 1,1'-(diethoxysilylene)bis-" "diethoxy-di(phenyl)silane" "zznqqqwfkktosd-uhfffaoysa-" "p125" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -276570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     715.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-6100.0
 }

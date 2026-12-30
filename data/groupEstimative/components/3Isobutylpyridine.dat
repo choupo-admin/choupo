@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(2-methylpropyl)pyridine" "pyridine, 3-(2-methylpropyl)-" ".beta.-isobutylpyridine" "beta-isobutylpyridine" "pyridine, 3-isobutyl-" "pyridine,3-(2-methylpropyl)-" "pyridine,3-isobutyl- (6ci,8ci);3-(2-methylpropyl)pyridine;3-isobutylpyridine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   34950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     403.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=211920.0
 }

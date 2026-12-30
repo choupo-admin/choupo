@@ -35,6 +35,7 @@ groups
 aliases     ( "diethylenediamine" "hexahydropyrazine" "piperazidine" "antiren" "uvilon" "dispermine" "lumbrical" "piperazin" "pipersol" "wurmirazin" "1,4-diazacyclohexane" "eraverm" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   24390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     311.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=190380.0
 }

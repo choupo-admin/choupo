@@ -35,6 +35,7 @@ groups
 aliases     ( "[3,3-bis(chloranyl)oxolan-2-yl] ethanoate" "2-acetoxy-3,3-dichlorotetrahydrofuran" "3,3-dichlorotetrahydrofuran-2-yl acetate" "2-furanol,3,3-dichlorotetrahydro-, 2-acetate" "(3,3-dichlorooxolan-2-yl) acetate" "2-furanol,3,3-dichlorotetrahydro-, acetate (9ci);2-acetoxy-3,3-dichlorotetrahydrofuran;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -592550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     433.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-397360.0
 }

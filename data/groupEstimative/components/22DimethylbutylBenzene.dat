@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-dimethylbutylbenzene" "benzene, (2,2-dimethylbutyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -63230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     478.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=165410.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "alcohols, c12-14, propoxylated" "alcohols, c12-15, propoxylated" "(c12-c15) alcohols propoxylated" "dodecane, 1-propoxy-" "dodecyl tetradecyl alcohol, propoxylated" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -485150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     751.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-29580.0
 }

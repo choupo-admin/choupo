@@ -35,6 +35,7 @@ groups
 aliases     ( "bis[2-(2-ethoxyethoxy)ethyl] benzene-1,2-dicarboxylate" "bis[2-(2-ethoxyethoxy)ethyl] phthalate" "bis(2-(2-ethoxyethoxy)ethyl) phthalate" "1,2-benzenedicarboxylic acid, bis(ethoxyethoxyethyl) ester" "bis[2-(ethoxyethoxy)ethyl] phthalate" "di(ethyleneglycol) ethyl ether phthalate" "1, bis[2-(2-ethoxyethoxy)ethyl] ester" "bis(diethyleneglycol) monoethyl ether phthalate" "phthalic acid, bis[2-(2-ethoxyethoxy)ethyl] ester" "1,2-benzenedicarboxylic acid, bis(2-(2-ethoxyethoxy)ethyl) ester" "1,2-benzenedicarboxylicacid, 1,2-bis[2-(2-ethoxyethoxy)ethyl] ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1394510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     970.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-820440.0
 }

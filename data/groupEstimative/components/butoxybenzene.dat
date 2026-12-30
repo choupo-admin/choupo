@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl phenyl ether" "n-butyl phenyl ether" "benzene, butoxy-" "ether, butyl phenyl" "butoxyphenyl" "phenyl butyl ether" "n-butoxybenzene" "(butyloxy)benzene" "butoxy-benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -145420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     450.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=40730.0
 }

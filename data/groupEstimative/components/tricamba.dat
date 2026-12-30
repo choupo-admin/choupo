@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3,5-tris(chloranyl)-6-methoxy-benzoic acid" "metriben" "velsicol" "velsicol c" "banvel t" "tricamba [ansi]" "velsicol compound c" "2,3,5-trichloro-6-methoxybenzoic acid" "benzoic acid, 2,3,5-trichloro-6-methoxy-" "tricamba [ansi:iso]" "velsicol 58-cs-25" "o-anisic acid, 3,5,6-trichloro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -547510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     501.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-394330.0
 }

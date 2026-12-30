@@ -35,6 +35,7 @@ groups
 aliases     ( "3-bromobenzaldehyde ethylene acetal" "1,3-dioxolane, 2-(3-bromophenyl)-" "1-bromo-3-(1,3-dioxolan-2-yl)benzene" "m-bromobenzaldehyde ethylene acetal" "2-(m-bromophenyl)-1,3-dioxolane" "1,3-dioxolane,2-(m-bromophenyl)- (8ci);2-(3-bromophenyl)dioxolane;3-(1,3-dioxolan-2-yl)phenyl bromide;3-bromobenzaldehyde ethylene acetal;m-bromobenzaldehyde ethylene acetal;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -181220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     291.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=6310.0
 }

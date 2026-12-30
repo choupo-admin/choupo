@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethylpyridin-2-amine" "2-dimethylaminopyridin" "dimethylamino-2 pyridine" "2-(dimethylamino)pyridine" "2-dimethylaminopyridine cobalt complex" "2-pyridinamine, n,n-dimethyl-" "dimethylaminopyridin" "pyridine, 2-dimethylamino-" "dimethylaminopyridine" "dimethylamino pyridine" "dimethyl-2-pyridylamine" "(dimethylamino)-2-pyridine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   149040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     351.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=308300.0
 }

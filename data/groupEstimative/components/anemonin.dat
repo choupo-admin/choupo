@@ -35,6 +35,7 @@ groups
 aliases     ( "4,7-dioxadispiro[4.0.4^{6}.2^{5}]dodeca-1,9-diene-3,8-dione" "anemone camphor" "pulsatilla camphor" "1,7-dioxadispiro[4.0.4.2]dodeca-3,9-diene-2,8-dione" "1,2-cyclobutanediacrylic acid, 1,2-dihydroxy-, di-gamma-lactone" "1,7-dioxadispiro(4.0.4.2)dodeca-3,9-diene-2,8-dione, trans-" "1,7-dioxadispiro(4.0.4.2)dodeca-3,9-diene-2,8-dione" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -493350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     464.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-336420.0
 }

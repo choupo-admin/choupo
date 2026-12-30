@@ -35,6 +35,7 @@ groups
 aliases     ( "azulene,5-methyl-" "azulene, 5-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   145760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     362.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=251170.0
 }

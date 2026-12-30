@@ -35,6 +35,7 @@ groups
 aliases     ( "2-octoxyethanol" "ethanol, 2-(octyloxy)-" "ethylene glycol mono-n-octyl ether" "2-octyloxyethan-1-ol" "octyl alcohol, ethoxylated" "octylglycol" "alcohols, c8-20, ethoxylated" "polyethylene glycol monooctyl ether" "n-octyl-polyoxyethylene" "ethylene glycol monooctyl ether" "c8e1" "poly(oxy-1,2-ethanediyl), alpha-octyl-omega-hydroxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -534180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     607.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-208500.0
 }

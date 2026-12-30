@@ -35,6 +35,7 @@ groups
 aliases     ( "dioctyl (z)-but-2-enedioate" "di-n-octyl maleate" "bis(1-octyl) maleate" "2-butenedioic acid (2z)-, dioctyl ester" "maleic acid, dioctyl ester" "2-butenedioic acid (z)-, dioctyl ester" "2-butenedioic acid (2z)-, 1,4-dioctyl ester" "dioctyl (2z)-but-2-enedioate" "o647" "2-butenedioic acid (z)-, dioctyl ester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -973470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1031.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-423000.0
 }

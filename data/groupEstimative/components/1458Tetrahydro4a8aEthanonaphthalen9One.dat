@@ -35,6 +35,7 @@ groups
 aliases     ( "4a,8a-ethanonaphthalene-9-one,1,4,5,8-tetrahydro-" "4a,8a-ethanonaphthalene-9-one, 1,4,5,8-tetrahydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -62410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     440.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=130170.0
 }

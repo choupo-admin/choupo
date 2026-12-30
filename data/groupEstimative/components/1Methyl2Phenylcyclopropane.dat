@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-methylcyclopropyl)benzene" "(2-methyl-cyclopropyl)-benzene" "benzene,(2-methylcyclopropyl)-" "(2-methylcyclopropyl)benzene;1-methyl-2-phenylcyclopropane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   39260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     306.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=198770.0
 }

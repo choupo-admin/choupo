@@ -35,6 +35,7 @@ groups
 aliases     ( "phenyl 3-phenylprop-2-enoate" "phenyl (2e)-3-phenyl-2-propenoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -79930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     572.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=70090.0
 }

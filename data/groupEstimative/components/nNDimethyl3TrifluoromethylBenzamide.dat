@@ -35,6 +35,7 @@ groups
 aliases     ( "3-cf3-c6h4con(ch3)2" "n,n-dimethyl[3-(trifluoromethyl)phenyl]carboxamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -666800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     531.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-463630.0
 }

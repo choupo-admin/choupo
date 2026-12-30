@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,4-trimethyl-3-oxidanyl-pentanal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -465570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     479.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-221900.0
 }

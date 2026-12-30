@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(3-methoxypropoxy)-1-propanol" "1-propanol, 3-(3-methoxypropoxy)-" "3-(3-methoxypropoxy)propanol" "1-propanol,3-(3-methoxypropoxy)-" "3-(3-methoxypropoxy)-1-propanol;3-(3-methoxypropoxy)propyl alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -604480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     502.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-338760.0
 }

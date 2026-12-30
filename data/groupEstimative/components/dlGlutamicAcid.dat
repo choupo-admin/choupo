@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanylpentanedioic acid" "glutamic acid" "glutamic acid, dl-" "glutamic acid dl-form" "(+-)-glutamic acid" "l-(5-14c)glutamic acid" "glutamate" "poly-l-glutamic acid (mw50,600)" "l -2-aminopentanedioic acid" "dl-glutamic acid hydrate" "glutamic acid, d-" "glutaminsaeure" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -818560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     499.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-632590.0
 }

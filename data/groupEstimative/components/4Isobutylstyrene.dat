@@ -35,6 +35,7 @@ groups
 aliases     ( "1-ethenyl-4-(2-methylpropyl)benzene" "1-isobutyl-4-vinylbenzene" "benzene, 1-ethenyl-4-(2-methylpropyl)-" "p-isobutylstyrene" "1-(4'-isobutylphenyl)ethene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   54200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     496.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=238340.0
 }

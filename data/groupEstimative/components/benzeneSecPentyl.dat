@@ -35,6 +35,7 @@ groups
 aliases     ( "pentan-2-ylbenzene" "2-phenylpentane" "sec-amylbenzene" "sec-pentylbenzene" "1-phenyl-1-methylbutane" "benzene, (1-methylbutyl)-" "(methylbutyl)benzene" "(1-methylbutyl)benzene" "agn-pc-00faeo" "sec-amylbenzene;sec-pentylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -39120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     468.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=151710.0
 }

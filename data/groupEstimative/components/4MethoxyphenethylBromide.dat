@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(2-bromoethyl)-4-methoxy-benzene" "p-(2-bromoethyl)anisole" "anisole, p-(2-bromoethyl)-" "1-(2-bromoethyl)-4-methoxybenzene" "benzene, 1-(2-bromoethyl)-4-methoxy-" "p-methoxyphenethyl bromide" "p-methoxyphenylethyl bromide" "benzene,1-(2-bromoethyl)-4-methoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -109920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     456.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=37000.0
 }

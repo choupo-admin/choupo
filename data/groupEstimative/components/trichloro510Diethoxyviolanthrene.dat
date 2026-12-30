@@ -35,6 +35,7 @@ groups
 aliases     ( "7,15,16-trichloro-5,10-diethoxyanthra[9,1,2-cde]benzo[rst]pentaphene" "anthra[9,1,2-cde]benzo[rst]pentaphene,trichloro-5,10-diethoxy-" "dinaphtho(1,2,3-cd:3',2',1'-lm)perylene, trichloro-5,10-diethoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   397220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     702.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=861820.0
 }

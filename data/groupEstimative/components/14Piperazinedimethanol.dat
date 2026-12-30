@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-(hydroxymethyl)piperazin-1-yl]methanol" "n,n'-dimethylolpiperazine" "n,n'-dimethylolpiperazine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -249590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     495.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=3920.0
 }

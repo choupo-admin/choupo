@@ -35,6 +35,7 @@ groups
 aliases     ( "4-n-butylphenol" "phenol, 4-butyl-" "p-butylphenol" "p-hydroxybutylbenzene" "phenol, p-butyl-" "phenol, p-butyl" "1-hydroxy-4-n-butylbenzene" "4-butyl-phenol" "4-n-ethylphenol" "4-butylcyclohexanol;" "1-(4-hydroxyphenyl)butane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -190510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     465.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-8890.0
 }

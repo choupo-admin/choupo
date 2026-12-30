@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(1-oxidanylpentyl)cyclopentan-1-one" "2-(1-hydroxypentyl)cyclopentan-1-one" "2-(1-hydroxypentyl)cyclopentanone" "cyclopentanone,2-(1-hydroxypentyl)-" "2-(1-hydroxypentyl)cyclopentan-1-one;2-(1-hydroxypentyl)cyclopentanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -484460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     457.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-191980.0
 }

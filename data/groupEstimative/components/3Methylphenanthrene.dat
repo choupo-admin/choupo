@@ -35,6 +35,7 @@ groups
 aliases     ( "phenanthrene, 3-methyl-" "3-methyl-phenanthrene" "agn-pc-01zhpo" "phenanthrene, 3-methyl- (8ci)(9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   242800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     403.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=381870.0
 }

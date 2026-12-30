@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-oxidanylidenecyclopentane-1-carboxylate" "2-carbethoxycyclopentanone" "ethyl cyclopentanone-2-carboxylate" "ethyl 2-oxocyclopentane-1-carboxylate" "2-(ethoxycarbonyl)cyclopentanone" ".alpha.-(carboethoxy)cyclopentanone" "ethyl2-oxocyclopentanecarboxylate" "2-ethoxy-carbonyl-cyclopentanone" "cyclopentanecarboxylic acid, 2-oxo-, ethyl ester" "2-(ethoxycarbonyl)cyclopentan-1-one" "ethyl 2-cyclopentanone-1-carboxylate" "2-cyclopentanonecarboxylic acid ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -602950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     389.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-379930.0
 }

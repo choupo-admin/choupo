@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethenyl-5-ethyl-pyridine" "2-vinyl-5-ethylpyridine" "pyridine, 5-ethyl-2-vinyl-" "pyridine, 2-ethenyl-5-ethyl-" "3-ethyl-6-vinylpyridine" "2-ethenyl-5-ethylpyridine" "pyridine, 2-vinyl-5-ethyl-" "5-ethyl-2-vinyl pyridine" "5-ethyl-2-vinyl-pyridine" "pyridine,2-ethenyl-5-ethyl-" "pyridine, 2-ethenyl-5-ethyl- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   154190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     402.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=292570.0
 }

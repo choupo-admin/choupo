@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylethynylbenzene" "diphenylethyne" "tolan" "tolane" "1,2-diphenylacetylene" "benzene, 1,1'-(1,2-ethynediyl)bis-" "ethyne, diphenyl-" "1,2-diphenylethyne" "1,2-diphenyl ethyne" "1,1'-ethyne-1,2-diyldibenzene" "(2-phenylethynyl)benzene" "biphenylacetylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   413070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     460.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=494620.0
 }

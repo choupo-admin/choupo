@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methylidene-1-propan-2-yl-bicyclo[3.1.0]hexane" "sabinene" "4(10)-thujene" "thuj-4(10)-ene" "thujene, 4(10)-" "bicyclo[3.1.0]hexane, 4-methylene-1-(1-methylethyl)-" "sabenene" "1-isopropyl-4-methylenebicyclo[3.1.0]hexane" "2-methylidene-5-propan-2-ylbicyclo[3.1.0]hexane" "4-methylene-1-(1-methylethyl)bicyclo[3.1.0]hexane" "4-methylidene-1-(propan-2-yl)bicyclo[3.1.0]hexane" "bicyclo(3.1.0)hexane, 4-methylene-1-(1-methylethyl)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -9930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     398.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=199970.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(dimethylamino)phenol" "2-dimethylamino-phenol" "phenol, 2-(dimethylamino)-" "o-dimethylaminophenol" "phenol, 2-dimethylamino-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -81700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     403.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=85050.0
 }

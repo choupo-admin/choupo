@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r,2r)-cyclopentane-1,2-dicarboxylic acid" "trans-dl-1,2-cyclopentanedicarboxylic acid" "trans-cyclopentane-1,2-dicarboxylic acid" "trans-dl-cyclopentane-1,2-dicarboxylic acid" "1,2-cyclopentanedicarboxylic acid, (1r,2r)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -848210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     442.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-650920.0
 }

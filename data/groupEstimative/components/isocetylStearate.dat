@@ -35,6 +35,7 @@ groups
 aliases     ( "14-methylpentadecyl octadecanoate" "kessco ics" "octadecanoic acid, isohexadecyl ester" "stearic acid, isocetyl ester" "isohexadecyl stearate" "14-methylpentadecyl stearate" "stearic acid, isohexadecyl ester" "octadecanoic acid, isocetyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1067650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1522.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-77410.0
 }

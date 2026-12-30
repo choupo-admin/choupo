@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranylpropan-1-ol" "2-chloropropanol" "2-chloropropan-1-ol" "2-chloro-1-propanol" "(s)-(+)-2-chloropropan-1-ol" "propylenechlorohydrin" "2-chloropropyl alcohol" "1-hydroxy-2-chloropropane" ".beta.-chloropropyl alcohol" "2-chloro-propan-1-ol" "beta-chloropropyl alcohol" "1-propanol, 2-chloro-, (s)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -278500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     347.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-176810.0
 }

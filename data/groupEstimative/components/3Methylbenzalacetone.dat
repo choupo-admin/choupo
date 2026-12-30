@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(3-methylphenyl)but-3-en-2-one" "3-buten-2-one, 4-(3-methylphenyl)-" "(e)-4-(3-methylphenyl)but-3-en-2-one" "3-buten-2-one,4-(3-methylphenyl)-" "3-buten-2-one,4-m-tolyl- (8ci); 3-methylbenzylideneacetone; m-methylbenzalacetone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -40670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     492.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=95820.0
 }

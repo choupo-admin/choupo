@@ -35,6 +35,7 @@ groups
 aliases     ( "dimethyl 2-(3-methoxyprop-2-enylidene)propanedioate" "2-(3-methoxyallylidene)malonic acid dimethyl ester" "propanedioic acid,2-(3-methoxy-2-propen-1-ylidene)-, 1,3-dimethyl ester" "propanedioicacid, (3-methoxy-2-propenylidene)-, dimethyl ester (9ci); dimethyl 3-methoxyallylidenemalonate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -771220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     603.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-548950.0
 }

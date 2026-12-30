@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylbutan-2-yl 3-methylbutanoate" "tert-amyl isovalerate" "tert-amyl isovalerate [mi]" "tert-pentyl alcohol, isovalerate" "butanoic acid, 3-methyl-, 1,1-dimethylpropyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -581040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     548.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-276650.0
 }

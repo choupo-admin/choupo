@@ -35,6 +35,7 @@ groups
 aliases     ( "docosane, 5-butyl-" "5-n-butyldocosane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -585250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1159.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=165600.0
 }

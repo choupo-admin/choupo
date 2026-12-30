@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylpropyl hexadecanoate" "hexadecanoic acid, 2-methylpropyl ester" "palmitic acid, isobutyl ester" "palmitic acid isobutyl ester" "hexadecanoic acid,2-methylpropyl ester" "palmiticacid, isobutyl ester (7ci,8ci);isobutyl hexadecanoate;isobutyl palmitate;kessco ibp;palmitic acid, isobutyl ester;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -778690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     976.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-195290.0
 }

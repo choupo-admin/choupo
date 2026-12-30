@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(phenylmethyl)pyrrolidin-3-one" "1-benzylpyrrolidin-3-one" "n-benzyl-3-pyrrolidinone" "1-benzyl-3-pyrrolidone" "1-(phenylmethyl)-3-pyrrolidinone" "1-(benzyl)pyrrolidin-3-one" "n-benzyl-3-pyrrolidone" "3-pyrrolidinone, 1-(phenylmethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -17030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     387.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=198700.0
 }

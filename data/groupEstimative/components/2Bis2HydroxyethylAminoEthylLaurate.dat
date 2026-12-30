@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[bis(2-hydroxyethyl)amino]ethyl dodecanoate" "dodecanoic acid, 2-(bis(2-hydroxyethyl)amino)ethyl ester" "dodecanoic acid, 2-[bis(2-hydroxyethyl)amino]ethyl ester" "dodecanoic acid,2-[bis(2-hydroxyethyl)amino]ethyl ester" "dodecanoic acid 2-[bis(2-hydroxyethyl)amino]ethyl ester" "lauricacid, 2-[bis(2-hydroxyethyl)amino]ethyl ester (6ci,7ci,8ci); ethanol,2,2',2''-nitrilotri-, monolaurate (ester) (8ci);2-[bis(2-hydroxyethyl)amino]ethyl dodecanoate; diethanolaminoethyl laurate;product no. 9; triethanolamine lauric monoester; triethanolamine monolaurate;[2-(lauroyloxy)ethyl]diethanolamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -969060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1026.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-372550.0
 }

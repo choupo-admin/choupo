@@ -35,6 +35,7 @@ groups
 aliases     ( "lin-dibenzanthracene" "benzo[b]naphthacene" "lin-naphthoanthracene" "2,3:6,7-dibenzanthracene" "benzo(b)naphthacene" "2,7-dibenzanthracene" "u372" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   468990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     452.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=644480.0
 }

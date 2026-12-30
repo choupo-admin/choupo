@@ -35,6 +35,7 @@ groups
 aliases     ( "4-dodecylbenzene-1,3-diol" "4-n-dodecylresorcinol" "4-n-laurylresorcinol" "1,3-benzenediol,4-dodecyl-" "ambap24305-56-4" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -532940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     803.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-96150.0
 }

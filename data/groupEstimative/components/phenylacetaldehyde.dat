@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylethanal" "benzeneacetaldehyde" "hyacinthin" "alpha-tolualdehyde" "phenylethanal" "phenylacetic aldehyde" "alpha-toluic aldehyde" "acetaldehyde, phenyl-" "oxophenylethane" "1-oxo-2-phenylethane" "benzylcarboxaldehyde" "2-phenylacetaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -57500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     379.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=29370.0
 }

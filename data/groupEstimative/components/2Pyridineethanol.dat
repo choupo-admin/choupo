@@ -35,6 +35,7 @@ groups
 aliases     ( "2-pyridin-2-ylethanol" "2-(2-hydroxyethyl)pyridine" "pyridine-2-ethanol" "2-(2-pyridyl)ethanol" "2-pyridylethanol" "2-pyridine ethanol" "2-(pyridin-2-yl)ethanol" "2-(2-hydroxyethyl)-pyridine" "2-(beta-hydroxyethyl)pyridine" "2-(pyridin-2-yl)ethan-1-ol" "pyridine, 2-(2-hydroxyethyl)-" "2-pyridinethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -70720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     385.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=60700.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "nonyl 4-azanylbenzoate" "benzoic acid, 4-amino-, nonyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -432000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     769.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-57300.0
 }

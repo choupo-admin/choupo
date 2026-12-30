@@ -40,6 +40,7 @@ groups
 aliases     ( "silane, methoxy-(6ci,7ci,8ci,9ci)" "methoxysilane;methyl silyl ether; silyl methyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -140380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     367.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-95080.0
 }

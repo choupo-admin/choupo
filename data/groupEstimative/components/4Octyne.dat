@@ -35,6 +35,7 @@ groups
 aliases     ( "oct-4-yne" "dipropylacetylene" "1,2-dipropylacetylene" "dipropylethyne;dipropylacetylene;1,2-dipropylacetylene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   63850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     439.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=219280.0
 }

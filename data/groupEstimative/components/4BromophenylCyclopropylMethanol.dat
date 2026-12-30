@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-bromophenyl)-cyclopropyl-methanol" "(4-bromophenyl)-cyclopropylmethanol" "benzenemethanol,4-bromo-a-cyclopropyl-" "p-bromo-alpha-cyclopropylbenzyl alcohol" "benzylalcohol, p-bromo-a-cyclopropyl-(7ci)" "benzenemethanol, 4-bromo-.alpha.-cyclopropyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -83050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     435.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=71910.0
 }

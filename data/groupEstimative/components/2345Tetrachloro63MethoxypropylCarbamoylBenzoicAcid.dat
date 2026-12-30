@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3,4,5-tetrakis(chloranyl)-6-(3-methoxypropylcarbamoyl)benzoic acid" "2,3,4,5-tetrachloro-6-(((3-methoxypropyl)amino)carbonyl)benzoic acid" "benzoic acid, 2,3,4,5-tetrachloro-6-(((3-methoxypropyl)amino)carbonyl)-" "benzoic acid, 2,3,4,5-tetrachloro-6-[[(3-methoxypropyl)amino]carbonyl]-" "2,3,4,5-tetrachloro-6-[[(3-methoxypropyl)amino]carbonyl]benzoic acid" "3,4,5,6-tetrachloro-n-(3-methoxypropyl)phthalamic acid" "2,3,4,5-tetrachloro-6-(3-methoxypropylcarbamoyl)benzoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -716390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     751.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-421740.0
 }

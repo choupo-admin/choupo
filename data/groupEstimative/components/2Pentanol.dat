@@ -35,6 +35,7 @@ groups
 aliases     ( "pentan-2-ol" "sec-amyl alcohol" "(s)-(+)-2-pentanol" "sec-pentyl alcohol" "methylpropylcarbinol" "methyl propyl carbinol" "2-hydroxypentane" "pentanol-2" "pentanol, sec-" "2-pentyl alcohol" "alpha-methylbutanol" "1-methyl-1-butanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -304040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     392.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-148040.0
 }

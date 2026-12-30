@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-phenyl-2-piperidin-2-yl-ethanoate" "daytrana" "methylphenidan" "phenidylate" "methylin" "metilfenidato" "calocain" "plimasine" "concerta" "meridil" "ritalin" "methylphenidatum" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -326190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     599.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-21240.0
 }

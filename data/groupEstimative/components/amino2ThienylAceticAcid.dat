@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-2-thiophen-2-yl-ethanoic acid" "dl-2-(2-thienyl)glycine" "amino-thiophen-2-yl-acetic acid" "2-amino-2-(2-thienyl)acetic acid" "dl-alpha-amino-2-thienylacetic acid" "dl-alpha-amino-2-thiopheneacetic acid" "dl-alpha-aminothiophene-2-acetic acid" "2-amino-2-(thiophen-2-yl)acetic acid" "amino(thiophen-2-yl)acetic acid" "(s)-2-thienylglycine" "d-2-(2-thienyl)-glycine" "(-)-2-thienylglycine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -258760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     446.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-145850.0
 }

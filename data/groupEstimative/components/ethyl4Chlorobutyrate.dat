@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 4-chloranylbutanoate" "ethyl 4-chlorobutanoate" "4-chloro-butyric acid ethyl ester" "butyric acid, 4-chloro-, ethyl ester" "butanoic acid, 4-chloro-, ethyl ester" "ethyl-4-chlorobutyrate" "ethyl " "a-chlorobutyrate" "ethyl " "o-chlorobutyrate" "ethyl gamma-chlorobutyrate" "ethyl .gamma.-chlorobutyrate" "opxnfhailohhfo-uhfffaoysa-" "4-chlorobutyric acid ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -500190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     474.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-322660.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-bis[(4-chlorophenyl)methyl]hydroxylamine" "n,n-bis(4-chlorobenzyl)hydroxylamine" "benzenemethanamine,4-chloro-n-[(4-chlorophenyl)methyl]-n-hydroxy-" "bis(4-chlorobenzyl)hydroxylamine;n,n-bis(p-chlorobenzyl)hydroxylamine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   1650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     609.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=222660.0
 }

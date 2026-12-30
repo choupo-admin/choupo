@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopropa(b)anthracene, 1,1-difluoro-" "1,1-difluoro-1h-cyclopropa[b]anthracene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -60530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     400.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=62080.0
 }

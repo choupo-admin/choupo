@@ -35,6 +35,7 @@ groups
 aliases     ( "oxetan-2-one" "propiolactone" "beta-propiolactone" "propanolide" "3-propanolide" "betaprone" "1,3-propiolactone" "3-propiolactone" "beta-propionolactone" ".beta.-propiolactone" "hydracrylic acid beta-lactone" "propiolactona" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -323230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     256.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-255430.0
 }

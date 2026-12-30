@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[2-[2-(2-butoxyethoxy)ethoxy]ethoxy]ethoxy]ethanol" "2-(2-{2-[2-(2-butoxyethoxy)ethoxy]ethoxy}ethoxy)ethan-1-ol" "2-(2-(2-(2-butoxy-ethoxy)-ethoxy)-ethoxy)-ethoxy)-ethanol" "ethanol,2-[2-[2-[2-(2-butoxyethoxy)ethoxy]ethoxy]ethoxy]-; pentaethylene glycol butylether; pentaethylene glycol monobutyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1145620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     808.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-594820.0
 }

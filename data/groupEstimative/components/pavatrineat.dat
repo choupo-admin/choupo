@@ -35,6 +35,7 @@ groups
 aliases     ( "9h-fluoren-9-yl 3-(diethylamino)propanoate" "pavatrin" "carbofluorene amino ester" "aminocarbofluorene" "9h-fluoren-9-yl 3-diethylaminopropanoate" "9h-fluorene-9-carboxylic acid, 2-(diethylamino)ethyl ester" "fluorene-9-carboxylic acid, 2-(diethylamino)ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -170640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     647.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=208440.0
 }

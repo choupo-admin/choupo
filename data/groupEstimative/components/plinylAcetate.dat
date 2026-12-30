@@ -35,6 +35,7 @@ groups
 aliases     ( "[(1s,2r,3r)-1,2-dimethyl-3-prop-1-en-2-yl-cyclopentyl] ethanoate" "cyclopentanol, 1,2-dimethyl-3-(1-methylethenyl)-, acetate" "cyclopentanol, 1,2-dimethyl-3-(1-methylethenyl)-, 1-acetate" "1,2-dimethyl-3-(1-methylethenyl)cyclopentyl acetate" "[(1s,2r,3r)-1,2-dimethyl-3-prop-1-en-2-ylcyclopentyl] acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -457610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     600.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-165280.0
 }

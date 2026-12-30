@@ -35,6 +35,7 @@ groups
 aliases     ( "7-chloranylhept-3-yne" "7-chlorohept-3-yne" "3-heptyne, 7-chloro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   68750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     433.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=198930.0
 }

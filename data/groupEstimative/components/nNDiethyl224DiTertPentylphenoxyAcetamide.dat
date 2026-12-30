@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2,4-bis(2-methylbutan-2-yl)phenoxy]-n,n-diethyl-ethanamide" "2-[2,4-bis(2-methylbutan-2-yl)phenoxy]-n,n-diethylacetamide" "acetamide, 2-(2,4-bis(1,1-dimethylpropyl)phenoxy)-n,n-diethyl-" "acetamide, 2-[2,4-bis(1,1-dimethylpropyl)phenoxy]-n,n-diethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -478590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     870.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=110050.0
 }

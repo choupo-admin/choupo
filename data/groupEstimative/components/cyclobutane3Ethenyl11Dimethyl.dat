@@ -35,6 +35,7 @@ groups
 aliases     ( "3-ethenyl-1,1-dimethyl-cyclobutane" "cyclobutane,3-ethenyl-1,1-dimethyl-" "3-ethenyl-1,1-dimethylcyclobutane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -21480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     419.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=139770.0
 }

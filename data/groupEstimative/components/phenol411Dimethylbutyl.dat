@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(2-methylpentan-2-yl)phenol" "agn-pc-03f49e" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -240540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     504.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=10790.0
 }

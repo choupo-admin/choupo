@@ -35,6 +35,7 @@ groups
 aliases     ( "n-prop-2-enyl-n-propyl-propan-1-amine" "n,n-dipropyl-2-propen-1-amine" "2-propen-1-amine, n,n-dipropyl-" "n-prop-2-enyl-n-propylpropan-1-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -36130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     518.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=223520.0
 }

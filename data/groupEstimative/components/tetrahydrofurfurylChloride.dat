@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(chloromethyl)oxolane" "2-(chloromethyl)tetrahydrofuran" "furan, 2-(chloromethyl)tetrahydro-" "2-chloromethyltetrahydrofuran" "2-chloromethyl tetrahydrofuran" "tetrahydrofurfurylchloride" "ivjlgimhhwkran-uhfffaoysa-" "2-(chloromethyl)-tetrahydro-furan" "(2r)-2-(chloromethyl)tetrahydrofuran" "(2s)-2-(chloromethyl)tetrahydrofuran" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -233790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     282.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-70280.0
 }

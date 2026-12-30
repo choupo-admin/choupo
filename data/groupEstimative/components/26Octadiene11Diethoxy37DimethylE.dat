@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1-diethoxy-3,7-dimethyl-octa-2,6-diene" "1,1-diethoxy-3,7-dimethylocta-2,6-diene" "2,6-octadiene,1,1-diethoxy-3,7-dimethyl-" "2,6-octadienal,3,7-dimethyl-, diethyl acetal (8ci); citral diethyl acetal (6ci);1,1-diethoxy-3,7-dimethylocta-2,6-diene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -387150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     692.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-2100.0
 }

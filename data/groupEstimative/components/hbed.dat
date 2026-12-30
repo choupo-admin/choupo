@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[2-hydroxy-2-oxoethyl-[(2-hydroxyphenyl)methyl]amino]ethyl-[(2-hydroxyphenyl)methyl]amino]ethanoic acid" "chel ii" "n,n'-bis(2-hydroxybenzyl)ethylenediamine-n,n'-diacetic acid" "glycine, n,n'-ethylenebis(n-salicyl-" "n,n'-1,2-ethanediylbis(n-((2-hydroxyphenyl)methyl)glycine)" "glycine, n,n'-1,2-ethanediylbis(n-((2-hydroxyphenyl)methyl)-" "2-[2-[carboxymethyl-[(2-hydroxyphenyl)methyl]amino]ethyl-[(2-hydroxyphenyl)methyl]amino]ethanoic acid" "bhn" "n,n'-bis(o-hydroxybenzyl)ethylenediamine-n,n'-diacetate" "n,n-bis[2-hydroxybenzyl]ethylenediamine-n,n-diacetic acid" "2,2'-{ethane-1,2-diylbis[(2-hydroxybenzyl)imino]}diacetic acid (non-preferred name)" "n,n'-di(2-hydroxybenzyl)ethylenediamine-n,n'-diacetic acid monohydrochloride hydrate,? hbed" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -903170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     913.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-433160.0
 }

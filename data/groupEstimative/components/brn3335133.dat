@@ -35,6 +35,7 @@ groups
 aliases     ( "2-benzo[a]anthracen-7-ylethanol" "10-beta-hydroxyethyl-1:2-benzanthracene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   166970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     534.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=384170.0
 }

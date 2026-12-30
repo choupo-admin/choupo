@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethylbutan-1-amine" "butyldimethylamine" "n-butyldimethylamine" "dimethylbutylamine" "1-butanamine, n,n-dimethyl-" "n-n-butyldimethylamine" "n,n-dimethyl-1-butanamine" "butylamine, n,n-dimethyl-" "butylamine, n,n-dimethyl- (6ci,7ci,8ci)" "butyl-dimethyl-amine" "(dimethylamino)butane" "n,n-dimethylaminobutane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -99640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     405.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=110420.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[4-(dimethylamino)pyridin-2-yl]-n,n-dimethyl-pyridin-4-amine" "n,n,n',n'-tetramethyl-2,2'-bipyridine-4,4'-diamine" "2-[4-(dimethylamino)pyridin-2-yl]-n,n-dimethylpyridin-4-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   318470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     533.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=648220.0
 }

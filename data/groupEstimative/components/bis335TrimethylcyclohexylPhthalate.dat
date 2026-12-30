@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(3,3,5-trimethylcyclohexyl) benzene-1,2-dicarboxylate" "1,2-benzenedicarboxylic acid, bis(3,3,5-trimethylcyclohexyl) ester" "1,2-benzenedicarboxylic acid, 1,2-bis(3,3,5-trimethylcyclohexyl) ester" "bis(trans-3,3,5-trimethylcyclohexyl) phthalate" "bis(3,5-trimethylcyclohexyl) phthalate" "1, bis(3,3,5-trimethylcyclohexyl) ester" "1,2-bis(3,3,5-trimethylcyclohexyl) benzene-1,2-dicarboxylate" "1,2-benzenedicarboxylicacid, 1,2-bis(3,3,5-trimethylcyclohexyl) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -931710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1067.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-342840.0
 }

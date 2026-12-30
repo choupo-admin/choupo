@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-chlorophenyl)ethanoic acid" "(4-chlorophenyl)acetic acid" "4-chlorobenzeneacetic acid" "benzeneacetic acid, 4-chloro-" "p-chlorophenylacetic acid" "acetic acid, (p-chlorophenyl)-" "(p-chlorophenyl)acetic acid" "2-(4-chlorophenyl)acetic acid" "2-(p-chlorophenyl)acetic acid" "4-chlorophenylacetate" "4-chlorophenyl acetic acid" "(p-chlorophenyl)-aceticaci" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -349400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     441.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-236580.0
 }

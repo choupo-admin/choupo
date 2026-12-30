@@ -35,6 +35,7 @@ groups
 aliases     ( "5-methylbenzene-1,3-diamine" "1,3-benzenediamine, 5-methyl-" "toluene-3,5-diamine" "1,3-diamino-5-methylbenzene" "ar-methyl-1,3-benzenediamine" "toluene, 3,5-diamino-toluene" "1,3-benzenediamine,ar-methyl-" "5-methyl-benzene-1,3-diamine" "m-phenylenediamine,methyl- (8ci); tda 80; toluylenediamine; ar-methyl-m-phenylenediamine;m-diaminotoluene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   93360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     413.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=234110.0
 }

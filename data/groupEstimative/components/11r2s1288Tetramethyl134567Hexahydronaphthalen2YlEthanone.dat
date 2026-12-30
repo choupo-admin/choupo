@@ -35,6 +35,7 @@ groups
 aliases     ( "ethanone, 1-[(1r,2s)-1,2,3,4,5,6,7,8-octahydro-1,2,8,8-tetramethyl-2-naphthalenyl]-, rel-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -320210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     752.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=20030.0
 }

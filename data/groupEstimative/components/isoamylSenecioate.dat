@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylbutyl 3-methylbut-2-enoate" "2-butenoic acid, 3-methyl-, 3-methylbutyl ester" "isopentyl 3-methyl-2-butenoate" "3-methyl-2-butenoic acid, 3-methylbutyl ester" "2-butenoic acid,3-methyl-, 3-methylbutyl ester" "isoamyl b,b-dimethylacrylate; isopentyl 3-methyl-2-butenoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -464860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     576.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-207820.0
 }

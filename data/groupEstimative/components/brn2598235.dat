@@ -40,6 +40,7 @@ groups
 aliases     ( "8-methylbenzo(rst)pentaphene-5-carboxaldehyde" "benzo(rst)pentaphene-5-carboxaldehyde, 8-methyl-" "8-methylbenzo[rst]pentaphene-5-carbaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   574080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     559.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=794120.0
 }

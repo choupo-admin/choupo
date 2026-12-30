@@ -40,6 +40,7 @@ groups
 aliases     ( "methylsulfinylmethane" "dmso" "methyl sulfoxide" "dimethyl sulphoxide" "demasorb" "dimexide" "domoso" "methane, sulfinylbis-" "dimethylsulfoxide" "infiltrina" "demavet" "demsodrox" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -332220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     379.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-284870.0
 }

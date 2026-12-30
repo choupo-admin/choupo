@@ -35,6 +35,7 @@ groups
 aliases     ( "2-heptylthiazolidine" "thiazolidine, 2-heptyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -106180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     539.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=197440.0
 }

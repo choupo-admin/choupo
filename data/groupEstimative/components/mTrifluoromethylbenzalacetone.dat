@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-4-[3-(trifluoromethyl)phenyl]but-3-en-2-one" "1-[3-(trifluoromethyl)phenyl]but-1-en-3-one" "3-buten-2-one, 4-(3-trifluoromethylphenyl)-" "4-[3-(trifluoromethyl)phenyl]but-3-en-2-one" "3-(trifluoromethyl)cinnamoyl" "(e)-4-[3-(trifluoromethyl)phenyl]-3-buten-2-one" "(3e)-4-[3-(trifluoromethyl)phenyl]but-3-en-2-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -637750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     548.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-485770.0
 }

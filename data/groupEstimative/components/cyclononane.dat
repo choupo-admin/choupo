@@ -35,6 +35,7 @@ groups
 aliases     ( "aromatic hydrocarbons, c9-17" "cyclononane." );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -172910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     578.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=20760.0
 }

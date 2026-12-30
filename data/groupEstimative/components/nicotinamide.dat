@@ -35,6 +35,7 @@ groups
 aliases     ( "pyridine-3-carboxamide" "niacinamide" "3-pyridinecarboxamide" "vitamin pp" "nicotinic acid amide" "aminicotin" "amixicotyn" "papulex" "nicotylamide" "endobion" "hansamid" "nicobion" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   23360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     374.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=126630.0
 }

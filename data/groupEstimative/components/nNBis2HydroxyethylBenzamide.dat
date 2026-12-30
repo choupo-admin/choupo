@@ -35,6 +35,7 @@ groups
 aliases     ( "benzoic acid diethanolamide" "benzamide, n,n-bis(2-hydroxyethyl)-" "benzamide,n-bis(2-hydroxyethyl)-" "benzamide,n,n-bis(2-hydroxyethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -383350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     622.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-137630.0
 }

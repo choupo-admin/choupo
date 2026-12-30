@@ -35,6 +35,7 @@ groups
 aliases     ( "5-methyl-1-benzothiophene" "benzo[b]thiophene, 5-methyl-" "5-methylbenzo(b)thiophene" "benzo(b)thiophene, 5-methyl-" "5-methylthianaphthene" "5-methylbenzothiophene" "agn-pc-0cw4qh" "5-methyl benzo[b]thiophene" "5-methyl-benzo[b]thiophene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   180680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     352.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=256330.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "oxepan-2-one;3-(3-oxidanylpropoxy)propan-1-ol" "trimethylolpropane, epsilon-caprolactone polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1075770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     887.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-699350.0
 }

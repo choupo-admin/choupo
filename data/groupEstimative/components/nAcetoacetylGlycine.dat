@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3-oxidanylidenebutanoylamino)ethanoic acid" "n-acetoacetylglycine" "glycine, n-(1,3-dioxobutyl)-" "2-(3-oxobutanamido)acetic acid" "acetoacetamide, n-carboxymethyl-" "2-(3-oxobutanoylamino)acetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -689130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     536.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-512720.0
 }

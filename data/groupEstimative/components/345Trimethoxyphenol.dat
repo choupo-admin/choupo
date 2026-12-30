@@ -35,6 +35,7 @@ groups
 aliases     ( "antiarol" "phenol, 3,4,5-trimethoxy-" "3,4,5-trimethoxy phenol" "brd-k28698314-001-01-3" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -589470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     448.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-351570.0
 }

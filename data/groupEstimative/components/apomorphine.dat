@@ -35,6 +35,7 @@ groups
 aliases     ( "(6ar)-6-methyl-5,6,6a,7-tetrahydro-4h-dibenzo[de,g]quinoline-10,11-diol" "uprima" "apomorfin" "apomorphin" "apokyn" "ixense" "l-apomorphine" "r-(-)-apomorphine" "(-)-10,11-dihydroxyaporphine" "apormorphine" "6abeta-aporphine-10,11-diol" "iv apomorphine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -64390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     477.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=243140.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "benzenamine, n-dodecyl-" "n-n-dodecylaniline" "n-dodecyl-n-phenylamine" "dodecylphenylamine" "lqkycmrswkqvbq-uhfffaoysa-" "u769" "dodecylamine,n-phenyl- (6ci,7ci,8ci); 4-(n-dodecyl)phenylamine; n-dodecylaminobenzene;n-dodecylaniline; n-dodecylbenzenamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -124850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     791.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=302480.0
 }

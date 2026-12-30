@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-heptadiene,(2z,4e)-" "2,4-heptadiene,(z,e)- (8ci,9ci); cis,trans-2,4-heptadiene; cis-2-trans-4-heptadiene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   46630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     415.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=168500.0
 }

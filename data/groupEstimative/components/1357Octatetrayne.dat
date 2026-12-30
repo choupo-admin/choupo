@@ -35,6 +35,7 @@ groups
 aliases     ( "octa-1,3,5,7-tetrayne" "ch.equiv.cc.equiv.cc.equiv.cc.equiv.ch" "agn-pc-0cvema" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   919950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     350.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=868220.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "9-oxidanyloctadecyl docosanoate" "9-hydroxystearyl behenate" "docosanoic acid, 9-hydroxyoctadecyl ester" "docosanoic acid 9-hydroxyoctadecyl ester" "behenic acid, 9-hydroxystearyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1343720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1806.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-163710.0
 }

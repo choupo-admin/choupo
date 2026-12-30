@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl 2-hexylpropanedioate" "propanedioic acid, hexyl-, diethyl ester" "hexylmalonic acid, diethyl ester" "diethyl 2-hexylmalonate" "agn-pc-00dpyp" "malonic acid, hexyl-, diethyl ester" "2-hexyl-propanedioic acid diethyl ester" "propanedioic acid,2-hexyl-, 1,3-diethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -951490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     755.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-564600.0
 }

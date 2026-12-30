@@ -35,6 +35,7 @@ groups
 aliases     ( "10-(2-azanylethylamino)undecan-5-ol" "10-[(2-aminoethyl)amino]undecan-5-ol" "alcohols, c10-secondary, beta-((2-aminoethyl)amino)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -387180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     786.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=72720.0
 }

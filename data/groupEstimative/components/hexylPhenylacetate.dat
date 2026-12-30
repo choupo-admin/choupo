@@ -35,6 +35,7 @@ groups
 aliases     ( "hexyl 2-phenylethanoate" "benzeneacetic acid, hexyl ester" "n-hexyl phenylacetate" "hexyl 2-phenylacetate" "hexyl alpha-toluate" "hexyl benzeneacetate" "benzeneacetic acid,hexyl ester" "acetic acid, phenyl-, hexyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -413040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     646.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-130960.0
 }

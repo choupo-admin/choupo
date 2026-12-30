@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-dimethyl-2,6-bis(oxidanyl)heptan-4-one" "2,6-dihydroxy-2,6-dimethyl-4-heptanone" "4-heptanone, 2,6-dihydroxy-2,6-dimethyl-" "triacetone alcohol" "triacetonediol" "4-heptanone,2,6-dihydroxy-2,6-dimethyl-" "2,6-dihydroxy-2,6-dimethyl-4-heptanone;triacetone alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -663630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     557.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-371980.0
 }

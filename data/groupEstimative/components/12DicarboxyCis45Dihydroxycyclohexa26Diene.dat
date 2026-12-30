@@ -35,6 +35,7 @@ groups
 aliases     ( "(4r,5s)-4,5-bis(oxidanyl)cyclohexa-2,6-diene-1,2-dicarboxylic acid" "2,6-cyclohexadiene-1,2-dicarboxylicacid, 4,5-dihydroxy-, (4r,5s)-rel-" "(4s,5r)-4,5-dihydroxycyclohexa-2,6-diene-1,2-dicarboxylic acid" "2,6-cyclohexadiene-1,2-dicarboxylicacid, 4,5-dihydroxy-, cis-" "(4s,5r)-4,5-dihydroxycyclohexa-1(6),2-diene-1,2-dicarboxylic acid" "rel-(4r,5s)-4,5-dihydroxycyclohexa-2,6-diene-1,2-dicarboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1086850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     515.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-887580.0
 }

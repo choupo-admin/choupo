@@ -35,6 +35,7 @@ groups
 aliases     ( "4-phenylmethoxyaniline" "4-benzyloxyaniline" "p-benzyloxyaniline" "4-benzyloxyanaline" "p-(benzyloxy)aniline" "aniline, p-benzyloxy-" "4-aminophenyl benzyl ether" "4-(phenylmethoxy)benzenamine" "benzenamine, 4-(phenylmethoxy)-" "4-(phenylmethoxy)phenylamine" "4-benzyloxyaniline hcl" "p-benzyloxyaniline;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   51510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     506.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=235220.0
 }

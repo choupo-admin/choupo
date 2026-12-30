@@ -35,6 +35,7 @@ groups
 aliases     ( "1-oxidanyl-n-[2-(3-pentadecylphenoxy)butyl]naphthalene-2-carboxamide" "2-naphthalenecarboxamide, 1-hydroxy-n-(2-(3-pentadecylphenoxy)butyl)-" "2-naphthalenecarboxamide, 1-hydroxy-n-[2-(3-pentadecylphenoxy)butyl]-" "1-hydroxy-n-[2-(3-pentadecylphenoxy)butyl]-2-naphthalenecarboxamide" "1-hydroxy-n-[2-(3-pentadecylphenoxy)butyl]naphthalene-2-carboxamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -519100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1319.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=262860.0
 }

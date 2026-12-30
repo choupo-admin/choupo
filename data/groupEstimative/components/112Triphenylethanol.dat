@@ -35,6 +35,7 @@ groups
 aliases     ( "a-benzylbenzhydrol" "1,1,2-triphenyl-ethanol" "1,2-triphenylethanol" "alpha-benzyl-benzhydrol" "ethanol,1,2-triphenyl-" "benzhydrol, .alpha.-benzyl-" "benzeneethanol,.alpha.-diphenyl-" "phenethyl alcohol,.alpha.-diphenyl-" "benzeneethanol, .alpha.,.alpha.-diphenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   92480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     627.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=320770.0
 }

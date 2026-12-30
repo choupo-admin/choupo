@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethenylaniline" "2-aminostyrene" "2-vinylbenzenamine" "(2-vinyl-phenyl)-amine" "benzenamine, 2-ethenyl-" "aniline,o-vinyl- (6ci,7ci,8ci);2-aminostyrene;2-ethenylbenzenamine;2-vinylaniline;2-vinylphenylamine;o-aminostyrene;o-vinylaniline;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   175830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     402.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=273550.0
 }

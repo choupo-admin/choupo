@@ -35,6 +35,7 @@ groups
 aliases     ( "nonadecanoic acid, ethyl ester" "nonadecanoic acid ethyl ester" "pendadecanal" "nonadecanoic acid,ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -794050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1025.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-184430.0
 }

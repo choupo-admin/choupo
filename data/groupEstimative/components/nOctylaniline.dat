@@ -35,6 +35,7 @@ groups
 aliases     ( "aniline, n-octyl-" "benzenamine, n-octyl-" "octylphenylamine" "phenyloctylamine" "octylamine, n-phenyl-" "1-octanamine, n-phenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -42290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     635.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=268800.0
 }

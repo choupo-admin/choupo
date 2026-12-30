@@ -35,6 +35,7 @@ groups
 aliases     ( "ethanol, 2-(2-phenoxyethoxy)-, benzoate" "ethanol, 2-(2-phenoxyethoxy)-, 1-benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -502870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     679.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-203290.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "[2-oxidanyl-1,3,3-tris(pyridin-3-ylcarbonyloxymethyl)cyclohexyl]methyl pyridine-3-carboxylate" "cholexamine" "cholexamin" "k 31 (pharmaceutical)" "k 31" "nicomolum [inn-latin]" "nicomolol" "2,2,6,6-tetrakis(nicotinoyloxymethyl)cyclohexanol" "tetranicotinic acid 2-hydroxycyclohexa-1,1,3,3-tetramethyl ester" "2-hydroxycyclohexane-1,1,3,3-tetramethanol tetraester with nicotinic acid" "3-pyridinecarboxylic acid, (2-hydroxy-1,3-cyclohexanediylidene)tetrakis(methylene) ester" "nicotinic acid, 1,1,3,3-tetraester with 2-hydroxy-1,1,3,3-cyclohexanetetramethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1045040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1385.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-387010.0
 }

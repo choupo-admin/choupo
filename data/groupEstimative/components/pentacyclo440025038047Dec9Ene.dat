@@ -35,6 +35,7 @@ groups
 aliases     ( "pentacyclo[4.4.0.02,5.03,8.04,7]dec-9-ene" "bishomocubene" "basketene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   141830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     -169.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=404400.0
 }

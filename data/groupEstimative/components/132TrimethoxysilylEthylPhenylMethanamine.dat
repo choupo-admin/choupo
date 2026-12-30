@@ -40,6 +40,7 @@ groups
 aliases     ( "[3-(2-trimethoxysilylethyl)phenyl]methanamine" "benzenemethanamine, 3(or 4)-(2-(trimethoxysilyl)ethyl)-" "benzenemethanamine, 3(or 4)-[2-(trimethoxysilyl)ethyl]-" "3(or 4)-(2-(trimethoxysilyl)ethyl)benzylamine" "1-trimethoxysilyl-2-(3(or 4)-(aminomethyl)phenyl)ethane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -540440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     722.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-200370.0
 }

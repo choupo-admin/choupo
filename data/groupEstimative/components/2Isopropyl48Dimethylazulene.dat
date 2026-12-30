@@ -35,6 +35,7 @@ groups
 aliases     ( "4,8-dimethyl-2-propan-2-yl-azulene" "elamazulene" "vetivazulene" "4,8-dimethyl-2-propan-2-ylazulene" "azulene,4,8-dimethyl-2-(1-methylethyl)-" "azulene,2-isopropyl-4,8-dimethyl- (7ci,8ci); vetivazulene (6ci); elemazulene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   34980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     496.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=263150.0
 }

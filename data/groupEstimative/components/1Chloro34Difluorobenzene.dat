@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranyl-1,2-bis(fluoranyl)benzene" "4-chloro-1,2-difluorobenzene" "3,4-difluorochlorobenzene" "benzene, 4-chloro-1,2-difluoro" "3,4-diflurochlorobenzene" "4-chloro-1,2-difluoro-benzene" "opqmrqyyrstbme-uhfffaoysa-" "benzene,4-chloro-1,2-difluoro-" "benzene, 4-chloro-1,2-difluoro-" "1-chloro-3,4-difluorobenzene; 4-chloro-1,2-difluorobenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -361540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     367.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-308760.0
 }

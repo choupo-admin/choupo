@@ -36,6 +36,7 @@ groups
 aliases     ( "1,4-bis(chloranyl)cubane" "pentacyclo(4.2.0.02,5.03,8.04,7)octane, 1,4-dichloro-" "1,4-dichlorocubane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   136650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     -44.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=346960.0
 }

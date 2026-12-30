@@ -35,6 +35,7 @@ groups
 aliases     ( "3-pyridin-4-ylpropanoic acid" "3-pyridin-4-yl-propionic acid" "4-pyridinepropanoic acid" "4-pyridinepropionic acid" "3-(4-pyridinyl)propanoic acid" "3-(4-pyridyl)propanoic acid" "4-(2-carboxyethyl)pyridine" "3-(pyridin-4-yl)propionic acid" "(e)-pyridin-4-yl-acrylic acid" "xiz" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -289400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     427.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-137970.0
 }

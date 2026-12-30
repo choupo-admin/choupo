@@ -35,6 +35,7 @@ groups
 aliases     ( "methylidenecyclopropane" "cyclopropane, methylene-" "cyclopropylmethyl" "methylene-cyclopropane" "cyclopropane,methylene-" "methylenecyclopropane;methylidenecyclopropane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   51490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     237.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=104340.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "dinaphtho(8,1,2-abc:8',1',2'-jkl)coronene" "dinaphtho[8,1,2-abc:8a'a inverted exclamation marka'a ,1a'a inverted exclamation marka'a ,2a'a inverted exclamation marka'a -jkl]coronene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   1030330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     295.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=1315680.0
 }

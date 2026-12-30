@@ -40,6 +40,7 @@ groups
 aliases     ( "ethyl (2s)-2-[tert-butyl(dimethyl)silyl]oxypropanoate" "propanoic acid,2-[[(1,1-dimethylethyl)dimethylsilyl]oxy]-, ethyl ester, (2s)-" "(s)-ethyl 2-((tert-butyldimethylsilyl)oxy)propanoate" "propanoicacid, 2-[[(1,1-dimethylethyl)dimethylsilyl]oxy]-, ethyl ester, (s)-; (-)-(s)-ethyl2-(tert-butyldimethylsiloxy)propanoate;(s)-2-[(tert-butyldimethylsilanyl)oxy]propionic acid ethyl ester; ethyl(s)-(-)-2-(tert-butyldimethylsilyloxy)propionate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -845520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     725.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-477990.0
 }

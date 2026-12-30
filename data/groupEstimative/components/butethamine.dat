@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-methylpropylamino)ethyl 4-azanylbenzoate" "ethanol, 2-(isobutylamino)-, p-aminobenzoate (ester)" "ethanol, 2-[(2-methylpropyl)amino]-, 4-aminobenzoate (ester)" "2-(2-methylpropylamino)ethyl 4-aminobenzoate" "2-[(2-methylpropyl)amino]ethyl 4-aminobenzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -321890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     683.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=4390.0
 }

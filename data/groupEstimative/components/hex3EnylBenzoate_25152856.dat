@@ -35,6 +35,7 @@ groups
 aliases     ( "cis-3-hexen-1-yl benzoate" "3-hexen-1-ol, 1-benzoate, (3z)-" "cis-3-hexenylbenzoate" "3-hexen-1-ol,1-benzoate" "3-hexen-1-ol,benzoate (9ci);3-hexenyl benzoate;" "3-hexen-1-ol,benzoate, (3z)- (9ci);3-hexen-1-ol, benzoate, (z)- (8ci);(z)-3-hexen-1-ylbenzoate;(z)-3-hexenyl benzoate;cis-3-hexenyl benzoate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -275180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     600.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-59160.0
 }

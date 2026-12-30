@@ -35,6 +35,7 @@ groups
 aliases     ( "(2s)-2-(hydroxymethyl)-2h-furan-5-one" "(s)-(-)-5-(hydroxymethyl)-2(5h)-furanone" "(s)-(-)-5-hydroxymethyl-2(5h)-furanone" "(s)-5-(hydroxymethyl)furan-2(5h)-one" "n842" "2(5h)-furanone,5-(hydroxymethyl)-, (s)-;(5s)-hydroxymethyl-5h-furan-2-one;(s)-(-)-5-(hydroxymethyl)-2(5h)furanone;(s)-5-(hydroxymethyl)furan-2(5h)-one;(s)-5-hydroxy-2-penten-4-olide;l-ranunculin aglycon;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -485460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     325.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-365260.0
 }

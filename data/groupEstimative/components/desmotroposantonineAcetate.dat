@@ -35,6 +35,7 @@ groups
 aliases     ( "(3,6,9-trimethyl-2-oxidanylidene-3a,4,5,9b-tetrahydro-3h-benzo[g][1]benzofuran-8-yl) ethanoate" "(+)-beta-desmotroposantonin acetate" "(-)-alpha-desmotroposantonin acetate" "(+).beta.-desmotroposantonin acetate" "(-).alpha.-desmotroposantonin acetate" "(3,6,9-trimethyl-2-oxo-3a,4,5,9b-tetrahydro-3h-benzo[g][1]benzofuran-8-yl) acetate" "3,6,9-trimethyl-2-oxo-2,3,3a,4,5,9b-hexahydronaphtho[1,2-b]furan-8-yl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -706700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     546.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-328700.0
 }

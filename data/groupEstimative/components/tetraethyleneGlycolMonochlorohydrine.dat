@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[2-(2-chloroethyloxy)ethoxy]ethoxy]ethanol" "2-[2-[2-(2-chloroethoxy)ethoxy]ethoxy]ethanol" "2-{2-[2-(2-chloroethoxy)ethoxy]ethoxy}ethanol" "2-{2-[2-(2-chloroethoxy)ethoxy]ethoxy}ethan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -773080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     585.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-447270.0
 }

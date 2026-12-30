@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopropanemethanol" "cyclopropyl carbinol" "cyclopropylcarbinol" "cyclopropylmethyl alcohol" "cyclopropanemethyl alcohol" "cyclopropylcarbinyl alcohol" "(hydroxymethyl)cyclopropane" "1-cyclopropylmethanol" "hydroxymethylcyclopropane" "cyclopropylmethan-1-ol" "cp-carbinol" "cyclpopropanemethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -205320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     272.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-93270.0
 }

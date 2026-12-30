@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopentane-1,3-diol" "1,3-cyclopentanediol, cis-" "1,3-cyclopentanediol, mixture of cis and trans" "1,3-dihydroxycyclopentane" "1,3-cyclopentanediol, trans-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -410850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     359.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-253580.0
 }

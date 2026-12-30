@@ -35,6 +35,7 @@ groups
 aliases     ( "6-methyl-n,n-bis(6-methylheptyl)heptan-1-amine" "tris(6-methylheptyl)amine" "1-heptanamine, 6-methyl-n,n-bis(6-methylheptyl)-" "isooctanamine, n,n-diisooctyl-" "triheptylamine, 6,6',6''-trimethyl-" "triisooctylamine, tech" "isooctanamine, n ,n -diisooctyl-" "triisooctylamine(6ci,8ci);azamine t 8b;adogen 381;alamine 330;hostarex 324;n,n-diisooctylisooctanamine;tioa;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -487000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1078.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=254660.0
 }

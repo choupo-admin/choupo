@@ -35,6 +35,7 @@ groups
 aliases     ( "5,6,7,8-tetrahydronaphthalene-2-carboxylic acid" "5,6,7,8-tetrahydro-naphthalene-2-carboxylic acid" "1,2,3,4-tetrahydronaphthalene-6-carboxylic acid" "5,6,7,8-tetrahydro-2-naphthalenecarboxylic acid" "tetralin-" "a-carboxylic acid" "tetralin-beta-carboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -320070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     490.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-152660.0
 }

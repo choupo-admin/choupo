@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[1-[3-(trifluoromethyl)phenyl]propan-2-ylamino]ethyl benzoate" "benfluramate" "minolip" "n-(2-benzoyloxyethyl)norfenfluramine" "mediator" "benfluorexum [inn-latin]" "2-(alpha-methyl-m-trifluoromethylphenethylamino)ethanol benzoate" "ethanol, 2-(alpha-methyl-m-trifluoromethylphenethylamino)-, benzoate" "ethanol, 2-[[1-methyl-2-[3-(trifluoromethyl)phenyl]ethyl]amino]-, benzoate" "n-(2-hydroxyethyl)-alpha-methyl-m-trifluoromethylphenethylamine benzoate" "phenethylamine, n-(2-hydroxyethyl)-alpha-methyl-m-trifluoromethyl-, benzoate" "2-[[1-methyl-2-[3-(trifluoromethyl)-phenyl]ethyl]amino]ethanol benzoate ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -840070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     815.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-480720.0
 }

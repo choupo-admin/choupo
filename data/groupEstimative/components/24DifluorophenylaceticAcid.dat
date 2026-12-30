@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2,4-bis(fluoranyl)phenyl]ethanoic acid" "2-(2,4-difluorophenyl)acetic acid" "benzeneacetic acid, 2,4-difluoro-" "2,4-difluorophenylaceticacid" "(2,4-difluorophenyl)acetic acid" "2,4-difluorobenzeneacetic acid" "2,4-ddifluorophenylacetic acid" "qpkzighnrlzbcl-uhfffaoysa-" "(2,4-difluoro-phenyl)-acetic acid" "l065" "81228-09-3 2,4-difluorophenylacetic acid" "2-(2,4-difluorophenyl)acetic acid;2-(2,4-difluorophenyl)acetate;2,4-difluorophenyl acetic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -737350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     465.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-623900.0
 }

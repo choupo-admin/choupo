@@ -35,6 +35,7 @@ groups
 aliases     ( "1-hexene, 5,5-dimethyl-" "5,5-dimethyl-1-hexene" "5,5-dimethylhexene-1" "agn-pc-00kzio" "5,5-dimethyl-hex-1-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -91770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     424.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=107160.0
 }

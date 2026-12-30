@@ -35,6 +35,7 @@ groups
 aliases     ( "7-bromanylheptanenitrile" "7-bromoheptanonitrile" "6-cyanohexyl bromide" "heptanenitrile, 7-bromo-" "l877" "7-bromoheptanonitrile; 6-bromohexyl cyanide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   3400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     485.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=155560.0
 }

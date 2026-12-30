@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-5-methyl-2-prop-1-en-2-yl-hex-4-en-1-ol" "(r)-(-)-lavandulol" "(r)-lavandulol" "(r)-5-methyl-2-(1-methylethenyl)-4-hexen-1-ol" "lavandulol" "4-hexen-1-ol, 5-methyl-2-(1-methylethenyl)-, (r)-" "(-)-2-isopropenyl-5-methyl-4-hexen-1-ol" "(2r)-5-methyl-2-(1-methylethenyl)hex-4-en-1-ol" "(2r)-5-methyl-2-(prop-1-en-2-yl)hex-4-en-1-ol" "4-hexen-1-ol, 5-methyl-2-(1-methylethenyl)-, (theta)-" "lavandulol (6ci)" "(2r)-5-methyl-2-prop-1-en-2-ylhex-4-en-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -184170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     567.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=45020.0
 }

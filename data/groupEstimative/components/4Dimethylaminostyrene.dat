@@ -35,6 +35,7 @@ groups
 aliases     ( "4-ethenyl-n,n-dimethyl-aniline" "n,n-dimethyl-4-vinylaniline" "p-(dimethylamino)styrene" "4-n,n-dimethylaminostyrene" "p-n,n-dimethyl-aminostyrene" "n,n-dimethyl-p-vinylaniline" "aniline,n-dimethyl-p-vinyl-" "p-(n,n-dimethylamino)styrene" "4-ethenyl-n,n-dimethylaniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   168290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     444.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=334720.0
 }

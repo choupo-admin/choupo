@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethylaziridine-1-carboxamide" "n-(dimethylcarbamoyl)aziridine" "n,n-dimethylethyleneurea" "1-(dimethylcarbamyl)aziridine" "n',n'-dimethyl-n,n-ethyleneurea" "n,n-ethylene-n',n'-dimethylurea" "1-aziridinecarboxamide, n,n-dimethyl-" "n',n-ethyleneurea" "1-aziridinecarboxamide,n-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -24750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     341.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=164420.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-n,n-bis(2-hydroxyethyl)octadec-9-enamide" "oleic diethanolamide" "(9z)-n,n-bis(2-hydroxyethyl)octadec-9-enamide" "oleic acid diethanolamine condensate" "9-octadecenamide, n,n-bis(2-hydroxyethyl)-, (9z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -729700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1150.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-77200.0
 }

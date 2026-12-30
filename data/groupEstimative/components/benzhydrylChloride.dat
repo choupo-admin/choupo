@@ -35,6 +35,7 @@ groups
 aliases     ( "[chloranyl(phenyl)methyl]benzene" "chlorodiphenylmethane" "diphenylchloromethane" "diphenylmethyl chloride" "methane, chlorodiphenyl-" "benzene, 1,1'-(chloromethylene)bis-" "1,1'-(chloromethylene)bisbenzene" "benzhydryl chloride, polymer-bound" "(chlorophenylmethyl)benzene" "alpha-chloroditan" "diphenylchloromethane;" "(chloromethylene)dibenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   140390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     473.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=269030.0
 }

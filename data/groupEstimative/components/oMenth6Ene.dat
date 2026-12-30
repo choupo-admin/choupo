@@ -35,6 +35,7 @@ groups
 aliases     ( "1-methyl-6-propan-2-yl-cyclohexene" "1-methyl-6-propan-2-ylcyclohexene" "cyclohexene, 1-methyl-6-(1-methylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -154380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     461.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=75660.0
 }

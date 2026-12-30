@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-bis(bromanyl)hexane" "hexane, 2,5-dibromo-" "2,5-dibromohexane, erythro + threo" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -125070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     472.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=23400.0
 }

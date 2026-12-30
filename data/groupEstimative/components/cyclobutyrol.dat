@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(1-oxidanylcyclohexyl)butanoic acid" "ciclobutirol" "cyclobutyrolum" "cyclobutyral" "hebucol" "1-cyclohexanol-alpha-butyric acid" "alpha-(1-hydroxycyclohexyl)butyric acid" "1-hydroxy-alpha-ethylcyclohexylacetic acid" "alpha-ethyl-1-hydroxycyclohexaneacetic acid" "2-(1-hydroxycyclohexyl)butanoic acid" "cyclobutyrolum [inn-latin]" "(rs)-2-(1-hydroxycyclohexyl)buttersaeure" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -687950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     679.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-430890.0
 }

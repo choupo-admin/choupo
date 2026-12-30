@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylpropyl 1-methyl-4-(4-methylpent-3-enyl)cyclohex-3-ene-1-carboxylate" "3-cyclohexene-1-carboxylic acid, 1-methyl-4-(4-methyl-3-penten-1-yl)-, 2-methylpropyl ester" "3-cyclohexene-1-carboxylic acid, 1-methyl-4-(4-methyl-3-pentenyl)-, 2-methylpropyl ester" "1-methyl-4-(4-methylpent-3-enyl)cyclohex-3-ene-1-carboxylic acid, 2-methylpropyl ester" "3-cyclohexene-1-carboxylicacid, 1-methyl-4-(4-methyl-3-penten-1-yl)-, 2-methylpropyl ester" "3-cyclohexene-1-carboxylicacid, 1-methyl-4-(4-methyl-3-pentenyl)-, 2-methylpropyl ester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -514110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     883.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-101170.0
 }

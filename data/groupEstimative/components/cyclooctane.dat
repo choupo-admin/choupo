@@ -35,6 +35,7 @@ groups
 aliases     ( "octamethylene" "cyclooctan" "cyclooctan;octamethylene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -146110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     519.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=24440.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(1,3-dioxolan-2-ylmethyl)-2,6-dimethyl-aniline" "n-(1,3-dioxolan-2-ylmethyl)-2,6-dimethylaniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -227470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     392.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=97010.0
 }

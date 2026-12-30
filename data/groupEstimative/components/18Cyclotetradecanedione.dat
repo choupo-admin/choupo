@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclotetradecane-1,8-dione" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -582310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     715.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-242820.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2-bis(chloranyl)-1,2-bis(fluoranyl)ethane" "ethane, 1,2-dichloro-1,2-difluoro-" "agn-pc-03zwo8" "1,2-difluoro-1,2-dichloroethane" "ethane,1,2-dichloro-1,2-difluoro-" "1,2-dichloro-1,2-difluoroethane;1,2-difluoro-1,2-dichloroethane; freon 132; hcfc 132; r 132; r 132(refrigerant)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -518870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     345.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-452400.0
 }

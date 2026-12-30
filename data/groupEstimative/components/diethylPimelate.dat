@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl heptanedioate" "pimelic acid diethyl ester" "1,5-pentanedicarboxylic acid diethyl ester" "pentane-1,5-dicarboxylic acid diethyl ester" "diethylpimelate" "heptanedioic acid, diethyl ester" "diethyl heptane-1,7-dioate" "heptanedioic acid diethyl ester" "heptanedioic acid,1,7-diethyl ester" "p007" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -904930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     687.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-579000.0
 }

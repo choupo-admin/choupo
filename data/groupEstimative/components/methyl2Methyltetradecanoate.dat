@@ -35,6 +35,7 @@ groups
 aliases     ( "tetradecanoic acid, 2-methyl-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -696130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     821.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-228970.0
 }

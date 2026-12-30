@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethyl-4-[2-(2-methylphenyl)ethenyl]aniline" "4-dimethylamino-2'-methylstilbene" "n,n-dimethyl-2'-methylstilbenamine" "4-stilbenamine, n,n,2'-trimethyl-" "stilbenamine, n,n-dimethyl-2'-methyl-" "n,n,2'-trimethyl-4-stilbenamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   240660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     602.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=488820.0
 }

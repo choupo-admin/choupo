@@ -35,6 +35,7 @@ groups
 aliases     ( "1-ethyl-adamantane" "1-ethyladamantane;" "ambap770-69-4" "lxthccweyokfsr-uhfffaoysa-" "tricyclo[3.3.1.13,7]decane,1-ethyl-" "tricyclo[3.3.1.13,7]decane, 1-ethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -83870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     399.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=207110.0
 }

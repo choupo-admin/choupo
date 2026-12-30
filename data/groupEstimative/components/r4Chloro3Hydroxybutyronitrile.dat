@@ -35,6 +35,7 @@ groups
 aliases     ( "(3r)-4-chloranyl-3-oxidanyl-butanenitrile" "(r)-4-chloro-3-hydroxybutanenitrile" "(r)-(+)-4-chloro-3-hydroxybutyronitrile" "(3r)-4-chloro-3-hydroxybutanenitrile" "k505" "butanenitrile, 4-chloro-3-hydroxy-, (3r)-" "butanenitrile,4-chloro-3-hydroxy-, (r)-;(r)-(+)-4-chloro-3-hydroxybutyronitrile;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -134260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     392.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-35210.0
 }

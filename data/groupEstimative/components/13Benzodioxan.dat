@@ -35,6 +35,7 @@ groups
 aliases     ( "4h-1,3-benzodioxine" "4h-1,3-benzodioxin" "1,3-benzodioxan(7ci,8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -160410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     224.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=3380.0
 }

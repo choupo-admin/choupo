@@ -35,6 +35,7 @@ groups
 aliases     ( "11-methyldodecan-1-ol" "isotridecyl alcohol" "11-methyldodecanol" "isotridecanol-" "isotridecan-1-ol" "alcohols, c11-14-iso-, c13-rich" "11-methyl-1-dodecanol" "11-methyl-1-dodecanol;11-methyldodecanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -469160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     703.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-80680.0
 }

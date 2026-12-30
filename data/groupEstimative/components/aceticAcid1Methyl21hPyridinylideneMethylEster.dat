@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl (2e)-2-(1-methylpyridin-2-ylidene)ethanoate" "methyl (2e)-(1-methyl-2(1h)-pyridinylidene)ethanoate" "methyl (2e)-2-(1-methylpyridin-2-ylidene)acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -206430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     462.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-25050.0
 }

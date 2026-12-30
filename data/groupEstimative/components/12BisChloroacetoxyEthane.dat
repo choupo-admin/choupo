@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-chloranylethanoyloxy)ethyl 2-chloranylethanoate" "2-(2-chloroacetyl)oxyethyl 2-chloroacetate" "ethyleneglycol bischloro acetate" "ethylene bis(chloroacetate)" "ethylene glycol dichloroacetate" "ethylene glycol bis(monochloroacetate)" "2-(2-chloroacetyloxy)ethyl 2-chloroacetate" "acetic acid, chloro-, 1,2-ethanediyl ester" "acetic acid, 2-chloro-,1,1'-(1,2-ethanediyl) ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -833210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     559.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-644960.0
 }

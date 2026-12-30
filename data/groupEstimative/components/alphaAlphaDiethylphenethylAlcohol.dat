@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(phenylmethyl)pentan-3-ol" "3-benzylpentan-3-ol" "benzeneethanol, a,a-diethyl-" "benzeneethanol, alpha,alpha-diethyl-" "benzeneethanol, .alpha.,.alpha.-diethyl-" "phenethylalcohol, a,a-diethyl- (6ci); 3-benzyl-3-pentanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -215460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     529.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=28590.0
 }

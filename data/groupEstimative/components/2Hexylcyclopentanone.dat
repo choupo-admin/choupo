@@ -35,6 +35,7 @@ groups
 aliases     ( "2-hexylcyclopentan-1-one" "cyclopentanone, 2-hexyl-" "2-n-hexylcyclopentanone" "cyclopentanone,2-hexyl-" "2-hexyl-cyclopentan-1-one" "(2r)-2-hexylcyclopentanone" "2-hexyl-1-cyclopentanone;2-hexylcyclopentanone;2-n-hexylcyclopentanone;jasmatone;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -347590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     455.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-44300.0
 }

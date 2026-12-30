@@ -35,6 +35,7 @@ groups
 aliases     ( "6-prop-1-en-2-yl-8-oxabicyclo[3.2.1]octane" "6-(1-methylvinyl)-8-oxabicyclo[3.2.1]octane" "6-(1-methylvinyl)-8-oxabicyclo(3.2.1)octane" "8-oxabicyclo(3.2.1)octane, 6-(1-methylethenyl)-" "8-oxabicyclo[3.2.1]octane, 6-(1-methylethenyl)-" "8-oxabicyclo[3.2.1]octane,6-(1-methylethenyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -153150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     302.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=116080.0
 }

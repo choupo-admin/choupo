@@ -35,6 +35,7 @@ groups
 aliases     ( "[2-(dimethylamino)-1-phenyl-ethyl] ethanoate" "phenethylamine, beta-acetoxy-n,n-dimethyl-" "beta-acetyloxy-beta-phenylethyl dimethylamine" "n,n-dimethyl beta-acetoxy beta-phenylethylamine" "(2-dimethylamino-1-phenyl-ethyl) acetate" "acetic acid, alpha-(dimethylaminomethyl)benzyl ester" "[2-(dimethylamino)-1-phenylethyl] acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -309510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     574.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-39460.0
 }

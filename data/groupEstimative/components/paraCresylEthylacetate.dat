@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-methylphenyl)ethyl ethanoate" "benzeneethanol, 4-methyl-, acetate" "2-(4-methylphenyl)ethyl acetate" "benzeneethanol, 4-methyl-, 1-acetate" "p-methylphenethyl acetate" "phenethyl alcohol, p-methyl-, acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -362590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     523.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-165850.0
 }

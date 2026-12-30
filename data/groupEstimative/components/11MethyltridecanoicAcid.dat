@@ -35,6 +35,7 @@ groups
 aliases     ( "11-methyl-tridecanoic acid" "tridecanoic acid,11-methyl-" "(?a'a a'a currency)-11-methyltridecanoic acid;11-methyltridecanoic acid; anteisomyristic acid; anteisotetradecanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -687840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     744.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-279350.0
 }

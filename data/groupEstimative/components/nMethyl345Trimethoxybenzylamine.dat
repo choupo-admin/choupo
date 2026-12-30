@@ -35,6 +35,7 @@ groups
 aliases     ( "n-methyl-1-(3,4,5-trimethoxyphenyl)methanamine" "methyl[(3,4,5-trimethoxyphenyl)methyl]amine" "3,4,5-trimethoxybenzyl methylamine" "benzenemethanamine,3,4,5-trimethoxy-n-methyl-" "benzylamine,3,4,5-trimethoxy-n-methyl- (6ci);n-methyl-3,4,5-trimethoxybenzylamine;n-methyl-n-[(3,4,5-trimethoxyphenyl)methyl]amine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -411440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     534.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-100350.0
 }

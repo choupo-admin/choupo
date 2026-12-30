@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-3-(4-hydroxyphenyl)prop-2-enoic acid" "p-hydroxycinnamic acid" "4-coumaric acid" "4-hydroxycinnamic acid" "trans-p-coumaric acid" "para-coumaric acid" "p-cumaric acid" "hydroxycinnamic acid" "3-(4-hydroxyphenyl)acrylic acid" "trans-4-hydroxycinnamic acid" "naringeninic acid" "4'-hydroxycinnamic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -402920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     473.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-281000.0
 }

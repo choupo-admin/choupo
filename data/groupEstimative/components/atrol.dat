@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-bis(oxidanyl)butanedioic acid;2-(dimethylamino)ethanol" "dmae tartrate" "deanol bitartrate" "dimethylaminoethanol bitartrate" "2-(dimethylamino)-ethanol tartrate" "ethanol, 2-dimethylamino-, tartrate" "n,n-dimethylethanolamine-tartrate acid salt" "(2-hydroxyethyl)dimethylammonium hydrogen tartrate" "agn-pc-00beaa" "ethanol, 2-(dimethylamino)-, (2r,3r)-2,3-dihydroxybutanedioate (1:?)" "ethanol, 2-(dimethylamino)-, (2r,3r)-2,3-dihydroxybutanedioate (salt)" "ethanol, 2-(dimethylamino)-, tartrate (1:1)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1420330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     831.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1080660.0
 }

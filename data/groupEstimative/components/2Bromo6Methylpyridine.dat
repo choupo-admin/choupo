@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanyl-6-methyl-pyridine" "6-bromo-2-picoline" "6-bromo-2-methylpyridine" "2-bromo-6-picoline" "2-bromo-6-methyl-pyridine" "2-brom-6-methylpyridin" "2-bromo-6-methyl pyridine" "agn-pc-0dbetm" "tpc-py078" "pyridine, 2-bromo-6-methyl-" "b243" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   117010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     340.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=193790.0
 }

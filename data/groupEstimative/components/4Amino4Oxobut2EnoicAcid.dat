@@ -35,6 +35,7 @@ groups
 aliases     ( "4-azanyl-4-oxidanylidene-but-2-enoic acid" "maleamic acid" "maleic acid monoamide" "3-carbamoylprop-2-enoic acid" "2-butenoic acid,4-amino-4-oxo-, (2z)-" "2-butenoicacid, 4-amino-4-oxo-, (z)-;maleamic acid (6ci,7ci,8ci);maleamate;maleic acidmonoamide;maleic monoamide;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -437730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     436.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-343360.0
 }

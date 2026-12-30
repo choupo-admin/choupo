@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylbutanedioic acid" "2-phenylsuccinic acid" "dl-phenylsuccinic acid" "butanedioic acid, phenyl-" "phenyl succinic acid" "succinic acid, phenyl-" "2-phenylsuccinate" "(s)-2-phenylsuccinicacid" "phenylsuccinate" "butanedioic acid, 2-phenyl-" ".alpha.-phenylsuccinic acid" "(+/-)-phenylsuccinic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -719020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     535.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-544530.0
 }

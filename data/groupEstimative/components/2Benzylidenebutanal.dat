@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(phenylmethylidene)butanal" "(2e)-2-benzylidenebutanal" "2-(phenylmethylene)-butanal" "butanal, 2-(phenylmethylene)-" "(e)-2-benzylidenebutanal" "butanal,2-(phenylmethylene)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -11990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     485.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=126300.0
 }

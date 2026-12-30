@@ -35,6 +35,7 @@ groups
 aliases     ( "propan-2-yl 2,3-bis(chloranyl)propanoate" "propanoic acid, 2,3-dichloro-, 1-methylethyl ester" "propan-2-yl 2,3-dichloropropanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -526490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     488.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-339470.0
 }

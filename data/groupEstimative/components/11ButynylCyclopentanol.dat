@@ -35,6 +35,7 @@ groups
 aliases     ( "1-but-1-ynylcyclopentan-1-ol" "agn-pc-01nprw" "cyclopentanol,1-(1-butyn-1-yl)-" "cyclopentanol,1-(1-butynyl)- (9ci);1-(1-butynyl)cyclopentanol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -33300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     548.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=121940.0
 }

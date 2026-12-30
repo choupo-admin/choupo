@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-chlorophenyl)-2-oxidanyl-ethanoic acid" "p-chloromandelic acid" "2-(4-chlorophenyl)-2-hydroxyacetic acid" "p-chloro mandelic acid" "(4-chlorophenyl)(hydroxy)acetic acid" "4-chloro-dl-mandelic acid" "4-chloromandelic acid, pract." "mandelic acid, p-chloro-" "benzeneacetic acid, 4-chloro-.alpha.-hydroxy-" "4-chloro-alpha-hydroxyphenylacetic acid" "mandelic acid, p-chloro- (8ci)" "dl-p-chloro-alpha-hydroxyphenylacetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -506910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-375840.0
 }

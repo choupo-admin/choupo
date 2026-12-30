@@ -35,6 +35,7 @@ groups
 aliases     ( "3-octylsulfanylpropanoic acid" "3-octylthiopropionic acid" "3-(octylthio)propionic acid" "3-octylthiopropanoic acid" "3-n-octylsulfanylpropionic acid" "3-(octylsulfanyl)propanoic acid" "propionic acid, 3-(octylthio)-" "propionic acid, 3-(octylthio)- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -578770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     699.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-269050.0
 }

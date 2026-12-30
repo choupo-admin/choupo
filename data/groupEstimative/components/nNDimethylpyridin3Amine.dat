@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethyl-3-pyridinamine" "3-dimethylaminopyridine" "n3,n3-dimethylpyridin-3-amine" "3-pyridinamine, n,n-dimethyl-" "5-dimethylaminopyridine" "dimethyl-3-pyridylamine" "3-dimethylamino-pyridine" "agn-pc-0dberl" "dimethyl-pyridin-3-yl-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   149040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     351.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=308300.0
 }

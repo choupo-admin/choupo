@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl (1r,4ar,4bs,10ar)-1,4a-dimethyl-7-propan-2-ylidene-3,4,4b,5,6,9,10,10a-octahydro-2h-phenanthrene-1-carboxylate" "neoabietic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -483760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     874.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-24130.0
 }

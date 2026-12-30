@@ -35,6 +35,7 @@ groups
 aliases     ( "1,4-bis(azanyl)anthracene-9,10-diol" "leuco-1,4-diaminoanthraquinone" "9,10-anthracenediol, 1,4-diamino-" "leuko-1,4-diaminoanthrachinon" "1,4-diamino-9,10-anthracenediol" "1,4-diamino-9,10-dihydroxyanthraquinone" "anthraquinone, 1,4-diamino-9,10-dihydroxy-" "1,10-dihydroxyanthracen" "anthracene-9, 1,4-diamino-" "1,4-diamino-9,10-dihydroxyanthracen" "1,4-diamino-9,10-dihydroxyanthrachinon" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -35070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     514.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=187480.0
 }

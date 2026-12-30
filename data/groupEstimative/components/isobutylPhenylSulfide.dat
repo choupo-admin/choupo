@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylpropylsulfanylbenzene" "sulfide, isobutyl phenyl" "benzene, [(2-methylpropyl)thio]-" "isobutylthiobenzene" "benzene,[(2-methylpropyl)thio]-" "sulfide,isobutyl phenyl (6ci,7ci,8ci); (isobutylthio)benzene; isobutyl phenyl sulfide;isobutyl phenyl thioether; phenyl isobutyl sulfide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   23390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     490.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=176410.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-(2-chloranyl-6-fluoranyl-phenyl)ethanoate" "ethyl 2-(2-chloro-6-fluorophenyl)acetate" "ethyl2-chloro-6-fluorophenylacetate;" "ethyl (2-chloro-6-fluorophenyl)acetate" "(2-chloro-6-fluoro-phenyl)-acetic acid ethyl ester" "benzeneacetic acid,2-chloro-6-fluoro-, ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -565270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     543.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-390640.0
 }

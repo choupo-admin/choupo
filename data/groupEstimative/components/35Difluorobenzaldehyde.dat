@@ -40,6 +40,7 @@ groups
 aliases     ( "3,5-bis(fluoranyl)benzaldehyde" "benzaldehyde, 3,5-difluoro-" "3-5-difluorobenzaldehyde" "3,5-difluoro-benzaldehyde" "asofzhstjhgqdt-uhfffaoysa-" "32085-88-4 3,5-difluorobenzaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -289990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     454.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-244450.0
 }

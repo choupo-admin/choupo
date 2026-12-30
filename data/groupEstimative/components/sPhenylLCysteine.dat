@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-2-azanyl-3-phenylsulfanyl-propanoic acid" "l-cysteine, s-phenyl-" "4-thia-l-homophenylalanine" "3-(phenylthio)-l-alanine" "s-phenylcysteine" "3-phenylcysteine" "beta-phenylcysteine" "(2r)-2-amino-3-phenylthiopropanoic acid" "2-amino-3-phenylsulfanyl-propionic acid" "i631" "(2r)-2-amino-3-phenylsulfanylpropanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -272450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     556.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-109470.0
 }

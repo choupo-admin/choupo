@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranylaniline" "p-chloroaniline" "4-chlorobenzenamine" "p-chloraniline" "benzenamine, 4-chloro-" "p-chlorophenylamine" "4-chlorophenylamine" "para-chloroaniline" "1-amino-4-chlorobenzene" "p-aminochlorobenzene" "4-chloro-1-aminobenzene" "4-chlorobenzeneamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   75940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     362.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=156940.0
 }

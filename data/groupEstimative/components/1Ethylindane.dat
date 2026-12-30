@@ -35,6 +35,7 @@ groups
 aliases     ( "1-ethyl-2,3-dihydro-1h-indene" "indan, 1-ethyl-" "1-ethylindan" "1-ethyl-[2,3-dihydroindene]" "1h-indene, 1-ethyl-2,3-dihydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   27490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     381.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=205270.0
 }

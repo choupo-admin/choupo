@@ -35,6 +35,7 @@ groups
 aliases     ( "tbba" "benzoic acid, 4-(1,1-dimethylethyl)-" "benzoic acid, p-tert-butyl-" "p-tert-butylbenzoic acid" "4-tert-butyl-benzoic acid" "4-(tert-butyl)benzoic acid" "benzoic acid, 4-tert-butyl-" "benzoic acid, (1,1-dimethylethyl)-" "4-t-butylbenzoic acid" "p-sec-butylbenzoic acid" "kyselina p-terc.butylbenzoova" "benzoic acid,1-dimethylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -404330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     486.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-196550.0
 }

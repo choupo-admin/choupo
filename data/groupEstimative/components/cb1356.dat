@@ -35,6 +35,7 @@ groups
 aliases     ( "5-[4-[bis(2-chloroethyl)amino]phenyl]pentanoic acid" "p-n,n-di-(2-chloroethyl)aminophenylvaleric acid" "4-(bis(2-chloroethyl)amino)benzenepentanoic acid" "5-(4-bis(2-chloroethyl)aminophenyl)pentanoic acid" "5-(p-(bis(2-chloroethyl)amino)phenyl)valeric acid" "valeric acid, 5-(p-(bis(2-chloroethyl)amino)phenyl)-" "benzenepentanoic acid, 4-(bis(2-chloroethyl)amino)-" "benzenepentanoic acid, 4-(bis(2-chloroethyl)amino)- (9ci)" "p-[n,n'-bis(chloroethyl)amino]-.delta.-phenylvaleric acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -442090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     763.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-78790.0
 }

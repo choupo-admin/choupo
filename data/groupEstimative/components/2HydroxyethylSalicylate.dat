@@ -35,6 +35,7 @@ groups
 aliases     ( "2-hydroxyethyl 2-oxidanylbenzoate" "2-hydroxyethyl 2-hydroxybenzoate" "espirosal" "ethylene glycol monosalicylate" "glycol monosalicylate" "rheumacyl" "sarocol" "spirosal" "glysal" "glycol salicylate" "ethylene glycol salicylate" "monoglycol salicylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -639380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     528.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-464500.0
 }

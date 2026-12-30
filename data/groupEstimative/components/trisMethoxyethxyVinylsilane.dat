@@ -40,6 +40,7 @@ groups
 aliases     ( "ethenyl-tris(2-methoxyethoxy)silane" "vinyltris(2-methoxyethoxy)silane" "tris(2-methoxyethoxy)vinylsilane" "vinyl tris(2-methoxyethoxy) silane" "silane, tris(2-methoxyethoxy)vinyl-" "2,5,7,10-tetraoxa-6-silaundecane, 6-ethenyl-6-(2-methoxyethoxy)-" "tris(methoxyethoxy)vinylsilane" "vinyltris(methoxyethoxy)silane" "gf 58" "6-(2-methoxyethoxy)-6-vinyl-2,5,7,10-tetraoxa-6-silaundecane" "(tris(p-methoxyethoxy))vinylsilane" "[tris(p-methoxyethoxy)]vinylsilane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1049880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     774.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-605180.0
 }

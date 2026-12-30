@@ -35,6 +35,7 @@ groups
 aliases     ( "3-chloranylbicyclo[2.2.1]heptane" "exo-2-chloronorborane" "bicyclo[2.2.1]heptane, 2-chloro-" "norbornane, 2-chloro-, exo-" "bicyclo[2.2.1]heptane, 2-chloro-, exo-" "bicyclo(2.2.1)heptane, 2-chloro-" "exo-2-chloronorbornane" "bicyclo(2.2.1)heptane, 2-chloro-, exo-" "agn-pc-01n0bv" ".+/-.-exo-2-chloronorbornane" "2-chlorobicyclo[2.2.1]heptane" "3-chlorobicyclo[2.2.1]heptane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -84450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     259.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=97820.0
 }

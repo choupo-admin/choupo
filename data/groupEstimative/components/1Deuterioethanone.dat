@@ -40,6 +40,7 @@ groups
 aliases     ( "acet(aldehyde-d)" "acetaldehyde-1-d" "(1-2h1)acetaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -8160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     314.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=9920.0
 }

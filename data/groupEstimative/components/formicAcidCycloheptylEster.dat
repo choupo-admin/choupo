@@ -40,6 +40,7 @@ groups
 aliases     ( "cycloheptyl methanoate" "cycloheptyl formate" "cycloheptanol,1-formate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -83840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     640.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=72790.0
 }

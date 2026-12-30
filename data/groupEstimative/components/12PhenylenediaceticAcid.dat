@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-(2-hydroxy-2-oxoethyl)phenyl]ethanoic acid" "o-benzenediacetic acid" "2,2'-(1,2-phenylene)diacetic acid" "o-phenylenediacetic acid" "1,3-phenylenediaceticacid" "2-[2-(carboxymethyl)phenyl]acetic acid" "1,2-benzenediaceticacid" "mmedjbfvjufidd-uhfffaoysa-" "1,2-benzenediacetic acid" "2-phenylenediacetic acid;o-phenylenediacetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -725210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     539.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-551720.0
 }

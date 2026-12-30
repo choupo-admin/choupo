@@ -35,6 +35,7 @@ groups
 aliases     ( "octane, 3,5-dimethyl-" "3,5-dimethyl octane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -260290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     526.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=28440.0
 }

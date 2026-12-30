@@ -35,6 +35,7 @@ groups
 aliases     ( "6,7,9,10,12,13,15,16,23,24-decahydrodibenzo[b,h][1,4,7,10,13,16,19]heptaoxacyclohenicosine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -964390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     659.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-363860.0
 }

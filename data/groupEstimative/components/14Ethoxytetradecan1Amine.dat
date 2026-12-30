@@ -35,6 +35,7 @@ groups
 aliases     ( "amines, c14-18 and c16-18-unsatd. alkyl, ethoxylated propoxylated" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -472000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     842.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=45290.0
 }

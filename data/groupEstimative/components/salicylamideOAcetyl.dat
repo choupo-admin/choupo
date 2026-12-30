@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-aminocarbonylphenyl) ethanoate" "influina" "2-(aminocarbonyl)phenyl acetate" "2-carbamoylphenyl acetate" "acetylsalicylamide" "benzamide, 2-(acetyloxy)-" "o-acetyl salicylamide" "benzamide,2-(acetyloxy)-" "(2-carbamoylphenyl) acetate" "salicylamide, acetate (ester)" "benzamide, 2-(acetyloxy)- (9ci)" "salicylamide, acetate (ester) (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -400100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     523.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-245160.0
 }

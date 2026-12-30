@@ -35,6 +35,7 @@ groups
 aliases     ( "(3r,4r)-3,4-bis(oxidanyl)oxolan-2-one" "d-erythronic acid gamma-lactone" "(3r-cis) (-)-dihydro-3,4-dihydroxy-2(3h)-furanone" "(3r,4r)-3,4-dihydroxyoxolan-2-one" "d-erythronic " "a-lactone" "erythronic acid g-lactone" "d-erythronic gamma-lactone" "erythronic acid-1,4-lactone" "d-erythronic acid " "a-lactone" "delta-erythronic acid gamma-lactone" "3,4-dihydroxydihydro-2(3h)-furanone" "(3r,4r)-3,4-dihydroxy-2-oxolanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -695170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     332.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-548170.0
 }

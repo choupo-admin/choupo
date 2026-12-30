@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[1-(3,5-dimethyl-2-oxidanyl-phenyl)-2-methyl-propyl]-4,6-dimethyl-phenol" "vulkanox nkf" "2,4-xylenol, 6,6'-isobutylidenedi-" "2,2'-isobutylidenebis(4,6-dimethylphenol)" "2,2'-isobutylidene-bis(4,6-dimethylphenol)" "2,2'-(2-methylpropylidene)bis(4,6-xylenol)" "2,2'-(2-methylpropylidene)bis(4,6-dimethylphenol)" "phenol, 2,2'-(2-methylpropylidene)bis(4,6-dimethyl-" "2,2'-(2-methylpropane-1,1-diyl)bis(4,6-dimethylphenol)" "phenol, 2,2'-(2-methylpropylidene)bis[4,6-dimethyl-" "phenol,2,2'-(2-methylpropylidene)bis[4,6-dimethyl-" "2-[1-(2-hydroxy-3,5-dimethyl-phenyl)-2-methyl-propyl]-4,6-dimethyl-phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -394130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     731.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-10300.0
 }

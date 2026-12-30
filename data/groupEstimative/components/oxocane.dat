@@ -35,6 +35,7 @@ groups
 aliases     ( "oxacyclooctane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -257470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     429.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-70100.0
 }

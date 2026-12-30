@@ -35,6 +35,7 @@ groups
 aliases     ( "chloromethyloxymethylbenzene" "(chloromethoxymethyl)benzene" "benzyloxymethyl chloride" "chloromethoxymethyl-benzene" "((chloromethoxy)methyl)benzene" "[(chloromethoxy)methyl]benzene" "benzene, [(chloromethoxy)methyl]-" "1-[(chloromethoxy)methyl]benzene" "1-((chloromethoxy)methyl)benzene" "chloromethoxymethylbenzene" "benzyl-chloromethyl ether" "chloro(phenylmethoxy)methane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -119880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     405.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=11960.0
 }

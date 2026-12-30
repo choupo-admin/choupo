@@ -35,6 +35,7 @@ groups
 aliases     ( "1-methoxy-2-propan-2-yloxy-benzene" "1-isopropoxy-2-methoxybenzene" "benzene, 1-methoxy-2-(1-methylethoxy)-" "o-(1-methylethoxy)anisole" "hzxkdbntdxfoig-uhfffaoysa-" "1-methoxy-2-propan-2-yloxybenzene" "1-methoxy-2-(1-methylethoxy)benzene" "1-methoxy-2-(propan-2-yloxy)benzene" "benzene,1-methoxy-2-(1-methylethoxy)-" "benzene,1-isopropoxy-2-methoxy- (7ci,8ci); 1-methoxy-2-(1-methylethoxy)benzene;1-methoxy-2-isopropoxybenzene; isopropyl o-methoxyphenyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -294390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     445.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-76340.0
 }

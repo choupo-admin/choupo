@@ -35,6 +35,7 @@ groups
 aliases     ( "2-hydroxyethyl 2-iodanylethanoate" "acetic acid, iodo-, monoester with ethylene glycol" "2-hydroxyethyl 2-iodoacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -518530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     469.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-406270.0
 }

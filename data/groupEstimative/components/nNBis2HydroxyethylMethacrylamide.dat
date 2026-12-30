@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-bis(2-hydroxyethyl)-2-methyl-prop-2-enamide" "2-propenamide, n,n-bis(2-hydroxyethyl)-2-methyl-" "n,n-bis(2-hydroxyethyl)-2-methylprop-2-enamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -442320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     603.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-196010.0
 }

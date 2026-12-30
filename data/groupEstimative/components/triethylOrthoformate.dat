@@ -35,6 +35,7 @@ groups
 aliases     ( "diethoxymethoxyethane" "ethyl orthoformate" "triethoxymethane" "aethon" "ethone" "methane, triethoxy-" "ethyl formate(ortho)" "orthoformic acid triethyl ester" "orthoformic acid, triethyl ester" "orthomravencan ethylnaty" "1,1,1-triethoxymethane" "ethane, 1,1',1''-[methylidynetris(oxy)]tris-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -589750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     452.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-309380.0
 }

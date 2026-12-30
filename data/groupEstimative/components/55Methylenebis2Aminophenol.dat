@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-5-[(4-azanyl-3-oxidanyl-phenyl)methyl]phenol" "3,3'-dihydroxy-4,4'-diaminodiphenylmethane" "2-amino-5-[(4-amino-3-hydroxyphenyl)methyl]phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -148570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     593.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=87800.0
 }

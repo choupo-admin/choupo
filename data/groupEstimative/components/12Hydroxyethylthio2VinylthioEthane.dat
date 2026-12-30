@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-ethenylsulfanylethylsulfanyl)ethanol" "ethanol, 2-[[2-(ethenylthio)ethyl]thio]-" "2-([2-(vinylsulfanyl)ethyl]sulfanyl)ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -110230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     558.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=16900.0
 }

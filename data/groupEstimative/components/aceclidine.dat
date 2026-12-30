@@ -35,6 +35,7 @@ groups
 aliases     ( "1-azabicyclo[2.2.2]octan-3-yl ethanoate" "3-acetoxyquinuclidine" "glaucostat" "3-quinuclidinol acetate (ester)" "3-quinuclidinol acetate" "aceclidine [usan:inn]" "quinuclidin-3-yl acetate" "aceclidinum [inn-latin]" "3-quinuclidinol, acetate (ester)" "1-azabicyclo(2.2.2)octan-3-ol, acetate (ester)" "1-azabicyclo(2.2.2)octan-3-ol, acetate" "aceclidin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -339400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     413.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-65290.0
 }

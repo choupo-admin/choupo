@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[[2-azanyl-3,5-bis(bromanyl)phenyl]methylamino]cyclohexan-1-ol" "ambroxol [inn:ban]" "bisolvon metabolite viii" "ambroxolum [inn-latin]" "bromhexine-metabolite viii" "4-[(2-amino-3,5-dibromobenzyl)amino]cyclohexanol" "trans-4-((2-amino-3,5-dibromobenzyl)amino)cyclohexanol" "trans-4-((2-amino-3,5-dibromobenzyl)amine)cyclohexanol" "cyclohexanol, 4-((2-amino-3,5-dibromobenzyl)amino)- (e)-" "n-(2-amino-3,4-dibromocyclohexyl)-trans-4-aminocyclohexanol" "n-(trans-4-hydroxycyclohexyl)-(2-amino-3,5-dibromobenzyl)-amine" "n-(trans-p-hydroxycyclohexyl)-(2-amino-3,5-dibromobenzyl)amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -87860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     709.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=206500.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "behenic acid" "1-docosanoic acid" "n-docosanoic acid" "docosoic acid" "glycon b-70" "behensaeure" "docosansaeure" "dokosansaeure" "docosanic acid" "n-docosanoate" "1-docosanoate" "glycon b 70" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -847680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1066.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-209550.0
 }

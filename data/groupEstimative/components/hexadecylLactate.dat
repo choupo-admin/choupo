@@ -35,6 +35,7 @@ groups
 aliases     ( "hexadecyl 2-oxidanylpropanoate" "cetyl lactate" "propanoic acid, 2-hydroxy-, hexadecyl ester" "n-hexadecyl lactate" "lactic acid hexadecyl ester" "hexadecyl 2-hydroxypropanoate" "hexadecyl 2-hydroxypropionate" "n-hexadecyl-2-hydroxypropanoate" "2-hydroxypropionic acid hexadecyl ester" "propanoic acid,2-hydroxy-, hexadecyl ester" "lacticacid, hexadecyl ester (7ci);cetyl lactate;cyclochem cl;hexadecyl lactate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -910280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     988.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-340530.0
 }

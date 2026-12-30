@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranyl-2-fluoranyl-aniline" "2-fluoro-4-chloroaniline" "4-chloro-2-fluorobenzenamine" "4-chloro-2-fluoro-phenylamine" "4-chloro-2-fluorophenylamine" "4-chloro-2fluoroaniline" "benzenamine, 4-chloro-2-fluoro-" "l678" "2-fluoro-4-chloroaniline;4-chloro-2-fluorobenzenamine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -131640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     387.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-47500.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(2s)-n-methyl-1-phenyl-propan-2-amine" "metamfetamine" "d-deoxyephedrine" "d-desoxyephedrine" "d-n-methylamphetamine" "metamphetamine" "d-phenylisopropylmethylamine" "methylamphetamine" "d-methamphetamine" "l-methamphetamine" "d-methylamphetamine" "metamfetaminum" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   34990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     470.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=232680.0
 }

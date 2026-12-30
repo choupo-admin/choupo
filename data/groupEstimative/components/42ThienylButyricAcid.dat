@@ -35,6 +35,7 @@ groups
 aliases     ( "4-thiophen-2-ylbutanoic acid" "2-thiophenebutyric acid" "2-thiophenebutanoic acid" "4-(thiophen-2-yl)butanoic acid" "4-(2-thienyl)butanoic acid" "4-thiophen-2-yl-butyricacid" "gamma-(alpha-thienyl)butyricacid" ".gamma.-(.alpha.-thienyl)butyric acid" "4tb" "2-thiophenebutanoicacid" "4-(2-thienyl)butyric" "4-thiophen-2-yl-butyric acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -328550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-193020.0
 }

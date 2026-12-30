@@ -35,6 +35,7 @@ groups
 aliases     ( "11,11-bis(3,7-dimethyloct-6-enoxy)undec-1-ene" "1-undecene, 11,11-bis[(3,7-dimethyl-6-octenyl)oxy]-" "1-undecene, 11,11-bis((3,7-dimethyl-6(or 7)-octenyl)oxy)-" "1-undecene, 11,11-bis((3,7-dimethyl-6-octen-1-yl)oxy)-" "1-undecene, 11,11-bis[(3,7-dimethyl-6-octen-1-yl)oxy]-" "1-undecene, 11,11-bis[[3,7-dimethyl-6(or 7)-octenyl]oxy]-" "1-undecene, 11,11-bis((3,7-dimethyl-6(or 7)-octen-1-yl)oxy)-" "1-undecene, 11,11-bis[[3,7-dimethyl-6(or 7)-octen-1-yl]oxy]-" "undeceylenic aldehyde, dicitronellyl acetal" "11,11-bis(3,7-dimethyl-6-octen-1-oxy)-1-undecene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -623160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1331.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=224000.0
 }

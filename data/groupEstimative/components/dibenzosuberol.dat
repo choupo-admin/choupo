@@ -35,6 +35,7 @@ groups
 aliases     ( "6,11-dihydro-5h-dibenzo[1,2-a:1',2'-e][7]annulen-11-ol" "5h-dibenzo[a,d]cyclohepten-5-ol, 10,11-dihydro-" "10,11-dihydro-5h-dibenzo(a,d)cyclohepten-5-ol" "10,11-dihydro-5h-dibenzo[a,d]cyclohepten-5-ol" "10,d]cyclohepten-5-ol" "5-hydroxy-10,11-dihydro-5h-dibenzo[a,d]cycloheptene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   17760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     475.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=204910.0
 }

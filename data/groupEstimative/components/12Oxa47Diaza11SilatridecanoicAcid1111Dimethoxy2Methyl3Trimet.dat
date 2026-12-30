@@ -40,6 +40,7 @@ groups
 aliases     ( "3-trimethoxysilylpropyl 2-methyl-3-[2-(3-trimethoxysilylpropylamino)ethylamino]propanoate" "2-oxa-7,10-diaza-3-silatridecan-13-oic acid, 3,3-dimethoxy-12-methyl-, 3-(trimethoxysilyl)propyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1647030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1300.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-872870.0
 }

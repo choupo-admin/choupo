@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-bis(chloranyl)phenol" "phenol, 2,6-dichloro-" "2,6-dichlorfenol" "2,6-dichloro-phenol" "2,6-dichlorophenol (2,6-dcp)" "2,6-dcp, 2,6-dichlorophenol" "2,6 dichlorophenol" "dichlorophenol(2,6)" "2,6-dichloro-1-hydroxybenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -150900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     370.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-76060.0
 }

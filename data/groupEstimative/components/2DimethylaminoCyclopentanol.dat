@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(dimethylamino)cyclopentan-1-ol" "(1r,2r)-2-(dimethylamino)cyclopentan-1-ol" "cyclopentanol, cis-2-(dimethylamino)-" "agn-pc-00jtxw" "cyclopentanol,cis-2-(dimethylamino)-" "cyclopentanol,trans-2-(dimethylamino)-" "cyclopentanol, trans-2-(dimethylamino)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -232370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     402.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=10860.0
 }

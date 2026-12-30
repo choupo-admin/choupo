@@ -35,6 +35,7 @@ groups
 aliases     ( "butan-1-amine" "1-butanamine" "1-aminobutane" "n-butylamine" "monobutylamine" "n-butylamin" "mono-n-butylamine" "norvalamine" "1-aminobutan" "1-amino-butaan" "n-butylamin [german]" "1-butylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -92100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     363.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=49250.0
 }

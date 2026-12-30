@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 12-oxidanylideneoctadecanoate" "methyl 12-oxooctadecanoate" "octadecanoic acid, 12-oxo-, methyl ester" "methyl 12-oxostearate" "12-oxo-octadecanoic acid methyl ester" "octadecanoic acid,12-oxo-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -865350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     974.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-330190.0
 }

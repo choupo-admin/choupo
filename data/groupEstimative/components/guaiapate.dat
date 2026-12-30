@@ -35,6 +35,7 @@ groups
 aliases     ( "1-[2-[2-[2-(2-methoxyphenoxy)ethoxy]ethoxy]ethyl]piperidine" "klamar" "guaiapato [dcit]" "guaiapatum [inn-latin]" "1-(2-methoxyphenoxy)-3,6-dioxa-8-(n-piperidino)-octane" "1-(2-(2-(2-(o-methoxyphenoxy)ethoxy)ethoxy)ethyl)piperidine" "piperidine, 1-(2-(2-(2-(2-methoxyphenoxy)ethoxy)ethoxy)ethyl)-" "piperidine, 1-(2-(2-(2-(o-methoxyphenoxy)ethoxy)ethoxy)ethyl)-" "guaiapatum" "guaiapato" "guayapato" "1-(2-{2-[2-(2-methoxyphenoxy)ethoxy]ethoxy}ethyl)piperidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -570320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     797.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-61500.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-cyclopropylethenylcyclopropane" "1,1'-vinylidenebiscyclopropane" "cyclopropane, 1,1'-ethenylidenebis-" "1,1-dicyclopropylethyl ene" "cyclopropane,(1-cyclopropylethylidene)- (9ci)" "ethane,1-cyclopropyl-1-cyclopropylidene- (8ci); (1-cyclopropylethylidene)cyclopropane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   52790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     278.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=217270.0
 }

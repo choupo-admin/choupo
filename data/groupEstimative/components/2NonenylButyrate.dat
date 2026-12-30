@@ -35,6 +35,7 @@ groups
 aliases     ( "non-2-enyl butanoate" "(z)-non-2-enyl butyrate" "[(e)-non-2-enyl] butanoate" "butanoic acid, 2-nonen-1-yl ester" "[(z)-non-2-enyl] butanoate" "butanoic acid,2-nonen-1-yl ester" "butanoicacid, 2-nonenyl ester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -511710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     707.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-171570.0
 }

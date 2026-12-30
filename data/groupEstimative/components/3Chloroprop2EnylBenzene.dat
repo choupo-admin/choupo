@@ -35,6 +35,7 @@ groups
 aliases     ( "3-chloranylprop-2-enylbenzene" "3-chloroprop-2-enylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   108920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     426.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=205600.0
 }

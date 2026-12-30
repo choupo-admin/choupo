@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethylsilyl octadecanoate" "octadecanoic acid, trimethylsilyl ester" "stearoxytrimethylsilane" "trimethylsilyl stearate" "octadecanoic acid,trimethylsilyl ester" "octadecanoic acid trimethylsilyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -905670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1151.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-289190.0
 }

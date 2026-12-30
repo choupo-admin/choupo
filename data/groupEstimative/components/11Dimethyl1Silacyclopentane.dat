@@ -40,6 +40,7 @@ groups
 aliases     ( "1,1-dimethylsilolane" "silacyclopentane, 1,1-dimethyl-" "silacyclopentane,1,1-dimethyl-;1,1-dimethylsilacyclopentane;1,1-dimethylsilolan;cyclotetramethylenedimethylsilane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -191810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     488.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-48760.0
 }

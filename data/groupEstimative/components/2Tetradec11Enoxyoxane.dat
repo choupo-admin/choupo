@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(e)-tetradec-11-enoxy]oxane" "(e)-tetrahydro-2-(11-tetradecenyloxy)-2h-pyran" "2h-pyran, tetrahydro-2-[(11e)-11-tetradecenyloxy]-" "agn-pc-00lu3c" "2h-pyran, tetrahydro-2-[(11e)-11-tetradecen-1-yloxy]-" "2-[(z)-tetradec-11-enoxy]oxane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -528170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     818.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=22650.0
 }

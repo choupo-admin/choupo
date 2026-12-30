@@ -35,6 +35,7 @@ groups
 aliases     ( "2-tert-butyl-5-[(4-tert-butyl-3-oxidanyl-phenyl)methylsulfanylmethyl]phenol" "3,3'-(sulfanediyldimethanediyl)bis(6-tert-butylphenol)" "sulfide, bis(4-t-butyl-m-cresyl)-" "2-tert-butyl-5-[(4-tert-butyl-3-hydroxyphenyl)methylsulfanylmethyl]phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -377540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     824.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=69480.0
 }

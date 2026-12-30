@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-[2,4-bis(oxidanyl)phenyl]ethanoate" "ethyl 2-(2,4-dihydroxyphenyl)acetate" "ethyl(2,4-dihydroxyphenyl)acetate" "benzeneacetic acid, 2,4-dihydroxy-, ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -685100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     543.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-473880.0
 }

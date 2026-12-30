@@ -35,6 +35,7 @@ groups
 aliases     ( "[(3as,6z,10z)-6,10-dimethyl-3-methylidene-5,9-bis(oxidanyl)-2-oxidanylidene-3a,4,5,8,9,11a-hexahydrocyclodeca[b]furan-4-yl] (e)-2-methylbut-2-enoate" "2-butenoic acid, 2-methyl-, 2,3,3a,4,5,8,9,11a-octahydro-5,9-dihydroxy-6,10-dimethyl-3-methylene-2-oxocyclodeca(b)furan-4-yl ester, (3as-(3ar*,4s*(z),5s*,6e,9s*,10z,11as*))-" "[(3as,6z,10z)-5,9-dihydroxy-6,10-dimethyl-3-methylidene-2-oxo-3a,4,5,8,9,11a-hexahydrocyclodeca[b]furan-4-yl] (e)-2-methylbut-2-enoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1057080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     807.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-573580.0
 }

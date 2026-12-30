@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[2-(2-azanylethoxy)ethoxy]ethoxy]ethanamine" "3,6,9-trioxaundecane-1,11-diamine" "2,2'-[oxybis(ethane-2,1-diyloxy)]diethanamine" "ethanamine, 2,2'-[oxybis(2,1-ethanediyloxy)]bis-" "2,2 inverted exclamation marka-[oxybis(ethylenoxy)]diethylamine" "ethanamine, 2,2'-(oxybis(2,1-ethanediyloxy))bis-" "amine-peg3-amine" "agn-pc-0cr2bh" "3,6,9-trioxaundecamethylenediamine" "bis[2-(2-aminoethoxy)ethyl] ether" "2-[2-[2-(2-aminoethoxy)ethoxy]ethoxy]ethanamine" "2-{2-[2-(2-aminoethoxy)ethoxy]ethoxy}ethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -537530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     604.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-165620.0
 }

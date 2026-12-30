@@ -35,6 +35,7 @@ groups
 aliases     ( "hexyl pyridine-3-carboxylate" "hexyl nicotinoate" "3-pyridinecarboxylic acid, hexyl ester" "nicotherm" "nicotinic acid, hexyl ester" "n-hexyl nicotinoate" "auxiliary substrate, 1a" "nicotinsaeure-n-hexylester" "nicotinic acid hexyl ester" "hexyl 3-pyridinecarboxylate" "nicotinic acid n-hexyl ester" "rvygvbzgsfljkh-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -338970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     580.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-70750.0
 }

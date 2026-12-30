@@ -35,6 +35,7 @@ groups
 aliases     ( "n-methyl-9h-fluoren-2-amine" "2-methylaminofluorene" "2-monomethylaminofluorene" "n-monomethyl-2-aminofluorene" "fluoren-2-amine, n-methyl-" "9h-fluoren-2-amine, n-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   265290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     422.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=444980.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-butan-2-yl-4-methyl-1,3-dioxane" "1,3-dioxane, 4-methyl-2-(1-methylpropyl)-" "4-methyl-2-(1-methylpropyl)-1,3-dioxane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -464390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     321.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-133040.0
 }

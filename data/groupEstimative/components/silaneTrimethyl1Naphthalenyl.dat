@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethyl(naphthalen-1-yl)silane" "1-(trimethylsilyl)naphthalene" "silane, trimethyl-1-naphthyl-" "trimethyl(1-naphthyl)silane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -7140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     567.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=163250.0
 }

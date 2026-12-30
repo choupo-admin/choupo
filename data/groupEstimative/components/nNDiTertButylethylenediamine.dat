@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n'-ditert-butylethane-1,2-diamine" "1,2-bis(tert-butylamino)ethane" "n,n'-di-t-butylethylenediamine" "n,n'-di-tert-butyl-ethylenediamine" "1,2-ethanediamine, n,n'-bis(1,1-dimethylethyl)-" "n,n'-bis(tert-butyl)ethylenediamine" "n1,n2-di-tert-butylethane-1,2-diamine" "n,n'-bis(1,1-dimethylethyl)-1,2-ethanediamine" "1,2-ethanediamine, n1,n2-bis(1,1-dimethylethyl)-" "(tert-butyl){2-[(tert-butyl)amino]ethyl}amine" "n,n'-di-tert-butylethane-1,2-diamine" "n,n'-di-t-butyl ethylene diamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -160290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     549.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=217780.0
 }

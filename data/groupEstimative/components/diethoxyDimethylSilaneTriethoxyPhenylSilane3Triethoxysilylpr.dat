@@ -40,6 +40,7 @@ groups
 aliases     ( "1-propanamine, 3-(triethoxysilyl)-, polymer with diethoxydimethylsilane and (triethoxysilyl)benzene" "1-propanamine, 3-(triethoxysilyl)-, polymer with diethoxydimethylsilane and triethoxyphenylsilane" "diethoxy(dimethyl)silane; triethoxy(phenyl)silane; 3-triethoxysilylpropan-1-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1946150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1837.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1008480.0
 }

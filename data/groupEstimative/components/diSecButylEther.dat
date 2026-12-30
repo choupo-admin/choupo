@@ -35,6 +35,7 @@ groups
 aliases     ( "2-butan-2-yloxybutane" "sec-butyl ether" "butane, 2,2'-oxybis-" "bis(2-butyl)ether" "2,2'-oxybisbutane" "propane, 1-methyl-1,1'-oxybis" "2,2'-oxydibutane" "bis(2-butyl) ether" "agn-pc-0d62lh" "hhbzztkmmldndn-uhfffaoysa-" "sec-butylether (6ci,7ci,8ci); bis(2-butyl) ether; di-sec-butyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -351230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     459.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-93400.0
 }

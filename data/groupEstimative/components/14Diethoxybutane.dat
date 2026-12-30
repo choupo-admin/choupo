@@ -35,6 +35,7 @@ groups
 aliases     ( "butane, 1,4-diethoxy-" "1,4-butanediol diethyl ether" "butane,4-diethoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -472890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     490.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-193520.0
 }

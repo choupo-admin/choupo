@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-bromophenyl)methanol" "p-bromobenzyl alcohol" "p-bromo-benzyl alcohol" "para-bromobenzyl alcohol" "benzenemethanol, 4-bromo-" "4-bromobenzylalcohol" "benzyl alcohol, p-bromo-" "(4-bromophenyl)methan-1-ol" "brb" "4-bromobenzyl alcohol," "(4-bromophenyl)-methanol" "veddbhyqwfoitd-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -88650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     418.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-11660.0
 }

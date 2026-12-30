@@ -35,6 +35,7 @@ groups
 aliases     ( "(6e)-3,7,11-trimethyldodeca-1,6,10-trien-3-ol" "trans-nerolidol" "3,7,11-trimethyldodeca-1,6,10-trien-3-ol" ".beta.-nerolidol" ".alpha.-nerolidol" "nerolidol (natural)" ".+/-.-trans-nerolidol" "fci 119b" "peruviol" "methylvinylhomogeranyl carbinol" "(+)-nerolidol" "3-hydroxy-3,7,11-trimethyl-1,6,10-dodecatriene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -173620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     726.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=172620.0
 }

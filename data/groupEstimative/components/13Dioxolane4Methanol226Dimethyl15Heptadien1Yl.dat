@@ -35,6 +35,7 @@ groups
 aliases     ( "[2-(2,6-dimethylhepta-1,5-dienyl)-1,3-dioxolan-4-yl]methanol" "1,3-dioxolane-4-methanol, 2-(2,6-dimethyl-1,5-heptadienyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -472880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     496.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-78300.0
 }

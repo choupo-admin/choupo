@@ -35,6 +35,7 @@ groups
 aliases     ( "9-bromanyl-9h-fluorene" "9-bromo-9h-fluorene" "9h-fluorene, 9-bromo-" "fluorene, 9-bromo-" "9-fluorenyl bromide" "9-brom-9h-fluoren" "9h-fluorene, 9-bromo- (9ci)" "l896" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   249920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     358.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=363410.0
 }

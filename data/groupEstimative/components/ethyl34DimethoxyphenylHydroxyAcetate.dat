@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-(3,4-dimethoxyphenyl)-2-oxidanyl-ethanoate" "ethyl 3,4-dimethoxymandelate" "ethyl (3,4-dimethoxyphenyl)(hydroxy)acetate" "ethyl 3,4-dimethoxy-alpha-hydroxyphenylacetate" "ethyl 2-(3,4-dimethoxyphenyl)-2-hydroxyacetate" "methyl dl-3,4-dimethoxy-alpha-hydroxyphenylacetate" "benzeneacetic acid, alpha-hydroxy-3,4-dimethoxy-, ethyl ester" "benzeneacetic acid, .alpha.-hydroxy-3,4-dimethoxy-, ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -816650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     619.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-516320.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "hexane-1,5-diol" "1,5-hexanediol, (5s)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -476910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-276440.0
 }

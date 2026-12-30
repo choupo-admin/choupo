@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(phenylmethyl)prop-2-en-1-amine" "n-allyl-n-benzylamine" "n-benzylprop-2-en-1-amine" "n-benzylallylamine" "allyl-benzyl-amine" "3-(benzylamino)-1-propene" "benzenemethanamine, n-2-propenyl-" "benzenemethanamine,n-2-propen-1-yl-" "benzenemethanamine,n-2-propenyl- (9ci);benzylamine, n-allyl- (6ci,8ci);allylbenzylamine;n-(2-propenyl)benzenemethanamine;n-allyl-n-benzylamine;n-allylbenzylamine;n-benzyl-2-propen-1-amine;n-benzylallylamine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   165700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     475.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=322960.0
 }

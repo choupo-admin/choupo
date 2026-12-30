@@ -35,6 +35,7 @@ groups
 aliases     ( "propan-2-yl 2-azanylbenzoate" "isopropyl anthranilate" "iso-propyl anthranilate" "benzoic acid, 2-amino-, 1-methylethyl ester" "anthranilic acid, isopropyl ester" "methylethyl 2-aminobenzoate" "propan-2-yl 2-aminobenzoate" "benzoic acid, 2-amino-,1-methylethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -313440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     526.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-110260.0
 }

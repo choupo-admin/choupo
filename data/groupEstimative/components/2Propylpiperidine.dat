@@ -35,6 +35,7 @@ groups
 aliases     ( "conicine" "cicutin" "coniine" "2-propyl-piperidine" "cicutine" "koniin" "dl-coniine" "piperidine, 2-propyl-, (s)-" "d-conicine" "coniin" "(s)-coniine" "piperidine, 2-propyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -116320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     430.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=128640.0
 }

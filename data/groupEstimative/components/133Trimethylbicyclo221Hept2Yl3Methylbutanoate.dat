@@ -35,6 +35,7 @@ groups
 aliases     ( "(2,2,4-trimethyl-3-bicyclo[2.2.1]heptanyl) 3-methylbutanoate" "fenchyval" "valyfen" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -546250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     675.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-154390.0
 }

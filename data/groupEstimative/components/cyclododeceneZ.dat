@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclododecene" "cyclododecene,c&t" "(z)-cyclododecene" "cyclododecene (trans)" "cyclododec-1-ene" "cyclododecene, mixture of cis and trans" "(1z)-cyclododecene" "cyclododecene, (1z)-" "m215" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -195530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     717.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=39680.0
 }

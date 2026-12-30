@@ -35,6 +35,7 @@ groups
 aliases     ( "4-cyclohexylbutylcyclohexane" "cyclohexane, 1,1'-(1,4-butanediyl)bis-" "1,4-dicyclohexylbutane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -264930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     718.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=132740.0
 }

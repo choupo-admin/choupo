@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-nonanoyloxyethoxy)ethyl nonanoate" "nonanoic acid, oxydi-2,1-ethanediyl ester" "nonanoic acid, 1,1'-(oxydi-2,1-ethanediyl) ester" "diethylene glycol diisononanoate" "peg-2 diisononanoate" "oxydiethylene dinonanoate" "oxydiethane-2,1-diyl dinonanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1264190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1126.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-591380.0
 }

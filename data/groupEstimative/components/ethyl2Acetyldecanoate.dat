@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-ethanoyldecanoate" "decanoic acid,2-acetyl-, ethyl ester" "decanoic acid, 2-acetyl-, ethyl ester" "capricacid, a-acetyl-, ethyl ester (4ci);ethyl 2-octylacetoacetate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -767430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     769.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-374730.0
 }

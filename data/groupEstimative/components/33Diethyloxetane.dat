@@ -35,6 +35,7 @@ groups
 aliases     ( "oxetane, 3,3-diethyl-" "oxetane, 3,3-diethyl" "3,3-diethyl-oxetane" "agn-pc-0cmok3" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -237930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     376.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-34900.0
 }

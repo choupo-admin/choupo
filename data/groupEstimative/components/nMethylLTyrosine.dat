@@ -35,6 +35,7 @@ groups
 aliases     ( "(2s)-3-(4-hydroxyphenyl)-2-(methylamino)propanoic acid" "andirine" "surinamine" "andrine" "n-me-tyr-oh" "l-tyrosine, n-methyl-" "(s)-3-(4-hydroxyphenyl)-2-(methylamino)propanoic acid" "(s)-3-(4-hydroxyphenyl)-2-(methylamino)propionic acid" "surinamine(6ci);tyrosine, n-methyl-, l- (7ci,8ci);(+)-n-methyltyrosine;andirine;andrine;n-methyl-l-tyrosine;n-methyltyrosine;ratanhin;ratanhine;surinamin;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -492590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     549.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-265850.0
 }

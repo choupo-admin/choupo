@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl prop-2-enoate;chloranylethene;2-ethylhexyl prop-2-enoate" "vinyl chloride, butyl acrylate, 2-ethylhexyl acrylate polymer" "2-propenoic acid, butyl ester, polymer with chloroethene and 2-ethylhexyl 2-propenoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -958660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1263.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-463590.0
 }

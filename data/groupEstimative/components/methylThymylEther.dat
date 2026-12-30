@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxy-4-methyl-1-propan-2-yl-benzene" "thymol methyl ether" "thymyl methyl ether" "3-methoxy-p-cymene" "benzene, 2-methoxy-4-methyl-1-(1-methylethyl)-" "o-methylthymol" "anisole, 2-isopropyl-5-methyl-" "methylthymol, o-" "2-isopropyl-5-methylanisole" "methyl thymol ether" "4-isopropyl-3-methoxytoluene" "1-methyl-3-methoxy-4-isopropylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -194280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     467.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=27450.0
 }

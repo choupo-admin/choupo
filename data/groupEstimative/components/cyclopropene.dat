@@ -35,6 +35,7 @@ groups
 aliases     ( "1-cyclopropene" "cyclopropan-1,2-diyl" "cyclopropane-1,2-diyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   45670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     187.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=72800.0
 }

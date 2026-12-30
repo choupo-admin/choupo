@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranylethanamide" "2-chloroacetamide" "acetamide, 2-chloro-" "2-chloroethanamide" "chloracetamide" "microcide" "mergal af" "chloracetamid" ".alpha.-chloroacetamide" "2-chloracetamide" "usaf do-29" "2-chloro-acetamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -179140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     345.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-108440.0
 }

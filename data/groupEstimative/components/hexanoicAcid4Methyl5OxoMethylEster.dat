@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 4-methyl-5-oxidanylidene-hexanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -643590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     536.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-425250.0
 }

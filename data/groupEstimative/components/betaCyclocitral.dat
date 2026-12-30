@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6,6-trimethylcyclohexene-1-carbaldehyde" "b-cyclocitral" "1-cyclohexene-1-carboxaldehyde, 2,6,6-trimethyl-" ".beta.-cyclocitral" "2,6,6-trimethyl-1-cyclohexene-1-carboxaldehyde" "cyclohexenecarboxaldehyde, 2,6,6-trimethyl-" "2,6,6-trimethylcyclohex-1-ene-1-carbaldehyde" "pentadeuterio-" "a-cyclocitral" "cyclocitral" "alpha(beta)-cyclocitral" "2,6,6-trimethylcyclohexenecarbaldehyde" "1-formyl-2,6,6-trimethyl-1-cyclohexene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -230910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     553.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-36540.0
 }

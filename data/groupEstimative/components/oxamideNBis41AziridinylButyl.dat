@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n'-bis[4-(aziridin-1-yl)butyl]ethanediamide" "n1,n2-bis[4-(1-aziridinyl)butyl]ethanediamide" "n<1>,n<2>-bis[4-(1-aziridinyl)butyl]ethanediamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -116850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     732.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=370620.0
 }

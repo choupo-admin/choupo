@@ -35,6 +35,7 @@ groups
 aliases     ( "1,4-bis(chloranyl)-2-ethenyl-benzene" "styrene, 2,5-dichloro-" "benzene, 1,4-dichloro-2-ethenyl-" "styrene,5-dichloro-" "ambap1123-84-8" "benzene,4-dichoro-2-ethenyl-" "1,4-dichloro-2-ethenylbenzene" "benzene,4-dichloro-1-ethenyl-" "benzene,4-dichloro-2-ethenyl-" "benzene,1,4-dichloro-2-ethenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   99090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     411.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=173610.0
 }

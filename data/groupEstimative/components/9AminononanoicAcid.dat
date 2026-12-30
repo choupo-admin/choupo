@@ -35,6 +35,7 @@ groups
 aliases     ( "9-azanylnonanoic acid" "9-amino-nonanoic acid" "nonanoic acid, 9-amino-" "9-aminononanoicacid; 9-aminopelargonic acid; aminopelargonic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -545570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     611.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-252560.0
 }

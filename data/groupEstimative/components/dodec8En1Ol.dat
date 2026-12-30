@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-8-dodecen-1-ol" "8-dodecen-1-ol, (e)-" "cis-8-dodecen-1-ol;(z)-dodec-8-enol;(z)-8-dodecen-1-ol;8-dodecen-1-ol, (8z)-;(z)-dodec-8-en-1-ol;cis-8-dodecenol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -326020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     667.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-6440.0
 }

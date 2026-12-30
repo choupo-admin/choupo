@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-2-ynylcyclohexane" "3-cyclohexylpropyne" "prop-2-yn-1-ylcyclohexane" "2-propynylcyclohexane" "propyne, 3-cyclohexyl-" "1-prop-2-ynylcyclohexane" "cyclohexane, 2-propynyl-" "3-cyclohexylprop-1-yne" "prop-2-ynyl-cyclohexane" "cyclohexane, 2-propynyl- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   117130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     445.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=272420.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-acetyloxy-3-methyl-naphthalen-1-yl) ethanoate" "acetomenaphthone" "vitamin k4" "vitamin k diacetate" "adaprin" "kapathrom" "kapilin" "kapilon" "kayvite" "pafavit" "prokayvit oral" "kativ powder" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -594300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     609.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-355150.0
 }

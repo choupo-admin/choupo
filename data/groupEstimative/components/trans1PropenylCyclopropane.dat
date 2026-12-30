@@ -35,6 +35,7 @@ groups
 aliases     ( "[(e)-prop-1-enyl]cyclopropane" "trans-1-propenylcyclopropane" "propene, 1-cyclopropyl-" "cyclopropane, 1-propenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   22850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     292.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=140610.0
 }

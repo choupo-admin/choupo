@@ -35,6 +35,7 @@ groups
 aliases     ( "3-hexadecylsulfanylpropanoic acid" "propanoic acid, 3-(hexadecylthio)-" "3-hexadecylthiopropanoic acid" "3-(hexadecylthio)propionic acid" "3-(hexadecylsulfanyl)propanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -743890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1010.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-201690.0
 }

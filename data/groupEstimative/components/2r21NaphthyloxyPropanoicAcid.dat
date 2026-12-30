@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-2-naphthalen-1-yloxypropanoic acid" "(-)-2-(1-naphthyloxy)propionic acid" "propanoic acid, 2-(1-naphthalenyloxy)-, (r)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -383290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     495.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-183340.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohexylethyne" "cyclohexylacetylene" "ethynyl-cyclohexane" "cyclohexyl acetylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   137770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     406.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=264000.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-hydroxyethyl(methyl)amino]ethanol" "methyldiethanolamine" "2,2'-(methylimino)diethanol" "ethanol, 2,2'-(methylimino)bis-" "n-methyliminodiethanol" "2,2'-methyliminodiethanol" "n,n-bis(2-hydroxyethyl)methylamine" "usaf do-52" "methyl diethanolamine" "bis(2-hydroxyethyl)methylamine" "methylbis(2-hydroxyethyl)amine" "n-methyl-2,2'-iminodiethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -383460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     468.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-171640.0
 }

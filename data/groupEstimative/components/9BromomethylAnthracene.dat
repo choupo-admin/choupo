@@ -35,6 +35,7 @@ groups
 aliases     ( "9-bromomethylanthracene" "anthracene, 9-bromomethyl-" "anthracene,9-(bromomethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   269130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     454.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=396190.0
 }

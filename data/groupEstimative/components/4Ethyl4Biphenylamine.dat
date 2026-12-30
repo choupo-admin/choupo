@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(4-ethylphenyl)aniline" "agn-pc-03gcry" "[1,1'-biphenyl]-4-amine, 4'-ethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   151620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     527.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=339010.0
 }

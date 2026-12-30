@@ -35,6 +35,7 @@ groups
 aliases     ( "2-decyldodecylcyclopentane" "cyclopentane, (2-decyldodecyl)-" "heneicosane, 11-(cyclopentylmethyl)-" "11-(cyclopentylmethyl)henicosane" "11-(cyclopentylmethyl)heneicosane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -545410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1147.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=210570.0
 }

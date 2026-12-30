@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-bromanyl-4,5-dimethoxy-phenyl)ethanoic acid" "2-(2-bromo-4,5-dimethoxyphenyl)acetic acid" "(2-bromo-4,5-dimethoxy-phenyl)-acetic acid" "6-bromo-3,4-dimethoxyphenylacetic acid" "(2-bromo-4,5-dimethoxyphenyl)acetic acid" "benzeneacetic acid,2-bromo-4,5-dimethoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -635990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     547.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-422750.0
 }

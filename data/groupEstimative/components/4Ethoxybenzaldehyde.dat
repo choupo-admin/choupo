@@ -40,6 +40,7 @@ groups
 aliases     ( "benzaldehyde, 4-ethoxy-" "p-ethoxybenzaldehyde" "benzaldehyde, p-ethoxy-" "ethoxybenzaldehyde" "homoanisaldehyde" "ethoxybenzaldehyde, p-" "4-(ethyloxy)benzaldehyde" "i340" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -59800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     486.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=66640.0
 }

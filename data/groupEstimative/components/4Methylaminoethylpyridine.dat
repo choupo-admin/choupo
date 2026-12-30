@@ -35,6 +35,7 @@ groups
 aliases     ( "n-methyl-2-pyridin-4-yl-ethanamine" "n-methyl-2-(pyridin-4-yl)ethanamine" "4-[2-(methylamino)ethyl]pyridine" "methyl[2-(pyridin-4-yl)ethyl]amine" "n-methyl-n-(2-pyridin-4-ylethyl)amine" "4-(2-methylamino)ethyl)pyridine" "methyl(2-(4-pyridyl)ethyl)amine" "pyridine, 4-(2-methylaminoethyl)-" "4-(2-(methylamino)ethyl)pyridine" "4-pyridineethanamine,n-methyl-" "n-methyl-2-pyridin-4-ylethanamine" "n-methyl-2-(4-pyridinyl)ethanamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   114340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     414.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=295330.0
 }

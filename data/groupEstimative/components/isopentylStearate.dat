@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylbutyl octadecanoate" "3-methylbutyl stearate" "3-methyl-2-butenyl octadecanoate" "octadecanoic acid,3-methylbutyl ester" "we(4:1(2)(3me)/18:0)" "stearicacid, isopentyl ester (8ci); isopentyl alcohol, stearate (8ci); 3-methylbutylstearate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -840610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1093.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-170030.0
 }

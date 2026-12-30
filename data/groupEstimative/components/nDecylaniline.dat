@@ -35,6 +35,7 @@ groups
 aliases     ( "n-phenyldecan-1-amine" "benzenamine, n-decyl-" "decylamine,n-phenyl- (6ci,7ci,8ci); n-decylaniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -83570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     713.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=285640.0
 }

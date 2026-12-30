@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopropa(b)anthracene" "1h-cycloprop[b]anthracene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   336790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     309.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=464900.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(1s,2r)-2-azanyl-1-phenyl-propan-1-ol" "norephedrine" "rhindecon" "propadrine" "dexatrim" "propagest" "dl-norephedrine" "mucron" "acutrim" "super odrinex" "phenylpropanolaminum" "(+-)-norephedrin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -121560.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     483.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=62060.0
 }

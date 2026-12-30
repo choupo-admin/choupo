@@ -35,6 +35,7 @@ groups
 aliases     ( "2-iodanylpyridine" "2-iodo-pyridine" "pyridine, iodo-" "2- iodopyridine" "pyridine, 2-iodo-" "agn-pc-03d0w6" "n407" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   199660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     312.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=238800.0
 }

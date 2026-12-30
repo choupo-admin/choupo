@@ -35,6 +35,7 @@ groups
 aliases     ( "propyl 2-bromanylethanoate" "n-propyl bromoacetate" "acetic acid, bromo-, propyl ester" "propyl bromo acetate" "propyl 2-bromoacetate" "acetic acid, 2-bromo-,propyl ester" "u694" "aceticacid, bromo-, propyl ester (9ci);bromoacetic acid propyl ester;propylbromoacetate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -437480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     453.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-304830.0
 }

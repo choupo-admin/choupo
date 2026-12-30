@@ -35,6 +35,7 @@ groups
 aliases     ( "dispiro(cyclopropane-6,1'-pentacyclo(6.3.1.0(2,7).0(3,5).0(9,11))-dodecane-12,1-cyclopropane)" ""dispiro{cyclopropane-6,1'-pentacyclo[6.3.1.0(2,7).0(3,5).0(9,11)]-dodecane-12,1""-cyclopropane}"" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   136290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     59.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=535480.0
 }

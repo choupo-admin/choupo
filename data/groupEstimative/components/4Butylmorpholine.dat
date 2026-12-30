@@ -35,6 +35,7 @@ groups
 aliases     ( "4-butyl-morpholine" "morpholine, 4-butyl-" "n-butylmorpholine" "4-n-butylmorpholine" "n-(n-butyl)morpholine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -192100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     424.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=85400.0
 }

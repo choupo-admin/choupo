@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-phenylvinyl)pyridine, trans-" "pyridine, (2-phenylethenyl)-" "2-[(z)-2-phenylvinyl]pyridine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   311420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     455.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=440670.0
 }

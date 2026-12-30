@@ -35,6 +35,7 @@ groups
 aliases     ( "ambap1076-88-6" "benzoic acid,3,4,5-trimethyl-" "benzoic acid, 3,4,5-trimethyl-" "3,4,5-trimethylbenzoicacid; a-isodurylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -397880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     473.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-227070.0
 }

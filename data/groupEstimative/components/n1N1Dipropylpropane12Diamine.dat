@@ -35,6 +35,7 @@ groups
 aliases     ( "agn-pc-03q0ud" "1-n,1-n-dipropylpropane-1,2-diamine" "n-(2-aminopropyl)-n,n-dipropylamine" "(2s)-1-n,1-n-dipropylpropane-1,2-diamine" "1,2-propanediamine, n(1),n(1)-dipropyl-," );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -133050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     564.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=199690.0
 }

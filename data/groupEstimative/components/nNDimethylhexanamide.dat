@@ -35,6 +35,7 @@ groups
 aliases     ( "hexanamide, n,n-dimethyl-" "n,n-dimethylcaproamide" "n,n-dimethylhexanoamide" "nn-dimethylhexanamide" "hexanamide,n,n-dimethyl-" "n,n-dimethylhexanamide, tech" "caproamide,n,n-dimethyl- (4ci); n,n-dimethylcaproamide; n,n-dimethylhexanamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -253500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     510.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1660.0
 }

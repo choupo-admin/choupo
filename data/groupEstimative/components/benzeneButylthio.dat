@@ -35,6 +35,7 @@ groups
 aliases     ( "butylsulfanylbenzene" "sulfide, butyl phenyl" "phenyl butyl sulfide" "butylthiobenzene" "butyl phenyl sulfide" "(n-butylthio)benzene" "(1-thiapenyl)benzene" "(butylsulfanyl)benzene" "n-butyl phenyl sulfide" "4-methyl-1-(1-thiabutyl)benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   28670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     500.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=178850.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "tricosan-1-ol" "tricosanol" "tricosyl alcohol" "n-tricosanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -670280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1102.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=5960.0
 }

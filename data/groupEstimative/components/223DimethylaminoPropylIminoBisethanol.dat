@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[3-(dimethylamino)propyl-(2-hydroxyethyl)amino]ethanol" "ethanol, 2,2'-((3-(dimethylamino)propyl)imino)bis-" "ethanol, 2,2'-[[3-(dimethylamino)propyl]imino]bis-" "2,2'-[[3-(dimethylamino)propyl]imino]bisethanol" "n,n-dimethyl-n',n'-bis(2-hydroxyethyl)-1,3-diaminopropane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -398490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     640.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-27180.0
 }

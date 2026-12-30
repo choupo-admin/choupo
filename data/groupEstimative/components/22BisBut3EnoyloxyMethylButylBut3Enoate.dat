@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-bis(but-3-enoyloxymethyl)butyl but-3-enoate" "3-butenoic acid, 2-ethyl-2-(((1-oxo-3-butenyl)oxy)methyl)-1,3-propanediyl ester" "3-butenoic acid, 2-ethyl-2-[[(1-oxo-3-butenyl)oxy]methyl]-1,3-propanediyl ester" "3-butenoic acid, 1,1'-(2-ethyl-2-(((1-oxo-3-buten-1-yl)oxy)methyl)-1,3-propanediyl) ester" "3-butenoic acid, 1,1'-[2-ethyl-2-[[(1-oxo-3-buten-1-yl)oxy]methyl]-1,3-propanediyl] ester" "trimethanolpropane tris(allyl carbonate)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -999150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     958.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-564070.0
 }

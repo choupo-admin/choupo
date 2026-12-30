@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(phenylmethyl)pentane-2,4-dione" "2,4-pentanedione, 3-(phenylmethyl)-" "3-benzylpentane-2,4-dione" "2,4-pentanedione, 3-benzyl-" "2, 3-benzyl-" "2, 3-(phenylmethyl)-" "3-benzyl-pentane-2,4-dione" "2,4-pentanedione, 3-benzyl- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -284920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     560.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-97710.0
 }

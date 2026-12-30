@@ -35,6 +35,7 @@ groups
 aliases     ( "(phenylmethyl) tetradecanoate" "benzyl tetradecanoate" "tetradecanoic acid,phenylmethyl ester" "benzylmyristate; benzyl tetradecanoate; myristic acid benzyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -557520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     918.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-72020.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-(2-hydroxyethyloxy)ethoxy]ethyl benzoate;phthalic acid" "1,2-benzenedicarboxylic acid, polymer with 2,2'-(1,2-ethanediylbis(oxy))bis(ethanol), benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1561290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1093.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1108640.0
 }

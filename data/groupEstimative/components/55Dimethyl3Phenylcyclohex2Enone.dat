@@ -35,6 +35,7 @@ groups
 aliases     ( "5,5-dimethyl-3-phenyl-cyclohex-2-en-1-one" "5,5-dimethyl-3-phenylcyclohex-2-en-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -117590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     511.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=96110.0
 }

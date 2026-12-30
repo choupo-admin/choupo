@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl (2s,3r,4r)-2,3,4,5-tetrakis(oxidanyl)pentanoate" "d-arabinonic acid, methyl ester" "methyl arabinonate" "methyl (2s,3r,4r)-2,3,4,5-tetrahydroxypentanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1109210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     615.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-865330.0
 }

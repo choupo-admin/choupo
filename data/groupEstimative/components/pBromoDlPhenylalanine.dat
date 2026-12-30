@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-3-(4-bromophenyl)propanoic acid" "4-bromophenylalanine" "2-amino-3-(4-bromophenyl)propanoic acid" "4-bromo-dl-phenylalanine" "4-bromo-phenylalanine" "phenylalanine, 4-bromo-" "p-br-phenylalanine" "p-br-phe" "para-bromophenylalanine" "dl-4-bromophenylalanine" "dl-4-br-phe-oh" "2-amino-3-(4-bromo-phenyl)-propionic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -299460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     540.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-137900.0
 }

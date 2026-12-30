@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(bromanyl)-chloranyl-methane" "dibromochloromethane" "methane, dibromochloro-" "dibromo(chloro)methane" "monochlorodibromomethane" "cdbm" "methane, chlorodibromo-" "dibromo-chloro-methane" "agn-pc-00g7v3" "ls-77" "dibromochloromethane;dibromomonochloromethane;monochlorodibromomethane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -32330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     320.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-28190.0
 }

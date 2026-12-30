@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylbutyl 2,2,2-tris(chloranyl)ethanoate" "acetic acid, trichloro-, 3-methylbutyl ester" "3-methylbutyl trichloroacetate" "3-methylbutyl 2,2,2-trichloroacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -566340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     531.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-337700.0
 }

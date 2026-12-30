@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 3-methylpent-3-enoate" "agn-pc-00kvcg" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -397660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     469.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-230640.0
 }

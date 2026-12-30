@@ -35,6 +35,7 @@ groups
 aliases     ( "[(2r,3s,4s,5r)-2,3,4,5-tetraacetyloxy-6-oxidanylidene-hexyl] ethanoate" "(2r,3s,4s,5r)-6-oxohexane-1,2,3,4,5-pentayl pentaacetate" "d-galactose, 2,3,4,5,6-pentaacetate" "galactose peracetate" "d-galactose pentaacetate" "d-galactose,2,3,4,5,6-pentaacetate" "[(2r,3s,4s,5r)-2,3,4,5-tetraacetyloxy-6-oxohexyl] acetate" "galactose,2,3,4,5,6-pentaacetate, d- (8ci); 2,3,4,5,6-penta-o-acetyl-d-galactose" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2066670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1016.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1577290.0
 }

@@ -36,6 +36,7 @@ groups
 aliases     ( "2-bromanyl-2-chloranyl-propane" "propane, 2-bromo-2-chloro-" "propane,2-bromo-2-chloro- (7ci,8ci,9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -103410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     318.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-20390.0
 }

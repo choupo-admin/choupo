@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethylthiolane" "tetrahydro-2-ethylthiophene" "thiophene, 2-ethyltetrahydro-" "2-ethyl-tetrahydro-thiophene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -61430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     389.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=76050.0
 }

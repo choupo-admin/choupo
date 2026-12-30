@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-dimethyl-1-methylsulfanyl-propane" "methyl (2,2-dimethylpropyl) sulfide" "propane, 2,2-dimethyl-1-(methylthio)-" "2,2-dimethyl-1-methylsulfanylpropane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -134050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     412.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=35600.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 4-octylbenzoate" "benzoic acid, 4-octyl-, methyl ester" "4-octyl-benzoic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -465790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     717.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-123750.0
 }

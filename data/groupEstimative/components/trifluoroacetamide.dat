@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,2-tris(fluoranyl)ethanamide" "2,2,2-trifluoroacetamide" "acetamide, 2,2,2-trifluoro-" "2,2,2-trifluoro-acetamide" "n-trifluoroacetamide" "snylgqhjptadtaetp@" "2,2-trifluoroacetamide" "i135" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -760480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     368.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-678100.0
 }

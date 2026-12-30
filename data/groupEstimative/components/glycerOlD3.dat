@@ -40,6 +40,7 @@ groups
 aliases     ( "1,2,3-trideuteriooxypropane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -567220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     415.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-438520.0
 }

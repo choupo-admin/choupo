@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-7-[(1r,2r,3r)-3-oxidanyl-5-oxidanylidene-2-[(e,3s)-3-oxidanyloct-1-enyl]cyclopentyl]hept-5-enoic acid" "prostaglandin e2" "pge2" "prostin e2" "prepidil" "cervidil" "dinoproston" "propess" "prostin" "prostarmon e" "minprostin e2" "dinoprostonum" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -999600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     853.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-443490.0
 }

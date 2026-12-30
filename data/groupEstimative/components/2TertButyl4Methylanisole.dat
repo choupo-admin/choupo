@@ -35,6 +35,7 @@ groups
 aliases     ( "2-tert-butyl-1-methoxy-4-methyl-benzene" "benzene, 2-(1,1-dimethylethyl)-1-methoxy-4-methyl-" "tert-butyl-4-methylanisole" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -218390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     477.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=41150.0
 }

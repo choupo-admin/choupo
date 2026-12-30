@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[3-(trifluoromethyl)phenyl]ethanol" "3-(trifluoromethyl)phenethyl alcohol" "benzeneethanol, 3-(trifluoromethyl)-" "2-(3-(trifluoromethyl)phenyl)ethanol" "phenethyl alcohol, m-(trifluoromethyl)-" "2-[3-(trifluoromethyl)phenyl]ethan-1-ol" "m-(trifluoromethyl)phenethyl alcohol" "3-(trifluoromethyl)phenethylic alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -753340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     501.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-590730.0
 }

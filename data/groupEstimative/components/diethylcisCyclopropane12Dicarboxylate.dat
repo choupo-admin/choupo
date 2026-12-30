@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl (1r,2s)-cyclopropane-1,2-dicarboxylate" "cis-diethyl cyclopropane-1,2-dicarboxylate" "diethyl cis-cyclopropane-1,2-dicarboxylate" "diethyl-cis-cyclopropane-1,2-dicarboxylate" "diethyl (1s,2r)-cyclopropane-1,2-dicarboxylate" "(1r,2s)-1,2-diethylcyclopropane-1,2-dicarboxylate" "1,2-diethyl (1r,2s)-cyclopropane-1,2-dicarboxylate" "cis-cyclopropane-1,2-dicarboxylic acid diethyl ester" "1,2-cyclopropanedicarboxylic acid, diethyl ester, (1r,2s)-" "1,2-cyclopropanedicarboxylic acid, diethyl ester, (1r,2s)-rel-" "(meso)-(cis)-cyclopropane-1,2-dicarboxylic acid diethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -811190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     476.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-542800.0
 }

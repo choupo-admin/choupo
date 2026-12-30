@@ -35,6 +35,7 @@ groups
 aliases     ( "dibutyl (z)-but-2-enedioate;ethenyl ethanoate;(z)-4-ethoxy-4-oxidanylidene-but-2-enoic acid" "2-butenedioic acid (2z)-, 1,4-dibutyl ester, polymer with ethenyl acetate and 1-ethyl hydrogen (2z)-2-butenedioate" "2-butenedioic acid (2z)-, dibutyl ester, polymer with ethenyl acetate and ethyl hydrogen (2z)-2-butenedioate" "dibutyl (z)-but-2-enedioate; ethenyl acetate; (z)-4-ethoxy-4-oxobut-2-enoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1980170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1468.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1412270.0
 }

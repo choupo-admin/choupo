@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(piperidin-1-ylmethyl)piperidine" "piperidine, 1,1'-methylenebis-" "bis(piperidino)methane" "1,1'-methylenedipiperidine" "methylenedipiperidine" "methylenebispiperidine" "piperidine, 1,1'-methylenedi-" "1,1'-methylenediperidine" "(piperidylmethyl)piperidine" "piperidine,1'-methylenedi-" "piperidine,1'-methylenebis-" "piperidine, 1,1'-methylenedi- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   26330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     600.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=351820.0
 }

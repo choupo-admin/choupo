@@ -35,6 +35,7 @@ groups
 aliases     ( "(2s)-2-phenylpropanoic acid" "(s)-2-phenylpropanoic acid" "(s)-(+)-hydratropic acid" "(s)-2-phenyl-propionic acid" "(s)-hta" "(s)-alpha-methylbenzeneacetic acid" "(s)-2-phenylpropanic acid" "(+)-hydratropasaeure" "(s)-hydratropic acid" "(+)-hydratropic acid" "s-(+)-2-phenylpropionic acid" "(s)-(+)-2-phenylpropanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -348110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     443.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-209040.0
 }

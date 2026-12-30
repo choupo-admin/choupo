@@ -35,6 +35,7 @@ groups
 aliases     ( "(7r)-4a,8a-dimethyl-7-propan-2-yl-3,4,5,6,7,8-hexahydro-2h-naphthalen-1-one" "(-)-valeranone" "1(2h)-naphthalenone, octahydro-7-beta-isopropyl-4a-alpha,8a-alpha-dimethyl-, (-)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -364810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     647.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=4800.0
 }

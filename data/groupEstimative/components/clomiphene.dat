@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[4-(2-chloranyl-1,2-diphenyl-ethenyl)phenoxy]-n,n-diethyl-ethanamine" "clomifene" "clomifeno" "2-(4-(2-chloro-1,2-diphenylvinyl)phenoxy)-n,n-diethylethanamine" "2-(4-[2-chloro-1,2-diphenylethenyl]phenoxy)-n,n-diethylethanamine" "2-[4-(2-chloro-1,2-diphenylethenyl)phenoxy]-n,n-diethylethanamine" "{2-[4-(2-chloro-1,2-diphenylethenyl)phenoxy]ethyl}diethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   135360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     889.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=552610.0
 }

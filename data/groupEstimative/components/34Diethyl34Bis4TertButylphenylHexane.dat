@@ -35,6 +35,7 @@ groups
 aliases     ( "1-tert-butyl-4-[3-(4-tert-butylphenyl)-3-ethyl-5-methyl-heptan-4-yl]benzene" "3,4-diethyl-3,4-bis(4-tert-butylphenyl)-hexane" "1-tert-butyl-4-[3-(4-tert-butylphenyl)-3-ethyl-5-methylheptan-4-yl]benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -249220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     963.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=410920.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "[(3r,4r)-3,4-dipropyldecyl] octadecanoate" "branched (c16-28) alkyl octadecanoate" "octadecanoic acid, c16-28-branched alkyl esters" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1072930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1512.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-79850.0
 }

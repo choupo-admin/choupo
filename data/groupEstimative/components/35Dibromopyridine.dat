@@ -35,6 +35,7 @@ groups
 aliases     ( "3,5-bis(bromanyl)pyridine" "pyridine, 3,5-dibromo-" "3,5-dibrompyridin" "3,5-dibromo pyridine" "3,5-dibromo-pyridine" "l442" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   163980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     352.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=199690.0
 }

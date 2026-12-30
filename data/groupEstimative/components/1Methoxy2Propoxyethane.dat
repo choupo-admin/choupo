@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(2-methoxyethoxy)propane" "2,5-dioxaoctane" "propane, 1-(2-methoxyethoxy)-" "agn-pc-0cisfx" "ethane, 1-methoxy-2-propoxy-" "propane,2-(2-methoxyethoxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -431610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     412.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-210360.0
 }

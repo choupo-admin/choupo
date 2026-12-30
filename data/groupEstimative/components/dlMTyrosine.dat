@@ -35,6 +35,7 @@ groups
 aliases     ( "2-azanyl-3-(3-hydroxyphenyl)propanoic acid" "3-(3-hydroxyphenyl)-dl-alanine" "2-amino-3-(3-hydroxyphenyl)propanoic acid" "m-tyrosine, dl-" "d,l-metatyrosine" "dl-m-tyrosine;" "dl-phenylalanine, 3-hydroxy-" "3-(m-hydroxyphenyl)-dl-alanine" "dl-meta-tyrosine" "3-hydroxy-dl-phenylalanine" "dl-3-[3-hydroxyphenyl]alanine" "(+/-)-2-amino-3-(3-hydroxyphenyl)propionic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -491630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     521.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-297210.0
 }

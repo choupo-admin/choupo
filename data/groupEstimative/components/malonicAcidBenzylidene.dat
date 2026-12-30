@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(phenylmethylidene)propanedioic acid" "benzalmalonic acid" "benzylidenemalonic acid" "propanedioic acid, (phenylmethylene)-" "2-benzylidenemalonic acid" "2-benzylidene-malonic acid" "2-benzylidenepropanedioic acid" "propanedioic acid,2-(phenylmethylene)-" "propanedioic acid, (phenylmethylene)- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -606310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     534.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-470420.0
 }

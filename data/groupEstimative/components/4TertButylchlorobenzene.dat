@@ -35,6 +35,7 @@ groups
 aliases     ( "1-tert-butyl-4-chloranyl-benzene" "1-chloro-4-(1,1-dimethylethyl)benzene" "1-tert-butyl-4-chlorobenzene" "benzene, 1-chloro-4-(1,1-dimethylethyl)-" "p-tert-butyl-1-chlorobenzene" "4-tert-butyl-1-chlorobenzene" "1-(tert-butyl)-4-chlorobenzene" "4-tert-butyl chloro benzene" "1-tert-butyl-4-chloro-benzene" "1-chloro-4-(1,1-dimethyl ethyl)benzene" "i568" "benzene,1-tert-butyl-4-chloro- (6ci,7ci,8ci);1-chloro-4-tert-butylbenzene;1-tert-butyl-4-chlorobenzene;4-chloro-tert-butylbenzene;4-tert-butylchlorobenzene;p-chloro-tert-butylbenzene;p-tert-butylchlorobenzene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -49160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     427.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=127010.0
 }

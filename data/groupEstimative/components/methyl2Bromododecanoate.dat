@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-bromanyldodecanoate" "2-bromo-dodecanoic acid methyl ester" "dodecanoic acid, 2-bromo-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -607880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     755.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-239910.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohexadec-8-en-1-one" "8-cyclohexadecen-1-one" "8-cyclohexadecen-1-on;" "8-cyclohexadecen-1-one, (8e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -440430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     874.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-97630.0
 }

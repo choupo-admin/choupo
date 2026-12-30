@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranylhexane" "hexane, 2-chloro-" "2-chloro-hexane" "2-hexyl chloride" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -188190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     413.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-14730.0
 }

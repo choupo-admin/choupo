@@ -36,6 +36,7 @@ groups
 aliases     ( "1,2,3,5,6-pentakis(chloranyl)-5-phenyl-cyclohexa-1,3-diene" "1,2,3,4,5-pentachlorobibenzene" "biphenyl,pentachloro- (6ci,7ci,8ci); apirolio 1476c; dp 5; diphenyl pentachloride;kanekrol 500; pentachlorobiphenyl; pentachlorodiphenyl; pyralene 1476; pyroclor5" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     587.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=145200.0
 }

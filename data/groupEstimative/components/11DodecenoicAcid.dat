@@ -35,6 +35,7 @@ groups
 aliases     ( "dodec-11-enoic acid" "11-lauroleic acid" "ambap65423-25-8" "c12:1n-1" "11-dodecenoic acid;11c-dodecenoic acid;delta 11 cis dodecenoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -515850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     671.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-205910.0
 }

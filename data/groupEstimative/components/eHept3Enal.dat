@@ -35,6 +35,7 @@ groups
 aliases     ( "hept-3-enal" "3-heptenal, (3e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -156170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     440.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-11240.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl 2-methylidenebutanedioate" "ethyl itaconate" "diethyl itaconate" "diethyl 2-methylenesuccinate" "butanedioic acid, methylene-, diethyl ester" "butanedioic acid, 2-methylene-, 1,4-diethyl ester" "agn-pc-0da248" "succinic acid, methylene-, diethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -748010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     600.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-516550.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(phenylmethylsulfanyl)ethenylsulfanylmethylbenzene" "1,1'-[ethene-1,2-diylbis(sulfanediylmethanediyl)]dibenzene" "benzene,1,1'-[(1z)-1,2-ethenediylbis(thiomethylene)]bis- (9ci)" "benzene,1,1'-[1,2-ethenediylbis(thiomethylene)]bis-, (z)-; ethylene,1,2-bis(benzylthio)-, (z)- (8ci); ethylene, 1,2-bis(benzylthio)-, cis- (6ci);(z)-1,2-bis(benzylthio)ethene; cis-1,2-bis(benzylthio)ethene;cis-1,2-bis(benzylthio)ethylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   300450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     682.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=455120.0
 }

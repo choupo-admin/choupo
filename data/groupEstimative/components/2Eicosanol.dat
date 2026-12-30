@@ -35,6 +35,7 @@ groups
 aliases     ( "icosan-2-ol" "2-icosanol" "dl-2-eicosanol" "2-eicosanol, (.+/-.)-" "(?a'a a'a currency)-2-eicosanol;1-methyl-1-nonadecanol; dl-2-eicosanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -613640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     976.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-21740.0
 }

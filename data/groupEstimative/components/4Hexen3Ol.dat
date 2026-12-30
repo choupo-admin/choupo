@@ -35,6 +35,7 @@ groups
 aliases     ( "hex-4-en-3-ol" ".alpha.-ethyl-.gamma.-methylallyl alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -207460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     424.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-59400.0
 }

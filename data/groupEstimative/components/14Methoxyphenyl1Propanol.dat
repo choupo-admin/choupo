@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(4-methoxyphenyl)propan-1-ol" "benzenemethanol, .alpha.-ethyl-4-methoxy-" "benzyl alcohol, .alpha.-ethyl-p-methoxy-" "benzenemethanol, alpha-ethyl-4-methoxy-" "agn-pc-00k3hy" "rac-1-(4'-methoxyphenyl)propanol" "a-ethyl-p-methoxy-benzyl alcohol" "alpha-ethyl-p-methoxybenzyl alcohol" "benzenemethanol, a-ethyl-4-methoxy-" "benzyl alcohol, alpha-ethyl-p-methoxy- (8ci)" "2,2-dideuterio-1-(4-methoxyphenyl)propan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -314400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     485.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-108160.0
 }

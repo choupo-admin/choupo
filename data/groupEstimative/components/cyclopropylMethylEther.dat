@@ -35,6 +35,7 @@ groups
 aliases     ( "methoxycyclopropane" "cyclopropane, methoxy-" "methyl cyclopropyl ether" "cyprome ether" "1-methoxycyclopropane" "ether, cyclopropyl methyl" "cyclopropane, methoxy- (9ci)" "ether,cyclopropyl methyl (8ci); 1-methoxycyclopropane; cyclopropyl methyl ether;cyprome ether; methoxycyclopropane; methyl cyclopropyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -185310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     232.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-61450.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethanoyl-5,5-dimethyl-cyclohexane-1,3-dione" "2-acetyl-5,5-dimethylcyclohexane-1,3-dione" "2-acetyl-5,5-dimethyl-1,3-cyclohexanedione" "cyclohexane-1,3-dione, 2-acetyl-5,5-dimethyl-" "1-acetyl-4,4-dimethyl-2,6-dioxocyclohexane" "2-acethyldimedone" "t163" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -588490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     411.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-329530.0
 }

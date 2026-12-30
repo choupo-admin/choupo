@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylpropanal;2-piperazin-1-ylethanol" "isobutyraldehyde, 1-(2-hydroxyethyl)piperazine polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -418280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     715.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-67470.0
 }

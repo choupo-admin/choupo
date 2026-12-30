@@ -35,6 +35,7 @@ groups
 aliases     ( "7-(diethylamino)-4-morpholin-4-yl-chromen-2-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -268410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     612.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=155630.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[4-[2-[4-[2-(2-prop-2-enoyloxyethoxy)ethoxy]phenyl]propan-2-yl]phenoxy]ethoxy]ethyl prop-2-enoate" "2-propenoic acid, (1-methylethylidene)bis(4,1-phenyleneoxy-2,1-ethanediyloxy-2,1-ethanediyl) ester" "2-propenoic acid, 1,1'-((1-methylethylidene)bis(4,1-phenyleneoxy-2,1-ethanediyloxy-2,1-ethanediyl)) ester" "2-propenoic acid, 1,1'-[(1-methylethylidene)bis(4,1-phenyleneoxy-2,1-ethanediyloxy-2,1-ethanediyl)] ester" "2-propenoic acid,1,1'-[(1-methylethylidene)bis(4,1-phenyleneoxy-2,1-ethanediyloxy-2,1-ethanediyl)]ester" "2-propenoicacid, (1-methylethylidene)bis(4,1-phenyleneoxy-2,1-ethanediyloxy-2,1-ethanediyl)ester (9ci); 2,2-bis(4-acryloxyethoxyethoxyphenyl)propane;2,2-bis(4-acryloyloxydiethoxyphenyl)propane;2,2-bis[4-acryloyloxydi(ethyleneoxy)phenyl]propane; a-bpe 4; aronix to 1437;beam set 750; bisphenol a diethylene glycol diacrylate; nk ester a-bpe 4" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1113100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1160.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-463360.0
 }

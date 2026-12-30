@@ -35,6 +35,7 @@ groups
 aliases     ( "pent-4-enenitrile" "allylacetonitrile" "4-cyano-1-butene" "4-pentenonitrile" "allylmethyl cyanide" "3-butenyl cyanide" "1-cyano-3-butene" "4-pentenoic acid, nitrile" "cfeyblwmnfzopb-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   143780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     352.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=212240.0
 }

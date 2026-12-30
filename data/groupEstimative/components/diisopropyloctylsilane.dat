@@ -36,6 +36,7 @@ groups
 aliases     ( "octyl-di(propan-2-yl)silicon" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -398660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     754.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=9740.0
 }

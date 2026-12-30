@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-propan-2-ylphenyl) ethanoate" "phenol, 4-(1-methylethyl)-, acetate" "p-cumenyl acetate" "(4-propan-2-ylphenyl) acetate" "phenol,4-(1-methylethyl)-, 1-acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -367870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     513.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-168290.0
 }

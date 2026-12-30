@@ -35,6 +35,7 @@ groups
 aliases     ( "n-methyloctan-1-amine" "1-octanamine, n-methyl-" "methyl(octyl)amine" "n-methyl-octylamine" "n-methyl-n-octylamine" "n-methyl octylamine" "methyl-n-octylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -175620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     547.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=114290.0
 }

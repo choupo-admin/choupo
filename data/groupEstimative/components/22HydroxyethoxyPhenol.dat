@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-hydroxyethyloxy)phenol" "phenol, 2-(2-hydroxyethoxy)-" "o-(hydroxyethoxy)phenol" "2-(beta-hydroxyethoxy)phenol" "amcocudbdkvwrz-uhfffaoysa-" "catechol, mono(beta-hydroxyethyl)ether" "pyrocatechol mono-(2-hydroxy ethyl)-ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -433680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     449.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-267550.0
 }

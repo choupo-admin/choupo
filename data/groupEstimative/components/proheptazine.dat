@@ -35,6 +35,7 @@ groups
 aliases     ( "(1,3-dimethyl-4-phenyl-azepan-4-yl) propanoate" "(1,3-dimethyl-4-phenylazepan-4-yl) propanoate" "dimepheprimine" "proeptazina" "proheptazina" "proheptazinum" "proeptazina [dcit]" "proheptazine [inn:ban]" "proheptazinum [inn-latin]" "1,3-dimethyl-4-phenyl-4-propionyloxyazacycloheptane" "azepin-4-ol, hexahydro-1,3-dimethyl-4-phenyl-, propionate" "hexahydro-1,3-dimethyl-4-phenylazepin-4-ol propionate ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -358210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     775.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=16330.0
 }

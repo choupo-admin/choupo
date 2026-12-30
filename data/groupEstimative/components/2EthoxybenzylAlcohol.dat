@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-ethoxyphenyl)methanol" "o-ethoxybenzyl alcohol" "2-ethoxybenzenemethanol" "ethyl ether of saligenin" "benzenemethanol, 2-ethoxy-" "benzyl alcohol, o-ethoxy-" "2-ethoxybenzylalcohol" "benzenemethanol,2-ethoxy-" "benzenemethanol, 3-ethoxy-" "(2-ethoxyphenyl)methan-1-ol" "benzenemethanol, 2-ethoxy- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -288480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     456.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-114140.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3-phenylmethoxyphenol" "3-benzyloxyphenol" "benzyl 3-hydroxyphenyl ether" "3-(phenylmethoxy)phenol" "resorcinol monobenzyl ether" "phenol,3-(phenylmethoxy)-" "phenol, 3-(phenylmethoxy)-" "phenol,m-(benzyloxy)- (6ci,7ci,8ci);resorcinol monobenzyl ether;m-(benzyloxy)phenol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -148120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     487.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=23780.0
 }

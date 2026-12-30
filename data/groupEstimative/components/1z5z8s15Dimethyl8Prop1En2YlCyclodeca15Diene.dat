@@ -35,6 +35,7 @@ groups
 aliases     ( "1,5-dimethyl-8-prop-1-en-2-yl-cyclodeca-1,5-diene" "agn-pc-00kfd9" "1,5-dimethyl-8-prop-1-en-2-ylcyclodeca-1,5-diene" "1,5-cyclodecadiene, 1,5-dimethyl-8-(1-methylethenyl)-" "1,5-dimethyl-8-(prop-1-en-2-yl)cyclodeca-1,5-diene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -114990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     693.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=171420.0
 }

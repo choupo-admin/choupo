@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(diphenylmethyl)pyridine" "2-benzhydrylpyridine" "pyridine, 2-(diphenylmethyl)-" "2-benzhydryl-pyridine" "pyridine,2-(diphenylmethyl)-" "pyridine, 2-(diphenylmethyl)- (8ci)(9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   322250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     541.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=512520.0
 }

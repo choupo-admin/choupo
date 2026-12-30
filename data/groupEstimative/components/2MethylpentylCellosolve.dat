@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-methylpentoxy)ethanol" "ethylene glycol monomethylpentyl ether" "2-((2-methylpentyl)oxy)ethanol" "ethyleneglycol mono-2-methylpentyl ether" "ethanol, 2-((2-methylpentyl)oxy)-" "ethylene glycol mono-2-methylpentyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -498180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     520.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-227780.0
 }

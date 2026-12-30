@@ -35,6 +35,7 @@ groups
 aliases     ( "ethene, 1,1-dimethoxy-" "ketene dimethyl acetal" "1,1-dimethoxyethylene" "1,1-dimethoxy-ethene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -274690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     325.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-147910.0
 }

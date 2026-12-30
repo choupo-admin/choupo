@@ -35,6 +35,7 @@ groups
 aliases     ( "methane, dimethoxy-" "methylal" "formal" "dimethyl formal" "formaldehyde dimethyl acetal" "anesthenyl" "2,4-dioxapentane" "bis(methoxy)methane" "methylene dimethyl ether" "methoxymethyl methyl ether" "metylal [polish]" "formaldehyde methyl ketal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -369690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     295.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-235620.0
 }

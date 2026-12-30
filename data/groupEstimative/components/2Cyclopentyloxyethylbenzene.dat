@@ -35,6 +35,7 @@ groups
 aliases     ( "benzene,[2-(cyclopentyloxy)ethyl]-" "benzene, [2-(cyclopentyloxy)ethyl]-" "2-(cyclopentoxy)ethylbenzene;cyclopentyl 2-phenylethyl ether;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -146860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     516.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=102540.0
 }

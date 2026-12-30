@@ -35,6 +35,7 @@ groups
 aliases     ( "2-piperidin-1-ylaniline" "n-(2-aminophenyl)piperidine" "2-(1-piperidinyl)aniline" "2-(piperidin-1-yl)aniline" "2-piperidin-1-yl-phenylamine" "2-piperidylphenylamine" "2-piperidin-1-ylphenylamine" "benzenamine,2-(1-piperidinyl)-" "piperidine,1-(o-aminophenyl)- (6ci); 1-(2-aminophenyl)piperidine;2-(piperidin-1-yl)benzenamine; 2-piperidinoaniline; n-(2-aminophenyl)piperidine;o-piperidinoaniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   136830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     531.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=366010.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "propyl myristate" "tetradecanoic acid, propyl ester" "tetradecanoic acid,propyl ester" "myristic acid propyl ester" "myristicacid, propyl ester (7ci,8ci); propyl myristate; propyl tetradecanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -711490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     869.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-218110.0
 }

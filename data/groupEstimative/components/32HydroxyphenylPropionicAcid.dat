@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(2-hydroxyphenyl)propanoic acid" "melilotic acid" "melilotate" "benzenepropanoic acid, 2-hydroxy-" "2-hydroxyhydrocinnamic acid" "3-(o-hydroxyphenyl) propionic acid" "o-hydroxyphenylpropionic acid" "2-hydroxyphenylpropanoate" "2-hydroxybenzenepropanoic acid" "beta-(o-hydroxyphenyl)propionic acid" "3-(2-hydroxyphenyl) propionate" "o-hydrocoumaric acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -520140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     479.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-361220.0
 }

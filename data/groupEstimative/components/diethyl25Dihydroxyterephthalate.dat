@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl 2,5-bis(oxidanyl)benzene-1,4-dicarboxylate" "2,5-dihydroxyterephthalic acid diethyl ester" "1,4-benzenedicarboxylic acid, 2,5-dihydroxy-, diethyl ester" "1,4-benzenedicarboxylic acid, 2,5-dihydroxy-, 1,4-diethyl ester" "1, 2,5-dihydroxy-, diethyl ester" "terephthalic acid,5-dihydroxy-, diethyl ester" "diethyl 2,5-dihydroxybenzene-1,4-dicarboxylate" "terephthalic acid, 2,5-dihydroxy-, diethyl ester" "1,4-benzenedicarboxylicacid, 2,5-dihydroxy-, 1,4-diethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1055130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     666.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-777040.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methylpent-1-yne" "1-pentyne, 4-methyl-" "isobutylacetylene" "isobutyl acetylene" "isobutylethyne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   119450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     349.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=220270.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethylsuberic acid" "octanedioic acid, 2-ethyl-" "2-ethylsubericacid" "octanedioic acid,2-ethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -955550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     642.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-656940.0
 }

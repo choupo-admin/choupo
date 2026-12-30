@@ -35,6 +35,7 @@ groups
 aliases     ( "9,10[1',2']-benzenoanthracene, 9,10-dibromo-9,10-dihydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   472430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     578.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=613420.0
 }

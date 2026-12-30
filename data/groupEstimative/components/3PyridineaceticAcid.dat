@@ -35,6 +35,7 @@ groups
 aliases     ( "2-pyridin-3-ylethanoic acid" "3-pyridylacetic acid" "coletin" "lessterol" "lioxone" "minedil" "piridil" "toneon" "piristerol" "2-(3-pyridyl)acetic acid" "pyridin-3-ylacetic acid" "2-(pyridin-3-yl)acetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -268760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     388.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-146390.0
 }

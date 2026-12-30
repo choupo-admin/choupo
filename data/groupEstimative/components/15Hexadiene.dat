@@ -35,6 +35,7 @@ groups
 aliases     ( "hexa-1,5-diene" "biallyl" "diallyl" ".alpha.,.omega.-hexadiene" "hexadiene (dot)" "alpha,omega-hexadiene" "hexa-1,5-diene;diallyl;biallyl;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   83690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     380.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=175320.0
 }

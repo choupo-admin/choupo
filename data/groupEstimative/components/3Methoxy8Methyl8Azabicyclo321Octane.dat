@@ -35,6 +35,7 @@ groups
 aliases     ( "8-azabicyclo[3.2.1]octane,3-methoxy-8-methyl-exo-" "8-azabicyclo(3.2.1)octane, 3-methoxy-8-methyl-, exo-" "(1r,5s)-3-methoxy-8-methyl-8-azabicyclo[3.2.1]octane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -174680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     330.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=132370.0
 }

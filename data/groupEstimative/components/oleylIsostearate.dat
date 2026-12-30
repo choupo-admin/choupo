@@ -35,6 +35,7 @@ groups
 aliases     ( "octadec-9-enyl 16-methylheptadecanoate" "isooctadecanoic acid, (9z)-9-octadecen-1-yl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -991710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1593.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=19650.0
 }

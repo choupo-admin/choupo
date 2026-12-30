@@ -35,6 +35,7 @@ groups
 aliases     ( "2-piperidin-2-ylethanol" "2-(2-hydroxyethyl)piperidine" "2-(piperidin-2-yl)ethanol" "2-(2-piperidyl)ethan-1-ol" "2-piperidineethanol, (s)-" "2-[(2r)-piperidin-2-yl]ethanol" "2-piperidine ethanol" "pthdbhdzsmghkf-uhfffaoysa-" "2-(piperidin-2-yl)ethan-1-ol" "2-(hydroxyethyl)piperidine" "2-(beta-hydroxyethyl)piperidine" "l337" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -247910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     442.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-16600.0
 }

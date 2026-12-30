@@ -35,6 +35,7 @@ groups
 aliases     ( "[(3s,10s,13r,14r,17r)-4,4,10,13,14-pentamethyl-17-[(2r)-6-methylhept-5-en-2-yl]-2,3,5,6,7,11,12,15,16,17-decahydro-1h-cyclopenta[a]phenanthren-3-yl] ethanoate" "lanosterol acetate" "lanosta-8,24-dien-3-beta-ol, acetate" "lanosta-8,24-dien-3-ol, acetate, (3beta)-" "lanosta-8,24-dien-3-ol, acetate, (3-beta)-" "[(3s,10s,13r,14r,17r)-4,4,10,13,14-pentamethyl-17-[(2r)-6-methylhept-5-en-2-yl]-2,3,5,6,7,11,12,15,16,17-decahydro-1h-cyclopenta[a]phenanthren-3-yl] acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -623760.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1273.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=125530.0
 }

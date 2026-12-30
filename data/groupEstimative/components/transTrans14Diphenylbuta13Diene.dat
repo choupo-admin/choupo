@@ -35,6 +35,7 @@ groups
 aliases     ( "4-phenylbuta-1,3-dienylbenzene" "benzene, 1,1'-(1,3-butadiene-1,4-diyl)bis-" "agn-pc-0cl8fw" "(1e,3e)-1,4-diphenylbuta-1,3-diene" "[(1e,3z)-4-phenylbuta-1,3-dien-1-yl]benzene" "1,1'-(1z,3z)-buta-1,3-diene-1,4-diyldibenzene" "benzene,1,1'-(1e,3e)-1,3-butadiene-1,4-diylbis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   333930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     553.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=469100.0
 }

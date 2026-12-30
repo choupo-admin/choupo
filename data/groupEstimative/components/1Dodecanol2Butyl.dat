@@ -35,6 +35,7 @@ groups
 aliases     ( "2-butyldodecan-1-ol" "2-butyl-1-dodecanol" "agn-pc-00kxoe" "(+-)-2-butyl-1-dodecanol" "2-butyl-1-dodecanol, (+-)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -531080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     820.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-55420.0
 }

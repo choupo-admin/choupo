@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethyloctadecan-1-amine" "dymanthine" "1-octadecanamine, n,n-dimethyl-" "dimantine" "n,n-dimethyl-n-octadecylamine" "octadecylamine, n,n-dimethyl-" "dimethyloctadecylamine" "n,n-dimethyl-1-octadecanamine" "n,n-dimethylstearylamine" "dimethylstearamine" "dimethyl stearamine" "stearyldimethylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -388600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     951.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=228300.0
 }

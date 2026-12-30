@@ -35,6 +35,7 @@ groups
 aliases     ( "8-heptylbenzo[a]anthracene" "5-n-heptylbenz(1:2)benzanthracene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   216000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     678.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=563090.0
 }

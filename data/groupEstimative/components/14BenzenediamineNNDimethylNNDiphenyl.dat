@@ -35,6 +35,7 @@ groups
 aliases     ( "n1,n4-dimethyl-n1,n4-diphenyl-benzene-1,4-diamine" "1-n,4-n-dimethyl-1-n,4-n-diphenylbenzene-1,4-diamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   377050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     641.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=666680.0
 }

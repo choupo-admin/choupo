@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclododeca-1,5,9-triyne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   600550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     550.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=690720.0
 }

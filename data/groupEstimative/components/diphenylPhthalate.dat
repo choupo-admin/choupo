@@ -35,6 +35,7 @@ groups
 aliases     ( "diphenyl benzene-1,2-dicarboxylate" "phenyl phthalate" "phthalic acid, diphenyl ester" "1,2-benzenedicarboxylic acid, diphenyl ester" "phthalic acid diphenyl ester" "1,2-benzenedicarboxylic acid, 1,2-diphenyl ester" "phenyl 2-(phenoxycarbonyl)benzoate" "m331" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -392570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     712.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-175620.0
 }

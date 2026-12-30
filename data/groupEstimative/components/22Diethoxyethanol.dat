@@ -35,6 +35,7 @@ groups
 aliases     ( "ethanol, 2,2-diethoxy-" "2,2-diethoxyethan-1-ol" "glycolaldehyde, diethyl acetal" "glycolaldehyde diethyl acetal" "ethanol,2-diethoxy-" "h597" "glycolaldehyde diethyl acetal, stab. with ca 0.1% sodium carbonate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -589120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     453.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-349620.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(chloromethyl)-4-ethyl-benzene" "p-ethylbenzylchloride" "1-(chloromethyl)-4-ethylbenzene" "benzene, 1-(chloromethyl)-4-ethyl-" "ethyl benzyl chloride" "p-ethylbenzyl chloride" "p-ethyl benzyl chloride" "4-ethyl-benzyl chloride" "4-(chloromethyl)-1-ethylbenzene" "toluene, .alpha.-chloro-ar-ethyl-" "benzene,1-(chloromethyl)-4-ethyl-" "o299" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -19770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     427.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=115750.0
 }

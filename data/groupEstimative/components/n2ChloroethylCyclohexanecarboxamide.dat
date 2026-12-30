@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohexanecarboxamide,n-(2-chloroethyl)-" "cyclohexanecarboxamide, n-(2-chloroethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -249620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     576.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-2110.0
 }

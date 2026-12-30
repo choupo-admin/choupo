@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5,7,10-tetramethylbicyclo[4.4.1]undeca-1(10),2,4,6,8-pentaene" "2,5,7,10-tetramethylbicyclo(4.4.1)undeca-1,3,5,7,9-pentaene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   22630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     520.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=243860.0
 }

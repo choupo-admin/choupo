@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1,2-tris(chloranyl)-2-fluoranyl-ethane" "ethane, 1,1,2-trichloro-2-fluoro-" "2-fluoro-1,1,2-trichloroethane" "1,1,2-trichloro-2-fluoroethane" "r 131 (refrigerant)" "ormstdjympizao-uhfffaoysa-" "1,2,2-trichloro-1-fluoroethane" "ethane,1,1,2-trichloro-2-fluoro-" "1,1,2-trichloro-2-fluoroethane;1-fluoro-1,2,2-trichloroethane;2-fluoro-1,1,2-trichloroethane;hcfc 131;r131;r 131 (refrigerant);" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -338500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     346.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-269520.0
 }

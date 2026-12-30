@@ -35,6 +35,7 @@ groups
 aliases     ( "anthracen-9-ylmethanol" "9-anthrylcarbinol" "9-hydroxymethylanthracene" "9-methylolanthracene" "9-(hydroxymethyl)anthracene" "9-hydroxymethylantracene" "9-anthrylmethanol" "anthracene-9-carbinol" "9-anthrylmethan-1-ol" "9-anthracenylmethanol" "jcjnnhdztlrsgn-uhfffaoysa-" "9-anthracene methyl carbinol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   90570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     454.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=245050.0
 }

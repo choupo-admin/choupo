@@ -35,6 +35,7 @@ groups
 aliases     ( "5-fluoranyl-2,3-dihydroinden-1-one" "5-fluoroindan-1-one" "5-fluoro-2,3-dihydroinden-1-one" "5-fluoro-2,3-dihydro-1h-inden-1-one" "2,3-dihydro-5-fluoro-1h-inden-1-one" "5-fluoro-l-indanone" "k182" "1h-inden-1-one, 5-fluoro-2,3-dihydro-" "5-fluoro-2,3-dihydroinden-1-one;5-fiuoro-1-indonone;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -256170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     292.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-130890.0
 }

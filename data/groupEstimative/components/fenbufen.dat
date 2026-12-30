@@ -35,6 +35,7 @@ groups
 aliases     ( "4-oxidanylidene-4-(4-phenylphenyl)butanoic acid" "cinopal" "lederfen" "bufemid" "napanol" "3-(4-phenylbenzoyl)propionic acid" "gamma-oxo(1,1'-biphenyl)-4-butanoic acid" "fenbufene [inn-french]" "fenbufenum [inn-latin]" "3-(4-biphenylcarbonyl)propionic acid" "4-(4-biphenylyl)-4-oxobutyric acid" "3-(4-biphenylylcarbonyl)propionic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -374830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     640.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-173800.0
 }

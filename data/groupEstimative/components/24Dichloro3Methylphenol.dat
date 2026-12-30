@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-bis(chloranyl)-3-methyl-phenol" "phenol, 2,4-dichloro-3-methyl-" "2,4-dichloro-m-cresol" "m-cresol, 2,4-dichloro-" "phenol,2,4-dichloro-3-methyl-" "m-cresol,2,4-dichloro- (8ci); 2,4-dichloro-3-methylphenol; 2,4-dichloro-m-cresol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -183010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     403.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-77270.0
 }

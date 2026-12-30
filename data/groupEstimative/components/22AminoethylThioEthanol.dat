@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-azanylethylsulfanyl)ethanol" "2-[(2-aminoethyl)sulfanyl]ethanol" "2-[(2-aminoethyl)thio]ethan-1-ol" "2-[(2-aminoethyl)thio]ethanol" "2-(2-aminoethylthio)ethan-1-ol" "2-(2-aminoethylsulfanyl)ethanol" "ethanol,2-[(2-aminoethyl)thio]-" "ethanol, 2-[(2-aminoethyl)thio]-" "2-[(2-aminoethyl)sulfanyl]ethan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -202460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     475.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-54450.0
 }

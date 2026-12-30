@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(6-methylheptyl) benzene-1,2-dicarboxylate" "di-iso-octyl phthalate" "phthalic acid, diisooctyl ester" "diop" "isooctyl phthalate" "hexaplas m/o" "1,2-benzenedicarboxylic acid, diisooctyl ester" "bis(6-methylheptyl) phthalate" "flexol plasticizer diop" "diisooctyl 1,2-benzenedicarboxylate" "ai3-27697-x (usda)" "phthalic acid, bis(6-methylheptyl)ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -958750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1061.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-371640.0
 }

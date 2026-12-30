@@ -35,6 +35,7 @@ groups
 aliases     ( "(3,4-dimethyl-4-phenyl-hexan-3-yl)benzene" "benzene, 1,1'-(1,2-diethyl-1,2-dimethyl-1,2-ethanediyl)bis-" "agn-pc-00kmex" "(3,4-dimethyl-4-phenylhexan-3-yl)benzene" "(1-ethyl-1,2-dimethyl-2-phenylbutyl)benzene" "1,1'-(1,2-diethyl-1,2-dimethylethylene)bisbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     644.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=348020.0
 }

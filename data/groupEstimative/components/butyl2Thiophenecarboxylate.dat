@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl thiophene-2-carboxylate" "butyl 2-thenoate" "butyl2-thiophenecarboxylate" "2-thiophenecarboxylicacid, butyl ester" "2-thiophenecarboxylic acid, butyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -316200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     519.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-151060.0
 }

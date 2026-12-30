@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[4-[bis(2-hydroxyethyl)amino]-2,6-bis[4-[bis(2-hydroxyethyl)amino]phenyl]phenyl]ethanenitrile" "2-[4-(bis(2-hydroxyethyl)amino)-2,6-bis[4-(bis(2-hydroxyethyl)amino)phenyl]phenyl]acetonitrile" "2-[4-[bis(2-hydroxyethyl)amino]-2,6-bis[4-[bis(2-hydroxyethyl)amino]phenyl]phenyl]acetonitrile" "benzeneacetonitrile, 4-(bis(2-hydroxyethyl)amino)-alpha,alpha-bis(4-(bis(2-hydroxyethyl)amino)phenyl)-" "benzeneacetonitrile, 4-[bis(2-hydroxyethyl)amino]-.alpha.,.alpha.-bis[4-[bis(2-hydroxyethyl)amino]phenyl]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -597480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1412.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=152240.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "2-[tris(2-hydroxyethyl)silyl]ethanol" "tetra-(2-hydroxyethyl)silane" "2,2',2'',2'''-silanetetrayltetrakisethanol" "ethanol, 2,2',2'',2'''-silanetetrayltetrakis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -928990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     797.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-635560.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methoxycarbonylbicyclo[2.2.1]hept-5-ene-2-carboxylic acid" "3-(methoxycarbonyl)bicyclo[2.2.1]hept-5-ene-2-carboxylic acid" "5-norbornene-2,3-dicarboxylic acid monomethyl ester" "mono-methyl cis-5-norbornene-endo-2,3-dicarboxylate" "bicyclo(2.2.1)hept-5-ene-2,3-dicarboxylic acid, 2-methyl ester" "bicyclo(2.2.1)hept-5-ene-2,3-dicarboxylic acid, monomethyl ester" "bicyclo[2.2.1]hept-5-ene-2,3-dicarboxylic acid, 2-methyl ester" "bicyclo[2.2.1]hept-5-ene-2,3-dicarboxylic acid, monomethyl ester" "methyl hydrogen 5-norbornene-2,3-dicarboxylate" "bicyclo[2.2.1]hept-5-ene-2, monomethyl ester" "norborene-2,3-dicarboxylic acid, monomethyl ester" "bicyclo[2.2.1]hept-5-ene-2, monomethyl ester, (endo,endo)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -760740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     367.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-497020.0
 }

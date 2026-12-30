@@ -35,6 +35,7 @@ groups
 aliases     ( "3-chloranyl-n-(phenylmethyl)propanamide" "beklamid" "chloracon" "chlorakon" "neuracen" "posedrine" "hibicon" "nidrane" "nydran" "nydrane" "seclar" "n-benzyl-3-chloropropionamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -88050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     539.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=94270.0
 }

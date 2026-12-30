@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[2-[2-[2-(oxolan-2-ylmethoxy)ethoxy]ethoxy]ethoxy]ethoxy]ethyl prop-2-enoate" "1-(tetrahydrofuran-2-yl)-2,5,8,11,14-pentaoxahexadecan-16-yl acrylate" "16-(tetrahydro-2-furyl)-3,6,9,12,15-pentaoxahexadecyl acrylate" "2-propenoic acid, 16-(tetrahydro-2-furanyl)-3,6,9,12,15-pentaoxahexadec-1-yl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1339320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     858.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-696420.0
 }

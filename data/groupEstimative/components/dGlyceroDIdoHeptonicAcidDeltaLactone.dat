@@ -35,6 +35,7 @@ groups
 aliases     ( "6-[1,2-bis(oxidanyl)ethyl]-3,4,5-tris(oxidanyl)oxan-2-one" "6-(1,2-dihydroxyethyl)-3,4,5-trihydroxyoxan-2-one" "(3r,4r,5r,6r)-6-[(1r)-1,2-dihydroxyethyl]-3,4,5-trihydroxytetrahydro-2h-pyran-2-one (non-preferred name)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1265900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     527.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-963330.0
 }

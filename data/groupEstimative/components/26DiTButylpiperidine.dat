@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-ditert-butylpiperidine" "2,6-di-tert-butylpiperidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -257360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     505.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=168710.0
 }

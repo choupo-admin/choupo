@@ -35,6 +35,7 @@ groups
 aliases     ( "n-(3-methylbutyl)ethanamide" "acetamide, n-(3-methylbutyl)-" "n-(iso-pentyl)acetamide" "n-isopentylacetamide" "n-(3-methylbutyl)acetamide;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -252200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     486.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-33910.0
 }

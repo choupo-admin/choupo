@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylbutyl 2-oxidanylbenzoate" "isoamyl o-hydroxybenzoate" "isopentyl salicylate" "3-methylbutyl 2-hydroxybenzoate" "isopentyl 2-hydroxybenzoate" "3-methylbutyl salicylate" "salicylic acid, isopentyl ester" "benzoic acid, 2-hydroxy-, 3-methylbutyl ester" "isopentyl o-hydroxybenzoate" "isoamyl salicylate (natural)" "3-methylbutyl o-hydroxybenzoate" "isopentyl-2-hydroxyphenyl methanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -554350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     585.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-304860.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "decanoic acid;2-ethyl-2-(hydroxymethyl)propane-1,3-diol;hexanoic acid;octanoic acid" "decanoic acid mixed esters with hexanoic acid octanoic acid and trimethylolpropane" "trimethylolpropane, caproic acid, caprylic acid, capric acid mixed esters" "decanoic acid; 2-ethyl-2-(hydroxymethyl)propane-1,3-diol; hexanoic acid; octanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2513640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1920.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1551910.0
 }

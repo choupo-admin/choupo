@@ -35,6 +35,7 @@ groups
 aliases     ( "(3e,5e)-octa-3,5-dien-1,7-diyne" "(e),(e)-hc.equiv.cch=chch=chc.equiv.ch" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   609790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     393.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=623060.0
 }

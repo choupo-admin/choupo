@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-but-2-enedioic acid;8-methyl-3-[phenyl-[4-(trifluoromethyl)phenyl]methoxy]-8-azabicyclo[3.2.1]octane" "tropane, 3-(alpha-(alpha,alpha,alpha-trifluoro-p-tolyl)benzyloxy)-, fumarate" "(e)-but-2-enedioic acid; 8-methyl-3-[phenyl-[4-(trifluoromethyl)phenyl]methoxy]-8-azabicyclo[3.2.1]octane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1361270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1028.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-805690.0
 }

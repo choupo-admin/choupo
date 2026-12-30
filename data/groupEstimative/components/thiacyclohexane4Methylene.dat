@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methylidenethiane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   36990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     425.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=124740.0
 }

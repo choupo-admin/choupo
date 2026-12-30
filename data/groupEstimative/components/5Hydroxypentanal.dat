@@ -35,6 +35,7 @@ groups
 aliases     ( "5-oxidanylpentanal" "pentanal, 5-hydroxy-" "5-hydroxy-pentanal" "5-hydroxyvaleraldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -384340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     420.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-245120.0
 }

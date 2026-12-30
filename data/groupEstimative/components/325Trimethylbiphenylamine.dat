@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(2,5-dimethylphenyl)-2-methyl-aniline" "3,2',5'-trimethyl-4-biphenylamine" "3,2',5'-trimethyl-4-aminodiphenyl" "4-biphenylamine, 3,2',5'-trimethyl-" "4-(2,5-dimethylphenyl)-2-methylaniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   108040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     554.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=328170.0
 }

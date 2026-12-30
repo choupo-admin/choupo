@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(11-methyldodecyl) hexanedioate" "bis(11-methyldodecyl) adipate" "hexanedioic acid, 1,6-diisotridecyl ester" "hexanedioic acid, diisotridecyl ester" "hexanedioic acid,1,6-diisotridecyl ester" "adipicacid, diisotridecyl ester (8ci);hexanedioic acid, diisotridecyl ester (9ci);isotridecyl alcohol, adipate (2:1) (8ci);diisotridecyl adipate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1348930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1485.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-407060.0
 }

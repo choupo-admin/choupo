@@ -35,6 +35,7 @@ groups
 aliases     ( "2-oxidanylbutanedioic acid" "dl-malic acid" "2-hydroxybutanedioic acid" "butanedioic acid, hydroxy-" "malate" "kyselina jablecna" "hydroxysuccinic acid" "pomalus acid" "hydroxybutanedioic acid" "deoxytetraric acid" "alpha-hydroxysuccinic acid" "malic acid, dl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -983940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     459.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-844280.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1,4,8,11-tetrazacyclotetradecane" "cyclam" "ips2" "[14]anen4" "1,8,11-tetraazacyclotetradecane" "wt664" "1,4,8,11tetraaza-cyclotetradecane" "1,4,8,11-tetraazacyclo-tetradecane" "295-37-4 1,4,8,11-tetraazacyclotetradecane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -73110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     691.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=319520.0
 }

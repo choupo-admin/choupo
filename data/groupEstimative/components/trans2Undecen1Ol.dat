@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-undec-2-en-1-ol" "(2e)-2-undecen-1-ol" "2-undecen-1-ol, (2z)-" "undec-2-enol" "cis-2-undecen-1-ol" "1-hydroxy-2-undecene" "(z)-2-undecen-1-ol" "2-undecen-1-ol, (e)-" "2-undecen-1-ol, (z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -305380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     628.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-14860.0
 }

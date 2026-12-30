@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(2-chlorophenyl)-3-(dimethylamino)-1-phenyl-propan-1-ol" "clofedanol" "chlofedanol" "dencyl" "tussistop" "clophedianol base" "calmotusin" "clofedano" "ulo base" "clofedanolum" "clofedianolo" "sl 501 base" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -41810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     660.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=272320.0
 }

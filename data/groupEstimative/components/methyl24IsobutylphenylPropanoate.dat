@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-[4-(2-methylpropyl)phenyl]propanoate" "motrin methyl ester" "methyl 2-(4-isobutylphenyl)propionate" "ibuprofen methyl ester" "methyl ester of ibuprofen" "ibuprofen methyl ester, racemic" "2-(4-isobutylphenyl)propionic acid methyl ester" "methyl 2-[4-(2-methylprop-1-yl)phenyl]propanoate" "methyl 2-[4-(2-methylprop-1-yl)phenyl]propionate" "(2r/s)-2-(4-isobutylphenyl)-propionic acid methyl ester" "2-[4-(2-methyl-propyl)-phenyl]-propionic acid methyl ester" "benzeneacetic acid, " "a-methyl-4-(2-methylpropyl)-,methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -435070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     620.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-145470.0
 }

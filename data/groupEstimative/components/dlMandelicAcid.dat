@@ -35,6 +35,7 @@ groups
 aliases     ( "2-oxidanyl-2-phenyl-ethanoic acid" "mandelic acid" "2-hydroxy-2-phenylacetic acid" "amygdalic acid" "almond acid" "phenylglycolic acid" "hydroxy(phenyl)acetic acid" "uromaline" "(rs)-mandelic acid" "alpha-hydroxyphenylacetic acid" "p-mandelic acid" "racemic mandelic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -479700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     455.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-354280.0
 }

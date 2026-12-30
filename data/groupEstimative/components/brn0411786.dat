@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 3-(3-hydroxyphenyl)-1-methyl-pyrrolidine-3-carboxylate" "ethyl 3-(3-hydroxyphenyl)-1-methylpyrrolidine-3-carboxylate" "3-pyrrolidinecarboxylic acid, 3-(m-hydroxyphenyl)-1-methyl-, ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -440940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     687.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-131640.0
 }

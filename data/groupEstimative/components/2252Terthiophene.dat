@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-dithiophen-2-ylthiophene" "alpha-terthienyl" "alpha-terthiophene" "2,5-di(2-thienyl)thiophene" "2,2',5',2''-terthienyl" "terthienyl" "a-terthienyl" "a-terthienyl" ".a.-terthienyl" ".alpha.-terthienyl" ".alpha.-terthiophene" "2,2':5',2-terthienyl" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   388030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     500.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=443760.0
 }

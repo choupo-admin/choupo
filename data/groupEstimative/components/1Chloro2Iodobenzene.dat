@@ -35,6 +35,7 @@ groups
 aliases     ( "1-chloranyl-2-iodanyl-benzene" "o-chloroiodobenzene" "2-chloroiodobenzene" "2-iodochlorobenzene" "o-iodochlorobenzene" "benzene, 1-chloro-2-iodo-" "2-chloro-1-iodobenzene" "2-chlorophenyl iodide" "1-chloro-2-iodo-benzene" "i746" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   119020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     366.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=148610.0
 }

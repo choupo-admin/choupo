@@ -35,6 +35,7 @@ groups
 aliases     ( "azelaic acid, dibutyl ester" "dibutyl azelate" "nonanedioic acid, dibutyl ester" "1,9-di-n-butyl nonanedioate" "nonanedioic acid, 1,9-dibutyl ester" "dibutyl azelaate" "ergoplast azdb" "nonanedioic acid,1,9-dibutyl ester" "azelaic acid, dibutyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1028770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     920.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-528480.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propan-2-ylidenebutanedioic acid" "isopropylidene-succinic acid" "2-isopropylidenebutanedioic acid" "4,4-dimethyl itaconic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -790710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     520.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-616640.0
 }

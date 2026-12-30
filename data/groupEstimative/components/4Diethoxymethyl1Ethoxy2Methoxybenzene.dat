@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(diethoxymethyl)-1-ethoxy-2-methoxy-benzene" "benzene, 4-(diethoxymethyl)-1-ethoxy-2-methoxy-" "ethylvanillin diethyl acetal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -652860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     618.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-262290.0
 }

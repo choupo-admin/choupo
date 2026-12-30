@@ -35,6 +35,7 @@ groups
 aliases     ( "spirit blue base" "aniline; tris(4-aminophenyl)methanol" "benzenemethanol, 4-amino-alpha,alpha-bis(4-aminophenyl)-, reaction products with aniline" "benzenemethanol, 4-amino-alpha,alpha-bis(4-aminophenyl)-, reactionproducts with aniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   214940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1011.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=607430.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl 2-bromanylbutanoate" "butanoic acid, 2-bromo-, butyl ester" "butyl 2-bromobutyrate" "n-butyl 2-bromobutyrate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -504680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     560.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-282010.0
 }

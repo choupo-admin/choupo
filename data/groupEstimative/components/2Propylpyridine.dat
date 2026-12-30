@@ -35,6 +35,7 @@ groups
 aliases     ( "conyrine" "pyridine, 2-propyl-" "2-n-propylpyridine" "conyrin" "2-propyl-pyridine" "1-(2-pyridyl)propane" "pyridine, 1-propyl-" "pyridine, 1-propyl" "1-(2-pyridyl)propane;2-propyl-pyridin;pyridine, 2-propyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   60870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     373.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=205940.0
 }

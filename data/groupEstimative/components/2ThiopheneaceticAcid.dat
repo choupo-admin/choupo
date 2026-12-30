@@ -35,6 +35,7 @@ groups
 aliases     ( "2-thiophen-2-ylethanoic acid" "2-thienylacetic acid" "thiopheneacetic acid" "thiophene-2-acetic acid" "2-(thiophen-2-yl)acetic acid" "(thien-2-yl)acetic acid" "2-(carboxymethyl)thiophene" "2-(2-thienyl)acetic acid" "2-thiophen-2-ylacetic acid" "2-thiophene acetic acid" "thiophen-2-ylacetic acid" "2-thiopheneacetic" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -287270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     404.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-209860.0
 }

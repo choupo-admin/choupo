@@ -35,6 +35,7 @@ groups
 aliases     ( "2-propenoic acid, 2-carboxyethyl ester, polymer with 1,3-butadiene, ethenylbenzene and 2-hydroxyethyl 2-propenoate" "2-propenoic acid, 2-carboxyethyl ester, polymer with 1,3-butadiene,ethenylbenzene and 2-hydroxyethyl 2-propenoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1126290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1452.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-721360.0
 }

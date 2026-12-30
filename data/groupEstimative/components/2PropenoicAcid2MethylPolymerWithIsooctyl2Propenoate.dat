@@ -35,6 +35,7 @@ groups
 aliases     ( "6-methylheptyl prop-2-enoate;2-methylprop-2-enoic acid" "6-methylheptyl prop-2-enoate; 2-methylprop-2-enoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -896310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     929.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-518930.0
 }

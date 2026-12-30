@@ -35,6 +35,7 @@ groups
 aliases     ( "decanoic acid;2-(propan-2-ylamino)ethanol" "decanoic acid, compound with 2-(isopropylamino)ethanol (1:1)" "decanoic acid; 2-(propan-2-ylamino)ethanol" "decanoic acid - 2-(propan-2-ylamino)ethanol (1:1)" "decanoic acid compd. with 2-[(1-methylethyl)amino]ethanol (1:1)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -918860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     983.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-423120.0
 }

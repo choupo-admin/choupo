@@ -35,6 +35,7 @@ groups
 aliases     ( "chrysene, 5,11-dimethyl-" "chrysene,5,11-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   307730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     477.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=511360.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "n-prop-2-enylaniline" "n-allyl-aniline" "benzenamine, n-2-propenyl-" "n-prop-2-en-1-ylaniline" "phenylprop-2-enylamine" "nyl" "allyl-phenyl-amine" "benzenamine,n-2-propen-1-yl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   186340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     436.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=314540.0
 }

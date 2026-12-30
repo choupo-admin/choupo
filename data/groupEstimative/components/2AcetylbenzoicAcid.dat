@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethanoylbenzoic acid" "o-acetylbenzoic acid" "2-acetylbenzoicacid" "acetophenone-2-carboxylic acid" "2-acetyl-benzoic acid" "benzoic acid, 2-acetyl-" "2'-acetophenonecarboxylic acid" "3-hydroxy-3-methylphthalide; acetophenone-2-carboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -466880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     473.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-345150.0
 }

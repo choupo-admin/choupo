@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,6,6-tetramethylheptanedioic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -988410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     612.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-640400.0
 }

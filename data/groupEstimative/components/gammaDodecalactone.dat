@@ -35,6 +35,7 @@ groups
 aliases     ( "5-octyloxolan-2-one" "2(3h)-furanone, dihydro-5-octyl-" "4-dodecanolide" "dodecanolide-1,4" "gamma-dodecanolactone" ".gamma. dodecalactone" "4-hydroxydodecanoic acid lactone" "gamma-dodecalactone (natural)" "gamma-octyl-gamma-butyrolactone" "5-octyl-tetrahydro-furan-2-one" "dihydro-5-octyl-2(3h)-furanone" "dihydro-5-octylfuran-2(3h)-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -535490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     584.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-199460.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[2-[2-[2-[2-[2-[2-[2-(4-nonylphenoxy)ethoxy]ethoxy]ethoxy]ethoxy]ethoxy]ethoxy]ethoxy]ethoxy]ethanol" "nonoxynol-9" "today" "gynoll" "nonoxynol, n=9" "nonaethylene glycol nonylphenyl ether" "nonylphenol octa(oxyethylene) ethanol" "nonaethylene glycol mono(nonylphenyl) ether" "26-(nonylphenoxy)-3,6,9,12,15,18,21,24-octaoxahexacosan-1-ol" "n-9" "vcf" "staycept" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1841600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1481.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-752060.0
 }

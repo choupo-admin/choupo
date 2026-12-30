@@ -35,6 +35,7 @@ groups
 aliases     ( "7-methylbenzo[a]anthracene-8-carboxamide" "10-methyl-1,2-benzanthracene-5-carbonamide" "benz(a)anthracen-8-yl carbamide, 7-methyl-" "7-methyltetraphene-8-carboxamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   228940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     555.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=448890.0
 }

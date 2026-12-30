@@ -35,6 +35,7 @@ groups
 aliases     ( "tetrakis(chloranyl)methane" "tetrachloromethane" "methane, tetrachloro-" "carbona" "tetrasol" "carbon chloride" "perchloromethane" "vermoestricid" "benzinoform" "flukoids" "necatorina" "necatorine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -135680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     289.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-87340.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-bromanylphenol" "p-bromophenol" "phenol, 4-bromo-" "phenol, p-bromo-" "p-bromophenic acid" "p-bromohydroxybenzene" "4-bromo-phenol" "bml" "bromophenol-4" "4-bromo phenol" "4-bromohydroxybenzene" "1-bromo-4-hydroxybenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -81620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     360.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-28250.0
 }

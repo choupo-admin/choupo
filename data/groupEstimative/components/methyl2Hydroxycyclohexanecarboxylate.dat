@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-oxidanylcyclohexane-1-carboxylate" "methyl 2-hydroxycyclohexane-1-carboxylate" "cyclohexanecarboxylic acid, 2-hydroxy-, methyl ester" "2-carbomethoxycyclohexanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -643980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     496.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-413970.0
 }

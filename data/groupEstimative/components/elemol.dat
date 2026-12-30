@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[(1r,3s,4s)-4-ethenyl-4-methyl-3-prop-1-en-2-yl-cyclohexyl]propan-2-ol" "2-[(1r,3s,4s)-4-ethenyl-4-methyl-3-(prop-1-en-2-yl)cyclohexyl]propan-2-ol" "(1s,2s,4r)-(-)-alpha,alpha-dimethyl-1-vinyl-o-menth-8-ene-4-methanol" "2-[(1r,3s,4s)-4-ethenyl-4-methyl-3-prop-1-en-2-ylcyclohexyl]propan-2-ol" "cyclohexanemethanol, 4-ethenyl-alpha,alpha,4-trimethyl-3-(1-methylethenyl)-, (1r,3s,4s)-" "cyclohexanemethanol, 4-ethenyl-alpha,alpha,4-trimethyl-3-(1-methylethenyl)-, (1r-(1alpha,3alpha,4beta))-" "cyclohexanemethanol, 4-ethenyl-alpha,alpha,4-trimethyl-3-(1-methylethenyl)-, (1theta-(1alpha,3alpha,4beta))-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -243960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     693.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=112110.0
 }

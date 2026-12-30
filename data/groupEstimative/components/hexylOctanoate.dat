@@ -35,6 +35,7 @@ groups
 aliases     ( "hexyl caprylate" "octanoic acid, hexyl ester" "n-hexyl caprylate" "hexyl octylate" "hexyl octanoate (natural)" "octanoic acid hexyl ester" "we(6:0/8:0)" "hexylcaprylate; hexyl octanoate; n-hexyl caprylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -649570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     752.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-243370.0
 }

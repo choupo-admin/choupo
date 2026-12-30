@@ -35,6 +35,7 @@ groups
 aliases     ( "naphthalene-2,6-dicarboxylic acid" "2,6-naphthalic acid" "2,6-dicarboxynaphthalene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -586890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     502.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-437860.0
 }

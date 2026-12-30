@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethyl-3-phenyl-3-pyridin-2-yl-propan-1-amine" "prophenpyridamine" "tripoton" "avil" "feniramine" "propheniramine" "pyriton" "trimeton" "metron" "histapyridamine" "pheniraminum" "feniramina" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   194530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     585.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=494050.0
 }

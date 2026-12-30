@@ -35,6 +35,7 @@ groups
 aliases     ( "[(e)-but-2-en-2-yl]cyclopropane" "2-butene, 2-cyclopropyl-" "but-2-en-2-ylcyclopropane" "(1-methyl-1-propenyl)cyclopropane (cis)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -7580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     327.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=140480.0
 }

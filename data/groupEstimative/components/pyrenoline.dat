@@ -35,6 +35,7 @@ groups
 aliases     ( "pyreno[1,2-b]pyridine" "3-azabenzo(d)pyrene" "10-azabenzo(a)pyrene" "pyreno(1,2-b)pyridine" "pyrido(2',3':4)pyrene" "phenaleno(1,9-gh)quinoline" "10-azabenzo[a]pyrene" "phenaleno[1,9-gh]quinoline" "10-azabenzo[a]pyrene;3-azabenzo[d]pyrene; pyreno[1,2-b]pyridine; pyrenoline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   518240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     345.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=690510.0
 }

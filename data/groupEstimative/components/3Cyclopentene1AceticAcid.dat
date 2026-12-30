@@ -35,6 +35,7 @@ groups
 aliases     ( "2-cyclopent-3-en-1-ylethanoic acid" "agn-pc-00o9re" "3-cyclopenten-1-ylacetic acid" "2-(1-cyclopent-3-enyl)-acetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -419820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     394.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-269340.0
 }

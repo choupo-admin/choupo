@@ -35,6 +35,7 @@ groups
 aliases     ( "6-methylhepta-1,5-diene" "sodium bo-propoxide" "6-methyl-hepta-1,5-diene" "1,5-heptadiene,6-methyl-" "2-methyl-2,6-heptadiene;6-methyl-1,5-heptadiene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   24410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     452.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=175990.0
 }

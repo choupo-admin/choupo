@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-3-(3-chlorophenyl)prop-2-enoic acid" "3-(3-chlorophenyl)acrylic acid" "m-chlorocinnamic acid" "(2e)-3-(3-chlorophenyl)acrylic acid" "(e)-3-(3-chlorophenyl)acrylic acid" "3-(3-chlorophenyl)prop-2-enoic acid" "rarechem bk hc t320" "(2e)-3-(3-chlorophenyl)prop-2-enoic acid" "(e)-3-chlorocinnamic acid" "trans-3-(3-chlorophenyl)propenoic acid" "trans-3-chlorocinnamic acid" "2-propenoic acid, 3-(3-chlorophenyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -252820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     473.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-147940.0
 }

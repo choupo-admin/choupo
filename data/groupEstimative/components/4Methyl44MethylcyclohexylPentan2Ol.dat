@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohexanepropanol, " "a," "a," "a,4-tetramethyl-" "alpha,gamma,gamma,4-tetramethylcyclohexanepropanol" "cyclohexanepropanol,alpha,gamma,gamma,4-tetramethyl-" "cyclohexanepropanol, alpha,gamma,gamma,4-tetramethyl-" "cyclohexanepropanol, .alpha.,.gamma.,.gamma.,4-tetramethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -443930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     592.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-61100.0
 }

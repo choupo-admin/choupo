@@ -35,6 +35,7 @@ groups
 aliases     ( "[3,5-bis(chloranyl)phenyl]methanamine" "(3,5-dichlorophenyl)methanamine" "benzenemethanamine, 3,5-dichloro-" "(3,5-dichlorophenyl)methylamine" "3,5-dichloro-benzylamine" "integrase inhibitor, r1{4}" "1-(3,5-dichlorophenyl)methanamine" "benzylamine,3,5-dichloro- (6ci); (3,5-dichlorophenyl)methanamine;3,5-dichlorobenzenemethanamine; 3,5-dichlorobenzylamine; [(3,5-dichlorophenyl)methyl]amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   28090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     428.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=143800.0
 }

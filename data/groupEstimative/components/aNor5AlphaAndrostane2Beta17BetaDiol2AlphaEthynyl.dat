@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r,6s)-2-ethynyl-3a,5a-dimethyl-3,3b,4,5,6,7,8,8a,8b,9,10,10a-dodecahydro-1h-indeno[5,4-e]indene-2,6-diol" "2-beta,17-beta-dihydroxy-2-alpha-ethinyl-a-nor(5-alpha)androstane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -237770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     764.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=214240.0
 }

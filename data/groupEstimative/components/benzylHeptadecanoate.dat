@@ -35,6 +35,7 @@ groups
 aliases     ( "(phenylmethyl) heptadecanoate" "heptadecanoic acid, phenylmethyl ester" "benzylmargarate" "heptadecanoic acid,phenylmethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -619440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1035.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-46760.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "tridecyl aldehyde" "n-tridecylaldehyde" "tridecanaldehyde" "n-tridecanal, 90%" "aldehyde13-13;tridecanaldehyde;tridecyl aldehyde;n-tridecanal;n-tridecylaldehyde;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -397230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     681.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-40940.0
 }

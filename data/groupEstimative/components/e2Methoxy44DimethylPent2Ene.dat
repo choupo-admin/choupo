@@ -35,6 +35,7 @@ groups
 aliases     ( "2-pentene, 2-methoxy-4,4-dimethyl-, (e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -241990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     429.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-14010.0
 }

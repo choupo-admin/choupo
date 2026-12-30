@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2,4-bis(chloranyl)phenoxy]propanoic acid" "2-(2,4-dichlorophenoxy)propionic acid" "2-(2,4-dichlorophenoxy)propanoic acid" "dichloroprop" "hormatox" "polymone" "polytox" "kildip" "celatox-dp" "herbizid dp" "hedonal dp" "2,4-dp" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -534750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     509.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-357160.0
 }

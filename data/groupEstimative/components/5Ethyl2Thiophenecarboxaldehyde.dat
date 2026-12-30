@@ -40,6 +40,7 @@ groups
 aliases     ( "5-ethylthiophene-2-carbaldehyde" "5-ethyl-2-thiophenecarbaldehyde" "5-ethyl-2-thiophene carboxaldehyde" "2-thiophenecarboxaldehyde, 5-ethyl-" "2-ethyl-5-formylthiophene" "5-ethyl-thiophene-2-carbaldehyde" "5-ethylthiophene-2-carbaldehyde;" "5-ethylthiophene-2-carboxaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   107340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     464.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=176800.0
 }

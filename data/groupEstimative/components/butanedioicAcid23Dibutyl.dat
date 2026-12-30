@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-dibutylbutanedioic acid" "2,3-dibutylsuccinic acid" "2,3-dibutyl-butanedioic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1002110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     710.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-642540.0
 }

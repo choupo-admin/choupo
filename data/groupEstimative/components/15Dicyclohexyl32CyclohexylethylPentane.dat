@@ -35,6 +35,7 @@ groups
 aliases     ( "[5-cyclohexyl-3-(2-cyclohexylethyl)pentyl]cyclohexane" "pentane,5-dicyclohexyl-3-(2-cyclohexylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -401650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1028.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=230530.0
 }

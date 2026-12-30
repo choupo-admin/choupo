@@ -35,6 +35,7 @@ groups
 aliases     ( "3-phenylmethoxyaniline" "3-(benzyloxy)aniline" "benzenamine, 3-(phenylmethoxy)-" "3-[(phenylmethyl)oxy]aniline" "3-(phenylmethoxy)phenylamine" "3-benzyloxy-phenylamine" "3-(benzyloxy)benzenamine" "3-amino-alpha-phenylanisole" "(3-phenylmethoxy-phenyl)-amine" "3-(benzyloxy)phenylamine;3-(phenylmethoxy)aniline;3-aminophenyl benzyl ether;m-(benzyloxy)aniline;m-aminophenyl benzyl ether;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   51510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     506.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=235220.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethyl-(3-trimethylsilylthiiran-2-yl)silane" "thiirane,2,3-bis(trimethylsilyl)-, (2r,3r)-rel-" "silane,2,3-thiiranediylbis[trimethyl-, trans- (9ci); silane,2,3-thiiranediylbis[trimethyl-, trans-(?a'a a'a currency)-; thiirane, silane deriv." );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -333970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     638.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-100140.0
 }

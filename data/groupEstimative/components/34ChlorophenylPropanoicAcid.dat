@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(4-chlorophenyl)propionic acid" "p-chlorohydrocinnamic acid" "4-chlorophenylpropionic acid" "benzenepropanoic acid, 4-chloro-" "3-(p-chlorophenyl)propionic acid" "3-(4-chlorophenyl)-propionic acid" "3-(4-chloro-phenyl)-propionic acid" "4-chlorobenzenepropanoic acid" "b-(p-chlorophenyl)propionic acid" "4-chlorohydrocinnamic acid" "3-(p-chlorophenyl) propionic acid" "3-(4'-chlorophenyl)propionic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -370040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     480.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-228160.0
 }

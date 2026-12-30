@@ -35,6 +35,7 @@ groups
 aliases     ( "16,16-dimethoxyhexadec-7-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -567350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     863.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-31540.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "dodec-1-ene" "adacene 12" "dodecene" ".alpha.-dodecene" "n-dodec-1-ene" "dodecylene" "alpha-dodecene" "alpha-dodecylene" "4-bromocyclopropylbenzene" "dodecene-1" "a-dodecene" ".alpha.-dodecylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -165580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     618.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=138000.0
 }

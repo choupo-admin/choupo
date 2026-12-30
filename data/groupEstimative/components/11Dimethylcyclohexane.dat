@@ -35,6 +35,7 @@ groups
 aliases     ( "gem-dimethylcyclohexane" "cyclohexane, 1,1-dimethyl-" "cyclohexane, dimethyl-" "dimethylcyclohexanes" "cyclohexane,1-dimethyl-" "dimethylcyclohexane" "1,1-dimethyl-cyclohexane" "1,1-dimethyl cyclohexane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -138890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     506.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=35440.0
 }

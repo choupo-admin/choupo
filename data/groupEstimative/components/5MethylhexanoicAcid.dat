@@ -35,6 +35,7 @@ groups
 aliases     ( "hexanoic acid, 5-methyl-" "isoenanthic acid" "isoheptanoic acid" "isoamylacetic acid" "5-methylcaproic acid" "isovenanthic acid" "5-methylhexylic acid" "5-methyl-hexanoic acid" "5-methyl hexanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -543360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     472.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-338290.0
 }

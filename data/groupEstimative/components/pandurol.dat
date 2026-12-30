@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-bromanylethanoyloxy)ethyl 2-bromanylethanoate" "1,2-bis(bromoacetoxy)ethane" "ethylene bromoacetate" "ethylene bis(bromoacetate)" "ethylene glycol, bis(bromoacetate)" "bromoacetic acid 1,2-ethanediyl ester" "ethane-1,2-diyl bis(2-bromoacetate)" "1,2-ethanediyl bromoacetate" "s 13" "bromoacetic acid ethylene ester" "bromoacetic acid, ethylene ester" "1,2-bis-(bromoacetoxy)-ethane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -749070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     594.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-592460.0
 }

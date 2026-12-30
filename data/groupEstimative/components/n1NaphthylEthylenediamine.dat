@@ -35,6 +35,7 @@ groups
 aliases     ( "n'-naphthalen-1-ylethane-1,2-diamine" "1,2-ethanediamine, n-1-naphthalenyl-" "1,2-ethanediamine, n1-1-naphthalenyl-" "n-(naphthalen-1-yl)ethane-1,2-diamine" "1,2-ethanediamine, n1-1-naphthalenyl-, hydrochloride (1:2)" "(2-aminoethyl)naphthylamine" "1465-25-4 (di-hydrochloride)" "n-(1-naphthyl)ethane-1,2-diamine" "n-naphthalen-1-ylethane-1,2-diamine" "naphthalene, 1-[2-aminoethyl;amino]-" "n1-(naphthalen-1-yl)ethane-1,2-diamine" "n-(naphthalen-1-yl) ethylenediamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   212380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     494.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=415430.0
 }

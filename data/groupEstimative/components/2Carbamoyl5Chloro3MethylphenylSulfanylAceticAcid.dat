@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-aminocarbonyl-5-chloranyl-3-methyl-phenyl)sulfanylethanoic acid" "acetic acid, ((2-(aminocarbonyl)-5-chloro-3-methylphenyl)thio)-" "acetic acid, [[2-(aminocarbonyl)-5-chloro-3-methylphenyl]thio]-" "acetic acid, 2-((2-(aminocarbonyl)-5-chloro-3-methylphenyl)thio)-" "acetic acid, 2-[[2-(aminocarbonyl)-5-chloro-3-methylphenyl]thio]-" "2-(2-carbamoyl-5-chloro-3-methylphenyl)sulfanylacetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -450540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     646.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-268350.0
 }

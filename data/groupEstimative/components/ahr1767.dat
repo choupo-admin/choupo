@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-but-2-enedioic acid;[1-(1-methylpyrrolidin-3-yl)-1-phenyl-propyl] propanoate" "alpha-ethyl-1-methyl-alpha-phenyl-3-pyrrolidinemethanol propionate fumarate" "3-pyrrolidinemethanol, alpha-ethyl-1-methyl-alpha-phenyl-, propionate (ester), fumarate (1:1)" "(e)-but-2-enedioic acid; [1-(1-methylpyrrolidin-3-yl)-1-phenylpropyl] propanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1127040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1033.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-622110.0
 }

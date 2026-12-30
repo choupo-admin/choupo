@@ -35,6 +35,7 @@ groups
 aliases     ( "(2z)-3,7-dimethylocta-2,6-dienoic acid" "geranium acid" "neranic acid" "cis-geranic acid" "geranic acid b" "(z)-3,7-dimethylocta-2,6-dienoic acid" "(z)-geranic acid" "geranic acid, (z)-" "(2z)-3,7-dimethyl-2,6-octadienoic acid" "geranic acid, (2z)-" "3,7-dimethyl-2z,6e-octadienoic acid" "2,6-octadienoic acid, 3,7-dimethyl-, (z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -385140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     577.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-167250.0
 }

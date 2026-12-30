@@ -35,6 +35,7 @@ groups
 aliases     ( "[12-(hydroxymethyl)benzo[a]anthracen-7-yl]methanol" "7,12-bis(hydroxymethyl)benz(a)anthracene" "9:10-bishydroxymethyl-1:2-benzanthracene" "benz(a)anthracene-7,12-dimethanol" "benz[a]anthracene-7,12-dimethanol" "7,12-bis(hydroxymethyl)benz[a]anthracene;7,12-dihydroxymethylbenz[a]anthracene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   3270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     579.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=237720.0
 }

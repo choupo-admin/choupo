@@ -35,6 +35,7 @@ groups
 aliases     ( "1,4,5,8-tetrahydro-4a,8a-methanonaphthalene" "4a,8a-methanonaphthalene, 1,4,5,8-tetrahydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   102090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     460.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=256440.0
 }

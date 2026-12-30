@@ -35,6 +35,7 @@ groups
 aliases     ( "2-pentadecanone, 6,10,14-trimethyl-" "hexahydrofarnesyl acetone" "fitone" "hexahydrofarnesylacetone" "hexahydrofarnezylacetone" "(6r,10r)-6,10,14-trimethylpentadecan-2-one" "2-pentadecanone,6,10,14-trimethyl-" "6,10,14-trimethyl-2-pentadecanone" "(?a'a a'a currency)-phytone; 6,10,14-trimethylpentadecane-2-one; 6,10,14-trimethyl-2-pentadecanone; hexahydrofarnesylacetone; perhydrofarnesyl acetone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -543270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     855.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-35560.0
 }

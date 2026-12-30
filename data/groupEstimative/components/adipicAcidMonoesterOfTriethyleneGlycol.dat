@@ -35,6 +35,7 @@ groups
 aliases     ( "6-[2-[2-(2-hydroxyethyloxy)ethoxy]ethoxy]-6-oxidanylidene-hexanoic acid" "6-{2-[2-(2-hydroxyethoxy)ethoxy]ethoxy}-6-oxohexanoic acid" "6-[2-[2-(2-hydroxyethoxy)ethoxy]ethoxy]-6-oxohexanoic acid" "hexanedioic acid, 1-(2-(2-(2-hydroxyethoxy)ethoxy)ethyl) ester" "hexanedioic acid, 1-[2-[2-(2-hydroxyethoxy)ethoxy]ethyl] ester" "hexanedioic acid, mono(2-(2-(2-hydroxyethoxy)ethoxy)ethyl) ester" "hexanedioic acid, mono[2-[2-(2-hydroxyethoxy)ethoxy]ethyl] ester" "(2-(2-(2-hydroxyethoxy)ethoxy)ethyl) hydrogen adipate" "hexanedioic acid,1-[2-[2-(2-hydroxyethoxy)ethoxy]ethyl] ester" "hexanedioicacid, mono[2-[2-(2-hydroxyethoxy)ethoxy]ethyl] ester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1375230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     801.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-950940.0
 }

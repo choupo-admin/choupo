@@ -35,6 +35,7 @@ groups
 aliases     ( "[4-(2-methylbutan-2-yl)cyclohexyl] propanoate" "4-(2-methylbutan-2-yl)cyclohexyl propionate" "cyclohexanol, 4-(1,1-dimethylpropyl)-, propanoate" "cyclohexanol, 4-(1,1-dimethylpropyl)-, 1-propanoate" "4-tert-amylcyclohexylpropionate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -624340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     640.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-223790.0
 }

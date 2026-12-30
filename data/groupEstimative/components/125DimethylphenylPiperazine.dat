@@ -35,6 +35,7 @@ groups
 aliases     ( "(2,5-dimethylphenyl)piperazine" "1-(2,5-xylyl)piperazine" "1-(2,5-dimethyl-phenyl)-piperazine" "piperazine,1-(2,5-dimethylphenyl)-" "1-(2,5-dimethylphenyl)piperazine, 99%" "piperazine,1-(2,5-xylyl)- (6ci,7ci,8ci);1-(2,5-dimethylphenyl)piperazine;1-(2,5-xylyl)piperazine;n-(2,5-dimethylphenyl)piperazine;n-2,5-xylylpiperazine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   108740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     506.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=386060.0
 }

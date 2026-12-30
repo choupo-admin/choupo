@@ -35,6 +35,7 @@ groups
 aliases     ( "(10,13-dimethyl-3-oxidanylidene-1,2,6,7,8,9,11,12,14,15,16,17-dodecahydrocyclopenta[a]phenanthren-17-yl) 3-cyclopentylpropanoate" "jectatest" "andro-cyp" "dep-test" "malogen cyp" "t-ionate-p.a" "pertestis" "3-oxoandrost-4-en-17-yl 3-cyclopentylpropanoate" "testosterone, cyclopentanepropionate" "testodrin prolongatum" "component of depo-testadiol" "testosterone cyclopentanepropionate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -698600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     879.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-43520.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(2-methylphenyl)methanamine" "o-methylbenzylamine" "benzenemethanamine, 2-methyl-" "o-xylylamine" "benzylamine, o-methyl-" "alpha-amino-o-xylene" "alpha-amino-2-xylene" "1-(2-methylphenyl)methanamine" "(2-methylphenyl)methylamine" "o-tolylmethanamine" "2-methyl-benzylamine" "agn-pc-0dbeej" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   50400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     406.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=185710.0
 }

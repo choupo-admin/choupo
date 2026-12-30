@@ -35,6 +35,7 @@ groups
 aliases     ( "agn-pc-00nj1h" "propan-2-yl (9e,12e)-octadeca-9,12-dienoate" "9,12-octadecadienoicacid (9z,12z)-, 1-methylethyl ester" "9,12-octadecadienoicacid (z,z)-, 1-methylethyl ester; linoleic acid, isopropyl ester (7ci,8ci);ceraphyl ipl; isopropyl linolate; isopropyl linoleate; nikkol vf-ip" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -564890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1002.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-26430.0
 }

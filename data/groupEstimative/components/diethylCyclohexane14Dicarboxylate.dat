@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r,4r)-diethyl cyclohexane-1,4-dicarboxylate" "diethyl trans-1,4-cyclohexanedicarboxylate" "trans-1,4-cyclohexanedicarboxylic acid diethyl ester" "diethyl 1,4-cyclohexanedicarboxylate" "1,4-cyclohexanedicarboxylic acid, 1,4-diethyl ester" "1,4-cyclohexanedicarboxylic acid, diethyl ester" "1,4-cyclohexanedicarboxylicacid, 1,4-diethyl ester" "1,4-cyclohexanedicarboxylicacid, 1,4-diethyl ester, trans-" "1,4-cyclohexanedicarboxylicacid, diethyl ester, trans- (8ci,9ci); trans-cyclohexane-1,4-dicarboxylic aciddiethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -891590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     653.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-553840.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 7-oxidanylidenetetradecanoate" "tetradecanoic acid, 7-oxo-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -782790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     818.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-363870.0
 }

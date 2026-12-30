@@ -35,6 +35,7 @@ groups
 aliases     ( "[(z)-hexadec-11-enyl] ethanoate" "11-hexadecen-1-ol, acetate, (z)-" "(z)-11-hexadecen-1-yl acetate" "z-11-hexadecen-1-yl acetate" "(z)-11-hexadecenyl acetate" "(z)-11-hexadecen-1-ol acetate" "11-hexadecen-1-ol, 1-acetate, (11z)-" "(z)-hexadec-11-enyl acetate" "z-11-hda" "[(z)-hexadec-11-enyl] acetate" "(z)-hexadec-11-en-1-yl acetate" "(11z)-hexadec-11-en-1-yl acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -614910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     901.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-129470.0
 }

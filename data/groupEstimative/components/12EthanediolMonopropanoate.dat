@@ -35,6 +35,7 @@ groups
 aliases     ( "ethane-1,2-diol;propanoic acid" "agn-pc-03imj7" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -912880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     613.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-731090.0
 }

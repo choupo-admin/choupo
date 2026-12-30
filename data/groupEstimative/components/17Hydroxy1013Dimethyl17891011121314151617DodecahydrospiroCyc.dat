@@ -35,6 +35,7 @@ groups
 aliases     ( "10,13-dimethyl-17-oxidanyl-spiro[2,7,8,9,11,12,14,15,16,17-decahydro-1h-cyclopenta[a]phenanthrene-6,1'-cyclopropane]-3-one" "17-heao" "spiro[cyclopropan-1,6'-testosterone]" "17-hydroxy-6,6-ethylene-4-androsten-3-one" "spiro(androst-4-ene-6,1'-cyclopropan)-3-one, 17-hydroxy-, (17beta)-" "(8r,9s,10r,13s,14s,17s)-17-hydroxy-10,13-dimethylspiro[2,7,8,9,11,12,14,15,16,17-decahydro-1h-cyclopenta[a]phenanthrene-6,1'-cyclopropane]-3-one" "17-hydroxy-10,13-dimethylspiro[2,7,8,9,11,12,14,15,16,17-decahydro-1h-cyclopenta[a]phenanthrene-6,1'-cyclopropane]-3-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -375990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     654.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=110320.0
 }

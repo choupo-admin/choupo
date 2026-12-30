@@ -35,6 +35,7 @@ groups
 aliases     ( "6-morpholin-4-yl-4,4-diphenyl-heptan-3-one" "phenodoxone" "fenadossone [dcit]" "phenadoxonum [inn-latin]" "3-heptanone, 6-(4-morpholinyl)-4,4-diphenyl-" "4,4-diphenyl-6-morpholino-3-heptanone" "6-(4-morpholinyl)-4,4-diphenyl-3-heptanone" "fenadossone" "fenadoxona" "phenadoxonum" "cb-11 [as hydrochloride]" "phenadoxone [inn:ban:dcf]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -155250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     774.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=308000.0
 }

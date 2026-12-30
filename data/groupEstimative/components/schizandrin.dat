@@ -35,6 +35,7 @@ groups
 aliases     ( "schizandra" "schisandrol a" "schizandrol a" "wuweizichun a" "wuweizi alcohol a" "schisandrin" "(+)-schizandrin" "dibenzo(a,c)cycloocten-6-ol, 5,6,7,8-tetrahydro-1,2,3,10,11,12-hexamethoxy-6,7-dimethyl-, stereoisomer" "dibenzo(a,c)cycloocten-6-ol, 5,6,7,8-tetrahydro-6,7-dimethyl-1,2 3,10,11,12-hexamethoxy-, stereoisomer" "magnolia vine" "wu-wei-zi" "schisandra chinensis" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1041400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     904.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-432390.0
 }

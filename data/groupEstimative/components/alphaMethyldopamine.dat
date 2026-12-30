@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(2-azanylpropyl)benzene-1,2-diol" "dl-alpha-methyldopamine" "4-(2-aminopropyl)catechol" "(+-)-4-(2-aminopropyl)-1,2-benzenediol" "pyrocatechol, 4-(2-aminopropyl)-, (+-)-" "methyldopamine" "catecholamphetamine" "3,4-dihydroxyamphetamine" "4-(2-aminopropyl)-1,2-benzenediol" "4-(2-aminopropyl)benzene-1,2-diol" "(s)-4-(2-aminopropyl)catechol" "1,2-benzenediol, 4-(2-aminopropyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -318670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     495.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-107920.0
 }

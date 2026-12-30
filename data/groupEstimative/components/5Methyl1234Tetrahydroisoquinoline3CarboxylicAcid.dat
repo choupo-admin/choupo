@@ -35,6 +35,7 @@ groups
 aliases     ( "3-isoquinolinecarboxylicacid, 1,2,3,4-tetrahydro-5-methyl-" "dl-5-methyl-1,2,3,4-tetrahydroisoquinoline-3-carboxylic acid" "3-isoquinolinecarboxylicacid, 1,2,3,4-tetrahydro-5-methyl-, (?a'a a'a currency)-; (?a'a a'a currency)-5-methyl-1,2,3,4-tetrahydroisoquinoline-3-carboxylic acid;dl-5-methyl-1,2,3,4-tetrahydroisoquinoline-3-carboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -302600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     442.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-72660.0
 }

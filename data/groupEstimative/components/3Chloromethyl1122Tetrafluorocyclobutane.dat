@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(chloromethyl)-1,1,2,2-tetrakis(fluoranyl)cyclobutane" "1-(chloromethyl)-2,2,3,3-tetrafluorocyclobutane" "1-chloromethyl-2,2,3,3-tetrafluorocyclobutane" "cyclobutane,3-(chloromethyl)-1,1,2,2-tetrafluoro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -890270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     494.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-777700.0
 }

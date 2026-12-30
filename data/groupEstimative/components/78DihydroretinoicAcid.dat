@@ -35,6 +35,7 @@ groups
 aliases     ( "(2e,4e,6e)-3,7-dimethyl-9-(2,6,6-trimethylcyclohexen-1-yl)nona-2,4,6-trienoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -369920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     949.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=26830.0
 }

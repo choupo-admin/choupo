@@ -35,6 +35,7 @@ groups
 aliases     ( "2-naphthyl propyl ether" "naphthalene, 2-propoxy-" "propyl2-naphthyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -27740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     452.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=163010.0
 }

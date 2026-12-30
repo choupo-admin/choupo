@@ -35,6 +35,7 @@ groups
 aliases     ( "2-tert-butyl-6-methyl-phenol" "6-tert-butyl-o-cresol" "o-cresol, 6-tert-butyl-" "6-tert-butyl-2-methylphenol" "phenol, 2-(1,1-dimethylethyl)-6-methyl-" "o-tert-butyl-o-cresol" "2-methyl-6-tert-butylphenol" "2-(tert-butyl)-6-methylphenol" "phenol, 2-tert-butyl-6-methyl-" "o-cresol, 6-tert-butyl- (8ci)" "phenol,1-dimethylethyl)-6-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -231370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     459.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-7260.0
 }

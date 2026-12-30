@@ -35,6 +35,7 @@ groups
 aliases     ( "5-(2-azanylethyl)benzene-1,2,4-triol" "6-hydroxydopamine" "6-ohda" "hydroxydopamine" "1,2,4-benzenetriol, 5-(2-aminoethyl)-" "2,4,5-trihydroxyphenethylamine" "oxidopamine [usan:inn]" "oxidopaminum [inn-latin]" "5-(2-aminoethyl)benzene-1,2,4-triol" "5-(2-aminoethyl)-1,2,4-benzenetriol" "oxidopamina" "oxidopaminum" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -470060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     492.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-268520.0
 }

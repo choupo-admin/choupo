@@ -35,6 +35,7 @@ groups
 aliases     ( "6-pentyloxan-2-one" "5-decanolide" "6-pentyltetrahydro-2h-pyran-2-one" "amyl-delta-valerolactone" "2h-pyran-2-one, tetrahydro-6-pentyl-" "5-decalactone" "decan-5-olide" "delta-decanolactone" "decanolide-1,5" "5-pentyl-5-pentanolide" ".delta.-amylvalerolactone" "5-hydroxydecanoic acid delta-lactone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -500370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     526.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-228400.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-butyloctanedioic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -996830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     720.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-640100.0
 }

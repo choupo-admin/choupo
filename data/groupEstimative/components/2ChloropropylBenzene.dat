@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranylpropylbenzene" "2-chloropropylbenzene" "benzene, (2-chloropropyl)-" "1-phenyl-2-chloropropane" "2-chloro-1-phenylpropane" "benzene,(2-chloropropyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -13580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     424.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=122940.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1,4,7,10,13-pentaoxacyclopentadec-2-ylmethanol" "2-hydroxymethyl-15-crown-5" "2-hydroxymethyl-15-crown-5;" "2-(hydroxymethyl)-15-crown 5-ether" "2-(hydroxymethyl)-15-crown-5-ether" "(2,5,8,11,14-pentaoxacyclopentadecyl)methan-1-ol" "1,4,7,10,13-pentaoxacyclopentadec-2-yl-methanol" "1,4,7,10,13-pentaoxacyclopentadecan-2-ylmethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1083720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     527.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-610130.0
 }

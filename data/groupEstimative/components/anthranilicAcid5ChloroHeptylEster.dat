@@ -35,6 +35,7 @@ groups
 aliases     ( "heptyl 2-azanyl-5-chloranyl-benzoate" "heptyl 2-amino-5-chlorobenzoate" "benzoic acid,2-amino-5-chloro-, heptyl ester" "anthranilicacid, 5-chloro-, heptyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -417930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     718.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-95700.0
 }

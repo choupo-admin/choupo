@@ -35,6 +35,7 @@ groups
 aliases     ( "propan-2-ylcyclobutane" "cyclobutane, isopropyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -126450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     348.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=54270.0
 }

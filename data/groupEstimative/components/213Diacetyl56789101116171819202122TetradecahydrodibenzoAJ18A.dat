@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1'-(6,7,9,10,17,18,20,21-octahydrodibenzo[b,k][1,4,7,10,13,16]hexaoxacyclooctadecine-2,13-diyl)diethanone" "1-(13-acetyl-6,7,9,10,17,18,20,21-octahydro-5,8,11,16,19,22-hexaoxa-dibenzo[a,j]cyclooctadecen-2-y l)-ethanone" "1-{24-acetyl-2,5,8,15,18,21-hexaoxatricyclo[20.4.0.0^{9,14}]hexacosa-1(22),9,11,13,23,25-hexaen-11-yl}ethan-1-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1103290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     770.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-501700.0
 }

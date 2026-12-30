@@ -35,6 +35,7 @@ groups
 aliases     ( "1-chloranyldodec-5-ene" "(z)-1-chlorododec-5-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -189530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     650.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=118450.0
 }

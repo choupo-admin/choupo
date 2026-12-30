@@ -35,6 +35,7 @@ groups
 aliases     ( "pentacyclo[7.3.1.14,12.02,7.06,11]tetradecan-3-ol (non-preferred name)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -195720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     111.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=215190.0
 }

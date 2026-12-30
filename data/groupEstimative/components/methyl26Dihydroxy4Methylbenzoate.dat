@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 4-methyl-2,6-bis(oxidanyl)benzoate" "benzoic acid, 2,6-dihydroxy-4-methyl-, methyl ester" "methyl alpha-orcinolcarboxylate" "p-orsellinic acid, methyl ester" "methyldihydroxymethylbenzenecarboxylate" "methyl 2,6-dihydroxy-4-methylbenzenecarboxylate" "resorcylic acid, 4-methyl-,methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -675930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     498.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-491930.0
 }

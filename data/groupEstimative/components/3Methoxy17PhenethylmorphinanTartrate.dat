@@ -35,6 +35,7 @@ groups
 aliases     ( "morphinan, 3-methoxy-17-phenethyl-, tartrate, (-)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1156160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1203.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-501800.0
 }

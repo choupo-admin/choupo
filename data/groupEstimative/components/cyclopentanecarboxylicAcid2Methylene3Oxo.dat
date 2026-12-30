@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylidene-3-oxidanylidene-cyclopentane-1-carboxylic acid" "sarkomycin" "2-methylidene-3-oxocyclopentane-1-carboxylic acid" "2-methylene-3-oxocyclopentane-1-carboxylic acid" "(1r)-2-methylidene-3-oxocyclopentanecarboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -531060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     326.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-368810.0
 }

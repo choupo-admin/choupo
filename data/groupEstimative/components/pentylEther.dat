@@ -35,6 +35,7 @@ groups
 aliases     ( "1-pentoxypentane" "amyl ether" "dipentyl ether" "diamyl ether" "pentane, 1,1'-oxybis-" "pentyloxypentane" "n-pentyl ether" "n-amyl ether" "di-n-amyl ether" "di-n-pentyl ether" "ether, di-n-pentyl-" "1,1'-oxydipentane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -381950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     556.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-71680.0
 }

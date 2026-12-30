@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-ditert-butylpyridine" "2,4-bis(t-butyl)pyridine" "pyridine, 2,4-bis(1,1-dimethylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -71300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     484.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=244090.0
 }

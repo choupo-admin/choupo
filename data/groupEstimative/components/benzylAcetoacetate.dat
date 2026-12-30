@@ -35,6 +35,7 @@ groups
 aliases     ( "(phenylmethyl) 3-oxidanylidenebutanoate" "benzyl 3-oxobutanoate" "acetoacetic acid, benzyl ester" "acetoacetic acid benzyl ester" "phenylmethyl 3-oxobutanoate" "benzyl acetylacetate" "butanoic acid, 3-oxo-, phenylmethyl ester" "benzyl beta-ketobutyrate" "wofagnlbcjweoe-uhfffaoysa-" "3-oxo-butanoicaciphenylmethylester" "acetoacetic acid, benzyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -463700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     556.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-285140.0
 }

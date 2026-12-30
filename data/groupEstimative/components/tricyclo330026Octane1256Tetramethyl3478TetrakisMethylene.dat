@@ -35,6 +35,7 @@ groups
 aliases     ( "tricyclo[3.3.0.02,6]octane,1,2,5,6-tetramethyl-3,4,7,8-tetrakis(methylene)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   228570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     619.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=460840.0
 }

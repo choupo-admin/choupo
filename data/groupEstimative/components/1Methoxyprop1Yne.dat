@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-1-yne, 1-methoxy-" "ch3c.equiv.coch3" "1-propyne, 1-methoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   14190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     294.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=80600.0
 }

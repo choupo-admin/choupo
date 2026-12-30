@@ -35,6 +35,7 @@ groups
 aliases     ( "3,7-octanediol" "1-octanol,7-dimethyl-7-hydroxy-" "(3r)-3,7-dimethyloctane-1,7-diol" "1,7-octanediol, 3,7-dimethyl-, (s)-" "1,7-octanediol,3,7-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -568220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     598.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-239920.0
 }

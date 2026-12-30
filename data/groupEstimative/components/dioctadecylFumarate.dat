@@ -35,6 +35,7 @@ groups
 aliases     ( "dioctadecyl (e)-but-2-enedioate" "dioctadecyl maleate" "distearyl maleate" "2-butenedioic acid (2e)-, dioctadecyl ester" "2-butenedioic acid (2z)-, dioctadecyl ester" "2-butenedioic acid (2e)-, 1,4-dioctadecyl ester" "2-butenedioic acid (2z)-, 1,4-dioctadecyl ester" "(c18-c22)dialkyl fumarate" "2-butenedioic acid (2e)-, di-c18-22-alkyl esters" "fumaric acid, dioctadecyl ester" "2-butenedioic acid (e)-, di-c18-22-alkyl esters" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1386270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1810.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-254600.0
 }

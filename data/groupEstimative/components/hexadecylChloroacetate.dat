@@ -35,6 +35,7 @@ groups
 aliases     ( "hexadecyl 2-chloranylethanoate" "chloro-acetic acid hexadecyl ester" "hexadecyl 2-chloroacetate" "acetic acid, chloro-, hexadecyl ester" "upcmld0enat0501-8513:001" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -747870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     941.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-221620.0
 }

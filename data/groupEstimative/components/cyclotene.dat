@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methyl-2-oxidanyl-cyclopent-2-en-1-one" "corylon" "corylone" "cycloten" "maple lactone" "2-hydroxy-3-methyl-2-cyclopenten-1-one" "methyl cyclopentenolone" "2-cyclopenten-1-one, 2-hydroxy-3-methyl-" "2-hydroxy-3-methylcyclopent-2-enone" "cyclotene (ordorant)" "2-hydroxy-1-methylcyclopenten-3-one" "2-hydroxy-3-methyl-2-cyclopentenone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -341440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     304.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-204810.0
 }

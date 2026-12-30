@@ -35,6 +35,7 @@ groups
 aliases     ( "3,4-dihydro-1h-isochromene" "isochromane" "3,4-dihydro-1h-2-benzopyran" "1h-2-benzopyran, 3,4-dihydro-" "3,4-dihydro-1h-benzo[c]pyran" "1h-2-benzopyran,4-dihydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -49050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     314.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=97920.0
 }

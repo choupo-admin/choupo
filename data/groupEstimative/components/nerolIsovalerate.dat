@@ -35,6 +35,7 @@ groups
 aliases     ( "[(2e)-3,7-dimethylocta-2,6-dienyl] 3-methylbutanoate" "neryl isovalerianate" "geranyl isovalerate" "neryl 3-methylbutanoate" "(z)-geranyl isovalerate" "neryl beta-methylbutyrate" "isovaleric acid neryl ester" "neryl isovalerate" "butanoic acid, 3-methyl-, 3,7-dimethyl-2,6-octadienyl ester, (z)-" "3,7-dimethyl-2,6-octadienyl isovalerate, (z)-" "3,7-dimethyl-2-cis-6-octadien-1-yl isovalerate" "3,7-dimethylocta-2,6-dien-1-yl 3-methylbutanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -460630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     760.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-94050.0
 }

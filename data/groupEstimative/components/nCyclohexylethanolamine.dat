@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(cyclohexylamino)ethanol" "abbomeen e-25 aerosol" "ethanol, 2-(cyclohexylamino)-" "cyclohexlaminoethanol" "abromeen e-25" "n-(2-hydroxyethyl)cyclohexylamine" "cyclohexylamine, hydroxyethyl-" "n-cyclohexylaminoethanol" "2-cyclohexylaminoethanol" "n-(2-hydroxyethyl) cyclohexylamine" "n-hydroxyethylcyclohexylamine" "2-(cyclohexylamino)ethan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -252890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     528.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-6500.0
 }

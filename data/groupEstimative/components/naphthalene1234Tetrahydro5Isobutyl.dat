@@ -35,6 +35,7 @@ groups
 aliases     ( "5-(2-methylpropyl)-1,2,3,4-tetrahydronaphthalene" "naphthalene,2,3,4-tetrahydro-5-isobutyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -37000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     545.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=214070.0
 }

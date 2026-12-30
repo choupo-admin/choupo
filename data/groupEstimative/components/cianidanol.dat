@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r,3s)-2-[3,4-bis(oxidanyl)phenyl]-3,4-dihydro-2h-chromene-3,5,7-triol" "(+)-catechin" "catechuic acid" "catechin" "cyanidanol" "d-catechin" "catergen" "catechinic acid" "cianidol" "(+)-cyanidanol" "(+)-catechol" "(+)-cyanidan-3-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -838510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     514.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-509870.0
 }

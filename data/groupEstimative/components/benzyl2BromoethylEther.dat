@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromoethyloxymethylbenzene" "2-benzyloxy-1-bromoethane" "((2-bromoethoxy)methyl)benzene" "benzyl2-bromoethylether" "benzene, ((2-bromoethoxy)methyl)-" "benzene, [(2-bromoethoxy)methyl]-" "benzyloxyethyl bromide" "2-bromoethoxymethylbenzene" "ether, benzyl 2-bromoethyl" "(2-bromoethoxymethyl)benzene" "(2-bromo-ethoxymethyl)-benzene" "ether,benzyl 2-bromoethyl (7ci,8ci);1-(benzyloxy)-2-bromoethane;1-[(2-bromoethoxy)methyl]benzene;2-(benzyloxy)-1-bromoethane;2-(benzyloxy)ethyl bromide;2-bromoethyl benzyl ether;2-bromoethylphenylmethyl ether;[(2-bromoethoxy)methyl]benzene;1-bromo-2-benzyloxyethane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -98450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     462.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=46630.0
 }

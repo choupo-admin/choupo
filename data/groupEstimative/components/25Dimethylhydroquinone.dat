@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-dimethylbenzene-1,4-diol" "1,4-benzenediol, dimethyl-" "1,4-benzenediol, 2,5-dimethyl-" "phen-1,4-diol, 3,6-dimethyl-" "gpaswzhhwpvsrg-uhfffaoya" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -338010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     407.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-189980.0
 }

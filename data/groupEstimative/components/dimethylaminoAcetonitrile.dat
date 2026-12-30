@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(dimethylamino)ethanenitrile" "dimethylaminoacetonitrile" "acetonitrile, (dimethylamino)-" "n-(cyanomethyl)dimethylamine" "n,n-dimethylglycinonitrile" "2-dimethylaminoacetonitrile" "glycinonitrile, n,n-dimethyl-" "dimethylcyanocacetamide" "glycinonitrile,n-dimethyl-" "(dimethylamino)acetonitrile hcl" "dimethyylaminoacetonitrile" "(dimethylamino)acetonitrile monohydrochloride" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   106520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     333.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=226760.0
 }

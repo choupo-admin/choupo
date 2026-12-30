@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[ethanoyl(ethyl)amino]ethyl ethanoate" "acetamide, n-(2-acetoxyethyl)-n-ethyl-" "acetamide, n-(2-(acetyloxy)ethyl)-n-ethyl-" "acetamide, n-[2-(acetyloxy)ethyl]-n-ethyl-" "acetic acid, [2-(n-ethylacetamido)ethyl] ester" "acetamide, acetate (ester)" "n(2-acetoxyethyl)-n-ethylacetamide" "2-[acetyl(ethyl)amino]ethyl acetate" "n-[(2-acetoxyethyl)-n-ethyl]acetamide" "acetamide, n-[(2-acetoxyethyl)-n-ethyl]-" "acetamide, n-ethyl-n-(2-hydroxyethyl)-, acetate (ester)" "acetamide, n-ethyl-n-(2-hydroxyethyl)-, acetate (ester) (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -570780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     561.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-312030.0
 }

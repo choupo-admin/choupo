@@ -40,6 +40,7 @@ groups
 aliases     ( "2,2,4,4,6,6-hexa(butan-2-yloxy)-1,3,5,2,4,6-trioxatrisilinane" "cyclotrisiloxane, hexakis(1-methylpropoxy)-" "cyclotrisiloxane, 2,2,4,4,6,6-hexakis(1-methylpropoxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2001410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1278.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-997620.0
 }

@@ -40,6 +40,7 @@ groups
 aliases     ( "2-chloroethyl-tris(2-methoxyethoxy)silane" "alsol" "etacelsal" "etacelasil [bsi:iso]" "2-chloroethyltris(2-methoxyethoxy)silane" "silane, 2-chloroethyltris(2-methoxyethoxy)-" "cga" "2,5,7,10-tetraoxa-6-silaundecane, 6-(2-chloroethyl)-6-(2-methoxyethoxy)-" "6-(2-chloroethyl)-6-(2-methoxyethoxy)-2,5,7,10-tetraoxa-6-silaundecane" "6-(2-chloroethyl)-6-(2-methoxyethoxy)-2,5,7,10-tetraoxa-6-silaundecane (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1191050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     812.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-704950.0
 }

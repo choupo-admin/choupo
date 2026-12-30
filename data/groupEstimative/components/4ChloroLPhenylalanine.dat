@@ -35,6 +35,7 @@ groups
 aliases     ( "(2s)-2-azanyl-3-(4-chlorophenyl)propanoic acid" "l-4-chlorophenylalanine" "(2s)-2-amino-3-(4-chlorophenyl)propanoic acid" "4-chlor-l-phenylalanin" "l-p-chlorophenylalanine" "l-pcpa" "h-phe(4-cl)-oh" "d-4-chlorophenylalanine" "(s)-2-amino-3-(4-chlorophenyl)propanoic acid" "4-chloro-phenylalanine" "l-fenclonine" "l-4-chlorophe" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -341530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     522.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-164150.0
 }

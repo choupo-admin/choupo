@@ -35,6 +35,7 @@ groups
 aliases     ( "13,26-dimethyl-2,15-dioxa-12,25-diazatricyclotriacontane-3,16-dione" "12,25-diaza-13,26-dimethyl-2,15-dioxatricyclo[22.2.2.2<11,14>]triacontane-3,16-dione" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1127530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1277.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-307020.0
 }

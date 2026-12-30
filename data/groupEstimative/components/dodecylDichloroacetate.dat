@@ -35,6 +35,7 @@ groups
 aliases     ( "dodecyl 2,2-bis(chloranyl)ethanoate" "dichloroacetic acid, dodecyl ester" "dodecyl 2,2-dichloroacetate" "acetic acid, dichloro-, dodecyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -686330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     809.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-269670.0
 }

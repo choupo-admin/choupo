@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopentane, 1,3-dimethyl-" "cis-1,3-dimethylcyclopentane" "trans-1,3-dimethylcyclopentane" "cyclopentane, 1,3-dimethyl-, cis-" "cyclopentane, 1,3-dimethyl-, (e)-" "cyclopentane, 1,3-dimethyl-, trans-" "cyclopentane, 1,3-dimethyl-, (1r,3s)-rel-" "agn-pc-00kzij" "cyclopentane,1,3-dimethyl-" "1,3-dimethylcyclopentane, cis-trans" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -147670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     335.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=36900.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[3,5-bis(fluoranyl)phenyl]ethanenitrile" "3,5-difluorobenzyl cyanide" "2-(3,5-difluorophenyl)acetonitrile" "3,5-difluorobenzylcyanide" "2-(3,5-difluorophenyl)ethanenitrile" "n660" "122376-76-5 3,5-difluorobenzyl cyanide" "2-(3,5-difluorophenyl)acetonitrile;3,5-difluorobenzyl cyanide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -222200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     418.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-146810.0
 }

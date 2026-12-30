@@ -35,6 +35,7 @@ groups
 aliases     ( "7-azanylnaphthalen-1-ol" "2-amino-8-naphthol" "7-aminonaphthalen-1-ol" "1-naphthalenol,7-amino-" "1-naphthalenol, 7-amino-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   22880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     402.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=154580.0
 }

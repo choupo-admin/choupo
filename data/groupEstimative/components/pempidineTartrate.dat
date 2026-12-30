@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r,3r)-2,3-bis(oxidanyl)butanedioic acid;1,2,2,6,6-pentamethylpiperidine" "sinapleg" "synapleg" "pempidine bitartrate" "pempidine hydrogen tartrate" "1,2,2,6,6-pentamethylpiperidine tartrate" "1,2,2,6,6-pentamethylpiperidine d-tartrate" "piperidine, 1,2,2,6,6-pentamethyl-, tartrate (1:1)" "pempidina tartrato" "c10h21n.c4h6o6" "(2r,3r)-2,3-dihydroxybutanedioic acid; 1,2,2,6,6-pentamethylpiperidine" "piperidine, 1,2,2,6,6-pentamethyl-, (r-(r*,r*))-2,3-dihydroxybutanedioate (1:1)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1321320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1060.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-875460.0
 }

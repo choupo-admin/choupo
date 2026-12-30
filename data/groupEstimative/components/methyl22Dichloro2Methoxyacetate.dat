@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2,2-bis(chloranyl)-2-methoxy-ethanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -615620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     402.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-453590.0
 }

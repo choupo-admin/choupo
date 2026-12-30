@@ -35,6 +35,7 @@ groups
 aliases     ( "stearamide" "stearic acid amide" "octadecamide" "octadecylamide" "stearoylamide" "stearoylamine" "stearylamide" "stearic amide" "kemamide s" "adogen 42" "amide c18" "octadecanoic acid amide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -493640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     935.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=38210.0
 }

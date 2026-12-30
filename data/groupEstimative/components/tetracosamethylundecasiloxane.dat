@@ -40,6 +40,7 @@ groups
 aliases     ( "bis[[[[[dimethyl(trimethylsilyloxy)silyl]oxy-dimethyl-silyl]oxy-dimethyl-silyl]oxy-dimethyl-silyl]oxy]-dimethyl-silane" "tetracosamethylhendecasiloxane" "undecasiloxane, tetracosamethyl-" "bis[[[[[dimethyl(trimethylsilyloxy)silyl]oxy-dimethylsilyl]oxy-dimethylsilyl]oxy-dimethylsilyl]oxy]-dimethylsilane" "undecasiloxane,1,1,1,3,3,5,5,7,7,9,9,11,11,13,13,15,15,17,17,19,19,21,21,21-tetracosamethyl-" "undecasiloxane,tetracosamethyl- (7ci,8ci,9ci); tetracosamethylhendecasiloxane;tetracosamethylundecasiloxane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -3088710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     2594.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-2051160.0
 }

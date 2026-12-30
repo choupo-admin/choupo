@@ -35,6 +35,7 @@ groups
 aliases     ( "5-methyl-2-phenyl-hex-2-enal" "benzeneacetaldehyde, alpha-(3-methylbutylidene)-" "benzeneacetaldehyde, ?-(3-methylbutylidene)-" "2-hexenal,5-methyl-2-phenyl- (8ci);2-phenyl-5-methylhex-2-enal;cocal;5-methyl-2-phenyl-2-hexenal;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -58550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     554.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=140700.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-methyl-7-propan-2-yl-phenanthrene" "reten" "7-isopropyl-1-methylphenanthrene" "phenanthrene, 1-methyl-7-(1-methylethyl)-" "1-methyl-7-isopropylphenanthrene" "phenanthrene, 7-isopropyl-1-methyl-" "1-methyl-7-(1-methylethyl)phenanthrene" "7-isopropyl-1-methylphenanthren" "ambap483-65-8" "retene, 98%" "1-methyl-7-propan-2-ylphenanthrene" "phenanthrene, 7-isopropyl-1-methyl- (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   164130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     504.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=395060.0
 }

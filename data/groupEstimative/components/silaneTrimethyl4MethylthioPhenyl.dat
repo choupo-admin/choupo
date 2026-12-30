@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethyl-(4-methylsulfanylphenyl)silane" "silane, trimethyl(4-(methylthio)phenyl)-" "benzene,1-(methylthio)-4-(trimethylsilyl)-" "silane, trimethyl(4-(methylthio)phenyl)-;trimethyl-(4-methylsulfanylphenyl)silane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -94420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     620.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=64460.0
 }

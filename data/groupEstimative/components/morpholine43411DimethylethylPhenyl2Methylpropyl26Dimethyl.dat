@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[3-(4-tert-butylphenyl)-2-methyl-propyl]-2,6-dimethyl-morpholine" "4-[3-(4-tert-butylphenyl)-2-methylpropyl]-2,6-dimethylmorpholine" "bas 421f" "(2s,6r)-2,6-dimethyl-4-[2-methyl-3-(4-tert-butylphenyl)propyl]morpholine" "agn-pc-00h3q3" "f964fb6e-261d-4d23-a69a-f826922addb1" "2,6-dimethyl-4-[2-methyl-3-(4-tert-butylphenyl)propyl]morpholine" "(2s,6r)-4-[(2s)-3-(4-tert-butylphenyl)-2-methylpropyl]-2,6-dimethylmorpholine" "morpholine, 4-[3-[4-(1,1-dimethylethyl)phenyl]-2-methylpropyl]-2,6-dimethyl-, cis-" "morpholine, 4-(3-(4-(1,1-dimethylethyl)phenyl)-2-methylpropyl)-2,6-dimethyl-, (4(r)-cis)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -269430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     646.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=274200.0
 }

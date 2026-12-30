@@ -35,6 +35,7 @@ groups
 aliases     ( "6-oxidanyl-3,4-dihydrochromen-2-one" "3,4-dihydro-6-hydroxycoumarin" "6-hydroxy-3,4-dihydrocoumarin" "2h-1-benzopyran-2-one, 3,4-dihydro-6-hydroxy-" "2,5-dihydroxyhydrocinnamic acid lactone" "3,4-dihydro-6-hydroxy-2h-1-benzopyran-2-one" "6-hydroxy-3,4-dihydrochromen-2-one" "2h-1-benzopyran-2-one,4-dihydro-6-hydroxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -399320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     403.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-256750.0
 }

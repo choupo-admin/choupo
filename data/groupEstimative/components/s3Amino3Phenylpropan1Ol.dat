@@ -35,6 +35,7 @@ groups
 aliases     ( "(3s)-3-azanyl-3-phenyl-propan-1-ol" "(3s)-3-amino-3-phenylpropan-1-ol" "(s)-1-phenyl-3-propanolamine" "(s)-beta-phenylalaninol" "(s)-3-phenyl-beta-alaninol" "s-3-amino-3-phenylpropan-1-ol" "(s)-3-amino-3-phenyl propan-1-ol" "(s)-3-amino-3-phenyl-propan-1-ol" "(s)-3-amino-3-phenylpropanol" "i075" "benzenepropanol,g-amino-, (s)-;(3s)-3-amino-3-phenyl-1-propanol;(s)-3-amino-3-phenyl-1-propanol;(s)-3-amino-3-phenylpropanol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -116280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     493.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=64500.0
 }

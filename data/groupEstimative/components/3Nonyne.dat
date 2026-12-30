@@ -35,6 +35,7 @@ groups
 aliases     ( "non-3-yne" "3-c9h16" "amylethylacetylene" "ethylpentylacetylene" "srrdsrcwrhkeku-uhfffaoysa-" "n-amylethylacetylene;3-c9h16;non-3-yne;3-nonyne;ethyl-n-pentylacetylene;3-nonyne 98%;3-nonyne 99+%;amylethylacetylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   43210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     478.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=227700.0
 }

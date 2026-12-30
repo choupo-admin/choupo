@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(diphenylmethyl)-n,n-dimethyl-aniline" "4-dimethylaminotriphenylmethane" "4-dimethylaminotriphenylmethan [german]" "n,n-dimethyl-4-(diphenylmethyl)aniline" "(4-benzhydrylphenyl)-dimethylamine" "aniline, n,n-dimethyl-4-(diphenylmethyl)-" "4-(dimethylamino)triphenylmethane" "4-benzhydryl-n,n-dimethylaniline" "aniline,n-dimethyl-4-(diphenylmethyl)-" "benzenamine,4-(diphenylmethyl)-n,n-dimethyl-" "benzenamine, 4-(diphenylmethyl)-n,n-dimethyl-" "n,n-dimethyl-alpha, alpha-diphenyl-p-toluidine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   283600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     655.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=561880.0
 }

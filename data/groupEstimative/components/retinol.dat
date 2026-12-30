@@ -35,6 +35,7 @@ groups
 aliases     ( "(2e,4e,6e,8e)-3,7-dimethyl-9-(2,6,6-trimethylcyclohexen-1-yl)nona-2,4,6,8-tetraen-1-ol" "vitamin a" "all-trans-retinol" "vitamin a1" "alphalin" "axerophthol" "trans-retinol" "oleovitamin a" "chocola a" "alphasterol" "ophthalamin" "agiolan" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -54660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     940.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=314140.0
 }

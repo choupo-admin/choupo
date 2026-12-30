@@ -35,6 +35,7 @@ groups
 aliases     ( "[3-(diethylcarbamoyl)-9,10-dimethoxy-2,3,4,6,7,11b-hexahydro-1h-benzo[a]quinolizin-2-yl] ethanoate" "quantril" "promecon" "emete-con" "benzchinamide" "benzochinamide" "emeticon" "quantryl" "benzchinamidum" "benzoquinamide" "benzquinamidum" "benzquinamida" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -735430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     817.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-108160.0
 }

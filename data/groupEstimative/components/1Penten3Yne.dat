@@ -35,6 +35,7 @@ groups
 aliases     ( "pent-1-en-3-yne" "methyl vinylacetylene" "1-pentene-3-yne" "1-penten-3-yne(6ci,7ci,8ci,9ci)" "1-methyl-2-vinylacetylene;methylvinylacetylene; pyrylen; pyrylene; vinylmethylacetylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   251200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     317.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=281860.0
 }

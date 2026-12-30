@@ -35,6 +35,7 @@ groups
 aliases     ( "o2-[(1s)-1,4-bis(oxidanyl)butyl] o1-tridecyl benzene-1,2-dicarboxylate" "2-o-[(1s)-1,4-dihydroxybutyl] 1-o-tridecyl benzene-1,2-dicarboxylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1278570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1212.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-634420.0
 }

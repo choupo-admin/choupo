@@ -35,6 +35,7 @@ groups
 aliases     ( "but-3-yn-2-one" "1-butyn-3-one" "methyl ethynyl ketone" "acetylacetylene" "acetylethyne" "butyn-2-one" "1-butyne-3-one" "3-butyne-2-one" "ethynyl methyl ketone" "3 -butyn-2-one" "ch3coc#ch" "3-butyn-2-one(6ci,7ci,8ci,9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   53430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     308.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=76950.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "[(17s)-17-[2-[4-[4-[bis(2-chloroethyl)amino]phenyl]butanoyloxy]ethanoyloxy]-13-methyl-6,7,8,9,11,12,14,15,16,17-decahydrocyclopenta[a]phenanthren-3-yl] benzoate" "atrimustine" "atrimustinum [inn-latin]" "estradiol 3-benzoate 17-glycolate, 4-(p-(bis(2-chloroethyl)amino)phenyl)butyrate" "estra-1,3,5(10)-triene-3,17-diol, (17-beta)-, 3-benzoate, 17-((4-(4-(bis(2-chloroethyl)amino)phenyl)-1-oxobutoxy)acetate)" "atrimustina" "atrimustinum" "atrimustine [inn]" "estra-1,3,5(10)-triene-3,17-diol (17beta)-, 3-benzoate 17-((4-(4-(bis(2-chloroethyl)amino)phenyl)-1-oxobutoxy)acetate)" "[(17s)-17-[2-[4-[4-[bis(2-chloroethyl)amino]phenyl]butanoyloxy]acetyl]oxy-13-methyl-6,7,8,9,11,12,14,15,16,17-decahydrocyclopenta[a]phenanthren-3-yl] benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -949540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1405.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-104370.0
 }

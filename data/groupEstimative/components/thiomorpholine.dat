@@ -35,6 +35,7 @@ groups
 aliases     ( "thiamorpholine" "parathiazan" "thiazolidinane" "1,4-thiazane" "1,4-thiazan" "1-thia-4-azacyclohexane" "tetrahydro-1,4-thiazine" "tetrahydro-2h-1,4-thiazine" "thiamorpholin" "1,4-thiazaperhydroine" "1,4-thiazine, tetrahydro-" "4-thiomorpholine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   31840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     367.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=142530.0
 }

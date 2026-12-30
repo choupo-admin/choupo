@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-diethylpent-4-enamide" "epinoval" "novonal" "4-pentenamide, 2,2-diethyl-" "2,2-diethyl-4-pentenamide" "diethylallylacetamide" "valdetamidum [latin]" "diaethylallylacetamide [german]" "valdetamida" "valdetamidum" "valdetamide [inn]" "diaethylallylacetamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -191200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     541.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=53110.0
 }

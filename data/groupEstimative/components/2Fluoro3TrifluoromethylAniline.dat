@@ -35,6 +35,7 @@ groups
 aliases     ( "2-fluoranyl-3-(trifluoromethyl)aniline" "3-amino-2-fluorobenzotrifluoride" "2-fluoro-3-trifluoromethylaniline" "2-fluoro-3-(trifluoromethyl)benzenamine" "alpha,alpha,alpha,2-tetrafluoro-m-toluidine" "2-fluoro-3-(trifluoromethyl)phenylamine" "2-fluoro-3-aminobenzotrifluoride" "buttpark 45\01-71" "2-fluoro-3-amino benzotrifluoride" "benzenamine, 2-fluoro-3-(trifluoromethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -733620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     449.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-608740.0
 }

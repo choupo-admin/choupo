@@ -35,6 +35,7 @@ groups
 aliases     ( "undecan-6-one" "dipentyl ketone" "amyl ketone" "diamyl ketone" "pentyl ketone" "6-oxoundecane" "ketones, c11" "di-n-amyl ketone" "(c11) ketones" "l866" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -382950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     611.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-87180.0
 }

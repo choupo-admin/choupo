@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-1-phenylmethoxybutan-2-amine" "(2r)-1-(phenylmethoxy)but-2-ylamine" "2-butanamine,1-(phenylmethoxy)-, (2r)-" "(r)-1-(benzyloxy)butan-2-amine" "(2r)-1-(benzyl-oxy)butan-2-amine" "2-butanamine,1-(phenylmethoxy)-, (r)-;((r)-1-((phenylmethoxy)methyl)propyl)amine;(r)-o-benzyl-2-amino-1-butanol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -137550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     531.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=113160.0
 }

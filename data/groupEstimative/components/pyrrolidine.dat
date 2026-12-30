@@ -35,6 +35,7 @@ groups
 aliases     ( "azacyclopentane" "tetrahydropyrrole" "tetrahydro pyrrole" "azolidine" "tetramethylenimine" "butylenimine" "perhydropyrrole" "prolamine" "1-azacyclopentane" "pyrrole, tetrahydro-" "pyrrolidine ring" "tetramethyleneimine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -7260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     297.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=114770.0
 }

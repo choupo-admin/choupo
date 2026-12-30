@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1-diethoxy-7-methyl-octane" "1,1-diethoxy-7-methyloctane" "isononal diethyl acetal" "1,1-diethoxyisononane" "isononanal diethylacetal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -586650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     665.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-156300.0
 }

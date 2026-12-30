@@ -35,6 +35,7 @@ groups
 aliases     ( "tricyclo(8.2.2.24,4)hexadeca-5,6,10,12,13,15-hexaene, 5,6,11,12,13,14,15-octamethyl-" "2,3,5,6,2',3',5',6'-octamethyl[2.2]paracyclophane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -93350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     788.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=336080.0
 }

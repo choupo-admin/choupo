@@ -35,6 +35,7 @@ groups
 aliases     ( "5-phenylmethoxypentan-1-ol" "1-pentanol, 5-(benzyloxy)-" "1-pentanol, 5-(phenylmethoxy)-" "5-(benzyloxy)pentan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -338930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     579.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-79250.0
 }

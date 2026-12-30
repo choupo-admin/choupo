@@ -35,6 +35,7 @@ groups
 aliases     ( "2-decyl-2,3-dihydro-1h-indene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -137630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     693.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=272630.0
 }

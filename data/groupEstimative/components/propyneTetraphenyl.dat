@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1,3-triphenylprop-2-ynylbenzene" "benzene, 1,1',1'',1'''-(1-propyn-1-yl-3-ylidyne)tetrakis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   609060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     714.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=831740.0
 }

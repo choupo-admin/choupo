@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-bis(bromanyl)pentanoic acid" "agn-pc-00k8so" "pentanoic acid,2,5-dibromo-" "pentanoic acid, 2,5-dibromo-" "valericacid, 2,5-dibromo- (7ci,8ci);2,5-dibromopentanoic acid;2,5-dibromovalericacid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -449420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     496.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-326490.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "9-ethyl-4-(trifluoromethyl)-7,8-dihydro-6h-pyrano[3,2-g]quinolin-2-one" "9-ethyl-4-(trifluoromethyl)-6,7,8,9-tetrahydro-2h-pyrano[3,2-g]quinolin-2-one" "2h-pyrano(3,2-g)quinolin-2-one, 9-ethyl-6,7,8,9-tetrahydro-4-(trifluoromethyl)-" "2h-pyrano[3,2-g]quinolin-2-one, 9-ethyl-6,7,8,9-tetrahydro-4-(trifluoromethyl)-" "2h-pyrano[3, 9-ethyl-6,7,8,9-tetrahydro-4-(trifluoromethyl)-" "9-ethyl-6,7,8,9-tetrahydro-4-(trifluoromethyl)-2h-pyrano(3,2-g)quinolin-2-one" "9-ethyl-6,8,9-tetrahydro-4-(trifluoromethyl)-2h-pyrano(3,2-g)quinolin-2-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -758890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     579.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-452890.0
 }

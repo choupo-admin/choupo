@@ -35,6 +35,7 @@ groups
 aliases     ( "2-pyridin-4-ylpropanedial" "2-(pyridin-4-yl)malonaldehyde" "2-(pyridin-4-yl)propanedial" "2-(4-pyridyl)propane-1,3-dial" "4-(1,3-dioxoprop-2-yl)pyridine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -115570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     401.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=4460.0
 }

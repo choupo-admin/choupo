@@ -40,6 +40,7 @@ groups
 aliases     ( "2,2,2-tris(fluoranyl)ethyl methanoate" "tfef" "formic acid 2,2,2-trifluoroethyl ester" "ethanol,2,2,2-trifluoro-, formate (8ci,9ci);2,2,2-trifluoroethyl formate;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -625880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     512.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-563250.0
 }

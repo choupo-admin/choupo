@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-fluorophenyl)ethanenitrile" "4-fluorobenzyl cyanide" "p-fluorobenzyl cyanide" "benzeneacetonitrile, 4-fluoro-" "p-fluorophenylacetonitrile" "4-fluorobenzeneacetonitrile" "4-fluorobenzylnitrile" "2-(4-fluorophenyl)acetonitrile" "acetonitrile, (p-fluorophenyl)-" "(p-fluorophenyl)acetonitrile" "4-fluorobenzylcyanide" "(4-fluorophenyl)acetonitrile" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -14620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     392.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=57630.0
 }

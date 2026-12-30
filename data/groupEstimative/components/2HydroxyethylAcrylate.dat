@@ -35,6 +35,7 @@ groups
 aliases     ( "2-hydroxyethyl prop-2-enoate" "hydroxyethyl acrylate" "ethylene glycol monoacrylate" "2-propenoic acid, 2-hydroxyethyl ester" "acrylic acid 2-hydroxyethyl ester" "acrylic acid, 2-hydroxyethyl ester" "bisomer 2hea" "2-(acryloyloxy)ethanol" "ethylene glycol, acrylate" "ethylene glycol, monoacrylate" "poly(2-hydroxyethyl acrylate)" "2-propenoic acid, 2-hydroxyethyl ester, homopolymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -490610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     448.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-368130.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohexyl 2,2,2-tris(fluoranyl)ethanoate" "acetic acid, trifluoro-, cyclohexyl ester" "cyclohexyl trifluoroacetate" "cyclohexyl 2,2,2-trifluoroacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1068490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     544.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-851030.0
 }

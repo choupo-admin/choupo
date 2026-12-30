@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethyl(triphenylsilyl)silane" "disilane, 1,1,1-trimethyl-2,2,2-triphenyl-" "1,1-trimethyl-2,2,2-triphenyldisilane" "1,1-trimethyl-2,2,2-triphenyl disilane" "disilane,1,1-trimethyl-2,2,2-triphenyl-" "disilane,1,1,1-trimethyl-2,2,2-triphenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   9580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     907.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=253650.0
 }

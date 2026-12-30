@@ -35,6 +35,7 @@ groups
 aliases     ( "heptanoic acid, hexyl ester" "hexyl enanthate" "1-hexyl heptanoate" "hexyl heptanoate [fifh]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -628930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     713.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-251790.0
 }

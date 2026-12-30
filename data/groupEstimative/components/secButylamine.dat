@@ -35,6 +35,7 @@ groups
 aliases     ( "butan-2-amine" "2-butanamine" "2-aminobutane" "1-methylpropylamine" "2-butylamine" "1-methylpropanamine" "butafume" "deccotane" "frucote" "tutane" "sec-butylamine, (s)-" "2-aminobutane base" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -97380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     353.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=46810.0
 }

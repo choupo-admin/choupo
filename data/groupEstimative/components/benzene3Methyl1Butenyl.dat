@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methylbut-1-enylbenzene" "agn-pc-03a1ml" "benzene, [(1e)-3-methyl-1-butenyl]-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   78100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     461.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=231930.0
 }

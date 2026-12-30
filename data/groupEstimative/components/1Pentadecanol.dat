@@ -35,6 +35,7 @@ groups
 aliases     ( "pentadecan-1-ol" "pentadecyl alcohol" "n-pentadecanol" "pentadecanol" "n-1-pentadecanol" "n-ppentadecanol" "neodol 5" "pentadecanol-(1)" "(c12-c18)-alkyl alcohol" "1-pentadecanol (acd/name 4.0)" "1991da79-7140-48b0-9f03-1e3d88ac4f28" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -505160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     791.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-61400.0
 }

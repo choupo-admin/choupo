@@ -35,6 +35,7 @@ groups
 aliases     ( "p-nonylphenol" "4-n-nonylphenol" "para-nonylphenol" "phenol, nonyl-" "phenol, 4-nonyl-" "p-n-nonylphenol" "phenol, p-nonyl-" "nonylphenol (mixed)" "p -n -nonylphenol" "phenol, nonyl derivs." "para nonyl phenol" "4-nonyl-phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -293710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     660.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=33210.0
 }

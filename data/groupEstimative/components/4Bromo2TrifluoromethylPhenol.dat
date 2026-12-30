@@ -35,6 +35,7 @@ groups
 aliases     ( "4-bromanyl-2-(trifluoromethyl)phenol" "4-bromo-2-trifluoromethylphenol" "4-bromo-2-(trifluoromethyl)benzenol" "5-bromo-2-hydroxybenzotrifluoride" "o-cresol, 4-bromo-alpha,alpha,alpha-trifluoro-" "bromotrifluoromethylbenzenol" "4-bromo-2-trifluoromethyl-phenol" "4-bromo-2-(trifluoromethyl)benzenol;4-bromo-2-(trifluoromethyl)phenol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -710810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     449.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-611050.0
 }

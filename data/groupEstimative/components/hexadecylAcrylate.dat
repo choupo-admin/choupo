@@ -35,6 +35,7 @@ groups
 aliases     ( "hexadecyl prop-2-enoate" "cetyl acrylate" "2-propenoic acid, hexadecyl ester" "palmityl acrylate" "acrylic acid, hexadecyl ester" "pamityl acrylate" "acrylic acid hexadecyl ester" "2-propenoic acid,hexadecyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -627340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     942.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-113430.0
 }

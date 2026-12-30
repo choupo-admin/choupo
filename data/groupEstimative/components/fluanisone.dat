@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(4-fluorophenyl)-4-[4-(2-methoxyphenyl)piperazin-1-yl]butan-1-one" "haloanison" "haloanisone" "fluanison" "sedalande" "anti-pica" "metorin" "fluanisonum [inn-latin]" "haloanizone" "4'-fluoro-4-(4-(o-methoxyphenyl)-1-piperazinyl)butyrophenone" "4'-fluoro-4-[4-(o-methoxyphenyl)-1-piperazinyl]butyrophenone" "4-(4-(o-methoxyphenyl)-1-piperazinyl)-p-fluorobutyrophenone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -245520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     822.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=180690.0
 }

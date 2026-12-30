@@ -35,6 +35,7 @@ groups
 aliases     ( "hexa-2,4-dienal" "hexadienal" "trans, trans-2,4-hexadienal" "agn-pc-00h0na" "2,4-hexadienal, (z,z)-" "2,4-hexadienal, (2z,4e)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -18310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     395.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=60560.0
 }

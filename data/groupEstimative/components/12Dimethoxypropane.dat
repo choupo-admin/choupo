@@ -35,6 +35,7 @@ groups
 aliases     ( "propylene glycol dimethyl ether" "propane, 1,2-dimethoxy-" "s591" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -416250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     363.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-221220.0
 }

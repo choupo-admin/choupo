@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(2,2,6-trimethylcyclohexyl)butan-2-yl ethanoate" "cyclohexanepropanol, .alpha.,2,2,6-tetramethyl-, acetate" "alpha,2,2,6-tetramethylcyclohexylpropyl acetate" "4-(2,2,6-trimethylcyclohexyl)butan-2-yl acetate" "cyclohexanepropanol, alpha,2,2,6-tetramethyl-, acetate" "cyclohexanepropanol, alpha,2,2,6-tetramethyl-, 1-acetate" "cyclohexanepropanol, .alpha.,2,2,6-tetramethyl-, 1-acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -646610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     736.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-233850.0
 }

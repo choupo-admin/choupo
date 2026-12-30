@@ -35,6 +35,7 @@ groups
 aliases     ( "[5-oxidanyl-3,4-bis(phenylcarbonyloxy)-5-(phenylcarbonyloxymethyl)oxolan-2-yl]methyl benzoate" "[3,4-dibenzoyloxy-5-(benzoyloxymethyl)-5-hydroxyoxolan-2-yl]methyl benzoate" "[3,4-dibenzoyloxy-5-(benzoyloxymethyl)-2-hydroxy-oxolan-2-yl]methyl benzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1337620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1151.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-771450.0
 }

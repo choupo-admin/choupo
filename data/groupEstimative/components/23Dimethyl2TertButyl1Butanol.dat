@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3,3-trimethyl-2-propan-2-yl-butan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -424740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     509.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-100260.0
 }

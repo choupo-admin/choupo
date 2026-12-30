@@ -35,6 +35,7 @@ groups
 aliases     ( "[(8r,9s,10r,13s,14s,17r)-17-ethanoyl-10,13-dimethyl-3-oxidanylidene-2,6,7,8,9,11,12,14,15,16-decahydro-1h-cyclopenta[a]phenanthren-17-yl] hexanoate" "primolut depot" "estralutin" "hormofort" "hyproval" "kaprogest" "relutin" "syngynon" "lutate" "neolutin forte" "proluton depot" "depo-proluton" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -856420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1025.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-214480.0
 }

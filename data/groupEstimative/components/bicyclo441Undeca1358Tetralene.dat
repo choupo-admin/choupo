@@ -35,6 +35,7 @@ groups
 aliases     ( "bicyclo[4.4.1]undeca-2,4,7,9-tetraene" "bicyclo(4.4.1)undeca-1,3,5,8-tetralene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   75550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     354.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=222580.0
 }

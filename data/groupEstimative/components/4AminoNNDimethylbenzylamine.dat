@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[(dimethylamino)methyl]aniline" "n-(4-aminobenzyl)-n,n-dimethylamine" "4-dimethylaminomethyl-phenylamine" "4-(dimethylaminomethyl)aniline" "4-dimethylaminomethylphenylamine" "[(4-aminophenyl)methyl]dimethylamine" "n,n-dimethyl-4-aminobenzylamine" "4-amino-n,n-dimethyl-benzenemethanamine" "1-amino-3/4-dimethylamino-methylbenzene" "toluene-a,4-diamine, na,na-dimethyl- (6ci,8ci);4-(dimethylaminomethyl)aniline;4-(dimethylaminomethyl)phenylamine;4-amino-n,n-dimethylbenzenemethanamine;4-[(n,n-dimethylamino)methyl]aniline;n-(p-aminobenzyl)dimethylamine;benzenemethanamine,4-amino-n,n-dimethyl-;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   97290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     461.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=304910.0
 }

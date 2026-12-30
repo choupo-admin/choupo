@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-azanyl-3-(4-hydroxyphenyl)propanoate" "ethyl 2-amino-3-(4-hydroxyphenyl)propanoate" "tyrosine ethyl ester" "tyrosine, ethyl ester" "dl-tyrosine ethyl ester" "2-amino-3-(4-hydroxy-phenyl)-propionic acid ethyl ester" "2-[4-(2,6-dichloro-4-nitro-phenyl)azo-n-(2-methoxycarbonyloxyethyl)-3-methyl-anilino]ethyl methyl carbonate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -499920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     597.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-246830.0
 }

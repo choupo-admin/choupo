@@ -40,6 +40,7 @@ groups
 aliases     ( "4-pyrrolidin-1-ylbenzaldehyde" "4-(1-pyrrolidinyl)benzaldehyde" "1-(4-formylphenyl)pyrrolidine" "4-(1-pyrrolidino)benzaldehyde" "4-(1-pyrrolidino)-benzaldehyde" "4-pyrrolidinylbenzaldehyde" "4-(1-pyrrolidine)benzaldehyde" "4-pyrrolidin-1-yl-benzaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   185650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     540.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=355620.0
 }

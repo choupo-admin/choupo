@@ -35,6 +35,7 @@ groups
 aliases     ( "3-n-octylthiophene" "3-n-octylthiophene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -60840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     584.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=184570.0
 }

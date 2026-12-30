@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl methyl ether" "butane, 1-methoxy-" "ether, butyl methyl" "alpha-methoxybutane" "methyl butyl ether" "methyl n-butyl ether" "n-butyl methyl ether" "butylmethylether" "methylbutyl ether" "buthyl methly ester" "butane, 1-methoxy- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -278750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     362.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-113780.0
 }

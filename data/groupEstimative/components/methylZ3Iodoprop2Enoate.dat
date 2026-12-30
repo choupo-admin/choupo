@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl (z)-3-iodanylprop-2-enoate" "3-iodopropenoic acid methyl ester" "methyl (2z)-3-iodoprop-2-enoate" "(z)-3-iodopropenoic acid methyl ester" "z-2-propenoic acid, 3-iodo-, methyl ester" "2-propenoic acid, 3-iodo, methyl ester, (z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -249080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     412.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-189230.0
 }

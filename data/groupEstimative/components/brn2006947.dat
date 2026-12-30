@@ -35,6 +35,7 @@ groups
 aliases     ( "2,10-difluorodibenzo(a,i)pyrene" "2,10-difluorobenzo(rst)pentaphene" "benzo(rst)pentaphene, 2,10-difluoro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   146690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     463.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=343700.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "5,14-di-n-butyloctadecane" "octadecane, 5,14-dibutyl-" "octadecane,14-dibutyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -590530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1149.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=163160.0
 }

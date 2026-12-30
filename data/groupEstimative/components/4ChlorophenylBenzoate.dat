@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-chlorophenyl) benzoate" "benzoic acid, 4-chlorophenyl ester" "p-chlorophenol benzoate" "p-chlorophenyl benzoate" "benzoic acid,4-chlorophenyl ester" "benzoic acid 4-chlorophenyl ester" "benzoic acid, p-chlorophenyl ester" "bim-0005214.p001" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -183080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     528.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-48530.0
 }

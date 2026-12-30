@@ -35,6 +35,7 @@ groups
 aliases     ( "2-tert-butyl-4-[1-(5-tert-butyl-2-methyl-4-oxidanyl-phenyl)butyl]-5-methyl-phenol" "santowhite powder" "sumilit bbm" "sumilizer bbm" "anullex pba 15" "4,4'-butylidenebis(6-tert-butyl-m-cresol)" "yoshinox bb" "sumilizer bbm-s" "swp (antioxidant)" "noclizer ns 30" "annulex pba 15" "antage w300" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -530190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     896.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=48340.0
 }

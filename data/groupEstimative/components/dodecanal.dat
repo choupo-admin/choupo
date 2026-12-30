@@ -35,6 +35,7 @@ groups
 aliases     ( "lauraldehyde" "dodecyl aldehyde" "lauric aldehyde" "lauryl aldehyde" "dodecanaldehyde" "n-dodecanal" "1-dodecanal" "n-dodecyl aldehyde" "n-lauraldehyde" "duodecylic aldehyde" "1-dodecyl aldehyde" "n-dodecylic aldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -376590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     642.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-49360.0
 }

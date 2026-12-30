@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r,3s,4r,5r)-2-(hydroxymethyl)oxane-2,3,4,5-tetrol" "fructosteril" "laevoral" "laevosan" "levugen" "frutabs" "fructopyranose, beta-d-" "bdf" "ss-d-fructopyranose" "a-d-fructopyranose" "fructose, pyranose form" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1051780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     504.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-774750.0
 }

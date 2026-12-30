@@ -35,6 +35,7 @@ groups
 aliases     ( "cycloicosane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -467710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1225.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-19720.0
 }

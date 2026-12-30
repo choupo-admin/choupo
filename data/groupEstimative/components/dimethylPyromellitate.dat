@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-bis(methoxycarbonyl)terephthalic acid" "1,2,4,5-benzenetetracarboxylic acid, 1,4-dimethyl ester" "1,2,4,5-benzenetetracarboxylicacid, 1,4-dimethyl ester" "1,4-dimethylpyromellitate; 2,5-dicarbomethoxyterephthalic acid; p-dimethyl pyromellitate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1423990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     707.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1174880.0
 }

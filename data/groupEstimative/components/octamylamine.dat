@@ -35,6 +35,7 @@ groups
 aliases     ( "6-methyl-n-(3-methylbutyl)heptan-2-amine" "octisamyl" "octin d" "octometine" "ludoctal" "neo-octon" "octinum d" "oktin d" "octamylaminum [inn-latin]" "2-isoamylamino-6-methylheptane" "hexylamine, 1,5-dimethyl-n-isopentyl-" "octamilamina" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -274020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     674.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=140650.0
 }

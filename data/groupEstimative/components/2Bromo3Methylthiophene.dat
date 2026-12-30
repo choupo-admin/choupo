@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanyl-3-methyl-thiophene" "thiophene, 2-bromo-3-methyl-" "2-bromo-3-methyl-thiophene" "2-bromo-3methylthiophene" "2-bromo-3methyl thiophene" "1-bromo-2-methyl thiophene" "2-bromo-3-methylthiophene," );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   98500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     356.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=130320.0
 }

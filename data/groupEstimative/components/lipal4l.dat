@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[2-[2-[2-[2-[2-[2-(2-hydroxyethyloxy)ethoxy]ethoxy]ethoxy]ethoxy]ethoxy]ethoxy]ethoxy]ethyl dodecanoate" "lipal 4ml" "ngml" "nonaethylene glycol monolaurate" "lauric acid, ester with nonaethylene glycol" "dodecanoic acid, 26-hydroxy-3,6,9,12,15,18,21,24-octaoxahexacos-1-yl ester" "peg-9 laurate" "polyoxyethylene (9) monolaurate" "polyethylene glycol 450 monolaurate" "oxy)ethoxy)ethoxy)ethoxy)ethoxy)ethoxy)ethyl ester" "26-hydroxy-3,6,9,12,15,18,21,24-octaoxahexacos-1-yl laurate" "dodecanoic acid,6,9,12,15,18,21,24-octaoxahexacos-1-yl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2189800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1516.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1085470.0
 }

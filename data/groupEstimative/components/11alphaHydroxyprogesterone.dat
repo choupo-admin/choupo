@@ -35,6 +35,7 @@ groups
 aliases     ( "(8s,9s,10r,11r,13s,14s,17s)-17-ethanoyl-10,13-dimethyl-11-oxidanyl-1,2,6,7,8,9,11,12,14,15,16,17-dodecahydrocyclopenta[a]phenanthren-3-one" "progesterone, 11alpha-hydroxy-" "11alpha-hydroxypregn-4-ene-3,20-dione" "4-pregnen-11alpha-ol-3,20-dione" "(11alpha)-11-hydroxypregn-4-ene-3,20-dione" "11-alpha-hydroxypregn-4-ene-3,20-dione" "11alpha-hydroxy-4-pregnene-3,20-dione" "pregn-4-ene-3,20-dione, 11alpha-hydroxy- (8ci)" "pregn-4-ene-3,20-dione, 11-hydroxy-, (11alpha)- (9ci)" "11a-hydroxy-progesterone" "11" "a-hydroxyprogesterone" "11-alpha-hydroxyprogesterone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -603110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     679.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-93670.0
 }

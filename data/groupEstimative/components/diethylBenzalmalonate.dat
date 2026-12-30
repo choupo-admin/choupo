@@ -35,6 +35,7 @@ groups
 aliases     ( "diethyl 2-(phenylmethylidene)propanedioate" "diethyl benzylidenemalonate" "ethyl benzylidenemalonate" "diethyl 2-benzylidenemalonate" "diethylbenzylidenemalonate" "malonic acid, benzylidene-, diethyl ester" "benzylidenemalonic acid diethyl ester" "propanedioic acid, (phenylmethylene)-, diethyl ester" "diethyl 2-(phenylmethylene)propane-1,3-dioate" "diethylmalonate, benzal" "benzalmalonic acid diethyl ester" "diethyl (phenylmethylene)malonate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -622890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     686.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-369660.0
 }

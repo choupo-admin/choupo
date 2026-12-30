@@ -35,6 +35,7 @@ groups
 aliases     ( "hexatriacont-1-ene" "1-hexatriacontene" "agn-pc-00o5on" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -660940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1553.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=340080.0
 }

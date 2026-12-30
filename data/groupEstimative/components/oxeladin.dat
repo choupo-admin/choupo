@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-(diethylamino)ethoxy]ethyl 2-ethyl-2-phenyl-butanoate" "oxeladinum" "oxeladina" "oxeladine" "oxeladine [inn-french]" "oxeladinum [inn-latin]" "2-(2-diethylaminoethoxy)ethyl 2-ethyl-2-phenylbutyrate" "2-[2-(diethylamino)ethoxy]ethyl 2-ethyl-2-phenylbutanoate" "2-(2-diethylaminoethoxy)ethyl alpha,alpha-diethylphenylacetate" "2-ethyl-2-phenylbutyric acid 2-(2-diethylaminoethoxy)ethyl ester" "ethanol, 2-(2-(diethylamino)ethoxy)-, 2-ethyl-2-phenylbutyrate" "alpha,alpha-diethylbenzeneacetic acid 2-(2-(diethylamino)ethoxy)ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -610320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     868.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-71820.0
 }

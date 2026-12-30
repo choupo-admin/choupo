@@ -35,6 +35,7 @@ groups
 aliases     ( "bicyclo[2.2.1]heptane" "norbornylane" "norcamphane" "norfenchane" "norsantane" "1,4-endomethylenecyclohexane" "bicyclo(2.2.1)heptane" "cyclohexane, 1,4-endo-methylene-" "1,4-endo-methylenecyclohexane" "cyclohexane,4-endo-methylene-" "agn-pc-01m079" "bicyclo(2.2.1)heptane (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -48370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     268.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=117460.0
 }

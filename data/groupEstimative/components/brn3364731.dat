@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(12-methylbenzo[a]anthracen-7-yl)ethanol" "7-(2-hydroxyethyl)-12-methylbenz(a)anthracene" "2-(12-methyltetraphen-7-yl)ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   134860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     567.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=382960.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-di(propan-2-yl)phenol" "2,6-diisopropylphenol" "diprivan" "disoprofol" "disoprivan" "diisopropylphenol" "propofolum" "fresofol" "2,6-bis(1-methylethyl)phenol" "phenol, 2,6-bis(1-methylethyl)-" "rapinovet" "ampofol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -253820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     518.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-6560.0
 }

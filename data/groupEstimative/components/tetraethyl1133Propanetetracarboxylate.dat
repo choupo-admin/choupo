@@ -35,6 +35,7 @@ groups
 aliases     ( "tetraethyl propane-1,1,3,3-tetracarboxylate" "diethyl 2,4-bis(ethoxycarbonyl)pentane-1,5-dioate" "1,3,3-propanetetracarboxylic acid, tetraethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1632610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     926.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1170940.0
 }

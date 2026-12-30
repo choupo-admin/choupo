@@ -35,6 +35,7 @@ groups
 aliases     ( "butanoic acid, (2e)-3,7-dimethyl-2,6-octadien-1-yl ester" "butanoic acid, (2z)-3,7-dimethyl-2,6-octadien-1-yl ester" "(2z)-3,7-dimethyl-2,6-octadien-1-yl butyrate" "cis-3,7-dimethyl-2,6-octadien-1-yl butanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -434710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     731.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-100030.0
 }

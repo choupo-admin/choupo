@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethyl-6-methyl-phenol" "phenol, 2-ethyl-6-methyl-" "o-cresol, 6-ethyl-" "6-ethyl-2-methylphenol" "3-ethyl-2-hydroxytoluene" "o-cresol,6-ethyl- (7ci,8ci);2-ethyl-6-methylphenol;6-ethyl-o-cresol;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -181340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     420.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-26940.0
 }

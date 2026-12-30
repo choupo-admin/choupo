@@ -35,6 +35,7 @@ groups
 aliases     ( "pentatriacontan-18-one" "stearone" "di-n-heptadecyl ketone" "heptadecyl ketone" "diheptadecyl ketone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -878310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1546.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=114900.0
 }

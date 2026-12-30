@@ -35,6 +35,7 @@ groups
 aliases     ( "2,5-bis(bromanyl)terephthalic acid" "2,5-dibromoterephtalic acid" "2,5-dibromobenzene-1,4-dicarboxylic acid" "1,4-benzenedicarboxylic acid, 2,5-dibromo-" "1, 2,5-dibromo-" "2,5-dibromoterephthalic acid," "q508" "1,4-benzenedicarboxylicacid, 2,5-dibromo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -654210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     551.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-559180.0
 }

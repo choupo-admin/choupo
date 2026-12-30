@@ -40,6 +40,7 @@ groups
 aliases     ( "2,3,4,5,6,7-hexahydro-1h-tricyclo[2.2.1.0^{2,6}]heptan-3-yl methanoate" "nortricyclan-3-ol, formate" "tricyclo[2.2.1.02,6]hept-3-yl formate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   58040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     255.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=251470.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "13,14-dithiatricyclo[8.2.1.14,7]- tetradeca-4,6,10,12-tetraene" "13,14-dithiatricyclo[8.2.1.14,7]tetradeca-1(12),4,6,10-tetraene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   233370.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     505.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=356080.0
 }

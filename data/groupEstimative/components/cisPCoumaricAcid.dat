@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-3-(4-hydroxyphenyl)prop-2-enoic acid" "cis-4-hydroxycinnamic acid" "(z)-p-coumaric acid" "cis-p-hydroxycinnamic acid" "cis-p-cumaric acid" "cis-p-coumarinic acid" "(z)-3-(4-hydroxyphenyl)-2-propenoic acid" "(z)-p-hydroxycinnamic acid" "cis-p-coumarate" "(2z)-3-(4-hydroxyphenyl)acrylic acid" "cinnamic acid, p-hydroxy-, (z)-" "2-propenoic acid, 3-(4-hydroxyphenyl)-, (z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -402920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     473.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-281000.0
 }

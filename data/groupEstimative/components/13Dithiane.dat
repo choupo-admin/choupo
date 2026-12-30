@@ -35,6 +35,7 @@ groups
 aliases     ( "m-dithiane" "1,3-dithiacyclohexane" "dithiane-1,3" "dithiane-1,3 [french]" "1,3-dithian" "[1,3]dithiane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   39290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     424.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=94680.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "decyl 4-chloranylbenzoate" "4-chlorobenzoic acid, decyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -502170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     790.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-127260.0
 }

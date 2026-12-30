@@ -35,6 +35,7 @@ groups
 aliases     ( "4-cyclopentylbut-3-yn-2-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -53820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     469.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=124990.0
 }

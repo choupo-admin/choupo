@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[4-[2-(dimethylamino)ethoxy]phenyl]-3,4-diphenyl-but-3-en-2-ol" "agn-pc-04s9is" "4-[4-(2-dimethylaminoethyloxy)phenyl]-3,4-diphenylbut-3-en-2-ol" "(e,2r)-4-[4-[2-(dimethylamino)ethoxy]phenyl]-3,4-diphenylbut-3-en-2-ol" "trans-(z)-1-[4-[2-(dimethylamino)ethoxy]phenyl]-1,2-diphenyl-1-butene-3-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -6410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     897.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=425280.0
 }

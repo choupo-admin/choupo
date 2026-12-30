@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(4-oxidanylnaphthalen-1-yl)naphthalen-1-ol" "[1,1'-binaphthalene]-4,4'-diol" "4-(4-hydroxynaphthyl)naphthol" "4-(4-hydroxynaphthalen-1-yl)naphthalen-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   21510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     545.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=227140.0
 }

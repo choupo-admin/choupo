@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-2-phenylpropanoic acid" "(r)-(-)-hydratropic acid" "(r)-2-phenylpropanoic acid" "(r)-2-phenyl-propionic acid" "(-)-hydratropic acid" "r-2-phenyl-proprionic acid" "(r)-2-phenylpropanic acid" "(r)-2-phenylpropionic acid" "(-)-hydratropasaeure" "(r)-hydratropic acid" "(r)-hta" "(r)-(-)-phenylpropionic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -348110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     443.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-209040.0
 }

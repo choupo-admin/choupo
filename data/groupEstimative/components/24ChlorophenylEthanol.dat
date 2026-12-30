@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chlorophenethylalcohol" "4-chlorophenethyl alcohol" "benzeneethanol, 4-chloro-" "2-(4-chlorophenyl)ethan-1-ol" "4-chlorophenyl methyl carbinol" "p-chlorophenethylic alcohol" "4-chlorophenylmethyl carbinol" "4-(2-hydroxyethyl)-chlorbenzol" "r373" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -151360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     439.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-29490.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "heptan-3-ol" "butyl ethyl carbinol" "ethyl butyl carbinol" "butylethylcarbinol" "3-heptyl alcohol" "agn-pc-0cpnmj" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -345320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     470.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-131200.0
 }

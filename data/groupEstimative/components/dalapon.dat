@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-bis(chloranyl)propanoic acid" "2,2-dichloropropionic acid" "2,2-dichloropropanoic acid" "kenapon" "liropon" "proprop" "alatex" "unipon" "sys-omnidel" "d-granulat" "dawpon-rae" "basinex p" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -495750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     353.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-390550.0
 }

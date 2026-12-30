@@ -35,6 +35,7 @@ groups
 aliases     ( "dodecan-6-ol" "6-dodecanol;dodecan-6-ol;amylhexylcarbinol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -448520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     664.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-89100.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[2-(dimethylamino)ethoxy]ethoxy]-n,n-dimethyl-ethanamine" "ethane, bis(2-dimethylaminoethoxy)" "ethanamine, 2,2'-(1,2-ethanediylbis(oxy))bis(n,n-dimethyl-" "ethanamine, 2,2'-[1,2-ethanediylbis(oxy)]bis[n,n-dimethyl-" "bim-0020404.p001" "(2-{2-[2-(dimethylamino)ethoxy]ethoxy}ethyl)dimethylamine" "2,2'-[ethane-1,2-diylbis(oxy)]bis(n,n-dimethylethanamine)" "2-[2-(2-dimethylaminoethyloxy)ethoxy]-n,n-dimethylethanamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -379110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     600.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=44880.0
 }

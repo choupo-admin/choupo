@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-dimethylphenol;ethenylbenzene;prop-1-ene" "styrene, tetrapropylene, dimethylphenol polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -267920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1569.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=160850.0
 }

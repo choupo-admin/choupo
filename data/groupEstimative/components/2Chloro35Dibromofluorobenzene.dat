@@ -35,6 +35,7 @@ groups
 aliases     ( "1,5-bis(bromanyl)-2-chloranyl-3-fluoranyl-benzene" "1,5-dibromo-2-chloro-3-fluorobenzene" "2-chloro-1,5-dibromo-3-fluorobenzene" "2-chloro-3,5-dibromo-1-fluorobenzene" "1-chloro-2,4-dibromo-6-fluorobenzene" "benzene,1,5-dibromo-2-chloro-3-fluoro-" "1,5-dibromo-2-chloro-3-fluorobenzene;1-chloro-2,4-dibromo-6-fluorobenzene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -124240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     431.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-94940.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl (1r,2r)-2-phenylcyclopropane-1-carboxylate" "ethyl(1r,2r)-2-phenylcyclopropanecarboxylate" "cyclopropanecarboxylic acid, ethyl ester, trans-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -319300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     435.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-94760.0
 }

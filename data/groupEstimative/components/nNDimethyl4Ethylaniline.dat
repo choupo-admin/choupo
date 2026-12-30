@@ -35,6 +35,7 @@ groups
 aliases     ( "4-ethyl-n,n-dimethyl-aniline" "4-ethyl-n,n-dimethylaniline" "n,n-dimethyl-p-ethyl-aniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   42860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     449.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=246880.0
 }

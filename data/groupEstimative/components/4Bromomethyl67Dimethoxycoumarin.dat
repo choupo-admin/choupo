@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(bromomethyl)-6,7-dimethoxy-chromen-2-one" "4-(bromomethyl)-6,7-dimethoxy-2h-chromen-2-one" "4-(bromomethyl)-6,7-dimethoxychromen-2-one" "4-(bromomethyl)-6,7-dimethoxycoumarin" "4-bdmc" "brdmc-4,6,7" "4-bromomethyl-6,7-dimethoxycoumarin;" "4-(bromomethyl)-6,7-dimethoxy-2-oxo-2h-benzopyran" "4-(bromomethyl)-6,7-dimethoxy-2-oxo-2h-chromene" "2h-1-benzopyran-2-one,4-(bromomethyl)-6,7-dimethoxy-" "2h-1-benzopyran-2-one, 4-(bromomethyl)-6,7-dimethoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -498670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     512.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-271480.0
 }

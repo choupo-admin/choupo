@@ -35,6 +35,7 @@ groups
 aliases     ( "deca-4,6-diyne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   294870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     489.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=438920.0
 }

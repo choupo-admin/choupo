@@ -35,6 +35,7 @@ groups
 aliases     ( "8,8-dimethoxynon-3-ene" "3-nonene, 8,8-dimethoxy-, (3z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -426340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     561.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-85200.0
 }

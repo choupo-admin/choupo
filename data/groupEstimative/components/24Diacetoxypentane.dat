@@ -35,6 +35,7 @@ groups
 aliases     ( "4-acetyloxypentan-2-yl ethanoate" "3-(acetyloxy)-1-methylbutyl acetate" "agn-pc-00g7jj" "4-acetyloxypentan-2-yl acetate" "3-acetyloxy-1-methylbutyl acetate" "[(2r,4s)-4-acetyloxypentan-2-yl] 2,2,2-trideuterioacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -874210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     590.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-600720.0
 }

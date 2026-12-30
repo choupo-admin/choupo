@@ -35,6 +35,7 @@ groups
 aliases     ( "3-hydroxyspirostan-12-one" "hocogenin" "agn-pc-00jquf" "5.alpha.-spirostan-12-one, (25r)-" "(3beta,5alpha,25r)-3-hydroxyspirostan-12-one" "spirostan-12-one, 3-hydroxy-, (3.beta.,5.alpha.,25r)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -837180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     629.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-38120.0
 }

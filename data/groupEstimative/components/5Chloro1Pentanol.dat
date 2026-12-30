@@ -35,6 +35,7 @@ groups
 aliases     ( "5-chloranylpentan-1-ol" "5-chloropentanol" "5-chloropentan-1-ol" "pentamethylene chlorohydrin" "1-pentanol, 5-chloro-" "1-chloro-5-hydroxypentane" "1-chloro-5-pentanol" "5-chloropentane-1-ol" "dcbjckdozlttdw-uhfffaoysa-" "q094" "pentamethylene chlorohydrin-5-chloro-1-pentanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -314500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     435.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-157530.0
 }

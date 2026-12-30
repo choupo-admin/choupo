@@ -35,6 +35,7 @@ groups
 aliases     ( "9-bromanylphenanthrene" "9-bromo phenanthrene" "phenanthrene, 9-bromo-" "9-phenathryl bromide" "9-phenanthryl bromide" "9-bromo-phenanthrene" "l897" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   289770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     415.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=387770.0
 }

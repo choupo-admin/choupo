@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2,2-dimethoxyethoxy)-1,3-dimethyl-benzene" "benzene, 2-(2,2-dimethoxyethoxy)-1,3-dimethyl-" "(2,6-dimethylphenoxy)acetaldehyde dimethyl acetal" "2-(2,2-dimethoxyethoxy)-1,3-dimethylbenzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -479360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     528.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-174130.0
 }

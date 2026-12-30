@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-2-enyl 3-cyclohexylpropanoate" "allyl cyclohexylpropionate" "cyclohexanepropanoic acid, 2-propenyl ester" "allyl 3-cyclohexylpropanoate" "2-propenyl 3-cyclohexylpropanoate" "3-allylcyclohexyl propionate" "allyl 3-cyclohexylpropionate" "allyl hexahydrophenylpropionate" "allyl beta-cyclohexylpropionate" "2-propenyl cyclohexanepropanoate" "cyclohexanol, 3-allyl-, propionate" "2-propen-1-yl cyclohexanepropionate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -428540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     639.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-147920.0
 }

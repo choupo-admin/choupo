@@ -35,6 +35,7 @@ groups
 aliases     ( "1,4-bis(2-methylprop-1-enyl)piperazine" "piperazine,1,4-bis(2-methyl-1-propen-1-yl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   145890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     606.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=471420.0
 }

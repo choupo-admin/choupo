@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohexanecarbaldehyde" "cyclohexanal" "hexahydrobenzaldehyde" "formylcyclohexane" "cyclohexanaldehyde" "cyclohexanealdehyde" "1-formylcyclohexane" "cyclohexylformaldehyde" "cyclohexylcarboxaldehyde" "cyclohexane formaldehyde" "cyclohexanaecarboxaldehyde" "cyclohexane carboxaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -219070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     416.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-67010.0
 }

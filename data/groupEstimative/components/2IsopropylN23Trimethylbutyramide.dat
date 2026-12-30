@@ -35,6 +35,7 @@ groups
 aliases     ( "n,2,3-trimethyl-2-propan-2-yl-butanamide" "n,2,3-trimethyl-2-isopropylbutamide" "2-isopropyl-n,2,3-trimethylbutanamide" "n,2,3-trimethyl-2-propan-2-ylbutanamide" "trimethyl isopropyl butanamide" "methyl diisopropyl propionamide" "ws-23" "n,2,3-trimethyl-2-isopropylbutanamide" "2-isopropyl-2,3,n-trimethyl-butyramide" "n,2,3-trimethyl-2-(1-methylethyl)butanamide" "butanamide, n,2,3-trimethyl-2-(1-methylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -328150.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     554.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-8250.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "n-methyl-2-[2-(methylamino)ethoxy]ethanamine" "ethanamine,2,2'-oxybis[n-methyl-" "1,5-bis(methylamino)-3-oxapentane" "methyl{2-[2-(methylamino)ethoxy]ethyl}amine" "ethylamine,2,2'-oxybis[n-methyl- (8ci);1,5-bis(methylamino)-3-oxapentane;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -192450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=73420.0
 }

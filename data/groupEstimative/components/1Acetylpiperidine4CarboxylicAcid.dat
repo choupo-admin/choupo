@@ -35,6 +35,7 @@ groups
 aliases     ( "1-ethanoylpiperidine-4-carboxylic acid" "1-acetyl-4-piperidinecarboxylic acid" "1-acetylisonipecotic acid" "1-acetyl-4-piperidine carboxylic acid" "1-acetylpiperidine-4-carboxylic acid," "acetylisonipecotic acid" "n-acetylisonipecotic acid" "4-carboxypiperidineacetamide" "n-acetyl-4-piperidinecarboxylic acid" "n-acetyl-4-piperidine carboxylic acid" "1-acetyl-piperidine-4-carboxylic acid" "4-piperidinecarboxylicacid, 1-acetyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -543290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     513.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-309020.0
 }

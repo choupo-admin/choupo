@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-ditert-butylphenol" "phenol, 2,4-bis(1,1-dimethylethyl)-" "phenol, 2,4-di-tert-butyl-" "2,4-di-t-butylphenol" "antioxidant no. 33" "prodox 146a-85x" "1-hydroxy-2,4-di-tert-butylbenzene" "2,4-bis(tert-butyl)phenol" "phenol, 2,4-di(1,1-dimethylethyl)-" "24-ditert-butyl-phenol" "2,4-ditert-butyl-phenol" "phenol,4-di-tert-butyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -302040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     537.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=20840.0
 }

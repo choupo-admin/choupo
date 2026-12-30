@@ -35,6 +35,7 @@ groups
 aliases     ( "2-tert-butyl-5-pentadecyl-phenol" "phenol, 2-(1,1-dimethylethyl)-5-pentadecyl-" "5-pentadecyl-2-tert-butyl-phenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -520330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1004.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=110620.0
 }

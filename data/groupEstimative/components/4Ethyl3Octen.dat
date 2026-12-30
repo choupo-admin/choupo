@@ -35,6 +35,7 @@ groups
 aliases     ( "4-ethyloct-3-ene" "agn-pc-02v0f3" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -142300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     534.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=104990.0
 }

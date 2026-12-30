@@ -35,6 +35,7 @@ groups
 aliases     ( "1-chloranyl-2-ethenyl-benzene" "o-chlorostyrene" "1-chloro-2-vinylbenzene" "styrene, o-chloro-" "benzene, 1-chloro-2-ethenyl-" "1-chloro-2-ethenylbenzene" "ortho-chlorostyrene" "stryene, o-chloro-" "styrene, 2-chloro-" "2-chloro-2-ethenylbenzene" "benzene, 1-chloro-2-ethenyl- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   126300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     383.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=195170.0
 }

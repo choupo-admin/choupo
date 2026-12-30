@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-bis(oxidanyl)butanedioic acid" "2,3-dihydroxysuccinic acid" "dl-tartaric acid" "racemic acid" "uvic acid" "d-tartaric acid" "traubensaure" "dl-tartrate" "paratartaric aicd" "l-(+)-tartaric acid" "tartaric acid d,l" "racemic tartaric acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1141450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     500.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-983540.0
 }

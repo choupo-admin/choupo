@@ -35,6 +35,7 @@ groups
 aliases     ( "propane, 1,1,3-trimethoxy-" "propane,1,1,3-trimethoxy-" "3-methoxypropionaldehyde dimethyl acetal" "beta-methoxypropionaldehyde dimethyl acetal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -569110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     414.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-317800.0
 }

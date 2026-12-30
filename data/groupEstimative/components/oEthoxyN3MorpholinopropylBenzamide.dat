@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethoxy-n-(3-morpholin-4-ylpropyl)benzamide" "benzamide, o-ethoxy-n-(3-morpholinopropyl)-" "2-ethoxy-n-[3-(morpholin-4-yl)propyl]benzamide" "(2-ethoxyphenyl)-n-(3-morpholin-4-ylpropyl)carboxamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -323490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     701.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=111010.0
 }

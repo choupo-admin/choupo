@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethyltetradecan-1-amine" "n,n-dimethylmyristylamine" "dimethyltetradecylamine" "1-tetradecanamine, n,n-dimethyl-" "dimethyl myristamine" "1-(dimethylamino)tetradecane" "armeen dm 14d" "tetradecyldimethylamine" "myristyl dimethyl amine" "n,n-dimethyl-1-tetradecanamine" "tetradecylamine, n,n-dimethyl-" "dimethyl-n-tetradecylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -306040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     795.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=194620.0
 }

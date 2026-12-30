@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethylbutan-1-ol" "1-butanol, 2-ethyl-" "2-ethylbutyl alcohol" "pseudohexyl alcohol" "2-ethylbutanol" "ethylbutanol" "3-pentylcarbinol" "3-methylolpentane" "sec-pentylcarbinol" "2-ethylbutanol-1" "ethyl butanol" "2-ethyl-butan-1-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -324680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     431.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-139620.0
 }

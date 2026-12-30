@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1-dimethoxy-3-methylidene-cyclohexane" "cyclohexane, 1,1-dimethoxy-3-methylene" "cyclohexane, 1,1-dimethoxy-3-methylene-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -339730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     541.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-113060.0
 }

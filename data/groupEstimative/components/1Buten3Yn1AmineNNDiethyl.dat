@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-n,n-diethylbut-1-en-3-yn-1-amine" "[(e)-but-1-en-3-ynyl]-diethyl-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   268200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     446.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=430550.0
 }

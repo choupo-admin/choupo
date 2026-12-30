@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohex-2-en-1-ol" "2-cyclohexene-1-ol" "cyclohex-2-enol" "cyclohexen-3-ol" "2-cyclohexenol" "3-hydroxycyclohexene" "1-cyclohexen-3-ol" "1,2,3,4-tetrahydrophenol" "cyclohex-2-ene-1-ol" "cyclohexen-3-ol (van)" "agn-pc-04y274" "2-cyclohexen-1-ol (8ci)(9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -207300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     372.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-82770.0
 }

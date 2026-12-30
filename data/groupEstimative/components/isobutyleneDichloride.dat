@@ -35,6 +35,7 @@ groups
 aliases     ( "1,1-bis(chloranyl)-2-methyl-propane" "1,1-dichloroisobutane" "1,1-dichloro-2-methylpropane" "propane, 1,1-dichloro-2-methyl-" "1,1-dichloro-2-methyl-propane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -167930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     359.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-45940.0
 }

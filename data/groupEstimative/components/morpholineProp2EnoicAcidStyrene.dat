@@ -35,6 +35,7 @@ groups
 aliases     ( "ethenylbenzene;morpholine;prop-2-enoic acid" "styrene, acrylic acid polymer, morpholine salt" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -458580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     847.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-156170.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3,4,5-tris(oxidanyl)pentanal" "d-erythro-pentose, 2-deoxy-" "2-deoxyribose" "d-ribose, 2-deoxy-" "deoxyribose" "d -erythro -2-deoxypentose" "d-2-deoxyribose" "2-deoxypentose" "2'-deoxyribose" "ribose, 2-deoxy-" "3,4,5-trihydroxypentanal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -699360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     503.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-523640.0
 }

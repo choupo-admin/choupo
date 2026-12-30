@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methylvaleraldehyde" "pentanal, 2-methyl-" "methyl valeraldehyde" "valeraldehyde, 2-methyl-" "2-formylpentane" "2-methylpentaldehyde" "alpha-methylpentanal" "alpha-methylpentenal" "2-methylvaleric aldehyde" "2-methyl valeraldehyde" "2-methyl-pentanal" ".alpha.-methylpentenal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -258030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     398.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-102320.0
 }

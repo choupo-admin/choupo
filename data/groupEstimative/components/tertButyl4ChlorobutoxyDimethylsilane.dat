@@ -40,6 +40,7 @@ groups
 aliases     ( "tert-butyl-(4-chloranylbutoxy)-dimethyl-silane" "tert-butyl-(4-chlorobutoxy)-dimethylsilane" "silane,(4-chlorobutoxy)(1,1-dimethylethyl)dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -518060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     677.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-185530.0
 }

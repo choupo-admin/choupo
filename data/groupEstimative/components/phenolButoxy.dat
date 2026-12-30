@@ -35,6 +35,7 @@ groups
 aliases     ( "2-butoxyphenol" "o-butoxyphenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -322730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     476.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-113890.0
 }

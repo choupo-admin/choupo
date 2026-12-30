@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopropylidenecyclopropane" "cyclopropane cyclopropylidene-" "cyclopropane,cyclopropylidene-" "bicyclopropylidene(8ci); 1,1'-bicyclopropylidene; cyclopropylidenecyclopropane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   53950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     244.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=147260.0
 }

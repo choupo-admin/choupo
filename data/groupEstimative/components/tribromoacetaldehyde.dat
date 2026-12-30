@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,2-tris(bromanyl)ethanal" "bromal" "acetaldehyde, tribromo-" "2,2,2-tribromoacetaldehyde" "acetaldehyde, 2,2,2-tribromo-" "bromal (6ci)" "2,2,2-tribromoethanal" "2,2-tribromoacetaldehyde" "acetaldehyde,2,2,2-tribromo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -99950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     366.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-87760.0
 }

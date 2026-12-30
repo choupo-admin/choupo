@@ -35,6 +35,7 @@ groups
 aliases     ( "(1r,2s)-2-azanylcyclohexane-1-carboxamide" "cyclohexanecarboxamide,2-amino-, (1r,2s)-rel-" "(1r,2s)-2-aminocyclohexane-1-carboxamide" "(2s,1r)-2-aminocyclohexanecarboxamide" "cyclohexanecarboxamide,2-amino-, cis- (8ci); cis-2-aminocyclohexanecarboxamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -198830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     485.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=28780.0
 }

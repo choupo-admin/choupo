@@ -35,6 +35,7 @@ groups
 aliases     ( "propan-2-yl nonanoate" "isopropyl nonanoate" "isopropyl nonan-1-oate" "nonanoic acid, 1-methylethyl ester" "isopropyl pelargonate" "nonanoic acid,1-methylethyl ester" "nonanoicacid, isopropyl ester (8ci); isopropyl nonanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -613570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     665.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-262650.0
 }

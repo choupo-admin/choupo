@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-bis(bromanyl)propanediamide" "2,2-dibromomalonamide" "2,2-dibromopropanediamide" "propanediamide, 2,2-dibromo-" "dibromo malonamide" "dibromomalonic diamide" "dibromomalonic acid diamide" "propanediamide,2,2-dibromo-" "dibromomethane-1,1-dicarboxamide" "malonamide,2,2-dibromo- (7ci);2,2-dibromopropanediamide;dibromomalonic acid diamide;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -218920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     492.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-119080.0
 }

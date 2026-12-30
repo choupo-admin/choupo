@@ -35,6 +35,7 @@ groups
 aliases     ( "(2r)-2-oxidanyl-3-phenyl-propanoic acid" "d-(+)-phenyllactic acid" "(r)-2-hydroxy-3-phenylpropionic acid" "(r)-(+)-3-phenyllactic acid" "(r)-2-hydroxy-3-phenylpropanoic acid" "(2r)-2-hydroxy-3-phenylpropanoic acid" "d-(+)-3-phenyllactic acid" "(r)-3-phenyllactic acid" "l-2-hydroxy-3-phenyl-propionic acid" "benzenepropanoic acid, alpha-hydroxy-" "(2s)-2-hydroxy-3-phenylpropanoic acid" "l-3-phenyllactate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -500340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     494.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-345860.0
 }

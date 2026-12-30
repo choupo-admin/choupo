@@ -35,6 +35,7 @@ groups
 aliases     ( "p-dimethoxybenzene" "hydroquinone dimethyl ether" "p-methoxyanisole" "benzene, 1,4-dimethoxy-" "benzene, p-dimethoxy-" "quinol dimethyl ether" "dimethylhydroquinone ether" "dimethyl ether hydroquinone" "usaf an-9" "dimethyl hydroquinone" "1,4-dimethoxybenzol" "anisole, p-methoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -247830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     377.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-90740.0
 }

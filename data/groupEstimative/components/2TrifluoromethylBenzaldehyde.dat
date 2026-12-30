@@ -40,6 +40,7 @@ groups
 aliases     ( "2-trifluoromethylbenzaldehyde" "o-(trifluoromethyl)benzaldehyde" "alpha,alpha,alpha-trifluoro-o-tolualdehyde" "ortho-trifluoromethyl-benzaldehyde" "otf-bad" "benzaldehyde, 2-(trifluoromethyl)-" "o-trifluoromethylbenzaldehyde" "2-(trifluoromethyl)-benzaldehyde" "benzotrifluoride-2-carbaldehyde" "a,a,a-trifluoro-o-tolualdehyde" "o-tolualdehyde, .alpha.,.alpha.,.alpha.-trifluoro-" "vhr bxfff" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -504020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     492.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-418370.0
 }

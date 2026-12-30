@@ -35,6 +35,7 @@ groups
 aliases     ( "didecyl 2,2,4-trimethylhexanedioate" "hexanedioic acid, 2,2,4-trimethyl-, didecyl ester" "hexanedioic acid, 2,2,4-trimethyl-, 1,6-didecyl ester" "didecyl 2,4,4-trimethyladipate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1290480.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1339.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-427040.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-methylphenyl) undec-10-enoate" "10-undecenoic acid, 4-methylphenyl ester" "p-cresyl 10-undecylenate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -381640.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     791.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-19070.0
 }

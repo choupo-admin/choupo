@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-oxidanylidenechromene-3-carboxylate" "ethyl 3-coumarincarboxylate" "ethyl 2-oxo-2h-chromene-3-carboxylate" "ethyl coumarin-3-carboxylate" "3-ethoxycarbonylcoumarin" "coumarin-3-carboxylic acid ethyl ester" "ethyl 2-oxochromene-3-carboxylate" "1,2-benzopyran-2-one-3-carboxylic acid, ethyl ester" "2h-1-benzopyran-3-carboxylic acid, 2-oxo-, ethyl ester" "thyl 3-coumarincarboxylate" "ethylcoumarin-3-carboxylate" "2-oxo-2h, ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -554900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     502.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-366910.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-ethenoxyhexane" "hexane, 1-(ethenyloxy)-" "1-(vinyloxy)hexane" "vinyl hexyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -215240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     474.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-680.0
 }

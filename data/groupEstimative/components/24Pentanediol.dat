@@ -35,6 +35,7 @@ groups
 aliases     ( "pentane-2,4-diol" "2,4-amylene glycol" "isoamylene alcohol" "pentanediol-2,4" "(2r,4r)-(-)-pentanediol" "2,4-amyleneglycol" "(r*,s*)-pentane-2,4-diol" "dl-2,4-pentanediol" "2,4-dihydroxypentane" "(r*,r*)-pentane-2,4-diol" "(2r,4r)-2,4-pentanediol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -461550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     433.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-287300.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4-dimethoxy-6-oxidanyl-benzoic acid" "4,6-dimethoxy-2-hydroxybenzoic acid" "4,6-dimethoxysalicylic acid" "benzoic acid,2-hydroxy-4,6-dimethoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -807520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     489.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-590480.0
 }

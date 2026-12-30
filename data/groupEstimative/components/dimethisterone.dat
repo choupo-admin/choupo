@@ -35,6 +35,7 @@ groups
 aliases     ( "(6s,8r,9s,10r,13s,14s,17s)-6,10,13-trimethyl-17-oxidanyl-17-prop-1-ynyl-2,6,7,8,9,11,12,14,15,16-decahydro-1h-cyclopenta[a]phenanthren-3-one" "dimethisteron" "dimethisterone anhydrous" "secrosteron" "lutogan" "dimetisterone [dcit]" "6a,21-dimethylethisterone" "dimethisterone [progestins]" "dimethisteronum [inn-latin]" "6-alpha,21-dimethylethisterone" "6-alpha-methyl-17-(1-propynyl)testosterone" "6-alpha-methyl-17-alpha-propynyltestosterone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -244270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     772.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=249400.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(1,2,3,4,4a,5,6,7,8,8a-decahydronaphthalen-2-yl)ethanol" "decahydro-alpha-methylnaphthalene-2-methanol" "2-naphthalenemethanol, decahydro-alpha-methyl-" "2-naphthalenemethanol, decahydro-.alpha.-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -347900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     521.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-23710.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "3-prop-2-enoxypropane-1,2-diol" "ether, allyl glyceryl" "glycerol alpha-monoallyl ether" "3-(allyloxy)propane-1,2-diol" "3-(allyloxy)propanediol" "glycerol alpha-allyl ether" "1-allyloxy-2,3-propanediol" "glycerol 1-allylether" "glycerin 1-allyl ether" "glycerol 1-allyl ether" "glycerol-1-allyl ether" "alpha-allyl glycerol ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -483700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     488.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-293600.0
 }

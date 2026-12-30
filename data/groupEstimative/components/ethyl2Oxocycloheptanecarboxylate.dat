@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-oxidanylidenecycloheptane-1-carboxylate" "ethyl 2-oxo-cycloheptanecarboxylate" "ethyl 2-oxocycloheptane-1-carboxylate" "2-oxo-cycloheptane-1-carboxylic acid ethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -656550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     507.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-387290.0
 }

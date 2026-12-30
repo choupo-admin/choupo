@@ -35,6 +35,7 @@ groups
 aliases     ( "2-trifluoromethyl-pyridine" "2-trifluoromethylpyridine" "alpha,alpha,alpha-trifluoro-2-picoline" "2-(cf3)-pyridine" "2-trifluoromethyl pyridine" "2-(trifluoromethyl)-pyridine" "pyridine, 2-(trifluoromethyl)-" "2-(1,1,1-trifluoromethyl)pyridine" "6-fluoro-2-methyl-benzo[d][1,3]oxazin-4-one" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -494930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     352.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-392490.0
 }

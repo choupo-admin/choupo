@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylbut-2-enal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   8650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     447.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=117880.0
 }

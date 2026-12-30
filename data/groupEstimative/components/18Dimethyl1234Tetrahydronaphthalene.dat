@@ -35,6 +35,7 @@ groups
 aliases     ( "1,8-dimethyl-[1,2,3,4-tetrahydronaphthalene]" "naphthalene, 1,2,3,4-tetrahydro-1,8-dimethyl-" "1,8-dimethyltetralin" "naphthalene,1,2,3,4-tetrahydro-1,8-dimethyl-" "(?a'a a'a currency)-1,8-dimethyltetralin;1,8-dimethyl-1,2,3,4-tetrahydronaphthalene; 1,8-dimethyltetralin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -10780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     434.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=191960.0
 }

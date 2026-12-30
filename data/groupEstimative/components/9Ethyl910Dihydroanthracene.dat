@@ -35,6 +35,7 @@ groups
 aliases     ( "anthracene, 9-ethyl-9,10-dihydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   155510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     443.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=362250.0
 }

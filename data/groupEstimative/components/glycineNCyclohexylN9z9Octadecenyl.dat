@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[cyclohexyl(octadec-9-enyl)amino]ethanoic acid" "glycine, n-cyclohexyl-n-(9z)-9-octadecen-1-yl-" "2-[cyclohexyl(octadec-9-enyl)amino]acetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -691170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1200.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=39580.0
 }

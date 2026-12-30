@@ -35,6 +35,7 @@ groups
 aliases     ( "(1s,2r)-2-bromanylcyclohexan-1-ol" "cyclohexanol, 2-bromo-, cis-" "(1s,2r)-2-bromocyclohexan-1-ol" "(1s,2r)-2-bromo-cyclohexanol" "(1s,2r)-2-bromocyclohexanol;bromocyclohexanol, cis-2-;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -259090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     418.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-106120.0
 }

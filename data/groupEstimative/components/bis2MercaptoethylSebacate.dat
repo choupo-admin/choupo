@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(2-sulfanylethyl) decanedioate" "bis(2-sulfanylethyl) sebacate" "decanedioic acid, bis(2-mercaptoethyl) ester" "decanedioic acid, 1,10-bis(2-mercaptoethyl) ester" "bis(2-mercaptoethyl) 1,10-decanedioate" "decanedioic acid,1,10-bis(2-mercaptoethyl) ester" "decanedioicacid, bis(2-mercaptoethyl) ester (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -889890.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     928.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-494960.0
 }

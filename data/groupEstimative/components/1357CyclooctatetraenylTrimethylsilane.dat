@@ -40,6 +40,7 @@ groups
 aliases     ( "cyclooctatetraenyl(trimethyl)silane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -100000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     607.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=55150.0
 }

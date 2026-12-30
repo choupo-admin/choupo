@@ -35,6 +35,7 @@ groups
 aliases     ( "(5-methyl-2-propan-2-yl-cyclohexyl) 2-phenylethanoate" "l-menthyl phenylacetate" "(-)-menthyl phenylacetate" "2-isopropyl-5-methylcyclohexyl phenylacetate" "phenylacetic acid,(-)-menthyl ester" "menthol phenylacetate, (1r,3r,4s)-(-)-" "(1r-(1alpha,2beta,5alpha))-p-menthyl phenylacetate" "benzeneacetic acid, (1r,2s,5r)-5-methyl-2-(1-methylethyl)cyclohexyl ester" "benzeneacetic acid, 5-methyl-2-(1-methylethyl)cyclohexyl ester, (1r-(1-alpha,2-beta,5-alpha))-" "benzeneacetic acid, 5-methyl-2-(1-methylethyl)cyclohexyl ester, (1theta-(1alpha,2beta,5alpha))-" "(5-methyl-2-propan-2-ylcyclohexyl) 2-phenylacetate" "phenylacetic acid, (-)-menthyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -487240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     677.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-90690.0
 }

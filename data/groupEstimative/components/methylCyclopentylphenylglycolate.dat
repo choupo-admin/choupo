@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 2-cyclopentyl-2-oxidanyl-2-phenyl-ethanoate" "methyl 2-cyclopentyl-2-hydroxy-2-phenylacetate" "methylcyclopentylphenylglycolate" "cyclopentyl(hydroxy)phenylacetic acid, methyl ester" "methylcyclopentyl(hydroxy)phenylacetat" "benzeneacetic acid, .alpha.-cyclopentyl-.alpha.-hydroxy-, methyl ester" "methyl cyclopentyl phenyl glycolate" "methyl-alpha-phenylcyclopentylglycolate" "(s)-2-cyclopentyl-2-methoxy-2-phenylacetic acid" "methyl-2-cyclopentyl-2-hydroxy-2-phenylacetate" "benzeneacetic acid, a-cyclopentyl-a-hydroxy-, methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -513540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     607.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-228390.0
 }

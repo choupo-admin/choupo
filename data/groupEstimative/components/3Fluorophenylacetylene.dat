@@ -35,6 +35,7 @@ groups
 aliases     ( "1-ethynyl-3-fluoranyl-benzene" "1-ethynyl-3-fluorobenzene" "3'-fluorophenylacetylene" "3'-fluorophenyl acetylene" "3-fc6h4cch" "3-fluorophenyl acetylene" "3-ethynyl-1-fluorobenzene" "1-ethynyl-3-fluoro-benzene" "benzene,1-ethynyl-3-fluoro-" "benzene, 1-ethynyl-3-fluoro-" "(3-fluorophenyl)ethyne;(m-fluorophenyl)acetylene;1-ethynyl-3-fluorobenzene;3-fluoroethynylbenzene;3-fluorophenylacetylene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   112400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     356.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=147520.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-chloranyl-2-methoxy-5-methyl-aniline" "chlorocresidine" "o-anisidine, 4-chloro-5-methyl-" "4-chloro-2-methoxy-5-methylphenylamine" "benzenamine,4-chloro-2-methoxy-5-methyl-" "4-chloro-2-methoxy-5-methylaniline, 85%" "o-anisidine,4-chloro-5-methyl- (7ci,8ci);2-methoxy-4-chloro-5-methylaniline;4-chloro-2-methoxy-5-methylaniline;4-chloro-2-methoxy-5-methylbenzenamine;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -120500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     438.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=49520.0
 }

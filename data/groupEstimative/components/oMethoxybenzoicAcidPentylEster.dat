@@ -35,6 +35,7 @@ groups
 aliases     ( "pentyl 2-methoxybenzoate" "benzoic acid, 2-methoxy-, pentyl ester" "pentyl o-anisate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -536090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     612.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-254010.0
 }

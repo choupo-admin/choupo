@@ -35,6 +35,7 @@ groups
 aliases     ( "butan-2-yl 2,2-dimethylpropanoate" "propanoic acid, 2,2-dimethyl-, 1-methylpropyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -560400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     509.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-285070.0
 }

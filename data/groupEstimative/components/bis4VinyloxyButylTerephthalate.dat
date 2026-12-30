@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(4-ethenoxybutyl) benzene-1,4-dicarboxylate" "1,4-benzenedicarboxylicacid, 1,4-bis[4-(ethenyloxy)butyl] ester" "1,4-benzenedicarboxylic acid, bis(4-(ethenyloxy)butyl) ester" "1,4-benzenedicarboxylic acid, bis[4-(ethenyloxy)butyl] ester" "1,4-benzenedicarboxylic acid, 1,4-bis(4-(ethenyloxy)butyl) ester" "1,4-benzenedicarboxylic acid, 1,4-bis[4-(ethenyloxy)butyl] ester" "1,4-benzenedicarboxylicacid, bis[4-(ethenyloxy)butyl] ester (9ci); bis[4-(vinyloxy)butyl] terephthalate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -879210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     938.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-434760.0
 }

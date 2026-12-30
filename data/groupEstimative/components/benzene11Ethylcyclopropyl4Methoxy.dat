@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(1-ethylcyclopropyl)-4-methoxy-benzene" "1-(1-ethylcyclopropyl)-4-methoxybenzene" "benzene, 1-(1-ethylcyclopropyl)-4-methoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -110130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     501.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=103200.0
 }

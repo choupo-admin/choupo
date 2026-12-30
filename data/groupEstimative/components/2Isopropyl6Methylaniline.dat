@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methyl-6-propan-2-yl-aniline" "6-isopropyl-o-toluidine" "6-methyl-2-(methylethyl)phenylamine" "2-amino-3-methylcumene" "2-amino-3-isopropyltoluene" "2-methyl-6-isopropylaniline" "2-isopropyl-6-methylbenzenamine" "2-methyl-6-propan-2-ylaniline" "aniline, 2-isopropyl-6-methyl-" "2-methyl-6-(prop-2-yl)aniline" "benzenamine,2-methyl-6-(1-methylethyl)-" "benzenamine, 2-methyl-6-(1-methylethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -7630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     468.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=190480.0
 }

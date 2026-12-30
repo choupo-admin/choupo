@@ -40,6 +40,7 @@ groups
 aliases     ( "(e)-4-oxidanylidene-4-(3-triethoxysilylpropylamino)but-2-enoic acid" "2-butenoic acid, 4-oxo-4-((3-(triethoxysilyl)propyl)amino)-, (2z)-" "2-butenoic acid, 4-oxo-4-[[3-(triethoxysilyl)propyl]amino]-, (2z)-" "4-oxo-4-((3-(triethoxysilyl)propyl)amino)-2-butenoic acid" "(e)-4-oxo-4-(3-triethoxysilylpropylamino)-2-butenoic acid" "(e)-4-oxo-4-(3-triethoxysilylpropylamino)but-2-enoic acid" "4-oxo-4-((3-(triethoxysilyl)propyl)amino)-2-butenoic acid (z)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1112090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     936.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-664400.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-dimethoxy-3,3-dimethylbutane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -490390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     412.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-187840.0
 }

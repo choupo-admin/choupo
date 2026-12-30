@@ -35,6 +35,7 @@ groups
 aliases     ( "peri-dinaphthalene" "perilene" "dibenz[de,kl]anthracene" "alpha-perylene" "dibenz(de,kl)anthracene" "perylen" "u738" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   464810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     372.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=621880.0
 }

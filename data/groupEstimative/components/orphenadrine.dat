@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethyl-2-[(2-methylphenyl)-phenyl-methoxy]ethanamine" "disipal" "o-methyldiphenhydramine" "brocadisipal" "orphenedrine" "biorphen" "orphenadine" "orphenadrin" "2-methyldiphenhydramine" "mephenamine" "o-monomethyldiphenhydramine" "orfenadrina" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -23230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     655.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=319210.0
 }

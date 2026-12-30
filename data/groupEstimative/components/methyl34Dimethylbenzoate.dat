@@ -35,6 +35,7 @@ groups
 aliases     ( "benzoic acid, 3,4-dimethyl-, methyl ester" "4-(methoxycarbonyl)-o-xylene" "5-fluoro-pyridine-2-carbonitrile" "benzoic acid, 3,4-dimethyl-, methyl ester;3,4-dimethylbenzoic acid methyl ester;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -353420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     478.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-183900.0
 }

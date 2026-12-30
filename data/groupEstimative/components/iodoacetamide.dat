@@ -35,6 +35,7 @@ groups
 aliases     ( "2-iodanylethanamide" "2-iodoacetamide" "surauto" "monoiodoacetamide" "alpha-iodoacetamide" "usaf d-1" "2-iodo-acetamide" "n-(3-methoxy-4-butoxybenzyl)thiobarbituric acid" "iodoacetoamide" "anti-mek" "sjyhcaviktp@" ".alpha.-iodoacetamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -86530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     367.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-38390.0
 }

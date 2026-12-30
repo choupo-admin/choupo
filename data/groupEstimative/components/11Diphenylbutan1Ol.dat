@@ -35,6 +35,7 @@ groups
 aliases     ( "benzhydrol, alpha-propyl-" "benzhydrol, .alpha.-propyl-," "1,1-diphenyl-1-butanol" "benzenemethanol, a-phenyl-a-propyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -61490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     578.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=174680.0
 }

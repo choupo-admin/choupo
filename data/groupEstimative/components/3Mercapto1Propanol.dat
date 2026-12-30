@@ -35,6 +35,7 @@ groups
 aliases     ( "3-sulfanylpropan-1-ol" "1-propanol, 3-mercapto-" "3-mercaptopropanol" "3-hydroxypropanethiol" "3-sulfanyl-1-propanol" "3-hydroxypropyl mercaptan" "mercaptopropanol" "shlsslvzxjbvhe-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -219000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     386.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-133050.0
 }

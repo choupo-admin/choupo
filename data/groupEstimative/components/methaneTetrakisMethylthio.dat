@@ -35,6 +35,7 @@ groups
 aliases     ( "tetrakis(methylsulfanyl)methane" "tetrakis(methylthio)methane" "orthocarbonic acid, tetramethyl ester" "orthocarbonic acid, tetrathio-, tetramethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   12200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     557.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=126540.0
 }

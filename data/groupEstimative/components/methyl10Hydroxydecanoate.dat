@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 10-oxidanyldecanoate" "10-hydroxydecanoic acid, methyl ester" "pd/c" "10-hydroxy-decanoic acid methyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -739880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     686.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-405450.0
 }

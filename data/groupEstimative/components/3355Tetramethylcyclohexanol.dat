@@ -35,6 +35,7 @@ groups
 aliases     ( "3,3,5,5-tetramethylcyclohexan-1-ol" "3,3,5,5-tetramethyl cyclohexanol-1" "piqxiihpqbqvtp-uhfffaoysa-" "cyclohexanol,3,3,5,5-tetramethyl-" "3,3,5,5-tetramethyl-1-cyclohexanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -357840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     620.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-105450.0
 }

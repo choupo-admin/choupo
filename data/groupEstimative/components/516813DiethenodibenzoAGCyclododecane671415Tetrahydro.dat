@@ -35,6 +35,7 @@ groups
 aliases     ( "anti-(5,16:8,13)-diethenodibenzo[a,g] cyclododecene 6,7,14,15-tetrahydro-" "ghl.pd_mitscher_leg0.113" "5,16:8,13-diethenodibenzo[a,g]cyclododecene,6,7,14,15-tetrahydro-" "anti-(5,16:8,13)-dthenodibenzo(a,g)cyclododecene, 6,7,14,15-tetrahydro-" "syn-(5,16:8,13)-diethenodibenzo[a,g]cyclododecene 6,7,14,15-tetrahydro-" "6,7,14,15-tetrahydro-5,16:8,13-di(ethanediylidene)dibenzo[a,g][12]annulene" "syn-(5,16:8,13)-diethenodibenzo(a,g)cyclododecene, 6,7,14,15-tetrahydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   357610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     607.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=607160.0
 }

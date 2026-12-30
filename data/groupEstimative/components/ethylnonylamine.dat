@@ -35,6 +35,7 @@ groups
 aliases     ( "n-ethylnonan-1-amine" "agn-pc-02o901" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -216900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     625.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=131130.0
 }

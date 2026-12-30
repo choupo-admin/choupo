@@ -35,6 +35,7 @@ groups
 aliases     ( "butyl prop-2-enoate;ethenyl ethanoate;(z)-4-methoxy-4-oxidanylidene-but-2-enoic acid" "2-butenedioic acid (2z)-, monomethyl ester, polymer with butyl 2-propenoate and ethenyl acetate" "butyl acrylate, vinyl acetate, monomethyl maleate polymer" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1530840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1185.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1144800.0
 }

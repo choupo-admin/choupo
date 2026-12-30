@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethyl-2-pyridin-2-yloxy-ethanamine" "2-(2-pyridyloxy)ethyl(dimethyl)amine" "n,n-dimethyl-2-pyridin-2-yloxyethanamine" "ethanamine,n,n-dimethyl-2-(2-pyridinyloxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -24460.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     440.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=220140.0
 }

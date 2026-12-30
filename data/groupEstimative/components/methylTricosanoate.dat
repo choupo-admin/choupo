@@ -35,6 +35,7 @@ groups
 aliases     ( "tricosanoic acid, methyl ester" "tricosanoic acid methyl ester" "methyltricosanoate;" "tricosanoic acid,methyl ester" "tricosanoic acid methyl ester, n-" "ffdf5aad-7f50-410b-ae3f-fafbe527e4bc" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -855970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1142.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-159170.0
 }

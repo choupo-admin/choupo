@@ -35,6 +35,7 @@ groups
 aliases     ( "2-pentan-2-yl-6-propan-2-yl-phenol" "phenol, 2-isopropyl-6-(1-methylbutyl)-" "2-pentan-2-yl-6-propan-2-ylphenol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -295100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     596.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=10280.0
 }

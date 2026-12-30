@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n,n',n'-tetrakis(2-oxidanylpropyl)hexanediamide" "hexanediamide, n,n,n',n'-tetrakis(2-hydroxypropyl)-" "hexanediamide, n1,n1,n6,n6-tetrakis(2-hydroxypropyl)-" "n,n,n',n'-tetrakis(2-hydroxypropyl)adipamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1134990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1108.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-492640.0
 }

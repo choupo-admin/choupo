@@ -35,6 +35,7 @@ groups
 aliases     ( "4,4-bis(4-aminophenyl)-1-butoxy-butan-2-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -233440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     856.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=209280.0
 }

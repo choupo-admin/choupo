@@ -35,6 +35,7 @@ groups
 aliases     ( "phenyl 4-azanyl-2-oxidanyl-benzoate" "fenamisal" "phenyl pas" "tebamyn" "tebanyl" "p-aminosalol" "tebamin-leo" "pheny-pas-tebamin" "tebamin" "phenyl aminosalicylate" "phenyl-pas-tebamin" "phenyl p-aminosalicylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -310860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     572.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-124770.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "phenyl 2-oxidanylbenzoate" "salol" "phenyl 2-hydroxybenzoate" "phenol salicylate" "salphenyl" "musol" "salicylic acid, phenyl ester" "2-phenoxycarbonylphenol" "benzoic acid, 2-hydroxy-, phenyl ester" "phenyl-2-hydroxybenzoate" "2-hydroxybenzoic acid phenyl ester" "2-hydroxy-benzoic acid phenyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -333180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     527.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-181590.0
 }

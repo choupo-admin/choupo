@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methoxy-2-(4-methoxypyridin-2-yl)pyridine" "4,4'-dimethoxy-2,2'-bipyridine" "4,4'-dimethoxy-[2,2']bipyridinyl" "4-4'-dimethoxy-2-2'-bipyridine" "4-methoxy-2-(4-methoxy(2-pyridyl))pyridine" "4-methoxy-2-(4-methoxy-2-pyridinyl)pyridine" "4-4 inverted exclamation marka-dimethoxy-2-2 inverted exclamation marka-bipyridine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -39750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     446.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=199820.0
 }

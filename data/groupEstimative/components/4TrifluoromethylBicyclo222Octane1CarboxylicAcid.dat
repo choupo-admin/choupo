@@ -35,6 +35,7 @@ groups
 aliases     ( "bicyclo[2.2.2]octane-1-carboxylic acid, 4-(trifluoromethyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1033320.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     653.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-805860.0
 }

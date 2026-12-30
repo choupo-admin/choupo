@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6,10,15,19,23-hexamethyltetracos-7-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -576990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1260.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=267300.0
 }

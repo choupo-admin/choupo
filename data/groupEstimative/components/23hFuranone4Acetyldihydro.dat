@@ -35,6 +35,7 @@ groups
 aliases     ( "4-ethanoyloxolan-2-one" "3-acetylbutyrolactone" "4-acetyloxolan-2-one" "4-acetyl-4,5-dihydro-2(3h)-furanone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -524230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     377.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-378900.0
 }

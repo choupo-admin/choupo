@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4,5-tris(chloranyl)aniline" "benzenamine, 2,4,5-trichloro-" "aniline, 2,4,5-trichloro-" "2,4,5-trichlorophenylamine" "2,5-trichloroaniline" "aniline,4,5-trichloro-" "benzenamine,4,5-trichloro-" "2,4,5-trichloro-benzenamine" "aniline, 2,4,5-trichloro- (8ci)" "p327" "1-amino-2,4,5-trichloro-benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   21520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     416.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=113820.0
 }

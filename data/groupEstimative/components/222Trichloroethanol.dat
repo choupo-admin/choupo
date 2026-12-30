@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,2-tris(chloranyl)ethanol" "trichloroethanol" "trichloroethyl alcohol" "trichlorethanol" "ethanol, 2,2,2-trichloro-" "(hydroxymethyl)trichloromethane" "2,2,2-trichloro-1-ethanol" "2,2,2-trichloroethyl alcohol" ".beta.,.beta.,.beta-trichloroethanol" "2,2-trichloroethanol" ".beta.-trichloroethanol" "2,2,2-trichloro-ethanol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -292810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     346.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-203810.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "prop-2-enal" "acrylaldehyde" "acrylic aldehyde" "propenal" "allyl aldehyde" "ethylene aldehyde" "acraldehyde" "aqualin" "magnacide h" "acquinite" "aqualine" "slimicide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -65400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     286.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-37300.0
 }

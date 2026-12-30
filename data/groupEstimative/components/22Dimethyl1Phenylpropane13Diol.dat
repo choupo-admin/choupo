@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2-dimethyl-1-phenyl-propane-1,3-diol" "2,2-dimethyl-1-phenyl-1,3-propanediol" "1,3-propanediol,2,2-dimethyl-1-phenyl-" "1,3-propanediol, 2,2-dimethyl-1-phenyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -352330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     531.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-119090.0
 }

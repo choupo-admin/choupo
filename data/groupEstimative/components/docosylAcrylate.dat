@@ -35,6 +35,7 @@ groups
 aliases     ( "docosyl prop-2-enoate" "2-propenoic acid, docosyl ester" "behenyl acrylate" "2-propenoic acid docosyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -751180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1176.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-62910.0
 }

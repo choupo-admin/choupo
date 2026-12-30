@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanyl-2-chloranyl-ethanoic acid" "acetic acid, bromochloro-" "2-bromo-2-chloroacetic acid" "chlorobromoacetic acid" "bromo(chloro)acetic acid" "bromochloracetic acid" "brch(cl)cooh" "bromochloroethanoic acid" "brch(cl)co2h" "2-bromo-2-chloroethanoic acid" "water disinfection byproducts(bromochloroacetic acid)" "aceticacid, bromochloro- (7ci,8ci,9ci); bromochloroacetic acid; chlorobromoaceticacid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -429570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     361.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-378000.0
 }

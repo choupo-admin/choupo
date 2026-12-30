@@ -35,6 +35,7 @@ groups
 aliases     ( "3-methyl-n-(3-methylbutyl)butan-1-amine" "diisoamylamine" "di(3-methylbutyl)amine" "1-butanamine, 3-methyl-n-(3-methylbutyl)-" "bis(3-methylbutyl)amine" "spvvmxmtsodfpu-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -206820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     567.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=117830.0
 }

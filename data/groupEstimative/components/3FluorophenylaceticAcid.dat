@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(3-fluorophenyl)ethanoic acid" "m-fluorophenylacetic acid" "2-(3-fluorophenyl)acetic acid" "3-fluorophenlacetic acid" "3-fluorophenyl acetic acid" "(3-fluorophenyl)acetic acid" "benzeneacetic acid, 3-fluoro-" "3-fluorophenylaceticacid" "(m-fluorophenyl)acetic acid" "acetic acid, (m-fluorophenyl)-" "qv1r cf" "2-(3-fluorophenyl)acetic acid;(3-fluorophenyl)acetic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -529770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     439.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-419460.0
 }

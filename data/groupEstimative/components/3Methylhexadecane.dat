@@ -35,6 +35,7 @@ groups
 aliases     ( "hexadecane, 3-methyl-" "14-methylhexadecane;3-methylhexadecane; anteisoheptadecane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -399490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     808.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=89820.0
 }

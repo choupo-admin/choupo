@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethynyl-phenol" "phenol, 2-ethynyl-" "phenol,2-ethynyl-" "o-ethynylphenol;o-hydroxyphenylacetylene;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   142670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     357.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=197340.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n,n',n'-tetramethylethane-1,2-diamine" "n,n,n',n'-tetramethylethylenediamine" "tmeda" "1,2-bis(dimethylamino)ethane" "tetramethyldiaminoethane" "tetrameen" "1,2-ethanediamine, n,n,n',n'-tetramethyl-" "tetramethylethylenediamine" "propamine d" "ethylenediamine, n,n,n',n'-tetramethyl-" "tetramethyl ethylene diamine" "1,2-bis-(dimethylamino)ethane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -32110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     421.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=221200.0
 }

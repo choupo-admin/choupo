@@ -35,6 +35,7 @@ groups
 aliases     ( "3-[[3-(2-ethylhexoxy)-3-oxidanylidene-propyl]sulfanyl-phenyl-methyl]sulfanylpropanoic acid" "1-(2-ethylhexyl) 3-((((2-carboxyethyl)thio)phenylmethyl)thio)propionate" "1-(2-ethylhexyl) 3-[[[(2-carboxyethyl)thio]phenylmethyl]thio]propionate" "propanoic acid, 3-((((2-carboxyethyl)thio)phenylmethyl)thio)-, 1-(2-ethylhexyl) ester" "propanoic acid, 3-[[[(2-carboxyethyl)thio]phenylmethyl]thio]-, 1-(2-ethylhexyl) ester" "propanoic acid, 3,3'-((phenylmethylene)bis(thio))bis-, mono(2-ethylhexyl) ester" "2-ethylhexyl hydrogen 3,3'-((phenylmethylene)bis(thio))dipropionate" "bis(carboxyethane-2-thio)phenyl methylene, mono(2-ethylhexyl) ester" "3-[[3-(2-ethylhexoxy)-3-oxopropyl]sulfanyl-phenylmethyl]sulfanylpropanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -834610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1075.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-354570.0
 }

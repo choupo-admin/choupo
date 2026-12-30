@@ -35,6 +35,7 @@ groups
 aliases     ( "2-hexyl-1,1-dimethyl-cyclopropane" "2-hexyl-1,1-dimethylcyclopropane" "1,1-dimethyl-2-hexyl-cyclopropane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -202670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     521.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=89290.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-tert-butylphenyl)methyl ethanoate" "4-tert-butylbenzyl acetate" "benzenemethanol, 4-(1,1-dimethylethyl)-, acetate" "benzenemethanol, 4-(1,1-dimethylethyl)-, 1-acetate" "(4-tert-butylphenyl)methyl acetate" "acetic acid, p-(tert-butyl)benzyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -412620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     562.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-146170.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "4-methoxy-n-methyl-aniline" "n-methyl-p-anisidine" "n-methyl-4-anisidine" "p-anisidine, n-methyl-" "benzenamine, 4-methoxy-n-methyl-" "n-methyl-p-ansidine" "n-methyl-4-methoxyaniline" "4-methoxy-n-methylbenzenamine" "1-methylamino-4-methoxybenzene" "p-methoxy-n-methylaniline" "p-anisidine, n-methyl- (8ci)" "benzenamine, 4-methoxy-n-methyl- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -62140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     406.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=103650.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-bis(prop-2-enyl)phenol" "phenol, 2,6-diallyl-" "2,6-diallyl-phenol" "phenol, 2,6-diallyl-," "2,6-diallyl phenol" "phenol, 2,6-di-2-propenyl-" "phenol, 2,6-di-2-propenyl- (9ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   7600.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     528.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=174000.0
 }

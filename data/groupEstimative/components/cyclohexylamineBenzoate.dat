@@ -35,6 +35,7 @@ groups
 aliases     ( "benzoic acid;cyclohexanamine" "cyclohexylammonium benzoate" "cyclohexanamine benzoate" "benzoic acid, compd. with cyclohexanamine (1:1)" "benzoic acid, compd. with cyclohexylamine (1:1)" "n-cyclohexylammonium benzoate" "benzoic acid, compound with cyclohexylamine (1:1)" "benzoic acid; cyclohexanamine" "benzoic acid, compd. with cyclohexylamine (1:1) (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -448900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     737.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-186780.0
 }

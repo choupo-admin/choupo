@@ -35,6 +35,7 @@ groups
 aliases     ( "(z)-3-(4-bromophenyl)-n-methyl-3-pyridin-3-yl-prop-2-en-1-amine" "nomelidinum [inn-latin]" "(z)-3-(4-bromphenyl)-n-methyl-3-(3-pyridyl)allylamin" "(z)-3-(1-(p-bromophenyl)-3-(methylamino)propenyl)pyridine" "(z)-3-[1-(p-bromophenyl)-3-(methylamino)propenyl]pyridine" "nomelidina" "nomelidinum" "enediyne antibiotics" "nomelidine [inn]" "norzimelidine, (z)-isomer" "(z)-3-(4-bromophenyl)-n-methyl-3-pyridin-3-ylprop-2-en-1-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   328680.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     614.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=543040.0
 }

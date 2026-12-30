@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohexene, 1-methoxy-" "ether, 1-cyclohexen-1-yl methyl" "1-methoxy-cyclohexene" "cyclohexene, methoxy-" "1-methoxycyclohex-1-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -199060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     408.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-44450.0
 }

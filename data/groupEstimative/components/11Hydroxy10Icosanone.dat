@@ -35,6 +35,7 @@ groups
 aliases     ( "11-oxidanylicosan-10-one" "11-hydroxyicosan-10-one" "10-eicosanone,11-hydroxy-" "10-eicosanone, 11-hydroxy-" "11-hydroxy-10-eicosanone;decanoin" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -726220.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1003.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-150660.0
 }

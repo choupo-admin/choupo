@@ -35,6 +35,7 @@ groups
 aliases     ( "11-phenylundecanoic acid" "benzeneundecanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -507950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     764.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-139240.0
 }

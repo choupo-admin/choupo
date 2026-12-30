@@ -35,6 +35,7 @@ groups
 aliases     ( "octadecan-1-amine" "1-octadecanamine" "stearylamine" "1-aminooctadecane" "octadecanamine" "stearamine" "n-octadecylamine" "n-stearylamine" "armofilm" "stearyl amine" "1-octadecylamine" "monooctadecylamine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -381060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     908.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=167130.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-ethanoylpent-4-enoate" "ethyl 2-allylacetoacetate" "4-pentenoic acid, 2-acetyl-, ethyl ester" "ethyl .alpha.-allylacetoacetate" "2-acetyl-pent-4-enoic acid ethyl ester" "ethyl alpha-allylacetoacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -538800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     570.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-328990.0
 }

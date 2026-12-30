@@ -35,6 +35,7 @@ groups
 aliases     ( "4,4-diethyl-2,3-dihydro-1h-naphthalene" "naphthalene, 1,1-diethyl-1,2,3,4-tetrahydro" "naphthalene, 1,1-diethyl-1,2,3,4-tetrahydro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -25350.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     587.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=212940.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "[(2r,5s)-5-ethyl-2-methyl-octyl]benzene" "[(2r,5s)-5-ethyl-2-methyloctyl]benzene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -168240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     692.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=199790.0
 }

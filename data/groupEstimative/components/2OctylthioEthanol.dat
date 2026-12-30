@@ -35,6 +35,7 @@ groups
 aliases     ( "2-octylsulfanylethanol" "ethanol, 2-(octylthio)-" "2-hydroxyethyl octyl sulfide" "r-874 phillips" "2-hydroxyethyl n-octyl sulfide" "2-hydroxyethyl-n-octyl sulfide" "2-octylthioethan-1-ol" "2-(oktylthio)ethanol" "2-(octylsulfanyl)ethanol" "2-hydroxyethyl octyl sulphide" "2-(hydroxyethyl)n-octyl sulfide" "t34" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -360090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     657.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-70380.0
 }

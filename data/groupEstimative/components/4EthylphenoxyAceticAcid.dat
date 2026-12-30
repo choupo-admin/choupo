@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(4-ethylphenoxy)ethanoic acid" "2-(4-ethylphenoxy)acetic acid" "4-ethylphenoxyacetic acid" "(4-ethyl-phenoxy)-acetic acid" "acetic acid, (4-ethylphenoxy)-" "acetic acid,2-(4-ethylphenoxy)-" "aceticacid, (4-ethylphenoxy)- (9ci); acetic acid, (p-ethylphenoxy)- (6ci,7ci,8ci);4-ethylphenoxyacetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -507160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     497.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-312810.0
 }

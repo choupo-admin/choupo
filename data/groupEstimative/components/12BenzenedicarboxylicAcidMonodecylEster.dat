@@ -35,6 +35,7 @@ groups
 aliases     ( "2-decoxycarbonylbenzoic acid" "1,2-benzenedicarboxylic acid, 1-decyl ester" "1,2-benzenedicarboxylic acid, monodecyl ester" "decyl hydrogen phthalate" "2-(decyloxycarbonyl)benzoic acid" "2-[(decyloxy)carbonyl]benzoic acid" "1,2-benzenedicarboxylicacid, 1-decyl ester" "1,2-benzenedicarboxylicacid, monodecyl ester (9ci); phthalic acid, monodecyl ester (8ci); decylhydrogen phthalate; monodecyl phthalate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -857340.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     848.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-450820.0
 }

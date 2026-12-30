@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-dimethyl-3-[10-methyl-2-(trifluoromethyl)-9,10-dihydroanthracen-9-yl]propan-1-amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -509050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     662.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-83800.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopentylcarboxylic acid" "cyclopentanoic acid" "cyclopentancarboxylic acid" "cyclopentane carboxylic acid" "cyclopentylmethanoic acid" "carboxycyclopentane" "cyclopentancarbons&#xe4;ure" "cyclopentanecarboxylic" "agn-pc-00jjv8" "cyclopentacarboxylic acid" "cyclopentane,carboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -456960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     392.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-307720.0
 }

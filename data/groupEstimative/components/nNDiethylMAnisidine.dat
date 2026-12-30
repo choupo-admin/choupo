@@ -35,6 +35,7 @@ groups
 aliases     ( "n,n-diethyl-3-methoxy-aniline" "benzenamine, n,n-diethyl-3-methoxy-" "3-diethylamino anisole" "n,n-diethyl-3-methoxyaniline" "3-methoxy-n,n-diethylaniline" "n,n-diethyl-n-(3-methoxyphenyl)amine" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -110000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     499.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=150300.0
 }

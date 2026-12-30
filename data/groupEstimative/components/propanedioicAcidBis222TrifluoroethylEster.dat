@@ -35,6 +35,7 @@ groups
 aliases     ( "bis[2,2,2-tris(fluoranyl)ethyl] propanedioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2016530.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     643.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1775860.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "dipropyl pyridine-2,5-dicarboxylate" "dipropyl isocinchomeronate" "di-n-propyl isocinchomeronate" "2,5-pyridinedicarboxylic acid, dipropyl ester" "di-propylisocinchomeronate" "isocinchomeronic acid, dipropyl ester" "di-n-propyl 2,5-pyridinedicarboxylate" "di-n-propyl-isocinchomeronate" "mgk repellent 326 (van)" "di-n-propyl-isocinchomeronate [german]" "pyridin-2,5-dicarbonsaeure-di-n-propylester" "pyridin-2,5-dicarbonsaeure-di-n-propylester [german]" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -688360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     665.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-382330.0
 }

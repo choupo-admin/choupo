@@ -35,6 +35,7 @@ groups
 aliases     ( "2h-thiecin,5,6,7,10-tetrahydro-" "2h-thiecin,3,4,8,9-tetradehydro-5,6,7,10-tetrahydro- (9ci); 1-thiacyclodeca-3,8-diyne" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   435430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     512.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=502520.0
 }

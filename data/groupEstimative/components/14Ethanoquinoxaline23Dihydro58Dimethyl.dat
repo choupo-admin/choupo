@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-dihydro-5,8-dimethyl-1,4-ethanoquinoxaline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   244770.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     395.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=516360.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "pentoxybenzene" "pentyl phenyl ether" "amyloxyphenyl" "benzene, (pentyloxy)-" "amylphenyl ether" "ether, pentyl phenyl" "pentyloxybenzene" "ether,pentyl phenyl (6ci,7ci,8ci); (pentyloxy)benzene; 1-phenoxypentane; amyl phenylether; pentyl phenyl ether; phenyl pentyl ether; n-amyl phenyl ether" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -166060.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     489.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=49150.0
 }

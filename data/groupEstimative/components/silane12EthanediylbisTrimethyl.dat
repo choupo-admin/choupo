@@ -40,6 +40,7 @@ groups
 aliases     ( "trimethyl(2-trimethylsilylethyl)silane" "silane, 1,2-ethanediylbis[trimethyl-" "2,5-disilahexane, 2,2,5,5-tetramethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -431690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     720.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-193040.0
 }

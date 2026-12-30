@@ -35,6 +35,7 @@ groups
 aliases     ( "2,3-di(dodecanoyloxy)propyl dodecanoate" "glycerol trilaurate" "glyceryl trilaurate" "glyceryl tridodecanoate" "tridodecanoin" "glycerin trilaurate" "laurin, tri-" "lauric acid triglyceride" "1,2,3-trilauroylglycerol" "lauric acid triglycerin ester" "1,2,3-tridodecanoylglycerol" "dodecanoic acid, 1,2,3-propanetriyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1805410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1819.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-656050.0
 }

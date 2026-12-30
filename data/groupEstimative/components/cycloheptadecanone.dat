@@ -35,6 +35,7 @@ groups
 aliases     ( "civetone, dihydro-" "civetone,dihydro-;dihydrocivetone;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -525010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     970.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-131270.0
 }

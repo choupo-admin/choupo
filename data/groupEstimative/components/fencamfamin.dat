@@ -35,6 +35,7 @@ groups
 aliases     ( "n-ethyl-2-phenyl-bicyclo[2.2.1]heptan-3-amine" "fencamfamine" "reactivan" "fencamfaminum" "euvitol" "fenacamfamin" "fencanfamina" "fencamfamina [dcit]" "2-ethylamino-3-phenylnorbornane" "fencamfamine [inn-french]" "fencamfaminum [inn-latin]" "fencamfamina" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   35830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     429.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=371200.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "bis(8-methylnonyl) benzene-1,2-dicarboxylate" "phthalic acid, diisodecyl ester" "plasticized ddp" "palatinol z" "vestinol dz" "didp (plasticizer)" "bis(isodecyl)phthalate" "di(i-decyl) phthalate" "bis(isodecyl) phthalate" "1,2-benzenedicarboxylic acid, diisodecyl ester" "di-''isodecyl'' phthalate" "bis(8-methylnonyl) phthalate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1041310.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1217.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-337960.0
 }

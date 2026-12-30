@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(3,4-dimethyl-4-oxidanyl-pentyl)cyclohex-3-ene-1-carbaldehyde" "3-cyclohexene-1-carboxaldehyde, 4-(3,4-dimethyl-4-hydroxypentyl)-" "4-(4-hydroxy-3,4-dimethylpentyl)cyclohex-3-ene-1-carbaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -483500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     648.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-124160.0
 }

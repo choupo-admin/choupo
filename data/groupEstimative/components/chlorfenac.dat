@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2,3,6-tris(chloranyl)phenyl]ethanoic acid" "fenac" "kanepar" "trifene" "fenae" "tri-fen" "tcpa" "benzeneacetic acid, 2,3,6-trichloro-" "tri fene" "2,3,6-trichlorophenylacetic acid" "chlorfenac [bsi:iso]" "2,3,6-trichlorobenzeneacetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -403820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     496.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-279700.0
 }

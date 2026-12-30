@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanyl-9h-fluorene" "2-bromo-9h-fluorene" "9h-fluorene, 2-bromo-" "2-brom-9h-fluoren" "4-bromo-2,2'-methylenebiphenyl" "l212" "9h-fluorene, 2-bromo-;2-bromo-9h-fluorene;2-bromofluorene, tech.;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   258790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     394.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=361490.0
 }

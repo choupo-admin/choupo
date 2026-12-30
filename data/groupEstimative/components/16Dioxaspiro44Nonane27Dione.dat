@@ -35,6 +35,7 @@ groups
 aliases     ( "spirodilactone" "1,6-dioxaspiro(4.4)nonane-2,7-dione" "4,4-dihydroxypimelic acid dilactone" "vtqyogufkhvwoo-uhfffaoysa-" "4,9-dioxaspiro[4.4]nonane-3,8-dione" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -635030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     442.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-476860.0
 }

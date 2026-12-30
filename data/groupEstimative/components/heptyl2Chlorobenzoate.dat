@@ -35,6 +35,7 @@ groups
 aliases     ( "heptyl 2-chloranylbenzoate" "2-chlorobenzoic acid, heptyl ester" "benzoic acid,2-chloro-, heptyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -440250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     673.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-152520.0
 }

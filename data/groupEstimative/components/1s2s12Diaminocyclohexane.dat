@@ -35,6 +35,7 @@ groups
 aliases     ( "(1s,2s)-cyclohexane-1,2-diamine" "s-dach" "ss-diaminocyclohexane" "(1s,2s)-diaminocyclohexane" "(1s,2s)-(+)-1,2-cyclohexanediamine" "(1s,2s)-1,2-diaminocyclohexane" "(1s)-trans-1,2-cyclohexanediamine" "(1s)-trans-1,2-diaminocyclohexane" "(+)-(s,s)-1,2-diaminocyclohexane" "(s,s)-(+)-1,2-diaminocyclohexane" "(1s)-(+)-trans-1,2-diaminocyclohexane" "chxn" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -65610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     420.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=149280.0
 }

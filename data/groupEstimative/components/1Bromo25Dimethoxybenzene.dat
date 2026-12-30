@@ -35,6 +35,7 @@ groups
 aliases     ( "2-bromanyl-1,4-dimethoxy-benzene" "2-bromo-1,4-dimethoxybenzene" "benzene, 2-bromo-1,4-dimethoxy-" "2,5-dimethoxybromobenzene" "dwcgnrkflrlwcj-uhfffaoysa-" "i118" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -232970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     422.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-86050.0
 }

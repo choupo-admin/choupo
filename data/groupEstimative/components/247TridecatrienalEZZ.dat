@@ -35,6 +35,7 @@ groups
 aliases     ( "(2e,4z,7z)-trideca-2,4,7-trienal" "(e,z,z)-trideca-2,4,7-trienal" "2-trans,4-cis,7-cis-tridecatrienal" "2,4,7-tridecatrienal, trans,cis,cis-" "(e,z,z)-2,4,7-tridecatrienal" "2-trans, 4-cis, 7-cis-tridecatrienal" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -45570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     661.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=199720.0
 }

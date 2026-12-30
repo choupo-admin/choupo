@@ -35,6 +35,7 @@ groups
 aliases     ( "o1-butyl o2-(2-ethylhexyl) benzene-1,2-dicarboxylate" "1,2-benzenedicarboxylic acid, butyl 2-ethylhexyl ester" "phthalic acid, butyl 2-ethylhexyl ester" "1,2-benzenedicarboxylic acid, 1-butyl 2-(2-ethylhexyl) ester" "2-ethylhexyl butyl phthalate" "1-o-butyl 2-o-(2-ethylhexyl) benzene-1,2-dicarboxylate" "1,2-benzenedicarboxylicacid, 1-butyl 2-(2-ethylhexyl) ester" "1,2-benzenedicarboxylicacid, butyl 2-ethylhexyl ester (9ci); phthalic acid, butyl 2-ethylhexyl ester(6ci,7ci,8ci); butyl 2-ethylhexyl phthalate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -870910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     915.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-402880.0
 }

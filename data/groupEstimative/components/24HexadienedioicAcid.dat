@@ -35,6 +35,7 @@ groups
 aliases     ( "hexa-2,4-dienedioic acid" "cis cis-muconic acid" "2,4-hexadienedioicacid, (2e,4e)-" "2,4-hexadienedioicacid, (2z,4z)-" "2,4-hexadienedioicacid, (e,e)- (8ci);trans,trans-2,4-hexadienedioic acid;" "2,4-hexadienedioicacid, (z,z)- (8ci);(z,z)-muconic acid;cis,cis-muconic acid;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -633270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-527740.0
 }

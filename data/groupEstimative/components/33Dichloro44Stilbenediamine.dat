@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[(e)-2-(4-azanyl-3-chloranyl-phenyl)ethenyl]-2-chloranyl-aniline" "4:4'-diamino-3:3'-dichlorostilbene" "4,4'-stilbenediamine, 3,3'-dichloro-" "4-[(e)-2-(4-amino-3-chlorophenyl)ethenyl]-2-chloroaniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   248210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     627.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=442560.0
 }

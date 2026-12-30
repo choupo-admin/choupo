@@ -35,6 +35,7 @@ groups
 aliases     ( "(2,2-dimethyl-3-octanoyloxy-propyl) octanoate" "neopentyl glycol dioctanoate" "2,2-dimethyl-1,3-propanediyl dioctanoate" "octanoic acid, 1,1'-(2,2-dimethyl-1,3-propanediyl) ester" "(2,2-dimethyl-3-octanoyloxypropyl) octanoate" "octanoic acid, 2,2-dimethyl-1,3-propanediyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1120080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1037.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-491960.0
 }

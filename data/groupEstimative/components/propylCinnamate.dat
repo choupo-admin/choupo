@@ -35,6 +35,7 @@ groups
 aliases     ( "propyl (e)-3-phenylprop-2-enoate" "n-propyl cinnamate" "cinnamic acid, propyl ester" "propyl 3-phenylpropenoate" "propyl beta-phenylacrylate" "propyl 3-phenyl-2-propenoate" "2-propenoic acid, 3-phenyl-, propyl ester" "2-propenoic acid, 3-phenyl-, propyl ester, (2e)-" "trans-propyl cinnamate" "(e)-propyl cinnamate" "propyl cinnamate [fhfi]" "cinnamic acid n-propyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -254540.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     561.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-67580.0
 }

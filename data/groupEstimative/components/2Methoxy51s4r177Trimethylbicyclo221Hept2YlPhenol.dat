@@ -35,6 +35,7 @@ groups
 aliases     ( "2-methoxy-5-[(1r,4s)-4,7,7-trimethyl-3-bicyclo[2.2.1]heptanyl]phenol" "5-isobornyl-2-methoxyphenol" "phenol, 2-methoxy-5-((1r,2r,4s)-1,7,7-trimethylbicyclo(2.2.1)hept-2-yl)-, rel-" "phenol,2-methoxy-5-[(1r,2r,4s)-1,7,7-trimethylbicyclo[2.2.1]hept-2-yl]-, rel-" "phenol,2-methoxy-5-(1,7,7-trimethylbicyclo[2.2.1]hept-2-yl)-, exo-; phenol, 5-isobornyl-2-methoxy-(8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -349440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     637.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=18420.0
 }

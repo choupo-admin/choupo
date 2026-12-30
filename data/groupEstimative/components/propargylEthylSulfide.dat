@@ -35,6 +35,7 @@ groups
 aliases     ( "3-ethylsulfanylprop-1-yne" "3-(ethylsulfanyl)-1-propyne" "propargyl ethyl sulphide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   187240.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     381.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=247410.0
 }

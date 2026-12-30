@@ -35,6 +35,7 @@ groups
 aliases     ( "benzenamine, n-nonyl-" "nonylamine,n-phenyl- (6ci,7ci,8ci); n-nonylaniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -62930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     674.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=277220.0
 }

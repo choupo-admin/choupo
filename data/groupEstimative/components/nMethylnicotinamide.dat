@@ -35,6 +35,7 @@ groups
 aliases     ( "n-methylpyridine-3-carboxamide" "nicotinic acid methylamide" "n-methyl-3-pyridinecarboxamide" "3-(methylcarbamoyl)pyridine" "3-(n-methylcarbamoyl)pyridine" "nicotinyl methylamide" "n-methyl nicotinamide" "3-pyridinecarboxamide, n-methyl-" "nicotinamide, n-methyl-" "n-methylniacinamide" "n-methyl nicotineamide" "n -methyl nicotineamide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   22400.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     402.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=157990.0
 }

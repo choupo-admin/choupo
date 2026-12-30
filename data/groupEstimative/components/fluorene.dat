@@ -35,6 +35,7 @@ groups
 aliases     ( "9h-fluorene" "diphenylenemethane" "o-biphenylenemethane" "2,2'-methylenebiphenyl" "2,3-benzindene" "o-biphenylmethane" "methane, diphenylene-" "fluoren" "fluorenyl radical" "alpha-diphenylenemethane-9h-fluorene" "2,2'-methylene biphenyl" "fluorene solution" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   243930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     349.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=356800.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "2-ethylhexyl prop-2-enoate;methyl prop-2-enoate;3-prop-2-enoyloxypropanoic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1631110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1372.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1097520.0
 }

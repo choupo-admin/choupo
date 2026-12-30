@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 2-[(phenylmethyl)amino]ethanoate" "ethyl 2-(benzylamino)acetate" "ethyl (benzylamino)acetate" "bzl-gly-oet" "ethyl-n-benzylglycinat" "ethyl n-benzylglycinate" "n-benzyl glycine ethyl ester" "n-benzyl-glycine ethyl ester" "glycine, n-(phenylmethyl)-, ethyl ester" "ethyl 2-[benzylamino]acetate" "n-bzl-gly-oet" "ethyl benzylaminoacetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -297650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     570.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-66830.0
 }

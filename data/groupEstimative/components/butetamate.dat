@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(diethylamino)ethyl 2-phenylbutanoate" "butethamate" "beta-diethylaminoethyl-2-phenylbutyrate" "benzeneacetic acid, .alpha.-ethyl-, 2-(diethylamino)ethyl ester" "butetamato" "butetamatum" "butetamate (inn)" "butetamatum [inn-latin]" "agn-pc-04sxcl" "hh105" "2-diethylaminoethyl 2-phenylbutanoate" "(alpha-phenylbutansaeure-2-diethylaminoethylester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -392070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     730.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-5780.0
 }

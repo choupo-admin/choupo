@@ -35,6 +35,7 @@ groups
 aliases     ( "(phenylmethyl) 2-azanylbenzoate" "benzyl 2-aminobenzoate" "benzoic acid, 2-amino-, phenylmethyl ester" "benzyl-anthranilate" "phenylmethyl 2-aminobenzoate" "2-aminobenzoic acid (phenylmethyl) ester" "benzoic acid, 2-amino-,phenylmethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -154190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     585.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=38270.0
 }

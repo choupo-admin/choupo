@@ -35,6 +35,7 @@ groups
 aliases     ( "agn-pc-03muzv" "bis(2-methoxyethyl) (e)-but-2-enedioate" "2-butenedioic acid(2z)-, bis(2-methoxyethyl) ester (9ci)" "2-butenedioicacid (z)-, bis(2-methoxyethyl) ester; maleic acid, bis(2-methoxyethyl) ester(8ci); bis(2-methoxyethyl) maleate; di(2-methoxyethyl) maleate; methoxyethyleneglycol maleate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1031510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     664.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-717200.0
 }

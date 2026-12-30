@@ -35,6 +35,7 @@ groups
 aliases     ( "n-heptanoic acid" "enanthylic acid" "oenanthic acid" "n-heptoic acid" "n-heptylic acid" "heptylic acid" "heptoic acid" "oenanthylic acid" "1-hexanecarboxylic acid" "hexacid c-7" "heptanoic acid (natural)" "enanthylate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -538080.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-335850.0
 }

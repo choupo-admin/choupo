@@ -35,6 +35,7 @@ groups
 aliases     ( "(e)-pent-2-enedioic acid" "2-pentenedioic acid" "trans-glutaconic acid" "pent-2-enedioic acid" "trans-glutaconate" "(e)-glutaconate" "(e)-glutaconic acid" "pent-2-ene-1,5-dioic acid" "(e)-2-pentenedioic acid" "(2e)-pent-2-enedioic acid" "glutaconate" "pentenedioate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -729850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     450.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-616380.0
 }

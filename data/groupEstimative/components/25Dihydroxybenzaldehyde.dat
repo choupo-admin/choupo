@@ -40,6 +40,7 @@ groups
 aliases     ( "2,5-bis(oxidanyl)benzaldehyde" "gentisaldehyde" "benzaldehyde, 2,5-dihydroxy-" "gentisate aldehyde" "2,5-dihydroxybenzaldehyde polymer" "2-formylhydroquinone" "benzaldehyde,5-dihydroxy-" "2-formylbenzene-1,4-diol" "2,5-dhbaop" "l092" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -229450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     456.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-144810.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclohex-2-en-1-amine" "(s)-cyclohex-2-enylamine" "2-cyclohexen-1-amine,(1s)-" "1-cyclohex-2-enyl-amine" "agn-pc-0cjv5j" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -21280.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     373.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=120500.0
 }

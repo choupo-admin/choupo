@@ -35,6 +35,7 @@ groups
 aliases     ( "4,7-dimethylpyrano[3,2-c]pyran-2,5-dione" "2h,5h-pyrano[4,3-b]pyran-2,5-dione, 4,7-dimethyl-" "4,7-dimethyl-2h,5h-pyrano-[4,3-b]-pyran-2,5-dione" "2h,5h-pyrano(4,3-b)pyran-2,5-dione, 4,7-dimethyl-" "4,7-dimethylpyrano[3,4-e]pyran-2,5-dione" "4,7-dimethyl-pyrano[3,4-e]pyran-2,5-dione" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -570550.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     415.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-399140.0
 }

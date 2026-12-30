@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopentyl 2,2,2-tris(fluoranyl)ethanoate" "cyclopentyl 2,2,2-trifluoroacetate" "trifluoroacetic acid, cyclopentyl ester" "1-[(trifluoroacetyl)oxy]cyclopentane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1041690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     485.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-847350.0
 }

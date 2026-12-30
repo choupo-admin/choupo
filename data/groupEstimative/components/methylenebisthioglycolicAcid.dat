@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-hydroxy-2-oxoethylsulfanylmethylsulfanyl)ethanoic acid" "methylenedithiodiacetic acid" "acetic acid, 2,2'-[methylenebis(thio)]bis-" "acetic acid, (methylenedithio)di-" "2-({[(carboxymethyl)thio]methyl}thio)acetic acid" "acetic acid, 2,2'-(methylenebis(thio))bis-" "methylenebis-(thioglycollic acid)" "2,2'-(methylenebis(thio))bisacetic acid" "acetic acid,2'-[methylenebis(thio)]bis-" "acetic acid,2,2'-[methylenebis(thio)]bis-" "2-(carboxymethylsulfanylmethylsulfanyl)acetic acid" "({[(carboxymethyl)sulfanyl]methyl}sulfanyl)acetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -763330.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     579.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-630360.0
 }

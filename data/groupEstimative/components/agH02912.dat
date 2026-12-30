@@ -35,6 +35,7 @@ groups
 aliases     ( "6-methylidenebicyclo[3.2.0]hept-4-ene" "bicyclo[3.2.0]hept-1-ene,7-methylene-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   81880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     279.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=207000.0
 }

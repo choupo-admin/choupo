@@ -35,6 +35,7 @@ groups
 aliases     ( "oct-2-ene" "cis-2-octene" "2-octene, (2z)-" "2-octene" "cis-octene-2" "octene-2" "heptene, methyl-" "agn-pc-0cpwmb" "2-octene, cis + trans" "2-octene, (2e)-" "2-octene,(z)- (8ci); 2-octene, cis- (5ci); (z)-2-octene; cis-2-octene; b-cis-octene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -91230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     461.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=96700.0
 }

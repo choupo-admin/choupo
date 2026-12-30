@@ -35,6 +35,7 @@ groups
 aliases     ( "3-ethyl-2-methyl-hept-2-ene" "c4h9c(c2h5)=c(ch3)2" "3-ethyl-2-methyl-2-heptene" "3-ethyl-2-methylhept-2-ene" "2-heptene,3-ethyl-2-methyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -152090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     530.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=96440.0
 }

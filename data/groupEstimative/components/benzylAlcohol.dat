@@ -35,6 +35,7 @@ groups
 aliases     ( "phenylmethanol" "benzenemethanol" "phenylcarbinol" "alpha-toluenol" "benzoyl alcohol" "phenylmethyl alcohol" "benzenecarbinol" "hydroxytoluene" "(hydroxymethyl)benzene" "phenolcarbinol" "alpha-hydroxytoluene" "benzal alcohol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -103510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     373.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-16350.0
 }

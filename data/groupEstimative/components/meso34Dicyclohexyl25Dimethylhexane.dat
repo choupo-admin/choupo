@@ -35,6 +35,7 @@ groups
 aliases     ( "(4-cyclohexyl-2,5-dimethyl-hexan-3-yl)cyclohexane" "cyclohexane, 1,1'-(1,2-diethyl-1,2-dimethyl-1,2-ethanediyl)bis-, (r*,s*)-" "meso-3,4-dicyclohexyl-2,5-dimethylhexan" "(4-cyclohexyl-2,5-dimethylhexan-3-yl)cyclohexane" "1,1'-(2,5-dimethylhexane-3,4-diyl)dicyclohexane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -368610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     835.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=156660.0
 }

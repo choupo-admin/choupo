@@ -35,6 +35,7 @@ groups
 aliases     ( "5-methylhex-2-yne" "methyl isobutylacetylene" "5-methyl-2-hexyne" "1-methyl-2-isobutylacetylene;5-methyl-2-hexyne; methyl isobutyl acetylene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   79210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     390.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=208420.0
 }

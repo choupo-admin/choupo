@@ -35,6 +35,7 @@ groups
 aliases     ( "4-ethenylaniline" "4-vinylaniline" "benzenamine, 4-ethenyl-" "p-aminostyrene" "p-vinylaniline" "aniline, polymers" "poly(p-aminostyrene)" "poly(p-vinylaniline)" "4-ethenyl-benzenamine" "p-aminostyrene polymer" "poly(4-aminostyrene)" "4-aminostyrene 96%" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   175830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     402.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=273550.0
 }

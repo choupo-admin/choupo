@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl (e)-3-pyridin-3-ylprop-2-enoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -159830.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     457.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-15790.0
 }

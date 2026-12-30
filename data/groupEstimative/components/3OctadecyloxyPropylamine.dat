@@ -35,6 +35,7 @@ groups
 aliases     ( "3-octadecoxypropan-1-amine" "1-propanamine, 3-(octadecyloxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -575200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1036.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=87390.0
 }

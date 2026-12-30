@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-[2-[2-(2-oxidanylpropoxy)propoxy]propoxy]propoxy]propan-1-ol" "3,6,9,12-tetraoxapentadecane-1,14-diol, 2,5,8,11-tetramethyl-" "3,6,9,12-tetraoxapentadecane-1,14-diol,2,5,8,11-tetramethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1212670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     839.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-630420.0
 }

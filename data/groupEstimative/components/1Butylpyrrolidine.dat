@@ -35,6 +35,7 @@ groups
 aliases     ( "pyrrolidine, 1-butyl-" "n-butylpyrrolidine" "1- butyl pyrrolidine" "butylpyrrolidine" "r-(+)-3-pyrrolidinol" "1-butyl-pyrrolidine" "q329" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -53940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     455.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=183620.0
 }

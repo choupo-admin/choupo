@@ -35,6 +35,7 @@ groups
 aliases     ( "3-bromanylpropoxybenzene" "(3-bromopropoxy)benzene" "benzene, (3-bromopropoxy)-" "3-bromopropyl phenyl ether" "1-bromo-3-phenoxypropane" "3-bromopropoxybenzene" "ether, 3-bromopropyl phenyl" "3-phenoxybromopropane" "3-bromo-propoxy-benzene" "3-bromo-1-phenoxypropane" "gamma-phenoxypropyl bromide" ".gamma.-phenoxypropyl bromide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -98450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     462.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=46630.0
 }

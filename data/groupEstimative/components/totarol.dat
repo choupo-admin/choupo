@@ -35,6 +35,7 @@ groups
 aliases     ( "(4bs,8as)-4b,8,8-trimethyl-1-propan-2-yl-5,6,7,8a,9,10-hexahydrophenanthren-2-ol" "(+)-totarol" "(4bs)-trans-8,8-trimethyl-4b,5,6,7,8,8a,9,10-octahydro-1-isopropylphenanthren-2-ol" "ambap511-15-9" "4b,5,6,7,8,8a,9,10-octahydro-4b,8,8-trimethyl-1-(1-methylethyl)-2-phenanthrenol" "4bs-trans-8,8-trimethyl-4b,5,6,7,8,8a,9,10-octahydro-1-isopropyl-phenanthren-2-ol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -281710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     789.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=132220.0
 }

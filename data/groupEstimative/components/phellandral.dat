@@ -35,6 +35,7 @@ groups
 aliases     ( "4-propan-2-ylcyclohexene-1-carbaldehyde" "4-isopropylcyclohexenecarbaldehyde" "4-isopropylcyclohexen-1-aldehyde" "1-cyclohexene-1-carboxaldehyde, 4-(1-methylethyl)-" "agn-pc-00hajn" "1-cyclohexene-1-carboxaldehyde, 4-(1-methylethyl)-, (r)-" "4-(propan-2-yl)cyclohex-1-ene-1-carbaldehyde" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -239960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     480.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-23860.0
 }

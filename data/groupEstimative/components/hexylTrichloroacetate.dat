@@ -35,6 +35,7 @@ groups
 aliases     ( "hexyl 2,2,2-tris(chloranyl)ethanoate" "hexyl 2,2,2-trichloroacetate" "trichloroacetic acid, hexyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -581700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     580.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-326840.0
 }

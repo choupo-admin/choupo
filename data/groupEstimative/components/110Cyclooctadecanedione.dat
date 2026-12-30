@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclooctadecane-1,10-dione" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -689510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     950.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-257540.0
 }

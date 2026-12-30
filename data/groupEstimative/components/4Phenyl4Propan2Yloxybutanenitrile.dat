@@ -35,6 +35,7 @@ groups
 aliases     ( "4-phenyl-4-propan-2-yloxy-butanenitrile" "4-phenyl-4-(propan-2-yloxy)butanenitrile" "gamma-(1-methylethoxy)benzenebutyronitrile" "benzenebutanenitrile, " "a-(1-methylethoxy)-" "benzenebutanenitrile, g-(1-methylethoxy)-" "benzenebutanenitrile, .gamma.-(1-methylethoxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -53020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     554.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=194290.0
 }

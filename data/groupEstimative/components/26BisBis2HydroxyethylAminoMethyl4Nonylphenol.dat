@@ -35,6 +35,7 @@ groups
 aliases     ( "2,6-bis[[bis(2-hydroxyethyl)amino]methyl]-4-nonyl-phenol" "2,6-bis[[bis(2-hydroxyethyl)amino]methyl]-4-nonylphenol" "phenol, 2,6-bis((bis(2-hydroxyethyl)amino)methyl)-4-nonyl-" "phenol, 2,6-bis[[bis(2-hydroxyethyl)amino]methyl]-4-nonyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -996910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1273.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-227570.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "1,2-bis(bromanyl)-1,1,2,2-tetrakis(chloranyl)ethane" "1,2-dibromo-1,1,2,2-tetrachloroethane" "dbtce" "sym-dibromotetrachloroethane" "ethane, 1,2-dibromo-1,1,2,2-tetrachloro-" "1,2-dibrom-1,1,2,2-tetrachlorethan" "ambap630-25-1" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -112410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     391.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-47440.0
 }

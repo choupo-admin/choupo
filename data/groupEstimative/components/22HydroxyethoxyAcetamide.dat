@@ -35,6 +35,7 @@ groups
 aliases     ( "2-(2-hydroxyethyloxy)ethanamide" "o-(2-hydroxyethyl)glycolamide" "acetamide, 2-(2-hydroxyethoxy)-" "2(2-hydroxyethoxy)acetamide" "acetamide,2-(2-hydroxyethoxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -489130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     452.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-321490.0
 }

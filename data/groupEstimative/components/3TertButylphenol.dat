@@ -35,6 +35,7 @@ groups
 aliases     ( "m-tert-butylphenol" "phenol, 3-(1,1-dimethylethyl)-" "phenol, m-tert-butyl-" "3-tert-butyl-phenol" "3-tert-butyl phenol" "3-(tert-butyl)phenol" "cyekudpfxblghh-uhfffaoysa-" "l563" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -199260.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     426.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-6050.0
 }

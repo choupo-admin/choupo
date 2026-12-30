@@ -35,6 +35,7 @@ groups
 aliases     ( "(z,12r)-12-oxidanyloctadec-9-enoic acid;propane-1,2,3-triol" "1,2,3-propanetriol, homopolymer, (9z,12r)-12-hydroxy-9-octadecenoate" "(z,12r)-12-hydroxyoctadec-9-enoic acid; propane-1,2,3-triol" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1440920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1312.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-794670.0
 }

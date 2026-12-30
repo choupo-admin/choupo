@@ -35,6 +35,7 @@ groups
 aliases     ( "5,5-dimethylcyclohexane-1,3-dione" "cyclomethone" "5,5-dimethyl-1,3-cyclohexanedione" "methone" "medon" "dimedon" "methon" "1,3-cyclohexanedione, 5,5-dimethyl-" "5,5-dimethyldihydroresorcinol" "dimethyldihydroresorcinol" "5,5-dimethylhydroresorcinol" "1,1-dimethyl-3,5-cyclohexanedione" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -414290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     349.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-209740.0
 }

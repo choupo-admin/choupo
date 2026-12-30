@@ -35,6 +35,7 @@ groups
 aliases     ( "(8r,9s,13s,14s,17r)-17-ethynyl-3-methoxy-13-methyl-7,8,9,11,12,14,15,16-octahydro-6h-cyclopenta[a]phenanthren-17-ol;(8r,9s,10r,13s,14s,17r)-17-ethynyl-13-methyl-17-oxidanyl-1,2,6,7,8,9,10,11,12,14,15,16-dodecahydrocyclopenta[a]phenanthren-3-one" "conlunett" "conluten" "sophia" "maya" "ortho-novin" "otho-novinn" "norluten d" "ortho-novum sq" "norinyl-1" "norethindrone-mestranol" "norinyl 1/50" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -285790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1287.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=535720.0
 }

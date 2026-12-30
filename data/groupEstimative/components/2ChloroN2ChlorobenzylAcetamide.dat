@@ -35,6 +35,7 @@ groups
 aliases     ( "2-chloranyl-n-[(2-chlorophenyl)methyl]ethanamide" "2-chloro-n-(2-chloro-benzyl)-acetamide" "acetamide, 2-chloro-n-(o-chlorobenzyl)-" "acetamide, 2-chloro-n-(o-chlorobenzyl)-," );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -94620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     528.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=64290.0
 }

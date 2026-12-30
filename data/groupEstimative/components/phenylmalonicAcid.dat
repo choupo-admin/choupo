@@ -35,6 +35,7 @@ groups
 aliases     ( "2-phenylpropanedioic acid" "2-phenylmalonic acid" "propanedioic acid, phenyl-" "phenylpropanedioc acid" "malonic acid, phenyl-" "propanedioic acid, 2-phenyl-" ".alpha.-carboxyphenylacetic acid" "toluene-.alpha.,.alpha.-dicarboxylic acid" "phenylpropanedioic acid" "2-phenyl-malonic acid" "phenyl malonic acid" "alpha-carboxyphenylacetic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -698380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     496.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-552950.0
 }

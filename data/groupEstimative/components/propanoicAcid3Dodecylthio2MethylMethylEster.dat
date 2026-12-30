@@ -35,6 +35,7 @@ groups
 aliases     ( "methyl 3-dodecylsulfanyl-2-methyl-propanoate" "methyl 3-dodecylthio-2-methylpropanoate" "methyl 3-dodecylsulfanyl-2-methylpropanoate" "methyl 3-(dodecylsulfanyl)-2-methylpropanoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -674900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     921.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-187430.0
 }

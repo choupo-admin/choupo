@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,3,3-tetraethylbutanedioic acid" "butanedioic acid,tetraethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1009050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     651.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-631980.0
 }

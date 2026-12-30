@@ -35,6 +35,7 @@ groups
 aliases     ( "1-(6-methylpyridin-2-yl)ethanone" "6-acetyl-2-picoline" "ketone, methyl 6-methyl-2-pyridyl" "1-(6-methylpyridin-2-yl)ethan-1-one" "6-acetyl-2-methylpyridine" "1-(6-methyl-2-pyridinyl)ethanone" "ethanone,1-(6-methyl-2-pyridinyl)-" "1-(6-methyl-2-pyridinyl)-ethanone" "1-(6-methyl-pyridin-2-yl)-ethanone" "ethanone, 1-(6-methyl-2-pyridinyl)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -63180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     394.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=67390.0
 }

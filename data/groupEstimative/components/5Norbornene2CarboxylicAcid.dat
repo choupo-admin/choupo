@@ -35,6 +35,7 @@ groups
 aliases     ( "bicyclo[2.2.1]hept-2-ene-5-carboxylic acid" "bicyclo[2.2.1]hept-5-ene-2-carboxylic acid" "norbornenecarboxylic acid" "exo-5-norbornene-2-carboxylic acid" "5-norbornene-2-carboxylic acid, exo-" "5-norbornene-2-carboxylic acid (8ci)" "exo-bicyclo(2.2.1)hept-5-ene-2-carboxylic acid" "bicyclo(2.2.1)hept-2-ene-5-carboxylic acid" "bicyclo(2.2.1)hept-5-ene-2-carboxylic acid" "exo-bicyclo[2.2.1]hept-5-ene-2-carboxylic acid" "bicyclo(2.2.1)hept-5-ene-2-carboxylic acid, exo-" "bicyclo[2.2.1]hept-5-ene-2-carboxylic acid, exo-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -381840.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     280.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-195780.0
 }

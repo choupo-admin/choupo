@@ -35,6 +35,7 @@ groups
 aliases     ( "1,8-bis(prop-1-ynyl)naphthalene" "naphthalene, 1,8-di-1-propynyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   575690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     495.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=689240.0
 }

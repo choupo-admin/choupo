@@ -35,6 +35,7 @@ groups
 aliases     ( "2-[2-(phenylcarbonyloxy)ethylamino]ethyl benzoate" "ethanol, 2,2'-iminobis-, dibenzoate (ester)" "ethanol, 2,2'-iminobis-, 1,1'-dibenzoate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -522880.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     787.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-205850.0
 }

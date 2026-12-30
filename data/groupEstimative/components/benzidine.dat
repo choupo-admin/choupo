@@ -35,6 +35,7 @@ groups
 aliases     ( "4-(4-aminophenyl)aniline" "4,4'-diaminobiphenyl" "p-diaminodiphenyl" "biphenyl-4,4'-diamine" "4,4'-bianiline" "p,p'-diaminobiphenyl" "fast corinth base b" "[1,1'-biphenyl]-4,4'-diamine" "4,4'-biphenyldiamine" "4,4'-diaminodiphenyl" "benzidin" "benzidina" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   226690.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     501.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=388620.0
 }

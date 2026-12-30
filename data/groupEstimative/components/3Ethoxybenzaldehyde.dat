@@ -40,6 +40,7 @@ groups
 aliases     ( "m-ethoxybenzaldehyde" "benzaldehyde, 3-ethoxy-" "benzaldehyde, m-ethoxy-" "3-ethoxy benzaldehyde" "3-ethoxy-benzaldehyde" "benzaldehyde,m-ethoxy- (7ci,8ci);m-ethoxybenzaldehyde;" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -59800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     486.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=66640.0
 }

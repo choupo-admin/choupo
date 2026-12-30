@@ -35,6 +35,7 @@ groups
 aliases     ( "3,3-diphenylpropanoic acid" "benzenepropanoic acid, .beta.-phenyl-" ".beta.-phenylbenzenepropanoic acid" "3,3-diphenyl-propionic acid" "propionic acid,3-diphenyl-" "beta-phenylbenzenepropanoic acid" "beta,beta-diphenylpropionic acid" "propionic acid, 3,3-diphenyl-" "hydrocinnamic acid, beta-phenyl-" "benzenepropanoic acid, beta-phenyl-" "hydrocinnamic acid, .beta.-phenyl-" "l408" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -235420.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     571.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-46110.0
 }

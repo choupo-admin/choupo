@@ -35,6 +35,7 @@ groups
 aliases     ( "(3-methylphenyl) 2-phenylethanoate" "m-tolyl phenylacetate" "benzeneacetic acid, 3-methylphenyl ester" "phenylacetic acid, m-tolyl ester" "phenylacetic acid, 3-methylphenyl ester" "m-cresyl .alpha.-toluate" "m-cresyl alpha-toluate" "meta-tolyl phenylacetate" "3-methylphenyl phenylacetate" "3-methylphenyl 2-phenylacetate" "(3-methylphenyl) 2-phenylacetate" "benzeneacetic acid,3-methylphenyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -208620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     572.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-19760.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopropane, butyl-" "butane, 1-cyclopropyl-" "butyl-cyclopropane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -115010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     338.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=68810.0
 }

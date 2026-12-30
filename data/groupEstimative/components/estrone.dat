@@ -35,6 +35,7 @@ groups
 aliases     ( "(8r,9s,13s,14s)-13-methyl-3-oxidanyl-7,8,9,11,12,14,15,16-octahydro-6h-cyclopenta[a]phenanthren-17-one" "folliculin" "oestrone" "theelin" "follicular hormone" "estrovarin" "disynformon" "estrugenone" "folliculine" "follicunodis" "glandubolin" "hiestrone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -303820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     488.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=71100.0
 }

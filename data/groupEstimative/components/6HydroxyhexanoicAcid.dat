@@ -35,6 +35,7 @@ groups
 aliases     ( "6-oxidanylhexanoic acid" "6-hydroxycaproic acid" "6-hydroxyhexanoate" "hexanoic acid, 6-hydroxy-" "6-hydroxy caproic acid" "epsilon-hydroxycaproic acid" "5-carboxypentanol" "6-hydroxy-hexanoic acid" "epsilon-hydroxyhexanoic acid" "5-hydroxypentanecarboxylic acid" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -669670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     493.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-481090.0
 }

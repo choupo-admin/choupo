@@ -35,6 +35,7 @@ groups
 aliases     ( "methylsulfanylethene" "methyl vinyl sulfide" "ethene, (methylthio)-" "ethene, (methylthio)-(9ci)" "sulfide,methyl vinyl (6ci,7ci,8ci); ethene, (methylthio)-, inner salt; methyl vinylsulfide; methylthioethylene; vinyl methyl sulfide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   62050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     329.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=95340.0
 }

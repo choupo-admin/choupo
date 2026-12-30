@@ -35,6 +35,7 @@ groups
 aliases     ( "pentane, tetramethyl-" "hexane, 2,2,3-trimethyl-" "2,2,3-trimethyl hexane" "agn-pc-0d749g" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -243120.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     458.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=25300.0
 }

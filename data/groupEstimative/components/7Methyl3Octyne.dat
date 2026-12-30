@@ -35,6 +35,7 @@ groups
 aliases     ( "7-methyloct-3-yne" "3-octyne, 7-methyl-" "7-methyl-3-octyne;" "zdxumwbwhscwbk-uhfffaoysa-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   37930.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     468.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=225260.0
 }

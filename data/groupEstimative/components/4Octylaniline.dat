@@ -35,6 +35,7 @@ groups
 aliases     ( "p-octylaniline" "4-n-octylaniline" "benzenamine, 4-octyl-" "4-octylphenylamine" "r317" "aniline,p-octyl- (6ci,7ci,8ci); 4-octylaniline; 4-octylphenylamine; 4-n-octylaniline;p-octylaniline; p-n-octylaniline" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -73440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     640.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=236230.0
 }

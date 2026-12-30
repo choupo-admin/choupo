@@ -35,6 +35,7 @@ groups
 aliases     ( "4-bromanylbicyclo[2.1.1]hexane" "bicyclo(2.1.1) hexane, 1-bromo-" "bicyclo[2.1.1] hexane, 1-bromo-" "4-bromobicyclo[2.1.1]hexane" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   20000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     329.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=129970.0
 }

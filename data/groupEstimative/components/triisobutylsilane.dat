@@ -36,6 +36,7 @@ groups
 aliases     ( "tris(2-methylpropyl)silicon" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -362660.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     667.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-9540.0
 }

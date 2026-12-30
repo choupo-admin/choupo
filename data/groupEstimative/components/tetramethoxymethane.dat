@@ -35,6 +35,7 @@ groups
 aliases     ( "tetramethyl orthocarbonate" "methane, tetramethoxy-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -684160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     356.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-425940.0
 }

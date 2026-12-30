@@ -35,6 +35,7 @@ groups
 aliases     ( "2,2,2-tris(fluoranyl)ethanethiol" "ethanethiol,2,2,2-trifluoro-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -643210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     352.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-586240.0
 }

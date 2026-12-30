@@ -35,6 +35,7 @@ groups
 aliases     ( "4-[(1s,2r)-3,3-dimethyl-2-(3-oxidanylidenebutyl)cyclobutyl]pent-4-enenitrile" "cyclobutanebutanenitrile,3,3-dimethyl-g-methylene-2-(3-oxobutyl)-,(1s-trans)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -143790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     678.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=186710.0
 }

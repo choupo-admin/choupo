@@ -35,6 +35,7 @@ groups
 aliases     ( "2,4,4-trimethylhex-1-ene" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -122200.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     458.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=107030.0
 }

@@ -35,6 +35,7 @@ groups
 aliases     ( "pyridin-2-ylmethyl 2-[4-(2-methylpropyl)phenyl]propanoate" "staderm" "vesicum" "pimeprofen" "ibuprofen piconol [usan:jan]" "2-pyridylmethyl 2-(4-isobutylphenyl)propionate" "pyridin-2-ylmethyl 2-(4-isobutylphenyl)propanoate" "2-(p-isobutylphenyl)propionic acid 2-pyridylmethyl ester" "2-pyridylmethyl 2-(p-(2-methylpropyl)phenyl)propionate" "propionic acid, 2-(p-isobutylphenyl)-, 2-pyridylmethyl ester" "alpha-methyl-4-(2-methylpropyl)benzeneacetic acid 2-pyridinylmethyl ester" "benzeneacetic acid, alpha-methyl-4-(2-methylpropyl)-, 2-pyridinylmethyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -268950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     722.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=86090.0
 }

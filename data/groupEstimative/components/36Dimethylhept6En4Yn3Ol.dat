@@ -35,6 +35,7 @@ groups
 aliases     ( "agn-pc-00omxp" "6-hepten-4-yn-3-ol,3,6-dimethyl-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -2130.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     481.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=173010.0
 }

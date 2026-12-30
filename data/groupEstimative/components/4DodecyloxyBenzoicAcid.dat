@@ -35,6 +35,7 @@ groups
 aliases     ( "4-dodecoxybenzoic acid" "4-dodecyloxybenzoic acid" "p-dodecyloxybenzoic acid" "benzoic acid, 4-(dodecyloxy)-" "4-n-dodecyloxybenzoic acid" "benzoic acid, p-(dodecyloxy)-" "p-(dodecyloxy)benzoic acid" "benzoic acid,4-(dodecyloxy)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -692920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     847.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-237030.0
 }

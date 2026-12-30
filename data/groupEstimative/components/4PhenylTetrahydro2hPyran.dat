@@ -35,6 +35,7 @@ groups
 aliases     ( "4-phenyloxane" "4-phenyltetrahydro-2h-pyran" "pyran, 4-phenyltetrahydro-," "2h-pyran, tetrahydro-4-phenyl-" "ht201" "20638-52-2 4-phenyl-tetrahydro-2h-pyran" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -111520.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     396.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=92480.0
 }

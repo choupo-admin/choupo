@@ -35,6 +35,7 @@ groups
 aliases     ( "propyl 2-oxidanylbenzoate" "propyl o-hydroxybenzoate" "propyl 2-hydroxybenzoate" "benzoic acid, 2-hydroxy-, propyl ester" "salicylic acid, propyl ester" "salicylic acid propyl ester" "salicylic acid n-propyl ester" "2-hydroxybenzoic acid propyl ester" "2-hydroxy-benzoic acid propyl ester" "salicylic acid, propyl ester (8ci)" "benzoic acid,2-hydroxy-, propyl ester" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -507790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     516.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-319260.0
 }

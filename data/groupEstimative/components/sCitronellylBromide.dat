@@ -35,6 +35,7 @@ groups
 aliases     ( "(6s)-8-bromanyl-2,6-dimethyl-oct-2-ene" "(s)-()-citronellyl bromide" "2-octene,8-bromo-2,6-dimethyl-, (6s)-" "2-octene,8-bromo-2,6-dimethyl-, (s)-; (s)-(+)-citronellyl bromide;(s)-8-bromo-2,6-dimethyl-2-octene; (s)-citronellyl bromide" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -121250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     576.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=116870.0
 }

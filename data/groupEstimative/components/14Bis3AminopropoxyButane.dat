@@ -35,6 +35,7 @@ groups
 aliases     ( "3-[4-(3-azanylpropoxy)butoxy]propan-1-amine" "4,9-dioxa-1,12-dodecanediamine" "4,9-dioxadodecanediamine" "1,4-butanediol bis(3-aminopropyl)ether" "3,3'-(tetramethylenedioxy)bis(propylamine)" "1,12-diamino-4,9-dioxadodecane" "1,4-bis(gamma-aminopropoxy)butane" "alpha,omega-diamino-4,9-dioxadodecane" "1,4-butanediol bis(gamma-aminopropyl) ether" "propylamine, 3,3'-(tetramethylenedioxy)bis-" "3,3'-(butane-1,4-diylbis(oxy))bispropanamine" "1-propanamine, 3,3'-(1,4-butanediylbis(oxy))bis-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -446590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     671.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-43780.0
 }

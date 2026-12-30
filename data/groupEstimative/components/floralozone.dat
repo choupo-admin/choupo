@@ -35,6 +35,7 @@ groups
 aliases     ( "3-(4-ethylphenyl)-2,2-dimethyl-propanal" "3-(4-ethylphenyl)-2,2-dimethylpropanal" "ethyl dimethylhydrocinnamaldehyde" "3-(p-ethylphenyl)-2,2-dimethylpropionaldehyde" "2,2-dimethyl-3-(p-ethylphenyl)propanal" "alpha,alpha-dimethyl-p-ethylphenylpropanal" "alpha,alpha-dimethyl-4-ethylbenzenepropanal" "benzenepropanal, 4-ethyl-alpha,alpha-dimethyl-" "benzenepropanal, alpha,alpha-dimethyl-4-ethyl-" "benzenepropanal, 2(or 4)-ethyl-alpha,alpha-dimethyl-" "p-ethyl-.alpha.,.alpha.-dimethyl hydrocinnamic aldehyde" "florazone" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -180920.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     529.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=64680.0
 }

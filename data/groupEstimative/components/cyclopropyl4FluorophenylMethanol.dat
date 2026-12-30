@@ -35,6 +35,7 @@ groups
 aliases     ( "cyclopropyl-(4-fluorophenyl)methanol" "cyclopropyl(4-fluorophenyl)methan-1-ol" "alpha-cyclopropyl-4-fluorobenzyl alcohol" "benzenemethanol, a-cyclopropyl-4-fluoro-" "a-cyclopropyl-4-fluorobenzyl alcohol" "benzylalcohol, a-cyclopropyl-p-fluoro- (7ci,8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -305490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     415.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-137220.0
 }

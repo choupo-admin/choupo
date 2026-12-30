@@ -35,6 +35,7 @@ groups
 aliases     ( "propan-2-yl prop-2-enoate" "2-propenoic acid, 1-methylethyl ester" "acrylic acid, isopropyl ester" "isopropyl 2-propenoate" "isopropyl prop-2-enoate" "2-propenoic acid,1-methylethyl ester" "acrylic acid, isopropyl ester (8ci)" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -364300.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     426.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-225330.0
 }

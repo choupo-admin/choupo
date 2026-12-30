@@ -35,6 +35,7 @@ groups
 aliases     ( "ethyl 3-oxidanylhex-4-enoate" "4-hexenoic acid, 3-hydroxy-, ethyl ester, (e)-" "agn-pc-00b8n8" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -566020.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     553.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-352930.0
 }

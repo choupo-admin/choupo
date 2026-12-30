@@ -35,6 +35,7 @@ groups
 aliases     ( "[(3s,5r,10s,13r,14s,16s,17r)-10,13-dimethyl-3,14-bis(oxidanyl)-17-(6-oxidanylidenepyran-3-yl)-1,2,3,4,5,6,7,8,9,11,12,15,16,17-tetradecahydrocyclopenta[a]phenanthren-16-yl] ethanoate" "bufotalin" "(3" "a,5" "a,8xi,9xi,16" "a)-16-(acetyloxy)-3,14-dihydroxybufa-20,22-dienolide" "3beta-14,16beta-trihydroxy-5beta-bufa-20,22-dienolide" "5-beta-bufa-20,22-dienolide, 3-beta,14,16-beta-trihydroxy-, 16-acetate" "5beta-bufa-20,22-dienolide, 3beta,14,16beta-trihydroxy-, 16-acetate" "bufa-20,22-dienolide, 16-(acetyloxy)-3,14-dihydroxy-, (3beta,5beta,16beta)-" "[(3s,5r,10s,13r,14s,16s,17r)-3,14-dihydroxy-10,13-dimethyl-17-(6-oxopyran-3-yl)-1,2,3,4,5,6,7,8,9,11,12,15,16,17-tetradecahydrocyclopenta[a]phenanthren-16-yl] acetate" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   -1123500.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     999.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-492210.0
 }

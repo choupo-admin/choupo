@@ -35,6 +35,7 @@ groups
 aliases     ( "tricyclo(3.2.2.02,4)nonane, 6,7-bis(methylene)-, (1alpha,2beta,4beta,5alpha)-" "tricyclo[3.2.2.02,4]nonane,6,7-bis(methylene)-(1.alpha.,2.beta.,4.beta.,5.alpha.)-" );
 standardThermochemistry
 {
+    origin    predictive;
     dHf_298   96170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     218.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=322440.0
 }
